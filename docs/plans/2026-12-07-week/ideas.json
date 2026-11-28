@@ -1,7 +1,7 @@
 {
- "_about": "The ideas board for the week of 7 December 2026, steps 1 to 7 of plan-week, run in a Claude Code session on 27 November 2026 (Krish asked for it in the session; the Sunday ideas workflow had failed its gate five runs running). Researched with web search and web fetch; the turn's shared web-search budget ran out part-way, so later research read outlet and vendor pages directly. Drive and Firecrawl were not used, so the Cold Ideas & Inspo folder was not read. Reddit could not be read for the meme templates (HTTP 403 from r/MemeTemplatesOfficial and r/memes), and Apify was not run (no paid run without his approval of that run). Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-27; the patterns lean on older posts.",
+ "_about": "The ideas board for the week of 7 December 2026, steps 1 to 7 of plan-week, run in a Claude Code session on 27 November 2026 (Krish asked for it in the session; the Sunday ideas workflow had failed its gate five runs running). Researched with web search and web fetch; the turn's shared web-search budget ran out part-way, so later research read outlet and vendor pages directly. Drive and Firecrawl were not used, so the Cold Ideas & Inspo folder was not read. Reddit could not be read for the meme templates (HTTP 403 from r/MemeTemplatesOfficial and r/memes), and Apify was not run (no paid run without his approval of that run). Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-27; the patterns lean on older posts. Carried on 28 November 2026 by the Sunday ideas run (GitHub Actions, sunday-ideas.yml), which gathered every source again, read the sheet again, labelled every option's lens under the rulings of 27 and 28 Nov, found the week's good news again with stories_due 2026-11-28, read the meme templates again and scored and ordered the board. Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-28; the patterns lean on older posts.",
  "week_start": "2026-12-07",
- "checked_on": "2026-11-27",
+ "checked_on": "2026-11-28",
  "days": {
   "mon": [
    {
@@ -165,7 +165,7 @@
       "status": "accepted",
       "divergent": true,
       "text_hash": "a3c5c6e6d0272b0a",
-      "at": "2026-11-28T11:36:49Z"
+      "at": "2026-11-28T20:31:40Z"
      }
     },
     "story_score": {
@@ -276,7 +276,7 @@
      "humour_unread": true
     },
     "lens": {
-     "subject": "business",
+     "subject": "both",
      "who": "Symphonic",
      "under_the_hood": "A music distributor is turning its catalogue into licensed AI training data, paid as a fee plus a revenue share at a rate nobody has published."
     }
@@ -358,7 +358,7 @@
       "status": "accepted",
       "divergent": true,
       "text_hash": "3021aa0bb0a199c1",
-      "at": "2026-11-28T11:36:49Z"
+      "at": "2026-11-28T20:31:40Z"
      }
     },
     "recommended": true,
@@ -392,7 +392,7 @@
     "source_kind": "engine",
     "source_tag": "trade_press",
     "so_what": "3D artists using Cinema 4D and ZBrush now get AI model generation inside their apps, but the models come from other firms and the credits expire monthly, so any studio budgeting for it knows what it is actually paying for.",
-    "story": "Maxon, the company behind Cinema 4D and ZBrush, which 3D studios and artists use, launched Maxon Plus in November 2026, a cloud subscription whose Model Generator turns a prompt, photo or sketch into an editable 3D model. The work runs on third-party AI providers such as Tripo and Rodin, and is sold in credits.",
+    "story": "Maxon, maker of Cinema 4D and ZBrush, which 3D studios and artists use, launched Maxon Plus in November 2026, a cloud subscription whose Model Generator turns a prompt, photo or sketch into an editable 3D model. The work runs on third-party AI providers such as Tripo and Rodin, and is sold in credits.",
     "why_now": "Creative Bloq, 23 Nov 2026.",
     "fact": "Maxon: \"We work with third-party AI providers, such as Tripo and Rodin.\"; Creative Bloq, 23 Nov 2026: \"AI generation comes to Cinema 4D and ZBrush, but artists have an 'off' switch.\"",
     "source": {
@@ -471,7 +471,7 @@
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     },
     "lens": {
-     "subject": "business",
+     "subject": "both",
      "who": "Maxon",
      "under_the_hood": "Maxon resells other firms' AI models inside its own software, billed in credits that expire monthly, so it is a reseller as much as a maker."
     }
@@ -564,7 +564,7 @@
     },
     "recommended": true,
     "lens": {
-     "subject": "business",
+     "subject": "both",
      "who": "Manchester Animation Festival",
      "under_the_hood": "Festivals that decide awards and distribution are moving from trusting entry forms to banning AI outright, because self-declaration has stopped working."
     }
@@ -644,7 +644,7 @@
       "status": "accepted",
       "divergent": true,
       "text_hash": "fa7f24d5c2c5f640",
-      "at": "2026-11-28T11:36:49Z"
+      "at": "2026-11-28T20:31:40Z"
      }
     },
     "story_score": {
@@ -680,6 +680,10 @@
    {
     "id": "nytphotoshop",
     "kind": "explainer",
+    "lens": {
+     "subject": "business",
+     "who": "The New York Times"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "The Verge, the New York Times warns photographers not to update Photoshop (24 Nov 2026)",
@@ -805,6 +809,10 @@
    {
     "id": "spotifyaudio",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Spotify"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Spotify newsroom, Audiobook Creation Tools expansion (18 Nov 2026)",
@@ -934,6 +942,10 @@
    {
     "id": "fcpcaptions",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Final Cut Pro"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Apple, Final Cut Pro release notes (18 Nov 2026)",
@@ -1063,6 +1075,10 @@
    {
     "id": "logicdrums",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Logic"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Apple, Logic Pro for iPad 4.0 release notes (18 Nov 2026)",
@@ -1625,6 +1641,10 @@
    {
     "id": "figmasix",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Figma"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Figma release notes (18 Nov 2026)",
@@ -1756,6 +1776,10 @@
    {
     "id": "robloxvideo",
     "kind": "explainer",
+    "lens": {
+     "subject": "business",
+     "who": "Roblox"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Roblox developer forum, Studio MCP server updates (20 Nov 2026)",
@@ -1886,6 +1910,10 @@
    {
     "id": "pixelfill",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Pixelmator Pro"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Apple, Pixelmator Pro 5.0 release notes (18 Nov 2026)",
@@ -2015,6 +2043,10 @@
    {
     "id": "alphamatte",
     "kind": "explainer",
+    "lens": {
+     "subject": "creator",
+     "who": "Runway"
+    },
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
      "label": "Runway changelog (13 Nov 2026)",
@@ -2761,7 +2793,7 @@
       }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-28",
     "cards": [
      {
       "words": "AI put songwriters and bands in front of millions.",
@@ -3152,10 +3184,10 @@
      "label": "Each story's own source",
      "url": "https://bluewin.ch/en/sport/football/bringing-overlooked-talents-to-light-li.3686124"
     },
-    "copy": "AI helped footballers, a race team and cinemas get noticed. Three real things AI did for scouts, race teams and cinemas this month, each with who it helped and how, and 1 more to find.",
+    "copy": "AI helped footballers, a race team and cinemas get noticed. Four real things AI did for footballers, a race team, cinemas and a golf team this month, each with who it helped and how.",
     "hook": "AI helped footballers, a race team and cinemas get noticed.",
     "pitch": {
-     "see": "A teenager's video reaching a European club, a NASCAR car answering guests, and a cinema assistant answering the easy questions.",
+     "see": "A teenager's video reaching a European club, a NASCAR car answering guests, a cinema assistant answering the easy questions, and golf fans playing against an AI caddie.",
      "lands": "It is uplifting, real and in the reader's world, and each story names who it helped.",
      "why_now": "Stories dated 20 to 27 November 2026, or found in your Instagram inspo sheet within 30 days.",
      "share": "Footballers, a race car and a cinema chain AI helped this month."
@@ -3229,9 +3261,29 @@
        "kind": "photo",
        "url": "https://diginomica.com/sites/default/files/styles/scaled_370/public/images/2026-11/molnarszabolcserdely-popcorn-4885565_1920.jpg.webp"
       }
+     },
+     {
+      "headline": "A TGL golf team signed an AI caddie maker as its sponsor.",
+      "what": "The Bay Golf Club, the San Francisco team in the TGL indoor golf league, signed a multi-year partnership on 23 November 2026 with Game Your Game, maker of the GameGolf AI caddie. Its fans get a Smart Caddie Challenge to predict club selection using GameGolf's AI recommendations, contests comparing their own distances with the pros' data, and Game Your Game will present one of the team's regular-season matches each season, starting on Sunday 17 January.",
+      "why": "A young team in a new league has found a sponsor whose product gives its fans something to play with between shots.",
+      "kind": "sports",
+      "helps": {
+       "who": "a new golf team, its sponsor and its fans",
+       "how": "more successful"
+      },
+      "date": "2026-11-23",
+      "source": {
+       "label": "The Bay Golf Club, 'The Bay Golf Club and Game Your Game Announce Partnership Bringing AI-Powered Performance Technology to Fans', 23 Nov 2026 (the club's own release, checked on 28 Nov: \"The Smart Caddie Challenge, which invites fans to predict club selection using GameGolf's AI recommendations\"; no fee disclosed)",
+       "url": "https://thebaygolfclub.com/articles/2026/11/the-bay-golf-club-and-game-your-game-announce-partnership-bringing-ai-powered-performance-technology-to-fans",
+       "kind": "original"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://res.cloudinary.com/dettuon1j/image/upload/f_auto/v1/content/dam/thebaygolfclub/articles/2026/11/Game-Your-Game-PR-16x9"
+      }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-28",
     "cards": [
      {
       "words": "AI helped footballers, a race team and cinemas get noticed.",
@@ -3250,8 +3302,8 @@
       "picture": "diginomica: the thing itself (photo)"
      },
      {
-      "words": "One more story to find this week.",
-      "picture": "An empty frame, to be filled with the fourth story"
+      "words": "A TGL golf team signed an AI caddie maker as its sponsor.",
+      "picture": "The Bay Golf Club: the thing itself (photo)"
      },
      {
       "words": "Each one got seen by someone who could pay them.",
@@ -3279,8 +3331,8 @@
        "picture": "diginomica: the thing itself (photo)"
       },
       {
-       "words": "One more story to find this week.",
-       "picture": "An empty frame, to be filled with the fourth story"
+       "words": "A TGL golf team signed an AI caddie maker as its sponsor.",
+       "picture": "The Bay Golf Club: the thing itself (photo)"
       },
       {
        "words": "Each one got seen by someone who could pay them.",
@@ -3291,8 +3343,6 @@
      "kit": "v5 Library good-news set: each story's own photo or clip, house type and palette",
      "inspo_url": "https://www.instagram.com/evolving.ai/p/DfXlI-1AEUh/"
     },
-    "stories_to_find": true,
-    "stories_short": "Only 3 stories on this topic passed their source and repeat checks this week; the other 1 are still to find (the board's Find the other stories press).",
     "read_back": {
      "readers": [
       "reader A",
@@ -3432,7 +3482,7 @@
       }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-28",
     "cards": [
      {
       "words": "This month AI helped newsrooms keep readers and save time.",
@@ -3638,7 +3688,7 @@
       }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-28",
     "cards": [
      {
       "words": "This month AI turned solo creators into studios.",
@@ -3737,10 +3787,10 @@
      "label": "Each story's own source",
      "url": "https://deadline.com/2026/11/lionsgate-play-eklavya-ai-series-tiger-tv-1237232555/"
     },
-    "copy": "AI helped film and TV makers try something new. Three real things AI did for film and TV this month, each with who it helped and how, and 1 more to find.",
+    "copy": "AI helped film and TV makers try something new. Four real things AI did for film and TV this month, each with who it helped and how.",
     "hook": "AI helped film and TV makers try something new.",
     "pitch": {
-     "see": "A mythology epic with an AI lead actor, seven Korean directors' AI shorts, and an Oscar winner's case study.",
+     "see": "A mythology epic with an AI lead actor, seven Korean directors' AI shorts, an Oscar winner's case study, and an actor paid a lead's fee for his licensed face.",
      "lands": "It is uplifting, real and in the reader's world, and each story names who it helped.",
      "why_now": "Stories dated 20 to 27 November 2026, or found in your Instagram inspo sheet within 30 days.",
      "share": "Four film and TV wins from AI this month."
@@ -3814,9 +3864,28 @@
        "kind": "photo",
        "url": "https://deadline.com/wp-content/uploads/2026/11/GettyImages-2252572174.jpg?w=1024"
       }
+     },
+     {
+      "headline": "An actor was paid a lead's fee to license his face to an AI series.",
+      "what": "Aki Avni, an Israeli film and television actor who appeared on Fox's 24, licensed his face to the microdrama start-up Shortical for Inevitable, an entirely AI-generated series in which he plays a version of himself, TechCrunch reported on 21 November 2026. Shortical says he came on as a partner in the project and that his compensation was in line with industry standards for a comparable non-AI acting role; it gave no figure.",
+      "why": "An actor got a starring role's pay and a partner's stake for the use of his face, on terms he agreed, which is the deal performers have been asking AI studios for.",
+      "kind": "film_tv",
+      "helps": {
+       "who": "screen actors licensing their likeness, and the small studio that hired one",
+       "how": "more successful"
+      },
+      "date": "2026-11-21",
+      "source": {
+       "label": "TechCrunch, 'Is selling an AI version of your face to this microdrama startup the future of Hollywood?', Lucas Ropek, 21 Nov 2026 (checked on 28 Nov: \"his compensation was in line with industry standards for a comparable non-AI acting role\"; the pay claim is Shortical's)",
+       "url": "https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://techcrunch.com/wp-content/uploads/2026/11/Inevitable-Key-Art_3x4-full-size.jpg?w=1024"
+      }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-28",
     "cards": [
      {
       "words": "AI helped film and TV makers try something new.",
@@ -3835,11 +3904,11 @@
       "picture": "Deadline: the thing itself (photo)"
      },
      {
-      "words": "One more story to find this week.",
-      "picture": "An empty frame, to be filled with the fourth story"
+      "words": "An actor was paid a lead's fee to license his face to an AI series.",
+      "picture": "TechCrunch: the series' key art (photo)"
      },
      {
-      "words": "Every one of them kept a director in the chair.",
+      "words": "Every one of them still had a person's name on it.",
       "picture": "An empty director's chair on a set"
      }
     ],
@@ -3864,11 +3933,11 @@
        "picture": "Deadline: the thing itself (photo)"
       },
       {
-       "words": "One more story to find this week.",
-       "picture": "An empty frame, to be filled with the fourth story"
+       "words": "An actor was paid a lead's fee to license his face to an AI series.",
+       "picture": "TechCrunch: the series' key art (photo)"
       },
       {
-       "words": "Every one of them kept a director in the chair.",
+       "words": "Every one of them still had a person's name on it.",
        "picture": "An empty director's chair on a set"
       }
      ],
@@ -3876,8 +3945,6 @@
      "kit": "v5 Library good-news set: each story's own photo or clip, house type and palette",
      "inspo_url": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/"
     },
-    "stories_to_find": true,
-    "stories_short": "Only 3 stories on this topic passed their source and repeat checks this week; the other 1 are still to find (the board's Find the other stories press).",
     "read_back": {
      "readers": [
       "reader A",
@@ -4485,7 +4552,7 @@
     "ref": "off-sat-screen",
     "verdict": "new",
     "of": "piece:a4b34048-ab39-49da-a251-eaa58ebe2eaf",
-    "why": "Lionsgate's series, the Korean shorts, the Oscar winner's case study and Odeon are not in any recent post; the AI-animated feature post was a single film's release."
+    "why": "Eklavya, the Seoul festival shorts, Hazanavicius at Les Arcs and Avni's licensed face are different news from Gods Don't Give Gifts (one AI-animated feature) and TikTok likeness detection (a platform tool) (asked again on 28 Nov, after its fourth story was added)"
    },
    {
     "ref": "off-sat-makers",
@@ -4503,7 +4570,7 @@
     "ref": "off-sat-talent",
     "verdict": "new",
     "of": "off-sat-goodnews",
-    "why": "The scouting app, the NASCAR voice and Odeon's assistant appear in no posted edition; Odeon is also in the off-sat-screen option, so they should not both run."
+    "why": "Footbao scouting, Trackhouse car voice, Odeon assistant and TGL caddie sponsor appear in no listed post; the 5 Dec good news (Motson commentary) is a different set of stories (asked again on 28 Nov, after its fourth story was added)"
    }
   ]
  }
