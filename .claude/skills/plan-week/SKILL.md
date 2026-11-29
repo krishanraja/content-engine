@@ -252,6 +252,7 @@ he ticks: `references/inspiration-piece.md`.
    ladder score, each with `source_kind` and `why_here`; the queue and its
    combine groups; `his_relayed` board items; and which source is empty and
    why. Say the counts and every empty source in your reply.
+   Read `audience` as `references/sources.md` says.
    **His Inspiration House is read in the same gather** (Krish, 2026-10-24:
    "Double check my inspirationhouse gets read properly when ideas are
    being built, alongside all the other sources of content suggestions").
@@ -275,14 +276,7 @@ he ticks: `references/inspiration-piece.md`.
    I've given you goes into a really clear set of cues that you can draw
    from in the future"). `sources.json` holds `cues` (`_feedbackCues.ts`;
    the Inspiration House files them daily from his queue verdicts and his
-   typed card answers): `future_pieces`, ideas he wants made later, offered
-   where they fit a day; `wider_pieces`, context kept for a bigger piece,
-   grouped by `theme` (when a theme has gathered enough, propose the bigger
-   piece and cite each cue); `tracked`, topics to check for news this week;
-   `briefs`, his angle on how a piece should be told, carried into that
-   idea's pitch; `not_for_us`, subjects never offered again. `said` is his
-   words verbatim; `use_origin` says whether his words, a rule or a model
-   guess named the use, and a `model_guess` is never quoted as his reading.
+   typed card answers); its fields and how to use each: `references/sources.md`.
    Say the cue counts in your reply. When `empty` says the cues table is
    not there yet, say so and carry on. His rejections
    are a floor only; never a score, and never pass his cues to a judge.
@@ -301,7 +295,7 @@ he ticks: `references/inspiration-piece.md`.
    `.agents/skills/plan-week/references/lookalike.md`. Each option is one clear theme or one
    clear story, for utility, interest or humour, with a humorous angle; nothing that went
    out comes back under any words (a fresh reader checks; `board_feed.py gate`). The sheet is a source too.
-   divergent-thinker: `.agents/skills/plan-week/references/divergent.md`.
+   divergence-engine: `.agents/skills/plan-week/references/divergent.md`.
 2. Flesh out what Krish dropped in first: an idea of his is never ranked below
    an equal one of the engine's.
 3. For each publishing day, find at least four real options. Prefer existing

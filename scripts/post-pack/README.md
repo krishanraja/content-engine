@@ -264,7 +264,7 @@ flat script and wit that needs outside explanation, `joke` reads each joke optio
 board's `funny` lines, and `doctor` proves the route with no model call. Exit 0 passes, 1 is flagged, 2 is unavailable
 and never a pass. It holds no taste: whether the joke is good stays Krish's.
 
-`divergent.py` asks divergent-thinker (krishanraja/divergent-thinker, through Control Center's
+`divergent.py` asks divergence-engine (krishanraja/divergence-engine, through Control Center's
 `POST /api/divergent/content-engine`, on the same key, namespace `content-engine:ideas`) for the ideas board:
 `wildcard` gives sparks for a day's wildcard slot (2 model calls, refused over the $15 chain cap), `score IDEAS.json`
 flags options that repeat what went out (no model call) and `record --live SOURCES.json` records what went live (no

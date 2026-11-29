@@ -21,7 +21,9 @@ line, and `drain` sends them later. Every touch writes one line to docs/plans/<M
 {id, stage, system, direction, status done|queued|skipped|failed, reason, ref, at}, and on a skipped line a
 machine-readable skip_kind (SKIP_KINDS): not_applicable (a manual row, a row whose trigger file is not there, or one
 another gate enforces), not_given (a value or evidence file the row needs was not given), not_served (exit 2, a read
-that did not come back) or refused (a cap refused a paid touch). A required row is complete only when done, queued for
+that did not come back), refused (a cap refused a paid touch) or not_exposed (Control Center answered "Tool <name> not
+found": it does not serve that tool to this key's surface, control-center api/harness/_mcp-server.ts canReadEconomics,
+so the call is an answer, never queued, and the row stays incomplete). A required row is complete only when done, queued for
 an inform, or skipped not_applicable: never on a value nobody gave, a missing evidence file, a read not served or a
 read merely queued. Control Center refusing a call (isError, or a JSON-RPC error on HTTP 200) is failed, never queued:
 only no key, a non-200 answer or an unreachable endpoint queues for drain. A paid touch reserves through the chain cap
@@ -51,7 +53,7 @@ sys.path.insert(0, str(HERE.parent))
 CONFIG = ROOT / 'config' / 'cycle.json'
 OK = ('done', 'queued')
 STATUSES = ('done', 'queued', 'skipped', 'failed')
-SKIP_KINDS = ('not_applicable', 'not_given', 'not_served', 'refused')
+SKIP_KINDS = ('not_applicable', 'not_given', 'not_served', 'refused', 'not_exposed')
 DIRECTIONS = ('read', 'inform')
 KINDS = ('script', 'gh', 'builtin', 'mcp', 'exists', 'manual')
 PLACEHOLDER = re.compile(r'\{([a-z_]+)\}')
@@ -240,23 +242,35 @@ def parse_rpc(text):
     return json.loads(data[-1]) if data else {}
 
 
-SENT, REFUSED, UNSENT = 'sent', 'refused', 'unsent'
+SENT, REFUSED, UNSENT, NOT_EXPOSED = 'sent', 'refused', 'unsent', 'not_exposed'
+TOOL_NOT_FOUND = re.compile(r'Tool (\S+) not found')
+
+
+def not_exposed_line(tool):
+    return (f"Control Center does not expose {tool} to this key's surface "
+            '(control-center api/harness/_mcp-server.ts canReadEconomics)')
 
 
 def mcp_call(tool, arguments, *, key, url, post=http_post):
     """(outcome, line, answer): one tools/call. outcome SENT; REFUSED when Control Center answered and said no (the tool's
     isError, or a JSON-RPC error on HTTP 200: an over_share or held credit, an unknown instruction, an invalid payload),
-    which is never queued or sent again; UNSENT when it did not answer (non-200, unreachable), which stays queued."""
+    which is never queued or sent again; NOT_EXPOSED when the refusal is "Tool <name> not found" (the tool is not served
+    to this key's surface), never queued either; UNSENT when it did not answer (non-200, unreachable), which stays queued."""
     body = {'jsonrpc': '2.0', 'id': str(uuid.uuid4()), 'method': 'tools/call', 'params': {'name': tool, 'arguments': arguments}}
     status, data = post(url, body, key)
     if status != 200:
         return UNSENT, f'Control Center answered {status}' + (f": {(data.get('error') or {}).get('message')}" if isinstance(data, dict) and data.get('error') else ''), None
     data = data if isinstance(data, dict) else {}
     if data.get('error'):
-        return REFUSED, f"Control Center refused: {(data['error'] or {}).get('message', 'error')}", None
+        message = str((data['error'] or {}).get('message', 'error'))
+        if TOOL_NOT_FOUND.search(message):
+            return NOT_EXPOSED, not_exposed_line(tool), None
+        return REFUSED, f"Control Center refused: {message}", None
     result = data.get('result') or {}
     text = ' '.join(c.get('text', '') for c in result.get('content') or [] if isinstance(c, dict)).strip()
     if result.get('isError'):
+        if TOOL_NOT_FOUND.search(text):
+            return NOT_EXPOSED, not_exposed_line(tool), result
         return REFUSED, f'{tool} refused: {text[:200]}', result
     return SENT, text[:200] or f'{tool} answered', result
 
@@ -309,7 +323,25 @@ def clone_registry(call, get=http_get):
     return 'done', f'{len(entries)} approved clone entries', hashlib.sha256(data).hexdigest()[:12]
 
 
-BUILTINS = {'killlist_drift': killlist_drift, 'clone_registry': clone_registry}
+def drive_paths_fresh(call, get=None, environ=None):
+    """(status, reason, ref): filearchives' side of the cycle. The home computers' drive-paths.json (scripts/drive_paths.py
+    finds Krish's Drive folders by their IDs) refreshed within max_days, and the route for a folder a session made. A
+    computer with no file (a cloud session) is not served; a folder change from there goes in the closeout note."""
+    import drive_paths
+    route = call.get('route', 'filearchives tools/report_folder_change.ps1')
+    path = drive_paths.default_file(environ)
+    if path is None or not Path(path).is_file():
+        return 'skipped', (f'not served: no drive-paths.json on this computer (only the home computers have one); report a '
+                           f'Drive folder a session made with {route}, or name it in the closeout note'), None
+    age = datetime.now(timezone.utc) - datetime.fromtimestamp(Path(path).stat().st_mtime, timezone.utc)
+    days = int(call.get('max_days', 7))
+    if age > timedelta(days=days):
+        return 'skipped', (f'not served: drive-paths.json last refreshed {age.days} days ago, more than {days}; '
+                           'run scripts/library-sync.ps1 on the home computer'), None
+    return 'done', f'drive-paths.json refreshed {age.days} days ago; a Drive folder a session made is reported with {route}', path.name
+
+
+BUILTINS = {'killlist_drift': killlist_drift, 'clone_registry': clone_registry, 'drive_paths_fresh': drive_paths_fresh}
 
 
 def _tail(text, n=160):
@@ -450,6 +482,9 @@ class Runner:
             outcome, line, _ = mcp_call(tool, args, key=key, url=ctx['_url'], post=self.post)
             if outcome == SENT:
                 return self.log(row, ctx, 'done', line, tool, {'call_key': k})
+            if outcome == NOT_EXPOSED:
+                # Not served to this surface: an answer, so never queued; skipped not_exposed keeps a required row open.
+                return self.log(row, ctx, 'skipped', line, tool, {'call_key': k}, kind='not_exposed')
             if outcome == REFUSED:
                 # Control Center said no (an over_share reservation, an unknown instruction, an invalid payload): failed,
                 # never queued, so a later drain never books what the refusal withheld.
@@ -502,6 +537,12 @@ class Runner:
                 else:
                     self.out(f"sent    {e['id']} ({e['week']}): {line} (a row no longer in cycle.json; not sent again)")
                 sent.append(e)
+            elif outcome == NOT_EXPOSED:
+                # Not served to this surface: an answer too, logged skipped and dropped, never sent again.
+                if e['id'] in rows:
+                    self.log(rows[e['id']], where, 'skipped', f'drain: {line}', e['tool'], {'drained_key': e['key']}, kind='not_exposed')
+                else:
+                    self.out(f"skipped {e['id']} ({e['week']}): {line} (dropped)")
             elif outcome == REFUSED:
                 # A refusal is an answer: logged failed and dropped, never sent again on a later drain.
                 if e['id'] in rows:
@@ -519,7 +560,8 @@ class Runner:
 
 def pending_in_log(week, plans=None):
     """Every queued line of a week's touch log, keyed by its full call (call_key), that no later line answered: a drain's
-    done or failed line naming it (drained_key), or a direct send of the same call (call_key). Each as an outbox entry."""
+    done, failed or not_exposed line naming it (drained_key), or a direct send of the same call (call_key). Each as an
+    outbox entry."""
     pending = {}
     for line in read_jsonl(_log_file(week, plans)):
         q = line.get('queued')
@@ -527,7 +569,7 @@ def pending_in_log(week, plans=None):
             k = q.get('key') or call_key(line.get('id'), week, line.get('piece'), q.get('arguments'))
             pending[k] = {'key': k, 'id': line.get('id'), 'stage': line.get('stage'), 'week': week, 'piece': line.get('piece'),
                           'tool': q.get('tool'), 'arguments': q.get('arguments') or {}, 'queued_at': line.get('at')}
-        elif line.get('status') in ('done', 'failed'):
+        elif line.get('status') in ('done', 'failed') or line.get('skip_kind') == 'not_exposed':
             for answered in (line.get('drained_key'), line.get('call_key')):
                 if answered:
                     pending.pop(answered, None)
@@ -541,7 +583,7 @@ def pending_in_log(week, plans=None):
 def satisfied(line, row=None):
     """A touch line that completes its row: done; queued only for an inform (a read merely queued has not been read);
     skipped only when the row does not apply (skip_kind not_applicable, with a reason). A value nobody gave, a missing
-    evidence file, a read not served and a refusal stay findings."""
+    evidence file, a read not served, a tool not exposed to this surface and a refusal stay findings."""
     if not isinstance(line, dict):
         return False
     status = line.get('status')

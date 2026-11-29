@@ -63,7 +63,7 @@ And: "it should also leverage the https://github.com/krishanraja/higgsfield-gene
    the top, so he can get it before the production session needs it.
    **Two consultants, and who decides** (Ruling, Krish, 2026-11-18: "the two external consultants on humour and
    divergence can give suggestions, but the session and me are in control. Quality is no1."). For the beats that carry
-   the piece (the hook, the turn, the number, the close), ask krishanraja/divergent-thinker for pictures outside the
+   the piece (the hook, the turn, the number, the close), ask krishanraja/divergence-engine for pictures outside the
    obvious: `provoke` on each (the Control Center connector's `divergent_run`, or its CLI, `--mode provoke --target
    video --namespace content-engine`), with the beat's words and its research as the problem, and `divergent_score` on
    your own first choice to see whether it is the consensus in disguise. The humour engine (step 4) is the second

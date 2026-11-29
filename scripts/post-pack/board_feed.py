@@ -440,6 +440,10 @@ def gather(week, call=None, out_dir=None, read=None):
         'unvetoed': sources.get('unvetoed') if isinstance(sources.get('unvetoed'), list) else [],
         # The house rules the ideas are held to, as the judges and writers read them: BIG_PICTURE and STORY_ARC.
         'house_rules': sources.get('house_rules') if isinstance(sources.get('house_rules'), list) else [],
+        # What his audience did with each piece of the eight weeks before (F2, 2026-11-29): GA4 sign-ups and visits on its
+        # posts' own utm_content, counts only, null with the reason where unknown, never zero (options.ts readAudience).
+        # None when the route predates it.
+        'audience': sources.get('audience') if isinstance(sources.get('audience'), dict) else None,
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
         'hub': hub_source(wk, read),
@@ -463,6 +467,9 @@ def gather(week, call=None, out_dir=None, read=None):
     hub = out['hub']
     lines.append(f'  daily hub: {len(hub["items"])} stories from the week before' + (f'; skipped: {hub["skipped"]}' if hub['skipped'] else ''))
     lines.append('  house rules: ' + (', '.join(str(r.get('id')) for r in out['house_rules']) or 'none in the engine\'s answer (the route predates them)'))
+    ac = (out['audience'] or {}).get('counts') or {}
+    lines.append('  audience: ' + (f'{ac.get("measured", 0)} of {ac.get("pieces", 0)} published pieces measured by sign-ups' if out['audience']
+                                   else 'none in the engine\'s answer (the route predates it)'))
     lines.append(f'  recent posts: {len(posts)} on the {RECENT_POST_WEEKS} boards before the week, {len(out["earlier_options"])} options those boards offered'
                  + (f'; NOT READ: {out["recent_posts_error"]} (the gate fails until a gather reads them)' if post_errors else ''))
     lines.append(f'  this week\'s options: {sum(1 for v in status.values() if v == "open")} open, {sum(1 for v in status.values() if v != "open")} answered or held'

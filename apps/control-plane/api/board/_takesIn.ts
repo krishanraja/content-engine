@@ -218,7 +218,7 @@ export function productionBrief(b: BriefInputs): string {
     + 'Studio presets or avatars, never Higgsfield audio (music comes only from the licensed library, MINDMAKE_MUSIC_ROOT), and never Soul ID for him. '
     + 'Once the cut is reviewed, run the Virality Predictor (brain_activity --video on the finished short) and give him its hook and sustain scores beside '
     + 'the reviewer\'s verdict, as a signal, never a gate. His face in a generated scene '
-    + 'comes only from a likeness approved in krishanraja/krish-clone\'s registry (config/synthetic-approvals.json; krish-avatar-heygen today), never '
+    + 'comes only from a likeness approved in krishanraja/krish-clone\'s registry (config/synthetic-approvals.json, read live; any active likeness entry, including the approved Higgsfield headshots), never '
     + 'from a new face model; judge every such still or clip with clone likeness against his own photos, and ve lint (voice.synthetic) must pass. '
     + 'Codex builds the devices and plates from cards (ve card, ve dispatch, ve verify-card).\n'
     + '6. Show him mocks along the way, never only at the end (Krish, 2026-11-18: "the prompt should have the session show me mocks along the way"): '
