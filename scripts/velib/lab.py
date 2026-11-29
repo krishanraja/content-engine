@@ -953,7 +953,8 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
                 continue
             if not clip.is_file() or clip.stat().st_size == 0:
                 raise ValueError(f'the looks render wrote nothing for {item["id"]} on take {take["id"]}')
-            look_framing = (props.get('layout') or {}).get('framing') or framing
+            # The framing the look was drawn with: a staging with no close framing (band, tray, pillar, the house) is wide.
+            look_framing = (props.get('layout') or {}).get('framing') or 'wide'
             take_rows.append({**base, 'kind': item['kind'], 'sample': item.get('sample'), 'framing': look_framing,
                               'file': f'{item["id"]}/{clip.name}', 'sha256': sha256_file(clip)})
         write_json(folder_take / 'manifest.json', {

@@ -220,7 +220,10 @@ class RenderLooksTest(unittest.TestCase):
         return {'durationFrames': 300, 'fps': 30, 'beats': [{'id': 'b2', 'fromFrame': 0, 'toFrame': 300}], 'objects': [],
                 'events': [], 'captions': [page], 'segments': [{'src': 'take.mp4', 'fromFrame': 0, 'durationFrames': 300}],
                 'audio': {'stem': {'src': 'audio.wav', 'trimBeforeFrames': 0}, 'sfx': []},
-                'layout': {'mode': trial['style']['layout']['mode']}, 'engineSeen': engine}
+                'layout': {'mode': trial['style']['layout']['mode'],
+                           # compile frames a close-up close on the stagings that have a close framing
+                           **({'framing': 'close'} if trial['style']['layout']['mode'] in ('canvas', 'stage', 'anchor')
+                              and 'wide' not in str(piece) else {})}, 'engineSeen': engine}
 
     def render(self, only, seen):
         def render_fn(props_path, clip):
@@ -293,7 +296,7 @@ class RenderLooksTest(unittest.TestCase):
             lab.reel(self.dir / 'looks')
         finally:
             lab._title, lab.subprocess.run = original_title, original_run
-        self.assertEqual(cards, ['Take close: close framing', '1. Band (9:16), close (close framing)',
+        self.assertEqual(cards, ['Take close: close framing', '1. Band (9:16), close (wide framing)',
                                  '2. Stage (9:16), close (close framing)', 'Take wide: wide framing',
                                  '3. Band (9:16), wide (wide framing)', '4. Stage (9:16), wide (wide framing)'])
         graph = seen['command'][seen['command'].index('-filter_complex') + 1]
