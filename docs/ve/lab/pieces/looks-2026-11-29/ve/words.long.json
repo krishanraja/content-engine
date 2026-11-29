@@ -1,0 +1,350 @@
+[
+  {
+    "w": 0,
+    "word": "Okay,",
+    "onset_s": 0.62,
+    "end_s": 0.64
+  },
+  {
+    "w": 1,
+    "word": "so",
+    "onset_s": 0.76,
+    "end_s": 0.86
+  },
+  {
+    "w": 2,
+    "word": "last",
+    "onset_s": 0.86,
+    "end_s": 1.08
+  },
+  {
+    "w": 3,
+    "word": "week,",
+    "onset_s": 1.08,
+    "end_s": 1.54
+  },
+  {
+    "w": 4,
+    "word": "one",
+    "onset_s": 3.4467,
+    "end_s": 3.82
+  },
+  {
+    "w": 5,
+    "word": "of",
+    "onset_s": 4.3467,
+    "end_s": 4.58
+  },
+  {
+    "w": 6,
+    "word": "the",
+    "onset_s": 4.58,
+    "end_s": 5.12
+  },
+  {
+    "w": 7,
+    "word": "updates",
+    "onset_s": 5.12,
+    "end_s": 6.78
+  },
+  {
+    "w": 8,
+    "word": "I",
+    "onset_s": 6.78,
+    "end_s": 7.0
+  },
+  {
+    "w": 9,
+    "word": "made",
+    "onset_s": 7.0,
+    "end_s": 7.28
+  },
+  {
+    "w": 10,
+    "word": "to",
+    "onset_s": 7.28,
+    "end_s": 7.54
+  },
+  {
+    "w": 11,
+    "word": "my",
+    "onset_s": 7.54,
+    "end_s": 7.72
+  },
+  {
+    "w": 12,
+    "word": "AI",
+    "onset_s": 7.72,
+    "end_s": 8.0
+  },
+  {
+    "w": 13,
+    "word": "brain",
+    "onset_s": 8.0,
+    "end_s": 8.34
+  },
+  {
+    "w": 14,
+    "word": "last",
+    "onset_s": 8.34,
+    "end_s": 8.6
+  },
+  {
+    "w": 15,
+    "word": "week",
+    "onset_s": 8.6,
+    "end_s": 9.18
+  },
+  {
+    "w": 16,
+    "word": "was",
+    "onset_s": 9.18,
+    "end_s": 10.12
+  },
+  {
+    "w": 17,
+    "word": "to",
+    "onset_s": 10.12,
+    "end_s": 10.34
+  },
+  {
+    "w": 18,
+    "word": "add",
+    "onset_s": 10.34,
+    "end_s": 10.64
+  },
+  {
+    "w": 19,
+    "word": "a",
+    "onset_s": 11.2467,
+    "end_s": 11.26
+  },
+  {
+    "w": 20,
+    "word": "divergence",
+    "onset_s": 11.26,
+    "end_s": 11.76
+  },
+  {
+    "w": 21,
+    "word": "engine.",
+    "onset_s": 11.76,
+    "end_s": 12.42
+  },
+  {
+    "w": 22,
+    "word": "Now,",
+    "onset_s": 13.28,
+    "end_s": 13.28
+  },
+  {
+    "w": 23,
+    "word": "what",
+    "onset_s": 13.46,
+    "end_s": 13.48
+  },
+  {
+    "w": 24,
+    "word": "is",
+    "onset_s": 13.48,
+    "end_s": 13.66
+  },
+  {
+    "w": 25,
+    "word": "a",
+    "onset_s": 13.66,
+    "end_s": 13.78
+  },
+  {
+    "w": 26,
+    "word": "divergence",
+    "onset_s": 13.78,
+    "end_s": 14.18
+  },
+  {
+    "w": 27,
+    "word": "engine?",
+    "onset_s": 14.18,
+    "end_s": 14.4
+  },
+  {
+    "w": 28,
+    "word": "Divergence",
+    "onset_s": 14.58,
+    "end_s": 15.08
+  },
+  {
+    "w": 29,
+    "word": "is",
+    "onset_s": 15.08,
+    "end_s": 15.32
+  },
+  {
+    "w": 30,
+    "word": "basically",
+    "onset_s": 15.32,
+    "end_s": 15.84
+  },
+  {
+    "w": 31,
+    "word": "just",
+    "onset_s": 15.84,
+    "end_s": 16.44
+  },
+  {
+    "w": 32,
+    "word": "fancy",
+    "onset_s": 16.44,
+    "end_s": 16.92
+  },
+  {
+    "w": 33,
+    "word": "for",
+    "onset_s": 16.92,
+    "end_s": 17.2
+  },
+  {
+    "w": 34,
+    "word": "different,",
+    "onset_s": 17.2,
+    "end_s": 17.66
+  },
+  {
+    "w": 35,
+    "word": "right?",
+    "onset_s": 17.92,
+    "end_s": 18.04
+  },
+  {
+    "w": 36,
+    "word": "So",
+    "onset_s": 18.16,
+    "end_s": 18.3
+  },
+  {
+    "w": 37,
+    "word": "it's",
+    "onset_s": 18.3,
+    "end_s": 18.92
+  },
+  {
+    "w": 38,
+    "word": "an",
+    "onset_s": 18.92,
+    "end_s": 19.42
+  },
+  {
+    "w": 39,
+    "word": "engine",
+    "onset_s": 19.42,
+    "end_s": 19.8
+  },
+  {
+    "w": 40,
+    "word": "that",
+    "onset_s": 19.8,
+    "end_s": 20.2
+  },
+  {
+    "w": 41,
+    "word": "is",
+    "onset_s": 20.2,
+    "end_s": 20.54
+  },
+  {
+    "w": 42,
+    "word": "designed",
+    "onset_s": 21.1133,
+    "end_s": 21.48
+  },
+  {
+    "w": 43,
+    "word": "to",
+    "onset_s": 21.48,
+    "end_s": 22.28
+  },
+  {
+    "w": 44,
+    "word": "contradict",
+    "onset_s": 23.6133,
+    "end_s": 24.02
+  },
+  {
+    "w": 45,
+    "word": "or",
+    "onset_s": 24.02,
+    "end_s": 24.58
+  },
+  {
+    "w": 46,
+    "word": "find",
+    "onset_s": 24.58,
+    "end_s": 25.0
+  },
+  {
+    "w": 47,
+    "word": "the",
+    "onset_s": 25.0,
+    "end_s": 25.72
+  },
+  {
+    "w": 48,
+    "word": "left",
+    "onset_s": 25.72,
+    "end_s": 25.94
+  },
+  {
+    "w": 49,
+    "word": "turn",
+    "onset_s": 25.94,
+    "end_s": 26.26
+  },
+  {
+    "w": 50,
+    "word": "from",
+    "onset_s": 26.26,
+    "end_s": 26.64
+  },
+  {
+    "w": 51,
+    "word": "the",
+    "onset_s": 26.64,
+    "end_s": 27.06
+  },
+  {
+    "w": 52,
+    "word": "obvious",
+    "onset_s": 27.06,
+    "end_s": 27.36
+  },
+  {
+    "w": 53,
+    "word": "thing",
+    "onset_s": 27.36,
+    "end_s": 27.68
+  },
+  {
+    "w": 54,
+    "word": "that",
+    "onset_s": 27.68,
+    "end_s": 27.84
+  },
+  {
+    "w": 55,
+    "word": "you're",
+    "onset_s": 27.84,
+    "end_s": 28.08
+  },
+  {
+    "w": 56,
+    "word": "asking",
+    "onset_s": 28.08,
+    "end_s": 28.36
+  },
+  {
+    "w": 57,
+    "word": "it.",
+    "onset_s": 28.36,
+    "end_s": 28.72
+  }
+]

@@ -1,0 +1,734 @@
+{
+  "schema": "ve-edl/1",
+  "piece": "lab-looks-2026-11-29",
+  "cut": "short",
+  "aspect": "9:16",
+  "fps": 30,
+  "edit": {
+    "remove": [],
+    "speed": 1
+  },
+  "speed": 1,
+  "crossfade_ms": 30.0,
+  "rule": {
+    "min_gap_ms": 80.0,
+    "clearance_ms": 30.0,
+    "crossfade_ms": [
+      20.0,
+      40.0
+    ],
+    "aligners": "both"
+  },
+  "script_sha256": "e6986a2d0619b1d24af1c94955b8bd82e7379f6a0a411d33b52f78eab15c28ec",
+  "takes": {
+    "canon-1128": {
+      "media": {
+        "path": "/home/user/content-engine/.cache/recordings/A_0001C005A261128_182301DW_CANON.mp4",
+        "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18",
+        "duration_s": 329.89,
+        "video": {
+          "avg_rate": 30.0,
+          "house_rate": 30,
+          "laid": "even",
+          "lay_offset_s": -0.0,
+          "jitter_p95_ms": 0.33,
+          "max_offset_ms": 0.33,
+          "rotation": 0,
+          "transfer": "bt709",
+          "hdr": null,
+          "primaries": "bt709",
+          "pix_fmt": "yuv420p",
+          "bit_depth": 8,
+          "width": 1080,
+          "height": 1920
+        },
+        "frame": {
+          "width": 1080,
+          "height": 1920
+        }
+      },
+      "aligners": [
+        "faster-whisper:small.en",
+        "faster-whisper:base.en"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": 1,
+      "text": "Okay, so last week, one of the updates I made to my AI brain last week was to add a divergence engine.",
+      "take": "canon-1128",
+      "from_w": 0,
+      "to_w": 21,
+      "unconfirmed_words": 6
+    },
+    {
+      "line": 2,
+      "text": "Now, what is a divergence engine?",
+      "take": "canon-1128",
+      "from_w": 22,
+      "to_w": 27,
+      "unconfirmed_words": 3
+    },
+    {
+      "line": 3,
+      "text": "Divergence is basically just fancy for different, right?",
+      "take": "canon-1128",
+      "from_w": 28,
+      "to_w": 35,
+      "unconfirmed_words": 3
+    },
+    {
+      "line": 4,
+      "text": "So it's an engine that is designed to contradict or find the left turn from the obvious thing that you're asking it.",
+      "take": "canon-1128",
+      "from_w": 36,
+      "to_w": 57,
+      "unconfirmed_words": 1
+    }
+  ],
+  "segments": [
+    {
+      "take": "canon-1128",
+      "src_in_s": 158.82,
+      "src_out_s": 187.913,
+      "out_in_s": 0.0,
+      "out_out_s": 29.093,
+      "first_word": 393,
+      "last_word": 450,
+      "frames": 873
+    }
+  ],
+  "joins": [],
+  "words": [
+    {
+      "w": 0,
+      "word": "Okay,",
+      "onset_s": 0.62,
+      "end_s": 0.64,
+      "take": "canon-1128"
+    },
+    {
+      "w": 1,
+      "word": "so",
+      "onset_s": 0.76,
+      "end_s": 0.86,
+      "take": "canon-1128",
+      "b_onset_s": 0.72,
+      "b_end_s": 0.82
+    },
+    {
+      "w": 2,
+      "word": "last",
+      "onset_s": 0.86,
+      "end_s": 1.08,
+      "take": "canon-1128",
+      "b_onset_s": 0.82,
+      "b_end_s": 1.0
+    },
+    {
+      "w": 3,
+      "word": "week,",
+      "onset_s": 1.08,
+      "end_s": 1.54,
+      "take": "canon-1128",
+      "b_onset_s": 1.0,
+      "b_end_s": 1.34
+    },
+    {
+      "w": 4,
+      "word": "one",
+      "onset_s": 3.4467,
+      "end_s": 3.82,
+      "take": "canon-1128",
+      "heard_onset_s": 3.06
+    },
+    {
+      "w": 5,
+      "word": "of",
+      "onset_s": 4.3467,
+      "end_s": 4.58,
+      "take": "canon-1128",
+      "heard_onset_s": 3.82
+    },
+    {
+      "w": 6,
+      "word": "the",
+      "onset_s": 4.58,
+      "end_s": 5.12,
+      "take": "canon-1128"
+    },
+    {
+      "w": 7,
+      "word": "updates",
+      "onset_s": 5.12,
+      "end_s": 6.78,
+      "take": "canon-1128",
+      "b_onset_s": 5.04,
+      "b_end_s": 6.64
+    },
+    {
+      "w": 8,
+      "word": "I",
+      "onset_s": 6.78,
+      "end_s": 7.0,
+      "take": "canon-1128",
+      "b_onset_s": 6.64,
+      "b_end_s": 6.96
+    },
+    {
+      "w": 9,
+      "word": "made",
+      "onset_s": 7.0,
+      "end_s": 7.28,
+      "take": "canon-1128",
+      "b_onset_s": 6.96,
+      "b_end_s": 7.16
+    },
+    {
+      "w": 10,
+      "word": "to",
+      "onset_s": 7.28,
+      "end_s": 7.54,
+      "take": "canon-1128",
+      "b_onset_s": 7.16,
+      "b_end_s": 7.48
+    },
+    {
+      "w": 11,
+      "word": "my",
+      "onset_s": 7.54,
+      "end_s": 7.72,
+      "take": "canon-1128",
+      "b_onset_s": 7.48,
+      "b_end_s": 7.66
+    },
+    {
+      "w": 12,
+      "word": "AI",
+      "onset_s": 7.72,
+      "end_s": 8.0,
+      "take": "canon-1128",
+      "b_onset_s": 7.66,
+      "b_end_s": 7.86
+    },
+    {
+      "w": 13,
+      "word": "brain",
+      "onset_s": 8.0,
+      "end_s": 8.34,
+      "take": "canon-1128",
+      "b_onset_s": 7.86,
+      "b_end_s": 8.24
+    },
+    {
+      "w": 14,
+      "word": "last",
+      "onset_s": 8.34,
+      "end_s": 8.6,
+      "take": "canon-1128",
+      "b_onset_s": 8.24,
+      "b_end_s": 8.52
+    },
+    {
+      "w": 15,
+      "word": "week",
+      "onset_s": 8.6,
+      "end_s": 9.18,
+      "take": "canon-1128",
+      "b_onset_s": 8.52,
+      "b_end_s": 8.82
+    },
+    {
+      "w": 16,
+      "word": "was",
+      "onset_s": 9.18,
+      "end_s": 10.12,
+      "take": "canon-1128"
+    },
+    {
+      "w": 17,
+      "word": "to",
+      "onset_s": 10.12,
+      "end_s": 10.34,
+      "take": "canon-1128",
+      "b_onset_s": 10.1,
+      "b_end_s": 10.26
+    },
+    {
+      "w": 18,
+      "word": "add",
+      "onset_s": 10.34,
+      "end_s": 10.64,
+      "take": "canon-1128",
+      "b_onset_s": 10.26,
+      "b_end_s": 10.52
+    },
+    {
+      "w": 19,
+      "word": "a",
+      "onset_s": 11.2467,
+      "end_s": 11.26,
+      "take": "canon-1128",
+      "heard_onset_s": 10.64,
+      "b_onset_s": 10.52,
+      "b_end_s": 11.2
+    },
+    {
+      "w": 20,
+      "word": "divergence",
+      "onset_s": 11.26,
+      "end_s": 11.76,
+      "take": "canon-1128",
+      "b_onset_s": 11.2,
+      "b_end_s": 11.58
+    },
+    {
+      "w": 21,
+      "word": "engine.",
+      "onset_s": 11.76,
+      "end_s": 12.42,
+      "take": "canon-1128"
+    },
+    {
+      "w": 22,
+      "word": "Now,",
+      "onset_s": 13.28,
+      "end_s": 13.28,
+      "take": "canon-1128"
+    },
+    {
+      "w": 23,
+      "word": "what",
+      "onset_s": 13.46,
+      "end_s": 13.48,
+      "take": "canon-1128"
+    },
+    {
+      "w": 24,
+      "word": "is",
+      "onset_s": 13.48,
+      "end_s": 13.66,
+      "take": "canon-1128",
+      "b_onset_s": 13.46,
+      "b_end_s": 13.64
+    },
+    {
+      "w": 25,
+      "word": "a",
+      "onset_s": 13.66,
+      "end_s": 13.78,
+      "take": "canon-1128",
+      "b_onset_s": 13.64,
+      "b_end_s": 13.7
+    },
+    {
+      "w": 26,
+      "word": "divergence",
+      "onset_s": 13.78,
+      "end_s": 14.18,
+      "take": "canon-1128",
+      "b_onset_s": 13.7,
+      "b_end_s": 14.04
+    },
+    {
+      "w": 27,
+      "word": "engine?",
+      "onset_s": 14.18,
+      "end_s": 14.4,
+      "take": "canon-1128"
+    },
+    {
+      "w": 28,
+      "word": "Divergence",
+      "onset_s": 14.58,
+      "end_s": 15.08,
+      "take": "canon-1128"
+    },
+    {
+      "w": 29,
+      "word": "is",
+      "onset_s": 15.08,
+      "end_s": 15.32,
+      "take": "canon-1128"
+    },
+    {
+      "w": 30,
+      "word": "basically",
+      "onset_s": 15.32,
+      "end_s": 15.84,
+      "take": "canon-1128",
+      "b_onset_s": 15.28,
+      "b_end_s": 15.76
+    },
+    {
+      "w": 31,
+      "word": "just",
+      "onset_s": 15.84,
+      "end_s": 16.44,
+      "take": "canon-1128",
+      "b_onset_s": 15.76,
+      "b_end_s": 16.3
+    },
+    {
+      "w": 32,
+      "word": "fancy",
+      "onset_s": 16.44,
+      "end_s": 16.92,
+      "take": "canon-1128",
+      "b_onset_s": 16.3,
+      "b_end_s": 16.74
+    },
+    {
+      "w": 33,
+      "word": "for",
+      "onset_s": 16.92,
+      "end_s": 17.2,
+      "take": "canon-1128"
+    },
+    {
+      "w": 34,
+      "word": "different,",
+      "onset_s": 17.2,
+      "end_s": 17.66,
+      "take": "canon-1128",
+      "b_onset_s": 17.14,
+      "b_end_s": 17.4
+    },
+    {
+      "w": 35,
+      "word": "right?",
+      "onset_s": 17.92,
+      "end_s": 18.04,
+      "take": "canon-1128",
+      "b_onset_s": 17.9,
+      "b_end_s": 18.0
+    },
+    {
+      "w": 36,
+      "word": "So",
+      "onset_s": 18.16,
+      "end_s": 18.3,
+      "take": "canon-1128",
+      "b_onset_s": 18.12,
+      "b_end_s": 18.24
+    },
+    {
+      "w": 37,
+      "word": "it's",
+      "onset_s": 18.3,
+      "end_s": 18.92,
+      "take": "canon-1128",
+      "b_onset_s": 18.24,
+      "b_end_s": 18.84
+    },
+    {
+      "w": 38,
+      "word": "an",
+      "onset_s": 18.92,
+      "end_s": 19.42,
+      "take": "canon-1128",
+      "b_onset_s": 18.84,
+      "b_end_s": 19.36
+    },
+    {
+      "w": 39,
+      "word": "engine",
+      "onset_s": 19.42,
+      "end_s": 19.8,
+      "take": "canon-1128",
+      "b_onset_s": 19.36,
+      "b_end_s": 19.72
+    },
+    {
+      "w": 40,
+      "word": "that",
+      "onset_s": 19.8,
+      "end_s": 20.2,
+      "take": "canon-1128",
+      "b_onset_s": 19.72,
+      "b_end_s": 20.12
+    },
+    {
+      "w": 41,
+      "word": "is",
+      "onset_s": 20.2,
+      "end_s": 20.54,
+      "take": "canon-1128",
+      "b_onset_s": 20.12,
+      "b_end_s": 20.44
+    },
+    {
+      "w": 42,
+      "word": "designed",
+      "onset_s": 21.1133,
+      "end_s": 21.48,
+      "take": "canon-1128",
+      "heard_onset_s": 20.54,
+      "b_onset_s": 20.44,
+      "b_end_s": 21.4
+    },
+    {
+      "w": 43,
+      "word": "to",
+      "onset_s": 21.48,
+      "end_s": 22.28,
+      "take": "canon-1128",
+      "b_onset_s": 21.4,
+      "b_end_s": 22.08
+    },
+    {
+      "w": 44,
+      "word": "contradict",
+      "onset_s": 23.6133,
+      "end_s": 24.02,
+      "take": "canon-1128",
+      "heard_onset_s": 22.28
+    },
+    {
+      "w": 45,
+      "word": "or",
+      "onset_s": 24.02,
+      "end_s": 24.58,
+      "take": "canon-1128",
+      "b_onset_s": 23.94,
+      "b_end_s": 24.52
+    },
+    {
+      "w": 46,
+      "word": "find",
+      "onset_s": 24.58,
+      "end_s": 25.0,
+      "take": "canon-1128",
+      "b_onset_s": 24.52,
+      "b_end_s": 24.9
+    },
+    {
+      "w": 47,
+      "word": "the",
+      "onset_s": 25.0,
+      "end_s": 25.72,
+      "take": "canon-1128",
+      "b_onset_s": 24.9,
+      "b_end_s": 25.68
+    },
+    {
+      "w": 48,
+      "word": "left",
+      "onset_s": 25.72,
+      "end_s": 25.94,
+      "take": "canon-1128",
+      "b_onset_s": 25.68,
+      "b_end_s": 25.86
+    },
+    {
+      "w": 49,
+      "word": "turn",
+      "onset_s": 25.94,
+      "end_s": 26.26,
+      "take": "canon-1128",
+      "b_onset_s": 25.86,
+      "b_end_s": 26.18
+    },
+    {
+      "w": 50,
+      "word": "from",
+      "onset_s": 26.26,
+      "end_s": 26.64,
+      "take": "canon-1128",
+      "b_onset_s": 26.18,
+      "b_end_s": 26.52
+    },
+    {
+      "w": 51,
+      "word": "the",
+      "onset_s": 26.64,
+      "end_s": 27.06,
+      "take": "canon-1128",
+      "b_onset_s": 26.52,
+      "b_end_s": 27.0
+    },
+    {
+      "w": 52,
+      "word": "obvious",
+      "onset_s": 27.06,
+      "end_s": 27.36,
+      "take": "canon-1128",
+      "b_onset_s": 27.0,
+      "b_end_s": 27.34
+    },
+    {
+      "w": 53,
+      "word": "thing",
+      "onset_s": 27.36,
+      "end_s": 27.68,
+      "take": "canon-1128",
+      "b_onset_s": 27.34,
+      "b_end_s": 27.58
+    },
+    {
+      "w": 54,
+      "word": "that",
+      "onset_s": 27.68,
+      "end_s": 27.84,
+      "take": "canon-1128",
+      "b_onset_s": 27.58,
+      "b_end_s": 27.8
+    },
+    {
+      "w": 55,
+      "word": "you're",
+      "onset_s": 27.84,
+      "end_s": 28.08,
+      "take": "canon-1128",
+      "b_onset_s": 27.8,
+      "b_end_s": 28.02
+    },
+    {
+      "w": 56,
+      "word": "asking",
+      "onset_s": 28.08,
+      "end_s": 28.36,
+      "take": "canon-1128",
+      "b_onset_s": 28.02,
+      "b_end_s": 28.32
+    },
+    {
+      "w": 57,
+      "word": "it.",
+      "onset_s": 28.36,
+      "end_s": 28.72,
+      "take": "canon-1128",
+      "b_onset_s": 28.32,
+      "b_end_s": 28.56
+    }
+  ],
+  "flubs_removed": [],
+  "unscripted_kept": [],
+  "sounded_wrong": [
+    {
+      "line": 1,
+      "take": "canon-1128",
+      "word": "one",
+      "src_s": 161.88,
+      "why": [
+        "3.28x his usual length"
+      ]
+    },
+    {
+      "line": 1,
+      "take": "canon-1128",
+      "word": "of",
+      "src_s": 162.64,
+      "why": [
+        "3.81x his usual length"
+      ]
+    },
+    {
+      "line": 1,
+      "take": "canon-1128",
+      "word": "updates",
+      "src_s": 163.94,
+      "why": [
+        "4.63x his usual length"
+      ]
+    },
+    {
+      "line": 1,
+      "take": "canon-1128",
+      "word": "was",
+      "src_s": 168.0,
+      "why": [
+        "4.06x his usual length"
+      ]
+    },
+    {
+      "line": 1,
+      "take": "canon-1128",
+      "word": "a",
+      "src_s": 169.46,
+      "why": [
+        "3.69x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "it's",
+      "src_s": 177.12,
+      "why": [
+        "2.68x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "an",
+      "src_s": 177.74,
+      "why": [
+        "2.51x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "designed",
+      "src_s": 179.36,
+      "why": [
+        "2.41x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "to",
+      "src_s": 180.3,
+      "why": [
+        "4.01x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "contradict",
+      "src_s": 181.1,
+      "why": [
+        "3.83x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "or",
+      "src_s": 182.84,
+      "why": [
+        "2.81x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "canon-1128",
+      "word": "the",
+      "src_s": 183.82,
+      "why": [
+        "3.11x his usual length"
+      ]
+    }
+  ],
+  "listen": {
+    "canon-1128": {
+      "ears": [
+        "voicing"
+      ],
+      "events": {
+        "unworded:guard": 26
+      }
+    }
+  },
+  "duration_s": 29.093,
+  "duration_frames": 873,
+  "conformed": {
+    "picture": "conformed.short.mp4",
+    "dialogue": "dialogue.short.wav"
+  }
+}

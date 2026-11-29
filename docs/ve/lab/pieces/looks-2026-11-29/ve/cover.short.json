@@ -1,0 +1,45 @@
+{
+  "schema": "ve-faces/1",
+  "cut": "short",
+  "status": "advisory",
+  "calibrated": false,
+  "note": "Moments in the cut where he looks off the lens, closes his eyes or turns his head: a graphic may cover them. Never changes the take chosen (F14).",
+  "windows": [
+    {
+      "kind": "off_lens",
+      "take": "canon-1128",
+      "src_s": [
+        161.4,
+        162.4
+      ],
+      "from_s": 2.58,
+      "to_s": 3.58,
+      "from_frame": 77,
+      "to_frame": 107
+    },
+    {
+      "kind": "eyes_closed",
+      "take": "canon-1128",
+      "src_s": [
+        162.4,
+        164.0
+      ],
+      "from_s": 3.58,
+      "to_s": 5.18,
+      "from_frame": 107,
+      "to_frame": 155
+    },
+    {
+      "kind": "off_lens",
+      "take": "canon-1128",
+      "src_s": [
+        173.0,
+        173.8
+      ],
+      "from_s": 14.18,
+      "to_s": 14.98,
+      "from_frame": 425,
+      "to_frame": 449
+    }
+  ]
+}

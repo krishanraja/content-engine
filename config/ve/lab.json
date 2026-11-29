@@ -31,14 +31,17 @@
       "Each item copies the lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with the face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<id>/ (git ignores .cache); nothing is committed but this file and the lab piece's JSON.",
       "take is null until the lab piece is cut from his newest Inbox take: pin its name and sha256, and each cut's window (150 frames, 5 s at 30 fps), before ve lab looks renders anything."
     ],
-    "take": null,
+    "take": {
+      "name": "A_0001C005A261128_182301DW_CANON.mp4",
+      "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18"
+    },
     "piece_dir": "docs/ve/lab/pieces/looks-2026-11-29/ve",
     "assets_dir": ".cache/ve/lab/looks/assets",
     "out": ".cache/ve/lab/looks",
     "window_length": 150,
     "window_frames": {
-      "short": null,
-      "long": null
+      "short": [431, 581],
+      "long": [431, 581]
     },
     "scale": 1.0,
     "items": [
@@ -134,7 +137,8 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall"
+            "kind": "type-wall",
+            "word": "DIFFERENT"
           }
         },
         "engine": "rvm",
@@ -151,7 +155,8 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall"
+            "kind": "type-wall",
+            "word": "DIFFERENT"
           }
         },
         "engine": "rvm",
@@ -197,7 +202,8 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall"
+            "kind": "type-wall",
+            "word": "DIFFERENT"
           },
           "style.captions.theme": "depth-dek"
         },
@@ -215,7 +221,8 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall"
+            "kind": "type-wall",
+            "word": "DIFFERENT"
           },
           "style.captions.theme": "depth-chip"
         },
@@ -251,7 +258,8 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall"
+            "kind": "type-wall",
+            "word": "DIFFERENT"
           }
         },
         "engine": "mediapipe",
