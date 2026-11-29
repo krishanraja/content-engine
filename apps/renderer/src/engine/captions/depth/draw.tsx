@@ -82,12 +82,15 @@ export function behindGround(props: Pick<EngineRenderProps, 'layout'>, role: Rol
 
 /** The behind role's colour follows what sits behind it (29 Nov 2026, depth-split on a close anchor drew ink letters on the
  *  ink band above his head): ink with a hard mint offset over his pale wall, cream over the ink or a canvas ground. The
- *  offset on a dark ground is the channel colour, as it was. */
+ *  offset on a dark ground is the channel colour, as it was, unless the channel is cream itself (v5, whose day colours are
+ *  retired): a cream offset under cream type is no offset, only a copy that fills each letter's inner corners into steps
+ *  (29 Nov 2026 frames of depth-split on his close take), so it is mint there. */
 export function behindInk(props: Pick<EngineRenderProps, 'layout' | 'tokens'>, role: Role, drop: number, glow = ''): { color: string; textShadow: string } {
   const { tokens } = props
+  const darkOffset = tokens.channel === tokens.cream ? tokens.mint : tokens.channel
   return behindGround(props, role) === 'pale'
     ? { color: tokens.ink, textShadow: `${drop}px ${drop}px 0 ${tokens.mint}${glow}` }
-    : { color: tokens.cream, textShadow: `${drop}px ${drop}px 0 ${tokens.channel}${glow}` }
+    : { color: tokens.cream, textShadow: `${drop}px ${drop}px 0 ${darkOffset}${glow}` }
 }
 
 /** One role drawn in its box. A plain function, so a still and a render agree frame for frame. */

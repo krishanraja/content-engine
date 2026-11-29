@@ -35,7 +35,8 @@
     "about": [
       "ve lab looks (scripts/velib/lab.py render_looks): each look of the bank (every staging, the legacy split and window, the canvas, the depth captions and the classy finish) as a 5 second mock on his newest take, outside any piece (plan 2026-11-29). It is separate from the pinned regression take above, which stays retired.",
       "Each item copies a take's lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with that take's face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to the take's window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<take>/<id>/ (git ignores .cache), each take's own manifest.json beside its looks and one joined manifest.json above them; nothing is committed but this file and the lab pieces' JSON.",
-      "takes lists every take the looks render on (Krish, 29 Nov 2026: \"I'll also record a version a bit further out so you can show me all of the different outputs\"): {id, name, sha256, piece_dir, assets_dir, window_frames}, each window 150 frames (5 s at 30 fps). A wider take is one more entry, with its own lab piece. Close or wide framing is measured from each take's face track, never set here."
+      "takes lists every take the looks render on (Krish, 29 Nov 2026: \"I'll also record a version a bit further out so you can show me all of the different outputs\"): {id, name, sha256, piece_dir, assets_dir, window_frames}, each window 150 frames (5 s at 30 fps). A wider take is one more entry, with its own lab piece. Close or wide framing is measured from each take's face track, never set here. Each take may carry ground_word, one word of his own line in its window, which a type wall with no word of its own takes.",
+      "The final slate (29 Nov 2026, Krish: \"make this feel as classy, human, and authentic as possible (and not overload it with AI-feeling visuals)\"): an item's takes names the takes it renders on (absent, every take); devices false takes every device off its cut, so the depth captions are seen clean and just-him is the house staging, house captions and the classy finish with nothing else on screen; world {beat, text, at_w} makes that beat the in-world number behind him on anchor. ve lab looks --only picks the slate; the legacy and 16:9 items stay in the bank for the close take only."
     ],
     "takes": [
       {
@@ -54,7 +55,23 @@
             587
           ]
         },
-        "note": "His 28 Nov take: a tight close-up (his face about 0.28 of the take's height), framed close by measurement (velib/keepout.py framing)."
+        "note": "His 28 Nov take: a tight close-up (his face about 0.28 of the take's height), framed close by measurement (velib/keepout.py framing).",
+        "ground_word": "DIFFERENT"
+      },
+      {
+        "id": "wide-1129",
+        "name": "Which of your habits will cost you your job once AI is at work   short cut.mp4",
+        "sha256": "b6ab457a66b423d37ed86b4819932438f55f97642cb23229f69b1dce9620a503",
+        "piece_dir": "docs/ve/lab/pieces/looks-wide-2026-11-29/ve",
+        "assets_dir": ".cache/ve/lab/looks/assets-wide",
+        "window_frames": {
+          "short": [
+            270,
+            420
+          ]
+        },
+        "ground_word": "READ",
+        "note": "His 29 Nov wider take against a pale wall, lots of headroom (his face about 0.1 of the take's height), framed wide by measurement. The window is his line \"Number two, forwarding AI work that you haven't read because your name's on it now.\""
       }
     ],
     "out": ".cache/ve/lab/looks",
@@ -67,12 +84,16 @@
         "kind": "spec",
         "title": "Band (9:16)",
         "override": {
-          "style.layout.mode": "band"
+          "style.layout.mode": "band",
+          "style.captions.placement": "seam"
         },
         "sample": {
           "layer": "staging",
           "id": "band@9:16"
-        }
+        },
+        "takes": [
+          "wide-1129"
+        ]
       },
       {
         "id": "stage",
@@ -80,25 +101,40 @@
         "kind": "spec",
         "title": "Stage (9:16)",
         "override": {
-          "style.layout.mode": "stage"
+          "style.layout.mode": "stage",
+          "style.captions.placement": "seam"
         },
         "sample": {
           "layer": "staging",
           "id": "stage@9:16"
-        }
+        },
+        "takes": [
+          "wide-1129"
+        ],
+        "engine": "rvm"
       },
       {
         "id": "anchor",
         "cut": "short",
         "kind": "spec",
-        "title": "Anchor (9:16)",
+        "title": "Anchor, the number behind him (9:16, RVM)",
         "override": {
-          "style.layout.mode": "anchor"
+          "style.layout.mode": "anchor",
+          "style.captions.placement": "chin"
         },
         "sample": {
           "layer": "staging",
           "id": "anchor@9:16"
-        }
+        },
+        "takes": [
+          "wide-1129"
+        ],
+        "world": {
+          "beat": "proof",
+          "text": "2",
+          "at_w": 23
+        },
+        "engine": "rvm"
       },
       {
         "id": "tray",
@@ -110,7 +146,10 @@
           "style.captions.theme": "house-v5",
           "style.captions.placement": "upper"
         },
-        "sample": null
+        "sample": null,
+        "takes": [
+          "wide-1129"
+        ]
       },
       {
         "id": "pillar",
@@ -123,7 +162,10 @@
         "sample": {
           "layer": "staging",
           "id": "pillar@16:9"
-        }
+        },
+        "takes": [
+          "close-1128"
+        ]
       },
       {
         "id": "legacy-split",
@@ -133,7 +175,10 @@
         "override": {
           "layout": "SPLIT"
         },
-        "sample": null
+        "sample": null,
+        "takes": [
+          "close-1128"
+        ]
       },
       {
         "id": "legacy-window",
@@ -143,25 +188,33 @@
         "override": {
           "layout": "WINDOW"
         },
-        "sample": null
+        "sample": null,
+        "takes": [
+          "close-1128"
+        ]
       },
       {
         "id": "canvas-type-wall",
         "cut": "short",
         "kind": "spec",
-        "title": "Canvas, type wall (9:16, RVM)",
+        "title": "Canvas, type wall of one word from his line (9:16, RVM), no devices",
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall",
-            "word": "ENGINE"
-          }
+            "kind": "type-wall"
+          },
+          "style.captions.placement": "upper"
         },
         "engine": "rvm",
         "sample": {
           "layer": "staging",
           "id": "canvas@9:16"
-        }
+        },
+        "takes": [
+          "wide-1129",
+          "close-1128"
+        ],
+        "devices": false
       },
       {
         "id": "canvas-type-wall-wide",
@@ -171,35 +224,42 @@
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall",
-            "word": "ENGINE"
+            "kind": "type-wall"
           }
         },
         "engine": "rvm",
         "sample": {
           "layer": "staging",
           "id": "canvas@16:9"
-        }
+        },
+        "takes": [
+          "close-1128"
+        ]
       },
       {
         "id": "canvas-echo-grid",
         "cut": "short",
         "kind": "spec",
-        "title": "Canvas, echo grid (9:16, RVM)",
+        "title": "Canvas, echo grid (9:16, RVM), no devices",
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "echo-grid"
-          }
+          },
+          "style.captions.placement": "upper"
         },
         "engine": "rvm",
-        "sample": null
+        "sample": null,
+        "takes": [
+          "wide-1129"
+        ],
+        "devices": false
       },
       {
         "id": "depth-split",
         "cut": "short",
         "kind": "spec",
-        "title": "Depth captions: split, on anchor (RVM)",
+        "title": "Depth captions: split, on anchor (RVM), no devices",
         "override": {
           "style.layout.mode": "anchor",
           "style.captions.theme": "depth-split"
@@ -208,18 +268,22 @@
         "sample": {
           "layer": "captions",
           "id": "depth-split"
-        }
+        },
+        "takes": [
+          "wide-1129",
+          "close-1128"
+        ],
+        "devices": false
       },
       {
         "id": "depth-dek",
         "cut": "short",
         "kind": "spec",
-        "title": "Depth captions: dek, on canvas (RVM)",
+        "title": "Depth captions: dek, on canvas (RVM), no devices",
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall",
-            "word": "ENGINE"
+            "kind": "type-wall"
           },
           "style.captions.theme": "depth-dek"
         },
@@ -227,18 +291,21 @@
         "sample": {
           "layer": "captions",
           "id": "depth-dek"
-        }
+        },
+        "takes": [
+          "wide-1129"
+        ],
+        "devices": false
       },
       {
         "id": "depth-chip",
         "cut": "short",
         "kind": "spec",
-        "title": "Depth captions: chip, on canvas (RVM)",
+        "title": "Depth captions: chip, on canvas (RVM), no devices",
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall",
-            "word": "ENGINE"
+            "kind": "type-wall"
           },
           "style.captions.theme": "depth-chip"
         },
@@ -246,7 +313,12 @@
         "sample": {
           "layer": "captions",
           "id": "depth-chip"
-        }
+        },
+        "takes": [
+          "wide-1129",
+          "close-1128"
+        ],
+        "devices": false
       },
       {
         "id": "finish-classy",
@@ -259,26 +331,56 @@
             "lift": true,
             "vignette": true,
             "glow": true
-          }
+          },
+          "style.captions.placement": "seam"
         },
         "sample": {
           "layer": "finish",
           "id": "finish-classy"
-        }
+        },
+        "takes": [
+          "wide-1129"
+        ]
       },
       {
         "id": "matte-compare",
         "cut": "short",
         "kind": "spec",
-        "title": "Canvas, type wall, MediaPipe matte (beside the RVM one)",
+        "title": "Canvas, type wall, MediaPipe matte (beside the RVM one), no devices",
         "override": {
           "style.layout.mode": "canvas",
           "style.layout.ground": {
-            "kind": "type-wall",
-            "word": "ENGINE"
-          }
+            "kind": "type-wall"
+          },
+          "style.captions.placement": "upper"
         },
         "engine": "mediapipe",
+        "sample": null,
+        "takes": [
+          "wide-1129"
+        ],
+        "devices": false
+      },
+      {
+        "id": "just-him",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Just him: house staging, house captions under his chin, classy finish, no devices",
+        "override": {
+          "style.layout.mode": "house",
+          "style.captions.theme": "house-v5",
+          "style.finish": {
+            "lift": true,
+            "vignette": true,
+            "glow": true
+          },
+          "style.captions.placement": "chin"
+        },
+        "devices": false,
+        "takes": [
+          "wide-1129",
+          "close-1128"
+        ],
         "sample": null
       }
     ]

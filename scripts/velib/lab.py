@@ -764,6 +764,9 @@ def check_looks(cfg: dict | None = None) -> list[str]:
             missing = [k for k in TAKE_KEYS if not t.get(k)]
             if missing or not re.fullmatch(r'[0-9a-f]{64}', str(t.get('sha256'))):
                 faults.append(f'take {tid}: a take is {{{", ".join(TAKE_KEYS)}}}' + (f' (no {", ".join(missing)})' if missing else ''))
+        word = t.get('ground_word')
+        if word is not None and not (isinstance(word, str) and 1 <= len(word) <= 12):
+            faults.append(f'take {tid}: ground_word is one word of his line, 1 to 12 characters, not {word!r}')
         for cut, window in (t.get('window_frames') or {}).items():
             windows.setdefault(cut, []).append(tid)
             if window is not None and (not isinstance(window, list) or len(window) != 2 or window[1] - window[0] != length or window[0] < 0):
@@ -787,6 +790,17 @@ def check_looks(cfg: dict | None = None) -> list[str]:
                 faults.append(f'{look_id}: a beat_layout override is {{"layout": one of {", ".join(BEAT_LAYOUTS)}}}')
         else:
             faults += [f'{look_id}: {p}' for path, value in override.items() if (p := _override_problem(path, value))]
+        if item.get('takes') is not None and (not isinstance(item['takes'], list) or not item['takes']
+                                              or any(t not in take_ids for t in item['takes'])):
+            faults.append(f'{look_id}: takes is a list of take ids from looks.takes, not {item.get("takes")!r}')
+        if item.get('devices') not in (None, False):
+            faults.append(f'{look_id}: devices is false (every device off the cut) or absent, not {item["devices"]!r}')
+        world = item.get('world')
+        if world is not None and not (isinstance(world, dict) and set(world) == {'beat', 'text', 'at_w'}
+                                      and isinstance(world['at_w'], int) and 1 <= len(str(world['text'])) <= 4):
+            faults.append(f'{look_id}: world is {{beat, text (1 to 4 characters), at_w}}, not {world!r}')
+        if world is not None and (item.get('override') or {}).get('style.layout.mode') not in ('anchor', 'canvas'):
+            faults.append(f'{look_id}: a world number stands behind him only on anchor or canvas')
         sample = item.get('sample')
         if sample is not None:
             known = {'staging': staging_ids, 'finish': finish_ids, 'captions': caption_themes}.get((sample or {}).get('layer'))
@@ -805,11 +819,29 @@ def set_path(doc: dict, path: str, value) -> None:
     node[last] = json.loads(json.dumps(value))
 
 
-def look_spec(spec: dict, item: dict) -> dict:
+def strip_devices(trial: dict, beats: list[dict]) -> None:
+    """Take the devices off these beats (their uses and events), and drop each object no beat of any cut uses any more:
+    the look shows him and its captions clean (29 Nov 2026, "not overload it with AI-feeling visuals"). The lab piece's
+    spec is never changed; only the look's copy."""
+    for beat in beats:
+        beat.pop('uses', None)
+        beat.pop('events', None)
+    used = {obj for cut in trial.get('cuts', {}).values() for beat in cut.get('beats') or [] for obj in beat.get('uses') or []}
+    trial['objects'] = [o for o in trial.get('objects') or [] if o.get('obj') in used]
+
+
+def look_spec(spec: dict, item: dict, take: dict | None = None) -> dict:
     """The lab piece's spec with one look's overrides. A new staging takes its body shot on every body beat (the shot
-    grammar's one staging per cut); a beat_layout look puts every body beat on the legacy layout on the house staging."""
+    grammar's one staging per cut); a beat_layout look puts every body beat on the legacy layout on the house staging.
+    `devices: false` takes every device off the cut (depth captions shown clean); `world: {beat, text, at_w}` makes that
+    beat the in-world number behind him (a number shot, its devices off); a type wall with no word of its own takes the
+    take's `ground_word` (a word from his own line in its window)."""
     from . import grammar  # noqa: PLC0415
     trial = json.loads(json.dumps(spec))
+    item = json.loads(json.dumps(item))
+    ground = (item.get('override') or {}).get('style.layout.ground')
+    if isinstance(ground, dict) and ground.get('kind') == 'type-wall' and not ground.get('word') and (take or {}).get('ground_word'):
+        ground['word'] = take['ground_word']
     style = trial.setdefault('style', {})
     beats = trial['cuts'][item['cut']]['beats']
     body = [b for b in beats if b.get('shot') in (None, *BODY_SHOTS)]
@@ -836,6 +868,16 @@ def look_spec(spec: dict, item: dict) -> dict:
                     beat.pop('shot', None)
         elif layout_before != layout:
             layout.setdefault('mode', layout_before.get('mode') or 'house')
+    world = item.get('world')
+    if world:
+        beat = next((b for b in beats if b.get('id') == world['beat']), None)
+        if beat is None:
+            raise ValueError(f'{item["id"]}: world.beat {world["beat"]!r} is not a beat of the {item["cut"]} cut')
+        beat['shot'] = 'number'
+        beat['world'] = {'text': world['text'], 'at_w': world['at_w']}
+        strip_devices(trial, [beat])
+    if item.get('devices') is False:
+        strip_devices(trial, beats)
     for key in REASONED:
         if isinstance(style.get(key), dict) and not style[key].get('reason'):
             style[key]['reason'] = LOOK_REASON
@@ -918,6 +960,8 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
         folder_take = out / take['id']
         take_rows, take_refused = [], []
         for item in items:
+            if item.get('takes') and take['id'] not in item['takes']:
+                continue   # the look is on the slate for other takes only (config/ve/lab.json looks.items[].takes)
             folder = folder_take / item['id']
             folder.mkdir(parents=True, exist_ok=True)
             clip = folder / f'{item["id"]}.mp4'
@@ -938,7 +982,7 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
             if item['cut'] not in spec.get('cuts', {}):
                 take_refused.append({**base, 'reason': f'the lab piece of take {take["id"]} has no {item["cut"]} cut'})
                 continue
-            trial = look_spec(spec, item)
+            trial = look_spec(spec, item, take)
             spec_path = write_json(folder / 'spec.json', trial)
             problems = schema_fn(spec_path)
             if problems:

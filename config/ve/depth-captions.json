@@ -39,7 +39,7 @@
   },
   "framing": {
     "close_face_share": 0.2,
-    "why": "Close framing (kit/staging.ts closeGeometry, velib/keepout.py framing): a 9:16 canvas, stage or anchor cut frames his take close when the median height of his face box over the face track is more than this share of the take's height, and wide otherwise; style.layout.framing forces either. Measured on 29 Nov 2026 on his 28 Nov take, a tight close-up: median 0.279 (0.231 to 0.308), where every wide staging put a box or a caption on his face. His wider takes sit well under it; retune once the wider take of 29 Nov is measured."
+    "why": "Close framing (kit/staging.ts closeGeometry, velib/keepout.py framing): a 9:16 canvas, stage or anchor cut frames his take close when the median height of his face box over the face track is more than this share of the take's height, and wide otherwise; style.layout.framing forces either. Measured on 29 Nov 2026 on his 28 Nov take, a tight close-up: median 0.279 (0.231 to 0.308), where every wide staging put a box or a caption on his face. His wider take of 29 Nov measured median 0.116 (0.092 to 0.244), so 0.2 stays: it sits between the two medians with the close take's smallest face (0.231) still above it and the wide take's median well under it."
   },
   "devices": {
     "gap_px": 24,

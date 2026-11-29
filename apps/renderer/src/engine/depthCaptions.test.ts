@@ -220,6 +220,22 @@ describe('the behind line follows what sits behind it (29 Nov 2026 fix)', () => 
     expect(contrast(fixture.tokens.ink, fixture.tokens.ink)).toBeLessThan(1.5)
   })
 
+  it('never offsets cream type with cream: in v5 the channel is cream, so the offset on a dark ground is mint', () => {
+    // 29 Nov 2026, depth-split on his close take: a cream offset under cream Anton filled each letter's inner corners into
+    // steps ("SO IT'S" read as notched type), with no offset to be seen.
+    const v5 = (mode: 'anchor' | 'canvas') => {
+      const page = { ...splitPage, depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ground: 'dark' as const } } }
+      const tokens = { ...fixture.tokens, channel: fixture.tokens.cream }
+      const props = mode === 'anchor' ? anchor('depth-split', page, { tokens }) : canvas('depth-split', page, { tokens })
+      return els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+    }
+    for (const mode of ['anchor', 'canvas'] as const) {
+      expect(v5(mode).color).toBe(fixture.tokens.cream)
+      expect(v5(mode).textShadow).toContain(fixture.tokens.mint)
+      expect(v5(mode).textShadow).not.toContain(fixture.tokens.cream)
+    }
+  })
+
   it('takes the ground on the behind role only', () => {
     expect(EngineRenderPropsSchema.safeParse({ ...anchor('depth-split'), captions: [{ ...splitPage,
       depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ground: 'grey' } } }] }).success).toBe(false)

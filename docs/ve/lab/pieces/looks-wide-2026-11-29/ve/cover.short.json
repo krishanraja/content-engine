@@ -1,0 +1,69 @@
+{
+  "schema": "ve-faces/1",
+  "cut": "short",
+  "status": "advisory",
+  "calibrated": false,
+  "note": "Moments in the cut where he looks off the lens, closes his eyes or turns his head: a graphic may cover them. Never changes the take chosen (F14).",
+  "windows": [
+    {
+      "kind": "off_lens",
+      "take": "wide-1129",
+      "src_s": [
+        2.8,
+        3.2
+      ],
+      "from_s": 2.39,
+      "to_s": 2.79,
+      "from_frame": 72,
+      "to_frame": 84
+    },
+    {
+      "kind": "head_turn",
+      "take": "wide-1129",
+      "src_s": [
+        4.2,
+        4.6
+      ],
+      "from_s": 3.79,
+      "to_s": 4.19,
+      "from_frame": 114,
+      "to_frame": 126
+    },
+    {
+      "kind": "eyes_closed",
+      "take": "wide-1129",
+      "src_s": [
+        4.6,
+        5.0
+      ],
+      "from_s": 4.19,
+      "to_s": 4.59,
+      "from_frame": 126,
+      "to_frame": 138
+    },
+    {
+      "kind": "eyes_closed",
+      "take": "wide-1129",
+      "src_s": [
+        13.2,
+        13.6
+      ],
+      "from_s": 12.79,
+      "to_s": 13.19,
+      "from_frame": 384,
+      "to_frame": 396
+    },
+    {
+      "kind": "head_turn",
+      "take": "wide-1129",
+      "src_s": [
+        15.2,
+        16.2
+      ],
+      "from_s": 14.79,
+      "to_s": 15.79,
+      "from_frame": 444,
+      "to_frame": 474
+    }
+  ]
+}

@@ -1,0 +1,2138 @@
+{
+  "schema": "ve-take/1",
+  "piece": "lab-looks-walk-2026-11-29",
+  "take": "walk-1129",
+  "media": {
+    "path": "/home/user/content-engine/.cache/recordings/dji_export_20261129_200307_1795983203288_editor.mp4",
+    "sha256": "3a3b1718051122341fee41005fa569d07e79c8c48d2bea874e576f88dbcc2fff",
+    "duration_s": 61.85,
+    "video": {
+      "avg_rate": 48.0,
+      "house_rate": 50,
+      "laid": "resampled",
+      "lay_offset_s": 0.0,
+      "jitter_p95_ms": 0.0,
+      "max_offset_ms": 0.0,
+      "rotation": 0,
+      "transfer": "bt709",
+      "hdr": null,
+      "primaries": "bt709",
+      "pix_fmt": "yuv420p",
+      "bit_depth": 8,
+      "width": 1080,
+      "height": 1920
+    },
+    "frame": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "aligners": {
+    "a": {
+      "name": "faster-whisper:medium.en",
+      "words": [
+        {
+          "i": 0,
+          "text": "In",
+          "onset_s": 0.43,
+          "end_s": 0.95,
+          "probability": 0.564
+        },
+        {
+          "i": 1,
+          "text": "2027,",
+          "onset_s": 0.95,
+          "end_s": 1.87,
+          "probability": 0.965
+        },
+        {
+          "i": 2,
+          "text": "my",
+          "onset_s": 2.11,
+          "end_s": 2.19,
+          "probability": 0.992
+        },
+        {
+          "i": 3,
+          "text": "three",
+          "onset_s": 2.19,
+          "end_s": 2.55,
+          "probability": 0.879
+        },
+        {
+          "i": 4,
+          "text": "tips",
+          "onset_s": 2.55,
+          "end_s": 3.03,
+          "probability": 0.996
+        },
+        {
+          "i": 5,
+          "text": "for",
+          "onset_s": 3.03,
+          "end_s": 3.57,
+          "probability": 0.96
+        },
+        {
+          "i": 6,
+          "text": "creatives",
+          "onset_s": 3.57,
+          "end_s": 4.13,
+          "probability": 0.973
+        },
+        {
+          "i": 7,
+          "text": "haven't",
+          "onset_s": 4.13,
+          "end_s": 4.45,
+          "probability": 0.809
+        },
+        {
+          "i": 8,
+          "text": "yet",
+          "onset_s": 4.45,
+          "end_s": 4.61,
+          "probability": 0.995
+        },
+        {
+          "i": 9,
+          "text": "dabbled",
+          "onset_s": 4.61,
+          "end_s": 5.05,
+          "probability": 0.996
+        },
+        {
+          "i": 10,
+          "text": "in",
+          "onset_s": 5.05,
+          "end_s": 5.41,
+          "probability": 0.993
+        },
+        {
+          "i": 11,
+          "text": "AI",
+          "onset_s": 5.41,
+          "end_s": 5.83,
+          "probability": 0.982
+        },
+        {
+          "i": 12,
+          "text": "would",
+          "onset_s": 5.83,
+          "end_s": 6.51,
+          "probability": 0.765
+        },
+        {
+          "i": 13,
+          "text": "be",
+          "onset_s": 6.51,
+          "end_s": 7.03,
+          "probability": 0.999
+        },
+        {
+          "i": 14,
+          "text": "to",
+          "onset_s": 7.03,
+          "end_s": 7.89,
+          "probability": 0.995
+        },
+        {
+          "i": 15,
+          "text": "spend",
+          "onset_s": 7.89,
+          "end_s": 9.69,
+          "probability": 0.945
+        },
+        {
+          "i": 16,
+          "text": "more",
+          "onset_s": 9.69,
+          "end_s": 9.97,
+          "probability": 0.999
+        },
+        {
+          "i": 17,
+          "text": "time",
+          "onset_s": 9.97,
+          "end_s": 10.31,
+          "probability": 0.999
+        },
+        {
+          "i": 18,
+          "text": "on",
+          "onset_s": 10.31,
+          "end_s": 10.75,
+          "probability": 0.994
+        },
+        {
+          "i": 19,
+          "text": "planning",
+          "onset_s": 10.75,
+          "end_s": 11.95,
+          "probability": 0.975
+        },
+        {
+          "i": 20,
+          "text": "with",
+          "onset_s": 11.95,
+          "end_s": 12.19,
+          "probability": 0.996
+        },
+        {
+          "i": 21,
+          "text": "AI",
+          "onset_s": 12.19,
+          "end_s": 12.45,
+          "probability": 0.995
+        },
+        {
+          "i": 22,
+          "text": "and",
+          "onset_s": 12.45,
+          "end_s": 12.69,
+          "probability": 0.864
+        },
+        {
+          "i": 23,
+          "text": "more",
+          "onset_s": 12.69,
+          "end_s": 12.83,
+          "probability": 0.997
+        },
+        {
+          "i": 24,
+          "text": "time",
+          "onset_s": 12.83,
+          "end_s": 13.21,
+          "probability": 0.998
+        },
+        {
+          "i": 25,
+          "text": "on",
+          "onset_s": 13.21,
+          "end_s": 13.45,
+          "probability": 0.996
+        },
+        {
+          "i": 26,
+          "text": "closing",
+          "onset_s": 13.45,
+          "end_s": 13.79,
+          "probability": 0.995
+        },
+        {
+          "i": 27,
+          "text": "the",
+          "onset_s": 13.79,
+          "end_s": 13.97,
+          "probability": 0.923
+        },
+        {
+          "i": 28,
+          "text": "loop",
+          "onset_s": 13.97,
+          "end_s": 14.09,
+          "probability": 0.994
+        },
+        {
+          "i": 29,
+          "text": "with",
+          "onset_s": 14.09,
+          "end_s": 14.29,
+          "probability": 0.996
+        },
+        {
+          "i": 30,
+          "text": "AI",
+          "onset_s": 14.29,
+          "end_s": 14.51,
+          "probability": 0.993
+        },
+        {
+          "i": 31,
+          "text": "and",
+          "onset_s": 14.51,
+          "end_s": 14.65,
+          "probability": 0.124
+        },
+        {
+          "i": 32,
+          "text": "what",
+          "onset_s": 14.65,
+          "end_s": 14.75,
+          "probability": 0.995
+        },
+        {
+          "i": 33,
+          "text": "I",
+          "onset_s": 14.75,
+          "end_s": 14.83,
+          "probability": 0.981
+        },
+        {
+          "i": 34,
+          "text": "mean",
+          "onset_s": 14.83,
+          "end_s": 14.95,
+          "probability": 0.998
+        },
+        {
+          "i": 35,
+          "text": "by",
+          "onset_s": 14.95,
+          "end_s": 15.09,
+          "probability": 0.997
+        },
+        {
+          "i": 36,
+          "text": "that",
+          "onset_s": 15.09,
+          "end_s": 15.25,
+          "probability": 0.999
+        },
+        {
+          "i": 37,
+          "text": "is",
+          "onset_s": 15.25,
+          "end_s": 15.39,
+          "probability": 0.985
+        },
+        {
+          "i": 38,
+          "text": "most",
+          "onset_s": 15.39,
+          "end_s": 15.65,
+          "probability": 0.95
+        },
+        {
+          "i": 39,
+          "text": "creatives",
+          "onset_s": 15.65,
+          "end_s": 16.95,
+          "probability": 0.999
+        },
+        {
+          "i": 40,
+          "text": "do",
+          "onset_s": 16.95,
+          "end_s": 17.87,
+          "probability": 0.72
+        },
+        {
+          "i": 41,
+          "text": "tasks,",
+          "onset_s": 17.87,
+          "end_s": 18.19,
+          "probability": 0.453
+        },
+        {
+          "i": 42,
+          "text": "most",
+          "onset_s": 18.23,
+          "end_s": 18.35,
+          "probability": 0.669
+        },
+        {
+          "i": 43,
+          "text": "people",
+          "onset_s": 18.35,
+          "end_s": 18.61,
+          "probability": 0.996
+        },
+        {
+          "i": 44,
+          "text": "do",
+          "onset_s": 18.61,
+          "end_s": 18.83,
+          "probability": 0.991
+        },
+        {
+          "i": 45,
+          "text": "tasks",
+          "onset_s": 18.83,
+          "end_s": 19.29,
+          "probability": 0.997
+        },
+        {
+          "i": 46,
+          "text": "with",
+          "onset_s": 19.29,
+          "end_s": 19.53,
+          "probability": 0.991
+        },
+        {
+          "i": 47,
+          "text": "AI,",
+          "onset_s": 19.53,
+          "end_s": 19.75,
+          "probability": 0.998
+        },
+        {
+          "i": 48,
+          "text": "they",
+          "onset_s": 19.85,
+          "end_s": 19.97,
+          "probability": 0.993
+        },
+        {
+          "i": 49,
+          "text": "just",
+          "onset_s": 19.97,
+          "end_s": 20.17,
+          "probability": 0.995
+        },
+        {
+          "i": 50,
+          "text": "say",
+          "onset_s": 20.17,
+          "end_s": 20.55,
+          "probability": 0.986
+        },
+        {
+          "i": 51,
+          "text": "write",
+          "onset_s": 20.55,
+          "end_s": 21.77,
+          "probability": 0.374
+        },
+        {
+          "i": 52,
+          "text": "me",
+          "onset_s": 21.77,
+          "end_s": 22.15,
+          "probability": 0.997
+        },
+        {
+          "i": 53,
+          "text": "an",
+          "onset_s": 22.15,
+          "end_s": 22.85,
+          "probability": 0.276
+        },
+        {
+          "i": 54,
+          "text": "article",
+          "onset_s": 22.85,
+          "end_s": 23.35,
+          "probability": 0.982
+        },
+        {
+          "i": 55,
+          "text": "or",
+          "onset_s": 23.35,
+          "end_s": 23.67,
+          "probability": 0.803
+        },
+        {
+          "i": 56,
+          "text": "draw",
+          "onset_s": 23.67,
+          "end_s": 24.79,
+          "probability": 0.506
+        },
+        {
+          "i": 57,
+          "text": "me",
+          "onset_s": 24.79,
+          "end_s": 25.79,
+          "probability": 0.992
+        },
+        {
+          "i": 58,
+          "text": "a",
+          "onset_s": 25.79,
+          "end_s": 26.99,
+          "probability": 0.989
+        },
+        {
+          "i": 59,
+          "text": "sketch",
+          "onset_s": 26.99,
+          "end_s": 27.39,
+          "probability": 0.992
+        },
+        {
+          "i": 60,
+          "text": "of",
+          "onset_s": 27.39,
+          "end_s": 28.79,
+          "probability": 0.959
+        },
+        {
+          "i": 61,
+          "text": "a",
+          "onset_s": 28.79,
+          "end_s": 28.93,
+          "probability": 0.929
+        },
+        {
+          "i": 62,
+          "text": "wireframe",
+          "onset_s": 28.93,
+          "end_s": 29.35,
+          "probability": 0.868
+        },
+        {
+          "i": 63,
+          "text": "for",
+          "onset_s": 29.35,
+          "end_s": 29.69,
+          "probability": 0.985
+        },
+        {
+          "i": 64,
+          "text": "this",
+          "onset_s": 29.69,
+          "end_s": 30.25,
+          "probability": 0.981
+        },
+        {
+          "i": 65,
+          "text": "task.",
+          "onset_s": 30.25,
+          "end_s": 30.81,
+          "probability": 0.997
+        },
+        {
+          "i": 66,
+          "text": "I",
+          "onset_s": 31.57,
+          "end_s": 32.17,
+          "probability": 0.995
+        },
+        {
+          "i": 67,
+          "text": "ask",
+          "onset_s": 32.17,
+          "end_s": 32.47,
+          "probability": 0.893
+        },
+        {
+          "i": 68,
+          "text": "all",
+          "onset_s": 32.47,
+          "end_s": 32.79,
+          "probability": 0.997
+        },
+        {
+          "i": 69,
+          "text": "creatives",
+          "onset_s": 32.79,
+          "end_s": 33.55,
+          "probability": 0.994
+        },
+        {
+          "i": 70,
+          "text": "that",
+          "onset_s": 33.55,
+          "end_s": 33.71,
+          "probability": 0.97
+        },
+        {
+          "i": 71,
+          "text": "I",
+          "onset_s": 33.71,
+          "end_s": 33.79,
+          "probability": 0.996
+        },
+        {
+          "i": 72,
+          "text": "would",
+          "onset_s": 33.79,
+          "end_s": 33.91,
+          "probability": 0.972
+        },
+        {
+          "i": 73,
+          "text": "work",
+          "onset_s": 33.91,
+          "end_s": 34.09,
+          "probability": 0.998
+        },
+        {
+          "i": 74,
+          "text": "with",
+          "onset_s": 34.09,
+          "end_s": 34.37,
+          "probability": 0.994
+        },
+        {
+          "i": 75,
+          "text": "to",
+          "onset_s": 34.37,
+          "end_s": 34.81,
+          "probability": 0.982
+        },
+        {
+          "i": 76,
+          "text": "spend",
+          "onset_s": 34.81,
+          "end_s": 35.77,
+          "probability": 0.997
+        },
+        {
+          "i": 77,
+          "text": "the",
+          "onset_s": 35.77,
+          "end_s": 36.11,
+          "probability": 0.995
+        },
+        {
+          "i": 78,
+          "text": "first",
+          "onset_s": 36.11,
+          "end_s": 36.41,
+          "probability": 0.997
+        },
+        {
+          "i": 79,
+          "text": "20%",
+          "onset_s": 36.41,
+          "end_s": 37.05,
+          "probability": 0.976
+        },
+        {
+          "i": 80,
+          "text": "of",
+          "onset_s": 37.05,
+          "end_s": 37.17,
+          "probability": 0.998
+        },
+        {
+          "i": 81,
+          "text": "their",
+          "onset_s": 37.17,
+          "end_s": 37.29,
+          "probability": 0.996
+        },
+        {
+          "i": 82,
+          "text": "time",
+          "onset_s": 37.29,
+          "end_s": 37.49,
+          "probability": 0.997
+        },
+        {
+          "i": 83,
+          "text": "planning",
+          "onset_s": 37.49,
+          "end_s": 37.85,
+          "probability": 0.99
+        },
+        {
+          "i": 84,
+          "text": "and",
+          "onset_s": 37.85,
+          "end_s": 38.45,
+          "probability": 0.657
+        },
+        {
+          "i": 85,
+          "text": "the",
+          "onset_s": 38.45,
+          "end_s": 38.57,
+          "probability": 0.991
+        },
+        {
+          "i": 86,
+          "text": "last",
+          "onset_s": 38.57,
+          "end_s": 38.73,
+          "probability": 0.998
+        },
+        {
+          "i": 87,
+          "text": "20%",
+          "onset_s": 38.73,
+          "end_s": 39.15,
+          "probability": 0.997
+        },
+        {
+          "i": 88,
+          "text": "of",
+          "onset_s": 39.15,
+          "end_s": 39.25,
+          "probability": 0.997
+        },
+        {
+          "i": 89,
+          "text": "their",
+          "onset_s": 39.25,
+          "end_s": 39.39,
+          "probability": 0.995
+        },
+        {
+          "i": 90,
+          "text": "time",
+          "onset_s": 39.39,
+          "end_s": 39.71,
+          "probability": 0.994
+        },
+        {
+          "i": 91,
+          "text": "closing",
+          "onset_s": 39.71,
+          "end_s": 40.37,
+          "probability": 0.997
+        },
+        {
+          "i": 92,
+          "text": "the",
+          "onset_s": 40.37,
+          "end_s": 40.57,
+          "probability": 0.994
+        },
+        {
+          "i": 93,
+          "text": "loop",
+          "onset_s": 40.57,
+          "end_s": 40.71,
+          "probability": 0.997
+        },
+        {
+          "i": 94,
+          "text": "and",
+          "onset_s": 40.71,
+          "end_s": 40.87,
+          "probability": 0.309
+        },
+        {
+          "i": 95,
+          "text": "by",
+          "onset_s": 40.87,
+          "end_s": 41.03,
+          "probability": 0.952
+        },
+        {
+          "i": 96,
+          "text": "that",
+          "onset_s": 41.03,
+          "end_s": 41.17,
+          "probability": 0.997
+        },
+        {
+          "i": 97,
+          "text": "I",
+          "onset_s": 41.17,
+          "end_s": 41.29,
+          "probability": 0.829
+        },
+        {
+          "i": 98,
+          "text": "mean",
+          "onset_s": 41.29,
+          "end_s": 41.43,
+          "probability": 0.997
+        },
+        {
+          "i": 99,
+          "text": "giving",
+          "onset_s": 41.43,
+          "end_s": 41.69,
+          "probability": 0.924
+        },
+        {
+          "i": 100,
+          "text": "the",
+          "onset_s": 41.69,
+          "end_s": 41.87,
+          "probability": 0.929
+        },
+        {
+          "i": 101,
+          "text": "AI",
+          "onset_s": 41.87,
+          "end_s": 42.07,
+          "probability": 0.962
+        },
+        {
+          "i": 102,
+          "text": "feedback",
+          "onset_s": 42.07,
+          "end_s": 42.63,
+          "probability": 0.966
+        },
+        {
+          "i": 103,
+          "text": "and",
+          "onset_s": 42.63,
+          "end_s": 43.25,
+          "probability": 0.975
+        },
+        {
+          "i": 104,
+          "text": "turning",
+          "onset_s": 43.25,
+          "end_s": 43.55,
+          "probability": 0.998
+        },
+        {
+          "i": 105,
+          "text": "that",
+          "onset_s": 43.55,
+          "end_s": 43.79,
+          "probability": 0.995
+        },
+        {
+          "i": 106,
+          "text": "feedback",
+          "onset_s": 43.79,
+          "end_s": 44.19,
+          "probability": 0.998
+        },
+        {
+          "i": 107,
+          "text": "into",
+          "onset_s": 44.19,
+          "end_s": 44.71,
+          "probability": 0.995
+        },
+        {
+          "i": 108,
+          "text": "an",
+          "onset_s": 44.71,
+          "end_s": 45.15,
+          "probability": 0.476
+        },
+        {
+          "i": 109,
+          "text": "automation,",
+          "onset_s": 45.15,
+          "end_s": 45.65,
+          "probability": 0.988
+        },
+        {
+          "i": 110,
+          "text": "a",
+          "onset_s": 45.85,
+          "end_s": 46.01,
+          "probability": 0.979
+        },
+        {
+          "i": 111,
+          "text": "skill",
+          "onset_s": 46.01,
+          "end_s": 46.29,
+          "probability": 0.994
+        },
+        {
+          "i": 112,
+          "text": "or",
+          "onset_s": 46.29,
+          "end_s": 47.31,
+          "probability": 0.542
+        },
+        {
+          "i": 113,
+          "text": "a",
+          "onset_s": 47.31,
+          "end_s": 48.75,
+          "probability": 0.871
+        },
+        {
+          "i": 114,
+          "text": "layer",
+          "onset_s": 48.75,
+          "end_s": 49.51,
+          "probability": 0.931
+        },
+        {
+          "i": 115,
+          "text": "that",
+          "onset_s": 49.51,
+          "end_s": 49.71,
+          "probability": 0.996
+        },
+        {
+          "i": 116,
+          "text": "can",
+          "onset_s": 49.71,
+          "end_s": 50.17,
+          "probability": 0.996
+        },
+        {
+          "i": 117,
+          "text": "improve",
+          "onset_s": 50.17,
+          "end_s": 51.15,
+          "probability": 0.998
+        },
+        {
+          "i": 118,
+          "text": "or",
+          "onset_s": 51.15,
+          "end_s": 51.49,
+          "probability": 0.742
+        },
+        {
+          "i": 119,
+          "text": "even",
+          "onset_s": 51.49,
+          "end_s": 51.65,
+          "probability": 0.996
+        },
+        {
+          "i": 120,
+          "text": "just",
+          "onset_s": 51.65,
+          "end_s": 51.87,
+          "probability": 0.989
+        },
+        {
+          "i": 121,
+          "text": "a",
+          "onset_s": 51.87,
+          "end_s": 52.11,
+          "probability": 0.934
+        },
+        {
+          "i": 122,
+          "text": "Google",
+          "onset_s": 52.11,
+          "end_s": 52.47,
+          "probability": 0.749
+        },
+        {
+          "i": 123,
+          "text": "document",
+          "onset_s": 52.47,
+          "end_s": 52.91,
+          "probability": 0.875
+        },
+        {
+          "i": 124,
+          "text": "that",
+          "onset_s": 52.91,
+          "end_s": 53.45,
+          "probability": 0.835
+        },
+        {
+          "i": 125,
+          "text": "you",
+          "onset_s": 53.45,
+          "end_s": 53.55,
+          "probability": 0.999
+        },
+        {
+          "i": 126,
+          "text": "can",
+          "onset_s": 53.55,
+          "end_s": 53.71,
+          "probability": 0.998
+        },
+        {
+          "i": 127,
+          "text": "export",
+          "onset_s": 53.71,
+          "end_s": 54.09,
+          "probability": 0.933
+        },
+        {
+          "i": 128,
+          "text": "and",
+          "onset_s": 54.09,
+          "end_s": 54.25,
+          "probability": 0.336
+        },
+        {
+          "i": 129,
+          "text": "next",
+          "onset_s": 54.25,
+          "end_s": 54.41,
+          "probability": 0.927
+        },
+        {
+          "i": 130,
+          "text": "time",
+          "onset_s": 54.41,
+          "end_s": 54.67,
+          "probability": 0.995
+        },
+        {
+          "i": 131,
+          "text": "put",
+          "onset_s": 54.67,
+          "end_s": 54.83,
+          "probability": 0.967
+        },
+        {
+          "i": 132,
+          "text": "it",
+          "onset_s": 54.83,
+          "end_s": 54.95,
+          "probability": 0.984
+        },
+        {
+          "i": 133,
+          "text": "into",
+          "onset_s": 54.95,
+          "end_s": 55.21,
+          "probability": 0.99
+        },
+        {
+          "i": 134,
+          "text": "your",
+          "onset_s": 55.21,
+          "end_s": 55.35,
+          "probability": 0.996
+        },
+        {
+          "i": 135,
+          "text": "next",
+          "onset_s": 55.35,
+          "end_s": 55.57,
+          "probability": 0.996
+        },
+        {
+          "i": 136,
+          "text": "task",
+          "onset_s": 55.57,
+          "end_s": 56.01,
+          "probability": 0.986
+        },
+        {
+          "i": 137,
+          "text": "and",
+          "onset_s": 56.71,
+          "end_s": 56.97,
+          "probability": 0.847
+        },
+        {
+          "i": 138,
+          "text": "it",
+          "onset_s": 56.97,
+          "end_s": 57.07,
+          "probability": 0.998
+        },
+        {
+          "i": 139,
+          "text": "will",
+          "onset_s": 57.07,
+          "end_s": 57.19,
+          "probability": 0.979
+        },
+        {
+          "i": 140,
+          "text": "make",
+          "onset_s": 57.19,
+          "end_s": 57.43,
+          "probability": 0.997
+        },
+        {
+          "i": 141,
+          "text": "the",
+          "onset_s": 57.43,
+          "end_s": 58.19,
+          "probability": 0.94
+        },
+        {
+          "i": 142,
+          "text": "next",
+          "onset_s": 58.19,
+          "end_s": 58.35,
+          "probability": 0.998
+        },
+        {
+          "i": 143,
+          "text": "time",
+          "onset_s": 58.35,
+          "end_s": 58.53,
+          "probability": 0.998
+        },
+        {
+          "i": 144,
+          "text": "you",
+          "onset_s": 58.53,
+          "end_s": 58.65,
+          "probability": 0.994
+        },
+        {
+          "i": 145,
+          "text": "do",
+          "onset_s": 58.65,
+          "end_s": 58.75,
+          "probability": 0.999
+        },
+        {
+          "i": 146,
+          "text": "it",
+          "onset_s": 58.75,
+          "end_s": 58.87,
+          "probability": 0.998
+        },
+        {
+          "i": 147,
+          "text": "even",
+          "onset_s": 58.87,
+          "end_s": 59.09,
+          "probability": 0.987
+        },
+        {
+          "i": 148,
+          "text": "better.",
+          "onset_s": 59.09,
+          "end_s": 59.49,
+          "probability": 1.0
+        }
+      ],
+      "file_sha256": "11c6c02efcc7dc909a524f981d78fedbf8eb8d5c679c842aa15c45a18243de56"
+    },
+    "b": {
+      "name": "faster-whisper:small.en",
+      "words": [
+        {
+          "i": 0,
+          "text": "In",
+          "onset_s": 0.43,
+          "end_s": 0.95,
+          "probability": 0.638
+        },
+        {
+          "i": 1,
+          "text": "2027",
+          "onset_s": 0.95,
+          "end_s": 1.81,
+          "probability": 0.955
+        },
+        {
+          "i": 2,
+          "text": "my",
+          "onset_s": 1.81,
+          "end_s": 2.17,
+          "probability": 0.445
+        },
+        {
+          "i": 3,
+          "text": "three",
+          "onset_s": 2.17,
+          "end_s": 2.55,
+          "probability": 0.787
+        },
+        {
+          "i": 4,
+          "text": "tips",
+          "onset_s": 2.55,
+          "end_s": 2.99,
+          "probability": 0.988
+        },
+        {
+          "i": 5,
+          "text": "for",
+          "onset_s": 2.99,
+          "end_s": 3.55,
+          "probability": 0.943
+        },
+        {
+          "i": 6,
+          "text": "creatives",
+          "onset_s": 3.55,
+          "end_s": 4.11,
+          "probability": 0.989
+        },
+        {
+          "i": 7,
+          "text": "I",
+          "onset_s": 4.11,
+          "end_s": 4.23,
+          "probability": 0.11
+        },
+        {
+          "i": 8,
+          "text": "haven't",
+          "onset_s": 4.23,
+          "end_s": 4.41,
+          "probability": 0.814
+        },
+        {
+          "i": 9,
+          "text": "yet",
+          "onset_s": 4.41,
+          "end_s": 4.57,
+          "probability": 0.987
+        },
+        {
+          "i": 10,
+          "text": "dabbled",
+          "onset_s": 4.57,
+          "end_s": 4.99,
+          "probability": 0.986
+        },
+        {
+          "i": 11,
+          "text": "in",
+          "onset_s": 4.99,
+          "end_s": 5.39,
+          "probability": 0.964
+        },
+        {
+          "i": 12,
+          "text": "AI",
+          "onset_s": 5.39,
+          "end_s": 5.73,
+          "probability": 0.94
+        },
+        {
+          "i": 13,
+          "text": "would",
+          "onset_s": 5.73,
+          "end_s": 6.47,
+          "probability": 0.887
+        },
+        {
+          "i": 14,
+          "text": "be",
+          "onset_s": 6.47,
+          "end_s": 6.85,
+          "probability": 0.995
+        },
+        {
+          "i": 15,
+          "text": "to",
+          "onset_s": 6.85,
+          "end_s": 7.65,
+          "probability": 0.977
+        },
+        {
+          "i": 16,
+          "text": "spend",
+          "onset_s": 7.65,
+          "end_s": 9.67,
+          "probability": 0.774
+        },
+        {
+          "i": 17,
+          "text": "more",
+          "onset_s": 9.67,
+          "end_s": 9.95,
+          "probability": 0.998
+        },
+        {
+          "i": 18,
+          "text": "time",
+          "onset_s": 9.95,
+          "end_s": 10.27,
+          "probability": 0.998
+        },
+        {
+          "i": 19,
+          "text": "on",
+          "onset_s": 10.27,
+          "end_s": 10.61,
+          "probability": 0.985
+        },
+        {
+          "i": 20,
+          "text": "planning",
+          "onset_s": 10.61,
+          "end_s": 11.93,
+          "probability": 0.953
+        },
+        {
+          "i": 21,
+          "text": "with",
+          "onset_s": 11.93,
+          "end_s": 12.17,
+          "probability": 0.989
+        },
+        {
+          "i": 22,
+          "text": "AI",
+          "onset_s": 12.17,
+          "end_s": 12.39,
+          "probability": 0.99
+        },
+        {
+          "i": 23,
+          "text": "and",
+          "onset_s": 12.39,
+          "end_s": 12.67,
+          "probability": 0.873
+        },
+        {
+          "i": 24,
+          "text": "more",
+          "onset_s": 12.67,
+          "end_s": 12.81,
+          "probability": 0.987
+        },
+        {
+          "i": 25,
+          "text": "time",
+          "onset_s": 12.81,
+          "end_s": 13.17,
+          "probability": 0.998
+        },
+        {
+          "i": 26,
+          "text": "on",
+          "onset_s": 13.17,
+          "end_s": 13.45,
+          "probability": 0.992
+        },
+        {
+          "i": 27,
+          "text": "closing",
+          "onset_s": 13.45,
+          "end_s": 13.73,
+          "probability": 0.994
+        },
+        {
+          "i": 28,
+          "text": "the",
+          "onset_s": 13.73,
+          "end_s": 13.93,
+          "probability": 0.891
+        },
+        {
+          "i": 29,
+          "text": "loop",
+          "onset_s": 13.93,
+          "end_s": 14.07,
+          "probability": 0.987
+        },
+        {
+          "i": 30,
+          "text": "with",
+          "onset_s": 14.07,
+          "end_s": 14.25,
+          "probability": 0.99
+        },
+        {
+          "i": 31,
+          "text": "AI",
+          "onset_s": 14.25,
+          "end_s": 14.49,
+          "probability": 0.995
+        },
+        {
+          "i": 32,
+          "text": "and",
+          "onset_s": 14.49,
+          "end_s": 14.63,
+          "probability": 0.305
+        },
+        {
+          "i": 33,
+          "text": "what",
+          "onset_s": 14.63,
+          "end_s": 14.73,
+          "probability": 0.99
+        },
+        {
+          "i": 34,
+          "text": "I",
+          "onset_s": 14.73,
+          "end_s": 14.83,
+          "probability": 0.985
+        },
+        {
+          "i": 35,
+          "text": "mean",
+          "onset_s": 14.83,
+          "end_s": 14.91,
+          "probability": 0.999
+        },
+        {
+          "i": 36,
+          "text": "by",
+          "onset_s": 14.91,
+          "end_s": 15.07,
+          "probability": 0.994
+        },
+        {
+          "i": 37,
+          "text": "that",
+          "onset_s": 15.07,
+          "end_s": 15.23,
+          "probability": 0.998
+        },
+        {
+          "i": 38,
+          "text": "is",
+          "onset_s": 15.23,
+          "end_s": 15.35,
+          "probability": 0.974
+        },
+        {
+          "i": 39,
+          "text": "most",
+          "onset_s": 15.35,
+          "end_s": 15.55,
+          "probability": 0.965
+        },
+        {
+          "i": 40,
+          "text": "creatives",
+          "onset_s": 15.55,
+          "end_s": 16.61,
+          "probability": 0.994
+        },
+        {
+          "i": 41,
+          "text": "do",
+          "onset_s": 16.61,
+          "end_s": 17.87,
+          "probability": 0.751
+        },
+        {
+          "i": 42,
+          "text": "tasks,",
+          "onset_s": 17.87,
+          "end_s": 18.15,
+          "probability": 0.837
+        },
+        {
+          "i": 43,
+          "text": "most",
+          "onset_s": 18.25,
+          "end_s": 18.31,
+          "probability": 0.275
+        },
+        {
+          "i": 44,
+          "text": "people",
+          "onset_s": 18.31,
+          "end_s": 18.53,
+          "probability": 0.998
+        },
+        {
+          "i": 45,
+          "text": "do",
+          "onset_s": 18.53,
+          "end_s": 18.79,
+          "probability": 0.987
+        },
+        {
+          "i": 46,
+          "text": "tasks",
+          "onset_s": 18.79,
+          "end_s": 19.23,
+          "probability": 0.999
+        },
+        {
+          "i": 47,
+          "text": "with",
+          "onset_s": 19.23,
+          "end_s": 19.51,
+          "probability": 0.992
+        },
+        {
+          "i": 48,
+          "text": "AI,",
+          "onset_s": 19.51,
+          "end_s": 19.71,
+          "probability": 0.993
+        },
+        {
+          "i": 49,
+          "text": "they",
+          "onset_s": 19.77,
+          "end_s": 19.91,
+          "probability": 0.99
+        },
+        {
+          "i": 50,
+          "text": "just",
+          "onset_s": 19.91,
+          "end_s": 20.11,
+          "probability": 0.997
+        },
+        {
+          "i": 51,
+          "text": "say",
+          "onset_s": 20.11,
+          "end_s": 20.43,
+          "probability": 0.994
+        },
+        {
+          "i": 52,
+          "text": "write",
+          "onset_s": 20.43,
+          "end_s": 21.73,
+          "probability": 0.706
+        },
+        {
+          "i": 53,
+          "text": "me",
+          "onset_s": 21.73,
+          "end_s": 22.05,
+          "probability": 0.997
+        },
+        {
+          "i": 54,
+          "text": "an",
+          "onset_s": 22.05,
+          "end_s": 22.87,
+          "probability": 0.993
+        },
+        {
+          "i": 55,
+          "text": "article",
+          "onset_s": 22.87,
+          "end_s": 23.31,
+          "probability": 0.999
+        },
+        {
+          "i": 56,
+          "text": "or",
+          "onset_s": 23.31,
+          "end_s": 23.59,
+          "probability": 0.817
+        },
+        {
+          "i": 57,
+          "text": "write,",
+          "onset_s": 23.59,
+          "end_s": 23.83,
+          "probability": 0.328
+        },
+        {
+          "i": 58,
+          "text": "draw",
+          "onset_s": 24.21,
+          "end_s": 25.53,
+          "probability": 0.77
+        },
+        {
+          "i": 59,
+          "text": "me",
+          "onset_s": 25.53,
+          "end_s": 25.79,
+          "probability": 0.987
+        },
+        {
+          "i": 60,
+          "text": "a",
+          "onset_s": 25.79,
+          "end_s": 26.91,
+          "probability": 0.977
+        },
+        {
+          "i": 61,
+          "text": "sketch",
+          "onset_s": 26.91,
+          "end_s": 27.29,
+          "probability": 0.952
+        },
+        {
+          "i": 62,
+          "text": "of",
+          "onset_s": 27.29,
+          "end_s": 28.75,
+          "probability": 0.947
+        },
+        {
+          "i": 63,
+          "text": "a",
+          "onset_s": 28.75,
+          "end_s": 28.85,
+          "probability": 0.974
+        },
+        {
+          "i": 64,
+          "text": "wireframe",
+          "onset_s": 28.85,
+          "end_s": 29.33,
+          "probability": 0.967
+        },
+        {
+          "i": 65,
+          "text": "for",
+          "onset_s": 29.33,
+          "end_s": 29.65,
+          "probability": 0.967
+        },
+        {
+          "i": 66,
+          "text": "this",
+          "onset_s": 29.65,
+          "end_s": 30.23,
+          "probability": 0.918
+        },
+        {
+          "i": 67,
+          "text": "task.",
+          "onset_s": 30.23,
+          "end_s": 30.79,
+          "probability": 0.999
+        },
+        {
+          "i": 68,
+          "text": "I",
+          "onset_s": 31.63,
+          "end_s": 32.15,
+          "probability": 0.99
+        },
+        {
+          "i": 69,
+          "text": "ask",
+          "onset_s": 32.15,
+          "end_s": 32.41,
+          "probability": 0.878
+        },
+        {
+          "i": 70,
+          "text": "all",
+          "onset_s": 32.41,
+          "end_s": 32.79,
+          "probability": 0.997
+        },
+        {
+          "i": 71,
+          "text": "creatives",
+          "onset_s": 32.79,
+          "end_s": 33.55,
+          "probability": 0.996
+        },
+        {
+          "i": 72,
+          "text": "that",
+          "onset_s": 33.55,
+          "end_s": 33.67,
+          "probability": 0.986
+        },
+        {
+          "i": 73,
+          "text": "I",
+          "onset_s": 33.67,
+          "end_s": 33.77,
+          "probability": 0.993
+        },
+        {
+          "i": 74,
+          "text": "would",
+          "onset_s": 33.77,
+          "end_s": 33.87,
+          "probability": 0.99
+        },
+        {
+          "i": 75,
+          "text": "work",
+          "onset_s": 33.87,
+          "end_s": 34.07,
+          "probability": 0.998
+        },
+        {
+          "i": 76,
+          "text": "with",
+          "onset_s": 34.07,
+          "end_s": 34.31,
+          "probability": 0.998
+        },
+        {
+          "i": 77,
+          "text": "to",
+          "onset_s": 34.31,
+          "end_s": 34.73,
+          "probability": 0.969
+        },
+        {
+          "i": 78,
+          "text": "spend",
+          "onset_s": 34.73,
+          "end_s": 35.69,
+          "probability": 0.996
+        },
+        {
+          "i": 79,
+          "text": "the",
+          "onset_s": 35.69,
+          "end_s": 36.07,
+          "probability": 0.996
+        },
+        {
+          "i": 80,
+          "text": "first",
+          "onset_s": 36.07,
+          "end_s": 36.31,
+          "probability": 0.998
+        },
+        {
+          "i": 81,
+          "text": "20%",
+          "onset_s": 36.31,
+          "end_s": 36.99,
+          "probability": 0.98
+        },
+        {
+          "i": 82,
+          "text": "of",
+          "onset_s": 36.99,
+          "end_s": 37.17,
+          "probability": 0.997
+        },
+        {
+          "i": 83,
+          "text": "their",
+          "onset_s": 37.17,
+          "end_s": 37.29,
+          "probability": 0.996
+        },
+        {
+          "i": 84,
+          "text": "time",
+          "onset_s": 37.29,
+          "end_s": 37.47,
+          "probability": 0.999
+        },
+        {
+          "i": 85,
+          "text": "planning",
+          "onset_s": 37.47,
+          "end_s": 37.81,
+          "probability": 0.996
+        },
+        {
+          "i": 86,
+          "text": "and",
+          "onset_s": 37.81,
+          "end_s": 38.45,
+          "probability": 0.639
+        },
+        {
+          "i": 87,
+          "text": "the",
+          "onset_s": 38.45,
+          "end_s": 38.53,
+          "probability": 0.993
+        },
+        {
+          "i": 88,
+          "text": "last",
+          "onset_s": 38.53,
+          "end_s": 38.71,
+          "probability": 0.999
+        },
+        {
+          "i": 89,
+          "text": "20%",
+          "onset_s": 38.71,
+          "end_s": 39.13,
+          "probability": 0.994
+        },
+        {
+          "i": 90,
+          "text": "of",
+          "onset_s": 39.13,
+          "end_s": 39.25,
+          "probability": 0.991
+        },
+        {
+          "i": 91,
+          "text": "their",
+          "onset_s": 39.25,
+          "end_s": 39.35,
+          "probability": 0.987
+        },
+        {
+          "i": 92,
+          "text": "time",
+          "onset_s": 39.35,
+          "end_s": 39.67,
+          "probability": 0.999
+        },
+        {
+          "i": 93,
+          "text": "closing",
+          "onset_s": 39.67,
+          "end_s": 40.31,
+          "probability": 0.986
+        },
+        {
+          "i": 94,
+          "text": "the",
+          "onset_s": 40.31,
+          "end_s": 40.53,
+          "probability": 0.998
+        },
+        {
+          "i": 95,
+          "text": "loop",
+          "onset_s": 40.53,
+          "end_s": 40.67,
+          "probability": 0.995
+        },
+        {
+          "i": 96,
+          "text": "and",
+          "onset_s": 40.67,
+          "end_s": 40.87,
+          "probability": 0.303
+        },
+        {
+          "i": 97,
+          "text": "by",
+          "onset_s": 40.87,
+          "end_s": 40.99,
+          "probability": 0.96
+        },
+        {
+          "i": 98,
+          "text": "that",
+          "onset_s": 40.99,
+          "end_s": 41.15,
+          "probability": 0.999
+        },
+        {
+          "i": 99,
+          "text": "I",
+          "onset_s": 41.15,
+          "end_s": 41.25,
+          "probability": 0.762
+        },
+        {
+          "i": 100,
+          "text": "mean",
+          "onset_s": 41.25,
+          "end_s": 41.39,
+          "probability": 0.999
+        },
+        {
+          "i": 101,
+          "text": "giving",
+          "onset_s": 41.39,
+          "end_s": 41.63,
+          "probability": 0.969
+        },
+        {
+          "i": 102,
+          "text": "the",
+          "onset_s": 41.63,
+          "end_s": 41.85,
+          "probability": 0.984
+        },
+        {
+          "i": 103,
+          "text": "AI",
+          "onset_s": 41.85,
+          "end_s": 42.05,
+          "probability": 0.961
+        },
+        {
+          "i": 104,
+          "text": "feedback",
+          "onset_s": 42.05,
+          "end_s": 42.47,
+          "probability": 0.997
+        },
+        {
+          "i": 105,
+          "text": "and",
+          "onset_s": 42.47,
+          "end_s": 43.23,
+          "probability": 0.961
+        },
+        {
+          "i": 106,
+          "text": "turning",
+          "onset_s": 43.23,
+          "end_s": 43.51,
+          "probability": 0.998
+        },
+        {
+          "i": 107,
+          "text": "that",
+          "onset_s": 43.51,
+          "end_s": 43.75,
+          "probability": 0.998
+        },
+        {
+          "i": 108,
+          "text": "feedback",
+          "onset_s": 43.75,
+          "end_s": 44.11,
+          "probability": 0.997
+        },
+        {
+          "i": 109,
+          "text": "into",
+          "onset_s": 44.11,
+          "end_s": 44.71,
+          "probability": 0.996
+        },
+        {
+          "i": 110,
+          "text": "an",
+          "onset_s": 44.71,
+          "end_s": 45.15,
+          "probability": 0.996
+        },
+        {
+          "i": 111,
+          "text": "automation,",
+          "onset_s": 45.15,
+          "end_s": 45.61,
+          "probability": 0.996
+        },
+        {
+          "i": 112,
+          "text": "a",
+          "onset_s": 45.61,
+          "end_s": 45.91,
+          "probability": 0.505
+        },
+        {
+          "i": 113,
+          "text": "skill",
+          "onset_s": 45.91,
+          "end_s": 46.19,
+          "probability": 0.955
+        },
+        {
+          "i": 114,
+          "text": "or",
+          "onset_s": 46.19,
+          "end_s": 47.29,
+          "probability": 0.729
+        },
+        {
+          "i": 115,
+          "text": "a",
+          "onset_s": 47.29,
+          "end_s": 48.45,
+          "probability": 0.94
+        },
+        {
+          "i": 116,
+          "text": "layer",
+          "onset_s": 48.45,
+          "end_s": 49.45,
+          "probability": 0.952
+        },
+        {
+          "i": 117,
+          "text": "that",
+          "onset_s": 49.45,
+          "end_s": 49.73,
+          "probability": 0.991
+        },
+        {
+          "i": 118,
+          "text": "can",
+          "onset_s": 49.73,
+          "end_s": 50.11,
+          "probability": 0.994
+        },
+        {
+          "i": 119,
+          "text": "improve",
+          "onset_s": 50.11,
+          "end_s": 51.09,
+          "probability": 0.995
+        },
+        {
+          "i": 120,
+          "text": "or",
+          "onset_s": 51.09,
+          "end_s": 51.47,
+          "probability": 0.642
+        },
+        {
+          "i": 121,
+          "text": "even",
+          "onset_s": 51.47,
+          "end_s": 51.65,
+          "probability": 0.977
+        },
+        {
+          "i": 122,
+          "text": "just",
+          "onset_s": 51.65,
+          "end_s": 51.85,
+          "probability": 0.981
+        },
+        {
+          "i": 123,
+          "text": "a",
+          "onset_s": 51.85,
+          "end_s": 52.03,
+          "probability": 0.913
+        },
+        {
+          "i": 124,
+          "text": "google",
+          "onset_s": 52.03,
+          "end_s": 52.41,
+          "probability": 0.36
+        },
+        {
+          "i": 125,
+          "text": "document",
+          "onset_s": 52.41,
+          "end_s": 52.89,
+          "probability": 0.991
+        },
+        {
+          "i": 126,
+          "text": "that",
+          "onset_s": 52.89,
+          "end_s": 53.45,
+          "probability": 0.819
+        },
+        {
+          "i": 127,
+          "text": "you",
+          "onset_s": 53.45,
+          "end_s": 53.53,
+          "probability": 0.997
+        },
+        {
+          "i": 128,
+          "text": "can",
+          "onset_s": 53.53,
+          "end_s": 53.67,
+          "probability": 0.997
+        },
+        {
+          "i": 129,
+          "text": "export",
+          "onset_s": 53.67,
+          "end_s": 54.05,
+          "probability": 0.987
+        },
+        {
+          "i": 130,
+          "text": "next",
+          "onset_s": 54.05,
+          "end_s": 54.31,
+          "probability": 0.302
+        },
+        {
+          "i": 131,
+          "text": "time",
+          "onset_s": 54.31,
+          "end_s": 54.63,
+          "probability": 0.995
+        },
+        {
+          "i": 132,
+          "text": "put",
+          "onset_s": 54.63,
+          "end_s": 54.81,
+          "probability": 0.628
+        },
+        {
+          "i": 133,
+          "text": "it",
+          "onset_s": 54.81,
+          "end_s": 54.93,
+          "probability": 0.926
+        },
+        {
+          "i": 134,
+          "text": "into",
+          "onset_s": 54.93,
+          "end_s": 55.19,
+          "probability": 0.951
+        },
+        {
+          "i": 135,
+          "text": "your",
+          "onset_s": 55.19,
+          "end_s": 55.31,
+          "probability": 0.986
+        },
+        {
+          "i": 136,
+          "text": "next",
+          "onset_s": 55.31,
+          "end_s": 55.55,
+          "probability": 0.996
+        },
+        {
+          "i": 137,
+          "text": "task",
+          "onset_s": 55.55,
+          "end_s": 56.03,
+          "probability": 0.993
+        },
+        {
+          "i": 138,
+          "text": "and",
+          "onset_s": 56.03,
+          "end_s": 56.95,
+          "probability": 0.772
+        },
+        {
+          "i": 139,
+          "text": "it",
+          "onset_s": 56.95,
+          "end_s": 57.05,
+          "probability": 0.984
+        },
+        {
+          "i": 140,
+          "text": "will",
+          "onset_s": 57.05,
+          "end_s": 57.17,
+          "probability": 0.928
+        },
+        {
+          "i": 141,
+          "text": "make",
+          "onset_s": 57.17,
+          "end_s": 57.37,
+          "probability": 0.991
+        },
+        {
+          "i": 142,
+          "text": "the",
+          "onset_s": 57.37,
+          "end_s": 58.17,
+          "probability": 0.921
+        },
+        {
+          "i": 143,
+          "text": "next",
+          "onset_s": 58.17,
+          "end_s": 58.33,
+          "probability": 0.997
+        },
+        {
+          "i": 144,
+          "text": "time",
+          "onset_s": 58.33,
+          "end_s": 58.53,
+          "probability": 0.993
+        },
+        {
+          "i": 145,
+          "text": "you",
+          "onset_s": 58.53,
+          "end_s": 58.65,
+          "probability": 0.991
+        },
+        {
+          "i": 146,
+          "text": "do",
+          "onset_s": 58.65,
+          "end_s": 58.73,
+          "probability": 0.993
+        },
+        {
+          "i": 147,
+          "text": "it",
+          "onset_s": 58.73,
+          "end_s": 58.85,
+          "probability": 0.985
+        },
+        {
+          "i": 148,
+          "text": "even",
+          "onset_s": 58.85,
+          "end_s": 59.05,
+          "probability": 0.987
+        },
+        {
+          "i": 149,
+          "text": "better.",
+          "onset_s": 59.05,
+          "end_s": 59.47,
+          "probability": 0.998
+        }
+      ],
+      "file_sha256": "97426e4252bee51831ba0f0d50ed81aab6d8f30ed358bb34fab7c34c26ab3ea3"
+    }
+  },
+  "ingested_on": "2026-11-29"
+}

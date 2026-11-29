@@ -1,0 +1,325 @@
+{
+ "schema_version": 2,
+ "piece_id": "lab-looks-walk-2026-11-29",
+ "format": "face-with-proof",
+ "theme": "makeyourmindup-v5",
+ "brand": {
+  "series": "mind.the.gap",
+  "captions": "house",
+  "body_logo": false,
+  "references": [
+   {
+    "id": "8ca0bd3d-454d-48fd-a2d1-98d0e5469779",
+    "card": "instagram_DfkCOCLt7KZ",
+    "for": [
+     "look",
+     "motion",
+     "captions"
+    ],
+    "drive_id": "1BfTNeNwSERAvHvtWSmEP9tONOP2jQqrq",
+    "takeaway": "His words: \"Really well-animated and strong speaker production ... The captions are very unique and well-designed, like an art director would do them.\""
+   }
+  ]
+ },
+ "signature": {
+  "hero": {
+   "device": "query_chip",
+   "status": "proven"
+  },
+  "opening_break": "his rule for creatives typed as he says it",
+  "finish_pack": "house_grain",
+  "sound_palette": "house-v1",
+  "variants": {}
+ },
+ "objects": [
+  {
+   "obj": "tips",
+   "device": "query_chip",
+   "meaning": "what he says, typed as he says it (lab only; every look here takes devices off)",
+   "persist": {
+    "from_beat": "hook",
+    "to_beat": "hook"
+   },
+   "params": {
+    "text": "First 20%: planning"
+   }
+  },
+  {
+   "obj": "tasks",
+   "device": "query_chip",
+   "meaning": "what he says, typed as he says it (lab only; every look here takes devices off)",
+   "persist": {
+    "from_beat": "face",
+    "to_beat": "face"
+   },
+   "params": {
+    "text": "Last 20%: closing the loop"
+   }
+  },
+  {
+   "obj": "plan",
+   "device": "query_chip",
+   "meaning": "what he says, typed as he says it (lab only; every look here takes devices off)",
+   "persist": {
+    "from_beat": "proof",
+    "to_beat": "proof"
+   },
+   "params": {
+    "text": "Feedback, then a skill"
+   }
+  },
+  {
+   "obj": "loop",
+   "device": "query_chip",
+   "meaning": "what he says, typed as he says it (lab only; every look here takes devices off)",
+   "persist": {
+    "from_beat": "close",
+    "to_beat": "close"
+   },
+   "params": {
+    "text": "Next time, better"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "id": "take-2026-11-29-walk",
+   "kind": "recording",
+   "origin": "capture",
+   "path": "dji_export_20261129_200307_1795983203288_editor.mp4",
+   "licence": "Krish's own recording",
+   "sha256": "3a3b1718051122341fee41005fa569d07e79c8c48d2bea874e576f88dbcc2fff"
+  }
+ ],
+ "audio": {
+  "master": "take",
+  "sfx_kit": "house-v1",
+  "bed": {
+   "ledger_id": "aspire",
+   "mode": "episode_bed",
+   "under_vo_lu": -30
+  }
+ },
+ "cuts": {
+  "short": {
+   "aspect": "9:16",
+   "take": "walk-1129",
+   "max_s": 35,
+   "excerpt": true,
+   "edit": {
+    "remove": [],
+    "speed": 1
+   },
+   "captions": {
+    "region": "default",
+    "emphasis": []
+   },
+   "beats": [
+    {
+     "id": "hook",
+     "role": "hook",
+     "span": {
+      "from_w": 0,
+      "to_w": 16
+     },
+     "viewer_task": "locate_story",
+     "layout": "P1",
+     "point": "his line as he walks",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "tips"
+     ],
+     "events": [
+      {
+       "at_w": 0,
+       "obj": "tips",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 4,
+       "obj": "tips",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 8,
+       "obj": "tips",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 12,
+       "obj": "tips",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "face",
+     "role": "bridge",
+     "span": {
+      "from_w": 17,
+      "to_w": 27
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "his line as he walks",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "tasks"
+     ],
+     "events": [
+      {
+       "at_w": 17,
+       "obj": "tasks",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 20,
+       "obj": "tasks",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 23,
+       "obj": "tasks",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "proof",
+     "role": "payoff",
+     "span": {
+      "from_w": 28,
+      "to_w": 40
+     },
+     "viewer_task": "understand_mechanism",
+     "layout": "P1",
+     "point": "his line as he walks",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "plan"
+     ],
+     "events": [
+      {
+       "at_w": 28,
+       "obj": "plan",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 32,
+       "obj": "plan",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 36,
+       "obj": "plan",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "close",
+     "role": "bridge",
+     "span": {
+      "from_w": 41,
+      "to_w": 82
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "his line as he walks",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "loop"
+     ],
+     "events": [
+      {
+       "at_w": 41,
+       "obj": "loop",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 46,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 51,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 56,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 61,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 66,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 71,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 76,
+       "obj": "loop",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    }
+   ]
+  }
+ },
+ "approvals": [],
+ "style": {
+  "captions": {
+   "theme": "house-v5",
+   "placement": "lower",
+   "reason": "the house caption theme, for the lab looks (config/ve/lab.json)"
+  },
+  "layout": {
+   "mode": "band",
+   "reason": "the band staging as the lab piece's own; each look sets its own (config/ve/lab.json looks)"
+  },
+  "experiment": {
+   "name": "lab-looks-walk-2026-11-29",
+   "reason": "the lab looks of 29 Nov 2026 (config/ve/lab.json looks) on his walk-and-talk take; nothing here reaches a piece"
+  }
+ }
+}

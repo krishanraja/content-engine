@@ -1,0 +1,611 @@
+{
+  "schema": "ve-edl/1",
+  "piece": "lab-looks-wide-2026-11-29",
+  "cut": "short",
+  "aspect": "9:16",
+  "fps": 30,
+  "edit": {
+    "remove": [],
+    "speed": 1
+  },
+  "speed": 1,
+  "crossfade_ms": 30.0,
+  "rule": {
+    "min_gap_ms": 80.0,
+    "clearance_ms": 30.0,
+    "crossfade_ms": [
+      20.0,
+      40.0
+    ],
+    "aligners": "both"
+  },
+  "script_sha256": "a91556bc5fbbf88165317d8d11ba2e6fe0bb3c247be0e9c4c430136e04f145b0",
+  "takes": {
+    "wide-1129": {
+      "media": {
+        "path": "/home/user/content-engine/.cache/recordings/Which of your habits will cost you your job once AI is at work   short cut.mp4",
+        "sha256": "b6ab457a66b423d37ed86b4819932438f55f97642cb23229f69b1dce9620a503",
+        "duration_s": 23.69,
+        "video": {
+          "avg_rate": 23.997757,
+          "house_rate": 24,
+          "laid": "even",
+          "lay_offset_s": 0.016851,
+          "jitter_p95_ms": 8.0,
+          "max_offset_ms": 16.85,
+          "rotation": 0,
+          "transfer": "bt709",
+          "hdr": null,
+          "primaries": "bt709",
+          "pix_fmt": "yuv420p",
+          "bit_depth": 8,
+          "width": 1080,
+          "height": 1920
+        },
+        "frame": {
+          "width": 1080,
+          "height": 1920
+        }
+      },
+      "aligners": [
+        "faster-whisper:small.en",
+        "faster-whisper:medium.en"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": 1,
+      "text": "Here's three habits that are getting people fired.",
+      "take": "wide-1129",
+      "from_w": 0,
+      "to_w": 7,
+      "unconfirmed_words": 0
+    },
+    {
+      "line": 2,
+      "text": "Number one, waiting to be told what to do when the AI never waits.",
+      "take": "wide-1129",
+      "from_w": 8,
+      "to_w": 21,
+      "unconfirmed_words": 2
+    },
+    {
+      "line": 3,
+      "text": "Number two, forwarding AI work that you haven't read because your name's on it now.",
+      "take": "wide-1129",
+      "from_w": 22,
+      "to_w": 36,
+      "unconfirmed_words": 1
+    },
+    {
+      "line": 4,
+      "text": "Number three, saying the computer said so because that's basically writing your own resignation letter.",
+      "take": "wide-1129",
+      "from_w": 37,
+      "to_w": 51,
+      "unconfirmed_words": 0
+    }
+  ],
+  "segments": [
+    {
+      "take": "wide-1129",
+      "src_in_s": 0.41,
+      "src_out_s": 22.13,
+      "out_in_s": 0.0,
+      "out_out_s": 21.72,
+      "first_word": 0,
+      "last_word": 51,
+      "frames": 652
+    }
+  ],
+  "joins": [],
+  "words": [
+    {
+      "w": 0,
+      "word": "Here's",
+      "onset_s": 0.2567,
+      "end_s": 0.88,
+      "take": "wide-1129",
+      "heard_onset_s": 0.12,
+      "b_onset_s": 0.12,
+      "b_end_s": 0.98
+    },
+    {
+      "w": 1,
+      "word": "three",
+      "onset_s": 0.88,
+      "end_s": 1.34,
+      "take": "wide-1129",
+      "b_onset_s": 0.98,
+      "b_end_s": 1.36
+    },
+    {
+      "w": 2,
+      "word": "habits",
+      "onset_s": 1.34,
+      "end_s": 1.72,
+      "take": "wide-1129",
+      "b_onset_s": 1.36,
+      "b_end_s": 1.82
+    },
+    {
+      "w": 3,
+      "word": "that",
+      "onset_s": 1.72,
+      "end_s": 2.02,
+      "take": "wide-1129",
+      "b_onset_s": 1.82,
+      "b_end_s": 2.02
+    },
+    {
+      "w": 4,
+      "word": "are",
+      "onset_s": 2.02,
+      "end_s": 2.08,
+      "take": "wide-1129",
+      "b_onset_s": 2.02,
+      "b_end_s": 2.22
+    },
+    {
+      "w": 5,
+      "word": "getting",
+      "onset_s": 2.08,
+      "end_s": 2.22,
+      "take": "wide-1129",
+      "b_onset_s": 2.22,
+      "b_end_s": 2.26
+    },
+    {
+      "w": 6,
+      "word": "people",
+      "onset_s": 2.22,
+      "end_s": 2.58,
+      "take": "wide-1129",
+      "b_onset_s": 2.26,
+      "b_end_s": 2.58
+    },
+    {
+      "w": 7,
+      "word": "fired.",
+      "onset_s": 2.58,
+      "end_s": 3.04,
+      "take": "wide-1129",
+      "b_onset_s": 2.58,
+      "b_end_s": 3.14
+    },
+    {
+      "w": 8,
+      "word": "Number",
+      "onset_s": 3.86,
+      "end_s": 3.86,
+      "take": "wide-1129",
+      "b_onset_s": 3.84,
+      "b_end_s": 3.92
+    },
+    {
+      "w": 9,
+      "word": "one,",
+      "onset_s": 3.86,
+      "end_s": 4.28,
+      "take": "wide-1129",
+      "b_onset_s": 3.92,
+      "b_end_s": 4.34
+    },
+    {
+      "w": 10,
+      "word": "waiting",
+      "onset_s": 5.2233,
+      "end_s": 5.44,
+      "take": "wide-1129",
+      "heard_onset_s": 5.14,
+      "b_onset_s": 5.1,
+      "b_end_s": 5.54
+    },
+    {
+      "w": 11,
+      "word": "to",
+      "onset_s": 5.44,
+      "end_s": 5.76,
+      "take": "wide-1129",
+      "b_onset_s": 5.54,
+      "b_end_s": 5.78
+    },
+    {
+      "w": 12,
+      "word": "be",
+      "onset_s": 5.76,
+      "end_s": 5.86,
+      "take": "wide-1129",
+      "b_onset_s": 5.78,
+      "b_end_s": 5.92
+    },
+    {
+      "w": 13,
+      "word": "told",
+      "onset_s": 5.86,
+      "end_s": 6.06,
+      "take": "wide-1129",
+      "b_onset_s": 5.92,
+      "b_end_s": 6.1
+    },
+    {
+      "w": 14,
+      "word": "what",
+      "onset_s": 6.06,
+      "end_s": 6.26,
+      "take": "wide-1129",
+      "b_onset_s": 6.1,
+      "b_end_s": 6.3
+    },
+    {
+      "w": 15,
+      "word": "to",
+      "onset_s": 6.26,
+      "end_s": 6.44,
+      "take": "wide-1129",
+      "b_onset_s": 6.3,
+      "b_end_s": 6.46
+    },
+    {
+      "w": 16,
+      "word": "do",
+      "onset_s": 6.44,
+      "end_s": 6.64,
+      "take": "wide-1129",
+      "b_onset_s": 6.46,
+      "b_end_s": 6.7
+    },
+    {
+      "w": 17,
+      "word": "when",
+      "onset_s": 6.64,
+      "end_s": 6.98,
+      "take": "wide-1129",
+      "b_onset_s": 6.7,
+      "b_end_s": 7.0
+    },
+    {
+      "w": 18,
+      "word": "the",
+      "onset_s": 6.98,
+      "end_s": 7.16,
+      "take": "wide-1129"
+    },
+    {
+      "w": 19,
+      "word": "AI",
+      "onset_s": 7.16,
+      "end_s": 7.26,
+      "take": "wide-1129"
+    },
+    {
+      "w": 20,
+      "word": "never",
+      "onset_s": 7.26,
+      "end_s": 7.52,
+      "take": "wide-1129",
+      "b_onset_s": 7.32,
+      "b_end_s": 7.54
+    },
+    {
+      "w": 21,
+      "word": "waits.",
+      "onset_s": 7.52,
+      "end_s": 7.82,
+      "take": "wide-1129",
+      "b_onset_s": 7.54,
+      "b_end_s": 7.96
+    },
+    {
+      "w": 22,
+      "word": "Number",
+      "onset_s": 8.96,
+      "end_s": 9.06,
+      "take": "wide-1129",
+      "b_onset_s": 8.98,
+      "b_end_s": 9.1
+    },
+    {
+      "w": 23,
+      "word": "two,",
+      "onset_s": 9.06,
+      "end_s": 9.38,
+      "take": "wide-1129",
+      "b_onset_s": 9.1,
+      "b_end_s": 9.44
+    },
+    {
+      "w": 24,
+      "word": "forwarding",
+      "onset_s": 10.1,
+      "end_s": 10.1,
+      "take": "wide-1129"
+    },
+    {
+      "w": 25,
+      "word": "AI",
+      "onset_s": 10.59,
+      "end_s": 10.8,
+      "take": "wide-1129",
+      "heard_onset_s": 10.1,
+      "b_onset_s": 10.12,
+      "b_end_s": 10.86
+    },
+    {
+      "w": 26,
+      "word": "work",
+      "onset_s": 10.8,
+      "end_s": 11.18,
+      "take": "wide-1129",
+      "b_onset_s": 10.86,
+      "b_end_s": 11.2
+    },
+    {
+      "w": 27,
+      "word": "that",
+      "onset_s": 11.18,
+      "end_s": 11.44,
+      "take": "wide-1129",
+      "b_onset_s": 11.2,
+      "b_end_s": 11.48
+    },
+    {
+      "w": 28,
+      "word": "you",
+      "onset_s": 11.44,
+      "end_s": 11.64,
+      "take": "wide-1129",
+      "b_onset_s": 11.48,
+      "b_end_s": 11.68
+    },
+    {
+      "w": 29,
+      "word": "haven't",
+      "onset_s": 11.64,
+      "end_s": 11.92,
+      "take": "wide-1129",
+      "b_onset_s": 11.68,
+      "b_end_s": 11.96
+    },
+    {
+      "w": 30,
+      "word": "read",
+      "onset_s": 11.92,
+      "end_s": 12.14,
+      "take": "wide-1129",
+      "b_onset_s": 11.96,
+      "b_end_s": 12.16
+    },
+    {
+      "w": 31,
+      "word": "because",
+      "onset_s": 12.14,
+      "end_s": 12.6,
+      "take": "wide-1129",
+      "b_onset_s": 12.16,
+      "b_end_s": 12.66
+    },
+    {
+      "w": 32,
+      "word": "your",
+      "onset_s": 12.6,
+      "end_s": 13.22,
+      "take": "wide-1129",
+      "b_onset_s": 12.66,
+      "b_end_s": 13.22
+    },
+    {
+      "w": 33,
+      "word": "name's",
+      "onset_s": 13.22,
+      "end_s": 13.52,
+      "take": "wide-1129",
+      "b_onset_s": 13.22,
+      "b_end_s": 13.56
+    },
+    {
+      "w": 34,
+      "word": "on",
+      "onset_s": 13.52,
+      "end_s": 13.64,
+      "take": "wide-1129",
+      "b_onset_s": 13.56,
+      "b_end_s": 13.64
+    },
+    {
+      "w": 35,
+      "word": "it",
+      "onset_s": 13.64,
+      "end_s": 13.76,
+      "take": "wide-1129",
+      "b_onset_s": 13.64,
+      "b_end_s": 13.78
+    },
+    {
+      "w": 36,
+      "word": "now.",
+      "onset_s": 13.76,
+      "end_s": 14.02,
+      "take": "wide-1129",
+      "b_onset_s": 13.78,
+      "b_end_s": 14.2
+    },
+    {
+      "w": 37,
+      "word": "Number",
+      "onset_s": 15.0567,
+      "end_s": 15.16,
+      "take": "wide-1129",
+      "heard_onset_s": 15.0,
+      "b_onset_s": 14.92,
+      "b_end_s": 15.2
+    },
+    {
+      "w": 38,
+      "word": "three,",
+      "onset_s": 15.16,
+      "end_s": 15.52,
+      "take": "wide-1129",
+      "b_onset_s": 15.2,
+      "b_end_s": 15.54
+    },
+    {
+      "w": 39,
+      "word": "saying",
+      "onset_s": 16.09,
+      "end_s": 16.36,
+      "take": "wide-1129",
+      "heard_onset_s": 15.98,
+      "b_onset_s": 16.08,
+      "b_end_s": 16.42
+    },
+    {
+      "w": 40,
+      "word": "the",
+      "onset_s": 16.36,
+      "end_s": 16.62,
+      "take": "wide-1129",
+      "b_onset_s": 16.42,
+      "b_end_s": 16.66
+    },
+    {
+      "w": 41,
+      "word": "computer",
+      "onset_s": 16.62,
+      "end_s": 17.08,
+      "take": "wide-1129",
+      "b_onset_s": 16.66,
+      "b_end_s": 17.18
+    },
+    {
+      "w": 42,
+      "word": "said",
+      "onset_s": 17.08,
+      "end_s": 17.46,
+      "take": "wide-1129",
+      "b_onset_s": 17.18,
+      "b_end_s": 17.48
+    },
+    {
+      "w": 43,
+      "word": "so",
+      "onset_s": 17.46,
+      "end_s": 17.78,
+      "take": "wide-1129",
+      "b_onset_s": 17.48,
+      "b_end_s": 17.78
+    },
+    {
+      "w": 44,
+      "word": "because",
+      "onset_s": 17.78,
+      "end_s": 18.2,
+      "take": "wide-1129",
+      "b_onset_s": 17.78,
+      "b_end_s": 18.24
+    },
+    {
+      "w": 45,
+      "word": "that's",
+      "onset_s": 18.9567,
+      "end_s": 19.14,
+      "take": "wide-1129",
+      "heard_onset_s": 18.2,
+      "b_onset_s": 18.24,
+      "b_end_s": 19.22
+    },
+    {
+      "w": 46,
+      "word": "basically",
+      "onset_s": 19.14,
+      "end_s": 19.66,
+      "take": "wide-1129",
+      "b_onset_s": 19.22,
+      "b_end_s": 19.64
+    },
+    {
+      "w": 47,
+      "word": "writing",
+      "onset_s": 19.66,
+      "end_s": 19.94,
+      "take": "wide-1129",
+      "b_onset_s": 19.64,
+      "b_end_s": 20.0
+    },
+    {
+      "w": 48,
+      "word": "your",
+      "onset_s": 19.94,
+      "end_s": 20.22,
+      "take": "wide-1129",
+      "b_onset_s": 20.0,
+      "b_end_s": 20.24
+    },
+    {
+      "w": 49,
+      "word": "own",
+      "onset_s": 20.22,
+      "end_s": 20.4,
+      "take": "wide-1129",
+      "b_onset_s": 20.24,
+      "b_end_s": 20.42
+    },
+    {
+      "w": 50,
+      "word": "resignation",
+      "onset_s": 20.4,
+      "end_s": 20.82,
+      "take": "wide-1129",
+      "b_onset_s": 20.42,
+      "b_end_s": 20.92
+    },
+    {
+      "w": 51,
+      "word": "letter.",
+      "onset_s": 20.82,
+      "end_s": 21.2,
+      "take": "wide-1129",
+      "b_onset_s": 20.92,
+      "b_end_s": 21.22
+    }
+  ],
+  "flubs_removed": [],
+  "unscripted_kept": [],
+  "sounded_wrong": [
+    {
+      "line": 3,
+      "take": "wide-1129",
+      "word": "AI",
+      "src_s": 10.51,
+      "why": [
+        "3.1x his usual length"
+      ]
+    },
+    {
+      "line": 4,
+      "take": "wide-1129",
+      "word": "that's",
+      "src_s": 18.61,
+      "why": [
+        "2.96x his usual length"
+      ]
+    }
+  ],
+  "listen": {
+    "wide-1129": {
+      "ears": [
+        "voicing"
+      ],
+      "events": {
+        "unworded:guard": 1
+      }
+    }
+  },
+  "duration_s": 21.72,
+  "duration_frames": 652,
+  "conformed": {
+    "picture": "conformed.short.mp4",
+    "dialogue": "dialogue.short.wav"
+  }
+}
