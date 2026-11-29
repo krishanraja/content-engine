@@ -1,5 +1,5 @@
 {
- "_about": "The ideas board for the week of 7 December 2026, steps 1 to 7 of plan-week, run in a Claude Code session on 27 November 2026 (Krish asked for it in the session; the Sunday ideas workflow had failed its gate five runs running). Researched with web search and web fetch; the turn's shared web-search budget ran out part-way, so later research read outlet and vendor pages directly. Drive and Firecrawl were not used, so the Cold Ideas & Inspo folder was not read. Reddit could not be read for the meme templates (HTTP 403 from r/MemeTemplatesOfficial and r/memes), and Apify was not run (no paid run without his approval of that run). Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-27; the patterns lean on older posts. Re-run of Wednesday and Friday on 28 November 2026 by the Sunday ideas workflow (GitHub Actions): Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-28; the patterns lean on older posts.",
+ "_about": "The ideas board for the week of 7 December 2026, steps 1 to 7 of plan-week, run in a Claude Code session on 27 November 2026 (Krish asked for it in the session; the Sunday ideas workflow had failed its gate five runs running). Researched with web search and web fetch; the turn's shared web-search budget ran out part-way, so later research read outlet and vendor pages directly. Drive and Firecrawl were not used, so the Cold Ideas & Inspo folder was not read. Reddit could not be read for the meme templates (HTTP 403 from r/MemeTemplatesOfficial and r/memes), and Apify was not run (no paid run without his approval of that run). Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-27; the patterns lean on older posts. Re-run of Wednesday and Friday on 28 November 2026 by the Sunday ideas workflow (GitHub Actions): Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-28; the patterns lean on older posts. Whole-board run of 29 November 2026 by the Sunday ideas workflow (GitHub Actions), which kept every unanswered option that passed and fixed or replaced the rest: Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-11-29; the patterns lean on older posts.",
  "week_start": "2026-12-07",
  "checked_on": "2026-11-27",
  "days": {
@@ -276,7 +276,7 @@
      "humour_unread": true
     },
     "lens": {
-     "subject": "business",
+     "subject": "both",
      "who": "Symphonic",
      "under_the_hood": "A music distributor is turning its catalogue into licensed AI training data, paid as a fee plus a revenue share at a rate nobody has published."
     }
@@ -578,101 +578,6 @@
      "humour_unread": true,
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     }
-   },
-   {
-    "id": "076c5675-4aee-4ad0-b400-6b10188fdb59",
-    "source_kind": "engine",
-    "source_tag": "trade_press",
-    "so_what": "A music producer can now click one sung word and put an effect on just that word, because the plugin turns the vocal into typed lyrics first, so any singer or producer knows the edit that took an afternoon is now a selection.",
-    "story": "iZotope released Nectar 5, its vocal plugin for music producers, on 24 November 2026 at an introductory $179 until 7 December, then $249. Its Moments module transcribes the sung lyrics in the edit window, so a producer selects a word or phrase and adds up to seven effects to it, and its Vocal Assistant listens to part of the vocal and designs a processing chain.",
-    "why_now": "MusicRadar, 24 Nov 2026.",
-    "fact": "MusicRadar, 24 Nov 2026: \"Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.\"; \"This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.\"; introductory price $179 until 7 December, then $249.",
-    "source": {
-     "label": "iZotope, Nectar product page (Nov 2026)",
-     "url": "https://www.izotope.com/en/products/nectar.html",
-     "kind": "original"
-    },
-    "sources": [
-     {
-      "label": "MusicRadar, Nectar 5 adds effects one word at a time (24 Nov 2026)",
-      "url": "https://www.musicradar.com/music-tech/izotopes-nectar-5-introduces-a-clever-new-way-to-add-effects-to-vocals-one-word-at-a-time"
-     },
-     {
-      "label": "iZotope, Introducing Nectar 5 (Nov 2026)",
-      "url": "https://izotope.com/community/blog/introducing-izotope-nectar-5"
-     }
-    ],
-    "first_reported": "https://www.izotope.com/en/products/nectar.html",
-    "beats": [
-     "Click a sung word, and only that word gets the echo.",
-     "How: the plugin writes the vocal out as lyrics first.",
-     "Speech-to-text, pointed at singing.",
-     "The Vocal Assistant that builds the whole chain from a listen.",
-     "What this shows about where a mix engineer's hours go."
-    ],
-    "pitch": {
-     "question": "What changes when a vocal becomes words you can click?",
-     "headline": "This plugin types out your song so you can put an echo on one word.",
-     "hook": "iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.",
-     "examples": [
-      "Up to seven effects on one selected word.",
-      "A Vocal Assistant that designs a processing chain from a listen.",
-      "$179 until 7 December, then $249."
-     ],
-     "chain": [
-      "A vocal is one long wave on a screen.",
-      "Finding one word in it means scrubbing back and forth.",
-      "Nectar 5 runs speech-to-text on the singing.",
-      "The lyrics appear in the edit window, lined up with the wave.",
-      "Click a word, and the effect lands on that slice only.",
-      "The fiddly hour becomes one click."
-     ],
-     "take": "What this shows is that once a song is text, editing it starts to work like editing a document. Which part of a producer's craft was really the search?"
-    },
-    "style": {
-     "script": "fry-explainer",
-     "production": "voice-led-pictures",
-     "experiment": {
-      "format": "everyday-debate",
-      "why": "A singer and a producer argue over one word of a chorus, and the plugin settles it with a click."
-     }
-    },
-    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: What changes when a vocal becomes words you can click? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 13 November to 7 December 2026 on: iZotope Nectar 5, its Moments module and Vocal Assistant, how the transcription works on singing, its price, and what producers and engineers have said. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built, and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
-    "shape": "story",
-    "dive": "Nectar 5 turns a sung vocal into time-stamped lyrics, so an effect can be placed on a selected word instead of a stretch of waveform.",
-    "aim": "utility",
-    "funny": "Music software has finally learned to read lyrics, mainly so it can put reverb on the one word you kept mumbling.",
-    "lookalike": {
-     "pattern": "tool-unlock",
-     "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
-     "our_take": "The post listed free generations; we open up one music tool to show the trick underneath, speech-to-text aimed at a singer."
-    },
-    "lens": {
-     "subject": "creator",
-     "who": "music producers",
-     "under_the_hood": "The plugin runs speech recognition on the singing and lines the words up with the audio, so an edit can target a word."
-    },
-    "story_score": {
-     "total": 66.3,
-     "axes": {
-      "whys": 7,
-      "scale": 4.0,
-      "unique_angle": 5.94,
-      "absurdity_humour": null,
-      "fun_consume": 6.0,
-      "fun_produce": 8.0,
-      "fit": 10,
-      "named_thing": 10
-     },
-     "type": "hero_wed",
-     "floors_failed": [
-      "a hero reaches five whys, documented plus labelled inferred"
-     ],
-     "rubric_version": "story-score/1",
-     "at": "2026-11-28T16:05:44+00:00",
-     "humour_unread": true,
-     "thin_week": "a thin week: only two options passed every floor after a second gather"
-    }
    }
   ],
   "fri": [
@@ -872,193 +777,72 @@
     }
    },
    {
-    "id": "46dd71d0-6787-4bda-bd6c-b0e2bc4abca2",
+    "id": "acb58370-aaca-4040-9c13-83f227a628ec",
     "source_kind": "engine",
-    "source_tag": "company",
-    "so_what": "The AI avatar sold to video creators as 84.4% indistinguishable from real was picked as the real clip 42.2% of the time in its maker's own test, so any creator weighing an AI double knows how that headline number is built.",
-    "story": "HeyGen released Avatar 6 on 17 November 2026, a model that turns a photo or a short clip plus an audio track into a talking video for creators. Its research page explains its headline: shown real footage and Avatar 6 side by side, raters picked Avatar 6 as the real one 42.2% of the time across 270 answers, which HeyGen scores as 84.4% of the way to a coin toss. Shown one clip at a time, 65.1% of Avatar 6 clips were judged real against 78.9% of real recordings.",
-    "why_now": "HeyGen, 17 Nov 2026.",
-    "fact": "HeyGen Research, 17 Nov 2026: \"Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.\" and \"50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.\"; one clip at a time, 65.1% of Avatar 6 clips judged real against 78.9% of real recordings.",
+    "source_tag": "trade_press",
+    "so_what": "China's biggest music streaming company told investors AI songs are a negligible and falling share of listening, while it filters them and sues over them, so any label, distributor or musician weighing the AI song flood knows the 'nobody listens' line is partly a gate the platform built.",
+    "story": "On its third-quarter 2026 earnings call on 17 November, Tencent Music Entertainment, owner of QQ Music, Kugou and Kuwo, said streams of AI-generated songs remain negligible with a declining share of listening. Executive Chairman Cussion Pang said users are becoming more selective as AI makes supply more abundant, and Tencent Music said it filters low-quality AI tracks and takes legal action over infringing ones. It gave no figure for the share.",
+    "why_now": "Tencent Music Q3 2026 earnings call, 17 Nov 2026 (Music Business Worldwide and Digital Music News, 17 Nov 2026).",
+    "fact": "Music Business Worldwide, 17 Nov 2026: \"Streams from AI-generated songs remain very low and with a declining trend.\"; Digital Music News, 17 Nov 2026: \"As a result, AI content stream volumes remain negligible, with a declining share of listening, while high-quality, differentiated content continues to gain traction.\"; no share figure was given.",
     "source": {
-     "label": "HeyGen Research, Avatar 6 model report (17 Nov 2026)",
-     "url": "https://www.heygen.com/research/avatar-6-model",
+     "label": "Music Business Worldwide, Tencent Music says AI content streams are negligible, as it takes legal action over AI infringement (17 Nov 2026)",
+     "url": "https://www.musicbusinessworldwide.com/tencent-music-says-ai-content-streams-are-negligible-as-it-takes-legal-action-over-ai-infringement/",
      "kind": "original"
     },
     "sources": [
      {
-      "label": "Unite.AI, HeyGen Avatar 6 (Nov 2026)",
-      "url": "https://www.unite.ai/?p=522488"
-     },
-     {
-      "label": "OrcaRouter, HeyGen Avatar 6 launch (Nov 2026)",
-      "url": "https://www.orcarouter.ai/blog/heygen-avatar-6-launch"
-     },
-     {
-      "label": "HeyGen, Avatar 6 model page (Nov 2026)",
-      "url": "https://www.heygen.com/models/heygen-avatar-6"
+      "label": "Digital Music News, Tencent Music says AI music consumption is negligible and declining across its platforms (17 Nov 2026)",
+      "url": "https://www.digitalmusicnews.com/2026/11/17/tencent-music-ai-consumption-comments/"
      }
     ],
-    "first_reported": "https://www.heygen.com/research/avatar-6-model",
+    "first_reported": "https://www.musicbusinessworldwide.com/tencent-music-says-ai-content-streams-are-negligible-as-it-takes-legal-action-over-ai-infringement/",
     "beats": [
-     "84.4% indistinguishable, says the launch.",
-     "42.2%: how often raters picked the avatar as real.",
-     "How a coin toss becomes a percentage.",
-     "One clip at a time: 65.1% against 78.9%.",
-     "What this shows about the numbers a creator is sold."
+     "Negligible: the word China's biggest music app used for AI songs.",
+     "Two reasons given at once: listeners choosing, and its own filters.",
+     "How the gate works: filtering, labelling and lawsuits.",
+     "Why it holds AI songs down: subscription money, in its own words.",
+     "What this shows about a market share that a platform helps decide."
     ],
     "pitch": {
-     "question": "When an AI double is sold as 84.4% indistinguishable, what was actually measured?",
-     "headline": "HeyGen's 84.4% real avatar was picked as real 42.2% of the time.",
-     "hook": "HeyGen says its new Avatar 6 is 84.4% indistinguishable from real video, and its own research page shows raters picked it as the real clip 42.2% of the time.",
+     "question": "When a streaming giant says nobody listens to AI songs, how much of that is listeners and how much is its own filter?",
+     "headline": "China's biggest music app says AI songs are 'negligible'. It also filters them out.",
+     "hook": "Tencent Music told investors on 17 November that streams of AI-generated songs are negligible and falling, in the same breath as saying it filters low-quality AI tracks and sues over infringing ones.",
      "examples": [
-      "42.2% picked as real, across 270 answers.",
-      "Doubled against a 50% coin toss: 84.4%.",
-      "One clip at a time: 65.1% for the avatar, 78.9% for real recordings."
+      "\"Negligible, with a declining share of listening\", with no figure given.",
+      "Filtering of low-quality AI tracks, and legal action over infringing ones.",
+      "Listeners \"becoming more selective\", says its chairman."
      ],
      "chain": [
-      "Show people two clips: one real, one avatar.",
-      "Ask which is real.",
-      "If they cannot tell, they guess right half the time.",
-      "They picked the avatar as real 42.2% of the time.",
-      "HeyGen divides 42.2 by 50 and calls it 84.4%.",
-      "Shown alone, real recordings still win, 78.9% to 65.1%."
+      "AI can make songs faster than anyone can hear them.",
+      "Those songs land on streaming apps.",
+      "Tencent Music runs China's biggest ones.",
+      "It filters low-quality AI tracks and sues over copies.",
+      "Then it tells investors hardly anyone plays AI songs.",
+      "So the share it reports is partly a share it shapes."
      ],
-     "take": "What this shows is that a realism score can be a true number that sounds bigger than the test. When you are sold an AI double, which number are you being shown?"
+     "take": "What this shows is that 'nobody listens to AI music' can be a fact about the gate as much as about the ears. If the filter came off, who would be listening?"
     },
     "style": {
      "script": "everyday-debate",
-     "production": "receipt-animation",
+     "production": "voice-led-pictures",
      "experiment": {
-      "format": "fry-explainer",
-      "why": "Toss a coin on camera 270 times in fast motion, then lay HeyGen's tally beside it."
+      "format": "fry-talking-head",
+      "why": "A lit talking head holds up the earnings call's one word, negligible, and peels back the filter behind it."
      }
     },
-    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: When an AI double is sold as 84.4% indistinguishable, what was actually measured? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 13 November to 7 December 2026 on: HeyGen Avatar 6, its realism tests, how the 84.4% figure is computed, the single-clip results, independent rankings and what creators have said. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
     "shape": "story",
-    "dive": "The 84.4% is the side-by-side pick rate of 42.2% divided by the 50% a coin toss would give, so the headline rescales the raw result.",
+    "dive": "A platform's reported AI share is partly set by its own filters, labels and lawsuits, so the number mixes listener taste with platform gating.",
     "aim": "interest",
-    "funny": "HeyGen's avatar lost the spot-the-real-one test more often than it won, and the launch turned that into 84.4%.",
+    "funny": "Machines can now write a song a second, and the biggest music app in China has reviewed the lot in one word: negligible.",
     "lookalike": {
-     "pattern": "creator-hands-over",
-     "beats": "https://www.instagram.com/evolving.ai/p/Dc_4Sy7gGi5/",
-     "our_take": "The post cheered a streamer handing over to an AI copy; we open the maker's own test to show how real the copy measured."
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post followed one company's money move; we follow a streaming giant's word on AI songs back to the filter it runs itself."
     },
     "lens": {
-     "subject": "creator",
-     "who": "creators",
-     "under_the_hood": "The realism score divides the rate raters picked the avatar as real by the 50% of a blind guess, which doubles the raw result."
-    },
-    "story_score": {
-     "total": 73.6,
-     "axes": {
-      "whys": 6,
-      "scale": 5.0,
-      "unique_angle": 8.91,
-      "absurdity_humour": null,
-      "fun_consume": 8.0,
-      "fun_produce": 8.0,
-      "fit": 10,
-      "named_thing": 10
-     },
-     "type": "hero_fri",
-     "floors_failed": [
-      "a hero reaches five whys, documented plus labelled inferred"
-     ],
-     "rubric_version": "story-score/1",
-     "at": "2026-11-28T16:05:44+00:00",
-     "humour_unread": true,
-     "thin_week": "a thin week: only two options passed every floor after a second gather"
-    }
-   },
-   {
-    "id": "b38a7a98-50b4-4608-bf8e-b99d8181ac7b",
-    "source_kind": "engine",
-    "source_tag": "trade_press",
-    "so_what": "A big publisher and its bestselling authors both had no-AI clauses in their contracts, and an AI-made cover still got through, found by readers in Instagram comments, so any author, illustrator or publisher knows a clause is a promise and not a check.",
-    "story": "On 20 November 2026 Tor Publishing Group withdrew the newly revealed cover of Ilona Andrews's fantasy novel This Crown Will Not Rule Me after learning generative AI had been used to make it, without the knowledge of Tor or the authors. The authors' contract and Tor's contracts with cover artists both prohibit generative AI. Readers raised it after the reveal, and Tor said it takes full responsibility for the breakdown in its review process.",
-    "why_now": "Ilona Andrews, 20 Nov 2026; Publishers Weekly, 24 Nov 2026.",
-    "fact": "Publishers Weekly, 24 Nov 2026: \"Tor takes full responsibility for the breakdown in our review process,\" with its policies and contracts with cover artists prohibiting generative AI; Ilona Andrews: \"We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.\"",
-    "source": {
-     "label": "Ilona Andrews, Generative AI on This Crown's cover, carrying Tor's statement (20 Nov 2026)",
-     "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-     "kind": "original"
-    },
-    "sources": [
-     {
-      "label": "Publishers Weekly, Tor pulls Ilona Andrews cover over generative AI use (24 Nov 2026)",
-      "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html"
-     }
-    ],
-    "first_reported": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-    "beats": [
-     "Two no-AI clauses, one AI-made cover.",
-     "Who caught it: readers, after the reveal.",
-     "Why a contract clause checks nothing by itself.",
-     "The authors now vet every painting, not the painter.",
-     "What this shows about where the proof of human work has to live."
-    ],
-    "pitch": {
-     "question": "If two contracts banned AI and an AI cover still got through, what were the contracts checking?",
-     "headline": "Two contracts banned AI art. Readers found it on the cover anyway.",
-     "hook": "Tor pulled the cover of Ilona Andrews's new novel after learning generative AI was used to make it, though the authors' contract and Tor's art contracts both forbid it.",
-     "examples": [
-      "A no-AI clause in the authors' contract.",
-      "A no-AI clause in Tor's art contracts.",
-      "Readers raised it after the cover reveal."
-     ],
-     "chain": [
-      "The authors' contract says no AI.",
-      "Tor's contract with its artists says no AI.",
-      "The cover arrives as a finished picture.",
-      "Nothing in a finished picture proves how it was made.",
-      "Readers spotted the signs once it went public.",
-      "So the check moved from the contract to the audience."
-     ],
-     "take": "What this shows is that a no-AI clause is a promise, and a promise is only as good as the check behind it. Who should hold the proof that a picture was made by hand?"
-    },
-    "style": {
-     "script": "follow-the-receipt",
-     "production": "receipt-animation",
-     "experiment": {
-      "format": "everyday-debate",
-      "why": "An author and an art director argue across a desk with the two contracts between them and the cover face down."
-     }
-    },
-    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: If two contracts banned AI and an AI cover still got through, what were the contracts checking? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 13 November to 7 December 2026 on: Tor's withdrawal of the This Crown Will Not Rule Me cover, the no-AI clauses in the authors' and artists' contracts, how the AI use was found, and what authors and illustrators have said. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
-    "shape": "story",
-    "dive": "The no-AI rule lived in contracts and a sketch-stage review, and a finished image carries no proof of how it was made, so readers did the checking.",
-    "aim": "interest",
-    "funny": "Two contracts said no AI, the review said fine, and the people who caught it were the comments under the reveal post.",
-    "lookalike": {
-     "pattern": "ai-backfires",
-     "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
-     "our_take": "The post laughed at an AI that gave someone away; we show a publisher's paperwork that could not see what readers saw."
-    },
-    "lens": {
-     "subject": "both",
-     "who": "Tor and Ilona Andrews",
-     "under_the_hood": "The ban sat in contract wording and a review of sketches, and a finished painting carries no record of the tools behind it."
-    },
-    "story_score": {
-     "total": 73.4,
-     "axes": {
-      "whys": 7,
-      "scale": 6.0,
-      "unique_angle": 8.28,
-      "absurdity_humour": null,
-      "fun_consume": 8.0,
-      "fun_produce": 7.0,
-      "fit": 7,
-      "named_thing": 10
-     },
-     "type": "hero_fri",
-     "floors_failed": [
-      "a hero reaches five whys, documented plus labelled inferred"
-     ],
-     "rubric_version": "story-score/1",
-     "at": "2026-11-28T16:05:44+00:00",
-     "humour_unread": true,
-     "thin_week": "a thin week: only two options passed every floor after a second gather"
+     "subject": "business",
+     "who": "Tencent Music",
+     "under_the_hood": "The platform filters and labels AI-made tracks and sues over copies, so the share of listening it reports is partly set by its own gate."
     }
    }
   ]
@@ -1067,6 +851,11 @@
   "tue": [
    {
     "id": "nytphotoshop",
+    "lens": {
+     "subject": "business",
+     "who": "New York Times",
+     "under_the_hood": "Photoshop's AI features can write metadata that labels a photograph as AI-generated, so a newspaper's trust rule now reaches into its freelancers' software."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -1192,6 +981,11 @@
    },
    {
     "id": "spotifyaudio",
+    "lens": {
+     "subject": "creator",
+     "who": "Spotify",
+     "under_the_hood": "The platform reads an uploaded EPUB and voices it with licensed digital voices, so an audiobook no longer needs a narrator booked and paid."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -1321,6 +1115,11 @@
    },
    {
     "id": "fcpcaptions",
+    "lens": {
+     "subject": "creator",
+     "who": "Final Cut Pro",
+     "under_the_hood": "Speech recognition now runs in 23 more languages inside the editor, so a transcript and its captions come from the timeline itself."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -1450,6 +1249,11 @@
    },
    {
     "id": "logicdrums",
+    "lens": {
+     "subject": "creator",
+     "who": "Logic Pro for iPad",
+     "under_the_hood": "The stem splitter's model now separates a mixed drum track into its kit pieces, so kick, snare and hats come back as their own tracks."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -2012,6 +1816,11 @@
   "thu": [
    {
     "id": "figmasix",
+    "lens": {
+     "subject": "creator",
+     "who": "Figma",
+     "under_the_hood": "One prompt now returns two, four or six images from a single model, so a designer compares options instead of retyping the prompt."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -2143,6 +1952,11 @@
    },
    {
     "id": "robloxvideo",
+    "lens": {
+     "subject": "business",
+     "who": "Roblox",
+     "under_the_hood": "The platform's Studio MCP server lets a connected AI assistant record a playtest as video, so the assistant checks its fix by watching the game run."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -2273,6 +2087,11 @@
    },
    {
     "id": "pixelfill",
+    "lens": {
+     "subject": "creator",
+     "who": "Pixelmator Pro",
+     "under_the_hood": "Generate Fill repaints only the area a user selects, on its own layer, so the original pixels stay underneath the generated ones."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -2402,6 +2221,11 @@
    },
    {
     "id": "alphamatte",
+    "lens": {
+     "subject": "creator",
+     "who": "Runway",
+     "under_the_hood": "Runway hosts a model from another company that turns any clip into a separate alpha matte, so cutting a person out needs no green screen."
+    },
     "kind": "explainer",
     "format": "Explainer carousel, 5 cards, 4:5",
     "source": {
@@ -3130,7 +2954,7 @@
       }
      },
      {
-      "headline": "A label still hired George Lynch to play on an AI track.",
+      "headline": "An AI-made track still booked George Lynch to play guitar.",
       "what": "Ex-Dokken guitarist George Lynch, 72, told the Frontera Rock podcast that he recently did a paid session on a complex progressive track, then learned from the engineer that the whole backing had been made by AI. MusicRadar reported the story on 27 November 2026.",
       "why": "Even when the AI track is finished, a producer still wanted a real guitarist's name and hands on it.",
       "kind": "music",
@@ -3149,7 +2973,7 @@
       }
      }
     ],
-    "stories_due": "2026-11-27",
+    "stories_due": "2026-11-29",
     "cards": [
      {
       "words": "AI put songwriters and bands in front of millions.",
@@ -3168,7 +2992,7 @@
       "picture": "Music Ally: the thing itself (photo)"
      },
      {
-      "words": "A label still hired George Lynch to play on an AI track.",
+      "words": "An AI-made track still booked George Lynch to play guitar.",
       "picture": "MusicRadar: the thing itself (photo)"
      },
      {
@@ -3197,7 +3021,7 @@
        "picture": "Music Ally: the thing itself (photo)"
       },
       {
-       "words": "A label still hired George Lynch to play on an AI track.",
+       "words": "An AI-made track still booked George Lynch to play guitar.",
        "picture": "MusicRadar: the thing itself (photo)"
       },
       {
@@ -3230,7 +3054,7 @@
       "date": "2026-11-25"
      },
      {
-      "title": "A label hired guitarist George Lynch to play on a song AI had already played perfectly",
+      "title": "Guitarist George Lynch was booked to play on a track AI had already made",
       "url": "https://www.musicradar.com/artists/guitarists/guitarist-george-lynch-on-his-very-strange-session-for-an-ai-track-i-was-like-why-do-they-want-me-i-mean-im-just-a-human-being-machines-do-it-way-better",
       "place": "news",
       "date": "2026-11-27"
@@ -4912,5 +4736,43 @@
     "why": "A publisher pulling an AI-made book cover against its contracts is a disclosure and review failure in publishing, told by no recent post."
    }
   ]
- }
+ },
+ "carousel_candidates": [
+  {
+   "day": "wed",
+   "id": "076c5675-4aee-4ad0-b400-6b10188fdb59",
+   "so_what": "A music producer can now click one sung word and put an effect on just that word, because the plugin turns the vocal into typed lyrics first, so any singer or producer knows the edit that took an afternoon is now a selection.",
+   "source": {
+    "label": "iZotope, Nectar product page (Nov 2026)",
+    "url": "https://www.izotope.com/en/products/nectar.html",
+    "kind": "original"
+   },
+   "probe": "2 documented, 0 inferred",
+   "reason": "Re-probed on 29 Nov with more sources and still short of the hero floor of five whys (documented plus labelled inferred), so it leaves the hero day; a story that cannot hold the 5 Whys is better as a Tuesday or Thursday carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\"). Not offered this week: the off days already carry four checked explainers each."
+  },
+  {
+   "day": "fri",
+   "id": "46dd71d0-6787-4bda-bd6c-b0e2bc4abca2",
+   "so_what": "The AI avatar sold to video creators as 84.4% indistinguishable from real was picked as the real clip 42.2% of the time in its maker's own test, so any creator weighing an AI double knows how that headline number is built.",
+   "source": {
+    "label": "HeyGen Research, Avatar 6 model report (17 Nov 2026)",
+    "url": "https://www.heygen.com/research/avatar-6-model",
+    "kind": "original"
+   },
+   "probe": "3 documented, 0 inferred",
+   "reason": "Re-probed on 29 Nov with more sources and still short of the hero floor of five whys (documented plus labelled inferred), so it leaves the hero day; a story that cannot hold the 5 Whys is better as a Tuesday or Thursday carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\"). Not offered this week: the off days already carry four checked explainers each."
+  },
+  {
+   "day": "fri",
+   "id": "b38a7a98-50b4-4608-bf8e-b99d8181ac7b",
+   "so_what": "A big publisher and its bestselling authors both had no-AI clauses in their contracts, and an AI-made cover still got through, found by readers in Instagram comments, so any author, illustrator or publisher knows a clause is a promise and not a check.",
+   "source": {
+    "label": "Ilona Andrews, Generative AI on This Crown's cover, carrying Tor's statement (20 Nov 2026)",
+    "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
+    "kind": "original"
+   },
+   "probe": "4 documented, 0 inferred",
+   "reason": "Re-probed on 29 Nov with more sources and still short of the hero floor of five whys (documented plus labelled inferred), so it leaves the hero day; a story that cannot hold the 5 Whys is better as a Tuesday or Thursday carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\"). Not offered this week: the off days already carry four checked explainers each."
+  }
+ ]
 }

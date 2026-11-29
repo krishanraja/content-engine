@@ -60,13 +60,13 @@
   "file": "72b1-coca-cola-q3-2026-release.txt"
  },
  "https://www.izotope.com/en/products/nectar.html": {
-  "file": "izotope-nectar5-product.txt"
+  "file": "076c-izotope-nectar-product.txt"
  },
  "https://www.musicradar.com/music-tech/izotopes-nectar-5-introduces-a-clever-new-way-to-add-effects-to-vocals-one-word-at-a-time": {
-  "file": "musicradar-nectar5.txt"
+  "file": "076c-musicradar-nectar5.txt"
  },
  "https://izotope.com/community/blog/introducing-izotope-nectar-5": {
-  "file": "izotope-nectar5-blog.txt"
+  "file": "076c-izotope-blog-nectar5.txt"
  },
  "https://www.izotope.com/pages/release-notes/nectar": {
   "file": "izotope-nectar-release-notes.txt"
@@ -457,5 +457,32 @@
  },
  "https://community.etsy.com/forum/announcements-290/topic/our-recent-terms-of-use-update-192097/": {
   "unreadable": "post body loads by script, not in page"
+ },
+ "https://www.production-expert.com/production-expert-1/izotope-nectar-5-adds-moments-an-ara-plugin-that-applies-vocal-effects-to-selected-words": {
+  "file": "076c-prodexpert-nectar5.txt"
+ },
+ "https://mixdownmag.com.au/news/izotope-releases-nectar-5-with-lyrics-based-vocal-effects/": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://screenrant.com/this-crown-will-not-rule-me-ai-cover-explained/": {
+  "file": "b38a-screenrant-ai-cover-explained.txt"
+ },
+ "https://www.booknotification.com/news/tor-withdraws-ilona-andrews-this-crown-will-not-rule-me-cover-after-confirming-ai-use/": {
+  "file": "b38a-booknotification-tor-withdraws.txt"
+ },
+ "https://theinference.org/article/heygen-s-avatar-6-scored-84-on-realism-but-its-42-2-pick-rate-was-below-chance": {
+  "file": "46dd-theinference-avatar6.txt"
+ },
+ "https://talkmie.com/news/heygen-avatar-6-lifelike-ai-avatars-consent": {
+  "file": "46dd-talkmie-avatar6.txt"
+ },
+ "https://www.heygen.com/models/heygen-avatar-6": {
+  "file": "46dd-heygen-models-avatar6.txt"
+ },
+ "https://www.prnewswire.com/news-releases/heygen-introduces-avatar-6-an-audio-driven-context-aware-ai-model-that-alleviates-repetitive-or-unnatural-motion-in-ai-generated-video-302942527.html": {
+  "file": "46dd-prnewswire-avatar6.txt"
+ },
+ "https://newmeasure.ai/avatar-arena": {
+  "file": "46dd-newmeasure-arena.txt"
  }
 }

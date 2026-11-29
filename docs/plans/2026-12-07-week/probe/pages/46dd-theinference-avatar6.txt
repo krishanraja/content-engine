@@ -1,0 +1,117 @@
+HeyGen's Avatar 6 scored 84% on realism, but its 42.2% pick rate was below chance · The Inference 
+ TheInference Business Briefings Watch 
+ News 
+ Markets 
+ Library 
+ Join Create free account 
+ The Inference Markets ▾ AI Indices Companies People Funds Data Centers 
+ Donation 
+ Subscribe 
+ Subscribe 
+ Model Follow 
+ HeyGen's Avatar 6 scored 84% on realism, but its 42.2% pick rate was below chance
+ Avatar 6 launched November 17, 2026, with an 84% realism figure and first place in a blind arena; the score doubles a below-chance pick rate, and the arena capped 97% of clips at 35 seconds. That is the evidence base under a company claiming $200 million of annual revenue.
+ In this story HeyGen PVT ~$500M — HeyGen, private, latest valuation ~$500M BABA ▲ +4.36% — Alibaba, up 4.36 percent today ByteDance 
+ Vincent Jiang November 18, 2026 three-minute read 
+ Drafted with AI from the documents listed under Sources, then edited and fact-checked by Vincent Jiang . How we work 
+ Share 
+ Translate 
+ Listen 
+ Joshua Xu, chief executive and co-founder of HeyGen, on the PandaConf stage at Collision 2024 in Toronto, where he argued that viewers decide in seconds whether a video feels like a person talking to them. The 84 percent, taken apart
+ HeyGen PVT ~$500M — HeyGen, private, latest valuation ~$500M launched Avatar 6 on November 17, 2026, an audio-driven avatar model that reads a script and times the gestures to the words 1 . The headline evidence: 84% of participants in a Turing-style test found the avatar as realistic as the person it represents 1 . Chief executive Joshua Xu sells trust, and names the stake: "People decide in seconds whether a video feels like a person talking to them, and when it doesn't, they stop listening" 1 . 
+ Of 270 side-by-side answers, 42.2% picked the avatar
+ The technical report ↗ published the same day scores indistinguishability at 84.4% and shows the arithmetic underneath: outside raters chose Avatar 6 as the real recording in 42.2% of 270 side-by-side answers, below the 50% a coin flip delivers, and the headline score doubles that share 2 . A separate single-clip test had 65.1% of answers calling Avatar 6 real, against 78.9% for genuine recordings 2 . Doubling a below-chance pick rate does not move it above chance. 
+ Raters judged the real person real more often than the avatar
+ The avatar scored below the real recording, and below a coin flip head-to-head
+ Data Value 
+ Genuine recording 78.9% 
+ Avatar 6, own voice (single clip) 65.1% 
+ Avatar 6 (head-to-head pick) 42.2% 
+ Share of answers judging a clip real in HeyGen's external-rater tests, November 2026. The report's 84.4% indistinguishability headline doubles the 42.2% head-to-head pick rate. Source: HeyGen technical report via Unite.AI [2]. 2 First place, measured on half-minute clips
+ The independent evidence is real but short. New Measure ↗ 's Avatar Arena, blind votes across eight avatar providers from October 27 to November 16, ranks Avatar 6 first in both categories, Elo 1,197 for personal avatars and 1,237 for stock presenters against a 1,000 average 3 . 
+ The same results page ↗ draws its own fence: the typical script ran 62 words, 97% of comparisons had both videos at 35 seconds or shorter, and the round cannot say which provider wins a two-minute explanation, let alone a long lesson 3 . HeyGen 's demonstrations run 25 to 28 minutes 2 . Renders typically took about three minutes against roughly one for Runway's GWM-1 avatars, and one in ten HeyGen videos ran past 9.5 minutes 3 . Even the runner-up ran partly on HeyGen : Creatify's personal-avatar voice used HeyGen 's voice clone 3 . 
+ The number that survives, on HeyGen's own metric
+ One result holds up on any reading: HeyGen 's editor regenerates only the edited span, changing 34.4% of frames on average across 20 edits, while MiniMax's H3-max, Alibaba 's ▲ +4.36% — Alibaba, up 4.36 percent today Wan 3.0, ByteDance 's Seedance 2.5 and HappyHorse Edit rewrote 99.7% to 100%, the whole take 2 . Against general video models the edge narrows: 50.1% versus Wan 3.0 from a photo, a tie by HeyGen 's own label, 54.9% versus Kuaishou's Kling 4.0 and 72.4% versus Seedance 2.5 2 . 
+ HeyGen's editor rewrites a third of the frames; four rivals rewrite nearly all
+ Data Value 
+ MiniMax H3-max 100% 
+ Alibaba Wan 3.0 100% 
+ HappyHorse Edit 100% 
+ ByteDance Seedance 2.5 99.7% 
+ HeyGen Avatar 6 editor 34.4% 
+ Share of frames rewritten after 20 edits, HeyGen's own external-rater test, November 2026. HeyGen's editor regenerates only the edited span; the four competitors rewrote 99.7% to 100% of the take. Source: HeyGen technical report via Unite.AI [2]. 2 Against general video models, Avatar 6's edge runs from a tie to 72%
+ HeyGen tied Wan 3.0 and edged Kling 4.0; the clear win is Seedance 2.5
+ Data Avatar 6 share of preferring answers 
+ vs Seedance 2.5 (ByteDance) 72.4% 
+ vs Kling 4.0 (Kuaishou) 54.9% 
+ vs Wan 3.0 (Alibaba) 50.1% 
+ Share of head-to-head answers won by Avatar 6 among raters expressing a preference, HeyGen's own external-rater tests, November 2026. Wan 3.0 compared from a photo; Kling 4.0 and Seedance 2.5 from footage. Source: HeyGen technical report via Unite.AI [2]. 2 The private mark, and the listed labs it benchmarks
+ HeyGen is private, last priced at $500 million in June 2024 on $35 million of annual recurring revenue, and says it passed $200 million in June 2026, doubled in eight months, an unaudited run rate 1 4 . 
+ Public money sits in its comparison table: MiniMax, which floated in Hong Kong in January and opened H3's weights within days of release, is now graded on an edit metric written by a company that shipped on ByteDance 's Seedance 2.0 in April and now sells its own avatar, video and voice stack ↗ 5 6 . The consent story has a seam, too: the release requires explicit consent for realistic videos of real people ↗ , while the API documentation ↗ restricts realistic video references to enterprises and lets some contracts skip the consent step 1 7 . 
+ Watch the long-form round
+ The open question is duration. Until a long-form round of the arena runs, a product demonstrated at 28 minutes is being marked on evidence gathered 35 seconds at a time 3 . 
+ Reader poll
+ Will New Measure run a long-form Avatar Arena round by June 2027?
+ Yes No 
+ Business takeaway
+ HeyGen's headline 84% realism score is double a 42.2% head-to-head pick rate that falls below a coin flip, and the blind arena that ranks Avatar 6 first tested clips of 35 seconds or less.
+ Sources
+ 1 PR Newswire, HeyGen Introduces Avatar 6, an Audio-Driven, Context-Aware AI Model, 17 November 2026 
+ 2 Unite.AI, HeyGen Launches Avatar 6 with Script-Aware Gestures and 2K Video, 17 November 2026 
+ 3 New Measure, Which AI avatar do creators prefer? Avatar Arena results, 18 November 2026 
+ 4 The Inference, HeyGen gives its voice model away free, charges $99 a month to clone yours; ElevenLabs valued at $22 billion, 10 October 2026 
+ 5 Reuters via Yahoo Finance, China's MiniMax releases H3 video model, 31 July 2026 
+ 6 HeyGen Blog, product index including Introducing Seedance 2.0 x HeyGen (7 April 2026) and the in-house model lineup, fetched 18 November 2026 
+ 7 HeyGen Documentation, Avatar 6 (API reference media and consent tiers), fetched 18 November 2026 
+ Get Model by email, free
+ The AI labs, their models, and the business behind them. In our daily email, every weekday.
+ Follow free 
+ BABA 
+ 5D 1M 6M YTD 1Y 5Y Max 
+ Loading BABA 
+ Reader comments
+ 0 comments 
+ Add photo Comment 
+ Your topics
+ Each weekday's email has a section for every topic you follow.
+ + Chips 
+ + Data Center 
+ + Power 
+ + Model 
+ + Platforms 
+ + Applications 
+ + Security 
+ + Robotics & Defense 
+ + Health 
+ + Economy 
+ + Policy & Labor 
+ + Deals 
+ 0 topics Done 
+ You follow 
+ Done 
+ More in Model
+ All in this topic → 
+ Model
+ VVV fell about 15% after a trace and audit showed Venice AI's 'private' chats routed to five vendors
+ An independent audit reproduced most of the routing, Venice's own commit log concedes its encrypted tier decrypted prompts in a gateway, and fal's terms cap its liability and push end-user claims back to the app. That cap is what the $16 billion round is priced on, and no court has tested it.
+ Model
+ MiniMax, 93% off its March peak, blocked Talkie's web in Australia and the UK before a January share unlock
+ Australia's online safety regulator is investigating the app, and the block lands in the same week that a Dragos test, which planted tracking links in prompts to see who opened them, cost MiniMax's API business, its other revenue line, the zero-data-retention label on OpenRouter. The proof of whether either line survived arrives with March's full-year results, after 86.1 million shares leave lock-up in January.
+ Model
+ OpenAI's billing fix leaves ChatGPT subscribers hitting limits 40% faster on Astra
+ The fee stayed the same and the allowance shrank, so the correction is the first hard number for how much frontier a subscription buys. That puts consumer AI revenue on the block, and the listed lab, Anthropic, is the one this metering does not touch.
+ Model
+ Together AI prices Tencent's 770-billion-parameter Hy4 at $0.83 per million tokens as customer prompts leak
+ The same week it repriced, Together disclosed that its coding agent leaked a credential used to download stored customer prompts, and Dragos named MiniMax as a lab whose monitoring scraped no-retention traffic. Buyers of cheap API tokens now have to check the trust chain, not just the sticker.
+ Model
+ Fireworks puts Tencent's Hy4 Flash level with Claude Opus 5 on Rogo's own benchmark at $0.0065 a task
+ The first public scorecard on Rogo's Big Finance Benchmark came from an inference vendor, not Rogo, and put a Chinese open-weight model level with Claude Opus 5 for about 282 times less per task. For a startup raising $350 million at a $3.75 billion valuation on workflow margins, the model layer underneath just got nearly free.
+ Model
+ Baidu published ERNIE 5.5 Flash weights under Apache 2.0 while GPU cloud rental revenue jumped 191%
+ The Apache 2.0 release lands on the Flash weights, so the $50 million revenue trigger on the November 5 Base license never fires, and the free weights push developers toward Baidu's paid GPU capacity: the quarter shows GPU Cloud revenue up 191% while advertising fell 22%.
+ © 2026 The Inference
+ About Terms of Use Privacy 
+ Subscribe to TheInference for free
+ Email Sign up or 
+ Continue with Google 
+ Already subscribed? Sign in

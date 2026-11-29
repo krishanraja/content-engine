@@ -1,0 +1,39 @@
+HeyGen Avatar 6: more lifelike AI avatars and the consent behind them | TalkMie Skip to content Sign in Create your twin 
+ TalkMie / News News 20 November 2026 HeyGen Avatar 6: more lifelike AI avatars and the consent behind them
+ HeyGen released Avatar 6 on 17 November 2026, a new model for AI video avatars. The company says it reads the script and picks gestures to match, renders in 2K and moves existing personal avatars to the new model automatically. Realistic avatars of real people still need live verification and recorded consent.
+ What HeyGen launched
+ HeyGen announced Avatar 6 in a press release and a technical report on 17 November 2026. It is available in the HeyGen app and through its API. The biggest change is motion. The model reads the meaning of the script and places gestures where they fit, such as pointing, counting or a wave during a greeting.
+ Native 2K output. Unite.AI notes that the API still lists 1080p as the default resolution.
+ Gestures that follow the script, which HeyGen says reduces repetitive or unnatural motion.
+ Existing personal avatars upgrade without new recordings, according to HeyGen.
+ How realistic is it, by HeyGen's own numbers
+ The headline figure is 84 percent, from what HeyGen calls internal Turing testing. Unite.AI , reading the technical report, explains how the number is built. In 270 side by side answers, raters picked the Avatar 6 clip as the real recording 42.2 percent of the time. HeyGen doubles that rate, because 50 percent would mean raters could not tell the two apart.
+ A second test used single clips. Raters judged 65.1 percent of Avatar 6 clips with the person's own voice as real, against 78.9 percent for genuine recordings. So the avatars are close to real footage in short clips, and a gap remains. These are company tests. Treat them as a signal of direction until independent benchmarks appear.
+ Consent and verification
+ The press release says realistic avatars of real people require live identity verification and explicit consent. Unite.AI describes the steps: the person records an on camera consent statement that includes a one time code, and HeyGen checks that the speaker matches the person in the training footage. According to the release, realistic videos of real people stay on the HeyGen platform, while partner platforms can create photo based and virtual avatars.
+ This matters because the better the copy, the easier it is to misuse. A consent recording ties the avatar to a real, willing person, and it gives that person a record of what they agreed to. We looked at the contract side of this in who owns your digital twin .
+ Why labelling gets more important
+ When viewers cannot easily spot an avatar, disclosure does the work. In the EU, the AI Act asks deployers who publish deepfake video to disclose that it is artificial, as we explained in our article on Article 50 . Large platforms also ask creators to mark realistic synthetic video at upload, and YouTube offers likeness detection for people who find their face used without permission.
+ What to do if you use an AI avatar
+ Use your own likeness, or get consent in writing Make avatars of yourself, or of people who have agreed on the record. Keep a copy of the consent and of the terms you accepted.
+ Label it Tell viewers when the presenter is an AI avatar, in the caption or on screen, and switch on the platform's AI label where one exists.
+ Check every line of the script Natural gestures make a video more convincing, so a wrong fact or price carries more weight. Read the script before you render.
+ Keep your source material Store the recordings and scripts used to make the avatar, so you can show what is yours if a copy turns up elsewhere.
+ General information, not legal advice. Rules differ by country and by platform, so check the ones that apply to you before you publish.
+ At TalkMie the twin is trained on what its owner writes and records, and it answers visitors in chat. Owners can also order short branded videos narrated in their own voice once it is recorded, keep a twin private or public, and download or delete anything they create. You can see a public twin on Emre's profile or create your own .
+ Questions
+ When was HeyGen Avatar 6 released? On 17 November 2026, in the HeyGen app and through its API. HeyGen says existing personal avatars move to the new model automatically, without new recordings.
+ Is the 84 percent realism figure independent? It comes from HeyGen's own tests. According to Unite.AI's reading of the technical report, raters picked the avatar as the real video in 42.2 percent of 270 answers, and HeyGen doubles that rate against a 50 percent chance baseline.
+ Can someone make a HeyGen avatar of me without my permission? HeyGen says realistic avatars of real people require live identity verification and explicit consent, including an on camera statement with a one time code. If you find a fake of yourself on any platform, report it to that platform.
+ Sources
+ PR Newswire: HeyGen introduces Avatar 6 (17 November 2026) 
+ Unite.AI: HeyGen launches Avatar 6 with script-aware gestures and 2K video (17 November 2026) 
+ Make a digital twin of yourself.
+ It answers in your words, speaks in your own voice and hands every request on to you. Live in about five minutes, free to start.
+ Create your twin Talk to a live twin 
+ More from TalkMie News
+ News 13 November 2026 YouGov tested 1,008 AI twins of real people. Here is what it found
+ Read 
+ News 10 November 2026 Elvis rights holders sue Suno, testing Tennessee's voice clone law
+ Read 
+ © 2026 TalkMie · AI development company TalkMie News Socialize Privacy Terms Legal notice

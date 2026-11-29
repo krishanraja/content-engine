@@ -1,0 +1,226 @@
+HeyGen Avatar 6: AI Avatar Model That Looks Like You 
+ Skip to main content 
+ | 
+ Platform 
+ Use cases 
+ Developers 
+ Resources 
+ Enterprise 
+ MCP 
+ Research 
+ Pricing 
+ More 
+ Change language , EN 
+ Contact sales 
+ Sign in 
+ HeyGen is now in ChatGPT. Install HeyGen Plugin for ChatGPT Install HeyGen Plugin for ChatGPT 
+ Introducing HeyGen Avatar 6, #1 on Avatar Arena
+ heygen-avatar-6 ↗ Personal Avatars that show up as your best self
+ Our smartest, most powerful avatar model yet. It understands your script and performs it the way you want, on the first take.
+ Create your avatar 
+ Read the API docs 
+ Public avatar My avatar 
+ Clement · Real Avatar 6 output
+ Write a script [trying not to laugh] Hold on. You called your boss mom? In the all-hands? [laughs] No way. [chuckles] Okay, that's the best thing I've heard all week. 
+ Sample script 151 / 320 
+ Add motion Optional 
+ Laughing Whispering Surprised Angry Excited + Custom 
+ Choose a presenter
+ Clement Brynn Casey Fares Explore more 
+ 2 free takes here, then keep going in the HeyGen app.
+ Generate 
+ Write a script 
+ Sample script 0 / 500 
+ Presenter
+ You
+ Free to start. No credit card needed.
+ Create your avatar 
+ Built for the videos you’d film yourself
+ One real person, any look, any place. Avatar 6 gets the feeling and the gestures from the script the first time.
+ 0:00 / 0:00
+ Create your avatar 
+ Core features
+ What’s new in Avatar 6
+ Previous avatars looked like you but recycled the same gestures. Avatar 6 reads the script and performs it the way you would.
+ 01
+ Higher realism
+ Lip sync, motion, and realism all improved. Every frame is native 2K, and side by side with real footage, Avatar 6 is 84.4% indistinguishable, up from 44.4% for Avatar V.
+ 02
+ Context-aware gestures
+ Avatar 6 understands what is being said and gestures to match, including pointing, counting, and directional motion. For finer control, prompt the emotion, expressions, and gestures yourself.
+ 03
+ Fresh motion, every line
+ Rich, varied movement that looks and moves like you, matched to your script rather than replayed from a loop.
+ 04
+ Great the first time
+ No tweaking, no regenerating, no settling. The video you generate is the video you love.
+ 05
+ Two avatars, one conversation
+ Put two avatars in the same frame and let them talk. Write both sides of the script and get a full host-and-guest conversation, generated in one go.
+ Try two avatars in MCP 
+ The research
+ Tested against the strongest video models
+ We put Avatar 6 up against Seedance 2.5, Wan 3.0, our previous models, and commercial avatar products. It was judged by people in the videos, external raters, and side-by-side comparisons with real footage.
+ 84.4% indistinguishable from real footage side-by-side #1 rated overall among the top 9 commercial avatar products 6 / 6 #1 in all 6 criteria rated by external reviewers 72.4% favor side-by-side footage of Avatar 6 over Seedance 2.5 
+ Single clip, shown alone Judged real Answers 
+ Real recording 78.9% 612 
+ Avatar 6, person’s own voice 65.1% 304 
+ Avatar 6, HeyGen Voice 56.5% 308 
+ Side by side, same sentence and audio Real picked Answers 
+ Real vs Avatar 6 57.8% 270 
+ Avatar 6 picked as real 42.2% 270 
+ Indistinguishability (2× the above) 84.4% 270 
+ Method Overall Overall Avatar 6 wins 
+ From a single photo and speech
+ Avatar 6 Overall 4.00 – 
+ VEED Fabric 1.0 Overall 3.68 Avatar 6 wins 69.6% 
+ Argil image avatar Overall 3.46 Avatar 6 wins 80.9% 
+ OmniHuman v2 Overall 3.32 Avatar 6 wins 80.8% 
+ Creatify Aurora Overall 3.29 Avatar 6 wins 84.3% 
+ Akool Talking Photo Overall 3.19 Avatar 6 wins 86.4% 
+ Hedra Character 3 Overall 3.16 Avatar 6 wins 88.2% 
+ Colossyan NEO 1 Instant avatar Overall 1.59 Avatar 6 wins 98.1% 
+ D-ID V2 Talks Overall 1.48 Avatar 6 wins 97.9% 
+ Method Overall Visual quality Identity Lip sync Motion naturalness Gesture–speech Artifacts, stability Avatar 6 wins 
+ From a single photo and speech 
+ VEED Fabric 1.0 3.68 3.96 4.20 3.71 3.74 3.95 3.70 69.6% 
+ OmniHuman v2 3.32 3.70 3.97 3.44 3.41 3.48 3.36 80.8% 
+ Argil image avatar 3.46 3.76 4.32 3.52 3.55 3.64 3.58 80.9% 
+ Creatify Aurora 3.29 3.33 3.99 3.48 3.40 3.58 3.32 84.3% 
+ Akool Talking Photo 3.19 3.52 4.11 3.28 3.33 3.35 3.40 86.4% 
+ Hedra Character 3 3.16 3.62 4.05 3.24 3.21 3.28 3.33 88.2% 
+ D-ID V2 Talks 1.48 3.43 3.07 2.18 0.94 0.71 2.42 97.9% 
+ Colossyan NEO 1 Instant avatar 1.59 3.40 3.48 1.76 1.19 0.78 2.57 98.1% 
+ Avatar 6 4.00 4.33 4.39 4.12 4.01 4.07 4.08 – 
+ From the person’s own footage 
+ Akool Talking Avatar 2.93 3.70 3.89 2.78 2.85 2.72 3.29 92.9% 
+ D-ID V3 Express avatar 2.85 3.74 3.83 2.60 2.76 2.71 3.23 95.3% 
+ Colossyan NEO 2 / NEO 1 2.68 3.59 3.65 2.56 2.69 2.48 3.21 97.3% 
+ NEO 2, scripts 1–3 2.90 3.59 3.58 3.24 2.86 2.58 3.35 96.2% 
+ NEO 1, scripts 4–5 2.35 3.60 3.74 1.55 2.43 2.34 3.01 98.9% 
+ Avatar 6 3.98 4.24 4.19 4.10 4.04 4.08 3.93 – 
+ Method Avatar 6 wins Avatar 6 wins Overall 
+ Footage input
+ Kling 4.0 reference-to-video Avatar 6 wins 54.9% Overall lead +0.17 
+ Seedance 2.5 reference-to-video Avatar 6 wins 72.4% Overall lead +0.61 
+ Wan 3.0 reference-to-video Avatar 6 wins 74.1% Overall lead +0.75 
+ VEED Preset avatars Avatar 6 wins 87.6% Overall lead +1.15 
+ Creatify AI Avatar v1 Avatar 6 wins 93.3% Overall lead +1.31 
+ Synthesia Personal video avatar Avatar 6 wins 93.6% Overall lead +1.68 
+ Synthesia Stock avatars v3 / v1 Avatar 6 wins 93.7% Overall lead +1.28 
+ v3, four avatars Avatar 6 wins 92.8% Overall lead +1.29 
+ v1, Cooper Avatar 6 wins 97.5% Overall lead +1.26 
+ Can you tell which one is real?
+ One side is a real recording. The other is Avatar 6. Pick the one you think is real.
+ Pair 1 / of 3
+ A 
+ B 
+ A is real 
+ B is real 
+ Read the research report See every comparison in the research report 
+ Showcase
+ Made with Avatar 6
+ Real creators, real scripts, zero cameras. Every clip was generated with Avatar 6, and most of them from a single photo.
+ HeyJoshuaXu
+ View @HeyJoshuaXu 
+ HeySerhant
+ View @HeySerhant 
+ HeyGaryVee
+ Coming soon
+ How it works
+ How to use Avatar 6
+ A few simple steps take you from first recording to finished video.
+ 1 Record your avatar 
+ Upload a photo, verify it’s you, then record at least 15 seconds of yourself talking. Avatar 6 picks up your voice, expressions, and motion.
+ 2 Write your script 
+ Bring your own script, upload audio, or just record yourself talking. Starting from scratch? Drop in a prompt and HeyGen writes the script for you.
+ 3 Generate your video 
+ Set your voice, presenter style, and pace, then hit generate. Now your finished video is ready to download and share.
+ The world’s best avatar model
+ See it for yourself. Your first video is on us, no credit card needed.
+ Create your avatar 
+ FAQs
+ What is HeyGen Avatar 6?
+ + − It’s our newest avatar model. Give it one photo and it makes a video of you that acts out your script like you would. Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time. 50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.
+ How is it different from Avatar V?
+ + − Avatar V looked like you but reused the same gestures. Avatar 6 reads your script and gestures to match, like pointing or counting on fingers, and the lip sync looks more real.
+ Is it free?
+ + − Your first video is free, and you don’t need a card. After that it uses credits, with plans starting at $29/month for 600 credits.
+ How do I make one from a photo, and how long does it take?
+ + − Upload a clear photo of your face. For an avatar of yourself, also record 30 seconds of video. Then add your script and hit generate.
+ What resolution does it export?
+ + − Every frame is made in 2K. You can export in 1080p or 2K.
+ Can I use it through the API or MCP?
+ + − Yes, both. Developers can use the API, or you can just ask Claude or ChatGPT to make a video through HeyGen MCP. It can even put two avatars in one conversation.
+ Who can make an avatar of me, and how is my likeness protected?
+ + − Only you, or someone you’ve given clear permission to. Making an avatar of someone without their consent is against our rules. You can ask us to remove your likeness anytime at [email protected] .
+ Home 
+ Models 
+ Heygen Avatar 6 
+ Change language , English 
+ Pricing
+ Pricing Plans 
+ API Pricing 
+ Products
+ Video Avatar 
+ Talking Photo AI 
+ API 
+ Video Translator 
+ Localization 
+ LiveAvatar 
+ AI Video Generator 
+ AI Avatar Generator 
+ AI Voice Cloning 
+ AI Podcast Generator 
+ Text to Video 
+ Image to Video 
+ Audio to Video 
+ Lip Sync AI 
+ AI Tools 
+ AI Dubbing 
+ Models
+ HeyGen Avatar 6 
+ HeyGen Video 1 
+ HeyGen Voice 1 
+ Industry
+ Agencies 
+ E-Learning 
+ Marketing 
+ Learning & Development 
+ Localization 
+ Sales Outreach 
+ Resources
+ Blog 
+ Customers Stories 
+ Affiliate Program 
+ Webinars 
+ Help Center 
+ Community 
+ How To Guides 
+ API Docs 
+ FAQ 
+ AI Glossary 
+ Enterprise
+ For Enterprise 
+ Localization 
+ Contact Sales 
+ Company
+ About Us 
+ Careers 
+ Alternatives 
+ AI Research 
+ Security Portal 
+ Trust & Safety 
+ Privacy Policy 
+ Terms of Service 
+ Moderation Policy 
+ GDPR Compliance 
+ Copyright © 2026 HeyGen
+ • Terms of Service 
+ Follow us on Discord 
+ Follow us on YouTube 
+ Follow us on X (Twitter) 
+ Follow us on LinkedIn 
+ Follow us on Instagram 
+ Follow us on TikTok 
+ Contact sales

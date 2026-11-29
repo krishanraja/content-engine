@@ -1,11 +1,11 @@
 {
  "week_start": "2026-12-07",
- "gathered_at": "2026-11-28T15:51:19Z",
+ "gathered_at": "2026-11-29T01:41:51Z",
  "how": "Read-only gather (board_feed.py). Write ideas.json from series[].pool and inspiration (routed, liked, fresh, corpora, creators) and his feedback cues (cues), his ideas first, each with source_kind, why_here, beats and style (config/styles.json); every must_cover id is in some idea's covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; build with --ideas --queue --combine.",
  "counts": {
   "his": 0,
   "inspo": 13,
-  "engine": 67
+  "engine": 68
  },
  "empty": [
   {
@@ -390,6 +390,21 @@
    "source_url": "https://www.anthropic.com/research/working-with-ai",
    "created_at": "2026-11-25T11:30:30.417861+00:00",
    "score": 0,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8651ceca-a581-413b-8928-c7355c348225",
+   "idea": "Suno Bridge (beta, 13 Nov 2026) puts Suno-generated instrument and vocal stems straight onto an Ableton Live 12 timeline on a Mac, for Premier subscribers at $30 a month, and opening a session uploads the Ableton project and its audio files to the user's Suno account (Suno, Bridge page; Music Business Worldwide, 16 Nov 2026).",
+   "thesis": "Suno Bridge marks AI music generation moving from standalone novelty into professional DAW workflows, but the automatic upload of Ableton projects and audio files to Suno's servers raises immediate questions about IP ownership, data privacy, and what happens to producers' unreleased work.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://suno.com/bridge",
+   "created_at": "2026-11-28T16:13:20.861945+00:00",
+   "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
@@ -2379,6 +2394,14 @@
     "support": 8
    },
    {
+    "id": "4b77c851-1226-4d72-8f5d-5dffe726d4f0",
+    "layer": "packaging",
+    "status": "proposed",
+    "statement": "He rejects insider shorthand or jargon that only makes sense to someone who already has context, insisting every audience-facing line name the real thing in plain words.",
+    "his_words": "They're offensive to me. They hurt my soul.",
+    "support": 5
+   },
+   {
     "id": "b0b7764e-ecfb-4f62-a25b-1c1f7d33cfcf",
     "layer": "packaging",
     "status": "proposed",
@@ -2387,12 +2410,68 @@
     "support": 5
    },
    {
-    "id": "4b77c851-1226-4d72-8f5d-5dffe726d4f0",
-    "layer": "packaging",
-    "status": "proposed",
-    "statement": "He rejects insider shorthand or jargon that only makes sense to someone who already has context, insisting every audience-facing line name the real thing in plain words.",
-    "his_words": "They're offensive to me. They hurt my soul.",
+    "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
+    "layer": "opening",
+    "status": "candidate",
+    "statement": "He wants scripts and written pieces to open by naming one concrete, specific thing, a product, number, deal, or person, rather than an abstract or generic blanket statement.",
+    "his_words": "They open with a blanket statement which is one of the worst AI email patterns on earth.",
+    "support": 3
+   },
+   {
+    "id": "de44e894-00ca-4916-8474-9fa86f91ce0d",
+    "layer": "opening",
+    "status": "candidate",
+    "statement": "He wants the opening moments of a piece to hook viewers immediately through intrigue or a strong visual, rejecting flat factual statements, static cards, or premature previews of the piece's own structure.",
+    "his_words": "it keeps things cryptic and the user hooked rather than being such an Aspergy narrative",
+    "support": 4
+   },
+   {
+    "id": "8b53c087-3710-41d0-a88f-c4954b67ecb2",
+    "layer": "breakdown",
+    "status": "candidate",
+    "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
+    "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
     "support": 5
+   },
+   {
+    "id": "57c2fb34-639c-4159-920b-4f1c46f30a3c",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants chosen imagery to directly and recognizably represent the specific subject being discussed, rejecting generic, overused, or mismatched visual metaphors even when technically well-made.",
+    "his_words": null,
+    "support": 4
+   },
+   {
+    "id": "8ea35a50-799e-4296-b0d6-4896d96fe237",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He bans cryptic, vague, or overly clever 'smart-arse' phrasing, insisting every line be plainly and instantly understandable.",
+    "his_words": "Copy like that which is vague and smart arse needs to be banned.",
+    "support": 4
+   },
+   {
+    "id": "6205a20e-9cb1-4606-a66a-21833029c6ca",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants scripted and written copy to use vocabulary he would actually say and words any ordinary viewer would recognize, rejecting overly formal, obscure, or sanitized phrasing even when it sounds polished.",
+    "his_words": null,
+    "support": 3
+   },
+   {
+    "id": "c1d1d2ac-db4d-4784-8361-385c95477105",
+    "layer": "camerawork",
+    "status": "candidate",
+    "statement": "He rejects any frame that crops off the top of his head or his shoulders, even when adjusting a different visual element in the shot.",
+    "his_words": "the fact that my shoulders cut off is unacceptable",
+    "support": 4
+   },
+   {
+    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
+    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
+    "support": 3
    },
    {
     "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
@@ -2403,14 +2482,6 @@
     "support": 4
    },
    {
-    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
-    "his_words": "Bit of dry wit and hannah fry sarcasm too",
-    "support": 3
-   },
-   {
     "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
     "layer": "graphics",
     "status": "candidate",
@@ -2419,11 +2490,11 @@
     "support": 4
    },
    {
-    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
-    "layer": "packaging",
+    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
+    "layer": "tone",
     "status": "candidate",
-    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
-    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
+    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
+    "his_words": "Bit of dry wit and hannah fry sarcasm too",
     "support": 3
    },
    {
@@ -2627,6 +2698,14 @@
     "support": 3
    },
    {
+    "id": "2c2d01d2-3193-4b02-9a2c-f948d2ac0ba6",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He rejects headings or titles built from raw labels, version numbers, or keyword strings stuffed in to pass an automated checker instead of being written as a sentence a person would want to read.",
+    "his_words": "These headings are so stupid it's insane. I can't believe you're putting these to me.",
+    "support": 5
+   },
+   {
     "id": "3271695b-5c0a-4ea3-bfb3-62dffed29843",
     "layer": "production",
     "status": "candidate",
@@ -2672,14 +2751,6 @@
     "status": "candidate",
     "statement": "He approves a heading or title only when it's built directly from words he actually said or wrote, not language invented separately.",
     "his_words": null,
-    "support": 5
-   },
-   {
-    "id": "2c2d01d2-3193-4b02-9a2c-f948d2ac0ba6",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He rejects headings or titles built from raw labels, version numbers, or keyword strings stuffed in to pass an automated checker instead of being written as a sentence a person would want to read.",
-    "his_words": "These headings are so stupid it's insane. I can't believe you're putting these to me.",
     "support": 5
    }
   ],
@@ -3560,7 +3631,7 @@
    "positive": 1,
    "corpora": 24,
    "creators": 9,
-   "claims": 45,
+   "claims": 52,
    "asks": 32,
    "recent": 11,
    "feed": 0,
@@ -9541,6 +9612,8 @@
   "off:tue:tplwoke": "open",
   "idea:de83ed89-f29e-4e5f-ad82-c698ec72a010": "open",
   "idea:41874364-fcd8-4fd1-b7e7-91aca6235019": "open",
+  "idea:5675e3e4-3420-45a2-bc45-9e9cbd5902ee": "open",
+  "idea:076c5675-4aee-4ad0-b400-6b10188fdb59": "open",
   "off:thu:figmasix": "open",
   "off:thu:robloxvideo": "open",
   "off:thu:pixelfill": "open",
@@ -9556,6 +9629,8 @@
   "off:thu:tpldumbest": "open",
   "idea:c1bd8406-c267-426e-b586-d76e1ef68e5c": "open",
   "idea:456c4fc3-530b-4fc8-9e92-5b5ea662ad87": "open",
+  "idea:46dd71d0-6787-4bda-bd6c-b0e2bc4abca2": "open",
+  "idea:b38a7a98-50b4-4608-bf8e-b99d8181ac7b": "open",
   "off:sat:goodnews": "open",
   "off:sat:talent": "open",
   "off:sat:newsrooms": "open",
@@ -9923,6 +9998,6 @@
   ],
   "items": [],
   "trends": [],
-  "skipped": "the hub answered with no stories dated 2026-11-22 to 2026-11-29"
+  "skipped": "the hub answered with no stories dated 2026-11-23 to 2026-11-30"
  }
 }

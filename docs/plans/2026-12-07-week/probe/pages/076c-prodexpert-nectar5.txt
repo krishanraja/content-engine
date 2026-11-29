@@ -1,0 +1,96 @@
+
+iZotope Nectar 5 Moments: ARA Vocal Effects in Pro Tools
+Latest
+Free Plug-ins
+Free Sound Effects |
+ Studio Tools
+ Keyboard Shortcuts
+ Loudness Delivery Specs
+ Pro Tools Error Codes
+ Studio Hacks
+ Compatibility
+ macOS Audio Compatibility Guide
+ Apple Silicon Audio Compatibility Guide
+Podcast
+Win
+Deals
+ Resources
+ Audio Post Production
+ Dolby Atmos
+ Music Production
+ Vocal Production
+ Mixing
+ Loudness
+ Mastering
+ iLok Help And Resources
+Archive
+ About Us
+ Reach The Right Audience
+ Team
+ Editorial & Review Policy
+ Legal And Privacy Information
+ Privacy Policy
+ Contact Us
+ Latest
+ Free Plug-ins
+ Free Sound Effects |
+ Studio Tools
+ Keyboard Shortcuts
+ Loudness Delivery Specs
+ Pro Tools Error Codes
+ Studio Hacks
+ Compatibility
+ macOS Audio Compatibility Guide
+ Apple Silicon Audio Compatibility Guide
+ Podcast
+ Win
+ Deals
+ Resources
+ Audio Post Production
+ Dolby Atmos
+ Music Production
+ Vocal Production
+ Mixing
+ Loudness
+ Mastering
+ iLok Help And Resources
+ Archive
+ About Us
+ Reach The Right Audience
+ Team
+ Editorial & Review Policy
+ Legal And Privacy Information
+ Privacy Policy
+ Contact Us
+ iZotope Nectar 5 Adds Moments, An ARA Plugin That Applies Vocal Effects To Selected Words
+#offer ends 07/12/26
+iZotope has today announced Nectar 5, the latest version of its vocal processing suite. The headline addition is Moments, an ARA plugin that transcribes vocals into lyrics, so effects such as reverb throws, doubling, and formant shifts can be applied to selected words and phrases. Two new processing modules and a reworked Vocal Assistant are aimed at producers and engineers who want a full vocal chain in one place, or individual modules alongside their own plugins.
+Features At A Glance
+Moments transcribes vocals into lyrics in ARA-compatible DAWs and applies creative effects to selected words and phrases.
+Moments works with dozens of languages, according to iZotope.
+Serial Compressor stacks up to three compressors, defaulting to an FET-style compressor feeding an Opto-style one.
+Vocal Stabiliser is an adaptive EQ with a Shape mode that moves a vocal towards a target tone and a Cut mode for taming resonances, with multiband control and adjustable crossovers.
+Vocal Assistant's new Custom Flow takes direction on style, register, key, modules, intensity and atmosphere, and can match an a cappella reference.
+A new Overview page gathers the main controls of Nectar's core processors, with shortcuts to each module.
+The Dimension module gains a Micro Pitch Shift mode that spreads and slightly detunes the vocal.
+Reverb, Delay and Dimension add a Wet Level control and three-band filters, and Reverb and Delay gain built-in ducking.
+The full version includes 12 modules, 2 mini-modules, Breath Control and Melodyne Essential, and 14 component plugins you can use individually.
+Moments Replaces Automation With Selected Words
+Moments is the part of Nectar 5 that changes how vocal effects are applied. Throws and word-level effects usually mean drawing automation for every send or plugin parameter. Moments instead transcribes the vocal through ARA, shows it as lyrics, and applies an effect to whichever words or phrases are selected. iZotope describes it as an industry first in DAWs that support ARA, including Pro Tools, Logic Pro, Cubase, Studio One, and REAPER.
+Two New Modules Handle Dynamics And Tone
+Serial Compressor builds a common mix technique into one module: chained compressors that each do a smaller part of the job, so a vocal can sit forward in the mix without one compressor working hard. It stacks up to three stages, and its default FET-into-Opto setting follows the familiar fast-peak, slow-body approach. Vocal Stabilizer is an adaptive EQ. In Shape mode, it steers the vocal's tone towards a target, and in Cut mode, it reduces resonances, with each band's amount set individually.
+Elements Gets Custom Flow And The Overview Page
+Nectar 5 Elements has been reworked around the Vocal Assistant, including Custom Flow, and the new Overview page. It gives users control of the compressor, de-esser, delay, dimension, EQ, pitch and reverb from one screen. Moments, Breath Control, Melodyne Essential, and the separate component plugins are only in the full Nectar 5.
+Nectar 5 launches alongside iZotope's Cyber Sale, which runs until 7 December. The sale takes 25% off flagship plugins and bundles, including Ozone 12, RX 12 and Neutron 5, and prices Elements versions and creative effects from $29.
+Price And Availability
+Pricing: Nectar 5 $249 ($179 until 7 December). Crossgrade from any paid iZotope product $209 ($149). Upgrade from Nectar Elements or Elements Suite $189 ($139). Update from Nectar 1–3 $149 ($109). Update from Nectar 4 $119 ($89). Nectar 5 Elements $55 ($39)
+Availability: Available now
+ Learn more
+Source: Image source: ... 
+ tags: iZotope, iZotope Nectar
+categories: News, Vocal, Voice
+ Tuesday 11.24.26
+ Posted by Mike Thornton
+ Newer / 
+ Older
+Independent coverage of music production, mix engineering and post production, written by working professionals. Copyright © 2026 Production Expert. All rights reserved. 

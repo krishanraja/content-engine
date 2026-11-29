@@ -1,135 +1,77 @@
 {
   "schema": "why-ladder/1",
-  "question": "Why did Tor withdraw the newly revealed cover of This Crown Will Not Rule Me?",
+  "question": "Why did Tor withdraw the cover of This Crown Will Not Rule Me days after revealing it?",
   "rungs": [
     {
       "n": 1,
       "question": "Why did Tor withdraw the cover?",
-      "answer": "Tor learned generative AI had been used to make the art. Its own policies and its contracts with cover artists forbid that, and the authors' publishing contract also has a no-AI clause, so Tor took the cover down and said the imagery would not appear on any finished book.",
+      "answer": "Tor learned generative AI had been used to make the cover art. Its own policies and its contracts with cover artists forbid that, and the authors' publishing contract has a no-AI clause too. Tor said it would not use the imagery on any finished book.",
       "evidence": [
-        {
-          "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-          "domain": "ilona-andrews.com",
-          "date": "2026-11-20",
-          "quote": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts."
-        },
-        {
-          "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html",
-          "domain": "publishersweekly.com",
-          "date": "2026-11-24",
-          "quote": "noting that its existing policies and contracts with cover artists prohibit the use of generative AI"
-        }
+        {"url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/", "domain": "ilona-andrews.com", "date": "2026-11-20", "quote": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts. Everyone wanted to be thorough."},
+        {"url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html", "domain": "publishersweekly.com", "date": "2026-11-24", "quote": "noting that its existing policies and contracts with cover artists prohibit the use of generative AI"},
+        {"url": "https://www.booknotification.com/news/tor-withdraws-ilona-andrews-this-crown-will-not-rule-me-cover-after-confirming-ai-use/", "domain": "booknotification.com", "date": "2026-11-23", "quote": "The authors explained that their own publishing contract contains a no-AI clause, while Tor’s contracts with artists contain similar restrictions."}
       ],
       "strength": "documented",
-      "counter": {
-        "text": "A December 2022 post quoting the authors says they once commissioned a Midjourney image for Magic Tides, shown only on their site: \"we do not feel comfortable using the AI images commercially\". Their line then was commercial use, not any use."
-      },
+      "counter": {"text": "Publishers Weekly reports Tor has used AI-generated images on covers before: AI stock images on Bramble's Gothikana in 2024 and an AI image on Christopher Paolini's Fractal Noise in 2022, so the no-AI line has not always held at Tor."},
       "mechanism_type": "contract",
       "stop": null
     },
     {
       "n": 2,
-      "question": "Why did Tor find out only after the cover was revealed?",
-      "answer": "Readers spotted possible AI elements once the cover was public and said so, including in Instagram comments from two named artists. The authors passed this to Tor and asked for proof the art was human-made; Tor then confirmed AI had been used.",
+      "question": "Why did Tor only find out after the cover was public?",
+      "answer": "Readers and two artists, Markova and Zakuga Art, raised concerns in Instagram comments after the reveal. The authors passed this to Tor and asked for proof the art was made by a human. Tor posted the cover on 17 November and took it down three days later.",
       "evidence": [
-        {
-          "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-          "domain": "ilona-andrews.com",
-          "date": "2026-11-20",
-          "quote": "Their feedback alerted us to this issue."
-        },
-        {
-          "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html",
-          "domain": "publishersweekly.com",
-          "date": "2026-11-24",
-          "quote": "After readers raised concerns about the cover when it was revealed, the authors notified Tor and requested proof that the artwork was created by a human."
-        }
+        {"url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/", "domain": "ilona-andrews.com", "date": "2026-11-20", "quote": "was released, you expressed your concerns about possible AI-generated elements. We notified our publisher, asked for the proof of human-created art, and settled down to wait."},
+        {"url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html", "domain": "publishersweekly.com", "date": "2026-11-24", "quote": "After readers raised concerns about the cover when it was revealed, the authors notified Tor and requested proof that the artwork was created by a human."},
+        {"url": "https://screenrant.com/this-crown-will-not-rule-me-ai-cover-explained/", "domain": "screenrant.com", "date": "2026-11-27", "quote": "However, the publisher deleted the post just three days later and issued an official apology, stating it had"}
       ],
       "strength": "documented",
-      "counter": {
-        "text": "none found, within the authors' post, the PW report and the 2022 Goodreads post; Tor's own Instagram statement would not load with its text."
-      },
-      "mechanism_type": "detection",
+      "counter": {"text": "None found in the four sources and the authors' post; none of them says Tor had its own concerns before readers spoke up."},
+      "mechanism_type": "detection by outside readers",
       "stop": null
     },
     {
       "n": 3,
-      "question": "Why did the review before the reveal not catch it?",
-      "answer": "The checks rested on sketches and on whether the artist could make revisions. Tor commissioned the cover and a sketch reached the art department that looked like a normal cover sketch. The authors say they lack the expertise to spot AI art. Tor calls it a breakdown in its review process.",
+      "question": "Why did Tor's review not catch it before the reveal?",
+      "answer": "The check ran on a sketch. The artist gave Tor's art department a sketch that looked like a normal cover sketch, and the authors, who say they lack expertise in spotting AI art, saw no cause for concern. Tor calls it a breakdown in its review process but has not said what broke.",
       "evidence": [
-        {
-          "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-          "domain": "ilona-andrews.com",
-          "date": "2026-11-20",
-          "quote": "In this case, the cover was commissioned by our publisher, and a sketch was provided to the art department. It looked like a typical cover sketch."
-        },
-        {
-          "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html",
-          "domain": "publishersweekly.com",
-          "date": "2026-11-24",
-          "quote": "\"Tor takes full responsibility for the breakdown in our review process,\" the publisher said"
-        }
+        {"url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/", "domain": "ilona-andrews.com", "date": "2026-11-20", "quote": "In this case, the cover was commissioned by our publisher, and a sketch was provided to the art department. It looked like a typical cover sketch. We didn’t know enough to see cause for concern."},
+        {"url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html", "domain": "publishersweekly.com", "date": "2026-11-24", "quote": "The publisher had provided a sketch that appeared to be a conventional cover illustration, and the authors, who said they lack expertise in detecting AI-generated artwork, did not see cause for concern."},
+        {"url": "https://www.booknotification.com/news/tor-withdraws-ilona-andrews-this-crown-will-not-rule-me-cover-after-confirming-ai-use/", "domain": "booknotification.com", "date": "2026-11-23", "quote": "During the cover’s development, Tor’s art department had received a sketch that appeared perfectly ordinary."}
       ],
       "strength": "documented",
-      "counter": {
-        "text": "PW reports earlier cases at Tor: reader criticism in February 2024 of AI stock images on a Bramble cover, and criticism in 2022 of the Fractal Noise cover, which used an AI-generated image. That points to a recurring gap rather than a one-off lapse."
-      },
+      "counter": {"text": "This account of the review comes from the authors only. Tor's statement names a breakdown without describing its process, and Publishers Weekly says the publisher did not respond to requests for further comment."},
       "mechanism_type": "review process",
       "stop": null
     },
     {
       "n": 4,
-      "question": "Why did the no-AI clauses not stop it happening?",
-      "answer": "The sources point to the clauses resting on the artist's word and reputation, checked against work that can look normal at sketch stage. The authors' response is to ask for project files and judge each artwork, which implies the clause alone gave no way to verify.",
+      "question": "Why did looking at a sketch no longer prove the work was human-made?",
+      "answer": "The authors say generative AI has become sophisticated enough that the usual checks, sketches and whether an artist can do revisions, did not show it. Their answer is to ask for project files and to vet each painting rather than trust the artist.",
       "evidence": [
-        {
-          "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-          "domain": "ilona-andrews.com",
-          "date": "2026-11-20",
-          "quote": "We can no longer vet the artist. We have to vet every individual painting."
-        },
-        {
-          "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html",
-          "domain": "publishersweekly.com",
-          "date": "2026-11-24",
-          "quote": "intend to review individual artworks rather than relying on an artist's reputation or assurances"
-        }
+        {"url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/", "domain": "ilona-andrews.com", "date": "2026-11-20", "quote": "The generative AI has gotten very sophisticated. We commission a lot of art, and we are painfully aware that we lack expertise in this area. We ask for sketches, and we pay attention to whether or not the artist can do revisions."},
+        {"url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html", "domain": "publishersweekly.com", "date": "2026-11-24", "quote": "Andrews described the challenge as particularly difficult because the technology is becoming more sophisticated."}
       ],
-      "strength": "inferred",
-      "counter": {
-        "text": "none found, within the three sources read; neither Tor nor the authors say how the AI use was finally confirmed."
-      },
-      "mechanism_type": "contract",
+      "strength": "documented",
+      "counter": {"text": "Both sites carry one voice, the authors'; Publishers Weekly is reporting their post. The problem was spotted from the published cover by two artists with expertise, so a trained eye did see it once the full art was public."},
+      "mechanism_type": "the model",
       "stop": null
     },
     {
       "n": 5,
-      "question": "Why did the artist use generative AI despite the contract?",
-      "answer": "Nothing read answers this. The authors say they do not know the artist's circumstances, and Tor did not respond to PW's request for further comment.",
+      "question": "Why did the artist use generative AI when the contract forbade it?",
+      "answer": "Nothing read answers this. The artist is not named in Tor's statement or the authors' post, and the authors say they do not know what led to it.",
       "evidence": [
-        {
-          "url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/",
-          "domain": "ilona-andrews.com",
-          "date": "2026-11-20",
-          "quote": "We don’t know what was going on that person’s life or what led to this unfortunate incident."
-        },
-        {
-          "url": "http://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101841-tor-pulls-ilona-andrews-cover-over-generative-ai-use.html",
-          "domain": "publishersweekly.com",
-          "date": "2026-11-24",
-          "quote": "The publisher did not respond to requests for further comment."
-        }
+        {"url": "https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/", "domain": "ilona-andrews.com", "date": "2026-11-20", "quote": "We don’t know what was going on that person’s life or what led to this unfortunate incident."}
       ],
       "strength": "open",
-      "counter": {
-        "text": "none found, within the three sources read."
-      },
+      "counter": {"text": "None found in the four sources and the authors' post."},
       "mechanism_type": null,
-      "stop": "evidence_exhausted"
+      "stop": "motive_not_mechanism"
     }
   ],
   "landing": {
-    "shows": "Two contracts banned generative AI, yet the cover got through because review relied on sketches and trust in the artist. It was caught only once readers and artists looked at the public cover. Tor took the blame, and the authors moved from trusting the artist to checking each painting, perhaps by asking for project files.",
-    "open_question": "If a no-AI clause can only be checked by asking for each artist's project files, what does the clause itself guarantee?"
+    "shows": "The no-AI rule was written into two contracts, the authors' and the artist's, but the only check before the reveal was a sketch that looked ordinary. Outside artists caught it from the public cover. The authors now plan to ask for project files and vet every painting, because a clause cannot be checked by looking.",
+    "open_question": "If a signed no-AI clause cannot be checked by looking at the work, what proof of human making would a publisher be willing to ask every artist for?"
   }
 }
