@@ -132,7 +132,24 @@ SFX kits: `config/ve/sfx-kits/<audio.sfx_kit>.json`, names mapped to `{ "path": 
 
 Render transports string values as ASCII escapes, decoded for drawing. It measures AAC lag against the stem, corrects offsets >1 ms without re-encoding video, prints lag/residual, and fails if residual >1 ms. This does not replace QC. In Bash `. scripts/ve-env.sh` pins ffmpeg n8.1.2 and puts tesseract on PATH. QC --props supplies sync, joins, OCR, brand and cue inputs. Nothing goes before the hook on any cut (Ruling, Krish, 2026-11-12: "Nothing before the hook, ever. Remove the sting exception for good."), so QC's `opening` row (`velib/qc_opening.py`) passes only a file that holds exactly `durationFrames` frames whose first frames are none of the retired sting clips this machine holds, and fails props that carry a sting or an episode card (`qc.lead_frames` is 0). Missing OCR is not_run. Exit 0 means measured checks pass, possibly incomplete; require measured_pass and complete, then status exit 0.
 
-## New capabilities: ingredients, 27 caption styles, three styles from his cuts, `ve pace` (13 Nov 2026)
+## New capabilities: the canvas, depth captions, a classy finish and an RVM matte (29 Nov 2026)
+
+**Read [INGREDIENTS.md](INGREDIENTS.md), "Canvas and depth captions (29 Nov 2026)"; it is the one reference.**
+- `canvas` is a fifth staging (`style.layout.mode: canvas`): his wall cut away by the subject matte and him standing over a
+  designed ground, a type wall (one giant Anton word) or an echo grid (halftone tiles of his own frames), at 9:16 and 16:9.
+- Three depth caption styles, `depth-split`, `depth-dek` and `depth-chip`, put one line behind his head through the matte and
+  the rest in front, on anchor or canvas only. The face keep-out allows only the behind line, above his eye line, with a solid
+  head (`config/ve/depth-captions.json`); every front word keeps the old rule.
+- A classy finish (`style.finish {lift, vignette, glow}`): his take lifted a touch, a soft vignette, a cream glow on the serif
+  hero; no blur and no rim (`docs/ve/TREATMENTS.md`).
+- `ve matte --engine rvm|mediapipe [--echo]`: RobustVideoMatting runs as a separate local tool (onnxruntime, its own venv,
+  weights pinned by sha256 in `config/ve/matte.json`); its GPL code is never copied in (Ruling, Krish, 2026-11-29). MediaPipe
+  stays the default until Krish rates the RVM edge.
+- None reaches a piece until Krish rates its recipe (`canvas-type-wall`, `canvas-echo`, `depth-captions-v2`); `ve lint`
+  refuses canvas and the finish on any other recipe. `ve lab looks` renders a 5-second mock of every look from his newest take
+  and `ve looks` prints the whole catalogue with each look's status and his verdict.
+
+## New capabilities: ingredients, 27 caption styles (31 since 29 Nov), three styles from his cuts, `ve pace` (13 Nov 2026)
 
 **Read [INGREDIENTS.md](INGREDIENTS.md); it is the one reference.**
 - A spec now chooses its caption style and placement (`style.captions`), transitions (`style.transitions`), camera

@@ -1211,7 +1211,7 @@ and `presses`) and what is picked now (`picked`, `picked_by`, `picked_at`).
 
   **Stills** are the picture he sees when he hovers a look, a motion style or a caption style (Krish, 16 Nov 2026: "No
   need for a video, just a still."). They sit in the same file, in a `stills` map by layer (`treatment` for the seven
-  looks of `formats.production`, `motion` for the 14 drawable styles, `captions` for the 27 caption styles), each value
+  looks of `formats.production`, `motion` for the 14 drawable styles, `captions` for the 31 caption styles), each value
   the same Drive file route as a sample, `/api/board/sign-offs?file=<drive id>`, with its Drive id in a `stills_drive`
   map by layer. An empty value is a still not recorded yet: no picture, never a placeholder. `python3 scripts/ve.py lab
   stills` cuts one 540x960 JPEG per motion and caption style from the lab's renders, all at the same frame, into

@@ -843,13 +843,27 @@
   {
    "id": "caption-styles",
    "name": "Caption styles",
-   "purpose": "27 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
+   "purpose": "31 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
    "stage": "captions",
    "decided": "pre-record",
    "location": "apps/renderer/src/engine/captions/themes.tsx",
    "status": "partial",
    "proposal": "keep",
    "overlaps": []
+  },
+  {
+   "id": "canvas-staging",
+   "name": "Canvas staging and the looks bank",
+   "purpose": "His wall cut away by the subject matte (RVM local or MediaPipe, ve matte --engine) and him over a type wall or an echo grid of his own frames, at 9:16 and 16:9; with the depth captions and the classy finish, each reaches a piece only through a recipe Krish rated; ve lab looks renders a 5-second mock of every look from his newest take (docs/ve/INGREDIENTS.md, Canvas and depth captions)",
+   "stage": "captions",
+   "decided": "pre-record",
+   "location": "apps/renderer/src/engine/kit/staging.ts",
+   "status": "partial",
+   "proposal": "keep",
+   "overlaps": [
+    "caption-styles",
+    "ve-lab"
+   ]
   },
   {
    "id": "publication-watch",

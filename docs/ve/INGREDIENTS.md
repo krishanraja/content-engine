@@ -316,7 +316,7 @@ piece frozen at `ve expect` from 23 Nov 2026, and `ve shots` (`scripts/velib/sho
 | Empty panel | none | Wed 18 60 s or more of blur; 9 s cut 4.5 of 9 s |
 | Full-frame title | AI music 2 s, in the panel first | Wed 18 6 s, detached from his line |
 
-**The four stagings** (one for a cut's whole body; `style.layout.mode`, or `style.layout.cuts.<cut>` for a cut of its own):
+**The four stagings and the canvas** (one for a cut's whole body; `style.layout.mode`, or `style.layout.cuts.<cut>` for a cut of its own):
 
 | Staging | 9:16 | 16:9 |
 |---|---|---|
