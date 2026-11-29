@@ -72,6 +72,20 @@
         },
         "ground_word": "READ",
         "note": "His 29 Nov wider take against a pale wall, lots of headroom (his face about 0.1 of the take's height), framed wide by measurement. The window is his line \"Number two, forwarding AI work that you haven't read because your name's on it now.\""
+      },
+      {
+        "id": "walk-1129",
+        "name": "dji_export_20261129_200307_1795983203288_editor.mp4",
+        "sha256": "3a3b1718051122341fee41005fa569d07e79c8c48d2bea874e576f88dbcc2fff",
+        "piece_dir": "docs/ve/lab/pieces/looks-walk-2026-11-29/ve",
+        "assets_dir": ".cache/ve/lab/looks/assets-walk",
+        "window_frames": {
+          "short": [
+            129,
+            279
+          ]
+        },
+        "note": "His 29 Nov walk-and-talk, handheld at night in the street (48 fps, conformed to 30). The lab piece is his one long sentence (no agreed gap inside it, so it is cut whole); the window is \"the first 20% of their time planning and the last 20% of their time closing the loop\"."
       }
     ],
     "out": ".cache/ve/lab/looks",
@@ -271,7 +285,8 @@
         },
         "takes": [
           "wide-1129",
-          "close-1128"
+          "close-1128",
+          "walk-1129"
         ],
         "devices": false
       },
@@ -379,7 +394,8 @@
         "devices": false,
         "takes": [
           "wide-1129",
-          "close-1128"
+          "close-1128",
+          "walk-1129"
         ],
         "sample": null
       }

@@ -1,0 +1,13 @@
+{
+  "cut": "short",
+  "picture": ".cache/ve/lab/looks/assets-walk/conformed.short.mp4",
+  "picture_sha256": "b24014ac3ff8abdde10c3203299fe194b5ad391a35144022fb594ca900705737",
+  "engine": "rvm",
+  "subject_sha256": "533c00006fbf11ec636a057ba8faed8372aa2b71032cc10e379d96eb1b7fc234",
+  "model_sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828",
+  "frames": 856,
+  "downsample_ratio": 0.25,
+  "head_solid_min": 0.9248,
+  "mean_edge_confidence": 0.5295806949105218,
+  "status": "unverified"
+}

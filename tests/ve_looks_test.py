@@ -122,10 +122,10 @@ class LooksConfigTest(unittest.TestCase):
         # the final slate (29 Nov 2026): the depth captions and just-him are shown with no devices, on the takes named
         for look in ('depth-split', 'depth-dek', 'depth-chip', 'just-him'):
             self.assertIs(by_id(items, look)['devices'], False, look)
-        self.assertEqual(set(by_id(items, 'just-him')['takes']), {'close-1128', 'wide-1129'})
+        self.assertEqual(set(by_id(items, 'just-him')['takes']), {'close-1128', 'wide-1129', 'walk-1129'})
         self.assertEqual(by_id(items, 'anchor')['world']['text'], '2')
         words = {t['id']: t.get('ground_word') for t in lab.look_takes(SHIPPED['looks'])}
-        self.assertEqual(words, {'close-1128': 'DIFFERENT', 'wide-1129': 'READ'})
+        self.assertEqual(words, {'close-1128': 'DIFFERENT', 'wide-1129': 'READ', 'walk-1129': None})
         self.assertTrue(all(i['kind'] in lab.LOOK_KINDS for i in items))
         by = {i['id']: i for i in items}
         self.assertEqual(by['matte-compare']['override'], by['canvas-type-wall']['override'])
