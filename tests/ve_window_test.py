@@ -16,7 +16,7 @@ class WindowTests(unittest.TestCase):
 
     def test_compile(self):
         folder = ROOT / 'fixtures/ve/my-test-19s'
-        spec = json.loads((folder / 'spec.json').read_text())
+        spec = json.loads((folder / 'spec-v5.json').read_text())
         words = [dict(w, end_s=w['onset_s'] + .2) for w in json.loads((folder / 'words.frames.json').read_text())]
         beat = spec['cuts']['proof-tall']['beats'][0]
         beat.update(layout='WINDOW', face='off')

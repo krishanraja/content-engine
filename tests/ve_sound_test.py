@@ -97,7 +97,7 @@ class SoundTest(unittest.TestCase):
             self.place(events=())
 
     def test_compile_and_lint_refuse_unknown_id_by_name(self):
-        spec = json.loads((FIXTURE / 'spec.json').read_text())
+        spec = json.loads((FIXTURE / 'spec-v5.json').read_text())
         spec.setdefault('style', {})['sound'] = {'hit': 'not-approved', 'reason': 'test'}
         self.assertTrue(any('not-approved' in p for p in crew_lints(spec)))
         words = [dict(w, end_s=w['onset_s'] + .2)
@@ -106,7 +106,7 @@ class SoundTest(unittest.TestCase):
             compile_cut(spec, 'proof-tall', words, self.assets)
 
     def test_compile_places_on_compiled_beat_and_event_frames(self):
-        spec = json.loads((FIXTURE / 'spec.json').read_text())
+        spec = json.loads((FIXTURE / 'spec-v5.json').read_text())
         spec.setdefault('style', {}).update(self.spec['style'])
         words = [dict(w, end_s=w['onset_s'] + .2)
                  for w in json.loads((FIXTURE / 'words.frames.json').read_text())]

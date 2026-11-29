@@ -74,7 +74,7 @@ class TakeFrame(unittest.TestCase):
 
     @unittest.skipUnless(have_ffmpeg(), 'ffmpeg is not installed')
     def test_a_9_16_take_on_a_16_9_cut_compiles_to_pillar_with_no_typed_frame(self):
-        spec = load_json(FIXTURE / 'spec.json')
+        spec = load_json(FIXTURE / 'spec-v5.json')
         self.assertEqual(spec['cuts']['proof-wide']['aspect'], '16:9')
         self.assertNotIn('layout', spec.get('style') or {})
         take = spec['cuts']['proof-wide']['take']
@@ -93,7 +93,7 @@ class TakeFrame(unittest.TestCase):
         self.assertEqual(compile_cut(spec, 'proof-wide', timed_words(), FIXTURE, take_frame=frame)['layout'], {'mode': 'fill'})
 
     def test_an_older_spec_with_a_typed_frame_still_works(self):
-        spec = load_json(FIXTURE / 'spec.json')
+        spec = load_json(FIXTURE / 'spec-v5.json')
         spec['assets'].append({**spec['assets'][0], 'id': spec['cuts']['proof-wide']['take'],
                                'frame': {'width': 1080, 'height': 1920}})
         self.assertEqual(takes.cut_frame(spec, 'proof-wide', None), ('typed', {'width': 1080, 'height': 1920}))
@@ -101,7 +101,7 @@ class TakeFrame(unittest.TestCase):
         self.assertEqual(compile_cut(spec, 'proof-wide', timed_words(), FIXTURE)['layout'], {'mode': 'pillar'})
 
     def test_lint_refuses_an_unmeasured_take_only_once_ingest_has_run(self):
-        spec = load_json(FIXTURE / 'spec.json')
+        spec = load_json(FIXTURE / 'spec-v5.json')
         take = spec['cuts']['proof-wide']['take']
         # Before ingest: nothing to measure, nothing refused.
         self.assertEqual(pg.take_orientation(spec, RULE, self.ve), [])
@@ -115,7 +115,7 @@ class TakeFrame(unittest.TestCase):
 
     @unittest.skipUnless(have_ffmpeg(), 'ffmpeg is not installed')
     def test_lint_reads_the_measured_frame_and_the_default_pillar_staging(self):
-        spec = load_json(FIXTURE / 'spec.json')
+        spec = load_json(FIXTURE / 'spec-v5.json')
         take = spec['cuts']['proof-wide']['take']
         self.ingest(take, self.clip('tall', '36x64'))
         beats = spec['cuts']['proof-wide']['beats']

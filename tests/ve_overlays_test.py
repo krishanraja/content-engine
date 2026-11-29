@@ -10,13 +10,16 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from velib.compile import compile_cut
 
 FIXTURE = ROOT / 'fixtures/ve/my-test-19s'
+# The live overlays under the v5 ruling. sticker and marquee (enter, exit) are carried by quote_card and
+# slam_word; stamp's stamp verb by record_card. The retired three are refused outright (test below).
 EXPECTED = {
     'headline': ['enter', 'exit'],
-    'sticker': ['enter', 'exit'],
-    'stamp': ['stamp', 'exit'],
+    'quote_card': ['enter', 'exit'],
+    'record_card': ['enter', 'stamp', 'exit'],
     'stat_strip': ['enter', 'count_to', 'exit'],
-    'marquee': ['enter', 'exit'],
+    'slam_word': ['enter', 'exit'],
 }
+RETIRED = ['sticker', 'stamp', 'marquee']
 
 
 class OverlayCapabilities(unittest.TestCase):
@@ -37,7 +40,7 @@ class OverlayCapabilities(unittest.TestCase):
         for device, supported in EXPECTED.items():
             for verb in sorted(all_verbs):
                 with self.subTest(device=device, verb=verb):
-                    spec = json.loads((FIXTURE / 'spec.json').read_text())
+                    spec = json.loads((FIXTURE / 'spec-v5.json').read_text())
                     beats = spec['cuts']['proof-tall']['beats']
                     event = dict(beats[0]['events'][0], verb=verb)
                     for beat in beats:
@@ -51,6 +54,17 @@ class OverlayCapabilities(unittest.TestCase):
                     else:
                         with self.assertRaisesRegex(ValueError, f'{device}.*does not draw verb {verb}'):
                             compile_cut(spec, 'proof-tall', words, FIXTURE)
+
+    def test_compile_refuses_retired_overlays(self):
+        words = [dict(w, end_s=w['onset_s'] + 0.2)
+                 for w in json.loads((FIXTURE / 'words.frames.json').read_text())]
+        for device in RETIRED:
+            with self.subTest(device=device):
+                spec = json.loads((FIXTURE / 'spec-v5.json').read_text())
+                event = spec['cuts']['proof-tall']['beats'][0]['events'][0]
+                next(o for o in spec['objects'] if o['obj'] == event['obj'])['device'] = device
+                with self.assertRaisesRegex(ValueError, f"device '{device}' is retired by the v5 ruling"):
+                    compile_cut(spec, 'proof-tall', words, FIXTURE)
 
 
 if __name__ == '__main__':

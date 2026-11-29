@@ -811,7 +811,7 @@ def crew_lints(spec: dict, history: list[dict] | None = None) -> list[str]:
             for event in beat['events']:
                 first_verb.setdefault(event['obj'], (event['at_w'], event['verb']))
         for obj_id, (word, verb) in first_verb.items():
-            if verb != 'enter' and not ((verb, objects.get(obj_id, {}).get('device')) in {('draw', 'scribble'), ('stamp', 'stamp')}):
+            if verb != 'enter' and not ((verb, objects.get(obj_id, {}).get('device')) in {('draw', 'scribble'), ('draw', 'mint_ring'), ('stamp', 'stamp')}):
                 out.append(f'motion.enters {where}: {obj_id} first acts with "{verb}" at word {word}; an object enters before anything else happens to it, or it never appears')
         # No layout-variety rule: it forced switching (Ruling, Krish, 2026-11-20: one staging per cut; the shot grammar,
         # velib/grammar.py, holds the body to one staging instead).

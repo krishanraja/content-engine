@@ -16,7 +16,7 @@ VERBS = ['enter', 'mark', 'stamp', 'exit']
 
 class ThreadCompileTest(unittest.TestCase):
     def setUp(self):
-        self.spec = json.loads((FIXTURE / 'spec.json').read_text(encoding='utf-8'))
+        self.spec = json.loads((FIXTURE / 'spec-v5.json').read_text(encoding='utf-8'))
         self.words = [dict(word, end_s=word['onset_s'] + 0.2)
                       for word in json.loads((FIXTURE / 'words.frames.json').read_text(encoding='utf-8'))]
         self.device_fixture = json.loads((ROOT / 'apps/renderer/src/engine/devices/thread_card/fixture.json').read_text(encoding='utf-8'))

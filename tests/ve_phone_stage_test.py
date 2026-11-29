@@ -26,7 +26,7 @@ class PhoneStageTests(unittest.TestCase):
     def compile_with(self, device, verb):
         # A compiler fixture, not production footage or an alignment claim.
         folder = ROOT / 'fixtures/ve/my-test-19s'
-        spec = load_json(folder / 'spec.json')
+        spec = load_json(folder / 'spec-v5.json')
         beat = spec['cuts']['proof-tall']['beats'][0]
         original = beat['events'][0]
         spec['objects'] = [obj for obj in spec['objects'] if obj['obj'] == original['obj']]
