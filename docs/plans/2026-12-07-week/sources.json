@@ -1,6 +1,6 @@
 {
  "week_start": "2026-12-07",
- "gathered_at": "2026-11-29T01:41:51Z",
+ "gathered_at": "2026-11-29T11:03:27Z",
  "how": "Read-only gather (board_feed.py). Write ideas.json from series[].pool and inspiration (routed, liked, fresh, corpora, creators) and his feedback cues (cues), his ideas first, each with source_kind, why_here, beats and style (config/styles.json); every must_cover id is in some idea's covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; build with --ideas --queue --combine.",
  "counts": {
   "his": 0,
@@ -144,6 +144,21 @@
      "near_drop": null
     },
     {
+     "id": "19cde54d-3a9f-492d-bcfc-02240814705b",
+     "idea": "Spotify opened Artist Profile Protection to every artist on 17 November, so musicians can review or block releases delivered under their name",
+     "thesis": "Spotify's rollout of Artist Profile Protection to all artists signals a platform-level response to AI-generated impersonation and unauthorized uploads, marking a shift toward giving creators direct control over their identity on streaming services.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-11-28T14:53:59.616703+00:00",
+     "score": 4,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
      "id": "c95eb365-f9e5-41ee-b095-a1263a8eb76c",
      "idea": "Anthropic tops 700 million monthly MCP SDK downloads and expands the protocol for more autonomous AI agents",
      "thesis": "Two years after launch, Anthropic reports more than 700 million monthly downloads for its MCP interface standard. New features such as background tasks, follow-up ques...",
@@ -270,6 +285,21 @@
    "slug": "mind_the_gap",
    "pool": [
     {
+     "id": "908ca29a-784a-4ada-93a6-17af4a2b5083",
+     "idea": "Avid's survey of 120 American Cinema Editors found 77.5% use AI, mostly for transcription and audio cleanup, and few want it to cut",
+     "thesis": "Professional editors are quietly adopting AI for grunt work like transcription and audio cleanup while resisting it for creative decisions like cutting, suggesting a practical, labor-dividing pattern of AI adoption rather than wholesale creative replacement.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-11-28T14:54:08.666312+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
      "id": "acb58370-aaca-4040-9c13-83f227a628ec",
      "idea": "Tencent's chairman says AI-song streams are 'negligible and declining', but the bottleneck he's actually describing isn't listener taste, it's recommendation inventory, and that's a decision every DSP exec can act on this week",
      "thesis": "On Tencent Music's Q3 2026 call, Executive Chairman Cussion Pang called AI-generated-song streams 'very low,' 'negligible,' and falling as a share of listening, but he credited this partly to Tencent's own labeling, catalog controls, and infringement enforcement, not to listener rejection alone, which means the 'demand gap' is partly a supply gate Tencent built itself (Music Business Worldwide / Globe and Mail earnings transcript, 17-18 Nov 2026). No percentage was disclosed, so the real lesson for a DSP discovery executive isn't 'AI music fails,' it's that recommendation weight is the scarce resource once production stops being one: the Monday decision is to cohort AI-tagged tracks separately and gate their discovery placement on repeat listens, saves, and revenue-per-hour rather than upload volume, exactly as Tencent's own enforcement posture implies it is already doing. This is wrong if Tencent discloses an actual percentage later that shows AI streams are a rounding error regardless of controls, then the mechanism is listener taste, not platform gating, and the whole claim collapses.",
@@ -350,6 +380,36 @@
  ],
  "unassigned": [
   {
+   "id": "f1782b9f-5302-444d-9051-18070f8787c3",
+   "idea": "McClatchy plans to rebuild its newspapers around AI agents, including a content scaling agent that repackages reporters' stories under their names",
+   "thesis": "McClatchy's move to rebuild newsroom operations around AI agents, including a tool that repackages reporters' own stories under their bylines, signals a major shift in how legacy media will try to scale content production, raising questions about labor, bylines, and editorial integrity that will ripple across the industry.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-11-28T14:54:04.236873+00:00",
+   "score": 7,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8651ceca-a581-413b-8928-c7355c348225",
+   "idea": "Suno Bridge (beta, 13 Nov 2026) puts Suno-generated instrument and vocal stems straight onto an Ableton Live 12 timeline on a Mac, for Premier subscribers at $30 a month, and opening a session uploads the Ableton project and its audio files to the user's Suno account (Suno, Bridge page; Music Business Worldwide, 16 Nov 2026).",
+   "thesis": "Suno Bridge marks AI music generation moving from standalone novelty into professional DAW workflows, but the automatic upload of Ableton projects and audio files to Suno's servers raises immediate questions about IP ownership, data privacy, and what happens to producers' unreleased work.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://suno.com/bridge",
+   "created_at": "2026-11-28T16:13:20.861945+00:00",
+   "score": 6,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
    "id": "b0e8bb0f-186e-4622-8d31-65a3cadcd29c",
    "idea": "Etsy's new terms let partners train AI on sellers' work; illustrators are closing shops despite the chief executive's reassurance (Cartoon Brew, artists close Etsy shops over AI training terms (18 Nov 2026))",
    "thesis": "Etsy's updated terms permitting AI training on seller content are triggering a trust breakdown among creators, highlighting the growing tension between platform monetization of user-generated work and the livelihoods of independent artists.",
@@ -390,66 +450,6 @@
    "source_url": "https://www.anthropic.com/research/working-with-ai",
    "created_at": "2026-11-25T11:30:30.417861+00:00",
    "score": 0,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "8651ceca-a581-413b-8928-c7355c348225",
-   "idea": "Suno Bridge (beta, 13 Nov 2026) puts Suno-generated instrument and vocal stems straight onto an Ableton Live 12 timeline on a Mac, for Premier subscribers at $30 a month, and opening a session uploads the Ableton project and its audio files to the user's Suno account (Suno, Bridge page; Music Business Worldwide, 16 Nov 2026).",
-   "thesis": "Suno Bridge marks AI music generation moving from standalone novelty into professional DAW workflows, but the automatic upload of Ableton projects and audio files to Suno's servers raises immediate questions about IP ownership, data privacy, and what happens to producers' unreleased work.",
-   "lane_slot": null,
-   "source_type": "week_research",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://suno.com/bridge",
-   "created_at": "2026-11-28T16:13:20.861945+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "908ca29a-784a-4ada-93a6-17af4a2b5083",
-   "idea": "Avid's survey of 120 American Cinema Editors found 77.5% use AI, mostly for transcription and audio cleanup, and few want it to cut",
-   "thesis": "Professional editors are quietly adopting AI for grunt work like transcription and audio cleanup while resisting it for creative decisions like cutting, suggesting a practical, labor-dividing pattern of AI adoption rather than wholesale creative replacement.",
-   "lane_slot": null,
-   "source_type": "week_research",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": null,
-   "created_at": "2026-11-28T14:54:08.666312+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "f1782b9f-5302-444d-9051-18070f8787c3",
-   "idea": "McClatchy plans to rebuild its newspapers around AI agents, including a content scaling agent that repackages reporters' stories under their names",
-   "thesis": "McClatchy's move to rebuild newsroom operations around AI agents, including a tool that repackages reporters' own stories under their bylines, signals a major shift in how legacy media will try to scale content production, raising questions about labor, bylines, and editorial integrity that will ripple across the industry.",
-   "lane_slot": null,
-   "source_type": "week_research",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": null,
-   "created_at": "2026-11-28T14:54:04.236873+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "19cde54d-3a9f-492d-bcfc-02240814705b",
-   "idea": "Spotify opened Artist Profile Protection to every artist on 17 November, so musicians can review or block releases delivered under their name",
-   "thesis": "Spotify's rollout of Artist Profile Protection to all artists signals a platform-level response to AI-generated impersonation and unauthorized uploads, marking a shift toward giving creators direct control over their identity on streaming services.",
-   "lane_slot": null,
-   "source_type": "week_research",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": null,
-   "created_at": "2026-11-28T14:53:59.616703+00:00",
-   "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
@@ -2410,6 +2410,46 @@
     "support": 5
    },
    {
+    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
+    "his_words": "The captions are very unique and well-designed, like an art director would do them",
+    "support": 4
+   },
+   {
+    "id": "8b53c087-3710-41d0-a88f-c4954b67ecb2",
+    "layer": "breakdown",
+    "status": "candidate",
+    "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
+    "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
+    "support": 5
+   },
+   {
+    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
+    "his_words": "Bit of dry wit and hannah fry sarcasm too",
+    "support": 3
+   },
+   {
+    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
+    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
+    "support": 3
+   },
+   {
+    "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants on-screen visuals to carry most of the explanation, matching every spoken analogy and increasing visual density proportionally when the cut speeds up.",
+    "his_words": "the 90 second video needs to have visuals nearly the entire way through as when things are sped up, we need to 3-5X the visual clarity",
+    "support": 4
+   },
+   {
     "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
     "layer": "opening",
     "status": "candidate",
@@ -2424,14 +2464,6 @@
     "statement": "He wants the opening moments of a piece to hook viewers immediately through intrigue or a strong visual, rejecting flat factual statements, static cards, or premature previews of the piece's own structure.",
     "his_words": "it keeps things cryptic and the user hooked rather than being such an Aspergy narrative",
     "support": 4
-   },
-   {
-    "id": "8b53c087-3710-41d0-a88f-c4954b67ecb2",
-    "layer": "breakdown",
-    "status": "candidate",
-    "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
-    "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
-    "support": 5
    },
    {
     "id": "57c2fb34-639c-4159-920b-4f1c46f30a3c",
@@ -2464,38 +2496,6 @@
     "statement": "He rejects any frame that crops off the top of his head or his shoulders, even when adjusting a different visual element in the shot.",
     "his_words": "the fact that my shoulders cut off is unacceptable",
     "support": 4
-   },
-   {
-    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
-    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
-    "support": 3
-   },
-   {
-    "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He wants on-screen visuals to carry most of the explanation, matching every spoken analogy and increasing visual density proportionally when the cut speeds up.",
-    "his_words": "the 90 second video needs to have visuals nearly the entire way through as when things are sped up, we need to 3-5X the visual clarity",
-    "support": 4
-   },
-   {
-    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
-    "his_words": "The captions are very unique and well-designed, like an art director would do them",
-    "support": 4
-   },
-   {
-    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
-    "his_words": "Bit of dry wit and hannah fry sarcasm too",
-    "support": 3
    },
    {
     "id": "86383f00-51e2-407c-a8d0-9e7367e7af34",
@@ -3636,7 +3636,7 @@
    "recent": 11,
    "feed": 0,
    "lookalike_feed": 100,
-   "corrections": 196,
+   "corrections": 197,
    "hindsight": 3
   },
   "feed": [],
@@ -4244,6 +4244,27 @@
   ],
   "corrections": [
    {
+    "said": "She says my content needs to feel more human and less like AI slop - like me explaining something with natural visuals",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-11-28T18:00:00+00:00"
+   },
+   {
+    "said": "a mix, or a multilayered combo is better than one or the other. therein lies the ability to tell better stories. The 5 Whys should be already qualifying what ideas make the board - if we are not able to get that deep on a topic it is probably better suited to a carousel only",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-11-28T13:00:00+00:00"
+   },
+   {
+    "said": "I want a mix, not a lean.",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-11-28T12:50:00+00:00"
+   },
+   {
     "said": "My ideas board has become a little bit too focused on individual creators and not enough on what it was before, which is businesses and, under the hood, how AI is changing things.",
     "about": null,
     "where": "Claude Code session in krishanraja/content-engine",
@@ -4713,16 +4734,16 @@
     "at": "2026-11-24T13:41:40.53+00:00"
    },
    {
-    "said": "A, with Built to help you decide, and then Subscribe free at makeyourmindup.ai",
+    "said": "A, but just be clear that the audio waveform imagery behind it was built specifically for the AI Music piece, so that would change accordingly to the piece in a similar style. Also, I think this is one of those examples of things we can make more classy/premium",
     "about": null,
-    "where": "Claude Code session in krishanraja/content-engine, answering which outro to build (intro sting at 1.5x then the tagline)",
+    "where": "Claude Code session in krishanraja/content-engine, answering which title slide direction to build (two-band lockup, word by word)",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-20T10:48:00+00:00"
    },
    {
-    "said": "A, but just be clear that the audio waveform imagery behind it was built specifically for the AI Music piece, so that would change accordingly to the piece in a similar style. Also, I think this is one of those examples of things we can make more classy/premium",
+    "said": "A, with Built to help you decide, and then Subscribe free at makeyourmindup.ai",
     "about": null,
-    "where": "Claude Code session in krishanraja/content-engine, answering which title slide direction to build (two-band lockup, word by word)",
+    "where": "Claude Code session in krishanraja/content-engine, answering which outro to build (intro sting at 1.5x then the tagline)",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-20T10:48:00+00:00"
    },
@@ -4832,16 +4853,16 @@
     "at": "2026-11-19T21:00:00+00:00"
    },
    {
-    "said": "Keep shadow only",
-    "about": "Art-directed captions over a bright photo: shadow only, no scrim",
-    "where": "Claude Code session in krishanraja/content-engine, answering whether captions over the white bill on the steak beat need a scrim",
+    "said": "This palette close is fine, but what about this one in future, with built to help you decide layered on? https://claude.ai/artifact/FnDVNoCk1CqxGKTHRYENKH",
+    "about": "The tall close: the intro sting with \"Built to help you decide\" layered on, as a future end card",
+    "where": "Claude Code session in krishanraja/content-engine, answering which wins between the palette close and the plain-black guard",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-19T20:55:00+00:00"
    },
    {
-    "said": "This palette close is fine, but what about this one in future, with built to help you decide layered on? https://claude.ai/artifact/FnDVNoCk1CqxGKTHRYENKH",
-    "about": "The tall close: the intro sting with \"Built to help you decide\" layered on, as a future end card",
-    "where": "Claude Code session in krishanraja/content-engine, answering which wins between the palette close and the plain-black guard",
+    "said": "Keep shadow only",
+    "about": "Art-directed captions over a bright photo: shadow only, no scrim",
+    "where": "Claude Code session in krishanraja/content-engine, answering whether captions over the white bill on the steak beat need a scrim",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-19T20:55:00+00:00"
    },
@@ -5028,14 +5049,7 @@
     "at": "2026-11-19T02:40:00+00:00"
    },
    {
-    "said": "either ai music or character.ai is fine - both are good for different reasons. DELETE THOSE FRAMES FOREVER. you need to rebuild everywhere it was to be 10X better using those two new references",
-    "about": null,
-    "where": "a Claude Code session in krishanraja/content-engine",
-    "repository": "krishanraja/content-engine",
-    "at": "2026-11-18T22:11:36+00:00"
-   },
-   {
-    "said": "\"Dont cut the top of my head off\" should not really need a reference image, should it?",
+    "said": "But this treatment is not good. Can't cut my head off and also ruin the visual above",
     "about": null,
     "where": "a Claude Code session in krishanraja/content-engine",
     "repository": "krishanraja/content-engine",
@@ -5049,7 +5063,14 @@
     "at": "2026-11-18T22:11:36+00:00"
    },
    {
-    "said": "But this treatment is not good. Can't cut my head off and also ruin the visual above",
+    "said": "\"Dont cut the top of my head off\" should not really need a reference image, should it?",
+    "about": null,
+    "where": "a Claude Code session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-11-18T22:11:36+00:00"
+   },
+   {
+    "said": "either ai music or character.ai is fine - both are good for different reasons. DELETE THOSE FRAMES FOREVER. you need to rebuild everywhere it was to be 10X better using those two new references",
     "about": null,
     "where": "a Claude Code session in krishanraja/content-engine",
     "repository": "krishanraja/content-engine",
@@ -5600,20 +5621,6 @@
     "where": "Claude Code session in krishanraja/content-engine, of the style-lab still from the Thu 5 Nov No Spending take",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-16T12:48:00+00:00"
-   },
-   {
-    "said": "Never use the plugin’s long-running server.",
-    "about": null,
-    "where": "a Claude Code session in krishanraja/content-engine",
-    "repository": "krishanraja/content-engine",
-    "at": "2026-11-16T11:34:27+00:00"
-   },
-   {
-    "said": "Stop the Control Center and credits work, and don’t change any more MCP or Claude settings.",
-    "about": null,
-    "where": "a Claude Code session in krishanraja/content-engine",
-    "repository": "krishanraja/content-engine",
-    "at": "2026-11-16T11:34:27+00:00"
    }
   ],
   "hindsight": [
@@ -9613,7 +9620,6 @@
   "idea:de83ed89-f29e-4e5f-ad82-c698ec72a010": "open",
   "idea:41874364-fcd8-4fd1-b7e7-91aca6235019": "open",
   "idea:5675e3e4-3420-45a2-bc45-9e9cbd5902ee": "open",
-  "idea:076c5675-4aee-4ad0-b400-6b10188fdb59": "open",
   "off:thu:figmasix": "open",
   "off:thu:robloxvideo": "open",
   "off:thu:pixelfill": "open",
@@ -9629,8 +9635,7 @@
   "off:thu:tpldumbest": "open",
   "idea:c1bd8406-c267-426e-b586-d76e1ef68e5c": "open",
   "idea:456c4fc3-530b-4fc8-9e92-5b5ea662ad87": "open",
-  "idea:46dd71d0-6787-4bda-bd6c-b0e2bc4abca2": "open",
-  "idea:b38a7a98-50b4-4608-bf8e-b99d8181ac7b": "open",
+  "idea:acb58370-aaca-4040-9c13-83f227a628ec": "open",
   "off:sat:goodnews": "open",
   "off:sat:talent": "open",
   "off:sat:newsrooms": "open",

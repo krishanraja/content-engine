@@ -1,7 +1,7 @@
 {
  "rubric_version": "story-score/1",
  "week": "2026-12-07",
- "at": "2026-11-28T16:09:42+00:00",
+ "at": "2026-11-29T11:05:31+00:00",
  "options": {
   "mon/21e94357-9b59-4abe-96c6-daf1f98cd6d2": {
    "total": 76.9,
@@ -55,7 +55,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "mon/83f20f43-6b46-40a2-9a9b-1007cb10f9bb": {
    "total": 77.4,
@@ -109,7 +109,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "mon/2c443323-dc8c-4941-9608-04d6b3ec85ed": {
    "total": 69.6,
@@ -163,7 +163,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "wed/de83ed89-f29e-4e5f-ad82-c698ec72a010": {
    "total": 83.9,
@@ -217,7 +217,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "wed/41874364-fcd8-4fd1-b7e7-91aca6235019": {
    "total": 57.7,
@@ -271,7 +271,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee": {
    "total": 83.6,
@@ -325,63 +325,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
-  },
-  "wed/076c5675-4aee-4ad0-b400-6b10188fdb59": {
-   "total": 66.3,
-   "axes": {
-    "whys": 7,
-    "scale": 4.0,
-    "unique_angle": 5.94,
-    "absurdity_humour": null,
-    "fun_consume": 6.0,
-    "fun_produce": 8.0,
-    "fit": 10,
-    "named_thing": 10
-   },
-   "type": "hero_wed",
-   "floors_failed": [
-    "a hero reaches five whys, documented plus labelled inferred"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.8,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 4,
-    "landing_ok": true,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": true,
-    "mechanism_rungs": 2,
-    "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_sector_share": null
-   },
-   "why": {
-    "whys": "3 documented, 1 inferred",
-    "scale": "one plugin from iZotope, priced at $179 then $249, changes one editing task for producers, a local consequence for a named product.",
-    "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "\"types out your song so you can put an echo on one word\" is a clear, slightly absurd hook and the mumbled-word reverb line is repeatable, though it is a product feature at heart.",
-    "fun_produce": "head-to-head or face-with-proof fits with a screen recording of the lyrics appearing and one word being clicked and echoed, a real show-not-say moment, plus the before-and-after audio.",
-    "fit": "focus sector and its economics in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist"
-   },
-   "angle": {
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#39cbb1716cf1",
-    "lens": "own",
-    "text": "iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "fri/c1bd8406-c267-426e-b586-d76e1ef68e5c": {
    "total": 75.1,
@@ -435,7 +379,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "fri/456c4fc3-530b-4fc8-9e92-5b5ea662ad87": {
    "total": 70.1,
@@ -489,119 +433,59 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
-  "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2": {
-   "total": 73.6,
+  "fri/acb58370-aaca-4040-9c13-83f227a628ec": {
+   "total": 78.1,
    "axes": {
-    "whys": 6,
-    "scale": 5.0,
-    "unique_angle": 8.91,
+    "whys": 9,
+    "scale": 7.0,
+    "unique_angle": null,
     "absurdity_humour": null,
-    "fun_consume": 8.0,
-    "fun_produce": 8.0,
+    "fun_consume": 6.0,
+    "fun_produce": 5.0,
     "fit": 10,
     "named_thing": 10
    },
    "type": "hero_fri",
    "floors_failed": [
-    "a hero reaches five whys, documented plus labelled inferred"
+    "a hero has at least one sound angle (not read)"
    ],
    "notes": [],
    "unread": [
-    "absurdity_humour"
+    "absurdity_humour",
+    "unique_angle"
    ],
    "floored": false,
    "humour_unread": true,
-   "read_weight": 8.8,
+   "read_weight": 7.3,
    "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 3,
+    "probe_documented": 4,
+    "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 2,
-    "sound_angle": true,
-    "money_figure_sourced": true,
+    "primary_sources": 1,
+    "sound_angle": null,
+    "money_figure_sourced": false,
     "mechanism_rungs": 3,
-    "counter_rungs": 3,
+    "counter_rungs": 4,
     "comic_reading": null,
     "needs_explaining": null,
     "steps_verifiable": null,
     "goodnews_sector_share": null
    },
    "why": {
-    "whys": "3 documented, 0 inferred",
-    "scale": "HeyGen is a notable named maker and creators weighing an AI double are a real group, with sourced figures of 84.4%, 42.2%, 65.1% and 78.9%, but the consequence is understanding one claim.",
-    "unique_angle": "best sound angle",
+    "whys": "4 documented, 1 inferred",
+    "scale": "Tencent Music, China's biggest music company, telling investors AI streams are negligible and falling is a major player's statement about where the sector's money goes, though no stream figure is given.",
+    "unique_angle": "no angle judged",
     "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "the avatar losing the spot-the-real-one test more often than it won and being sold as 84.4% is a number trick readers like to repeat.",
-    "fun_produce": "data-story fits with the 42.2% against the 50% coin toss drawn as one stat per frame and HeyGen's own research page as screen proof, and a play-along spot-the-real-clip moment is available.",
+    "fun_consume": "\"a million songs a day, and the market's verdict is negligible\" is a good line, but the piece rests on a company's own soft word rather than a number.",
+    "fun_produce": "the earnings call quote can be screen proof, but One number per frame has no numbers to draw and the rest would be voice over stills.",
     "fit": "focus sector and its economics in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
-   "angle": {
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#d0cd57d326b1",
-    "lens": "own",
-    "text": "HeyGen says its new Avatar 6 is 84.4% indistinguishable from real video, and its own research page shows raters picked it as the real clip 42.2% of the time.",
-    "rule": "best sound angle"
-   },
+   "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
-  },
-  "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b": {
-   "total": 73.4,
-   "axes": {
-    "whys": 7,
-    "scale": 6.0,
-    "unique_angle": 8.28,
-    "absurdity_humour": null,
-    "fun_consume": 8.0,
-    "fun_produce": 7.0,
-    "fit": 7,
-    "named_thing": 10
-   },
-   "type": "hero_fri",
-   "floors_failed": [
-    "a hero reaches five whys, documented plus labelled inferred"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.8,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 4,
-    "landing_ok": true,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_sector_share": null
-   },
-   "why": {
-    "whys": "3 documented, 1 inferred",
-    "scale": "Tor is a major named publisher and Ilona Andrews bestselling authors, and the failure of two no-AI clauses bears on every author, illustrator and publisher, though no figure is given.",
-    "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "two contracts saying no AI and the comments under the reveal post catching it anyway is a sharp, repeatable irony that holds to the end.",
-    "fun_produce": "face-with-proof fits with the pulled cover, the contract clauses and Tor's statement as on-screen objects, though showing the AI cover itself may raise rights questions.",
-    "fit": "focus sector in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist"
-   },
-   "angle": {
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2aedbeed3311",
-    "lens": "series",
-    "text": "The publisher blames its review step rather than the rule, so the weak point for illustrators is who looks at the art before it is printed, not what the contract says.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/nytphotoshop": {
    "total": 72.0,
@@ -655,7 +539,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/spotifyaudio": {
    "total": 73.3,
@@ -709,7 +593,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/fcpcaptions": {
    "total": 73.3,
@@ -763,7 +647,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/logicdrums": {
    "total": 74.7,
@@ -817,7 +701,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/mychannel": {
    "total": 60.0,
@@ -869,7 +753,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/tplcommscam": {
    "total": 63.7,
@@ -923,7 +807,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/tplninedarter": {
    "total": 46.2,
@@ -977,7 +861,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/tplfistpump": {
    "total": 38.5,
@@ -1026,7 +910,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "tue/tplbuzzer": {
    "total": 43.1,
@@ -1075,7 +959,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/figmasix": {
    "total": 74.7,
@@ -1129,7 +1013,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/robloxvideo": {
    "total": 68.0,
@@ -1183,7 +1067,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/pixelfill": {
    "total": 68.7,
@@ -1237,7 +1121,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/alphamatte": {
    "total": 69.3,
@@ -1291,7 +1175,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/synthfirmware": {
    "total": 71.5,
@@ -1348,7 +1232,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/tplturin": {
    "total": 43.1,
@@ -1397,7 +1281,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/tplassemble": {
    "total": 41.5,
@@ -1446,7 +1330,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/tpllegends": {
    "total": 46.2,
@@ -1495,7 +1379,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/tplskyrim": {
    "total": 52.3,
@@ -1549,7 +1433,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "thu/tplthanksgiving": {
    "total": 43.1,
@@ -1598,7 +1482,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "sat/goodnews": {
    "total": 67.1,
@@ -1647,7 +1531,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "sat/talent": {
    "total": 71.8,
@@ -1696,7 +1580,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "sat/newsrooms": {
    "total": 66.5,
@@ -1745,7 +1629,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "sat/makers": {
    "total": 72.9,
@@ -1794,7 +1678,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   },
   "sat/screen": {
    "total": 61.8,
@@ -1843,7 +1727,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/1",
-   "at": "2026-11-28T16:09:35+00:00"
+   "at": "2026-11-29T11:05:23+00:00"
   }
  },
  "unscored": []

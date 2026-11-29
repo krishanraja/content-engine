@@ -1995,128 +1995,6 @@
     }
    }
   ],
-  "wed/076c5675-4aee-4ad0-b400-6b10188fdb59": [
-   {
-    "lens": "own",
-    "text": "iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.",
-    "rests_on": "MusicRadar, 24 Nov 2026: \"Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.\"; \"This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.\"; introductory price $179 until 7 December, then $249.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#39cbb1716cf1",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 7.5,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "A vocal plugin has a price that changes on a date: buy before the cut-off and you save $70 on a tool that now does a job singers used to pay a mix engineer for.",
-    "rests_on": "introductory price $179 until 7 December, then $249",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#d74dbdd88e6e",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The plugin turns a vocal into words on screen, so a singer can find and treat a single sung word by reading it rather than by scrubbing through a waveform.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#90bc00a859f1",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The promise is a chain built for your voice, but it hears only part of the take, so whatever happens in the rest of the song is a guess based on that one section.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#5417987d1917",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "A vocal plugin now types out the lyrics for you, which means the engineer may finally learn what the singer has been mumbling for the last six takes.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#82628ce95b99",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 2.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The new Nectar listens to only part of your vocal and then builds a whole effects chain around it. That is still more listening than most demos get.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#95dcc78d9815",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The tool that tunes your voice also has its own key change: $179 until 7 December, then up to $249.",
-    "rests_on": "introductory price $179 until 7 December, then $249",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#1961cd5686e2",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Before a vocal plugin changes a single note of your heartfelt chorus, it types up the lyrics for you, like a stenographer at the session.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#8bc86bba1afb",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The mixing tool needs to hear only part of your vocal to decide how all of it should be processed. Engineers spend years building up that kind of confidence.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#ea21d21e6665",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Music software has finally learned to read lyrics, mainly so it can put reverb on the one word you kept mumbling.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#73fa93d6cd94",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   }
-  ],
   "fri/c1bd8406-c267-426e-b586-d76e1ef68e5c": [
    {
     "lens": "own",
@@ -2379,246 +2257,88 @@
     }
    }
   ],
-  "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2": [
+  "fri/acb58370-aaca-4040-9c13-83f227a628ec": [
    {
     "lens": "own",
-    "text": "HeyGen says its new Avatar 6 is 84.4% indistinguishable from real video, and its own research page shows raters picked it as the real clip 42.2% of the time.",
-    "rests_on": "HeyGen Research, 17 Nov 2026: \"Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.\" and \"50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.\"; one clip at a time, 65.1% of Avatar 6 clips judged real against 78.9% of real recordings.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#d0cd57d326b1",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The headline 84.4% is the real result, 42.2%, divided by 50, so it measures how close the avatar is to a coin toss, not how often it fools anyone.",
-    "rests_on": "50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#f780989234ab",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Shown one clip at a time, raters judged about a fifth of genuine recordings fake, so real presenters do not pass this test every time either.",
-    "rests_on": "65.1% of Avatar 6 clips judged real against 78.9% of real recordings",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#be006d0228d6",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The test puts the avatar right next to the real person, so the raters can compare the two, and even then they picked the copy as the real one in more than four tries out of ten.",
-    "rests_on": "Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#fe828c55f911",
+    "text": "Tencent Music told investors on 17 November that streams of AI-generated songs are negligible and falling, in the same breath as saying it filters low-quality AI tracks and sues over infringing ones.",
+    "rests_on": "Music Business Worldwide, 17 Nov 2026: \"Streams from AI-generated songs remain very low and with a declining trend.\"; Digital Music News, 17 Nov 2026: \"As a result, AI content stream volumes remain negligible, with a declining share of listening, while high-quality, differentiated content continues to gain traction.\"; no share figure was given.",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#d393a143abb7",
     "judge": {
      "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "For all the noise about AI songs flooding streaming, the platform says listeners are barely playing them and playing them less.",
+    "rests_on": "Streams from AI-generated songs remain very low and with a declining trend.",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#1d4c8da22119",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The same platform says what is growing is high-quality, differentiated music, which is its own reading of where the plays go.",
+    "rests_on": "high-quality, differentiated content continues to gain traction",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#5ef84555ee38",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A company that makes its money from streams describes AI songs' streams in the language of a kind rejection letter: very low, and declining.",
+    "rests_on": "Streams from AI-generated songs remain very low and with a declining trend.",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#f072644c309f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The report sorts listening into two piles, 'negligible' and 'high-quality, differentiated', and leaves little doubt which pile it puts AI in.",
+    "rests_on": "AI content stream volumes remain negligible, with a declining share of listening, while high-quality, differentiated content continues to gain traction.",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#45c188701551",
+    "judge": {
+     "originality": 2.5,
      "usefulness": 5.0,
      "specificity": 5.0,
      "status": "accepted"
     }
    },
    {
-    "lens": "funniest_true",
-    "text": "In HeyGen's own test, one in five real recordings was judged fake. The avatar is closing in on humans, and humans are not doing that well at looking human either.",
-    "rests_on": "one clip at a time, 65.1% of Avatar 6 clips judged real against 78.9% of real recordings",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#4b5072f36520",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Raters picked the avatar over the real person 42.2% of the time, and HeyGen's maths turns that into 84.4% of the way to fooling everyone. It counts as a fail in the test, but it doubles in the press release.",
-    "rests_on": "50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#975a095f98b1",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Side by side, people still picked the real person most of the time. The avatar's best result is losing to a human by a modest margin.",
-    "rests_on": "Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#248d4b85efd7",
+    "lens": "most_absurd_true",
+    "text": "All the argument about AI songs flooding streaming is over a share of listening the platform itself calls negligible, and shrinking.",
+    "rests_on": "AI content stream volumes remain negligible, with a declining share of listening",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#a8f813de5bce",
     "judge": {
      "originality": 2.5,
      "usefulness": 5.0,
      "specificity": 2.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "When raters saw one clip at a time, they judged real recordings to be real only 78.9% of the time. About one genuine person in five was taken for a fake.",
-    "rests_on": "65.1% of Avatar 6 clips judged real against 78.9% of real recordings",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#e1d8e4745826",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "HeyGen's figure of \"84.4% of the way there\" is simply 42.2% doubled. On that scale a perfect fake scores 50% and gets called 100%.",
-    "rests_on": "50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#20d05c52b6c6",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Set side by side with an avatar, the real person still wins the contest of being themselves, but only by about 16 points.",
-    "rests_on": "Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#b576ee9e3dfd",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
+     "status": "rejected_gravity"
     }
    },
    {
     "lens": "funny",
-    "text": "HeyGen's avatar lost the spot-the-real-one test more often than it won, and the launch turned that into 84.4%.",
-    "rests_on": "Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time.",
-    "id": "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2#4b8d33e1ebed",
+    "text": "The machines can write a million songs a day, and the market's verdict, per its own earnings call, is negligible.",
+    "rests_on": "Music Business Worldwide, 17 Nov 2026: \"Streams from AI-generated songs remain very low and",
+    "id": "fri/acb58370-aaca-4040-9c13-83f227a628ec#f7d09054e6ba",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   }
-  ],
-  "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b": [
-   {
-    "lens": "own",
-    "text": "Tor pulled the cover of Ilona Andrews's new novel after learning generative AI was used to make it, though the authors' contract and Tor's art contracts both forbid it.",
-    "rests_on": "Publishers Weekly, 24 Nov 2026: \"Tor takes full responsibility for the breakdown in our review process,\" with its policies and contracts with cover artists prohibiting generative AI; Ilona Andrews: \"We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.\"",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ab4dbf6aa815",
-    "judge": {
-     "originality": 0.0,
-     "usefulness": 5.0,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Both the author and the publisher had written no-AI clauses, and the cover still got through, which shows that a clause on paper is a promise, not a check.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2ea985f0eb50",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The publisher blames its review step rather than the rule, so the weak point for illustrators is who looks at the art before it is printed, not what the contract says.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2aedbeed3311",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Cover artists sign contracts that ban generative AI, so when a cover with AI in it gets through, the money that should protect human illustration has bought a promise and nothing more.",
-    "rests_on": "policies and contracts with cover artists prohibiting generative AI",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ae9c9a68978a",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The cover had to get past two separate no-AI clauses, one in the author's contract and one in the artist's, and it got past both.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#943e1e39420e",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Tor's own policy banned generative AI on its covers, so the rule was already written down. Nobody checked the cover against it.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#9823b143513c",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The author had a no-AI clause in her contract and the publisher had one in its art contracts. That is two separate bans on the same thing, and the cover still came out with generative AI on it.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#074536fc27fb",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The rule against AI covers was already written. The part that broke, by the publisher's own account, was the step meant to check that the rule was followed.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2678627a6ce8",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Two contracts said no AI, the review said fine, and the people who caught it were the comments under the reveal post.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#6b173dbb5c11",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
+     "specificity": 2.5,
      "status": "accepted"
     }
    }
@@ -4377,5 +4097,5 @@
   ]
  },
  "unread": [],
- "at": "2026-11-29T01:47:39+00:00"
+ "at": "2026-11-29T11:06:24+00:00"
 }

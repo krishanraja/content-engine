@@ -730,23 +730,6 @@ Source: Maxon, Maxon Plus (Nov 2026) https://www.maxon.net/en/maxon-plus
 
 Score: scale, fun_consume, fun_produce
 
-## wed/076c5675-4aee-4ad0-b400-6b10188fdb59
-
-Headline: This plugin types out your song so you can put an echo on one word.
-Hook: iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.
-What happened: MusicRadar, 24 Nov 2026: "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window."; "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it."; introductory price $179 until 7 December, then $249.
-So what: A music producer can now click one sung word and put an effect on just that word, because the plugin turns the vocal into typed lyrics first, so any singer or producer knows the edit that took an afternoon is now a selection.
-Aim: utility
-Funny line: Music software has finally learned to read lyrics, mainly so it can put reverb on the one word you kept mumbling.
-- Click a sung word, and only that word gets the echo.
-- How: the plugin writes the vocal out as lyrics first.
-- Speech-to-text, pointed at singing.
-- The Vocal Assistant that builds the whole chain from a listen.
-- What this shows about where a mix engineer's hours go.
-Source: iZotope, Nectar product page (Nov 2026) https://www.izotope.com/en/products/nectar.html
-
-Score: scale, fun_consume, fun_produce
-
 ## wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee
 
 Headline: Google now rents out playable worlds at 10 cents a second.
@@ -798,37 +781,20 @@ Source: Eurogamer, Binding of Isaac AI music removed (Nov 2026) https://www.euro
 
 Score: scale, fun_consume, fun_produce
 
-## fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b
+## fri/acb58370-aaca-4040-9c13-83f227a628ec
 
-Headline: Two contracts banned AI art. Readers found it on the cover anyway.
-Hook: Tor pulled the cover of Ilona Andrews's new novel after learning generative AI was used to make it, though the authors' contract and Tor's art contracts both forbid it.
-What happened: Publishers Weekly, 24 Nov 2026: "Tor takes full responsibility for the breakdown in our review process," with its policies and contracts with cover artists prohibiting generative AI; Ilona Andrews: "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts."
-So what: A big publisher and its bestselling authors both had no-AI clauses in their contracts, and an AI-made cover still got through, found by readers in Instagram comments, so any author, illustrator or publisher knows a clause is a promise and not a check.
+Headline: China's biggest music app says AI songs are 'negligible'. It also filters them out.
+Hook: Tencent Music told investors on 17 November that streams of AI-generated songs are negligible and falling, in the same breath as saying it filters low-quality AI tracks and sues over infringing ones.
+What happened: Music Business Worldwide, 17 Nov 2026: "Streams from AI-generated songs remain very low and with a declining trend."; Digital Music News, 17 Nov 2026: "As a result, AI content stream volumes remain negligible, with a declining share of listening, while high-quality, differentiated content continues to gain traction."; no share figure was given.
+So what: China's biggest music streaming company told investors AI songs are a negligible and falling share of listening, while it filters them and sues over them, so any label, distributor or musician weighing the AI song flood knows the 'nobody listens' line is partly a gate the platform built.
 Aim: interest
-Funny line: Two contracts said no AI, the review said fine, and the people who caught it were the comments under the reveal post.
-- Two no-AI clauses, one AI-made cover.
-- Who caught it: readers, after the reveal.
-- Why a contract clause checks nothing by itself.
-- The authors now vet every painting, not the painter.
-- What this shows about where the proof of human work has to live.
-Source: Ilona Andrews, Generative AI on This Crown's cover, carrying Tor's statement (20 Nov 2026) https://ilona-andrews.com/blog/generative-ai-on-this-crowns-cover/
-
-Score: scale, fun_consume, fun_produce
-
-## fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2
-
-Headline: HeyGen's 84.4% real avatar was picked as real 42.2% of the time.
-Hook: HeyGen says its new Avatar 6 is 84.4% indistinguishable from real video, and its own research page shows raters picked it as the real clip 42.2% of the time.
-What happened: HeyGen Research, 17 Nov 2026: "Side by side with the real recording, raters pick Avatar 6 as the real one 42.2% of the time." and "50% would mean they cannot tell at all, so Avatar 6 is 84.4% of the way there."; one clip at a time, 65.1% of Avatar 6 clips judged real against 78.9% of real recordings.
-So what: The AI avatar sold to video creators as 84.4% indistinguishable from real was picked as the real clip 42.2% of the time in its maker's own test, so any creator weighing an AI double knows how that headline number is built.
-Aim: interest
-Funny line: HeyGen's avatar lost the spot-the-real-one test more often than it won, and the launch turned that into 84.4%.
-- 84.4% indistinguishable, says the launch.
-- 42.2%: how often raters picked the avatar as real.
-- How a coin toss becomes a percentage.
-- One clip at a time: 65.1% against 78.9%.
-- What this shows about the numbers a creator is sold.
-Source: HeyGen Research, Avatar 6 model report (17 Nov 2026) https://www.heygen.com/research/avatar-6-model
+Funny line: Machines can now write a song a second, and the biggest music app in China has reviewed the lot in one word: negligible.
+- Negligible: the word China's biggest music app used for AI songs.
+- Two reasons given at once: listeners choosing, and its own filters.
+- How the gate works: filtering, labelling and lawsuits.
+- Why it holds AI songs down: subscription money, in its own words.
+- What this shows about a market share that a platform helps decide.
+Source: Music Business Worldwide, Tencent Music says AI content streams are negligible, as it takes legal action over AI infringement (17 Nov 2026) https://www.musicbusinessworldwide.com/tencent-music-says-ai-content-streams-are-negligible-as-it-takes-legal-action-over-ai-infringement/
 
 Score: scale, fun_consume, fun_produce
 
@@ -1051,7 +1017,7 @@ Funny line: The number one ballad was written by two humans and sung by software
 - Two songwriters used AI to reach number one in Korea.
 - An AI-made K-pop group released its debut single.
 - Music teams can now find a track by asking for it.
-- A label still hired George Lynch to play on an AI track.
+- An AI-made track still booked George Lynch to play guitar.
 Source: Each story's own source https://www.koreatimes.co.kr/entertainment/music/20261126/ai-music-tops-local-chart-what-you-need-to-know
 
 Score: scale, fun_produce, uplift
