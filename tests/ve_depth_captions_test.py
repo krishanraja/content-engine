@@ -5,6 +5,7 @@ unchanged (F28, card-drawn-over-his-face).
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -230,14 +231,18 @@ class FramingTest(unittest.TestCase):
         source = (ROOT / 'apps' / 'renderer' / 'src' / 'engine' / 'kit' / 'staging.ts').read_text(encoding='utf-8')
         for literal in ('take: { left: 230, top: 818, width: 620, height: 1102', '{ left: 60, top: 290, width: 960, height: 480 }',
                         '{ left: 480, top: 853, width: 600, height: 1067', 'const bottom = cutout ? 900 : take.top - GAP',
-                        'top: 1290', '{ left: 60, top: 544, width: 960, height: 200 }', '{ left: 60, top: 280, width: 960, height: 220 }',
-                        'top: up ? 760 : 500'):
+                        'top: 1290', 'export const CLOSE_ANCHOR_TOP = 430',
+                        '{ left: 60, top: 280, width: 960, height: CLOSE_ANCHOR_TOP - 280 }', 'top: CLOSE_ANCHOR_TOP',
+                        'feather: { top: 0.14 }'):
             self.assertIn(literal, source)
         self.assertEqual(keepout.CLOSE[('canvas', '9:16')][:2], ((230, 818, 620, 1102), (60, 290, 960, 480)))
         self.assertEqual(keepout.CLOSE[('stage', '9:16')][:2], ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280)))
         self.assertEqual(keepout.CLOSE_CUTOUT[('stage', '9:16')], (60, 280, 800, 900 - 280))
-        self.assertEqual(keepout.CLOSE[('anchor', '9:16')][:2], ((0, 500, 1080, 1920), (60, 280, 960, 220)))
-        self.assertEqual(keepout.CLOSE_ANCHOR_UP[:2], ((0, 760, 1080, 1920), (60, 544, 960, 200)))
+        self.assertEqual(keepout.CLOSE[('anchor', '9:16')][:2], ((0, 430, 1080, 1920), (60, 280, 960, 150)))
+        self.assertEqual(keepout.CLOSE_ANCHOR_TOP, 430)
+        self.assertEqual(keepout.CLOSE_ANCHOR_FEATHER_TOP, 0.14)
+        # Under the upper band the region is cut to nothing (clearOfCaptions), as the renderer cuts it.
+        self.assertEqual(keepout.CLOSE_ANCHOR_UP[:2], ((0, 430, 1080, 1920), (60, 280, 960, 0)))
         close = {'framing': 'close'}
         self.assertEqual(keepout.geometry('anchor', '9:16', close, 'upper'), keepout.CLOSE_ANCHOR_UP)
         self.assertEqual(keepout.geometry('anchor', '9:16', close, 'lower'), keepout.CLOSE[('anchor', '9:16')])
@@ -268,6 +273,43 @@ class FramingTest(unittest.TestCase):
                                  close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE, record=rec)
         self.assertEqual(len(found), 1)
         self.assertIn('the front words', found[0])
+
+
+# His 28 Nov take inside the lab window (take 173.4 s to 178.4 s, faces.canon-1128.json): the lowest face box and the
+# highest one.
+WINDOW_TRACK = {'canon-1128': [{'t': 175.4, 'box': [0.2518, 0.2231, 0.4076, 0.2869]},
+                               {'t': 178.2, 'box': [0.2968, 0.1945, 0.3972, 0.2757]}]}
+
+
+class CloseAnchorSafeZoneTest(unittest.TestCase):
+    """29 Nov 2026, the close-up lab: the close anchor lowered his take 500 px (760 px under the upper band), so his mouth
+    and chin sat at y 1450 to 1600, under Instagram's handle and caption (config/channel-safe-zones.json, from y 1320)."""
+
+    def test_his_chin_clears_the_platforms_bottom_band(self):
+        zones = json.loads((ROOT / 'config' / 'channel-safe-zones.json').read_text())['channels']['instagram_reels']['zones']
+        band_top = next(z['box'][1] for z in zones if 'caption' in z['name'])
+        self.assertEqual(band_top, keepout.BOTTOM_BAND_TOP)
+        for placement in ('lower', 'upper'):
+            take = keepout.geometry('anchor', '9:16', {'framing': 'close'}, placement)[0]
+            for sample in WINDOW_TRACK['canon-1128']:
+                x, y, w, h = keepout.to_frame(sample['box'], take, TAKE, keepout.FACE_LIFT, margin=0)
+                self.assertLessEqual(y + h, band_top, (placement, sample['t'], y + h))
+
+    def test_the_behind_line_keeps_room_above_his_eye_line(self):
+        cfg = depth_captions.settings()
+        take = keepout.geometry('anchor', '9:16', {'framing': 'close'}, 'lower')[0]
+        tops = [keepout.to_frame(s['box'], take, TAKE, keepout.FACE_LIFT) for s in WINDOW_TRACK['canon-1128']]
+        eye = min(t[1] + cfg['eye_line'] * t[3] for t in tops)
+        role = cfg['roles']['behind']
+        room = eye - role['eye_gap_px'] - cfg['safe_top']['9:16']
+        self.assertGreaterEqual(room, role['min_size']['9:16'] * role['line_height'])
+
+    def test_the_devices_sit_in_the_ink_above_his_hair(self):
+        take = keepout.CLOSE[('anchor', '9:16')][0]
+        hair = take[1] - 192 + 2112 * 0.104   # his hair at 0.104 of the take's height, lifted 1.1 from the box's foot
+        x, y, w, h = keepout.region('anchor', '9:16', {'framing': 'close'}, True, 'lower')
+        self.assertLessEqual(y + h, hair)
+        self.assertGreaterEqual(y, 280)
 
 
 def close_record(frames: int = 600) -> dict:
@@ -415,6 +457,119 @@ class CompileRefusalTest(unittest.TestCase):
             self.skipTest('anchor is 9:16 only')
         with self.assertRaisesRegex(ValueError, 'depth-dek sets a line behind his head through the subject matte'):
             self.compile()
+
+
+def device_case(mode: str, roles: dict | None, placement: str = 'lower', uses=('o1', 'o2')) -> tuple[dict, dict]:
+    """A close beat with two devices and one depth caption page (CLOSE_TRACK's face)."""
+    s = close_spec()
+    s['cuts']['short']['beats'][0].update({'shot': mode, 'uses': list(uses)})
+    s['objects'] = [{'obj': u, 'device': 'chip'} for u in uses]
+    p = close_props(roles, mode)
+    p['captionPlacement'] = placement
+    p['beats'][0]['uses'] = list(uses)
+    return s, p
+
+
+class DeviceKeepOutTest(unittest.TestCase):
+    """29 Nov 2026, the close-up lab: on depth-split frame 149 the hazard tape sat over the behind line "SO IT'S", and on
+    depth-chip over the hero word. A depth caption's lines are a second keep-out for the devices' region."""
+
+    def apply(self, s, p):
+        return keepout.apply(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE, record=close_record())[0]
+
+    def test_a_device_moves_within_its_region_clear_of_the_lines(self):
+        # canvas close region (60, 290, 960, 480): a kicker at y 640 leaves y 290 to 616 free above it
+        s, p = device_case('canvas', {'kicker': {'words': [0, 1], 'box': box(300, 640, 480, 60)}})
+        self.assertEqual(self.apply(s, p), [])
+        moved = p['beats'][0]['deviceRegion']
+        self.assertEqual(moved, {'left': 60, 'top': 290, 'width': 960, 'height': 640 - 24 - 290})
+        line = (300, 640, 480, 60)
+        self.assertFalse(keepout.overlap(tuple(moved.values()), line))
+
+    def test_a_line_clear_of_the_region_leaves_it_alone(self):
+        s, p = device_case('canvas', {'tag': {'words': [2], 'box': box(300, 1500, 480, 88)}})
+        self.assertEqual(self.apply(s, p), [])
+        self.assertNotIn('deviceRegion', p['beats'][0])
+
+    def test_no_band_clear_of_the_lines_refuses_the_beat_naming_the_line(self):
+        s, p = device_case('canvas', {'kicker': {'words': [0], 'box': box(300, 400, 480, 60)},
+                                      'behind': {'words': [1], 'box': box(100, 520, 880, 300)}})
+        found = self.apply(s, p)
+        self.assertEqual(len(found), 1)
+        self.assertIn('meets the behind line "YOUR" of the depth caption at (100, 520, 880, 300)', found[0])
+        self.assertIn('never drawn over a depth line', found[0])
+        self.assertNotIn('deviceRegion', p['beats'][0])
+
+    def test_lines_on_every_page_under_the_beat_count(self):
+        s, p = device_case('canvas', {'tag': {'words': [2], 'box': box(300, 1500, 480, 88)}})
+        later = copy.deepcopy(p['captions'][0])
+        later.update({'fromFrame': 60, 'toFrame': 120, 'depth': {'behind': {'words': [0, 1], 'box': box(100, 290, 880, 120)}}})
+        p['captions'].append(later)
+        self.assertEqual(self.apply(s, p), [])
+        self.assertEqual(p['beats'][0]['deviceRegion']['top'], 290 + 120 + 24)
+
+    def test_non_depth_themes_and_stamps_are_unchanged(self):
+        s, p = device_case('canvas', None)
+        p['captionTheme'] = 'house-v5'
+        p['captionPlacement'] = 'upper'
+        self.assertEqual(self.apply(s, p), [])
+        self.assertNotIn('deviceRegion', p['beats'][0])
+
+    def test_a_close_anchor_under_the_upper_band_has_no_room_for_devices(self):
+        s, p = device_case('anchor', None, placement='upper')
+        p['captionTheme'] = 'house-v5'
+        found = self.apply(s, p)
+        self.assertEqual(len(found), 1)
+        self.assertIn('leaves the devices no room here', found[0])
+        s, p = device_case('anchor', None, placement='upper', uses=())
+        p['captionTheme'] = 'house-v5'
+        self.assertEqual(self.apply(s, p), [], 'a beat with no device passes')
+
+
+class BehindGroundTest(unittest.TestCase):
+    """29 Nov 2026: depth-split on a close anchor drew ink letters on the ink band above his head."""
+
+    def test_the_ground_under_the_behind_line(self):
+        anchor = close_props(None, 'anchor')
+        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 300, 960, 200)), 'dark', 'above his take: the ink')
+        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 420, 960, 200)), 'dark', 'over the fade, mostly ink')
+        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 620, 960, 240)), 'pale', 'his wall')
+        self.assertEqual(depth_captions.ground_tone(close_props(None, 'canvas'), box(60, 900, 960, 200)), 'dark')
+        wide = props(None)
+        self.assertEqual(depth_captions.ground_tone(wide, box(60, 100, 960, 200)), 'pale', 'a wide anchor is his wall to the top')
+
+    def test_compile_writes_it_on_the_behind_role(self):
+        rec = record()
+        p = props(None)
+        keeps = keepout.beat_keeps(p, spec(), 'short', edl=None, tracks=TRACK, take_frame=TAKE)
+        self.assertEqual(depth_captions.apply(p, rec, keeps, TAKE), [])
+        self.assertEqual(p['captions'][0]['depth']['behind']['ground'], 'pale')
+        self.assertNotIn('ground', p['captions'][0]['depth']['front'])
+
+    def test_the_line_reads_on_either_ground(self):
+        from velib import palettes
+        tokens = {'ink': '#0C1512', 'cream': '#F4EFE4', 'mint': '#7EF0C0'}
+        wall, band = '#DDD9D2', '#0C1512'   # his pale wall as drawn, and the ink above it
+        self.assertGreaterEqual(palettes.contrast(tokens['ink'], wall), 4.5)
+        self.assertGreaterEqual(palettes.contrast(tokens['cream'], band), 4.5)
+        self.assertLess(palettes.contrast(tokens['ink'], band), 1.5, 'the fault: ink on the ink band')
+
+
+class ChannelTokenTest(unittest.TestCase):
+    """depth-chip's chip is tokens.channel. Traced 29 Nov 2026: compile sets it from the theme's channel_colors on a series
+    day and to mint on an off day; the v5 theme's channel colours are all cream (v5 retired the day colours), which is why
+    the lab piece's series-day chip is cream."""
+
+    def test_series_day_and_off_day(self):
+        studio = json.loads((ROOT / 'config' / 'studio.json').read_text())
+        themes = {t['theme_id']: t.get('publication') for t in studio['brand_themes']}
+        v5 = themes[studio['default_brand_theme']]
+        tokens = v5['house_style']['tokens']
+        self.assertEqual(ve_compile.channel_token(tokens, v5, 'mind_the_gap', off=True), tokens['mint'])
+        self.assertEqual(ve_compile.channel_token(tokens, v5, 'mind_the_gap', off=False), v5['channel_colors']['mind_the_gap'])
+        self.assertEqual(v5['channel_colors']['mind_the_gap'], tokens['cream'], 'v5: the series colour is cream')
+        older = themes['makeyourmindup-video-v1']
+        self.assertEqual(ve_compile.channel_token(tokens, older, 'mind_the_gap', off=False), '#FF6A4D')
 
 
 class LintTest(unittest.TestCase):

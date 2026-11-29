@@ -218,6 +218,35 @@ def _union(boxes: list[tuple]) -> tuple | None:
 
 # ---------------------------------------------------------------------------------------------------------- compile
 
+def ground_tone(props: dict, box: dict) -> str:
+    """What sits behind a behind line (props captions[].depth.behind.ground; captions/depth/draw.tsx behindInk): 'dark' on a
+    canvas ground, and on an anchor where his take box starts below the line or fades its wall into the ink over it
+    (kit/staging.ts feather, a close anchor), else 'pale', his real wall. The wall shows by the share of the line's rows
+    it reaches, its fade counted linearly; under half, the ground is dark (29 Nov 2026: depth-split on a close anchor drew
+    ink letters on that ink band)."""
+    from . import keepout  # noqa: PLC0415
+    layout = props.get('layout') or {}
+    mode = layout.get('mode')
+    if mode == 'canvas':
+        return 'dark'
+    found = keepout.geometry(mode, props['aspect'], layout, props.get('captionPlacement'))
+    if found is None:
+        return 'pale'
+    take = found[0]
+    fade = keepout.feather_top(mode, props['aspect'], layout) * take[3]
+    top, bottom = box['top'], box['top'] + box['height']
+    if bottom <= top:
+        return 'pale'
+
+    def shown(y: float) -> float:
+        if y < take[1]:
+            return 0.0
+        return 1.0 if fade <= 0 else min(1.0, (y - take[1]) / fade)
+    rows = range(int(top), int(bottom))
+    share = sum(shown(y + 0.5) for y in rows) / max(1, len(rows))
+    return 'pale' if share >= 0.5 else 'dark'
+
+
 def apply(props: dict, record: dict, keeps: dict[str, tuple], take_frame: dict | None = None) -> list[str]:
     """Write page.depth on every caption page of a depth-theme cut. Returns the problems (a page with no head in the
     matte, or too long to set as depth lines)."""
@@ -251,5 +280,7 @@ def apply(props: dict, record: dict, keeps: dict[str, tuple], take_frame: dict |
             return keepout.behind_refusal(props, page, box, keep, record, take_frame)
         roles, found = place(theme, texts, page.get('swipeIndex'), aspect, head, keep, cfg, behind_ok, eye_y)
         problems += [f'depth_captions: {p}' for p in found]
+        if roles.get('behind'):
+            roles['behind']['ground'] = ground_tone(props, roles['behind']['box'])
         page['depth'] = roles
     return problems

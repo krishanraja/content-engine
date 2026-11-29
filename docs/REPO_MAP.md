@@ -5070,6 +5070,7 @@ Run a Vercel serverless handler locally against the real environment.
 
 - `function backdropFocus(beats: readonly EngineBeat[], beat: EngineBeat, frame: number): number`
 - `function anchorScrim(staging: { region: Box } | undefined, beat: EngineBeat, mode: string | undefined, tokens: EngineRe…`
+- `function beatStaging<S extends { region: Box }>(staging: S, beat: Pick<EngineBeat, 'deviceRegion'>): S`
 - `function realImage(object: EngineObject | undefined): boolean`
 - `function anchorSlots(uses: readonly string[], isProp: (id: string) => boolean, staging: { region: Box; props?: Box[] | …`
 - `function titleWordmark(props: EngineRenderProps)`
@@ -5098,7 +5099,7 @@ Run a Vercel serverless handler locally against the real environment.
 ### `apps/renderer/src/engine/captions/depth/draw.tsx`
 
 - `type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'`
-- `type Role = { words: number[]; box: Box }`
+- `type Role`
 - `type Roles = { [K in RoleName]?: Role | undefined }`
 - `type Look = 'anton' | 'serif' | 'kicker' | 'chip'`
 - `interface DepthDesign`
@@ -5106,6 +5107,8 @@ Run a Vercel serverless handler locally against the real environment.
 - `const DEFAULT_BOXES: Record<Aspect, Record<RoleName, Box>>`
 - `function rolesOf(design: DepthDesign, props: Pick<EngineRenderProps, 'aspect'>, page: Page): Roles`
 - `function setRole(texts: string[], box: Box, look: Look, aspect: Aspect): { size: number; rows: number[][]; gap: number;…`
+- `function behindGround(props: Pick<EngineRenderProps, 'layout'>, role: Role): 'pale' | 'dark'`
+- `function behindInk(props: Pick<EngineRenderProps, 'layout' | 'tokens'>, role: Role, drop: number, glow = ''): { color: …`
 - `function depthDraws(design: DepthDesign): { behind: Draw; front: Draw }`
 - `const span = (from: number, to: number) =>`
 
@@ -6493,6 +6496,7 @@ Copied from config/ve/design-lock.json; kit.test.ts prevents drift.
 - `type Framing = 'wide' | 'close'`
 - `const PILLAR_TAKE_WIDTH`
 - `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false, tallTake…`
+- `const CLOSE_ANCHOR_TOP`
 - `function featherMask(feather: Feather | undefined): CSSProperties`
 - `function staged(beat: { layout: string; plate?: { source: string } | undefined; shot?: string | undefined }, grammar?: …`
 - `function trayRise(frame: number, from: number): { scale: number; ty: number; opacity: number }`

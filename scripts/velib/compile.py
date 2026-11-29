@@ -61,6 +61,13 @@ def _render_tokens(t: dict, channel: str) -> dict:
     return {'ink': t['ink'], 'inkDeep': t['ink_deep'], 'inkSoft': t['ink_soft'], 'cream': t['cream'], 'mint': t['mint'], 'channel': channel}
 
 
+def channel_token(tokens: dict, publication: dict, channel: str, off: bool) -> str:
+    """props.tokens.channel: the series' channel colour on its own day, the house mint on an off day (F36). In the v5 theme
+    every series' channel colour is cream: v5 retired the day colours (docs/production/BRAND_PALETTE.md, "The days"), so a
+    series-day cut's channel accents (a depth-chip's chip, a keyword) are cream, and only an off day's are mint."""
+    return tokens['mint'] if off else publication['channel_colors'][channel]
+
+
 def _body_logo(spec: dict, aspect: str, off: bool) -> bool:
     """Whether the palette lets this cut's body carry a logo (scripts/brand_palette.py body_logo). Only a piece dated
     before the logo rule's start (Fri 13 Nov, a frozen engine) may; an undated spec carries none (Krish, 2026-11-18: "we
@@ -908,8 +915,8 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         'fps': FPS, 'durationFrames': duration,
         # A style may bring its own colours (style.palette, config/ve/style-palettes.json; Ruling, Krish,
         # 2026-11-16): the cut is drawn in them, and his brand marks keep the house's (brandTokens).
-        'tokens': _render_tokens(palettes.tokens_for(spec, tokens), tokens['mint'] if off else publication['channel_colors'][channel]),
-        **({'brandTokens': _render_tokens(tokens, tokens['mint'] if off else publication['channel_colors'][channel])}
+        'tokens': _render_tokens(palettes.tokens_for(spec, tokens), channel_token(tokens, publication, channel, off)),
+        **({'brandTokens': _render_tokens(tokens, channel_token(tokens, publication, channel, off))}
            if (spec.get('style') or {}).get('palette') else {}),
         # An off-day piece wears the house dress of a series but never another day's name (Krish, 2026-11-03, of
         # Thursday's under.the.hood tag: "The branding is wrong").

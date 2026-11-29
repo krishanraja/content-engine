@@ -474,8 +474,8 @@ Krish, 29 Nov 2026: "I want one that cuts out my background and puts me over a f
 where the captions intersect with my real-world head and background". Both are new looks in the bank, unrated until he
 rates them: each is tried on his own newest take with `ve lab looks` (RUNBOOK) before any piece uses it, and a piece
 uses one only through a recipe he rated (`canvas-type-wall`, `canvas-echo`, `depth-captions-v2` in `config/ve/recipes/`)
-or as its one named experiment. Brand kit only: the depth chip is the series channel colour on a series day and mint on
-an off day (the ember and plum accent kit is retired), the serif is Fraunces italic, there is no script face, and the
+or as its one named experiment. Brand kit only: the depth chip is the channel colour on a series day (cream in v5, whose day
+colours are retired) and mint on an off day (the ember and plum accent kit is retired), the serif is Fraunces italic, there is no script face, and the
 finish has no blur and no mint rim.
 
 **The matte.** Canvas and the depth captions need his subject matte. `ve matte --engine rvm` runs RobustVideoMatting
@@ -505,7 +505,7 @@ Band, tray and pillar have no close framing, so on a close-up the keep-out still
 |---|---|
 | Canvas | his cut-out at x 230, y 818, 620 by 1102 (about 0.57 of the width), bottom centre; the region above his head, y 290 to 770; his sides fade out over 12% of the box each |
 | Stage | his corner cut-out at x 480, y 853, 600 by 1067, bottom right, its left edge fading over 14%; the corner from y 1290; the region y 280 to 900 cut out (to 829 as a window) |
-| Anchor | his take lowered 500 px (760 px under the upper caption band), the devices above his hair (y 280 to 500, or 544 to 744 under the upper band); no prop box; his wall fades into the ink over the top 14% of his box and his matted subject is drawn whole over it, so his hair never fades (needs the matte) |
+| Anchor | his take lowered 430 px, so his chin clears the platforms' bottom band (y 1320, `config/channel-safe-zones.json`; it was 500 px, and 760 px under the upper band, which put his mouth and chin at y 1450 to 1600, under Instagram's caption); the devices in the ink above his hair (y 280 to 430); under the upper caption band there is no room left for devices, so compile refuses a beat that puts any there; no prop box; his wall fades into the ink over the top 14% of his box and his matted subject is drawn whole over it, so his hair never fades (needs the matte) |
 
 The feathered edge is a CSS mask gradient on his take's box, never a blur of him, and there is no rim. On a close cut a
 band caption goes to the upper band (compile moves it and says so in its report), since every lower band crosses his face
@@ -519,9 +519,21 @@ there; a depth caption sets its own lines round his head. Retune the share once 
 | `depth-dek` | every word but the last, Anton | the last word, Fraunces italic, below his chin |
 | `depth-chip` | the hero word, huge Fraunces italic, when it crosses his head | a small Archivo kicker above it, and the last word on a chip |
 
-On his own pale wall (anchor) the type behind him is ink with a hard offset in the channel colour or mint; on a canvas
-ground it is cream. Compile writes each page's roles and boxes (`scripts/velib/depth_captions.py`,
-`config/ve/depth-captions.json`). The face rule holds for everything in front: no front word ever overlaps his face box
+The type behind him follows what sits behind it (29 Nov 2026 fix: on a close anchor, depth-split drew ink letters on the
+ink band above his head): over his own pale wall it is ink with a hard mint offset; over the ink a close anchor fades his
+wall into, or a canvas ground, it is cream. Compile measures the ground under each behind line (`ground_tone`, written as
+`depth.behind.ground`, `pale` or `dark`). depth-chip's chip is `tokens.channel`: the series' channel colour on a series
+day and mint on an off day. In the v5 theme every series' channel colour is cream (v5 retired the day colours,
+docs/production/BRAND_PALETTE.md), so a v5 series-day chip is cream; a coloured series-day chip would need Krish to bring a
+series colour back. Compile writes each page's roles and boxes (`scripts/velib/depth_captions.py`,
+`config/ve/depth-captions.json`).
+
+A depth caption's lines are a second keep-out for the devices (29 Nov 2026 fix: on depth-split the hazard tape sat over
+the behind line "SO IT'S", and on depth-chip over the hero word). Where any line on a page under a beat meets the staging's
+region, compile moves that beat's devices to the tallest band of the region clear of every line by 24 px
+(`props.beats[].deviceRegion`, `keepout.device_band`), when it gives each device at least 110 px of height
+(`config/ve/depth-captions.json` `devices`); otherwise it refuses the beat and names the line. A device is never drawn over
+a depth line. The face rule holds for everything in front: no front word ever overlaps his face box
 grown by 10%. Only the line behind him may cross his head, and only when all of these hold (`keepout.behind_refusal`):
 the cut has the matte; the line's bottom is above his eye line (face top plus 0.40 of its height); his head hides at most
 45% of its width; and `head_solid` is at least 0.97 on every frame of the page, so no type shows through a hole in him.
