@@ -20,29 +20,45 @@
   ],
   "piece_dir": "docs/plans/2026-11-05-thursday-no-spending/ve",
   "cut": "short",
-  "window": [315, 555],
+  "window": [
+    315,
+    555
+  ],
   "assets_prefix": "/home/user/content-engine/.cache/produce/2026-11-05-no-spending/assets",
   "scale": 0.5,
-  "caption_looks": ["house", "word"],
+  "caption_looks": [
+    "house",
+    "word"
+  ],
   "house_moves_at": 1.0,
   "looks": {
     "about": [
       "ve lab looks (scripts/velib/lab.py render_looks): each look of the bank (every staging, the legacy split and window, the canvas, the depth captions and the classy finish) as a 5 second mock on his newest take, outside any piece (plan 2026-11-29). It is separate from the pinned regression take above, which stays retired.",
-      "Each item copies the lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with the face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<id>/ (git ignores .cache); nothing is committed but this file and the lab piece's JSON.",
-      "take is null until the lab piece is cut from his newest Inbox take: pin its name and sha256, and each cut's window (150 frames, 5 s at 30 fps), before ve lab looks renders anything."
+      "Each item copies a take's lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with that take's face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to the take's window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<take>/<id>/ (git ignores .cache), each take's own manifest.json beside its looks and one joined manifest.json above them; nothing is committed but this file and the lab pieces' JSON.",
+      "takes lists every take the looks render on (Krish, 29 Nov 2026: \"I'll also record a version a bit further out so you can show me all of the different outputs\"): {id, name, sha256, piece_dir, assets_dir, window_frames}, each window 150 frames (5 s at 30 fps). A wider take is one more entry, with its own lab piece. Close or wide framing is measured from each take's face track, never set here."
     ],
-    "take": {
-      "name": "A_0001C005A261128_182301DW_CANON.mp4",
-      "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18"
-    },
-    "piece_dir": "docs/ve/lab/pieces/looks-2026-11-29/ve",
-    "assets_dir": ".cache/ve/lab/looks/assets",
+    "takes": [
+      {
+        "id": "close-1128",
+        "name": "A_0001C005A261128_182301DW_CANON.mp4",
+        "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18",
+        "piece_dir": "docs/ve/lab/pieces/looks-2026-11-29/ve",
+        "assets_dir": ".cache/ve/lab/looks/assets",
+        "window_frames": {
+          "short": [
+            437,
+            587
+          ],
+          "long": [
+            437,
+            587
+          ]
+        },
+        "note": "His 28 Nov take: a tight close-up (his face about 0.28 of the take's height), framed close by measurement (velib/keepout.py framing)."
+      }
+    ],
     "out": ".cache/ve/lab/looks",
     "window_length": 150,
-    "window_frames": {
-      "short": [437, 587],
-      "long": [437, 587]
-    },
     "scale": 1.0,
     "items": [
       {

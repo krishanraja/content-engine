@@ -186,6 +186,146 @@ class RolesTest(unittest.TestCase):
         self.assertIn('finds no head', found[0])
 
 
+# His 28 Nov take, a tight close-up: a few of the face track's own boxes (faces.canon-1128.json; shares of the take).
+CLOSE_TRACK = {'canon-1128': [{'t': 14.6, 'box': [0.2456, 0.2221, 0.3622, 0.231]}, {'t': 15.0, 'box': [0.2908, 0.2441, 0.3972, 0.2786]},
+                              {'t': 15.4, 'box': [0.2794, 0.2531, 0.4011, 0.2799]}, {'t': 16.2, 'box': [0.3012, 0.2502, 0.3954, 0.3083]}]}
+
+
+def close_spec() -> dict:
+    return {'cuts': {'short': {'aspect': '9:16', 'take': 'canon-1128', 'beats': [
+        {'id': 'b1', 'shot': 'canvas', 'uses': [], 'plate': {'source': 'take'}, 'layout': 'P1'}]}}, 'objects': []}
+
+
+def close_props(roles: dict | None, mode: str = 'canvas') -> dict:
+    p = props(roles)
+    p['layout'] = {'mode': mode, 'grammar': True, 'framing': 'close'}
+    p['beats'] = [{'id': 'b1', 'fromFrame': 0, 'toFrame': 600, 'layout': 'P1', 'plate': {'source': 'take'}, 'shot': mode}]
+    p['captions'][0]['toFrame'] = 60
+    return p
+
+
+class FramingTest(unittest.TestCase):
+    def test_the_28_nov_close_up_is_framed_close_and_a_wider_take_wide(self):
+        self.assertEqual(keepout.framing(CLOSE_TRACK), 'close')
+        self.assertEqual(keepout.framing(CLOSE_TRACK['canon-1128']), 'close')
+        wider = [{'t': 0.0, 'box': [0.4, 0.3, 0.2, 0.13]}, {'t': 0.2, 'box': [0.41, 0.3, 0.2, 0.14]}]
+        self.assertEqual(keepout.framing(wider), 'wide')
+        self.assertEqual(keepout.framing({}), 'wide')
+        self.assertEqual(keepout.framing([{'t': 0, 'box': [100, 400, 300, 540]}], {'width': 1080, 'height': 1920}), 'close')
+        self.assertEqual(depth_captions.settings()['framing']['close_face_share'], 0.2)
+
+    def test_compile_measures_the_framing_and_the_spec_can_force_it(self):
+        s = {'style': {'layout': {'mode': 'canvas', 'reason': 'x'}}, 'cuts': {'short': {'aspect': '9:16'}, 'long': {'aspect': '16:9'}}}
+        self.assertEqual(ve_compile.cut_framing(s, 'short', 'canvas', CLOSE_TRACK), 'close')
+        self.assertIsNone(ve_compile.cut_framing(s, 'short', 'band', CLOSE_TRACK), 'band and tray have no close framing')
+        self.assertIsNone(ve_compile.cut_framing(s, 'long', 'canvas', CLOSE_TRACK), '16:9 keeps its boxes')
+        self.assertIsNone(ve_compile.cut_framing(s, 'short', 'canvas', None))
+        s['style']['layout']['framing'] = 'wide'
+        self.assertEqual(ve_compile.cut_framing(s, 'short', 'canvas', CLOSE_TRACK), 'wide')
+        s['style']['layout']['framing'] = 'tight'
+        with self.assertRaisesRegex(ValueError, 'style.layout.framing tight'):
+            ve_compile.cut_framing(s, 'short', 'canvas', CLOSE_TRACK)
+
+    def test_close_geometry_is_kit_stagings_own_numbers(self):
+        source = (ROOT / 'apps' / 'renderer' / 'src' / 'engine' / 'kit' / 'staging.ts').read_text(encoding='utf-8')
+        for literal in ('take: { left: 230, top: 818, width: 620, height: 1102', '{ left: 60, top: 290, width: 960, height: 480 }',
+                        '{ left: 480, top: 853, width: 600, height: 1067', 'const bottom = cutout ? 900 : take.top - GAP',
+                        'top: 1290', '{ left: 60, top: 544, width: 960, height: 200 }', '{ left: 60, top: 280, width: 960, height: 220 }',
+                        'top: up ? 760 : 500'):
+            self.assertIn(literal, source)
+        self.assertEqual(keepout.CLOSE[('canvas', '9:16')][:2], ((230, 818, 620, 1102), (60, 290, 960, 480)))
+        self.assertEqual(keepout.CLOSE[('stage', '9:16')][:2], ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280)))
+        self.assertEqual(keepout.CLOSE_CUTOUT[('stage', '9:16')], (60, 280, 800, 900 - 280))
+        self.assertEqual(keepout.CLOSE[('anchor', '9:16')][:2], ((0, 500, 1080, 1920), (60, 280, 960, 220)))
+        self.assertEqual(keepout.CLOSE_ANCHOR_UP[:2], ((0, 760, 1080, 1920), (60, 544, 960, 200)))
+        close = {'framing': 'close'}
+        self.assertEqual(keepout.geometry('anchor', '9:16', close, 'upper'), keepout.CLOSE_ANCHOR_UP)
+        self.assertEqual(keepout.geometry('anchor', '9:16', close, 'lower'), keepout.CLOSE[('anchor', '9:16')])
+        self.assertEqual(keepout.geometry('canvas', '16:9', {**close, 'tallTake': True})[0], (656, 0, 608, 1080))
+        self.assertEqual(depth.take_box('canvas', '9:16', close), (230, 818, 620, 1102))
+
+    def test_on_a_close_canvas_the_face_box_is_where_the_close_boxes_put_it(self):
+        keeps = keepout.beat_keeps(close_props(None), close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)
+        x, y, w, h = keeps['b1']
+        region = keepout.region('canvas', '9:16', {'framing': 'close'}, True)
+        self.assertFalse(keepout.overlap(region, keeps['b1']), 'the devices sit above his head')
+        self.assertFalse(keepout.overlap(keepout.theme_bands()['9:16']['upper'], keeps['b1']))
+        self.assertTrue(keepout.overlap(keepout.theme_bands()['9:16']['lower'], keeps['b1']), 'the lower band crosses his face')
+        self.assertTrue(230 <= x and x + w <= 850 and 818 < y)
+
+    def test_on_a_close_take_a_behind_line_at_cap_height_passes_and_a_front_word_on_his_face_fails(self):
+        p = close_props(None)
+        keep = keepout.beat_keeps(p, close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
+        eye = keep[1] + 0.40 * keep[3]
+        rec = close_record()
+        behind = box(90, int(eye) - 18 - 240, 900, 240)
+        found, _ = keepout.apply(close_props({'behind': {'words': [0, 1], 'box': behind},
+                                              'front': {'words': [2], 'box': box(260, keep[1] + keep[3] + 40, 560, 150)}}),
+                                 close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE, record=rec)
+        self.assertEqual(found, [])
+        found, _ = keepout.apply(close_props({'behind': {'words': [0, 1], 'box': behind},
+                                              'front': {'words': [2], 'box': box(300, keep[1] + 100, 480, 150)}}),
+                                 close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE, record=rec)
+        self.assertEqual(len(found), 1)
+        self.assertIn('the front words', found[0])
+
+
+def close_record(frames: int = 600) -> dict:
+    """A matte of the close take: his head from take row 200 (0.104 of it, as RVM found on 28 Nov) to 1000, body below."""
+    step = 8
+    rows = [([330, 750] if 200 <= i * step < 1000 else [120, 960] if i * step >= 1000 else None) for i in range(1920 // step)]
+    return {'width': 1080, 'height': 1920, 'profile_step': step, 'profile': [rows] * frames, 'head_solid': [0.99] * frames}
+
+
+class SplitWindowFaceTest(unittest.TestCase):
+    """F28 card-drawn-over-his-face: the keep-out skipped SPLIT and WINDOW beats (floor.shows_take), so on his 28 Nov
+    close-up the legacy SPLIT drew the caption across his eyes and nothing refused it."""
+
+    @staticmethod
+    def legacy(layout: str, theme_placement: str = 'lower') -> tuple[dict, dict]:
+        s = close_spec()
+        s['cuts']['short']['beats'] = [{'id': 'b1', 'uses': [], 'plate': {'source': 'take'}, 'layout': layout}]
+        p = props(None, theme='house-v5')
+        p['captionPlacement'] = theme_placement
+        p['layout'] = {'mode': 'house'}
+        p['beats'] = [{'id': 'b1', 'fromFrame': 0, 'toFrame': 600, 'layout': layout, 'plate': {'source': 'take'}}]
+        return s, p
+
+    def test_split_and_window_beats_show_his_take_but_never_count_as_the_staging_panel(self):
+        from velib import floor
+        for layout in ('SPLIT', 'WINDOW'):
+            beat = {'layout': layout, 'plate': {'source': 'take'}}
+            self.assertTrue(floor.shows_take(beat))
+            self.assertFalse(floor.staged_take(beat))
+        self.assertFalse(floor.shows_take({'layout': 'WINDOW', 'face': 'off'}))
+
+    def test_the_28_nov_split_puts_his_face_in_the_camera_band_and_the_lower_caption_on_it_is_refused(self):
+        s, p = self.legacy('SPLIT')
+        keep = keepout.beat_keeps(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
+        self.assertGreaterEqual(keep[1], keepout.SPLIT_SEAM_Y, 'his face is under the seam, in the camera band')
+        found, _ = keepout.apply(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)
+        self.assertEqual(len(found), 1)
+        self.assertIn('the caption "FIX YOUR VERTICAL" at (70, 990, 800, 330) meets his face', found[0])
+        s, p = self.legacy('SPLIT', 'upper')
+        self.assertEqual(keepout.apply(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)[0], [],
+                         'a caption off his face passes')
+
+    def test_a_split_crop_moves_his_face_with_the_object_position(self):
+        s, p = self.legacy('SPLIT')
+        low = keepout.beat_keeps(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
+        s['cuts']['short']['beats'][0]['plate']['crop'] = '50% 80%'
+        high = keepout.beat_keeps(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
+        self.assertLess(high[1], low[1])
+
+    def test_the_window_maps_his_face_into_its_box(self):
+        s, p = self.legacy('WINDOW')
+        keep = keepout.beat_keeps(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
+        wx, wy, ww, wh = keepout.WINDOW_BOX['9:16']
+        self.assertTrue(wx <= keep[0] and keep[0] + keep[2] <= wx + ww + 40 and wy <= keep[1] < wy + wh, keep)
+        found, _ = keepout.apply(p, s, 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)
+        self.assertIn('meets his face', found[0])
+
+
 class CanvasTest(unittest.TestCase):
     def test_canvas_geometry_is_the_shared_numbers(self):
         self.assertEqual(keepout.STAGED[('canvas', '9:16')][:2], ((76, 269, 929, 1651), (60, 290, 960, 260)))

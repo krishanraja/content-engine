@@ -13,7 +13,7 @@ import { FormatMaster } from '../FormatMaster'
 import { EngineRenderPropsSchema } from '../props'
 import { CanvasGround, DOT_CELL, canvasHeadY, echoGridLayout, typeWallLayout } from './canvasGround'
 import { EngineLayoutSchema } from './layout'
-import { isStaging, stagingGeometry } from './staging'
+import { featherMask, isStaging, stagingGeometry } from './staging'
 
 const tokens = { ink: 'rgb(12, 21, 18)', inkDeep: 'rgb(7, 13, 11)', inkSoft: 'rgb(22, 34, 29)', cream: 'rgb(244, 239, 228)', mint: 'rgb(126, 240, 192)', channel: 'rgb(255, 106, 77)' }
 type Box = { left: number; top: number; width: number; height: number }
@@ -111,5 +111,88 @@ describe('the canvas ground', () => {
     const keys = first.flatMap((n) => isValidElement(n) ? [String(n.key)] : [])
     expect(keys).toEqual(['staging-ground', 'segment-0'])
     expect((first[0] as ReactElement<Record<string, unknown>>).props['data-staging']).toBe('canvas')
+  })
+})
+
+describe('close framing (29 Nov 2026, his 28 Nov close-up)', () => {
+  // His face as the face keep-out measured it on that take (velib/keepout.py, grown 10%), over the whole 5 s window, in
+  // each close staging: compile refuses anything that meets it, so the geometry must leave room round it.
+  const FACE: Record<string, Box> = {
+    canvas: { left: 303, top: 906, width: 396, height: 484 },
+    stage: { left: 551, top: 938, width: 416, height: 470 },
+    anchor: { left: 128, top: 654, width: 749, height: 845 },
+    anchorUp: { left: 128, top: 914, width: 749, height: 845 },
+  }
+  const SAFE = { left: 60, width: 960 }   // inside the 60 px side margins of the 9:16 frame
+
+  it('keeps every box inside the frame and the region and the upper captions clear of his face', () => {
+    for (const mode of ['canvas', 'stage', 'anchor'] as const) {
+      for (const cutout of [false, true]) {
+        const g = stagingGeometry(mode, '9:16', 'upper', true, cutout, false, 'close')
+        const face = mode === 'anchor' ? FACE.anchorUp! : FACE[mode]!
+        expect(inside({ ...g.take, height: Math.min(g.take.height, 1920 - g.take.top) }, 1080, 1920)).toBe(true)
+        expect(inside(g.region, 1080, 1920)).toBe(true)
+        expect(g.region.height).toBeGreaterThanOrEqual(190)
+        expect(meets(g.region, face)).toBe(false)
+        expect(meets(g.region, REGIONS['9:16'].upper)).toBe(false)
+        expect(meets(REGIONS['9:16'].upper, face)).toBe(false)
+        const band = REGIONS['9:16'].upper
+        expect(band.left).toBeGreaterThanOrEqual(SAFE.left)
+        expect(band.left + band.width).toBeLessThanOrEqual(SAFE.left + SAFE.width + 10)
+      }
+    }
+    // A depth caption keeps the spec's band and sets its own lines; the anchor is lowered less, the devices above his hair.
+    const anchor = stagingGeometry('anchor', '9:16', 'lower', true, false, false, 'close')
+    expect(anchor.take.top).toBe(500)
+    expect(anchor.region).toEqual({ left: 60, top: 280, width: 960, height: 220 })
+    expect(meets(anchor.region, FACE.anchor!)).toBe(false)
+    expect(anchor.props).toBeUndefined()
+  })
+
+  it('canvas: him at about 0.57 of the width, bottom centre, his sides feathered; the wide framing is unchanged', () => {
+    const g = stagingGeometry('canvas', '9:16', 'upper', true, false, false, 'close')
+    expect(g.take).toMatchObject({ left: 230, top: 818, width: 620, height: 1102 })
+    expect(g.take.top + g.take.height).toBe(1920)
+    expect(Math.abs(g.take.left + g.take.width / 2 - 540)).toBeLessThanOrEqual(1)
+    expect(g.feather).toEqual({ left: 0.12, right: 0.12 })
+    expect(g.cutout).toBe(true)
+    expect(stagingGeometry('canvas', '9:16', 'upper', true)).toEqual(stagingGeometry('canvas', '9:16', 'upper', true, false, false, 'wide'))
+    expect(stagingGeometry('canvas', '9:16', 'upper', true, false, false, 'wide').take).toMatchObject({ left: 76, top: 269 })
+    // 16:9 has no close framing yet: the wide boxes stand.
+    expect(stagingGeometry('canvas', '16:9', 'upper', true, false, true, 'close')).toEqual(stagingGeometry('canvas', '16:9', 'upper', true, false, true))
+  })
+
+  it('feathers by a mask gradient on the take box, never a blur', () => {
+    expect(featherMask(undefined)).toEqual({})
+    const sides = featherMask({ left: 0.12, right: 0.12 })
+    expect(sides.maskImage).toBe('linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)')
+    expect(sides.WebkitMaskImage).toBe(sides.maskImage)
+    expect(sides).not.toHaveProperty('maskComposite')
+    const both = featherMask({ left: 0.1, top: 0.2 })
+    expect(both.maskComposite).toBe('intersect')
+    expect(JSON.stringify(both)).not.toMatch(/blur|filter/)
+  })
+
+  it('FormatMaster: a close canvas masks his cut-out; a close anchor masks his wall and draws him whole over it', () => {
+    const SHA = 'a'.repeat(64)
+    const base = { ...fixture, segments: [{ src: 'take.mp4', trimBeforeFrames: 0, fromFrame: 0, durationFrames: 120 }],
+      matte: { src: 'matte.webm', sha256: SHA, takeSha256: SHA } }
+    const styleOf = (node: ReactNode) => ((node as ReactElement<{ children: ReactElement<{ style: Record<string, unknown> }> }>)
+      .props.children).props.style
+    const canvas = EngineRenderPropsSchema.parse({ ...base, layout: { mode: 'canvas', framing: 'close', ground: { kind: 'type-wall' } } })
+    const first = ((FormatMaster(canvas) as ReactElement<{ children: ReactNode[] }>).props.children as ReactNode[])[0] as ReactNode[]
+    const segment = first[1]
+    expect(styleOf(segment)).toMatchObject({ left: 230, top: 818, width: 620, height: 1102 })
+    expect(String(styleOf(segment).maskImage)).toContain('linear-gradient(to right')
+    const anchor = EngineRenderPropsSchema.parse({ ...base, layout: { mode: 'anchor', framing: 'close' }, captionPlacement: 'upper' })
+    const drawn = ((FormatMaster(anchor) as ReactElement<{ children: ReactNode[] }>).props.children as ReactNode[])[0] as ReactNode[]
+    const keys = drawn.flatMap((n) => isValidElement(n) ? [String(n.key)] : [])
+    expect(keys).toContain('depth-subject')
+    const wall = drawn[1]
+    expect(styleOf(wall)).toMatchObject({ top: 760 })
+    expect(String(styleOf(wall).maskImage)).toContain('linear-gradient(to bottom')
+    const subject = drawn.find((n) => isValidElement(n) && n.key === 'depth-subject') as ReactElement<{ children: ReactNode[] }>
+    expect(styleOf((subject.props.children as ReactNode[])[0])).not.toHaveProperty('maskImage')
+    expect(EngineLayoutSchema.safeParse({ mode: 'anchor', framing: 'tight' }).success).toBe(false)
   })
 })

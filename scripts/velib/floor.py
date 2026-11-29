@@ -136,16 +136,25 @@ def staging_mode(spec: dict, cut_id: str, directory: Path | None = None) -> str 
 
 
 def shows_take(beat: dict) -> bool:
-    """kit/staging.ts staged(): the beat shows his take and keeps no lock of its own. Under the shot grammar the beat's
-    shot type says it: only a plate and the end card leave his face (Ruling, Krish, 2026-11-20: one staging per cut)."""
+    """Whether the beat shows his take anywhere in the frame: a staged beat, and a SPLIT or WINDOW beat too, which draw it
+    in their own box (velib/keepout.py take_box maps his face there). Until 29 Nov 2026 SPLIT and WINDOW were skipped
+    here, so nothing kept the caption off his face on them and the legacy SPLIT drew it across his eyes (F28,
+    card-drawn-over-his-face). Under the shot grammar the beat's shot type says it: only a plate and the end card leave
+    his face (Ruling, Krish, 2026-11-20: one staging per cut)."""
     shot = beat.get('shot')
     if shot:
         return shot not in ('plate', 'end')
     layout = beat.get('layout')
-    if layout in ('SPLIT', 'WINDOW'):
-        return False
     source = (beat.get('plate') or {}).get('source', 'take')
     return not (layout == 'STAGE' and source == 'none') and beat.get('face') != 'off'
+
+
+def staged_take(beat: dict) -> bool:
+    """kit/staging.ts staged(): the beat shows his take and keeps no lock of its own (a SPLIT or WINDOW beat keeps its
+    own, so it is never the staging's panel)."""
+    if not beat.get('shot') and beat.get('layout') in ('SPLIT', 'WINDOW'):
+        return False
+    return shows_take(beat)
 
 
 def _content(spec: dict, beat: dict, objects: dict) -> list[dict]:
@@ -168,7 +177,7 @@ def dead_panel_lints(spec: dict, directory: Path | None = None) -> list[str]:
         for index, beat in enumerate(cut['beats']):
             content = _content(spec, beat, objects)
             plate = (beat.get('plate') or {}).get('source', 'take')
-            if not shows_take(beat) or plate.startswith('asset:'):
+            if not staged_take(beat) or plate.startswith('asset:'):
                 seen.update(o['obj'] for o in content)
                 continue
             carried = [o for o in content if o['obj'] in seen]

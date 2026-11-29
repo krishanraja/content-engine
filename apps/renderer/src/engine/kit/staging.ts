@@ -71,7 +71,16 @@ export interface StagingGeometry {
   /** Stage: his corner, a deeper ink block with a rounded top-left edge under him, so the panel's edge runs round his
    *  corner and his head crosses it (AI music: his head over the stage's edge). */
   corner?: Box & { radius: string }
+  /** Close framing (`framing: 'close'`): his take box's edges fade out over these shares of its width or height (a mask
+   *  gradient on the box, never a blur of him), so a cut-out narrower than the frame ends in a soft shoulder line and an
+   *  anchor lowered off the top of the frame fades into the ink above it. */
+  feather?: Feather
 }
+
+export interface Feather { top?: number; right?: number; bottom?: number; left?: number }
+/** How a staging frames his take: `wide` (the stagings as measured on his wider takes) or `close` (a tight close-up, his
+ *  face over FRAMING close_face_share of the take's height; velib/keepout.py framing, config/ve/depth-captions.json). */
+export type Framing = 'wide' | 'close'
 
 const GAP = 24
 
@@ -90,7 +99,9 @@ function clearOfCaptions(region: Box, aspect: Aspect, placement: Placement, them
 export const PILLAR_TAKE_WIDTH = Math.round(1080 * 9 / 16)
 
 export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false,
-  tallTake = false): StagingGeometry {
+  tallTake = false, framing: Framing = 'wide'): StagingGeometry {
+  if (framing === 'close' && aspect === '9:16' && (mode === 'canvas' || mode === 'stage' || mode === 'anchor'))
+    return closeGeometry(mode, placement, themed, cutout)
   if (mode === 'canvas') return canvasGeometry(aspect, placement, themed, tallTake)
   if (aspect === '9:16') {
     // The pillar never stages a tall cut (isStaging); if asked, it is the full-frame take of F1.
@@ -155,6 +166,53 @@ export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placem
   const r = clearOfCaptions({ left: 96, top: 480, width: 900, height: 540 }, aspect, placement, themed)
   return { take: { left: 0, top: 0, width: 1920, height: 1080, radius: 0, border: false },
     panel: { ...r, radius: '28px' }, region: { left: r.left + GAP, top: r.top + GAP, width: r.width - 2 * GAP, height: r.height - 2 * GAP }, rises: true }
+}
+
+/** Close framing (29 Nov 2026, his 28 Nov take: a tight close-up, his face about y 400 to 1080 of 1920 as drawn full
+ *  frame): on 9:16 every tall staging put its devices or its captions on his face, so the keep-out refused 11 of 15 looks.
+ *  Close framing makes room above his head instead of over it. velib/keepout.py CLOSE holds the same numbers.
+ *
+ *  - canvas: his cut-out at about 0.57 of the frame's width, anchored bottom centre (his hair near y 905, his chin near
+ *    y 1300 on that take); the devices above his head (y 290 to 770); his sides fade out.
+ *  - stage: his corner cut-out shrunk the same way, bottom right; the devices beside and above him.
+ *  - anchor: his face is still the frame, lowered so there is room above his head: by 500 px when the captions are not
+ *    in the upper band (a depth caption sets its own lines round his head; his hair reaches 0.104 of the take's height on
+ *    that take, so it starts near y 528), by 760 px under the upper band so the devices sit between the captions and his
+ *    hair. His wall fades into the ink over the top 14% of his box and his matted subject is drawn whole over it
+ *    (FormatMaster), so his hair is never faded. No prop box.
+ *  Compile moves a band caption to the upper band on a close cut (velib/compile.py), since every lower band crosses his
+ *  face there. */
+function closeGeometry(mode: 'canvas' | 'stage' | 'anchor', placement: Placement, themed: boolean, cutout: boolean): StagingGeometry {
+  const aspect = '9:16'
+  const frame = { left: 0, top: 0, width: 1080, height: 1920 }
+  if (mode === 'canvas') {
+    return { take: { left: 230, top: 818, width: 620, height: 1102, radius: 0, border: false }, panel: { ...frame, radius: '0' },
+      cutout: true, rises: false, feather: { left: 0.12, right: 0.12 },
+      region: clearOfCaptions({ left: 60, top: 290, width: 960, height: 480 }, aspect, placement, themed) }
+  }
+  if (mode === 'stage') {
+    const take = { left: 480, top: 853, width: 600, height: 1067, radius: cutout ? 0 : 44, border: false }
+    const bottom = cutout ? 900 : take.top - GAP
+    return { take, panel: { ...frame, radius: '0' }, cutout, rises: false, ...(cutout ? { feather: { left: 0.14 } } : {}),
+      corner: { left: take.left + 40, top: 1290, width: 1080 - take.left - 40, height: 1920 - 1290, radius: '56px 0 0 0' },
+      region: clearOfCaptions({ left: 60, top: 280, width: 800, height: bottom - 280 }, aspect, placement, themed) }
+  }
+  const up = placement === 'upper'
+  const r = clearOfCaptions(up ? { left: 60, top: 544, width: 960, height: 200 } : { left: 60, top: 280, width: 960, height: 220 },
+    aspect, placement, themed)
+  return { take: { left: 0, top: up ? 760 : 500, width: 1080, height: 1920, radius: 0, border: false },
+    panel: { ...r, height: 0, radius: '0' }, region: r, rises: false, feather: { top: 0.14 } }
+}
+
+/** The CSS mask that fades a take box's edges (StagingGeometry.feather): one gradient per axis, intersected. */
+export function featherMask(feather: Feather | undefined): CSSProperties {
+  if (!feather) return {}
+  const ramp = (to: string, a = 0, b = 0) => `linear-gradient(to ${to}, transparent 0%, #000 ${a * 100}%, #000 ${(1 - b) * 100}%, transparent 100%)`
+  const layers = [...((feather.left || feather.right) ? [ramp('right', feather.left, feather.right)] : []),
+    ...((feather.top || feather.bottom) ? [ramp('bottom', feather.top, feather.bottom)] : [])]
+  if (!layers.length) return {}
+  const image = layers.join(', ')
+  return { maskImage: image, WebkitMaskImage: image, ...(layers.length > 1 ? { maskComposite: 'intersect', WebkitMaskComposite: 'source-in' } : {}) }
 }
 
 /** Canvas: the panel is the whole frame (the ground fills it) and his take is always cut out. */

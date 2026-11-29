@@ -36,8 +36,8 @@ BEHIND_TITLE_STAGINGS = ('anchor', 'canvas')   # his own wall (anchor) or the de
 
 # ----------------------------------------------------------------------------------------------------------- mapping
 
-def take_box(mode: str | None, aspect: str, layout: dict | None = None) -> tuple:
-    found = keepout.geometry(mode, aspect, layout)
+def take_box(mode: str | None, aspect: str, layout: dict | None = None, placement: str | None = None) -> tuple:
+    found = keepout.geometry(mode, aspect, layout, placement)
     if found is not None:
         return found[0]
     return (0, 0) + keepout.FRAME[aspect]
@@ -165,7 +165,7 @@ def apply(props: dict, spec: dict, cut_id: str, rows: list[dict], record: dict |
         props['matte']['engine'] = record['engine']
     if re.fullmatch(r'[0-9a-f]{64}', str(record.get('model_sha256') or '')):
         props['matte']['modelSha256'] = record['model_sha256']
-    to_frame = mapper(take_box(mode, aspect, props.get('layout')), take_w, take_h, aspect)
+    to_frame = mapper(take_box(mode, aspect, props.get('layout'), props.get('captionPlacement')), take_w, take_h, aspect)
     at_word = _word_frames(rows)
     depth = []
     for pb in props['beats']:
@@ -216,15 +216,17 @@ def body_keepout(props: dict, spec: dict, cut_id: str, record: dict, to_frame, t
             continue
         frames = range(pb['fromFrame'], pb['toFrame'])
         boxes = []
+        layout = props.get('layout') or {}
+        placement = props.get('captionPlacement')
+        close = keepout.is_close(mode, aspect, layout)
         if mode == 'anchor':
-            boxes.append(('the space above his head', keepout.STAGED[('anchor', aspect)][1]))
-            if any(_real_image(objects.get(u)) for u in b['uses']):
-                boxes.append(('the prop beside him', keepout.ANCHOR_PROPS[0]))
+            boxes.append(('the space above his head', keepout.region(mode, aspect, layout, False, placement)))
+            if not close and any(_real_image(objects.get(u)) for u in b['uses']):
+                boxes.append(('the prop beside him', keepout.ANCHOR_PROPS[0]))   # a close anchor has no prop box
         elif mode == 'stage' and (mode, aspect) in keepout.CUTOUT:
-            boxes.append(('the stage region', keepout.CUTOUT[(mode, aspect)]))
+            boxes.append(('the stage region', keepout.region(mode, aspect, layout, True, placement)))
         elif mode == 'canvas':
-            layout = props.get('layout') or {}
-            boxes.append(('the canvas region', keepout.region(mode, aspect, layout, True)))
+            boxes.append(('the canvas region', keepout.region(mode, aspect, layout, True, placement)))
             if aspect == '16:9' and layout.get('tallTake') and any(_real_image(objects.get(u)) for u in b['uses']):
                 boxes.append(('the props box beside him', keepout.CANVAS_PROPS[0]))
         for name, box in boxes:

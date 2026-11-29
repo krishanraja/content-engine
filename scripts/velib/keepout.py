@@ -51,6 +51,24 @@ CANVAS_PROPS = [(1304, 140, 520, 800)]   # the props box on the right flank of a
 CUTOUT = {('stage', '9:16'): (60, 280, 800, 660), ('stage', '16:9'): (96, 120, 1240, 715),
           ('canvas', '9:16'): (60, 290, 960, 260), ('canvas', '16:9'): (96, 140, 520, 800)}
 ANCHOR_PROPS = [(40, 860, 320, 252)]
+# Close framing (kit/staging.ts closeGeometry, 29 Nov 2026): a tight close-up's face is too big for the wide stagings on
+# 9:16, so his take is smaller (canvas, stage) or lower (anchor) and the devices sit above his head. Same shape as STAGED.
+CLOSE = {
+    ('canvas', '9:16'): ((230, 818, 620, 1102), (60, 290, 960, 480), (60, 290, 960, 480)),
+    ('stage', '9:16'): ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280), (60, 280, 800, 853 - 24 - 280)),
+    ('anchor', '9:16'): ((0, 500, 1080, 1920), (60, 280, 960, 220), (60, 280, 960, 220)),
+}
+# Anchor close under the upper caption band: lowered further, the devices between the captions and his hair.
+CLOSE_ANCHOR_UP = ((0, 760, 1080, 1920), (60, 544, 960, 200), (60, 544, 960, 200))
+CLOSE_CUTOUT = {('canvas', '9:16'): (60, 290, 960, 480), ('stage', '9:16'): (60, 280, 800, 900 - 280)}
+# A band caption on a close cut goes to the upper band (velib/compile.py): every lower band crosses his face there.
+CLOSE_CAPTION_PLACEMENT = 'upper'
+# SPLIT (layouts/splitGeometry.ts SPLIT_SEAM_Y): his take fills the camera band under the seam, cropped by its object
+# position (no face lift). WINDOW (layouts/index.ts windowCameraBox): his take shrinks into the window box.
+SPLIT_SEAM_Y = 760
+SPLIT_CAMERA = (0, SPLIT_SEAM_Y, 1080, 1920 - SPLIT_SEAM_Y)
+WINDOW_BOX = {'9:16': (48, 1250, 330, 420), '16:9': (1452, 676, 400, 340)}
+WINDOW_MOVE_FRAMES = 12   # layouts/index.ts windowCameraState: the take moves into its window over 12 frames
 # The house caption's band (kit/staging.ts clearOfCaptions, unthemed).
 HOUSE_BAND = {'9:16': (70, 1090, 800, 230), '16:9': (192, 790, 1536, 236)}
 
@@ -129,49 +147,116 @@ def overlap(a, b) -> bool:
     return min(ax + aw, bx + bw) > max(ax, bx) and min(ay + ah, by + bh) > max(ay, by)
 
 
-def geometry(mode: str | None, aspect: str, layout: dict | None = None) -> tuple | None:
+def framing_settings() -> dict:
+    from . import depth_captions  # noqa: PLC0415
+    return depth_captions.settings().get('framing') or {}
+
+
+def framing(faces, take_frame: dict | None = None, threshold: float | None = None) -> str:
+    """'close' when his face is big on the take (the median face height of the track over close_face_share of the take's
+    height, config/ve/depth-captions.json framing), else 'wide'. `faces` is a track (a list of {t, box}) or the tracks of
+    every take by name; boxes are shares of the take (`ve faces`), or pixels when a box runs past 1 and take_frame gives
+    the take's height. With no face it is 'wide': the stagings as they were."""
+    threshold = framing_settings().get('close_face_share', 0.2) if threshold is None else threshold
+    samples = [b for track in (faces.values() if isinstance(faces, dict) else [faces]) for b in (track or [])]
+    heights = []
+    for sample in samples:
+        box = sample.get('box') if isinstance(sample, dict) else None
+        if not box or len(box) != 4:
+            continue
+        h = float(box[3])
+        if h > 1 and (take_frame or {}).get('height'):
+            h /= float(take_frame['height'])
+        if 0 < h <= 1:
+            heights.append(h)
+    if not heights:
+        return 'wide'
+    heights.sort()
+    mid = len(heights) // 2
+    median = heights[mid] if len(heights) % 2 else (heights[mid - 1] + heights[mid]) / 2
+    return 'close' if median > threshold else 'wide'
+
+
+def is_close(mode: str | None, aspect: str, layout: dict | None) -> bool:
+    return (layout or {}).get('framing') == 'close' and (mode, aspect) in CLOSE
+
+
+def geometry(mode: str | None, aspect: str, layout: dict | None = None, placement: str | None = None) -> tuple | None:
     """(take box, the devices' region, the panel) of a staging, or None when the mode is no staging. A canvas cut at 16:9
-    over a wide take (no props.layout.tallTake) draws his take over the whole frame."""
+    over a wide take (no props.layout.tallTake) draws his take over the whole frame. Close framing (props.layout.framing)
+    has its own boxes; an anchor's depend on whether the captions are in the upper band (`placement`)."""
+    if is_close(mode, aspect, layout):
+        return CLOSE_ANCHOR_UP if mode == 'anchor' and placement == CLOSE_CAPTION_PLACEMENT else CLOSE[(mode, aspect)]
     if mode == 'canvas' and aspect == '16:9' and not (layout or {}).get('tallTake'):
         return CANVAS_WIDE
     return STAGED.get((mode, aspect)) if mode else None
 
 
-def region(mode: str | None, aspect: str, layout: dict | None = None, matte: bool = False) -> tuple | None:
+def region(mode: str | None, aspect: str, layout: dict | None = None, matte: bool = False,
+           placement: str | None = None) -> tuple | None:
     """The devices' region as drawn: the cut-out region when the take is matted."""
-    found = geometry(mode, aspect, layout)
+    found = geometry(mode, aspect, layout, placement)
     if found is None:
         return None
-    if matte and (mode, aspect) in CUTOUT and found is not CANVAS_WIDE:
+    if matte and is_close(mode, aspect, layout) and (mode, aspect) in CLOSE_CUTOUT:
+        return CLOSE_CUTOUT[(mode, aspect)]
+    if matte and (mode, aspect) in CUTOUT and found is not CANVAS_WIDE and not is_close(mode, aspect, layout):
         return CUTOUT[(mode, aspect)]
     return found[1]
 
 
-def take_box(mode: str | None, aspect: str, beat: dict, layout: dict | None = None) -> tuple | None:
-    """Where his take is drawn on this beat, or None when the beat does not show it."""
+def has_window(beats: list[dict]) -> bool:
+    """A cut with any WINDOW beat draws his take by the window's own moves on every beat (FormatMaster: no staging)."""
+    return any(b.get('layout') == 'WINDOW' for b in beats or [])
+
+
+def window_mode(beat: dict) -> str:
+    """layouts/index.ts windowCameraState: the beat's face, else window on a WINDOW beat and full elsewhere."""
+    return beat.get('face') or ('window' if beat.get('layout') == 'WINDOW' else 'full')
+
+
+def take_box(mode: str | None, aspect: str, beat: dict, layout: dict | None = None, *, windowed: bool = False,
+             placement: str | None = None) -> tuple | None:
+    """Where his take is drawn on this beat, or None when the beat does not show it. A SPLIT beat draws it in the camera
+    band under the seam and a cut with a WINDOW beat (`windowed`) in the window box or full frame, by the beat's face
+    (F28 card-drawn-over-his-face: the keep-out skipped both until 29 Nov 2026, and the caption crossed his eyes)."""
     from .floor import shows_take  # noqa: PLC0415
     if not shows_take(beat) or (beat.get('plate') or {}).get('source', 'take').startswith('asset:'):
         return None
-    found = geometry(mode, aspect, layout)
+    if windowed:
+        face = window_mode(beat)
+        if face == 'off':
+            return None
+        return WINDOW_BOX[aspect] if face == 'window' else (0, 0) + FRAME[aspect]
+    if beat.get('layout') == 'SPLIT' and aspect == '9:16':
+        return SPLIT_CAMERA
+    found = geometry(mode, aspect, layout, placement)
     if found is not None:
         return found[0]
     return (0, 0) + FRAME[aspect]
+
+
+def split_position(beat: dict) -> float:
+    """The share of the overflow a SPLIT beat's crop puts above the camera band (splitPlatePosition; qc_faces reads it)."""
+    from . import qc_faces  # noqa: PLC0415
+    return qc_faces.crop_position((beat.get('plate') or {}).get('crop')) / 100
 
 
 FACE_LIFT = 1.1   # FormatMaster.faceLift: a tall cut's take is framed 1.1 from its box's bottom centre
 
 
 def to_frame(norm: list[float], box: tuple, take_frame: dict | None, lift: float = 1.0,
-             margin: float = MARGIN) -> tuple[int, int, int, int]:
-    """A face box in shares of the take, as drawn into `box` by cover (the take fills the box, centred) and scaled `lift`
-    from the box's bottom centre (FormatMaster's faceLift on a tall cut: his face sits higher than the cover alone puts
-    it, step 5 found the keep-out 80 px low), clipped to the box and grown by MARGIN."""
+             margin: float = MARGIN, position_y: float = 0.5) -> tuple[int, int, int, int]:
+    """A face box in shares of the take, as drawn into `box` by cover (the take fills the box, centred, or at
+    `position_y` of its vertical overflow, as a SPLIT beat's object position puts it) and scaled `lift` from the box's
+    bottom centre (FormatMaster's faceLift on a tall cut: his face sits higher than the cover alone puts it, step 5 found
+    the keep-out 80 px low), clipped to the box and grown by MARGIN."""
     bx, by, bw, bh = box
     tw, th = ((take_frame or {}).get('width'), (take_frame or {}).get('height'))
     if not tw or not th:
         tw, th = bw, bh
     s = max(bw / tw, bh / th)
-    ox, oy = bx + (bw - tw * s) / 2, by + (bh - th * s) / 2
+    ox, oy = bx + (bw - tw * s) / 2, by + (bh - th * s) * position_y
     x0, y0 = ox + norm[0] * tw * s, oy + norm[1] * th * s
     x1, y1 = x0 + norm[2] * tw * s, y0 + norm[3] * th * s
     if lift != 1.0:
@@ -245,7 +330,8 @@ def _matte_mapper(props: dict, record: dict, take_frame: dict | None):
     layout = props.get('layout') or {}
     take_w = record.get('width') or (take_frame or {}).get('width') or 1080
     take_h = record.get('height') or (take_frame or {}).get('height') or 1920
-    return depth.mapper(depth.take_box(layout.get('mode'), props['aspect'], layout), take_w, take_h, props['aspect'])
+    return depth.mapper(depth.take_box(layout.get('mode'), props['aspect'], layout, props.get('captionPlacement')),
+                        take_w, take_h, props['aspect'])
 
 
 def occluded_share(record: dict, frames: range, to_frame, box: tuple) -> float:
@@ -310,9 +396,33 @@ def beat_keeps(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks
     aspect = props['aspect']
     layout = props.get('layout') or {}
     mode = layout.get('mode')
+    placement = props.get('captionPlacement')
     spec_beats = {b['id']: b for b in spec['cuts'][cut_id]['beats']}
     cut_take = spec['cuts'][cut_id]['take']
+    windowed = has_window(props['beats'])
+    cropped = any(seg.get('crop') for seg in props.get('segments') or [])
     by_beat: dict[str, list[tuple]] = {}
+
+    def drawn(sample_box, beat, frame) -> list[tuple]:
+        """His face on this frame, as each box his take is drawn in then puts it (a window move: both ends of it)."""
+        source = spec_beats.get(beat['id'], beat)
+        box = take_box(mode, aspect, source, layout, windowed=windowed, placement=placement)
+        if box is None:
+            return []
+        split = source.get('layout') == 'SPLIT' and box == SPLIT_CAMERA
+        window = windowed and box == WINDOW_BOX[aspect]
+        lift = FACE_LIFT if aspect == '9:16' and not cropped and not split and not window else 1.0
+        out = [to_frame(sample_box, box, take_frame, lift, position_y=split_position(source) if split else 0.5)]
+        index = props['beats'].index(beat)
+        if windowed and index > 0 and frame < beat['fromFrame'] + WINDOW_MOVE_FRAMES:
+            # The take is still moving from the previous beat's box: keep where it came from clear as well.
+            before = take_box(mode, aspect, spec_beats.get(props['beats'][index - 1]['id'], props['beats'][index - 1]),
+                              layout, windowed=True)
+            if before is not None and before != box:
+                lifted = FACE_LIFT if aspect == '9:16' and not cropped and before != WINDOW_BOX[aspect] else 1.0
+                out.append(to_frame(sample_box, before, take_frame, lifted))
+        return out
+
     for take, samples in tracks.items():
         for sample in samples:
             for t in cut_times(float(sample['t']), take, edl, cut_take):
@@ -320,10 +430,9 @@ def beat_keeps(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks
                 beat = next((b for b in props['beats'] if b['fromFrame'] <= frame < b['toFrame']), None)
                 if beat is None:
                     continue
-                box = take_box(mode, aspect, spec_beats.get(beat['id'], beat), layout)
-                if box is not None:
-                    lift = FACE_LIFT if aspect == '9:16' and not any(seg.get('crop') for seg in props.get('segments') or []) else 1.0
-                    face = to_frame(sample['box'], box, take_frame, lift)
+                for face in drawn(sample['box'], beat, frame):
+                    box = take_box(mode, aspect, spec_beats.get(beat['id'], beat), layout, windowed=windowed,
+                                   placement=placement)
                     # An impact push (props.impact, velib/impact.py) grows his face about its eyes on these frames: the
                     # keep-out grows with it, so nothing is drawn where the pushed face reaches.
                     hit = impact.hit_at(props.get('impact'), frame)
@@ -352,6 +461,8 @@ def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dic
     spec_beats = {b['id']: b for b in spec['cuts'][cut_id]['beats']}
     objects = {o['obj']: o for o in spec.get('objects', [])}
     keeps = beat_keeps(props, spec, cut_id, edl=edl, tracks=tracks, take_frame=take_frame)
+    placement = props.get('captionPlacement')
+    windowed = has_window(props['beats'])
     problems = []
     for beat in props['beats']:
         keep = keeps.get(beat['id'])
@@ -359,10 +470,12 @@ def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dic
             continue
         beat['faceKeepOut'] = dict(zip(('left', 'top', 'width', 'height'), keep))
         source = spec_beats.get(beat['id'], {})
-        staged = geometry(mode, aspect, layout)
+        # A SPLIT or WINDOW beat keeps its own lock (kit/staging.ts staged()): its devices are not in the staging's region.
+        locked = windowed or (source.get('layout') or beat.get('layout')) in ('SPLIT', 'WINDOW')
+        staged = None if locked else geometry(mode, aspect, layout, placement)
         if staged is not None:
             _take, panel = staged[0], staged[2]
-            drawn = region(mode, aspect, layout, bool(props.get('matte')))
+            drawn = region(mode, aspect, layout, bool(props.get('matte')), placement)
             if any(u in objects and objects[u]['device'] != 'stamp' for u in source.get('uses', [])) and overlap(drawn, keep):
                 problems.append(f"face.keep_out beat {beat['id']}: the devices' region {drawn} on the {mode} staging meets his "
                                 f'face {keep}')

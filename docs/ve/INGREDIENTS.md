@@ -251,7 +251,7 @@ screen, and only an anchor cut's plate takes the whole frame.
 | `anchor` | The Athletic, eating its own jobs' face beats (20 Nov 2026) | his take is the frame; graphics only in the chest band (y 1240 to 1620, 0.65 to 0.84, cut clear of the captions: The Athletic measured 0.60 to 0.80, and his own takes sit his face lower, so the band starts under it; compile still refuses it wherever it meets his face); a graphics-only beat is a full-frame plate | the chest band; 9:16 only |
 | `tray` | eating its own jobs | his take full frame; a cream tray with a hard ink drop rises from bottom left (9 frames, a slight overshoot) | the tray, x 60 to 660, y 900 to 1500, over his chest; captions go upper |
 | `pillar` | a vertical take on a 16:9 cut (Krish, 19 Nov 2026: "Pillar: whole take on the right") | not staged: a pillar piece's tall cut draws exactly as `fill` | as `fill` |
-| `canvas` | Krish's reference, 29 Nov 2026 ("cuts out my background and puts me over a full-screen canvas") | his wall cut away by the matte, his take x 76, y 269, 929 by 1651, anchored bottom centre, over a designed ground (`style.layout.ground`: a type wall or an echo grid); see "Canvas and depth captions" below | x 60 to 1020, y 290 to 550, above his head |
+| `canvas` | Krish's reference, 29 Nov 2026 ("cuts out my background and puts me over a full-screen canvas") | his wall cut away by the matte, his take x 76, y 269, 929 by 1651, anchored bottom centre, over a designed ground (`style.layout.ground`: a type wall or an echo grid); on a close-up take, framed close: x 230, y 818, 620 by 1102, his sides feathered; see "Canvas and depth captions" below | x 60 to 1020, y 290 to 550, above his head (close: y 290 to 770) |
 
 16:9 has its own geometry: band is a side panel with his take as the 608 px face column on the right (0.32 of the
 frame, as the good wide Character.ai cut measured; it was 768 px before 20 Nov), stage a wide stage to y 875 (0.81)
@@ -492,6 +492,24 @@ of his head rows that is filled.
   wash.
 - Compile refuses canvas without the matte or the face track. Impact zoom is off on canvas for now
   (`config/ve/impact-zoom.json`).
+- On a close-up take the canvas is framed close (below).
+
+**Close-up takes (framing, 29 Nov 2026).** On his 28 Nov take, a tight close-up (his face about y 400 to 1080 of 1920
+drawn full frame), every 9:16 staging put its devices or its captions on his face and the keep-out refused 11 of 15 looks.
+So a 9:16 `canvas`, `stage` or `anchor` cut is framed `close` or `wide` (`props.layout.framing`), measured by compile
+from his face track: `close` when the median height of his face box is more than `framing.close_face_share` (0.2) of
+the take's height in `config/ve/depth-captions.json` (that take measured 0.279). `style.layout.framing` forces either.
+Band, tray and pillar have no close framing, so on a close-up the keep-out still refuses them where they meet his face.
+
+| Staging | Close framing on 9:16 (`kit/staging.ts` closeGeometry, `velib/keepout.py` CLOSE) |
+|---|---|
+| Canvas | his cut-out at x 230, y 818, 620 by 1102 (about 0.57 of the width), bottom centre; the region above his head, y 290 to 770; his sides fade out over 12% of the box each |
+| Stage | his corner cut-out at x 480, y 853, 600 by 1067, bottom right, its left edge fading over 14%; the corner from y 1290; the region y 280 to 900 cut out (to 829 as a window) |
+| Anchor | his take lowered 500 px (760 px under the upper caption band), the devices above his hair (y 280 to 500, or 544 to 744 under the upper band); no prop box; his wall fades into the ink over the top 14% of his box and his matted subject is drawn whole over it, so his hair never fades (needs the matte) |
+
+The feathered edge is a CSS mask gradient on his take's box, never a blur of him, and there is no rim. On a close cut a
+band caption goes to the upper band (compile moves it and says so in its report), since every lower band crosses his face
+there; a depth caption sets its own lines round his head. Retune the share once a wider take is measured.
 
 **Depth captions** (`style.captions.theme`): anchor and canvas only, and only with the matte.
 

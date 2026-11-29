@@ -30,7 +30,10 @@ export const CanvasGroundSchema = z.object({
 /** `grammar`: the cut is drawn by the shot grammar (every beat carries its shot type; kit/staging.ts staged()).
  *  `ground`: the canvas staging's ground. `tallTake`: the take is vertical (a 16:9 canvas cut stages it as a column). */
 export const EngineLayoutSchema = z.object({ mode: z.enum(LAYOUTS), grammar: z.literal(true).optional(),
-  ground: CanvasGroundSchema.optional(), tallTake: z.boolean().optional() }).strict()
+  ground: CanvasGroundSchema.optional(), tallTake: z.boolean().optional(),
+  /** `framing`: how a cut-out or anchor staging frames a 9:16 take (kit/staging.ts closeGeometry), measured by compile
+   *  from his face track (velib/keepout.py framing) or forced by the spec's style.layout.framing. Absent is `wide`. */
+  framing: z.enum(['wide', 'close']).optional() }).strict()
 export type CanvasGround = z.infer<typeof CanvasGroundSchema>
 export type EngineLayout = z.infer<typeof EngineLayoutSchema>
 

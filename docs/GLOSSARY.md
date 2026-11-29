@@ -199,6 +199,9 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   above his eye line (`config/ve/depth-captions.json`).
 - **Canvas.** The fifth staging (29 Nov 2026): his wall cut away by the subject matte and him over a designed ground, a
   **type wall** (one giant Anton word behind him) or an **echo grid** (halftone tiles of his own frames).
+- **Framing.** How a 9:16 canvas, stage or anchor cut frames his take (`props.layout.framing`, 29 Nov 2026): `close` on a
+  tight close-up (his face over 0.2 of the take's height, measured from his face track), him smaller or lower with the
+  devices above his head and the edges of his box feathered, else `wide`; `style.layout.framing` forces either.
 - **Subject matte.** The per-frame cut-out of Krish from his wall (`ve matte`), by MediaPipe (the default) or RVM
   (RobustVideoMatting, run locally as a separate tool, `--engine rvm`); it puts type and grounds behind him.
 - **Classy finish.** `style.finish`: his take lifted a touch, a soft vignette, a cream glow on the serif hero; no blur, no rim.

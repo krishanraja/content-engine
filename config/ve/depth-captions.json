@@ -37,6 +37,10 @@
     "tag": {"face": "archivo_heavy", "size": {"9:16": 60, "16:9": 46}, "tracking_em": 0.04, "pad_x": 28, "pad_y": 14, "gap_px": 36,
             "why": "depth-chip's last word as a chip: Archivo 900 capitals on a rounded rectangle in the series channel colour, mint on an off day, ink type on it."}
   },
+  "framing": {
+    "close_face_share": 0.2,
+    "why": "Close framing (kit/staging.ts closeGeometry, velib/keepout.py framing): a 9:16 canvas, stage or anchor cut frames his take close when the median height of his face box over the face track is more than this share of the take's height, and wide otherwise; style.layout.framing forces either. Measured on 29 Nov 2026 on his 28 Nov take, a tight close-up: median 0.279 (0.231 to 0.308), where every wide staging put a box or a caption on his face. His wider takes sit well under it; retune once the wider take of 29 Nov is measured."
+  },
   "head_height_from_centre": 0.55,
   "head_height_why": "depth.head_of puts his face's middle at 0.55 of the head's rows below the top of his hair, so the head's height is (centreY - top) / 0.55; his chin is that far below the top."
 }
