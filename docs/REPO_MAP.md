@@ -5085,6 +5085,40 @@ Run a Vercel serverless handler locally against the real environment.
 
 - `function EngineAudio({ audio, stem = true }: { audio: EngineRenderProps['audio']; stem?: boolean })`
 
+### `apps/renderer/src/engine/captions/depth/chip.tsx`
+
+- `const chipDesign: DepthDesign`
+- `const chip`
+
+### `apps/renderer/src/engine/captions/depth/dek.tsx`
+
+- `const dekDesign: DepthDesign`
+- `const dek`
+
+### `apps/renderer/src/engine/captions/depth/draw.tsx`
+
+- `type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'`
+- `type Role = { words: number[]; box: Box }`
+- `type Roles = { [K in RoleName]?: Role | undefined }`
+- `type Look = 'anton' | 'serif' | 'kicker' | 'chip'`
+- `interface DepthDesign`
+- `const FRONT_ROLES`
+- `const DEFAULT_BOXES: Record<Aspect, Record<RoleName, Box>>`
+- `function rolesOf(design: DepthDesign, props: Pick<EngineRenderProps, 'aspect'>, page: Page): Roles`
+- `function setRole(texts: string[], box: Box, look: Look, aspect: Aspect): { size: number; rows: number[][]; gap: number;…`
+- `function depthDraws(design: DepthDesign): { behind: Draw; front: Draw }`
+- `const span = (from: number, to: number) =>`
+
+### `apps/renderer/src/engine/captions/depth/index.ts`
+
+- `const DEPTH_STYLES: Record<DepthThemeName, { behind: Draw; front: Draw }>`
+- `export { rolesOf, setRole, DEFAULT_BOXES, FRONT_ROLES, type Role, type RoleName, type Roles } from './draw'`
+
+### `apps/renderer/src/engine/captions/depth/split.tsx`
+
+- `const splitDesign: DepthDesign`
+- `const split`
+
 ### `apps/renderer/src/engine/captions/draw.tsx`
 
 - `type Draw`
@@ -6188,6 +6222,14 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `class Cam`
 - `function lerpCam(a: Camera, b: Camera, t: number): Cam`
 
+### `apps/renderer/src/engine/kit/canvasGround.tsx`
+
+- `const DOT_CELL`
+- `function typeWallLayout(word: string, width: number, height: number, headY: number)`
+- `function echoGridLayout(width: number, height: number, aspect: '9:16' | '16:9', frame: number)`
+- `function canvasHeadY(take: { top: number; height: number }, face: { top: number; height: number } | undefined): number`
+- `function CanvasGround({ ground, tokens, width, height, frame, headY }: { ground: Ground | undefined; tokens: EngineToke…`
+
 ### `apps/renderer/src/engine/kit/depth.ts`
 
 - `const IN_WORLD`
@@ -6574,6 +6616,14 @@ JSON-value transport: escape values only; keys retain their original spelling.
 - `function toAsciiProps<T>(value: T): T`
 - `function fromAsciiProps<T>(value: T): T`
 - `function lagSamples(rendered: Float32Array, stem: Float32Array, maxLag: number): number`
+
+### `apps/renderer/src/engine/treatments/Finish.tsx`
+
+- `type Finish = NonNullable<EngineRenderProps['finish']>`
+- `const LIFT_FILTER`
+- `const VIGNETTE_MAX`
+- `function liftFilter(finish: Finish | undefined): string | undefined`
+- `function Vignette({ tokens }: { tokens: EngineTokens }): JSX.Element`
 
 ### `apps/renderer/src/engine/treatments/Grade.tsx`
 
