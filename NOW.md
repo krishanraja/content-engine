@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-11-28
-head: a35e3a9
+as_of: 2026-11-29
+head: ea28ec5
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,21 +32,23 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-11-28)
+## Where it is right now (as of 2026-11-29)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The Sunday ideas run for 7 Dec (run 46161827226, PR #1035, merged 29 Nov) added new hero options with whys files, and its gate refused: wed-3, wed-4, fri-3 and fri-4 do not reach five whys, and fri-4 names a lens.who its words never mention (`docs/plans/2026-12-07-week/gate.txt`). The board that was already there still fails the new mix rule on Monday (3 business, 0 creator) and lacks a lens on the Tuesday and Thursday explainers. (2026-11-29)
 - A week's content calendar is now one command away: scripts/calendar/make_calendar.py draft reads the live board and the weeks' ideas.json into docs/plans/<Monday>-week/calendar.json, and the render makes one clickable page (a Sunday-to-Saturday week; each day opens its idea, its road to ready and branded mocks at every asset size, built around frames of Krish from his own published cuts, with freely licensed Commons photos where they can be fetched). The skill is content-calendar (Krish, 2026-11-28: "encode how to make this calendar as a skill ... capable of one shot calendar production"). The first one, for the week of 30 Nov, went to Krish as a file for his partner; Wikimedia Commons refused this session's downloads (429), so its mocks are built around Krish alone. (2026-11-28)
 - The Sunday ideas run could not start its helper subagents: the repository's cost guard (G6, scripts/hooks/cost_gate.py) refuses any subagent whose description or prompt does not say it is a separate reader, and the whys-prober brief never did, so the two re-runs of the 7 Dec board on 28 Nov (46150968860, 46155979434) reached the gate with new options carrying no whys and no score. Reproduced in a headless run here (refused without the words, started with "Separate reader: ..." in the description). The run's prompt and plan-week references/story-score.md now have every subagent described "Separate reader: <what it reads for>", prompts unchanged. (2026-11-28)
 - The lens is now a mix, not a lean (Krish, 2026-11-28: "I want a mix, not a lean."; "a mix, or a multilayered combo is better than one or the other. therein lies the ability to tell better stories."). Each open Monday, Wednesday and Friday needs at least two options with a business side and two with a creator side, a layered story (subject both) counting on each, and each off day's explainers at least one of each; the cap of one creator a day is gone (config/lens.json, scripts/post-pack/lens.py). A story that cannot hold the 5 Whys moves to a Tuesday or Thursday carousel instead of being dropped (plan-week references/story-score.md). The 7 Dec board, already landed and unanswered, is business-only on every hero day and would fail the mix if its days were made again; the 30 Nov board, which he answered, is never checked. (2026-11-28)
 - The news hub has three trend lanes above its six sectors (money, behaviour, technology): checked stories each and a line of what is moving and why, gated against those stories, in the edition as snapshot.trends. The Sunday gather reads them, and from the 14 Dec board every idea, memes and carousels included, names the dated trend it follows (config/trend-tie.json). makeyourmindup.ai does not show the trends yet. (2026-11-28)
 - The daily news hub behind makeyourmindup.ai spends from an allowance of its own, $15 a week and at most $2.50 an edition, outside the $15 chain cap. Each edition is metered by its run id in meter_events, and the chain cap takes those rows out. (2026-11-28)
 - The 7 Dec ideas board is on the live board: 7 Monday, Wednesday and Friday options, each with a business lens (Krish's 27 Nov ruling, businesses first and under the hood), 10 Tuesday and Thursday options, 9 meme templates and 5 Saturday good-news carousels. The gate passes every check except the humour floor of 11 memes and shorts, which land marked on their cards as humour not read or not passed, by Krish's choice on 28 Nov. (2026-11-28)
-- The 7 Dec ideas board is scored and ordered on branch claude/kind-allen-lrvme1 (docs/plans/2026-12-07-week/ideas.json: 8 hero options across Mon, Wed and Fri; 10 Tue/Thu options; 9 meme templates; 5 Saturday good-news carousels). After the 28 Nov rerun every hero and carousel passes the gate; only 11 memes and shorts still lack a humour reading, because the humour engine rejects them on grounding. It is not on the live board yet and waits on Krish's call. The daily news hub behind makeyourmindup.ai has stored no edition since it was built: the week's chain spend was $22.62 against the $15 cap, so the editorial stage refused, the refusal was swallowed as "no stories", and the site has shown its frozen 26 Nov snapshot ever since. (2026-11-28)
+- The daily news hub behind makeyourmindup.ai had stored no edition since it was built: the week's chain spend was $22.62 against the $15 cap, so the editorial stage refused, the refusal was swallowed as "no stories", and the site showed its frozen 26 Nov snapshot. The hub's own allowance (above) is the fix; whether an edition has been stored since is unverified here. (2026-11-28)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", last moved 2026-11-18). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-11-19)
 
 ## What changed recently
 
+- 2026-11-29 the Sunday ideas run for 7 Dec merged with its gate refused (`docs/plans/2026-12-07-week/gate.txt`).
 - 2026-11-28 config/hub-sources.json trends; lib/hub feeds, editorial, snapshot, types and pipeline; scripts/post-pack/trend_tie.py in board_feed.py's gate; plan-week's beat reference.
 Older lines: `docs/history/2026-11-28-NOW-moved-4.md` (it names every earlier move) and `LOG.md`.
 
