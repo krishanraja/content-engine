@@ -295,7 +295,7 @@ he ticks: `references/inspiration-piece.md`.
    `.agents/skills/plan-week/references/lookalike.md`. Each option is one clear theme or one
    clear story, for utility, interest or humour, with a humorous angle; nothing that went
    out comes back under any words (a fresh reader checks; `board_feed.py gate`). The sheet is a source too.
-   divergent-thinker: `.agents/skills/plan-week/references/divergent.md`.
+   divergence-engine: `.agents/skills/plan-week/references/divergent.md`.
 2. Flesh out what Krish dropped in first: an idea of his is never ranked below
    an equal one of the engine's.
 3. For each publishing day, find at least four real options. Prefer existing

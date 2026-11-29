@@ -32,7 +32,7 @@ Friday 23 Oct took a 62-hour thread, about 253M tokens, and four rejected cuts. 
 | The per-beat motion plan | the motion-designer skill (`.agents/skills/motion-designer/SKILL.md`), written into the spec before Sign storyboard |
 | The style lab | `lab/styles/` (one folder per built style, `STYLE.md` and `scene.mjs`); `lab/styles/README.md` |
 | The moves (one copy, for the lab and ve) | `packages/moves/` (`@mymu/moves`, plain ES modules, `draw` or `update` from t); `lab/moves/` keeps the gallery, the check and re-exports |
-| 3D | `three` and `@remotion/three` in `apps/renderer`; renders use software WebGL (`gl: 'swangle'` in `scripts/ve-render.mjs`), so a 3D device renders the same on every machine |
+| 3D | `three` and `@remotion/three` in `apps/renderer`; renders use software WebGL (`gl: 'swangle'` in `apps/renderer/scripts/ve-render.mjs`), so a 3D device renders the same on every machine |
 | Channel safe zones | `config/channel-safe-zones.json`, read by `scripts/channel_safe.py`, `velib/qc_channel.py` and the lab's `check.mjs` |
 
 ## Protocol
