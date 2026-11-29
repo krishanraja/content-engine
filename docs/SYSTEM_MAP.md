@@ -19,6 +19,13 @@ media half). Purpose lives in `docs/NORTH_STAR.md`.
 They share one database and one purpose. The content engine decides what is
 worth making and writes it; production makes the media from it.
 
+What it gives Krish: a place where his own impulses (a directed shoot, `.agents/skills/directed-shoot/SKILL.md`; the
+cards on his inspiration board; what content-watcher read from a link he pasted; his cues on ideas) meet the
+specialists at the stage `config/cycle.json` names for each: divergence-engine for the wildcard, humour-engine for the
+landing, and the taste engine read only as a floor. Experiments live in the floor's "under test" layer
+(`scripts/floor.py`, `config/reference-cuts.json`), judged on engagement and never refused. A cycle touch that did not
+happen is a fleet defect, reported to the internal auditor by the cycle's own auditor rows.
+
 ## Every system involved, and what it owns
 
 | System | Owns | Where |

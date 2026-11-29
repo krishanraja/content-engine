@@ -119,7 +119,9 @@ class RegistryTest(unittest.TestCase):
         for s in range(11):
             self.assertTrue(touch.rows_of(s, cfg), f'stage {s} has no row')
         self.assertTrue(SYSTEMS <= {r['system'] for r in cfg['rows']}, SYSTEMS - {r['system'] for r in cfg['rows']})
-        for system in SYSTEMS - {'higgsfield', 'krish-clone'}:
+        # file-archives' one touch (s10, drive-paths.json and folder reports) runs only on the home computers, so it is
+        # optional; the research-library rows are content-engine's own store, never filearchives'.
+        for system in SYSTEMS - {'higgsfield', 'krish-clone', 'file-archives'}:
             self.assertTrue(any(r['system'] == system and r['required'] for r in cfg['rows']), f'{system}: no required touch')
 
     def test_reader_facing_wording_rules(self):
@@ -201,6 +203,62 @@ class RunTest(Base):
         rpc = lambda url, body, key: (200, {'jsonrpc': '2.0', 'id': body['id'], 'error': {'code': -32602, 'message': 'invalid_summary_length'}})  # noqa: E731
         outcome, why, _ = touch.mcp_call('record_harness_observation', {}, key='k', url='u', post=rpc)
         self.assertEqual((outcome, 'invalid_summary_length' in why), (touch.REFUSED, True))
+
+    def test_a_tool_not_exposed_to_this_surface_is_skipped_not_exposed_never_done(self):
+        """Control Center serves some tools only to account surfaces (canReadEconomics); its "Tool <name> not found"
+        answer is skipped not_exposed with the reason, never queued, and leaves a required row incomplete. A real
+        refusal stays failed."""
+        isError = lambda url, body, key: (200, {'jsonrpc': '2.0', 'id': body['id'], 'result': {'isError': True, 'content': [  # noqa: E731
+            {'type': 'text', 'text': f"MCP error -32602: Tool {body['params']['name']} not found"}]}})
+        rpcError = lambda url, body, key: (200, {'jsonrpc': '2.0', 'id': body['id'], 'error': {  # noqa: E731
+            'code': -32602, 'message': f"MCP error -32602: Tool {body['params']['name']} not found"}})
+        for post in (isError, rpcError):
+            outcome, why, _ = touch.mcp_call('find_research', {}, key='k', url='u', post=post)
+            self.assertEqual(outcome, touch.NOT_EXPOSED)
+            self.assertIn("does not expose find_research to this key's surface", why)
+            self.assertIn('canReadEconomics', why)
+        fakes = Fakes()
+        fakes.post = isError
+        line = self.runner(fakes, env={'CC_HARNESS_KEY': 'k'}).run(0, WEEK, only={'s0-cc-instruction'})[0]
+        self.assertEqual((line['status'], line['skip_kind']), ('skipped', 'not_exposed'))
+        self.assertIn('get_engine_instruction', line['reason'])
+        self.assertEqual(self.outbox(), [], 'not exposed is an answer: nothing for drain to send again')
+        row = next(r for r in self.cfg['rows'] if r['id'] == 's0-cc-instruction')
+        self.assertFalse(touch.satisfied(line, row), 'a required row that is not exposed stays incomplete')
+        rpc = lambda url, body, key: (200, {'jsonrpc': '2.0', 'id': body['id'], 'error': {'code': -32602, 'message': 'invalid_summary_length'}})  # noqa: E731
+        self.assertEqual(touch.mcp_call('record_harness_observation', {}, key='k', url='u', post=rpc)[0], touch.REFUSED)
+
+    def test_drain_drops_a_tool_not_exposed_and_never_sends_it_again(self):
+        self.runner(Fakes(), env={}).run(0, WEEK, only={'s0-cc-instruction'})
+        fakes = Fakes()
+        fakes.post = lambda url, body, key: (200, {'jsonrpc': '2.0', 'id': body['id'], 'error': {  # noqa: E731
+            'code': -32602, 'message': f"MCP error -32602: Tool {body['params']['name']} not found"}})
+        code, left = self.runner(fakes, env={'CC_HARNESS_KEY': 'k'}).drain(WEEK)
+        self.assertEqual((code, left), (0, []))
+        self.assertEqual(self.outbox(), [])
+        self.assertEqual((self.log()[-1]['status'], self.log()[-1]['skip_kind']), ('skipped', 'not_exposed'))
+        self.assertEqual(touch.pending_in_log(WEEK, self.plans), [])
+
+    def test_the_research_library_rows_are_content_engines_and_s10_reads_drive_paths(self):
+        systems = {r['id']: r['system'] for r in self.cfg['rows']}
+        for rid in ('s1-research-find', 's4-archive-corpus', 's4-research-filed', 's5-archive-corpus'):
+            self.assertEqual(systems[rid], 'content-engine', rid)
+        self.assertEqual([r for r, s in systems.items() if s == 'file-archives'], ['s10-filearchives-drive'])
+        row = next(r for r in self.cfg['rows'] if r['id'] == 's10-filearchives-drive')
+        call = row['how']['call']
+        status, why, _ = touch.drive_paths_fresh(call, environ={})
+        self.assertEqual(status, 'skipped')
+        self.assertTrue(why.startswith('not served'))
+        self.assertIn('report_folder_change.ps1', why)
+        f = Path(self.tmp.name) / 'drive-paths.json'
+        f.write_text('{"folders": []}', encoding='utf-8')
+        self.assertEqual(touch.drive_paths_fresh(call, environ={'MINDMAKE_DRIVE_PATHS': str(f)})[0], 'done')
+        import os
+        old = f.stat().st_mtime - 9 * 86400
+        os.utime(f, (old, old))
+        status, why, _ = touch.drive_paths_fresh(call, environ={'MINDMAKE_DRIVE_PATHS': str(f)})
+        self.assertEqual(status, 'skipped')
+        self.assertIn('more than 7', why)
 
     def test_an_unreachable_control_center_queues_for_drain(self):
         lines = self.runner(Fakes(reachable=False), env={'CC_HARNESS_KEY': 'k'}).run(0, WEEK, only={'s0-cc-brief'})
