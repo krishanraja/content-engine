@@ -4,6 +4,8 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-11-27
 
+Serves: Make Your Mind Up's rung on the priority ladder, and through it the Ikigai's mission.
+
 Read this before changing anything in this repository. Every other document
 here describes a part of the system; this one says what the whole system is
 for, so that a part is never optimised against the whole.
