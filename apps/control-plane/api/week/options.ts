@@ -39,7 +39,9 @@ import { buildOffdayVerdicts, offdayWeeksBefore } from './_offdayVerdicts.js'
 //        the moment he presses (`skipped.rejected`) and joins his Drops for the near-drop check; `unvetoed` is every
 //        refused subject he gave back with his press (queue/veto-<subject>), and `house_rules` the live rules the
 //        ideas are held to as the judges and writers read them (BIG_PICTURE, STORY_ARC; the ideas quality plan,
-//        Wave 1). Evidence only: no model, no write, and the judges never read it.
+//        Wave 1), and `audience`: what his audience did with each piece published in the eight weeks before, sign-ups
+//        and visits on its posts' own utm_content, counts only, unknown never zero (readAudience). Evidence only: no
+//        model, no write, and the judges never read it.
 // POST /api/week/options  { week_start, series, options: [{ id, rank, pitch, why_now, recommended, covers?, inspiration_action? }] }
 //        (inspiration_action: an idea made from an Inspiration card Krish ticked names his tick, and comes on top of the
 //        day's four, one a day; Ruling, Krish, 2026-11-12)
@@ -193,8 +195,8 @@ async function readSources(week: string, slugs: string[]) {
   // A said idea is a manual content idea and an inspiration card at once (20261118093200_inspiration_said_cards.sql);
   // the idea already read here is the one Sunday counts, so its card is not counted again.
   const listed = ((rows.data || []) as Array<Record<string, any>>).map(r => String(r.id))
-  const [inspiration, cues, offday, unvetoed, ticks, rules] = await Promise.all([readInspiration(week, listed), readCues(), readOffdayVerdicts(week), readUnvetoed(week),
-    readInstructions(), readTasteRules()])
+  const [inspiration, cues, offday, unvetoed, ticks, rules, audience] = await Promise.all([readInspiration(week, listed), readCues(), readOffdayVerdicts(week), readUnvetoed(week),
+    readInstructions(), readTasteRules(), readAudience(week)])
   // His ticked cards (Ruling, Krish, 2026-11-12: a ticked inspiration card is an instruction that jumps the queue): a
   // Content tick its own run has not turned into an idea yet is owed a place on the board like a routed card.
   const owed = new Set((inspiration.must_cover || []).map((m: { id: string }) => m.id))
@@ -209,9 +211,9 @@ async function readSources(week: string, slugs: string[]) {
   const textOf = new Map(((texts.error ? [] : texts.data) || []).map((r: Record<string, any>) => [String(r.id), String(r.idea || '')]))
   for (const list of Object.values(outcomes.block)) for (const r of list) r.idea = textOf.get(String(r.idea_id || '')) ?? null
   const empty = [...sources.empty, ...(cues.empty ? [cues.empty] : []), ...(offday.empty ? [offday.empty] : []), ...(outcomes.empty ? [outcomes.empty] : []),
-    ...(unvetoed.empty ? [unvetoed.empty] : []), ...(ticks.empty ? [ticks.empty] : []), ...(rules.empty ? [rules.empty] : [])]
+    ...(unvetoed.empty ? [unvetoed.empty] : []), ...(ticks.empty ? [ticks.empty] : []), ...(rules.empty ? [rules.empty] : []), ...(audience.empty ? [audience.empty] : [])]
   return { ...sources, empty, inspiration, cues: cues.cues, offday_verdicts: offday.block, outcomes: outcomes.block, unvetoed: unvetoed.list,
-    instructions: ticks.list, taste_rules: rules.list,
+    instructions: ticks.list, taste_rules: rules.list, audience: audience.block,
     house_rules: IDEA_RULES.map(id => HOUSE_RULES.find(r => r.id === id)).filter(r => r && r.status === 'live').map(r => ({ id: r!.id, name: r!.name, text: r!.text, on: r!.on })) }
 }
 
@@ -249,6 +251,105 @@ export async function readTasteRules(db: { from: typeof supabase.from } = supaba
     return { list: ((r.data || []) as Array<Record<string, any>>).filter(x => typeof x.statement === 'string' && x.statement.trim())
       .map(x => ({ statement: String(x.statement).trim(), means: typeof x.means === 'string' ? x.means : null, layer: x.layer ?? null, lane: x.lane ?? null })), empty: null }
   } catch (e) { return { list: [] as Array<Record<string, unknown>>, empty: `taste_rules: his approved rules could not be read (${(e as Error).message})` } }
+}
+
+/** What his audience did with each piece published in the eight weeks before the week (F2, 2026-11-29): until now the
+ *  Sunday run learnt only from his presses. Counts only, from the GA4 rows Control Center already writes to the shared
+ *  database (web_analytics_daily, property mymu, dim_type utm_content, "<content>|<source>|<event>"; its
+ *  api/growth/snapshot.ts) and judged as growth-makeyourmindup judges a post (Ruling, Krish, 2026-11-12: posts are
+ *  judged by subscribers): sign_up sessions on the post's own utm_content (invariants/ga4.json verified sign_up on
+ *  2026-11-12, not a key event, so a sign-up counts the sessions it fired in). A piece's posts carry
+ *  utm_content = <piece id>-<cut>-<channel> (docs/GROWTH-HANDOFF.md, "One subscribe route"), so a row belongs to the
+ *  piece whose id it starts with. Each piece is counted over its first AUDIENCE_DAYS days from its publish day (UTC).
+ *  Unknown is never zero: a piece whose days are not all read, or with no visit recorded on its links (an untracked
+ *  post looks the same), carries null and the reason. Never a name, an address or a message. Never fails the gather. */
+export const AUDIENCE_WEEKS = 8
+export const AUDIENCE_DAYS = 7
+export const AUDIENCE_SIGN_UP = 'sign_up'
+export interface AudienceCount { sessions: number; sign_ups: number }
+export interface AudiencePiece { id: string; idea: string | null; series: string | null; published_on: string; sessions: number | null; sign_ups: number | null;
+  posts: Array<{ post: string } & AudienceCount>; reason: string | null }
+export interface AudienceBlock { basis: string; since: string; per_post_rows: { first: string; last: string } | null; pieces: AudiencePiece[];
+  counts: { pieces: number; measured: number; unmeasured: number } }
+const AUDIENCE_BASIS = `GA4 ${AUDIENCE_SIGN_UP} sessions on each post's own utm_content (<piece id>-<cut>-<channel>) over the piece's first `
+  + `${AUDIENCE_DAYS} days, from Control Center's web_analytics_daily (property mymu), as growth-makeyourmindup judges a post by subscribers`
+
+function shiftDay(day: string, days: number): string {
+  return new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
+}
+
+/** Pure: the audience block from the published pieces, their GA4 rows and the first and last day of per-post rows. */
+export function buildAudience(input: { since: string; pieces: Array<Record<string, any>>; rows: Array<Record<string, any>> | null;
+  span: { first: string; last: string } | null; rowsError?: string | null }): AudienceBlock {
+  const pieces: AudiencePiece[] = []
+  for (const p of input.pieces) {
+    const id = typeof p.id === 'string' && UUID.test(p.id) ? p.id.toLowerCase() : null
+    const day = typeof p.published_at === 'string' ? p.published_at.slice(0, 10) : null
+    if (!id || !day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue
+    const end = shiftDay(day, AUDIENCE_DAYS - 1)
+    const base = { id, idea: typeof p.idea === 'string' ? p.idea.trim().replace(/\s+/g, ' ').slice(0, 200) : null,
+      series: typeof p.lane_slot === 'string' ? p.lane_slot : null, published_on: day }
+    const unknown = (reason: string) => pieces.push({ ...base, sessions: null, sign_ups: null, posts: [], reason })
+    if (input.rows === null) { unknown(`the GA4 rows could not be read${input.rowsError ? ` (${input.rowsError})` : ''}`); continue }
+    if (!input.span) { unknown('Control Center holds no per-post GA4 rows yet'); continue }
+    if (input.span.first > day) { unknown(`the per-post GA4 rows start on ${input.span.first}, after it went out`); continue }
+    if (input.span.last < end) { unknown(`its ${AUDIENCE_DAYS} days run to ${end} and the GA4 rows end on ${input.span.last}`); continue }
+    // Sessions as growth counts them (ga4.post_window): one figure per day, source and post, the largest of its event rows.
+    const sessionsBy = new Map<string, number>(), posts = new Map<string, AudienceCount>()
+    let signUps = 0
+    for (const r of input.rows) {
+      const value = typeof r.dim_value === 'string' ? r.dim_value : ''
+      const date = typeof r.metric_date === 'string' ? r.metric_date.slice(0, 10) : ''
+      const first = value.indexOf('|'), last = value.lastIndexOf('|')
+      if (first < 0 || first === last || date < day || date > end) continue
+      const content = value.slice(0, first).toLowerCase(), source = value.slice(first + 1, last), event = value.slice(last + 1)
+      if (!content.startsWith(`${id}-`)) continue
+      const post = content.slice(id.length + 1) || '(none)'
+      const sessions = Number(r.sessions) || 0
+      const mine = posts.get(post) || { sessions: 0, sign_ups: 0 }
+      const key = `${date}|${source}|${content}`
+      const had = sessionsBy.get(key) ?? 0
+      if (sessions > had) { mine.sessions += sessions - had; sessionsBy.set(key, sessions) }
+      if (event === AUDIENCE_SIGN_UP) { mine.sign_ups += sessions; signUps += sessions }
+      posts.set(post, mine)
+    }
+    if (!posts.size) { unknown(`no visit was recorded on its links in its ${AUDIENCE_DAYS} days (an untracked post looks the same)`); continue }
+    const list = [...posts.entries()].map(([post, c]) => ({ post, ...c })).sort((a, b) => b.sign_ups - a.sign_ups || b.sessions - a.sessions || a.post.localeCompare(b.post))
+    pieces.push({ ...base, sessions: list.reduce((n, x) => n + x.sessions, 0), sign_ups: signUps, posts: list, reason: null })
+  }
+  pieces.sort((a, b) => (b.sign_ups ?? -1) - (a.sign_ups ?? -1) || b.published_on.localeCompare(a.published_on) || a.id.localeCompare(b.id))
+  const measured = pieces.filter(p => p.sign_ups !== null).length
+  return { basis: AUDIENCE_BASIS, since: input.since, per_post_rows: input.span, pieces, counts: { pieces: pieces.length, measured, unmeasured: pieces.length - measured } }
+}
+
+/** The reads behind `audience`. Never fails the gather: a read that fails is said in `empty`. */
+export async function readAudience(week: string, db: { from: typeof supabase.from } = supabase) {
+  const since = shiftDay(week, -AUDIENCE_WEEKS * 7)
+  const blank = buildAudience({ since, pieces: [], rows: [], span: null })
+  try {
+    const published = await db.from('content_ideas').select('id,idea,lane_slot,published_at').not('published_at', 'is', null).is('buried_at', null)
+      .gte('published_at', since).lt('published_at', week).order('published_at', { ascending: false }).limit(100)
+    if (published.error) return { block: blank, empty: `audience: the published pieces could not be read (${published.error.message})` }
+    const list = ((published.data || []) as Array<Record<string, any>>).filter(p => typeof p.id === 'string' && UUID.test(p.id))
+    if (!list.length) return { block: blank, empty: `audience: no piece was published in the ${AUDIENCE_WEEKS} weeks before ${week}` }
+    const perPost = () => db.from('web_analytics_daily').select('metric_date').eq('property', 'mymu').eq('dim_type', 'utm_content')
+    const [oldest, newest, rows] = await Promise.all([
+      perPost().order('metric_date', { ascending: true }).limit(1),
+      perPost().order('metric_date', { ascending: false }).limit(1),
+      db.from('web_analytics_daily').select('metric_date,dim_value,sessions').eq('property', 'mymu').eq('dim_type', 'utm_content')
+        .gte('metric_date', since).or(list.map(p => `dim_value.like.${String(p.id).toLowerCase()}-*`).join(',')).limit(5000),
+    ])
+    const failed = oldest.error || newest.error || rows.error
+    const firstDay = (oldest.data as Array<Record<string, any>> | null)?.[0]?.metric_date, lastDay = (newest.data as Array<Record<string, any>> | null)?.[0]?.metric_date
+    const span = !failed && typeof firstDay === 'string' && typeof lastDay === 'string' ? { first: firstDay.slice(0, 10), last: lastDay.slice(0, 10) } : null
+    const block = buildAudience({ since, pieces: list, rows: failed ? null : (rows.data || []) as Array<Record<string, any>>, span, rowsError: failed ? failed.message : null })
+    const empty = failed ? `audience: the GA4 rows could not be read (${failed.message}); every piece is unknown this week`
+      : !span ? 'audience: Control Center holds no per-post GA4 rows for makeyourmindup yet; every piece is unknown'
+        : (rows.data || []).length >= 5000 ? 'audience: the GA4 rows were cut at 5000; a count may be short' : null
+    return { block, empty }
+  } catch (e) {
+    return { block: blank, empty: `audience: could not be read (${String((e as Error).message || 'unknown error').slice(0, 160)})` }
+  }
 }
 
 /** The live house rules the ideas are held to, read by the Sunday run as the judges and writers read them: BIG_PICTURE
