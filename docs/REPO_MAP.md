@@ -4605,6 +4605,14 @@ His verdicts on past off-day options, for Sunday's gather (GET /api/week/options
 - `interface Instruction`
 - `function instructionOf(a: Record<string, any>): Instruction | null`
 - `async function readTasteRules(db: { from: typeof supabase.from } = supabase)`
+- `const AUDIENCE_WEEKS`
+- `const AUDIENCE_DAYS`
+- `const AUDIENCE_SIGN_UP`
+- `interface AudienceCount`
+- `interface AudiencePiece`
+- `interface AudienceBlock`
+- `function buildAudience(input: { since: string; pieces: Array<Record<string, any>>; rows: Array<Record<string, any>> | n…`
+- `async function readAudience(week: string, db: { from: typeof supabase.from } = supabase)`
 - `const IDEA_RULES`
 - `async function readUnvetoed(week: string, db: { from: typeof supabase.from } = supabase)`
 - `async function readOutcomes(week: string, db: { from: typeof supabase.from } = supabase)`

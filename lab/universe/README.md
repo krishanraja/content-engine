@@ -11,7 +11,7 @@ repository's North Star (`get_venture_state` fleet). Change the floors and cards
 | Floor | What works there |
 |---|---|
 | 00 Roof: Control Center | Krish (every send, spend and post), the live board, the taste ledger, the North Stars, credits |
-| 01 Watch | content-watcher, inspirationhouse, divergent-thinker, the AEO probes, Hunter |
+| 01 Watch | content-watcher, inspirationhouse, divergence-engine, the AEO probes, Hunter |
 | 02 Make | the Sunday room, the script desk, ve, Codex, carousels and covers; Mon, Wed, Fri |
 | 03 Grow | one growth engine each for the publication, Mindmake, Heartside, Full Time and Legibility |
 | 04 Sell: Mindmake | call prep, the room, keynotes, outbound he sends, the 30-day paid proof |

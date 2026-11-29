@@ -54,5 +54,5 @@ From `apps/control-plane`:
 
 Read `rulings.sql` before applying it. It is wrapped in a transaction; every
 statement was verified against the live schema on 2026-08-25 by running it and
-rolling back. Save the applied file under `scripts/migrations/` so the change has
+rolling back. Save the applied file under `supabase/migrations/` so the change has
 the same audit trail as every other data change in this repo.

@@ -73,8 +73,8 @@
      "how": {"kind": "manual", "call": {"reason": "no read tool for the internal auditor's open observations yet; its findings reach the engine as Control Center instructions (s0-cc-instruction)"}},
      "required": false, "when": null, "evidence": null, "cites": "control-center api/harness/_mcp-server.ts (record_harness_observation is write only)"},
 
-    {"id": "s1-research-find", "stage": 1, "system": "file-archives", "direction": "read",
-     "what": "the research library, per candidate topic, before paying for research",
+    {"id": "s1-research-find", "stage": 1, "system": "content-engine", "direction": "read",
+     "what": "content-engine's research library, per candidate topic, before paying for research",
      "how": {"kind": "mcp", "call": {"tool": "find_research", "arguments": {"query": "{topic}", "repository": "{repository}", "limit": 10}}},
      "required": true, "when": {"vars": ["topic"]}, "evidence": "the hits", "cites": "control-center api/harness/_board-mcp.ts find_research"},
     {"id": "s1-taste-floor", "stage": 1, "system": "taste-engine", "direction": "read",
@@ -124,7 +124,7 @@
      "how": {"kind": "mcp", "call": {"tool": "record_harness_observation", "arguments": {"client_event_id": "touch-{week}-s3-{refused_ref}", "occurred_at": "{now}", "kind": "failure", "summary": "The ideas board refused what the week's gate had passed: {refused}", "evidence_ref": "{repository} docs/plans/{week}-week/touches.jsonl", "related_skill_or_rule": "plan-week", "outcome": "failed", "severity": "medium", "confidence": "medium"}}},
      "required": false, "when": {"vars": ["refused"]}, "evidence": "the inbox id", "cites": "control-center api/harness/_mcp-server.ts"},
 
-    {"id": "s4-archive-corpus", "stage": 4, "system": "file-archives", "direction": "read",
+    {"id": "s4-archive-corpus", "stage": 4, "system": "content-engine", "direction": "read",
      "what": "the piece's corpus and materials on file",
      "how": {"kind": "script", "call": ["python3", "scripts/post-pack/board_session.py", "{piece}", "show"]},
      "required": true, "when": {"vars": ["piece"]}, "evidence": "the piece's materials", "cites": "scripts/post-pack/board_session.py show"},
@@ -133,7 +133,7 @@
      "how": {"kind": "script", "call": ["python3", "scripts/post-pack/divergent.py", "challenge", "--problem", "{problem}", "--idea", "{angle}"]},
      "paid": {"op": "challenge", "usd": 0.25, "divergent": true},
      "required": false, "when": {"vars": ["angle", "problem"]}, "evidence": "the challenge's answer", "cites": "scripts/post-pack/divergent.py challenge"},
-    {"id": "s4-research-filed", "stage": 4, "system": "file-archives", "direction": "inform",
+    {"id": "s4-research-filed", "stage": 4, "system": "content-engine", "direction": "inform",
      "what": "every research document filed to the research library",
      "how": {"kind": "exists", "call": {"evidence": null}},
      "required": true, "when": null, "evidence": "the piece's research materials", "cites": "scripts/post-pack/board_session.py add --kind research"},
@@ -142,7 +142,7 @@
      "how": {"kind": "exists", "call": {"evidence": null}},
      "required": true, "when": null, "evidence": "the piece's sessions", "cites": "scripts/post-pack/board_session.py start|progress|done, add"},
 
-    {"id": "s5-archive-corpus", "stage": 5, "system": "file-archives", "direction": "read",
+    {"id": "s5-archive-corpus", "stage": 5, "system": "content-engine", "direction": "read",
      "what": "the piece's corpus before the lock",
      "how": {"kind": "script", "call": ["python3", "scripts/post-pack/board_session.py", "{piece}", "show"]},
      "required": false, "when": {"vars": ["piece"]}, "evidence": "the piece's materials", "cites": "scripts/post-pack/board_session.py show"},
@@ -251,8 +251,8 @@
      "how": {"kind": "mcp", "call": {"tool": "report_to_taste_engine", "arguments": {"kind": "observation", "body": "{corrections}", "lane": "strategy", "polarity": "neutral", "session_ref": "touch:{week}:s10", "repository": "{repository}", "client_report_id": "touch-{week}-s10-corrections"}}},
      "required": false, "when": {"vars": ["corrections"]}, "evidence": "the report id", "cites": "control-center api/harness/_taste-mcp.ts"},
     {"id": "s10-filearchives-drive", "stage": 10, "system": "file-archives", "direction": "inform",
-     "what": "drive-paths.json and any Drive folder change",
-     "how": {"kind": "exists", "call": {"evidence": null}},
-     "required": false, "when": null, "evidence": "drive-paths.json", "cites": "scripts/drive_paths.py; scripts/library-sync.ps1"}
+     "what": "drive-paths.json refreshed this week, and any Drive folder a session made reported to filearchives",
+     "how": {"kind": "builtin", "call": {"name": "drive_paths_fresh", "max_days": 7, "route": "filearchives tools/report_folder_change.ps1"}},
+     "required": false, "when": null, "evidence": "drive-paths.json", "cites": "scripts/drive_paths.py; scripts/library-sync.ps1; filearchives tools/report_folder_change.ps1"}
   ]
 }

@@ -385,7 +385,7 @@ const h = location.hash.slice(1).split('/'); const hi = D.days.findIndex(d=>d.da
 """
 
 
-# ---------------------------------------------------------------- draft: the week's data file from the live board
+# Draft: the week's data file from the live board
 
 ENGINE_VIEW = 'https://content-engine-flame-nu.vercel.app/api/board/{week}/view'
 SERIES_OF_DAY = {'mon': 'follow.the.money', 'wed': 'under.the.hood', 'fri': 'mind.the.gap', 'tue': 'off', 'thu': 'off', 'sat': 'good'}

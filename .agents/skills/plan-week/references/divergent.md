@@ -1,9 +1,9 @@
-# divergent-thinker on call: the wildcard, the repeat guard, and what went live
+# divergence-engine on call: the wildcard, the repeat guard, and what went live
 
 Kept here, not in `.agents/skills/plan-week/SKILL.md`, so the core stays under its byte cap
 (scripts/check_skill_core.py). The core names this file at step 1b and at the wildcard in step 3b.
 
-divergent-thinker (krishanraja/divergent-thinker) is the fleet's divergent thinking engine, reached through Control
+divergence-engine (krishanraja/divergence-engine, formerly divergent-thinker) is the fleet's divergent thinking engine, reached through Control
 Center (`POST /api/divergent/content-engine`) by `python3 scripts/post-pack/divergent.py`, on the engine's operator
 key, namespace `content-engine:ideas`. It decides nothing and holds no taste: it proposes, and only Krish's presses put
 anything on a board. At will, outside these two uses: `docs/DIVERGENT.md`. Its calls count inside the $15 a week chain (Ruling, Krish, 2026-11-18;

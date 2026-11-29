@@ -12,6 +12,11 @@ subchannel's mandate, cuts it for each channel and produces the media, and it
 learns from every decision Krish makes along the way. Krish makes every
 decision that matters; nothing publishes itself.
 
+In Krish's AI second brain this repository is an engine, working under the brain that is ai-harness. It
+researches four or more options a day for the week, blind-judges them, interviews him one question at a time for
+the deeper story, then makes every asset, so his instinct becomes finished work without him being the production
+crew. Of the brain's three jobs it serves sparking him into life (the Sunday ideas and the directed shoots).
+
 It is a makeyourmindup product, not a Mindmake one (Ruling, Krish, 2026-10-28:
 "content-engine, which is not a mindmake product, it's a makeyourmindup
 product"; "Content-engine produces content for makeyourmindup.ai, which is
@@ -57,7 +62,7 @@ them by hand. Current state: `NOW.md` (short) and `docs/STATE.md` (full).
 | make or check a cover or thumbnail | `docs/production/COVER-STANDARD.md`; a recorded piece's thumbnails: `.agents/skills/thumbnail-designer/SKILL.md` |
 | read the carousel standard, or make a carousel, meme or Notes image (content-engine makes them in a Claude session from the v5 Library, `config/asset-routes.json`; Growth posts them) | `docs/CAROUSEL-STANDARD.md`, "How a carousel is made" |
 | run anything that costs tokens or money | `docs/COST_GUARDS.md` |
-| consult divergent-thinker at will (a piece's angle, an off-day idea, a shoot's wildest version, a familiar title, what published) | `docs/DIVERGENT.md` |
+| consult divergence-engine at will (a piece's angle, an off-day idea, a shoot's wildest version, a familiar title, what published) | `docs/DIVERGENT.md` |
 | refresh the weekly standards check-in | `docs/STANDARDS-CHECKIN.md` |
 | see how failures are recorded and how the weekly loop strengthens the guard on a repeat | `docs/learning/README.md` |
 | see what every capability is for and whether it works | `docs/CAPABILITIES.md` (rendered from `config/capabilities.json`) |

@@ -16,7 +16,7 @@ npx tsx scripts/eval/report.ts scripts/eval/reports/revise-<stamp>.json
 ```
 
 Credentials come from `.env.production.local` / `.env.local`, the same files
-`scripts/run-endpoint.ts` reads. `vercel env pull` writes the first one.
+`apps/control-plane/scripts/run-endpoint.ts` reads. `vercel env pull` writes the first one.
 
 ## Why the design looks like this
 
@@ -96,7 +96,7 @@ shorter piece that a depth-rewarding rubric marks down for obeying. Comparisons
 between arms on the same steer stay fair; a comparison of one steer against
 another does not.
 
-Reports land in `scripts/eval/reports/` with every sample's raw output, so a
+Reports land in `apps/control-plane/scripts/eval/reports/` with every sample's raw output, so a
 surprising number can be read back rather than re-run.
 
 ## Adding a suite

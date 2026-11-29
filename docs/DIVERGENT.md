@@ -1,6 +1,6 @@
-# divergent-thinker on call, at will
+# divergence-engine on call, at will
 
-divergent-thinker (krishanraja/divergent-thinker) is the fleet's divergent thinking engine: it maps the obvious answers
+divergence-engine (krishanraja/divergence-engine, formerly divergent-thinker) is the fleet's divergent thinking engine: it maps the obvious answers
 to a question first, then pushes ideas away from them and from everything already in its archive. Any session in this
 repository can ask it, whenever it needs to, through one script:
 

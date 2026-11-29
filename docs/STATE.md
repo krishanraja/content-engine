@@ -100,8 +100,9 @@ Each line names the commit or file it was checked in; none of it is live until t
 - **`claims_resolve` failed every day** (5 to 12 Nov, every run): "there is no unique or exclusion constraint
   matching the ON CONFLICT specification". Its upsert named `onConflict: 'claim_id'`, and the only unique index on
   `claim_resolutions.claim_id` is partial (`claim_resolutions_one_due`, `WHERE event = 'came_due'`), which an
-  `ON CONFLICT (claim_id)` cannot use, so no claim that came due was noticed. Fixed in code on 12 Nov
-  (`apps/control-plane/api/claims/_notice.ts`, a plain insert); not yet proved live: the next run is 07:00 UTC.
+  `ON CONFLICT (claim_id)` cannot use, so no claim that came due was noticed. Fixed in code on 12 Nov with a plain
+  insert. Since then the claims route and its cron are gone from `main` with the calls themselves (no calls, odds or
+  scores since 24 Nov 2026, `docs/FIVE-WHYS.md`; checked 29 Nov: no `claims` route or cron in `apps/control-plane`).
 - **`investigations`** failed its last weekly run (5 Nov): "grounding failed twice".
 - **`learning_compile`** skipped its last weekly run (8 Nov): "only 0 edit events in 28 days: too thin to propose
   anything".
