@@ -230,7 +230,9 @@ class OffDays(unittest.TestCase):
 
     def test_an_off_day_on_a_rotation_track_passes_and_a_series_day_is_not_held(self):
         beds = guards.off_day_beds()
-        self.assertGreaterEqual(len(beds), 2, 'the off-day rotation is the ledger\'s "for": "off-day" tracks')
+        # Krish, 2026-11-26: Goodie Bags, Illusions and Be Alone moved behind carousels, so the off-day
+        # rotation can be a single track; the guard still needs at least one, never none.
+        self.assertGreaterEqual(len(beds), 1, 'the off-day rotation is the ledger\'s "for": "off-day" tracks')
         self.assertNotIn('no-curves-instrumental', beds)
         for bed in beds:
             spec = whole(day='2026-11-12')
