@@ -23,7 +23,7 @@ import { HeroType, heroArea, heroLayout, heroPhrase } from './kit/heroType'
 import { impactStyle } from './kit/impact'
 import { FOCUS_SCALE, LEAD_AFTER, TRANSITION_FRAMES, cameraAt, cameraStyle, flashAt, hitFrames, leadMoveAt, leadStyle, leads } from './kit/ingredients'
 import { GRAMMAR_GROW, regionSlots } from './kit/layout'
-import { boxStyle, isStaging, staged, stagingGeometry, trayRise } from './kit/staging'
+import { boxStyle, featherMask, isStaging, staged, stagingGeometry, trayRise } from './kit/staging'
 import { layoutSlots } from './kit/layout'
 import {LadderSequence} from './v5/Sequence'
 import { EngineAudio } from './audio'
@@ -193,7 +193,7 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   if (props.layout?.mode === 'canvas' && !props.matte) throw new Error('ve: the canvas staging needs props.matte')
   const staging = !hasWindow && isStaging(props.layout?.mode, props.aspect)
     ? stagingGeometry(props.layout!.mode as 'band', props.aspect, props.captionPlacement, !!props.captionTheme,
-      props.layout?.mode === 'stage' && !!props.matte, !!props.layout?.tallTake) : undefined
+      props.layout?.mode === 'stage' && !!props.matte, !!props.layout?.tallTake, props.layout?.framing ?? 'wide') : undefined
   // A depth caption (captions/depth) crosses his head through the matte: only on the anchor or canvas staging, and never
   // drawn in front of him instead.
   const depthTheme = isDepthTheme(props.captionTheme) ? props.captionTheme : undefined
@@ -208,6 +208,9 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   const plateBeat = (b: EngineBeat) => b.layout === 'STAGE' && b.plate?.source === 'none' && !(staging && staged(b, grammar))
   const stagedTake = stagedNow ? { ...boxStyle(stagedNow.take), borderRadius: stagedNow.take.radius,
     ...(stagedNow.take.border ? { border: `6px solid ${props.tokens.cream}`, boxSizing: 'border-box' as const, boxShadow: `14px 14px 0 ${props.tokens.inkDeep}` } : {}) } : undefined
+  // Close framing (kit/staging.ts closeGeometry): the box's edges fade out by a mask, never a blur of him. On a cut-out the
+  // mask is on him (his shoulders end soft); on an anchor it is on his wall, and his matted subject is drawn whole over it.
+  const feathered = stagedTake && stagedNow?.feather && (stagedNow.cutout || props.matte) ? { ...stagedTake, ...featherMask(stagedNow.feather) } : stagedTake
 
   // His take, drawn once as the picture and, through the subject matte, once more over the type set behind him (the depth
   // layer): the same box, the same crop and lift, frame for frame, so he lands exactly on himself.
@@ -216,9 +219,9 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   const impact = props.impact ? impactStyle(props.impact, frame) : undefined
   const pushed = (video: ReactElement) => props.impact
     ? <AbsoluteFill data-impact={impact ? 'push' : 'rest'} style={impact}>{video}</AbsoluteFill> : video
-  const takeLayer = (src: string | undefined, transparent: boolean, keyPrefix: string) => props.segments.map((segment, index) => (
+  const takeLayer = (src: string | undefined, transparent: boolean, keyPrefix: string, whole = false) => props.segments.map((segment, index) => (
         <Sequence key={`${keyPrefix}-${index}`} from={segment.fromFrame} durationInFrames={segment.durationFrames}>
-          <AbsoluteFill style={{ overflow: 'hidden', ...(faceState?.box ?? camera ?? stagedTake ?? {}), ...(faceState ? { borderRadius: 210 * faceState.windowed, border: `${6 * faceState.windowed}px solid ${props.tokens.cream}`, boxSizing: 'border-box' as const, boxShadow: `${10 * faceState.windowed}px ${10 * faceState.windowed}px 0 ${props.tokens.inkDeep}`, transform: `scale(${faceState.scale})`, transformOrigin: 'center center' } : {}) }}>
+          <AbsoluteFill style={{ overflow: 'hidden', ...(faceState?.box ?? camera ?? (whole ? stagedTake : feathered) ?? {}), ...(faceState ? { borderRadius: 210 * faceState.windowed, border: `${6 * faceState.windowed}px solid ${props.tokens.cream}`, boxSizing: 'border-box' as const, boxShadow: `${10 * faceState.windowed}px ${10 * faceState.windowed}px 0 ${props.tokens.inkDeep}`, transform: `scale(${faceState.scale})`, transformOrigin: 'center center' } : {}) }}>
             {pushed(<OffthreadVideo
               src={src ?? segment.src}
               trimBefore={segment.trimBeforeFrames}
@@ -257,8 +260,9 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   // The finish's lift (treatments/Finish.tsx) brightens him only, never his wall: on a cut-out staging the take is only
   // him; elsewhere the matted subject carries it over his take, and with no matte there is no lift.
   const lift = liftFilter(props.finish)
-  const subject = (behindNow || lift) && props.matte && !cutout ? <AbsoluteFill key="depth-subject" data-depth-subject {...(lift ? { style: { filter: lift } } : {})}>
-      {takeLayer(props.matte.src, true, 'subject')}</AbsoluteFill> : null
+  const wallFades = !!stagedNow?.feather && !cutout && !!props.matte
+  const subject = (behindNow || lift || wallFades) && props.matte && !cutout ? <AbsoluteFill key="depth-subject" data-depth-subject {...(lift ? { style: { filter: lift } } : {})}>
+      {takeLayer(props.matte.src, true, 'subject', wallFades)}</AbsoluteFill> : null
   const takeDrawn = lift && cutout ? [<AbsoluteFill key="finish-lift" data-finish-lift style={{ filter: lift }}>{take}</AbsoluteFill>] : take
   const depthFront = liveItems(depthItems, frame, false).length ? <AbsoluteFill key="depth-front" data-depth-front>
       <DepthLayer items={depthItems} frame={frame} tokens={props.tokens} width={width} height={height} back={false} /></AbsoluteFill> : null

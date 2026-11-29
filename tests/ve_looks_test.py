@@ -121,6 +121,16 @@ class LooksConfigTest(unittest.TestCase):
         self.assertEqual((by['matte-compare']['engine'], by['canvas-type-wall']['engine']), ('mediapipe', 'rvm'))
         self.assertEqual(by['tray']['override']['style.captions.placement'], 'upper')
 
+    def test_the_looks_render_on_a_list_of_takes(self):
+        takes = lab.look_takes(SHIPPED['looks'])
+        self.assertEqual(takes[0]['id'], 'close-1128')
+        self.assertEqual(takes[0]['piece_dir'], 'docs/ve/lab/pieces/looks-2026-11-29/ve')
+        for take in takes:
+            self.assertTrue(set(lab.TAKE_KEYS) <= set(take), take['id'])
+        self.assertNotIn('take', SHIPPED['looks'], 'one take is a list of one, so the wider take is just another entry')
+        older = {'take': {'name': 'a.mp4', 'sha256': 'a' * 64}, 'piece_dir': 'p', 'assets_dir': 'a', 'window_frames': {'short': [0, 150]}}
+        self.assertEqual(lab.look_takes(older)[0]['id'], 'take')
+
     def test_the_regression_take_stays_retired_and_its_next_step_stays(self):
         gone = SHIPPED['retired_takes'][0]
         self.assertEqual(SHIPPED['take']['sha256'], gone['sha256'])
@@ -137,10 +147,13 @@ class LooksConfigTest(unittest.TestCase):
         items.append({**items[0], 'id': 'badcut', 'cut': 'medium'})
         items.append({**items[0], 'id': 'badlayout', 'kind': 'beat_layout', 'override': {'layout': 'TILT'}})
         items.append({**items[0], 'id': 'badsample', 'sample': {'layer': 'staging', 'id': 'anchor@16:9'}})
-        bad['looks']['window_frames']['short'] = [0, 90]
+        bad['looks']['takes'][0]['window_frames']['short'] = [0, 90]
+        bad['looks']['takes'].append(dict(bad['looks']['takes'][0]))
+        bad['looks']['takes'].append({'id': 'Wide Take', 'name': 'x.mp4'})
         faults = ' | '.join(lab.check_looks(bad))
         for said in ('band is listed twice', 'odd: kind', 'style.nothing is not a spec path', 'style.captions.theme cannot be',
-                     "engine 'sam'", "cut 'medium'", 'beat_layout override', "badsample: sample", 'window_frames.short'):
+                     "engine 'sam'", "cut 'medium'", 'beat_layout override', "badsample: sample", 'window_frames.short',
+                     'take close-1128 is listed twice', "'Wide Take' is not a take id"):
             self.assertIn(said, faults)
 
 
@@ -190,8 +203,16 @@ class RenderLooksTest(unittest.TestCase):
         (piece / 'spec.json').write_text(json.dumps(SPEC))
         self.cfg = json.loads(json.dumps(SHIPPED))
         looks = self.cfg['looks']
-        looks.update(take={'name': 'newest.mp4', 'sha256': 'a' * 64}, piece_dir=str(piece), assets_dir=str(self.dir / 'assets'),
-                     window_frames={'short': [30, 180], 'long': [0, 150]})
+        looks['takes'] = [{'id': 'close', 'name': 'newest.mp4', 'sha256': 'a' * 64, 'piece_dir': str(piece),
+                           'assets_dir': str(self.dir / 'assets'), 'window_frames': {'short': [30, 180], 'long': [0, 150]}}]
+        # A close-up: his face is 0.3 of the take's height, so the take is framed close (velib/keepout.py framing).
+        (piece / 'faces.take-a.json').write_text(json.dumps({'boxes': [{'t': 0.0, 'box': [0.3, 0.2, 0.4, 0.3]}]}))
+        wide = self.dir / 'wide' / 've'
+        wide.mkdir(parents=True)
+        (wide / 'spec.json').write_text(json.dumps({**SPEC, 'assets': [{'id': 'take-b', 'kind': 'recording', 'sha256': 'b' * 64}]}))
+        (wide / 'faces.take-b.json').write_text(json.dumps({'boxes': [{'t': 0.0, 'box': [0.4, 0.2, 0.2, 0.12]}]}))
+        self.wide = {'id': 'wide', 'name': 'wider.mp4', 'sha256': 'b' * 64, 'piece_dir': str(wide),
+                     'assets_dir': str(self.dir / 'assets'), 'window_frames': {'short': [0, 150]}}
 
     @staticmethod
     def props(trial, item, piece, assets, engine):
@@ -217,11 +238,70 @@ class RenderLooksTest(unittest.TestCase):
         self.assertEqual(seen[0]['captions'][0]['words'][0]['atFrame'], 10, 'the window starts at frame 30')
         self.assertEqual([p['engineSeen'] for p in seen], ['mediapipe', 'rvm', 'mediapipe'])
         self.assertEqual([p['layout']['mode'] for p in seen], ['band', 'canvas', 'canvas'])
-        self.assertEqual(manifest['looks'][1]['file'], 'canvas-type-wall/canvas-type-wall.mp4')
-        self.assertTrue((self.dir / 'looks' / 'canvas-type-wall' / 'spec.json').is_file())
+        self.assertEqual(manifest['looks'][1]['file'], 'close/canvas-type-wall/canvas-type-wall.mp4')
+        self.assertEqual([t['framing'] for t in manifest['takes']], ['close'])
+        self.assertEqual(manifest['looks'][1]['framing'], 'close')
+        self.assertTrue((self.dir / 'looks' / 'close' / 'canvas-type-wall' / 'spec.json').is_file())
+        take_manifest = json.loads((self.dir / 'looks' / 'close' / 'manifest.json').read_text())
+        self.assertEqual((take_manifest['take'], take_manifest['take_sha256']), ('close', 'a' * 64))
+        self.assertEqual(take_manifest['looks'][1]['file'], 'canvas-type-wall/canvas-type-wall.mp4')
+
+    def test_every_look_renders_on_every_take_and_a_refusal_on_one_take_is_named_for_that_take(self):
+        self.cfg['looks']['takes'].append(self.wide)
+
+        def compile_fn(trial, item, piece, assets, engine):
+            if item['id'] == 'canvas-type-wall' and 'wide' not in str(piece):
+                raise ValueError('body.keep_out beat b2: his body fills 38% of the canvas region')
+            return self.props(trial, item, piece, assets, engine)
+        made = []
+        manifest = lab.render_looks(self.cfg, ['band', 'canvas-type-wall', 'pillar'], compile_fn=compile_fn,
+                                    render_fn=lambda p, c: (made.append(str(c)), Path(c).write_bytes(b'clip')),
+                                    schema_fn=lambda p: [], out=self.dir / 'looks')
+        self.assertEqual([(r['take'], r['id']) for r in manifest['looks']],
+                         [('close', 'band'), ('wide', 'band'), ('wide', 'canvas-type-wall')])
+        self.assertEqual([(r['take'], r['id']) for r in manifest['refused']],
+                         [('close', 'pillar'), ('close', 'canvas-type-wall'), ('wide', 'pillar')])
+        self.assertIn('has no long cut', manifest['refused'][0]['reason'])
+        self.assertIn('body.keep_out', manifest['refused'][1]['reason'])
+        self.assertIn('no window for the long cut', manifest['refused'][2]['reason'])
+        self.assertEqual([(t['id'], t['framing'], t['looks'], t['refused']) for t in manifest['takes']],
+                         [('close', 'close', 1, 2), ('wide', 'wide', 2, 1)])
+        labels = [look['label'] for look in lab.shown_looks(manifest)]
+        self.assertEqual(labels[1], '2. Band (9:16), wide (wide framing)')
+        self.assertIn('Take wide: wide framing, 1 look(s) refused', lab.take_card(manifest, 'wide'))
+        only_wide = lab.render_looks(self.cfg, ['band'], takes=['wide'], compile_fn=compile_fn, render_fn=lambda p, c: Path(c).write_bytes(b'x'),
+                                     schema_fn=lambda p: [], out=self.dir / 'w')
+        self.assertEqual([t['id'] for t in only_wide['takes']], ['wide'])
+        with self.assertRaisesRegex(ValueError, 'no take medium'):
+            lab.render_looks(self.cfg, ['band'], takes=['medium'], compile_fn=compile_fn, render_fn=None,
+                             schema_fn=lambda p: [], out=self.dir / 'm')
+
+    def test_the_reel_puts_a_card_before_each_take_and_each_look(self):
+        self.cfg['looks']['takes'].append(self.wide)
+        manifest = lab.render_looks(self.cfg, ['band', 'stage'], compile_fn=self.props, schema_fn=lambda p: [],
+                                    render_fn=lambda p, c: Path(c).write_bytes(b'clip'), out=self.dir / 'looks')
+        seen = {}
+
+        def fake_run(command, **_kwargs):
+            seen['command'] = command
+            return subprocess.CompletedProcess(command, 0)
+        cards = []
+        original_title, original_run = lab._title, lab.subprocess.run
+        lab._title = lambda text, path: (cards.append(text), path)[1]
+        lab.subprocess.run = fake_run
+        try:
+            lab.reel(self.dir / 'looks')
+        finally:
+            lab._title, lab.subprocess.run = original_title, original_run
+        self.assertEqual(cards, ['Take close: close framing', '1. Band (9:16), close (close framing)',
+                                 '2. Stage (9:16), close (close framing)', 'Take wide: wide framing',
+                                 '3. Band (9:16), wide (wide framing)', '4. Stage (9:16), wide (wide framing)'])
+        graph = seen['command'][seen['command'].index('-filter_complex') + 1]
+        self.assertIn('concat=n=10:v=1:a=1', graph)
+        self.assertEqual(len(manifest['looks']), 4)
 
     def test_a_refused_look_is_named_and_the_others_still_render(self):
-        stale = self.dir / 'looks' / 'anchor' / 'anchor.mp4'
+        stale = self.dir / 'looks' / 'close' / 'anchor' / 'anchor.mp4'
         stale.parent.mkdir(parents=True)
         stale.write_bytes(b'an earlier run')
 
@@ -245,7 +325,7 @@ class RenderLooksTest(unittest.TestCase):
 
     def test_no_take_pinned_or_a_contract_fault_renders_nothing(self):
         cfg = json.loads(json.dumps(self.cfg))
-        cfg['looks']['take'] = None
+        cfg['looks']['takes'] = []
         with self.assertRaisesRegex(ValueError, 'no take pinned'):
             lab.render_looks(cfg, ['band'], render_fn=None, compile_fn=self.props, schema_fn=lambda p: [], out=self.dir / 'x')
         with self.assertRaisesRegex(ValueError, 'fails the contract'):
@@ -253,7 +333,7 @@ class RenderLooksTest(unittest.TestCase):
                              schema_fn=lambda p: ['style.layout: bad'], out=self.dir / 'y')
         with self.assertRaisesRegex(ValueError, 'no look nope'):
             self.render(['nope'], [])
-        cfg['looks']['take'] = {'name': 'other.mp4', 'sha256': 'b' * 64}
+        cfg['looks']['takes'] = [{**self.cfg['looks']['takes'][0], 'name': 'other.mp4', 'sha256': 'b' * 64}]
         with self.assertRaisesRegex(ValueError, 'not cut from the pinned take'):
             lab.render_looks(cfg, ['band'], render_fn=lambda p, c: None, compile_fn=self.props, schema_fn=lambda p: [],
                              out=self.dir / 'z')
@@ -264,18 +344,18 @@ class RenderLooksTest(unittest.TestCase):
         samples.write_text(json.dumps({'staging': {'band@9:16': ''}, 'finish': {'finish-classy': ''}, 'drive': {},
                                        'waiting': {'staging': {'band@9:16': 'w'}, 'finish': {'finish-classy': 'w'}}}))
         drive_id = '1' + 'B' * 30
-        clip = self.dir / 'looks' / 'band' / 'band.mp4'
+        clip = self.dir / 'looks' / 'close' / 'band' / 'band.mp4'
         with self.assertRaisesRegex(ValueError, 'not a ve lab looks render'):
             lab.record_sample('staging', 'stage@9:16', drive_id, clip, path=samples)
         with self.assertRaisesRegex(ValueError, 'with --clip'):
             lab.record_sample('staging', 'band@9:16', drive_id, path=samples)
         with self.assertRaisesRegex(ValueError, 'never an example on the board'):
-            lab.record_sample('captions', 'depth-split', drive_id, self.dir / 'looks' / 'depth-split' / 'depth-split.mp4', path=samples)
+            lab.record_sample('captions', 'depth-split', drive_id, self.dir / 'looks' / 'close' / 'depth-split' / 'depth-split.mp4', path=samples)
         doc = lab.record_sample('staging', 'band@9:16', drive_id, clip, path=samples)
         self.assertEqual(doc['staging']['band@9:16'], f'/api/board/sign-offs?file={drive_id}')
         self.assertEqual(doc['drive']['staging']['band@9:16'], drive_id)
         self.assertNotIn('band@9:16', doc['waiting']['staging'])
-        lab.record_sample('finish', 'finish-classy', drive_id, self.dir / 'looks' / 'finish-classy' / 'finish-classy.mp4', path=samples)
+        lab.record_sample('finish', 'finish-classy', drive_id, self.dir / 'looks' / 'close' / 'finish-classy' / 'finish-classy.mp4', path=samples)
         clip.write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError, 'not a ve lab looks render'):
             lab.record_sample('staging', 'band@9:16', drive_id, clip, path=samples)

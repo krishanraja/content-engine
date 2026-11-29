@@ -22,8 +22,9 @@ footage and saved before a reel uses it).
            a look's still comes from a design-lock key frame or a Codex plate, not the lab)
   reel     one mp4: a title card then each look; and one sheet of sampled frames (also of a looks folder)
   looks    each look of the bank (config/ve/lab.json looks: every staging, the legacy split and window, the canvas, the
-           depth captions, the classy finish) as a 5 second mock on his newest take, compiled whole with the face track
-           and the subject matte, into .cache/ve/lab/looks/<id>/ (plan 2026-11-29); separate from the regression take
+           depth captions, the classy finish) as a 5 second mock on each of his takes (looks.takes), compiled whole with
+           that take's face track and the subject matte, into .cache/ve/lab/looks/<take>/<id>/ (plan 2026-11-29);
+           separate from the regression take
   diff     every look against the last lab render on another engine (velib.styles.difference): the house must not move
   verdict  his words on a look, through creative_direction.style_verdict with context lab: a lab pick makes a style
            liked, never tested (tested still needs his pick on a piece)
@@ -65,7 +66,7 @@ STILL_QUALITY = 3             # ffmpeg -q:v for the JPEG: 2 is the best, 31 the 
 # frame chosen the same way, from its own beats: still_frame refuses one outside the window.
 STILL_FRAME = 445
 STILLS_MANIFEST = 'stills.json'
-LOOKS_SCHEMA = 've-lab-looks/1'
+LOOKS_SCHEMA = 've-lab-looks/2'
 LOOK_KINDS = ('spec', 'beat_layout')
 SAMPLE_LAYERS = ('motion', 'captions', 'staging', 'finish')   # staging and finish are never on the board (_style.ts)
 
@@ -112,8 +113,9 @@ def brand_marks(theme_id: str | None = None) -> list[dict]:
 def retired_take(cfg: dict, pin: str = 'take') -> dict | None:
     """The record of a retirement when the pinned take is one Krish had deleted for good (config/ve/lab.json
     retired_takes). pin 'take' is the regression take; 'looks' the looks block's own take."""
-    pinned = ((cfg.get('looks') or {}).get('take') if pin == 'looks' else cfg.get('take')) or {}
-    return next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') == pinned.get('sha256')), None) if pinned.get('sha256') else None
+    pinned = look_takes(cfg.get('looks') or {}) if pin == 'looks' else [cfg.get('take') or {}]
+    shas = {t.get('sha256') for t in pinned if t.get('sha256')}
+    return next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') in shas), None)
 
 
 def refuse_retired(cfg: dict | None = None, manifest: dict | None = None, pin: str = 'take') -> None:
@@ -125,7 +127,8 @@ def refuse_retired(cfg: dict | None = None, manifest: dict | None = None, pin: s
         pin = 'looks'
     gone = retired_take(cfg, pin)
     if gone is None and manifest:
-        gone = next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') == manifest.get('take_sha256')), None)
+        shas = {manifest.get('take_sha256')} | {t.get('sha256') for t in manifest.get('takes') or []}
+        gone = next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') in shas - {None}), None)
     if gone:
         raise ValueError(f'the lab will not work from {gone["name"]}, which Krish retired on {gone["on"]} ({gone["words"]!r}): '
                          'pin a new take in config/ve/lab.json and render again. ' + gone.get('next', ''))
@@ -242,9 +245,20 @@ def render(cfg: dict, assets: Path, render_fn, out: Path | None = None, only: li
 
 
 def shown_looks(manifest: dict) -> list[dict]:
-    """The looks the reel and sheet show, each picture once, numbered in the order shown so he can answer by number."""
+    """The looks the reel and sheet show, each picture once, numbered in the order shown so he can answer by number. A
+    looks render on several takes labels each look with its take and framing."""
     shown = [look for look in manifest['looks'] if not look.get('same_as')]
-    return [{**look, 'label': f"{n}. {look['title']}"} for n, look in enumerate(shown, 1)]
+    return [{**look, 'label': f"{n}. {look['title']}" + (f", {look['take']} ({look['framing']} framing)" if look.get('take') else '')}
+            for n, look in enumerate(shown, 1)]
+
+
+def take_card(manifest: dict, take_id: str) -> str:
+    """The section card before a take's looks in the reel: the take, its framing and how many looks it refused."""
+    section = next((t for t in manifest.get('takes') or [] if t['id'] == take_id), {'id': take_id})
+    text = f"Take {take_id}: {section.get('framing', 'wide')} framing"
+    if section.get('refused'):
+        text += f", {section['refused']} look(s) refused on it (manifest.json says why)"
+    return text
 
 
 def _title(text: str, path: Path) -> Path:
@@ -273,21 +287,32 @@ def reel(out: Path) -> Path:
     out = Path(out)
     manifest = load_json(out / 'manifest.json')
     refuse_retired(manifest=manifest)
-    parts = []
+    parts, segments = [], []   # each segment: (video input, audio input)
     shown = shown_looks(manifest)
+    previous_take = None
+
+    def add_card(text: str, name: str) -> None:
+        card = _title(text, out / f'title.{name}.png')
+        parts.extend(['-loop', '1', '-t', f'{TITLE_S}', '-i', str(card), '-f', 'lavfi', '-t', f'{TITLE_S}', '-i',
+                      'anullsrc=r=48000:cl=stereo'])
+        n = len(parts_inputs)
+        parts_inputs.extend(['card', 'silence'])
+        segments.append((n, n + 1))
+    parts_inputs: list[str] = []
     for look in shown:
-        card = _title(look['label'], out / f'title.{look["id"]}.png')
-        parts += ['-loop', '1', '-t', f'{TITLE_S}', '-i', str(card), '-f', 'lavfi', '-t', f'{TITLE_S}', '-i',
-                  'anullsrc=r=48000:cl=stereo', '-i', str(out / look['file'])]
-    graph, n = [], len(shown)
-    for k in range(n):
-        t, s, c = 3 * k, 3 * k + 1, 3 * k + 2
-        scale = f'scale={REEL_W}:{REEL_H}:force_original_aspect_ratio=decrease,pad={REEL_W}:{REEL_H}:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p,setsar=1'
-        graph.append(f'[{t}:v]{scale}[tv{k}]')
-        graph.append(f'[{s}:a]aformat=sample_rates=48000:channel_layouts=stereo[ta{k}]')
-        graph.append(f'[{c}:v]{scale}[cv{k}]')
-        graph.append(f'[{c}:a]aformat=sample_rates=48000:channel_layouts=stereo[ca{k}]')
-    graph.append(''.join(f'[tv{k}][ta{k}][cv{k}][ca{k}]' for k in range(n)) + f'concat=n={2 * n}:v=1:a=1[v][a]')
+        if look.get('take') and look['take'] != previous_take:
+            add_card(take_card(manifest, look['take']), f'take-{look["take"]}')
+            previous_take = look['take']
+        add_card(look['label'], (f'{look["take"]}.' if look.get('take') else '') + look['id'])
+        parts.extend(['-i', str(out / look['file'])])
+        parts_inputs.append('clip')
+        segments.append((len(parts_inputs) - 1, len(parts_inputs) - 1))
+    graph, n = [], len(segments)
+    scale = f'scale={REEL_W}:{REEL_H}:force_original_aspect_ratio=decrease,pad={REEL_W}:{REEL_H}:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p,setsar=1'
+    for k, (v, a) in enumerate(segments):
+        graph.append(f'[{v}:v]{scale}[v{k}]')
+        graph.append(f'[{a}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{k}]')
+    graph.append(''.join(f'[v{k}][a{k}]' for k in range(n)) + f'concat=n={n}:v=1:a=1[v][a]')
     target = out / 'lab-reel.mp4'
     subprocess.run([ffmpeg(), '-nostdin', '-v', 'error', '-y', *parts, '-filter_complex', ';'.join(graph), '-map', '[v]',
                     '-map', '[a]', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
@@ -666,6 +691,33 @@ def looks_settings(cfg: dict | None = None) -> dict:
     return ((config() if cfg is None else cfg).get('looks')) or {}
 
 
+TAKE_KEYS = ('id', 'name', 'sha256', 'piece_dir', 'assets_dir', 'window_frames')
+
+
+def look_takes(settings: dict) -> list[dict]:
+    """The takes the looks render on (config/ve/lab.json looks.takes, 29 Nov 2026: "I'll also record a version a bit
+    further out so you can show me all of the different outputs"), each {id, name, sha256, piece_dir, assets_dir,
+    window_frames}. An older block with one `take` beside its piece_dir, assets_dir and window_frames is one take, `take`."""
+    if settings.get('takes') is not None:
+        return list(settings['takes'] or [])
+    if settings.get('take'):
+        return [{'id': 'take', **settings['take'], **{k: settings[k] for k in ('piece_dir', 'assets_dir', 'window_frames')
+                                                       if k in settings}}]
+    return []
+
+
+def take_framing(piece: Path) -> str:
+    """How the take's own face track frames it (velib/keepout.py framing): close or wide, over every face track in the
+    lab piece."""
+    from . import keepout  # noqa: PLC0415
+    tracks = {}
+    for path in sorted(Path(piece).glob('faces.*.json')):
+        found = keepout.track(Path(piece), path.name[len('faces.'):-len('.json')])
+        if found:
+            tracks[path.name] = found
+    return keepout.framing(tracks) if tracks else 'wide'
+
+
 def _override_problem(path: str, value) -> str | None:
     """Why a dotted spec path is not one the looks route sets, or None: each path is a real field of the spec contract
     (packages/contracts/src/production-spec.ts style), checked against what that field takes."""
@@ -674,6 +726,7 @@ def _override_problem(path: str, value) -> str | None:
         'style.layout.mode': lambda v: v in LAYOUTS,
         'style.layout.ground': lambda v: isinstance(v, dict) and v.get('kind') in CANVAS_GROUNDS and set(v) <= {'kind', 'word'}
         and (v.get('word') is None or 1 <= len(str(v['word'])) <= GROUND_WORD_MAX),
+        'style.layout.framing': lambda v: v in ('wide', 'close'),
         'style.captions.theme': lambda v: v in caption_themes(),
         'style.captions.placement': lambda v: v in PLACEMENTS,
         'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
@@ -690,14 +743,31 @@ def check_looks(cfg: dict | None = None) -> list[str]:
     from . import matte as matte_mod  # noqa: PLC0415
     settings = looks_settings(cfg)
     faults, seen = [], set()
-    windows = settings.get('window_frames') or {}
     length = settings.get('window_length') or 150
-    for cut, window in windows.items():
-        if window is not None and (not isinstance(window, list) or len(window) != 2 or window[1] - window[0] != length or window[0] < 0):
-            faults.append(f'window_frames.{cut} is [start, start + {length}], not {window!r}')
     take = settings.get('take')
     if take is not None and not (isinstance(take, dict) and re.fullmatch(r'[0-9a-f]{64}', str(take.get('sha256'))) and take.get('name')):
         faults.append('take is null or {name, sha256}')
+    if settings.get('takes') is not None and not isinstance(settings['takes'], list):
+        faults.append('takes is a list of {id, name, sha256, piece_dir, assets_dir, window_frames}')
+    takes = look_takes(settings) if isinstance(settings.get('takes', []), list) else []
+    take_ids, windows = set(), {}
+    for t in takes:
+        tid = t.get('id') if isinstance(t, dict) else None
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', str(tid or '')):
+            faults.append(f'{tid!r} is not a take id')
+        elif tid in take_ids:
+            faults.append(f'take {tid} is listed twice')
+        take_ids.add(tid)
+        if not isinstance(t, dict):
+            continue
+        if settings.get('takes') is not None:
+            missing = [k for k in TAKE_KEYS if not t.get(k)]
+            if missing or not re.fullmatch(r'[0-9a-f]{64}', str(t.get('sha256'))):
+                faults.append(f'take {tid}: a take is {{{", ".join(TAKE_KEYS)}}}' + (f' (no {", ".join(missing)})' if missing else ''))
+        for cut, window in (t.get('window_frames') or {}).items():
+            windows.setdefault(cut, []).append(tid)
+            if window is not None and (not isinstance(window, list) or len(window) != 2 or window[1] - window[0] != length or window[0] < 0):
+                faults.append(f'take {tid}: window_frames.{cut} is [start, start + {length}], not {window!r}')
     for item in settings.get('items') or []:
         look_id = item.get('id')
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', str(look_id or '')):
@@ -707,8 +777,8 @@ def check_looks(cfg: dict | None = None) -> list[str]:
         seen.add(look_id)
         if item.get('kind') not in LOOK_KINDS:
             faults.append(f'{look_id}: kind is {" or ".join(LOOK_KINDS)}, not {item.get("kind")!r}')
-        if item.get('cut') not in windows:
-            faults.append(f'{look_id}: cut {item.get("cut")!r} has no window_frames entry')
+        if takes and item.get('cut') not in windows:
+            faults.append(f'{look_id}: cut {item.get("cut")!r} has no window_frames entry on any take')
         if item.get('engine') is not None and item['engine'] not in matte_mod.engine_names():
             faults.append(f'{look_id}: engine {item["engine"]!r} is not in config/ve/matte.json')
         override = item.get('override') or {}
@@ -796,11 +866,13 @@ def compile_look(trial: dict, item: dict, piece: Path, assets: Path, engine: str
 
 
 def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: float | None = None, render_fn=None,
-                 compile_fn=compile_look, schema_fn=None, out: Path | None = None) -> dict:
-    """Each look in config/ve/lab.json looks (or those --only names): its spec checked by the contract, compiled whole,
-    cut to its cut's 5 second window with proof.window_props, rendered once into <out>/<id>/<id>.mp4; manifest.json
-    beside the folders (ve lab reel joins them, a label card before each). A look compile or the renderer refuses is
-    listed under `refused` with its reason and the others still render. Returns the manifest."""
+                 compile_fn=compile_look, schema_fn=None, out: Path | None = None, takes: list[str] | None = None) -> dict:
+    """Each look in config/ve/lab.json looks (or those --only names) on each of its takes (or those `takes` names): its spec
+    checked by the contract, compiled whole, cut to its cut's 5 second window on that take with proof.window_props,
+    rendered once into <out>/<take>/<id>/<id>.mp4. Each take's folder keeps its own manifest.json (the shape a sample is
+    recorded from); <out>/manifest.json joins them, one section per take, each look labelled with its take and framing
+    (ve lab reel puts a card before each take and each look). A look compile or the renderer refuses on a take is listed
+    under `refused` with its take and reason, and the others still render. Returns the joined manifest."""
     from . import matte as matte_mod, proof  # noqa: PLC0415
     cfg = config() if cfg is None else cfg
     settings = looks_settings(cfg)
@@ -808,23 +880,19 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
     if faults:
         raise ValueError('config/ve/lab.json looks: ' + '; '.join(faults))
     refuse_retired(cfg, pin='looks')
-    take = settings.get('take')
-    if not take:
-        raise ValueError('config/ve/lab.json looks has no take pinned: cut the lab piece from his newest take, then pin its '
-                         'name and sha256 and each cut\'s window_frames')
+    pinned = look_takes(settings)
+    if not pinned:
+        raise ValueError('config/ve/lab.json looks has no take pinned: cut the lab piece from his newest take, then pin it in '
+                         'looks.takes ({id, name, sha256, piece_dir, assets_dir, window_frames})')
+    unknown_takes = [t for t in takes or [] if t not in {take['id'] for take in pinned}]
+    if unknown_takes:
+        raise ValueError(f'no take {", ".join(unknown_takes)} in config/ve/lab.json looks.takes')
+    pinned = [take for take in pinned if not takes or take['id'] in takes]
     items = settings['items']
     unknown = [i for i in only or [] if i not in {item['id'] for item in items}]
     if unknown:
         raise ValueError(f'no look {", ".join(unknown)} in config/ve/lab.json looks')
     items = [item for item in items if not only or item['id'] in only]
-    for item in items:
-        if not settings['window_frames'].get(item['cut']):
-            raise ValueError(f'{item["id"]}: the {item["cut"]} cut has no window yet (config/ve/lab.json looks window_frames)')
-    piece, assets = ROOT / settings['piece_dir'], ROOT / settings['assets_dir']
-    spec = load_json(piece / 'spec.json')
-    recorded = [str(a.get('sha256') or '') for a in spec.get('assets') or [] if a.get('kind') == 'recording']
-    if recorded and not any(take['sha256'] in sha for sha in recorded):
-        raise ValueError(f'the lab piece in {settings["piece_dir"]} is not cut from the pinned take ({take["name"]})')
     out = Path(out or ROOT / settings['out'])
     scale = scale or settings.get('scale') or 1.0
     if render_fn is None:
@@ -837,41 +905,69 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
 
         def schema_fn(path):
             return schema(path)[1]
-    rows, refused = [], []
-    for item in items:
-        folder = out / item['id']
-        folder.mkdir(parents=True, exist_ok=True)
-        trial = look_spec(spec, item)
-        spec_path = write_json(folder / 'spec.json', trial)
-        problems = schema_fn(spec_path)
-        if problems:
-            raise ValueError(f'{item["id"]}: the spec with its overrides fails the contract: ' + '; '.join(problems[:5]))
-        engine = matte_mod.resolve(item.get('engine'))
-        start, end = settings['window_frames'][item['cut']]
-        clip = folder / f'{item["id"]}.mp4'
-        # A look compile or the renderer refuses on this take (his face keep-out, a device that cannot fit) is named in the
-        # manifest with its reason and the run goes on, so one refusal never hides the other looks (29 Nov 2026: on his
-        # newest take every tall staging but the legacy layouts refused, and the reel had nothing to show). No clip of an
-        # earlier run stands in for it.
-        clip.unlink(missing_ok=True)
-        (folder / 'props.json').unlink(missing_ok=True)
-        try:
-            props = proof.window_props(compile_fn(trial, item, piece, assets, engine), start, end)
-            props_path = write_json(folder / 'props.json', props)
-            render_fn(props_path, clip)
-        except (ValueError, subprocess.CalledProcessError) as error:
-            refused.append({'id': item['id'], 'title': item.get('title') or item['id'], 'cut': item['cut'], 'engine': engine,
-                            'reason': str(error)})
-            continue
-        if not clip.is_file() or clip.stat().st_size == 0:
-            raise ValueError(f'the looks render wrote nothing for {item["id"]}')
-        rows.append({'id': item['id'], 'kind': item['kind'], 'title': item.get('title') or item['id'], 'cut': item['cut'],
-                     'engine': engine, 'sample': item.get('sample'), 'file': f'{item["id"]}/{clip.name}',
-                     'sha256': sha256_file(clip)})
     fps = 30
-    manifest = {'schema': LOOKS_SCHEMA, 'engine': engine_id(), 'take_sha256': take['sha256'], 'piece_dir': settings['piece_dir'],
-                'window_frames': settings['window_frames'], 'seconds': round(settings.get('window_length', 150) / fps, 3),
-                'scale': scale, 'looks': rows, 'refused': refused}
+    seconds = round(settings.get('window_length', 150) / fps, 3)
+    sections, rows, refused = [], [], []
+    for take in pinned:
+        piece, assets = ROOT / take['piece_dir'], ROOT / take['assets_dir']
+        spec = load_json(piece / 'spec.json')
+        recorded = [str(a.get('sha256') or '') for a in spec.get('assets') or [] if a.get('kind') == 'recording']
+        if recorded and not any(take['sha256'] in sha for sha in recorded):
+            raise ValueError(f'the lab piece in {take["piece_dir"]} is not cut from the pinned take {take["id"]} ({take["name"]})')
+        framing = take_framing(piece)
+        folder_take = out / take['id']
+        take_rows, take_refused = [], []
+        for item in items:
+            folder = folder_take / item['id']
+            folder.mkdir(parents=True, exist_ok=True)
+            clip = folder / f'{item["id"]}.mp4'
+            # A look compile or the renderer refuses on this take (his face keep-out, a device that cannot fit) is named in
+            # the manifest with its reason and the run goes on, so one refusal never hides the other looks (29 Nov 2026: on
+            # his close-up take every tall staging but the legacy layouts refused, and the reel had nothing to show). No
+            # clip of an earlier run stands in for it.
+            clip.unlink(missing_ok=True)
+            (folder / 'props.json').unlink(missing_ok=True)
+            engine = matte_mod.resolve(item.get('engine'))
+            window = (take.get('window_frames') or {}).get(item['cut'])
+            base = {'id': item['id'], 'title': item.get('title') or item['id'], 'cut': item['cut'], 'engine': engine,
+                    'take': take['id']}
+            if not window:
+                take_refused.append({**base, 'reason': f'take {take["id"]} has no window for the {item["cut"]} cut '
+                                                       '(config/ve/lab.json looks.takes window_frames)'})
+                continue
+            if item['cut'] not in spec.get('cuts', {}):
+                take_refused.append({**base, 'reason': f'the lab piece of take {take["id"]} has no {item["cut"]} cut'})
+                continue
+            trial = look_spec(spec, item)
+            spec_path = write_json(folder / 'spec.json', trial)
+            problems = schema_fn(spec_path)
+            if problems:
+                raise ValueError(f'{item["id"]}: the spec with its overrides fails the contract: ' + '; '.join(problems[:5]))
+            start, end = window
+            try:
+                props = proof.window_props(compile_fn(trial, item, piece, assets, engine), start, end)
+                props_path = write_json(folder / 'props.json', props)
+                render_fn(props_path, clip)
+            except (ValueError, subprocess.CalledProcessError) as error:
+                take_refused.append({**base, 'reason': str(error)})
+                continue
+            if not clip.is_file() or clip.stat().st_size == 0:
+                raise ValueError(f'the looks render wrote nothing for {item["id"]} on take {take["id"]}')
+            look_framing = (props.get('layout') or {}).get('framing') or framing
+            take_rows.append({**base, 'kind': item['kind'], 'sample': item.get('sample'), 'framing': look_framing,
+                              'file': f'{item["id"]}/{clip.name}', 'sha256': sha256_file(clip)})
+        write_json(folder_take / 'manifest.json', {
+            'schema': LOOKS_SCHEMA, 'engine': engine_id(), 'take': take['id'], 'take_name': take['name'],
+            'take_sha256': take['sha256'], 'framing': framing, 'piece_dir': take['piece_dir'],
+            'window_frames': take['window_frames'], 'seconds': seconds, 'scale': scale, 'looks': take_rows,
+            'refused': take_refused})
+        sections.append({'id': take['id'], 'name': take['name'], 'sha256': take['sha256'], 'framing': framing,
+                         'piece_dir': take['piece_dir'], 'window_frames': take['window_frames'],
+                         'manifest': f'{take["id"]}/manifest.json', 'looks': len(take_rows), 'refused': len(take_refused)})
+        rows += [{**row, 'file': f'{take["id"]}/{row["file"]}'} for row in take_rows]
+        refused += take_refused
+    manifest = {'schema': LOOKS_SCHEMA, 'engine': engine_id(), 'takes': sections, 'seconds': seconds, 'scale': scale,
+                'looks': rows, 'refused': refused}
     write_json(out / 'manifest.json', manifest)
     return manifest
 

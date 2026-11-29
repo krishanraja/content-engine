@@ -348,7 +348,8 @@ class LabTest(unittest.TestCase):
         shipped = json.loads((ROOT / 'config/ve/lab.json').read_text(encoding='utf-8'))
         self.assertIsNotNone(lab.retired_take(shipped))
         self.assertIsNone(lab.retired_take(shipped, 'looks'))
-        pinned = {**shipped, 'looks': {**shipped['looks'], 'take': {'name': 'new.mp4', 'sha256': 'e' * 64}}}
+        take = {**shipped['looks']['takes'][0], 'name': 'new.mp4', 'sha256': 'e' * 64}
+        pinned = {**shipped, 'looks': {**shipped['looks'], 'takes': [take]}}
         lab.refuse_retired(pinned, pin='looks')
         with self.assertRaisesRegex(ValueError, 'retired'):
             lab.refuse_retired(pinned)

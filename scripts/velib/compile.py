@@ -1036,6 +1036,20 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
             raise ValueError('style.layout anchor is 9:16 only until a good wide face-as-frame cut is measured '
                              '(docs/ve/INGREDIENTS.md, "Shot grammar")')
         props['layout'] = {'mode': layout, **canvas_layout(spec, cut_id, layout, take_frame)}
+        framed = cut_framing(spec, cut_id, layout, faces, take_frame)
+        if framed:
+            props['layout']['framing'] = framed
+            if report is not None:
+                report['framing'] = framed
+            # On a close cut every band below his hair crosses his face, so a band caption goes to the upper band (a depth
+            # caption sets its own lines round his head); the anchor's devices then sit under it (kit/staging.ts).
+            from . import depth_captions as _depth_captions, keepout as _keepout  # noqa: PLC0415
+            if framed == 'close' and not _depth_captions.is_depth(props.get('captionTheme')) \
+                    and props.get('captionPlacement') != _keepout.CLOSE_CAPTION_PLACEMENT:
+                if report is not None:
+                    report['caption_placement_moved'] = {'from': props.get('captionPlacement') or 'lower',
+                                                         'to': _keepout.CLOSE_CAPTION_PLACEMENT}
+                props['captionPlacement'] = _keepout.CLOSE_CAPTION_PLACEMENT
         # A cut whose every beat carries its shot type is drawn by the shot grammar (Ruling, Krish, 2026-11-20: one staging
         # per cut): its graphics-only beats stay in the staging's panel with his face on screen, except an anchor cut's plates.
         if cut['beats'] and all(b.get('shot') for b in cut['beats']):
@@ -1068,6 +1082,11 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         ground = props['layout'].get('ground') or {}
         if ground.get('kind') == 'echo-grid':
             ground['tiles'] = echo_tiles(record, ((props.get('segments') or [{}])[0]).get('src'), assets_dir)
+    # A close anchor (kit/staging.ts closeGeometry) is lowered off the top of the frame and its wall fades into the ink there,
+    # with his matted subject drawn whole over it, so his hair never fades: it needs the matte.
+    if layout == 'anchor' and (props.get('layout') or {}).get('framing') == 'close' and not props.get('matte'):
+        raise ValueError('style.layout anchor on a close take lowers his take and fades his wall at the top, drawing him whole '
+                         'over it through the subject matte of his take: run `ve matte`, or force style.layout.framing wide')
     # Depth captions cross his head (Krish's references, 29 Nov 2026): anchor and canvas only, and only with the matte.
     from . import depth_captions  # noqa: PLC0415
     deep = depth_captions.is_depth(props.get('captionTheme'))
@@ -1157,6 +1176,25 @@ def default_layout(spec: dict, cut_id: str, take_frame: dict | None = None) -> s
     if isinstance(frame, dict) and frame.get('width') and frame.get('height') and frame['height'] > frame['width']:
         return 'pillar'
     return None
+
+
+FRAMINGS = ('wide', 'close')
+FRAMED_STAGINGS = ('canvas', 'stage', 'anchor')
+
+
+def cut_framing(spec: dict, cut_id: str, layout: str, faces: dict | None, take_frame: dict | None = None) -> str | None:
+    """props.layout.framing for a 9:16 canvas, stage or anchor cut: the spec's style.layout.framing when it names one, else
+    measured from his face track (velib/keepout.py framing: close when his face is over close_face_share of the take's
+    height). None for any other staging or aspect, and with no face track and no override (the stagings as they were)."""
+    from . import keepout  # noqa: PLC0415
+    forced = ((spec.get('style') or {}).get('layout') or {}).get('framing')
+    if forced is not None and forced not in FRAMINGS:
+        raise ValueError(f"style.layout.framing {forced} is not one of {', '.join(FRAMINGS)}")
+    if layout not in FRAMED_STAGINGS or spec['cuts'][cut_id].get('aspect') != '9:16':
+        return None
+    if forced:
+        return forced
+    return keepout.framing(faces, take_frame) if faces else None
 
 
 def canvas_layout(spec: dict, cut_id: str, layout: str, take_frame: dict | None = None) -> dict:

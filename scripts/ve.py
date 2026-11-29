@@ -31,7 +31,7 @@
   python scripts/ve.py lab sample --layer motion|captions --module <id> --drive-id <ID> [--clip <the render>]   a sample for Pick a style
   python scripts/ve.py lab stills [--only <looks>] [--take <pinned take> --brand-dir <dir>]   one 540x960 still per style
   python scripts/ve.py lab still treatment|motion|captions <id> --drive <ID> [--file <the jpg>]   the still the board shows on hover
-  python scripts/ve.py lab looks [--only <id,...>] [--scale <s>]   each look of the bank as a 5 s mock on his newest take
+  python scripts/ve.py lab looks [--only <id,...>] [--take <take id,...>] [--scale <s>]   each look of the bank as a 5 s mock on each take
   python scripts/ve.py lab reel [--out <folder>]   one reel of a lab or looks folder, a label card before each clip
   python scripts/ve.py looks   the looks catalogue: stagings, caption styles, finishes and recipes, each with its sample
   python scripts/ve.py sfx approve --id <id> --words "<his words>" --on <date> --audition <ve>/sfx-audition.json | sfx stage --assets-dir <dir>
@@ -1379,11 +1379,13 @@ def cmd_lab(args) -> int:
         if args.action in ('looks', 'reel'):
             out = Path(args.out) if args.out else ROOT / lab.looks_settings(cfg).get('out', '.cache/ve/lab/looks')
             if args.action == 'looks':
-                manifest = lab.render_looks(cfg, args.only, args.scale, out=out)
+                takes = [t for given in ([args.take] if args.take else []) for t in given.split(',') if t] or None
+                manifest = lab.render_looks(cfg, args.only, args.scale, out=out, takes=takes)
                 for look in manifest['looks']:
-                    print(f"ve lab looks: {look['id']}: {out / look['file']} ({look['engine']} matte)")
+                    print(f"ve lab looks: {look['take']}/{look['id']}: {out / look['file']} ({look['engine']} matte, "
+                          f"{look['framing']} framing)")
                 for look in manifest.get('refused') or []:
-                    print(f"ve lab looks: {look['id']}: refused on this take: {look['reason']}", file=sys.stderr)
+                    print(f"ve lab looks: {look['take']}/{look['id']}: refused on this take: {look['reason']}", file=sys.stderr)
                 print(f've lab looks: watch each at full size; ve lab reel --out {out} joins them, a label card before each')
                 return 1 if manifest.get('refused') else 0
             print(f've lab: {lab.reel(out)}\nve lab: {lab.sheet(out)}')

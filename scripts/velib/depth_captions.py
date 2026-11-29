@@ -110,7 +110,7 @@ def _fit(face: str, text: str, role: dict, aspect: str, usable: float, cfg: dict
 
 
 def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, head: dict, keep: tuple | None,
-          cfg: dict | None = None, behind_ok=None) -> tuple[dict, list[str]]:
+          cfg: dict | None = None, behind_ok=None, eye_y: float | None = None) -> tuple[dict, list[str]]:
     """The roles of one page with their boxes, and the problems placing them. `head` is depth.head_of over the page's
     frames, `keep` the face keep-out over them. `behind_ok(box) -> reason or None` is the keep-out's behind rule: a behind
     line it refuses at cap height is lifted clear above his face box when there is room, else left for the keep-out to
@@ -125,7 +125,9 @@ def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, he
     chin = head['top'] + head_h
     cx = (head['left'] + head['right']) / 2
     face = keep or (head['left'], head['top'] + 0.2 * head_h, head['right'] - head['left'], 0.8 * head_h)
-    eye = face[1] + cfg['eye_line'] * face[3]
+    # `eye_y`: the highest eye line of the beats under the page (keepout.behind_refusal holds the line to each beat's own
+    # face box, and the union of a moving head's boxes puts its eye line lower than the highest one).
+    eye = face[1] + cfg['eye_line'] * face[3] if eye_y is None else eye_y
     head_box = (head['left'], head['top'], head['right'] - head['left'], chin - head['top'])
     below = max(chin, face[1] + face[3])
     words = [clean(t) for t in texts]
@@ -228,7 +230,7 @@ def apply(props: dict, record: dict, keeps: dict[str, tuple], take_frame: dict |
     layout = props.get('layout') or {}
     take_w = record.get('width') or (take_frame or {}).get('width') or 1080
     take_h = record.get('height') or (take_frame or {}).get('height') or 1920
-    to_frame = depth.mapper(depth.take_box(layout.get('mode'), aspect, layout), take_w, take_h, aspect)
+    to_frame = depth.mapper(depth.take_box(layout.get('mode'), aspect, layout, props.get('captionPlacement')), take_w, take_h, aspect)
     problems = []
     for page in props.get('captions') or []:
         texts = [w['text'] for w in page.get('words') or []]
@@ -240,12 +242,14 @@ def apply(props: dict, record: dict, keeps: dict[str, tuple], take_frame: dict |
             problems.append(f'depth_captions: the matte finds no head under "{" ".join(texts)}" (frames {page["fromFrame"]} to '
                             f'{page["toFrame"]}), so nothing can be set behind him there')
             continue
-        keep = _union([keeps[b['id']] for b in props['beats']
-                       if b['id'] in keeps and b['fromFrame'] < page['toFrame'] and b['toFrame'] > page['fromFrame']])
+        under = [keeps[b['id']] for b in props['beats']
+                 if b['id'] in keeps and b['fromFrame'] < page['toFrame'] and b['toFrame'] > page['fromFrame']]
+        keep = _union(under)
+        eye_y = min(k[1] + cfg['eye_line'] * k[3] for k in under) if under else None
 
         def behind_ok(box, page=page, keep=keep):
             return keepout.behind_refusal(props, page, box, keep, record, take_frame)
-        roles, found = place(theme, texts, page.get('swipeIndex'), aspect, head, keep, cfg, behind_ok)
+        roles, found = place(theme, texts, page.get('swipeIndex'), aspect, head, keep, cfg, behind_ok, eye_y)
         problems += [f'depth_captions: {p}' for p in found]
         page['depth'] = roles
     return problems

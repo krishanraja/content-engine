@@ -28,6 +28,8 @@ export const VE_SHOTS = ['band', 'stage', 'anchor', 'canvas', 'plate', 'number',
 /** The stagings a cut's body may use under the shot grammar; pillar is band's 16:9 form for a vertical take, and canvas
  *  cuts him out over a full-frame designed ground (Krish's reference, 29 Nov 2026). */
 export const VE_STAGING_MODES = ['house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor', 'canvas'] as const
+/** How a cut-out or anchor staging frames a tall take: as measured on his wider takes, or for a tight close-up. */
+export const VE_FRAMINGS = ['wide', 'close'] as const
 /** The canvas staging's grounds: a giant Anton word on textured ink, or a grid of halftone echoes of his own frames. */
 export const VE_CANVAS_GROUNDS = ['type-wall', 'echo-grid'] as const
 /** The signature format is the why-ladder (Ruling, Krish, 2026-11-24: "the signature format is the 5 Whys; get rid of
@@ -361,8 +363,11 @@ export const ProductionSpecV2Schema = z.object({
     // `cuts` names a cut's own staging where it differs from `mode` (one staging per cut, picked at the lock with the
     // recipe; Ruling, Krish, 2026-11-20): anchor is refused on 16:9, so an anchor short beside a wide long names it here.
     // `ground` is the canvas staging's designed ground; `word` is the type wall's word (Anton, at most 12 characters).
+    // `framing` forces how a canvas, stage or anchor cut frames a tall take (close or wide); with none, compile measures it
+    // from his face track (velib/keepout.py framing, 29 Nov 2026).
     layout: z.object({ mode: z.enum(VE_STAGING_MODES), cuts: z.record(SlugSchema, z.enum(VE_STAGING_MODES)).optional(),
       ground: z.object({ kind: z.enum(VE_CANVAS_GROUNDS), word: z.string().min(1).max(12).optional() }).strict().optional(),
+      framing: z.enum(VE_FRAMINGS).optional(),
       reason: z.string().min(1) }).strict().optional(),
     // The classy finish (treatments/Finish.tsx, config/ve/treatments.json finish-classy): no blur and no rim light.
     finish: z.object({ lift: z.boolean().optional(), vignette: z.boolean().optional(), glow: z.boolean().optional() }).strict().optional(),

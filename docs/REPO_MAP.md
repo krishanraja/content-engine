@@ -6489,8 +6489,11 @@ Copied from config/ve/design-lock.json; kit.test.ts prevents drift.
 - `type Staging = typeof STAGINGS[number]`
 - `const isStaging = (mode: string | undefined, aspect?: string): mode is Staging =>`
 - `interface StagingGeometry`
+- `interface Feather`
+- `type Framing = 'wide' | 'close'`
 - `const PILLAR_TAKE_WIDTH`
 - `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false, tallTake…`
+- `function featherMask(feather: Feather | undefined): CSSProperties`
 - `function staged(beat: { layout: string; plate?: { source: string } | undefined; shot?: string | undefined }, grammar?: …`
 - `function trayRise(frame: number, from: number): { scale: number; ty: number; opacity: number }`
 - `function boxStyle(box: Box): CSSProperties`
@@ -7167,6 +7170,7 @@ Artifact-bound user confirmation references.
 - `const VeLayoutSchema`
 - `const VE_SHOTS`
 - `const VE_STAGING_MODES`
+- `const VE_FRAMINGS`
 - `const VE_CANVAS_GROUNDS`
 - `const VeRoleSchema`
 - `const VeWhyStepSchema`
