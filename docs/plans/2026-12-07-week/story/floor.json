@@ -32,11 +32,6 @@
    "reasons": []
   },
   {
-   "ref": "wed-4",
-   "floored": false,
-   "reasons": []
-  },
-  {
    "ref": "fri-1",
    "floored": false,
    "reasons": []
@@ -48,11 +43,6 @@
   },
   {
    "ref": "fri-3",
-   "floored": false,
-   "reasons": []
-  },
-  {
-   "ref": "fri-4",
    "floored": false,
    "reasons": []
   },

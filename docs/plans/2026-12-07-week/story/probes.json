@@ -1,11 +1,11 @@
 {
   "076c5675-4aee-4ad0-b400-6b10188fdb59": {
     "schema": "whys-probe/1",
-    "documented": 3,
-    "inferred": 1,
-    "sites": 2,
+    "documented": 2,
+    "inferred": 0,
+    "sites": 3,
     "mechanism_rungs": 2,
-    "counter_rungs": 3,
+    "counter_rungs": 2,
     "landing_ok": true,
     "unreadable": [],
     "problems": [],
@@ -16,46 +16,26 @@
         "counted": "documented",
         "verified_sites": [
           "izotope.com",
-          "musicradar.com"
+          "musicradar.com",
+          "production-expert.com"
         ],
-        "mechanism": false,
+        "mechanism": true,
         "counter": true
       },
       {
         "n": 2,
-        "claimed": "inferred",
-        "counted": "inferred",
+        "claimed": "documented",
+        "counted": "documented",
         "verified_sites": [
           "izotope.com",
-          "musicradar.com"
+          "musicradar.com",
+          "production-expert.com"
         ],
         "mechanism": true,
         "counter": true
       },
       {
         "n": 3,
-        "claimed": "documented",
-        "counted": "documented",
-        "verified_sites": [
-          "izotope.com",
-          "musicradar.com"
-        ],
-        "mechanism": true,
-        "counter": true
-      },
-      {
-        "n": 4,
-        "claimed": "documented",
-        "counted": "documented",
-        "verified_sites": [
-          "izotope.com",
-          "musicradar.com"
-        ],
-        "mechanism": true,
-        "counter": true
-      },
-      {
-        "n": 5,
         "claimed": "open",
         "counted": "open",
         "verified_sites": [],
@@ -424,7 +404,7 @@
     "schema": "whys-probe/1",
     "documented": 3,
     "inferred": 0,
-    "sites": 4,
+    "sites": 6,
     "mechanism_rungs": 3,
     "counter_rungs": 3,
     "landing_ok": true,
@@ -438,7 +418,6 @@
         "verified_sites": [
           "heygen.com",
           "imagekit.io",
-          "orcarouter.ai",
           "unite.ai"
         ],
         "mechanism": true,
@@ -461,8 +440,8 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "heygen.com",
-          "unite.ai"
+          "prnewswire.com",
+          "theinference.org"
         ],
         "mechanism": true,
         "counter": true
@@ -931,63 +910,9 @@
   },
   "b0e8bb0f-186e-4622-8d31-65a3cadcd29c": {
     "schema": "whys-probe/1",
-    "documented": 2,
-    "inferred": 1,
-    "sites": 2,
-    "mechanism_rungs": 1,
-    "counter_rungs": 2,
-    "landing_ok": true,
-    "unreadable": [],
-    "problems": [],
-    "rungs": [
-      {
-        "n": 1,
-        "claimed": "documented",
-        "counted": "documented",
-        "verified_sites": [
-          "arstechnica.com",
-          "cartoonbrew.com"
-        ],
-        "mechanism": true,
-        "counter": true
-      },
-      {
-        "n": 2,
-        "claimed": "inferred",
-        "counted": "inferred",
-        "verified_sites": [
-          "arstechnica.com",
-          "cartoonbrew.com"
-        ],
-        "mechanism": true,
-        "counter": true
-      },
-      {
-        "n": 3,
-        "claimed": "documented",
-        "counted": "documented",
-        "verified_sites": [
-          "arstechnica.com",
-          "cartoonbrew.com"
-        ],
-        "mechanism": false,
-        "counter": true
-      },
-      {
-        "n": 4,
-        "claimed": "open",
-        "counted": "open",
-        "verified_sites": [],
-        "mechanism": false,
-        "counter": true
-      }
-    ]
-  },
-  "b38a7a98-50b4-4608-bf8e-b99d8181ac7b": {
-    "schema": "whys-probe/1",
     "documented": 3,
-    "inferred": 1,
-    "sites": 2,
+    "inferred": 2,
+    "sites": 5,
     "mechanism_rungs": 3,
     "counter_rungs": 3,
     "landing_ok": true,
@@ -999,6 +924,77 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
+          "arstechnica.com",
+          "cartoonbrew.com",
+          "cybernews.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "cartoonbrew.com",
+          "cybernews.com",
+          "valueaddedresource.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "cybernews.com",
+          "valueaddedresource.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "creativebloq.com",
+          "valueaddedresource.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "creativebloq.com",
+          "valueaddedresource.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "b38a7a98-50b4-4608-bf8e-b99d8181ac7b": {
+    "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 0,
+    "sites": 4,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "booknotification.com",
           "ilona-andrews.com",
           "publishersweekly.com"
         ],
@@ -1011,7 +1007,8 @@
         "counted": "documented",
         "verified_sites": [
           "ilona-andrews.com",
-          "publishersweekly.com"
+          "publishersweekly.com",
+          "screenrant.com"
         ],
         "mechanism": true,
         "counter": true
@@ -1021,6 +1018,7 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
+          "booknotification.com",
           "ilona-andrews.com",
           "publishersweekly.com"
         ],
@@ -1029,8 +1027,8 @@
       },
       {
         "n": 4,
-        "claimed": "inferred",
-        "counted": "inferred",
+        "claimed": "documented",
+        "counted": "documented",
         "verified_sites": [
           "ilona-andrews.com",
           "publishersweekly.com"
@@ -1252,8 +1250,8 @@
     "schema": "whys-probe/1",
     "documented": 2,
     "inferred": 2,
-    "sites": 3,
-    "mechanism_rungs": 2,
+    "sites": 4,
+    "mechanism_rungs": 1,
     "counter_rungs": 2,
     "landing_ok": true,
     "unreadable": [],
@@ -1264,8 +1262,9 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
+          "automaton-media.com",
           "itch.io",
-          "rockpapershotgun.com"
+          "tweaktown.com"
         ],
         "mechanism": true,
         "counter": true
@@ -1275,8 +1274,9 @@
         "claimed": "inferred",
         "counted": "inferred",
         "verified_sites": [
+          "automaton-media.com",
           "itch.io",
-          "rockpapershotgun.com"
+          "kotaku.com"
         ],
         "mechanism": true,
         "counter": true
@@ -1286,8 +1286,9 @@
         "claimed": "inferred",
         "counted": "inferred",
         "verified_sites": [
+          "automaton-media.com",
           "itch.io",
-          "rockpapershotgun.com"
+          "kotaku.com"
         ],
         "mechanism": false,
         "counter": true
@@ -1297,11 +1298,11 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
+          "automaton-media.com",
           "itch.io",
-          "rockpapershotgun.com",
-          "x.com"
+          "kotaku.com"
         ],
-        "mechanism": true,
+        "mechanism": false,
         "counter": true
       }
     ]

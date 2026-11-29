@@ -1834,128 +1834,6 @@
     }
    }
   ],
-  "wed/076c5675-4aee-4ad0-b400-6b10188fdb59": [
-   {
-    "lens": "own",
-    "text": "iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.",
-    "rests_on": "MusicRadar, 24 Nov 2026: \"Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.\"; \"This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.\"; introductory price $179 until 7 December, then $249.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#39cbb1716cf1",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 7.5,
-     "specificity": 10.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "A vocal plugin has a price that changes on a date: buy before the cut-off and you save $70 on a tool that now does a job singers used to pay a mix engineer for.",
-    "rests_on": "introductory price $179 until 7 December, then $249",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#d74dbdd88e6e",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The plugin turns a vocal into words on screen, so a singer can find and treat a single sung word by reading it rather than by scrubbing through a waveform.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#90bc00a859f1",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The promise is a chain built for your voice, but it hears only part of the take, so whatever happens in the rest of the song is a guess based on that one section.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#5417987d1917",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "A vocal plugin now types out the lyrics for you, which means the engineer may finally learn what the singer has been mumbling for the last six takes.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#82628ce95b99",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 2.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The new Nectar listens to only part of your vocal and then builds a whole effects chain around it. That is still more listening than most demos get.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#95dcc78d9815",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The tool that tunes your voice also has its own key change: $179 until 7 December, then up to $249.",
-    "rests_on": "introductory price $179 until 7 December, then $249",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#1961cd5686e2",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Before a vocal plugin changes a single note of your heartfelt chorus, it types up the lyrics for you, like a stenographer at the session.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#8bc86bba1afb",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The mixing tool needs to hear only part of your vocal to decide how all of it should be processed. Engineers spend years building up that kind of confidence.",
-    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#ea21d21e6665",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Music software has finally learned to read lyrics, mainly so it can put reverb on the one word you kept mumbling.",
-    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
-    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#73fa93d6cd94",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   }
-  ],
   "wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee": [
    {
     "lens": "own",
@@ -2074,6 +1952,167 @@
      "originality": 7.5,
      "usefulness": 7.5,
      "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The handoff chart: continuity supervisors move up Field hospitals run on hard shift changes, and the chart carries the patient from one team to the next. A session ends at 120 seconds, so any longer piece needs a written record of what each world held so the next session can pick up the thread. The person who keeps that record, the continuity supervisor of film sets, becomes the keeper of the work. The angle tells producers which existing crew role gains weight.",
+    "rests_on": null,
+    "run_id": "2030102341",
+    "id": "wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee#fe13663dee40",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Two minutes as a new form, like the side of a record Each session can run for up to 120 seconds, and that hard cap behaves like a container that shapes the art made for it. Musicians wrote songs to fit the length of a record side, and festivals could commission 'world singles' written to fit 120 seconds, with a beginning, a turn and an ending. The angle asks programmers and labels which forms will be born from the cap rather than which games will be squeezed into it.",
+    "rests_on": null,
+    "run_id": "2030102341",
+    "id": "wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee#3e105b2cd427",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Cut before it drifts: editors become stability engineers Abductive premise: if a world only had to hold together for under a minute, drift would barely matter. You can make that true on purpose by building a piece from short sessions with hard cuts before the 60-second mark, the way a film editor hides a weak take. Shot length becomes a technical safeguard as well as a rhythm choice, so editors and directors who think in cuts hold a skill game teams may lack.",
+    "rests_on": null,
+    "run_id": "2030102341",
+    "id": "wed/5675e3e4-3420-45a2-bc45-9e9cbd5902ee#f93524b0301b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/076c5675-4aee-4ad0-b400-6b10188fdb59": [
+   {
+    "lens": "own",
+    "text": "iZotope's Nectar 5 transcribes a sung vocal into lyrics in the edit window, so a producer selects a single word and adds up to seven effects to it.",
+    "rests_on": "MusicRadar, 24 Nov 2026: \"Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.\"; \"This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.\"; introductory price $179 until 7 December, then $249.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#39cbb1716cf1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A vocal plugin has a price that changes on a date: buy before the cut-off and you save $70 on a tool that now does a job singers used to pay a mix engineer for.",
+    "rests_on": "introductory price $179 until 7 December, then $249",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#d74dbdd88e6e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The plugin turns a vocal into words on screen, so a singer can find and treat a single sung word by reading it rather than by scrubbing through a waveform.",
+    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#90bc00a859f1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The promise is a chain built for your voice, but it hears only part of the take, so whatever happens in the rest of the song is a guess based on that one section.",
+    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#5417987d1917",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A vocal plugin now types out the lyrics for you, which means the engineer may finally learn what the singer has been mumbling for the last six takes.",
+    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#82628ce95b99",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The new Nectar listens to only part of your vocal and then builds a whole effects chain around it. That is still more listening than most demos get.",
+    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#95dcc78d9815",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The tool that tunes your voice also has its own key change: $179 until 7 December, then up to $249.",
+    "rests_on": "introductory price $179 until 7 December, then $249",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#1961cd5686e2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Before a vocal plugin changes a single note of your heartfelt chorus, it types up the lyrics for you, like a stenographer at the session.",
+    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#8bc86bba1afb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The mixing tool needs to hear only part of your vocal to decide how all of it should be processed. Engineers spend years building up that kind of confidence.",
+    "rests_on": "This AI-powered mixing tool listens to a portion of your vocal and designs a customized processing chain to match it.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#ea21d21e6665",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Music software has finally learned to read lyrics, mainly so it can put reverb on the one word you kept mumbling.",
+    "rests_on": "Open up Moments on a vocal recording and the plugin will transcribe the lyrics automatically in the edit window.",
+    "id": "wed/076c5675-4aee-4ad0-b400-6b10188fdb59#73fa93d6cd94",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
      "status": "accepted"
     }
    }
@@ -2340,116 +2379,6 @@
     }
    }
   ],
-  "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b": [
-   {
-    "lens": "own",
-    "text": "Tor pulled the cover of Ilona Andrews's new novel after learning generative AI was used to make it, though the authors' contract and Tor's art contracts both forbid it.",
-    "rests_on": "Publishers Weekly, 24 Nov 2026: \"Tor takes full responsibility for the breakdown in our review process,\" with its policies and contracts with cover artists prohibiting generative AI; Ilona Andrews: \"We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.\"",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ab4dbf6aa815",
-    "judge": {
-     "originality": 0.0,
-     "usefulness": 5.0,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Both the author and the publisher had written no-AI clauses, and the cover still got through, which shows that a clause on paper is a promise, not a check.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2ea985f0eb50",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The publisher blames its review step rather than the rule, so the weak point for illustrators is who looks at the art before it is printed, not what the contract says.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2aedbeed3311",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Cover artists sign contracts that ban generative AI, so when a cover with AI in it gets through, the money that should protect human illustration has bought a promise and nothing more.",
-    "rests_on": "policies and contracts with cover artists prohibiting generative AI",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ae9c9a68978a",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "The cover had to get past two separate no-AI clauses, one in the author's contract and one in the artist's, and it got past both.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#943e1e39420e",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Tor's own policy banned generative AI on its covers, so the rule was already written down. Nobody checked the cover against it.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#9823b143513c",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The author had a no-AI clause in her contract and the publisher had one in its art contracts. That is two separate bans on the same thing, and the cover still came out with generative AI on it.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#074536fc27fb",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The rule against AI covers was already written. The part that broke, by the publisher's own account, was the step meant to check that the rule was followed.",
-    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2678627a6ce8",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Two contracts said no AI, the review said fine, and the people who caught it were the comments under the reveal post.",
-    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
-    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#6b173dbb5c11",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "accepted"
-    }
-   }
-  ],
   "fri/46dd71d0-6787-4bda-bd6c-b0e2bc4abca2": [
    {
     "lens": "own",
@@ -2580,6 +2509,116 @@
      "originality": 5.0,
      "usefulness": 5.0,
      "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b": [
+   {
+    "lens": "own",
+    "text": "Tor pulled the cover of Ilona Andrews's new novel after learning generative AI was used to make it, though the authors' contract and Tor's art contracts both forbid it.",
+    "rests_on": "Publishers Weekly, 24 Nov 2026: \"Tor takes full responsibility for the breakdown in our review process,\" with its policies and contracts with cover artists prohibiting generative AI; Ilona Andrews: \"We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.\"",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ab4dbf6aa815",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Both the author and the publisher had written no-AI clauses, and the cover still got through, which shows that a clause on paper is a promise, not a check.",
+    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2ea985f0eb50",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The publisher blames its review step rather than the rule, so the weak point for illustrators is who looks at the art before it is printed, not what the contract says.",
+    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2aedbeed3311",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Cover artists sign contracts that ban generative AI, so when a cover with AI in it gets through, the money that should protect human illustration has bought a promise and nothing more.",
+    "rests_on": "policies and contracts with cover artists prohibiting generative AI",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#ae9c9a68978a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The cover had to get past two separate no-AI clauses, one in the author's contract and one in the artist's, and it got past both.",
+    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#943e1e39420e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Tor's own policy banned generative AI on its covers, so the rule was already written down. Nobody checked the cover against it.",
+    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#9823b143513c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The author had a no-AI clause in her contract and the publisher had one in its art contracts. That is two separate bans on the same thing, and the cover still came out with generative AI on it.",
+    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#074536fc27fb",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The rule against AI covers was already written. The part that broke, by the publisher's own account, was the step meant to check that the rule was followed.",
+    "rests_on": "Tor takes full responsibility for the breakdown in our review process",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#2678627a6ce8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Two contracts said no AI, the review said fine, and the people who caught it were the comments under the reveal post.",
+    "rests_on": "We have a no-AI clause in our contract. Tor also has a no-AI clause in their art contracts.",
+    "id": "fri/b38a7a98-50b4-4608-bf8e-b99d8181ac7b#6b173dbb5c11",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
      "status": "accepted"
     }
    }
@@ -4338,5 +4377,5 @@
   ]
  },
  "unread": [],
- "at": "2026-11-28T16:03:49+00:00"
+ "at": "2026-11-29T01:47:39+00:00"
 }
