@@ -393,9 +393,12 @@ const slam: Draw = (props, frame) => {
 }
 
 import {houseCaptions} from '../v5/HouseCaptions'
+import { DEPTH_STYLES } from './depth'
 
 export const THEMES: Record<Exclude<CaptionThemeName, 'art-directed'>, Draw> = {
   'house-v5': houseCaptions,
   pop, karaoke, 'kinetic-01': kinetic01, 'kinetic-02': kinetic02, hustle, grape, beast, poppin, aarit, 'soft-ai': softAi,
   'gaming-stream': gaming, 'simple-one-word': oneWord, podcast, cinematic, slam, ...STYLES,
+  // A depth style's name draws only its front roles here; FormatMaster draws the behind role under his matted subject.
+  'depth-split': DEPTH_STYLES['depth-split'].front, 'depth-dek': DEPTH_STYLES['depth-dek'].front, 'depth-chip': DEPTH_STYLES['depth-chip'].front,
 }

@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import math
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path, PureWindowsPath
 
@@ -630,7 +633,7 @@ def grammar_title(cut: dict, moment: dict, mode: str | None = None) -> dict:
     beats = cut.get('beats') or []
     # Every staged cut holds the lockup to the lock (the coordinator's 20 Nov recipe samples held it 4 to 8 s full frame
     # and tripped the plain-dark-band guard), not only a cut whose beats carry their shot types.
-    if not beats or not (all(b.get('shot') for b in beats) or mode in ('band', 'stage', 'pillar', 'anchor')):
+    if not beats or not (all(b.get('shot') for b in beats) or mode in ('band', 'stage', 'pillar', 'anchor', 'canvas')):
         return {}
     last = max(w['atFrame'] for w in moment['words'])
     moment['toFrame'] = min(moment['toFrame'], last + TITLE_FULL_MAX_FRAMES)
@@ -673,7 +676,7 @@ def _params(params: dict, source) -> dict:
 
 def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Path, *, report: dict | None = None,
                 edl: dict | None = None, take_frame: dict | None = None, faces: dict | None = None,
-                matte: dict | str | None = 'auto') -> dict:
+                matte: dict | str | None = 'auto', matte_engine: str | None = None) -> dict:
     """Return EngineRenderProps without writing files or changing the spec.
 
     With an EDL from ve conform (already through its F09 lint), the source edits are applied: the words are the
@@ -1019,6 +1022,9 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         props['ingredients'] = ingredients
     if 'sound' in (spec.get('style') or {}):
         props['audio']['sfx'] = sound_props(spec, props, assets_dir)
+    finish = finish_props(spec)
+    if finish:
+        props['finish'] = finish
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
         if layout not in LAYOUTS:
@@ -1029,7 +1035,7 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         if layout == 'anchor' and spec['cuts'][cut_id]['aspect'] != '9:16':
             raise ValueError('style.layout anchor is 9:16 only until a good wide face-as-frame cut is measured '
                              '(docs/ve/INGREDIENTS.md, "Shot grammar")')
-        props['layout'] = {'mode': layout}
+        props['layout'] = {'mode': layout, **canvas_layout(spec, cut_id, layout, take_frame)}
         # A cut whose every beat carries its shot type is drawn by the shot grammar (Ruling, Krish, 2026-11-20: one staging
         # per cut): its graphics-only beats stay in the staging's panel with his face on screen, except an anchor cut's plates.
         if cut['beats'] and all(b.get('shot') for b in cut['beats']):
@@ -1043,22 +1049,42 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     from . import depth as depth_mod  # noqa: PLC0415
     record = matte
     if matte == 'auto':
-        record = None
-        if props.get('segments') and len(props['segments']) == 1:
-            from . import matte as matte_mod  # noqa: PLC0415
-            record = matte_mod.cached(props['segments'][0]['src'])
+        record = auto_matte(props, matte_engine)
     depth_problems = depth_mod.apply(props, spec, cut_id, rows, record, assets_dir, take_frame)
     if report is not None and (record or depth_problems):
         report['depth'] = {'matte': (record or {}).get('subject_sha256'), 'items': len(props.get('depth') or []),
                            'title_behind': bool((props.get('titleMoment') or {}).get('behind'))}
     if depth_problems:
         raise ValueError('; '.join(depth_problems))
+    # Canvas (his third reference, 29 Nov 2026) cuts him out over a designed ground, so it needs the subject matte and the
+    # face track that keeps the devices and the captions off his face; the echo grid is drawn from his own frames.
+    if layout == 'canvas':
+        if not props.get('matte'):
+            raise ValueError('style.layout canvas cuts him out of his wall over a designed ground, which needs the subject matte '
+                             'of his take: run `ve matte` (nothing is generated or spent)')
+        if not faces:
+            raise ValueError('style.layout canvas needs the face track of his take, so nothing is drawn over his face: run '
+                             '`ve faces`')
+        ground = props['layout'].get('ground') or {}
+        if ground.get('kind') == 'echo-grid':
+            ground['tiles'] = echo_tiles(record, ((props.get('segments') or [{}])[0]).get('src'), assets_dir)
+    # Depth captions cross his head (Krish's references, 29 Nov 2026): anchor and canvas only, and only with the matte.
+    from . import depth_captions  # noqa: PLC0415
+    deep = depth_captions.is_depth(props.get('captionTheme'))
+    if deep:
+        allowed = depth_captions.settings()['stagings']
+        if layout not in allowed:
+            raise ValueError(f"caption theme {props['captionTheme']} sets type behind his head, which needs a staging that shows "
+                             f"his head whole over his wall or a ground ({', '.join(allowed)}), not {layout or 'the house staging'}")
+        if not props.get('matte'):
+            raise ValueError(f"caption theme {props['captionTheme']} sets a line behind his head through the subject matte of his "
+                             'take: run `ve matte` (nothing is generated or spent)')
     # Impact zoom (Krish, 2026-11-26: "Zoom for impact ... classy and subtle rather than too aggressive"): a small push
     # onto his face on the cut's most impactful words, on the take layer only, planned and measured by velib/impact.py
     # from config/ve/impact-zoom.json. Planned before the keep-out, so the keep-out grows with the pushed face.
     from . import impact as impact_mod  # noqa: PLC0415
-    planned = impact_mod.plan(spec, cut_id, rows, words, props, edl=edl, faces=faces, take_frame=take_frame, fps=FPS,
-                              report=report)
+    planned = None if impact_banned(props) else impact_mod.plan(spec, cut_id, rows, words, props, edl=edl, faces=faces,
+                                                                 take_frame=take_frame, fps=FPS, report=report)
     if planned:
         props['impact'] = planned
         impact_problems = impact_mod.problems(props)
@@ -1067,7 +1093,13 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # Nothing is drawn over his face (Krish, 2026-11-19: "the card generates over my face"): the face keep-out per beat from
     # the take's face track (faces: take -> its boxes, velib/keepout.py), and a refusal of anything compile places on it.
     from . import keepout  # noqa: PLC0415
-    face_problems, face_report = keepout.apply(props, spec, cut_id, edl=edl, tracks=faces, take_frame=take_frame)
+    if deep:
+        keeps = keepout.beat_keeps(props, spec, cut_id, edl=edl, tracks=faces, take_frame=take_frame)
+        caption_problems = depth_captions.apply(props, record, keeps, take_frame)
+        if caption_problems:
+            raise ValueError('; '.join(caption_problems))
+    face_problems, face_report = keepout.apply(props, spec, cut_id, edl=edl, tracks=faces, take_frame=take_frame,
+                                               record=record if props.get('matte') else None)
     if report is not None:
         report['face_keepout'] = face_report
     if face_problems:
@@ -1084,8 +1116,26 @@ TRANSITIONS = ('cut', 'whip', 'push', 'zoom-through', 'flash', 'punch', 'crossfa
 CAMERAS = ('none', 'drift', 'phased', 'punch')
 # The handovers whose exit can lead their entrance (style.transitions.lead, 15 Nov 2026): the ones that travel.
 LEAD_TRANSITIONS = ('whip', 'push', 'zoom-through', 'punch')
-LAYOUTS = ('house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor')
+LAYOUTS = ('house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor', 'canvas')
+# The canvas staging's grounds (kit/canvasGround.tsx) and the type wall's longest word.
+CANVAS_GROUNDS = ('type-wall', 'echo-grid')
+GROUND_WORD_MAX = 12
 WIDE_ASPECTS = ('16:9',)
+
+
+FINISH_KEYS = ('lift', 'vignette', 'glow')
+
+
+def finish_props(spec: dict) -> dict | None:
+    """props.finish from style.finish (treatments/Finish.tsx; treatments.json finish-classy): his take a touch brighter and
+    less saturated, a soft vignette and a cream glow on hero type, each on its own flag. No blur and no rim light."""
+    finish = (spec.get('style') or {}).get('finish')
+    if finish is None:
+        return None
+    if not isinstance(finish, dict) or set(finish) - set(FINISH_KEYS) or not all(isinstance(v, bool) for v in finish.values()):
+        raise ValueError(f"style.finish takes only {', '.join(FINISH_KEYS)}, each true or false")
+    on = {k: True for k in FINISH_KEYS if finish.get(k)}
+    return on or None
 
 
 def cut_layout_mode(spec: dict, cut_id: str, take_frame: dict | None = None) -> str | None:
@@ -1107,6 +1157,82 @@ def default_layout(spec: dict, cut_id: str, take_frame: dict | None = None) -> s
     if isinstance(frame, dict) and frame.get('width') and frame.get('height') and frame['height'] > frame['width']:
         return 'pillar'
     return None
+
+
+def canvas_layout(spec: dict, cut_id: str, layout: str, take_frame: dict | None = None) -> dict:
+    """props.layout's ground and tallTake for a canvas cut: the ground the spec names (style.layout.ground, a type wall
+    when it names none), and whether a 16:9 cut is over a vertical take (kit/staging.ts draws it in the middle with a
+    flank either side). Any other staging takes no ground."""
+    ground = ((spec.get('style') or {}).get('layout') or {}).get('ground')
+    if layout != 'canvas':
+        if ground and ((spec.get('style') or {}).get('layout') or {}).get('mode') == layout:
+            raise ValueError(f'style.layout.ground is the canvas staging\'s designed ground; {layout} draws none')
+        return {}
+    ground = dict(ground or {'kind': 'type-wall'})
+    if ground.get('kind') not in CANVAS_GROUNDS:
+        raise ValueError(f"style.layout.ground.kind {ground.get('kind')} is not one of {', '.join(CANVAS_GROUNDS)}")
+    if ground.get('word') is not None:
+        word = str(ground['word']).strip().upper()
+        if not word or len(word) > GROUND_WORD_MAX:
+            raise ValueError(f'style.layout.ground.word "{ground["word"]}" is set in Anton across the frame: one to '
+                             f'{GROUND_WORD_MAX} characters')
+        ground['word'] = word
+    out = {'ground': ground}
+    if spec['cuts'][cut_id]['aspect'] in WIDE_ASPECTS:
+        frame = take_frame if take_frame is not None else takes.cut_frame(spec, cut_id, None)[1]
+        out['tallTake'] = bool(isinstance(frame, dict) and frame.get('width') and frame.get('height')
+                               and frame['height'] > frame['width'])
+    return out
+
+
+def auto_matte(props: dict, engine: str | None) -> dict | None:
+    """The cached matte of a one-segment cut's take, from the engine the cut's `ve matte` note names (ve compile passes it),
+    so compile reads the same matte ve lint checked; with no note, the cache's own order."""
+    if not props.get('segments') or len(props['segments']) != 1:
+        return None
+    from . import matte as matte_mod  # noqa: PLC0415
+    return matte_mod.cached(props['segments'][0]['src'], engine=engine)
+
+
+def echo_tiles(record: dict | None, take_src: str | None, assets_dir) -> list[str]:
+    """The echo grid's tiles, staged beside the take in the assets folder: the matte's own (`ve matte --echo`), else made
+    now from the take and its matte (matte.echo_tiles). Refused when neither can be had."""
+    from . import matte as matte_mod  # noqa: PLC0415
+    tiles = list((record or {}).get('echo_tiles') or [])
+    if not tiles and take_src and record and record.get('dir') and hasattr(matte_mod, 'echo_tiles'):
+        folder = Path(record['dir'])
+        try:
+            made = matte_mod.echo_tiles(take_src, folder / 'echo', matte_media=folder / 'matte.mp4')
+            tiles = list(made.get('paths') or [])
+        except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+            raise ValueError(f'style.layout.ground echo-grid needs the echo tiles of his take, which could not be made '
+                             f'({error}); run `ve matte --echo`') from error
+    if not tiles or not take_src:
+        raise ValueError('style.layout.ground echo-grid needs the echo tiles of his take: run `ve matte --echo`')
+    target = Path(take_src).with_name(Path(take_src).stem + '.echo')
+    if not target.resolve().is_relative_to(Path(assets_dir).resolve()):
+        raise ValueError('the echo tiles must sit in the assets folder')
+    target.mkdir(parents=True, exist_ok=True)
+    out = []
+    for tile in tiles:
+        src, dst = Path(tile), target / Path(tile).name
+        if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
+            dst.unlink(missing_ok=True)
+            try:
+                os.link(src, dst)
+            except OSError:
+                shutil.copyfile(src, dst)
+        out.append(str(dst))
+    return out
+
+
+def impact_banned(props: dict) -> bool:
+    """No impact push on a staging or caption theme config/ve/impact-zoom.json bans (canvas and the depth captions, for
+    now: the push scales his take, never the matted subject over it)."""
+    from . import impact as impact_mod  # noqa: PLC0415
+    beats = impact_mod.load()['beats']
+    return ((props.get('layout') or {}).get('mode') in beats.get('ban_staging_modes', [])
+            or props.get('captionTheme') in beats.get('ban_caption_themes', []))
 
 
 def caption_props(spec: dict) -> dict:

@@ -258,5 +258,35 @@
       "Only a real hero word turns the box mint"
     ]
   },
-  "house-v5": {"name": "House v5", "line": "Fraunces phrases over an ink burn, with the spoken word in mint.", "rules": ["Two to five words per page", "Sentence case, Fraunces 500"]}
+  "house-v5": {"name": "House v5", "line": "Fraunces phrases over an ink burn, with the spoken word in mint.", "rules": ["Two to five words per page", "Sentence case, Fraunces 500"]},
+  "depth-split": {
+    "name": "Depth: split line",
+    "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+    "rules": [
+      "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+      "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+      "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
+      "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+    ]
+  },
+  "depth-dek": {
+    "name": "Depth: word and dek",
+    "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+    "rules": [
+      "From Krish's references (29 Nov): \"VERTICAL framing\"",
+      "Only on the anchor and canvas stagings, and only with his subject matte",
+      "The italic word sits below his chin, never on his face",
+      "Fraunces italic is the only serif; there is no script face"
+    ]
+  },
+  "depth-chip": {
+    "name": "Depth: kicker, hero and chip",
+    "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+    "rules": [
+      "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+      "Only on the anchor and canvas stagings, and only with his subject matte",
+      "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+      "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+    ]
+  }
 }

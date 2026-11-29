@@ -117,7 +117,7 @@ def held_line(cut: str, floor: list[str]) -> str:
 
 # ----------------------------------------------------------------------------------------------------- dead panel lint
 
-STAGINGS = ('band', 'stage', 'tray', 'pillar', 'anchor')
+STAGINGS = ('band', 'stage', 'tray', 'pillar', 'anchor', 'canvas')
 DEAD_PANEL_S = 1.5
 WORDS_PER_SECOND = 2.6          # Krish's measured read rate (velib.lint), before ingest gives real times
 NOT_CONTENT = {'stamp'}          # a stamp labels a hero card; it never fills a panel alone (motion.stamp_not_hero)
@@ -161,7 +161,8 @@ def dead_panel_lints(spec: dict, directory: Path | None = None) -> list[str]:
     out = []
     for cut_id, cut in spec['cuts'].items():
         mode = staging_mode(spec, cut_id, directory)
-        if mode is None or mode == 'anchor' or cut_id in figure_cuts:   # an anchor's frame is his take: no panel to fill
+        # an anchor's frame is his take and a canvas's is a designed ground under him: no panel to fill
+        if mode is None or mode in ('anchor', 'canvas') or cut_id in figure_cuts:
             continue
         seen: set[str] = set()   # content objects already on screen, carried from an earlier beat
         for index, beat in enumerate(cut['beats']):
@@ -262,6 +263,17 @@ def recipe_lints(spec: dict, directory: Path | None = None, *, today: str | None
     if theme and theme not in allowed:
         out.append(f'floor.recipe_captions style.captions.theme: {theme} is not one of recipe {name}\'s caption styles '
                    f'({", ".join(allowed) or "its own word build only"}); captions come only from the recipe')
+    # The new looks (Krish's references, 29 Nov 2026) reach a real piece only through a recipe that names them: the canvas
+    # staging through the recipe's layout, the finish through the recipe's finish.
+    layout = style.get('layout') or {}
+    modes = {layout.get('mode'), *(layout.get('cuts') or {}).values()}
+    if 'canvas' in modes and 'canvas' not in (r.get('layout') or {}).values():
+        out.append(f'floor.recipe_layout style.layout: canvas is not a staging recipe {name} names; the canvas staging comes '
+                   'only from a recipe that names it once Krish rates it, or the piece\'s one experiment')
+    finish = style.get('finish')
+    if isinstance(finish, dict) and any(finish.values()) and not r.get('finish'):
+        out.append(f'floor.recipe_finish style.finish: recipe {name} names no finish; the finish comes only from a recipe '
+                   'that names it once Krish rates it, or the piece\'s one experiment')
     kinds = r.get('generated_kinds') or []
     for asset in spec.get('assets', []):
         if asset.get('origin') == 'generated' and asset.get('kind') not in kinds:

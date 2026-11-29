@@ -42,7 +42,7 @@ def plan_cut(spec: dict, cut_id: str, mode: str) -> list[str]:
     """Write `shot` on every beat of one cut (in place) and return what changed."""
     body = grammar.body_shot(mode)
     if body is None:
-        raise ValueError(f'cut {cut_id} is drawn with {mode or "no staging"}: pick band, stage or anchor for it at the lock '
+        raise ValueError(f'cut {cut_id} is drawn with {mode or "no staging"}: pick band, stage, anchor or canvas for it at the lock '
                          '(style.layout.mode, or style.layout.cuts for this cut) before planning shots')
     if mode == 'anchor' and spec['cuts'][cut_id]['aspect'] != '9:16':
         raise ValueError(f'cut {cut_id}: anchor is 9:16 only until a good wide face-as-frame cut is measured')

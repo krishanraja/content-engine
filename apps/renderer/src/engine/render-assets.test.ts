@@ -54,6 +54,21 @@ it('refuses a registry symlink escaping assets/logos', async () => {
   await expect(stage()).rejects.toThrow(/escapes assets\/logos/)
 })
 
+it('stages a canvas echo grid\'s tiles from absolute paths, like the matte they come from', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 've-tiles-test-'))
+  temporary.push(root)
+  await mkdir(path.join(root, 'public'))
+  await mkdir(path.join(root, 'take.echo'))
+  const tiles = ['a.png', 'b.png'].map(name => path.join(root, 'take.echo', name))
+  for (const tile of tiles) await writeFile(tile, tile)
+  const props = { brand: {}, audio: { stem: { src: 'https://example.test/stem.wav' }, sfx: [] }, segments: [], objects: [],
+    layout: { mode: 'canvas', ground: { kind: 'echo-grid', tiles: [...tiles] } } }
+  await stageRenderAssets(props, path.join(root, 'props.json'), path.join(root, 'public'), root)
+  expect(props.layout.ground.tiles).toEqual(['/public/asset-0.png', '/public/asset-1.png'])
+  expect((await readdir(path.join(root, 'public'))).sort()).toEqual(['asset-0.png', 'asset-1.png'])
+  expect(await readFile(path.join(root, 'public', 'asset-1.png'), 'utf8')).toBe(tiles[1])
+})
+
 it('drives REMOTION_BROWSER, else an installed headless shell, else lets Remotion choose', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 've-browser-test-'))
   temporary.push(root)

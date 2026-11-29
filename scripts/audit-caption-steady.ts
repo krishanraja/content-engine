@@ -22,7 +22,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { CAPTION_THEMES } from '../apps/renderer/src/engine/captions/names'
+import { CAPTION_THEMES, isDepthTheme } from '../apps/renderer/src/engine/captions/names'
+import { DEPTH_STYLES } from '../apps/renderer/src/engine/captions/depth'
 import { THEMES } from '../apps/renderer/src/engine/captions/themes'
 import { ArtDirectedCaption } from '../apps/renderer/src/engine/chrome/ArtDirectedCaption'
 import { EngineRenderPropsSchema } from '../apps/renderer/src/engine/props'
@@ -39,7 +40,10 @@ const PER = 8, AFTER = 3, MOVES_PX = 100
 const base = EngineRenderPropsSchema.parse(fixture)
 const pages = WORDS.map((text, i) => ({ fromFrame: i * PER, toFrame: (i + 1) * PER, words: [{ text, atFrame: i * PER }], swipeIndex: EMPHASISED.has(i) ? 0 : null }))
 const propsFor = (theme: string) => ({ ...base, fps: 30 as const, captionTheme: theme as never, captionPlacement: 'lower' as const, captions: pages })
-const draw = (theme: string, frame: number) => theme === 'art-directed' ? ArtDirectedCaption({ props: propsFor(theme), frame }) : (THEMES as any)[theme](propsFor(theme), frame)
+// A depth style sets its page across two layers (captions/depth): the role behind his head and the roles in front.
+const draw = (theme: string, frame: number) => theme === 'art-directed' ? ArtDirectedCaption({ props: propsFor(theme), frame })
+  : isDepthTheme(theme) ? [DEPTH_STYLES[theme].behind(propsFor(theme) as never, frame), (THEMES as any)[theme](propsFor(theme), frame)]
+  : (THEMES as any)[theme](propsFor(theme), frame)
 
 const fontDir = join(ROOT, 'apps/renderer/src/house')
 const fontCss = readFileSync(join(fontDir, 'fonts.css'), 'utf8')

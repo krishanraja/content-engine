@@ -31,6 +31,9 @@
   python scripts/ve.py lab sample --layer motion|captions --module <id> --drive-id <ID> [--clip <the render>]   a sample for Pick a style
   python scripts/ve.py lab stills [--only <looks>] [--take <pinned take> --brand-dir <dir>]   one 540x960 still per style
   python scripts/ve.py lab still treatment|motion|captions <id> --drive <ID> [--file <the jpg>]   the still the board shows on hover
+  python scripts/ve.py lab looks [--only <id,...>] [--scale <s>]   each look of the bank as a 5 s mock on his newest take
+  python scripts/ve.py lab reel [--out <folder>]   one reel of a lab or looks folder, a label card before each clip
+  python scripts/ve.py looks   the looks catalogue: stagings, caption styles, finishes and recipes, each with its sample
   python scripts/ve.py sfx approve --id <id> --words "<his words>" --on <date> --audition <ve>/sfx-audition.json | sfx stage --assets-dir <dir>
   python scripts/ve.py brief <piece> [--cut <cut>]   one brief per plate, with card fields; never dispatches
   python scripts/ve.py file <piece> --subject <text>  READY cuts to the archive and the post's 3 Video folder
@@ -1372,6 +1375,17 @@ def cmd_lab(args) -> int:
     from velib import lab
     try:
         cfg = lab.config()
+        args.only = [name for given in args.only or [] for name in given.split(',') if name] or None
+        if args.action in ('looks', 'reel'):
+            out = Path(args.out) if args.out else ROOT / lab.looks_settings(cfg).get('out', '.cache/ve/lab/looks')
+            if args.action == 'looks':
+                manifest = lab.render_looks(cfg, args.only, args.scale, out=out)
+                for look in manifest['looks']:
+                    print(f"ve lab looks: {look['id']}: {out / look['file']} ({look['engine']} matte)")
+                print(f've lab looks: watch each at full size; ve lab reel --out {out} joins them, a label card before each')
+                return 0
+            print(f've lab: {lab.reel(out)}\nve lab: {lab.sheet(out)}')
+            return 0
         out = Path(args.out) if args.out else lab.CACHE / lab.engine_id()
 
         def render_looks():
@@ -1433,7 +1447,8 @@ def cmd_lab(args) -> int:
             return 0
         if args.action == 'sample':
             if not (args.layer and args.module and args.drive_id):
-                raise ValueError('sample needs --layer motion|captions, --module <the style> and --drive-id <its file in Drive> [--clip <the render>]')
+                raise ValueError('sample needs --layer motion|captions|staging|finish, --module <the style> and --drive-id <its file in Drive> '
+                                 '[--clip <the render>]')
             lab.record_sample(args.layer, args.module, args.drive_id, Path(args.clip) if args.clip else None)
             print(f've lab: {args.layer} {args.module} is the sample Pick a style shows (config/ve/style-samples.json)')
             return 0
@@ -1445,6 +1460,35 @@ def cmd_lab(args) -> int:
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         print(f've lab: {error}', file=sys.stderr)
         return 1
+
+
+def cmd_looks(args) -> int:
+    """One joined catalogue of the looks bank (velib/lab.py catalogue): each staging and aspect, caption style, finish
+    and recipe, its status, its sample's Drive id or what waits for one, and Krish's verdict."""
+    from velib import lab
+    try:
+        doc = lab.catalogue()
+    except (OSError, ValueError, KeyError) as error:
+        print(f've looks: {error}', file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(doc, indent=1, ensure_ascii=False))
+        return 0
+
+    def line(row, label):
+        sample = f"sample {row['drive_id']}" if row.get('drive_id') else f"waiting: {row.get('waiting') or 'no note'}"
+        return f"  {label:24} {row['status']:10} {sample}\n  {'':24} verdict: {row.get('verdict') or 'none yet'}"
+    print('Stagings (config/ve/shot-grammar.json)')
+    print('\n'.join(line(r, r['id']) for r in doc['stagings']))
+    print('Caption styles (config/caption-themes.json)')
+    print('\n'.join(line(r, r['id']) for r in doc['captions']))
+    print('Finishes (config/ve/treatments.json)')
+    print('\n'.join(line(r, r['id']) for r in doc['finishes']))
+    print('Recipes (config/ve/recipes)')
+    for r in doc['recipes']:
+        print(f"  {r['id']:24} {r['status']:10} {r['staging'] or '':8} {', '.join(r['caption_themes'])}"
+              + (f"\n  {'':24} verdict: {r['verdict']}" if r['verdict'] else ''))
+    return 0
 
 
 def _bound_post_folder(spec):
@@ -1811,7 +1855,10 @@ def cmd_compile(args) -> int:
     ve = verdict.ve_dir(Path(args.spec))
     faces = {take: found for take in (sorted(edl['takes']) if edl is not None else [spec['cuts'][args.cut]['take']])
              if (found := keepout.track(ve, take)) is not None}
-    props = compile_cut(spec, args.cut, words, args.assets_dir, report=report, edl=edl, take_frame=take_frame, faces=faces)
+    from velib.grammar import matte_record
+    note = matte_record(ve, args.cut)
+    props = compile_cut(spec, args.cut, words, args.assets_dir, report=report, edl=edl, take_frame=take_frame, faces=faces,
+                        matte_engine=(note or {}).get('engine'))
     if not faces:
         print('ve compile: no face track for this cut\'s take: nothing was kept off his face (run ve faces)')
     report['take_frame'] = {'source': frame_source, **(take_frame or {})}
@@ -2403,9 +2450,10 @@ def cmd_shots(args) -> int:
 
 
 def cmd_matte(args) -> int:
-    """The subject matte of a cut's picture, cached by its sha256 (velib/matte.py; shot grammar step 5): offline, MediaPipe's
-    bundled model, nothing generated or spent. Writes matte.<cut>.json beside the spec, which ve lint (grammar.depth)
-    reads; compile finds the cached subject by the picture's bytes."""
+    """The subject matte of a cut's picture, cached by its sha256 and engine (velib/matte.py; shot grammar step 5): offline,
+    MediaPipe's bundled model or RVM's pinned weights (--engine; default config/ve/matte.json), nothing generated or
+    spent. Writes matte.<cut>.json beside the spec, which ve lint (grammar.depth) reads; compile finds the cached subject
+    by the picture's bytes. --echo also writes the echo tiles for the canvas echo-grid ground."""
     from velib import matte, takes, verdict
     spec_path = Path(args.spec)
     spec = load_json(spec_path)
@@ -2424,16 +2472,20 @@ def cmd_matte(args) -> int:
                 return 1
             picture = Path(record['media']['path'])
         try:
-            found = matte.run_ensure(picture)
-        except (ImportError, RuntimeError, ValueError, OSError) as error:
+            found = matte.run_ensure(picture, engine=args.engine, echo=args.echo)
+        except (ImportError, RuntimeError, ValueError, OSError, subprocess.SubprocessError) as error:
             print(f've matte: {error}', file=sys.stderr)
             return 1
-        note = {'cut': cut_id, 'picture': str(picture), 'picture_sha256': found['take_sha256'],
+        solid = found.get('head_solid') or []
+        note = {'cut': cut_id, 'picture': str(picture), 'picture_sha256': found['take_sha256'], 'engine': found['engine'],
                 'subject_sha256': found['subject_sha256'], 'model_sha256': found['model_sha256'], 'frames': found['frames'],
+                'downsample_ratio': found.get('downsample_ratio'), 'head_solid_min': min(solid) if solid else None,
                 'mean_edge_confidence': found['mean_edge_confidence'], 'status': found['status']}
+        if found.get('echo_tiles'):
+            note['echo_tiles'] = found['echo_tiles']
         out = write_json(directory / f'matte.{cut_id}.json', note)
-        print(f"ve matte: {cut_id}: {found['frames']} frames, {'cached' if found.get('cached') else 'made'}, subject "
-              f"{found['subject_sha256'][:16]} -> {out}")
+        print(f"ve matte: {cut_id}: {found['engine']}, {found['frames']} frames, "
+              f"{'cached' if found.get('cached') else 'made'}, subject {found['subject_sha256'][:16]} -> {out}")
     return 0
 
 
@@ -2643,6 +2695,8 @@ def main() -> int:
     p.set_defaults(fn=cmd_shots)
     p = sub.add_parser('matte', help="the subject matte of a cut's picture, cached by its sha256 (offline; shot grammar step 5)")
     p.add_argument('spec'); p.add_argument('--cut'); p.add_argument('--picture', help='the file the cut plays (default: its take)')
+    p.add_argument('--engine', choices=('mediapipe', 'rvm'), help='the matte engine (default: config/ve/matte.json)')
+    p.add_argument('--echo', action='store_true', help='also write the echo tiles (canvas echo-grid ground)')
     p.set_defaults(fn=cmd_matte)
     p = sub.add_parser('expect', help='write expect.md: at most six lines of what this cut will and will not do')
     p.add_argument('spec'); p.set_defaults(fn=cmd_expect)
@@ -2755,16 +2809,19 @@ def main() -> int:
     p.add_argument('--audition', help="the piece's sfx-audition.json he heard the sound in")
     p.set_defaults(fn=cmd_sfx)
     p = sub.add_parser('lab', help='every drawable style and caption look on one window of his pinned take, outside any piece')
-    p.add_argument('action', choices=('render', 'diff', 'record', 'verdict', 'sample', 'stills', 'still', 'covers'))
+    p.add_argument('action', choices=('render', 'diff', 'record', 'verdict', 'sample', 'stills', 'still', 'covers', 'looks', 'reel'))
     p.add_argument('target', nargs='*', metavar='NAME', help='still: the layer (treatment, motion or captions) and the id')
     p.add_argument('--take'); p.add_argument('--brand-dir'); p.add_argument('--out'); p.add_argument('--against')
-    p.add_argument('--layer', choices=('motion', 'captions'))
+    p.add_argument('--layer', choices=('motion', 'captions', 'staging', 'finish'))
     p.add_argument('--drive-id', '--drive', dest='drive_id', help='its file id in Drive'); p.add_argument('--clip')
     p.add_argument('--file', help='still: the jpg filed in Drive (the lab\'s, for motion and captions)')
-    p.add_argument('--scale', type=float); p.add_argument('--only', nargs='+')
+    p.add_argument('--scale', type=float); p.add_argument('--only', nargs='+', help='looks or styles by id (spaces or commas)')
     p.add_argument('--module'); p.add_argument('--verdict', choices=('picked', 'seen', 'not-for-us'))
     p.add_argument('--said', default=''); p.add_argument('--on')
     p.set_defaults(fn=cmd_lab)
+    p = sub.add_parser('looks', help='the looks catalogue: every staging, caption style, finish and recipe, with its sample and verdict')
+    p.add_argument('--json', action='store_true')
+    p.set_defaults(fn=cmd_looks)
     p = sub.add_parser('file', help="file READY cuts in the archive and the post's 3 Video folder, bound to piece_id")
     p.add_argument('piece'); p.add_argument('--subject'); p.add_argument('--date')
     p.add_argument('--cut', action='append', help='a cut to file (default: every cut; one per shape)')

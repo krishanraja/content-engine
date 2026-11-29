@@ -183,6 +183,19 @@ def window_props(props: dict, start: int, end: int) -> dict:
                         trimBeforeFrames=int(props['audio']['stem'].get('trimBeforeFrames', 0)) + to_file(start, props)),
                         sfx=[dict(s, atFrame=shift(s['atFrame'])) for s in props['audio'].get('sfx') or []
                              if start <= int(s['atFrame']) < end])
+    # Type behind him (depth items) and the impact pushes are on the cut's clock too: shifted with it, or gone. A push
+    # is kept only whole inside the window, so its from, peak, hold and to stay in order.
+    if props.get('depth'):
+        out['depth'] = [dict(d, fromFrame=shift(d['fromFrame']), atFrame=shift(d['atFrame']), toFrame=shift(d['toFrame']))
+                        for d in props['depth'] if overlaps(d['fromFrame'], d['toFrame'])]
+    impact = props.get('impact')
+    if isinstance(impact, dict):
+        hits = [dict(h, **{k: int(h[k]) - start for k in ('fromFrame', 'peakFrame', 'holdTo', 'toFrame')})
+                for h in impact.get('hits') or [] if int(h['fromFrame']) >= start and int(h['toFrame']) <= end]
+        if hits:
+            out['impact'] = dict(impact, hits=hits, joins=[int(j) - start for j in impact.get('joins') or [] if start <= int(j) < end])
+        else:
+            out.pop('impact', None)
     ending = props.get('ending')
     if isinstance(ending, dict) and int(ending['fromFrame']) < end:
         out['ending'] = dict(ending, fromFrame=shift(ending['fromFrame']))

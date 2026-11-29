@@ -5124,6 +5124,9 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 
 - `const CAPTION_THEMES`
 - `type CaptionThemeName = typeof CAPTION_THEMES[number]`
+- `const DEPTH_THEMES`
+- `type DepthThemeName = typeof DEPTH_THEMES[number]`
+- `const isDepthTheme = (name: string | undefined): name is DepthThemeName =>`
 
 ### `apps/renderer/src/engine/captions/styles/anchor-quote.tsx`
 
@@ -6315,7 +6318,9 @@ Direct port of ref/H/build.py: eight unknowns, h22 fixed at one.
 ### `apps/renderer/src/engine/kit/layout.ts`
 
 - `const LAYOUTS`
+- `const CanvasGroundSchema`
 - `const EngineLayoutSchema`
+- `type CanvasGround = z.infer<typeof CanvasGroundSchema>`
 - `type EngineLayout = z.infer<typeof EngineLayoutSchema>`
 - `const MAX_GROW`
 - `const GRAMMAR_GROW`
@@ -6435,7 +6440,7 @@ Copied from config/ve/design-lock.json; kit.test.ts prevents drift.
 - `const isStaging = (mode: string | undefined, aspect?: string): mode is Staging =>`
 - `interface StagingGeometry`
 - `const PILLAR_TAKE_WIDTH`
-- `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false): Staging…`
+- `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false, tallTake…`
 - `function staged(beat: { layout: string; plate?: { source: string } | undefined; shot?: string | undefined }, grammar?: …`
 - `function trayRise(frame: number, from: number): { scale: number; ty: number; opacity: number }`
 - `function boxStyle(box: Box): CSSProperties`
@@ -6491,6 +6496,7 @@ The SPLIT layout's geometry, as the renderer and QC both read it: one seam betwe
 - `const EngineEventSchema`
 - `const EngineObjectSchema`
 - `const EngineBeatSchema`
+- `const EngineDepthRoleSchema`
 - `const EngineCaptionPageSchema`
 - `const EngineSegmentSchema`
 - `const EngineAudioSchema`
@@ -6524,6 +6530,7 @@ Spot inks, paper and shadow. All still colour values live here, including device
 - `type Zone = {name:string; x0:number; y0:number; x1:number; y1:number}`
 - `const MOTION_IDS`
 - `const TREATMENT_IDS`
+- `const STILL_CAPTIONS`
 - `function stillIds(): {layer:Layer; id:string}[]`
 - `function coverPlan(layer:Layer,id:string)`
 
@@ -7102,6 +7109,7 @@ Artifact-bound user confirmation references.
 - `const VeLayoutSchema`
 - `const VE_SHOTS`
 - `const VE_STAGING_MODES`
+- `const VE_CANVAS_GROUNDS`
 - `const VeRoleSchema`
 - `const VeWhyStepSchema`
 - `const VeLandingSchema`

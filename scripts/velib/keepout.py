@@ -41,8 +41,15 @@ STAGED = {
     ('stage', '16:9'): ((1360, 380, 560, 700), (96, 120, 1240, 715), (96, 120, 1240, 715)),
     ('tray', '16:9'): ((0, 0, 1920, 1080), (96, 480, 900, 540), (96, 480, 900, 540)),
 }
-# Stage cut out by the subject matte: the region reaches down to his head (kit/staging.ts, `cutout`).
-CUTOUT = {('stage', '9:16'): (60, 280, 800, 660), ('stage', '16:9'): (96, 120, 1240, 715)}
+# canvas (his third reference, 29 Nov 2026): he is always cut out over a full-frame designed ground, so the panel entry is
+# the devices' region, as on stage. 16:9 here is the vertical take (props.layout.tallTake); a wide take is CANVAS_WIDE.
+STAGED[('canvas', '9:16')] = ((76, 269, 929, 1651), (60, 290, 960, 260), (60, 290, 960, 260))
+STAGED[('canvas', '16:9')] = ((656, 0, 608, 1080), (96, 140, 520, 800), (96, 140, 520, 800))
+CANVAS_WIDE = ((0, 0, 1920, 1080), (96, 120, 760, 300), (96, 120, 760, 300))
+CANVAS_PROPS = [(1304, 140, 520, 800)]   # the props box on the right flank of a vertical take at 16:9
+# Stage and canvas cut out by the subject matte: the region reaches down to his head (kit/staging.ts, `cutout`).
+CUTOUT = {('stage', '9:16'): (60, 280, 800, 660), ('stage', '16:9'): (96, 120, 1240, 715),
+          ('canvas', '9:16'): (60, 290, 960, 260), ('canvas', '16:9'): (96, 140, 520, 800)}
 ANCHOR_PROPS = [(40, 860, 320, 252)]
 # The house caption's band (kit/staging.ts clearOfCaptions, unthemed).
 HOUSE_BAND = {'9:16': (70, 1090, 800, 230), '16:9': (192, 790, 1536, 236)}
@@ -122,13 +129,32 @@ def overlap(a, b) -> bool:
     return min(ax + aw, bx + bw) > max(ax, bx) and min(ay + ah, by + bh) > max(ay, by)
 
 
-def take_box(mode: str | None, aspect: str, beat: dict) -> tuple | None:
+def geometry(mode: str | None, aspect: str, layout: dict | None = None) -> tuple | None:
+    """(take box, the devices' region, the panel) of a staging, or None when the mode is no staging. A canvas cut at 16:9
+    over a wide take (no props.layout.tallTake) draws his take over the whole frame."""
+    if mode == 'canvas' and aspect == '16:9' and not (layout or {}).get('tallTake'):
+        return CANVAS_WIDE
+    return STAGED.get((mode, aspect)) if mode else None
+
+
+def region(mode: str | None, aspect: str, layout: dict | None = None, matte: bool = False) -> tuple | None:
+    """The devices' region as drawn: the cut-out region when the take is matted."""
+    found = geometry(mode, aspect, layout)
+    if found is None:
+        return None
+    if matte and (mode, aspect) in CUTOUT and found is not CANVAS_WIDE:
+        return CUTOUT[(mode, aspect)]
+    return found[1]
+
+
+def take_box(mode: str | None, aspect: str, beat: dict, layout: dict | None = None) -> tuple | None:
     """Where his take is drawn on this beat, or None when the beat does not show it."""
     from .floor import shows_take  # noqa: PLC0415
     if not shows_take(beat) or (beat.get('plate') or {}).get('source', 'take').startswith('asset:'):
         return None
-    if mode and (mode, aspect) in STAGED:
-        return STAGED[(mode, aspect)][0]
+    found = geometry(mode, aspect, layout)
+    if found is not None:
+        return found[0]
     return (0, 0) + FRAME[aspect]
 
 
@@ -200,17 +226,91 @@ def caption_box(props: dict, page: dict, beat: dict) -> tuple:
     return HOUSE_BAND[aspect]
 
 
+DEPTH_ORDER = ('behind', 'kicker', 'hero', 'front', 'tag')
+
+
+def caption_boxes(props: dict, page: dict, beat: dict) -> list[tuple[str, tuple]]:
+    """(role, box) for everything a caption page draws. A depth theme's page draws its roles (page.depth, written by
+    velib/depth_captions.py); every other page draws one box, ('caption', caption_box(...)), as it always did."""
+    from . import depth_captions  # noqa: PLC0415
+    roles = page.get('depth') if depth_captions.is_depth(props.get('captionTheme')) else None
+    if roles:
+        return [(role, tuple(roles[role]['box'][k] for k in ('left', 'top', 'width', 'height')))
+                for role in DEPTH_ORDER if role in roles]
+    return [('caption', tuple(caption_box(props, page, beat)))]
+
+
+def _matte_mapper(props: dict, record: dict, take_frame: dict | None):
+    from . import depth  # noqa: PLC0415
+    layout = props.get('layout') or {}
+    take_w = record.get('width') or (take_frame or {}).get('width') or 1080
+    take_h = record.get('height') or (take_frame or {}).get('height') or 1920
+    return depth.mapper(depth.take_box(layout.get('mode'), props['aspect'], layout), take_w, take_h, props['aspect'])
+
+
+def occluded_share(record: dict, frames: range, to_frame, box: tuple) -> float:
+    """The most of the line's width his silhouette covers on any row the line spans, on any of these frames."""
+    step = record['profile_step']
+    bx, by, bw, bh = box
+    if bw <= 0 or bh <= 0:
+        return 0.0
+    worst = 0.0
+    for f in frames:
+        if not 0 <= f < len(record['profile']):
+            continue
+        for i, row in enumerate(record['profile'][f]):
+            if not row:
+                continue
+            x0, y0 = to_frame(row[0], i * step)
+            x1, y1 = to_frame(row[1] + 1, (i + 1) * step)
+            if y1 <= by or y0 >= by + bh:
+                continue
+            worst = max(worst, max(0.0, min(x1, bx + bw) - max(x0, bx)) / bw)
+    return worst
+
+
+def behind_refusal(props: dict, page: dict, box: tuple, keep: tuple | None, record: dict | None,
+                   take_frame: dict | None = None) -> str | None:
+    """Why a behind line that meets his face box may not cross his head, or None when it may. Only the behind line is
+    ever let across: the cut has the subject matte, the line's bottom edge is above his eye line, his head hides at most
+    max_occluded of its width, and his head rows are at least head_solid_min solid on every frame of the page."""
+    from . import depth_captions  # noqa: PLC0415
+    cfg = depth_captions.settings()
+    if not props.get('matte') or record is None:
+        return 'it is set behind his head, which needs the subject matte of his take (`ve matte`)'
+    if keep is not None:
+        eye = keep[1] + cfg['eye_line'] * keep[3]
+        if box[1] + box[3] > eye + 1e-6:
+            return (f'its bottom edge, y {box[1] + box[3]}, is below his eye line, y {eye:.0f} (the face box top plus '
+                    f'{cfg["eye_line"]} of its height): behind type sits at the height of his hair, never across his eyes or mouth')
+    frames = range(page['fromFrame'], page['toFrame'])
+    solid = record.get('head_solid')
+    if not isinstance(solid, list):
+        return 'the matte record has no head_solid (made before 29 Nov 2026); run `ve matte` again before type goes behind his head'
+    seen = [solid[f] for f in frames if 0 <= f < len(solid) and isinstance(solid[f], (int, float))]
+    if not seen:
+        return 'the matte has no head_solid on these frames'
+    if min(seen) < cfg['head_solid_min'] - 1e-9:
+        return (f'his head rows are only {min(seen):.2f} solid in the matte on these frames (at least {cfg["head_solid_min"]}), '
+                'so letters would show through his hair')
+    hidden = occluded_share(record, frames, _matte_mapper(props, record, take_frame), box)
+    if hidden > cfg['max_occluded'] + 1e-9:
+        return f'his head hides {hidden:.0%} of its width (at most {cfg["max_occluded"]:.0%}), so the line cannot be read'
+    return None
+
+
 # --------------------------------------------------------------------------------------------------------- compile
 
-def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dict[str, list[dict]] | None,
-          take_frame: dict | None) -> tuple[list[str], dict]:
-    """Write faceKeepOut on every beat that shows his take and refuse what meets it. Returns (problems, report)."""
+def beat_keeps(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dict[str, list[dict]] | None,
+               take_frame: dict | None) -> dict[str, tuple]:
+    """The box his face takes on each beat that shows his take (the union of the track's boxes on its frames, grown by
+    MARGIN and with any impact push), by beat id."""
     if not tracks:
-        return [], {'source': 'missing', 'beats': 0}
+        return {}
     aspect = props['aspect']
-    mode = (props.get('layout') or {}).get('mode')
+    layout = props.get('layout') or {}
+    mode = layout.get('mode')
     spec_beats = {b['id']: b for b in spec['cuts'][cut_id]['beats']}
-    objects = {o['obj']: o for o in spec.get('objects', [])}
     cut_take = spec['cuts'][cut_id]['take']
     by_beat: dict[str, list[tuple]] = {}
     for take, samples in tracks.items():
@@ -220,7 +320,7 @@ def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dic
                 beat = next((b for b in props['beats'] if b['fromFrame'] <= frame < b['toFrame']), None)
                 if beat is None:
                     continue
-                box = take_box(mode, aspect, spec_beats.get(beat['id'], beat))
+                box = take_box(mode, aspect, spec_beats.get(beat['id'], beat), layout)
                 if box is not None:
                     lift = FACE_LIFT if aspect == '9:16' and not any(seg.get('crop') for seg in props.get('segments') or []) else 1.0
                     face = to_frame(sample['box'], box, take_frame, lift)
@@ -232,28 +332,63 @@ def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dic
                         x, y, w, h = impact.scaled_box(face, (box[0] + hit['originX'], box[1] + hit['originY']), scale)
                         face = (int(x), int(y), int(w), int(h))
                     by_beat.setdefault(beat['id'], []).append(face)
+    out = {}
+    for beat_id, faces in by_beat.items():
+        keep = _union(faces)
+        if keep is not None:
+            out[beat_id] = keep
+    return out
+
+
+def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dict[str, list[dict]] | None,
+          take_frame: dict | None, record: dict | None = None) -> tuple[list[str], dict]:
+    """Write faceKeepOut on every beat that shows his take and refuse what meets it. Returns (problems, report). `record`
+    is the subject matte's record, which a depth caption's behind line needs to cross his head (behind_refusal)."""
+    if not tracks:
+        return [], {'source': 'missing', 'beats': 0}
+    aspect = props['aspect']
+    layout = props.get('layout') or {}
+    mode = layout.get('mode')
+    spec_beats = {b['id']: b for b in spec['cuts'][cut_id]['beats']}
+    objects = {o['obj']: o for o in spec.get('objects', [])}
+    keeps = beat_keeps(props, spec, cut_id, edl=edl, tracks=tracks, take_frame=take_frame)
     problems = []
     for beat in props['beats']:
-        keep = _union(by_beat.get(beat['id'], []))
+        keep = keeps.get(beat['id'])
         if keep is None:
             continue
         beat['faceKeepOut'] = dict(zip(('left', 'top', 'width', 'height'), keep))
         source = spec_beats.get(beat['id'], {})
-        if mode and (mode, aspect) in STAGED:
-            _take, region, panel = STAGED[(mode, aspect)]
-            if props.get('matte') and (mode, aspect) in CUTOUT:
-                region = CUTOUT[(mode, aspect)]
-            if any(u in objects and objects[u]['device'] != 'stamp' for u in source.get('uses', [])) and overlap(region, keep):
-                problems.append(f"face.keep_out beat {beat['id']}: the devices' region {region} on the {mode} staging meets his "
+        staged = geometry(mode, aspect, layout)
+        if staged is not None:
+            _take, panel = staged[0], staged[2]
+            drawn = region(mode, aspect, layout, bool(props.get('matte')))
+            if any(u in objects and objects[u]['device'] != 'stamp' for u in source.get('uses', [])) and overlap(drawn, keep):
+                problems.append(f"face.keep_out beat {beat['id']}: the devices' region {drawn} on the {mode} staging meets his "
                                 f'face {keep}')
             if source.get('backdrop') and overlap(panel, keep):
                 problems.append(f"face.keep_out beat {beat['id']}: the {mode} panel and its backdrop {panel} meet his face {keep}")
         for page in props.get('captions', []):
             if page['toFrame'] <= beat['fromFrame'] or page['fromFrame'] >= beat['toFrame']:
                 continue
-            box = caption_box(props, page, beat)
-            if overlap(box, keep):
+            found = None
+            for role, box in caption_boxes(props, page, beat):
+                if not overlap(box, keep):
+                    continue
                 words = ' '.join(w['text'] for w in page.get('words', []))
-                problems.append(f"face.keep_out beat {beat['id']}: the caption \"{words}\" at {tuple(box)} meets his face {keep}")
+                if role == 'caption':
+                    found = f"face.keep_out beat {beat['id']}: the caption \"{words}\" at {tuple(box)} meets his face {keep}"
+                elif role != 'behind':
+                    found = (f"face.keep_out beat {beat['id']}: the {role} words of the caption \"{words}\" at {tuple(box)} "
+                             f'meet his face {keep}; only the line behind him may cross his head')
+                else:
+                    why = behind_refusal(props, page, box, keep, record, take_frame)
+                    if why:
+                        found = (f"face.keep_out beat {beat['id']}: the line behind him in the caption \"{words}\" at "
+                                 f'{tuple(box)} meets his face {keep} and may not cross his head: {why}')
+                if found:
+                    break
+            if found:
+                problems.append(found)
                 break
-    return problems, {'source': ', '.join(f'faces.{t}.json' for t in sorted(tracks)), 'beats': len(by_beat)}
+    return problems, {'source': ', '.join(f'faces.{t}.json' for t in sorted(tracks)), 'beats': len(keeps)}

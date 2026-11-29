@@ -6,9 +6,11 @@
     "pillar": {"from": "band's 16:9 form over a vertical take: the 608 px face column on the right (Krish, 19 Nov 2026)", "aspects": ["16:9"]},
     "stage": {"from": "AI music: face on screen 93%, 1 switch (the title)", "aspects": ["9:16", "16:9"]},
     "anchor": {"from": "The Athletic (95%, 0 switches) and the face beats of eating its own jobs", "aspects": ["9:16"],
-               "wide_refused": "Anchor at 16:9 is not allowed until a good wide face-as-frame cut is measured: none of the good cuts is one."}
+               "wide_refused": "Anchor at 16:9 is not allowed until a good wide face-as-frame cut is measured: none of the good cuts is one."},
+    "canvas": {"from": "Krish reference 2026-11-29, cut-out over a designed canvas", "aspects": ["9:16", "16:9"],
+               "needs": "the subject matte of his take and its face track (compile refuses canvas without them)"}
   },
-  "body_shots": {"band": "band", "pillar": "band", "stage": "stage", "anchor": "anchor"},
+  "body_shots": {"band": "band", "pillar": "band", "stage": "stage", "anchor": "anchor", "canvas": "canvas"},
   "transitions": {
     "_about": "from -> the shots it may hand to (the study's transition matrix). 'staging' is the cut's own body shot; 'plate' only on an anchor cut.",
     "staging": ["staging", "plate", "number", "chapter", "title", "end"],
@@ -43,7 +45,7 @@
     "grow": 6,
     "from": "the study: a real image fills at least 0.85 of the panel width (Character.ai's receipt about 0.9); the 20 Nov recipe samples drew a small number in a large dark field and checklists filling about half the panel. Listed: only devices that grow into their region (fit.ts, kit/regionFit.tsx; GRAMMAR_GROW 6 in a grammar panel) or tile or scale to fill it. The panel is measured inside the channel-safe column (x 60 to 860 on 9:16), so 0.85 is of that region."
   },
-  "region_width_share": {"band@9:16": 0.74, "stage@9:16": 0.74, "anchor@9:16": 0.74, "band@16:9": 0.60, "pillar@16:9": 0.60, "stage@16:9": 0.66},
+  "region_width_share": {"band@9:16": 0.74, "stage@9:16": 0.74, "anchor@9:16": 0.74, "canvas@9:16": 0.89, "band@16:9": 0.60, "pillar@16:9": 0.60, "stage@16:9": 0.66},
   "repeat": {"max_appearances": 3, "annotations": ["stamp", "scribble", "mint_ring"],
              "from": "R5; Tue 17 showed one isometric box at 5-8, 17-23, 25-29, 50-55 and 76-79 s with no new state"},
   "caption_zone": {"max_y_spread_share": 0.02, "from": "R7: every good cut keeps one caption y (Character.ai's pill y 0.50 to 0.53); Tue 17's captions moved beat to beat"},

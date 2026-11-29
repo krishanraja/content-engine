@@ -332,10 +332,33 @@ class LabTest(unittest.TestCase):
         self.assertIn('needs_device', done.stderr)
         self.assertEqual(lab.STYLE_SAMPLES.read_bytes(), before)
 
-    def test_the_marks_staged_are_the_ones_studio_pins(self):
+    def test_the_marks_staged_are_the_render_themes_and_committed(self):
+        # Only the theme the engine renders with (studio default_brand_theme): the v5 SVGs are committed, so the retired
+        # themes' PNGs, kept outside the repository, never block the lab.
         marks = lab.brand_marks()
-        self.assertTrue(any(m['source_path'].endswith('makeyourmindup-mark.png') for m in marks))
-        self.assertTrue(all(len(m['sha256']) == 64 for m in marks))
+        self.assertEqual(sorted(Path(m['source_path']).name for m in marks), ['d-face-off.svg', 'v10.svg', 'v4.svg'])
+        self.assertFalse(any(m['source_path'].endswith('.png') for m in marks))
+        for mark in marks:
+            self.assertEqual(lab.sha256_file(ROOT / mark['source_path']), mark['sha256'], mark['source_path'])
+        self.assertTrue(any(m['source_path'].endswith('makeyourmindup-mark.png') for m in lab.brand_marks('makeyourmindup-video-v1')))
+        with self.assertRaisesRegex(ValueError, 'no brand theme'):
+            lab.brand_marks('nope')
+
+    def test_the_looks_pin_is_its_own_and_the_retired_take_never_blocks_it(self):
+        shipped = json.loads((ROOT / 'config/ve/lab.json').read_text(encoding='utf-8'))
+        self.assertIsNotNone(lab.retired_take(shipped))
+        self.assertIsNone(lab.retired_take(shipped, 'looks'))
+        pinned = {**shipped, 'looks': {**shipped['looks'], 'take': {'name': 'new.mp4', 'sha256': 'e' * 64}}}
+        lab.refuse_retired(pinned, pin='looks')
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            lab.refuse_retired(pinned)
+        gone = {**pinned, 'retired_takes': [*shipped['retired_takes'], {'name': 'new.mp4', 'sha256': 'e' * 64, 'on': '2026-12-01', 'words': 'no'}]}
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            lab.refuse_retired(gone, pin='looks')
+        # A looks folder's manifest is read against the looks pin, whatever the regression take is.
+        lab.refuse_retired(pinned, {'schema': lab.LOOKS_SCHEMA, 'take_sha256': 'e' * 64})
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            lab.refuse_retired(gone, {'schema': lab.LOOKS_SCHEMA, 'take_sha256': 'e' * 64})
 
 
 if __name__ == '__main__':

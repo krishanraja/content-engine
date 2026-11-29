@@ -38,7 +38,9 @@
   "beats": {
     "_why": "Only a beat that shows his own take full frame with nothing drawn over it but the captions: never b-roll, a WINDOW or SPLIT beat, a staged beat (his take in a staging's box), a screen recording, a graphic or a plate. A shot type, when the beat names one, must be one of allow_shots.",
     "ban_layouts": ["WINDOW", "SPLIT", "STAGE"],
-    "ban_staging_modes": ["band", "stage", "tray", "pillar"],
+    "ban_staging_modes": ["band", "stage", "tray", "pillar", "canvas"],
+    "ban_caption_themes": ["depth-split", "depth-dek", "depth-chip"],
+    "ban_why": "canvas and the depth captions (29 Nov 2026) are banned for now: the push scales his take but not the matted subject drawn over it, so the cut-out and the type behind him would come apart. compile skips the push on them (velib/compile.py impact_banned).",
     "allow_shots": ["anchor"],
     "allow_devices": [],
     "ambient_cameras_block": ["drift", "phased", "punch"]

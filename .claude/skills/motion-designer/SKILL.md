@@ -50,7 +50,7 @@ Set each with its `reason` in one plain line (`.agents/skills/motion-designer/re
 - `style.motion`: his pick, or before he records the proposal from
   `python3 scripts/post-pack/creative_direction.py motion --points ... --format ...`.
 - `style.transitions`, `style.camera`, `style.energy`: chosen apart from the motion style (INGREDIENTS.md).
-- `style.layout`: ONE staging per cut, `band`, `stage` or `anchor` (9:16 only; `style.layout.cuts`), with the recipe
+- `style.layout`: ONE staging a cut, `band`, `stage`, `anchor` (9:16) or `canvas` (method.md), with the recipe
   (Ruling, Krish, 2026-11-20); only title, chapter, end card, anchor plates break it. Nothing generated.
   INGREDIENTS.md "Shot grammar".
 - Captions are their own choice (`style.captions`); the plan keeps their band clear and never repeats their words.

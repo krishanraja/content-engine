@@ -20,7 +20,10 @@ footage and saved before a reel uses it).
            style and see a templated screenshot of what it might look like. No need for a video, just a still.")
   still    records one still, filed in his Drive, as the picture the board shows on hover (style-samples.json stills;
            a look's still comes from a design-lock key frame or a Codex plate, not the lab)
-  reel     one mp4: a title card then each look; and one sheet of sampled frames
+  reel     one mp4: a title card then each look; and one sheet of sampled frames (also of a looks folder)
+  looks    each look of the bank (config/ve/lab.json looks: every staging, the legacy split and window, the canvas, the
+           depth captions, the classy finish) as a 5 second mock on his newest take, compiled whole with the face track
+           and the subject matte, into .cache/ve/lab/looks/<id>/ (plan 2026-11-29); separate from the regression take
   diff     every look against the last lab render on another engine (velib.styles.difference): the house must not move
   verdict  his words on a look, through creative_direction.style_verdict with context lab: a lab pick makes a style
            liked, never tested (tested still needs his pick on a piece)
@@ -62,6 +65,9 @@ STILL_QUALITY = 3             # ffmpeg -q:v for the JPEG: 2 is the best, 31 the 
 # frame chosen the same way, from its own beats: still_frame refuses one outside the window.
 STILL_FRAME = 445
 STILLS_MANIFEST = 'stills.json'
+LOOKS_SCHEMA = 've-lab-looks/1'
+LOOK_KINDS = ('spec', 'beat_layout')
+SAMPLE_LAYERS = ('motion', 'captions', 'staging', 'finish')   # staging and finish are never on the board (_style.ts)
 
 
 def config(path: Path = LAB) -> dict:
@@ -79,9 +85,15 @@ def engine_id() -> str:
     return hashlib.sha256(f'{guards.engine_sha()} {sha256_file(RENDER_SCRIPT)}'.encode()).hexdigest()[:12]
 
 
-def brand_marks() -> list[dict]:
-    """The publication's marks as config/studio.json pins them: source path and sha256."""
+def brand_marks(theme_id: str | None = None) -> list[dict]:
+    """The marks of the theme the engine renders with (config/studio.json default_brand_theme, or theme_id) as studio
+    pins them: source path and sha256. Only that theme's: the v5 marks are SVGs committed under
+    assets/brand/makeyourmindup/v5/, so the retired themes' PNGs, kept outside the repository, never block the lab."""
     studio = load_json(STUDIO)
+    theme_id = theme_id or studio['default_brand_theme']
+    theme = next((t for t in studio['brand_themes'] if t.get('theme_id') == theme_id), None)
+    if theme is None:
+        raise ValueError(f'no brand theme {theme_id!r} in config/studio.json')
     found = []
 
     def walk(node):
@@ -93,21 +105,25 @@ def brand_marks() -> list[dict]:
         elif isinstance(node, list):
             for value in node:
                 walk(value)
-    walk(studio)
+    walk(theme)
     return found
 
 
-def retired_take(cfg: dict) -> dict | None:
-    """The record of a retirement when the pinned take is one Krish had deleted for good (config/ve/lab.json retired_takes)."""
-    pinned = (cfg.get('take') or {}).get('sha256')
-    return next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') == pinned), None)
+def retired_take(cfg: dict, pin: str = 'take') -> dict | None:
+    """The record of a retirement when the pinned take is one Krish had deleted for good (config/ve/lab.json
+    retired_takes). pin 'take' is the regression take; 'looks' the looks block's own take."""
+    pinned = ((cfg.get('looks') or {}).get('take') if pin == 'looks' else cfg.get('take')) or {}
+    return next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') == pinned.get('sha256')), None) if pinned.get('sha256') else None
 
 
-def refuse_retired(cfg: dict | None = None, manifest: dict | None = None) -> None:
+def refuse_retired(cfg: dict | None = None, manifest: dict | None = None, pin: str = 'take') -> None:
     """Nothing is staged, rendered, stilled, reeled, sheeted or compared from a take Krish retired (retired_takes): not
-    from the pinned take, and not from a render already on disk whose manifest names one."""
+    from the pinned take, and not from a render already on disk whose manifest names one. A looks render (its manifest's
+    schema) is checked against the looks pin, so the retired regression take never blocks it."""
     cfg = config() if cfg is None else cfg
-    gone = retired_take(cfg)
+    if manifest and manifest.get('schema') == LOOKS_SCHEMA:
+        pin = 'looks'
+    gone = retired_take(cfg, pin)
     if gone is None and manifest:
         gone = next((r for r in cfg.get('retired_takes') or [] if r.get('sha256') == manifest.get('take_sha256')), None)
     if gone:
@@ -359,31 +375,43 @@ def record(manifest: dict, report: dict | None = None, today: str | None = None,
 
 
 def record_sample(layer: str, style_id: str, drive_id: str, clip: Path | None = None, path: Path = STYLE_SAMPLES) -> dict:
-    """One rendered look, filed in his Drive, recorded as the sample Pick a style shows on the board: its value the
-    engine's same-site Drive file route (/api/board/sign-offs?file=<drive id>), its Drive id in the drive map, its waiting
-    note gone. A motion sample is a drawable style's look (its id); a caption sample is a caption style (theme-<name>
-    rendered, recorded by its name). With clip, the file must be the lab's render of that look (its manifest beside it).
-    It writes only config/ve/style-samples.json; filing in Drive is the session's (docs/DRIVE.md)."""
-    if layer not in ('motion', 'captions'):
-        raise ValueError('the layer is motion or captions')
+    """One rendered look, filed in his Drive, recorded in config/ve/style-samples.json: its value the engine's same-site
+    Drive file route (/api/board/sign-offs?file=<drive id>), its Drive id in the drive map, its waiting note gone.
+
+    motion and captions are the layers Pick a style shows on the board, and a cut of his recordings is never an example
+    there (Krish, 2026-11-16), so they are refused. staging (<staging>@<aspect>, config/ve/shot-grammar.json) and finish
+    (config/ve/treatments.json) are the looks catalogue's own (ve looks), which the board does not read: one is recorded
+    only with --clip, the looks render of an item whose sample it is (its manifest one folder up). It writes only
+    config/ve/style-samples.json; filing in Drive is the session's (docs/DRIVE.md)."""
+    if layer not in SAMPLE_LAYERS:
+        raise ValueError(f'the layer is {", ".join(SAMPLE_LAYERS[:-1])} or {SAMPLE_LAYERS[-1]}')
     if not SAMPLE_DRIVE_ID.match(str(drive_id or '')):
         raise ValueError(f'"{drive_id}" is not a Drive file id (the id in drive.google.com/file/d/<id>/view)')
     if layer == 'motion' and style_id not in {look['id'] for look in looks(config()) if look['kind'] == 'style'}:
         raise ValueError(f'{style_id} is not a motion style the lab draws')
     if layer == 'captions' and style_id not in caption_themes():
         raise ValueError(f'{style_id} is not a caption style (config/caption-themes.json)')
-    # Every lab render is a cut of his pinned take, and a cut of his recordings is never an example on the board
-    # (Krish, 2026-11-16: "Please don't tell me this is going on the board as an example or a gold standard template").
-    # The board shows the StyleStill cover art (a shop window of each style at its best); a sample waits for its own.
-    raise ValueError('a style sample is a render of his pinned take, and a cut of his recordings is never an example on the '
-                     'board; the board shows the StyleStill cover art\'s stills (ve lab still) instead')
-    if clip is not None:
-        clip = Path(clip)
-        manifest = load_json(clip.parent / 'manifest.json')
-        want = style_id if layer == 'motion' else f'{THEME_PREFIX}{style_id}'
-        row = next((look for look in manifest.get('looks') or [] if look.get('id') == want), None)
-        if not row or row.get('file') != clip.name or sha256_file(clip) != row.get('sha256'):
-            raise ValueError(f'{clip} is not the lab\'s render of {want} (its manifest beside it names another file)')
+    if layer in ('motion', 'captions'):
+        # Every lab render is a cut of his take, and a cut of his recordings is never an example on the board
+        # (Krish, 2026-11-16: "Please don't tell me this is going on the board as an example or a gold standard template").
+        # The board shows the StyleStill cover art (a shop window of each style at its best); a sample waits for its own.
+        raise ValueError('a style sample is a render of his take, and a cut of his recordings is never an example on the '
+                         'board; the board shows the StyleStill cover art\'s stills (ve lab still) instead')
+    if layer == 'staging' and style_id not in staging_ids():
+        raise ValueError(f'{style_id} is not a staging and aspect the shot grammar draws (config/ve/shot-grammar.json)')
+    if layer == 'finish' and style_id not in finish_ids():
+        raise ValueError(f'{style_id} is not a built finish (config/ve/treatments.json)')
+    if clip is None:
+        raise ValueError(f'a {layer} sample is recorded with --clip, its ve lab looks render, so it is checked')
+    clip = Path(clip)
+    beside = clip.parent.parent / 'manifest.json'
+    manifest = load_json(beside) if beside.is_file() else {}
+    row = next((look for look in manifest.get('looks') or []
+                if look.get('sample') == {'layer': layer, 'id': style_id} and look.get('file') == clip.relative_to(beside.parent).as_posix()), None) \
+        if manifest.get('schema') == LOOKS_SCHEMA and clip.is_relative_to(beside.parent) else None
+    if not row or sha256_file(clip) != row.get('sha256'):
+        raise ValueError(f'{clip} is not a ve lab looks render of the {layer} {style_id} (its manifest one folder up names another file or none)')
+    refuse_retired(manifest=manifest)
     doc = load_json(path)
     doc.setdefault(layer, {})[style_id] = f'{SAMPLE_PATH}{drive_id}'
     doc.setdefault('drive', {}).setdefault(layer, {})[style_id] = drive_id
@@ -606,3 +634,280 @@ def verdict(module: str, said: str, on: str, choice: str, path: Path | None = No
     out = creative_direction.style_verdict(json.loads(text), module, choice, said, on, context='lab')
     path.write_text(creative_direction.replace_module_text(text, out, module), encoding='utf-8')
     return next(m for m in out['bank'] if m.get('id') == module)
+
+
+# ------------------------------------------------------------------------------------------- the looks (29 Nov 2026)
+# Krish, 29 Nov 2026, asked for every look of the bank as a 5 second mock on his newest take: the split-screen family,
+# "one that cuts out my background and puts me over a full-screen canvas", and "a few where the captions intersect with
+# my real-world head and background". config/ve/lab.json looks holds them; nothing here approves a look (a recipe does,
+# once he rates it with ve recipe rate).
+
+SHOT_GRAMMAR = CONFIG / 'shot-grammar.json'
+TREATMENTS = CONFIG / 'treatments.json'
+RECIPES = CONFIG / 'recipes'
+LOOK_REASON = 'the lab looks (config/ve/lab.json)'
+PLACEMENTS = ('lower', 'centre', 'upper', 'seam', 'chin')
+BEAT_LAYOUTS = ('P1', 'P3', 'P6', 'F1', 'F3', 'STAGE', 'SPLIT', 'WINDOW')
+BODY_SHOTS = ('band', 'stage', 'anchor', 'canvas')
+REASONED = ('layout', 'captions', 'motion', 'transitions', 'camera', 'sound')
+
+
+def staging_ids() -> list[str]:
+    """Every staging and aspect the shot grammar draws, as <staging>@<aspect> (config/ve/shot-grammar.json stagings)."""
+    return [f'{name}@{aspect}' for name, row in load_json(SHOT_GRAMMAR)['stagings'].items() for aspect in row.get('aspects') or []]
+
+
+def finish_ids() -> list[str]:
+    """The finishes the renderer draws (config/ve/treatments.json: a treatment of kind finish, built)."""
+    return [tid for tid, t in load_json(TREATMENTS)['treatments'].items() if t.get('kind') == 'finish' and t.get('built')]
+
+
+def looks_settings(cfg: dict | None = None) -> dict:
+    return ((config() if cfg is None else cfg).get('looks')) or {}
+
+
+def _override_problem(path: str, value) -> str | None:
+    """Why a dotted spec path is not one the looks route sets, or None: each path is a real field of the spec contract
+    (packages/contracts/src/production-spec.ts style), checked against what that field takes."""
+    from .compile import CANVAS_GROUNDS, FINISH_KEYS, GROUND_WORD_MAX, LAYOUTS  # noqa: PLC0415
+    checks = {
+        'style.layout.mode': lambda v: v in LAYOUTS,
+        'style.layout.ground': lambda v: isinstance(v, dict) and v.get('kind') in CANVAS_GROUNDS and set(v) <= {'kind', 'word'}
+        and (v.get('word') is None or 1 <= len(str(v['word'])) <= GROUND_WORD_MAX),
+        'style.captions.theme': lambda v: v in caption_themes(),
+        'style.captions.placement': lambda v: v in PLACEMENTS,
+        'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
+        'style.energy': lambda v: v in ('calm', 'medium', 'high'),
+    }
+    if path not in checks:
+        return f'{path} is not a spec path the looks route sets ({", ".join(checks)})'
+    return None if checks[path](value) else f'{path} cannot be {value!r}'
+
+
+def check_looks(cfg: dict | None = None) -> list[str]:
+    """Every fault in config/ve/lab.json looks, empty when it holds: unique ids, a known kind, a cut with a window, an
+    engine config/ve/matte.json names, overrides on real spec paths, and a sample target the catalogue knows."""
+    from . import matte as matte_mod  # noqa: PLC0415
+    settings = looks_settings(cfg)
+    faults, seen = [], set()
+    windows = settings.get('window_frames') or {}
+    length = settings.get('window_length') or 150
+    for cut, window in windows.items():
+        if window is not None and (not isinstance(window, list) or len(window) != 2 or window[1] - window[0] != length or window[0] < 0):
+            faults.append(f'window_frames.{cut} is [start, start + {length}], not {window!r}')
+    take = settings.get('take')
+    if take is not None and not (isinstance(take, dict) and re.fullmatch(r'[0-9a-f]{64}', str(take.get('sha256'))) and take.get('name')):
+        faults.append('take is null or {name, sha256}')
+    for item in settings.get('items') or []:
+        look_id = item.get('id')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', str(look_id or '')):
+            faults.append(f'{look_id!r} is not a look id')
+        if look_id in seen:
+            faults.append(f'{look_id} is listed twice')
+        seen.add(look_id)
+        if item.get('kind') not in LOOK_KINDS:
+            faults.append(f'{look_id}: kind is {" or ".join(LOOK_KINDS)}, not {item.get("kind")!r}')
+        if item.get('cut') not in windows:
+            faults.append(f'{look_id}: cut {item.get("cut")!r} has no window_frames entry')
+        if item.get('engine') is not None and item['engine'] not in matte_mod.engine_names():
+            faults.append(f'{look_id}: engine {item["engine"]!r} is not in config/ve/matte.json')
+        override = item.get('override') or {}
+        if item.get('kind') == 'beat_layout':
+            if set(override) != {'layout'} or override.get('layout') not in BEAT_LAYOUTS:
+                faults.append(f'{look_id}: a beat_layout override is {{"layout": one of {", ".join(BEAT_LAYOUTS)}}}')
+        else:
+            faults += [f'{look_id}: {p}' for path, value in override.items() if (p := _override_problem(path, value))]
+        sample = item.get('sample')
+        if sample is not None:
+            known = {'staging': staging_ids, 'finish': finish_ids, 'captions': caption_themes}.get((sample or {}).get('layer'))
+            if known is None or sample.get('id') not in known():
+                faults.append(f'{look_id}: sample {sample!r} is not a staging, finish or caption style the catalogue lists')
+    return faults
+
+
+def set_path(doc: dict, path: str, value) -> None:
+    node = doc
+    *parents, last = path.split('.')
+    for key in parents:
+        node = node.setdefault(key, {})
+        if not isinstance(node, dict):
+            raise ValueError(f'{path}: {key} is not an object in the spec')
+    node[last] = json.loads(json.dumps(value))
+
+
+def look_spec(spec: dict, item: dict) -> dict:
+    """The lab piece's spec with one look's overrides. A new staging takes its body shot on every body beat (the shot
+    grammar's one staging per cut); a beat_layout look puts every body beat on the legacy layout on the house staging."""
+    from . import grammar  # noqa: PLC0415
+    trial = json.loads(json.dumps(spec))
+    style = trial.setdefault('style', {})
+    beats = trial['cuts'][item['cut']]['beats']
+    body = [b for b in beats if b.get('shot') in (None, *BODY_SHOTS)]
+    override = item.get('override') or {}
+    if item['kind'] == 'beat_layout':
+        style['layout'] = {'mode': 'house', 'reason': LOOK_REASON}
+        for beat in body:
+            beat.pop('shot', None)
+            beat['layout'] = override['layout']
+    else:
+        layout_before = dict(style.get('layout') or {})
+        for path, value in override.items():
+            set_path(trial, path, value)
+        layout = style.get('layout') or {}
+        if 'style.layout.mode' in override:
+            layout.pop('cuts', None)
+            if layout['mode'] != 'canvas' and 'style.layout.ground' not in override:
+                layout.pop('ground', None)
+            shot = grammar.body_shot(layout['mode'])
+            for beat in body:
+                if shot:
+                    beat['shot'] = shot
+                else:
+                    beat.pop('shot', None)
+        elif layout_before != layout:
+            layout.setdefault('mode', layout_before.get('mode') or 'house')
+    for key in REASONED:
+        if isinstance(style.get(key), dict) and not style[key].get('reason'):
+            style[key]['reason'] = LOOK_REASON
+    return trial
+
+
+def _ground_kind(item: dict) -> str | None:
+    return ((item.get('override') or {}).get('style.layout.ground') or {}).get('kind')
+
+
+def compile_look(trial: dict, item: dict, piece: Path, assets: Path, engine: str) -> dict:
+    """The look's cut compiled whole, as ve compile does it: its conformed EDL, the face track of every take it uses and
+    the subject matte of its engine (made here when it is not cached: local, nothing downloaded or spent)."""
+    from . import compile as comp, keepout, takes, matte as matte_mod  # noqa: PLC0415
+    cut = item['cut']
+    edl = load_json(piece / f'edl.{cut}.json')
+    _source, take_frame = takes.cut_frame(trial, cut, piece)
+    faces = {take: found for take in sorted(edl['takes']) if (found := keepout.track(piece, take)) is not None}
+    stem, dialogue = assets / f'audio.{cut}.wav', assets / edl['conformed']['dialogue']
+    if not stem.is_file() and dialogue.is_file():
+        shutil.copyfile(dialogue, stem)   # his voice only: the lab judges pictures, and no bed is invented here
+    picture = comp.source(edl['conformed']['picture'], assets)
+    echo = _ground_kind(item) == 'echo-grid'
+    record = matte_mod.cached(picture, engine=engine)
+    if record is None or (echo and not record.get('echo_tiles')):
+        record = matte_mod.run_ensure(picture, engine=engine, echo=echo)
+    return comp.compile_cut(trial, cut, edl['words'], assets, edl=edl, take_frame=take_frame, faces=faces, matte=record)
+
+
+def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: float | None = None, render_fn=None,
+                 compile_fn=compile_look, schema_fn=None, out: Path | None = None) -> dict:
+    """Each look in config/ve/lab.json looks (or those --only names): its spec checked by the contract, compiled whole,
+    cut to its cut's 5 second window with proof.window_props, rendered once into <out>/<id>/<id>.mp4; manifest.json
+    beside the folders (ve lab reel joins them, a label card before each). Returns the manifest."""
+    from . import matte as matte_mod, proof  # noqa: PLC0415
+    cfg = config() if cfg is None else cfg
+    settings = looks_settings(cfg)
+    faults = check_looks(cfg)
+    if faults:
+        raise ValueError('config/ve/lab.json looks: ' + '; '.join(faults))
+    refuse_retired(cfg, pin='looks')
+    take = settings.get('take')
+    if not take:
+        raise ValueError('config/ve/lab.json looks has no take pinned: cut the lab piece from his newest take, then pin its '
+                         'name and sha256 and each cut\'s window_frames')
+    items = settings['items']
+    unknown = [i for i in only or [] if i not in {item['id'] for item in items}]
+    if unknown:
+        raise ValueError(f'no look {", ".join(unknown)} in config/ve/lab.json looks')
+    items = [item for item in items if not only or item['id'] in only]
+    for item in items:
+        if not settings['window_frames'].get(item['cut']):
+            raise ValueError(f'{item["id"]}: the {item["cut"]} cut has no window yet (config/ve/lab.json looks window_frames)')
+    piece, assets = ROOT / settings['piece_dir'], ROOT / settings['assets_dir']
+    spec = load_json(piece / 'spec.json')
+    recorded = [str(a.get('sha256') or '') for a in spec.get('assets') or [] if a.get('kind') == 'recording']
+    if recorded and not any(take['sha256'] in sha for sha in recorded):
+        raise ValueError(f'the lab piece in {settings["piece_dir"]} is not cut from the pinned take ({take["name"]})')
+    out = Path(out or ROOT / settings['out'])
+    scale = scale or settings.get('scale') or 1.0
+    if render_fn is None:
+        from .render import render  # noqa: PLC0415
+
+        def render_fn(props_path, clip):
+            render(props_path, clip, scale)
+    if schema_fn is None:
+        from .lint import schema  # noqa: PLC0415
+
+        def schema_fn(path):
+            return schema(path)[1]
+    rows = []
+    for item in items:
+        folder = out / item['id']
+        folder.mkdir(parents=True, exist_ok=True)
+        trial = look_spec(spec, item)
+        spec_path = write_json(folder / 'spec.json', trial)
+        problems = schema_fn(spec_path)
+        if problems:
+            raise ValueError(f'{item["id"]}: the spec with its overrides fails the contract: ' + '; '.join(problems[:5]))
+        engine = matte_mod.resolve(item.get('engine'))
+        start, end = settings['window_frames'][item['cut']]
+        props = proof.window_props(compile_fn(trial, item, piece, assets, engine), start, end)
+        props_path = write_json(folder / 'props.json', props)
+        clip = folder / f'{item["id"]}.mp4'
+        render_fn(props_path, clip)
+        if not clip.is_file() or clip.stat().st_size == 0:
+            raise ValueError(f'the looks render wrote nothing for {item["id"]}')
+        rows.append({'id': item['id'], 'kind': item['kind'], 'title': item.get('title') or item['id'], 'cut': item['cut'],
+                     'engine': engine, 'sample': item.get('sample'), 'file': f'{item["id"]}/{clip.name}',
+                     'sha256': sha256_file(clip)})
+    fps = 30
+    manifest = {'schema': LOOKS_SCHEMA, 'engine': engine_id(), 'take_sha256': take['sha256'], 'piece_dir': settings['piece_dir'],
+                'window_frames': settings['window_frames'], 'seconds': round(settings.get('window_length', 150) / fps, 3),
+                'scale': scale, 'looks': rows}
+    write_json(out / 'manifest.json', manifest)
+    return manifest
+
+
+def recipes() -> list[dict]:
+    """Every style recipe (config/ve/recipes/) with its rating, retired ones marked."""
+    from .floor import rated  # noqa: PLC0415
+    from .retirement import registry  # noqa: PLC0415
+    rows = []
+    for path in sorted(RECIPES.glob('*.json')):
+        r = load_json(path)
+        rating = r.get('rated')
+        status = 'retired' if ('recipe', path.stem) in registry() else ('rated' if rated(r) else 'unrated')
+        rows.append({'id': path.stem, 'name': r.get('name') or path.stem, 'status': status, 'staging': r.get('staging'),
+                     'caption_themes': r.get('caption_themes') or [], 'finish': r.get('finish'),
+                     'verdict': (rating or {}).get('words') if isinstance(rating, dict) else None,
+                     'rated': rating if isinstance(rating, dict) else None})
+    return rows
+
+
+def catalogue() -> dict:
+    """One joined catalogue of the looks bank (ve looks): every staging and aspect (config/ve/shot-grammar.json), every
+    caption style (config/caption-themes.json), every finish (config/ve/treatments.json) and every recipe
+    (config/ve/recipes/), each with its status, its sample's Drive id (config/ve/style-samples.json) or what waits for
+    one, and Krish's verdict: his words on a recipe that uses it, or none yet."""
+    from .retirement import registry  # noqa: PLC0415
+    samples = load_json(STYLE_SAMPLES)
+    recipe_rows = recipes()
+
+    def sample(layer, key):
+        drive = ((samples.get('drive') or {}).get(layer) or {}).get(key)
+        return {'drive_id': drive or None, 'waiting': None if drive else ((samples.get('waiting') or {}).get(layer) or {}).get(key)}
+
+    def verdict(match):
+        used = [r for r in recipe_rows if r['status'] != 'retired' and match(r)]
+        rated = [r for r in used if r['status'] == 'rated']
+        if rated:
+            return '; '.join(f"rated in recipe {r['id']} ({r['rated'].get('score', 'approved')}, {r['rated'].get('on')})" for r in rated)
+        return f"unrated (recipe {', '.join(r['id'] for r in used)})" if used else None
+
+    grammar = load_json(SHOT_GRAMMAR)['stagings']
+    stagings = [{'id': f'{name}@{aspect}', 'staging': name, 'aspect': aspect, 'status': 'drawable', **sample('staging', f'{name}@{aspect}'),
+                 'verdict': verdict(lambda r, n=name: r['staging'] == n)}
+                for name, row in grammar.items() for aspect in row.get('aspects') or []]
+    captions = [{'id': c, 'status': 'retired' if ('caption_theme', c) in registry() else 'drawable', **sample('captions', c),
+                 'verdict': verdict(lambda r, c=c: c in r['caption_themes'])} for c in caption_themes()]
+    bank = load_json(TREATMENTS)['treatments']
+    finishes = [{'id': tid, 'status': 'built' if t.get('built') else 'not built', **sample('finish', tid),
+                 'verdict': verdict(lambda r, tid=tid: r['finish'] == tid)}
+                for tid, t in bank.items() if t.get('kind') == 'finish']
+    return {'stagings': stagings, 'captions': captions, 'finishes': finishes, 'recipes': recipe_rows}

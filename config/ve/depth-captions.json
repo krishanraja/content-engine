@@ -1,0 +1,42 @@
+{
+  "_about": "Depth captions: big type that crosses his head, one line behind him (between his take and his matted subject, so his head covers part of it) and the rest in front (Krish's references, 29 Nov 2026: \"FIX YOUR / VERTICAL framing\" and \"THE OUTCOME THAT THEY / fear / MOST\"). Three caption themes, depth-split, depth-dek and depth-chip, on anchor and canvas only and only with the subject matte (props.matte). scripts/velib/depth_captions.py splits each caption page into roles and sizes their boxes from these numbers and the house faces' advance widths (apps/renderer/src/house/metrics.ts); scripts/velib/keepout.py and qc_faces.py hold every front role to the face rule (never on his face box grown 10%) and let only the behind line cross his head, under the four rules below. Every number is a row here, never a constant in code.",
+  "krish": "Ruling (Krish, 2026-11-29): cut-out engine RVM, brand kit only for depth captions; the serif is Fraunces italic, never a script face.",
+  "set": "2026-11-29",
+  "themes": ["depth-split", "depth-dek", "depth-chip"],
+  "stagings": ["anchor", "canvas"],
+  "eye_line": 0.40,
+  "eye_line_why": "The behind line's bottom edge sits above his eye line: the face box's top plus this share of its height. A line lower than that would run across his eyes or mouth.",
+  "max_occluded": 0.45,
+  "max_occluded_why": "His head may hide at most this share of the behind line's width on any frame of its page, so the line still reads.",
+  "head_solid_min": 0.97,
+  "head_solid_why": "The matte's head rows must be at least this solid on every frame of the page (matte.json head_solid), so no letter shows through a hole in his hair. A matte record with no head_solid (made before 29 Nov) is refused, never assumed solid.",
+  "margin_px": {"9:16": 60, "16:9": 96},
+  "safe_top": {"9:16": 290, "16:9": 110},
+  "safe_bottom": {"9:16": 1640, "16:9": 1000},
+  "faces": {
+    "anton": {"metrics": "anton", "cap_em": 0.86},
+    "fraunces_italic": {"metrics": "fraunces", "italic_scale": 0.96},
+    "archivo": {"metrics": "archivo700"},
+    "archivo_heavy": {"metrics": "archivoHeavy"}
+  },
+  "roles": {
+    "behind": {"face": "anton", "max_size": {"9:16": 300, "16:9": 240}, "min_size": {"9:16": 110, "16:9": 90}, "line_height": 0.92,
+               "eye_gap_px": 18,
+               "why": "Anton capitals at cap height: centred on his head, the bottom edge just above his eye line, as big as the frame's width allows."},
+    "chip_hero": {"face": "fraunces_italic", "max_size": {"9:16": 340, "16:9": 260}, "min_size": {"9:16": 120, "16:9": 96}, "line_height": 1.0,
+                  "eye_gap_px": 18,
+                  "why": "depth-chip's hero word: Fraunces italic, huge, behind his head when it crosses it."},
+    "front": {"face": "anton", "max_size": {"9:16": 170, "16:9": 130}, "min_size": {"9:16": 72, "16:9": 60}, "line_height": 0.95,
+              "gap_px": 40,
+              "why": "Anton capitals in front, lower: under his chin, over his chest."},
+    "hero": {"face": "fraunces_italic", "max_size": {"9:16": 190, "16:9": 150}, "min_size": {"9:16": 80, "16:9": 64}, "line_height": 1.1,
+             "gap_px": 36,
+             "why": "depth-dek's last word, and depth-chip's hero when it does not cross his head: Fraunces italic in front, lower."},
+    "kicker": {"face": "archivo", "size": {"9:16": 50, "16:9": 40}, "tracking_em": 0.08, "line_height": 1.2, "gap_px": 14,
+               "why": "depth-chip's leading small words: Archivo capitals, small, in front, above the hero."},
+    "tag": {"face": "archivo_heavy", "size": {"9:16": 60, "16:9": 46}, "tracking_em": 0.04, "pad_x": 28, "pad_y": 14, "gap_px": 36,
+            "why": "depth-chip's last word as a chip: Archivo 900 capitals on a rounded rectangle in the series channel colour, mint on an off day, ink type on it."}
+  },
+  "head_height_from_centre": 0.55,
+  "head_height_why": "depth.head_of puts his face's middle at 0.55 of the head's rows below the top of his hair, so the head's height is (centreY - top) / 0.55; his chin is that far below the top."
+}

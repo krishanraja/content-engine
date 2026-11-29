@@ -272,15 +272,33 @@ def check_frames(path: str, props: dict, *, grab=None, fps: float | None = None,
         for i, page in enumerate(pages):
             frame = _page_frame(page)
             beat = beat_at(beats, frame)
+            rgb = grab(path, frame, fps, size)
+            depth_boxes = depth_role_boxes(props, page)
+            if depth_boxes is not None:
+                items += [{'page': i, 'frame': frame, 'beat': beat.get('id', '?'), 'box': box, 'rgb': rgb, 'ink': ink,
+                           'scrim': has_scrim(props, beat)} for box in depth_boxes]
+                continue
             raw = {'words': page.get('words', []), 'swipeIndex': page.get('swipeIndex')}
             box = caption_box_drawn(props, [{'words': p.get('words', []), 'swipeIndex': p.get('swipeIndex')} for p in pages], raw, rules)
-            items.append({'page': i, 'frame': frame, 'beat': beat.get('id', '?'), 'box': box, 'rgb': grab(path, frame, fps, size),
+            items.append({'page': i, 'frame': frame, 'beat': beat.get('id', '?'), 'box': box, 'rgb': rgb,
                           'ink': ink, 'scrim': has_scrim(props, beat)})
         over = caption_over_content_problems(items, rules)
     except (OSError, ValueError, RuntimeError) as error:
         return {'pass': None, 'status': 'not_run', 'reason': f'a frame could not be read: {error}'[:200], 'problems': [], 'frames': 0}
     problems = plain + over
     return {'pass': not problems, 'status': 'ok', 'problems': problems, 'frames': len(gray_frames) + len(pages)}
+
+
+def depth_role_boxes(props: dict, page: dict) -> list[tuple[int, int, int, int]] | None:
+    """A depth caption page's role boxes (page.depth, velib/depth_captions.py), or None for any other page. On anchor the
+    line behind him is ink on his own pale wall, which reads by being dark on light: it is left out here, since bright
+    content behind it is the point, never a fault. On canvas every role is read."""
+    from . import depth_captions  # noqa: PLC0415
+    roles = page.get('depth')
+    if not roles or not depth_captions.is_depth(props.get('captionTheme')):
+        return None
+    on_wall = (props.get('layout') or {}).get('mode') == 'anchor'
+    return [tuple(roles[r]['box'][k] for k in ('left', 'top', 'width', 'height')) for r in roles if not (r == 'behind' and on_wall)]
 
 
 def _page_frame(page: dict) -> int:

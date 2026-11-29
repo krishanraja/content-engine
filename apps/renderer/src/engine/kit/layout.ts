@@ -13,15 +13,25 @@ import { REGIONS } from '../captions/kit'
  *  - `fill`: each device on a graphics-only beat gets the free region (the channel-safe area the captions leave) and a
  *    device that fits itself grows to fill it, up to 3x, centred in it.
  *  - `stack`: the free region is shared top to bottom by the beat's devices, each filling its share.
- *  - `band`, `stage`, `tray`, `pillar`: stagings for the beats that show his take (kit/staging.ts); their graphics-only beats
+ *  - `band`, `stage`, `tray`, `pillar`, `anchor`, `canvas`: stagings for the beats that show his take (kit/staging.ts); their graphics-only beats
  *    fill as under `fill`.
  *
  *  Only boxes this module hands out may grow (`isRegion`), so chrome and every other user of `fit.ts` draw exactly as
  *  before. Pure: the regions are a function of the props alone. */
 
-export const LAYOUTS = ['house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor'] as const
-/** `grammar`: the cut is drawn by the shot grammar (every beat carries its shot type; kit/staging.ts staged()). */
-export const EngineLayoutSchema = z.object({ mode: z.enum(LAYOUTS), grammar: z.literal(true).optional() }).strict()
+export const LAYOUTS = ['house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor', 'canvas'] as const
+/** The canvas staging's ground (kit/canvasGround.tsx): a type wall (ink, halftone, one giant Anton word behind him) or an
+ *  echo grid of halftone tiles of his own frames (velib/matte.py echo tiles). */
+export const CanvasGroundSchema = z.object({
+  kind: z.enum(['type-wall', 'echo-grid']),
+  word: z.string().min(1).max(12).optional(),
+  tiles: z.array(z.string().min(1)).min(1).optional(),
+}).strict()
+/** `grammar`: the cut is drawn by the shot grammar (every beat carries its shot type; kit/staging.ts staged()).
+ *  `ground`: the canvas staging's ground. `tallTake`: the take is vertical (a 16:9 canvas cut stages it as a column). */
+export const EngineLayoutSchema = z.object({ mode: z.enum(LAYOUTS), grammar: z.literal(true).optional(),
+  ground: CanvasGroundSchema.optional(), tallTake: z.boolean().optional() }).strict()
+export type CanvasGround = z.infer<typeof CanvasGroundSchema>
 export type EngineLayout = z.infer<typeof EngineLayoutSchema>
 
 /** How far a device in a region may grow past its natural size. */

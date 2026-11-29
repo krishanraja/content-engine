@@ -105,7 +105,8 @@ describe('the motion styles on a piece', () => {
 describe('the caption styles on a piece', () => {
   it('lists every style ve draws, in names.ts order, each with a name, a line and its rules', () => {
     const names = readFileSync('apps/renderer/src/engine/captions/names.ts', 'utf8')
-    const listed = [...names.matchAll(/'([a-z0-9-]+)'/g)].map(x => x[1]).filter(x => CAPTIONS.some(c => c.id === x))
+    // names.ts lists the depth styles twice (CAPTION_THEMES and DEPTH_THEMES): each name counts once, in its first place.
+    const listed = [...new Set([...names.matchAll(/'([a-z0-9-]+)'/g)].map(x => x[1]))].filter(x => CAPTIONS.some(c => c.id === x))
     expect(CAPTIONS.map(c => c.id)).toEqual(listed)
     for (const c of CAPTIONS) {
       expect(c.name && c.line && c.rules.length).toBeTruthy()

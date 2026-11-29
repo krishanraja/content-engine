@@ -162,6 +162,11 @@ class DepthCompileTest(unittest.TestCase):
         self.assertEqual(self.apply(spec, props, record()), [])
         self.assertEqual(props['matte']['sha256'], 'b' * 64)
         self.assertTrue(Path(props['matte']['src']).name.endswith('.subject.mov'))
+        self.assertNotIn('engine', props['matte'], 'an older record names no engine: MediaPipe, as before')
+        rvm = {**record(), 'engine': 'rvm', 'model_sha256': 'c' * 64}
+        again = props_for(spec, [('a', 0, 50), ('n', 50, 100), ('b', 100, 150), ('c', 150, 165)], dict(title))
+        self.assertEqual(self.apply(spec, again, rvm), [])
+        self.assertEqual((again['matte']['engine'], again['matte']['modelSha256']), ('rvm', 'c' * 64))
         number, chapter = props['depth']
         self.assertEqual((number['kind'], number['text'], number['atFrame']), ('number', 'NO', 60))
         self.assertEqual((chapter['arrangement'], chapter['behind']), ('beside_right', True))

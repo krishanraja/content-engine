@@ -13,8 +13,8 @@
   - the energy.
 - **A motion style never picks the captions, the transitions or the camera** (Krish, 13 Nov 2026: "the captions
   should be decoupled from the animation styles").
-- **27 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
-  All 27 are listed below.
+- **31 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
+  All 31 are listed below. The three depth styles (29 Nov 2026) set type behind his head, on anchor or canvas only.
 - **Captions keep clear of the mark, on every layout** (Ruling, Krish, 2026-11-15: "keep captions clear of the mark").
   Wherever the cut draws the brand mark, full-screen STAGE included, the mark stays where it is, at its size, and
   every caption, held title and on-screen word sits outside its clear zone (the mark's box plus its shadow and 24 px).
@@ -124,7 +124,7 @@ word-mode cut from 18 Nov. Rule 2 is kept only by `podcast` and `art-directed`; 
 the next lands. That is a known gap, listed in the same file as `previous_word_kept: false`, not yet a refusal: a new style, or a
 change to one, is measured again before it is offered.
 
-## All 27 caption styles
+## All 31 caption styles
 
 Choose one with `style.captions.theme`. The words below are what the publish board shows (`config/caption-themes.json`).
 
@@ -157,6 +157,10 @@ Choose one with `style.captions.theme`. The words below are what the publish boa
 | `receipt-chip` | Receipt chip | Words type onto a till receipt as he says them, in lower-case mono on deep ink, the paper jolting down on every word and the figure printed on a mint fill. |
 | `ink-block` | Ink block | The phrase builds word by word on stepped full-width ink slabs, each slab wiping in from the left with a thick series-colour bar drawing under the newest word. |
 | `mint-word` | Mint word | One big word at a time slams into its own box, which wipes open just ahead of it; small words sit small, and the key word lands in a mint box. |
+| `house-v5` | House v5 | Fraunces phrases over an ink burn, with the spoken word in mint. |
+| `depth-split` | Depth: split line | The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest. Anchor or canvas only, with the matte. |
+| `depth-dek` | Depth: word and dek | Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic. Anchor or canvas only, with the matte. |
+| `depth-chip` | Depth: kicker, hero and chip | A small capital kicker, one huge Fraunces italic word his head can pass in front of, and the last word on a chip in the channel colour or mint. Anchor or canvas only, with the matte. |
 
 **How the 12 newest were made.**
 - `slam` was built first, on 13 Nov.
@@ -247,6 +251,7 @@ screen, and only an anchor cut's plate takes the whole frame.
 | `anchor` | The Athletic, eating its own jobs' face beats (20 Nov 2026) | his take is the frame; graphics only in the chest band (y 1240 to 1620, 0.65 to 0.84, cut clear of the captions: The Athletic measured 0.60 to 0.80, and his own takes sit his face lower, so the band starts under it; compile still refuses it wherever it meets his face); a graphics-only beat is a full-frame plate | the chest band; 9:16 only |
 | `tray` | eating its own jobs | his take full frame; a cream tray with a hard ink drop rises from bottom left (9 frames, a slight overshoot) | the tray, x 60 to 660, y 900 to 1500, over his chest; captions go upper |
 | `pillar` | a vertical take on a 16:9 cut (Krish, 19 Nov 2026: "Pillar: whole take on the right") | not staged: a pillar piece's tall cut draws exactly as `fill` | as `fill` |
+| `canvas` | Krish's reference, 29 Nov 2026 ("cuts out my background and puts me over a full-screen canvas") | his wall cut away by the matte, his take x 76, y 269, 929 by 1651, anchored bottom centre, over a designed ground (`style.layout.ground`: a type wall or an echo grid); see "Canvas and depth captions" below | x 60 to 1020, y 290 to 550, above his head |
 
 16:9 has its own geometry: band is a side panel with his take as the 608 px face column on the right (0.32 of the
 frame, as the good wide Character.ai cut measured; it was 768 px before 20 Nov), stage a wide stage to y 875 (0.81)
@@ -311,17 +316,18 @@ piece frozen at `ve expect` from 23 Nov 2026, and `ve shots` (`scripts/velib/sho
 | Empty panel | none | Wed 18 60 s or more of blur; 9 s cut 4.5 of 9 s |
 | Full-frame title | AI music 2 s, in the panel first | Wed 18 6 s, detached from his line |
 
-**The three stagings** (one for a cut's whole body; `style.layout.mode`, or `style.layout.cuts.<cut>` for a cut of its own):
+**The four stagings** (one for a cut's whole body; `style.layout.mode`, or `style.layout.cuts.<cut>` for a cut of its own):
 
 | Staging | 9:16 | 16:9 |
 |---|---|---|
 | Band (Character.ai) | panel y 0 to 0.52; face band 0.52 to 1.0, face 0.45 to 0.55 of the width, centred | the 608 px face column on the right (0.32), panel the rest; `pillar` is the same for a vertical take |
 | Stage (AI music) | the ink panel is the whole frame but his corner (no cream band); him large bottom right, face centre x 0.78, about 0.21 wide, cut out of his wall by the matte (else a rounded window); the region above and beside him | the panel fills the frame but his corner, him bottom right |
 | Anchor (The Athletic) | his face is the frame; graphics only above his head (y 280 to 500, on an ink scrim), a number, chapter mark or the title behind him through the matte, a real image or document a prop beside him at his scale; captions under his chin (`chin`, y 1150 to 1320) | refused until a good wide face-as-frame cut is measured |
+| Canvas (Krish's reference, 29 Nov 2026) | his wall cut away by the matte; him at x 76, y 269, 929 by 1651, bottom centre, over a type wall or an echo grid; the region above his head (x 60 to 1020, y 290 to 550); no props box | a vertical take: him in the centre column (x 656, 608 by 1080), the region on the left flank and a props box on the right (each 520 by 800); a wide take: the whole frame cut out, the region top left (x 96, y 120, 760 by 300) |
 
 **The shot types** (`beat.shot`):
 
-1. `band`, `stage`, `anchor`: the cut's body, in its one staging. Real images and motion live only in the staging's
+1. `band`, `stage`, `anchor`, `canvas`: the cut's body, in its one staging. Real images and motion live only in the staging's
    region, enter and leave there, and fill it.
 2. `plate`: a full-frame graphic with no face, anchor cuts only (Jobs' blocks): a data device, a quote or a real
    document; at least 4 s; a crossfade to and from his face.
@@ -461,6 +467,51 @@ some frames; stage 16:9 is still held at 2.81 events a second (device events on 
 captions' changes, so more of them did not move the measure; an in-panel move off the word grid is the next lever); on
 stage 9:16 one caption page (31.2 s) meets his face box's 10% margin after render though compile's face-track keep-out
 passed it, and the mint-word captions measure under Instagram's action rail on the seam band (as on #950's stage).
+
+## Canvas and depth captions (29 Nov 2026)
+
+Krish, 29 Nov 2026: "I want one that cuts out my background and puts me over a full-screen canvas, and then I want a few
+where the captions intersect with my real-world head and background". Both are new looks in the bank, unrated until he
+rates them: each is tried on his own newest take with `ve lab looks` (RUNBOOK) before any piece uses it, and a piece
+uses one only through a recipe he rated (`canvas-type-wall`, `canvas-echo`, `depth-captions-v2` in `config/ve/recipes/`)
+or as its one named experiment. Brand kit only: the depth chip is the series channel colour on a series day and mint on
+an off day (the ember and plum accent kit is retired), the serif is Fraunces italic, there is no script face, and the
+finish has no blur and no mint rim.
+
+**The matte.** Canvas and the depth captions need his subject matte. `ve matte --engine rvm` runs RobustVideoMatting
+(MobileNetV3, ONNX, sha256-pinned in `config/ve/matte.json`) as a separate tool through onnxruntime, none of its code
+copied in; MediaPipe stays the default until he says yes on the mocks. RVM's alpha passes through unclipped and its
+foreground colour is used, so his wall never fringes his hair on a new ground. Each frame records `head_solid`, the share
+of his head rows that is filled.
+
+**Canvas** (`style.layout.mode: canvas`, `style.layout.ground`):
+
+- `type-wall`: ink with a fine cream halftone and one giant Anton word behind him (`word`, at most 12 characters, from
+  his own line).
+- `echo-grid`: halftone tiles of his own frames, ink dots on cream (`ve matte --echo`), in drifting columns under an ink
+  wash.
+- Compile refuses canvas without the matte or the face track. Impact zoom is off on canvas for now
+  (`config/ve/impact-zoom.json`).
+
+**Depth captions** (`style.captions.theme`): anchor and canvas only, and only with the matte.
+
+| Style | Behind his head | In front of him |
+|---|---|---|
+| `depth-split` | the first half of the page, Anton capitals at cap height | the rest, Anton, lower, over his chest |
+| `depth-dek` | every word but the last, Anton | the last word, Fraunces italic, below his chin |
+| `depth-chip` | the hero word, huge Fraunces italic, when it crosses his head | a small Archivo kicker above it, and the last word on a chip |
+
+On his own pale wall (anchor) the type behind him is ink with a hard offset in the channel colour or mint; on a canvas
+ground it is cream. Compile writes each page's roles and boxes (`scripts/velib/depth_captions.py`,
+`config/ve/depth-captions.json`). The face rule holds for everything in front: no front word ever overlaps his face box
+grown by 10%. Only the line behind him may cross his head, and only when all of these hold (`keepout.behind_refusal`):
+the cut has the matte; the line's bottom is above his eye line (face top plus 0.40 of its height); his head hides at most
+45% of its width; and `head_solid` is at least 0.97 on every frame of the page, so no type shows through a hole in him.
+`ve qc` checks the same after render (`qc_faces.off_face`).
+
+**The classy finish** (`style.finish: {lift, vignette, glow}`; `finish-classy` in `config/ve/treatments.json`;
+docs/ve/TREATMENTS.md): his take a touch brighter and less saturated, a soft vignette, and a cream glow on the depth
+captions' hero and behind type. No blur and no rim light.
 
 ## Sound on handovers and hits (14 Nov 2026)
 

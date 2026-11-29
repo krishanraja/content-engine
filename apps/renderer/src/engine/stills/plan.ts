@@ -1,4 +1,4 @@
-import { CAPTION_THEMES } from '../captions/names'
+import { CAPTION_THEMES, isDepthTheme } from '../captions/names'
 export type Layer = 'motion' | 'treatment' | 'captions'
 export type Zone = {name:string; x0:number; y0:number; x1:number; y1:number}
 export const MOTION_IDS = ['ai-music-slam','character-ai-receipts','eating-jobs-ladder','dark-keynote','data-story','full-visual','hud-terminal','line-boil','living-ui','paper-cutout','riso-halftone','single-line-drawing','swiss-kinetic-type','vertical-captions'] as const
@@ -18,8 +18,10 @@ const beats = [
 const layouts = ['stage-1236-cream-band','desk-portrait-band','hero-216-object-580','sweep-monolith','zero-axis-diptych','exploded-audio-lanes','locked-terminal','boiling-tail-poster','zoomed-lyrics-field','torn-verdict-collage','offset-print-disc','continuous-causal-route','twelve-column-editorial','vertical-voice-wave',
  'proof-window-triptych','hanoi-panorama','provenance-section','question-portrait-space','chart-race-scoreboard','diagonal-target-crash','long-perforated-bill']
 const types = ['Anton tilted verdict','Plex receipt columns','Anton counter above object','Anton 800px numeral','Plex axis + Anton delta','Archivo lane hierarchy','Plex locked value','handwritten serif marginalia','Archivo form zoom','slab serif paper stamp','bold grotesk spot-print','Plex causal labels','Anton grid headline','Archivo voice ladder','serif question + mono proof','serif panorama caption','mono provenance taxonomy','Fraunces conversational question','condensed ranked figures','Anton diagonal command','Plex itemised bill']
+/** The caption styles a still can show: a depth style needs his matted take to cross, so it has no schematic still. */
+export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id))
 export function stillIds(): {layer:Layer; id:string}[] {
- return [...MOTION_IDS.map(id=>({layer:'motion' as const,id})), ...TREATMENT_IDS.map(id=>({layer:'treatment' as const,id})), ...CAPTION_THEMES.map(id=>({layer:'captions' as const,id}))]
+ return [...MOTION_IDS.map(id=>({layer:'motion' as const,id})), ...TREATMENT_IDS.map(id=>({layer:'treatment' as const,id})), ...STILL_CAPTIONS.map(id=>({layer:'captions' as const,id}))]
 }
 export function coverPlan(layer:Layer,id:string) {
  const index=stillIds().findIndex(s=>s.layer===layer&&s.id===id)
