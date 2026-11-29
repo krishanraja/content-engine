@@ -5,7 +5,8 @@
     "Each sample is the style lab's render on his pinned take (config/ve/lab.json: thurs5Novrecording-nospendingnosending.mp4, sha256 203d10c94695..., the short cut, frames 315 to 555), made on a home computer and filed in his Drive's Inbox from My AI (docs/DRIVE.md), never committed. The commands, on a home computer in this repository: (1) . scripts/ve-env.sh; (2) python3 scripts/post-pack/recording.py get --sha256 203d10c946954c5343ccec5b0e3a3626e9b2dfd7ef376485ff1bbbf4f35dddd5 --out .cache/lab-take; (3) python3 scripts/ve.py lab render --take .cache/lab-take/thurs5Novrecording-nospendingnosending.mp4 --brand-dir <the folder holding the three pinned makeyourmindup marks, config/studio.json> --out .cache/ve/lab/samples --only <the motion ids below> <theme-<caption id> for each caption style below>; (4) watch each clip at full size; (5) file each clip in Inbox from My AI as \"Style sample - motion - <id>.mp4\" or \"Style sample - captions - <id>.mp4\" and read it back; (6) python3 scripts/ve.py lab sample --layer motion|captions --module <id> --drive-id <its Drive id> --clip .cache/ve/lab/samples/<id or theme-<id>>.mp4, which writes the value, the drive map and clears the note; (7) commit this file only.",
     "Stills (Krish, 16 Nov 2026: \"I should be able to hover over the captions, look, and motion style and see a templated screenshot of what it might look like. No need for a video, just a still.\"): the stills map holds one 540x960 JPEG per look (treatment, config/style-references.json formats.production), drawable motion style and caption style, the picture the board shows on hover, in the same shape as a sample: a path string to the same Drive file route, /api/board/sign-offs?file=<drive id>, with its Drive id in stills_drive, by layer and id. An empty value is a still not recorded yet: no picture, never a placeholder. A motion or caption still is the lab's frame of its render (python3 scripts/ve.py lab stills, every one cut at the same frame of the pinned window, into .cache); a look's still comes from a design-lock key frame or a Codex plate. Each is filed in Inbox from My AI as \"Style still - <layer> - <id>.jpg\", read back, then recorded with python3 scripts/ve.py lab still <layer> <id> --drive <its Drive id> --file <the jpg>; commit this file only.",
     "Nothing renders a sample by itself, and no media is committed.",
-    "Never a frame of his recordings (Ruling, Krish, 2026-11-16: \"Please don't tell me this is going on the board as an example or a gold standard template that we could use in future projects\", of a still cut from the Thu 5 Nov No Spending take). A still is the StyleStill cover art (Codex card docs/ve/cards/style-stills/ve-style-still-template-2.md, rendered by python3 scripts/ve.py lab covers): a shop window of each style at its best, drawn from the work he praised, never a take; ve lab still refuses a frame of a take. The style lab's pinned take stays the engine's own regression check and is never shown to him as an example."
+    "Never a frame of his recordings (Ruling, Krish, 2026-11-16: \"Please don't tell me this is going on the board as an example or a gold standard template that we could use in future projects\", of a still cut from the Thu 5 Nov No Spending take). A still is the StyleStill cover art (Codex card docs/ve/cards/style-stills/ve-style-still-template-2.md, rendered by python3 scripts/ve.py lab covers): a shop window of each style at its best, drawn from the work he praised, never a take; ve lab still refuses a frame of a take. The style lab's pinned take stays the engine's own regression check and is never shown to him as an example.",
+    "staging and finish (29 Nov 2026) are the looks catalogue's own layers (python3 scripts/ve.py looks), which the board does not read: a staging as <staging>@<aspect> (config/ve/shot-grammar.json), a finish by its id (config/ve/treatments.json, kind finish). Each is the ve lab looks render of the item whose sample it is (config/ve/lab.json looks), watched at full size, filed in Inbox from My AI as \"Style sample - <layer> - <id>.mp4\", read back, then recorded with python3 scripts/ve.py lab sample --layer staging|finish --module <id> --drive-id <its Drive id> --clip .cache/ve/lab/looks/<look>/<look>.mp4. A depth caption style's look is rendered for his rating only: a caption sample of his take is never recorded for the board."
   ],
   "motion": {
     "ai-music-slam": "",
@@ -50,11 +51,29 @@
     "slot-roll": "",
     "receipt-chip": "",
     "ink-block": "",
-    "mint-word": ""
+    "mint-word": "",
+    "depth-split": "",
+    "depth-dek": "",
+    "depth-chip": ""
+  },
+  "staging": {
+    "band@9:16": "",
+    "band@16:9": "",
+    "pillar@16:9": "",
+    "stage@9:16": "",
+    "stage@16:9": "",
+    "anchor@9:16": "",
+    "canvas@9:16": "",
+    "canvas@16:9": ""
+  },
+  "finish": {
+    "finish-classy": ""
   },
   "drive": {
     "motion": {},
-    "captions": {}
+    "captions": {},
+    "staging": {},
+    "finish": {}
   },
   "waiting": {
     "motion": {
@@ -100,7 +119,23 @@
       "slot-roll": "The style lab's render of the slot-roll caption style on the pinned take (ve lab render --only theme-slot-roll), on a home computer, then filed in Drive.",
       "receipt-chip": "The style lab's render of the receipt-chip caption style on the pinned take (ve lab render --only theme-receipt-chip), on a home computer, then filed in Drive.",
       "ink-block": "The style lab's render of the ink-block caption style on the pinned take (ve lab render --only theme-ink-block), on a home computer, then filed in Drive.",
-      "mint-word": "The style lab's render of the mint-word caption style on the pinned take (ve lab render --only theme-mint-word), on a home computer, then filed in Drive."
+      "mint-word": "The style lab's render of the mint-word caption style on the pinned take (ve lab render --only theme-mint-word), on a home computer, then filed in Drive.",
+      "depth-split": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-split is for his rating only.",
+      "depth-dek": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-dek is for his rating only.",
+      "depth-chip": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-chip is for his rating only."
+    },
+    "staging": {
+      "band@9:16": "The ve lab looks render of band on his newest take (python3 scripts/ve.py lab looks --only band), watched at full size, then filed in Drive.",
+      "band@16:9": "No look in config/ve/lab.json looks renders it yet: add an item for it, then render, watch, file and record it.",
+      "pillar@16:9": "The ve lab looks render of pillar on his newest take (python3 scripts/ve.py lab looks --only pillar), watched at full size, then filed in Drive.",
+      "stage@9:16": "The ve lab looks render of stage on his newest take (python3 scripts/ve.py lab looks --only stage), watched at full size, then filed in Drive.",
+      "stage@16:9": "No look in config/ve/lab.json looks renders it yet: add an item for it, then render, watch, file and record it.",
+      "anchor@9:16": "The ve lab looks render of anchor on his newest take (python3 scripts/ve.py lab looks --only anchor), watched at full size, then filed in Drive.",
+      "canvas@9:16": "The ve lab looks render of canvas-type-wall on his newest take (python3 scripts/ve.py lab looks --only canvas-type-wall), watched at full size, then filed in Drive.",
+      "canvas@16:9": "The ve lab looks render of canvas-type-wall-wide on his newest take (python3 scripts/ve.py lab looks --only canvas-type-wall-wide), watched at full size, then filed in Drive."
+    },
+    "finish": {
+      "finish-classy": "The ve lab looks render of finish-classy on his newest take (python3 scripts/ve.py lab looks --only finish-classy), watched at full size, then filed in Drive."
     }
   },
   "stills": {
@@ -157,7 +192,10 @@
       "receipt-chip": "/api/board/sign-offs?file=1wimTz66mETNNnv6YGhc9QsMrRwGB3b1c",
       "ink-block": "/api/board/sign-offs?file=1cbx6mqGYMRvSinx8CuPkzcY-IWzCK4DW",
       "mint-word": "/api/board/sign-offs?file=1QqqcuNpas17EsG1P2pGW_r-NX4V3rlh0",
-      "house-v5": ""
+      "house-v5": "",
+      "depth-split": "",
+      "depth-dek": "",
+      "depth-chip": ""
     }
   },
   "stills_drive": {

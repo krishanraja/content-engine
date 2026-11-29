@@ -152,38 +152,52 @@ def off_face(video: str, pages: list, *, style: str = 'house', aspect: str = '9:
     size = (1080, 1920) if aspect == '9:16' else (1920, 1080)
     grab = grab or (lambda frame: frame_at(video, frame, fps, size))
     on_face = []
+
+    def boxes_of(page, beat):
+        if props is not None and props.get('captionTheme'):
+            from . import keepout  # noqa: PLC0415
+            return keepout.caption_boxes(props, page, beat or {'layout': None})
+        return [('caption', caption_box(page, style, aspect, region, layout=beat.get('layout'),
+                                        plate=(beat.get('plate') or {}).get('source')))]
+
     for page in eligible:
         frame = sampled_frame(page)
         beat = next((b for b in (beats or []) if b['fromFrame'] <= frame < b['toFrame']), {})
-        if props is not None and props.get('captionTheme'):
-            from . import keepout  # noqa: PLC0415
-            box = tuple(keepout.caption_box(props, page, beat or {'layout': None}))
-        else:
-            box = caption_box(page, style, aspect, region, layout=beat.get('layout'),
-                              plate=(beat.get('plate') or {}).get('source'))
         faces = detector(grab(frame))
-        hits = [f for f in faces if overlap(box, grown(f))]
-        if hits:
-            on_face.append({'at_s': round(frame / fps, 2), 'text': page_text(page)[:40], 'caption': list(box),
-                            'face': list(hits[0])})
+        hit = first_on_face(boxes_of(page, beat), faces, props)
+        if hit:
+            on_face.append({'at_s': round(frame / fps, 2), 'text': page_text(page)[:40], 'caption': list(hit[1]),
+                            'face': list(hit[2]), **({'role': hit[0]} if hit[0] != 'caption' else {})})
     # An impact push grows his face on its frames (props.impact, velib/impact.py): every pushed frame is read, not one a
     # page, so a caption the pushed face reaches is found (config/ve/impact-zoom.json qc.off_face_step_frames).
     pushed = impact_frames(props, eligible)
     for frame, page in pushed:
         beat = next((b for b in (beats or []) if b['fromFrame'] <= frame < b['toFrame']), {})
-        if props is not None and props.get('captionTheme'):
-            from . import keepout  # noqa: PLC0415
-            box = tuple(keepout.caption_box(props, page, beat or {'layout': None}))
-        else:
-            box = caption_box(page, style, aspect, region, layout=beat.get('layout'),
-                              plate=(beat.get('plate') or {}).get('source'))
-        hits = [f for f in detector(grab(frame)) if overlap(box, grown(f))]
-        if hits:
-            on_face.append({'at_s': round(frame / fps, 2), 'text': page_text(page)[:40], 'caption': list(box),
-                            'face': list(hits[0]), 'impact': True})
+        hit = first_on_face(boxes_of(page, beat), detector(grab(frame)), props)
+        if hit:
+            on_face.append({'at_s': round(frame / fps, 2), 'text': page_text(page)[:40], 'caption': list(hit[1]),
+                            'face': list(hit[2]), 'impact': True})
     return {'value': {'pages': len(pages), 'on_face': on_face[:12], 'count': len(on_face),
                       **({'impact_frames': len(pushed)} if pushed else {})}, 'target': target,
             'pass': not on_face}
+
+
+def first_on_face(boxes: list, faces: list, props: dict | None) -> tuple | None:
+    """(role, box, face) for the first caption box on a face, or None. Every box keeps the rule (never on the face box grown
+    10%) but a depth caption's behind line on a matted cut, which may cross his head above his eye line (the face box's
+    top plus config/ve/depth-captions.json eye_line of its height); compile checked the matte's head under it."""
+    for role, box in boxes:
+        box = tuple(box)
+        for f in faces:
+            g = grown(f)
+            if not overlap(box, g):
+                continue
+            if role == 'behind' and (props or {}).get('matte'):
+                from . import depth_captions  # noqa: PLC0415
+                if box[1] + box[3] <= g[1] + depth_captions.settings()['eye_line'] * g[3] + 1e-6:
+                    continue
+            return role, box, f
+    return None
 
 
 def impact_frames(props: dict | None, pages: list) -> list[tuple[int, dict]]:

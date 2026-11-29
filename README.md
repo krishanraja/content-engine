@@ -56,7 +56,7 @@ them by hand. Current state: `NOW.md` (short) and `docs/STATE.md` (full).
 | treat Spotify as a channel: the show, the audio editions, the sizes | `docs/SPOTIFY.md` |
 | learn from the videos Krish likes, or apply a style recipe to a piece | `docs/STYLE_REFERENCES.md` |
 | design or prove a new video look, use a lab style (The Ladder, The Living Screen and three more) or a move | `lab/styles/README.md`, `lab/moves/README.md`; how a look reaches ve: `lab/styles/README.md`, "From the lab to ve" |
-| pick a piece's caption style, transitions, camera or energy, or check what the tall frame may hold (safe zones, no wordmark over content) | `docs/ve/INGREDIENTS.md` (all 27 caption styles); `docs/ve/MOTION_STANDARD.md`, Channels |
+| pick a piece's caption style, transitions, camera or energy, or check what the tall frame may hold (safe zones, no wordmark over content) | `docs/ve/INGREDIENTS.md` (all 31 caption styles, the canvas staging and the depth captions); `docs/ve/MOTION_STANDARD.md`, Channels |
 | feed, report to or file on the week's publish board (the one live board, in Control Centre's Content tab) | `docs/PUBLISH_BOARDS.md` |
 | make or check any intro, outro, icon, wordmark, sting or end card | `docs/production/BRAND_PALETTE.md` (the rules are `config/brand-palette.json` only) |
 | make or check a cover or thumbnail | `docs/production/COVER-STANDARD.md`; a recorded piece's thumbnails: `.agents/skills/thumbnail-designer/SKILL.md` |

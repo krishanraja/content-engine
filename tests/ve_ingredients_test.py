@@ -50,11 +50,11 @@ class IngredientsTest(unittest.TestCase):
                 ingredient_props({'style': {'transitions': {'kind': kind, 'lead': True, 'reason': 'x'}}})
 
     def test_the_layout_modes_are_the_renderers(self):
-        self.assertEqual(LAYOUTS, ('house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor'))
+        self.assertEqual(LAYOUTS, ('house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor', 'canvas'))
 
     def test_no_sound_preserves_serialized_props_with_other_style_ingredients(self):
         fixture = ROOT / 'fixtures/ve/my-test-19s'
-        spec = json.loads((fixture / 'spec.json').read_text())
+        spec = json.loads((fixture / 'spec-v5.json').read_text())  # v5 fixture: scoreboard-test is retired
         spec.setdefault('style', {}).update({'camera': {'move': 'phased', 'reason': 'x'}, 'energy': 'high'})
         words = [dict(w, end_s=w['onset_s'] + .2) for w in json.loads((fixture / 'words.frames.json').read_text())]
         props = compile_cut(spec, 'proof-tall', words, fixture)

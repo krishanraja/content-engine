@@ -1,0 +1,38 @@
+{
+  "style": "depth-captions-v2",
+  "name": "Depth captions: words through his head",
+  "rated": null,
+  "rated_note": "Krish's rating, written only by `python scripts/ve.py recipe rate <id> <score> --words \"...\"` ({score, by: Krish, on, words}) or `--approved` ({approved: true, by: Krish, on, words}, no score); null until he gives it. From 23 Nov 2026 ve lint uses only a recipe rated 9 or more or approved by him, or the piece's one named experiment (style.experiment) (Ruling, Krish, 2026-11-19: recipes plus one named experiment slot; Ruling, Krish, 2026-11-20: all ten style combinations on the style board are approved; scripts/velib/floor.py).",
+  "motion": null,
+  "caption_themes": [
+    "depth-split",
+    "depth-dek",
+    "depth-chip"
+  ],
+  "captions": {
+    "theme": "depth-split"
+  },
+  "camera": {
+    "move": "none"
+  },
+  "transitions": {
+    "kind": "cut"
+  },
+  "energy": "medium",
+  "staging": "anchor",
+  "layout": {
+    "9:16": "anchor"
+  },
+  "finish": "finish-classy",
+  "needs": [
+    "the subject matte of his take (ve matte --engine rvm): head_solid of 0.97 or more on every frame of a page that sets a line behind his head",
+    "the face track (ve faces)"
+  ],
+  "generated_kinds": [
+    "illustration"
+  ],
+  "generated_note": "Generated stills (illustration) and animation (broll) may come in and out of a cut when art-directed and clearly a metaphor (depicts: metaphor), inside its one staging; never a stand-in for a real document, sign, place or person (Ruling, Krish, 2026-11-20).",
+  "description": "Big Anton words stand behind his head through the subject matte and the rest of the line lands in front of him: a split line, a word and its Fraunces italic dek, or a kicker, a huge italic hero and a chip in the channel colour or mint. On his own wall (anchor) or a canvas ground.",
+  "source": "Krish, 29 Nov 2026: \"I want one that cuts out my background and puts me over a full-screen canvas, and then I want a few where the captions intersect with my real-world head and background\" (his references; plan 2026-11-29).",
+  "sample": "Not rated yet: see it with python3 scripts/ve.py lab looks --only depth-split,depth-dek,depth-chip, then he rates it with python3 scripts/ve.py recipe rate depth-captions-v2 <score> --words \"<his words>\"."
+}

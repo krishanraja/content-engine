@@ -24,5 +24,247 @@
   "assets_prefix": "/home/user/content-engine/.cache/produce/2026-11-05-no-spending/assets",
   "scale": 0.5,
   "caption_looks": ["house", "word"],
-  "house_moves_at": 1.0
+  "house_moves_at": 1.0,
+  "looks": {
+    "about": [
+      "ve lab looks (scripts/velib/lab.py render_looks): each look of the bank (every staging, the legacy split and window, the canvas, the depth captions and the classy finish) as a 5 second mock on his newest take, outside any piece (plan 2026-11-29). It is separate from the pinned regression take above, which stays retired.",
+      "Each item copies the lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with the face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<id>/ (git ignores .cache); nothing is committed but this file and the lab piece's JSON.",
+      "take is null until the lab piece is cut from his newest Inbox take: pin its name and sha256, and each cut's window (150 frames, 5 s at 30 fps), before ve lab looks renders anything."
+    ],
+    "take": {
+      "name": "A_0001C005A261128_182301DW_CANON.mp4",
+      "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18"
+    },
+    "piece_dir": "docs/ve/lab/pieces/looks-2026-11-29/ve",
+    "assets_dir": ".cache/ve/lab/looks/assets",
+    "out": ".cache/ve/lab/looks",
+    "window_length": 150,
+    "window_frames": {
+      "short": [437, 587],
+      "long": [437, 587]
+    },
+    "scale": 1.0,
+    "items": [
+      {
+        "id": "band",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Band (9:16)",
+        "override": {
+          "style.layout.mode": "band"
+        },
+        "sample": {
+          "layer": "staging",
+          "id": "band@9:16"
+        }
+      },
+      {
+        "id": "stage",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Stage (9:16)",
+        "override": {
+          "style.layout.mode": "stage"
+        },
+        "sample": {
+          "layer": "staging",
+          "id": "stage@9:16"
+        }
+      },
+      {
+        "id": "anchor",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Anchor (9:16)",
+        "override": {
+          "style.layout.mode": "anchor"
+        },
+        "sample": {
+          "layer": "staging",
+          "id": "anchor@9:16"
+        }
+      },
+      {
+        "id": "tray",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Tray, captions in the upper strip (9:16)",
+        "override": {
+          "style.layout.mode": "tray",
+          "style.captions.theme": "house-v5",
+          "style.captions.placement": "upper"
+        },
+        "sample": null
+      },
+      {
+        "id": "pillar",
+        "cut": "long",
+        "kind": "spec",
+        "title": "Pillar (16:9)",
+        "override": {
+          "style.layout.mode": "pillar"
+        },
+        "sample": {
+          "layer": "staging",
+          "id": "pillar@16:9"
+        }
+      },
+      {
+        "id": "legacy-split",
+        "cut": "short",
+        "kind": "beat_layout",
+        "title": "Legacy SPLIT beats (9:16)",
+        "override": {
+          "layout": "SPLIT"
+        },
+        "sample": null
+      },
+      {
+        "id": "legacy-window",
+        "cut": "short",
+        "kind": "beat_layout",
+        "title": "Legacy WINDOW beats (9:16)",
+        "override": {
+          "layout": "WINDOW"
+        },
+        "sample": null
+      },
+      {
+        "id": "canvas-type-wall",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Canvas, type wall (9:16, RVM)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "type-wall",
+            "word": "ENGINE"
+          }
+        },
+        "engine": "rvm",
+        "sample": {
+          "layer": "staging",
+          "id": "canvas@9:16"
+        }
+      },
+      {
+        "id": "canvas-type-wall-wide",
+        "cut": "long",
+        "kind": "spec",
+        "title": "Canvas, type wall (16:9, RVM)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "type-wall",
+            "word": "ENGINE"
+          }
+        },
+        "engine": "rvm",
+        "sample": {
+          "layer": "staging",
+          "id": "canvas@16:9"
+        }
+      },
+      {
+        "id": "canvas-echo-grid",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Canvas, echo grid (9:16, RVM)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "echo-grid"
+          }
+        },
+        "engine": "rvm",
+        "sample": null
+      },
+      {
+        "id": "depth-split",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Depth captions: split, on anchor (RVM)",
+        "override": {
+          "style.layout.mode": "anchor",
+          "style.captions.theme": "depth-split"
+        },
+        "engine": "rvm",
+        "sample": {
+          "layer": "captions",
+          "id": "depth-split"
+        }
+      },
+      {
+        "id": "depth-dek",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Depth captions: dek, on canvas (RVM)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "type-wall",
+            "word": "ENGINE"
+          },
+          "style.captions.theme": "depth-dek"
+        },
+        "engine": "rvm",
+        "sample": {
+          "layer": "captions",
+          "id": "depth-dek"
+        }
+      },
+      {
+        "id": "depth-chip",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Depth captions: chip, on canvas (RVM)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "type-wall",
+            "word": "ENGINE"
+          },
+          "style.captions.theme": "depth-chip"
+        },
+        "engine": "rvm",
+        "sample": {
+          "layer": "captions",
+          "id": "depth-chip"
+        }
+      },
+      {
+        "id": "finish-classy",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Classy finish on band (9:16)",
+        "override": {
+          "style.layout.mode": "band",
+          "style.finish": {
+            "lift": true,
+            "vignette": true,
+            "glow": true
+          }
+        },
+        "sample": {
+          "layer": "finish",
+          "id": "finish-classy"
+        }
+      },
+      {
+        "id": "matte-compare",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Canvas, type wall, MediaPipe matte (beside the RVM one)",
+        "override": {
+          "style.layout.mode": "canvas",
+          "style.layout.ground": {
+            "kind": "type-wall",
+            "word": "ENGINE"
+          }
+        },
+        "engine": "mediapipe",
+        "sample": null
+      }
+    ]
+  }
 }

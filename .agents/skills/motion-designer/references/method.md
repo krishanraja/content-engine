@@ -91,3 +91,13 @@ storyboard, so the plan's first moving test is his take in `ve styles`, then the
 - then frame by frame around every move and cut, in the Critic's strips (`ve refs`: `events`, `cuts`, `hardest` and
   `read`), asking the Critic's four motion questions (entrances, hand-offs, camera, the screen acting on his words);
 - `ve pace` places the cut among his references and flags; it never sets a target.
+
+## Canvas and depth captions (29 Nov 2026)
+
+- One staging a cut: a cut that differs from `style.layout.mode` names its own in `style.layout.cuts`.
+- `canvas` cuts his wall away (the subject matte, `ve matte --engine rvm`) and stands him over a type wall or an echo
+  grid of his own frames; it needs his face track too. The devices sit above his head, the captions below his chin.
+- The depth captions (`depth-split`, `depth-dek`, `depth-chip`) set a line behind his head, on anchor or canvas only;
+  plan each beat's devices away from that line (`docs/ve/INGREDIENTS.md`, "Canvas and depth captions").
+- Both stay unrated until Krish rates their recipe; until then ve lint refuses them unless they are the piece's one
+  named experiment.

@@ -229,8 +229,17 @@ class FaceKeepOutTest(unittest.TestCase):
                         '{ left: 60, top: 280, width: 960, height: 220 }', '{ left: 40, top: 860, width: 320, height: 252 }',
                         'take: { left: 1360, top: 380, width: 560, height: 700', '{ left: 96, top: 120, width: 1240, height: 715 }',
                         '{ left: 96, top: 480, width: 900, height: 540 }', 'left: 96, top: 140, width: seam - 96 - 60, height: 800',
-                        'Math.round(1080 * 9 / 16)'):
+                        'Math.round(1080 * 9 / 16)',
+                        # canvas (29 Nov 2026): his take cut out over a designed ground, both aspects
+                        'take: { left: 76, top: 269, width: 929, height: 1651', '{ left: 60, top: 290, width: 960, height: 260 }',
+                        'take: { left: 656, top: 0, width: 608, height: 1080', '{ left: 96, top: 140, width: 520, height: 800 }',
+                        '{ left: 1304, top: 140, width: 520, height: 800 }', '{ left: 96, top: 120, width: 760, height: 300 }'):
             self.assertIn(literal, source)
+        self.assertEqual(keepout.STAGED[('canvas', '9:16')][:2], ((76, 269, 929, 1651), (60, 290, 960, 260)))
+        self.assertEqual(keepout.STAGED[('canvas', '16:9')][:2], ((656, 0, 608, 1080), (96, 140, 520, 800)))
+        self.assertEqual(keepout.CANVAS_PROPS, [(1304, 140, 520, 800)])
+        self.assertEqual(keepout.CANVAS_WIDE[:2], ((0, 0, 1920, 1080), (96, 120, 760, 300)))
+        self.assertEqual(keepout.CUTOUT[('canvas', '9:16')], (60, 290, 960, 260))
         self.assertEqual(keepout.theme_bands()['9:16']['lower'], (70, 990, 800, 330))
         self.assertEqual(keepout.theme_bands()['16:9']['upper'], (192, 108, 1536, 240))
         self.assertEqual(keepout.theme_bands()['9:16']['chin'], (70, 1136, 786, 168))
@@ -332,6 +341,24 @@ class RecipeTest(unittest.TestCase):
                            assets=[{'id': 'clip', 'kind': 'broll', 'origin': 'generated'},
                                    {'id': 'still', 'kind': 'illustration', 'origin': 'generated'}])
         self.assertEqual(sorted(f.split(' ')[0] for f in found), ['floor.recipe_captions', 'floor.recipe_generated'])
+
+    def test_canvas_comes_only_from_a_recipe_that_names_it(self):
+        found = self.lints({'recipe': 'rated', 'layout': {'mode': 'canvas', 'ground': {'kind': 'type-wall', 'word': 'AI'}}})
+        self.assertEqual([f.split(' ')[0] for f in found], ['floor.recipe_layout'])
+        found = self.lints({'recipe': 'rated', 'layout': {'mode': 'band', 'cuts': {'short': 'canvas'}}})
+        self.assertEqual([f.split(' ')[0] for f in found], ['floor.recipe_layout'])
+        write_json(self.root / 'canvas.json', {'rated': {'by': 'Krish', 'score': 9, 'on': '2026-11-29', 'words': 'x'},
+                                                'layout': {'9:16': 'canvas'}})
+        self.assertEqual(self.lints({'recipe': 'canvas', 'layout': {'mode': 'canvas'}}), [])
+        self.assertEqual(self.lints({'recipe': 'rated', 'layout': {'mode': 'band'}}), [])
+
+    def test_the_finish_comes_only_from_a_recipe_that_names_it(self):
+        found = self.lints({'recipe': 'rated', 'finish': {'lift': True, 'vignette': True}})
+        self.assertEqual([f.split(' ')[0] for f in found], ['floor.recipe_finish'])
+        self.assertEqual(self.lints({'recipe': 'rated', 'finish': {'lift': False}}), [])
+        write_json(self.root / 'classy.json', {'rated': {'by': 'Krish', 'score': 9, 'on': '2026-11-29', 'words': 'x'},
+                                               'finish': 'finish-classy'})
+        self.assertEqual(self.lints({'recipe': 'classy', 'finish': {'lift': True, 'glow': True}}), [])
 
     def test_every_shipped_recipe_is_unrated_or_rated_by_krish_in_his_words(self):
         for path in sorted((ROOT / 'config' / 've' / 'recipes').glob('*.json')):

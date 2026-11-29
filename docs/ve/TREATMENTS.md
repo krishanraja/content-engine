@@ -87,6 +87,23 @@ and comes out of the bank.
 Until a card merges and sets its primitives `built: true`, every treatment it draws is `drawable: false`, and every cut
 and still renders exactly as it did (`houseGolden.test.ts`).
 
+## The classy finish (29 Nov 2026)
+
+Krish asked for "simple, classy treatments" (29 Nov 2026). `finish-classy` (`config/ve/treatments.json`, kind `finish`,
+built) is the first treatment the renderer draws, and the only one a spec asks for rather than a rule: `style.finish`
+with any of three flags, which compile copies into `props.finish` (`treatments/Finish.tsx`).
+
+| Flag | What it does |
+|---|---|
+| `lift` | his take a touch brighter (brightness 1.06) and less saturated (saturate 0.92), on his take only, never his wall; it needs the subject matte (a cut-out take, or the matted subject over his take), and with no matte there is no lift |
+| `vignette` | a soft radial darkening at the frame's edges, at most 0.35 at the corners, above the picture and below the devices and captions |
+| `glow` | a subtle cream glow on the depth captions' serif hero type only, never the big Anton lines |
+
+There is no blur and no rim light: the old `subject-lift` recipe (a 6 px blur and a mint rim) is the green fire look he
+rejected (`config/rejection-floor.json`), and `treatments/SubjectLift.tsx` stays unmounted. Grain is BrandFrame's own. No
+rule in `rules` names the finish, so the planner never adds it to a beat. It is unrated: it is tried on his newest take
+with `ve lab looks --only finish-classy` (RUNBOOK), and reaches a piece through a recipe he rated.
+
 ## How it is proved
 
 - A treated cut is judged as a whole picture, never from receipts: `ve refs` strips of the treated beats beside the

@@ -5085,6 +5085,40 @@ Run a Vercel serverless handler locally against the real environment.
 
 - `function EngineAudio({ audio, stem = true }: { audio: EngineRenderProps['audio']; stem?: boolean })`
 
+### `apps/renderer/src/engine/captions/depth/chip.tsx`
+
+- `const chipDesign: DepthDesign`
+- `const chip`
+
+### `apps/renderer/src/engine/captions/depth/dek.tsx`
+
+- `const dekDesign: DepthDesign`
+- `const dek`
+
+### `apps/renderer/src/engine/captions/depth/draw.tsx`
+
+- `type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'`
+- `type Role = { words: number[]; box: Box }`
+- `type Roles = { [K in RoleName]?: Role | undefined }`
+- `type Look = 'anton' | 'serif' | 'kicker' | 'chip'`
+- `interface DepthDesign`
+- `const FRONT_ROLES`
+- `const DEFAULT_BOXES: Record<Aspect, Record<RoleName, Box>>`
+- `function rolesOf(design: DepthDesign, props: Pick<EngineRenderProps, 'aspect'>, page: Page): Roles`
+- `function setRole(texts: string[], box: Box, look: Look, aspect: Aspect): { size: number; rows: number[][]; gap: number;…`
+- `function depthDraws(design: DepthDesign): { behind: Draw; front: Draw }`
+- `const span = (from: number, to: number) =>`
+
+### `apps/renderer/src/engine/captions/depth/index.ts`
+
+- `const DEPTH_STYLES: Record<DepthThemeName, { behind: Draw; front: Draw }>`
+- `export { rolesOf, setRole, DEFAULT_BOXES, FRONT_ROLES, type Role, type RoleName, type Roles } from './draw'`
+
+### `apps/renderer/src/engine/captions/depth/split.tsx`
+
+- `const splitDesign: DepthDesign`
+- `const split`
+
 ### `apps/renderer/src/engine/captions/draw.tsx`
 
 - `type Draw`
@@ -5132,6 +5166,9 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 
 - `const CAPTION_THEMES`
 - `type CaptionThemeName = typeof CAPTION_THEMES[number]`
+- `const DEPTH_THEMES`
+- `type DepthThemeName = typeof DEPTH_THEMES[number]`
+- `const isDepthTheme = (name: string | undefined): name is DepthThemeName =>`
 
 ### `apps/renderer/src/engine/captions/styles/anchor-quote.tsx`
 
@@ -6185,6 +6222,14 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `class Cam`
 - `function lerpCam(a: Camera, b: Camera, t: number): Cam`
 
+### `apps/renderer/src/engine/kit/canvasGround.tsx`
+
+- `const DOT_CELL`
+- `function typeWallLayout(word: string, width: number, height: number, headY: number)`
+- `function echoGridLayout(width: number, height: number, aspect: '9:16' | '16:9', frame: number)`
+- `function canvasHeadY(take: { top: number; height: number }, face: { top: number; height: number } | undefined): number`
+- `function CanvasGround({ ground, tokens, width, height, frame, headY }: { ground: Ground | undefined; tokens: EngineToke…`
+
 ### `apps/renderer/src/engine/kit/depth.ts`
 
 - `const IN_WORLD`
@@ -6323,7 +6368,9 @@ Direct port of ref/H/build.py: eight unknowns, h22 fixed at one.
 ### `apps/renderer/src/engine/kit/layout.ts`
 
 - `const LAYOUTS`
+- `const CanvasGroundSchema`
 - `const EngineLayoutSchema`
+- `type CanvasGround = z.infer<typeof CanvasGroundSchema>`
 - `type EngineLayout = z.infer<typeof EngineLayoutSchema>`
 - `const MAX_GROW`
 - `const GRAMMAR_GROW`
@@ -6443,7 +6490,7 @@ Copied from config/ve/design-lock.json; kit.test.ts prevents drift.
 - `const isStaging = (mode: string | undefined, aspect?: string): mode is Staging =>`
 - `interface StagingGeometry`
 - `const PILLAR_TAKE_WIDTH`
-- `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false): Staging…`
+- `function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false, tallTake…`
 - `function staged(beat: { layout: string; plate?: { source: string } | undefined; shot?: string | undefined }, grammar?: …`
 - `function trayRise(frame: number, from: number): { scale: number; ty: number; opacity: number }`
 - `function boxStyle(box: Box): CSSProperties`
@@ -6499,6 +6546,7 @@ The SPLIT layout's geometry, as the renderer and QC both read it: one seam betwe
 - `const EngineEventSchema`
 - `const EngineObjectSchema`
 - `const EngineBeatSchema`
+- `const EngineDepthRoleSchema`
 - `const EngineCaptionPageSchema`
 - `const EngineSegmentSchema`
 - `const EngineAudioSchema`
@@ -6532,6 +6580,7 @@ Spot inks, paper and shadow. All still colour values live here, including device
 - `type Zone = {name:string; x0:number; y0:number; x1:number; y1:number}`
 - `const MOTION_IDS`
 - `const TREATMENT_IDS`
+- `const STILL_CAPTIONS`
 - `function stillIds(): {layer:Layer; id:string}[]`
 - `function coverPlan(layer:Layer,id:string)`
 
@@ -6567,6 +6616,14 @@ JSON-value transport: escape values only; keys retain their original spelling.
 - `function toAsciiProps<T>(value: T): T`
 - `function fromAsciiProps<T>(value: T): T`
 - `function lagSamples(rendered: Float32Array, stem: Float32Array, maxLag: number): number`
+
+### `apps/renderer/src/engine/treatments/Finish.tsx`
+
+- `type Finish = NonNullable<EngineRenderProps['finish']>`
+- `const LIFT_FILTER`
+- `const VIGNETTE_MAX`
+- `function liftFilter(finish: Finish | undefined): string | undefined`
+- `function Vignette({ tokens }: { tokens: EngineTokens }): JSX.Element`
 
 ### `apps/renderer/src/engine/treatments/Grade.tsx`
 
@@ -7110,6 +7167,7 @@ Artifact-bound user confirmation references.
 - `const VeLayoutSchema`
 - `const VE_SHOTS`
 - `const VE_STAGING_MODES`
+- `const VE_CANVAS_GROUNDS`
 - `const VeRoleSchema`
 - `const VeWhyStepSchema`
 - `const VeLandingSchema`

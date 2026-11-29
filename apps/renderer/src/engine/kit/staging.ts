@@ -28,6 +28,12 @@ import { REGIONS } from '../captions/kit'
  *    title sits behind him through the matte (kit/depth.ts). Never a flat card over his chest or arms: compile keeps every
  *    box off his torso and hands (velib/keepout.py body keep-out). A graphics-only beat on an anchor cut is a PLATE.
  *
+ *  - `canvas` (his third reference, 29 Nov 2026): his background is cut away by the subject matte and he stands over a
+ *    full-frame designed ground (kit/canvasGround.tsx: a type wall or an echo grid), both aspects. 9:16: his take large,
+ *    anchored bottom centre, the devices above his head. 16:9 with a vertical take (props.layout.tallTake): his take a
+ *    full-height column in the middle, the devices left and a prop box right; with a wide take, the whole frame. It
+ *    needs props.matte: it is always cut out.
+ *
  *  A SPLIT or WINDOW beat keeps its own lock. A graphics-only beat is a full-frame takeover (the `fill` region) only where
  *  the shot grammar allows one: on an anchor cut (a PLATE), or on a cut not drawn by the grammar. Under the grammar
  *  (props.layout.grammar, Ruling, Krish, 2026-11-20: one staging per cut) a band or stage cut's graphics-only beat stays
@@ -35,7 +41,7 @@ import { REGIONS } from '../captions/kit'
  *  Pure: geometry is a function of the props alone, and every box handed to devices is a layout region they may grow
  *  into (`kit/layout.ts`, `isRegion`). */
 
-export const STAGINGS = ['band', 'stage', 'tray', 'pillar', 'anchor'] as const
+export const STAGINGS = ['band', 'stage', 'tray', 'pillar', 'anchor', 'canvas'] as const
 export type Staging = typeof STAGINGS[number]
 /** Whether a layout mode stages his take on a cut of this aspect. The pillar is for a vertical take on a wide cut only:
  *  on 9:16 the take is already the frame's shape, so a pillar piece's tall cut draws exactly as under `fill`. */
@@ -60,7 +66,7 @@ export interface StagingGeometry {
   rises: boolean
   /** Anchor: where a real image or document stands beside him, at his scale. */
   props?: Box[]
-  /** Stage: his take is cut out of his wall by the subject matte (props.matte), so the panel shows round him. */
+  /** Stage and canvas: his take is cut out of his wall by the subject matte (props.matte), so the panel shows round him. */
   cutout?: boolean
   /** Stage: his corner, a deeper ink block with a rounded top-left edge under him, so the panel's edge runs round his
    *  corner and his head crosses it (AI music: his head over the stage's edge). */
@@ -83,7 +89,9 @@ function clearOfCaptions(region: Box, aspect: Aspect, placement: Placement, them
 /** The pillar's take box on a wide cut: a 9:16 take at the frame's full height, so nothing of it is cropped. */
 export const PILLAR_TAKE_WIDTH = Math.round(1080 * 9 / 16)
 
-export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false): StagingGeometry {
+export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placement, themed: boolean, cutout = false,
+  tallTake = false): StagingGeometry {
+  if (mode === 'canvas') return canvasGeometry(aspect, placement, themed, tallTake)
   if (aspect === '9:16') {
     // The pillar never stages a tall cut (isStaging); if asked, it is the full-frame take of F1.
     if (mode === 'pillar') {
@@ -147,6 +155,23 @@ export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placem
   const r = clearOfCaptions({ left: 96, top: 480, width: 900, height: 540 }, aspect, placement, themed)
   return { take: { left: 0, top: 0, width: 1920, height: 1080, radius: 0, border: false },
     panel: { ...r, radius: '28px' }, region: { left: r.left + GAP, top: r.top + GAP, width: r.width - 2 * GAP, height: r.height - 2 * GAP }, rises: true }
+}
+
+/** Canvas: the panel is the whole frame (the ground fills it) and his take is always cut out. */
+function canvasGeometry(aspect: Aspect, placement: Placement, themed: boolean, tallTake: boolean): StagingGeometry {
+  const frame = aspect === '9:16' ? { left: 0, top: 0, width: 1080, height: 1920 } : { left: 0, top: 0, width: 1920, height: 1080 }
+  const panel = { ...frame, radius: '0' }
+  if (aspect === '9:16') {
+    return { take: { left: 76, top: 269, width: 929, height: 1651, radius: 0, border: false }, panel, cutout: true, rises: false,
+      region: clearOfCaptions({ left: 60, top: 290, width: 960, height: 260 }, aspect, placement, themed) }
+  }
+  if (tallTake) {
+    return { take: { left: 656, top: 0, width: 608, height: 1080, radius: 0, border: false }, panel, cutout: true, rises: false,
+      region: clearOfCaptions({ left: 96, top: 140, width: 520, height: 800 }, aspect, placement, themed),
+      props: [clearOfCaptions({ left: 1304, top: 140, width: 520, height: 800 }, aspect, placement, themed)] }
+  }
+  return { take: { left: 0, top: 0, width: 1920, height: 1080, radius: 0, border: false }, panel, cutout: true, rises: false,
+    region: clearOfCaptions({ left: 96, top: 120, width: 760, height: 300 }, aspect, placement, themed) }
 }
 
 /** Whether a beat is staged: it shows his take and keeps no lock of its own. Under the shot grammar (`grammar`, a band or

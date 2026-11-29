@@ -1,0 +1,530 @@
+{
+ "schema_version": 2,
+ "piece_id": "lab-looks-2026-11-29",
+ "format": "face-with-proof",
+ "theme": "makeyourmindup-v5",
+ "brand": {
+  "series": "mind.the.gap",
+  "captions": "house",
+  "body_logo": false,
+  "references": [
+   {
+    "id": "8ca0bd3d-454d-48fd-a2d1-98d0e5469779",
+    "card": "instagram_DfkCOCLt7KZ",
+    "for": [
+     "look",
+     "motion",
+     "captions"
+    ],
+    "drive_id": "1BfTNeNwSERAvHvtWSmEP9tONOP2jQqrq",
+    "takeaway": "His words: \"Really well-animated and strong speaker production ... The captions are very unique and well-designed, like an art director would do them.\""
+   }
+  ]
+ },
+ "signature": {
+  "hero": {
+   "device": "headline",
+   "status": "proven"
+  },
+  "opening_break": "the question lands above his head on the first word",
+  "finish_pack": "house_grain",
+  "sound_palette": "house-v1",
+  "variants": {}
+ },
+ "objects": [
+  {
+   "obj": "update",
+   "device": "query_chip",
+   "meaning": "the update he made to his AI brain, as a typed note",
+   "persist": {
+    "from_beat": "hook",
+    "to_beat": "hook"
+   },
+   "params": {
+    "text": "AI brain update: a divergence engine"
+   }
+  },
+  {
+   "obj": "question",
+   "device": "headline",
+   "meaning": "the question the line answers, set as a headline above him",
+   "persist": {
+    "from_beat": "face",
+    "to_beat": "face"
+   },
+   "params": {
+    "lines": [
+     "WHAT IS",
+     "DIVERGENCE?"
+    ],
+    "swipe": {
+     "line": 1,
+     "word": 0
+    }
+   }
+  },
+  {
+   "obj": "chip",
+   "device": "query_chip",
+   "meaning": "the plain word for divergence, as a typed query",
+   "persist": {
+    "from_beat": "proof",
+    "to_beat": "close"
+   },
+   "params": {
+    "text": "divergence, in plain English?"
+   }
+  },
+  {
+   "obj": "slam",
+   "device": "slam_word",
+   "meaning": "the changed word lands once: different",
+   "persist": {
+    "from_beat": "proof",
+    "to_beat": "proof"
+   },
+   "params": {
+    "word": "DIFFERENT"
+   }
+  },
+  {
+   "obj": "update_l",
+   "device": "query_chip",
+   "meaning": "the update he made to his AI brain, as a typed note",
+   "persist": {
+    "from_beat": "hook",
+    "to_beat": "hook"
+   },
+   "params": {
+    "text": "AI brain update: a divergence engine"
+   }
+  },
+  {
+   "obj": "question_l",
+   "device": "headline",
+   "meaning": "the question the line answers, set as a headline above him",
+   "persist": {
+    "from_beat": "face",
+    "to_beat": "face"
+   },
+   "params": {
+    "lines": [
+     "WHAT IS",
+     "DIVERGENCE?"
+    ],
+    "swipe": {
+     "line": 1,
+     "word": 0
+    }
+   }
+  },
+  {
+   "obj": "chip_l",
+   "device": "query_chip",
+   "meaning": "the plain word for divergence, as a typed query",
+   "persist": {
+    "from_beat": "proof",
+    "to_beat": "close"
+   },
+   "params": {
+    "text": "divergence, in plain English?"
+   }
+  },
+  {
+   "obj": "slam_l",
+   "device": "slam_word",
+   "meaning": "the changed word lands once: different",
+   "persist": {
+    "from_beat": "proof",
+    "to_beat": "proof"
+   },
+   "params": {
+    "word": "DIFFERENT"
+   }
+  },
+  {
+   "obj": "turn",
+   "device": "query_chip",
+   "meaning": "what the engine is for: the left turn, not the obvious answer",
+   "persist": {
+    "from_beat": "close",
+    "to_beat": "close"
+   },
+   "params": {
+    "text": "the left turn, not the obvious answer"
+   }
+  },
+  {
+   "obj": "turn_l",
+   "device": "query_chip",
+   "meaning": "what the engine is for: the left turn, not the obvious answer",
+   "persist": {
+    "from_beat": "close",
+    "to_beat": "close"
+   },
+   "params": {
+    "text": "the left turn, not the obvious answer"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "id": "take-2026-11-28",
+   "kind": "recording",
+   "origin": "capture",
+   "path": "A_0001C005A261128_182301DW_CANON.mp4",
+   "licence": "Krish's own recording",
+   "sha256": "148fb78de7348321f44a637319ddb6fa1313b61ad4b1ba47df22309f131f3c18"
+  }
+ ],
+ "audio": {
+  "master": "take",
+  "sfx_kit": "house-v1",
+  "bed": {
+   "ledger_id": "aspire",
+   "mode": "episode_bed",
+   "under_vo_lu": -30
+  }
+ },
+ "cuts": {
+  "short": {
+   "aspect": "9:16",
+   "take": "canon-1128",
+   "max_s": 35,
+   "excerpt": true,
+   "edit": {
+    "remove": [],
+    "speed": 1
+   },
+   "captions": {
+    "region": "default",
+    "emphasis": [
+     34
+    ]
+   },
+   "beats": [
+    {
+     "id": "hook",
+     "role": "hook",
+     "span": {
+      "from_w": 0,
+      "to_w": 21
+     },
+     "viewer_task": "locate_story",
+     "layout": "P1",
+     "point": "The update he made to his AI brain last week, typed as a note above him",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "update"
+     ],
+     "events": [
+      {
+       "at_w": 0,
+       "obj": "update",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 13,
+       "obj": "update",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 20,
+       "obj": "update",
+       "verb": "exit",
+       "to_state": "hidden"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "face",
+     "role": "bridge",
+     "span": {
+      "from_w": 22,
+      "to_w": 27
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "He asks the question himself and it lands above his head as a headline",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "question"
+     ],
+     "events": [
+      {
+       "at_w": 22,
+       "obj": "question",
+       "verb": "enter",
+       "to_state": "visible"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "proof",
+     "role": "payoff",
+     "span": {
+      "from_w": 28,
+      "to_w": 39
+     },
+     "viewer_task": "understand_mechanism",
+     "layout": "P1",
+     "point": "Divergence means different: the query opens and the plain word lands as he says it",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "chip",
+      "slam"
+     ],
+     "events": [
+      {
+       "at_w": 28,
+       "obj": "chip",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 30,
+       "obj": "chip",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 34,
+       "obj": "slam",
+       "verb": "enter",
+       "to_state": "visible"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "close",
+     "role": "bridge",
+     "span": {
+      "from_w": 40,
+      "to_w": 57
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "An engine designed to contradict, to find the left turn: the query leaves as he finishes the line",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "chip",
+      "turn"
+     ],
+     "events": [
+      {
+       "at_w": 41,
+       "obj": "chip",
+       "verb": "exit",
+       "to_state": "hidden"
+      },
+      {
+       "at_w": 47,
+       "obj": "turn",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 52,
+       "obj": "turn",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    }
+   ]
+  },
+  "long": {
+   "aspect": "16:9",
+   "take": "canon-1128",
+   "max_s": 35,
+   "excerpt": true,
+   "edit": {
+    "remove": [],
+    "speed": 1
+   },
+   "captions": {
+    "region": "default",
+    "emphasis": [
+     34
+    ]
+   },
+   "beats": [
+    {
+     "id": "hook",
+     "role": "hook",
+     "span": {
+      "from_w": 0,
+      "to_w": 21
+     },
+     "viewer_task": "locate_story",
+     "layout": "P1",
+     "point": "The update he made to his AI brain last week, typed as a note above him",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "update_l"
+     ],
+     "events": [
+      {
+       "at_w": 0,
+       "obj": "update_l",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 13,
+       "obj": "update_l",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 20,
+       "obj": "update_l",
+       "verb": "exit",
+       "to_state": "hidden"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "face",
+     "role": "bridge",
+     "span": {
+      "from_w": 22,
+      "to_w": 27
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "He asks the question himself and it lands above his head as a headline",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "question_l"
+     ],
+     "events": [
+      {
+       "at_w": 22,
+       "obj": "question_l",
+       "verb": "enter",
+       "to_state": "visible"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "proof",
+     "role": "payoff",
+     "span": {
+      "from_w": 28,
+      "to_w": 39
+     },
+     "viewer_task": "understand_mechanism",
+     "layout": "P1",
+     "point": "Divergence means different: the query opens and the plain word lands as he says it",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "chip_l",
+      "slam_l"
+     ],
+     "events": [
+      {
+       "at_w": 28,
+       "obj": "chip_l",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 30,
+       "obj": "chip_l",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      },
+      {
+       "at_w": 34,
+       "obj": "slam_l",
+       "verb": "enter",
+       "to_state": "visible"
+      }
+     ],
+     "shot": "band"
+    },
+    {
+     "id": "close",
+     "role": "bridge",
+     "span": {
+      "from_w": 40,
+      "to_w": 57
+     },
+     "viewer_task": "connect_with_speaker",
+     "layout": "P1",
+     "point": "An engine designed to contradict, to find the left turn: the query leaves as he finishes the line",
+     "plate": {
+      "source": "take"
+     },
+     "uses": [
+      "chip_l",
+      "turn_l"
+     ],
+     "events": [
+      {
+       "at_w": 41,
+       "obj": "chip_l",
+       "verb": "exit",
+       "to_state": "hidden"
+      },
+      {
+       "at_w": 47,
+       "obj": "turn_l",
+       "verb": "enter",
+       "to_state": "visible"
+      },
+      {
+       "at_w": 52,
+       "obj": "turn_l",
+       "verb": "highlight",
+       "to_state": "emphasis"
+      }
+     ],
+     "shot": "band"
+    }
+   ]
+  }
+ },
+ "approvals": [],
+ "style": {
+  "captions": {
+   "theme": "house-v5",
+   "placement": "lower",
+   "reason": "the house caption theme, for the lab looks (config/ve/lab.json)"
+  },
+  "layout": {
+   "mode": "band",
+   "reason": "the band staging as the lab piece's own; each look sets its own (config/ve/lab.json looks)",
+   "cuts": {
+    "long": "pillar"
+   }
+  },
+  "experiment": {
+   "name": "lab-looks-2026-11-29",
+   "reason": "the lab looks of 29 Nov 2026 (config/ve/lab.json looks): every look of the bank as a 5 s mock on his newest take; nothing here reaches a piece"
+  }
+ }
+}

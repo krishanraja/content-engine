@@ -7,7 +7,7 @@ the take's sha256 (velib/matte.py); this turns it into props:
 - `props.matte`: the subject (his take with the clipped matte as alpha), staged into the assets folder beside the take;
 - `props.depth`: one item for each `number` beat that sets a `world` word (in-world, behind him, anchor only) and each
   `chapter` beat (a numeral beside or behind him), each with his head's box over its frames, from the matte;
-- `titleMoment.behind`: on an anchor cut, the title builds on his wall above and behind his head while he talks (at
+- `titleMoment.behind`: on an anchor or canvas cut, the title builds on his wall above and behind his head while he talks (at
   most TITLE_BEHIND_MAX_S), never a full-frame card and never a box on his chest;
 - the body keep-out: on an anchor cut every box compile places (the space above his head, a prop beside him) and on a
   cut-out stage the devices' region, refused where his silhouette (torso, arms, hands) fills more than BODY_TOLERANCE of
@@ -19,6 +19,7 @@ subject file.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -30,13 +31,15 @@ WORLD_S = (1.0, 6.0)              # the in-world number's time on screen
 BODY_TOLERANCE = 0.02             # share of a box his silhouette may cross (a fringe), never a card over his torso or hands
 FACE_LIFT = 1.1                   # FormatMaster.faceLift: a tall take is framed 1.1 from its bottom edge
 HEAD_ROWS = 0.13                  # the head is the silhouette's top 13% of the take's height (his head and hair)
+BEHIND_TITLE_STAGINGS = ('anchor', 'canvas')   # his own wall (anchor) or the designed ground (canvas) is behind him
 
 
 # ----------------------------------------------------------------------------------------------------------- mapping
 
-def take_box(mode: str | None, aspect: str) -> tuple:
-    if mode and (mode, aspect) in keepout.STAGED:
-        return keepout.STAGED[(mode, aspect)][0]
+def take_box(mode: str | None, aspect: str, layout: dict | None = None) -> tuple:
+    found = keepout.geometry(mode, aspect, layout)
+    if found is not None:
+        return found[0]
     return (0, 0) + keepout.FRAME[aspect]
 
 
@@ -158,7 +161,11 @@ def apply(props: dict, spec: dict, cut_id: str, rows: list[dict], record: dict |
     take_h = record.get('height') or (take_frame or {}).get('height') or 1920
     src = stage_subject(record, segments[0]['src'], assets_dir)
     props['matte'] = {'src': src, 'sha256': record['subject_sha256'], 'takeSha256': record['take_sha256']}
-    to_frame = mapper(take_box(mode, aspect), take_w, take_h, aspect)
+    if record.get('engine') in ('mediapipe', 'rvm'):
+        props['matte']['engine'] = record['engine']
+    if re.fullmatch(r'[0-9a-f]{64}', str(record.get('model_sha256') or '')):
+        props['matte']['modelSha256'] = record['model_sha256']
+    to_frame = mapper(take_box(mode, aspect, props.get('layout')), take_w, take_h, aspect)
     at_word = _word_frames(rows)
     depth = []
     for pb in props['beats']:
@@ -183,7 +190,7 @@ def apply(props: dict, spec: dict, cut_id: str, rows: list[dict], record: dict |
     if depth:
         props['depth'] = depth
     moment = props.get('titleMoment')
-    if moment and mode == 'anchor':
+    if moment and mode in BEHIND_TITLE_STAGINGS:
         head = head_of(record, range(moment['fromFrame'], moment['toFrame']), to_frame, take_h)
         if head is not None:
             moment.pop('fullFrom', None)
@@ -195,8 +202,9 @@ def apply(props: dict, spec: dict, cut_id: str, rows: list[dict], record: dict |
 
 
 def body_keepout(props: dict, spec: dict, cut_id: str, record: dict, to_frame, take_w: int) -> list[str]:
-    """Refuse a box compile places that his torso, arms or hands fill: anchor's space above his head and its prop box, and
-    a cut-out stage's region (a window stage draws its region above the take, so it cannot meet him)."""
+    """Refuse a box compile places that his torso, arms or hands fill: anchor's space above his head and its prop box, a
+    cut-out stage's region (a window stage draws its region above the take, so it cannot meet him), and canvas's region
+    and, beside a vertical take at 16:9, its props box."""
     aspect = props['aspect']
     mode = (props.get('layout') or {}).get('mode')
     objects = {o['obj']: o for o in spec.get('objects', [])}
@@ -214,6 +222,11 @@ def body_keepout(props: dict, spec: dict, cut_id: str, record: dict, to_frame, t
                 boxes.append(('the prop beside him', keepout.ANCHOR_PROPS[0]))
         elif mode == 'stage' and (mode, aspect) in keepout.CUTOUT:
             boxes.append(('the stage region', keepout.CUTOUT[(mode, aspect)]))
+        elif mode == 'canvas':
+            layout = props.get('layout') or {}
+            boxes.append(('the canvas region', keepout.region(mode, aspect, layout, True)))
+            if aspect == '16:9' and layout.get('tallTake') and any(_real_image(objects.get(u)) for u in b['uses']):
+                boxes.append(('the props box beside him', keepout.CANVAS_PROPS[0]))
         for name, box in boxes:
             share = body_share(record, frames, to_frame, box, take_w)
             if share > BODY_TOLERANCE:

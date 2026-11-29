@@ -12,5 +12,13 @@ export const CAPTION_THEMES = [
   'gaming-stream', 'simple-one-word', 'podcast',
   'art-directed', 'cinematic', 'slam',
   'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
+  'depth-split', 'depth-dek', 'depth-chip',
 ] as const
 export type CaptionThemeName = typeof CAPTION_THEMES[number]
+
+/** The depth caption styles (./depth, 29 Nov 2026): big type partly behind his head through the subject matte and partly
+ *  in front of him. Only on the anchor and canvas stagings, and only with props.matte. Here the name draws its front
+ *  roles (BrandFrame); FormatMaster draws the behind role between his take and his matted subject. */
+export const DEPTH_THEMES = ['depth-split', 'depth-dek', 'depth-chip'] as const
+export type DepthThemeName = typeof DEPTH_THEMES[number]
+export const isDepthTheme = (name: string | undefined): name is DepthThemeName => (DEPTH_THEMES as readonly string[]).includes(name ?? '')

@@ -855,6 +855,126 @@
           "done": "Noted. It is not recommended for this piece any more."
          }
         }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
+         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
        }
       ],
       "picked": null,
@@ -3110,6 +3230,126 @@
            "reject": {
             "layer": "captions",
             "id": "house-v5"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
+         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
@@ -5469,6 +5709,126 @@
            "reject": {
             "layer": "captions",
             "id": "house-v5"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
+         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
@@ -8576,6 +8936,21 @@
            "value": "house-v5",
            "label": "House v5",
            "line": "Fraunces phrases over an ink burn, with the spoken word in mint."
+          },
+          {
+           "value": "depth-split",
+           "label": "Depth: split line",
+           "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest."
+          },
+          {
+           "value": "depth-dek",
+           "label": "Depth: word and dek",
+           "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek."
+          },
+          {
+           "value": "depth-chip",
+           "label": "Depth: kicker, hero and chip",
+           "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip."
           }
          ]
         },

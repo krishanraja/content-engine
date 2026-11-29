@@ -90,6 +90,27 @@ class StagingTest(unittest.TestCase):
             with patch.object(grammar, 'staging', side_effect=lambda sp, cut_id, d=None: ve_compile.cut_layout_mode(sp, cut_id, None)):
                 self.assertEqual(grammar.check(s), [], name)
 
+    def test_canvas_is_one_staging_on_both_aspects(self):
+        for aspect in ('9:16', '16:9'):
+            n = words(8)
+            s = spec([beat('hook', 0, n - 1, 'canvas', ['stat'], [enter('stat', 0)], role='hook'),
+                      beat('proof', n, 2 * n - 1, 'canvas', ['shot1'], [enter('shot1', n)])], mode='canvas', aspect=aspect)
+            self.assertEqual(found(s, 'grammar.staging'), [], aspect)
+            self.assertEqual(found(s, 'grammar.region'), [], aspect)
+            self.assertTrue(any('canvas cuts him out' in f for f in found(s, 'grammar.depth')), 'a canvas cut needs the matte')
+        s = spec([beat('a', 0, 30, 'canvas'), beat('b', 31, 60, 'plate', layout='STAGE', plate={'source': 'none'})], mode='canvas')
+        self.assertTrue(any('plates belong only to anchor cuts' in f for f in found(s, 'grammar.staging')))
+        s = spec([beat('a', 0, 30, 'canvas', backdrop={'kind': 'blur'})], mode='canvas')
+        self.assertTrue(any('backdrop on a canvas beat' in f for f in found(s, 'grammar.region')))
+
+    def test_a_depth_caption_theme_is_refused_off_anchor_and_canvas(self):
+        s = good_band()
+        s['style']['captions'] = {'theme': 'depth-split'}
+        self.assertTrue(any('depth-split sets type behind his head' in f for f in found(s, 'grammar.depth')))
+        s = good_anchor()
+        s['style']['captions'] = {'theme': 'depth-split'}
+        self.assertTrue(any('no subject matte' in f for f in found(s, 'grammar.depth')))
+
     def test_a_cut_with_no_staging_or_a_mixed_body_is_refused(self):
         self.assertIn('one staging per cut', found(spec([beat('a', 0, 20, 'band')], mode='fill'), 'grammar.staging')[0])
         mixed = good_band()

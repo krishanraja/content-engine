@@ -97,6 +97,9 @@ export async function stageRenderAssets(inputProps, propsPath, publicDir, reposi
   // The subject matte of his take (shot grammar step 5, velib/matte.py): staged like the take it is cut from.
   if (inputProps.matte) inputProps.matte.src = await stage(inputProps.matte.src)
   for (const beat of inputProps.beats ?? []) if (beat?.backdrop) beat.backdrop.src = await stage(beat.backdrop.src)
+  // A canvas echo grid's tiles (compile.py echo_tiles): frames of his own take, staged like the matte they come from.
+  const ground = inputProps.layout?.ground
+  if (ground?.tiles) for (let i = 0; i < ground.tiles.length; i++) ground.tiles[i] = await stage(ground.tiles[i])
   if ((inputProps.sting && !inputProps.sting.atFrame) || inputProps.opening) {
     // Nothing goes before the hook on any cut, ever (Ruling, Krish, 2026-11-12: "Nothing before the hook, ever. Remove
     // the sting exception for good."): props carrying a sting or an episode card in front are refused before anything

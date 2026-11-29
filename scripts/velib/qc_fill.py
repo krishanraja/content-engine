@@ -159,7 +159,7 @@ def row(path: str | None, props: dict, *, to_file=lambda f: f, read=None) -> dic
     target = f"the panel's object fills at least {cfg['share']} of its region's width, never under it past {cfg['max_under_s']} s"
     if region_for(props) is None:
         return {'value': None, 'target': target, 'pass': None, 'status': 'not applicable',
-                'reason': 'a band or stage cut only (anchor has no panel)'}
+                'reason': 'a band or stage cut only (anchor and canvas have no panel)'}
     if not path and read is None:
         return {'value': None, 'target': target, 'pass': None, 'status': 'not_run', 'reason': 'no rendered file'}
     try:

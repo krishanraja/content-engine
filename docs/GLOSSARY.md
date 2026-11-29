@@ -190,10 +190,20 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   carries every number; a working interface the camera reads for the viewer. Bank ids `ladder`, `living-screen`.
 - **Move.** One motion that says one thing (a count, a drop, a before-and-after), timed by the words that cue it:
   `packages/moves/` (`@mymu/moves`), re-exported unchanged in `lab/moves/`, called by every style and by ve.
-- **Caption style.** How the spoken words are drawn on screen: the house caption, the word build, or one of 27
+- **Caption style.** How the spoken words are drawn on screen: the house caption, the word build, or one of 31
   caption styles, picked with `style.captions.theme` (the older `brand.caption_theme` still works), apart from the
-  motion style (`config/caption-themes.json`, `apps/renderer/src/engine/captions/`; all 27 in `docs/ve/INGREDIENTS.md`). `art-directed` is the one
+  motion style (`config/caption-themes.json`, `apps/renderer/src/engine/captions/`; all 31 in `docs/ve/INGREDIENTS.md`). `art-directed` is the one
   Krish picked; `cinematic` is Audrey's cinematic caption system rebuilt for ve.
+- **Depth caption.** A caption style (`depth-split`, `depth-dek`, `depth-chip`, 29 Nov 2026) that draws one line behind his
+  head through the subject matte and the rest in front, on anchor or canvas only; only the behind line may cross his head,
+  above his eye line (`config/ve/depth-captions.json`).
+- **Canvas.** The fifth staging (29 Nov 2026): his wall cut away by the subject matte and him over a designed ground, a
+  **type wall** (one giant Anton word behind him) or an **echo grid** (halftone tiles of his own frames).
+- **Subject matte.** The per-frame cut-out of Krish from his wall (`ve matte`), by MediaPipe (the default) or RVM
+  (RobustVideoMatting, run locally as a separate tool, `--engine rvm`); it puts type and grounds behind him.
+- **Classy finish.** `style.finish`: his take lifted a touch, a soft vignette, a cream glow on the serif hero; no blur, no rim.
+- **Looks bank.** Every staging, caption style and finish with a 5-second mock from his newest take (`ve lab looks`) and
+  its status (`ve looks`); a look reaches a piece only through a recipe Krish rated.
 - **Hero word.** In the cinematic style, the one word on a page that carries the claim (a reversal, a number, the
   spoken stress), scored and set large; a setup line has none.
 - **Safe column.** On the 9:16 frame, where words may sit: x 60 to 860 from y 280 to 1320, clear of every platform's

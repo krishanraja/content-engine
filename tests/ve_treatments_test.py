@@ -52,7 +52,17 @@ class BankTest(unittest.TestCase):
         self.assertTrue(any('by_role' in f for f in faults))
 
     def test_nothing_draws_until_its_card_is_built(self):
-        self.assertFalse(any(p['built'] for p in self.bank['primitives'].values()))
+        # The classy finish's primitives are drawn by the renderer (treatments/Finish.tsx, 29 Nov 2026); no rule picks
+        # the finish, so no beat's plan ever draws one: a cut asks for it with style.finish.
+        finish = {s['primitive'] for t in self.bank['treatments'].values() if t.get('kind') == 'finish' for s in t['recipe']}
+        self.assertEqual(finish, {'take-lift', 'soft-vignette', 'type-glow'})
+        self.assertFalse(any(p['built'] for pid, p in self.bank['primitives'].items() if pid not in finish))
+        rules = self.bank['rules']
+        named = [t for ts in rules['video']['by_role'].values() for t in ts] + rules['video']['when_face_full'] \
+            + [t for ts in rules['video']['by_device_kind'].values() for t in ts] + [t for ts in rules['stills'].values() for t in ts]
+        self.assertNotIn('finish-classy', named)
+        self.assertNotIn('gaussian-blur', {s['primitive'] for s in self.bank['treatments']['finish-classy']['recipe']})
+        self.assertNotIn('rim-light', {s['primitive'] for s in self.bank['treatments']['finish-classy']['recipe']})
         plan = plan_cut(spec(), 'short', self.bank)
         self.assertFalse(any(e['drawable'] for es in plan['beats'].values() for e in es))
 

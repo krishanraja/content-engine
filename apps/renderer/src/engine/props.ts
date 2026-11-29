@@ -58,7 +58,7 @@ export const EngineBeatSchema = z.object({
   landing: z.object({ shows: z.string().min(1), open_question: z.string().min(1) }).strict().optional(),
   layout: z.enum(['P1', 'P3', 'P6', 'F1', 'F3', 'STAGE', 'SPLIT', 'WINDOW']),
   /** The beat's shot type under the shot grammar (spec beat.shot; docs/ve/INGREDIENTS.md, "Shot grammar"). */
-  shot: z.enum(['band', 'stage', 'anchor', 'plate', 'number', 'chapter', 'title', 'end']).optional(),
+  shot: z.enum(['band', 'stage', 'anchor', 'canvas', 'plate', 'number', 'chapter', 'title', 'end']).optional(),
   face: z.enum(['full', 'window', 'off']).optional(),
   plate: z.object({ source: z.string().min(1), crop: z.string().min(1).optional() }).strict().optional(),
   backdrop: z.object({ src: z.string().min(1) }).strict().optional(),
@@ -74,12 +74,31 @@ export const EngineBeatSchema = z.object({
   sectionBeat: z.boolean().default(false), // the beat that carries the channel pill
 }).strict()
 
+/** One role of a depth caption page (captions/depth): which of the page's words it sets and its box in output frame
+ *  pixels, both from compile (velib/depth_captions.py), so the type never reflows as words arrive. */
+export const EngineDepthRoleSchema = z.object({
+  words: z.array(z.number().int().nonnegative()).min(1),
+  box: z.object({ left: z.number(), top: z.number(), width: z.number().positive(), height: z.number().positive() }).strict(),
+}).strict()
+
 export const EngineCaptionPageSchema = z.object({
   fromFrame: Frame,
   toFrame: Frame,
   words: z.array(z.object({ text: z.string().min(1), atFrame: Frame }).strict()).min(1),
   swipeIndex: z.number().int().nonnegative().nullable(), // the one mint-swiped word on the page
-}).strict()
+  /** A depth caption theme's roles on this page (captions/depth): `behind` is drawn between his take and his matted
+   *  subject, so his head crosses it; every other role is drawn in front of him. */
+  depth: z.object({
+    behind: EngineDepthRoleSchema.optional(), front: EngineDepthRoleSchema.optional(), kicker: EngineDepthRoleSchema.optional(),
+    hero: EngineDepthRoleSchema.optional(), tag: EngineDepthRoleSchema.optional(),
+  }).strict().optional(),
+}).strict().superRefine((page, context) => {
+  for (const [role, value] of Object.entries(page.depth ?? {})) {
+    for (const index of value?.words ?? []) {
+      if (index >= page.words.length) context.addIssue({ code: 'custom', path: ['depth', role], message: `word ${index} is not on the page` })
+    }
+  }
+})
 
 /** Picture from a take: each segment is one EDL entry. trimBeforeFrames is the SAME source offset the dialogue
  *  segment uses, so picture can never drift from its audio (INV-ONE-CLOCK). Empty for voiceover cuts. */
@@ -179,7 +198,12 @@ export const EngineRenderPropsSchema = z.object({
   }).strict().optional(),
   /** The subject matte of his take (velib/matte.py, `ve matte`): his take with the clipped matte as alpha, frame for frame
    *  with the take, so type can sit behind him and he can be cut out over the panel (shot grammar step 5). */
-  matte: z.object({ src: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/), takeSha256: z.string().regex(/^[0-9a-f]{64}$/) }).strict().optional(),
+  matte: z.object({ src: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/), takeSha256: z.string().regex(/^[0-9a-f]{64}$/),
+    /** Which engine made it (config/ve/matte.json) and that engine's model file. Absent: MediaPipe, as before. */
+    engine: z.enum(['mediapipe', 'rvm']).optional(), modelSha256: z.string().regex(/^[0-9a-f]{64}$/).optional() }).strict().optional(),
+  /** The classy finish (treatments/Finish.tsx): his take a touch brighter and less saturated, a soft vignette over the
+   *  picture under the graphics, a subtle cream glow on depth caption type. No blur and no rim light. Absent: none. */
+  finish: z.object({ lift: z.boolean().optional(), vignette: z.boolean().optional(), glow: z.boolean().optional() }).strict().optional(),
   /** Type in his world (kit/depth.ts, depth/DepthLayer.tsx): the in-world number behind him and the chapter marks. */
   depth: z.array(z.object({
     kind: z.enum(['number', 'chapter']),

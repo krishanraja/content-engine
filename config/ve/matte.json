@@ -1,0 +1,33 @@
+{
+  "_doc": "The subject matte engines (scripts/velib/matte.py, matte_rvm.py; ve matte --engine). MediaPipe stays the default until Krish says yes on the mocks (plan 2026-11-29). VE_MATTE_ENGINE overrides the default for one run. Nothing here is committed media: weights and the tool venv live under .ve-work/tools/.",
+  "default_engine": "mediapipe",
+  "engines": {
+    "mediapipe": {
+      "model": "MediaPipe SelfieSegmentation general (bundled, candidate)",
+      "python_env": "VE_MATTE_PYTHON",
+      "python_default": ".ve-work/tools/rvm/bin/python",
+      "alpha": "clip",
+      "alpha_clip": [0.45, 0.80],
+      "erode_px": 1
+    },
+    "rvm": {
+      "model": "RobustVideoMatting MobileNetV3 fp32 (ONNX)",
+      "licence": "GPL-3.0: the weights run through onnxruntime as a separate tool; none of RVM's code is copied here",
+      "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
+      "file": "rvm_mobilenetv3_fp32.onnx",
+      "sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828",
+      "downsample_ratio": 0.25,
+      "python_env": "VE_RVM_PYTHON",
+      "python_default": ".ve-work/tools/rvm/bin/python",
+      "weights_env": "VE_RVM_WEIGHTS",
+      "weights_dir": ".ve-work/tools/rvm-weights",
+      "alpha": "passthrough"
+    }
+  },
+  "echo": {
+    "_doc": "Halftone duotone tiles of his own frames for the canvas echo-grid ground: ink dots on cream (brand-tokens colours).",
+    "tiles": 12,
+    "size": 480,
+    "cell_px": 12
+  }
+}

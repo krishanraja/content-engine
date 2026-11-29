@@ -31,6 +31,10 @@ import { GradedBackdrop } from './treatments/Grade'
 import { band } from './captions/kit'
 import { TitleMoment } from './title/TitleMoment'
 import { DepthLayer, liveItems, type DepthItem } from './depth/DepthLayer'
+import { isDepthTheme } from './captions/names'
+import { DEPTH_STYLES } from './captions/depth'
+import { CanvasGround, canvasHeadY } from './kit/canvasGround'
+import { Vignette, liftFilter } from './treatments/Finish'
 import type { EngineBeat, EngineObject, EngineRenderProps } from './props'
 
 // Placement belongs to the composition, never to a strict device schema.
@@ -185,9 +189,17 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   // A staging (kit/staging.ts) places his take and a graphics panel on every beat that shows him; a piece with a
   // WINDOW beat keeps the window's own moves.
   // Stage with a subject matte (props.matte) cuts his take out of his wall, so the panel shows round him (shot grammar step 5).
+  // Canvas (kit/staging.ts) is always cut out: his wall is gone and he stands over the ground.
+  if (props.layout?.mode === 'canvas' && !props.matte) throw new Error('ve: the canvas staging needs props.matte')
   const staging = !hasWindow && isStaging(props.layout?.mode, props.aspect)
     ? stagingGeometry(props.layout!.mode as 'band', props.aspect, props.captionPlacement, !!props.captionTheme,
-      props.layout?.mode === 'stage' && !!props.matte) : undefined
+      props.layout?.mode === 'stage' && !!props.matte, !!props.layout?.tallTake) : undefined
+  // A depth caption (captions/depth) crosses his head through the matte: only on the anchor or canvas staging, and never
+  // drawn in front of him instead.
+  const depthTheme = isDepthTheme(props.captionTheme) ? props.captionTheme : undefined
+  if (depthTheme && !props.matte) throw new Error(`ve: depth caption ${depthTheme} needs props.matte`)
+  if (depthTheme && !(staging && (props.layout?.mode === 'anchor' || props.layout?.mode === 'canvas')))
+    throw new Error(`ve: depth caption ${depthTheme} needs the anchor or canvas staging`)
   // Under the shot grammar (props.layout.grammar; Ruling, Krish, 2026-11-20: one staging per cut) a band or stage cut's
   // graphics-only beat stays in the panel with his face on screen; only an anchor cut's plate takes the whole frame.
   const grammar = props.layout?.grammar ? props.layout : undefined
@@ -232,15 +244,22 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   // Depth (kit/depth.ts): type behind him needs the matted take laid over it; mounted only while such type is on screen.
   const depthItems = (props.depth ?? []) as DepthItem[]
   const titleBehind = !!props.titleMoment?.behind && frame >= props.titleMoment.fromFrame && frame < props.titleMoment.toFrame
-  const behindNow = liveItems(depthItems, frame, true).length > 0 || titleBehind
-  const depthBehind = behindNow ? <AbsoluteFill key="depth-behind" data-depth-behind>
-      <DepthLayer items={depthItems} frame={frame} tokens={props.tokens} width={width} height={height} back />
-      {titleBehind ? <TitleMoment words={props.titleMoment!.words} fromFrame={props.titleMoment!.fromFrame} toFrame={props.titleMoment!.toFrame}
+  // A depth caption's behind role (captions/depth) joins the type set behind him.
+  const capBehind = depthTheme ? DEPTH_STYLES[depthTheme].behind(props, frame) : null
+  const behindNow = liveItems(depthItems, frame, true).length > 0 || titleBehind || !!capBehind
+  const depthLayer = <DepthLayer items={depthItems} frame={frame} tokens={props.tokens} width={width} height={height} back />
+  const titleBack = titleBehind ? <TitleMoment words={props.titleMoment!.words} fromFrame={props.titleMoment!.fromFrame} toFrame={props.titleMoment!.toFrame}
         frame={frame} aspect={props.aspect} width={width} height={height} tokens={props.tokens as unknown as Record<string, string>}
-        wordmark={titleWordmark(props)} Image={Img} behind={props.titleMoment!.behind} /> : null}
-    </AbsoluteFill> : null
-  const subject = behindNow && props.matte && !cutout ? <AbsoluteFill key="depth-subject" data-depth-subject>
+        wordmark={titleWordmark(props)} Image={Img} behind={props.titleMoment!.behind} /> : null
+  const depthBehind = !behindNow ? null : capBehind
+    ? <AbsoluteFill key="depth-behind" data-depth-behind>{depthLayer}{titleBack}{capBehind}</AbsoluteFill>
+    : <AbsoluteFill key="depth-behind" data-depth-behind>{depthLayer}{titleBack}</AbsoluteFill>
+  // The finish's lift (treatments/Finish.tsx) brightens him only, never his wall: on a cut-out staging the take is only
+  // him; elsewhere the matted subject carries it over his take, and with no matte there is no lift.
+  const lift = liftFilter(props.finish)
+  const subject = (behindNow || lift) && props.matte && !cutout ? <AbsoluteFill key="depth-subject" data-depth-subject {...(lift ? { style: { filter: lift } } : {})}>
       {takeLayer(props.matte.src, true, 'subject')}</AbsoluteFill> : null
+  const takeDrawn = lift && cutout ? [<AbsoluteFill key="finish-lift" data-finish-lift style={{ filter: lift }}>{take}</AbsoluteFill>] : take
   const depthFront = liveItems(depthItems, frame, false).length ? <AbsoluteFill key="depth-front" data-depth-front>
       <DepthLayer items={depthItems} frame={frame} tokens={props.tokens} width={width} height={height} back={false} /></AbsoluteFill> : null
 
@@ -440,7 +459,12 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
         panel={props.titleMoment.fullFrom !== undefined ? titlePanel : undefined} />
     </AbsoluteFill>) : null
   // The staging's ground: stage's cream band, the ink panel and band's series-colour hairline, all under his take.
-  const stagingGround = stagedNow && !stagedNow.rises ? (
+  const stagingGround = stagedNow && props.layout?.mode === 'canvas' ? (
+    <AbsoluteFill key="staging-ground" data-staging="canvas">
+      <CanvasGround ground={props.layout.ground} tokens={props.tokens} width={width} height={height} frame={frame}
+        headY={canvasHeadY(stagedNow.take, props.beats.find((beat) => beat.faceKeepOut)?.faceKeepOut)} />
+    </AbsoluteFill>)
+    : stagedNow && !stagedNow.rises ? (
     <AbsoluteFill key="staging-ground" data-staging={props.layout!.mode} style={{ backgroundColor: stagedNow.under === 'cream' ? props.tokens.cream : props.tokens.ink }}>
       <div style={{ ...boxStyle(stagedNow.panel), borderRadius: stagedNow.panel.radius, background: `radial-gradient(ellipse at 30% 30%, ${props.tokens.inkSoft} 0%, ${props.tokens.ink} 70%)` }} />
       {groundTexture(profile?.ground.texture, props.tokens, frame) ? <div data-ground-texture style={{ ...boxStyle(stagedNow.panel), borderRadius: stagedNow.panel.radius, ...groundTexture(profile?.ground.texture, props.tokens, frame)! }} /> : null}
@@ -456,9 +480,15 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
       <div style={{ ...boxStyle(stagedNow!.panel), borderRadius: stagedNow!.panel.radius, overflow: 'hidden' }}>
         <Backdrop src={activeBeat.backdrop.src} tokens={props.tokens} focus={backdropFocus(props.beats, activeBeat, frame)} frame={frame} width={stagedNow!.panel.width} height={stagedNow!.panel.height} /></div>
     </AbsoluteFill>) : undefined
+  // On a cut-out staging the take is only him, so the type behind him goes under it; elsewhere the matted subject is laid
+  // over the type to put him back in front of it.
   const depthPicture = [...(depthBehind ? [depthBehind] : []), ...(subject ? [subject] : [])]
-  const picture = stagingGround ? [stagingGround, ...(panelBackdrop ? [panelBackdrop] : []), ...(!hasWindow ? take : []), ...depthPicture]
-    : (!hasWindow ? [...take, ...depthPicture] : false)
+  const framed = cutout ? [...(depthBehind ? [depthBehind] : []), ...takeDrawn] : [...takeDrawn, ...depthPicture]
+  const picture = stagingGround ? [stagingGround, ...(panelBackdrop ? [panelBackdrop] : []), ...(!hasWindow ? framed : depthPicture)]
+    : (!hasWindow ? framed : false)
+  const drawPicture = !!stagingGround || depthPicture.length > 0 || takeDrawn !== take
+  // The finish's vignette sits over the picture and under the graphics and captions.
+  const vignette = props.finish?.vignette ? [<Vignette key="finish-vignette" tokens={props.tokens} />] : []
   // A graphics-only STAGE beat with no staging draws its backdrop across the whole frame, under its graphics, so a proof sits
   // on its own page and the frame is never bare ink (Krish, 2026-11-18: "making actual use of the full screen when it isn't
   // my face"; Wed 18's full-frame proof beats filled 11 to 32% of the frame). With no backdrop the tree is unchanged.
@@ -469,8 +499,8 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   // With no ingredients the tree is exactly what it was before them (houseGolden.test.ts flattens it).
   if (!ingredients) return (
     <AbsoluteFill style={{ backgroundColor: props.tokens.ink, overflow: 'hidden' }}>
-      {stagingGround || depthPicture.length ? picture : !hasWindow && take}
-      {[...(fullBackdrop ? [fullBackdrop] : []), ...beatLayers, ...(depthFront ? [depthFront] : [])]}
+      {drawPicture ? picture : !hasWindow && take}
+      {[...(fullBackdrop ? [fullBackdrop] : []), ...vignette, ...beatLayers, ...(depthFront ? [depthFront] : [])]}
       {[...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}
       <EngineAudio audio={props.audio} stem={stem} />
     </AbsoluteFill>
@@ -483,8 +513,8 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   return (
     <AbsoluteFill style={{ backgroundColor: props.tokens.ink, overflow: 'hidden' }}>
       <AbsoluteFill data-ingredient-camera style={cameraStyle(cameraAt(ingredients, props.beats, hits, frame, width, height), width, height)}>
-        {stagingGround || depthPicture.length ? picture : !hasWindow && take}
-        {[...(fullBackdrop ? [fullBackdrop] : []), ...beatLayers, ...(depthFront ? [depthFront] : [])]}
+        {drawPicture ? picture : !hasWindow && take}
+        {[...(fullBackdrop ? [fullBackdrop] : []), ...vignette, ...beatLayers, ...(depthFront ? [depthFront] : [])]}
       </AbsoluteFill>
       {flash > 0 ? <AbsoluteFill data-flash style={{ backgroundColor: props.tokens.cream, opacity: flash }} /> : null}
       {[...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}

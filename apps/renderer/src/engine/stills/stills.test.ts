@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest'
 import { StyleStill } from './StyleStill'
 import { coverPlan, stillIds, type Layer } from './plan'
 import { PALETTES } from './palettes'
-import { CAPTION_THEMES } from '../captions/names'
+import { STILL_CAPTIONS as CAPTION_THEMES } from './plan'
 const ids=stillIds()
 const meets=(a:{x0:number;y0:number;x1:number;y1:number},b:typeof a)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0
 

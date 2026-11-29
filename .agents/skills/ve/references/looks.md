@@ -11,3 +11,8 @@ Read with `docs/ve/ENGINE.md`, "New capabilities", and `docs/ve/MOTION_STANDARD.
 - **The tall frame.** Nothing he must read sits under any platform's buttons, and no wordmark sits over the content
   (the outro card keeps it). The layouts, `HOUSE.caption` and the design lock's caption zone carry the safe positions,
   and `ve qc` `channel.safe_zones` fails a box that strays. Never place words by hand.
+- **Canvas and depth captions** (29 Nov 2026). The `canvas` staging and the `depth-split`, `depth-dek` and `depth-chip`
+  captions need his subject matte (`ve matte --engine rvm`) and his face track (`ve faces`). They stay unrated until he
+  rates their recipe; until then ve lint refuses them on a piece unless it is the piece's one named experiment. Try any
+  look on his newest take with `ve lab looks`; `ve looks` lists the bank (`docs/ve/INGREDIENTS.md`, "Canvas and depth
+  captions"; `docs/ve/RUNBOOK.md`).

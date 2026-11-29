@@ -38,7 +38,8 @@ TABLE = CONFIG / 'shot-grammar.json'
 RULING_GENERATED = ('Ruling, Krish, 2026-11-20: generated imagery, photoreal included, is allowed when art-directed '
                     'and clearly a metaphor; generated stand-ins for real documents, signs, places or people are refused')
 WORDS_PER_SECOND = 2.6          # velib.lint: his measured read rate, before ingest gives real times
-STAGED_SHOTS = ('band', 'stage', 'anchor')
+STAGED_SHOTS = ('band', 'stage', 'anchor', 'canvas')
+WORLD_STAGINGS = ('anchor', 'canvas')   # stagings that set type behind him: his head whole over his wall or a ground
 FACELESS = ('plate', 'end')
 FRAME = {'9:16': (1080, 1920), '16:9': (1920, 1080)}
 
@@ -112,7 +113,7 @@ def staging_lints(spec: dict, cut_id: str, mode: str | None) -> list[str]:
     body = body_shot(mode)
     if body is None or (mode == 'pillar' and aspect == '9:16'):
         return [f'{where}: the cut is drawn with {mode or "no staging"}; every cut uses one staging for its whole body, band, '
-                'stage or anchor, picked at the lock with the recipe (style.layout; Ruling, Krish, 2026-11-20: one staging '
+                'stage, anchor or canvas, picked at the lock with the recipe (style.layout; Ruling, Krish, 2026-11-20: one staging '
                 'per cut)']
     out = []
     allowed = set(t['transitions'])
@@ -229,12 +230,15 @@ def region_lints(spec: dict, cut_id: str, mode: str | None, seconds: list[float]
         if shot == 'anchor' and beat.get('backdrop'):
             out.append(f'{at}: a backdrop on an anchor beat has no panel to sit in; real objects are props at his scale in the '
                        'chest band, or a plate')
+        if shot == 'canvas' and beat.get('backdrop'):
+            out.append(f'{at}: a backdrop on a canvas beat would cover the designed ground he stands on; the ground is the '
+                       'canvas (style.layout.ground) and real images go in the region as devices')
         if shot in ('title', 'end', 'chapter', 'number') or not shot:
             seen.update(o['obj'] for o in _content(beat, objects))
             continue
-        if shot == 'anchor':
+        if shot in ('anchor', 'canvas'):
             seen.update(o['obj'] for o in _content(beat, objects))
-            continue   # his face is the frame: no panel to keep full
+            continue   # his face is the frame (anchor) or he stands on a designed ground (canvas): no panel to keep full
         content = _content(beat, objects)
         fill = t['fills_region']
         for o in content:
@@ -500,7 +504,10 @@ def matte_record(directory: Path | None, cut_id: str) -> dict | None:
         return None
     from . import matte  # noqa: PLC0415
     root = Path(note['cache']) if note.get('cache') else matte.CACHE
-    folder = matte.cache_dir(note.get('picture_sha256', ''), root)
+    try:
+        folder = matte.cache_dir(note.get('picture_sha256', ''), root, engine=note.get('engine'))
+    except (TypeError, ValueError):   # an engine this checkout does not know, or a matte module before engines
+        return None
     if not (folder / 'matte.json').is_file() or not (folder / 'subject.mov').is_file():
         return None
     return note
@@ -551,10 +558,10 @@ def depth_lints(spec: dict, cut_id: str, mode: str | None, seconds: list, direct
             out.append(f'{at}: a world word on a {shot} beat; it is a number shot')
         if beat.get('chapter') and shot != 'chapter':
             out.append(f'{at}: a chapter mark on a {shot} beat; it is a chapter shot')
-        if shot == 'number' and mode == 'anchor':
+        if shot == 'number' and mode in WORLD_STAGINGS:
             world = beat.get('world')
             if not world:
-                out.append(f'{at}: a number shot on an anchor cut is the in-world number behind him: give it world.text')
+                out.append(f'{at}: a number shot on an {mode} cut is the in-world number behind him: give it world.text')
                 continue
             share = in_world_share(world['text'], cut['aspect'])
             if share < t['in_world_share']['min'] - 1e-9:
@@ -570,7 +577,8 @@ def depth_lints(spec: dict, cut_id: str, mode: str | None, seconds: list, direct
             if not has_matte:
                 out.append(f'{at}: an in-world number, but {no_matte}')
         elif shot == 'number' and beat.get('world'):
-            out.append(f"{at}: a world word on a {mode} cut; behind him is anchor's, and on {mode} the number fills the panel")
+            out.append(f"{at}: a world word on a {mode} cut; behind him is anchor's and canvas's, and on {mode} the number "
+                       'fills the panel')
         if shot == 'chapter':
             c = beat.get('chapter')
             if not c:
@@ -584,9 +592,31 @@ def depth_lints(spec: dict, cut_id: str, mode: str | None, seconds: list, direct
             if c['arrangement'] == 'behind' and not has_matte:
                 out.append(f'{at}: a chapter mark behind him, but {no_matte}')
     span = (((spec.get('title_moment') or {}).get('spans') or {}).get(cut_id))
-    if mode == 'anchor' and span and not has_matte:
-        out.append(f'{where}: the anchor title builds behind his head through the matte (never a small box on his chest), '
+    if mode in WORLD_STAGINGS and span and not has_matte:
+        out.append(f'{where}: the {mode} title builds behind his head through the matte (never a small box on his chest), '
                    f'but {no_matte}')
+    if mode == 'canvas' and not has_matte:
+        out.append(f'{where}: canvas cuts him out of his wall over a designed ground, but {no_matte}')
+    out += depth_caption_lints(spec, cut_id, mode, has_matte)
+    return out
+
+
+def depth_caption_lints(spec: dict, cut_id: str, mode: str | None, has_matte: bool) -> list:
+    """grammar.depth: a depth caption theme (config/ve/depth-captions.json) sets a line behind his head, so it is drawn
+    only on a staging that shows his head whole over his wall or a ground, and only with the subject matte."""
+    from . import depth_captions  # noqa: PLC0415
+    theme = ((spec.get('style') or {}).get('captions') or {}).get('theme') or (spec.get('brand') or {}).get('caption_theme')
+    if not depth_captions.is_depth(theme):
+        return []
+    where = f'grammar.depth cuts.{cut_id}'
+    allowed = depth_captions.settings()['stagings']
+    out = []
+    if mode not in allowed:
+        out.append(f'{where}: caption theme {theme} sets type behind his head, which only {" and ".join(allowed)} draw; '
+                   f'this cut is drawn with {mode or "no staging"}')
+    elif not has_matte:
+        out.append(f'{where}: caption theme {theme} sets a line behind his head, but take {spec["cuts"][cut_id].get("take")} has '
+                   'no subject matte; run `ve matte` (offline, no generation, no spend)')
     return out
 
 

@@ -1,4 +1,7 @@
-"""Scribble compile capabilities and locked-format annotation limits."""
+"""Draw-in annotation compile capabilities and locked-format annotation limits.
+
+scribble is retired by the v5 ruling; mint_ring is the live device that draws in (verbs draw, exit), so the
+compile and first-draw checks run on it, and compile refuses scribble itself."""
 from __future__ import annotations
 
 import copy
@@ -19,16 +22,17 @@ FIXTURE = ROOT / 'fixtures/ve/my-test-19s'
 
 class ScribbleTest(unittest.TestCase):
     def setUp(self):
-        self.spec = json.loads((FIXTURE / 'spec.json').read_text(encoding='utf-8'))
+        self.spec = json.loads((FIXTURE / 'spec-v5.json').read_text(encoding='utf-8'))
         self.words = [dict(w, end_s=w['onset_s'] + 0.2)
                       for w in json.loads((FIXTURE / 'words.frames.json').read_text(encoding='utf-8'))]
 
-    def annotation(self, device='scribble', verb='draw'):
+    def annotation(self, device='mint_ring', verb='draw'):
         beat = self.spec['cuts']['proof-tall']['beats'][0]
         event = beat['events'][0]
         obj = next(o for o in self.spec['objects'] if o['obj'] == event['obj'])
         obj['device'] = device
-        obj['params'] = dict(shape='loop', target=dict(x=300, y=400, w=400, h=200), colour='mint', seed='proof')
+        obj['params'] = (dict(at=dict(x=300, y=400, w=400, h=200)) if device == 'mint_ring' else
+                         dict(shape='loop', target=dict(x=300, y=400, w=400, h=200), colour='mint', seed='proof'))
         # Remove later verbs on this object, so this test isolates its first event.
         for b in self.spec['cuts']['proof-tall']['beats']:
             b['events'] = [e for e in b['events'] if e is event or e['obj'] != obj['obj']]
@@ -39,11 +43,16 @@ class ScribbleTest(unittest.TestCase):
         self.annotation()
         props = compile_cut(self.spec, 'proof-tall', self.words, FIXTURE)
         self.assertEqual(props['events'][0]['verb'], 'draw')
-        self.assertTrue(any(o['device'] == 'scribble' for o in props['objects']))
+        self.assertTrue(any(o['device'] == 'mint_ring' for o in props['objects']))
 
-    def test_compile_refuses_count_to_on_scribble(self):
+    def test_compile_refuses_count_to_on_mint_ring(self):
         self.annotation(verb='count_to')
-        with self.assertRaisesRegex(ValueError, 'scribble.*count_to'):
+        with self.assertRaisesRegex(ValueError, 'mint_ring.*count_to'):
+            compile_cut(self.spec, 'proof-tall', self.words, FIXTURE)
+
+    def test_compile_refuses_retired_scribble(self):
+        self.annotation(device='scribble')
+        with self.assertRaisesRegex(ValueError, "device 'scribble' is retired by the v5 ruling"):
             compile_cut(self.spec, 'proof-tall', self.words, FIXTURE)
 
     def test_compile_refuses_draw_on_grid(self):
@@ -51,14 +60,15 @@ class ScribbleTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'test_grid.*draw'):
             compile_cut(self.spec, 'proof-tall', self.words, FIXTURE)
 
-    def test_first_draw_is_scribble_only(self):
+    def test_first_draw_is_draw_in_annotation_only(self):
         obj = self.annotation()
         self.assertFalse(any('motion.enters' in f and obj['obj'] in f for f in crew_lints(self.spec)))
         obj['device'] = 'test_grid'
         self.assertTrue(any('motion.enters' in f and obj['obj'] in f for f in crew_lints(self.spec)))
 
     def test_locked_format_scribble_limit(self):
-        first = self.annotation()
+        # The lock's scribbles_per_beat lint still reads history: a retired hand-held-screen spec is linted as it was.
+        first = self.annotation(device='scribble')
         second = copy.deepcopy(first)
         second['obj'] = 'second-annotation'
         self.spec['objects'].append(second)

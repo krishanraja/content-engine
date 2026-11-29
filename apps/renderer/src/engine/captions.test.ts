@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import retiredStyles from '../../../../config/retired-styles.json'
-import { CAPTION_THEMES } from './captions/names'
+import { CAPTION_THEMES, isDepthTheme } from './captions/names'
+import { DEPTH_STYLES } from './captions/depth'
 import { THEMES } from './captions/themes'
 import { REGIONS, hero, heroScore, key, textWidth } from './captions/kit'
 import { ThemedCaption } from './chrome/ThemedCaption'
@@ -73,8 +74,10 @@ describe('the caption styles (Krish, 2026-11-11)', () => {
     const base = { ...fx, captions: [page(['Banks', 'opened', 'more', 'branches.'], 3), ...fx.captions.slice(1).map((c) => ({ ...c, fromFrame: Math.max(c.fromFrame, 60) }))] }
     const allowed = new Set(Object.values(base.tokens))
     const retired = new Set(retiredStyles.filter(s => s.kind === 'caption_theme').map(s => s.id))
-    for (const [name, draw] of Object.entries(THEMES)) {
+    for (const [name, front] of Object.entries(THEMES)) {
       if (retired.has(name)) continue
+      // A depth style sets its page across two layers: the role behind his head and the roles in front (depthCaptions.test.ts).
+      const draw = isDepthTheme(name) ? (p: typeof base, f: number) => [DEPTH_STYLES[name].behind(p, f), front(p, f)] : front
       const p0 = base.captions[0]!
       const at = p0.words[0]!.atFrame + 1
       const early = visibleText(draw(base, at)).join(' ').toLowerCase()

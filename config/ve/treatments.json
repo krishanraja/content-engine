@@ -85,6 +85,24 @@
       "what": "a soft edge darkening that pulls the eye to the centre",
       "built": false,
       "card": "ve-treat-3-motion-treatments"
+    },
+    "take-lift": {
+      "effectcraft": "ec.color.exposure",
+      "what": "his take a touch brighter and less saturated (CSS brightness 1.06, saturate 0.92), on his take only, never his wall",
+      "built": true,
+      "card": "none: Claude built it in the renderer (apps/renderer/src/engine/treatments/Finish.tsx, 29 Nov 2026)"
+    },
+    "soft-vignette": {
+      "effectcraft": "ec.stylize.ccvignette",
+      "what": "a soft radial darkening at the frame's edges, at most 0.35 at the corners, above the picture and below the devices and captions",
+      "built": true,
+      "card": "none: Claude built it in the renderer (apps/renderer/src/engine/treatments/Finish.tsx, 29 Nov 2026)"
+    },
+    "type-glow": {
+      "effectcraft": "ec.stylize.glow",
+      "what": "a subtle cream glow on the depth captions' serif hero type only (a text shadow, no blur on the picture)",
+      "built": true,
+      "card": "none: Claude built it in the renderer (apps/renderer/src/engine/captions/depth/draw.tsx, 29 Nov 2026)"
     }
   },
   "treatments": {
@@ -138,6 +156,17 @@
     "still-sweep": {
       "for": "a receipt or proof line on a still, frozen mid-sweep",
       "recipe": [{ "primitive": "highlight-sweep", "params": { "width_pct": 14, "intensity": 0.3, "at": 0.4 } }]
+    },
+    "finish-classy": {
+      "for": "a whole cut that asks for it (style.finish, props.finish): simple and classy, Krish's ask of 29 Nov 2026",
+      "kind": "finish",
+      "built": true,
+      "never": "no blur and no rim light: the old subject lift (6 px blur and a mint rim) is the green fire look he rejected (config/rejection-floor.json)",
+      "recipe": [
+        { "primitive": "take-lift", "params": { "brightness": 1.06, "saturate": 0.92 } },
+        { "primitive": "soft-vignette", "params": { "max": 0.35 } },
+        { "primitive": "type-glow", "params": { "colour": "cream" } }
+      ]
     }
   },
   "rules": {
