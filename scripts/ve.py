@@ -1382,8 +1382,10 @@ def cmd_lab(args) -> int:
                 manifest = lab.render_looks(cfg, args.only, args.scale, out=out)
                 for look in manifest['looks']:
                     print(f"ve lab looks: {look['id']}: {out / look['file']} ({look['engine']} matte)")
+                for look in manifest.get('refused') or []:
+                    print(f"ve lab looks: {look['id']}: refused on this take: {look['reason']}", file=sys.stderr)
                 print(f've lab looks: watch each at full size; ve lab reel --out {out} joins them, a label card before each')
-                return 0
+                return 1 if manifest.get('refused') else 0
             print(f've lab: {lab.reel(out)}\nve lab: {lab.sheet(out)}')
             return 0
         out = Path(args.out) if args.out else lab.CACHE / lab.engine_id()

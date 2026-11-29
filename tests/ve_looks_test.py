@@ -220,6 +220,29 @@ class RenderLooksTest(unittest.TestCase):
         self.assertEqual(manifest['looks'][1]['file'], 'canvas-type-wall/canvas-type-wall.mp4')
         self.assertTrue((self.dir / 'looks' / 'canvas-type-wall' / 'spec.json').is_file())
 
+    def test_a_refused_look_is_named_and_the_others_still_render(self):
+        stale = self.dir / 'looks' / 'anchor' / 'anchor.mp4'
+        stale.parent.mkdir(parents=True)
+        stale.write_bytes(b'an earlier run')
+
+        def compile_fn(trial, item, piece, assets, engine):
+            if item['id'] == 'anchor':
+                raise ValueError('body.keep_out beat b2: his body fills 58% of the space above his head')
+            return self.props(trial, item, piece, assets, engine)
+        seen = []
+
+        def render_fn(props_path, clip):
+            seen.append(Path(props_path).parent.name)
+            Path(clip).write_bytes(b'clip')
+        manifest = lab.render_looks(self.cfg, ['band', 'anchor', 'stage'], render_fn=render_fn, compile_fn=compile_fn,
+                                    schema_fn=lambda path: [], out=self.dir / 'looks')
+        self.assertEqual([r['id'] for r in manifest['looks']], ['band', 'stage'])
+        self.assertEqual(seen, ['band', 'stage'])
+        self.assertEqual([r['id'] for r in manifest['refused']], ['anchor'])
+        self.assertIn('body.keep_out', manifest['refused'][0]['reason'])
+        self.assertFalse(stale.exists(), 'no clip of an earlier run stands in for a refused look')
+        self.assertEqual([look['id'] for look in lab.shown_looks(manifest)], ['band', 'stage'])
+
     def test_no_take_pinned_or_a_contract_fault_renders_nothing(self):
         cfg = json.loads(json.dumps(self.cfg))
         cfg['looks']['take'] = None

@@ -799,7 +799,8 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
                  compile_fn=compile_look, schema_fn=None, out: Path | None = None) -> dict:
     """Each look in config/ve/lab.json looks (or those --only names): its spec checked by the contract, compiled whole,
     cut to its cut's 5 second window with proof.window_props, rendered once into <out>/<id>/<id>.mp4; manifest.json
-    beside the folders (ve lab reel joins them, a label card before each). Returns the manifest."""
+    beside the folders (ve lab reel joins them, a label card before each). A look compile or the renderer refuses is
+    listed under `refused` with its reason and the others still render. Returns the manifest."""
     from . import matte as matte_mod, proof  # noqa: PLC0415
     cfg = config() if cfg is None else cfg
     settings = looks_settings(cfg)
@@ -836,7 +837,7 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
 
         def schema_fn(path):
             return schema(path)[1]
-    rows = []
+    rows, refused = [], []
     for item in items:
         folder = out / item['id']
         folder.mkdir(parents=True, exist_ok=True)
@@ -847,10 +848,21 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
             raise ValueError(f'{item["id"]}: the spec with its overrides fails the contract: ' + '; '.join(problems[:5]))
         engine = matte_mod.resolve(item.get('engine'))
         start, end = settings['window_frames'][item['cut']]
-        props = proof.window_props(compile_fn(trial, item, piece, assets, engine), start, end)
-        props_path = write_json(folder / 'props.json', props)
         clip = folder / f'{item["id"]}.mp4'
-        render_fn(props_path, clip)
+        # A look compile or the renderer refuses on this take (his face keep-out, a device that cannot fit) is named in the
+        # manifest with its reason and the run goes on, so one refusal never hides the other looks (29 Nov 2026: on his
+        # newest take every tall staging but the legacy layouts refused, and the reel had nothing to show). No clip of an
+        # earlier run stands in for it.
+        clip.unlink(missing_ok=True)
+        (folder / 'props.json').unlink(missing_ok=True)
+        try:
+            props = proof.window_props(compile_fn(trial, item, piece, assets, engine), start, end)
+            props_path = write_json(folder / 'props.json', props)
+            render_fn(props_path, clip)
+        except (ValueError, subprocess.CalledProcessError) as error:
+            refused.append({'id': item['id'], 'title': item.get('title') or item['id'], 'cut': item['cut'], 'engine': engine,
+                            'reason': str(error)})
+            continue
         if not clip.is_file() or clip.stat().st_size == 0:
             raise ValueError(f'the looks render wrote nothing for {item["id"]}')
         rows.append({'id': item['id'], 'kind': item['kind'], 'title': item.get('title') or item['id'], 'cut': item['cut'],
@@ -859,7 +871,7 @@ def render_looks(cfg: dict | None = None, only: list[str] | None = None, scale: 
     fps = 30
     manifest = {'schema': LOOKS_SCHEMA, 'engine': engine_id(), 'take_sha256': take['sha256'], 'piece_dir': settings['piece_dir'],
                 'window_frames': settings['window_frames'], 'seconds': round(settings.get('window_length', 150) / fps, 3),
-                'scale': scale, 'looks': rows}
+                'scale': scale, 'looks': rows, 'refused': refused}
     write_json(out / 'manifest.json', manifest)
     return manifest
 

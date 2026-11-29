@@ -40,8 +40,8 @@
     "out": ".cache/ve/lab/looks",
     "window_length": 150,
     "window_frames": {
-      "short": [431, 581],
-      "long": [431, 581]
+      "short": [437, 587],
+      "long": [437, 587]
     },
     "scale": 1.0,
     "items": [
@@ -138,7 +138,7 @@
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "type-wall",
-            "word": "DIFFERENT"
+            "word": "ENGINE"
           }
         },
         "engine": "rvm",
@@ -156,7 +156,7 @@
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "type-wall",
-            "word": "DIFFERENT"
+            "word": "ENGINE"
           }
         },
         "engine": "rvm",
@@ -203,7 +203,7 @@
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "type-wall",
-            "word": "DIFFERENT"
+            "word": "ENGINE"
           },
           "style.captions.theme": "depth-dek"
         },
@@ -222,7 +222,7 @@
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "type-wall",
-            "word": "DIFFERENT"
+            "word": "ENGINE"
           },
           "style.captions.theme": "depth-chip"
         },
@@ -259,7 +259,7 @@
           "style.layout.mode": "canvas",
           "style.layout.ground": {
             "kind": "type-wall",
-            "word": "DIFFERENT"
+            "word": "ENGINE"
           }
         },
         "engine": "mediapipe",
