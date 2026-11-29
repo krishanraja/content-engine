@@ -56,10 +56,18 @@ ANCHOR_PROPS = [(40, 860, 320, 252)]
 CLOSE = {
     ('canvas', '9:16'): ((230, 818, 620, 1102), (60, 290, 960, 480), (60, 290, 960, 480)),
     ('stage', '9:16'): ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280), (60, 280, 800, 853 - 24 - 280)),
-    ('anchor', '9:16'): ((0, 500, 1080, 1920), (60, 280, 960, 220), (60, 280, 960, 220)),
+    # anchor: lowered CLOSE_ANCHOR_TOP so his chin clears the platforms' bottom band (y 1320), the devices in the ink above
+    # his hair (29 Nov 2026 fix: it was lowered 500 px, and 760 px under the upper band, his chin at y 1450 to 1600).
+    ('anchor', '9:16'): ((0, 430, 1080, 1920), (60, 280, 960, 150), (60, 280, 960, 150)),
 }
-# Anchor close under the upper caption band: lowered further, the devices between the captions and his hair.
-CLOSE_ANCHOR_UP = ((0, 760, 1080, 1920), (60, 544, 960, 200), (60, 544, 960, 200))
+CLOSE_ANCHOR_TOP = 430
+CLOSE_ANCHOR_FEATHER_TOP = 0.14   # kit/staging.ts closeGeometry: feather { top: 0.14 }
+# Anchor close under the upper caption band: the band takes the ink above his hair, so the devices' region is cut to
+# nothing (kit/staging.ts clearOfCaptions) and a beat that puts devices there is refused (apply), never drawn over him.
+CLOSE_ANCHOR_UP = ((0, 430, 1080, 1920), (60, 280, 960, 0), (60, 280, 960, 0))
+# The platforms' bottom band on a tall cut (config/channel-safe-zones.json, Instagram's handle and caption): his chin
+# clears it on a close anchor (tests/ve_depth_captions_test.py).
+BOTTOM_BAND_TOP = 1320
 CLOSE_CUTOUT = {('canvas', '9:16'): (60, 290, 960, 480), ('stage', '9:16'): (60, 280, 800, 900 - 280)}
 # A band caption on a close cut goes to the upper band (velib/compile.py): every lower band crosses his face there.
 CLOSE_CAPTION_PLACEMENT = 'upper'
@@ -190,6 +198,12 @@ def geometry(mode: str | None, aspect: str, layout: dict | None = None, placemen
     if mode == 'canvas' and aspect == '16:9' and not (layout or {}).get('tallTake'):
         return CANVAS_WIDE
     return STAGED.get((mode, aspect)) if mode else None
+
+
+def feather_top(mode: str | None, aspect: str, layout: dict | None) -> float:
+    """The share of the take box's height its top edge fades out over (kit/staging.ts closeGeometry feather): a close
+    anchor's wall fades into the ink above his head."""
+    return CLOSE_ANCHOR_FEATHER_TOP if mode == 'anchor' and is_close(mode, aspect, layout) else 0.0
 
 
 def region(mode: str | None, aspect: str, layout: dict | None = None, matte: bool = False,
@@ -323,6 +337,49 @@ def caption_boxes(props: dict, page: dict, beat: dict) -> list[tuple[str, tuple]
         return [(role, tuple(roles[role]['box'][k] for k in ('left', 'top', 'width', 'height')))
                 for role in DEPTH_ORDER if role in roles]
     return [('caption', tuple(caption_box(props, page, beat)))]
+
+
+def depth_lines(props: dict, beat: dict) -> list[tuple[str, str, tuple]]:
+    """(role, words, box) of every depth caption role on a page under the beat; none on a cut with no depth theme."""
+    from . import depth_captions  # noqa: PLC0415
+    if not depth_captions.is_depth(props.get('captionTheme')):
+        return []
+    out = []
+    for page in props.get('captions') or []:
+        if page['toFrame'] <= beat['fromFrame'] or page['fromFrame'] >= beat['toFrame'] or not page.get('depth'):
+            continue
+        texts = [w['text'] for w in page.get('words') or []]
+        for role in DEPTH_ORDER:
+            found = page['depth'].get(role)
+            if found:
+                words = ' '.join(texts[i] for i in found['words'] if 0 <= i < len(texts))
+                out.append((role, words, tuple(found['box'][k] for k in ('left', 'top', 'width', 'height'))))
+    return out
+
+
+def device_band(region_box: tuple, lines: list[tuple], count: int, aspect: str) -> tuple | None:
+    """The devices' region moved clear of a depth caption's lines: the tallest full-width band of `region_box` that every
+    line's box (grown by the gap) leaves free, when it gives each of `count` devices at least min_slot_px; else None. The
+    region itself when no line meets it."""
+    from . import depth_captions  # noqa: PLC0415
+    cfg = depth_captions.settings()['devices']
+    gap, slot = cfg['gap_px'], cfg['min_slot_px'][aspect]
+    x, y, w, h = region_box
+    blocks = sorted((max(y, b[1] - gap), min(y + h, b[1] + b[3] + gap)) for _r, _t, b in lines if overlap(region_box, b))
+    if not blocks:
+        return region_box
+    free, cursor = [], y
+    for top, bottom in blocks:
+        if top > cursor:
+            free.append((cursor, top))
+        cursor = max(cursor, bottom)
+    if cursor < y + h:
+        free.append((cursor, y + h))
+    need = slot * max(1, count) + 24 * (max(1, count) - 1)   # kit/layout.ts regionSlots: GAP between shared slots
+    best = max(free, key=lambda band: band[1] - band[0], default=None)
+    if best is None or best[1] - best[0] < need:
+        return None
+    return (x, best[0], w, best[1] - best[0])
 
 
 def _matte_mapper(props: dict, record: dict, take_frame: dict | None):
@@ -476,7 +533,26 @@ def apply(props: dict, spec: dict, cut_id: str, *, edl: dict | None, tracks: dic
         if staged is not None:
             _take, panel = staged[0], staged[2]
             drawn = region(mode, aspect, layout, bool(props.get('matte')), placement)
-            if any(u in objects and objects[u]['device'] != 'stamp' for u in source.get('uses', [])) and overlap(drawn, keep):
+            devices = [u for u in source.get('uses', []) if u in objects and objects[u]['device'] != 'stamp']
+            if devices and drawn[3] <= 0:
+                problems.append(f"face.keep_out beat {beat['id']}: the {mode} staging leaves the devices no room here (its region "
+                                f'{drawn} is cut to nothing by the caption band above his head); the devices are never drawn '
+                                'over him: drop them from the beat or move the captions')
+                continue
+            lines = depth_lines(props, beat) if devices else []
+            met = [line for line in lines if overlap(drawn, line[2])]
+            if met:
+                moved = device_band(drawn, lines, len(devices), aspect)
+                if moved is None:
+                    role, words, line_box = met[0]
+                    problems.append(f"face.keep_out beat {beat['id']}: the devices' region {drawn} on the {mode} staging meets "
+                                    f'the {role} line "{words}" of the depth caption at {line_box}, and no band of the region '
+                                    f'clear of its lines holds {len(devices)} device(s); a device is never drawn over a depth '
+                                    'line: shorten the pages or drop a device from the beat')
+                    continue
+                beat['deviceRegion'] = dict(zip(('left', 'top', 'width', 'height'), moved))
+                drawn = moved
+            if devices and overlap(drawn, keep):
                 problems.append(f"face.keep_out beat {beat['id']}: the devices' region {drawn} on the {mode} staging meets his "
                                 f'face {keep}')
             if source.get('backdrop') and overlap(panel, keep):

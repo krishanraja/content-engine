@@ -1,0 +1,1456 @@
+{
+  "schema": "ve-take/1",
+  "piece": "lab-looks-wide-2026-11-29",
+  "take": "wide-1129",
+  "media": {
+    "path": "/home/user/content-engine/.cache/recordings/Which of your habits will cost you your job once AI is at work   short cut.mp4",
+    "sha256": "b6ab457a66b423d37ed86b4819932438f55f97642cb23229f69b1dce9620a503",
+    "duration_s": 23.69,
+    "video": {
+      "avg_rate": 23.997757,
+      "house_rate": 24,
+      "laid": "even",
+      "lay_offset_s": 0.016851,
+      "jitter_p95_ms": 8.0,
+      "max_offset_ms": 16.85,
+      "rotation": 0,
+      "transfer": "bt709",
+      "hdr": null,
+      "primaries": "bt709",
+      "pix_fmt": "yuv420p",
+      "bit_depth": 8,
+      "width": 1080,
+      "height": 1920
+    },
+    "frame": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "aligners": {
+    "a": {
+      "name": "faster-whisper:small.en",
+      "words": [
+        {
+          "i": 0,
+          "text": "Here's",
+          "onset_s": 0.53,
+          "end_s": 1.29,
+          "probability": 0.812
+        },
+        {
+          "i": 1,
+          "text": "three",
+          "onset_s": 1.29,
+          "end_s": 1.75,
+          "probability": 0.72
+        },
+        {
+          "i": 2,
+          "text": "habits",
+          "onset_s": 1.75,
+          "end_s": 2.13,
+          "probability": 0.986
+        },
+        {
+          "i": 3,
+          "text": "that",
+          "onset_s": 2.13,
+          "end_s": 2.43,
+          "probability": 0.905
+        },
+        {
+          "i": 4,
+          "text": "are",
+          "onset_s": 2.43,
+          "end_s": 2.49,
+          "probability": 0.777
+        },
+        {
+          "i": 5,
+          "text": "getting",
+          "onset_s": 2.49,
+          "end_s": 2.63,
+          "probability": 0.998
+        },
+        {
+          "i": 6,
+          "text": "people",
+          "onset_s": 2.63,
+          "end_s": 2.99,
+          "probability": 0.998
+        },
+        {
+          "i": 7,
+          "text": "fired.",
+          "onset_s": 2.99,
+          "end_s": 3.45,
+          "probability": 0.997
+        },
+        {
+          "i": 8,
+          "text": "Number",
+          "onset_s": 4.27,
+          "end_s": 4.27,
+          "probability": 0.939
+        },
+        {
+          "i": 9,
+          "text": "one,",
+          "onset_s": 4.27,
+          "end_s": 4.69,
+          "probability": 0.884
+        },
+        {
+          "i": 10,
+          "text": "waiting",
+          "onset_s": 5.55,
+          "end_s": 5.85,
+          "probability": 0.88
+        },
+        {
+          "i": 11,
+          "text": "to",
+          "onset_s": 5.85,
+          "end_s": 6.17,
+          "probability": 0.999
+        },
+        {
+          "i": 12,
+          "text": "be",
+          "onset_s": 6.17,
+          "end_s": 6.27,
+          "probability": 0.999
+        },
+        {
+          "i": 13,
+          "text": "told",
+          "onset_s": 6.27,
+          "end_s": 6.47,
+          "probability": 0.999
+        },
+        {
+          "i": 14,
+          "text": "what",
+          "onset_s": 6.47,
+          "end_s": 6.67,
+          "probability": 0.995
+        },
+        {
+          "i": 15,
+          "text": "to",
+          "onset_s": 6.67,
+          "end_s": 6.85,
+          "probability": 0.998
+        },
+        {
+          "i": 16,
+          "text": "do",
+          "onset_s": 6.85,
+          "end_s": 7.05,
+          "probability": 0.999
+        },
+        {
+          "i": 17,
+          "text": "when",
+          "onset_s": 7.05,
+          "end_s": 7.39,
+          "probability": 0.928
+        },
+        {
+          "i": 18,
+          "text": "the",
+          "onset_s": 7.39,
+          "end_s": 7.57,
+          "probability": 0.835
+        },
+        {
+          "i": 19,
+          "text": "AI",
+          "onset_s": 7.57,
+          "end_s": 7.67,
+          "probability": 0.967
+        },
+        {
+          "i": 20,
+          "text": "never",
+          "onset_s": 7.67,
+          "end_s": 7.93,
+          "probability": 0.994
+        },
+        {
+          "i": 21,
+          "text": "waits.",
+          "onset_s": 7.93,
+          "end_s": 8.23,
+          "probability": 0.993
+        },
+        {
+          "i": 22,
+          "text": "Number",
+          "onset_s": 9.37,
+          "end_s": 9.47,
+          "probability": 0.997
+        },
+        {
+          "i": 23,
+          "text": "two,",
+          "onset_s": 9.47,
+          "end_s": 9.79,
+          "probability": 0.993
+        },
+        {
+          "i": 24,
+          "text": "forwarding",
+          "onset_s": 10.51,
+          "end_s": 10.51,
+          "probability": 0.999
+        },
+        {
+          "i": 25,
+          "text": "AI",
+          "onset_s": 10.51,
+          "end_s": 11.21,
+          "probability": 0.978
+        },
+        {
+          "i": 26,
+          "text": "work",
+          "onset_s": 11.21,
+          "end_s": 11.59,
+          "probability": 0.995
+        },
+        {
+          "i": 27,
+          "text": "that",
+          "onset_s": 11.59,
+          "end_s": 11.85,
+          "probability": 0.984
+        },
+        {
+          "i": 28,
+          "text": "you",
+          "onset_s": 11.85,
+          "end_s": 12.05,
+          "probability": 0.999
+        },
+        {
+          "i": 29,
+          "text": "haven't",
+          "onset_s": 12.05,
+          "end_s": 12.33,
+          "probability": 0.998
+        },
+        {
+          "i": 30,
+          "text": "read",
+          "onset_s": 12.33,
+          "end_s": 12.55,
+          "probability": 0.997
+        },
+        {
+          "i": 31,
+          "text": "because",
+          "onset_s": 12.55,
+          "end_s": 13.01,
+          "probability": 0.925
+        },
+        {
+          "i": 32,
+          "text": "your",
+          "onset_s": 13.01,
+          "end_s": 13.63,
+          "probability": 0.966
+        },
+        {
+          "i": 33,
+          "text": "name's",
+          "onset_s": 13.63,
+          "end_s": 13.93,
+          "probability": 0.886
+        },
+        {
+          "i": 34,
+          "text": "on",
+          "onset_s": 13.93,
+          "end_s": 14.05,
+          "probability": 0.999
+        },
+        {
+          "i": 35,
+          "text": "it",
+          "onset_s": 14.05,
+          "end_s": 14.17,
+          "probability": 0.999
+        },
+        {
+          "i": 36,
+          "text": "now.",
+          "onset_s": 14.17,
+          "end_s": 14.43,
+          "probability": 0.987
+        },
+        {
+          "i": 37,
+          "text": "Number",
+          "onset_s": 15.41,
+          "end_s": 15.57,
+          "probability": 0.996
+        },
+        {
+          "i": 38,
+          "text": "three,",
+          "onset_s": 15.57,
+          "end_s": 15.93,
+          "probability": 0.997
+        },
+        {
+          "i": 39,
+          "text": "saying",
+          "onset_s": 16.39,
+          "end_s": 16.77,
+          "probability": 0.996
+        },
+        {
+          "i": 40,
+          "text": "the",
+          "onset_s": 16.77,
+          "end_s": 17.03,
+          "probability": 0.818
+        },
+        {
+          "i": 41,
+          "text": "computer",
+          "onset_s": 17.03,
+          "end_s": 17.49,
+          "probability": 0.997
+        },
+        {
+          "i": 42,
+          "text": "said",
+          "onset_s": 17.49,
+          "end_s": 17.87,
+          "probability": 0.962
+        },
+        {
+          "i": 43,
+          "text": "so",
+          "onset_s": 17.87,
+          "end_s": 18.19,
+          "probability": 0.987
+        },
+        {
+          "i": 44,
+          "text": "because",
+          "onset_s": 18.19,
+          "end_s": 18.61,
+          "probability": 0.897
+        },
+        {
+          "i": 45,
+          "text": "that's",
+          "onset_s": 18.61,
+          "end_s": 19.55,
+          "probability": 0.991
+        },
+        {
+          "i": 46,
+          "text": "basically",
+          "onset_s": 19.55,
+          "end_s": 20.07,
+          "probability": 0.999
+        },
+        {
+          "i": 47,
+          "text": "writing",
+          "onset_s": 20.07,
+          "end_s": 20.35,
+          "probability": 0.4
+        },
+        {
+          "i": 48,
+          "text": "your",
+          "onset_s": 20.35,
+          "end_s": 20.63,
+          "probability": 0.881
+        },
+        {
+          "i": 49,
+          "text": "own",
+          "onset_s": 20.63,
+          "end_s": 20.81,
+          "probability": 0.997
+        },
+        {
+          "i": 50,
+          "text": "resignation",
+          "onset_s": 20.81,
+          "end_s": 21.23,
+          "probability": 0.986
+        },
+        {
+          "i": 51,
+          "text": "letter.",
+          "onset_s": 21.23,
+          "end_s": 21.61,
+          "probability": 0.905
+        }
+      ]
+    },
+    "b": {
+      "name": "faster-whisper:medium.en",
+      "words": [
+        {
+          "i": 0,
+          "text": "Here's",
+          "onset_s": 0.53,
+          "end_s": 1.39,
+          "probability": 0.847
+        },
+        {
+          "i": 1,
+          "text": "three",
+          "onset_s": 1.39,
+          "end_s": 1.77,
+          "probability": 0.823
+        },
+        {
+          "i": 2,
+          "text": "habits",
+          "onset_s": 1.77,
+          "end_s": 2.23,
+          "probability": 0.984
+        },
+        {
+          "i": 3,
+          "text": "that",
+          "onset_s": 2.23,
+          "end_s": 2.43,
+          "probability": 0.93
+        },
+        {
+          "i": 4,
+          "text": "are",
+          "onset_s": 2.43,
+          "end_s": 2.63,
+          "probability": 0.854
+        },
+        {
+          "i": 5,
+          "text": "getting",
+          "onset_s": 2.63,
+          "end_s": 2.67,
+          "probability": 0.987
+        },
+        {
+          "i": 6,
+          "text": "people",
+          "onset_s": 2.67,
+          "end_s": 2.99,
+          "probability": 0.996
+        },
+        {
+          "i": 7,
+          "text": "fired.",
+          "onset_s": 2.99,
+          "end_s": 3.55,
+          "probability": 0.998
+        },
+        {
+          "i": 8,
+          "text": "Number",
+          "onset_s": 4.25,
+          "end_s": 4.33,
+          "probability": 0.809
+        },
+        {
+          "i": 9,
+          "text": "one,",
+          "onset_s": 4.33,
+          "end_s": 4.75,
+          "probability": 0.792
+        },
+        {
+          "i": 10,
+          "text": "waiting",
+          "onset_s": 5.51,
+          "end_s": 5.95,
+          "probability": 0.98
+        },
+        {
+          "i": 11,
+          "text": "to",
+          "onset_s": 5.95,
+          "end_s": 6.19,
+          "probability": 0.999
+        },
+        {
+          "i": 12,
+          "text": "be",
+          "onset_s": 6.19,
+          "end_s": 6.33,
+          "probability": 0.998
+        },
+        {
+          "i": 13,
+          "text": "told",
+          "onset_s": 6.33,
+          "end_s": 6.51,
+          "probability": 0.998
+        },
+        {
+          "i": 14,
+          "text": "what",
+          "onset_s": 6.51,
+          "end_s": 6.71,
+          "probability": 0.99
+        },
+        {
+          "i": 15,
+          "text": "to",
+          "onset_s": 6.71,
+          "end_s": 6.87,
+          "probability": 0.996
+        },
+        {
+          "i": 16,
+          "text": "do",
+          "onset_s": 6.87,
+          "end_s": 7.11,
+          "probability": 0.999
+        },
+        {
+          "i": 17,
+          "text": "when",
+          "onset_s": 7.11,
+          "end_s": 7.41,
+          "probability": 0.944
+        },
+        {
+          "i": 18,
+          "text": "AI",
+          "onset_s": 7.41,
+          "end_s": 7.73,
+          "probability": 0.547
+        },
+        {
+          "i": 19,
+          "text": "never",
+          "onset_s": 7.73,
+          "end_s": 7.95,
+          "probability": 0.996
+        },
+        {
+          "i": 20,
+          "text": "waits.",
+          "onset_s": 7.95,
+          "end_s": 8.37,
+          "probability": 0.977
+        },
+        {
+          "i": 21,
+          "text": "Number",
+          "onset_s": 9.39,
+          "end_s": 9.51,
+          "probability": 0.997
+        },
+        {
+          "i": 22,
+          "text": "two,",
+          "onset_s": 9.51,
+          "end_s": 9.85,
+          "probability": 0.991
+        },
+        {
+          "i": 23,
+          "text": "forwarding",
+          "onset_s": 10.09,
+          "end_s": 10.53,
+          "probability": 0.995
+        },
+        {
+          "i": 24,
+          "text": "AI",
+          "onset_s": 10.53,
+          "end_s": 11.27,
+          "probability": 0.952
+        },
+        {
+          "i": 25,
+          "text": "work",
+          "onset_s": 11.27,
+          "end_s": 11.61,
+          "probability": 0.996
+        },
+        {
+          "i": 26,
+          "text": "that",
+          "onset_s": 11.61,
+          "end_s": 11.89,
+          "probability": 0.969
+        },
+        {
+          "i": 27,
+          "text": "you",
+          "onset_s": 11.89,
+          "end_s": 12.09,
+          "probability": 0.999
+        },
+        {
+          "i": 28,
+          "text": "haven't",
+          "onset_s": 12.09,
+          "end_s": 12.37,
+          "probability": 0.999
+        },
+        {
+          "i": 29,
+          "text": "read",
+          "onset_s": 12.37,
+          "end_s": 12.57,
+          "probability": 0.997
+        },
+        {
+          "i": 30,
+          "text": "because",
+          "onset_s": 12.57,
+          "end_s": 13.07,
+          "probability": 0.897
+        },
+        {
+          "i": 31,
+          "text": "your",
+          "onset_s": 13.07,
+          "end_s": 13.63,
+          "probability": 0.97
+        },
+        {
+          "i": 32,
+          "text": "name's",
+          "onset_s": 13.63,
+          "end_s": 13.97,
+          "probability": 0.899
+        },
+        {
+          "i": 33,
+          "text": "on",
+          "onset_s": 13.97,
+          "end_s": 14.05,
+          "probability": 0.998
+        },
+        {
+          "i": 34,
+          "text": "it",
+          "onset_s": 14.05,
+          "end_s": 14.19,
+          "probability": 0.999
+        },
+        {
+          "i": 35,
+          "text": "now.",
+          "onset_s": 14.19,
+          "end_s": 14.61,
+          "probability": 0.985
+        },
+        {
+          "i": 36,
+          "text": "Number",
+          "onset_s": 15.33,
+          "end_s": 15.61,
+          "probability": 0.956
+        },
+        {
+          "i": 37,
+          "text": "three,",
+          "onset_s": 15.61,
+          "end_s": 15.95,
+          "probability": 0.995
+        },
+        {
+          "i": 38,
+          "text": "saying",
+          "onset_s": 16.49,
+          "end_s": 16.83,
+          "probability": 0.997
+        },
+        {
+          "i": 39,
+          "text": "the",
+          "onset_s": 16.83,
+          "end_s": 17.07,
+          "probability": 0.958
+        },
+        {
+          "i": 40,
+          "text": "computer",
+          "onset_s": 17.07,
+          "end_s": 17.59,
+          "probability": 0.992
+        },
+        {
+          "i": 41,
+          "text": "said",
+          "onset_s": 17.59,
+          "end_s": 17.89,
+          "probability": 0.94
+        },
+        {
+          "i": 42,
+          "text": "so",
+          "onset_s": 17.89,
+          "end_s": 18.19,
+          "probability": 0.994
+        },
+        {
+          "i": 43,
+          "text": "because",
+          "onset_s": 18.19,
+          "end_s": 18.65,
+          "probability": 0.938
+        },
+        {
+          "i": 44,
+          "text": "that's",
+          "onset_s": 18.65,
+          "end_s": 19.63,
+          "probability": 0.991
+        },
+        {
+          "i": 45,
+          "text": "basically",
+          "onset_s": 19.63,
+          "end_s": 20.05,
+          "probability": 0.998
+        },
+        {
+          "i": 46,
+          "text": "writing",
+          "onset_s": 20.05,
+          "end_s": 20.41,
+          "probability": 0.979
+        },
+        {
+          "i": 47,
+          "text": "your",
+          "onset_s": 20.41,
+          "end_s": 20.65,
+          "probability": 0.967
+        },
+        {
+          "i": 48,
+          "text": "own",
+          "onset_s": 20.65,
+          "end_s": 20.83,
+          "probability": 0.997
+        },
+        {
+          "i": 49,
+          "text": "resignation",
+          "onset_s": 20.83,
+          "end_s": 21.33,
+          "probability": 0.997
+        },
+        {
+          "i": 50,
+          "text": "letter.",
+          "onset_s": 21.33,
+          "end_s": 21.63,
+          "probability": 0.985
+        }
+      ]
+    }
+  },
+  "ingested_on": "2026-11-29",
+  "listen": {
+    "schema": "ve-listen/1",
+    "media_sha256": "b6ab457a66b423d37ed86b4819932438f55f97642cb23229f69b1dce9620a503",
+    "ears": [
+      "voicing"
+    ],
+    "speech_db": -31.45,
+    "quiet_line_db": -55.45,
+    "quiet": [
+      [
+        0.0,
+        0.88
+      ],
+      [
+        3.81,
+        3.84
+      ],
+      [
+        3.92,
+        4.0
+      ],
+      [
+        4.01,
+        4.11
+      ],
+      [
+        4.74,
+        4.82
+      ],
+      [
+        4.83,
+        5.6
+      ],
+      [
+        8.44,
+        8.49
+      ],
+      [
+        8.5,
+        8.6
+      ],
+      [
+        8.7,
+        9.29
+      ],
+      [
+        9.92,
+        10.15
+      ],
+      [
+        10.75,
+        10.98
+      ],
+      [
+        11.68,
+        11.75
+      ],
+      [
+        13.22,
+        13.37
+      ],
+      [
+        14.34,
+        15.44
+      ],
+      [
+        15.96,
+        16.48
+      ],
+      [
+        18.83,
+        19.33
+      ],
+      [
+        19.54,
+        19.57
+      ],
+      [
+        21.58,
+        21.64
+      ],
+      [
+        21.65,
+        21.78
+      ],
+      [
+        21.81,
+        21.93
+      ],
+      [
+        21.97,
+        22.37
+      ],
+      [
+        22.39,
+        22.6
+      ],
+      [
+        22.7,
+        23.18
+      ],
+      [
+        23.2,
+        23.28
+      ],
+      [
+        23.44,
+        23.48
+      ]
+    ],
+    "events": [
+      {
+        "kind": "unworded",
+        "s": 23.34,
+        "e": 23.44,
+        "text": "",
+        "sources": [
+          "voicing"
+        ],
+        "use": "guard"
+      }
+    ],
+    "words": [
+      {
+        "i": 0,
+        "dur_s": 0.76,
+        "dur_ratio": 2.39,
+        "db": -42.2,
+        "voiced_share": 0.29,
+        "f0_hz": 125.0,
+        "f0_range_st": 4.24,
+        "f0_slope_st_s": 14.3,
+        "probability": 0.812
+      },
+      {
+        "i": 1,
+        "dur_s": 0.46,
+        "dur_ratio": 1.45,
+        "db": -40.3,
+        "voiced_share": 0.52,
+        "f0_hz": 119.4,
+        "f0_range_st": 15.56,
+        "f0_slope_st_s": -42.67,
+        "probability": 0.72
+      },
+      {
+        "i": 2,
+        "dur_s": 0.38,
+        "dur_ratio": 1.09,
+        "db": -34.1,
+        "voiced_share": 0.39,
+        "f0_hz": 87.4,
+        "f0_range_st": 25.63,
+        "f0_slope_st_s": 41.58,
+        "probability": 0.986
+      },
+      {
+        "i": 3,
+        "dur_s": 0.3,
+        "dur_ratio": 1.05,
+        "db": -40.2,
+        "voiced_share": 0.32,
+        "f0_hz": 252.7,
+        "f0_range_st": 22.34,
+        "f0_slope_st_s": -54.58,
+        "probability": 0.905
+      },
+      {
+        "i": 4,
+        "dur_s": 0.06,
+        "dur_ratio": 0.23,
+        "db": -42.9,
+        "voiced_share": 0.71,
+        "f0_hz": 228.6,
+        "f0_range_st": 0.64,
+        "f0_slope_st_s": -0.32,
+        "probability": 0.777
+      },
+      {
+        "i": 5,
+        "dur_s": 0.14,
+        "dur_ratio": 0.37,
+        "db": -37.9,
+        "voiced_share": 0.71,
+        "f0_hz": 258.1,
+        "f0_range_st": 20.24,
+        "f0_slope_st_s": -52.34,
+        "probability": 0.998
+      },
+      {
+        "i": 6,
+        "dur_s": 0.36,
+        "dur_ratio": 1.03,
+        "db": -44.5,
+        "voiced_share": 0.39,
+        "f0_hz": 222.3,
+        "f0_range_st": 20.6,
+        "f0_slope_st_s": -4.36,
+        "probability": 0.998
+      },
+      {
+        "i": 7,
+        "dur_s": 0.46,
+        "dur_ratio": 1.45,
+        "db": -36.6,
+        "voiced_share": 0.72,
+        "f0_hz": 83.3,
+        "f0_range_st": 25.6,
+        "f0_slope_st_s": -23.77,
+        "probability": 0.997
+      },
+      {
+        "i": 8,
+        "dur_s": 0.0,
+        "dur_ratio": 0.0,
+        "db": -20.0,
+        "voiced_share": 1.0,
+        "probability": 0.939
+      },
+      {
+        "i": 9,
+        "dur_s": 0.42,
+        "dur_ratio": 1.64,
+        "db": -32.1,
+        "voiced_share": 0.61,
+        "f0_hz": 121.2,
+        "f0_range_st": 21.17,
+        "f0_slope_st_s": -41.98,
+        "probability": 0.884
+      },
+      {
+        "i": 10,
+        "dur_s": 0.3,
+        "dur_ratio": 0.79,
+        "db": -42.6,
+        "voiced_share": 0.6,
+        "f0_hz": 112.7,
+        "f0_range_st": 11.26,
+        "f0_slope_st_s": -58.9,
+        "probability": 0.88
+      },
+      {
+        "i": 11,
+        "dur_s": 0.32,
+        "dur_ratio": 1.42,
+        "db": -35.8,
+        "voiced_share": 0.59,
+        "f0_hz": 111.9,
+        "f0_range_st": 5.18,
+        "f0_slope_st_s": -12.99,
+        "probability": 0.999
+      },
+      {
+        "i": 12,
+        "dur_s": 0.1,
+        "dur_ratio": 0.44,
+        "db": -37.5,
+        "voiced_share": 0.8,
+        "f0_hz": 146.1,
+        "f0_range_st": 13.81,
+        "f0_slope_st_s": 60.16,
+        "probability": 0.999
+      },
+      {
+        "i": 13,
+        "dur_s": 0.2,
+        "dur_ratio": 0.7,
+        "db": -35.6,
+        "voiced_share": 0.6,
+        "f0_hz": 99.7,
+        "f0_range_st": 2.37,
+        "f0_slope_st_s": -36.81,
+        "probability": 0.999
+      },
+      {
+        "i": 14,
+        "dur_s": 0.2,
+        "dur_ratio": 0.7,
+        "db": -37.0,
+        "voiced_share": 0.95,
+        "f0_hz": 98.8,
+        "f0_range_st": 13.04,
+        "f0_slope_st_s": 50.33,
+        "probability": 0.995
+      },
+      {
+        "i": 15,
+        "dur_s": 0.18,
+        "dur_ratio": 0.8,
+        "db": -46.9,
+        "voiced_share": 0.39,
+        "f0_hz": 228.6,
+        "f0_range_st": 17.3,
+        "f0_slope_st_s": -40.64,
+        "probability": 0.998
+      },
+      {
+        "i": 16,
+        "dur_s": 0.2,
+        "dur_ratio": 0.89,
+        "db": -34.9,
+        "voiced_share": 1.0,
+        "f0_hz": 107.0,
+        "f0_range_st": 14.61,
+        "f0_slope_st_s": -6.18,
+        "probability": 0.999
+      },
+      {
+        "i": 17,
+        "dur_s": 0.34,
+        "dur_ratio": 1.19,
+        "db": -44.1,
+        "voiced_share": 0.74,
+        "f0_hz": 80.4,
+        "f0_range_st": 22.08,
+        "f0_slope_st_s": 40.73,
+        "probability": 0.928
+      },
+      {
+        "i": 18,
+        "dur_s": 0.18,
+        "dur_ratio": 0.7,
+        "db": -38.8,
+        "voiced_share": 0.44,
+        "f0_hz": 135.2,
+        "f0_range_st": 12.3,
+        "f0_slope_st_s": 11.4,
+        "probability": 0.835
+      },
+      {
+        "i": 19,
+        "dur_s": 0.1,
+        "dur_ratio": 0.44,
+        "db": -33.9,
+        "voiced_share": 0.7,
+        "f0_hz": 131.1,
+        "f0_range_st": 6.58,
+        "f0_slope_st_s": -93.13,
+        "probability": 0.967
+      },
+      {
+        "i": 20,
+        "dur_s": 0.26,
+        "dur_ratio": 0.82,
+        "db": -35.4,
+        "voiced_share": 0.73,
+        "f0_hz": 113.5,
+        "f0_range_st": 2.11,
+        "f0_slope_st_s": -6.07,
+        "probability": 0.994
+      },
+      {
+        "i": 21,
+        "dur_s": 0.3,
+        "dur_ratio": 0.95,
+        "db": -38.7,
+        "voiced_share": 0.7,
+        "f0_hz": 150.9,
+        "f0_range_st": 12.25,
+        "f0_slope_st_s": 49.41,
+        "probability": 0.993
+      },
+      {
+        "i": 22,
+        "dur_s": 0.1,
+        "dur_ratio": 0.29,
+        "db": -35.1,
+        "voiced_share": 0.64,
+        "f0_hz": 115.9,
+        "f0_range_st": 11.81,
+        "f0_slope_st_s": 170.59,
+        "probability": 0.997
+      },
+      {
+        "i": 23,
+        "dur_s": 0.32,
+        "dur_ratio": 1.25,
+        "db": -31.8,
+        "voiced_share": 0.66,
+        "f0_hz": 181.8,
+        "f0_range_st": 22.88,
+        "f0_slope_st_s": 33.59,
+        "probability": 0.993
+      },
+      {
+        "i": 24,
+        "dur_s": 0.0,
+        "dur_ratio": 0.0,
+        "db": -29.8,
+        "voiced_share": 1.0,
+        "probability": 0.999
+      },
+      {
+        "i": 25,
+        "dur_s": 0.7,
+        "dur_ratio": 3.1,
+        "db": -44.4,
+        "voiced_share": 0.74,
+        "f0_hz": 113.5,
+        "f0_range_st": 21.24,
+        "f0_slope_st_s": 10.81,
+        "probability": 0.978
+      },
+      {
+        "i": 26,
+        "dur_s": 0.38,
+        "dur_ratio": 1.32,
+        "db": -36.8,
+        "voiced_share": 0.84,
+        "f0_hz": 111.9,
+        "f0_range_st": 17.75,
+        "f0_slope_st_s": 29.52,
+        "probability": 0.995
+      },
+      {
+        "i": 27,
+        "dur_s": 0.26,
+        "dur_ratio": 0.91,
+        "db": -51.6,
+        "voiced_share": 0.38,
+        "f0_hz": 165.8,
+        "f0_range_st": 27.21,
+        "f0_slope_st_s": 101.38,
+        "probability": 0.984
+      },
+      {
+        "i": 28,
+        "dur_s": 0.2,
+        "dur_ratio": 0.78,
+        "db": -36.8,
+        "voiced_share": 0.8,
+        "f0_hz": 161.9,
+        "f0_range_st": 15.39,
+        "f0_slope_st_s": -98.64,
+        "probability": 0.999
+      },
+      {
+        "i": 29,
+        "dur_s": 0.28,
+        "dur_ratio": 0.8,
+        "db": -38.6,
+        "voiced_share": 0.5,
+        "f0_hz": 91.2,
+        "f0_range_st": 17.37,
+        "f0_slope_st_s": 10.25,
+        "probability": 0.998
+      },
+      {
+        "i": 30,
+        "dur_s": 0.22,
+        "dur_ratio": 0.77,
+        "db": -39.3,
+        "voiced_share": 0.5,
+        "f0_hz": 94.1,
+        "f0_range_st": 16.82,
+        "f0_slope_st_s": 44.85,
+        "probability": 0.997
+      },
+      {
+        "i": 31,
+        "dur_s": 0.46,
+        "dur_ratio": 1.22,
+        "db": -41.7,
+        "voiced_share": 0.67,
+        "f0_hz": 89.4,
+        "f0_range_st": 22.05,
+        "f0_slope_st_s": -13.42,
+        "probability": 0.925
+      },
+      {
+        "i": 32,
+        "dur_s": 0.62,
+        "dur_ratio": 2.16,
+        "db": -43.5,
+        "voiced_share": 0.66,
+        "f0_hz": 112.7,
+        "f0_range_st": 29.75,
+        "f0_slope_st_s": 1.0,
+        "probability": 0.966
+      },
+      {
+        "i": 33,
+        "dur_s": 0.3,
+        "dur_ratio": 0.95,
+        "db": -34.9,
+        "voiced_share": 0.77,
+        "f0_hz": 85.6,
+        "f0_range_st": 19.18,
+        "f0_slope_st_s": -96.07,
+        "probability": 0.886
+      },
+      {
+        "i": 34,
+        "dur_s": 0.12,
+        "dur_ratio": 0.53,
+        "db": -39.7,
+        "voiced_share": 0.92,
+        "f0_hz": 77.7,
+        "f0_range_st": 1.74,
+        "f0_slope_st_s": 34.82,
+        "probability": 0.999
+      },
+      {
+        "i": 35,
+        "dur_s": 0.12,
+        "dur_ratio": 0.53,
+        "db": -49.3,
+        "voiced_share": 0.25,
+        "f0_hz": 79.2,
+        "f0_range_st": 18.94,
+        "f0_slope_st_s": 462.92,
+        "probability": 0.999
+      },
+      {
+        "i": 36,
+        "dur_s": 0.26,
+        "dur_ratio": 1.01,
+        "db": -52.8,
+        "voiced_share": 0.42,
+        "f0_hz": 222.2,
+        "f0_range_st": 24.68,
+        "f0_slope_st_s": -6.03,
+        "probability": 0.987
+      },
+      {
+        "i": 37,
+        "dur_s": 0.16,
+        "dur_ratio": 0.46,
+        "db": -42.2,
+        "voiced_share": 0.62,
+        "f0_hz": 154.1,
+        "f0_range_st": 15.6,
+        "f0_slope_st_s": -20.07,
+        "probability": 0.996
+      },
+      {
+        "i": 38,
+        "dur_s": 0.36,
+        "dur_ratio": 1.13,
+        "db": -43.2,
+        "voiced_share": 0.39,
+        "f0_hz": 167.3,
+        "f0_range_st": 15.4,
+        "f0_slope_st_s": 19.28,
+        "probability": 0.997
+      },
+      {
+        "i": 39,
+        "dur_s": 0.38,
+        "dur_ratio": 1.09,
+        "db": -42.4,
+        "voiced_share": 0.39,
+        "f0_hz": 266.7,
+        "f0_range_st": 14.42,
+        "f0_slope_st_s": 28.84,
+        "probability": 0.996
+      },
+      {
+        "i": 40,
+        "dur_s": 0.26,
+        "dur_ratio": 1.01,
+        "db": -36.5,
+        "voiced_share": 0.88,
+        "f0_hz": 122.1,
+        "f0_range_st": 10.75,
+        "f0_slope_st_s": 5.2,
+        "probability": 0.818
+      },
+      {
+        "i": 41,
+        "dur_s": 0.46,
+        "dur_ratio": 1.12,
+        "db": -39.8,
+        "voiced_share": 0.52,
+        "f0_hz": 127.0,
+        "f0_range_st": 18.93,
+        "f0_slope_st_s": 22.21,
+        "probability": 0.997
+      },
+      {
+        "i": 42,
+        "dur_s": 0.38,
+        "dur_ratio": 1.32,
+        "db": -35.3,
+        "voiced_share": 0.51,
+        "f0_hz": 138.6,
+        "f0_range_st": 14.57,
+        "f0_slope_st_s": 4.92,
+        "probability": 0.962
+      },
+      {
+        "i": 43,
+        "dur_s": 0.32,
+        "dur_ratio": 1.42,
+        "db": -36.6,
+        "voiced_share": 0.62,
+        "f0_hz": 137.9,
+        "f0_range_st": 22.33,
+        "f0_slope_st_s": -25.64,
+        "probability": 0.987
+      },
+      {
+        "i": 44,
+        "dur_s": 0.42,
+        "dur_ratio": 1.11,
+        "db": -38.2,
+        "voiced_share": 0.83,
+        "f0_hz": 119.4,
+        "f0_range_st": 19.24,
+        "f0_slope_st_s": -10.8,
+        "probability": 0.897
+      },
+      {
+        "i": 45,
+        "dur_s": 0.94,
+        "dur_ratio": 2.96,
+        "db": -53.7,
+        "voiced_share": 0.18,
+        "f0_hz": 222.2,
+        "f0_range_st": 22.97,
+        "f0_slope_st_s": 14.81,
+        "probability": 0.991
+      },
+      {
+        "i": 46,
+        "dur_s": 0.52,
+        "dur_ratio": 1.18,
+        "db": -42.9,
+        "voiced_share": 0.35,
+        "f0_hz": 137.1,
+        "f0_range_st": 20.04,
+        "f0_slope_st_s": -12.74,
+        "probability": 0.999
+      },
+      {
+        "i": 47,
+        "dur_s": 0.28,
+        "dur_ratio": 0.74,
+        "db": -37.9,
+        "voiced_share": 0.68,
+        "f0_hz": 95.2,
+        "f0_range_st": 8.28,
+        "f0_slope_st_s": -3.18,
+        "probability": 0.4
+      },
+      {
+        "i": 48,
+        "dur_s": 0.28,
+        "dur_ratio": 0.98,
+        "db": -44.1,
+        "voiced_share": 0.64,
+        "f0_hz": 101.6,
+        "f0_range_st": 19.93,
+        "f0_slope_st_s": 2.43,
+        "probability": 0.881
+      },
+      {
+        "i": 49,
+        "dur_s": 0.18,
+        "dur_ratio": 0.7,
+        "db": -39.2,
+        "voiced_share": 0.94,
+        "f0_hz": 97.0,
+        "f0_range_st": 0.77,
+        "f0_slope_st_s": -7.44,
+        "probability": 0.997
+      },
+      {
+        "i": 50,
+        "dur_s": 0.42,
+        "dur_ratio": 0.84,
+        "db": -42.2,
+        "voiced_share": 0.69,
+        "f0_hz": 90.4,
+        "f0_range_st": 18.47,
+        "f0_slope_st_s": 8.79,
+        "probability": 0.986
+      },
+      {
+        "i": 51,
+        "dur_s": 0.38,
+        "dur_ratio": 1.09,
+        "db": -47.0,
+        "voiced_share": 0.37,
+        "f0_hz": 108.8,
+        "f0_range_st": 21.03,
+        "f0_slope_st_s": -12.43,
+        "probability": 0.905
+      }
+    ],
+    "heard": {}
+  }
+}

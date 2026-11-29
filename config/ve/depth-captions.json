@@ -35,11 +35,16 @@
     "kicker": {"face": "archivo", "size": {"9:16": 50, "16:9": 40}, "tracking_em": 0.08, "line_height": 1.2, "gap_px": 14,
                "why": "depth-chip's leading small words: Archivo capitals, small, in front, above the hero."},
     "tag": {"face": "archivo_heavy", "size": {"9:16": 60, "16:9": 46}, "tracking_em": 0.04, "pad_x": 28, "pad_y": 14, "gap_px": 36,
-            "why": "depth-chip's last word as a chip: Archivo 900 capitals on a rounded rectangle in the series channel colour, mint on an off day, ink type on it."}
+            "why": "depth-chip's last word as a chip: Archivo 900 capitals on a rounded rectangle in the channel colour (props tokens.channel, velib/compile.py channel_token: the series' channel colour on a series day, cream in the v5 theme whose day colours are retired, and mint on an off day), ink type on it."}
   },
   "framing": {
     "close_face_share": 0.2,
-    "why": "Close framing (kit/staging.ts closeGeometry, velib/keepout.py framing): a 9:16 canvas, stage or anchor cut frames his take close when the median height of his face box over the face track is more than this share of the take's height, and wide otherwise; style.layout.framing forces either. Measured on 29 Nov 2026 on his 28 Nov take, a tight close-up: median 0.279 (0.231 to 0.308), where every wide staging put a box or a caption on his face. His wider takes sit well under it; retune once the wider take of 29 Nov is measured."
+    "why": "Close framing (kit/staging.ts closeGeometry, velib/keepout.py framing): a 9:16 canvas, stage or anchor cut frames his take close when the median height of his face box over the face track is more than this share of the take's height, and wide otherwise; style.layout.framing forces either. Measured on 29 Nov 2026 on his 28 Nov take, a tight close-up: median 0.279 (0.231 to 0.308), where every wide staging put a box or a caption on his face. His wider take of 29 Nov measured median 0.116 (0.092 to 0.244), so 0.2 stays: it sits between the two medians with the close take's smallest face (0.231) still above it and the wide take's median well under it."
+  },
+  "devices": {
+    "gap_px": 24,
+    "min_slot_px": {"9:16": 110, "16:9": 90},
+    "why": "A depth caption's lines are a second keep-out for the devices (velib/keepout.py device_band; 29 Nov 2026, the close-up lab: the hazard tape sat over the behind line \"SO IT'S\" on depth-split and over the hero word on depth-chip). Where a line under the beat meets the staging's region, the devices move to the tallest band of the region clear of every line by gap_px, when it gives each device at least min_slot_px of height (the region is shared top to bottom, kit/layout.ts regionSlots); otherwise the beat is refused with the line named. Never drawn over a line."
   },
   "head_height_from_centre": 0.55,
   "head_height_why": "depth.head_of puts his face's middle at 0.55 of the head's rows below the top of his hair, so the head's height is (centreY - top) / 0.55; his chin is that far below the top."

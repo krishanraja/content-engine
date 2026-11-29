@@ -1,7 +1,8 @@
 import { isValidElement, type ReactElement, type ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import fixture from '../../../../fixtures/ve/engine-core/props.json'
-import { FormatMaster } from './FormatMaster'
+import { FormatMaster, anchorSlots, beatStaging } from './FormatMaster'
+import { stagingGeometry } from './kit/staging'
 import { BrandFrame } from './BrandFrame'
 import { ThemedCaption } from './chrome/ThemedCaption'
 import { THEMES } from './captions/themes'
@@ -104,12 +105,14 @@ describe('the depth captions', () => {
     expect(front.find((n) => n.props['data-depth-role'] === 'tag')!.props.style.color).toBe(props.tokens.ink)
   })
 
-  it('anchor sets the behind line in ink with a hard accent offset; a canvas sets it in cream', () => {
+  it('anchor sets the behind line in ink with a hard mint offset; a canvas sets it in cream', () => {
     const style = (props: EngineRenderProps) => els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
     const onWall = style(anchor('depth-split')), onGround = style(canvas('depth-split'))
+    const offset = (colour: string) => new RegExp(`^\\d+px \\d+px 0 ${colour.replace(/[()]/g, '\\$&')}$`)
     expect(onWall.color).toBe(fixture.tokens.ink)
+    expect(onWall.textShadow).toMatch(offset(fixture.tokens.mint))
     expect(onGround.color).toBe(fixture.tokens.cream)
-    for (const s of [onWall, onGround]) expect(s.textShadow).toMatch(new RegExp(`^\\d+px \\d+px 0 ${fixture.tokens.channel.replace(/[()]/g, '\\$&')}$`))
+    expect(onGround.textShadow).toMatch(offset(fixture.tokens.channel))
     // The glow is the serif hero's only (the plan's "a subtle cream glow on hero type"), never the big Anton lines.
     expect(style(canvas('depth-split', splitPage, { finish: { glow: true } })).textShadow).not.toContain('color-mix')
     const page = { ...splitPage, depth: { behind: { words: [0, 1, 2], box: splitPage.depth.behind.box }, hero: { words: [3], box: splitPage.depth.front.box } } }
@@ -179,5 +182,97 @@ describe('the classy finish', () => {
     expect(graphics(parse({ layout: { mode: 'anchor' }, finish: { vignette: true } }))[0]).toBe('finish-vignette')
     expect(graphics(parse({ layout: { mode: 'anchor' } }))).not.toContain('finish-vignette')
     expect(picture(parse({ layout: { mode: 'anchor' } }))).toEqual(['staging-ground', 'segment-0'])
+  })
+})
+
+/** WCAG contrast of two rgb() colours. */
+function contrast(a: string, b: string): number {
+  const lum = (c: string) => {
+    const [r, g, bl] = c.match(/\d+/g)!.map(Number).map((v) => v / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * bl!
+  }
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x)
+  return (hi! + 0.05) / (lo! + 0.05)
+}
+
+describe('the behind line follows what sits behind it (29 Nov 2026 fix)', () => {
+  // depth-split on a close anchor: his take box starts at y 430 and fades into the ink above it, so a line set over that
+  // band was ink on ink. Compile measures the ground under the line (velib/depth_captions.py ground_tone).
+  const style = (ground: 'pale' | 'dark' | undefined, mode: 'anchor' | 'canvas' = 'anchor') => {
+    const page = { ...splitPage, depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ...(ground ? { ground } : {}) } } }
+    const props = mode === 'anchor' ? anchor('depth-split', page) : canvas('depth-split', page)
+    return els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+  }
+  const WALL = 'rgb(221, 217, 210)'   // his pale wall as drawn on the 28 Nov take
+
+  it('is ink with a mint offset on his pale wall, cream on the ink band or a canvas', () => {
+    expect(style('pale').color).toBe(fixture.tokens.ink)
+    expect(style('pale').textShadow).toContain(fixture.tokens.mint)
+    expect(style('dark').color).toBe(fixture.tokens.cream)
+    expect(style('dark', 'canvas').color).toBe(fixture.tokens.cream)
+    expect(style(undefined, 'canvas').color).toBe(fixture.tokens.cream)
+    expect(style(undefined).color).toBe(fixture.tokens.ink)
+  })
+
+  it('reads at 4.5:1 or better on either ground; ink on the ink band was the fault', () => {
+    expect(contrast(style('pale').color, WALL)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(style('dark').color, fixture.tokens.ink)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(fixture.tokens.ink, fixture.tokens.ink)).toBeLessThan(1.5)
+  })
+
+  it('never offsets cream type with cream: in v5 the channel is cream, so the offset on a dark ground is mint', () => {
+    // 29 Nov 2026, depth-split on his close take: a cream offset under cream Anton filled each letter's inner corners into
+    // steps ("SO IT'S" read as notched type), with no offset to be seen.
+    const v5 = (mode: 'anchor' | 'canvas') => {
+      const page = { ...splitPage, depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ground: 'dark' as const } } }
+      const tokens = { ...fixture.tokens, channel: fixture.tokens.cream }
+      const props = mode === 'anchor' ? anchor('depth-split', page, { tokens }) : canvas('depth-split', page, { tokens })
+      return els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+    }
+    for (const mode of ['anchor', 'canvas'] as const) {
+      expect(v5(mode).color).toBe(fixture.tokens.cream)
+      expect(v5(mode).textShadow).toContain(fixture.tokens.mint)
+      expect(v5(mode).textShadow).not.toContain(fixture.tokens.cream)
+    }
+  })
+
+  it('takes the ground on the behind role only', () => {
+    expect(EngineRenderPropsSchema.safeParse({ ...anchor('depth-split'), captions: [{ ...splitPage,
+      depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ground: 'grey' } } }] }).success).toBe(false)
+  })
+})
+
+describe('depth-chip\'s chip is the channel colour (29 Nov 2026 trace)', () => {
+  // compile sets tokens.channel (velib/compile.py channel_token): the series' channel colour on a series day, mint on an off
+  // day. In v5 the series' channel colour is cream (its day colours are retired), which is why the lab piece's chip was cream.
+  const chipOf = (channel: string) => {
+    const props = canvas('depth-chip', chipPage, { tokens: { ...fixture.tokens, channel } })
+    return els(THEMES['depth-chip'](props, 90)).find((n) => n.props['data-depth-role'] === 'tag')!
+  }
+  const chipBox = (n: El) => els(n).find((c) => c.props.style?.background)!.props.style.background
+  it('is mint on an off day and the series colour on a series day, with ink type on it', () => {
+    expect(chipBox(chipOf(fixture.tokens.mint))).toBe(fixture.tokens.mint)
+    expect(chipBox(chipOf('rgb(255, 106, 77)'))).toBe('rgb(255, 106, 77)')
+    expect(chipBox(chipOf(fixture.tokens.cream))).toBe(fixture.tokens.cream)
+    expect(chipOf(fixture.tokens.mint).props.style.color).toBe(fixture.tokens.ink)
+  })
+})
+
+describe('a depth line keeps the devices out (29 Nov 2026 fix)', () => {
+  it('draws a beat\'s devices in its deviceRegion when compile moved them', () => {
+    const base = canvas('depth-chip', chipPage)
+    const beat = base.beats.find((b) => b.uses.length) ?? base.beats[0]!
+    const moved = { left: 60, top: 290, width: 960, height: 150 }
+    const props = EngineRenderPropsSchema.parse({ ...base, layout: { ...base.layout, grammar: true },
+      beats: base.beats.map((b) => b === beat ? { ...b, deviceRegion: moved } : b) })
+    expect(props.beats.find((b) => b.deviceRegion)?.deviceRegion).toEqual(moved)
+    const staging = stagingGeometry('canvas', '9:16', 'lower', true, true, false, 'close')
+    const slots = anchorSlots(['a', 'b'], () => false, beatStaging(staging, { deviceRegion: moved }))
+    for (const slot of slots) {
+      expect(slot.top).toBeGreaterThanOrEqual(moved.top)
+      expect(slot.top + slot.height).toBeLessThanOrEqual(moved.top + moved.height)
+    }
+    expect(beatStaging(staging, {})).toBe(staging)
+    expect(EngineRenderPropsSchema.safeParse({ ...base, beats: base.beats.map((b) => ({ ...b, deviceRegion: { left: 0 } })) }).success).toBe(false)
   })
 })

@@ -76,18 +76,6 @@
    }
   },
   {
-   "obj": "slam",
-   "device": "slam_word",
-   "meaning": "the changed word lands once: different",
-   "persist": {
-    "from_beat": "proof",
-    "to_beat": "proof"
-   },
-   "params": {
-    "word": "DIFFERENT"
-   }
-  },
-  {
    "obj": "update_l",
    "device": "query_chip",
    "meaning": "the update he made to his AI brain, as a typed note",
@@ -128,18 +116,6 @@
    },
    "params": {
     "text": "divergence, in plain English?"
-   }
-  },
-  {
-   "obj": "slam_l",
-   "device": "slam_word",
-   "meaning": "the changed word lands once: different",
-   "persist": {
-    "from_beat": "proof",
-    "to_beat": "proof"
-   },
-   "params": {
-    "word": "DIFFERENT"
    }
   },
   {
@@ -276,13 +252,12 @@
      },
      "viewer_task": "understand_mechanism",
      "layout": "P1",
-     "point": "Divergence means different: the query opens and the plain word lands as he says it",
+     "point": "Divergence means different: the query opens as he says it, one device at a time",
      "plate": {
       "source": "take"
      },
      "uses": [
-      "chip",
-      "slam"
+      "chip"
      ],
      "events": [
       {
@@ -296,12 +271,6 @@
        "obj": "chip",
        "verb": "highlight",
        "to_state": "emphasis"
-      },
-      {
-       "at_w": 34,
-       "obj": "slam",
-       "verb": "enter",
-       "to_state": "visible"
       }
      ],
      "shot": "band"
@@ -436,13 +405,12 @@
      },
      "viewer_task": "understand_mechanism",
      "layout": "P1",
-     "point": "Divergence means different: the query opens and the plain word lands as he says it",
+     "point": "Divergence means different: the query opens as he says it, one device at a time",
      "plate": {
       "source": "take"
      },
      "uses": [
-      "chip_l",
-      "slam_l"
+      "chip_l"
      ],
      "events": [
       {
@@ -456,12 +424,6 @@
        "obj": "chip_l",
        "verb": "highlight",
        "to_state": "emphasis"
-      },
-      {
-       "at_w": 34,
-       "obj": "slam_l",
-       "verb": "enter",
-       "to_state": "visible"
       }
      ],
      "shot": "band"

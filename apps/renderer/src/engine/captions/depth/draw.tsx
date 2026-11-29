@@ -13,12 +13,12 @@ import { exitProgress, exitStart, root, wrap, type Draw } from '../draw'
  *  said keeps its place, hidden, and appears on its own frame.
  *
  *  Brand kit only: Anton capitals, Fraunces italic (the brand dek), Archivo capitals, and the tokens. The accent is the
- *  channel token, which compile sets to the series colour on a series day and to mint on an off day. On his pale real
- *  wall (anchor) the behind type is ink with a hard accent offset, as depth/DepthLayer.tsx draws its number; on a canvas
- *  ground it is cream with the same offset. */
+ *  channel token, which compile sets to the series colour on a series day and to mint on an off day (in v5, whose day
+ *  colours are retired, the series colour is cream). The behind type follows what sits behind it (behindInk): ink with a
+ *  hard mint offset over his pale real wall, cream over the ink a close anchor fades his wall into, or a canvas ground. */
 
 export type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'
-export type Role = { words: number[]; box: Box }
+export type Role = { words: number[]; box: Box; ground?: 'pale' | 'dark' | undefined }
 export type Roles = { [K in RoleName]?: Role | undefined }
 /** How a role is set: Anton capitals, Fraunces italic, small Archivo capitals, or Archivo capitals on a chip. */
 export type Look = 'anton' | 'serif' | 'kicker' | 'chip'
@@ -75,18 +75,34 @@ export function setRole(texts: string[], box: Box, look: Look, aspect: Aspect): 
   return { size: Math.round(size), rows: wrap(texts, size, box.width, face, caps, size * gap), gap, lh }
 }
 
+/** What sits behind a behind role: compile's measure (role.ground), else a canvas ground is dark and his wall pale. */
+export function behindGround(props: Pick<EngineRenderProps, 'layout'>, role: Role): 'pale' | 'dark' {
+  return role.ground ?? (props.layout?.mode === 'canvas' ? 'dark' : 'pale')
+}
+
+/** The behind role's colour follows what sits behind it (29 Nov 2026, depth-split on a close anchor drew ink letters on the
+ *  ink band above his head): ink with a hard mint offset over his pale wall, cream over the ink or a canvas ground. The
+ *  offset on a dark ground is the channel colour, as it was, unless the channel is cream itself (v5, whose day colours are
+ *  retired): a cream offset under cream type is no offset, only a copy that fills each letter's inner corners into steps
+ *  (29 Nov 2026 frames of depth-split on his close take), so it is mint there. */
+export function behindInk(props: Pick<EngineRenderProps, 'layout' | 'tokens'>, role: Role, drop: number, glow = ''): { color: string; textShadow: string } {
+  const { tokens } = props
+  const darkOffset = tokens.channel === tokens.cream ? tokens.mint : tokens.channel
+  return behindGround(props, role) === 'pale'
+    ? { color: tokens.ink, textShadow: `${drop}px ${drop}px 0 ${tokens.mint}${glow}` }
+    : { color: tokens.cream, textShadow: `${drop}px ${drop}px 0 ${darkOffset}${glow}` }
+}
+
 /** One role drawn in its box. A plain function, so a still and a render agree frame for frame. */
 function roleView(props: EngineRenderProps, page: Page, role: Role, look: Look, layer: 'behind' | 'front', frame: number,
   name: RoleName): React.ReactElement {
   const { tokens } = props
   const texts = role.words.map((i) => look === 'serif' ? clean(page.words[i]!.text) : clean(page.words[i]!.text).toUpperCase())
   const { size, rows, gap, lh } = setRole(texts, role.box, look, props.aspect)
-  const onCanvas = props.layout?.mode === 'canvas'
   const drop = Math.max(4, Math.round(size * (look === 'serif' ? 0.03 : 0.04)))
   const glow = props.finish?.glow && look === 'serif'
     ? `, 0 0 ${Math.round(size * 0.16)}px color-mix(in srgb, ${tokens.cream} 40%, transparent)` : ''
-  const ink = layer === 'behind'
-    ? { color: onCanvas ? tokens.cream : tokens.ink, textShadow: `${drop}px ${drop}px 0 ${tokens.channel}${glow}` }
+  const ink = layer === 'behind' ? behindInk(props, role, drop, glow)
     : look === 'chip' ? { color: tokens.ink } : { color: tokens.cream, textShadow: `${LIFT}${glow}` }
   const face = look === 'serif' ? { fontFamily: F.dek, fontStyle: 'italic' as const, fontWeight: 500, letterSpacing: '-0.02em' }
     : look === 'anton' ? { fontFamily: F.display, fontWeight: 400, letterSpacing: '0' }

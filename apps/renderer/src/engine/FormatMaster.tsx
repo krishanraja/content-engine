@@ -125,6 +125,12 @@ export function anchorScrim(staging: { region: Box } | undefined, beat: EngineBe
   return <AbsoluteFill data-anchor-scrim style={{ background: `linear-gradient(180deg, color-mix(in srgb, ${tokens.ink} 92%, transparent) 0px, color-mix(in srgb, ${tokens.ink} 86%, transparent) ${foot}px, transparent ${foot + 90}px)` }} />
 }
 
+/** A staged beat's staging: its devices' region is the beat's deviceRegion when compile moved them clear of a depth
+ *  caption's lines (velib/keepout.py device_band), else the staging's own. */
+export function beatStaging<S extends { region: Box }>(staging: S, beat: Pick<EngineBeat, 'deviceRegion'>): S {
+  return beat.deviceRegion ? { ...staging, region: { ...beat.deviceRegion } } : staging
+}
+
 /** A device that draws a real picture: a photo plate, or any device whose params name a picture (`src`, `logoSrc`). */
 export function realImage(object: EngineObject | undefined): boolean {
   if (!object) return false
@@ -286,7 +292,9 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
         const now = outgoing && !leadOut ? beat.toFrame - 1 : frame
         // The layout ingredient (kit/layout.ts): a graphics-only beat's devices fill the region the captions leave.
         const graphicsOnly = plateBeat(beat)
-        const stagedBeat = staging && staged(beat, grammar) ? staging : undefined
+        // A depth caption's lines are a second keep-out for the devices (velib/keepout.py): where a line meets the staging's
+        // region, compile moves the devices to the band of the region clear of every line (beat.deviceRegion) or refuses.
+        const stagedBeat = staging && staged(beat, grammar) ? beatStaging(staging, beat) : undefined
         // Anchor: a real image or document stands beside him at his scale (its prop box); the rest share the space above
         // his head (kit/staging.ts). Elsewhere every device shares the staging's region.
         const isProp = (id: string) => !!stagedBeat?.props?.length && realImage(objects.get(id))

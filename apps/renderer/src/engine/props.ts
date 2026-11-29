@@ -65,6 +65,9 @@ export const EngineBeatSchema = z.object({
   /** The box his face takes in the frame on this beat, from the take's face track (compile, velib/keepout.py; Krish,
    *  2026-11-19: "the card generates over my face"). Nothing is drawn over it. */
   faceKeepOut: z.object({ left: z.number(), top: z.number(), width: z.number(), height: z.number() }).strict().optional(),
+  /** Where this beat's devices go when a depth caption's line meets the staging's region: the band of that region clear of
+   *  every line under the beat (compile, velib/keepout.py device_band). Absent, the devices share the staging's region. */
+  deviceRegion: z.object({ left: z.number(), top: z.number(), width: z.number(), height: z.number() }).strict().optional(),
   fromFrame: Frame,
   toFrame: Frame,
   uses: z.array(z.string()),
@@ -79,6 +82,10 @@ export const EngineBeatSchema = z.object({
 export const EngineDepthRoleSchema = z.object({
   words: z.array(z.number().int().nonnegative()).min(1),
   box: z.object({ left: z.number(), top: z.number(), width: z.number().positive(), height: z.number().positive() }).strict(),
+  /** What sits behind the behind role (compile, velib/depth_captions.py ground_tone): `pale`, his real wall, or `dark`, the
+   *  ink a close anchor fades his wall into above his head, or a canvas ground. The line is ink with a mint offset on
+   *  `pale` and cream on `dark` (captions/depth/draw.tsx). Absent: dark on a canvas, pale elsewhere. */
+  ground: z.enum(['pale', 'dark']).optional(),
 }).strict()
 
 export const EngineCaptionPageSchema = z.object({

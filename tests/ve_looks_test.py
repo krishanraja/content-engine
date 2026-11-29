@@ -20,6 +20,10 @@ SAMPLES = json.loads((ROOT / 'config/ve/style-samples.json').read_text(encoding=
 SHIPPED = json.loads((ROOT / 'config/ve/lab.json').read_text(encoding='utf-8'))
 
 
+def by_id(items: list[dict], look_id: str) -> dict:
+    return next(i for i in items if i['id'] == look_id)
+
+
 def has_sample_or_note(layer: str, key: str) -> bool:
     value = (SAMPLES.get(layer) or {}).get(key)
     if value:
@@ -114,7 +118,14 @@ class LooksConfigTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue({'band', 'stage', 'anchor', 'tray', 'pillar', 'legacy-split', 'legacy-window', 'canvas-type-wall',
                          'canvas-type-wall-wide', 'canvas-echo-grid', 'depth-split', 'depth-dek', 'depth-chip', 'finish-classy',
-                         'matte-compare'} <= set(ids))
+                         'matte-compare', 'just-him'} <= set(ids))
+        # the final slate (29 Nov 2026): the depth captions and just-him are shown with no devices, on the takes named
+        for look in ('depth-split', 'depth-dek', 'depth-chip', 'just-him'):
+            self.assertIs(by_id(items, look)['devices'], False, look)
+        self.assertEqual(set(by_id(items, 'just-him')['takes']), {'close-1128', 'wide-1129', 'walk-1129'})
+        self.assertEqual(by_id(items, 'anchor')['world']['text'], '2')
+        words = {t['id']: t.get('ground_word') for t in lab.look_takes(SHIPPED['looks'])}
+        self.assertEqual(words, {'close-1128': 'DIFFERENT', 'wide-1129': 'READ', 'walk-1129': None})
         self.assertTrue(all(i['kind'] in lab.LOOK_KINDS for i in items))
         by = {i['id']: i for i in items}
         self.assertEqual(by['matte-compare']['override'], by['canvas-type-wall']['override'])
@@ -150,8 +161,16 @@ class LooksConfigTest(unittest.TestCase):
         bad['looks']['takes'][0]['window_frames']['short'] = [0, 90]
         bad['looks']['takes'].append(dict(bad['looks']['takes'][0]))
         bad['looks']['takes'].append({'id': 'Wide Take', 'name': 'x.mp4'})
+        bad['looks']['takes'][0]['ground_word'] = 'A WHOLE SENTENCE OF WORDS'
+        items.append({**items[0], 'id': 'badtakes', 'takes': ['medium-take']})
+        items.append({**items[0], 'id': 'baddevices', 'devices': True})
+        items.append({**items[0], 'id': 'badworld', 'world': {'beat': 'proof', 'text': 'TWENTY'}})
+        items.append({**items[0], 'id': 'bandworld', 'override': {'style.layout.mode': 'band'},
+                      'world': {'beat': 'proof', 'text': '2', 'at_w': 3}})
         faults = ' | '.join(lab.check_looks(bad))
-        for said in ('band is listed twice', 'odd: kind', 'style.nothing is not a spec path', 'style.captions.theme cannot be',
+        for said in ('badtakes: takes is a list of take ids', 'baddevices: devices is false', 'badworld: world is',
+                     'bandworld: a world number stands behind him only on anchor or canvas', 'ground_word is one word',
+                     'band is listed twice', 'odd: kind', 'style.nothing is not a spec path', 'style.captions.theme cannot be',
                      "engine 'sam'", "cut 'medium'", 'beat_layout override', "badsample: sample", 'window_frames.short',
                      'take close-1128 is listed twice', "'Wide Take' is not a take id"):
             self.assertIn(said, faults)
@@ -185,6 +204,53 @@ class LookSpecTest(unittest.TestCase):
         self.assertEqual([b['layout'] for b in beats], ['F1', 'SPLIT', 'SPLIT', 'F3'])
         self.assertEqual([b.get('shot') for b in beats], ['title', None, None, 'end'])
 
+    def test_no_devices_takes_every_device_off_the_cut_and_drops_unused_objects(self):
+        spec = json.loads(json.dumps(SPEC))
+        spec['objects'] = [{'obj': 'q', 'device': 'query_chip'}, {'obj': 'h', 'device': 'headline'}]
+        beats = spec['cuts']['short']['beats']
+        beats[1].update(uses=['q'], events=[{'at_w': 0, 'obj': 'q', 'verb': 'enter'}])
+        beats[2].update(uses=['h'], events=[{'at_w': 4, 'obj': 'h', 'verb': 'enter'}])
+        item = {'id': 'd', 'cut': 'short', 'kind': 'spec', 'devices': False,
+                'override': {'style.layout.mode': 'anchor', 'style.captions.theme': 'depth-split'}}
+        trial = lab.look_spec(spec, item)
+        self.assertTrue(all('uses' not in b and 'events' not in b for b in trial['cuts']['short']['beats']))
+        self.assertEqual(trial['objects'], [])
+        self.assertEqual(spec['cuts']['short']['beats'][1]['uses'], ['q'], 'the lab piece itself is never changed')
+        kept = lab.look_spec(spec, {**item, 'devices': None})
+        self.assertEqual([o['obj'] for o in kept['objects']], ['q', 'h'])
+
+    def test_a_world_number_stands_behind_him_on_its_beat_with_its_devices_off(self):
+        spec = json.loads(json.dumps(SPEC))
+        spec['objects'] = [{'obj': 'q', 'device': 'query_chip'}, {'obj': 'h', 'device': 'headline'}]
+        beats = spec['cuts']['short']['beats']
+        beats[1].update(uses=['q'], events=[{'at_w': 0, 'obj': 'q', 'verb': 'enter'}])
+        beats[2].update(uses=['h'], events=[{'at_w': 4, 'obj': 'h', 'verb': 'enter'}])
+        item = {'id': 'a', 'cut': 'short', 'kind': 'spec', 'override': {'style.layout.mode': 'anchor'},
+                'world': {'beat': 'b3', 'text': '2', 'at_w': 5}}
+        trial = lab.look_spec(spec, item)
+        out = trial['cuts']['short']['beats']
+        self.assertEqual([b.get('shot') for b in out], ['title', 'anchor', 'number', 'end'])
+        self.assertEqual(out[2]['world'], {'text': '2', 'at_w': 5})
+        self.assertNotIn('uses', out[2])
+        self.assertEqual(out[1]['uses'], ['q'], 'only the number beat loses its devices')
+        self.assertEqual([o['obj'] for o in trial['objects']], ['q'])
+        with self.assertRaisesRegex(ValueError, "world.beat 'b9'"):
+            lab.look_spec(spec, {**item, 'world': {'beat': 'b9', 'text': '2', 'at_w': 5}})
+
+    def test_a_type_wall_with_no_word_takes_the_takes_word_from_his_line(self):
+        item = {'id': 'w', 'cut': 'short', 'kind': 'spec',
+                'override': {'style.layout.mode': 'canvas', 'style.layout.ground': {'kind': 'type-wall'}}}
+        trial = lab.look_spec(SPEC, item, {'id': 'wide', 'ground_word': 'READ'})
+        self.assertEqual(trial['style']['layout']['ground'], {'kind': 'type-wall', 'word': 'READ'})
+        self.assertNotIn('word', item['override']['style.layout.ground'], 'the item itself is never changed')
+        own = lab.look_spec(SPEC, {**item, 'override': {'style.layout.mode': 'canvas',
+                                                         'style.layout.ground': {'kind': 'type-wall', 'word': 'ENGINE'}}},
+                            {'id': 'wide', 'ground_word': 'READ'})
+        self.assertEqual(own['style']['layout']['ground']['word'], 'ENGINE')
+        echo = lab.look_spec(SPEC, {**item, 'override': {'style.layout.mode': 'canvas', 'style.layout.ground': {'kind': 'echo-grid'}}},
+                             {'id': 'wide', 'ground_word': 'READ'})
+        self.assertEqual(echo['style']['layout']['ground'], {'kind': 'echo-grid'})
+
     def test_tray_has_no_body_shot_and_a_ground_never_outlives_canvas(self):
         spec = json.loads(json.dumps(SPEC))
         spec['style']['layout']['ground'] = {'kind': 'echo-grid'}
@@ -203,6 +269,10 @@ class RenderLooksTest(unittest.TestCase):
         (piece / 'spec.json').write_text(json.dumps(SPEC))
         self.cfg = json.loads(json.dumps(SHIPPED))
         looks = self.cfg['looks']
+        for item in looks['items']:
+            # the slate's take lists and the anchor's number name the shipped takes and beats; these tests use their own
+            item.pop('takes', None)
+            item.pop('world', None)
         looks['takes'] = [{'id': 'close', 'name': 'newest.mp4', 'sha256': 'a' * 64, 'piece_dir': str(piece),
                            'assets_dir': str(self.dir / 'assets'), 'window_frames': {'short': [30, 180], 'long': [0, 150]}}]
         # A close-up: his face is 0.3 of the take's height, so the take is framed close (velib/keepout.py framing).
@@ -275,6 +345,12 @@ class RenderLooksTest(unittest.TestCase):
         only_wide = lab.render_looks(self.cfg, ['band'], takes=['wide'], compile_fn=compile_fn, render_fn=lambda p, c: Path(c).write_bytes(b'x'),
                                      schema_fn=lambda p: [], out=self.dir / 'w')
         self.assertEqual([t['id'] for t in only_wide['takes']], ['wide'])
+        self.cfg['looks']['items'] = [{**i, 'takes': ['wide']} if i['id'] == 'band' else i for i in self.cfg['looks']['items']]
+        slate = lab.render_looks(self.cfg, ['band', 'canvas-type-wall'], compile_fn=compile_fn,
+                                 render_fn=lambda p, c: Path(c).write_bytes(b'x'), schema_fn=lambda p: [], out=self.dir / 's')
+        self.assertEqual([(r['take'], r['id']) for r in slate['looks']], [('wide', 'band'), ('wide', 'canvas-type-wall')],
+                         'a look whose takes leave a take out is not tried on it, and is not counted as refused there')
+        self.assertEqual([(r['take'], r['id']) for r in slate['refused']], [('close', 'canvas-type-wall')])
         with self.assertRaisesRegex(ValueError, 'no take medium'):
             lab.render_looks(self.cfg, ['band'], takes=['medium'], compile_fn=compile_fn, render_fn=None,
                              schema_fn=lambda p: [], out=self.dir / 'm')

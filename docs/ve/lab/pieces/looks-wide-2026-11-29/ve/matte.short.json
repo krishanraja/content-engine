@@ -1,0 +1,27 @@
+{
+  "cut": "short",
+  "picture": ".cache/ve/lab/looks/assets-wide/conformed.short.mp4",
+  "picture_sha256": "87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23",
+  "engine": "rvm",
+  "subject_sha256": "df5b2f7e11bc7ad2628971b0ace8cdb99a0c1a5b993f73a6be5f01bd96181349",
+  "model_sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828",
+  "frames": 652,
+  "downsample_ratio": 0.25,
+  "head_solid_min": 0.7458,
+  "mean_edge_confidence": 0.5276830944638311,
+  "status": "unverified",
+  "echo_tiles": [
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-00.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-01.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-02.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-03.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-04.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-05.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-06.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-07.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-08.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-09.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-10.png",
+    "/home/user/content-engine/.ve-work/mattes/87346671b258c51e1246a3214618f50e93546060a6473f3b5a8be3d8be338f23/rvm/echo/tile-11.png"
+  ]
+}
