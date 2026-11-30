@@ -5,6 +5,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-11-30
+
+- reconciled at `3423196`: NOW.md re-stamped from `ea28ec5` (34 non-steward commits; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet was a list of files; it is restated as what was built and why, from PR #1045 and the two folded notes. The Next line said to render both takes "when his wider recording lands", but the later final-slate note records that his wider 29 Nov take landed and is a lab piece with its looks rendered, so that clause is dropped and the depth-chip colour question stays as the one next action.
+- rolled from NOW.md, verbatim (replaced by the restated bullet):
+  2026-11-29 scripts/velib/keepout.py, scripts/velib/depth_captions.py, scripts/velib/compile.py, config/ve/depth-captions.json, apps/renderer/src/engine/kit/staging.ts, apps/renderer/src/engine/FormatMaster.tsx, apps/renderer/src/engine/props.ts, apps/renderer/src/engine/captions/depth/draw.tsx and chip.tsx, their tests, docs/ve/INGREDIENTS.md and STATUS.md.
+
 ## 2026-11-28
 
 - reconciled at `a35e3a9`: NOW.md re-stamped from `68a84e7` (40 non-steward commits; sessions had folded their own closeout notes and none was left to fold; the NOW.md audit passed). Two "Where it is right now" bullets called merged work unmerged: the 7 Dec ideas board was said to sit on branch `claude/kind-allen-lrvme1`, which merged as #1021 (`9952368f`); the v5 Library layout fixes were said to be on a draft pull request awaiting Krish, which merged as #1015 (`b4cf3d16`) although its body asked to stay draft until he approves the before-and-after sheet. Both now say main, and the second keeps that the good-news words and meme crops wait on his decision. The digest's stale stamps were left as they are: their bodies were not rechecked in this run.
