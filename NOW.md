@@ -54,6 +54,7 @@ Older lines: `docs/history/2026-11-29-NOW-moved-3.md` (it names every earlier mo
 - Next (2026-11-29): Ask Krish whether a v5 series-day depth chip should carry a colour (v5 retired the day colours), then render both takes when his wider recording lands.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
+- Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
 - North Star check (2026-11-29): holds.
 
 ## Read next
