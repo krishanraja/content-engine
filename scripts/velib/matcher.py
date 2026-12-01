@@ -9,7 +9,7 @@ durable permanent engine").
 - match(spec, ...): every recipe Krish rated or approved (floor.rated) that fits the key and the take (its `fits`) and
   passes the harmony rules (velib/harmony.py) with its own captions and motion, ranked by his rating, then the one used
   least recently (so pieces do not all look the same), then by id. Same inputs, same pick. With none, the fallback
-  recipe (just-him-clean: his take, his caption face, the classy finish, no devices), named as such.
+  recipe (just-him-clean: his take, his caption face, the classy finish, no devices; approved by Krish, 1 Dec 2026), named as such.
 
 It proposes; it writes style.recipe only with --write, and his override is the spec's own style.recipe."""
 from __future__ import annotations

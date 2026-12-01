@@ -2,8 +2,13 @@
   "style": "just-him-clean",
   "name": "Just him, clean",
   "description": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on any take, walk-and-talk included.",
-  "rated": null,
-  "rated_note": "Proposed 1 Dec 2026 as the matcher's fallback; it reaches a real piece only once Krish rates or approves it (`python scripts/ve.py recipe rate just-him-clean --approved --words \"...\"`), until then `ve match` names it as the fallback awaiting his rating and ve lint refuses it as any unrated recipe.",
+  "rated": {
+    "approved": true,
+    "by": "Krish",
+    "on": "2026-12-01",
+    "words": "Approve \"just him, clean"
+  },
+  "rated_note": "Approved by Krish on 1 Dec 2026 (\"Approve \\\"just him, clean\"), recorded with `python scripts/ve.py recipe rate just-him-clean --approved`. It is `ve match`'s fallback: the look a video gets when no other rated recipe fits it and its take, walk-and-talk included.",
   "fallback": true,
   "motion": null,
   "caption_themes": [
