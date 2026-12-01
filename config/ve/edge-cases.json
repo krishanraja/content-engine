@@ -134,10 +134,10 @@
       "id": "take.shake",
       "category": "take",
       "case": "heavy handheld shake",
-      "behaviour": "none yet",
-      "detector": "none",
-      "status": "open",
-      "plan": "measure frame-to-frame motion in ve takeprobe; over a threshold, refuse cutaway devices and stabilise or fall back"
+      "behaviour": "fallback: a take that shakes like a walk is framed as one (just-him-clean)",
+      "detector": "velib/matcher.py takeprobe face_jump (config/ve/video-types.json shake_face_jump)",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_walk_and_talk_take_is_told_from_a_seated_close_up_by_how_his_face_moves"
     },
     {
       "id": "take.low_light",
@@ -146,7 +146,7 @@
       "behaviour": "none yet",
       "detector": "none",
       "status": "open",
-      "plan": "measure his face box luminance in ve takeprobe; under a floor, the classy finish lift only and the fallback"
+      "plan": "needs one dark take of his to set a floor; ve takeprobe will then read his face box luminance and send a take under it to the fallback with the classy finish lift only"
     },
     {
       "id": "take.glare",

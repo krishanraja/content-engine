@@ -113,12 +113,15 @@ class ProbeTest(unittest.TestCase):
             seated = [{'t': i / 5, 'box': [0.3, 0.25 + 0.01 * (i % 2), 0.4, 0.28]} for i in range(50)]
             walking = [{'t': i / 5, 'box': [0.3, 0.15 + 0.12 * (i % 2), 0.4, 0.28]} for i in range(50)]
             wide = [{'t': i / 5, 'box': [0.4, 0.4, 0.15, 0.11]} for i in range(50)]
-            for name, boxes in (('seated', seated), ('walking', walking), ('wide', wide)):
+            shaky = [{'t': i / 5, 'box': [0.4 + 0.05 * (i % 2), 0.4, 0.15, 0.11]} for i in range(50)]
+            for name, boxes in (('seated', seated), ('walking', walking), ('wide', wide), ('shaky', shaky)):
                 (Path(tmp) / f'faces.{name}.json').write_text(json.dumps({'boxes': boxes}), encoding='utf-8')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'seated')['framing'], 'close')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'walking')['framing'], 'walk')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'wide')['framing'], 'wide')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'none')['framing'], 'wide')
+            shaky = matcher.takeprobe(Path(tmp), 'shaky')   # a wide take that jumps 0.05 a sample shakes like a walk
+            self.assertEqual((shaky['framing'], shaky['face_jump']), ('walk', 0.05))
 
 
 if __name__ == '__main__':

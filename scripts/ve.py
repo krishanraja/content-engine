@@ -281,6 +281,20 @@ def cmd_match(args) -> int:
     return 0
 
 
+def cmd_edgecases(args) -> int:
+    """`ve edgecases [--out report.md]`: the edge-case register and every video type against every take through ve match
+    (config/ve/edge-cases.json, velib/edgecases.py). 1 when a guarded case names a test that does not exist."""
+    from velib import edgecases
+    missing = edgecases.missing_tests()
+    if args.out:
+        print(f've edgecases: wrote {edgecases.write_report(Path(args.out))}')
+    else:
+        print(edgecases.report())
+    for line in missing:
+        print(f've edgecases: {line}', file=sys.stderr)
+    return 1 if missing else 0
+
+
 def cmd_lint(args) -> int:
     from velib.lint import lint
     spec, problems = lint(Path(args.spec))
@@ -2589,6 +2603,7 @@ def main() -> int:
     p.set_defaults(fn=cmd_fonts)
     p = sub.add_parser('start'); p.add_argument('piece'); p.set_defaults(fn=cmd_start)
     p = sub.add_parser('lint'); p.add_argument('spec'); p.set_defaults(fn=cmd_lint)
+    p = sub.add_parser('edgecases', help='the edge-case register and the video-type by take matrix'); p.add_argument('--out'); p.set_defaults(fn=cmd_edgecases)
     p = sub.add_parser('classify', help="the piece's video-type key (config/ve/video-types.json)"); p.add_argument('piece'); p.set_defaults(fn=cmd_classify)
     p = sub.add_parser('takeprobe', help="each take's framing and ground, measured"); p.add_argument('piece'); p.add_argument('--take-file'); p.set_defaults(fn=cmd_takeprobe)
     p = sub.add_parser('match', help='the recipe that fits the video type and the take (velib/matcher.py)'); p.add_argument('piece')

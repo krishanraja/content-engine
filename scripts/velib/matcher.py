@@ -94,10 +94,15 @@ def takeprobe(ve_dir: Path, take: str, take_file: Path | None = None) -> dict:
     framing = keepout.framing([{'box': b} for b in boxes]) if boxes else 'wide'
     centres = [b[1] + b[3] / 2 for b in boxes]
     y_sd = round(statistics.pstdev(centres), 4) if len(centres) > 1 else 0.0
-    if framing == 'close' and y_sd >= types()['framing']['walk_face_y_sd']:
-        framing = 'walk'
+    points = [(b[0] + b[2] / 2, b[1] + b[3] / 2) for b in boxes]
+    jumps = [((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 for (x0, y0), (x1, y1) in zip(points, points[1:])]
+    jump = round(statistics.median(jumps), 4) if jumps else 0.0
+    cfg = types()['framing']
+    if (framing == 'close' and y_sd >= cfg['walk_face_y_sd']) or jump >= cfg['shake_face_jump']:
+        framing = 'walk'   # a walk-and-talk, or a take that shakes like one
     return {'take': take, 'faces': len(boxes), 'framing': framing,
             'face_height': round(statistics.median(b[3] for b in boxes), 3) if boxes else None, 'face_y_sd': y_sd,
+            'face_jump': jump,
             'ground': _ground(take_file, boxes) if take_file and Path(take_file).is_file() else None}
 
 
