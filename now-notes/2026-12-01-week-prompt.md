@@ -1,3 +1,0 @@
-Status: The board view carries the whole week's Claude production prompt (`weekPrompt` in `apps/control-plane/api/board/_weekModel.ts`, view contract 1.37.0, `model.week_prompt`): every item's own Claude production prompt, word for word and in the order it is due, with each PromptAction listed beside it and what is not a session's (his presses, Growth's posting) named apart. Held by `tests/control-plane/board-week-prompt.test.ts`. The UX-feedback email prompt is unchanged.
-Next: Control Center's session moves PR 5 wraps `model.week_prompt` for "Ship the week" and copies the 1.37.0 schema and fixture into its pinned board-view copy.
-North Star check (2026-12-01): holds.
