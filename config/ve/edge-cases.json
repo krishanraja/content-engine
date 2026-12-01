@@ -242,10 +242,10 @@
       "id": "words.profanity",
       "category": "words",
       "case": "profanity",
-      "behaviour": "none yet",
-      "detector": "none",
-      "status": "open",
-      "plan": "needs his ruling: bleep, cut or keep"
+      "behaviour": "adapt: bleeped (Ruling, Krish, 2026-12-01): the word silenced with a tone on the dialogue, masked on screen (f***)",
+      "detector": "velib/profanity.py (config/ve/profanity.json), in ve compile and ve premix",
+      "status": "guarded",
+      "test": "tests/ve_profanity_test.py::test_a_profane_word_never_reaches_the_screen_unmasked"
     },
     {
       "id": "layout.face",

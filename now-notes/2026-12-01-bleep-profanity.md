@@ -1,0 +1,3 @@
+Status: profanity is bleeped (Ruling, Krish, 2026-12-01: "bleep profanity"): `config/ve/profanity.json` lists the words and stems; `ve premix` silences each in the dialogue and lays a 1 kHz tone in its span before the mix, and `ve compile` masks it on screen as its first letter and asterisks (`velib/profanity.py`, Learning `bleep-profanity`, edge case words.profanity guarded). The why-ladder-v5 cards were rendered from the engine's preview set and sent to him to rate.
+Next: Krish rates why-ladder-v5 (`python scripts/ve.py recipe rate why-ladder-v5 --approved --words "..."`), which lets voiceover and no-face videos match it.
+North Star check (2026-12-01): holds.
