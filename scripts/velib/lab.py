@@ -821,7 +821,7 @@ def check_looks(cfg: dict | None = None) -> list[str]:
 
 
 MOTION_KEYS = {'beat', 'objects', 'events', 'datasets'}
-CUTAWAY_KEYS = {'beat', 'from_w', 'to_w', 'key_w', 'point', 'objects', 'events'}
+CUTAWAY_KEYS = {'beat', 'from_w', 'to_w', 'key_w', 'point', 'objects', 'events', 'assets'}
 
 
 def motion_problems(item: dict) -> list[str]:
@@ -868,6 +868,10 @@ def _put_back(trial: dict, beat_id: str, block: dict) -> None:
         trial.setdefault('objects', []).append({**json.loads(json.dumps(obj)), 'persist': {'from_beat': beat_id, 'to_beat': beat_id}})
     for dataset in block.get('datasets') or []:
         trial.setdefault('datasets', []).append(json.loads(json.dumps(dataset)))
+    # A generated plate the device draws (a cutaway's scene_plate): its asset record, with its tool, job and sha256, so
+    # compile's generated-plate rule checks it like any piece's.
+    for asset in block.get('assets') or []:
+        trial.setdefault('assets', []).append(json.loads(json.dumps(asset)))
 
 
 def apply_motion(trial: dict, beats: list[dict], block: dict, look_id: str) -> None:
