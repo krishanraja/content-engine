@@ -7,6 +7,7 @@
       "name": "Canvas: echo grid",
       "line": "His wall cut away and him standing over a grid of ink-and-cream halftone tiles made from his own frames, drifting in columns under an ink wash.",
       "rated": false,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -34,6 +35,7 @@
       "name": "Canvas: type wall",
       "line": "His wall cut away (RVM subject matte) and him standing over a full-screen ink canvas with a fine cream halftone and one giant Anton word behind him; the devices sit above his head, the captions below his chin.",
       "rated": false,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -61,6 +63,7 @@
       "name": "Dark tech keynote",
       "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
       "rated": true,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -88,6 +91,7 @@
       "name": "The Ladder: one object, every number on it",
       "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
       "rated": true,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -114,6 +118,7 @@
       "name": "Depth captions: words through his head",
       "line": "Big Anton words stand behind his head through the subject matte and the rest of the line lands in front of him: a split line, a word and its Fraunces italic dek, or a kicker, a huge italic hero and a chip in the channel colour or mint. On his own wall (anchor) or a canvas ground.",
       "rated": false,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -140,6 +145,7 @@
       "name": "Depth: words behind him",
       "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
       "rated": true,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -165,6 +171,7 @@
       "name": "Just him, clean",
       "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on any take, walk-and-talk included.",
       "rated": true,
+      "ready": true,
       "fallback": true,
       "fits": {
         "content": [
@@ -193,6 +200,7 @@
       "name": "The Ladder in lit 3D",
       "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
       "rated": true,
+      "ready": false,
       "fallback": false,
       "fits": {
         "content": [
@@ -219,6 +227,7 @@
       "name": "The Living Screen",
       "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
       "rated": true,
+      "ready": false,
       "fallback": false,
       "fits": {
         "content": [
@@ -246,6 +255,7 @@
       "name": "Living UI screencast",
       "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
       "rated": true,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [
@@ -272,6 +282,7 @@
       "name": "The why ladder",
       "line": "Three questions and their sources, a rival explanation, a recap and a mint landing.",
       "rated": false,
+      "ready": true,
       "fallback": false,
       "fits": {
         "content": [

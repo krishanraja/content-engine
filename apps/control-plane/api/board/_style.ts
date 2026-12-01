@@ -98,10 +98,12 @@ const EXPERIMENT_IDS = new Set(EXPERIMENTS.map(e => e.id))
 
 /** The video templates he rated or approved (config/ve/recipe-bank.json, generated from config/ve/recipes by
  *  `ve match --bank`), in bank order. */
-interface BankRecipe { id: string; name: string; line: string; rated: boolean; fallback?: boolean }
+interface BankRecipe { id: string; name: string; line: string; rated: boolean; ready?: boolean; fallback?: boolean }
 export const RECIPES: BankRecipe[] = ((recipeBank as { recipes?: unknown }).recipes as unknown[] ?? [])
   .filter((r): r is BankRecipe => isObj(r) && typeof r.id === 'string' && r.rated === true && !retiredStyle('recipe', r.id))
 const RECIPE_IDS = new Set(RECIPES.map(r => r.id))
+/** The rated templates ve cannot draw yet (their motion waits on a device): shown "not ready yet", never pickable. */
+const RECIPE_NOT_READY = new Set(RECIPES.filter(r => r.ready === false).map(r => r.id))
 
 /** One motion style from the bank's motion layer. */
 export interface MotionModule { id: string; name: string; how: string; rules: string[]; point_types: string[]; formats: string[]; fits: string; krish_verdict: string; ve_route: string[] }
@@ -359,7 +361,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const matchWhy = typeof specStyle.recipe_reason === 'string' && specStyle.recipe_reason.trim()
     ? specStyle.recipe_reason.replace(/^ve match: /, '') : 've match picked it for this video and its takes.'
   const recipe: StyleLayer | undefined = RECIPES.length ? {
-    options: RECIPES.map(r => ({ id: r.id, name: r.name, line: r.line, rules: [], recommended: r.id === matched, why: r.id === matched ? matchWhy : null,
+    options: RECIPES.map(r => ({ id: r.id, name: r.name, line: r.line, rules: [], ready: r.ready !== false, recommended: r.id === matched, why: r.id === matched ? matchWhy : null,
       sample_url: null, sample_drive: null, still_url: null, rejected: false,
       presses: { yes: press('Yes', 'style', { recipe: r.id }, `Picked. ${r.name} is the template for this piece.`) } })),
     ...(mine.recipe ? { picked: mine.recipe, picked_by: 'Krish' as const, picked_at: mine.at }
@@ -409,6 +411,7 @@ export function stylePick(body: Body, motionIds: Set<string> | null, undrawable:
   if (body.captions !== undefined) out.captions = caption(body.captions)
   if (body.recipe !== undefined) {
     if (typeof body.recipe !== 'string' || !RECIPE_IDS.has(body.recipe)) throw new StyleError(400, 'unknown_recipe')
+    if (RECIPE_NOT_READY.has(body.recipe)) throw new StyleError(409, 'not_drawable_yet')
     out.recipe = body.recipe
   }
   if (body.reject !== undefined) {
