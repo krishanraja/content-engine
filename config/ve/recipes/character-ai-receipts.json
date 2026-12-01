@@ -77,5 +77,25 @@
       "note": "a mark event on the word that names each region"
     }
   },
-  "source": "Krish's own cut Character.ai, Mon 26 Oct 2026 (config/reference-cuts.json mon26-tall, sha256 39f1039c); docs/ve/styles/character-ai-receipts.card.json"
+  "source": "Krish's own cut Character.ai, Mon 26 Oct 2026 (config/reference-cuts.json mon26-tall, sha256 39f1039c); docs/ve/styles/character-ai-receipts.card.json",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short",
+      "long"
+    ],
+    "framing": [
+      "wide"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "Matched by `ve match` (scripts/velib/matcher.py, config/ve/video-types.json): the stories, picture sources, cuts, take framings and grounds this recipe draws well. Framing from its tall staging: a band crosses a close face; a close anchor holds no devices (no band since 1 Dec 2026); a stage, canvas or captions-only look reframes a close take. No recipe frames a walk-and-talk take yet, so a walk gets the fallback."
+  }
 }

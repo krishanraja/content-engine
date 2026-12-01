@@ -44,5 +44,24 @@
     "a behind-the-subject text layer and chest-height caption placement in the renderer",
     "a label-over-figure callout with a ticking counter that formats thousands"
   ],
-  "engine_note": "ve cannot draw this yet: the sample is a matte composite outside the renderer, with the engine's own close and premix."
+  "engine_note": "ve cannot draw this yet: the sample is a matte composite outside the renderer, with the engine's own close and premix.",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short"
+    ],
+    "framing": [
+      "wide"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "Matched by `ve match` (scripts/velib/matcher.py, config/ve/video-types.json): the stories, picture sources, cuts, take framings and grounds this recipe draws well. Framing from its tall staging: a band crosses a close face; a close anchor holds no devices (no band since 1 Dec 2026); a stage, canvas or captions-only look reframes a close take. No recipe frames a walk-and-talk take yet, so a walk gets the fallback."
+  }
 }

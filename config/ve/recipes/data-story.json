@@ -118,5 +118,25 @@
     "words": "Krish, 2026-11-20: \"this visual was really nice in how it explained additively what I was saying in the Anthropic jobs video.\"",
     "not_carried": "the series pill and the wordmark his screenshot shows in the body: a short's body carries neither since 16 Nov (config/brand-palette.json logo_rule)"
   },
-  "source": "Krish's favourite cut, Who trains your 2030 seniors, Mon 2 Nov 2026 (config/reference-cuts.json mon02-wide, mon02-tall)"
+  "source": "Krish's favourite cut, Who trains your 2030 seniors, Mon 2 Nov 2026 (config/reference-cuts.json mon02-wide, mon02-tall)",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short",
+      "long"
+    ],
+    "framing": [
+      "wide"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "Matched by `ve match` (scripts/velib/matcher.py, config/ve/video-types.json): the stories, picture sources, cuts, take framings and grounds this recipe draws well. Framing from its tall staging: a band crosses a close face; a close anchor holds no devices (no band since 1 Dec 2026); a stage, canvas or captions-only look reframes a close take. No recipe frames a walk-and-talk take yet, so a walk gets the fallback."
+  }
 }

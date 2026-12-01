@@ -1,0 +1,35 @@
+{
+  "schema": "ve-video-types/1",
+  "about": [
+    "One key per video (roadmap Step 2, 1 Dec 2026; Krish: \"a bulletproof set of templated capabilities for all video styles that get automatically matched based on what type of video it is producing\"). The key joins what were five separate lists: the story types (config/story-score.json types), the series, the cut, and where the picture comes from. `ve classify <piece>` derives it from the spec; `ve takeprobe` measures the take; `ve match` picks the recipe that fits both (scripts/velib/matcher.py).",
+    "A piece that maps to no type is refused with the missing field named, never guessed."
+  ],
+  "content": {
+    "values_from": "config/story-score.json types",
+    "series_default": {
+      "follow.the.money": "hero_mon",
+      "under.the.hood": "hero_wed",
+      "mind.the.gap": "hero_fri"
+    },
+    "field": "style.content: a piece with no series (an off-day or a lab piece) names its story type here"
+  },
+  "cuts": {
+    "short": {"aspect": "9:16"},
+    "long": {"aspect": "16:9"}
+  },
+  "sources": {
+    "take": "his recorded take is the picture (a cut names a take)",
+    "voiceover": "his voice over pictures, no face (format voice-led-pictures, or no take with a voice asset)",
+    "no_face": "pictures only: no take and no voice of his"
+  },
+  "framing": {
+    "values": ["wide", "close", "walk"],
+    "close_face_share": "config/ve/depth-captions.json framing.close_face_share (velib/keepout.py framing)",
+    "walk_face_y_sd": 0.035,
+    "walk_why": "A walk-and-talk take is close and his face moves up and down as he walks. Measured 1 Dec 2026 on the face tracks (every 0.2 s): the standard deviation of the face's centre height, as a share of the take, was 0.018 on the seated close take (canon-1128), 0.007 on the wider take (wide-1129) and 0.060 on the walk take (walk-1129). 0.035 sits between them; a close take over it is a walk."
+  },
+  "ground": {
+    "values": ["pale", "dark"],
+    "why": "Measured from the take's own pixels when its file is at hand (velib/caption_tone.py choose: ink reads on a pale ground, cream on a dark one); unknown otherwise, and an unknown ground filters nothing."
+  }
+}
