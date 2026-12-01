@@ -191,8 +191,12 @@ class RolesTest(unittest.TestCase):
         keeps = keepout.beat_keeps(p, spec(), 'short', edl=None, tracks=TRACK, take_frame=TAKE)
         depth_captions.apply(p, rec, keeps, TAKE)
         behind, front = p['captions'][0]['depth']['behind']['box'], p['captions'][0]['depth']['front']['box']
-        self.assertLessEqual(behind['top'] + behind['height'], EYE)
-        self.assertGreaterEqual(front['top'], 621 + 380)
+        # One sentence, one lock-up (Krish, 1 Dec 2026: "I dont like it when different parts of a sentence are physically
+        # so far apart from one another"): the two halves stacked max_line_gap_px apart, both above his face, never one at
+        # his hair and the other on his chest as before.
+        gap = depth_captions.settings()['max_line_gap_px']['9:16']
+        self.assertAlmostEqual(front['top'] - (behind['top'] + behind['height']), gap, delta=1)
+        self.assertLessEqual(front['top'] + front['height'], EYE)
 
     def test_a_page_with_no_head_is_named(self):
         rec = record()
@@ -654,6 +658,24 @@ class PerWordTest(unittest.TestCase):
                                                 (360, 330, 360, 400), cfg, behind_ok=lambda box, spans=None: 'hidden', eye_y=490.0)
         self.assertNotIn('behind', roles)
         self.assertEqual(roles['front']['words'], [0, 1, 2, 3])
+
+    def test_a_split_page_is_one_lock_up_or_all_in_front_never_his_head_between_its_halves(self):
+        cfg = depth_captions.settings()
+        gap = cfg['max_line_gap_px']['9:16']
+        wide = {'top': 900.0, 'left': 380.0, 'right': 700.0, 'centreY': 1100.0}      # room above his hair (the wide take)
+        roles, problems = depth_captions.place('depth-split', ['just', 'fancy', 'for', 'different'],
+                                               3, '9:16', wide, (360, 950, 360, 400), cfg, eye_y=1110.0)
+        self.assertEqual(problems, [])
+        b, f = roles['behind']['box'], roles['front']['box']
+        self.assertAlmostEqual(f['top'] - (b['top'] + b['height']), gap, delta=1)
+        self.assertLessEqual(f['top'] + f['height'], wide['top'] - cfg['clear_gap_px'] + 1)
+        self.assertIn(3, roles['front']['words'])                                     # the key word is in front
+        close = {'top': 420.0, 'left': 300.0, 'right': 780.0, 'centreY': 700.0}      # his hair near the top: no room
+        roles, _ = depth_captions.place('depth-split', ['just', 'fancy', 'for', 'different'],
+                                        3, '9:16', close, (280, 450, 520, 560), cfg, behind_ok=lambda box, spans=None: None,
+                                        eye_y=650.0)
+        self.assertEqual(list(roles), ['front'])
+        self.assertEqual(roles['front']['words'], list(range(4)))
 
     def test_depth_split_is_set_in_the_caption_face_lower_case_as_said(self):
         self.assertEqual(depth_captions.role_face('depth-split', 'behind'), 'outfit_black')
