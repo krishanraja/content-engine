@@ -20,6 +20,7 @@
 // mailer.
 
 import { isCloudMachine, type Parsed } from '../watch/_watch.js'
+import { ownerEmail, type OwnerEmailItem, type OwnerEmailOut } from '../_ownerEmail.js'
 
 // A recording is transcribed on a home computer's CPU: a claim is stale after an hour.
 export const STALE_CLAIM_MS = 60 * 60 * 1000
@@ -88,7 +89,8 @@ export interface FeedbackDrive {
   writeText(folderId: string, name: string, text: string): Promise<string>
 }
 
-export type Mailer = (subject: string, body: string) => Promise<{ sent: boolean; via: 'inbox' | 'send' | 'draft' | null }>
+/** Sends him one email: the plain text and, beside it, the designed HTML (api/_ownerEmail.ts). */
+export type Mailer = (subject: string, body: string, html?: string) => Promise<{ sent: boolean; via: 'inbox' | 'send' | 'draft' | null }>
 
 export interface Signal { t: number; signal: string; term: string; said: string; still: number }
 export interface Summary {
@@ -312,12 +314,12 @@ export function composePrompt(row: FeedbackRow, summary: Summary, links: { folde
     ? summary.signals.map(s => `- ${clock(s.t)} ${s.signal} ("${s.term}"), still ${String(s.still).padStart(2, '0')}: "${s.said}"`).join('\n')
     : '- No friction, confusion, expectation or delight words were heard; read the whole timeline.'
   return [
-    `This is real-world UX feedback on ${product}, ${recorded} (${minutes}) while I used it and said what I found.`,
-    ...(row.repo ? [`Work in the ${row.repo} repository.`] : []),
+    `This is UX feedback on ${product} from real use, ${recorded} (${minutes}) while I used it and said what I found.`,
+    ...(row.repo ? [`The code is in ${row.repo} on GitHub; work there.`] : []),
     ...(row.note ? [`What it is about, in my words: ${row.note}`] : []),
-    'Content Watcher turned the recording into a timestamped feedback file on my own machine: each line is a moment, with',
-    'what I said around it, the words on screen and a link to the still of that moment. The tags are rules over my words',
-    'and the screen text, not a judgement of the screen.',
+    'Content Watcher turned the recording into a timestamped feedback file on my own machine: each line is a moment, with ' +
+      'what I said around it, the words on screen and a link to the still of that moment. The tags are rules over my words ' +
+      'and the screen text, not a judgement of the screen.',
     '',
     `Feedback file: ${links.feedback}`,
     `Stills and the feedback, in Drive: ${links.folder}`,
@@ -338,25 +340,45 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 /** The recording's name as he gave it, without the file extension. */
 const shortName = (name: string) => name.replace(/\.(mp4|mov|m4v|webm|mkv|avi)$/i, '').trim() || name
 
-/** The one email, in the fleet's one format (Ruling, Krish, 2026-12-01: black and white, clear, actionable, high
- *  leverage): a subject that says what is ready, a first line that says the one thing to do with it, the links each on
- *  its own line with a plain label, then the prompt he can paste as it is. No internal words before the prompt. */
-export function composeEmail(row: FeedbackRow, summary: Summary, links: { folder: string; feedback: string; prompt: string | null }, prompt: string): { subject: string; body: string } {
+/**
+ * The one email, in the fleet's one format and the approved design (Ruling, Krish, 2026-12-01: black and white, clear,
+ * actionable, high leverage; Krish, 2026-12-01: "Yes I want everything in an upgraded design."), built by
+ * api/_ownerEmail.ts: a subject that says what is ready and the minutes it takes, one lead sentence, then one card with
+ * the two presses (the prompt file, the folder), and the prompt itself last, in its own card, for when he would rather
+ * copy it from the email (and the only copy when the prompt file would not write). Pure.
+ */
+export function composeEmail(row: FeedbackRow, summary: Summary, links: { folder: string; feedback: string; prompt: string | null }, prompt: string): OwnerEmailOut {
   const name = shortName(row.name)
   const stills = plural(summary.stills, 'still', 'stills')
   const moments = plural(summary.signals.length, 'moment you flagged', 'moments you flagged')
-  const body = [
-    `Your ${row.venture_label} feedback recording, "${name}", is ready: ${stills} and ${moments}. To act on it, paste the prompt below into Claude Code.`,
-    '',
-    `Folder in Drive (Ventures > Bugs & Issues > ${row.venture_label}): ${links.folder}`,
-    `Feedback file: ${links.feedback}`,
-    ...(links.prompt ? [`Prompt file: ${links.prompt}`] : []),
-    '',
-    '--- Claude Code prompt: copy from here ---',
-    prompt,
-    '--- end of prompt ---',
-  ].join('\n')
-  return { subject: `Ready: ${row.venture_label} feedback recording, ${name} (${stills})`, body }
+  const items: OwnerEmailItem[] = [
+    links.prompt
+      ? {
+          title: 'Paste the prompt into Claude Code',
+          detail: 'It points Claude at the stills and every moment you flagged, and asks for the smallest fix for each.',
+          action: { label: 'Open the prompt', url: links.prompt },
+        }
+      : {
+          title: 'Paste the prompt into Claude Code',
+          detail: 'It is at the end of this email. It points Claude at the stills and every moment you flagged, and asks for the smallest fix for each.',
+        },
+    {
+      title: 'The stills and the feedback file',
+      detail: `In Drive, under Ventures > Bugs & Issues > ${row.venture_label}.`,
+      action: { label: 'Open the folder', url: links.folder },
+    },
+  ]
+  return ownerEmail({
+    subject: `Ready: ${row.venture_label} feedback, ${name} (2 min)`,
+    kicker: `${row.venture_label} · UX feedback`,
+    headline: `${name} is ready to fix`,
+    lead: `${stills[0].toUpperCase()}${stills.slice(1)} and ${moments} are ready; paste the prompt into Claude Code to get a fix for each.`,
+    sections: [
+      { items },
+      { heading: 'The prompt to paste into Claude Code', lines: prompt.split('\n') },
+    ],
+    footer: { text: 'The timestamped notes are in the feedback file.', link: { label: 'Open it', url: links.feedback } },
+  })
 }
 
 export type ReportOutcome =
@@ -392,10 +414,10 @@ export async function report(store: FeedbackStore, drive: FeedbackDrive | null, 
     summary, updated_at: iso(now),
   })
   if (!done) return { ok: false, code: 409, error: 'not_your_claim' }
-  const { subject, body: text } = composeEmail(row, summary, { ...links, prompt: promptFileId ? fileUrl(promptFileId) : null }, prompt)
+  const { subject, body: text, html } = composeEmail(row, summary, { ...links, prompt: promptFileId ? fileUrl(promptFileId) : null }, prompt)
   let via: 'send' | 'draft' | 'failed' = 'failed'
   try {
-    const mailed = await mailer(subject, text)
+    const mailed = await mailer(subject, text, html)
     // Filed in his Inbox counts as sent: the column's check allows send, draft or failed only.
     via = mailed.sent && mailed.via ? (mailed.via === 'inbox' ? 'send' : mailed.via) : 'failed'
   } catch { /* recorded as failed: the recording is done either way */ }
