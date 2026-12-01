@@ -281,7 +281,7 @@
       "id": "why-ladder-v5",
       "name": "The why ladder",
       "line": "Three questions and their sources, a rival explanation, a recap and a mint landing.",
-      "rated": false,
+      "rated": true,
       "ready": true,
       "fallback": false,
       "fits": {

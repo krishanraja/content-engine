@@ -1,7 +1,12 @@
 {
   "style": "why-ladder-v5",
   "name": "The why ladder",
-  "rated": null,
+  "rated": {
+    "approved": true,
+    "by": "Krish",
+    "on": "2026-12-01",
+    "words": "approve why-ladder-v5, go"
+  },
   "motion": null,
   "caption_themes": [
     "house-v5"
