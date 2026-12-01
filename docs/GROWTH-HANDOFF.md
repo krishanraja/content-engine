@@ -287,7 +287,7 @@ approval remain distinct and tied to exact asset/payload identities.
 ### The weekly edition package (contract of 25 Nov 2026)
 
 Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/DESIGN.md`, approved with every
-recommendation): subscribers get one email a week, **makeyourmindup weekly**, every Saturday at 08:00 New York.
+recommendation): subscribers get one email a week, **Brain Food**, every Saturday at 08:00 New York (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"; its subject line opens "Brain Food: ", and the engine's internal label and Drive folder stay `makeyourmindup weekly`, so no folder moves).
 Content-engine drafts it; Growth's Substack step (Codex on the worker, Substack's editor only, never Buffer: his answer
 of 25 Nov) builds the Substack draft from it and schedules it on his press. "Growth adds no article": Growth writes
 none of it.

@@ -42,6 +42,13 @@ this repository start with a retired name.
   subjects, boundary, naming rule, peg, close and hard gates. It lives only in
   `venture_formats.mandate` and is read live by the draft, revise, final pass,
   draft judges and router. Never copy it into code or a document.
+- **Brain Food.** The Saturday email's public name (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"): its
+  subject line opens "Brain Food: " and the site's splash reads "Brain Food for visionaries and creatives". Never
+  "AI Brain Food". The engine's internal label and Drive folder stay `makeyourmindup weekly` (`config/weekly-edition.json`).
+- **Curation gate.** The permanent judge on every daily Edition story (`_judges/roster.ts`, gate `curation`;
+  `docs/HUB-PIPELINE.md`): three lenses, an idea, another angle and a question, and a prosecutor asking whether it is
+  just plain news. A story passes when the prosecutor clears it and two lenses score 7 or more; the writer adds a
+  question to sit with. makeyourmindup `panel/PANEL.md` records it in the canon.
 - **Boundary rule.** How a contested subject is placed: ask what the reader
   changes next. A price, budget or contract means follow.the.money; what they
   build or buy means under.the.hood; how they think or what they expect means

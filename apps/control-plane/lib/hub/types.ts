@@ -17,8 +17,12 @@ export type Stock = { name: string; subsector: string; price: number | null; cur
 export type Ticker = { as_of: string | null; index: Index & { name: 'Creative 24' }; stocks: Record<string, Stock> }
 export type Image = { kind: 'person' | 'company' | 'generated' | null; url: string | null; credit?: string; file_page?: string; brief?: string }
 export type Entity = { name: string; wiki_title: string }
+/** question, lenses and curation come from the curation gate (Ruling, Krish, 2026-12-01): an open question to sit with,
+ *  the lenses it passed (an idea, another angle, a question) and the mean lens score. Optional, so an older edition reads. */
+export type Lens = 'idea' | 'angle' | 'question'
 export type Story = { id: string; subsector: string; date: string; source: string; url: string;
-  headline: string; dek: string; why: string; companies: string[]; tickers: string[]; coverage: number; image: Image }
+  headline: string; dek: string; why: string; question?: string; lenses?: Lens[]; curation?: number;
+  companies: string[]; tickers: string[]; coverage: number; image: Image }
 export type Draft = { item: Story; people: Entity[]; organisations: Entity[]; accusation: boolean; subject: string; trend?: string }
 export type TrendStory = { id: string; trend: string; date: string; source: string; url: string; headline: string; dek: string; why: string; coverage: number }
 /** One lane: its checked stories and, when they share a direction, what is moving and why, in their own sources' words. */

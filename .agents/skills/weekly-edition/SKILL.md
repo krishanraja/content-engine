@@ -1,12 +1,12 @@
 ---
 name: weekly-edition
-description: Draft makeyourmindup weekly, the one email a week that sends on Saturday at 08:00 New York, from the week's live Monday, Wednesday and Friday pieces and six to ten creative-industry news items, each checked against its primary source, then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
+description: Draft Brain Food, the one email a week that sends on Saturday at 08:00 New York, from the week's live Monday, Wednesday and Friday pieces and six to ten creative-industry news items, each checked against its primary source, then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
 ---
 
 # The weekly edition
 
 Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/DESIGN.md` and `DECISIONS.md`, approved
-with every recommendation): subscribers get one email a week, **makeyourmindup weekly**, every Saturday at 08:00 New
+with every recommendation): subscribers get one email a week, **Brain Food** (folder: makeyourmindup weekly), every Saturday at 08:00 New
 York. It carries the week's live pieces, then the news a reader in the creative industries needs, each item checked
 against its primary source, then one line asking the reader to pass it on. content-engine produces and drafts it;
 growth's Substack step builds the Substack draft from the package and schedules it only once his press binds the
@@ -93,7 +93,7 @@ folder, the press); the topic heads are the hub's subsectors in `config/hub-sour
    - `pass_it_on`: one sentence asking the reader to forward the edition to one person in their industry; its `url`
      is `python3 scripts/edition/edition.py link https://home.makeyourmindup.ai/subscribe --date <Saturday> --place forward`.
    - `close`: one line.
-   - `subject`: 30 to 70 characters, led by the week's strongest story (never the change of rhythm); `preview_text`:
+   - `subject`: "Brain Food: " then 30 to 70 characters, led by the week's strongest story; `preview_text`:
      up to 120 characters.
    The voice (approved taste, voice lane): plain facts, nothing vague or smart (Krish, 2026-11-25: "Copy like that
    which is vague and smart arse needs to be banned."), every line makes sense read aloud, names the real thing and uses

@@ -38,6 +38,10 @@
       "schedule": "0 6 * * *"
     },
     {
+      "path": "/api/hub/edition",
+      "schedule": "30 8 * * *"
+    },
+    {
       "path": "/api/hub/prices",
       "schedule": "0 15 * * *"
     },

@@ -54,7 +54,7 @@ import { READER } from '../_beat.js'
 // review), never taken on faith.
 export const ROSTER_VERSION = 'panel-v3'
 
-export type Gate = 'idea' | 'draft'
+export type Gate = 'idea' | 'draft' | 'curation'
 
 export interface Judge {
   /** Stable key. Appears in judge_verdicts.judge and in calibration. */
@@ -248,8 +248,84 @@ export const DRAFT_JUDGES: Judge[] = [
   },
 ]
 
+/** The curation gate: every story in the daily Edition (Ruling, Krish, 2026-12-01: "each piece put on there should be
+ *  qualified for being helpful for creativity, neurodivergence, and critical thinking. That's what it should elicit in
+ *  a reader."). It replaced the draft gate on hub items, whose hook, personality, voice and channel judges were built for
+ *  his signature essays and held three-sentence wire items to a bar they could not meet, so no edition was stored from
+ *  27 Nov 2026. Three lenses and a prosecutor; the fact gate still runs whole before them. An item passes when the
+ *  prosecutor does not find it plain news and at least two of the three lenses pass (curationPasses below). The judges
+ *  read form and substance only, never which subjects Krish has liked. */
+export const CURATION_JUDGES: Judge[] = [
+  {
+    key: 'idea',
+    label: 'An idea',
+    question: 'Does this give a creative reader something they could make, try or change in their own work?',
+    rubric:
+      'Score creative use. The reader makes the work or makes the calls in music, film and TV, gaming, sport, publishing '
+      + 'or art and design. 10 means the story opens a concrete possibility they could act on in their own practice: a '
+      + 'new way to make, price, credit, license or present work; 5 means it is relevant but leaves them with nothing to '
+      + 'do with it; 1 means it is a corporate event with no bearing on anyone\'s work. Judge only this. Ignore whether '
+      + 'it is surprising or whether it raises a question; other judges own those.',
+    evidence: 'Name the thing a reader could make, try or change, and quote the line of the item that offers it.',
+  },
+  {
+    key: 'angle',
+    label: 'Another angle',
+    question: 'Does this let a reader see the subject from an angle they would not have reached by themselves?',
+    rubric:
+      'Score lateral value: the story connects two things that rarely meet, breaks an expected pattern, or shows a cause '
+      + 'from an unexpected side, so a mind that thinks in jumps and patterns has something to grip. 10 means the item '
+      + 'itself carries a non-obvious connection or reversal a reader could explain to someone else; 5 means it is a '
+      + 'familiar story told plainly; 1 means it repeats what every outlet says in the way they all say it. Do not reward '
+      + 'novelty of subject alone; reward the shape of the thought. Ignore usefulness and open questions.',
+    evidence: 'Quote the line that carries the unexpected connection or reversal, or say there is none.',
+  },
+  {
+    key: 'question',
+    label: 'A question',
+    question: 'Does this leave an honest, open question worth thinking through, rather than a verdict?',
+    rubric:
+      'Score critical thinking. 10 means a careful reader finishes with a real question the evidence leaves open (who '
+      + 'pays, who consents, what counts as the work, what the figure does not show) and the item does not answer it '
+      + 'for them or tell them what to conclude; 5 means a question is there but thin or rhetorical; 1 means the item '
+      + 'closes every question, sells a conclusion or preaches. If an item supplies a question to sit with, judge '
+      + 'whether that question is honest and open, not whether you agree with it. Ignore usefulness and surprise.',
+    evidence: 'State the open question the item leaves, and quote any line that answers it for the reader.',
+  },
+  {
+    key: 'prosecutor',
+    question: 'Is this just plain news, a press release with nothing to think about?',
+    rubric:
+      'You are not balanced. Build the best case that this item is a feed entry and nothing more: an announcement, a '
+      + 'funding round, a product launch or a quote that leaves a reader with nothing to make, see differently or '
+      + 'question. Score your own best objection: 10 means it is plain news and should not be in the edition; 1 means '
+      + 'you tried and it earns its place. A high score from you is an argument to leave it out.',
+    evidence: 'State the single strongest reason this is plain news, and what in the item would have to change to defeat it.',
+    adversarial: true,
+  },
+]
+
+/** Lenses an item must pass, of the three, and the prosecutor's ceiling. */
+export const CURATION_LENSES_NEEDED = 2
+export const CURATION_PASS_AT = 7
+export const CURATION_PROSECUTOR_MAX = 4
+
+/** Which lenses passed, and whether the item earns its place: the prosecutor scored it at or below
+ *  CURATION_PROSECUTOR_MAX and did not kill it, and at least two lenses passed at CURATION_PASS_AT or above.
+ *  An abstention never passes. Pure, so the rule is tested without a model. */
+export function curationPasses(verdicts: Array<{ judge: string; score: number | null; verdict: string; adversarial?: boolean }>):
+  { passes: boolean; lenses: Array<'idea' | 'angle' | 'question'>; score: number | null } {
+  const lensKeys = ['idea', 'angle', 'question'] as const
+  const lenses = lensKeys.filter(k => verdicts.some(v => v.judge === k && v.verdict === 'pass' && v.score !== null && v.score >= CURATION_PASS_AT))
+  const scored = lensKeys.map(k => verdicts.find(v => v.judge === k)?.score).filter((n): n is number => typeof n === 'number')
+  const score = scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length * 10) / 10 : null
+  const p = verdicts.find(v => v.adversarial || v.judge === 'prosecutor')
+  const cleared = !!p && p.score !== null && p.score <= CURATION_PROSECUTOR_MAX && p.verdict !== 'kill' && p.verdict !== 'abstain'
+  return { passes: cleared && lenses.length >= CURATION_LENSES_NEEDED, lenses: [...lenses], score }
+}
+
 export function rosterFor(gate: Gate): Judge[] {
-  return gate === 'idea' ? IDEA_JUDGES : DRAFT_JUDGES
+  return gate === 'idea' ? IDEA_JUDGES : gate === 'curation' ? CURATION_JUDGES : DRAFT_JUDGES
 }
 
 /** Two judges materially disagree when they land on opposite verdicts, or when

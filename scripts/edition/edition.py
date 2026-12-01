@@ -343,8 +343,14 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
         problems.append(f'edition_date {date!r} is not a date')
     subject = pkg.get('subject')
     s = cfg['subject']
-    if not isinstance(subject, str) or not (s['min_chars'] <= len(subject.strip()) <= s['max_chars']):
-        problems.append(f'subject is {len(subject) if isinstance(subject, str) else "not"} characters; it is {s["min_chars"]} to {s["max_chars"]}')
+    # The email is called Brain Food in its subject line (Ruling, Krish, 2026-12-01: "Agreed with Brain Food").
+    # The length rule counts the words after the prefix, so the story still leads.
+    prefix = s.get('prefix', '')
+    if isinstance(subject, str) and prefix and not subject.startswith(prefix):
+        problems.append(f'subject must start {prefix.strip()!r}: the Saturday email is called {prefix.rstrip(": ")}')
+    rest = subject[len(prefix):] if isinstance(subject, str) and prefix and subject.startswith(prefix) else subject
+    if not isinstance(rest, str) or not (s['min_chars'] <= len(rest.strip()) <= s['max_chars']):
+        problems.append(f'subject is {len(rest.strip()) if isinstance(rest, str) else "not"} characters after the prefix; it is {s["min_chars"]} to {s["max_chars"]}')
     preview = pkg.get('preview_text')
     p = cfg['preview_text']
     if not isinstance(preview, str) or not (p['min_chars'] <= len(preview.strip()) <= p['max_chars']):

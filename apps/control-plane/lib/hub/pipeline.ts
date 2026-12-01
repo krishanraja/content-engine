@@ -3,7 +3,7 @@ import { guardOperatorOrCron } from '../../api/_auth.js'
 import { supabase } from '../../api/_supabase.js'
 import { readSnapshot } from './snapshot.js'
 import { latest, discover, markets, pieces, save } from './store.js'
-import { writeEdition } from './editorial.js'
+import { writeEdition, MIN_ITEMS } from './editorial.js'
 import { announceEdition } from './announce.js'
 import { buildMarkets } from './markets.js'
 import { chooseImage, wikiClient } from './wiki.js'
@@ -39,7 +39,7 @@ export async function refresh(mode: Mode, now: number) {
       optional('editorial stage',{ drafts: [], trends: [] },() => discover(now).then(rows => writeEdition(rows,now)),['editorial_budget_unavailable']),
     ])
     const { drafts, trends } = edition
-    if (drafts.length < 8) throw Error('insufficient_verified_stories')
+    if (drafts.length < MIN_ITEMS) throw Error('insufficient_verified_stories')
     const wiki = wikiClient(now + 580_000)
     const items = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
     const entities = new Map(drafts.flatMap(d => [...d.people,...d.organisations]).map(e => [e.wiki_title.replace(/_/g,' ').toLowerCase(),e]))
