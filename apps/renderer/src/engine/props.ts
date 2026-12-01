@@ -62,7 +62,8 @@ export const EngineBeatSchema = z.object({
   /** A cutaway beat's lock-up (shot `cutaway`, kit/cutaway.tsx; the Skool x Jack Roberts reference Krish liked, 1 Dec 2026):
    *  the phrase's own words on their spoken frames, `key` the ones set heavy and slanted. Compile writes it from the beat's
    *  span; the captions leave these words to it. */
-  cutaway: z.object({ words: z.array(z.object({ text: z.string().min(1), atFrame: Frame, key: z.boolean() }).strict()).min(1).max(6) }).strict().optional(),
+  cutaway: z.object({ words: z.array(z.object({ text: z.string().min(1), atFrame: Frame, key: z.boolean() }).strict()).min(1).max(8),
+    inFrames: z.number().int().nonnegative().optional(), outFrames: z.number().int().nonnegative().optional() }).strict().optional(),
   face: z.enum(['full', 'window', 'off']).optional(),
   plate: z.object({ source: z.string().min(1), crop: z.string().min(1).optional() }).strict().optional(),
   backdrop: z.object({ src: z.string().min(1) }).strict().optional(),

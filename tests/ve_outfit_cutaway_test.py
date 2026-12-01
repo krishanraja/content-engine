@@ -83,22 +83,25 @@ class CutawayCompileTest(unittest.TestCase):
         return {'id': 'away', 'span': {'from_w': frm, 'to_w': to}, 'shot': 'cutaway', 'cutaway': {'key_w': list(keys)}}
 
     def test_the_lock_up_is_its_own_words_on_their_frames(self):
-        out = ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 54)
+        out = ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 24 + 2 * FPS)
         self.assertEqual([w['text'] for w in out['words']], ['w4', 'w5', 'w6'])
         self.assertEqual([w['key'] for w in out['words']], [False, True, True])
         self.assertEqual(out['words'][0]['atFrame'], 24)
 
-    def test_it_holds_one_to_three_seconds_and_never_opens_the_cut(self):
+    def test_it_holds_two_to_three_and_a_half_seconds_eases_in_and_out_and_never_opens_the_cut(self):
+        # Krish, 1 Dec 2026: "only issue is these frames not lasting long enough, and not transitioning nicely at all".
         with self.assertRaisesRegex(ValueError, 'never opens the cut'):
-            ve_compile.cutaway_props(self.cut_beat(), 0, rows(12), 0, 40)
-        with self.assertRaisesRegex(ValueError, 'holds 1 to 3 s'):
-            ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 24 + FPS // 2)
-        with self.assertRaisesRegex(ValueError, 'holds 1 to 3 s'):
+            ve_compile.cutaway_props(self.cut_beat(), 0, rows(12), 0, 60)
+        with self.assertRaisesRegex(ValueError, 'holds 2 to 3.5 s'):
+            ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 24 + FPS + FPS // 2)
+        with self.assertRaisesRegex(ValueError, 'holds 2 to 3.5 s'):
             ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 24 + 4 * FPS)
+        out = ve_compile.cutaway_props(self.cut_beat(), 1, rows(12), 24, 24 + 3 * FPS)
+        self.assertEqual((out['inFrames'], out['outFrames']), (8, 10))
 
     def test_its_key_words_are_its_own(self):
         with self.assertRaisesRegex(ValueError, 'key_w names words of the beat'):
-            ve_compile.cutaway_props(self.cut_beat(keys=(9,)), 1, rows(12), 24, 60)
+            ve_compile.cutaway_props(self.cut_beat(keys=(9,)), 1, rows(12), 24, 24 + 2 * FPS)
 
     def test_no_caption_page_runs_across_a_cutaway(self):
         spoken = [r for r in rows(12) if not 24 <= r['atFrame'] < 60]

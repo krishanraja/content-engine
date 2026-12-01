@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CAPTION_FONT, HOUSE_FONTS, displayWeight, setHouseOneFace } from '../../house/geometry'
 import { textWidth } from '../../house/metrics'
 import { quietCase, quietInk, quietKey } from '../captions/styles/outfit-quiet'
-import { CUTAWAY_BOXES, lockupLayout } from './cutaway'
+import { CUTAWAY_BOXES, cutawayEase, lockupLayout } from './cutaway'
 import { EngineBeatSchema } from '../props'
 
 const page = (texts: string[], swipeIndex: number | null = null) =>
@@ -55,6 +55,24 @@ describe('the cutaway (Krish, 1 Dec 2026, of the Skool x Jack Roberts reference)
     expect(l.small + l.big).toBeLessThanOrEqual(box.height + 1)
     expect(textWidth('outfit900', l.key, l.big)).toBeLessThanOrEqual(box.width)
     expect(box.top + box.height).toBeLessThanOrEqual(1920 / 2.6)
+  })
+
+  it('holds the whole phrase: the words after the key words sit light under them', () => {
+    const box = CUTAWAY_BOXES['9:16'].lockup
+    const all = [...words, ...['that', 'you', "haven't", 'read'].map((text, i) => ({ text, atFrame: 60 + 6 * i, key: false }))]
+    const l = lockupLayout(all, box)
+    expect([l.plain, l.key, l.tail]).toEqual(['forwarding', 'AI work', "that you haven't read"])
+    expect(l.tailSize).toBeLessThan(l.big)
+    expect(l.small + l.big * 0.98 + l.tailSize * 1.15).toBeLessThanOrEqual(box.height + 1)
+  })
+
+  it('eases in and back to his face, never a hard cut (Krish, 1 Dec 2026: "not transitioning nicely at all")', () => {
+    expect(cutawayEase(100, 100, 175, 8, 10).opacity).toBeLessThan(0.5)
+    const held = cutawayEase(140, 100, 175, 8, 10)
+    expect(held.opacity).toBe(1)
+    expect(held.scale).toBeCloseTo(1, 6)
+    expect(cutawayEase(174, 100, 175, 8, 10).opacity).toBeLessThan(0.3)
+    expect(cutawayEase(100, 100, 175).opacity).toBe(1)
   })
 
   it('is a shot a beat may carry, with its lock-up', () => {

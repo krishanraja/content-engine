@@ -3291,6 +3291,40 @@
           "how": "both cases proved"
         }
       ]
+    },
+    {
+      "id": "cutaway-holds-and-eases",
+      "on": "2026-12-01",
+      "krish": "all mocks are decent - only issue is these frames not lasting long enough, and not transitioning nicely at all",
+      "asked": [
+        "A cutaway lasts long enough to take in.",
+        "A cutaway transitions in and out nicely, never a hard cut."
+      ],
+      "why": "The first metaphor cutaways held about a second on three words (\"forwarding AI work\") and cut hard in and out of his face.",
+      "means": "Ruling (Krish, 2026-12-01): a cutaway holds its whole phrase for 2 to 3.5 s, its lock-up up to 8 words (the lead, the key words heavy, the words after them light), and eases in over 8 frames and back to his face over 10 (a dissolve with a slight push), never a hard cut.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/shot-grammar.json",
+          "contains": "\"in_frames\": 8",
+          "how": "the hold, the lock-up size and the ease, with his words"
+        },
+        {
+          "file": "apps/renderer/src/engine/kit/cutaway.tsx",
+          "contains": "export function cutawayEase(",
+          "how": "the dissolve and push in and out, the three-line lock-up"
+        },
+        {
+          "file": "scripts/velib/compile.py",
+          "contains": "'inFrames': min(",
+          "how": "compile passes the ease and refuses a cutaway outside the hold"
+        },
+        {
+          "file": "tests/ve_outfit_cutaway_test.py",
+          "contains": "def test_it_holds_two_to_three_and_a_half_seconds_eases_in_and_out_and_never_opens_the_cut",
+          "how": "the hold and the ease proved"
+        }
+      ]
     }
   ]
 }
