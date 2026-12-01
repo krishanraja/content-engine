@@ -67,6 +67,13 @@ class FitsTest(unittest.TestCase):
         self.assertIsNone(fallback['motion'])
 
 
+class BankTest(unittest.TestCase):
+    def test_the_board_s_recipe_bank_is_current(self):
+        on_disk = json.loads(matcher.BANK.read_text(encoding='utf-8'))
+        self.assertEqual(on_disk, matcher.bank_index(), 'run: python scripts/ve.py match --bank')
+        self.assertIn(matcher.FALLBACK, {r['id'] for r in on_disk['recipes'] if r['rated']})
+
+
 class MatchTest(unittest.TestCase):
     def test_it_is_deterministic_and_ranks_rating_then_least_recently_used(self):
         bank = {'a': recipe('a'), 'b': recipe('b'), 'c': recipe('c', rated={'score': 9, 'by': 'Krish', 'on': '2026-11-20', 'words': 'x'})}

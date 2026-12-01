@@ -262,6 +262,9 @@ def cmd_match(args) -> int:
     then least recently used, inside the harmony rules; the fallback when none fits. --write puts the pick in
     style.recipe (with style.recipe_reason) unless the spec already names one, which is his override and is kept."""
     from velib import matcher
+    if args.bank:
+        print(f've match: wrote {matcher.write_bank()}')
+        return 0
     spec_file = spec_path_for(args.piece)
     spec = json.loads(spec_file.read_text(encoding='utf-8'))
     result = matcher.match(spec, _probes(spec, spec_file, args.take_file))
@@ -2606,8 +2609,9 @@ def main() -> int:
     p = sub.add_parser('edgecases', help='the edge-case register and the video-type by take matrix'); p.add_argument('--out'); p.set_defaults(fn=cmd_edgecases)
     p = sub.add_parser('classify', help="the piece's video-type key (config/ve/video-types.json)"); p.add_argument('piece'); p.set_defaults(fn=cmd_classify)
     p = sub.add_parser('takeprobe', help="each take's framing and ground, measured"); p.add_argument('piece'); p.add_argument('--take-file'); p.set_defaults(fn=cmd_takeprobe)
-    p = sub.add_parser('match', help='the recipe that fits the video type and the take (velib/matcher.py)'); p.add_argument('piece')
-    p.add_argument('--take-file'); p.add_argument('--write', action='store_true'); p.set_defaults(fn=cmd_match)
+    p = sub.add_parser('match', help='the recipe that fits the video type and the take (velib/matcher.py)'); p.add_argument('piece', nargs='?', default='')
+    p.add_argument('--take-file'); p.add_argument('--write', action='store_true')
+    p.add_argument('--bank', action='store_true', help='regenerate config/ve/recipe-bank.json and stop'); p.set_defaults(fn=cmd_match)
     p = sub.add_parser('qc'); p.add_argument('cut'); p.add_argument('--format', required=True); p.add_argument('--out'); p.add_argument('--props')
     p.add_argument('--publish-day', help="the piece's publish day (YYYY-MM-DD): the on-screen checks bind from config/ve/onscreen-checks.json binds_from")
     p.add_argument('--spec', help="the piece's spec: its publish day and the restarts it keeps on purpose (cuts.<id>.kept_restarts) for takes.restarts")
