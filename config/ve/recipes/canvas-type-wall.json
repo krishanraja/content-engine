@@ -39,5 +39,26 @@
   "generated_note": "Generated stills (illustration) and animation (broll) may come in and out of a cut when art-directed and clearly a metaphor (depicts: metaphor), inside its one staging; never a stand-in for a real document, sign, place or person (Ruling, Krish, 2026-11-20).",
   "description": "His wall cut away (RVM subject matte) and him standing over a full-screen ink canvas with a fine cream halftone and one giant Anton word behind him; the devices sit above his head, the captions below his chin.",
   "source": "Krish, 29 Nov 2026: \"I want one that cuts out my background and puts me over a full-screen canvas, and then I want a few where the captions intersect with my real-world head and background\" (his references; plan 2026-11-29).",
-  "sample": "Not rated yet: see it with python3 scripts/ve.py lab looks --only canvas-type-wall,canvas-type-wall-wide, then he rates it with python3 scripts/ve.py recipe rate canvas-type-wall <score> --words \"<his words>\"."
+  "sample": "Not rated yet: see it with python3 scripts/ve.py lab looks --only canvas-type-wall,canvas-type-wall-wide, then he rates it with python3 scripts/ve.py recipe rate canvas-type-wall <score> --words \"<his words>\".",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short",
+      "long"
+    ],
+    "framing": [
+      "wide",
+      "close"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "Matched by `ve match` (scripts/velib/matcher.py, config/ve/video-types.json): the stories, picture sources, cuts, take framings and grounds this recipe draws well. Framing from its tall staging: a band crosses a close face; a close anchor holds no devices (no band since 1 Dec 2026); a stage, canvas or captions-only look reframes a close take. No recipe frames a walk-and-talk take yet, so a walk gets the fallback."
+  }
 }

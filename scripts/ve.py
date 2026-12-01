@@ -220,6 +220,67 @@ def spec_path_for(piece: str) -> Path:
     sys.exit(f've: no spec in {folder} (expected ve/spec.json or creative-direction.json with schema_version 2)')
 
 
+def cmd_classify(args) -> int:
+    """`ve classify <piece>`: the piece's video-type key (config/ve/video-types.json), or the missing field named."""
+    from velib import matcher
+    spec = json.loads(spec_path_for(args.piece).read_text(encoding='utf-8'))
+    key, problems = matcher.classify(spec)
+    print(json.dumps({'key': key, 'problems': problems}, indent=2))
+    return 1 if problems else 0
+
+
+def _take_file(spec: dict, folder: Path, cut: dict) -> Path | None:
+    take = cut.get('take')
+    asset = next((a for a in spec.get('assets') or [] if a.get('id') == take), None)
+    for candidate in ([folder / 'assets' / asset['path'], folder.parent / 'assets' / asset['path']] if asset else []):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _probes(spec: dict, spec_file: Path, take_file: str | None) -> dict:
+    from velib import matcher
+    folder = spec_file.parent
+    probes = {}
+    for cut in (spec.get('cuts') or {}).values():
+        take = cut.get('take')
+        if take and take not in probes:
+            probes[take] = matcher.takeprobe(folder, take, Path(take_file) if take_file else _take_file(spec, folder, cut))
+    return probes
+
+
+def cmd_takeprobe(args) -> int:
+    """`ve takeprobe <piece>`: each take's framing (wide, close or walk) and ground (pale or dark), measured."""
+    spec_file = spec_path_for(args.piece)
+    spec = json.loads(spec_file.read_text(encoding='utf-8'))
+    print(json.dumps(_probes(spec, spec_file, args.take_file), indent=2))
+    return 0
+
+
+def cmd_match(args) -> int:
+    """`ve match <piece> [--write]`: the recipe that fits the piece's video type and its takes, ranked by Krish's ratings
+    then least recently used, inside the harmony rules; the fallback when none fits. --write puts the pick in
+    style.recipe (with style.recipe_reason) unless the spec already names one, which is his override and is kept."""
+    from velib import matcher
+    spec_file = spec_path_for(args.piece)
+    spec = json.loads(spec_file.read_text(encoding='utf-8'))
+    result = matcher.match(spec, _probes(spec, spec_file, args.take_file))
+    print(json.dumps({k: result[k] for k in ('key', 'probes', 'pick', 'reason', 'fallback', 'ranked')}, indent=2))
+    for refusal in result['refused']:
+        print(f've match: not {refusal["recipe"]}: {"; ".join(refusal["why"])}', file=sys.stderr)
+    if result['problems']:
+        return 1
+    if args.write:
+        style = spec.setdefault('style', {})
+        if style.get('recipe') and style['recipe'] != result['pick']:
+            print(f've match: style.recipe is {style["recipe"]} (kept: the spec\'s own choice wins over the match)')
+        else:
+            style['recipe'], style['recipe_reason'] = result['pick'], f've match: {result["reason"]}'
+            spec_file.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+            print(f've match: wrote style.recipe {result["pick"]} to {spec_file}')
+    return 0
+
+
 def cmd_lint(args) -> int:
     from velib.lint import lint
     spec, problems = lint(Path(args.spec))
@@ -2528,6 +2589,10 @@ def main() -> int:
     p.set_defaults(fn=cmd_fonts)
     p = sub.add_parser('start'); p.add_argument('piece'); p.set_defaults(fn=cmd_start)
     p = sub.add_parser('lint'); p.add_argument('spec'); p.set_defaults(fn=cmd_lint)
+    p = sub.add_parser('classify', help="the piece's video-type key (config/ve/video-types.json)"); p.add_argument('piece'); p.set_defaults(fn=cmd_classify)
+    p = sub.add_parser('takeprobe', help="each take's framing and ground, measured"); p.add_argument('piece'); p.add_argument('--take-file'); p.set_defaults(fn=cmd_takeprobe)
+    p = sub.add_parser('match', help='the recipe that fits the video type and the take (velib/matcher.py)'); p.add_argument('piece')
+    p.add_argument('--take-file'); p.add_argument('--write', action='store_true'); p.set_defaults(fn=cmd_match)
     p = sub.add_parser('qc'); p.add_argument('cut'); p.add_argument('--format', required=True); p.add_argument('--out'); p.add_argument('--props')
     p.add_argument('--publish-day', help="the piece's publish day (YYYY-MM-DD): the on-screen checks bind from config/ve/onscreen-checks.json binds_from")
     p.add_argument('--spec', help="the piece's spec: its publish day and the restarts it keeps on purpose (cuts.<id>.kept_restarts) for takes.restarts")

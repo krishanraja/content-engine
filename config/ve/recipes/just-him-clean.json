@@ -1,0 +1,64 @@
+{
+  "style": "just-him-clean",
+  "name": "Just him, clean",
+  "description": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on any take, walk-and-talk included.",
+  "rated": null,
+  "rated_note": "Proposed 1 Dec 2026 as the matcher's fallback; it reaches a real piece only once Krish rates or approves it (`python scripts/ve.py recipe rate just-him-clean --approved --words \"...\"`), until then `ve match` names it as the fallback awaiting his rating and ve lint refuses it as any unrated recipe.",
+  "fallback": true,
+  "motion": null,
+  "caption_themes": [
+    "outfit-quiet"
+  ],
+  "captions": {
+    "theme": "outfit-quiet",
+    "placement": {
+      "9:16": "chin",
+      "16:9": "lower"
+    }
+  },
+  "transitions": {
+    "kind": "cut"
+  },
+  "camera": {
+    "move": "none"
+  },
+  "energy": "calm",
+  "staging": "house",
+  "layout": {
+    "9:16": "house",
+    "16:9": "house"
+  },
+  "finish": {
+    "lift": true,
+    "vignette": true,
+    "glow": true
+  },
+  "generated_kinds": [
+    "illustration",
+    "broll"
+  ],
+  "source": "Krish, 29 Nov 2026 (his consultant's note): \"classy, human, and authentic as possible (and not overload it with AI-feeling visuals)\"; the just-him-outfit lab look, 1 Dec 2026.",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short",
+      "long"
+    ],
+    "framing": [
+      "wide",
+      "close",
+      "walk"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "The fallback fits every take: nothing is drawn over him but quiet captions, which the face keep-out still places."
+  },
+  "generated_note": "No device or plate of its own; a generated still or clip comes in only as a metaphor cutaway the piece names (shot cutaway, a plate look from config/ve/plate-looks.json), inside the harmony rules."
+}

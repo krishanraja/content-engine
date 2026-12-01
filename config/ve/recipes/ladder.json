@@ -38,5 +38,25 @@
   ],
   "generated_note": "Generated stills (illustration) and animation (broll) may come in and out of a cut when art-directed and clearly a metaphor (depicts: metaphor), inside its one staging; never a stand-in for a real document, sign, place or person (Ruling, Krish, 2026-11-20: generated imagery, photoreal included, is allowed when art-directed and clearly a metaphor; generated stand-ins for real documents, signs, places or people are refused). Its source cut measured no generated picture; the ruling lets a metaphor in, inside the staging.",
   "source": "lab/styles/ladder (the lab prototype he liked, 11 Nov 2026)",
-  "engine_note": "The engine version was rejected on 13 Nov 2026 (\"the motion is 10X too slow\", docs/ve/FAILURE_2026-11-13_3d-styles.md) and ve lint refuses style.motion ladder (motion.not_drawable) until its device passes; the approval is of the combination, the build still has to reach reference pace."
+  "engine_note": "The engine version was rejected on 13 Nov 2026 (\"the motion is 10X too slow\", docs/ve/FAILURE_2026-11-13_3d-styles.md) and ve lint refuses style.motion ladder (motion.not_drawable) until its device passes; the approval is of the combination, the build still has to reach reference pace.",
+  "fits": {
+    "content": [
+      "*"
+    ],
+    "sources": [
+      "take"
+    ],
+    "cuts": [
+      "short",
+      "long"
+    ],
+    "framing": [
+      "wide"
+    ],
+    "ground": [
+      "pale",
+      "dark"
+    ],
+    "why": "Matched by `ve match` (scripts/velib/matcher.py, config/ve/video-types.json): the stories, picture sources, cuts, take framings and grounds this recipe draws well. Framing from its tall staging: a band crosses a close face; a close anchor holds no devices (no band since 1 Dec 2026); a stage, canvas or captions-only look reframes a close take. No recipe frames a walk-and-talk take yet, so a walk gets the fallback."
+  }
 }
