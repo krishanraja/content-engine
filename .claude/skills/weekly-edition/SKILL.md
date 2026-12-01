@@ -1,12 +1,12 @@
 ---
 name: weekly-edition
-description: Draft makeyourmindup weekly, the one email a week that sends on Saturday at 08:00 New York, from the week's live Monday, Wednesday and Friday pieces and six to ten creative-industry news items, each checked against its primary source, then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
+description: Draft Brain Food, the one email a week that sends on Saturday at 08:00 New York, from the week's live Monday, Wednesday and Friday pieces and six to ten creative-industry news items, each checked against its primary source, then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
 ---
 
 # The weekly edition
 
 Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/DESIGN.md` and `DECISIONS.md`, approved
-with every recommendation): subscribers get one email a week, **makeyourmindup weekly**, every Saturday at 08:00 New
+with every recommendation): subscribers get one email a week, **Brain Food** (named 1 Dec 2026; the engine's folder label stays makeyourmindup weekly), every Saturday at 08:00 New
 York. It carries the week's live pieces, then the news a reader in the creative industries needs, each item checked
 against its primary source, then one line asking the reader to pass it on. content-engine produces and drafts it;
 growth's Substack step builds the Substack draft from the package and schedules it only once his press binds the
