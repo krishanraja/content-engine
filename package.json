@@ -71,6 +71,7 @@
     "vitest": "5.0.3"
   },
   "overrides": {
-    "zod": "$zod"
+    "zod": "$zod",
+    "ws": "^8.23.1"
   }
 }
