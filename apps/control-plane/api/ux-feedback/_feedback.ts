@@ -346,7 +346,7 @@ export function composeEmail(row: FeedbackRow, summary: Summary, links: { folder
   const stills = plural(summary.stills, 'still', 'stills')
   const moments = plural(summary.signals.length, 'moment you flagged', 'moments you flagged')
   const body = [
-    `Your ${row.venture_label} feedback recording, "${name}", is read: ${stills} and ${moments}. To act on it, paste the prompt below into Claude Code.`,
+    `Your ${row.venture_label} feedback recording, "${name}", is ready: ${stills} and ${moments}. To act on it, paste the prompt below into Claude Code.`,
     '',
     `Folder in Drive (Ventures > Bugs & Issues > ${row.venture_label}): ${links.folder}`,
     `Feedback file: ${links.feedback}`,

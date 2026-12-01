@@ -188,7 +188,7 @@ describe('reporting', () => {
     expect(sent).toHaveLength(1)
     expect(sent[0].subject).toBe('Ready: Heartside feedback recording, Checkout run 1 (11 stills)')
     const lead = sent[0].body.split('\n')[0]
-    expect(lead).toBe('Your Heartside feedback recording, "Checkout run 1", is read: 11 stills and 1 moment you flagged. To act on it, paste the prompt below into Claude Code.')
+    expect(lead).toBe('Your Heartside feedback recording, "Checkout run 1", is ready: 11 stills and 1 moment you flagged. To act on it, paste the prompt below into Claude Code.')
     // Ruling (Krish, 2026-12-01): no internal words in what he reads first; the prompt below may name the repository.
     const BANNED = [/\bU[1-5]\b/, /\bladder\b/i, /\bnorth star\b/i, /\breading\b/i, /\bplays?\b/i, /\bmemo\b/i,
       /\brepo(sitory)?\b/i, /\bproposals?\b/i, /\bwalls?\b/i, /\b[a-z0-9]+(-[a-z0-9]+)+\b/, /\u2014/]
