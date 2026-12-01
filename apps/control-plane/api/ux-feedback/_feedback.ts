@@ -334,20 +334,29 @@ export function composePrompt(row: FeedbackRow, summary: Summary, links: { folde
   ].join('\n')
 }
 
-/** The one email: the links first, then the prompt he can paste as it is. */
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+/** The recording's name as he gave it, without the file extension. */
+const shortName = (name: string) => name.replace(/\.(mp4|mov|m4v|webm|mkv|avi)$/i, '').trim() || name
+
+/** The one email, in the fleet's one format (Ruling, Krish, 2026-12-01: black and white, clear, actionable, high
+ *  leverage): a subject that says what is ready, a first line that says the one thing to do with it, the links each on
+ *  its own line with a plain label, then the prompt he can paste as it is. No internal words before the prompt. */
 export function composeEmail(row: FeedbackRow, summary: Summary, links: { folder: string; feedback: string; prompt: string | null }, prompt: string): { subject: string; body: string } {
+  const name = shortName(row.name)
+  const stills = plural(summary.stills, 'still', 'stills')
+  const moments = plural(summary.signals.length, 'moment you flagged', 'moments you flagged')
   const body = [
-    `Your feedback recording on ${row.venture_label}, "${row.name}", is ready: ${summary.stills} stills (${summary.images} pictures), ${summary.signals.length} moments flagged.`,
+    `Your ${row.venture_label} feedback recording, "${name}", is ready: ${stills} and ${moments}. To act on it, paste the prompt below into Claude Code.`,
     '',
-    `Folder (Ventures > Bugs & Issues > ${row.venture_label}): ${links.folder}`,
+    `Folder in Drive (Ventures > Bugs & Issues > ${row.venture_label}): ${links.folder}`,
     `Feedback file: ${links.feedback}`,
-    ...(links.prompt ? [`The prompt, in the folder: ${links.prompt}`] : []),
+    ...(links.prompt ? [`Prompt file: ${links.prompt}`] : []),
     '',
     '--- Claude Code prompt: copy from here ---',
     prompt,
     '--- end of prompt ---',
   ].join('\n')
-  return { subject: `UX feedback: ${row.venture_label}, ${row.name}`, body }
+  return { subject: `Ready: ${row.venture_label} feedback recording, ${name} (${stills})`, body }
 }
 
 export type ReportOutcome =

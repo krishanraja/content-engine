@@ -186,7 +186,14 @@ describe('reporting', () => {
     expect(prompt).toContain(fileUrl('src_ABCDEFGHIJ1'))
     expect(prompt).toContain(`0:05 friction ("can't find"), still 02`)
     expect(sent).toHaveLength(1)
-    expect(sent[0].subject).toBe('UX feedback: Heartside, Checkout run 1.mp4')
+    expect(sent[0].subject).toBe('Ready: Heartside feedback recording, Checkout run 1 (11 stills)')
+    const lead = sent[0].body.split('\n')[0]
+    expect(lead).toBe('Your Heartside feedback recording, "Checkout run 1", is ready: 11 stills and 1 moment you flagged. To act on it, paste the prompt below into Claude Code.')
+    // Ruling (Krish, 2026-12-01): no internal words in what he reads first; the prompt below may name the repository.
+    const BANNED = [/\bU[1-5]\b/, /\bladder\b/i, /\bnorth star\b/i, /\breading\b/i, /\bplays?\b/i, /\bmemo\b/i,
+      /\brepo(sitory)?\b/i, /\bproposals?\b/i, /\bwalls?\b/i, /\b[a-z0-9]+(-[a-z0-9]+)+\b/, /\u2014/]
+    for (const text of [sent[0].subject, lead]) for (const word of BANNED) expect(text).not.toMatch(word)
+    expect(sent[0].body.indexOf('krishanraja/heartside')).toBeGreaterThan(sent[0].body.indexOf('--- Claude Code prompt: copy from here ---'))
     expect(sent[0].body).toContain('Ventures > Bugs & Issues > Heartside')
     expect(sent[0].body).toContain(fileUrl('prompt_ABCDEFGHIJ'))
     expect(sent[0].body).toContain(prompt)
