@@ -672,7 +672,7 @@
         "id": "cutaway-notmyjob-pass",
         "cut": "short",
         "kind": "spec",
-        "title": "Test clip: his face, a tactile-metaphor cutaway on \"forwarding AI work\" (a line of ceramic office figurines passing a smouldering envelope hand to hand, none of them looking at it), back to his face",
+        "title": "Krish's pick (1 Dec 2026, \"envelope\"): his face, a tactile-metaphor cutaway on \"forwarding AI work\" (a line of ceramic office figurines passing a smouldering envelope hand to hand, none of them looking at it), back to his face",
         "override": {
           "style.layout.mode": "house",
           "style.captions.theme": "outfit-quiet",
@@ -740,83 +740,6 @@
               "licence": "generated",
               "tool": "higgsfield seedance_2_5 from a gpt_image_2_6 still",
               "job_id": "3bfafcdc-4a52-4fcd-994e-e1a71ea8a564",
-              "depicts": "metaphor"
-            }
-          ]
-        }
-      },
-      {
-        "id": "cutaway-notmyjob-whistle",
-        "cut": "short",
-        "kind": "spec",
-        "title": "Test clip: his face, a tactile-metaphor cutaway on \"forwarding AI work\" (a ceramic office worker whistling with his back to a stack of burning envelopes), back to his face",
-        "override": {
-          "style.layout.mode": "house",
-          "style.captions.theme": "outfit-quiet",
-          "style.captions.placement": "chin",
-          "style.finish": {
-            "lift": true,
-            "vignette": true,
-            "glow": true
-          },
-          "style.layout.one_typeface": true,
-          "style.plates": {
-            "look": "tactile-metaphor",
-            "reason": "a behaviour with nothing real to show"
-          }
-        },
-        "takes": [
-          "wide-1129"
-        ],
-        "sample": null,
-        "cutaway": {
-          "beat": "proof",
-          "from_w": 24,
-          "to_w": 30,
-          "key_w": [
-            25,
-            26
-          ],
-          "point": "Habit two acted out as a metaphor: work passed on unread, nobody looking at the fire",
-          "objects": [
-            {
-              "obj": "scene",
-              "device": "scene_plate",
-              "meaning": "habit two as a metaphor: a ceramic office worker whistling with his back to a stack of burning envelopes",
-              "params": {
-                "shots": [
-                  {
-                    "src": "plates/notmyjob-whistle.mp4",
-                    "kind": "video",
-                    "width": 1080,
-                    "height": 1920,
-                    "from_s": 0.8
-                  }
-                ],
-                "camera": "still",
-                "full": true,
-                "grade": "none"
-              }
-            }
-          ],
-          "events": [
-            {
-              "at_w": 24,
-              "obj": "scene",
-              "verb": "enter",
-              "to_state": "0"
-            }
-          ],
-          "assets": [
-            {
-              "id": "notmyjob-whistle",
-              "kind": "broll",
-              "origin": "generated",
-              "path": "plates/notmyjob-whistle.mp4",
-              "sha256": "3ebbbb7d55f4746b3f37588e9fcb70228e45cbe73940881172d1eaf0b1cd460a",
-              "licence": "generated",
-              "tool": "higgsfield seedance_2_5 from a gpt_image_2_6 still",
-              "job_id": "00bc89bd-1457-4039-95c9-7ab05b8c62c6",
               "depicts": "metaphor"
             }
           ]

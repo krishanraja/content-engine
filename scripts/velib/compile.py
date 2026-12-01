@@ -1117,15 +1117,15 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
             props['layout']['framing'] = framed
             if report is not None:
                 report['framing'] = framed
-            # On a close cut every band below his hair crosses his face, so a band caption goes to the upper band (a depth
-            # caption sets its own lines round his head); the anchor's devices then sit under it (kit/staging.ts).
+            # On a close cut every band below his hair crosses his face, so a band caption goes to the upper band, and on a
+            # close anchor (full frame since 1 Dec 2026, no band) under his chin (a depth caption sets its own lines).
             from . import depth_captions as _depth_captions, keepout as _keepout  # noqa: PLC0415
+            to = _keepout.close_caption_placement(layout)
             if framed == 'close' and not _depth_captions.is_depth(props.get('captionTheme')) \
-                    and props.get('captionPlacement') != _keepout.CLOSE_CAPTION_PLACEMENT:
+                    and props.get('captionPlacement') != to:
                 if report is not None:
-                    report['caption_placement_moved'] = {'from': props.get('captionPlacement') or 'lower',
-                                                         'to': _keepout.CLOSE_CAPTION_PLACEMENT}
-                props['captionPlacement'] = _keepout.CLOSE_CAPTION_PLACEMENT
+                    report['caption_placement_moved'] = {'from': props.get('captionPlacement') or 'lower', 'to': to}
+                props['captionPlacement'] = to
         # A cut whose every beat carries its shot type is drawn by the shot grammar (Ruling, Krish, 2026-11-20: one staging
         # per cut): its graphics-only beats stay in the staging's panel with his face on screen, except an anchor cut's plates.
         if cut['beats'] and all(b.get('shot') for b in cut['beats']):

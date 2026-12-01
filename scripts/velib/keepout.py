@@ -58,19 +58,26 @@ CLOSE = {
     ('stage', '9:16'): ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280), (60, 280, 800, 853 - 24 - 280)),
     # anchor: lowered CLOSE_ANCHOR_TOP so his chin clears the platforms' bottom band (y 1320), the devices in the ink above
     # his hair (29 Nov 2026 fix: it was lowered 500 px, and 760 px under the upper band, his chin at y 1450 to 1600).
-    ('anchor', '9:16'): ((0, 430, 1080, 1920), (60, 280, 960, 150), (60, 280, 960, 150)),
+    ('anchor', '9:16'): ((0, 0, 1080, 1920), (60, 280, 960, 0), (60, 280, 960, 0)),
 }
-CLOSE_ANCHOR_TOP = 430
-CLOSE_ANCHOR_FEATHER_TOP = 0.14   # kit/staging.ts closeGeometry: feather { top: 0.14 }
+CLOSE_ANCHOR_TOP = 0   # Ruling, Krish, 2026-12-01: "remove the band" (kit/staging.ts)
+CLOSE_ANCHOR_FEATHER_TOP = 0   # kit/staging.ts closeGeometry: no feather since the take fills the frame (1 Dec 2026)
 # Anchor close under the upper caption band: the band takes the ink above his hair, so the devices' region is cut to
 # nothing (kit/staging.ts clearOfCaptions) and a beat that puts devices there is refused (apply), never drawn over him.
-CLOSE_ANCHOR_UP = ((0, 430, 1080, 1920), (60, 280, 960, 0), (60, 280, 960, 0))
+CLOSE_ANCHOR_UP = ((0, 0, 1080, 1920), (60, 280, 960, 0), (60, 280, 960, 0))
 # The platforms' bottom band on a tall cut (config/channel-safe-zones.json, Instagram's handle and caption): his chin
 # clears it on a close anchor (tests/ve_depth_captions_test.py).
 BOTTOM_BAND_TOP = 1320
 CLOSE_CUTOUT = {('canvas', '9:16'): (60, 290, 960, 480), ('stage', '9:16'): (60, 280, 800, 900 - 280)}
-# A band caption on a close cut goes to the upper band (velib/compile.py): every lower band crosses his face there.
+# A band caption on a close cut goes to the upper band (velib/compile.py): every lower band crosses his face there. A close
+# anchor draws his face from the top of the frame since 1 Dec 2026 (no band), so the upper band would cross his eyes: its
+# captions go under his chin instead (kit/captions REGIONS chin, y 1136 to 1304).
 CLOSE_CAPTION_PLACEMENT = 'upper'
+CLOSE_ANCHOR_CAPTION_PLACEMENT = 'chin'
+
+
+def close_caption_placement(mode: str | None) -> str:
+    return CLOSE_ANCHOR_CAPTION_PLACEMENT if mode == 'anchor' else CLOSE_CAPTION_PLACEMENT
 # SPLIT (layouts/splitGeometry.ts SPLIT_SEAM_Y): his take fills the camera band under the seam, cropped by its object
 # position (no face lift). WINDOW (layouts/index.ts windowCameraBox): his take shrinks into the window box.
 SPLIT_SEAM_Y = 760

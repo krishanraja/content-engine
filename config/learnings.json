@@ -3325,6 +3325,41 @@
           "how": "the hold and the ease proved"
         }
       ]
+    },
+    {
+      "id": "dip-through-dark-and-no-band",
+      "on": "2026-12-01",
+      "krish": "envelope, dip through dark, remove the band, go",
+      "asked": [
+        "The envelope passed along is the cutaway for \"forwarding AI work\".",
+        "A cutaway dips through dark in and out.",
+        "No dark band across the top of a close-up cut."
+      ],
+      "why": "The eased cutaway dissolved his face through the plate (a double exposure), and a close anchor cut lowered his take 430 px, leaving an ink band across the top of the frame.",
+      "means": "Ruling (Krish, 2026-12-01): a cutaway dips through dark: his face goes to ink, then the plate rises out of it, and back the same way, never seen through each other. A close anchor draws his take from the top of the frame, no band; its captions go under his chin and it holds no devices over him.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "apps/renderer/src/engine/kit/cutaway.tsx",
+          "contains": "dip through dark",
+          "how": "the ink layer then the plate, in and out"
+        },
+        {
+          "file": "apps/renderer/src/engine/kit/staging.ts",
+          "contains": "export const CLOSE_ANCHOR_TOP = 0",
+          "how": "the close anchor full frame"
+        },
+        {
+          "file": "scripts/velib/keepout.py",
+          "contains": "CLOSE_ANCHOR_CAPTION_PLACEMENT = 'chin'",
+          "how": "captions under his chin on a close anchor"
+        },
+        {
+          "file": "tests/ve_depth_captions_test.py",
+          "contains": "def test_no_band_and_no_device_region_over_him",
+          "how": "no band proved"
+        }
+      ]
     }
   ]
 }

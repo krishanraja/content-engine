@@ -175,19 +175,18 @@ export function stagingGeometry(mode: Staging, aspect: Aspect, placement: Placem
  *  - canvas: his cut-out at about 0.57 of the frame's width, anchored bottom centre (his hair near y 905, his chin near
  *    y 1300 on that take); the devices above his head (y 290 to 770); his sides fade out.
  *  - stage: his corner cut-out shrunk the same way, bottom right; the devices beside and above him.
- *  - anchor: his face is still the frame, lowered 430 px so there is room above his head and his chin still clears the
- *    platforms' bottom band (config/channel-safe-zones.json, Instagram's handle and caption from y 1320): on the 28 Nov
- *    take his face box reaches 0.51 of the take's height at most, drawn at y 1315 (29 Nov 2026 fix: lowered 500 px, and
- *    760 px under the upper band, his mouth and chin sat at y 1450 to 1600, under Instagram's caption). His hair reaches
- *    0.104 of the take's height, so it starts near y 458; the devices sit in the ink above it (y 280 to 430). Under the
- *    upper caption band there is no room left for devices above his hair: the region is cut to nothing and compile
- *    refuses a beat that puts devices there (velib/keepout.py), never drawing them over him. His wall fades into the ink
- *    over the top 14% of his box and his matted subject is drawn whole over it (FormatMaster), so his hair is never
- *    faded. No prop box.
- *  Compile moves a band caption to the upper band on a close cut (velib/compile.py), since every lower band crosses his
- *  face there. */
-/** Where a close anchor's take box starts: his chin clears the platforms' bottom band (y 1320). velib/keepout.py CLOSE. */
-export const CLOSE_ANCHOR_TOP = 430
+ *  - anchor: his face is the frame, drawn from the top of the frame with no ink above it (Ruling, Krish, 2026-12-01:
+ *    "remove the band"; from 29 Nov to 1 Dec it was lowered 430 px, which drew a dark band across the top). His chin on
+ *    the 28 Nov take reaches about y 1080, clear of the platforms' bottom band (y 1320). No device region and no prop box:
+ *    compile refuses a beat that puts devices over him (velib/keepout.py), and his captions go under his chin.
+ *  Compile moves a band caption to the upper band on a close canvas or stage cut and under his chin on a close anchor
+ *  (velib/compile.py, velib/keepout.py close_caption_placement), since every lower band crosses his face there. */
+/** Where a close anchor's take box starts: at the top of the frame (Ruling, Krish, 2026-12-01: "remove the band"). It was
+ *  lowered 430 px to leave ink above his head for devices and a behind line, which drew a dark band across the top of a
+ *  close cut; since 1 Dec a depth caption with no room above his hair goes in front (velib/depth_captions.py), so the room
+ *  is no longer needed. Drawn full frame, his chin on the 28 Nov take reaches about y 980, clear of the platforms' bottom
+ *  band (y 1320). velib/keepout.py CLOSE. */
+export const CLOSE_ANCHOR_TOP = 0
 
 function closeGeometry(mode: 'canvas' | 'stage' | 'anchor', placement: Placement, themed: boolean, cutout: boolean): StagingGeometry {
   const aspect = '9:16'
@@ -204,9 +203,11 @@ function closeGeometry(mode: 'canvas' | 'stage' | 'anchor', placement: Placement
       corner: { left: take.left + 40, top: 1290, width: 1080 - take.left - 40, height: 1920 - 1290, radius: '56px 0 0 0' },
       region: clearOfCaptions({ left: 60, top: 280, width: 800, height: bottom - 280 }, aspect, placement, themed) }
   }
-  const r = clearOfCaptions({ left: 60, top: 280, width: 960, height: CLOSE_ANCHOR_TOP - 280 }, aspect, placement, themed)
+  // No room above his head on a close anchor: the region is cut to nothing and compile refuses a beat that puts devices
+  // there (velib/keepout.py), never drawing them over him.
+  const r = { left: 60, top: 280, width: 960, height: 0 }
   return { take: { left: 0, top: CLOSE_ANCHOR_TOP, width: 1080, height: 1920, radius: 0, border: false },
-    panel: { ...r, height: 0, radius: '0' }, region: r, rises: false, feather: { top: 0.14 } }
+    panel: { ...r, radius: '0' }, region: r, rises: false }
 }
 
 /** The CSS mask that fades a take box's edges (StagingGeometry.feather): one gradient per axis, intersected. */

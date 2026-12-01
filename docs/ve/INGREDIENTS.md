@@ -272,6 +272,10 @@ motion styles, then a metaphor plate.
   transitioning nicely at all"): 2 to 3.5 s on its whole phrase, its lock-up up to 8 words in three lines (the lead light,
   the key words heavy, the words after them light and smaller), easing in over 8 frames and back to his face over 10, a
   dissolve with a slight push (`config/ve/shot-grammar.json` cutaway). Learning `cutaway-holds-and-eases`.
+- **It dips through dark, and a close anchor has no band** (Ruling, Krish, 2026-12-01: "envelope, dip through dark,
+  remove the band"): the ease takes his face down to ink and raises the plate out of it, and back the same way, never a
+  double exposure. A close anchor draws his take from the top of the frame (it was lowered 430 px, leaving an ink band),
+  its captions under his chin. Learning `dip-through-dark-and-no-band`.
 
 ## The three styles from his own cuts
 
