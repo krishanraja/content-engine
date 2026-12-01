@@ -3228,6 +3228,41 @@
           "how": "the render refusal proved on the v5 fixture"
         }
       ]
+    },
+    {
+      "id": "harmony-class-minimalism",
+      "on": "2026-12-01",
+      "krish": "OK, just make sure that caption, animation and motion treatments are all liquid, inline with the script, agreed style template and how the video is shot. I want everything to look good together and not a sheperds pie of crap (huge caption animations with 3D visuals on top etc). Make sure there is are class, minimalism and visual impact rules in play at all times",
+      "asked": [
+        "Caption, animation and motion treatments work together, in line with the script, the agreed style template and how the video is shot.",
+        "Never huge caption animations with 3D visuals on top.",
+        "Class, minimalism and visual impact rules in play at all times."
+      ],
+      "why": "The 1 Dec slate stacked loud caption styles, data devices and generated 3D objects in the same cuts, and no check weighed a caption style against the pictures beneath it.",
+      "means": "Ruling (Krish, 2026-12-01): every caption style is weighed quiet or loud and every 3D, photoreal or full-frame device and motion style is listed as heavy; ve lint refuses a loud caption style on a cut with heavy pictures or a plate look of its own, and two heavy pictures on one beat, for pieces published from 2 Dec 2026 and every lab piece. Still to come with the edge-case matrix: quiet captions only on a walk-and-talk take.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/harmony.json",
+          "contains": "\"one_loud_thing\"",
+          "how": "the weights, the heavy lists and the two rules in his words"
+        },
+        {
+          "file": "scripts/velib/harmony.py",
+          "contains": "def check(",
+          "how": "the two refusals"
+        },
+        {
+          "file": "scripts/velib/lint.py",
+          "contains": "harmony.lints(spec)",
+          "how": "ve lint runs them on every spec"
+        },
+        {
+          "file": "tests/ve_harmony_test.py",
+          "contains": "def test_huge_captions_never_sit_on_3d_pictures",
+          "how": "the refusal proved, every caption style weighed against the contract"
+        }
+      ]
     }
   ]
 }

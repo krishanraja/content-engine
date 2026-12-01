@@ -226,6 +226,38 @@ test clip is `cutaway-forwarding` on the wide take: "number two," on his face, t
 email card, `Fwd: AI work`, typing his own words and sent as "forwarded"), back to his face for "that you haven't read".
 A lab look's `cutaway` and `motion` blocks (`scripts/velib/lab.py`) put back exactly one device, on verbs its device draws.
 
+## Class, minimalism and visual impact (1 Dec 2026)
+
+Krish, 1 Dec 2026: "make sure that caption, animation and motion treatments are all liquid, inline with the script,
+agreed style template and how the video is shot. I want everything to look good together and not a sheperds pie of
+crap (huge caption animations with 3D visuals on top etc)". `ve lint` checks every cut against
+`config/ve/harmony.json` (`scripts/velib/harmony.py`), for pieces published from 2 Dec 2026 and every lab piece:
+
+| Rule | What it refuses |
+|---|---|
+| `harmony.one_loud_thing` | a loud caption style (big type that slams, punches, snaps, flips or rolls) on a cut with heavy pictures: a 3D, photoreal or full-frame device, a heavy motion style, or a plate look of its own. Big type is the picture on a flat cut (his AI music cut), never on a 3D one |
+| `harmony.one_heavy_a_beat` | two heavy pictures on one beat: one hero picture at a time |
+
+Every caption style is weighed quiet or loud, and every heavy device and motion style is listed, in that file; a new
+caption style is refused until it is weighed (the test checks the list against the contract). The weights are a first
+reading of each style's description and are his to change. Still to come with the edge-case matrix: a walk-and-talk
+take takes only a quiet caption style.
+
+## Plate looks: how a generated picture is made (1 Dec 2026)
+
+A generated plate (a cutaway's hero object, a metaphor scene) takes one look from `config/ve/plate-looks.json`, named
+with `style.plates.look`; `ve brief` stamps the look's rules and prompt into every plate brief and card, so no maker is
+briefed by hand. A look is a style, never a subject: each beat's picture is made fresh from its own point.
+
+| Look | When | From |
+|---|---|---|
+| `hand-and-phone` (default) | a phrase about using a phone or an app | the signed design lock, read from `config/ve/design-lock.json` |
+| `tactile-metaphor` | a behaviour, feeling or consequence with nothing real to show, acted out by ceramic, paper, glass, jade or marble objects on ink | Krish, 1 Dec 2026: "I like the ones i have screen shotted"; never a mock-up of an email, app, checklist or table |
+
+The same file holds the order a beat's tool is tried in (Krish, 1 Dec 2026: "Not all animations have to be 3D, we
+should think about the best way to bring the story to life at all times"): just him, real evidence, his proven 2D
+motion styles, then a metaphor plate.
+
 ## The three styles from his own cuts
 
 Krish, 2026-11-13: "I want an array of animated motion caption styles available in the engine, decoupled from the

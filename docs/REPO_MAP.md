@@ -5198,6 +5198,21 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 
 - `const mintWord: Draw`
 
+### `apps/renderer/src/engine/captions/styles/outfit-quiet.tsx`
+
+- `const OUTFIT_SIZE`
+- `const OUTFIT_SLANT_DEG`
+- `function quietCase(text: string): string`
+- `function quietKey(page: Page): number`
+- `const QUIET_GLOW`
+- `function quietInk(tokens: EngineRenderProps['tokens'], tone: Page['tone']): { color: string; textShadow: string }`
+- `function quietSize(words: string[], key: number, width: number, aspect: EngineRenderProps['aspect']): number`
+- `const QUIET_SEAM_SHARE`
+- `function quietBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>)`
+- `const outfitQuiet: Draw`
+- `const QUIET_THEMES`
+- `const selfLit = (theme: string | undefined) =>`
+
 ### `apps/renderer/src/engine/captions/styles/rack-focus.tsx`
 
 - `const rackFocus: Draw`
@@ -6232,6 +6247,14 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function echoGridLayout(width: number, height: number, aspect: '9:16' | '16:9', frame: number)`
 - `function canvasHeadY(take: { top: number; height: number }, face: { top: number; height: number } | undefined): number`
 - `function CanvasGround({ ground, tokens, width, height, frame, headY }: { ground: Ground | undefined; tokens: EngineToke…`
+
+### `apps/renderer/src/engine/kit/cutaway.tsx`
+
+- `const CUTAWAY_BOXES: Record<EngineRenderProps['aspect'], { lockup: Box; object: Box }>`
+- `const CUTAWAY_SLANT_DEG`
+- `const ENTER_LANDED`
+- `function lockupLayout(words: NonNullable<EngineBeat['cutaway']>['words'], box: Box)`
+- `function CutawayLayer({ props, beat, frame, objects }: { props: EngineRenderProps; beat: EngineBeat; frame: number; obj…`
 
 ### `apps/renderer/src/engine/kit/depth.ts`
 
