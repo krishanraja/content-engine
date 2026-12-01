@@ -337,52 +337,6 @@
             "label": "Writing incentives",
             "strength": "inferred"
           }
-        ],
-        "images": [
-          {
-            "src": "doc-spotify-streams.png",
-            "crop": {
-              "left": 145,
-              "top": 862,
-              "width": 875,
-              "height": 150,
-              "sourceWidth": 1800,
-              "sourceHeight": 3000
-            }
-          },
-          {
-            "src": "doc-fortune.png",
-            "crop": {
-              "left": 210,
-              "top": 2540,
-              "width": 1450,
-              "height": 160,
-              "sourceWidth": 1800,
-              "sourceHeight": 3000
-            }
-          },
-          {
-            "src": "doc-goldfish-claim.png",
-            "crop": {
-              "left": 170,
-              "top": 280,
-              "width": 1460,
-              "height": 240,
-              "sourceWidth": 1800,
-              "sourceHeight": 3000
-            }
-          },
-          {
-            "src": "doc-spotify-streams.png",
-            "crop": {
-              "left": 74,
-              "top": 474,
-              "width": 785,
-              "height": 204,
-              "sourceWidth": 1800,
-              "sourceHeight": 3000
-            }
-          }
         ]
       },
       "persist": {
