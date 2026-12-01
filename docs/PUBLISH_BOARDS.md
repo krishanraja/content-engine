@@ -865,6 +865,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
     Teleprompter try) is set aside before the approval is checked (`asWritten`), so Tue 17's `picks/tue-scripts-words`,
     held, still counts. A `send` written by anyone else is still refused.
 
+- **1.37.0 (1 Dec 2026)** adds `model.week_prompt` (`weekPrompt` in `_weekModel.ts`): the whole week's Claude production prompt (`action`), every item whose next action is its Claude production prompt with that PromptAction itself, in the order it is due (`order`), and what is not a session's to do (`waiting`: his presses, Growth's posting). Null when no item waits on a Claude session.
 - **1.36.0 (1 Dec 2026)** adds `path.style.recipe`: the video template (a ve recipe Krish rated or approved, `config/ve/recipe-bank.json`) that `ve match` picked from the piece's video type and its takes, recommended with its reason, and every other rated template. Its pick press is `op: style` with `choose.path: recipe` (`{piece_id, recipe}` saved to `meta.style.recipe`); it stays on the piece after a take is recorded, when the other picks have gone. ve match keeps his pick.
 - **1.35.1 (26 Nov 2026)** changes only a description: the post folder's, which says content-engine makes every asset
   and Growth posts it (Ruling, Krish, 2026-11-26). No field is added, removed or retyped.
@@ -1494,6 +1495,8 @@ if I ran four separate sessions on one piece of content, it would know where eve
 generates the visual assets from cards; Claude writes the words, arbitrates the standards and checks what Codex returns) and
 where a lesson goes (`LEARNING_RULE`: a failure, defect or best practice goes to `record_harness_observation` for the
 internal-auditor; only his preference or inspiration goes to `report_to_taste_engine`).
+
+**The week's prompt (1 Dec 2026, contract 1.37.0).** `weekPrompt(monday, model)` in `apps/control-plane/api/board/_weekModel.ts` joins every item's own Claude production prompt, word for word and in the order it is due, into one prompt for the whole week, so each part keeps its `writeBack`, its `decisionsText` and the notes `withSavedNotes` put in it; the view carries it and the ordered PromptActions as `model.week_prompt`, and Control Centre wraps that text without re-authoring the craft.
 
 **What a copied prompt says.** Every Claude and Growth prompt on the view ends with one instruction
 (`apps/control-plane/api/board/_writeBack.ts`, `writeBack`; a Perplexity prompt does not, it is not a session). It names
