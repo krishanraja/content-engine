@@ -1,0 +1,18 @@
+{
+  "_about": "How compile picks the colour a caption is read in from the ground under it (scripts/velib/caption_tone.py; 30 Nov 2026 plan, \"text colour is chosen from the background, so dark text on his pale wall and cream on night or dark grounds\"). For each page of a theme below, and each role of a depth caption page, his take's own pixels behind the box are read on frames_per_page frames, at read_scale of their size; ink is chosen when its contrast against the ground (the ink_percentile of its luminance) beats cream's (the cream_percentile), else cream; both are the median since 1 Dec 2026, when the 90th and 10th let his raised hand and the wall edge pick ink over his grey sweater. The glow round the letters carries the outliers. Brand palette only: ink #0C1512 and cream #F4EFE4; mint is never the colour a word is read in.",
+  "set": "2026-12-01",
+  "themes": ["outfit-quiet"],
+  "frames_per_page": 3,
+  "read_scale": 0.25,
+  "cream_percentile": 50,
+  "ink_percentile": 50,
+  "band_width_share": 0.7,
+  "grid_px": 6,
+  "cut_out_stagings": ["stage", "canvas"],
+  "cut_out_why": "What is behind a caption is what the staging draws there: his take's own pixel where it shows his take uncut, else the staging's ink (band's panel above the seam). Stage and canvas cut him out of his wall over ink or a designed ground, so there the ground is dark (his body, a grey or dark top on the lab takes, reads as dark too).",
+  "seam_height_share": 0.55,
+  "seam_why": "On the seam placement (band's caption on the seam between panel and face) outfit-quiet sets its words in the top 55% of the seam box, on the ink panel above the seam at y 1000, never straddling the hairline half on ink and half on his wall (1 Dec 2026, motion-band frames).",
+  "band_width_why": "A caption theme's band is wider than its words (outfit-quiet centres two or three words in it): the middle 70% is the ground they sit on.",
+  "min_contrast": 4.5,
+  "min_contrast_why": "The floor the finished caption is checked against on its rendered frames (letters against the pixels round them, glow included): WCAG AA for body text."
+}

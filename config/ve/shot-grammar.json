@@ -13,13 +13,16 @@
   "body_shots": {"band": "band", "pillar": "band", "stage": "stage", "anchor": "anchor", "canvas": "canvas"},
   "transitions": {
     "_about": "from -> the shots it may hand to (the study's transition matrix). 'staging' is the cut's own body shot; 'plate' only on an anchor cut.",
-    "staging": ["staging", "plate", "number", "chapter", "title", "end"],
+    "staging": ["staging", "plate", "number", "chapter", "title", "end", "cutaway"],
     "plate": ["staging", "plate", "end"],
+    "cutaway": ["staging", "end"],
     "title": ["staging"],
     "number": ["staging", "end"],
     "chapter": ["staging", "end"],
     "end": []
   },
+  "cutaway": {"min_s": 1.0, "max_s": 3.0, "devices": 1, "max_lockup_words": 6,
+              "from": "Krish, 1 Dec 2026, of the Skool x Jack Roberts reference (\"I quite like them for a lot of reasons\"): the face shot cuts away to a full frame for one phrase, 1 to 3 s, a dark grainy ground, the phrase as a lock-up on top and ONE object in the middle acting the words out, then a hard cut back to his face. A cutaway is its own beat on the phrase's word timings; it is left out of the face runs and switches (it is the reference's rhythm, face then cutaway then face) and still counts against his face share."},
   "face_share_min": {"staged": 0.90, "anchor_with_plates_overall": 0.45,
                      "from": "good cuts 91 to 97.5%; eating its own jobs, with plates, 48%; rejected Tue 17 56%, Wed 18 63%"},
   "face_run_min_s": {"value": 4.0, "from": "eating its own jobs' shortest no-face block 4 s; Tue 17 had four 1 s no-face runs"},

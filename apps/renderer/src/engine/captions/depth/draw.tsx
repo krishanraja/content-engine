@@ -2,6 +2,8 @@ import React from 'react'
 import type { EngineRenderProps } from '../../props'
 import type { DepthThemeName } from '../names'
 import { F, LIFT, clamp, clean, livePage, outCubic, scale, settle, since, textWidth, type Aspect, type Box, type Face, type Page } from '../kit'
+import { CAPTION_FONT } from '../../../house/geometry'
+import { OUTFIT_SLANT_DEG, quietCase, quietInk, quietKey } from '../styles/outfit-quiet'
 import { exitProgress, exitStart, root, wrap, type Draw } from '../draw'
 
 /** The shared kit of the depth caption styles (29 Nov 2026): big type partly behind his head and partly in front of him.
@@ -18,10 +20,12 @@ import { exitProgress, exitStart, root, wrap, type Draw } from '../draw'
  *  hard mint offset over his pale real wall, cream over the ink a close anchor fades his wall into, or a canvas ground. */
 
 export type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'
-export type Role = { words: number[]; box: Box; ground?: 'pale' | 'dark' | undefined }
+export type Role = { words: number[]; box: Box; ground?: 'pale' | 'dark' | undefined; tone?: 'ink' | 'cream' | undefined }
 export type Roles = { [K in RoleName]?: Role | undefined }
-/** How a role is set: Anton capitals, Fraunces italic, small Archivo capitals, or Archivo capitals on a chip. */
-export type Look = 'anton' | 'serif' | 'kicker' | 'chip'
+/** How a role is set: Anton capitals, Fraunces italic, small Archivo capitals, Archivo capitals on a chip, or his caption
+ *  face (Ruling, Krish, 2026-12-01: captions in Outfit), lower case as said: Outfit Black behind him (`outfitBlack`) and
+ *  Outfit Regular in front with the page's key word Black and slanted (`outfit`). */
+export type Look = 'anton' | 'serif' | 'kicker' | 'chip' | 'outfit' | 'outfitBlack'
 
 export interface DepthDesign {
   name: DepthThemeName
@@ -57,6 +61,8 @@ const SET: Record<Look, { face: Face; caps: boolean; lh: number; gap: number }> 
   serif: { face: 'frauncesItalic', caps: false, lh: 1.02, gap: 0.24 },
   kicker: { face: 'archivo700', caps: true, lh: 1.1, gap: 0.32 },
   chip: { face: 'archivo900', caps: true, lh: 1, gap: 0.26 },
+  outfit: { face: 'outfit400', caps: false, lh: 1.05, gap: 0.24 },
+  outfitBlack: { face: 'outfit900', caps: false, lh: 0.95, gap: 0.22 },
 }
 
 /** The largest size at which a role's words fit its box, wrapped greedily (no word split), and the rows. */
@@ -97,14 +103,20 @@ export function behindInk(props: Pick<EngineRenderProps, 'layout' | 'tokens'>, r
 function roleView(props: EngineRenderProps, page: Page, role: Role, look: Look, layer: 'behind' | 'front', frame: number,
   name: RoleName): React.ReactElement {
   const { tokens } = props
-  const texts = role.words.map((i) => look === 'serif' ? clean(page.words[i]!.text) : clean(page.words[i]!.text).toUpperCase())
+  const said = look === 'outfit' || look === 'outfitBlack'
+  const texts = role.words.map((i) => look === 'serif' ? clean(page.words[i]!.text) : said ? quietCase(page.words[i]!.text) : clean(page.words[i]!.text).toUpperCase())
+  const key = said ? quietKey(page) : -1
   const { size, rows, gap, lh } = setRole(texts, role.box, look, props.aspect)
   const drop = Math.max(4, Math.round(size * (look === 'serif' ? 0.03 : 0.04)))
   const glow = props.finish?.glow && look === 'serif'
     ? `, 0 0 ${Math.round(size * 0.16)}px color-mix(in srgb, ${tokens.cream} 40%, transparent)` : ''
-  const ink = layer === 'behind' ? behindInk(props, role, drop, glow)
+  // His caption face reads its colour from the ground measured under the role (role.tone, velib/caption_tone.py), with
+  // the quiet glow and no offset; the other looks keep their own rules.
+  const ink = said ? quietInk(tokens, role.tone ?? (layer === 'behind' ? (behindGround(props, role) === 'pale' ? 'ink' : 'cream') : 'cream'))
+    : layer === 'behind' ? behindInk(props, role, drop, glow)
     : look === 'chip' ? { color: tokens.ink } : { color: tokens.cream, textShadow: `${LIFT}${glow}` }
-  const face = look === 'serif' ? { fontFamily: F.dek, fontStyle: 'italic' as const, fontWeight: 500, letterSpacing: '-0.02em' }
+  const face = said ? { fontFamily: CAPTION_FONT, fontWeight: look === 'outfitBlack' ? 900 : 400, letterSpacing: look === 'outfitBlack' ? '-0.02em' : '0' }
+    : look === 'serif' ? { fontFamily: F.dek, fontStyle: 'italic' as const, fontWeight: 500, letterSpacing: '-0.02em' }
     : look === 'anton' ? { fontFamily: F.display, fontWeight: 400, letterSpacing: '0' }
       : { fontFamily: F.structure, fontWeight: look === 'chip' ? 900 : 700, letterSpacing: look === 'kicker' ? '0.08em' : '0.02em' }
   const word = (j: number) => {
@@ -112,7 +124,11 @@ function roleView(props: EngineRenderProps, page: Page, role: Role, look: Look, 
     if (frame < w.atFrame - 1) return <span key={i} style={{ visibility: 'hidden' }}>{texts[j]}</span>
     const t = since(frame, w.atFrame, props.fps) / 0.2
     const move = layer === 'behind' ? `scale(${settle(t).toFixed(4)})` : `translateY(${((1 - outCubic(t)) * size * 0.12).toFixed(2)}px)`
-    return <span key={i} style={{ display: 'inline-block', opacity: clamp(t * 3), transform: move }}>{texts[j]}</span>
+    // The key word in his caption face is Black and slanted 10 degrees (Outfit has no italic); weight and slant, never a colour.
+    const keyed = said && i === key
+    // His caption face is whole on the word's own frame, as outfit-quiet is, so a word reads the frame it is said.
+    return <span key={i} data-depth-key={keyed || undefined} style={{ display: 'inline-block', opacity: said ? 1 : clamp(t * 3),
+      transform: keyed ? `${move} skewX(${OUTFIT_SLANT_DEG}deg)` : move, ...(keyed ? { fontWeight: 900 } : {}) }}>{texts[j]}</span>
   }
   const line = (r: number[], ri: number) => <div key={ri} style={{ display: 'flex', justifyContent: 'center', gap: size * gap, lineHeight: lh }}>
     {r.map(word)}</div>
@@ -129,7 +145,9 @@ function roleView(props: EngineRenderProps, page: Page, role: Role, look: Look, 
 
 /** The behind and front draws of one depth design. */
 export function depthDraws(design: DepthDesign): { behind: Draw; front: Draw } {
-  const out = (page: Page, frame: number, fps: number) => 1 - exitProgress(page, exitStart(page, 5, fps), frame)
+  // A design in his caption face hard-cuts page to page, as outfit-quiet does; the others fade out over 5 frames.
+  const said = Object.values(design.looks).some((l) => l === 'outfit' || l === 'outfitBlack')
+  const out = (page: Page, frame: number, fps: number) => said ? 1 : 1 - exitProgress(page, exitStart(page, 5, fps), frame)
   const look = (role: RoleName): Look => design.looks[role] ?? (role === 'kicker' ? 'kicker' : role === 'tag' ? 'chip' : 'anton')
   const behind: Draw = (props, frame) => {
     const live = livePage(props, frame); if (!live) return null

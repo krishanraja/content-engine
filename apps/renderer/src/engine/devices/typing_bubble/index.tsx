@@ -183,8 +183,9 @@ export function Device(props: DeviceProps) {
     </header>}
     {kind === 'email' && <header data-email-header style={{ paddingBottom: 28, marginBottom: 28, borderBottom: `2px solid ${edge}` }}>
       <div data-subject style={{ ...heading, marginBottom: 20 }}>{name}</div>
-      <div data-to-chip style={{ ...label, display: 'inline-flex', padding: '12px 20px', borderRadius: 24,
-        border: `1px solid ${edge}`, background: tokens.cream }}>To: {s.rows.filter(row => row.visible && row.who)[1]?.who}</div>
+      {/* The recipient chip only when a second named row gives one: an empty "To:" is a fault, never a placeholder. */}
+      {s.rows.filter(row => row.visible && row.who)[1]?.who ? <div data-to-chip style={{ ...label, display: 'inline-flex', padding: '12px 20px', borderRadius: 24,
+        border: `1px solid ${edge}`, background: tokens.cream }}>To: {s.rows.filter(row => row.visible && row.who)[1]?.who}</div> : null}
     </header>}
     {s.rows.map((row, i) => row.visible && <div key={i} data-row={i} data-product-row={kind === 'order' || undefined}
       style={{ display: 'flex', justifyContent: kind === 'chat' && row.side === 'right' ? 'flex-end' : 'flex-start', marginBottom: layout.gap }}>

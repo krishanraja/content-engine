@@ -413,7 +413,7 @@ def occluded_share(record: dict, frames: range, to_frame, box: tuple) -> float:
 
 
 def behind_refusal(props: dict, page: dict, box: tuple, keep: tuple | None, record: dict | None,
-                   take_frame: dict | None = None) -> str | None:
+                   take_frame: dict | None = None, spans: list | None = None) -> str | None:
     """Why a behind line that meets his face box may not cross his head, or None when it may. Only the behind line is
     ever let across: the cut has the subject matte, the line's bottom edge is above his eye line, his head hides at most
     max_occluded of its width, and his head rows are at least head_solid_min solid on every frame of the page."""
@@ -436,9 +436,22 @@ def behind_refusal(props: dict, page: dict, box: tuple, keep: tuple | None, reco
     if min(seen) < cfg['head_solid_min'] - 1e-9:
         return (f'his head rows are only {min(seen):.2f} solid in the matte on these frames (at least {cfg["head_solid_min"]}), '
                 'so letters would show through his hair')
-    hidden = occluded_share(record, frames, _matte_mapper(props, record, take_frame), box)
+    to_frame = _matte_mapper(props, record, take_frame)
+    hidden = occluded_share(record, frames, to_frame, box)
     if hidden > cfg['max_occluded'] + 1e-9:
         return f'his head hides {hidden:.0%} of its width (at most {cfg["max_occluded"]:.0%}), so the line cannot be read'
+    # Each word on its own (Krish, 30 Nov 2026: "Important words should not go behind my head to the point where you cannot
+    # read them"): no word hidden past max_word_occluded of its own width; the spans are the words across the line's box.
+    limit = cfg.get('max_word_occluded')
+    if limit is not None:
+        if spans is None and page.get('depth', {}).get('behind', {}).get('box') and \
+                tuple(page['depth']['behind']['box'][k] for k in ('left', 'top', 'width', 'height')) == tuple(box):
+            texts = [w['text'] for w in page.get('words') or []]
+            spans = depth_captions.behind_spans(props.get('captionTheme'), texts, page['depth']['behind'], cfg)
+        for word, x0, x1 in spans or []:
+            share = occluded_share(record, frames, to_frame, (x0, box[1], max(1e-6, x1 - x0), box[3]))
+            if share > limit + 1e-9:
+                return f'his head hides {share:.0%} of "{word}" (at most {limit:.0%} of any one word), so it cannot be read'
     return None
 
 

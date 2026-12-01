@@ -1,0 +1,89 @@
+import type { JSX } from 'react'
+import { AbsoluteFill } from 'remotion'
+import { CAPTION_FONT, HOUSE_GRAIN_IMAGE } from '../../house/geometry'
+import { textWidth } from '../../house/metrics'
+import { outCubic } from '../captions/kit'
+import { quietCase } from '../captions/styles/outfit-quiet'
+import { DEVICES } from '../devices/registry'
+import type { Box } from '../devices/types'
+import type { EngineBeat, EngineObject, EngineRenderProps } from '../props'
+import { GRAMMAR_GROW, regionSlots } from './layout'
+
+/** The cutaway shot (spec shot `cutaway`; Krish, 1 Dec 2026, of the Skool x Jack Roberts reference: "I quite like them for
+ *  a lot of reasons"): for 1 to 3 seconds on one phrase of his, the frame leaves his face for a full-frame plate and hard
+ *  cuts back to him after. Three things on it and nothing else:
+ *
+ *  - the ground: ink, warmed by a soft cream light in the middle and deepened to ink-deep at the edges, with moving grain;
+ *  - the lock-up in the top third: the phrase's own words in his caption face, stacked by weight, the plain words light and
+ *    the key words Outfit Black slanted 10 degrees and larger, all cream (one family, no second face, no colour change);
+ *  - one device in the middle acting the words out, its state changing on the word that names it (the beat's events).
+ *
+ *  The captions leave the phrase to the lock-up (compile drops its words from the caption pages), so it is said once. */
+
+export const CUTAWAY_BOXES: Record<EngineRenderProps['aspect'], { lockup: Box; object: Box }> = {
+  '9:16': { lockup: { left: 80, top: 300, width: 920, height: 400 }, object: { left: 90, top: 760, width: 900, height: 860 } },
+  '16:9': { lockup: { left: 192, top: 90, width: 1536, height: 300 }, object: { left: 460, top: 420, width: 1000, height: 600 } },
+}
+const LIGHT = 300
+const KEY = 900
+export const CUTAWAY_SLANT_DEG = -10
+/** Frames an entrance on the cut in is landed early by (the house slap is 5). */
+export const ENTER_LANDED = 6
+
+/** The lock-up's two lines and their sizes: the plain words on one line, the key words on the next, each as large as the
+ *  box allows (the key line the larger), the pair no taller than the box. */
+export function lockupLayout(words: NonNullable<EngineBeat['cutaway']>['words'], box: Box) {
+  const plain = words.filter((w) => !w.key).map((w) => quietCase(w.text)).join(' ')
+  const key = words.filter((w) => w.key).map((w) => quietCase(w.text)).join(' ')
+  const fit = (text: string, face: 'outfit400' | 'outfit900', max: number) =>
+    text ? Math.min(max, Math.floor(box.width / Math.max(1e-6, textWidth(face, text, 1) * 1.04))) : 0
+  let small = fit(plain, 'outfit400', 110), big = fit(key, 'outfit900', 230)
+  const tall = small * 1.0 + big * 0.98
+  if (tall > box.height) { small *= box.height / tall; big *= box.height / tall }
+  return { plain, key, small: Math.round(small), big: Math.round(big) }
+}
+
+export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRenderProps; beat: EngineBeat; frame: number;
+  objects: ReadonlyMap<string, EngineObject> }): JSX.Element {
+  const { tokens, aspect } = props
+  const boxes = CUTAWAY_BOXES[aspect]
+  const words = beat.cutaway?.words ?? []
+  const layout = lockupLayout(words, boxes.lockup)
+  const since = (at: number) => (frame - at) / props.fps
+  const word = (w: (typeof words)[number], i: number) => {
+    const t = since(w.atFrame) / 0.16, shown = frame >= w.atFrame - 1
+    return <span key={i} data-lockup-word={w.key ? 'key' : 'plain'} style={{ display: 'inline-block', visibility: shown ? 'visible' : 'hidden',
+      opacity: shown ? 1 : 0,
+      transform: `translateY(${((1 - outCubic(t)) * 0.12).toFixed(3)}em)${w.key ? ` skewX(${CUTAWAY_SLANT_DEG}deg)` : ''}` }}>{quietCase(w.text)}</span>
+  }
+  const plainWords = words.filter((w) => !w.key), keyWords = words.filter((w) => w.key)
+  const slots = regionSlots(boxes.object, Math.max(1, beat.uses.length), GRAMMAR_GROW)
+  // The hard cut in shows the device already there: an entrance on the cutaway's first frame is landed by then, so the
+  // plate never opens empty; every other state change keeps its own word's frame.
+  const events = props.events.map((e) => e.verb === 'enter' && e.atFrame === beat.fromFrame && beat.uses.includes(e.obj)
+    ? { ...e, atFrame: e.atFrame - ENTER_LANDED } : e)
+  // The grain moves every other frame, so the plate is never still (MOTION_STANDARD: nothing static on a cutaway).
+  const drift = Math.floor(frame / 2) % 8
+  return <AbsoluteFill data-cutaway={beat.id} style={{ backgroundColor: tokens.ink, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 62% at 50% 48%, color-mix(in srgb, ${tokens.cream} 11%, ${tokens.ink}) 0%, ${tokens.ink} 58%, ${tokens.inkDeep} 100%)` }} />
+    <AbsoluteFill aria-hidden style={{ backgroundImage: HOUSE_GRAIN_IMAGE, backgroundPosition: `${drift * 29}px ${drift * 17}px`, opacity: 0.16, mixBlendMode: 'screen' }} />
+    <div data-cutaway-lockup style={{ position: 'absolute', left: boxes.lockup.left, top: boxes.lockup.top, width: boxes.lockup.width,
+      height: boxes.lockup.height, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      fontFamily: CAPTION_FONT, color: tokens.cream, whiteSpace: 'nowrap', textShadow: `0 6px 30px color-mix(in srgb, ${tokens.inkDeep} 70%, transparent)` }}>
+      {plainWords.length ? <div style={{ display: 'flex', columnGap: '0.24em', fontSize: layout.small, fontWeight: LIGHT, lineHeight: 1, letterSpacing: '-0.01em' }}>{plainWords.map(word)}</div> : null}
+      {keyWords.length ? <div style={{ display: 'flex', columnGap: '0.2em', fontSize: layout.big, fontWeight: KEY, lineHeight: 0.98, letterSpacing: '-0.02em', marginTop: -layout.big * 0.04 }}>
+        {keyWords.map(word)}</div> : null}
+    </div>
+    {beat.uses.map((id, index) => {
+      const object = objects.get(id)
+      if (!object) throw new Error(`ve: no object ${id}`)
+      const Device = Object.hasOwn(DEVICES, object.device) ? DEVICES[object.device] : undefined
+      if (!Device) throw new Error(`ve: no device ${object.device}`)
+      const box = slots[index]!
+      const clip = `inset(${box.top}px ${(aspect === '9:16' ? 1080 : 1920) - box.left - box.width}px ${(aspect === '9:16' ? 1920 : 1080) - box.top - box.height}px ${box.left}px)`
+      return <AbsoluteFill key={id} data-cutaway-object={id} style={{ clipPath: clip }}>
+        <Device object={object} events={events} box={box} tokens={tokens} aspect={aspect} frame={frame} />
+      </AbsoluteFill>
+    })}
+  </AbsoluteFill>
+}

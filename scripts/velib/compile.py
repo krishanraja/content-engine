@@ -544,9 +544,20 @@ def _too_wide(row: dict, aspect: str, emphasis=()) -> bool:
     return False
 
 
-def _caption_groups(rows: list[dict], aspect: str = '9:16', emphasis=(), lone_fits: bool = False) -> list[list[dict]]:
-    """Fit 2-5 words per page, choosing the breaks that read best over the whole run, never stranding an orphan.
-    With lone_fits (a theme in FITS_LONE_WORD_THEMES) a word too wide for one line is a page on its own."""
+# Caption themes that set a page of fewer words than the house's five: outfit-quiet, the small talking-head caption, sets two
+# or three (the Skool x Jack Roberts reference Krish liked on 1 Dec 2026: 2 to 3 words at a time on his chest).
+CAPTION_MAX_WORDS = {'outfit-quiet': 4}
+# ...and set three as the rule: a fourth word only where the reading asks for it (a page ending on its emphasised word,
+# "that you haven't read"), at this cost; and an emphasised word not last on its page costs EMPHASIS_INSIDE, so the
+# emphasis lands at the end of the line, where the reference puts it.
+CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3)}
+EMPHASIS_INSIDE = 4
+
+
+def _caption_groups(rows: list[dict], aspect: str = '9:16', emphasis=(), lone_fits: bool = False,
+                    max_words: int = 5, long_page: tuple[int, int] | None = None) -> list[list[dict]]:
+    """Fit 2-5 words per page (2 to max_words), choosing the breaks that read best over the whole run, never stranding an
+    orphan. With lone_fits (a theme in FITS_LONE_WORD_THEMES) a word too wide for one line is a page on its own."""
     size, available = (54, 1316) if aspect == '16:9' else (68, 816)
     wide = {row['w'] for row in rows if lone_fits and _too_wide(row, aspect, emphasis)}
     for row in rows:
@@ -559,7 +570,13 @@ def _caption_groups(rows: list[dict], aspect: str = '9:16', emphasis=(), lone_fi
             if start + 1 in best:
                 best[start] = (best[start + 1][0], 1)
             continue
-        options = [(_page_cost(rows, start, n) + best[start + n][0], n) for n in range(2, min(5, len(rows) - start) + 1)
+        def quiet(n):
+            if long_page is None:
+                return 0
+            page = rows[start:start + n]
+            return (long_page[1] if n >= long_page[0] else 0) + \
+                (EMPHASIS_INSIDE if any(r['w'] in emphasis for r in page[:-1]) else 0)
+        options = [(_page_cost(rows, start, n) + quiet(n) + best[start + n][0], n) for n in range(2, min(max_words, len(rows) - start) + 1)
                    if start + n in best
                    and not any(r['w'] in wide for r in rows[start:start + n])
                    and sum(r['w'] in emphasis for r in rows[start:start + n]) <= 1
@@ -681,6 +698,38 @@ def _params(params: dict, source) -> dict:
     return visit(params)
 
 
+def cutaway_props(beat: dict, index: int, rows: list[dict], start: int, end: int) -> dict:
+    """A cutaway beat's lock-up on the cut's clock (props beat.cutaway; kit/cutaway.tsx): its span's words, each on its
+    spoken frame, the key_w ones marked. Refused when it opens the cut or lasts outside the shot grammar's 1 to 3 s, so a
+    cutaway always starts and ends on its phrase's own word timings and cuts hard back to his face."""
+    from . import grammar  # noqa: PLC0415
+    rule = grammar.table()['cutaway']
+    if index == 0:
+        raise ValueError(f'beat {beat["id"]}: a cutaway never opens the cut; the hook is his face')
+    seconds = (end - start) / FPS
+    if not rule['min_s'] - 1e-6 <= seconds <= rule['max_s'] + 1e-6:
+        raise ValueError(f'beat {beat["id"]}: a cutaway holds {rule["min_s"]:g} to {rule["max_s"]:g} s on its phrase\'s words, '
+                         f'not {seconds:.2f} s (words {beat["span"]["from_w"]}-{beat["span"]["to_w"]})')
+    keys = set((beat.get('cutaway') or {}).get('key_w') or [])
+    said = [row for row in rows if beat['span']['from_w'] <= row['w'] <= beat['span']['to_w']]
+    if not said or len(said) > rule['max_lockup_words']:
+        raise ValueError(f'beat {beat["id"]}: a cutaway\'s lock-up is 1 to {rule["max_lockup_words"]} of its own words')
+    if not keys or not keys <= {row['w'] for row in said}:
+        raise ValueError(f'beat {beat["id"]}: cutaway.key_w names words of the beat\'s own span')
+    return {'words': [{'text': row['text'], 'atFrame': row['atFrame'], 'key': row['w'] in keys} for row in said]}
+
+
+def _split_at(rows: list[dict], away: list[tuple[int, int]]) -> list[list[dict]]:
+    """Rows split wherever a cutaway falls between two of them, so no caption page runs across one."""
+    out: list[list[dict]] = []
+    for row in rows:
+        if out and not any(out[-1][-1]['atFrame'] < a <= row['atFrame'] for a, _b in away):
+            out[-1].append(row)
+        else:
+            out.append([row])
+    return out
+
+
 def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Path, *, report: dict | None = None,
                 edl: dict | None = None, take_frame: dict | None = None, faces: dict | None = None,
                 matte: dict | str | None = 'auto', matte_engine: str | None = None) -> dict:
@@ -769,8 +818,10 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         end = at(selected[index + 1]['span']['from_w']) if index + 1 < len(selected) else duration
         if end <= start:
             raise ValueError(f'beat {beat["id"]} has no positive frame interval')
+        cutaway = cutaway_props(beat, index, rows, start, end) if beat.get('shot') == 'cutaway' else None
         beats.append({'id': beat['id'], 'role': beat['role'], 'layout': beat['layout'],
                       **({'shot': beat['shot']} if beat.get('shot') else {}),
+                      **({'cutaway': cutaway} if cutaway else {}),
                       # A why beat's rung and a landing beat's landing, as the spec names them (chrome/WhyStep.tsx,
                       # chrome/LandingCard.tsx; Ruling, Krish, 2026-11-24: the signature format is the 5 Whys).
                       **({'why': {k: beat['why'][k] for k in ('n', 'question', 'strength')}} if beat.get('why') else {}),
@@ -873,10 +924,17 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # The captions step aside for the title's words, so they appear once (docs/ve/INGREDIENTS.md, the episode title moment).
     # They stay away while the title holds too, so no lone caption word sits under it (Tue 17, 18 Nov: "find" under
     # the held title); the title flows back into the caption line as the next caption starts.
+    # A cutaway's words are its lock-up (kit/cutaway.tsx), so the captions leave them out too, and no page runs across one.
+    away = [(b['fromFrame'], b['toFrame']) for b in beats if b.get('shot') == 'cutaway']
     spoken = [row for row in rows if not (moment and (moment['span'][0] <= row['w'] <= moment['span'][1]
-                                                      or moment['fromFrame'] <= row['atFrame'] < moment['toFrame']))]
+                                                      or moment['fromFrame'] <= row['atFrame'] < moment['toFrame']))
+              and not any(a <= row['atFrame'] < b for a, b in away)]
+    max_words = CAPTION_MAX_WORDS.get(picked_theme, 5)
     groups = [[row] for row in spoken] if word_mode else \
-        [g for part in _zone_runs(spoken, beats) for g in _caption_groups(part, cut['aspect'], emphasis, picked_theme in FITS_LONE_WORD_THEMES)]
+        [g for zone in _zone_runs(spoken, beats) for part in _split_at(zone, away)
+         for g in ([part] if len(part) == 1 and away else
+                   _caption_groups(part, cut['aspect'], emphasis, picked_theme in FITS_LONE_WORD_THEMES, max_words,
+                                   CAPTION_LONG_PAGE.get(picked_theme)))]
     captions = []
     for index, group in enumerate(groups):
         hits = [i for i, word in enumerate(group) if word['w'] in emphasis]
@@ -891,6 +949,11 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         for page in captions:
             if page['fromFrame'] < moment['fromFrame'] < page['toFrame']:
                 page['toFrame'] = moment['fromFrame']
+    for a, _b in away:
+        # The page before a cutaway leaves on its hard cut in; the next page starts on his first word after it.
+        for page in captions:
+            if page['fromFrame'] < a < page['toFrame']:
+                page['toFrame'] = a
     assets = {asset['id']: asset for asset in spec.get('assets', [])}
     if edl is not None:
         take = resolve_source(edl['conformed']['picture'])
@@ -1032,6 +1095,8 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     finish = finish_props(spec)
     if finish:
         props['finish'] = finish
+    if ((spec.get('style') or {}).get('layout') or {}).get('one_typeface'):
+        props['oneFace'] = one_typeface(props.get('captionTheme'))
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
         if layout not in LAYOUTS:
@@ -1130,7 +1195,33 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         report['face_keepout'] = face_report
     if face_problems:
         raise ValueError('; '.join(face_problems))
+    # The colour each caption is read in follows the ground under it (velib/caption_tone.py): measured from his take's own
+    # pixels behind each page's box, for the themes that set their colour so and every depth caption role.
+    from . import caption_tone  # noqa: PLC0415
+    toned = caption_tone.apply(props)
+    if report is not None and toned:
+        report['caption_tone'] = toned
     return props
+
+
+def caption_families(theme: str | None) -> list[str]:
+    """The type families a caption theme sets (config/caption-themes.json _families; house-v5 when none is picked)."""
+    families = load_json(ROOT / 'config' / 'caption-themes.json').get('_families') or {}
+    name = theme or 'house-v5'
+    if name not in families:
+        raise ValueError(f'config/caption-themes.json _families names no families for the caption theme {name}')
+    return list(families[name])
+
+
+def one_typeface(theme: str | None) -> bool:
+    """style.layout.one_typeface (30 Nov 2026, Krish of depth-chip: "too many different things to look at ... lots of
+    different font styles"): every house role is set in the caption face (props.oneFace), and a caption theme designed on
+    more than one family is refused rather than flattened into one."""
+    families = caption_families(theme)
+    if len(families) > 1:
+        raise ValueError(f'style.layout.one_typeface sets one family a frame, but the caption theme {theme} is designed on '
+                         f'{", ".join(families)}: pick a one-family theme (outfit-quiet, depth-split)')
+    return True
 
 
 # The ingredients chosen per piece apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the

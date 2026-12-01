@@ -13,7 +13,9 @@
   - the energy.
 - **A motion style never picks the captions, the transitions or the camera** (Krish, 13 Nov 2026: "the captions
   should be decoupled from the animation styles").
-- **31 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
+- **32 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
+  Captions are set in Outfit from 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit): `outfit-quiet` and
+  `depth-split`, one family a frame, colour by the ground ("Outfit captions" below).
   All 31 are listed below. The three depth styles (29 Nov 2026) set type behind his head, on anchor or canvas only.
 - **Captions keep clear of the mark, on every layout** (Ruling, Krish, 2026-11-15: "keep captions clear of the mark").
   Wherever the cut draws the brand mark, full-screen STAGE included, the mark stays where it is, at its size, and
@@ -124,7 +126,7 @@ word-mode cut from 18 Nov. Rule 2 is kept only by `podcast` and `art-directed`; 
 the next lands. That is a known gap, listed in the same file as `previous_word_kept: false`, not yet a refusal: a new style, or a
 change to one, is measured again before it is offered.
 
-## All 31 caption styles
+## All 32 caption styles
 
 Choose one with `style.captions.theme`. The words below are what the publish board shows (`config/caption-themes.json`).
 
@@ -158,9 +160,10 @@ Choose one with `style.captions.theme`. The words below are what the publish boa
 | `ink-block` | Ink block | The phrase builds word by word on stepped full-width ink slabs, each slab wiping in from the left with a thick series-colour bar drawing under the newest word. |
 | `mint-word` | Mint word | One big word at a time slams into its own box, which wipes open just ahead of it; small words sit small, and the key word lands in a mint box. |
 | `house-v5` | House v5 | Fraunces phrases over an ink burn, with the spoken word in mint. |
-| `depth-split` | Depth: split line | The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest. Anchor or canvas only, with the matte. |
+| `depth-split` | Depth: split line | The first half of the line stands big behind his head, or in the clear space above it, in Outfit Black, and the rest lands in front of him, lower down, over his chest, in Outfit Regular with the key word Black and slanted; the key word and any number never go behind him. Anchor or canvas only, with the matte. |
 | `depth-dek` | Depth: word and dek | Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic. Anchor or canvas only, with the matte. |
 | `depth-chip` | Depth: kicker, hero and chip | A small capital kicker, one huge Fraunces italic word his head can pass in front of, and the last word on a chip in the channel colour or mint. Anchor or canvas only, with the matte. |
+| `outfit-quiet` | Quiet, in Outfit | Two or three words at a time, lower case and small, under his chin in Outfit; the key word is Black and slanted, and the colour follows the wall behind it (ink on pale, cream on dark or busy), with a soft glow and no box. |
 
 **How the 12 newest were made.**
 - `slam` was built first, on 13 Nov.
@@ -178,6 +181,50 @@ and `georgia-build` show their own running chunk of at most three inside a longe
 with the two before it. Ruling (Krish, 2026-11-14): caption pages are 2 to 5 words (his words: "I agree with everything
 else until Batch 6"); the rejection floor's entry, endorsed on 8 Sep as "two to four words per caption", now says two to
 five.
+
+## Outfit captions, one family a frame, colour by the ground (1 Dec 2026)
+
+Ruling (Krish, 2026-12-01): captions in Outfit ("Yes ... continue with your work", in answer to "Shall I build that test
+clip in Outfit"), from the Skool x Jack Roberts reference he liked on 1 Dec ("I quite like them for a lot of reasons").
+Outfit (OFL, `assets/fonts/makeyourmindup/Outfit-Variable.ttf`, weights 100 to 900) is the caption face in the brand
+tokens (`config/ve/brand-tokens.json` type_roles.caption), registered as `MYMU Outfit` (`apps/renderer/src/house/fonts.css`,
+`config/ve/fonts.json`).
+
+- **One family a frame.** `style.layout.one_typeface: true` sets every house role, devices and grounds included, in Outfit
+  for the cut (`props.oneFace`, `house/geometry.ts setHouseOneFace`), and compile refuses a caption theme designed on more
+  than one family (`config/caption-themes.json _families`: depth-dek and depth-chip are refused, so they are off the lab's
+  slate). Never a second face in the same frame, never Instrument Serif or a script face.
+- **Emphasis is weight and slant.** The line is Outfit Regular (Light on a cutaway lock-up); the key word is Outfit Black
+  slanted 10 degrees (Outfit has no italic). Never a colour change: mint is an accent only, never the colour a word is
+  read in.
+- **Colour by the ground.** Compile measures his take's own pixels behind each page's box (`scripts/velib/caption_tone.py`,
+  `config/ve/caption-tone.json`) and writes `tone`: ink `#0C1512` where ink beats cream against the ground's median
+  luminance, cream `#F4EFE4` otherwise. A soft glow round the letters (cream round ink, ink round cream) carries the pixels
+  either side; no box, no bar, no smudge. The dark halo every other style wears over his take is never laid over it.
+- **`outfit-quiet`**, the talking-head caption: two or three words a page, a fourth only where the page then ends on its
+  emphasis (`compile.CAPTION_MAX_WORDS`, `CAPTION_LONG_PAGE`), lower case as said (an acronym and "I" keep their capitals),
+  centred in the caption band under his chin, each word on the frame it is said, pages hard-cutting to the next.
+
+## The cutaway (1 Dec 2026)
+
+Krish, 1 Dec 2026, of the Skool x Jack Roberts reference: graphics never share the frame with his face; the face shot
+cuts away to a full frame for one phrase and back. A beat with `shot: cutaway` (`kit/cutaway.tsx`, contracts `VE_SHOTS`,
+`config/ve/shot-grammar.json` `cutaway`):
+
+- lasts 1 to 3 s and starts and ends on its phrase's own word timings (compile refuses anything else, and a cutaway that
+  opens the cut); hard cut in and out, never a dissolve;
+- draws a dark, grainy, warm-vignette ink ground (cream light at the middle, ink-deep at the edges, moving grain);
+- sets its span's own words as a lock-up in the top third: the plain words Outfit Light, the key words (`cutaway.key_w`)
+  Outfit Black slanted and larger, all cream, each on the frame it is said; the captions leave these words to it, and no
+  caption page runs across the cutaway;
+- shows ONE device in the middle acting the words out, its state changing on the word that names it (its entrance on the
+  cut in is already landed, so the plate never opens empty).
+
+The shot grammar lets a staging hand to a cutaway and back (`transitions`); a cutaway is left out of the face runs and
+switches (it is the reference's rhythm, face then cutaway then face) and still counts against his face share. The lab's
+test clip is `cutaway-forwarding` on the wide take: "number two," on his face, the cutaway on "forwarding AI work" (an
+email card, `Fwd: AI work`, typing his own words and sent as "forwarded"), back to his face for "that you haven't read".
+A lab look's `cutaway` and `motion` blocks (`scripts/velib/lab.py`) put back exactly one device, on verbs its device draws.
 
 ## The three styles from his own cuts
 
@@ -515,7 +562,7 @@ there; a depth caption sets its own lines round his head. Retune the share once 
 
 | Style | Behind his head | In front of him |
 |---|---|---|
-| `depth-split` | the first half of the page, Anton capitals at cap height | the rest, Anton, lower, over his chest |
+| `depth-split` | the first half of the page, Outfit Black lower case, in the clear space above his head first (1 Dec 2026) | the rest, Outfit Regular, lower, over his chest, the key word Black and slanted |
 | `depth-dek` | every word but the last, Anton | the last word, Fraunces italic, below his chin |
 | `depth-chip` | the hero word, huge Fraunces italic, when it crosses his head | a small Archivo kicker above it, and the last word on a chip |
 
@@ -538,6 +585,18 @@ grown by 10%. Only the line behind him may cross his head, and only when all of 
 the cut has the matte; the line's bottom is above his eye line (face top plus 0.40 of its height); his head hides at most
 45% of its width; and `head_solid` is at least 0.97 on every frame of the page, so no type shows through a hole in him.
 `ve qc` checks the same after render (`qc_faces.off_face`).
+
+**Readable words (1 Dec 2026; Krish, 30 Nov: "Important words should not go behind my head to the point where you cannot
+read them", and of FORWARDING behind his head under an empty wall, "considering how much space there is to work with").**
+On top of the line rule, `config/ve/depth-captions.json` holds four rows, each enforced by compile:
+- `key_never_behind`: the page's key word (its emphasis, else its hero) and any word with a digit are never set behind
+  him; depth-split's split moves left of the first of them, and with nothing left to go behind the whole page is in front.
+- `clear_gap_px`: the line behind him goes first in the clear space above his hair (its bottom 16 px above the top of his
+  hair), when it fits there at its role's `min_size`.
+- `max_edge_overlap`: else its bottom may come down onto his hair by 15% of its own height;
+- `max_word_occluded`: and only then down to his eye line, and in both cases no one word may be hidden past 20% of its
+  own width on any frame (`keepout.behind_refusal` names the word: his head hides 46% of "YOUR"). With no place that
+  reads, the page goes in front, never drawn hidden.
 
 **The classy finish** (`style.finish: {lift, vignette, glow}`; `finish-classy` in `config/ve/treatments.json`;
 docs/ve/TREATMENTS.md): his take a touch brighter and less saturated, a soft vignette, and a cream glow on the depth

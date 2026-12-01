@@ -54,7 +54,8 @@
     "mint-word": "",
     "depth-split": "",
     "depth-dek": "",
-    "depth-chip": ""
+    "depth-chip": "",
+    "outfit-quiet": ""
   },
   "staging": {
     "band@9:16": "",
@@ -122,7 +123,8 @@
       "mint-word": "The style lab's render of the mint-word caption style on the pinned take (ve lab render --only theme-mint-word), on a home computer, then filed in Drive.",
       "depth-split": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-split is for his rating only.",
       "depth-dek": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-dek is for his rating only.",
-      "depth-chip": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-chip is for his rating only."
+      "depth-chip": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-chip is for his rating only.",
+      "outfit-quiet": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-outfit is for his rating only."
     },
     "staging": {
       "band@9:16": "The ve lab looks render of band on his newest take (python3 scripts/ve.py lab looks --only band), watched at full size, then filed in Drive.",
@@ -195,7 +197,8 @@
       "house-v5": "",
       "depth-split": "",
       "depth-dek": "",
-      "depth-chip": ""
+      "depth-chip": "",
+      "outfit-quiet": ""
     }
   },
   "stills_drive": {

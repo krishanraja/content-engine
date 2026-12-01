@@ -141,6 +141,9 @@ def window_props(props: dict, start: int, end: int) -> dict:
         if 'keyFrame' in beat:
             row['keyFrame'] = min(max(shift(beat['keyFrame']), row['fromFrame']), row['toFrame'] - 1)
         row['sectionBeat'] = not beats
+        if beat.get('cutaway'):
+            # A cutaway's lock-up words are on the cut's clock like the captions' (kit/cutaway.tsx).
+            row['cutaway'] = dict(beat['cutaway'], words=[dict(w, atFrame=shift(w['atFrame'])) for w in beat['cutaway']['words']])
         beats.append(row)
     out['beats'] = beats
     alive = set()

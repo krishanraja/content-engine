@@ -85,6 +85,9 @@ const ADVANCE = {
   archivoCondensed: { upper: 0.52, mixed: 0.45 },
   frauncesItalic: { upper: 0.6, mixed: 0.47 },
   mono: { upper: 0.6, mixed: 0.6 },
+  // The caption face, Outfit (Ruling, Krish, 2026-12-01), at its Regular and Black weights.
+  outfit400: { upper: 0.62, mixed: 0.48 },
+  outfit900: { upper: 0.66, mixed: 0.52 },
 } as const
 export type Face = keyof typeof ADVANCE
 

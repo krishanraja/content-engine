@@ -76,8 +76,9 @@ describe('the depth captions', () => {
     const props = anchor('depth-split')
     const back = visible(DEPTH_STYLES['depth-split'].behind(props, 75)).join(' ')
     const front = visible(THEMES['depth-split'](props, 75)).join(' ')
-    expect(back).toBe('FIX YOUR')
-    expect(front).toBe('VERTICAL FRAMING')
+    // In his caption face since 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit): lower case as said.
+    expect(back).toBe('fix your')
+    expect(front).toBe('vertical framing')
     // FormatMaster lays the behind role inside its depth-behind layer, under his matted subject.
     const behind = els(children(props)[0]).find((n) => n.key === 'depth-behind')!
     expect(els(behind).some((n) => n.props['data-depth-layer'] === 'behind')).toBe(true)
@@ -105,31 +106,51 @@ describe('the depth captions', () => {
     expect(front.find((n) => n.props['data-depth-role'] === 'tag')!.props.style.color).toBe(props.tokens.ink)
   })
 
-  it('anchor sets the behind line in ink with a hard mint offset; a canvas sets it in cream', () => {
-    const style = (props: EngineRenderProps) => els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
-    const onWall = style(anchor('depth-split')), onGround = style(canvas('depth-split'))
+  it('anchor sets an Anton behind line (depth-dek) in ink with a hard mint offset; a canvas sets it in cream', () => {
+    const style = (props: EngineRenderProps) => els(DEPTH_STYLES['depth-dek'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+    const onWall = style(anchor('depth-dek')), onGround = style(canvas('depth-dek'))
     const offset = (colour: string) => new RegExp(`^\\d+px \\d+px 0 ${colour.replace(/[()]/g, '\\$&')}$`)
     expect(onWall.color).toBe(fixture.tokens.ink)
     expect(onWall.textShadow).toMatch(offset(fixture.tokens.mint))
     expect(onGround.color).toBe(fixture.tokens.cream)
     expect(onGround.textShadow).toMatch(offset(fixture.tokens.channel))
     // The glow is the serif hero's only (the plan's "a subtle cream glow on hero type"), never the big Anton lines.
-    expect(style(canvas('depth-split', splitPage, { finish: { glow: true } })).textShadow).not.toContain('color-mix')
+    expect(style(canvas('depth-dek', splitPage, { finish: { glow: true } })).textShadow).not.toContain('color-mix')
     const page = { ...splitPage, depth: { behind: { words: [0, 1, 2], box: splitPage.depth.behind.box }, hero: { words: [3], box: splitPage.depth.front.box } } }
     const hero = els(THEMES['depth-dek'](anchor('depth-dek', page, { finish: { glow: true } }), 75)).find((n) => n.props['data-depth-role'] === 'hero')!
     expect(hero.props.style.textShadow).toContain(`color-mix(in srgb, ${fixture.tokens.cream} 40%`)
   })
 
+  it('depth-split is one family, his caption face: Outfit Black behind, Regular in front, the key word Black and slanted, coloured by the ground with a glow', () => {
+    const page = { ...splitPage, swipeIndex: 3, depth: { behind: { ...splitPage.depth.behind, tone: 'ink' as const },
+      front: { ...splitPage.depth.front, tone: 'cream' as const } } }
+    const props = anchor('depth-split', page)
+    const back = els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+    const front = els(THEMES['depth-split'](props, 75)).find((n) => n.props['data-depth-role'] === 'front')!
+    expect(back.fontFamily).toMatch(/MYMU Outfit/)
+    expect(back.fontWeight).toBe(900)
+    expect(back.color).toBe(fixture.tokens.ink)
+    expect(back.textShadow).not.toContain(fixture.tokens.mint)
+    expect(front.props.style.fontFamily).toMatch(/MYMU Outfit/)
+    expect(front.props.style.fontWeight).toBe(400)
+    expect(front.props.style.color).toBe(fixture.tokens.cream)
+    const key = els(front).find((n) => n.props['data-depth-key'])!
+    expect(visible(key).join(' ')).toBe('framing')
+    expect(key.props.style.transform).toContain('skewX(-10deg)')
+    expect(key.props.style.fontWeight).toBe(900)
+  })
+
   it('each word appears on its own frame, and nothing moves as the others arrive', () => {
     const props = anchor('depth-split')
     const at = (frame: number) => els(THEMES['depth-split'](props, frame)).find((n) => n.props['data-depth-role'] === 'front')!
-    expect(visible(at(69)).join(' ')).toBe('VERTICAL')
-    expect(visible(at(73)).join(' ')).toBe('VERTICAL FRAMING')
+    expect(visible(at(69)).join(' ')).toBe('vertical')
+    expect(visible(at(73)).join(' ')).toBe('vertical framing')
     const place = (n: El) => [n.props.style.left, n.props.style.top, n.props.style.fontSize]
     expect(place(at(69))).toEqual(place(at(100)))
     expect(els(at(69)).filter((n) => n.props.style?.visibility === 'hidden').length).toBe(1)
+    // In his caption face (1 Dec 2026) a page hard-cuts to the next, as outfit-quiet does: on screen to its last frame.
     expect(THEMES['depth-split'](props, 119)).not.toBeNull()
-    expect(visible(THEMES['depth-split'](props, 119))).toEqual([])
+    expect(visible(THEMES['depth-split'](props, 119)).join(' ')).toBe('vertical framing')
   })
 
   it('keeps every role inside its box and in the house faces and tokens', () => {
@@ -200,8 +221,8 @@ describe('the behind line follows what sits behind it (29 Nov 2026 fix)', () => 
   // band was ink on ink. Compile measures the ground under the line (velib/depth_captions.py ground_tone).
   const style = (ground: 'pale' | 'dark' | undefined, mode: 'anchor' | 'canvas' = 'anchor') => {
     const page = { ...splitPage, depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ...(ground ? { ground } : {}) } } }
-    const props = mode === 'anchor' ? anchor('depth-split', page) : canvas('depth-split', page)
-    return els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+    const props = mode === 'anchor' ? anchor('depth-dek', page) : canvas('depth-dek', page)
+    return els(DEPTH_STYLES['depth-dek'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
   }
   const WALL = 'rgb(221, 217, 210)'   // his pale wall as drawn on the 28 Nov take
 
@@ -226,8 +247,8 @@ describe('the behind line follows what sits behind it (29 Nov 2026 fix)', () => 
     const v5 = (mode: 'anchor' | 'canvas') => {
       const page = { ...splitPage, depth: { ...splitPage.depth, behind: { ...splitPage.depth.behind, ground: 'dark' as const } } }
       const tokens = { ...fixture.tokens, channel: fixture.tokens.cream }
-      const props = mode === 'anchor' ? anchor('depth-split', page, { tokens }) : canvas('depth-split', page, { tokens })
-      return els(DEPTH_STYLES['depth-split'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
+      const props = mode === 'anchor' ? anchor('depth-dek', page, { tokens }) : canvas('depth-dek', page, { tokens })
+      return els(DEPTH_STYLES['depth-dek'].behind(props, 75)).find((n) => n.props['data-depth-role'])!.props.style
     }
     for (const mode of ['anchor', 'canvas'] as const) {
       expect(v5(mode).color).toBe(fixture.tokens.cream)

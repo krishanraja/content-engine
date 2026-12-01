@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 import { AbsoluteFill, Img } from 'remotion'
-import { HOUSE_FONTS } from '../../house/geometry'
+import { HOUSE_FONTS, displayWeight } from '../../house/geometry'
 import type { EngineTokens } from '../props'
 import type { CanvasGround as Ground } from './layout'
 
@@ -49,7 +49,7 @@ function TypeWall({ word, tokens, width, height, headY }: { word: string | undef
   const at = text ? typeWallLayout(text, width, height, headY) : undefined
   const row = (top: number, main: boolean) => <div key={top} data-canvas-word={main ? 'main' : 'echo'} style={{ position: 'absolute', left: -width,
     width: width * 3, top, height: at!.step, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'pre',
-    fontFamily: HOUSE_FONTS.display, fontWeight: 400, fontSize: at!.size, lineHeight: 1,
+    fontFamily: HOUSE_FONTS.display, fontWeight: displayWeight(), fontSize: at!.size, lineHeight: 1,
     ...(main ? { color: `color-mix(in srgb, ${tokens.cream} 24%, ${tokens.ink})` }
       : { color: 'transparent', WebkitTextStroke: `2px color-mix(in srgb, ${tokens.cream} 14%, transparent)` }) }}>{text}</div>
   return <AbsoluteFill data-canvas-ground="type-wall" style={{ background: `radial-gradient(ellipse at 50% ${Math.round(headY / height * 100)}%, ${tokens.inkSoft} 0%, ${tokens.ink} 72%)`, overflow: 'hidden' }}>

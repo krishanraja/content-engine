@@ -42,7 +42,7 @@ class BrandFontsTest(unittest.TestCase):
     def test_real_manifest_hashes_roles_and_licenses(self):
         tokens = json.loads((ROOT / 'config/ve/brand-tokens.json').read_text(encoding='utf-8'))
         families = self.manifest['families']
-        self.assertEqual(len(families), 4)
+        self.assertEqual(len(families), 5)   # the four house faces and the caption face (Ruling, Krish, 2026-12-01: Outfit)
         self.assertEqual({family['role'] for family in families}, set(tokens['type_roles']))
         for family in families:
             self.assertTrue(tokens['type_roles'][family['role']].startswith(family['family']))
@@ -57,7 +57,7 @@ class BrandFontsTest(unittest.TestCase):
 
     def test_css_files_names_and_axes(self):
         css = fonts.css('../../assets/fonts/makeyourmindup')
-        expected = {'MYMU Anton', 'MYMU Archivo', 'MYMU Fraunces', 'DM Mono'}
+        expected = {'MYMU Anton', 'MYMU Archivo', 'MYMU Fraunces', 'DM Mono', 'MYMU Outfit'}
         self.assertEqual(set(re.findall(r"font-family: '([^']+)'", css)), expected)
         faces = [face for family in self.manifest['families'] for face in family['files']]
         self.assertEqual(css.count('@font-face'), len(faces))

@@ -58,7 +58,11 @@ export const EngineBeatSchema = z.object({
   landing: z.object({ shows: z.string().min(1), open_question: z.string().min(1) }).strict().optional(),
   layout: z.enum(['P1', 'P3', 'P6', 'F1', 'F3', 'STAGE', 'SPLIT', 'WINDOW']),
   /** The beat's shot type under the shot grammar (spec beat.shot; docs/ve/INGREDIENTS.md, "Shot grammar"). */
-  shot: z.enum(['band', 'stage', 'anchor', 'canvas', 'plate', 'number', 'chapter', 'title', 'end']).optional(),
+  shot: z.enum(['band', 'stage', 'anchor', 'canvas', 'plate', 'number', 'chapter', 'title', 'end', 'cutaway']).optional(),
+  /** A cutaway beat's lock-up (shot `cutaway`, kit/cutaway.tsx; the Skool x Jack Roberts reference Krish liked, 1 Dec 2026):
+   *  the phrase's own words on their spoken frames, `key` the ones set heavy and slanted. Compile writes it from the beat's
+   *  span; the captions leave these words to it. */
+  cutaway: z.object({ words: z.array(z.object({ text: z.string().min(1), atFrame: Frame, key: z.boolean() }).strict()).min(1).max(6) }).strict().optional(),
   face: z.enum(['full', 'window', 'off']).optional(),
   plate: z.object({ source: z.string().min(1), crop: z.string().min(1).optional() }).strict().optional(),
   backdrop: z.object({ src: z.string().min(1) }).strict().optional(),
@@ -86,6 +90,9 @@ export const EngineDepthRoleSchema = z.object({
    *  ink a close anchor fades his wall into above his head, or a canvas ground. The line is ink with a mint offset on
    *  `pale` and cream on `dark` (captions/depth/draw.tsx). Absent: dark on a canvas, pale elsewhere. */
   ground: z.enum(['pale', 'dark']).optional(),
+  /** The colour this role is set in, chosen from the pixels measured behind its box (compile, velib/caption_tone.py): ink on
+   *  a pale ground, cream on a dark or busy one. Absent: the role's own rule (behindInk, cream in front). */
+  tone: z.enum(['ink', 'cream']).optional(),
 }).strict()
 
 export const EngineCaptionPageSchema = z.object({
@@ -93,6 +100,10 @@ export const EngineCaptionPageSchema = z.object({
   toFrame: Frame,
   words: z.array(z.object({ text: z.string().min(1), atFrame: Frame }).strict()).min(1),
   swipeIndex: z.number().int().nonnegative().nullable(), // the one mint-swiped word on the page
+  /** The colour the page is set in, chosen from the pixels measured behind its caption box over its frames (compile,
+   *  velib/caption_tone.py; 30 Nov 2026 plan, "text colour is chosen from the background"): `ink` on a pale ground, `cream`
+   *  on a dark or busy one. Read by the themes that set their colour by the ground (outfit-quiet); absent, cream. */
+  tone: z.enum(['ink', 'cream']).optional(),
   /** A depth caption theme's roles on this page (captions/depth): `behind` is drawn between his take and his matted
    *  subject, so his head crosses it; every other role is drawn in front of him. */
   depth: z.object({
@@ -211,6 +222,9 @@ export const EngineRenderPropsSchema = z.object({
   /** The classy finish (treatments/Finish.tsx): his take a touch brighter and less saturated, a soft vignette over the
    *  picture under the graphics, a subtle cream glow on depth caption type. No blur and no rim light. Absent: none. */
   finish: z.object({ lift: z.boolean().optional(), vignette: z.boolean().optional(), glow: z.boolean().optional() }).strict().optional(),
+  /** One family a frame (spec style.layout.one_typeface; house/geometry.ts setHouseOneFace): every house role is set in the
+   *  caption face, Outfit, so a caption, a device and a ground on one frame never mix faces. Absent: the house faces. */
+  oneFace: z.literal(true).optional(),
   /** Type in his world (kit/depth.ts, depth/DepthLayer.tsx): the in-world number behind him and the chapter marks. */
   depth: z.array(z.object({
     kind: z.enum(['number', 'chapter']),

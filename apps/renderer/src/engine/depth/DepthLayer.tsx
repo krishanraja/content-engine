@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { HOUSE_FONTS } from '../../house/geometry'
+import { HOUSE_FONTS, displayWeight } from '../../house/geometry'
 import { chapterPlace, inWorldLayout, slam, type ChapterArrangement, type Head } from '../kit/depth'
 import type { EngineTokens } from '../props'
 
@@ -33,7 +33,7 @@ export function liveItems(items: readonly DepthItem[] | undefined, frame: number
  *  the ink panel alike (a cream glyph on his pale wall vanished in the r4 prototype). */
 function glyphStyle(tokens: EngineTokens, accent: string, size: number) {
   const drop = Math.max(6, Math.round(size * 0.035))
-  return { fontFamily: HOUSE_FONTS.display, fontWeight: 400, fontSize: size, lineHeight: 1, color: tokens.ink,
+  return { fontFamily: HOUSE_FONTS.display, fontWeight: displayWeight(), fontSize: size, lineHeight: 1, color: tokens.ink,
     textShadow: `${drop}px ${drop}px 0 ${accent}`, whiteSpace: 'pre' as const, textTransform: 'uppercase' as const }
 }
 

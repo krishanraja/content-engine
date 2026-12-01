@@ -1,5 +1,112 @@
 {
   "_about": "The caption styles ve can draw, in plain words, for the publish board's Captions choice (view contract 1.4.0, day.path.style.captions; docs/PUBLISH_BOARDS.md). One entry per name in apps/renderer/src/engine/captions/names.ts CAPTION_THEMES, in that order (apps/renderer/src/engine/captions.test.ts checks). The drawing lives in apps/renderer/src/engine/captions/themes.tsx and chrome/ArtDirectedCaption.tsx; this file only names and describes it. Every style keeps the house rules: only the house faces (Anton, Archivo, Fraunces, Plex Mono), only the brand colours, each word on screen at the frame it is said, at most one marked word per page, and every word inside the platform safe area. recommended_why marks the style the board recommends, with Krish's reason in his own words. The three caption rules (Krish, 2026-11-18: \"We can't have each new word appear somewhere else on the screen, and we need the previous word to stick around for a tiny bit longer.\"): a new word never appears somewhere else, the previous word or phrase stays a little longer, and nothing jolts. Which styles keep them on one-word pages is measured in config/ve/caption-steady.json.",
+  "_families": {
+    "_about": "The type families each caption theme is designed on (house faces anton, archivo, fraunces, mono; the caption face outfit). Read by velib/compile.py one_typeface: under style.layout.one_typeface a theme designed on more than one family is refused (30 Nov 2026, Krish of depth-chip: \"too many different things to look at ... lots of different font styles\"). depth-split was rebuilt in Outfit on 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit).",
+    "pop": [
+      "archivo"
+    ],
+    "karaoke": [
+      "archivo"
+    ],
+    "kinetic-01": [
+      "anton"
+    ],
+    "kinetic-02": [
+      "archivo"
+    ],
+    "hustle": [
+      "anton"
+    ],
+    "grape": [
+      "archivo"
+    ],
+    "beast": [
+      "anton"
+    ],
+    "poppin": [
+      "archivo"
+    ],
+    "aarit": [
+      "anton",
+      "fraunces"
+    ],
+    "soft-ai": [
+      "archivo"
+    ],
+    "gaming-stream": [
+      "mono"
+    ],
+    "simple-one-word": [
+      "archivo"
+    ],
+    "podcast": [
+      "archivo"
+    ],
+    "art-directed": [
+      "anton"
+    ],
+    "cinematic": [
+      "anton",
+      "archivo"
+    ],
+    "slam": [
+      "anton"
+    ],
+    "georgia-build": [
+      "archivo",
+      "fraunces"
+    ],
+    "stair-flash": [
+      "anton"
+    ],
+    "tuck-stack": [
+      "archivo"
+    ],
+    "anchor-quote": [
+      "archivo",
+      "fraunces"
+    ],
+    "rack-focus": [
+      "anton",
+      "archivo"
+    ],
+    "flip-hinge": [
+      "archivo"
+    ],
+    "slice": [
+      "anton"
+    ],
+    "slot-roll": [
+      "anton"
+    ],
+    "receipt-chip": [
+      "mono"
+    ],
+    "ink-block": [
+      "archivo"
+    ],
+    "mint-word": [
+      "archivo"
+    ],
+    "house-v5": [
+      "fraunces"
+    ],
+    "depth-split": [
+      "outfit"
+    ],
+    "depth-dek": [
+      "anton",
+      "fraunces"
+    ],
+    "depth-chip": [
+      "anton",
+      "fraunces",
+      "archivo"
+    ],
+    "outfit-quiet": [
+      "outfit"
+    ]
+  },
   "pop": {
     "name": "Pop",
     "line": "Bold capitals land word by word, and the word being said wears the series colour.",
@@ -258,15 +365,22 @@
       "Only a real hero word turns the box mint"
     ]
   },
-  "house-v5": {"name": "House v5", "line": "Fraunces phrases over an ink burn, with the spoken word in mint.", "rules": ["Two to five words per page", "Sentence case, Fraunces 500"]},
+  "house-v5": {
+    "name": "House v5",
+    "line": "Fraunces phrases over an ink burn, with the spoken word in mint.",
+    "rules": [
+      "Two to five words per page",
+      "Sentence case, Fraunces 500"
+    ]
+  },
   "depth-split": {
     "name": "Depth: split line",
-    "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+    "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
     "rules": [
-      "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+      "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
       "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
-      "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
-      "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+      "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+      "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
     ]
   },
   "depth-dek": {
@@ -287,6 +401,16 @@
       "Only on the anchor and canvas stagings, and only with his subject matte",
       "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
       "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+    ]
+  },
+  "outfit-quiet": {
+    "name": "Quiet, in Outfit",
+    "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+    "rules": [
+      "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+      "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+      "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+      "Never over his face: on a close take it moves to the upper band, as every caption does"
     ]
   }
 }

@@ -22,7 +22,7 @@ export interface HouseImage {
 
 const SAMPLE_TEXT = 'Aa0Ā'
 
-/** Holds the frame until the four house faces are loaded, so the first frame
+/** Holds the frame until the house faces (and the caption face) are loaded, so the first frame
  *  and every still are set in them. */
 export function HouseFontsGate() {
   const [handle] = React.useState(() => delayRender('makeyourmindup house fonts'))
@@ -34,6 +34,8 @@ export function HouseFontsGate() {
       `italic 400 52px "${HOUSE_FONT_FAMILIES.dek}"`,
       `500 28px "${HOUSE_FONT_FAMILIES.data}"`,
       `600 40px "${HOUSE_FONT_FAMILIES.data}"`,
+      `400 68px "${HOUSE_FONT_FAMILIES.caption}"`,
+      `900 68px "${HOUSE_FONT_FAMILIES.caption}"`,
     ]
     Promise.all(faces.map((face) => document.fonts.load(face, SAMPLE_TEXT)))
       .then(() => continueRender(handle))

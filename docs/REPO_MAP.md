@@ -5101,7 +5101,7 @@ Run a Vercel serverless handler locally against the real environment.
 - `type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'`
 - `type Role`
 - `type Roles = { [K in RoleName]?: Role | undefined }`
-- `type Look = 'anton' | 'serif' | 'kicker' | 'chip'`
+- `type Look`
 - `interface DepthDesign`
 - `const FRONT_ROLES`
 - `const DEFAULT_BOXES: Record<Aspect, Record<RoleName, Box>>`
@@ -6689,6 +6689,10 @@ JSON-value transport: escape values only; keys retain their original spelling.
 
 - `function setHouseDataFace(v5: boolean)`
 - `const V5_DATA_FONT`
+- `const CAPTION_FONT`
+- `function setHouseOneFace(on: boolean)`
+- `const houseOneFace = () =>`
+- `const displayWeight = (weight = 400) =>`
 - `const HOUSE_FONTS`
 - `const HOUSE_FONT_FAMILIES`
 - `const HOUSE_GRAIN_IMAGE`

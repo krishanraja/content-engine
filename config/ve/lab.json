@@ -36,7 +36,8 @@
       "ve lab looks (scripts/velib/lab.py render_looks): each look of the bank (every staging, the legacy split and window, the canvas, the depth captions and the classy finish) as a 5 second mock on his newest take, outside any piece (plan 2026-11-29). It is separate from the pinned regression take above, which stays retired.",
       "Each item copies a take's lab piece spec (piece_dir), sets its overrides (dotted spec paths; kind beat_layout sets every body beat's layout instead), compiles the cut whole with that take's face track and the subject matte of its engine (default config/ve/matte.json), cuts the compiled props to the take's window_frames with proof.window_props and renders through velib.render at scale. Renders go to .cache/ve/lab/looks/<take>/<id>/ (git ignores .cache), each take's own manifest.json beside its looks and one joined manifest.json above them; nothing is committed but this file and the lab pieces' JSON.",
       "takes lists every take the looks render on (Krish, 29 Nov 2026: \"I'll also record a version a bit further out so you can show me all of the different outputs\"): {id, name, sha256, piece_dir, assets_dir, window_frames}, each window 150 frames (5 s at 30 fps). A wider take is one more entry, with its own lab piece. Close or wide framing is measured from each take's face track, never set here. Each take may carry ground_word, one word of his own line in its window, which a type wall with no word of its own takes.",
-      "The final slate (29 Nov 2026, Krish: \"make this feel as classy, human, and authentic as possible (and not overload it with AI-feeling visuals)\"): an item's takes names the takes it renders on (absent, every take); devices false takes every device off its cut, so the depth captions are seen clean and just-him is the house staging, house captions and the classy finish with nothing else on screen; world {beat, text, at_w} makes that beat the in-world number behind him on anchor. ve lab looks --only picks the slate; the legacy and 16:9 items stay in the bank for the close take only."
+      "The final slate (29 Nov 2026, Krish: \"make this feel as classy, human, and authentic as possible (and not overload it with AI-feeling visuals)\"): an item's takes names the takes it renders on (absent, every take); devices false takes every device off its cut, so the depth captions are seen clean and just-him is the house staging, house captions and the classy finish with nothing else on screen; world {beat, text, at_w} makes that beat the in-world number behind him on anchor. ve lab looks --only picks the slate; the legacy and 16:9 items stay in the bank for the close take only.",
+      "The retry slate (1 Dec 2026; Ruling, Krish, 2026-12-01: captions in Outfit): style.layout.one_typeface sets every caption, device and ground in his caption face, Outfit, one family a frame; outfit-quiet is the small talking-head caption whose colour follows the ground (velib/caption_tone.py). `motion: {beat, objects, events, datasets}` strips every device and puts back ONE on that beat, changing on the words its events name, its data only from his own words; `cutaway: {beat, from_w, to_w, key_w, point, objects, events}` cuts that phrase of the beat out as a 1 to 3 s full-frame cutaway (shot cutaway, kit/cutaway.tsx). depth-dek and depth-chip stay in the bank, off the slate: each is designed on more than one family (config/caption-themes.json _families)."
     ],
     "takes": [
       {
@@ -273,10 +274,11 @@
         "id": "depth-split",
         "cut": "short",
         "kind": "spec",
-        "title": "Depth captions: split, on anchor (RVM), no devices",
+        "title": "Depth captions: split, in Outfit, on anchor (RVM), no devices",
         "override": {
           "style.layout.mode": "anchor",
-          "style.captions.theme": "depth-split"
+          "style.captions.theme": "depth-split",
+          "style.layout.one_typeface": true
         },
         "engine": "rvm",
         "sample": {
@@ -285,8 +287,7 @@
         },
         "takes": [
           "wide-1129",
-          "close-1128",
-          "walk-1129"
+          "close-1128"
         ],
         "devices": false
       },
@@ -398,6 +399,274 @@
           "walk-1129"
         ],
         "sample": null
+      },
+      {
+        "id": "just-him-outfit",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Just him, Outfit captions coloured by the ground, classy finish, no devices",
+        "override": {
+          "style.layout.mode": "house",
+          "style.captions.theme": "outfit-quiet",
+          "style.captions.placement": "chin",
+          "style.finish": {
+            "lift": true,
+            "vignette": true,
+            "glow": true
+          },
+          "style.layout.one_typeface": true
+        },
+        "devices": false,
+        "takes": [
+          "wide-1129",
+          "close-1128",
+          "walk-1129"
+        ],
+        "sample": {
+          "layer": "captions",
+          "id": "outfit-quiet"
+        }
+      },
+      {
+        "id": "cutaway-forwarding",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Test clip: his face, a cutaway on \"forwarding AI work\", back to his face (Outfit)",
+        "override": {
+          "style.layout.mode": "house",
+          "style.captions.theme": "outfit-quiet",
+          "style.captions.placement": "chin",
+          "style.finish": {
+            "lift": true,
+            "vignette": true,
+            "glow": true
+          },
+          "style.layout.one_typeface": true
+        },
+        "takes": [
+          "wide-1129"
+        ],
+        "sample": null,
+        "cutaway": {
+          "beat": "proof",
+          "from_w": 24,
+          "to_w": 26,
+          "key_w": [
+            25,
+            26
+          ],
+          "point": "Habit two acted out: AI work forwarded on, with his name on it",
+          "objects": [
+            {
+              "obj": "fwd",
+              "device": "typing_bubble",
+              "meaning": "habit two: AI work forwarded on unread, its subject and body his own words",
+              "params": {
+                "kind": "email",
+                "rows": [
+                  {
+                    "who": "Fwd: AI work",
+                    "text": "your name's on it now"
+                  }
+                ],
+                "status": "forwarded"
+              }
+            }
+          ],
+          "events": [
+            {
+              "at_w": 24,
+              "obj": "fwd",
+              "verb": "enter",
+              "to_state": "visible"
+            },
+            {
+              "at_w": 24,
+              "obj": "fwd",
+              "verb": "type",
+              "to_state": "0"
+            },
+            {
+              "at_w": 26,
+              "obj": "fwd",
+              "verb": "send",
+              "to_state": "sent"
+            }
+          ]
+        }
+      },
+      {
+        "id": "motion-band",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Motion: band, his three habits as a checklist, habit two filled on \"forwarding\" (Outfit)",
+        "override": {
+          "style.layout.mode": "band",
+          "style.captions.theme": "outfit-quiet",
+          "style.captions.placement": "seam",
+          "style.layout.one_typeface": true
+        },
+        "takes": [
+          "wide-1129"
+        ],
+        "sample": null,
+        "motion": {
+          "beat": "proof",
+          "objects": [
+            {
+              "obj": "habits3",
+              "device": "checklist",
+              "dataset": "habits3",
+              "meaning": "his three habits, each line his own words, habit two filled as he names it",
+              "params": {
+                "slots": [
+                  {
+                    "id": "h1",
+                    "line": "Waiting to be told"
+                  },
+                  {
+                    "id": "h2",
+                    "line": "Forwarding AI work"
+                  },
+                  {
+                    "id": "h3",
+                    "line": "The computer said so"
+                  }
+                ]
+              }
+            }
+          ],
+          "datasets": [
+            {
+              "id": "habits3",
+              "unit": "habit",
+              "denominator": null,
+              "rows": [
+                {
+                  "label": "h1",
+                  "value": 1
+                },
+                {
+                  "label": "h2",
+                  "value": 2
+                },
+                {
+                  "label": "h3",
+                  "value": 3
+                }
+              ],
+              "producer_label": "his script, 29 Nov 2026 (the lab take's own words)",
+              "source_url": "file:///docs/ve/lab/pieces/looks-wide-2026-11-29/ve/words.short.json",
+              "retrieved_at": "2026-11-29"
+            }
+          ],
+          "events": [
+            {
+              "at_w": 22,
+              "obj": "habits3",
+              "verb": "enter",
+              "to_state": "visible"
+            },
+            {
+              "at_w": 22,
+              "obj": "habits3",
+              "verb": "fill",
+              "to_state": "h1"
+            },
+            {
+              "at_w": 23,
+              "obj": "habits3",
+              "verb": "dim",
+              "to_state": "h2"
+            },
+            {
+              "at_w": 24,
+              "obj": "habits3",
+              "verb": "fill",
+              "to_state": "h2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "motion-stage",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Motion: stage, the forward enters and types beside him on \"forwarding\", sent on \"read\" (Outfit, RVM)",
+        "override": {
+          "style.layout.mode": "stage",
+          "style.captions.theme": "outfit-quiet",
+          "style.captions.placement": "seam",
+          "style.layout.one_typeface": true
+        },
+        "engine": "rvm",
+        "takes": [
+          "wide-1129"
+        ],
+        "sample": null,
+        "motion": {
+          "beat": "proof",
+          "objects": [
+            {
+              "obj": "fwd2",
+              "device": "typing_bubble",
+              "meaning": "habit two: the forward he names, typed as he says it, sent unread",
+              "params": {
+                "kind": "email",
+                "rows": [
+                  {
+                    "who": "Fwd: AI work",
+                    "text": "your name's on it now"
+                  }
+                ],
+                "status": "haven't read"
+              }
+            }
+          ],
+          "events": [
+            {
+              "at_w": 24,
+              "obj": "fwd2",
+              "verb": "enter",
+              "to_state": "visible"
+            },
+            {
+              "at_w": 24,
+              "obj": "fwd2",
+              "verb": "type",
+              "to_state": "0"
+            },
+            {
+              "at_w": 30,
+              "obj": "fwd2",
+              "verb": "send",
+              "to_state": "sent"
+            }
+          ]
+        }
+      },
+      {
+        "id": "motion-anchor",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Motion: anchor, the \"2\" behind him on \"two\" (Outfit, RVM)",
+        "override": {
+          "style.layout.mode": "anchor",
+          "style.captions.theme": "outfit-quiet",
+          "style.captions.placement": "chin",
+          "style.layout.one_typeface": true
+        },
+        "engine": "rvm",
+        "takes": [
+          "wide-1129"
+        ],
+        "sample": null,
+        "world": {
+          "beat": "proof",
+          "text": "2",
+          "at_w": 23
+        },
+        "devices": false
       }
     ]
   }

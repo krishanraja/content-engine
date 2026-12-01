@@ -122,7 +122,8 @@
     "display": "Anton (headlines, single big numbers)",
     "structure": "Archivo (structure, quoted answers, captions at 900 w112)",
     "dek": "Fraunces italic (SOFT 50, WONK 0)",
-    "data": "DM Mono"
+    "data": "DM Mono",
+    "caption": "Outfit (every caption and lock-up, one family a frame; emphasis by weight and a 10 degree slant, as Outfit has no italic. Ruling, Krish, 2026-12-01: captions in Outfit)"
   },
   "finish": {
     "grain_opacity": 0.07,
