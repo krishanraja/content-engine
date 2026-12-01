@@ -732,6 +732,9 @@ def _override_problem(path: str, value) -> str | None:
         'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
         'style.energy': lambda v: v in ('calm', 'medium', 'high'),
         'style.layout.one_typeface': lambda v: v is True,
+        # The plate look a generated plate is made in (config/ve/plate-looks.json; 1 Dec 2026), so the harmony rules see it.
+        'style.plates': lambda v: isinstance(v, dict) and set(v) == {'look', 'reason'}
+        and v['look'] in load_json(CONFIG / 'plate-looks.json')['looks'],
     }
     if path not in checks:
         return f'{path} is not a spec path the looks route sets ({", ".join(checks)})'
