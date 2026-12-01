@@ -258,6 +258,17 @@ The same file holds the order a beat's tool is tried in (Krish, 1 Dec 2026: "Not
 should think about the best way to bring the story to life at all times"): just him, real evidence, his proven 2D
 motion styles, then a metaphor plate.
 
+## One sentence, one lock-up; the cutaway on a metaphor plate (1 Dec 2026)
+
+- **depth-split keeps a sentence together** (Krish, 1 Dec 2026: "I dont like it when different parts of a sentence are
+  physically so far apart from one another"): its two halves stack `max_line_gap_px` apart (`config/ve/depth-captions.json`),
+  both in the clear space above his hair; where they do not both fit there, the whole page goes in front under his chin.
+  His head never sits between the halves of one line. Learning `sentence-stays-together`.
+- **A cutaway may stand on a generated scene** (`kit/cutaway.tsx`): a full `scene_plate` in the piece's plate look is the
+  cutaway's ground, its lock-up on the plate's own dark top third, in place of the ink ground. The lab's two looks
+  `cutaway-notmyjob-pass` and `cutaway-notmyjob-whistle` (wide take, "forwarding AI work") are the first, animated from a
+  `tactile-metaphor` still by Higgsfield image to video, 4 s, from the chosen still only.
+
 ## The three styles from his own cuts
 
 Krish, 2026-11-13: "I want an array of animated motion caption styles available in the engine, decoupled from the
