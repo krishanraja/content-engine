@@ -77,7 +77,8 @@ class MatchTest(unittest.TestCase):
         self.assertEqual(first['pick'], 'b')
 
     def test_a_close_take_never_gets_a_wide_only_recipe_and_a_walk_gets_the_fallback(self):
-        bank = {'band': recipe('band', framing=('wide',)), 'stage': recipe('stage', framing=('wide', 'close'))}
+        bank = {'band': recipe('band', framing=('wide',)), 'stage': recipe('stage', framing=('wide', 'close')),
+                matcher.FALLBACK: matcher.recipes()[matcher.FALLBACK]}
         close = matcher.match(spec(), {'take-1': {'framing': 'close', 'ground': None}}, used={}, bank=bank)
         self.assertEqual(close['pick'], 'stage')
         self.assertIn('does not frame a close take', close['refused'][0]['why'][0])
@@ -92,6 +93,12 @@ class MatchTest(unittest.TestCase):
         why = {r['recipe']: ' '.join(r['why']) for r in result['refused']}
         self.assertIn('sheperds pie', why['loud'])
         self.assertIn('not rated', why['unrated'])
+
+    def test_a_video_without_his_face_is_never_given_the_fallback_that_needs_his_take(self):
+        bank = {matcher.FALLBACK: matcher.recipes()[matcher.FALLBACK]}
+        result = matcher.match(spec(take=None), {}, used={}, bank=bank)
+        self.assertIsNone(result['pick'])
+        self.assertIn('needs his take', result['reason'])
 
     def test_a_missing_story_type_is_named_and_nothing_is_picked(self):
         result = matcher.match(spec(series=None), WIDE, used={}, bank={'a': recipe('a')})

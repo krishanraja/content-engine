@@ -200,8 +200,13 @@ def match(spec: dict, probes: dict[str, dict], *, used: dict[str, str] | None = 
                   f'{", ".join(sorted(set(key["cuts"].values())))}, the takes framed '
                   f'{", ".join(sorted({p["framing"] for p in probes.values()})) or "wide"}; rated {top["score"]:g}, '
                   + (f'last used {top["last_used"]}' if top['last_used'] else 'not used yet'))
-    else:
+    elif FALLBACK in bank and not misfits(bank[FALLBACK], key, probes):
         pick = FALLBACK
         reason = 'no rated recipe fits this video and take, so the fallback: his take, his caption face, no devices'
+    else:
+        # The fallback is his own take; a video without his face has nothing it can fall back to, so it is refused by name.
+        pick = None
+        reason = (f'no rated recipe draws a {key["source"].replace("_", " ")} video on '
+                  f'{", ".join(sorted(set(key["cuts"].values())))}, and the fallback needs his take: rate a recipe for it')
     return {'key': key, 'probes': probes, 'pick': pick, 'reason': reason, 'fallback': pick == FALLBACK,
             'ranked': ranked, 'refused': refused, 'problems': problems}
