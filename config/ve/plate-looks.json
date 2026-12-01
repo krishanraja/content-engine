@@ -1,0 +1,122 @@
+{
+  "schema": "ve-plate-looks/1",
+  "about": [
+    "The bank of plate looks: how a generated plate (a cutaway's hero object, a metaphor scene) is lit, made of and composed, and the prompt that makes it. A piece names one with style.plates.look; ve brief stamps its must_say, never and prompt into every plate brief of the piece, so no maker is ever briefed by hand.",
+    "A look is a style, never a subject: the subject comes from the beat's point, acted out as a metaphor, never a literal mock-up of the thing he names.",
+    "Colours are brand roles ({ink}, {cream}, {mint}); ve brief fills them from config/ve/brand-tokens.json, so the prompt follows the brand if it changes."
+  ],
+  "default": "hand-and-phone",
+  "looks": {
+    "hand-and-phone": {
+      "name": "Hand and phone",
+      "from": "the signed design lock (config/ve/design-lock.json plates): its must_say and never_in_plate are read from there, never copied here",
+      "from_design_lock": true,
+      "when": "a phrase about using a phone or an app, shown as one hand holding one phone with a blank flat screen"
+    },
+    "tactile-metaphor": {
+      "name": "Tactile metaphor",
+      "from": "Krish, 1 Dec 2026, of the cream ceramic envelope, the paper envelopes with a light trail, the glass globe with orbiting folders and the jade 2 on a marble plinth: \"I like the ones i have screen shotted\"; and of the fake email and the 1-2-3 table: \"I would suggest a visual of someone looking the other way whilst something is on fire in a \\\"not my job\\\" kind of way instead of this boring as hell \\\"FWD: AI Work\\\" pretend email. Think about what I am actually saying in terms of visual treatment expectations with that feedback, don't take it literally.\"",
+      "when": "a phrase whose idea is a behaviour, a feeling or a consequence (forwarding unread work, ignoring a risk, a skill gaining value) that a real screenshot cannot show and his own 2D motion styles would only label",
+      "materials": [
+        "matte cream ceramic",
+        "cream paper and card",
+        "clear glass",
+        "polished jade",
+        "veined marble",
+        "brushed brass as a small accent"
+      ],
+      "ground": "deep {ink} green-black with fine film grain and a warm amber vignette",
+      "light": "luxury editorial product lighting: one warm key, a soft rim, shallow depth of field, a hint of {mint} glow",
+      "composition": [
+        "one hero subject in the middle third, acting the idea out (figurines may stand in for people; never a real person or a face of his)",
+        "the top third empty and dark, for the lock-up",
+        "wit through action or posture, never through a written joke"
+      ],
+      "prompt_template": "Cinematic premium 3D still-life, {subject}. {mood} mood. Made of {materials}. Background: {ground}. Lighting: {light}. Composition: {composition}. No text, no letters, no numbers unless the subject is one large number, no logos, no user interface.",
+      "must_say": [
+        "a metaphor acted out by objects or figurines, never a mock-up of an app, an email, a document, a checklist or a table",
+        "one hero subject; the top third empty and dark for the words",
+        "matte ceramic, paper, glass, jade or marble; cream, mint and brass on {ink}",
+        "repeat the prohibitions as the final sentence"
+      ],
+      "never_in_plate": [
+        "text",
+        "logos",
+        "user interface",
+        "screens with readable content",
+        "an email, inbox or chat mock-up",
+        "a checklist, numbered list or table",
+        "a real person's face",
+        "coral, gold or pink accents",
+        "clutter: more than one idea in the frame"
+      ],
+      "tools": {
+        "still": {
+          "via": "Higgsfield generate_image",
+          "model": "gpt_image_2_6",
+          "quality": "high",
+          "resolution": "2k",
+          "aspect": "from the cut",
+          "candidates": 6
+        },
+        "motion": {
+          "via": "Higgsfield or Runway image to video, from the chosen still only",
+          "max_seconds": 3,
+          "moves": [
+            "the flame and smoke breathe",
+            "one slow push in",
+            "the object passes hand to hand"
+          ],
+          "never": [
+            "a cut inside the clip",
+            "a camera orbit",
+            "a morph into something else"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "idea": "not my job",
+          "subject": "a matte cream ceramic office worker standing with its back turned, hands in pockets, whistling, while behind it a neat stack of cream envelopes quietly burns with small elegant flames",
+          "mood": "witty, unbothered"
+        },
+        {
+          "idea": "forwarding work you have not read",
+          "subject": "a line of small cream ceramic office figurines passing a smouldering envelope hand to hand, none of them looking at it",
+          "mood": "dry, comic"
+        },
+        {
+          "idea": "the second habit",
+          "subject": "a single large polished jade number 2 standing on a cream marble plinth, soft shadow",
+          "mood": "calm, museum-like"
+        },
+        {
+          "idea": "a skill everyone wants",
+          "subject": "a clear glass globe with cream paper folders orbiting it on thin light trails",
+          "mood": "precious, quietly impressive"
+        }
+      ]
+    }
+  },
+  "beat_tools": {
+    "about": "The best tool for each beat, in the order a planner tries them (Krish, 1 Dec 2026: \"Not all animations have to be 3D, we should think about the best way to bring the story to life at all times\"; the Eating Its Own Jobs, AI Music and Character.ai graphics \"were at the acceptable level in terms of aesthetic\"). A beat takes the first that fits.",
+    "order": [
+      {
+        "tool": "just_him",
+        "fits": "the line is his opinion, a joke or a turn that lands on his face and delivery; nothing would be clearer drawn"
+      },
+      {
+        "tool": "real_evidence",
+        "fits": "the line names a real thing that can be shown as it is: a headline, a chart, a product, a post (photo_plate, evidence_card; rights checked)"
+      },
+      {
+        "tool": "motion_2d",
+        "fits": "the line is a number, a ranking, a sequence or a comparison his proven 2D motion styles already draw well (the motion layer of config/style-references.json: Character.ai receipts, Eating Its Own Jobs ladder, AI Music slam)"
+      },
+      {
+        "tool": "metaphor_plate",
+        "fits": "the line is a behaviour, feeling or consequence with nothing real to show: a cutaway on a scene_plate in the piece's plate look"
+      }
+    ]
+  }
+}

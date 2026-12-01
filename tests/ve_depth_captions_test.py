@@ -59,6 +59,17 @@ def props(roles: dict | None, theme: str = 'depth-split', matte: bool = True) ->
             'captions': [page]}
 
 
+_SETTINGS = depth_captions.settings
+
+
+def line_rule_only():
+    """The line-level rules alone (29 Nov 2026), with the per-word rule of 1 Dec off: these tests' head hides the middle
+    word of "FIX YOUR VERTICAL", which the per-word rule refuses (PerWordTest below)."""
+    cfg = _SETTINGS()
+    cfg['max_word_occluded'] = None
+    return patch.object(depth_captions, 'settings', lambda: cfg)
+
+
 def check(p: dict, rec: dict | None = None) -> list[str]:
     found, _report = keepout.apply(p, spec(), 'short', edl=None, tracks=TRACK, take_frame=TAKE, record=rec)
     return found
@@ -69,6 +80,7 @@ class KeepOutTest(unittest.TestCase):
         keeps = keepout.beat_keeps(props(None), spec(), 'short', edl=None, tracks=TRACK, take_frame=TAKE)
         self.assertEqual(keeps['b1'], (342, 621, 370, 380))
 
+    @line_rule_only()
     def test_a_front_word_on_his_face_fails(self):
         p = props({'behind': {'words': [0, 1], 'box': box(90, 560, 900, 200)}, 'front': {'words': [2], 'box': box(300, 700, 480, 150)}})
         found = check(p, record())
@@ -80,6 +92,7 @@ class KeepOutTest(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn('below his eye line', found[0])
 
+    @line_rule_only()
     def test_a_behind_line_at_cap_height_over_a_solid_head_passes(self):
         p = props({'behind': {'words': [0, 1], 'box': box(90, 560, 900, 200)}, 'front': {'words': [2], 'box': box(200, 1040, 680, 150)}})
         self.assertLessEqual(560 + 200, EYE)
@@ -160,6 +173,7 @@ class RolesTest(unittest.TestCase):
         self.assertAlmostEqual(depth_captions.text_width('anton', 'fix', 100), (399 + 227 + 484) / 10)
         self.assertEqual(grammar.anton_advance()['F'], anton['F'])
 
+    @line_rule_only()
     def test_compile_places_roles_the_keep_out_passes(self):
         rec = record()
         for theme in ('depth-split', 'depth-dek', 'depth-chip'):
@@ -258,6 +272,7 @@ class FramingTest(unittest.TestCase):
         self.assertTrue(keepout.overlap(keepout.theme_bands()['9:16']['lower'], keeps['b1']), 'the lower band crosses his face')
         self.assertTrue(230 <= x and x + w <= 850 and 818 < y)
 
+    @line_rule_only()
     def test_on_a_close_take_a_behind_line_at_cap_height_passes_and_a_front_word_on_his_face_fails(self):
         p = close_props(None)
         keep = keepout.beat_keeps(p, close_spec(), 'short', edl=None, tracks=CLOSE_TRACK, take_frame=TAKE)['b1']
@@ -599,3 +614,59 @@ class LintTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PerWordTest(unittest.TestCase):
+    """1 Dec 2026 (plan items C and C3b; Krish, 30 Nov: "Important words should not go behind my head to the point where
+    you cannot read them" and "considering how much space there is to work with")."""
+
+    def test_a_word_his_head_hides_past_the_per_word_share_is_refused_by_name(self):
+        p = props({'behind': {'words': [0, 1], 'box': box(90, 560, 900, 200)}, 'front': {'words': [2], 'box': box(200, 1040, 680, 150)}})
+        found = check(p, record())
+        self.assertEqual(len(found), 1)
+        self.assertIn('of "YOUR"', found[0])
+        self.assertIn('at most 20% of any one word', found[0])
+
+    def test_the_key_word_and_a_number_never_go_behind(self):
+        parts = depth_captions.split('depth-split', ['so', 'divergence', 'engine', 'thinks'], swipe_index=1)
+        self.assertNotIn(1, parts.get('behind', []))
+        self.assertEqual(parts['behind'], [0])
+        parts = depth_captions.split('depth-split', ['habit', 'number', '2', 'is'], None)
+        self.assertNotIn(2, parts.get('behind', []))
+        # a key word first leaves nothing behind him: the whole page is in front
+        self.assertEqual(depth_captions.split('depth-split', ['forwarding', 'it', 'on'], swipe_index=0), {'front': [0, 1, 2]})
+
+    def test_the_line_goes_in_the_clear_space_above_his_head_first(self):
+        cfg = depth_captions.settings()
+        head = {'top': 900.0, 'left': 380.0, 'right': 700.0, 'centreY': 1100.0}
+        keep = (360, 950, 360, 400)
+        roles, problems = depth_captions.place('depth-split', ['forwarding', 'work', 'unread', 'now'], None, '9:16', head, keep,
+                                               cfg, behind_ok=lambda box, spans=None: 'never behind', eye_y=1110.0)
+        self.assertEqual(problems, [])
+        behind = roles['behind']['box']
+        self.assertLessEqual(behind['top'] + behind['height'], head['top'] - cfg['clear_gap_px'] + 1)
+        self.assertGreaterEqual(behind['top'], cfg['safe_top']['9:16'])
+
+    def test_with_no_room_anywhere_behind_the_page_goes_in_front(self):
+        cfg = depth_captions.settings()
+        head = {'top': 320.0, 'left': 380.0, 'right': 700.0, 'centreY': 520.0}
+        roles, _problems = depth_captions.place('depth-split', ['so', 'divergence', 'is', 'fancy'], None, '9:16', head,
+                                                (360, 330, 360, 400), cfg, behind_ok=lambda box, spans=None: 'hidden', eye_y=490.0)
+        self.assertNotIn('behind', roles)
+        self.assertEqual(roles['front']['words'], [0, 1, 2, 3])
+
+    def test_depth_split_is_set_in_the_caption_face_lower_case_as_said(self):
+        self.assertEqual(depth_captions.role_face('depth-split', 'behind'), 'outfit_black')
+        self.assertEqual(depth_captions.role_face('depth-split', 'front'), 'outfit')
+        self.assertEqual(depth_captions.role_face('depth-dek', 'behind'), 'anton')
+        self.assertEqual(depth_captions.face_text('outfit', 'Forwarding AI Work'), 'forwarding AI work')
+        self.assertEqual(depth_captions.face_text('anton', 'forwarding'), 'FORWARDING')
+        self.assertLess(depth_captions.text_width('outfit', 'abc', 100), depth_captions.text_width('outfit_black', 'abc', 100))
+
+    def test_the_word_spans_cross_the_behind_box_in_order(self):
+        role = {'words': [0, 1], 'box': box(100, 400, 800, 200)}
+        spans = depth_captions.behind_spans('depth-split', ['so', 'divergence'], role)
+        self.assertEqual([s[0] for s in spans], ['so', 'divergence'])
+        self.assertAlmostEqual(spans[0][1], 100)
+        self.assertAlmostEqual(spans[-1][2], 900, delta=1)
+        self.assertLess(spans[0][2], spans[1][1])

@@ -1,4 +1,4 @@
-import { setHouseDataFace } from '../house/geometry'
+import { setHouseDataFace, setHouseOneFace } from '../house/geometry'
 import retiredStyles from '../../../../config/retired-styles.json'
 import { CharacterLayer } from './character'
 import { Fragment, type ReactElement } from 'react'
@@ -35,6 +35,7 @@ import { isDepthTheme } from './captions/names'
 import { DEPTH_STYLES } from './captions/depth'
 import { CanvasGround, canvasHeadY } from './kit/canvasGround'
 import { Vignette, liftFilter } from './treatments/Finish'
+import { CutawayLayer } from './kit/cutaway'
 import type { EngineBeat, EngineObject, EngineRenderProps } from './props'
 
 // Placement belongs to the composition, never to a strict device schema.
@@ -158,6 +159,8 @@ export function titleWordmark(props: EngineRenderProps) {
 export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { stem?: boolean }) {
   const v5 = props.renderTheme === 'makeyourmindup-v5' || props.format === 'why-ladder-v5'
   setHouseDataFace(v5)
+  // One family a frame (props.oneFace, spec style.layout.one_typeface): every house role resolves to the caption face.
+  setHouseOneFace(!!props.oneFace)
   for (const {kind, id} of (v5 ? retiredStyles : [])) {
     if ((kind === 'motion_style' && props.motion?.style === id) ||
         (kind === 'format_look' && props.format === id) ||
@@ -276,6 +279,8 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   const beatLayers = props.beats.map((beat, beatIndex) => {
         // Beats mount by frame range with no time offset, so media nested inside a device (a recording's own
         // Sequence) runs on the same global clock as everything else (INV-ONE-CLOCK).
+        // A cutaway (kit/cutaway.tsx) draws its own full frame over everything under the captions; it is never a staged layer.
+        if (beat.shot === 'cutaway') return null
         const next = props.beats[beatIndex + 1]
         const prev = beatIndex > 0 ? props.beats[beatIndex - 1] : undefined
         // A crossfade (or a carry) keeps the outgoing beat mounted, held on its last frame, fading out under the
@@ -508,12 +513,15 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
     <AbsoluteFill key="full-backdrop" data-backdrop-full>
       <Backdrop src={activeBeat.backdrop.src} tokens={props.tokens} focus={backdropFocus(props.beats, activeBeat, frame)} frame={frame} width={width} height={height} />
     </AbsoluteFill>) : null
+  // The cutaway (spec shot `cutaway`): a full-frame plate over his take and the graphics, under the frame's chrome; it cuts in
+  // and out hard on its beat's own frames. With none on the frame the tree is unchanged.
+  const cutaway = activeBeat?.shot === 'cutaway' ? [<CutawayLayer key={`cutaway-${activeBeat.id}`} props={props} beat={activeBeat} frame={frame} objects={objects} />] : []
   // With no ingredients the tree is exactly what it was before them (houseGolden.test.ts flattens it).
   if (!ingredients) return (
     <AbsoluteFill style={{ backgroundColor: props.tokens.ink, overflow: 'hidden' }}>
       {drawPicture ? picture : !hasWindow && take}
       {[...(fullBackdrop ? [fullBackdrop] : []), ...vignette, ...beatLayers, ...(depthFront ? [depthFront] : [])]}
-      {[...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}
+      {[...cutaway, ...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}
       <EngineAudio audio={props.audio} stem={stem} />
     </AbsoluteFill>
   )
@@ -529,7 +537,7 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
         {[...(fullBackdrop ? [fullBackdrop] : []), ...vignette, ...beatLayers, ...(depthFront ? [depthFront] : [])]}
       </AbsoluteFill>
       {flash > 0 ? <AbsoluteFill data-flash style={{ backgroundColor: props.tokens.cream, opacity: flash }} /> : null}
-      {[...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}
+      {[...cutaway, ...(props.character ? [<CharacterLayer key="character" track={props.character} frame={frame} />] : []), ...brandLayers, ...(titleLayer ? [titleLayer] : [])]}
       <EngineAudio audio={props.audio} stem={stem} />
     </AbsoluteFill>
   )

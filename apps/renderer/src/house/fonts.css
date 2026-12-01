@@ -85,6 +85,16 @@
   src: url('../../../../assets/fonts/makeyourmindup/DMMono-Medium.ttf') format('truetype');
 }
 
+/* The caption face (Ruling, Krish, 2026-12-01: captions in Outfit): every caption and lock-up, one family a frame, the
+   emphasis carried by weight and a slant (Outfit has no italic). The brand kit's own file, OFL (OFL-Outfit.txt). */
+@font-face {
+  font-family: 'MYMU Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../../../../assets/fonts/makeyourmindup/Outfit-Variable.ttf') format('truetype');
+}
+
 /* Pre-v5 compiled cuts select this family on their composition root. */
 @font-face {
   font-family: 'MYMU Plex Mono';

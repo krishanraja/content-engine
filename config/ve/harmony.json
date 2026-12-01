@@ -1,0 +1,73 @@
+{
+  "schema": "ve-composition/1",
+  "about": [
+    "Class, minimalism and visual impact: how the captions, the motion and the pictures of a cut work together, checked by ve lint (scripts/velib/harmony.py) on every cut. Krish, 1 Dec 2026: \"make sure that caption, animation and motion treatments are all liquid, inline with the script, agreed style template and how the video is shot. I want everything to look good together and not a sheperds pie of crap (huge caption animations with 3D visuals on top etc). Make sure there is are class, minimalism and visual impact rules in play at all times\".",
+    "Weights are a first reading of each style's own description (docs/ve/INGREDIENTS.md) and are Krish's to change. A caption style is quiet (small, steady, one accent) or loud (big type that slams, punches, snaps, flips or rolls). A device or motion style is heavy (3D, photoreal or full-frame picture) or light (flat 2D, type, data, UI).",
+    "Binds a piece published on or after binds_from, and every lab piece (no publish_day); an earlier piece is never changed mid-production.",
+    "Still to come with the edge-case matrix (roadmap Step 5): a walk-and-talk take takes only a quiet caption style; a beat that mixes a 3D object into a flat 2D motion system."
+  ],
+  "binds_from": "2026-12-02",
+  "captions": {
+    "quiet": [
+      "outfit-quiet",
+      "karaoke",
+      "podcast",
+      "soft-ai",
+      "georgia-build",
+      "anchor-quote",
+      "house-v5",
+      "simple-one-word",
+      "depth-split"
+    ],
+    "loud": [
+      "pop",
+      "kinetic-01",
+      "kinetic-02",
+      "hustle",
+      "grape",
+      "beast",
+      "poppin",
+      "aarit",
+      "gaming-stream",
+      "art-directed",
+      "cinematic",
+      "slam",
+      "stair-flash",
+      "tuck-stack",
+      "rack-focus",
+      "flip-hinge",
+      "slice",
+      "slot-roll",
+      "receipt-chip",
+      "ink-block",
+      "mint-word",
+      "depth-dek",
+      "depth-chip"
+    ]
+  },
+  "visuals": {
+    "heavy_devices": [
+      "scene_plate",
+      "toy_object",
+      "iso_world",
+      "takeover",
+      "video_wall"
+    ],
+    "heavy_motion": [
+      "toy-3d",
+      "isometric-world",
+      "full-visual",
+      "film-crt"
+    ]
+  },
+  "rules": {
+    "one_loud_thing": {
+      "rule": "A loud caption style never shares a cut with a heavy picture: a cut that uses a 3D, photoreal or full-frame device, a heavy motion style or a generated plate look of its own sets its captions quiet. Big type is the picture on a cut whose pictures are flat; it is never stacked on a 3D one.",
+      "from": "huge caption animations with 3D visuals on top"
+    },
+    "one_heavy_a_beat": {
+      "rule": "At most one heavy device on a beat: one hero picture at a time, never two 3D or photoreal pictures in one frame.",
+      "from": "not a sheperds pie of crap"
+    }
+  }
+}

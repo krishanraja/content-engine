@@ -190,18 +190,27 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   carries every number; a working interface the camera reads for the viewer. Bank ids `ladder`, `living-screen`.
 - **Move.** One motion that says one thing (a count, a drop, a before-and-after), timed by the words that cue it:
   `packages/moves/` (`@mymu/moves`), re-exported unchanged in `lab/moves/`, called by every style and by ve.
-- **Caption style.** How the spoken words are drawn on screen: the house caption, the word build, or one of 31
+- **Caption style.** How the spoken words are drawn on screen: the house caption, the word build, or one of 32
   caption styles, picked with `style.captions.theme` (the older `brand.caption_theme` still works), apart from the
-  motion style (`config/caption-themes.json`, `apps/renderer/src/engine/captions/`; all 31 in `docs/ve/INGREDIENTS.md`). `art-directed` is the one
+  motion style (`config/caption-themes.json`, `apps/renderer/src/engine/captions/`; all 32 in `docs/ve/INGREDIENTS.md`). `art-directed` is the one
   Krish picked; `cinematic` is Audrey's cinematic caption system rebuilt for ve.
 - **Depth caption.** A caption style (`depth-split`, `depth-dek`, `depth-chip`, 29 Nov 2026) that draws one line behind his
   head through the subject matte and the rest in front, on anchor or canvas only; only the behind line may cross his head,
   above his eye line (`config/ve/depth-captions.json`).
+- **Cutaway.** A shot (`shot: cutaway`, 1 Dec 2026, from the Skool x Jack Roberts reference Krish liked): for 1 to 3 s on one
+  phrase of his, the frame hard cuts from his face to a dark grainy ground with the phrase's own words as a lock-up on top
+  and ONE device in the middle acting them out, then hard cuts back (`kit/cutaway.tsx`; docs/ve/INGREDIENTS.md, "The cutaway").
+- **Caption face, one family a frame.** Outfit (Ruling, Krish, 2026-12-01: captions in Outfit); emphasis by weight and a
+  10 degree slant, never a second face. `style.layout.one_typeface` sets every caption, device and ground on a cut in it.
+- **Colour by the ground.** A caption's `tone`, ink or cream, measured by compile from the pixels behind it
+  (`velib/caption_tone.py`).
 - **Canvas.** The fifth staging (29 Nov 2026): his wall cut away by the subject matte and him over a designed ground, a
   **type wall** (one giant Anton word behind him) or an **echo grid** (halftone tiles of his own frames).
+- **Harmony rules.** Class and minimalism checked by `ve lint` (`config/ve/harmony.json`, 1 Dec 2026): a loud caption style never sits on heavy (3D, photoreal or full-frame) pictures, and a beat shows one heavy picture at most. See `docs/ve/INGREDIENTS.md`.
 - **Framing.** How a 9:16 canvas, stage or anchor cut frames his take (`props.layout.framing`, 29 Nov 2026): `close` on a
   tight close-up (his face over 0.2 of the take's height, measured from his face track), him smaller or lower with the
   devices above his head and the edges of his box feathered, else `wide`; `style.layout.framing` forces either.
+- **Plate look.** How a generated plate is made, lit and prompted (`style.plates.look`, `config/ve/plate-looks.json`, 1 Dec 2026): `hand-and-phone` (the default, from the design lock) or `tactile-metaphor` (ceramic, paper, glass, jade and marble objects acting the idea out). A style, never a subject.
 - **Subject matte.** The per-frame cut-out of Krish from his wall (`ve matte`), by MediaPipe (the default) or RVM
   (RobustVideoMatting, run locally as a separate tool, `--engine rvm`); it puts type and grounds behind him.
 - **Classy finish.** `style.finish`: his take lifted a touch, a soft vignette, a cream glow on the serif hero; no blur, no rim.

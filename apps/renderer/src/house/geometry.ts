@@ -16,11 +16,25 @@ let v5DataFace = false
 export function setHouseDataFace(v5: boolean) { v5DataFace = v5 }
 export const V5_DATA_FONT = '"DM Mono", ui-monospace, monospace'
 
+/** The caption face (Ruling, Krish, 2026-12-01: captions in Outfit): every caption and lock-up, emphasis by weight and a
+ *  slant (Outfit has no italic). */
+export const CAPTION_FONT = '"MYMU Outfit", system-ui, sans-serif'
+/** One family a frame (style.layout.one_typeface, props.oneFace; Krish, 30 Nov 2026, of depth-chip: "too many different
+ *  things to look at ... lots of different font styles"): while it is on, every house role resolves to the caption face,
+ *  so a device, a ground and a caption on one frame are all set in it. FormatMaster sets it on each frame, as it does the
+ *  data face; with it off every role is exactly the house face it always was (houseGolden.test.ts). */
+let oneFace = false
+export function setHouseOneFace(on: boolean) { oneFace = on }
+export const houseOneFace = () => oneFace
+/** A display-role weight under one face: Anton's one weight is 400 and reads heavy, so the caption face takes its Black. */
+export const displayWeight = (weight = 400) => (oneFace ? 800 : weight)
+
 export const HOUSE_FONTS = {
-  display: '"MYMU Anton", "Arial Narrow", sans-serif',
-  structure: '"MYMU Archivo", system-ui, sans-serif',
-  dek: '"MYMU Fraunces", Georgia, serif',
-  get data() { return v5DataFace ? V5_DATA_FONT : '"MYMU Plex Mono", ui-monospace, monospace' },
+  get display() { return oneFace ? CAPTION_FONT : '"MYMU Anton", "Arial Narrow", sans-serif' },
+  get structure() { return oneFace ? CAPTION_FONT : '"MYMU Archivo", system-ui, sans-serif' },
+  get dek() { return oneFace ? CAPTION_FONT : '"MYMU Fraunces", Georgia, serif' },
+  get data() { return oneFace ? CAPTION_FONT : v5DataFace ? V5_DATA_FONT : '"MYMU Plex Mono", ui-monospace, monospace' },
+  caption: CAPTION_FONT,
 } as const
 
 /** The CSS family names the house faces register under (fonts.css). */
@@ -29,6 +43,7 @@ export const HOUSE_FONT_FAMILIES = {
   structure: 'MYMU Archivo',
   dek: 'MYMU Fraunces',
   data: 'DM Mono',
+  caption: 'MYMU Outfit',
 } as const
 
 /** Fractal noise, printed at 7% over every dark block (brand book p. 12). */

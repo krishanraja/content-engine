@@ -43,7 +43,7 @@ class CatalogueTest(unittest.TestCase):
 
     def test_every_caption_style_has_a_sample_or_a_waiting_note(self):
         themes = lab.caption_themes()
-        self.assertEqual(themes[-3:], ['depth-split', 'depth-dek', 'depth-chip'])
+        self.assertEqual(themes[-4:], ['depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet'])
         for theme in themes:
             if theme == 'house-v5':
                 continue   # the house caption, drawn on every cut with no style picked: nothing waits for a sample

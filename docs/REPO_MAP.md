@@ -5101,7 +5101,7 @@ Run a Vercel serverless handler locally against the real environment.
 - `type RoleName = 'behind' | 'front' | 'kicker' | 'hero' | 'tag'`
 - `type Role`
 - `type Roles = { [K in RoleName]?: Role | undefined }`
-- `type Look = 'anton' | 'serif' | 'kicker' | 'chip'`
+- `type Look`
 - `interface DepthDesign`
 - `const FRONT_ROLES`
 - `const DEFAULT_BOXES: Record<Aspect, Record<RoleName, Box>>`
@@ -5197,6 +5197,21 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 ### `apps/renderer/src/engine/captions/styles/mint-word.tsx`
 
 - `const mintWord: Draw`
+
+### `apps/renderer/src/engine/captions/styles/outfit-quiet.tsx`
+
+- `const OUTFIT_SIZE`
+- `const OUTFIT_SLANT_DEG`
+- `function quietCase(text: string): string`
+- `function quietKey(page: Page): number`
+- `const QUIET_GLOW`
+- `function quietInk(tokens: EngineRenderProps['tokens'], tone: Page['tone']): { color: string; textShadow: string }`
+- `function quietSize(words: string[], key: number, width: number, aspect: EngineRenderProps['aspect']): number`
+- `const QUIET_SEAM_SHARE`
+- `function quietBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>)`
+- `const outfitQuiet: Draw`
+- `const QUIET_THEMES`
+- `const selfLit = (theme: string | undefined) =>`
 
 ### `apps/renderer/src/engine/captions/styles/rack-focus.tsx`
 
@@ -6233,6 +6248,14 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function canvasHeadY(take: { top: number; height: number }, face: { top: number; height: number } | undefined): number`
 - `function CanvasGround({ ground, tokens, width, height, frame, headY }: { ground: Ground | undefined; tokens: EngineToke…`
 
+### `apps/renderer/src/engine/kit/cutaway.tsx`
+
+- `const CUTAWAY_BOXES: Record<EngineRenderProps['aspect'], { lockup: Box; object: Box }>`
+- `const CUTAWAY_SLANT_DEG`
+- `const ENTER_LANDED`
+- `function lockupLayout(words: NonNullable<EngineBeat['cutaway']>['words'], box: Box)`
+- `function CutawayLayer({ props, beat, frame, objects }: { props: EngineRenderProps; beat: EngineBeat; frame: number; obj…`
+
 ### `apps/renderer/src/engine/kit/depth.ts`
 
 - `const IN_WORLD`
@@ -6689,6 +6712,10 @@ JSON-value transport: escape values only; keys retain their original spelling.
 
 - `function setHouseDataFace(v5: boolean)`
 - `const V5_DATA_FONT`
+- `const CAPTION_FONT`
+- `function setHouseOneFace(on: boolean)`
+- `const houseOneFace = () =>`
+- `const displayWeight = (weight = 400) =>`
 - `const HOUSE_FONTS`
 - `const HOUSE_FONT_FAMILIES`
 - `const HOUSE_GRAIN_IMAGE`

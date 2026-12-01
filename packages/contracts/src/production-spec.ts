@@ -24,7 +24,10 @@ export const VE_NOTHING_BEFORE_HOOK = 'Nothing before the hook, ever. Remove the
 export const VeAspectSchema = z.enum(['9:16', '16:9'])
 export const VeLayoutSchema = z.enum(['P1', 'P3', 'P6', 'F1', 'F3', 'STAGE', 'SPLIT', 'WINDOW'])
 /** Shot types of the shot grammar (Ruling, Krish, 2026-11-20: "The shot grammar is approved"). */
-export const VE_SHOTS = ['band', 'stage', 'anchor', 'canvas', 'plate', 'number', 'chapter', 'title', 'end'] as const
+/** `cutaway` (Krish, 1 Dec 2026, of the Skool x Jack Roberts reference: "I quite like them for a lot of reasons"): 1 to 3 s
+ *  full frame on the phrase's own words, a dark ground, the phrase as a lock-up on top and one device acting it out in the
+ *  middle, hard cut in and out, then back to his face. */
+export const VE_SHOTS = ['band', 'stage', 'anchor', 'canvas', 'plate', 'number', 'chapter', 'title', 'end', 'cutaway'] as const
 /** The stagings a cut's body may use under the shot grammar; pillar is band's 16:9 form for a vertical take, and canvas
  *  cuts him out over a full-frame designed ground (Krish's reference, 29 Nov 2026). */
 export const VE_STAGING_MODES = ['house', 'fill', 'stack', 'band', 'stage', 'tray', 'pillar', 'anchor', 'canvas'] as const
@@ -88,6 +91,9 @@ export const VeBeatSchema = z.object({
   world: z.object({ text: z.string().min(1).max(12), at_w: WordSchema.optional(), accent: z.enum(['mint', 'channel']).optional() }).strict().optional(),
   chapter: z.object({ mark: z.string().min(1).max(3), label: z.string().min(1).max(16).optional(),
     arrangement: z.enum(['beside_left', 'beside_right', 'rotated', 'behind']), accent: z.enum(['mint', 'channel']).optional() }).strict().optional(),
+  // A `cutaway` beat's lock-up: its span's own words set on top, `key_w` the words set heavy and slanted (at most 6 words,
+  // the span's own; compile refuses a cutaway outside 1 to 3 s). The device it uses acts the words out in the middle.
+  cutaway: z.object({ key_w: z.array(WordSchema).min(1).max(3) }).strict().optional(),
   plate: z.object({ source: z.string().regex(/^(take|none|asset:[a-z0-9][a-z0-9_-]*)$/), crop: z.string().min(1).optional() }).strict(),
   // One real picture under the beat's graphics, fitted by cover: the panel above his face on a staged beat, the whole
   // frame on a graphics-only beat (Krish, 2026-11-18: "making actual use of the full screen when it isn't my face").
@@ -313,7 +319,7 @@ export const ProductionSpecV2Schema = z.object({
     // in to the engine, so future productions can select from them"). Names as apps/renderer/src/engine/captions/names.ts.
     caption_theme: z.enum(['pop', 'karaoke', 'kinetic-01', 'kinetic-02', 'hustle', 'grape', 'beast', 'poppin', 'aarit',
       'soft-ai', 'gaming-stream', 'simple-one-word', 'podcast', 'art-directed', 'cinematic', 'slam', 'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
-      'depth-split', 'depth-dek', 'depth-chip']).optional(),
+      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet']).optional(),
     title: z.string().min(3).max(48).optional(),
     // The logo rule (config/brand-palette.json logo_rule: no logo in a cut's body, only on the title frame and the close)
     // applied to a piece ahead of the rule's date, on Krish's word for that piece (Tue 17, 18 Nov 2026: "we have a strict
@@ -344,11 +350,14 @@ export const ProductionSpecV2Schema = z.object({
   // (motion.required) checks the module against the bank and requires it from creative_direction.MOTION_FROM.
   style: z.object({
     motion: z.object({ module: z.string().min(1), reason: z.string().min(1) }).strict().optional(),
+    // style.plates.look is one look from config/ve/plate-looks.json (how a generated plate is made, lit and prompted);
+    // ve brief stamps it into every plate brief and refuses a name the bank does not hold. With none, the bank's default.
+    plates: z.object({ look: z.string().min(1), reason: z.string().min(1) }).strict().optional(),
     // The ingredients chosen apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the captions
     // should be decoupled from the animation styles"). captions wins over brand.caption_theme.
     captions: z.object({ theme: z.enum(['pop', 'karaoke', 'kinetic-01', 'kinetic-02', 'hustle', 'grape', 'beast', 'poppin', 'aarit',
       'soft-ai', 'gaming-stream', 'simple-one-word', 'podcast', 'art-directed', 'cinematic', 'slam', 'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
-      'depth-split', 'depth-dek', 'depth-chip']),
+      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet']),
       placement: z.enum(['lower', 'centre', 'upper', 'seam', 'chin']).optional(), reason: z.string().min(1) }).strict().optional(),
     // lead: the exit leads the entrance, on a handover that travels (docs/ve/INGREDIENTS.md, 15 Nov 2026).
     transitions: z.object({ kind: z.enum(['cut', 'whip', 'push', 'zoom-through', 'flash', 'punch', 'crossfade']), lead: z.boolean().optional(), reason: z.string().min(1) }).strict()
@@ -368,6 +377,10 @@ export const ProductionSpecV2Schema = z.object({
     layout: z.object({ mode: z.enum(VE_STAGING_MODES), cuts: z.record(SlugSchema, z.enum(VE_STAGING_MODES)).optional(),
       ground: z.object({ kind: z.enum(VE_CANVAS_GROUNDS), word: z.string().min(1).max(12).optional() }).strict().optional(),
       framing: z.enum(VE_FRAMINGS).optional(),
+      // One family a frame (30 Nov 2026, Krish of depth-chip: "too many different things to look at ... lots of different
+      // font styles"): every caption, device and ground on the cut is set in the caption face, Outfit, and compile refuses
+      // a caption theme that sets more than one family (config/caption-themes.json families).
+      one_typeface: z.literal(true).optional(),
       reason: z.string().min(1) }).strict().optional(),
     // The classy finish (treatments/Finish.tsx, config/ve/treatments.json finish-classy): no blur and no rim light.
     finish: z.object({ lift: z.boolean().optional(), vignette: z.boolean().optional(), glow: z.boolean().optional() }).strict().optional(),
