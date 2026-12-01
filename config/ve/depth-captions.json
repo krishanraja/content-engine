@@ -29,6 +29,8 @@
   "key_never_behind_why": "Krish, 30 Nov 2026: \"Important words should not go behind my head to the point where you cannot read them.\" A page's key word (its emphasis, else its hero, captions/kit.ts hero) and any word with a digit are never set behind him: the split moves so they land in front, and with none left to go behind, the whole page is in front.",
   "max_word_occluded": 0.20,
   "max_word_occluded_why": "Krish, 30 Nov 2026, of \"DIVERGENCE\" hidden behind his head: no one word may be hidden more than this share of its own width on any frame of its page, on top of max_occluded for the whole line (velib/keepout.py behind_refusal names the word).",
+  "max_line_gap_px": {"9:16": 14, "16:9": 10},
+  "max_line_gap_why": "Krish, 1 Dec 2026: \"I dont like it when different parts of a sentence are physically so far apart from one another.\" depth-split sets its two halves as one stacked lock-up this far apart, both in the clear space above his hair; where they do not both fit there at their min sizes, the whole page goes in front under his chin. His head never sits between the two halves of one line.",
   "clear_gap_px": 16,
   "clear_gap_why": "Krish, 30 Nov 2026, of FORWARDING behind his head under an empty wall: \"considering how much space there is to work with\". The line behind him goes first in the clear space above his hair, its bottom this far above the top of his hair, when it fits there at its role's min_size or more.",
   "max_edge_overlap": 0.15,

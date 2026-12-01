@@ -3263,6 +3263,34 @@
           "how": "the refusal proved, every caption style weighed against the contract"
         }
       ]
+    },
+    {
+      "id": "sentence-stays-together",
+      "on": "2026-12-01",
+      "krish": "I dont like it when different parts of a sentence are physically so far apart from one another.",
+      "asked": [
+        "The parts of one sentence on screen sit together, never far apart."
+      ],
+      "why": "depth-split set the first half of a caption page in the clear space above his head and the rest under his chin, so his whole head sat between the two halves of one line (\"on it / now\", \"just fancy for / different\").",
+      "means": "Ruling (Krish, 2026-12-01): depth-split sets a page as one stacked lock-up, its halves max_line_gap_px apart, both above his hair; where they do not both fit there, the whole page goes in front under his chin. No caption page has his head between its words.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/depth-captions.json",
+          "contains": "\"max_line_gap_px\"",
+          "how": "the gap and his words"
+        },
+        {
+          "file": "scripts/velib/depth_captions.py",
+          "contains": "def lockup_above(",
+          "how": "the one lock-up or the whole page in front"
+        },
+        {
+          "file": "tests/ve_depth_captions_test.py",
+          "contains": "def test_a_split_page_is_one_lock_up_or_all_in_front_never_his_head_between_its_halves",
+          "how": "both cases proved"
+        }
+      ]
     }
   ]
 }

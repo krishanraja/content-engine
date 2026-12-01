@@ -57,7 +57,12 @@ export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRen
       transform: `translateY(${((1 - outCubic(t)) * 0.12).toFixed(3)}em)${w.key ? ` skewX(${CUTAWAY_SLANT_DEG}deg)` : ''}` }}>{quietCase(w.text)}</span>
   }
   const plainWords = words.filter((w) => !w.key), keyWords = words.filter((w) => w.key)
-  const slots = regionSlots(boxes.object, Math.max(1, beat.uses.length), GRAMMAR_GROW)
+  // A full-frame scene plate (a generated metaphor scene in the piece's plate look, config/ve/plate-looks.json) is the
+  // cutaway's ground: it fills the frame under the lock-up, whose words sit on the plate's own dark top third, and the
+  // ink ground is not drawn. Every other device acts the words out in the middle box as before.
+  const isGround = (id: string) => { const o = objects.get(id); return o?.device === 'scene_plate' && (o.params as { full?: boolean }).full !== false }
+  const grounds = beat.uses.filter(isGround), middle = beat.uses.filter((id) => !isGround(id))
+  const slots = regionSlots(boxes.object, Math.max(1, middle.length), GRAMMAR_GROW)
   // The hard cut in shows the device already there: an entrance on the cutaway's first frame is landed by then, so the
   // plate never opens empty; every other state change keeps its own word's frame.
   const events = props.events.map((e) => e.verb === 'enter' && e.atFrame === beat.fromFrame && beat.uses.includes(e.obj)
@@ -66,6 +71,14 @@ export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRen
   const drift = Math.floor(frame / 2) % 8
   return <AbsoluteFill data-cutaway={beat.id} style={{ backgroundColor: tokens.ink, overflow: 'hidden' }}>
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 62% at 50% 48%, color-mix(in srgb, ${tokens.cream} 11%, ${tokens.ink}) 0%, ${tokens.ink} 58%, ${tokens.inkDeep} 100%)` }} />
+    {grounds.map((id) => {
+      const object = objects.get(id)!
+      const Device = DEVICES[object.device]!
+      const canvas = aspect === '9:16' ? { left: 0, top: 0, width: 1080, height: 1920 } : { left: 0, top: 0, width: 1920, height: 1080 }
+      return <AbsoluteFill key={id} data-cutaway-ground={id}>
+        <Device object={object} events={events} box={canvas} tokens={tokens} aspect={aspect} frame={frame} />
+      </AbsoluteFill>
+    })}
     <AbsoluteFill aria-hidden style={{ backgroundImage: HOUSE_GRAIN_IMAGE, backgroundPosition: `${drift * 29}px ${drift * 17}px`, opacity: 0.16, mixBlendMode: 'screen' }} />
     <div data-cutaway-lockup style={{ position: 'absolute', left: boxes.lockup.left, top: boxes.lockup.top, width: boxes.lockup.width,
       height: boxes.lockup.height, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -74,7 +87,7 @@ export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRen
       {keyWords.length ? <div style={{ display: 'flex', columnGap: '0.2em', fontSize: layout.big, fontWeight: KEY, lineHeight: 0.98, letterSpacing: '-0.02em', marginTop: -layout.big * 0.04 }}>
         {keyWords.map(word)}</div> : null}
     </div>
-    {beat.uses.map((id, index) => {
+    {middle.map((id, index) => {
       const object = objects.get(id)
       if (!object) throw new Error(`ve: no object ${id}`)
       const Device = Object.hasOwn(DEVICES, object.device) ? DEVICES[object.device] : undefined

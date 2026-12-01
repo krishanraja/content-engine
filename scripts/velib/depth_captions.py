@@ -282,9 +282,42 @@ def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, he
         w, h = text_width(face_key, text, size, 0.0, cfg), size * role['line_height']
         return _box(x_for(w), top, w, h)
 
+    def lockup_above(idx_b, idx_f):
+        """depth-split as one lock-up (Krish, 1 Dec 2026: "I dont like it when different parts of a sentence are
+        physically so far apart from one another"): the behind half and the front half stacked, max_line_gap_px apart,
+        both in the clear space above his hair. None when they do not both fit there at their roles' min sizes."""
+        rb, rf = roles_cfg['behind'], roles_cfg['front']
+        fb, ff = role_face(theme, 'behind', cfg), role_face(theme, 'front', cfg)
+        tb, tf = ' '.join(words[i] for i in idx_b), ' '.join(words[i] for i in idx_f)
+        bottom = head['top'] - cfg.get('clear_gap_px', 16)
+        room = bottom - safe_top
+        sb = _fit(fb, tb, rb, aspect, usable, cfg)
+        sf = _fit(ff, tf, rf, aspect, usable, cfg)
+        gap = cfg['max_line_gap_px'][aspect]
+        tall = sb * rb['line_height'] + gap + sf * rf['line_height']
+        if tall > room:
+            scale = (room - gap) / max(1e-6, tall - gap)
+            sb, sf = sb * scale, sf * scale
+        if sb < rb['min_size'][aspect] or sf < rf['min_size'][aspect]:
+            return None
+        hb, hf = sb * rb['line_height'], sf * rf['line_height']
+        wb, wf = text_width(fb, tb, sb, 0.0, cfg), text_width(ff, tf, sf, 0.0, cfg)
+        front_box = _box(x_for(wf), bottom - hf, wf, hf)
+        return _box(x_for(wb), front_box['top'] - gap - hb, wb, hb), front_box
+
     parts = split(theme, words, swipe_index)
-    if theme in ('depth-split', 'depth-dek'):
-        key = 'front' if theme == 'depth-split' else 'hero'
+    if theme == 'depth-split':
+        # One sentence, one lock-up: both halves above his hair, or the whole page in front under his chin. Never his
+        # head between the two halves of a line (the old behind-at-the-hair, front-on-the-chest split).
+        boxes = lockup_above(parts['behind'], parts['front']) if parts.get('behind') and parts.get('front') else None
+        if boxes is not None:
+            out['behind'] = {'words': parts['behind'], 'box': boxes[0]}
+            out['front'] = {'words': parts['front'], 'box': boxes[1]}
+        else:
+            every = list(range(len(words)))
+            out['front'] = {'words': every, 'box': low('front', role_face(theme, 'front', cfg), every)}
+    elif theme == 'depth-dek':
+        key = 'hero'
         if parts.get('behind'):
             box = behind_line(role_face(theme, 'behind', cfg), parts['behind'])
             if box is None:
