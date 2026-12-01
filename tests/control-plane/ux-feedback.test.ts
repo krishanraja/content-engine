@@ -201,6 +201,15 @@ describe('reporting', () => {
     expect([row.status, row.feedback_file_id, row.prompt_file_id, row.emailed_via]).toEqual(['done', FILE, 'prompt_ABCDEFGHIJ', 'send'])
   })
 
+  it('an email filed straight into his Inbox is recorded as sent, the value the column allows', async () => {
+    const s = store([held({ drive_folder_id: 'folder_ABCDEFGHIJ' })])
+    const { d } = drive()
+    const mailer: Mailer = async () => ({ sent: true, via: 'inbox' })
+    const out = await report(s, d, mailer, done.value, NOW)
+    expect(out.ok && out.emailed_via).toBe('send')
+    expect((s.rows.get(uuid(1))! as FeedbackRow & { emailed_via?: string }).emailed_via).toBe('send')
+  })
+
   it('a prompt file that will not write still leaves the email with the prompt, and a mailer that throws leaves it done', async () => {
     const s = store([held({ drive_folder_id: 'folder_ABCDEFGHIJ' })])
     const { d } = drive()

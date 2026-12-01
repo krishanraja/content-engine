@@ -1,6 +1,6 @@
 import { supabase } from './_supabase.js'
 import { blockedMessage, type ProviderOutcome } from './_quota.js'
-import { googleConfigured, sendGmail, createGmailDraft } from './_google.js'
+import { googleConfigured, insertGmailToInbox, sendGmail, createGmailDraft } from './_google.js'
 
 // Operator alerting.
 //
@@ -63,13 +63,16 @@ export async function notifyKrishEmail(subject: string, body: string, opts: {
   sendOnly?: boolean
 } = {}): Promise<{
   sent: boolean
-  via: 'send' | 'draft' | null
+  via: 'inbox' | 'send' | 'draft' | null
   error?: string
 }> {
   const to = process.env.OPS_ALERT_EMAIL || process.env.GOOGLE_IMPERSONATE_SUBJECT || ''
   if (!googleConfigured() || !to) {
     return { sent: false, via: null, error: 'google service account or OPS_ALERT_EMAIL not configured' }
   }
+  // Krish to Krish lands in Sent only, so file it in his Inbox first (gmail.insert); send is the fallback.
+  const filed = await insertGmailToInbox({ to, subject, body })
+  if (filed) return { sent: true, via: 'inbox' }
   const sent = await sendGmail({ to, subject, body })
   if (sent) return { sent: true, via: 'send' }
   if (opts.sendOnly) return { sent: false, via: null, error: 'gmail.send still unavailable' }
