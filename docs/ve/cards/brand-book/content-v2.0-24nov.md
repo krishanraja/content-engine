@@ -59,7 +59,7 @@ Table (component, the floor):
 - Callout: a 2 px leader to a boxed DM Mono tag; never crosses text; one per frame at most.
 - Strength tag: DOCUMENTED solid, INFERRED solid at 70%, OPEN dashed.
 - Challenger: only a real rival claim with its own source; at most two per piece; parked or forked, struck only on documented evidence.
-- Recap: cream, ruled; numbers in the why's colour; strength tags; a grid of the real evidence above.
+- Recap: cream, ruled; numbers in the why's colour; strength tags; no picture grid (Ruling, Krish, 2026-12-01: "yes, take the grid off, go").
 - Landing: a flat mint block; the insight in Fraunces in the house wit; the open question in italic; no verdict, forecast, odds or lesson for leaders; no wordmark.
 - Closing card: the only end screen; the takeaway on mint, then "Follow for more" with the wordmark.
 

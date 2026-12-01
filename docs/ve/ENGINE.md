@@ -99,7 +99,7 @@ time <piece> status
 file <piece> --subject <text> [--date <YYYY-MM-DD>] [--cut <cut> ...] [--dry-run]
 ```
 
-Also: `comp`, `keyframes`, `lock check|show|freeze`, `fonts`, `lane`, `verdict write`, `packet`, `premix`, `receipt`, `faces` and `lab` (RUNBOOK.md, STATUS.md; `ve <command> -h`). `stills` is a placeholder (exit 2), apart from `ve lab stills` (below); quick-edit is fallback. Never claim complete ve production from unavailable stages.
+Also: `comp`, `keyframes`, `lock check|show|freeze`, `fonts`, `lane`, `verdict write`, `packet`, `premix` (bleeps listed profanity, `config/ve/profanity.json`), `receipt`, `faces`, `lab`, and the matching verbs `classify`, `takeprobe`, `match [--write|--bank]` and `edgecases [--out]` (1 Dec 2026: the template is his board pick, else the best rated recipe that fits the video type and the take, else the fallback `just-him-clean`; STATUS.md) (RUNBOOK.md, STATUS.md; `ve <command> -h`). `stills` is a placeholder (exit 2), apart from `ve lab stills` (below); quick-edit is fallback. Never claim complete ve production from unavailable stages.
 
 **shots** (the shot grammar, 20 Nov 2026; Ruling, Krish, 2026-11-20: one staging per cut) writes every beat's `shot` from its cut's one staging and the shot table between markers in `storyboard.md`, then prints the `grammar.*` findings (`scripts/velib/shots.py`, `scripts/velib/grammar.py`; [INGREDIENTS.md](INGREDIENTS.md), "Shot grammar").
 
