@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The UX feedback recording email now uses the fleet's one email format: the subject says what is ready ("Ready: <venture> feedback recording, <name> (<n> stills)"), the first line says what was read and the one thing to do with it (paste the prompt into Claude Code), the links sit one to a line with plain labels, and the prompt between the copy markers is unchanged. The test holds the subject and first line free of internal words. The alert email in `_alert.ts` still sends from Krish to himself and so lands in Sent: this repository has no inbox-insert helper, and adding one needs a new Gmail scope, so it was left. (2026-12-01)
 - The four faults the close-up lab frames showed are worked: a depth caption's lines are a second keep-out for the devices (moved within the region, or the beat refused naming the line), the behind line follows its ground (ink with a mint offset on his wall, cream over the ink band or a canvas), the close anchor is lowered 430 px so his chin clears the platforms' bottom band (y 1320), and depth-chip's cream chip is traced to v5's series channel colour (cream by the v5 rule; a coloured chip waits on Krish). (2026-11-29)
 - The final slate of 5-second look mocks is rendered on his takes: his wider 29 Nov take is a lab piece (`docs/ve/lab/pieces/looks-wide-2026-11-29/ve`, pinned as `wide-1129`, window on "Number two, forwarding AI work that you haven't read because your name's on it now."), the lab gained `devices: false`, `world` and per-item `takes` plus a take's `ground_word`, and the close take's proof beat carries one device at a time. A depth caption's behind line on a dark ground no longer takes a cream offset under cream type (v5's channel is cream), which had notched every letter; it is mint there. close_face_share stays 0.2 (close median 0.279, wide median 0.116). His walk-and-talk landed at 20:28 and is a lab piece too (`walk-1129`), but both its looks are refused: his face fills the selfie frame, so no house caption band and no depth front line clears it. (2026-11-29)
 - the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
@@ -52,11 +53,11 @@ Older lines: `docs/history/2026-11-29-NOW-moved-3.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): Ask Krish whether a v5 series-day depth chip should carry a colour (v5 retired the day colours).
+- Next (2026-12-01): Krish reads the next feedback recording email in his inbox and says whether the first line is enough to act on.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
-- North Star check (2026-11-29): holds.
+- North Star check (2026-12-01): holds.
 
 ## Read next
 
