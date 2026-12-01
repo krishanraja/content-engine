@@ -25,7 +25,9 @@
     "news": "Also this week",
     "pass_it_on": "Pass it on"
   },
-  "subject": {"min_chars": 30, "max_chars": 70, "rule": "Led by the week's strongest story (decision 4), never by the change of rhythm."},
+  "subject": {"min_chars": 30, "max_chars": 70, "rule": "Led by the week's strongest story (decision 4), never by the change of rhythm.",
+    "prefix": "Brain Food: ",
+    "prefix_ruling": "Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food in its subject line (his words: \"Agreed with Brain Food\"). min_chars and max_chars count the words after the prefix."},
   "preview_text": {"min_chars": 1, "max_chars": 120},
   "words": {
     "opener": {"min_sentences": 2, "max_sentences": 4, "max_words": 60},

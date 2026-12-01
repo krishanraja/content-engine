@@ -93,7 +93,7 @@ folder, the press); the topic heads are the hub's subsectors in `config/hub-sour
    - `pass_it_on`: one sentence asking the reader to forward the edition to one person in their industry; its `url`
      is `python3 scripts/edition/edition.py link https://home.makeyourmindup.ai/subscribe --date <Saturday> --place forward`.
    - `close`: one line.
-   - `subject`: 30 to 70 characters, led by the week's strongest story (never the change of rhythm); `preview_text`:
+   - `subject`: "Brain Food: " then 30 to 70 characters, led by the week's strongest story; `preview_text`:
      up to 120 characters.
    The voice (approved taste, voice lane): plain facts, nothing vague or smart (Krish, 2026-11-25: "Copy like that
    which is vague and smart arse needs to be banned."), every line makes sense read aloud, names the real thing and uses

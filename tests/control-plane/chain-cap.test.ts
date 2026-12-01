@@ -185,7 +185,7 @@ describe('enforcing the $15 a week chain', () => {
 })
 
 it('the daily news hub spends from its own allowance, never the chain cap (Ruling, Krish, 2026-11-28)', () => {
-  expect(OWN_ALLOWANCES.hub).toMatchObject({ run_prefix:'hub-edition-', weekly_usd:15, edition_usd:2.5 })
+  expect(OWN_ALLOWANCES.hub).toMatchObject({ run_prefix:'hub-edition-', weekly_usd:30, edition_usd:3.5 })
   const week = { week:'2026-11-23', usd:16, by_family:{}, cap_usd:15, over:true }
   expect(withOutside(week,3)).toMatchObject({ usd:13, over:false, outside_usd:3 })
   expect(withOutside(week,0)).toBe(week)

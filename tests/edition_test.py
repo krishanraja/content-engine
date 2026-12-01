@@ -76,6 +76,7 @@ class TheSettings(unittest.TestCase):
         self.assertEqual(CONFIG['sections'], ['opener', 'contents', 'piece', 'news', 'pass_it_on', 'close'])
         self.assertEqual(set(CONFIG['section_heads']), {'contents', 'news', 'pass_it_on'})
         self.assertEqual((CONFIG['subject']['min_chars'], CONFIG['subject']['max_chars'], CONFIG['preview_text']['max_chars']), (30, 70, 120))
+        self.assertEqual(CONFIG['subject']['prefix'], 'Brain Food: ')
         w = CONFIG['words']
         self.assertEqual((w['opener']['min_sentences'], w['opener']['max_sentences'], w['opener']['max_words']), (2, 4, 60))
         self.assertEqual((w['piece_summary']['min_words'], w['piece_summary']['max_words']), (50, 80))
@@ -348,7 +349,9 @@ class Check(unittest.TestCase):
         self.assertTrue(any('in day order' in p for p in broken(lambda d: d['sections'].insert(2, d['sections'].pop(3)))))
         self.assertTrue(any('is a Sunday' in p for p in broken(lambda d: d.update(edition_date='2026-11-15'))))
         self.assertTrue(any('week_of' in p for p in broken(lambda d: d.update(week_of='2026-11-02'))))
-        self.assertTrue(any('subject is 9 characters' in p for p in broken(lambda d: d.update(subject='Too short'))))
+        self.assertTrue(any('subject is 9 characters' in p for p in broken(lambda d: d.update(subject='Brain Food: Too short'))))
+        # Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food in its subject line.
+        self.assertTrue(any("must start 'Brain Food:'" in p for p in broken(lambda d: d.update(subject='Who got paid when an AI app went bust, and a UK number two'))))
         self.assertTrue(any('not a key' in p for p in broken(lambda d: d.update(signed_by='someone'))))
         self.assertTrue(any("topic 'Weather'" in p for p in broken(lambda d: section(d, 'news')['groups'][0].update(topic='Weather'))))
         self.assertTrue(any('at most 3' in p for p in broken(lambda d: section(d, 'news')['groups'][-1]['items'].append(copy.deepcopy(section(d, 'news')['groups'][-1]['items'][0])))))
@@ -400,7 +403,7 @@ class RenderAndPackage(unittest.TestCase):
     def test_the_preview_is_plain_accessible_and_real_text(self):
         page = ed.render(draft())
         self.assertTrue(page.startswith('<!doctype html>\n<html lang="en-GB">'))
-        self.assertIn('<h1>Who got paid when an AI app went bust, and a UK number two</h1>', page)
+        self.assertIn('<h1>Brain Food: Who got paid when an AI app went bust, and a UK number two</h1>', page)
         for head in ('In this edition', 'Also this week', 'Pass it on', 'Music', 'Good news', 'Saturday 14 November 2026'):
             self.assertIn(head, page)
         self.assertIn('alt="The Monday cover: the app&#x27;s logo on an empty office chair."', page)
