@@ -1,3 +1,0 @@
-Status: the why-ladder-v5 recap card has no picture grid (Ruling, Krish, 2026-12-01: "yes, take the grid off, go"): the three reasons alone with their strength tags, larger and centred, each on one line (`packages/contracts/src/why-ladder-v5.ts`, `apps/renderer/src/engine/v5/Cards.tsx`, Learning `recap-no-picture-grid`). The v5 previews were re-rendered with his real Library images pulled from Drive through the engine (hashes match the fixture); the TIME and Fortune captures are not in his Drive.
-Next: Krish rates why-ladder-v5 (`python scripts/ve.py recipe rate why-ladder-v5 --approved --words "..."`), which lets voiceover and no-face videos match it.
-North Star check (2026-12-01): holds.
