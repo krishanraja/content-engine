@@ -88,7 +88,7 @@ export interface FeedbackDrive {
   writeText(folderId: string, name: string, text: string): Promise<string>
 }
 
-export type Mailer = (subject: string, body: string) => Promise<{ sent: boolean; via: 'send' | 'draft' | null }>
+export type Mailer = (subject: string, body: string) => Promise<{ sent: boolean; via: 'inbox' | 'send' | 'draft' | null }>
 
 export interface Signal { t: number; signal: string; term: string; said: string; still: number }
 export interface Summary {
@@ -396,7 +396,8 @@ export async function report(store: FeedbackStore, drive: FeedbackDrive | null, 
   let via: 'send' | 'draft' | 'failed' = 'failed'
   try {
     const mailed = await mailer(subject, text)
-    via = mailed.sent && mailed.via ? mailed.via : 'failed'
+    // Filed in his Inbox counts as sent: the column's check allows send, draft or failed only.
+    via = mailed.sent && mailed.via ? (mailed.via === 'inbox' ? 'send' : mailed.via) : 'failed'
   } catch { /* recorded as failed: the recording is done either way */ }
   await store.updateIf(row.id, { status: 'done', claimed_at: done.claimed_at }, { emailed_via: via, emailed_at: iso(now) })
   return { ok: true, status: 'done', emailed_via: via, prompt_file_id: promptFileId }

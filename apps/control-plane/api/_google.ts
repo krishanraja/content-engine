@@ -156,6 +156,43 @@ export async function sendGmail(input: { to: string; subject: string; body: stri
   }
 }
 
+/**
+ * File a plain-text message straight into the impersonated user's own Inbox, unread, without sending it.
+ * Returns { id } or null.
+ *
+ * Alerts go from Krish to Krish, and Gmail files mail a user sends to himself in Sent only, so a sent alert
+ * never reached his Inbox. messages.insert with INBOX and UNREAD puts it where he reads, the same route
+ * Control Center's alerts take (its api/_google.ts insertGmailToInbox). Needs gmail.insert in the domain-wide
+ * delegation; without it the token is refused, this returns null and the caller sends as before
+ * (Krish, 2026-12-01: "yes add the inbox fix for content-engine").
+ */
+export async function insertGmailToInbox(input: { to: string; subject: string; body: string }): Promise<{ id: string } | null> {
+  const token = await googleAccessToken(['https://www.googleapis.com/auth/gmail.insert'])
+  if (!token) return null
+  const from = process.env.GOOGLE_IMPERSONATE_SUBJECT || input.to
+  const headers = [
+    `From: Content Engine <${from}>`,
+    `To: ${input.to}`,
+    `Date: ${new Date().toUTCString()}`,
+    `Subject: ${input.subject || ''}`,
+    'Content-Type: text/plain; charset=UTF-8',
+    'MIME-Version: 1.0',
+  ].join('\r\n')
+  const raw = b64url(`${headers}\r\n\r\n${input.body || ''}`)
+  try {
+    const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?internalDateSource=receivedTime', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ raw, labelIds: ['INBOX', 'UNREAD', 'IMPORTANT'] }),
+    })
+    const j: any = await r.json().catch(() => ({}))
+    if (!r.ok || !j?.id) return null
+    return { id: j.id }
+  } catch {
+    return null
+  }
+}
+
 /** Create a Google Doc (in Drive) from plain text. Returns { id, url } or null. */
 export async function createDriveDoc(input: { name: string; content: string }): Promise<{ id: string; url: string } | null> {
   const token = await googleAccessToken(['https://www.googleapis.com/auth/drive.file'])
