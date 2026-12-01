@@ -3360,6 +3360,44 @@
           "how": "no band proved"
         }
       ]
+    },
+    {
+      "id": "bleep-profanity",
+      "on": "2026-12-01",
+      "krish": "show me again why-ladder-v5, bleep profanity, go",
+      "asked": [
+        "Profanity in his takes is bleeped."
+      ],
+      "why": "The edge-case register (config/ve/edge-cases.json, words.profanity) had no rule for profanity and asked him: bleep, cut or keep.",
+      "means": "Ruling (Krish, 2026-12-01): every listed profane word he says is bleeped: silenced on the dialogue with a tone in its span (ve premix), and shown on screen as its first letter and asterisks (ve compile), from config/ve/profanity.json.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/profanity.json",
+          "contains": "\"treatment\": \"bleep\"",
+          "how": "the words, the stems and the tone"
+        },
+        {
+          "file": "scripts/velib/profanity.py",
+          "contains": "def bleep(",
+          "how": "the silence and the tone, and the mask"
+        },
+        {
+          "file": "scripts/velib/compile.py",
+          "contains": "'text': _mask(text)",
+          "how": "every word on screen masked"
+        },
+        {
+          "file": "scripts/ve.py",
+          "contains": "profanity.bleep(",
+          "how": "ve premix bleeps the dialogue before the mix"
+        },
+        {
+          "file": "tests/ve_profanity_test.py",
+          "contains": "def test_a_profane_word_never_reaches_the_screen_unmasked",
+          "how": "both halves proved"
+        }
+      ]
     }
   ]
 }

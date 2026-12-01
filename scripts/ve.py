@@ -2072,7 +2072,16 @@ def cmd_premix(args) -> int:
                     raise ValueError(f"{src.name} does not match the spec's sha256 for {clip['asset']}")
                 clips.append({**clip, 'src': str(src), 'at_s': moved(clip['at_s']), 'end_s': moved(clip['end_s']),
                               'points': [{'t': moved(p['t']), 'level': p['level']} for p in clip['points']]})
-        result = audio.premix(args.dialogue, str(music), args.out, start_s, (lead + props['durationFrames']) / fps,
+        # Bleep profanity on the dialogue before the mix (Ruling, Krish, 2026-12-01: "bleep profanity";
+        # config/ve/profanity.json): each listed word silenced and a tone laid in its span, on the words' own clock.
+        from velib import profanity  # noqa: PLC0415
+        dialogue = args.dialogue
+        found = profanity.spans(words)
+        if found:
+            dialogue = str(Path(args.out).with_suffix('.bleeped.wav'))
+            audio._write_stereo(profanity.bleep(audio._decode_stereo(args.dialogue), found), dialogue)
+            print(f've premix: bleeped {len(found)} word(s): ' + ', '.join(f'{w} at {a:.2f} s' for a, _b, w in found))
+        result = audio.premix(dialogue, str(music), args.out, start_s, (lead + props['durationFrames']) / fps,
                               bed_start_s=float(track.get('intro_cue_s') or 0), under_vo_lu=bed['under_vo_lu'],
                               lufs=spec['audio'].get('targets', {}).get('lufs', -14), tp=spec['audio'].get('targets', {}).get('tp', -1),
                               mode=bed['mode'], last_word_end_s=moved(float(words[-1]['end_s']) - start_s),

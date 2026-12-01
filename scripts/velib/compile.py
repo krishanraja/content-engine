@@ -781,7 +781,9 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         if (isinstance(end_s, bool) or not isinstance(end_s, (int, float))
                 or not math.isfinite(end_s) or end_s < onset):
             raise ValueError(f'words need end_s finite and at least onset_s: word {key}')
-        row = {'w': key, 'text': text, 'atFrame': frame, 'end_s': float(end_s)}
+        # A profane word shows masked wherever words go on screen (Ruling, Krish, 2026-12-01: "bleep profanity").
+        from .profanity import mask as _mask  # noqa: PLC0415
+        row = {'w': key, 'text': _mask(text), 'atFrame': frame, 'end_s': float(end_s)}
         rows.append(row)
         by_word[key] = row
         previous = onset
