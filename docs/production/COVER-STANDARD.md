@@ -2,7 +2,7 @@
 
 Status: approved. Krish, 2026-11-09: "approve the cover standard as written". It binds every cover and thumbnail made
 from now on. It reaches the rejection floor (`floor.py --format cover`) through the Rejections engine
-(krishanraja/inspirationhouse), which alone writes `config/rejection-floor.json`; the cover drawer's defaults
+(krishanraja/taste-engine since 30 Nov 2026), which alone writes `config/rejection-floor.json`; the cover drawer's defaults
 (`scripts/pages/receipt.py`, the skins) follow it in part on main, and what is still open is listed under "What
 changes in the drawer" (checked 16 Nov 2026).
 

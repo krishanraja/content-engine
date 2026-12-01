@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-11-30
-head: 3423196
+as_of: 2026-12-01
+head: 98dff7c
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,7 +32,7 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-11-30)
+## Where it is right now (as of 2026-12-01)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
@@ -45,6 +45,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-11-30 The rejection floor (`config/rejection-floor.json`, read with `python3 scripts/floor.py --format <maker>`) is now written only by the Rejections engine in krishanraja/taste-engine, not inspirationhouse, as the file's own `_about` says (PR #1047, `bfe606a9`); `docs/SYSTEM_MAP.md` and `docs/production/COVER-STANDARD.md` follow it.
 - 2026-11-29 ve's new looks met his real takes in the lab and the lab frames showed four faults, now worked: devices landed on a depth caption's lines, the behind line kept one colour on every ground (a cream offset under cream type notched every letter on a dark ground; it is mint there), and his chin sat in the platforms' bottom band until the close anchor moved 430 px. His walk-and-talk take still refuses both its looks, because his face fills the selfie frame (PR #1045, `b42397c3`).
 Older lines: `docs/history/2026-11-29-NOW-moved-3.md` (it names every earlier move) and `LOG.md`.
 
