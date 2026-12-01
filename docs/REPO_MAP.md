@@ -6262,6 +6262,7 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `const CUTAWAY_SLANT_DEG`
 - `const ENTER_LANDED`
 - `function lockupLayout(words: NonNullable<EngineBeat['cutaway']>['words'], box: Box)`
+- `function cutawayEase(frame: number, from: number, to: number, inFrames = 0, outFrames = 0)`
 - `function CutawayLayer({ props, beat, frame, objects }: { props: EngineRenderProps; beat: EngineBeat; frame: number; obj…`
 
 ### `apps/renderer/src/engine/kit/depth.ts`

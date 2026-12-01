@@ -450,7 +450,7 @@
         "cutaway": {
           "beat": "proof",
           "from_w": 24,
-          "to_w": 26,
+          "to_w": 30,
           "key_w": [
             25,
             26
@@ -695,7 +695,7 @@
         "cutaway": {
           "beat": "proof",
           "from_w": 24,
-          "to_w": 26,
+          "to_w": 30,
           "key_w": [
             25,
             26
@@ -772,7 +772,7 @@
         "cutaway": {
           "beat": "proof",
           "from_w": 24,
-          "to_w": 26,
+          "to_w": 30,
           "key_w": [
             25,
             26

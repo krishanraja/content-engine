@@ -700,8 +700,8 @@ def _params(params: dict, source) -> dict:
 
 def cutaway_props(beat: dict, index: int, rows: list[dict], start: int, end: int) -> dict:
     """A cutaway beat's lock-up on the cut's clock (props beat.cutaway; kit/cutaway.tsx): its span's words, each on its
-    spoken frame, the key_w ones marked. Refused when it opens the cut or lasts outside the shot grammar's 1 to 3 s, so a
-    cutaway always starts and ends on its phrase's own word timings and cuts hard back to his face."""
+    spoken frame, the key_w ones marked. Refused when it opens the cut or lasts outside the shot grammar's hold (2 to 3.5 s
+    from 1 Dec 2026), so a cutaway always starts and ends on its phrase's own word timings; it eases in and back to his face."""
     from . import grammar  # noqa: PLC0415
     rule = grammar.table()['cutaway']
     if index == 0:
@@ -716,7 +716,11 @@ def cutaway_props(beat: dict, index: int, rows: list[dict], start: int, end: int
         raise ValueError(f'beat {beat["id"]}: a cutaway\'s lock-up is 1 to {rule["max_lockup_words"]} of its own words')
     if not keys or not keys <= {row['w'] for row in said}:
         raise ValueError(f'beat {beat["id"]}: cutaway.key_w names words of the beat\'s own span')
-    return {'words': [{'text': row['text'], 'atFrame': row['atFrame'], 'key': row['w'] in keys} for row in said]}
+    # It eases in and out (shot-grammar.json cutaway in_frames, out_frames; Krish, 1 Dec 2026: "not transitioning nicely
+    # at all"), never more than a third of its own length each way.
+    third = max(0, (end - start) // 3)
+    return {'words': [{'text': row['text'], 'atFrame': row['atFrame'], 'key': row['w'] in keys} for row in said],
+            'inFrames': min(int(rule.get('in_frames', 0)), third), 'outFrames': min(int(rule.get('out_frames', 0)), third)}
 
 
 def _split_at(rows: list[dict], away: list[tuple[int, int]]) -> list[list[dict]]:

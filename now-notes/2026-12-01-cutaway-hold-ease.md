@@ -1,0 +1,3 @@
+Status: a cutaway now holds its whole phrase for 2 to 3.5 s (lock-up up to 8 words: the lead light, the key words heavy, the words after them light and smaller) and eases in over 8 frames and back to his face over 10, a dissolve with a slight push (`config/ve/shot-grammar.json` cutaway, `kit/cutaway.tsx` cutawayEase, `velib/compile.py` cutaway_props; Learning `cutaway-holds-and-eases`). The two metaphor cutaways on the wide take were re-rendered on "forwarding AI work that you haven't read" and sent to Krish.
+Next: Krish picks the cutaway scene; then roadmap Steps 2 to 4.
+North Star check (2026-12-01): holds.
