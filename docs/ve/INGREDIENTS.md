@@ -268,6 +268,10 @@ motion styles, then a metaphor plate.
   cutaway's ground, its lock-up on the plate's own dark top third, in place of the ink ground. The lab's two looks
   `cutaway-notmyjob-pass` and `cutaway-notmyjob-whistle` (wide take, "forwarding AI work") are the first, animated from a
   `tactile-metaphor` still by Higgsfield image to video, 4 s, from the chosen still only.
+- **A cutaway holds and eases** (Krish, 1 Dec 2026: "only issue is these frames not lasting long enough, and not
+  transitioning nicely at all"): 2 to 3.5 s on its whole phrase, its lock-up up to 8 words in three lines (the lead light,
+  the key words heavy, the words after them light and smaller), easing in over 8 frames and back to his face over 10, a
+  dissolve with a slight push (`config/ve/shot-grammar.json` cutaway). Learning `cutaway-holds-and-eases`.
 
 ## The three styles from his own cuts
 
