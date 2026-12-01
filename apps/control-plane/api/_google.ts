@@ -124,7 +124,7 @@ export async function createGmailDraft(input: { to: string; subject: string; bod
 }
 
 /**
- * Send a plain-text email as the impersonated user. Returns { id } or null.
+ * Send an email as the impersonated user: plain text, or with `html` the designed HTML beside it. Returns { id } or null.
  *
  * Separate from createGmailDraft because the two need different scopes and
  * differ in what they promise: a draft waits for a human, a send has already
@@ -132,16 +132,10 @@ export async function createGmailDraft(input: { to: string; subject: string; bod
  * gmail.send must be in the domain-wide delegation for this to work; when it
  * is not, the caller falls back to a draft rather than failing silently.
  */
-export async function sendGmail(input: { to: string; subject: string; body: string }): Promise<{ id: string } | null> {
+export async function sendGmail(input: { to: string; subject: string; body: string; html?: string }): Promise<{ id: string } | null> {
   const token = await googleAccessToken(['https://www.googleapis.com/auth/gmail.send'])
   if (!token) return null
-  const headers = [
-    `To: ${input.to}`,
-    `Subject: ${input.subject || ''}`,
-    'Content-Type: text/plain; charset=UTF-8',
-    'MIME-Version: 1.0',
-  ].join('\r\n')
-  const raw = b64url(`${headers}\r\n\r\n${input.body || ''}`)
+  const raw = b64url(mimeMessage(input))
   try {
     const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
       method: 'POST',
@@ -157,7 +151,8 @@ export async function sendGmail(input: { to: string; subject: string; body: stri
 }
 
 /**
- * File a plain-text message straight into the impersonated user's own Inbox, unread, without sending it.
+ * File a message (plain text, or with `html` the designed HTML beside it) straight into the impersonated user's own
+ * Inbox, unread, without sending it.
  * Returns { id } or null.
  *
  * Alerts go from Krish to Krish, and Gmail files mail a user sends to himself in Sent only, so a sent alert
@@ -166,19 +161,11 @@ export async function sendGmail(input: { to: string; subject: string; body: stri
  * delegation; without it the token is refused, this returns null and the caller sends as before
  * (Krish, 2026-12-01: "yes add the inbox fix for content-engine").
  */
-export async function insertGmailToInbox(input: { to: string; subject: string; body: string }): Promise<{ id: string } | null> {
+export async function insertGmailToInbox(input: { to: string; subject: string; body: string; html?: string }): Promise<{ id: string } | null> {
   const token = await googleAccessToken(['https://www.googleapis.com/auth/gmail.insert'])
   if (!token) return null
   const from = process.env.GOOGLE_IMPERSONATE_SUBJECT || input.to
-  const headers = [
-    `From: Content Engine <${from}>`,
-    `To: ${input.to}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Subject: ${input.subject || ''}`,
-    'Content-Type: text/plain; charset=UTF-8',
-    'MIME-Version: 1.0',
-  ].join('\r\n')
-  const raw = b64url(`${headers}\r\n\r\n${input.body || ''}`)
+  const raw = b64url(`From: Content Engine <${from}>\r\nDate: ${new Date().toUTCString()}\r\n${mimeMessage(input)}`)
   try {
     const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?internalDateSource=receivedTime', {
       method: 'POST',
@@ -191,6 +178,34 @@ export async function insertGmailToInbox(input: { to: string; subject: string; b
   } catch {
     return null
   }
+}
+
+/** A header value as RFC 2047 words when it holds anything but plain ASCII (a recording's name can), else as given. Pure. */
+export function encodeHeader(value: string): string {
+  return /^[\x20-\x7e]*$/.test(value) ? value : `=?UTF-8?B?${Buffer.from(value, 'utf8').toString('base64')}?=`
+}
+
+/** UTF-8 text as base64 in lines of 76, the safe transfer encoding for an HTML part whose lines run long. Pure. */
+function base64Lines(text: string): string {
+  return (Buffer.from(text, 'utf8').toString('base64').match(/.{1,76}/g) ?? []).join('\r\n')
+}
+
+/**
+ * One RFC 822 message: plain text, or with `html` a multipart/alternative of the same words as plain text and as the
+ * designed HTML (api/_ownerEmail.ts), so a mail client shows the design and a plain reader still reads every word.
+ * The same shape as Control Center's api/_google.ts mimeMessage; each part here is base64, so no line of the HTML runs
+ * past the 998 characters a mail line may hold. Pure.
+ */
+export function mimeMessage(input: { to: string; subject: string; body: string; html?: string }): string {
+  const top = [`To: ${input.to}`, `Subject: ${encodeHeader(input.subject || '')}`, 'MIME-Version: 1.0']
+  if (!input.html) return `${[...top, 'Content-Type: text/plain; charset=UTF-8'].join('\r\n')}\r\n\r\n${input.body || ''}`
+  const boundary = `ce_${crypto.createHash('sha256').update(`${input.body}|${input.html}`).digest('hex').slice(0, 24)}`
+  return [
+    ...top, `Content-Type: multipart/alternative; boundary="${boundary}"`, '',
+    `--${boundary}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', base64Lines(input.body || ''),
+    `--${boundary}`, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', base64Lines(input.html),
+    `--${boundary}--`, '',
+  ].join('\r\n')
 }
 
 /** Create a Google Doc (in Drive) from plain text. Returns { id, url } or null. */

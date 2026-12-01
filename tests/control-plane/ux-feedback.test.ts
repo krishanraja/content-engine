@@ -4,6 +4,7 @@ import {
   folderName, folderUrl, parseDrive, parseReport, planDrive, report, ventureFolder,
   type FeedbackDrive, type FeedbackRow, type FeedbackStore, type Mailer, type Summary,
 } from '../../apps/control-plane/api/ux-feedback/_feedback.js'
+import { emailProblems } from '../../apps/control-plane/api/_ownerEmail.js'
 
 // Feedback videos Krish records on his phone, with an in-memory queue, a fake Drive and a fake mailer: only a home
 // computer claims one and gets where it sits in his Drive, the outputs go to Ventures > Bugs & Issues > <venture> (his
@@ -174,29 +175,36 @@ describe('reporting', () => {
   it('done writes the prompt into the folder and sends one email naming the product, its repository and the links', async () => {
     const s = store([held({ drive_folder_id: 'folder_ABCDEFGHIJ' })])
     const { d, written } = drive()
-    const sent: Array<{ subject: string; body: string }> = []
-    const mailer: Mailer = async (subject, body) => { sent.push({ subject, body }); return { sent: true, via: 'send' } }
+    const sent: Array<{ subject: string; body: string; html?: string }> = []
+    const mailer: Mailer = async (subject, body, html) => { sent.push({ subject, body, html }); return { sent: true, via: 'send' } }
     expect(await report(s, d, mailer, done.value, NOW)).toEqual({ ok: true, status: 'done', emailed_via: 'send', prompt_file_id: 'prompt_ABCDEFGHIJ' })
     expect(written).toHaveLength(1)
     expect([written[0].folder, written[0].name]).toEqual(['folder_ABCDEFGHIJ', PROMPT_FILE])
     const prompt = written[0].text
-    expect(prompt).toContain('real-world UX feedback on Heartside (heartside.io), recorded on my phone')
-    expect(prompt).toContain('Work in the krishanraja/heartside repository.')
+    expect(prompt).toContain('UX feedback on Heartside (heartside.io) from real use, recorded on my phone')
+    expect(prompt).toContain('The code is in krishanraja/heartside on GitHub; work there.')
     expect(prompt).toContain(fileUrl(FILE))
     expect(prompt).toContain(fileUrl('src_ABCDEFGHIJ1'))
     expect(prompt).toContain(`0:05 friction ("can't find"), still 02`)
     expect(sent).toHaveLength(1)
-    expect(sent[0].subject).toBe('Ready: Heartside feedback recording, Checkout run 1 (11 stills)')
+    expect(sent[0].subject).toBe('Ready: Heartside feedback, Checkout run 1 (2 min)')
     const lead = sent[0].body.split('\n')[0]
-    expect(lead).toBe('Your Heartside feedback recording, "Checkout run 1", is ready: 11 stills and 1 moment you flagged. To act on it, paste the prompt below into Claude Code.')
-    // Ruling (Krish, 2026-12-01): no internal words in what he reads first; the prompt below may name the repository.
+    expect(lead).toBe('11 stills and 1 moment you flagged are ready; paste the prompt into Claude Code to get a fix for each.')
+    // Ruling (Krish, 2026-12-01): no internal words anywhere in the email, the prompt in it included.
     const BANNED = [/\bU[1-5]\b/, /\bladder\b/i, /\bnorth star\b/i, /\breading\b/i, /\bplays?\b/i, /\bmemo\b/i,
       /\brepo(sitory)?\b/i, /\bproposals?\b/i, /\bwalls?\b/i, /\b[a-z0-9]+(-[a-z0-9]+)+\b/, /\u2014/]
     for (const text of [sent[0].subject, lead]) for (const word of BANNED) expect(text).not.toMatch(word)
-    expect(sent[0].body.indexOf('krishanraja/heartside')).toBeGreaterThan(sent[0].body.indexOf('--- Claude Code prompt: copy from here ---'))
+    expect(emailProblems({ subject: sent[0].subject, body: sent[0].body, html: sent[0].html })).toEqual([])
+    expect(sent[0].body.indexOf('krishanraja/heartside')).toBeGreaterThan(sent[0].body.indexOf('The prompt to paste into Claude Code'))
     expect(sent[0].body).toContain('Ventures > Bugs & Issues > Heartside')
-    expect(sent[0].body).toContain(fileUrl('prompt_ABCDEFGHIJ'))
-    expect(sent[0].body).toContain(prompt)
+    expect(sent[0].body).toContain(`Open the prompt: ${fileUrl('prompt_ABCDEFGHIJ')}`)
+    expect(sent[0].body).toContain(`Open the folder: ${folderUrl('folder_ABCDEFGHIJ')}`)
+    for (const line of prompt.split('\n').filter(l => l.trim())) expect(sent[0].body).toContain(line)
+    // The designed HTML rides beside the plain text: the kicker, the headline, the cobalt presses.
+    expect(sent[0].html).toContain('Heartside · UX feedback')
+    expect(sent[0].html).toContain('Checkout run 1 is ready to fix')
+    expect(sent[0].html).toContain(`href="${fileUrl('prompt_ABCDEFGHIJ')}"`)
+    expect(sent[0].html).toContain('background:#2b4bd8')
     const row = s.rows.get(uuid(1))! as FeedbackRow & { emailed_via?: string }
     expect([row.status, row.feedback_file_id, row.prompt_file_id, row.emailed_via]).toEqual(['done', FILE, 'prompt_ABCDEFGHIJ', 'send'])
   })
@@ -246,10 +254,13 @@ describe('reporting', () => {
   it('a landscape recording is said to be on screen, and a product with no repository asks for none', () => {
     const prompt = composePrompt(recording(1, { repo: null, domain: null, note: null }), { ...SUMMARY, portrait: false, signals: [] },
       { folder: folderUrl('f'), feedback: fileUrl('x') })
-    expect(prompt).toContain('real-world UX feedback on Heartside, recorded on screen')
-    expect(prompt).not.toContain('repository')
+    expect(prompt).toContain('UX feedback on Heartside from real use, recorded on screen')
+    expect(prompt).not.toContain('GitHub')
     expect(prompt).toContain('No friction, confusion, expectation or delight words were heard')
-    const { body } = composeEmail(recording(1), SUMMARY, { folder: 'F', feedback: 'X', prompt: null }, prompt)
-    expect(body).not.toContain('The prompt, in the folder')
+    const { body, html } = composeEmail(recording(1), SUMMARY, { folder: 'https://drive.google.com/drive/folders/F', feedback: 'https://drive.google.com/file/d/X/view', prompt: null }, prompt)
+    expect(body).not.toContain('Open the prompt')
+    expect(body).toContain('It is at the end of this email.')
+    expect(html).not.toContain('Open the prompt')
+    expect(emailProblems({ subject: 'Ready: x (2 min)', body, html })).toEqual([])
   })
 })

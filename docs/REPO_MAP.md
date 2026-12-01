@@ -911,8 +911,10 @@ The goal spine. One place loads the canon and renders it into the block
 - `interface TokenOptions`
 - `async function googleAccessToken(scopes: string[], options: TokenOptions = {}): Promise<string | null>`
 - `async function createGmailDraft(input: { to: string; subject: string; body: string }): Promise<{ id: string; url: strin…`
-- `async function sendGmail(input: { to: string; subject: string; body: string }): Promise<{ id: string } | null>`
-- `async function insertGmailToInbox(input: { to: string; subject: string; body: string }): Promise<{ id: string } | null>`
+- `async function sendGmail(input: { to: string; subject: string; body: string; html?: string }): Promise<{ id: string } |…`
+- `async function insertGmailToInbox(input: { to: string; subject: string; body: string; html?: string }): Promise<{ id: s…`
+- `function encodeHeader(value: string): string`
+- `function mimeMessage(input: { to: string; subject: string; body: string; html?: string }): string`
 - `async function createDriveDoc(input: { name: string; content: string }): Promise<{ id: string; url: string } | null>`
 - `const DRIVE_READONLY_SCOPE`
 - `interface DriveListResult`
@@ -2275,6 +2277,7 @@ ISO-week helpers for the Content Engine v2 lifecycle (docs/CONTENT-ENGINE-V2-SPE
 
 ### `apps/control-plane/api/alert-check.ts`
 
+- `const TEST_EMAIL`
 - `const TEST_SUBJECT`
 - `const TEST_BODY`
 - `default async function handler(req: VercelRequest, res: VercelResponse)`

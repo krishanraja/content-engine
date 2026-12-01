@@ -61,6 +61,10 @@ export async function notifyKrishEmail(subject: string, body: string, opts: {
   /** Retry path: send or fail. Never leaves a SECOND draft of an alert whose
    *  first attempt already drafted — that turns a missing scope into a pile. */
   sendOnly?: boolean
+  /** The designed HTML (api/_ownerEmail.ts), filed beside the plain text as multipart/alternative. A draft keeps the
+   *  text only. The same shape as Control Center's notifyKrishEmail (Krish, 2026-12-01: "Yes I want everything in an
+   *  upgraded design."). */
+  html?: string
 } = {}): Promise<{
   sent: boolean
   via: 'inbox' | 'send' | 'draft' | null
@@ -71,9 +75,10 @@ export async function notifyKrishEmail(subject: string, body: string, opts: {
     return { sent: false, via: null, error: 'google service account or OPS_ALERT_EMAIL not configured' }
   }
   // Krish to Krish lands in Sent only, so file it in his Inbox first (gmail.insert); send is the fallback.
-  const filed = await insertGmailToInbox({ to, subject, body })
+  const html = opts.html || undefined
+  const filed = await insertGmailToInbox({ to, subject, body, html })
   if (filed) return { sent: true, via: 'inbox' }
-  const sent = await sendGmail({ to, subject, body })
+  const sent = await sendGmail({ to, subject, body, html })
   if (sent) return { sent: true, via: 'send' }
   if (opts.sendOnly) return { sent: false, via: null, error: 'gmail.send still unavailable' }
   const draft = await createGmailDraft({ to, subject, body })

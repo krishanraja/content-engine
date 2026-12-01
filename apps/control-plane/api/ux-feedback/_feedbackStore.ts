@@ -125,8 +125,9 @@ export async function googleFeedbackDrive(onError?: (reason: string) => void): P
   }
 }
 
-/** Krish's own inbox, through the existing alert path (a draft when gmail.send is not delegated). */
-export const krishMailer: Mailer = async (subject, body) => {
-  const result = await notifyKrishEmail(subject, body)
+/** Krish's own inbox, through the existing alert path (a draft when gmail.send is not delegated), with the designed
+ *  HTML beside the plain text. */
+export const krishMailer: Mailer = async (subject, body, html) => {
+  const result = await notifyKrishEmail(subject, body, { html })
   return { sent: result.sent, via: result.via }
 }
