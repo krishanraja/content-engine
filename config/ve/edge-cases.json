@@ -498,6 +498,15 @@
       "detector": "velib/matcher.py match",
       "status": "guarded",
       "test": "tests/ve_match_test.py::test_a_video_without_his_face_is_never_given_the_fallback_that_needs_his_take"
+    },
+    {
+      "id": "match.override",
+      "category": "match",
+      "case": "Krish wants a different template from the one ve match picked",
+      "behaviour": "adapt: his press on the board (meta.style.recipe) wins, and ve match --write keeps it",
+      "detector": "velib/matcher.py board_pick (the making route)",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_his_board_pick_is_read_through_the_making_route_and_never_guessed"
     }
   ]
 }

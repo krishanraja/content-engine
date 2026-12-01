@@ -865,6 +865,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
     Teleprompter try) is set aside before the approval is checked (`asWritten`), so Tue 17's `picks/tue-scripts-words`,
     held, still counts. A `send` written by anyone else is still refused.
 
+- **1.36.0 (1 Dec 2026)** adds `path.style.recipe`: the video template (a ve recipe Krish rated or approved, `config/ve/recipe-bank.json`) that `ve match` picked from the piece's video type and its takes, recommended with its reason, and every other rated template. Its pick press is `op: style` with `choose.path: recipe` (`{piece_id, recipe}` saved to `meta.style.recipe`); it stays on the piece after a take is recorded, when the other picks have gone. ve match keeps his pick.
 - **1.35.1 (26 Nov 2026)** changes only a description: the post folder's, which says content-engine makes every asset
   and Growth posts it (Ruling, Krish, 2026-11-26). No field is added, removed or retyped.
 

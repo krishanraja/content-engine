@@ -113,6 +113,23 @@ class MatchTest(unittest.TestCase):
         self.assertIn('style.content', result['reason'])
 
 
+class BoardPickTest(unittest.TestCase):
+    def test_his_board_pick_is_read_through_the_making_route_and_never_guessed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(matcher.board_pick(Path(tmp))[0])
+            self.assertIn('NOT CHECKED', matcher.board_pick(Path(tmp))[1])
+            (Path(tmp) / 'post.json').write_text(json.dumps({'piece_id': '8287846b-6618-4a19-9fb8-23ad4eca2718'}), encoding='utf-8')
+            asked = []
+            def call(method, path, body):
+                asked.append(path)
+                return 200, json.dumps({'ok': True, 'style': {'recipe': 'just-him-clean'}})
+            self.assertEqual(matcher.board_pick(Path(tmp), call), ('just-him-clean', 'the board'))
+            self.assertEqual(asked, ['/api/content-ideas/8287846b-6618-4a19-9fb8-23ad4eca2718/making'])
+            self.assertEqual(matcher.board_pick(Path(tmp), lambda *a: (200, json.dumps({'ok': True})))[0], None)
+            self.assertIn('NOT CHECKED', matcher.board_pick(Path(tmp), lambda *a: (503, ''))[1])
+
+
 class ProbeTest(unittest.TestCase):
     def test_a_walk_and_talk_take_is_told_from_a_seated_close_up_by_how_his_face_moves(self):
         import tempfile

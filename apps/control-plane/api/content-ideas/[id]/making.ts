@@ -115,6 +115,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ...(folderHeld ? { post_folder_held: folderHeld } : {}),
       // An off-day piece he records: the option he approved and its exact words, which recording_match.py hears takes against.
       ...(meta.offday && typeof meta.offday === 'object' ? { offday: meta.offday } : {}),
+      // His style picks on the board (meta.style, board/_style.ts): ve match reads his template pick (style.recipe) here
+      // and keeps it over its own (Ruling, Krish, 2026-12-01: the board shows the matched template and he can override it).
+      ...(meta.style && typeof meta.style === 'object' ? { style: meta.style } : {}),
       // His Yes or Not this on each rendered cut (board/_cuts.ts), oldest first: making.py show prints them for the
       // session making the next cut.
       cut_verdicts: cutVerdicts(meta) })

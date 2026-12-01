@@ -398,12 +398,12 @@ describe('his production pick on every piece before recording: the look, the mot
     const it = model(buildView(inputs()), 'wed').items[0]
     expect(it.next).not.toMatchObject({ op: 'look' })
     expect(it.decision).toBe(false)
-    expect(it.others.map(a => a.label)).toEqual(['Claude production prompt', 'Perplexity research prompt', 'Pick the look', 'Pick the motion style', 'Pick the captions', 'Add an experiment (optional)'])
+    expect(it.others.map(a => a.label)).toEqual(['Claude production prompt', 'Perplexity research prompt', 'Pick the look', 'Pick the motion style', 'Pick the captions', 'Add an experiment (optional)', 'Pick the template'])
     expect(labels(it.others[2])[0]).toBe('The lit talking head (recommended)')
   })
   it('Tue 17\'s moved piece has the same three picks, from its own row in the plan', () => {
     const it = model(buildView(inputs()), 'tue').items.find(x => x.piece_id === TUE)!
-    expect(it.others.map(a => a.label)).toEqual(['Pick the look', 'Pick the motion style', 'Pick the captions', 'Add an experiment (optional)', 'Perplexity research prompt'])
+    expect(it.others.map(a => a.label)).toEqual(['Pick the look', 'Pick the motion style', 'Pick the captions', 'Add an experiment (optional)', 'Pick the template', 'Perplexity research prompt'])
     expect((it.others[1] as any).body).toEqual({ piece_id: TUE })
     // Its plan row names the ladder, which waits on a device: the planned pick passes the ranked list's filter, so the
     // channel's own pick leads and the ladder is never recommended (fleet audit 14 Nov, ve-1).
@@ -421,7 +421,10 @@ describe('his production pick on every piece before recording: the look, the mot
     expect(look.body).toEqual({ piece_id: MON, experiment: 'data-story', inspiration: ['a'] })
     expect(labels(look)[0]).toBe('Face with proof (picked)')
     const rec = model(buildView(inputs({ making: { recordings: [{ cut: 'long', at: '2026-11-14T10:00:00Z' }, { cut: 'short', at: '2026-11-14T10:10:00Z' }] } })), 'mon').items[0]
-    expect(rec.others).toEqual([])
+    // Once recorded, the look, motion and captions picks are gone; only the template pick stays (contract 1.36.0: ve match
+    // picks it from the takes, and his press overrides it).
+    expect(rec.others.map(a => a.label)).toEqual(['Pick the template'])
+    expect((rec.others[0] as any).choose.path).toBe('recipe')
   })
 })
 

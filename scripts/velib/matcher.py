@@ -237,3 +237,23 @@ def write_bank(path: Path | None = None) -> Path:
     path = Path(path or BANK)
     path.write_text(json.dumps(bank_index(), indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return path
+
+
+def board_pick(directory: Path, call=None) -> tuple[str | None, str]:
+    """His template pick on the board (content_ideas.meta.style.recipe, read through the making route as velib/gates.py
+    reads his gates): (recipe or None, where it came from). NOT CHECKED, in those words, when the piece has no id or the
+    engine cannot be read; never a guess."""
+    from . import gates  # noqa: PLC0415
+    uuid = gates.piece_uuid(Path(directory))
+    if not uuid:
+        return None, 'NOT CHECKED: the piece folder names no content_ideas id (post.json piece_id)'
+    try:
+        status, text = (call or gates._engine_call)('GET', f'/api/content-ideas/{uuid}/making', None)
+        data = json.loads(text) if isinstance(text, str) else text
+    except Exception as error:  # noqa: BLE001 - no key, no network, a timeout: all mean NOT CHECKED
+        return None, f'NOT CHECKED: {str(error).splitlines()[0] if str(error) else type(error).__name__}'
+    if status != 200 or not isinstance(data, dict):
+        return None, f'NOT CHECKED: the engine answered {status}'
+    style = data.get('style') if isinstance(data.get('style'), dict) else {}
+    pick = style.get('recipe')
+    return (pick if isinstance(pick, str) and pick else None), 'the board'

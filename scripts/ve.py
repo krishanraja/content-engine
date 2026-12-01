@@ -273,14 +273,20 @@ def cmd_match(args) -> int:
         print(f've match: not {refusal["recipe"]}: {"; ".join(refusal["why"])}', file=sys.stderr)
     if result['problems']:
         return 1
+    # His pick on the board (meta.style.recipe) wins over the match and over a hand-written style.recipe.
+    board, source = matcher.board_pick(spec_file.parent)
+    print(f've match: board pick {board or "none"} ({source})')
     if args.write:
         style = spec.setdefault('style', {})
-        if style.get('recipe') and style['recipe'] != result['pick']:
+        if board:
+            style['recipe'], style['recipe_reason'] = board, 'Krish picked it on the board'
+        elif style.get('recipe') and style['recipe'] != result['pick'] and not str(style.get('recipe_reason', '')).startswith('ve match'):
             print(f've match: style.recipe is {style["recipe"]} (kept: the spec\'s own choice wins over the match)')
+            return 0
         else:
             style['recipe'], style['recipe_reason'] = result['pick'], f've match: {result["reason"]}'
-            spec_file.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-            print(f've match: wrote style.recipe {result["pick"]} to {spec_file}')
+        spec_file.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f've match: wrote style.recipe {style["recipe"]} to {spec_file}')
     return 0
 
 
