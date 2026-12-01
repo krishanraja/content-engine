@@ -80,6 +80,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/aeo/queries`
 - `/api/aeo/run`
 - `/api/aeo/subjects`
+- `/api/alert-check`
 - `/api/arcs/surface`
 - `/api/board`
 - `/api/briefs/[week]`
@@ -2270,6 +2271,12 @@ ISO-week helpers for the Content Engine v2 lifecycle (docs/CONTENT-ENGINE-V2-SPE
 
 ### `apps/control-plane/api/aeo/subjects.ts`
 
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
+
+### `apps/control-plane/api/alert-check.ts`
+
+- `const TEST_SUBJECT`
+- `const TEST_BODY`
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
 ### `apps/control-plane/api/arcs/_cards.ts`
