@@ -30,7 +30,7 @@ import { dayManifest, readDrafts, type Draft, type ViewManifest } from './_manif
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
 import { carriedItems, channelWord, dayLabel, dayOptions, liveOn, readItems, readItemsIn, type GrowthPost, type OffdayItem } from './_offdayItems.js'
 import { ideaStage, lateLine, lateOn, postedStage, truthProblems } from './_stage.js'
-import { modelProblems, offdayHead, offdayKind, recentOutOf, weekModel, type ModelInputs, type WeekModel } from './_weekModel.js'
+import { modelProblems, offdayHead, offdayKind, recentOutOf, weekModel, weekPrompt, type ModelInputs, type WeekModel } from './_weekModel.js'
 import { makeRoute } from './_makeRoute.js'
 import { PLAN_ROLE, parsePlan, type PlanGot, type ProductionPlan } from './_productionPlan.js'
 import { scheduledOf } from './_posted.js'
@@ -1091,6 +1091,8 @@ export function buildView(i: ViewInputs): WeekView {
     return { series: dv.series || null, dayLabel: dv.label, lock: lockOf(i.locks, day as PostedDay, it.piece_id)?.text ?? null,
       materials: dv.piece_id === it.piece_id ? dv.materials : [], saved: savedNotesFor(i.comments, { piece_id: it.piece_id }, 'perplexity').slice(0, SAVED_NOTES_MAX) }
   }), i.comments)
+  // The whole week's Claude production prompt, from each item's own prompt as withSavedNotes left it (1.37.0).
+  model.week_prompt = weekPrompt(i.week, model)
   // What waits on his press: only his real decisions (Approve for publish on a made piece, an approved post's missing
   // choice), never an idea (Ruling, Krish, 2026-11-13).
   const yours: WeekView['yours'] = model.days.flatMap(md => md.items.filter(it => it.decision && it.next)

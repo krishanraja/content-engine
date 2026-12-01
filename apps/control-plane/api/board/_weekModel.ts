@@ -225,6 +225,9 @@ export interface WeekModel {
   ideas: ModelIdea[]
   /** Contract 1.17.0: the ideas that left the board because they retell something that went out. */
   repeats?: ModelRepeat[]
+  /** Contract 1.37.0: the whole week's Claude production prompt and every item's own prompt in the order it is due
+   *  (weekPrompt), set by _view.ts after withSavedNotes. Null when no item waits on a Claude session. */
+  week_prompt?: WeekPrompt | null
 }
 
 /** What the model reads besides the view's days: the week, today, the week's plan and the pieces' rows. */
@@ -512,6 +515,60 @@ export function itemPrompt(week: string, it: { day: PostedDay; date: string; tit
     notes: { ask: 'Your notes for Claude: what to change, or what you think the next step is', heading: NOTES_HEADING, save } }
   return action
 }
+/** One item of the week's prompt, in the order it is due: what it is, where it stands and its own Claude production
+ *  prompt, exactly as its card gives it (contract 1.37.0). */
+export interface WeekPromptStep {
+  key: string
+  day: PostedDay
+  date: string
+  title: string
+  kind_label: string
+  piece_id: string | null
+  stage: { key: string; label: string }
+  line: string
+  action: PromptAction
+}
+/** The whole week's Claude production prompt (contract 1.37.0): `action` is the one prompt, `order` every item's own
+ *  prompt in the order it is due, and `waiting` what is not a session's to do (his presses, Growth's posting). */
+export interface WeekPrompt {
+  action: PromptAction
+  order: WeekPromptStep[]
+  waiting: Array<{ key: string; day: PostedDay; date: string; title: string; line: string; who: 'krish' | 'growth' }>
+}
+export const WEEK_CLAUDE_LABEL = 'Claude production prompt for the whole week'
+
+/** The whole week's Claude production prompt (Krish, 2026-12-01: "Why don't you take care of it all here?"; the session
+ *  moves plan, PR 4): every item whose next action is its Claude production prompt, in the order it is due, each part
+ *  that item's own prompt word for word. So the craft is said once, here: each part already ends with `writeBack` (the
+ *  report back to the board under its own piece and step, with `decisionsText` of his decisions on the piece), and,
+ *  once the view has run `withSavedNotes`, his saved notes. Control Centre wraps this text and never re-authors it.
+ *  Null when no item waits on a Claude session. Pure; call it on the model after withSavedNotes. */
+export function weekPrompt(week: string, model: Pick<WeekModel, 'days'>): WeekPrompt | null {
+  const order: WeekPromptStep[] = []
+  const waiting: WeekPrompt['waiting'] = []
+  const items = model.days.flatMap((d, di) => d.items.map((it, ii) => ({ it, di, ii })))
+    .sort((a, b) => a.it.date.localeCompare(b.it.date) || a.di - b.di || a.ii - b.ii)
+  for (const { it } of items) {
+    const a = it.next
+    if (a?.kind === 'prompt' && a.label === CLAUDE_LABEL && a.tool !== 'perplexity')
+      order.push({ key: it.key, day: it.day, date: it.date, title: it.title, kind_label: it.kind_label, piece_id: it.piece_id, stage: it.stage, line: it.line, action: a })
+    else if (a && (it.decision || (a.kind === 'prompt' && a.label === PUBLISH_LABEL)))
+      waiting.push({ key: it.key, day: it.day, date: it.date, title: it.title, line: it.line, who: a.kind === 'prompt' ? 'growth' : 'krish' })
+  }
+  if (!order.length) return null
+  const name = (s: { day: PostedDay; date: string; kind_label: string; title: string }) => `${DAY_WORD[s.day]} ${s.date}, ${s.kind_label}: "${s.title}"`
+  const prompt = `You are picking up the whole week of ${week} of the Make Your Mind Up content engine with no prior context: `
+    + `${order.length} item${order.length === 1 ? '' : 's'} wait on a Claude session, listed below in the order they are due. `
+    + 'The repository is krishanraja/content-engine: read AGENTS.md and CLAUDE.md once for the house rules.\n\n'
+    + 'Work them one at a time, in this order. Each part below is that item\'s own Claude production prompt, word for word as its card on the Publish Board gives it: '
+    + 'follow it whole, including its report back to the board under its own piece and step, and finish it (its done or blocked report on the board) before you start the next. '
+    + 'An item that waits on Krish is reported blocked with the one question, and you go on to the next. Nothing is published, posted or scheduled: Growth posts.\n\n'
+    + `The order:\n${order.map((s, n) => `${n + 1}. ${name(s)} (${s.stage.label}). ${s.line}`).join('\n')}\n\n`
+    + (waiting.length ? `Not yours, so leave these alone:\n${waiting.map(w => `- ${DAY_WORD[w.day]} ${w.date}: "${w.title}", ${w.who === 'krish' ? 'waiting on Krish\'s own press' : 'Growth\'s to post'}. ${w.line}`).join('\n')}\n\n` : '')
+    + order.map((s, n) => `Part ${n + 1} of ${order.length}: ${name(s)}\n\n${s.action.prompt}`).join('\n\n')
+  return { action: { kind: 'prompt', label: WEEK_CLAUDE_LABEL, tool: 'claude', prompt }, order, waiting }
+}
+
 /** A step as the comment anchor's last part: lower case letters, digits and dashes. */
 const stepAnchor = (step: string): string => (step.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'next')
 

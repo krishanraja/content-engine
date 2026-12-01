@@ -48,7 +48,7 @@ a single meme image and a Notes image are gaps in `config/asset-routes.json` and
 drawer (`scripts/pages/build.py --cover`/`--thumbs`, the v5_feed skin) is retired in `config/retired-styles.json` and
 runs only with `--legacy`, for an archived piece.
 
-**Publish boards:** the one live board is Control Centre's Content tab (`python3 scripts/post-pack/live_board.py <Monday> [day]` prints its link); the old board pages at content.krishraja.com/board are retired for good and redirect to it (Ruling, Krish, 2026-11-13: the old publish boards are retired for good, and everything old in content-engine is retired). How every actor feeds it, reports to it and files on it: `docs/PUBLISH_BOARDS.md`. Older board instructions in this repository are history.
+**Publish boards:** the one live board is Control Centre's Content tab (`python3 scripts/post-pack/live_board.py <Monday> [day]` prints its link); the old board pages at content.krishraja.com/board are retired for good and redirect to it (Ruling, Krish, 2026-11-13: the old publish boards are retired for good, and everything old in content-engine is retired). How every actor feeds it, reports to it and files on it: `docs/PUBLISH_BOARDS.md`. The whole week's Claude production prompt is `weekPrompt` (`apps/control-plane/api/board/_weekModel.ts`, view contract 1.37.0, `model.week_prompt`): every item's own prompt in the order it is due, which Control Centre wraps and never re-authors. Older board instructions in this repository are history.
 
 
 <!-- north-star:start -->

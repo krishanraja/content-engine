@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.36.0",
+ "contract_version": "1.37.0",
  "week": "2026-11-16",
  "as_of": "2026-11-16T09:00:00.000Z",
  "days": [
@@ -12772,6 +12772,144 @@
     }
    }
   ],
-  "repeats": []
+  "repeats": [],
+  "week_prompt": {
+   "action": {
+    "kind": "prompt",
+    "label": "Claude production prompt for the whole week",
+    "tool": "claude",
+    "prompt": "You are picking up the whole week of 2026-11-16 of the Make Your Mind Up content engine with no prior context: 2 items wait on a Claude session, listed below in the order they are due. The repository is krishanraja/content-engine: read AGEN…"
+   },
+   "order": [
+    {
+     "key": "piece:5b726fc3-ac63-4607-9293-3257b4ecc75c",
+     "day": "mon",
+     "date": "2026-11-16",
+     "title": "Piece 5b72. It says one thing.",
+     "kind_label": "mind.the.gap",
+     "piece_id": "5b726fc3-ac63-4607-9293-3257b4ecc75c",
+     "stage": {
+      "key": "approved",
+      "label": "Approved"
+     },
+     "line": "Approved for Mon 16. It carries on from where it is.",
+     "action": {
+      "kind": "prompt",
+      "label": "Claude production prompt",
+      "tool": "claude",
+      "prompt": "You are picking up the Monday 2026-11-16 piece 5b726fc3-ac63-4607-9293-3257b4ecc75c of the Make Your Mind Up content engine with no prior context: \"Piece 5b72. It says one thing.\". Where it stands: Approved for Mon 16. It carries on from wh…",
+      "notes": {
+       "ask": "Your notes for Claude: what to change, or what you think the next step is",
+       "heading": "Krish's notes, in his own words (typed on the board just now). They come first: do what they ask before anything else.",
+       "save": {
+        "kind": "press",
+        "label": "Your notes for Claude",
+        "collection": "comments",
+        "id": "desk-mon-look-{t}",
+        "revision": 0,
+        "body": {
+         "thread_id": "{id}",
+         "anchor": "desk:mon:look",
+         "use": "claude_notes",
+         "title": "Piece 5b72. It says one thing.",
+         "piece_id": "5b726fc3-ac63-4607-9293-3257b4ecc75c"
+        },
+        "words": {
+         "path": "text",
+         "ask": "Your notes for Claude",
+         "required": true
+        },
+        "stamp": [
+         "at"
+        ],
+        "done": "Saved on the board, and in the prompt."
+       },
+       "saved": []
+      }
+     }
+    },
+    {
+     "key": "off-sat-goodnews",
+     "day": "sat",
+     "date": "2026-11-21",
+     "title": "Option goodnews",
+     "kind_label": "Good news",
+     "piece_id": null,
+     "stage": {
+      "key": "approved",
+      "label": "Approved"
+     },
+     "line": "Approved by you, Sun 8 Nov, 09:07.",
+     "action": {
+      "kind": "prompt",
+      "label": "Claude production prompt",
+      "tool": "claude",
+      "prompt": "You are picking up the Saturday 2026-11-21 off-day post off-sat-goodnews (Good news) of the Make Your Mind Up content engine with no prior context: \"Option goodnews\". Where it stands: Approved by you, Sun 8 Nov, 09:07.\n\nMake it in a Claude …",
+      "notes": {
+       "ask": "Your notes for Claude: what to change, or what you think the next step is",
+       "heading": "Krish's notes, in his own words (typed on the board just now). They come first: do what they ask before anything else.",
+       "save": {
+        "kind": "press",
+        "label": "Your notes for Claude",
+        "collection": "comments",
+        "id": "desk-sat-post-{t}",
+        "revision": 0,
+        "body": {
+         "thread_id": "{id}",
+         "anchor": "desk:sat:post",
+         "use": "claude_notes",
+         "title": "Option goodnews",
+         "item": "off-sat-goodnews"
+        },
+        "words": {
+         "path": "text",
+         "ask": "Your notes for Claude",
+         "required": true
+        },
+        "stamp": [
+         "at"
+        ],
+        "done": "Saved on the board, and in the prompt."
+       },
+       "saved": []
+      }
+     }
+    }
+   ],
+   "waiting": [
+    {
+     "key": "piece:8287846b-6618-4a19-9fb8-23ad4eca2718",
+     "day": "mon",
+     "date": "2026-11-16",
+     "title": "Piece 8287. It says one thing.",
+     "line": "Production planned. Record both cuts from your Teleprompter; each take files itself.",
+     "who": "krish"
+    },
+    {
+     "key": "piece:db9f9f6a-1092-49be-8024-f335e060305a",
+     "day": "wed",
+     "date": "2026-11-18",
+     "title": "Piece db9f. It says one thing.",
+     "line": "Branded. Pick the look: the recommended one, another, or fold in your inspiration. No approved scripts are filed yet: if you approved them in a session, file them from that session.",
+     "who": "krish"
+    },
+    {
+     "key": "piece:b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+     "day": "fri",
+     "date": "2026-11-20",
+     "title": "Piece b019. It says one thing.",
+     "line": "Approved. 3 options, each in a mock of your grid. The critic's pick is B. Pick one, or say Not this to have them drawn again.",
+     "who": "krish"
+    },
+    {
+     "key": "edition:2026-11-21",
+     "day": "sat",
+     "date": "2026-11-21",
+     "title": "The cheap model got dearer, and who pays for it",
+     "line": "Drafted: 1 piece and 1 news item, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
+     "who": "krish"
+    }
+   ]
+  }
  }
 }
