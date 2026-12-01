@@ -297,6 +297,24 @@ class BriefTest(unittest.TestCase):
         wide = brief.build_briefs(self.spec, cut='proof-wide', beats=['b1-ban'])[0]
         self.assertEqual(wide['slot']['plate_min_px'], [3344, 1882])
 
+    def test_a_plate_look_replaces_the_hand_and_phone_lines_and_fills_the_brand(self):
+        plain = brief.build_briefs(self.spec, cut='proof-tall', script=self.script)[0]
+        self.assertEqual(plain['style']['plate_look'], {'id': 'hand-and-phone', 'name': 'Hand and phone', 'from_design_lock': True})
+        self.assertIn('one hand, one phone', plain['style']['must_say'])
+        spec = {**self.spec, 'style': {'plates': {'look': 'tactile-metaphor', 'reason': 'a behaviour with nothing real to show'}}}
+        b = brief.build_briefs(spec, cut='proof-tall', script=self.script)[0]
+        look = b['style']['plate_look']
+        self.assertEqual(look['id'], 'tactile-metaphor')
+        self.assertNotIn('one hand, one phone', b['style']['must_say'])   # the two looks never contradict
+        self.assertIn('a checklist, numbered list or table', b['style']['never_in_plate'])
+        self.assertIn('#0C1512', look['prompt'])                           # brand roles filled from brand-tokens.json
+        self.assertIn('{subject}', look['prompt'])
+        self.assertNotIn('{ink}', look['prompt'] + ' '.join(b['style']['must_say']))
+        self.assertIn('Plate look Tactile metaphor', brief.card_fields(b)['contract'])
+        self.assertNotIn('Plate look', brief.card_fields(plain)['contract'])
+        with self.assertRaises(ValueError):
+            brief.build_briefs({**self.spec, 'style': {'plates': {'look': 'chrome-blob', 'reason': 'x'}}}, cut='proof-tall')
+
     def test_the_motion_system_carries_its_rules_into_the_brief(self):
         plain = brief.build_briefs(self.spec, cut='proof-tall', script=self.script)[0]
         self.assertIsNone(plain['style']['motion_system'])

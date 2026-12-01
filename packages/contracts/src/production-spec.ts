@@ -350,6 +350,9 @@ export const ProductionSpecV2Schema = z.object({
   // (motion.required) checks the module against the bank and requires it from creative_direction.MOTION_FROM.
   style: z.object({
     motion: z.object({ module: z.string().min(1), reason: z.string().min(1) }).strict().optional(),
+    // style.plates.look is one look from config/ve/plate-looks.json (how a generated plate is made, lit and prompted);
+    // ve brief stamps it into every plate brief and refuses a name the bank does not hold. With none, the bank's default.
+    plates: z.object({ look: z.string().min(1), reason: z.string().min(1) }).strict().optional(),
     // The ingredients chosen apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the captions
     // should be decoupled from the animation styles"). captions wins over brand.caption_theme.
     captions: z.object({ theme: z.enum(['pop', 'karaoke', 'kinetic-01', 'kinetic-02', 'hustle', 'grape', 'beast', 'poppin', 'aarit',

@@ -87,6 +87,28 @@ def _motion(spec: dict) -> dict | None:
     return {'id': mid, 'name': module.get('name'), 'rules': module.get('rules', []), 'avoid': module.get('avoid', [])}
 
 
+def _plate_look(spec: dict) -> dict:
+    """The piece's plate look (style.plates.look, else the bank's default) from config/ve/plate-looks.json, its brand
+    roles filled from config/ve/brand-tokens.json. The prompt keeps {subject} and {mood} open: the maker fills them from
+    the beat's point, acted out as a metaphor. A name the bank does not hold is refused."""
+    bank = load_json(CONFIG / 'plate-looks.json')
+    lid = ((spec.get('style') or {}).get('plates') or {}).get('look') or bank['default']
+    look = bank['looks'].get(lid)
+    if look is None:
+        raise ValueError(f'style.plates.look {lid!r} is not a look in config/ve/plate-looks.json ({", ".join(bank["looks"])})')
+    if look.get('from_design_lock'):
+        return {'id': lid, 'name': look['name'], 'from_design_lock': True}
+    colours = load_json(CONFIG / 'brand-tokens.json')['colours']
+    roles = {k: colours[k] for k in ('ink', 'cream', 'mint')}
+    fill = lambda text: text.format_map({**roles, 'subject': '{subject}', 'mood': '{mood}'})
+    prompt = look['prompt_template'].format_map({
+        'subject': '{subject}', 'mood': '{mood}', 'materials': ', '.join(look['materials']),
+        'ground': fill(look['ground']), 'light': fill(look['light']), 'composition': ' '.join(look['composition'])})
+    return {'id': lid, 'name': look['name'], 'prompt': prompt, 'must_say': [fill(m) for m in look['must_say']],
+            'never_in_plate': look['never_in_plate'], 'tools': look['tools'],
+            'examples': look['examples'][:2]}
+
+
 def _line(script, span) -> str | None:
     if not script:
         return None
@@ -128,6 +150,7 @@ def build_briefs(spec: dict, *, cut=None, script=None, words=None, beats=None, m
     plates = lock.get('plates', {})
     nevers = floor_nevers()
     motion = _motion(spec)
+    look = _plate_look(spec)
     briefs = []
     for cut_id in cuts:
         aspect = spec['cuts'][cut_id]['aspect']
@@ -146,8 +169,16 @@ def build_briefs(spec: dict, *, cut=None, script=None, words=None, beats=None, m
                 'style': {
                     'theme': spec.get('theme'), 'series': spec['brand']['series'],
                     'finish': spec.get('signature', {}).get('finish_pack'),
-                    'must_say': plates.get('must_say', []) + (motion['rules'] if motion else []),
-                    'never_in_plate': plates.get('never_in_plate', []) + (motion['avoid'] if motion else []),
+                    # A look of its own replaces the design lock's hand-and-phone lines, which would contradict it.
+                    'must_say': (plates.get('must_say', []) if look.get('from_design_lock') else look['must_say'])
+                                + (motion['rules'] if motion else []),
+                    'never_in_plate': list(dict.fromkeys((plates.get('never_in_plate', []) if look.get('from_design_lock')
+                                                          else look['never_in_plate']) + (motion['avoid'] if motion else []))),
+                    'plate_look': ({'id': look['id'], 'name': look['name'], 'from_design_lock': True}
+                                   if look.get('from_design_lock') else
+                                   {'id': look['id'], 'name': look['name'], 'prompt': look['prompt'],
+                                    'subject_from': 'the beat point, acted out as a metaphor', 'examples': look['examples'],
+                                    'tools': look['tools']}),
                     'colour': 'brand roles only (config/ve/brand-tokens.json), never hex',
                     'motion_system': motion and {'id': motion['id'], 'name': motion['name']},
                 },
@@ -206,6 +237,9 @@ def card_fields(brief: dict) -> dict:
                      f'{brief["slot"]["keep_clear"]}; calm dark at least {brief["slot"]["calm_dark_min_pct"]}% for type.\n'
                      f'Prompts must say: {"; ".join(brief["style"]["must_say"])}.\n'
                      f'Never in a plate: {", ".join(brief["style"]["never_in_plate"])}.\n'
+                     + (f'Plate look {brief["style"]["plate_look"]["name"]}; the prompt, with {{subject}} and {{mood}} filled '
+                        f'from the point as a metaphor: {brief["style"]["plate_look"]["prompt"]}\n'
+                        if brief['style'].get('plate_look', {}).get('prompt') else '') +
                      f'The floor (never ships):\n{nevers}\n'
                      f'Write each candidate to {work}/<file> with a sidecar <file>.json holding {", ".join(SIDECAR_FIELDS)}.'),
         'acceptance': f'python scripts/ve.py brief {brief["piece"]} --cut {brief["cut"]} --plate {brief["plate"]} --check {work}',
