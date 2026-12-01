@@ -859,12 +859,12 @@
        {
         "id": "depth-split",
         "name": "Depth: split line",
-        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
         "rules": [
-         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
          "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
-         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
-         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
         ],
         "recommended": false,
         "why": null,
@@ -970,6 +970,46 @@
            "reject": {
             "layer": "captions",
             "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
@@ -3239,12 +3279,12 @@
        {
         "id": "depth-split",
         "name": "Depth: split line",
-        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
         "rules": [
-         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
          "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
-         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
-         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
         ],
         "recommended": false,
         "why": null,
@@ -3350,6 +3390,46 @@
            "reject": {
             "layer": "captions",
             "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "36886e0b-4b32-473b-be72-b0aef31fccef",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
@@ -5718,12 +5798,12 @@
        {
         "id": "depth-split",
         "name": "Depth: split line",
-        "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest.",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
         "rules": [
-         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"",
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
          "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
-         "The back line sits above his eye line and his head hides at most 45% of it; nothing in front ever touches his face",
-         "On his own pale wall the back line is ink with a hard offset in the channel colour or mint; on a canvas ground it is cream"
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
         ],
         "recommended": false,
         "why": null,
@@ -5829,6 +5909,46 @@
            "reject": {
             "layer": "captions",
             "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
@@ -8940,7 +9060,7 @@
           {
            "value": "depth-split",
            "label": "Depth: split line",
-           "line": "The first half of the line stands in big Anton capitals behind his head, and the rest lands in front of him, lower down, over his chest."
+           "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit."
           },
           {
            "value": "depth-dek",
@@ -8951,6 +9071,11 @@
            "value": "depth-chip",
            "label": "Depth: kicker, hero and chip",
            "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip."
+          },
+          {
+           "value": "outfit-quiet",
+           "label": "Quiet, in Outfit",
+           "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it."
           }
          ]
         },
