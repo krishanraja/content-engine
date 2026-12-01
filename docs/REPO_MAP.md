@@ -3049,6 +3049,7 @@ The one state every item on a day is in (docs/PUBLISH_BOARDS.md, "Where everythi
 - `interface StyleLayer`
 - `interface DayStyle`
 - `const EXPERIMENTS: ReadonlyArray<{ id: string; name: string; line: string }>`
+- `const RECIPES: BankRecipe[]`
 - `interface MotionModule`
 - `interface Look`
 - `const CAPTIONS: Array<{ id: string } & CaptionTheme>`
@@ -3061,7 +3062,7 @@ The one state every item on a day is in (docs/PUBLISH_BOARDS.md, "Where everythi
 - `function stillFiles(samples: unknown = styleSamples): Set<string>`
 - `const LAST_MOTION`
 - `function undrawableMotion(styles: unknown): Set<string>`
-- `function styleOf(meta: unknown): { motion: string | null; captions: string | null; experiment: string | null; experimen…`
+- `function styleOf(meta: unknown): { motion: string | null; captions: string | null; recipe: string | null; experiment: s…`
 - `interface StyleInputs`
 - `function dayStyle(i: StyleInputs): DayStyle`
 - `class StyleError`
@@ -3251,6 +3252,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `interface ModelInputs`
 - `function signPress(week: string, pieceId: string, lock: LockToSign): PressAction`
 - `function lookPresses(pieceId: string, style: DayStyle | null | undefined): PressAction[]`
+- `function recipePresses(pieceId: string, style: DayStyle | null | undefined): PressAction[]`
 - `function offdayKind(o: Body): { kind: OffdayKind; supports: 'mon' | 'wed' | 'fri' | null }`
 - `function kindLabel(kind: OffdayKind, supports: string | null): string`
 - `function storiesOf(raw: Body | null, o: ViewOption): ModelStory[]`
