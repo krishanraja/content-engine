@@ -41,11 +41,11 @@ class MatrixTest(unittest.TestCase):
         self.assertEqual(len(rows), expected)
         for row in rows:
             self.assertTrue(row['pick'] or row['refusal'], row)
-        # Every video of his take gets a look; a video without his face is refused by name until he rates a recipe for it
-        # (1 Dec 2026: the only one that draws it, why-ladder-v5, is unrated).
+        # Every video gets a look: his take any recipe that fits, a video without his face why-ladder-v5, the template that
+        # draws one, approved by Krish on 1 Dec 2026 ("approve why-ladder-v5, go").
         self.assertTrue(all(r['pick'] for r in rows if r['source'] == 'take'))
         faceless = [r for r in rows if r['source'] != 'take']
-        self.assertTrue(faceless and all(r['pick'] or 'needs his take' in r['refusal'] for r in faceless))
+        self.assertTrue(faceless and all(r['pick'] == 'why-ladder-v5' for r in faceless))
 
     def test_a_walk_always_gets_the_fallback_and_a_take_never_goes_without_a_look(self):
         rows = edgecases.matrix(used={})

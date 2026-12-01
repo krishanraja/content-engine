@@ -3421,6 +3421,29 @@
           "how": "the card draws the reasons only"
         }
       ]
+    },
+    {
+      "id": "why-ladder-v5-approved",
+      "on": "2026-12-01",
+      "krish": "approve why-ladder-v5, go",
+      "asked": [
+        "why-ladder-v5 is an approved template, so ve match gives it to voiceover and no-face videos."
+      ],
+      "why": "He saw its seven cards (with the real Library images and the recap without its grid) and approved it; until then every video without his face was refused by name.",
+      "means": "Ruling (Krish, 2026-12-01): why-ladder-v5 is approved; ve match picks it for a voiceover or no-face video.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/recipes/why-ladder-v5.json",
+          "contains": "approve why-ladder-v5, go",
+          "how": "its rated block, written by ve recipe rate"
+        },
+        {
+          "file": "tests/ve_edge_cases_test.py",
+          "contains": "r['pick'] == 'why-ladder-v5' for r in faceless",
+          "how": "every faceless cell of the matrix gets it"
+        }
+      ]
     }
   ]
 }
