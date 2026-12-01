@@ -280,8 +280,9 @@ const lockSource = (path: string): ModelSource => ({ label: `The narrative lock 
 
 /** One layer of his production pick as one press: the options with the recommended first and marked, the one he picked
  *  marked, nothing he said Not this to. Treatment posts to the look route, motion and captions to the style route. */
-function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'motion' | 'captions'): PressAction | null {
-  const L: StyleLayer = style[layer]
+function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'motion' | 'captions' | 'recipe'): PressAction | null {
+  const L: StyleLayer | undefined = style[layer]
+  if (!L) return null
   const opts = L.options.filter(o => !o.rejected)
   if (!opts.length) return null
   // His pick, then the recommended, then the rest, with any style ve cannot draw yet last (Krish, 2026-11-17: "Mark them
@@ -294,7 +295,7 @@ function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'moti
     ...(o.line ? { line: cut(o.line, 240) } : {}), ...(o.still_url ? { still: o.still_url } : {}),
     // Why it is recommended (1.18.0), so the board shows the recommended look, motion and captions as one set with reasons.
     ...(o.recommended && o.why ? { why: cut(o.why, 240) } : {}) }))
-  const word = { treatment: 'the look', motion: 'the motion style', captions: 'the captions' }[layer]
+  const word = { treatment: 'the look', motion: 'the motion style', captions: 'the captions', recipe: 'the template' }[layer]
   const op = layer === 'treatment' ? 'look' : 'style'
   const path = layer === 'treatment' ? 'production' : layer
   // The option's own Yes press, without the choice itself: a look keeps his experiment and inspiration (_style.ts).
@@ -302,7 +303,7 @@ function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'moti
   const body: Record<string, unknown> = { ...(yes || {}), piece_id: pieceId }
   delete body[path]
   return { kind: 'press', label: `${L.picked ? 'Change' : 'Pick'} ${word}`, op, body, stamp: [],
-    choose: { path, ask: layer === 'treatment' ? 'Which look?' : layer === 'motion' ? 'Which motion style?' : 'Which captions?', multi: false, required: true, options },
+    choose: { path, ask: layer === 'treatment' ? 'Which look?' : layer === 'motion' ? 'Which motion style?' : layer === 'recipe' ? 'Which template?' : 'Which captions?', multi: false, required: true, options },
     done: `Picked. It is ${word} for this piece.` } as PressAction
 }
 /** His production pick for a piece, before a take is recorded: the look, the motion style and the captions, each one
@@ -311,7 +312,15 @@ function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'moti
 export function lookPresses(pieceId: string, style: DayStyle | null | undefined): PressAction[] {
   if (!style) return []
   const layers = (['treatment', 'motion', 'captions'] as const).map(l => layerPress(pieceId, style, l)).filter((x): x is PressAction => Boolean(x))
-  return [...layers, ...experimentPresses(pieceId, style)]
+  // The template pick (1.36.0) comes last, after the experiment: the three mandatory picks lead as before.
+  return [...layers, ...experimentPresses(pieceId, style), ...recipePresses(pieceId, style)]
+}
+
+/** The video template pick alone (contract 1.36.0): `ve match` picks it from the piece's video type and its takes, so it
+ *  stays on the piece after a take is recorded, when the look, motion and captions picks have gone. */
+export function recipePresses(pieceId: string, style: DayStyle | null | undefined): PressAction[] {
+  const press = style ? layerPress(pieceId, style, 'recipe') : null
+  return press ? [press] : []
 }
 
 /** His experiment, beside the look, motion and captions on every piece and never one of them (contract 1.28.0; Krish,
@@ -576,7 +585,7 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   // engine's look and style routes). At the look step the look is his decision for the day; at any earlier step the
   // three wait in the read sheet, so he can pick before or after he signs the lock.
   const recorded = isDone('record') || isDone('cut') || out
-  const picks = recorded || missed ? [] : lookPresses(d.piece_id, d.path?.style)
+  const picks = missed ? [] : recorded ? recipePresses(d.piece_id, d.path?.style) : lookPresses(d.piece_id, d.path?.style)
   // After his approval of the story the prompt stays beside the picks, so he can still change the story (Ruling, Krish,
   // 2026-11-16).
   // Until his lock is signed, every prompt for the piece names the research on file as the corpus (Krish, 2026-11-19).

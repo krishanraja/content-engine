@@ -1,0 +1,512 @@
+{
+  "schema": "ve-edge-cases/1",
+  "about": [
+    "Every edge case the engine meets (roadmap Step 5, 1 Dec 2026; Krish: \"Ensuring that every possible imaginable edge case is taken care of and accounted for\"), each with what detects it, what the engine does (adapt, fall back or refuse with a reason) and the test that proves it. `open` names a case with no detector yet and the plan for one; it is never counted as handled. `ve edgecases` prints this register and the matrix: every video type against every take, each cell a recipe, the approved fallback or a named refusal (scripts/velib/edgecases.py; tests/ve_edge_cases_test.py checks that every guarded case names a test that exists)."
+  ],
+  "cases": [
+    {
+      "id": "take.close",
+      "category": "take",
+      "case": "a tight close-up (his face over 0.2 of the take)",
+      "behaviour": "adapt: close framing (no band, captions under his chin, no devices over him)",
+      "detector": "velib/keepout.py framing",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_the_28_nov_close_up_is_framed_close_and_a_wider_take_wide"
+    },
+    {
+      "id": "take.wide",
+      "category": "take",
+      "case": "a wider take with room round him",
+      "behaviour": "adapt: the stagings as measured",
+      "detector": "velib/keepout.py framing",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_the_28_nov_close_up_is_framed_close_and_a_wider_take_wide"
+    },
+    {
+      "id": "take.walk",
+      "category": "take",
+      "case": "a walk-and-talk selfie (his face moving as he walks)",
+      "behaviour": "fallback: just-him-clean (no rated recipe frames a moving face)",
+      "detector": "velib/matcher.py takeprobe (face_y_sd, config/ve/video-types.json)",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_walk_and_talk_take_is_told_from_a_seated_close_up_by_how_his_face_moves"
+    },
+    {
+      "id": "take.walk_match",
+      "category": "take",
+      "case": "a walk-and-talk take sent to ve match",
+      "behaviour": "fallback, named",
+      "detector": "velib/matcher.py match",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_close_take_never_gets_a_wide_only_recipe_and_a_walk_gets_the_fallback"
+    },
+    {
+      "id": "take.pale_ground",
+      "category": "take",
+      "case": "his pale wall behind the captions",
+      "behaviour": "adapt: ink captions",
+      "detector": "velib/caption_tone.py",
+      "status": "guarded",
+      "test": "tests/ve_outfit_cutaway_test.py::test_ink_on_his_pale_wall_and_cream_on_a_dark_or_mid_ground"
+    },
+    {
+      "id": "take.dark_ground",
+      "category": "take",
+      "case": "a dark or busy ground (night street)",
+      "behaviour": "adapt: cream captions",
+      "detector": "velib/caption_tone.py",
+      "status": "guarded",
+      "test": "tests/ve_outfit_cutaway_test.py::test_apply_writes_a_tone_on_each_page_from_the_pixels_behind_it"
+    },
+    {
+      "id": "take.fps",
+      "category": "take",
+      "case": "a jittered 24, 48 or 60 fps take",
+      "behaviour": "adapt: laid evenly on the 25 fps clock",
+      "detector": "velib conform (ve ingest)",
+      "status": "guarded",
+      "test": "tests/ve_conform_test.py::test_ingest_measures_the_picture_and_marks_a_jittered_24_fps_take_to_be_laid_evenly"
+    },
+    {
+      "id": "take.hdr",
+      "category": "take",
+      "case": "an HDR (HLG) phone take",
+      "behaviour": "adapt: tone mapped to BT.709",
+      "detector": "velib conform",
+      "status": "guarded",
+      "test": "tests/ve_conform_test.py::test_an_hlg_take_is_tone_mapped_to_bt709"
+    },
+    {
+      "id": "take.stall",
+      "category": "take",
+      "case": "a take whose camera stalled",
+      "behaviour": "adapt: keeps its time stamps",
+      "detector": "velib conform",
+      "status": "guarded",
+      "test": "tests/ve_conform_test.py::test_a_take_whose_camera_stalled_keeps_its_stamps"
+    },
+    {
+      "id": "take.vertical_on_wide",
+      "category": "take",
+      "case": "a vertical take for a 16:9 cut",
+      "behaviour": "adapt: the pillar staging; any other wide layout refused",
+      "detector": "config/ve/piece-guards.json take_orientation",
+      "status": "guarded",
+      "test": "tests/ve_piece_guards_test.py::test_a_vertical_take_on_16_9_layouts_is_refused_and_a_wide_take_passes"
+    },
+    {
+      "id": "take.second_face",
+      "category": "take",
+      "case": "a second person in the frame",
+      "behaviour": "refuse at the change",
+      "detector": "qc frame checks",
+      "status": "guarded",
+      "test": "tests/ve_frame_checks_test.py::test_two_faces_in_a_frame_at_the_change_fail"
+    },
+    {
+      "id": "take.chin_off",
+      "category": "take",
+      "case": "his chin off the bottom of the frame",
+      "behaviour": "refuse, naming the crop",
+      "detector": "velib/qc_faces.py",
+      "status": "guarded",
+      "test": "tests/ve_qc_faces_test.py::test_a_chin_off_the_bottom_of_the_frame_fails"
+    },
+    {
+      "id": "take.blink",
+      "category": "take",
+      "case": "a blink or squint on an eye-line fix",
+      "behaviour": "adapt: left alone",
+      "detector": "velib eyeline",
+      "status": "guarded",
+      "test": "tests/ve_eyeline_test.py::test_one_share_for_both_eyes_and_none_on_a_blink_or_a_squint"
+    },
+    {
+      "id": "take.long_pause",
+      "category": "take",
+      "case": "a long pause or no clean gap",
+      "behaviour": "adapt: cut to a breath only in an agreed gap; a filler no gap removes is kept and reported",
+      "detector": "velib conform",
+      "status": "guarded",
+      "test": "tests/ve_conform_test.py::test_a_filler_no_gap_can_remove_is_kept_and_reported_not_hidden"
+    },
+    {
+      "id": "take.shake",
+      "category": "take",
+      "case": "heavy handheld shake",
+      "behaviour": "fallback: a take that shakes like a walk is framed as one (just-him-clean)",
+      "detector": "velib/matcher.py takeprobe face_jump (config/ve/video-types.json shake_face_jump)",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_walk_and_talk_take_is_told_from_a_seated_close_up_by_how_his_face_moves"
+    },
+    {
+      "id": "take.low_light",
+      "category": "take",
+      "case": "low light or backlight",
+      "behaviour": "none yet",
+      "detector": "none",
+      "status": "open",
+      "plan": "needs one dark take of his to set a floor; ve takeprobe will then read his face box luminance and send a take under it to the fallback with the classy finish lift only"
+    },
+    {
+      "id": "take.glare",
+      "category": "take",
+      "case": "glasses glare",
+      "behaviour": "none yet",
+      "detector": "none",
+      "status": "open",
+      "plan": "needs a measured case from his takes before a rule"
+    },
+    {
+      "id": "take.hands_over_face",
+      "category": "take",
+      "case": "his hands across his face",
+      "behaviour": "partly: the body keep-out refuses cards on his hands",
+      "detector": "velib/keepout.py body keep-out",
+      "status": "guarded",
+      "test": "tests/ve_depth_test.py::test_the_body_keep_out_refuses_a_card_on_his_hands_and_passes_a_clear_head"
+    },
+    {
+      "id": "take.noise",
+      "category": "take",
+      "case": "wind or street noise",
+      "behaviour": "none yet",
+      "detector": "none",
+      "status": "open",
+      "plan": "ve hear measures the noise floor; over a limit, the dialogue cleaner, else a named refusal"
+    },
+    {
+      "id": "words.long_word",
+      "category": "words",
+      "case": "a word longer than the caption line",
+      "behaviour": "adapt: the line fits or the page splits",
+      "detector": "velib/compile.py caption groups",
+      "status": "guarded",
+      "test": "tests/ve_compile_test.py::test_caption_widths_and_long_words"
+    },
+    {
+      "id": "words.number_behind",
+      "category": "words",
+      "case": "a number or the key word set behind his head",
+      "behaviour": "adapt: it moves in front",
+      "detector": "velib/depth_captions.py never_behind",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_the_key_word_and_a_number_never_go_behind"
+    },
+    {
+      "id": "words.number_said",
+      "category": "words",
+      "case": "a number he says as words",
+      "behaviour": "adapt: reads the script's digits",
+      "detector": "velib conform",
+      "status": "guarded",
+      "test": "tests/ve_conform_test.py::test_a_number_said_as_words_reads_the_script_digits"
+    },
+    {
+      "id": "words.acronyms",
+      "category": "words",
+      "case": "acronyms, names and I",
+      "behaviour": "adapt: lower case as said keeps their capitals",
+      "detector": "velib/depth_captions.py said_case",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_depth_split_is_set_in_the_caption_face_lower_case_as_said"
+    },
+    {
+      "id": "words.speed",
+      "category": "words",
+      "case": "a speed change he did not ask for",
+      "behaviour": "refuse",
+      "detector": "ve lint R19",
+      "status": "guarded",
+      "test": "tests/ve_lint_test.py::test_R19_speed_change_without_krish_saying_so"
+    },
+    {
+      "id": "words.sentence_apart",
+      "category": "words",
+      "case": "the halves of one sentence far apart",
+      "behaviour": "refuse the split: one lock-up or the whole page in front",
+      "detector": "velib/depth_captions.py lockup_above",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_a_split_page_is_one_lock_up_or_all_in_front_never_his_head_between_its_halves"
+    },
+    {
+      "id": "words.mismatch",
+      "category": "words",
+      "case": "captions that do not match what he says",
+      "behaviour": "none as a gate yet",
+      "detector": "ve hear (advisory)",
+      "status": "open",
+      "plan": "make ve hear's word-by-word comparison a qc row that fails a cut"
+    },
+    {
+      "id": "words.profanity",
+      "category": "words",
+      "case": "profanity",
+      "behaviour": "none yet",
+      "detector": "none",
+      "status": "open",
+      "plan": "needs his ruling: bleep, cut or keep"
+    },
+    {
+      "id": "layout.face",
+      "category": "layout",
+      "case": "a caption or device on his face",
+      "behaviour": "refuse",
+      "detector": "velib/keepout.py face keep-out",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_a_front_word_on_his_face_fails"
+    },
+    {
+      "id": "layout.split_window",
+      "category": "layout",
+      "case": "legacy SPLIT and WINDOW beats",
+      "behaviour": "adapt: his face mapped into the band or window, captions kept off it",
+      "detector": "velib/keepout.py",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_the_28_nov_split_puts_his_face_in_the_camera_band_and_the_lower_caption_on_it_is_refused"
+    },
+    {
+      "id": "layout.bottom_band",
+      "category": "layout",
+      "case": "the platforms' bottom band (y 1320 on 9:16)",
+      "behaviour": "adapt: his chin clears it",
+      "detector": "config/channel-safe-zones.json",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_his_chin_clears_the_platforms_bottom_band"
+    },
+    {
+      "id": "layout.one_typeface",
+      "category": "layout",
+      "case": "two type families on one frame",
+      "behaviour": "refuse",
+      "detector": "config/caption-themes.json families",
+      "status": "guarded",
+      "test": "tests/ve_outfit_cutaway_test.py::test_one_family_themes_pass_and_a_mixed_one_is_refused"
+    },
+    {
+      "id": "layout.device_on_line",
+      "category": "layout",
+      "case": "a device over a depth caption line",
+      "behaviour": "adapt: the device moves; with no room the beat is refused",
+      "detector": "velib/keepout.py device band",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_no_band_clear_of_the_lines_refuses_the_beat_naming_the_line"
+    },
+    {
+      "id": "layout.empty_panel",
+      "category": "layout",
+      "case": "an empty panel",
+      "behaviour": "refuse",
+      "detector": "grammar.region",
+      "status": "guarded",
+      "test": "tests/ve_shot_grammar_test.py::test_wed_18_empty_panel_is_refused"
+    },
+    {
+      "id": "layout.no_band",
+      "category": "layout",
+      "case": "a dark band across the top of a close cut",
+      "behaviour": "refuse by geometry: the close anchor fills the frame",
+      "detector": "kit/staging.ts closeGeometry",
+      "status": "guarded",
+      "test": "tests/ve_depth_captions_test.py::test_no_band_and_no_device_region_over_him"
+    },
+    {
+      "id": "layout.other_aspects",
+      "category": "layout",
+      "case": "1:1 and 4:5 cuts",
+      "behaviour": "none yet: ve cuts 9:16 and 16:9 only",
+      "detector": "none",
+      "status": "open",
+      "plan": "add the aspects to the contract and the stagings when a channel needs them"
+    },
+    {
+      "id": "motion.loud_on_heavy",
+      "category": "motion",
+      "case": "huge caption animation on a 3D picture",
+      "behaviour": "refuse",
+      "detector": "velib/harmony.py one_loud_thing",
+      "status": "guarded",
+      "test": "tests/ve_harmony_test.py::test_huge_captions_never_sit_on_3d_pictures"
+    },
+    {
+      "id": "motion.on_the_word",
+      "category": "motion",
+      "case": "a state change away from the word that names it",
+      "behaviour": "refuse",
+      "detector": "ve lint",
+      "status": "guarded",
+      "test": "tests/ve_lint_test.py::test_a_style_that_moves_its_word_is_refused_on_a_one_word_cut"
+    },
+    {
+      "id": "motion.cutaway_hold",
+      "category": "motion",
+      "case": "a cutaway too short or a hard cut in or out",
+      "behaviour": "refuse outside 2 to 3.5 s; it dips through dark",
+      "detector": "velib/compile.py cutaway_props",
+      "status": "guarded",
+      "test": "tests/ve_outfit_cutaway_test.py::test_it_holds_two_to_three_and_a_half_seconds_eases_in_and_out_and_never_opens_the_cut"
+    },
+    {
+      "id": "motion.one_device_cutaway",
+      "category": "motion",
+      "case": "more than one device on a cutaway",
+      "behaviour": "refuse",
+      "detector": "velib/grammar.py cutaway_lints",
+      "status": "guarded",
+      "test": "tests/ve_outfit_cutaway_test.py::test_one_device_and_its_own_key_words"
+    },
+    {
+      "id": "motion.pace",
+      "category": "motion",
+      "case": "a rushed line or a long pause on screen",
+      "behaviour": "flag",
+      "detector": "velib/said.py",
+      "status": "guarded",
+      "test": "tests/ve_said_test.py::test_pace_flags_a_rushed_line_and_a_long_pause"
+    },
+    {
+      "id": "motion.undrawable",
+      "category": "motion",
+      "case": "a motion style the renderer cannot draw yet",
+      "behaviour": "refuse, and ve match skips it",
+      "detector": "ve lint motion.not_drawable",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_it_never_picks_a_recipe_he_has_not_rated_or_one_that_breaks_the_harmony_rules"
+    },
+    {
+      "id": "assets.generated_metaphor",
+      "category": "assets",
+      "case": "a generated picture standing in for a real thing",
+      "behaviour": "refuse; a metaphor is allowed",
+      "detector": "grammar.generated depicts",
+      "status": "guarded",
+      "test": "tests/ve_shot_grammar_test.py::test_a_metaphor_is_allowed"
+    },
+    {
+      "id": "assets.generated_receipt",
+      "category": "assets",
+      "case": "a generated plate with no tool, job or file fingerprint",
+      "behaviour": "refuse",
+      "detector": "velib/compile.py generated_plate_problem",
+      "status": "guarded",
+      "test": "tests/ve_backdrop_test.py::test_a_generated_scene_needs_the_tool_and_job_that_made_it"
+    },
+    {
+      "id": "assets.credit",
+      "category": "assets",
+      "case": "a CC-BY photo without its credit",
+      "behaviour": "refuse",
+      "detector": "ve lint IR49",
+      "status": "guarded",
+      "test": "tests/ve_lint_test.py::test_IR49_cc_by_photo_without_its_credit"
+    },
+    {
+      "id": "assets.changed_file",
+      "category": "assets",
+      "case": "an asset that changed since it was declared",
+      "behaviour": "refuse",
+      "detector": "velib backdrop",
+      "status": "guarded",
+      "test": "tests/ve_backdrop_test.py::test_refuses_an_unknown_asset_a_changed_file_and_a_non_picture"
+    },
+    {
+      "id": "assets.style_lock",
+      "category": "assets",
+      "case": "generated pictures that do not match each other",
+      "behaviour": "adapt: one plate look stamps one prompt on every plate brief",
+      "detector": "velib/brief.py plate look",
+      "status": "guarded",
+      "test": "tests/ve_shadow_test.py::test_a_plate_look_replaces_the_hand_and_phone_lines_and_fills_the_brand"
+    },
+    {
+      "id": "assets.spend",
+      "category": "assets",
+      "case": "a paid generation with no approval",
+      "behaviour": "refuse: the spend waits on his yes",
+      "detector": "velib/credits.py",
+      "status": "guarded",
+      "test": "tests/ve_credits_test.py::test_ve_lock_spend_binds_the_design_lock_to_the_credit_read"
+    },
+    {
+      "id": "output.loudness",
+      "category": "output",
+      "case": "an unmastered mix",
+      "behaviour": "refuse",
+      "detector": "ve qc loudness",
+      "status": "guarded",
+      "test": "tests/ve_qc_test.py::test_an_unmastered_mix_fails_loudness"
+    },
+    {
+      "id": "output.render_missing",
+      "category": "output",
+      "case": "a render that is missing or short",
+      "behaviour": "refuse",
+      "detector": "ve qc audio",
+      "status": "guarded",
+      "test": "tests/ve_audio_test.py::test_a_render_that_is_missing_or_short_fails"
+    },
+    {
+      "id": "output.sound_missing",
+      "category": "output",
+      "case": "a cut whose sound is not on this machine",
+      "behaviour": "refuse",
+      "detector": "ve render",
+      "status": "guarded",
+      "test": "tests/ve_compile_test.py::test_render_refuses_a_cut_whose_sound_is_not_on_this_machine"
+    },
+    {
+      "id": "output.ducked_bed",
+      "category": "output",
+      "case": "a music bed ducked or swelling",
+      "behaviour": "refuse",
+      "detector": "ve qc music bed",
+      "status": "guarded",
+      "test": "tests/ve_audio_test.py::test_a_ducked_bed_is_refused"
+    },
+    {
+      "id": "match.no_type",
+      "category": "match",
+      "case": "a piece with no story type",
+      "behaviour": "refuse, naming style.content",
+      "detector": "velib/matcher.py classify",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_piece_with_no_series_names_its_story_type_or_is_refused"
+    },
+    {
+      "id": "match.nothing_fits",
+      "category": "match",
+      "case": "no rated recipe fits the video and take",
+      "behaviour": "fallback: just-him-clean, approved",
+      "detector": "velib/matcher.py match",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_close_take_never_gets_a_wide_only_recipe_and_a_walk_gets_the_fallback"
+    },
+    {
+      "id": "match.deterministic",
+      "category": "match",
+      "case": "the same piece matched twice",
+      "behaviour": "the same pick",
+      "detector": "velib/matcher.py match",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_it_is_deterministic_and_ranks_rating_then_least_recently_used"
+    },
+    {
+      "id": "match.faceless",
+      "category": "match",
+      "case": "a voiceover or no-face video with no rated recipe that draws it",
+      "behaviour": "refuse by name: the fallback needs his take",
+      "detector": "velib/matcher.py match",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_a_video_without_his_face_is_never_given_the_fallback_that_needs_his_take"
+    },
+    {
+      "id": "match.override",
+      "category": "match",
+      "case": "Krish wants a different template from the one ve match picked",
+      "behaviour": "adapt: his press on the board (meta.style.recipe) wins, and ve match --write keeps it",
+      "detector": "velib/matcher.py board_pick (the making route)",
+      "status": "guarded",
+      "test": "tests/ve_match_test.py::test_his_board_pick_is_read_through_the_making_route_and_never_guessed"
+    }
+  ]
+}

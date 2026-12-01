@@ -362,3 +362,33 @@ it('refuses retired styles supplied directly and hides rejected bank rows', () =
   expect(() => stylePick({ captions: 'pop' }, null)).toThrow('unknown_caption')
   expect(motionBank({ bank: [{ id: 'experimental', layer: 'motion', krish_verdict: 'not for us' }] })).toEqual([])
 })
+
+describe('the video template on a piece (contract 1.36.0)', () => {
+  it('lists every template he rated or approved, recommends the one ve match picked with its reason, and his press wins', () => {
+    const none = dayStyle(inputs()).recipe!
+    expect(none.options.length).toBeGreaterThan(1)
+    expect(none.options.map(o => o.id)).toContain('just-him-clean')
+    expect(none.options.every(o => !o.recommended)).toBe(true)
+    expect(none.picked).toBeNull()
+    const spec = { style: { recipe: 'dark-keynote', recipe_reason: 've match: fits hero_fri from take on short, the takes framed wide' } }
+    const matched = dayStyle(inputs({ spec })).recipe!
+    const top = matched.options.find(o => o.recommended)!
+    expect(top.id).toBe('dark-keynote')
+    expect(top.why).toBe('fits hero_fri from take on short, the takes framed wide')
+    expect([matched.picked, matched.picked_by]).toEqual(['dark-keynote', 'spec'])
+    expect(top.presses.yes.body).toEqual({ piece_id: PIECE, recipe: 'dark-keynote' })
+    const his = dayStyle(inputs({ spec, meta: { style: { recipe: 'just-him-clean', at: '2026-12-01T18:00:00Z' } } })).recipe!
+    expect([his.picked, his.picked_by]).toEqual(['just-him-clean', 'Krish'])
+  })
+
+  it('takes a rated template, refuses any other, and keeps it through his other presses', () => {
+    expect(stylePick({ recipe: 'just-him-clean' }, null)).toEqual({ recipe: 'just-him-clean' })
+    for (const bad of ['canvas-echo', 'ai-music-slam', 'nope', 3]) {
+      expect(() => stylePick({ recipe: bad }, null)).toThrow(StyleError)
+    }
+    const saved = nextStyle({}, { recipe: 'just-him-clean' }, '2026-12-01T18:00:00Z')
+    expect(saved.recipe).toBe('just-him-clean')
+    const after = nextStyle({ style: saved }, { captions: CAPTIONS[0]!.id }, '2026-12-01T18:05:00Z')
+    expect(after.recipe).toBe('just-him-clean')
+  })
+})

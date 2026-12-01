@@ -14,8 +14,12 @@
     "field": "style.content: a piece with no series (an off-day or a lab piece) names its story type here"
   },
   "cuts": {
-    "short": {"aspect": "9:16"},
-    "long": {"aspect": "16:9"}
+    "short": {
+      "aspect": "9:16"
+    },
+    "long": {
+      "aspect": "16:9"
+    }
   },
   "sources": {
     "take": "his recorded take is the picture (a cut names a take)",
@@ -23,13 +27,22 @@
     "no_face": "pictures only: no take and no voice of his"
   },
   "framing": {
-    "values": ["wide", "close", "walk"],
+    "values": [
+      "wide",
+      "close",
+      "walk"
+    ],
     "close_face_share": "config/ve/depth-captions.json framing.close_face_share (velib/keepout.py framing)",
     "walk_face_y_sd": 0.035,
-    "walk_why": "A walk-and-talk take is close and his face moves up and down as he walks. Measured 1 Dec 2026 on the face tracks (every 0.2 s): the standard deviation of the face's centre height, as a share of the take, was 0.018 on the seated close take (canon-1128), 0.007 on the wider take (wide-1129) and 0.060 on the walk take (walk-1129). 0.035 sits between them; a close take over it is a walk."
+    "walk_why": "A walk-and-talk take is close and his face moves up and down as he walks. Measured 1 Dec 2026 on the face tracks (every 0.2 s): the standard deviation of the face's centre height, as a share of the take, was 0.018 on the seated close take (canon-1128), 0.007 on the wider take (wide-1129) and 0.060 on the walk take (walk-1129). 0.035 sits between them; a close take over it is a walk.",
+    "shake_face_jump": 0.025,
+    "shake_why": "Handheld shake (roadmap Step 5): the median jump of his face centre between face samples (0.2 s apart), as a share of the take. Measured 1 Dec 2026: 0.0099 on the seated close take, 0.0099 on the wider take, 0.0573 on the walk take. A take over 0.025 moves like a walk and is framed as one, so only a recipe that frames a moving take (the fallback) is matched."
   },
   "ground": {
-    "values": ["pale", "dark"],
+    "values": [
+      "pale",
+      "dark"
+    ],
     "why": "Measured from the take's own pixels when its file is at hand (velib/caption_tone.py choose: ink reads on a pale ground, cream on a dark one); unknown otherwise, and an unknown ground filters nothing."
   }
 }

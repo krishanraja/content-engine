@@ -2,6 +2,7 @@ import retirement from '../../../../config/retired-styles.json' with { type: 'js
 export const retiredStyle = (kind: string, id: unknown) => retirement.some(row => row.kind === kind && row.id === id)
 import captionThemes from '../../../../config/caption-themes.json' with { type: 'json' }
 import styleSamples from '../../../../config/ve/style-samples.json' with { type: 'json' }
+import recipeBank from '../../../../config/ve/recipe-bank.json' with { type: 'json' }
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { patchMeta, StoreError, type StoreDb } from '../_pieceStore.js'
 import type { LiveGate } from './_live.js'
@@ -75,6 +76,10 @@ export interface StyleLayer {
 }
 export interface DayStyle {
   motion: StyleLayer; captions: StyleLayer; treatment: StyleLayer
+  /** Contract 1.36.0: the video template (a ve recipe, config/ve/recipe-bank.json) `ve match` picked for this piece from
+   *  its video type and its takes, with its reason, and every other template he rated or approved; his press on another
+   *  overrides it (meta.style.recipe), and ve match keeps his pick. Absent while no rated template is listed. */
+  recipe?: StyleLayer
   /** Contract 1.27.0: the experiment he ticked for this piece beside his picks (EXPERIMENTS), or null. */
   experiment?: string | null
   /** Contract 1.28.0: his own words on what to experiment with and how, saved with the tick, or null. */
@@ -90,6 +95,13 @@ export const EXPERIMENTS: ReadonlyArray<{ id: string; name: string; line: string
     line: 'An experiment you act out from a shot script, transformed with AI in post: space, clones, turning into someone else, anything. Stills and a price come to you before any spend.' },
 ]
 const EXPERIMENT_IDS = new Set(EXPERIMENTS.map(e => e.id))
+
+/** The video templates he rated or approved (config/ve/recipe-bank.json, generated from config/ve/recipes by
+ *  `ve match --bank`), in bank order. */
+interface BankRecipe { id: string; name: string; line: string; rated: boolean; fallback?: boolean }
+export const RECIPES: BankRecipe[] = ((recipeBank as { recipes?: unknown }).recipes as unknown[] ?? [])
+  .filter((r): r is BankRecipe => isObj(r) && typeof r.id === 'string' && r.rated === true && !retiredStyle('recipe', r.id))
+const RECIPE_IDS = new Set(RECIPES.map(r => r.id))
 
 /** One motion style from the bank's motion layer. */
 export interface MotionModule { id: string; name: string; how: string; rules: string[]; point_types: string[]; formats: string[]; fits: string; krish_verdict: string; ve_route: string[] }
@@ -184,10 +196,11 @@ export function undrawableMotion(styles: unknown): Set<string> {
 }
 
 /** His style on the piece (meta.style), read safely. */
-export function styleOf(meta: unknown): { motion: string | null; captions: string | null; experiment: string | null; experiment_idea: string | null; rejected: Record<RejectLayerKey, string[]>; at: string | null } {
+export function styleOf(meta: unknown): { motion: string | null; captions: string | null; recipe: string | null; experiment: string | null; experiment_idea: string | null; rejected: Record<RejectLayerKey, string[]>; at: string | null } {
   const s = isObj(meta) && isObj(meta.style) ? meta.style : {}
   const rejected = isObj(s.rejected) ? s.rejected : {}
   return { motion: typeof s.motion === 'string' ? s.motion : null, captions: typeof s.captions === 'string' ? s.captions : null,
+    recipe: typeof s.recipe === 'string' && RECIPE_IDS.has(s.recipe) ? s.recipe : null,
     experiment: typeof s.experiment === 'string' && EXPERIMENT_IDS.has(s.experiment) ? s.experiment : null,
     experiment_idea: typeof s.experiment === 'string' && EXPERIMENT_IDS.has(s.experiment) && typeof s.experiment_idea === 'string' && s.experiment_idea.trim() ? s.experiment_idea : null,
     rejected: { motion: strings(rejected.motion), captions: strings(rejected.captions), treatment: strings(rejected.treatment) }, at: typeof s.at === 'string' ? s.at : null }
@@ -339,18 +352,33 @@ export function dayStyle(i: StyleInputs): DayStyle {
     }),
     picked: look ? String(look.production) : null, picked_by: look ? 'Krish' : null, picked_at: look && typeof look.at === 'string' ? look.at : null,
   }
-  return { motion, captions, treatment, experiment: mine.experiment, experiment_idea: mine.experiment_idea }
+  // The video template (1.36.0): `ve match` writes its pick and reason into the spec (style.recipe, style.recipe_reason);
+  // his press on another (meta.style.recipe) wins and ve match keeps it.
+  const specStyle = isObj(i.spec) && isObj(i.spec.style) ? i.spec.style : {}
+  const matched = typeof specStyle.recipe === 'string' && RECIPE_IDS.has(specStyle.recipe) ? specStyle.recipe : null
+  const matchWhy = typeof specStyle.recipe_reason === 'string' && specStyle.recipe_reason.trim()
+    ? specStyle.recipe_reason.replace(/^ve match: /, '') : 've match picked it for this video and its takes.'
+  const recipe: StyleLayer | undefined = RECIPES.length ? {
+    options: RECIPES.map(r => ({ id: r.id, name: r.name, line: r.line, rules: [], recommended: r.id === matched, why: r.id === matched ? matchWhy : null,
+      sample_url: null, sample_drive: null, still_url: null, rejected: false,
+      presses: { yes: press('Yes', 'style', { recipe: r.id }, `Picked. ${r.name} is the template for this piece.`) } })),
+    ...(mine.recipe ? { picked: mine.recipe, picked_by: 'Krish' as const, picked_at: mine.at }
+      : matched ? { picked: matched, picked_by: 'spec' as const, picked_at: null } : { picked: null, picked_by: null, picked_at: null }),
+  } : undefined
+  return { motion, captions, treatment, ...(recipe ? { recipe } : {}), experiment: mine.experiment, experiment_idea: mine.experiment_idea }
 }
 
 export class StyleError extends Error { constructor(public status: number, message: string) { super(message) } }
 export interface StylePick {
   motion?: string; captions?: string; reject?: { layer: RejectLayerKey; id: string }
+  /** A video template he rated or approved (1.36.0). */
+  recipe?: string
   /** His tick: an experiment id, or null to untick it (EXPERIMENTS). */
   experiment?: string | null
   /** His words on what to experiment with and how; required with a tick (1.28.0). */
   experiment_idea?: string | null
 }
-export interface SavedStyle { motion: string | null; captions: string | null; experiment: string | null; experiment_idea: string | null; rejected: Record<RejectLayerKey, string[]>; by: 'Krish'; at: string }
+export interface SavedStyle { motion: string | null; captions: string | null; recipe?: string | null; experiment: string | null; experiment_idea: string | null; rejected: Record<RejectLayerKey, string[]>; by: 'Krish'; at: string }
 
 /** A look's id, as the style bank names its formats. */
 const LOOK_ID = /^[a-z0-9][a-z0-9_.-]{0,79}$/
@@ -379,6 +407,10 @@ export function stylePick(body: Body, motionIds: Set<string> | null, undrawable:
     if (undrawable.has(out.motion)) throw new StyleError(409, 'not_drawable_yet')
   }
   if (body.captions !== undefined) out.captions = caption(body.captions)
+  if (body.recipe !== undefined) {
+    if (typeof body.recipe !== 'string' || !RECIPE_IDS.has(body.recipe)) throw new StyleError(400, 'unknown_recipe')
+    out.recipe = body.recipe
+  }
   if (body.reject !== undefined) {
     const r = body.reject
     if (!isObj(r) || (r.layer !== 'motion' && r.layer !== 'captions' && r.layer !== 'treatment')) throw new StyleError(400, 'invalid_reject')
@@ -399,7 +431,7 @@ export function stylePick(body: Body, motionIds: Set<string> | null, undrawable:
     if (idea.length > 6000) throw new StyleError(400, 'experiment_idea_too_long')
     out.experiment_idea = out.experiment ? idea : null
   }
-  if (!out.motion && !out.captions && !out.reject && out.experiment === undefined) throw new StyleError(400, 'nothing_to_record')
+  if (!out.motion && !out.captions && !out.recipe && !out.reject && out.experiment === undefined) throw new StyleError(400, 'nothing_to_record')
   return out
 }
 
@@ -419,7 +451,9 @@ export function nextStyle(meta: Body, pick: StylePick, at: string): SavedStyle {
   // A pick of motion or captions keeps the experiment he ticked; only his tick changes it.
   const experiment = pick.experiment !== undefined ? pick.experiment : now.experiment
   const experiment_idea = pick.experiment !== undefined ? (pick.experiment_idea ?? null) : now.experiment_idea
-  return { motion, captions, experiment, experiment_idea, rejected, by: 'Krish', at }
+  // A template pick is kept through every other press (meta.style is written whole).
+  const recipe = pick.recipe ?? now.recipe
+  return { motion, captions, ...(recipe ? { recipe } : {}), experiment, experiment_idea, rejected, by: 'Krish', at }
 }
 
 /** Record his press on the piece (meta.style), guarded on the row's updated_at so a write in between is kept. */

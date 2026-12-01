@@ -67,6 +67,13 @@ class FitsTest(unittest.TestCase):
         self.assertIsNone(fallback['motion'])
 
 
+class BankTest(unittest.TestCase):
+    def test_the_board_s_recipe_bank_is_current(self):
+        on_disk = json.loads(matcher.BANK.read_text(encoding='utf-8'))
+        self.assertEqual(on_disk, matcher.bank_index(), 'run: python scripts/ve.py match --bank')
+        self.assertIn(matcher.FALLBACK, {r['id'] for r in on_disk['recipes'] if r['rated']})
+
+
 class MatchTest(unittest.TestCase):
     def test_it_is_deterministic_and_ranks_rating_then_least_recently_used(self):
         bank = {'a': recipe('a'), 'b': recipe('b'), 'c': recipe('c', rated={'score': 9, 'by': 'Krish', 'on': '2026-11-20', 'words': 'x'})}
@@ -77,7 +84,8 @@ class MatchTest(unittest.TestCase):
         self.assertEqual(first['pick'], 'b')
 
     def test_a_close_take_never_gets_a_wide_only_recipe_and_a_walk_gets_the_fallback(self):
-        bank = {'band': recipe('band', framing=('wide',)), 'stage': recipe('stage', framing=('wide', 'close'))}
+        bank = {'band': recipe('band', framing=('wide',)), 'stage': recipe('stage', framing=('wide', 'close')),
+                matcher.FALLBACK: matcher.recipes()[matcher.FALLBACK]}
         close = matcher.match(spec(), {'take-1': {'framing': 'close', 'ground': None}}, used={}, bank=bank)
         self.assertEqual(close['pick'], 'stage')
         self.assertIn('does not frame a close take', close['refused'][0]['why'][0])
@@ -93,10 +101,33 @@ class MatchTest(unittest.TestCase):
         self.assertIn('sheperds pie', why['loud'])
         self.assertIn('not rated', why['unrated'])
 
+    def test_a_video_without_his_face_is_never_given_the_fallback_that_needs_his_take(self):
+        bank = {matcher.FALLBACK: matcher.recipes()[matcher.FALLBACK]}
+        result = matcher.match(spec(take=None), {}, used={}, bank=bank)
+        self.assertIsNone(result['pick'])
+        self.assertIn('needs his take', result['reason'])
+
     def test_a_missing_story_type_is_named_and_nothing_is_picked(self):
         result = matcher.match(spec(series=None), WIDE, used={}, bank={'a': recipe('a')})
         self.assertIsNone(result['pick'])
         self.assertIn('style.content', result['reason'])
+
+
+class BoardPickTest(unittest.TestCase):
+    def test_his_board_pick_is_read_through_the_making_route_and_never_guessed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(matcher.board_pick(Path(tmp))[0])
+            self.assertIn('NOT CHECKED', matcher.board_pick(Path(tmp))[1])
+            (Path(tmp) / 'post.json').write_text(json.dumps({'piece_id': '8287846b-6618-4a19-9fb8-23ad4eca2718'}), encoding='utf-8')
+            asked = []
+            def call(method, path, body):
+                asked.append(path)
+                return 200, json.dumps({'ok': True, 'style': {'recipe': 'just-him-clean'}})
+            self.assertEqual(matcher.board_pick(Path(tmp), call), ('just-him-clean', 'the board'))
+            self.assertEqual(asked, ['/api/content-ideas/8287846b-6618-4a19-9fb8-23ad4eca2718/making'])
+            self.assertEqual(matcher.board_pick(Path(tmp), lambda *a: (200, json.dumps({'ok': True})))[0], None)
+            self.assertIn('NOT CHECKED', matcher.board_pick(Path(tmp), lambda *a: (503, ''))[1])
 
 
 class ProbeTest(unittest.TestCase):
@@ -106,12 +137,15 @@ class ProbeTest(unittest.TestCase):
             seated = [{'t': i / 5, 'box': [0.3, 0.25 + 0.01 * (i % 2), 0.4, 0.28]} for i in range(50)]
             walking = [{'t': i / 5, 'box': [0.3, 0.15 + 0.12 * (i % 2), 0.4, 0.28]} for i in range(50)]
             wide = [{'t': i / 5, 'box': [0.4, 0.4, 0.15, 0.11]} for i in range(50)]
-            for name, boxes in (('seated', seated), ('walking', walking), ('wide', wide)):
+            shaky = [{'t': i / 5, 'box': [0.4 + 0.05 * (i % 2), 0.4, 0.15, 0.11]} for i in range(50)]
+            for name, boxes in (('seated', seated), ('walking', walking), ('wide', wide), ('shaky', shaky)):
                 (Path(tmp) / f'faces.{name}.json').write_text(json.dumps({'boxes': boxes}), encoding='utf-8')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'seated')['framing'], 'close')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'walking')['framing'], 'walk')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'wide')['framing'], 'wide')
             self.assertEqual(matcher.takeprobe(Path(tmp), 'none')['framing'], 'wide')
+            shaky = matcher.takeprobe(Path(tmp), 'shaky')   # a wide take that jumps 0.05 a sample shakes like a walk
+            self.assertEqual((shaky['framing'], shaky['face_jump']), ('walk', 0.05))
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.35.1",
+ "contract_version": "1.36.0",
  "week": "2026-11-16",
  "as_of": "2026-11-16T09:00:00.000Z",
  "days": [
@@ -1072,6 +1072,166 @@
           "done": "Noted. It is not recommended for this piece any more."
          }
         }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
        }
       ],
       "picked": null,
@@ -1109,6 +1269,174 @@
       "picked": "face-with-proof",
       "picked_by": "Krish",
       "picked_at": "2026-11-15T10:00:00Z"
+     },
+     "recipe": {
+      "options": [
+       {
+        "id": "dark-keynote",
+        "name": "Dark tech keynote",
+        "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "dark-keynote"
+          },
+          "done": "Picked. Dark tech keynote is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "data-story",
+        "name": "The Ladder: one object, every number on it",
+        "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "data-story"
+          },
+          "done": "Picked. The Ladder: one object, every number on it is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "depth",
+        "name": "Depth: words behind him",
+        "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "depth"
+          },
+          "done": "Picked. Depth: words behind him is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "just-him-clean",
+        "name": "Just him, clean",
+        "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "just-him-clean"
+          },
+          "done": "Picked. Just him, clean is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "ladder",
+        "name": "The Ladder in lit 3D",
+        "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "ladder"
+          },
+          "done": "Picked. The Ladder in lit 3D is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-screen",
+        "name": "The Living Screen",
+        "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "living-screen"
+          },
+          "done": "Picked. The Living Screen is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-ui",
+        "name": "Living UI screencast",
+        "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+           "recipe": "living-ui"
+          },
+          "done": "Picked. Living UI screencast is the template for this piece."
+         }
+        }
+       }
+      ],
+      "picked": null,
+      "picked_by": null,
+      "picked_at": null
      },
      "experiment": null,
      "experiment_idea": null
@@ -3575,6 +3903,166 @@
           "done": "Noted. It is not recommended for this piece any more."
          }
         }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
        }
       ],
       "picked": null,
@@ -3617,6 +4105,174 @@
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       }
+      ],
+      "picked": null,
+      "picked_by": null,
+      "picked_at": null
+     },
+     "recipe": {
+      "options": [
+       {
+        "id": "dark-keynote",
+        "name": "Dark tech keynote",
+        "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "dark-keynote"
+          },
+          "done": "Picked. Dark tech keynote is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "data-story",
+        "name": "The Ladder: one object, every number on it",
+        "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "data-story"
+          },
+          "done": "Picked. The Ladder: one object, every number on it is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "depth",
+        "name": "Depth: words behind him",
+        "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "depth"
+          },
+          "done": "Picked. Depth: words behind him is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "just-him-clean",
+        "name": "Just him, clean",
+        "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "just-him-clean"
+          },
+          "done": "Picked. Just him, clean is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "ladder",
+        "name": "The Ladder in lit 3D",
+        "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "ladder"
+          },
+          "done": "Picked. The Ladder in lit 3D is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-screen",
+        "name": "The Living Screen",
+        "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "living-screen"
+          },
+          "done": "Picked. The Living Screen is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-ui",
+        "name": "Living UI screencast",
+        "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
+           "recipe": "living-ui"
+          },
+          "done": "Picked. Living UI screencast is the template for this piece."
          }
         }
        }
@@ -6229,6 +6885,166 @@
           "done": "Noted. It is not recommended for this piece any more."
          }
         }
+       },
+       {
+        "id": "depth-split",
+        "name": "Depth: split line",
+        "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit.",
+        "rules": [
+         "From Krish's references (29 Nov): \"FIX YOUR / VERTICAL framing\"; set in his caption face, Outfit, from 1 Dec (Ruling, Krish, 2026-12-01: captions in Outfit)",
+         "Only on the anchor and canvas stagings, and only with his subject matte: his head passes in front of the back line",
+         "The back line goes in the clear space above his head first; behind him, no word is hidden more than 20%, and the key word or a number never goes behind",
+         "One family: Outfit Black behind, Outfit Regular in front with the key word Black and slanted; ink on his pale wall, cream on a dark ground, by the pixels measured under it"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "captions": "depth-split"
+          },
+          "done": "Picked. Depth: split line is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-split"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-dek",
+        "name": "Depth: word and dek",
+        "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek.",
+        "rules": [
+         "From Krish's references (29 Nov): \"VERTICAL framing\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The italic word sits below his chin, never on his face",
+         "Fraunces italic is the only serif; there is no script face"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "captions": "depth-dek"
+          },
+          "done": "Picked. Depth: word and dek is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-dek"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "depth-chip",
+        "name": "Depth: kicker, hero and chip",
+        "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip.",
+        "rules": [
+         "From Krish's references (29 Nov): \"THE OUTCOME THAT THEY / fear / MOST\"",
+         "Only on the anchor and canvas stagings, and only with his subject matte",
+         "The chip is the series channel colour on a series day and mint on an off day, with ink type on it",
+         "The kicker and the chip stay clear of his face; only the hero word may sit behind his head"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "captions": "depth-chip"
+          },
+          "done": "Picked. Depth: kicker, hero and chip is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "reject": {
+            "layer": "captions",
+            "id": "depth-chip"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       },
+       {
+        "id": "outfit-quiet",
+        "name": "Quiet, in Outfit",
+        "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it.",
+        "rules": [
+         "Krish's caption face (Ruling, Krish, 2026-12-01: captions in Outfit), from the Skool x Jack Roberts reference he liked on 1 Dec",
+         "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
+         "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
+         "Never over his face: on a close take it moves to the upper band, as every caption does"
+        ],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "captions": "outfit-quiet"
+          },
+          "done": "Picked. Quiet, in Outfit is the caption style for this piece."
+         },
+         "not_this": {
+          "label": "Not this",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "reject": {
+            "layer": "captions",
+            "id": "outfit-quiet"
+           }
+          },
+          "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
        }
       ],
       "picked": "art-directed",
@@ -6271,6 +7087,174 @@
            }
           },
           "done": "Noted. It is not recommended for this piece any more."
+         }
+        }
+       }
+      ],
+      "picked": null,
+      "picked_by": null,
+      "picked_at": null
+     },
+     "recipe": {
+      "options": [
+       {
+        "id": "dark-keynote",
+        "name": "Dark tech keynote",
+        "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "dark-keynote"
+          },
+          "done": "Picked. Dark tech keynote is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "data-story",
+        "name": "The Ladder: one object, every number on it",
+        "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "data-story"
+          },
+          "done": "Picked. The Ladder: one object, every number on it is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "depth",
+        "name": "Depth: words behind him",
+        "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "depth"
+          },
+          "done": "Picked. Depth: words behind him is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "just-him-clean",
+        "name": "Just him, clean",
+        "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "just-him-clean"
+          },
+          "done": "Picked. Just him, clean is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "ladder",
+        "name": "The Ladder in lit 3D",
+        "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "ladder"
+          },
+          "done": "Picked. The Ladder in lit 3D is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-screen",
+        "name": "The Living Screen",
+        "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "living-screen"
+          },
+          "done": "Picked. The Living Screen is the template for this piece."
+         }
+        }
+       },
+       {
+        "id": "living-ui",
+        "name": "Living UI screencast",
+        "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
+        "rules": [],
+        "recommended": false,
+        "why": null,
+        "sample_url": null,
+        "sample_drive": null,
+        "still_url": null,
+        "rejected": false,
+        "presses": {
+         "yes": {
+          "label": "Yes",
+          "op": "style",
+          "body": {
+           "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+           "recipe": "living-ui"
+          },
+          "done": "Picked. Living UI screencast is the template for this piece."
          }
         }
        }
@@ -7397,7 +8381,7 @@
     "items": [
      {
       "id": "thud",
-      "title": "Impact, thud",
+      "title": "A card slams in",
       "kind": "audio",
       "mime": "audio/wav",
       "src": "/api/board/sign-offs?file=1FixtureDriveFileA",
@@ -7407,8 +8391,8 @@
       },
       "sha256": "7841ddbc63d41539cc7a041e190a0f4559ab43030770e29a31a16dcde7875cb6",
       "lines": [
-       "A card slams in",
-       "For: slam · 2.1 s · Epidemic Sound"
+       "2.1 seconds long, from Epidemic Sound",
+       "Epidemic Sound files it as: Impact, thud"
       ],
       "verdict": {
        "said": "approve",
@@ -7428,7 +8412,7 @@
          "sha256": "7841ddbc63d41539cc7a041e190a0f4559ab43030770e29a31a16dcde7875cb6"
         },
         "stamp": [],
-        "done": "Approved. The engine takes it in, and this card says so when it has."
+        "done": "Approved. This sound joins the short list a cut may use on its big moment. The card says when the engine has it."
        },
        "not_this": {
         "kind": "press",
@@ -7446,13 +8430,13 @@
          "required": false
         },
         "stamp": [],
-        "done": "Saved as your no. The engine records it, and nothing here is used."
+        "done": "Saved as your no: this sound is never used."
        }
       }
      },
      {
       "id": "ding",
-      "title": "Desk bell",
+      "title": "A count lands",
       "kind": "audio",
       "mime": "audio/wav",
       "src": "/api/board/sign-offs?file=1FixtureDriveFileB",
@@ -7462,8 +8446,8 @@
       },
       "sha256": "ca46a3f7dabfcc476e496bf8b5100d6091734186c6cdd1c50d132ff61e0f4b7c",
       "lines": [
-       "A count lands",
-       "For: count · 1.2 s · Epidemic Sound"
+       "1.2 seconds long, from Epidemic Sound",
+       "Epidemic Sound files it as: Desk bell"
       ],
       "verdict": null,
       "written": false,
@@ -7479,7 +8463,7 @@
          "sha256": "ca46a3f7dabfcc476e496bf8b5100d6091734186c6cdd1c50d132ff61e0f4b7c"
         },
         "stamp": [],
-        "done": "Approved. The engine takes it in, and this card says so when it has."
+        "done": "Approved. This sound joins the short list a cut may use on its big moment. The card says when the engine has it."
        },
        "not_this": {
         "kind": "press",
@@ -7497,7 +8481,7 @@
          "required": false
         },
         "stamp": [],
-        "done": "Saved as your no. The engine records it, and nothing here is used."
+        "done": "Saved as your no: this sound is never used."
        }
       }
      }
@@ -7560,7 +8544,7 @@
          "sha256": "711430f6164e93803d93428bc1fab80f41e213bb197689307de8606d437c3038"
         },
         "stamp": [],
-        "done": "Approved. The engine takes it in, and this card says so when it has."
+        "done": "Approved. Once five frames are approved, new cuts are judged against them before they reach you. The card says when the engine has it."
        },
        "not_this": {
         "kind": "press",
@@ -7578,7 +8562,7 @@
          "required": false
         },
         "stamp": [],
-        "done": "Saved as your no. The engine records it, and nothing here is used."
+        "done": "Saved as your no: this frame is never used."
        }
       }
      }
@@ -7696,7 +8680,7 @@
        "required": false
       },
       "stamp": [],
-      "done": "Approved. The engine takes it in, and this card says so when it has."
+      "done": "Approved. These frames become the layout every wide cut is checked against. The card says when the engine has it."
      },
      "not_this": {
       "kind": "press",
@@ -7710,11 +8694,11 @@
       },
       "words": {
        "path": "words",
-       "ask": "What is not right about these four frames? (optional)",
+       "ask": "What is not right about these frames? (optional)",
        "required": false
       },
       "stamp": [],
-      "done": "Saved as your no. The engine records it, and nothing here is used."
+      "done": "Saved as your no: these frames are never used."
      }
     },
     "sha256": "d1159c9d347fc07f7e099be5e6afe3043613a41225e3ce6008ad20d3bf6ff700"
@@ -8560,6 +9544,26 @@
            "value": "house-v5",
            "label": "House v5",
            "line": "Fraunces phrases over an ink burn, with the spoken word in mint."
+          },
+          {
+           "value": "depth-split",
+           "label": "Depth: split line",
+           "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit."
+          },
+          {
+           "value": "depth-dek",
+           "label": "Depth: word and dek",
+           "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek."
+          },
+          {
+           "value": "depth-chip",
+           "label": "Depth: kicker, hero and chip",
+           "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip."
+          },
+          {
+           "value": "outfit-quiet",
+           "label": "Quiet, in Outfit",
+           "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it."
           }
          ]
         },
@@ -8583,6 +9587,59 @@
         },
         "goes": "Optional. Directed shoot: An experiment you act out from a shot script, transformed with AI in post: space, clones, turning into someone else, anything. Stills and a price come to you before any spend. The production session fleshes out you…",
         "done": "Saved. The Claude production prompt now carries your idea, and the session brings you mocks to keep or drop."
+       },
+       {
+        "kind": "press",
+        "label": "Pick the template",
+        "op": "style",
+        "body": {
+         "piece_id": "5b726fc3-ac63-4607-9293-3257b4ecc75c"
+        },
+        "stamp": [],
+        "choose": {
+         "path": "recipe",
+         "ask": "Which template?",
+         "multi": false,
+         "required": true,
+         "options": [
+          {
+           "value": "dark-keynote",
+           "label": "Dark tech keynote",
+           "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look."
+          },
+          {
+           "value": "data-story",
+           "label": "The Ladder: one object, every number on it",
+           "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed."
+          },
+          {
+           "value": "depth",
+           "label": "Depth: words behind him",
+           "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat."
+          },
+          {
+           "value": "just-him-clean",
+           "label": "Just him, clean",
+           "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
+          },
+          {
+           "value": "ladder",
+           "label": "The Ladder in lit 3D",
+           "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
+          },
+          {
+           "value": "living-screen",
+           "label": "The Living Screen",
+           "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
+          },
+          {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          }
+         ]
+        },
+        "done": "Picked. It is the template for this piece."
        },
        {
         "kind": "prompt",
@@ -9180,6 +10237,26 @@
            "value": "house-v5",
            "label": "House v5",
            "line": "Fraunces phrases over an ink burn, with the spoken word in mint."
+          },
+          {
+           "value": "depth-split",
+           "label": "Depth: split line",
+           "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit."
+          },
+          {
+           "value": "depth-dek",
+           "label": "Depth: word and dek",
+           "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek."
+          },
+          {
+           "value": "depth-chip",
+           "label": "Depth: kicker, hero and chip",
+           "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip."
+          },
+          {
+           "value": "outfit-quiet",
+           "label": "Quiet, in Outfit",
+           "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it."
           }
          ]
         },
@@ -9203,6 +10280,59 @@
         },
         "goes": "Optional. Directed shoot: An experiment you act out from a shot script, transformed with AI in post: space, clones, turning into someone else, anything. Stills and a price come to you before any spend. The production session fleshes out you…",
         "done": "Saved. The Claude production prompt now carries your idea, and the session brings you mocks to keep or drop."
+       },
+       {
+        "kind": "press",
+        "label": "Pick the template",
+        "op": "style",
+        "body": {
+         "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a"
+        },
+        "stamp": [],
+        "choose": {
+         "path": "recipe",
+         "ask": "Which template?",
+         "multi": false,
+         "required": true,
+         "options": [
+          {
+           "value": "dark-keynote",
+           "label": "Dark tech keynote",
+           "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look."
+          },
+          {
+           "value": "data-story",
+           "label": "The Ladder: one object, every number on it",
+           "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed."
+          },
+          {
+           "value": "depth",
+           "label": "Depth: words behind him",
+           "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat."
+          },
+          {
+           "value": "just-him-clean",
+           "label": "Just him, clean",
+           "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
+          },
+          {
+           "value": "ladder",
+           "label": "The Ladder in lit 3D",
+           "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
+          },
+          {
+           "value": "living-screen",
+           "label": "The Living Screen",
+           "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
+          },
+          {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          }
+         ]
+        },
+        "done": "Picked. It is the template for this piece."
        }
       ],
       "line": "Branded. Pick the look: the recommended one, another, or fold in your inspiration. No approved scripts are filed yet: if you approved them in a session, file them from that session.",
@@ -10213,6 +11343,26 @@
            "value": "house-v5",
            "label": "House v5",
            "line": "Fraunces phrases over an ink burn, with the spoken word in mint."
+          },
+          {
+           "value": "depth-split",
+           "label": "Depth: split line",
+           "line": "The first half of the line stands big behind his head, or in the clear space above it, and the rest lands in front of him, lower down, over his chest, all in Outfit."
+          },
+          {
+           "value": "depth-dek",
+           "label": "Depth: word and dek",
+           "line": "Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic, the brand dek."
+          },
+          {
+           "value": "depth-chip",
+           "label": "Depth: kicker, hero and chip",
+           "line": "A small capital kicker, one huge Fraunces italic word that his head can pass in front of, and the last word on a rounded chip."
+          },
+          {
+           "value": "outfit-quiet",
+           "label": "Quiet, in Outfit",
+           "line": "Two or three words at a time, lower case and small, under his chin in Outfit; the key word is set heavier and slanted, and the colour follows the wall behind it."
           }
          ]
         },
@@ -10240,6 +11390,60 @@
        },
        {
         "kind": "press",
+        "label": "Pick the template",
+        "op": "style",
+        "body": {
+         "piece_id": "474cd077-a4ea-4d79-8219-13ad3f8c12aa",
+         "item": "off-sat-goodnews"
+        },
+        "stamp": [],
+        "choose": {
+         "path": "recipe",
+         "ask": "Which template?",
+         "multi": false,
+         "required": true,
+         "options": [
+          {
+           "value": "dark-keynote",
+           "label": "Dark tech keynote",
+           "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look."
+          },
+          {
+           "value": "data-story",
+           "label": "The Ladder: one object, every number on it",
+           "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed."
+          },
+          {
+           "value": "depth",
+           "label": "Depth: words behind him",
+           "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat."
+          },
+          {
+           "value": "just-him-clean",
+           "label": "Just him, clean",
+           "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
+          },
+          {
+           "value": "ladder",
+           "label": "The Ladder in lit 3D",
+           "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
+          },
+          {
+           "value": "living-screen",
+           "label": "The Living Screen",
+           "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
+          },
+          {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          }
+         ]
+        },
+        "done": "Picked. It is the template for this piece."
+       },
+       {
+        "kind": "press",
         "label": "Pick the track",
         "collection": "picks",
         "id": "audio-bed-off-sat-goodnews",
@@ -10255,6 +11459,11 @@
          "multi": false,
          "required": true,
          "options": [
+          {
+           "value": "seize-it",
+           "label": "Seize It, Tape Machines",
+           "line": "Over the carousel: funky house, uplifting (Epidemic Sound, licensed)."
+          },
           {
            "value": "mojito",
            "label": "Mojito, AGST",
