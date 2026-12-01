@@ -1,0 +1,3 @@
+Status: Krish picked the envelope cutaway ("envelope, dip through dark, remove the band, go"). A cutaway now dips through dark: his face goes to ink, the plate rises out of it, and back the same way (`kit/cutaway.tsx` cutawayEase). A close anchor draws his take from the top of the frame with no ink band; its captions go under his chin and it holds no devices over him (`kit/staging.ts` CLOSE_ANCHOR_TOP 0, `velib/keepout.py` close_caption_placement). Learning `dip-through-dark-and-no-band`. The whistler look left the lab. Both renders were checked frame by frame and sent to him.
+Next: roadmap Steps 2 to 4 (one video-type key, recipe fits, ve match reading harmony.json and the plate looks' beat_tools order).
+North Star check (2026-12-01): holds.
