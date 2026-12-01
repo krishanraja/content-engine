@@ -66,12 +66,18 @@ describe('the cutaway (Krish, 1 Dec 2026, of the Skool x Jack Roberts reference)
     expect(l.small + l.big * 0.98 + l.tailSize * 1.15).toBeLessThanOrEqual(box.height + 1)
   })
 
-  it('eases in and back to his face, never a hard cut (Krish, 1 Dec 2026: "not transitioning nicely at all")', () => {
-    expect(cutawayEase(100, 100, 175, 8, 10).opacity).toBeLessThan(0.5)
+  it('dips through dark in and back to his face, never a hard cut or a double exposure (Krish, 1 Dec 2026)', () => {
+    const mid = cutawayEase(103, 100, 175, 8, 10)            // half way in: all ink, no plate yet
+    expect(mid.opacity).toBeCloseTo(1, 6)
+    expect(mid.content).toBe(0)
+    const early = cutawayEase(100, 100, 175, 8, 10)
+    expect(early.opacity).toBeLessThan(0.7)
+    expect(early.content).toBe(0)
     const held = cutawayEase(140, 100, 175, 8, 10)
     expect(held.opacity).toBe(1)
     expect(held.scale).toBeCloseTo(1, 6)
-    expect(cutawayEase(174, 100, 175, 8, 10).opacity).toBeLessThan(0.3)
+    expect(cutawayEase(174, 100, 175, 8, 10).opacity).toBeLessThan(0.6)
+    expect(cutawayEase(170, 100, 175, 8, 10).content).toBe(0)  // half way out: ink, then his face
     expect(cutawayEase(100, 100, 175).opacity).toBe(1)
   })
 

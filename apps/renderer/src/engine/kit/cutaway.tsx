@@ -50,13 +50,16 @@ export function lockupLayout(words: NonNullable<EngineBeat['cutaway']>['words'],
     lead: lead.length, keys: keys.length }
 }
 
-/** The ease in and out (props beat.cutaway inFrames/outFrames; shot-grammar.json cutaway): the plate dissolves over his face
- *  with a slight push in, and dissolves back to him the same way, never a hard cut. 1 inside the hold. */
+/** The ease in and out (props beat.cutaway inFrames/outFrames; shot-grammar.json cutaway): a dip through dark (Ruling,
+ *  Krish, 2026-12-01: "dip through dark"). Over the first half of the ease his face goes down to ink; over the second
+ *  the plate rises out of the ink with a slight push in; the way back runs the same in reverse. His face and the plate
+ *  are never seen through each other. `opacity` is the ink layer's, `content` the plate's and lock-up's; 1 in the hold. */
 export function cutawayEase(frame: number, from: number, to: number, inFrames = 0, outFrames = 0) {
   const into = inFrames > 0 ? Math.min(1, Math.max(0, (frame - from + 1) / inFrames)) : 1
   const back = outFrames > 0 ? Math.min(1, Math.max(0, (to - frame) / outFrames)) : 1
-  const opacity = outCubic(Math.min(into, back))
-  return { opacity, scale: 1.035 - 0.035 * opacity }
+  const t = Math.min(into, back)
+  const opacity = outCubic(Math.min(1, 2 * t)), content = outCubic(Math.max(0, 2 * t - 1))
+  return { opacity, content, scale: 1.035 - 0.035 * content }
 }
 
 export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRenderProps; beat: EngineBeat; frame: number;
@@ -87,8 +90,8 @@ export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRen
     ? { ...e, atFrame: e.atFrame - ENTER_LANDED } : e)
   // The grain moves every other frame, so the plate is never still (MOTION_STANDARD: nothing static on a cutaway).
   const drift = Math.floor(frame / 2) % 8
-  return <AbsoluteFill data-cutaway={beat.id} style={{ backgroundColor: tokens.ink, overflow: 'hidden', opacity: ease.opacity,
-    transform: `scale(${ease.scale.toFixed(4)})` }}>
+  return <AbsoluteFill data-cutaway={beat.id} style={{ backgroundColor: tokens.ink, overflow: 'hidden', opacity: ease.opacity }}>
+    <AbsoluteFill data-cutaway-content style={{ opacity: ease.content, transform: `scale(${ease.scale.toFixed(4)})` }}>
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 62% at 50% 48%, color-mix(in srgb, ${tokens.cream} 11%, ${tokens.ink}) 0%, ${tokens.ink} 58%, ${tokens.inkDeep} 100%)` }} />
     {grounds.map((id) => {
       const object = objects.get(id)!
@@ -119,5 +122,6 @@ export function CutawayLayer({ props, beat, frame, objects }: { props: EngineRen
         <Device object={object} events={events} box={box} tokens={tokens} aspect={aspect} frame={frame} />
       </AbsoluteFill>
     })}
+    </AbsoluteFill>
   </AbsoluteFill>
 }

@@ -121,10 +121,10 @@ describe('close framing (29 Nov 2026, his 28 Nov close-up)', () => {
   const FACE: Record<string, Box> = {
     canvas: { left: 303, top: 906, width: 396, height: 484 },
     stage: { left: 551, top: 938, width: 416, height: 470 },
-    // The anchor's box moves with its take box (lowered CLOSE_ANCHOR_TOP, 430, since 29 Nov; it was 500, and 760 under
-    // the upper band).
-    anchor: { left: 128, top: 584, width: 749, height: 845 },
-    anchorUp: { left: 128, top: 584, width: 749, height: 845 },
+    // The anchor's box moves with its take box (full frame since 1 Dec 2026, Ruling, Krish: "remove the band"; it was
+    // lowered 430 px from 29 Nov).
+    anchor: { left: 128, top: 154, width: 749, height: 845 },
+    anchorUp: { left: 128, top: 154, width: 749, height: 845 },
   }
   const SAFE = { left: 60, width: 960 }   // inside the 60 px side margins of the 9:16 frame
 
@@ -141,19 +141,19 @@ describe('close framing (29 Nov 2026, his 28 Nov close-up)', () => {
         if (mode === 'anchor') expect(g.region.height).toBe(0)
         expect(meets(g.region, face)).toBe(false)
         expect(meets(g.region, REGIONS['9:16'].upper)).toBe(false)
-        expect(meets(REGIONS['9:16'].upper, face)).toBe(false)
+        if (mode !== 'anchor') expect(meets(REGIONS['9:16'].upper, face)).toBe(false)
         const band = REGIONS['9:16'].upper
         expect(band.left).toBeGreaterThanOrEqual(SAFE.left)
         expect(band.left + band.width).toBeLessThanOrEqual(SAFE.left + SAFE.width + 10)
       }
     }
-    // A depth caption keeps the spec's band and sets its own lines; the anchor is lowered less, the devices above his hair.
+    // No band (Ruling, Krish, 2026-12-01: "remove the band"): a close anchor draws his take from the top of the frame,
+    // with no ink above it, no fade and no device region; a depth caption with no room above his hair goes in front.
     const anchor = stagingGeometry('anchor', '9:16', 'lower', true, false, false, 'close')
     expect(anchor.take.top).toBe(CLOSE_ANCHOR_TOP)
-    expect(CLOSE_ANCHOR_TOP).toBe(430)
-    expect(anchor.region).toEqual({ left: 60, top: 280, width: 960, height: 150 })
-    expect(anchor.feather).toEqual({ top: 0.14 })
-    expect(meets(anchor.region, FACE.anchor!)).toBe(false)
+    expect(CLOSE_ANCHOR_TOP).toBe(0)
+    expect(anchor.region.height).toBe(0)
+    expect(anchor.feather).toBeUndefined()
     expect(anchor.props).toBeUndefined()
   })
 
@@ -193,14 +193,14 @@ describe('close framing (29 Nov 2026, his 28 Nov close-up)', () => {
     expect(styleOf(segment)).toMatchObject({ left: 230, top: 818, width: 620, height: 1102 })
     expect(String(styleOf(segment).maskImage)).toContain('linear-gradient(to right')
     const anchor = EngineRenderPropsSchema.parse({ ...base, layout: { mode: 'anchor', framing: 'close' }, captionPlacement: 'upper' })
-    const drawn = ((FormatMaster(anchor) as ReactElement<{ children: ReactNode[] }>).props.children as ReactNode[])[0] as ReactNode[]
-    const keys = drawn.flatMap((n) => isValidElement(n) ? [String(n.key)] : [])
-    expect(keys).toContain('depth-subject')
-    const wall = drawn[1]
-    expect(styleOf(wall)).toMatchObject({ top: CLOSE_ANCHOR_TOP })
-    expect(String(styleOf(wall).maskImage)).toContain('linear-gradient(to bottom')
-    const subject = drawn.find((n) => isValidElement(n) && n.key === 'depth-subject') as ReactElement<{ children: ReactNode[] }>
-    expect(styleOf((subject.props.children as ReactNode[])[0])).not.toHaveProperty('maskImage')
+    const tree = (FormatMaster(anchor) as ReactElement<{ children: ReactNode[] }>).props.children as ReactNode[]
+    const drawn = (Array.isArray(tree[0]) ? tree[0] : tree) as ReactNode[]
+    // No fade into ink at the top of a close anchor: his wall is drawn whole from the top of the frame.
+    for (const node of drawn) {
+      if (!isValidElement(node)) continue
+      const style = (node.props as { children?: ReactElement<{ style?: Record<string, unknown> }> }).children?.props?.style
+      if (style) expect(String(style.maskImage ?? '')).not.toContain('linear-gradient(to bottom')
+    }
     expect(EngineLayoutSchema.safeParse({ mode: 'anchor', framing: 'tight' }).success).toBe(false)
   })
 })
@@ -224,14 +224,10 @@ describe('the close anchor clears the platforms\' bottom band (29 Nov 2026 fix)'
     }
   })
 
-  it('keeps room for the behind line above his eye line, and the devices above his hair', () => {
+  it('draws his take full frame with no band, and leaves no device region over him', () => {
     const g = stagingGeometry('anchor', '9:16', 'lower', true, false, false, 'close')
-    const faceTop = drawnY(g.take.top, HIGHEST[1]), faceH = HIGHEST[3] * 1920 * 1.1
-    const eye = faceTop - 0.1 * faceH + 0.40 * faceH * 1.2   // keepout.py: the face box grown 10%, the eye line 0.40 down it
-    // config/ve/depth-captions.json: a behind line at least 110 px, line height 0.92, 18 px above the eye line, under y 290
-    expect(eye - 18 - 290).toBeGreaterThanOrEqual(110 * 0.92)
-    const hair = drawnY(g.take.top, 0.104)
-    expect(g.region.top + g.region.height).toBeLessThanOrEqual(hair)
+    expect(g.take.top).toBe(0)
+    expect(g.region.height).toBe(0)
   })
 
   it('keeps velib/keepout.py in step with these boxes', () => {
@@ -243,6 +239,6 @@ describe('the close anchor clears the platforms\' bottom band (29 Nov 2026 fix)'
     expect(keepout).toContain(`CLOSE_ANCHOR_UP = ((0, ${upper.take.top}, 1080, 1920), ${t(upper.region)}, ${t(upper.region)})`)
     expect(keepout).toContain(`CLOSE_ANCHOR_TOP = ${CLOSE_ANCHOR_TOP}`)
     expect(keepout).toContain(`BOTTOM_BAND_TOP = ${bottomBand}`)
-    expect(keepout).toContain(`CLOSE_ANCHOR_FEATHER_TOP = ${lower.feather!.top}`)
+    expect(keepout).toContain(`CLOSE_ANCHOR_FEATHER_TOP = ${lower.feather?.top ?? 0}`)
   })
 })

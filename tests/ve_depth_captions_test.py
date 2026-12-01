@@ -249,18 +249,20 @@ class FramingTest(unittest.TestCase):
         source = (ROOT / 'apps' / 'renderer' / 'src' / 'engine' / 'kit' / 'staging.ts').read_text(encoding='utf-8')
         for literal in ('take: { left: 230, top: 818, width: 620, height: 1102', '{ left: 60, top: 290, width: 960, height: 480 }',
                         '{ left: 480, top: 853, width: 600, height: 1067', 'const bottom = cutout ? 900 : take.top - GAP',
-                        'top: 1290', 'export const CLOSE_ANCHOR_TOP = 430',
-                        '{ left: 60, top: 280, width: 960, height: CLOSE_ANCHOR_TOP - 280 }', 'top: CLOSE_ANCHOR_TOP',
-                        'feather: { top: 0.14 }'):
+                        'top: 1290', 'export const CLOSE_ANCHOR_TOP = 0',
+                        'const r = { left: 60, top: 280, width: 960, height: 0 }', 'top: CLOSE_ANCHOR_TOP'):
             self.assertIn(literal, source)
         self.assertEqual(keepout.CLOSE[('canvas', '9:16')][:2], ((230, 818, 620, 1102), (60, 290, 960, 480)))
         self.assertEqual(keepout.CLOSE[('stage', '9:16')][:2], ((480, 853, 600, 1067), (60, 280, 800, 853 - 24 - 280)))
         self.assertEqual(keepout.CLOSE_CUTOUT[('stage', '9:16')], (60, 280, 800, 900 - 280))
-        self.assertEqual(keepout.CLOSE[('anchor', '9:16')][:2], ((0, 430, 1080, 1920), (60, 280, 960, 150)))
-        self.assertEqual(keepout.CLOSE_ANCHOR_TOP, 430)
-        self.assertEqual(keepout.CLOSE_ANCHOR_FEATHER_TOP, 0.14)
+        # No band (Ruling, Krish, 2026-12-01: "remove the band"): his take from the top of the frame, no fade, no region.
+        self.assertEqual(keepout.CLOSE[('anchor', '9:16')][:2], ((0, 0, 1080, 1920), (60, 280, 960, 0)))
+        self.assertEqual(keepout.CLOSE_ANCHOR_TOP, 0)
+        self.assertEqual(keepout.CLOSE_ANCHOR_FEATHER_TOP, 0)
+        self.assertEqual(keepout.close_caption_placement('anchor'), 'chin')
+        self.assertEqual(keepout.close_caption_placement('canvas'), 'upper')
         # Under the upper band the region is cut to nothing (clearOfCaptions), as the renderer cuts it.
-        self.assertEqual(keepout.CLOSE_ANCHOR_UP[:2], ((0, 430, 1080, 1920), (60, 280, 960, 0)))
+        self.assertEqual(keepout.CLOSE_ANCHOR_UP[:2], ((0, 0, 1080, 1920), (60, 280, 960, 0)))
         close = {'framing': 'close'}
         self.assertEqual(keepout.geometry('anchor', '9:16', close, 'upper'), keepout.CLOSE_ANCHOR_UP)
         self.assertEqual(keepout.geometry('anchor', '9:16', close, 'lower'), keepout.CLOSE[('anchor', '9:16')])
@@ -323,12 +325,12 @@ class CloseAnchorSafeZoneTest(unittest.TestCase):
         room = eye - role['eye_gap_px'] - cfg['safe_top']['9:16']
         self.assertGreaterEqual(room, role['min_size']['9:16'] * role['line_height'])
 
-    def test_the_devices_sit_in_the_ink_above_his_hair(self):
+    def test_no_band_and_no_device_region_over_him(self):
+        # Ruling (Krish, 2026-12-01): "remove the band". The close anchor's take fills the frame; no device sits over him.
         take = keepout.CLOSE[('anchor', '9:16')][0]
-        hair = take[1] - 192 + 2112 * 0.104   # his hair at 0.104 of the take's height, lifted 1.1 from the box's foot
+        self.assertEqual(take[1], 0)
         x, y, w, h = keepout.region('anchor', '9:16', {'framing': 'close'}, True, 'lower')
-        self.assertLessEqual(y + h, hair)
-        self.assertGreaterEqual(y, 280)
+        self.assertEqual(h, 0)
 
 
 def close_record(frames: int = 600) -> dict:
@@ -540,9 +542,9 @@ class DeviceKeepOutTest(unittest.TestCase):
         found = self.apply(s, p)
         self.assertEqual(len(found), 1)
         self.assertIn('leaves the devices no room here', found[0])
-        s, p = device_case('anchor', None, placement='upper', uses=())
+        s, p = device_case('anchor', None, placement='chin', uses=())
         p['captionTheme'] = 'house-v5'
-        self.assertEqual(self.apply(s, p), [], 'a beat with no device passes')
+        self.assertEqual(self.apply(s, p), [], 'a beat with no device passes, its captions under his chin')
 
 
 class BehindGroundTest(unittest.TestCase):
@@ -550,8 +552,8 @@ class BehindGroundTest(unittest.TestCase):
 
     def test_the_ground_under_the_behind_line(self):
         anchor = close_props(None, 'anchor')
-        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 300, 960, 200)), 'dark', 'above his take: the ink')
-        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 420, 960, 200)), 'dark', 'over the fade, mostly ink')
+        # No band since 1 Dec 2026: a close anchor is his wall to the top of the frame, like a wide one.
+        self.assertEqual(depth_captions.ground_tone(anchor, box(60, 300, 960, 200)), 'pale', 'his wall to the top')
         self.assertEqual(depth_captions.ground_tone(anchor, box(60, 620, 960, 240)), 'pale', 'his wall')
         self.assertEqual(depth_captions.ground_tone(close_props(None, 'canvas'), box(60, 900, 960, 200)), 'dark')
         wide = props(None)
