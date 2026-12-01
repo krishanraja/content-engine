@@ -6,7 +6,7 @@ description: Draft Brain Food, the one email a week that sends on Saturday at 08
 # The weekly edition
 
 Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/DESIGN.md` and `DECISIONS.md`, approved
-with every recommendation): subscribers get one email a week, **Brain Food** (folder label: makeyourmindup weekly), every Saturday at 08:00 New
+with every recommendation): subscribers get one email a week, **Brain Food** (folder: makeyourmindup weekly), every Saturday at 08:00 New
 York. It carries the week's live pieces, then the news a reader in the creative industries needs, each item checked
 against its primary source, then one line asking the reader to pass it on. content-engine produces and drafts it;
 growth's Substack step builds the Substack draft from the package and schedules it only once his press binds the
