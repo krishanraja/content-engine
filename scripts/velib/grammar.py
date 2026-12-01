@@ -687,7 +687,7 @@ def ladder_lints(spec: dict, cut_id: str) -> list[str]:
         params = card['params']
         if card['device'] == 'v5_title' and ' '.join(params['lines']) != spec.get('title_moment', {}).get('title'):
             out.append(f'{where}: title lines must spell the spoken title')
-        images = params.get('images', []) if card['device'] == 'v5_recap' else []
+        images = []
         if card['device'] in ('v5_evidence', 'v5_challenger'):
             images = [params['image']]
         if any(img['src'] not in sources for img in images):

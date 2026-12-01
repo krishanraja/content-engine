@@ -97,7 +97,7 @@ with any of three flags, which compile copies into `props.finish` (`treatments/F
 |---|---|
 | `lift` | his take a touch brighter (brightness 1.06) and less saturated (saturate 0.92), on his take only, never his wall; it needs the subject matte (a cut-out take, or the matted subject over his take), and with no matte there is no lift |
 | `vignette` | a soft radial darkening at the frame's edges, at most 0.35 at the corners, above the picture and below the devices and captions |
-| `glow` | a subtle cream glow on the depth captions' serif hero type only, never the big Anton lines |
+| `glow` | a subtle cream glow on the depth captions' hero type only (Outfit under `style.layout.one_typeface` from 1 Dec 2026), never the big Anton lines |
 
 There is no blur and no rim light: the old `subject-lift` recipe (a 6 px blur and a mint rim) is the green fire look he
 rejected (`config/rejection-floor.json`), and `treatments/SubjectLift.tsx` stays unmounted. Grain is BrandFrame's own. No

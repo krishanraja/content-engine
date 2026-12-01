@@ -36,7 +36,9 @@ export const v5Params = {
   v5_evidence: z.object(evidence).strict(),
   v5_callout: z.object({ label: text, x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).strict(),
   v5_challenger: z.object({ ...evidence, ending: z.enum(['parked', 'forked']), question: text }).strict(),
-  v5_recap: z.object({ images: z.array(image).length(4), rows: z.array(row).min(1).max(3) }).strict(),
+  // No picture grid (Krish, 2026-12-01: "yes, take the grid off, go"): each source already had its own card, and wide
+  // page captures shrank to unreadable strips in a 2x2 grid.
+  v5_recap: z.object({ rows: z.array(row).min(1).max(3) }).strict(),
   v5_landing: z.object({ insight: text, question: text }).strict(),
   v5_close: z.object({ takeaway: text }).strict(),
   v5_rail: z
