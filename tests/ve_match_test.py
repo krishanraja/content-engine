@@ -59,11 +59,11 @@ class FitsTest(unittest.TestCase):
                 self.assertTrue(set(fits['ground']) <= set(types['ground']['values']))
                 self.assertTrue(fits['content'] == ['*'] or set(fits['content']) <= set(matcher.story_types()))
 
-    def test_the_fallback_fits_every_take_and_awaits_his_rating(self):
+    def test_the_fallback_fits_every_take_and_carries_his_approval(self):
         fallback = matcher.recipes()[matcher.FALLBACK]
         self.assertTrue(fallback['fallback'])
         self.assertEqual(set(fallback['fits']['framing']), {'wide', 'close', 'walk'})
-        self.assertIsNone(fallback['rated'])
+        self.assertEqual((fallback['rated']['approved'], fallback['rated']['by']), (True, 'Krish'))   # 1 Dec 2026
         self.assertIsNone(fallback['motion'])
 
 
