@@ -1490,6 +1490,34 @@ Number verification, shared by every route that asks a model to write from
 - `interface RecordResult`
 - `async function recordObservations(inputs: ObservationInput[]): Promise<RecordResult>`
 
+### `apps/control-plane/api/_ownerEmail.ts`
+
+The one format for every email to Krish, in content-engine.
+
+- `const OWNER_EMAIL_VERBS`
+- `type OwnerEmailVerb = typeof OWNER_EMAIL_VERBS[number]`
+- `const OWNER_EMAIL_MAX_DECISIONS`
+- `interface OwnerEmailAction`
+- `interface OwnerEmailItem`
+- `interface OwnerEmailTable`
+- `interface OwnerEmailDecision`
+- `interface OwnerEmailSection`
+- `interface OwnerEmailFooter`
+- `interface OwnerEmailInput`
+- `interface OwnerEmailOut`
+- `const OWNER_EMAIL_BANNED: ReadonlyArray<{ word: string; re: RegExp }>`
+- `function ownerEmailProblems(text: string): string[]`
+- `function subjectProblems(subject: string): string[]`
+- `function emailProblems(mail: { subject: string; body: string; html?: string }): string[]`
+- `function headlineOf(subject: string): string`
+- `const isHttps = (url: string | null | undefined): url is string =>`
+- `function ownerEmail(input: OwnerEmailInput): OwnerEmailOut`
+- `function escapeHtml(s: string): string`
+- `function htmlVisibleText(html: string): string`
+- `function ownerEmailHtml(input: OwnerEmailInput): string`
+- `function plural(n: number, one: string, many = '${one}s'): string`
+- `function andList(names: readonly string[]): string`
+
 ### `apps/control-plane/api/_packaging.ts`
 
 The YouTube title and description for a piece's video, and the title and
