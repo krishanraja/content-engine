@@ -1,3 +1,0 @@
-Status: checked live after #1060 and control-center#1051 merged: the board's view is on contract 1.36.0 and Monday, Wednesday and Friday each carry "Pick the template" with the seven rated templates; no recommendation yet because no piece of this week has a spec for ve match to read. The live read showed two templates ve cannot draw yet (ladder, living-screen) offered as pickable; the recipe bank now carries `ready` and the board marks them "not ready yet" and refuses a pick of them (409 not_drawable_yet), as it does a motion style.
-Next: when this week's first piece is recorded and has its spec, run `python scripts/ve.py match <piece> --write` and check the recommended template and its reason on the live board.
-North Star check (2026-12-01): holds.
