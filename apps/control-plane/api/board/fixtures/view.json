@@ -1277,6 +1277,7 @@
         "name": "Dark tech keynote",
         "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1300,6 +1301,7 @@
         "name": "The Ladder: one object, every number on it",
         "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1323,6 +1325,7 @@
         "name": "Depth: words behind him",
         "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1346,6 +1349,7 @@
         "name": "Just him, clean",
         "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1369,6 +1373,7 @@
         "name": "The Ladder in lit 3D",
         "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1392,6 +1397,7 @@
         "name": "The Living Screen",
         "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -1415,6 +1421,7 @@
         "name": "Living UI screencast",
         "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4120,6 +4127,7 @@
         "name": "Dark tech keynote",
         "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4143,6 +4151,7 @@
         "name": "The Ladder: one object, every number on it",
         "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4166,6 +4175,7 @@
         "name": "Depth: words behind him",
         "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4189,6 +4199,7 @@
         "name": "Just him, clean",
         "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4212,6 +4223,7 @@
         "name": "The Ladder in lit 3D",
         "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4235,6 +4247,7 @@
         "name": "The Living Screen",
         "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -4258,6 +4271,7 @@
         "name": "Living UI screencast",
         "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7102,6 +7116,7 @@
         "name": "Dark tech keynote",
         "line": "A near-black stage, one giant number or line at a time and a slow light sweep: the launch-event look.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7125,6 +7140,7 @@
         "name": "The Ladder: one object, every number on it",
         "line": "Real numbers drawn mark by mark on one object, each with its producer at the foot of the frame, and one annotation that says what changed.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7148,6 +7164,7 @@
         "name": "Depth: words behind him",
         "line": "Giant words and numerals stand behind him (a subject matte), small chest-height captions of one to three words, chapter numerals in a new place each time, label-over-figure counters, hard cuts wide to medium on the beat.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7171,6 +7188,7 @@
         "name": "Just him, clean",
         "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on an…",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7194,6 +7212,7 @@
         "name": "The Ladder in lit 3D",
         "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7217,6 +7236,7 @@
         "name": "The Living Screen",
         "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back.",
         "rules": [],
+        "ready": false,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -7240,6 +7260,7 @@
         "name": "Living UI screencast",
         "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing.",
         "rules": [],
+        "ready": true,
         "recommended": false,
         "why": null,
         "sample_url": null,
@@ -9623,19 +9644,19 @@
            "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
           },
           {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          },
+          {
            "value": "ladder",
-           "label": "The Ladder in lit 3D",
+           "label": "The Ladder in lit 3D (not ready yet)",
            "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
           },
           {
            "value": "living-screen",
-           "label": "The Living Screen",
+           "label": "The Living Screen (not ready yet)",
            "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
-          },
-          {
-           "value": "living-ui",
-           "label": "Living UI screencast",
-           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
           }
          ]
         },
@@ -10316,19 +10337,19 @@
            "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
           },
           {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          },
+          {
            "value": "ladder",
-           "label": "The Ladder in lit 3D",
+           "label": "The Ladder in lit 3D (not ready yet)",
            "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
           },
           {
            "value": "living-screen",
-           "label": "The Living Screen",
+           "label": "The Living Screen (not ready yet)",
            "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
-          },
-          {
-           "value": "living-ui",
-           "label": "Living UI screencast",
-           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
           }
          ]
         },
@@ -11424,19 +11445,19 @@
            "line": "His take as shot, his caption face (Outfit, quiet, under his chin), the classy finish, and nothing else: no devices, no staging, no cutaway. The fallback `ve match` picks when no rated recipe fits a video and its take, built to render on a…"
           },
           {
+           "value": "living-ui",
+           "label": "Living UI screencast",
+           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
+          },
+          {
            "value": "ladder",
-           "label": "The Ladder in lit 3D",
+           "label": "The Ladder in lit 3D (not ready yet)",
            "line": "One real object built in lit 3D carries the piece, every number a change to it, the camera craning between acts and never resting."
           },
           {
            "value": "living-screen",
-           "label": "The Living Screen",
+           "label": "The Living Screen (not ready yet)",
            "line": "The numbers live in the cards of a working interface rebuilt in 3D; the camera locks onto the card he names, close enough to read, then pulls back."
-          },
-          {
-           "value": "living-ui",
-           "label": "Living UI screencast",
-           "line": "The real product rebuilt so the camera can zoom in and the interface acts on his words: typing, a cursor, a reply landing."
           }
          ]
         },

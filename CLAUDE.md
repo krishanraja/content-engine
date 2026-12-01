@@ -57,7 +57,7 @@ Covers and thumbnails come from the approved cover systems with `python scripts/
 | A piece's cover art across its channels, rendered by `python scripts/covers/make_covers.py <piece> --out <folder>` (the approved image-led systems; the old skins and cover templates are retired) | `/cover-art` |
 | A ve piece's per-beat motion plan, written into its spec before Sign storyboard (the ve skill, step 6, points to it) | `/motion-designer` |
 | Any video script checked against Hannah Fry's teaching craft (make-piece's Scripts step, 3c, points to it) | `/hannah-fry` |
-| makeyourmindup weekly, the Saturday email: the Friday weekly edition run, or a draft or redraft of a week's edition (it proposes; it never sends) | `/weekly-edition` |
+| Brain Food (makeyourmindup weekly), the Saturday email: the Friday weekly edition run, or a draft or redraft of a week's edition (it proposes; it never sends) | `/weekly-edition` |
 | An experiment Krish acts out from a shot script, transformed with AI in post (separate from the style pickers) | `/directed-shoot` |
 | Checking finished copy, a visual or code for AI slop: a validator after the producer, never a writer (the producing skills' check steps call it) | `/antislop` and `antislop-copywriting`, `-ui`, `-layoutmobile`, `-human`, `-code`, vendored unmodified; always read `.agents/skills/antislop/ADAPTER.md` first, which outranks them: no mode question, Krish's rules win |
 | A Studio station (brief, script, render, qa...) | the `mindmake-studio` MCP tools, inside a tracked session (`docs/ENGINE_SESSION.md`) |

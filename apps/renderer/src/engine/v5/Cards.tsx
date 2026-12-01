@@ -296,36 +296,27 @@ export function Card({ id, params, format, frame, lineStarts, captionSpace, titl
       )
     }
     case 'v5_recap': {
+      // The three reasons alone, larger and centred in the safe area: no picture grid (Krish, 2026-12-01: "yes, take the
+      // grid off, go"). Each source had its own card earlier; in a 2x2 grid wide page captures shrank to unreadable strips.
       const p = v5Params[id].parse(params)
       return ground(
         cream,
-        <div style={area(y)}>
-          <div
-            style={{
-              height: c * 0.44,
-              display: 'grid',
-              gridTemplate: 'repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr))',
-              gap: 6,
-            }}
-          >
-            {p.images.map((img, i) => (
-              <Photo key={i} {...img} contain />
-            ))}
-          </div>
+        <div style={{ ...area(y), height: c, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           {p.rows.map((row, i) => (
             <div
               key={i}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 18,
-                padding: '18px 0',
+                gap: 24,
+                padding: '30px 0',
                 borderTop: '2px solid',
-                fontSize: 46,
+                borderBottom: i === p.rows.length - 1 ? '2px solid' : undefined,
+                fontSize: tall ? 50 : 64,
                 opacity: enter(frame - i * 3, 8),
               }}
             >
-              <b style={{ padding: '8px 18px', background: climb[i] }}>{i + 1}</b>
+              <b style={{ width: '1.5em', padding: '10px 0', textAlign: 'center', background: climb[i] }}>{i + 1}</b>
               <span style={{ flex: 1 }}>{row.label}</span>
               <Strength value={row.strength} />
             </div>

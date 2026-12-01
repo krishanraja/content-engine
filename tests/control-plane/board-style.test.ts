@@ -386,6 +386,9 @@ describe('the video template on a piece (contract 1.36.0)', () => {
     for (const bad of ['canvas-echo', 'ai-music-slam', 'nope', 3]) {
       expect(() => stylePick({ recipe: bad }, null)).toThrow(StyleError)
     }
+    // A template ve cannot draw yet (its motion waits on a device) is shown not ready and refused, as a motion style is.
+    expect(dayStyle(inputs()).recipe!.options.find(o => o.id === 'ladder')!.ready).toBe(false)
+    expect(() => stylePick({ recipe: 'ladder' }, null)).toThrow(/not_drawable_yet/)
     const saved = nextStyle({}, { recipe: 'just-him-clean' }, '2026-12-01T18:00:00Z')
     expect(saved.recipe).toBe('just-him-clean')
     const after = nextStyle({ style: saved }, { captions: CAPTIONS[0]!.id }, '2026-12-01T18:05:00Z')

@@ -61,7 +61,7 @@ Each family sheet shows every template in it at a readable size, captioned in DM
   - callout (2 px leader to a boxed DM Mono tag);
   - strength tags (DOCUMENTED, INFERRED, OPEN);
   - challenger (parked, dashed);
-  - recap stack (cream, ruled, rung-colour numbers, 2x2 evidence grid);
+  - recap stack (cream, ruled, rung-colour numbers; no picture grid since 1 Dec 2026, Krish: "yes, take the grid off, go");
   - landing (flat mint block, Fraunces insight, italic open question, no wordmark);
   - closing card (the takeaway on mint, then an ink band with "Follow for more" and V10);
   - source lower third;

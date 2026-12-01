@@ -57,12 +57,19 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
     const input = JSON.parse(opts.user)
     if (opts.agent === 'hub-relevance') return JSON.stringify({ stories:input.map((r:any) => ({ ids:[r.id],subsector:'music' })) })
     return JSON.stringify({ headline:input.title,dek:'The publisher documented the offer.',why:'The licence covers studios.',
+      question:input.title.endsWith(' 3') ? 'Leaders must act now, so what will you do?' : 'Who decides what counts as the song once a machine has heard it?',
       companies:[],people:[],accusation:false,subject:'a mixing desk in the studio' })
   })
   io.facts.mockImplementation(async (body: string) => ({
     version:1,body_hash:bodyHash(body),passed:!body.includes('event 8'),independent_checker:'fixture',blocking:0,claims:[{ on_file:{ verdict:'supported' } }],
   }))
-  io.panel.mockImplementation(async input => ({ verdicts:[{ score:input.artifact.includes('event 9') ? 4 : 9,verdict:'pass',adversarial:false }] }))
+  // The curation gate (Ruling, Krish, 2026-12-01): three lenses and a prosecutor; event 9 is plain news.
+  io.panel.mockImplementation(async input => {
+    expect(input.gate).toBe('curation')
+    const plain = input.artifact.includes('event 9')
+    return { verdicts:[{ judge:'idea',score:8,verdict:'pass' },{ judge:'angle',score:plain ? 4 : 7,verdict:plain ? 'revise' : 'pass' },
+      { judge:'question',score:plain ? 3 : 9,verdict:plain ? 'revise' : 'pass' },{ judge:'prosecutor',score:plain ? 9 : 2,verdict:plain ? 'kill' : 'pass',adversarial:true }] }
+  })
   const chart = (price: number) => ({ SPOT:{ currency:'USD',closes:[{ symbol:'SPOT',day:'2026-11-24',price:90,currency:'USD' }],
     live:{ day:'2026-11-25',price },asOf:'2026-11-25T21:00:00Z' } })
   io.quotes.mockResolvedValue(chart(100))
@@ -87,6 +94,10 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   expect(morning.body.pieces).toHaveLength(3)
   expect(morning.body.items.every((i:any) => i.coverage === 2)).toBe(true)
   expect(morning.body.items.filter((i:any) => i.image.brief)).toHaveLength(3)
+  // Each story carries the lenses it passed and its mean lens score; a question that preaches is dropped, never shown.
+  expect(morning.body.items.every((i:any) => i.lenses?.join() === 'idea,angle,question' && i.curation === 8)).toBe(true)
+  expect(morning.body.items.filter((i:any) => i.question)).toHaveLength(7)
+  expect(morning.body.items.find((i:any) => i.headline.endsWith(' 3')).question).toBeUndefined()
   expect(morning.body.subsectors.find((s:any) => s.key === 'music').story_count).toBe(8)
   expect(morning.body.trends.map((t:any) => [t.key,t.items.length,t.moving])).toEqual([['money',0,null],['behaviour',0,null],['technology',0,null]])
   expect(morning.body.ticker.stocks.SPOT.price).toBe(100)
@@ -146,4 +157,22 @@ it('picks trend stories by lane, and writes what is moving only from checked sto
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:null,why:null }))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toBeNull()
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },[])).toBeNull()
+})
+
+it('passes a story on the curation rule, keeps the fact gate strict on facts, and lets the why line interpret', async () => {
+  const ed = await import('../../apps/control-plane/lib/hub/editorial.js')
+  expect(ed.MIN_ITEMS).toBe(3)
+  expect(ed.hubQuestion('Who owns a voice once its owner has gone?')).toBe('Who owns a voice once its owner has gone?')
+  for (const bad of ['Who owns it', 'You should ask who owns it?', 'Who owns it \u2014 really?', 'What would Krish do?', 'x'.repeat(161) + '?', 42])
+    expect(ed.hubQuestion(bad)).toBeNull()
+  const body = 'Tidal will delete 29 million AI tracks\n\nFrom 9 December it stops accepting them.\n\nThe first big streamer to choose removal over labels.'
+  const why = 'The first big streamer to choose removal over labels.'
+  const claim = (sentence: string, claim: string, on: string, verdict = 'verified') => ({ sentence, claim, kind:'fact', on_file:{ verdict:on }, independent:{ verdict:'unclear' }, verdict })
+  const fact = (claims: any[]) => ({ version:1, body_hash:bodyHash(body), passed:false, independent_checker:'fixture', blocking:1, claims }) as any
+  const facts = [claim('Tidal will delete 29 million AI tracks','Tidal will delete 29 million AI tracks','supported'),claim('From 9 December it stops accepting them.','From 9 December','supported')]
+  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal is the first big streamer to choose removal','not_found','unverified')]),body,why)).toBe(true)
+  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal is the first of 3 streamers','not_found','unverified')]),body,why)).toBe(false)
+  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal chose removal','contradicted','contradicted')]),body,why)).toBe(false)
+  expect(ed.hubFactOk(fact([facts[0],claim('From 9 December it stops accepting them.','From 9 December','not_found','unverified')]),body,why)).toBe(false)
+  expect(ed.hubFactOk({ ...fact(facts), unchecked:1 },body,why)).toBe(false)
 })

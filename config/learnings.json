@@ -3360,6 +3360,67 @@
           "how": "no band proved"
         }
       ]
+    },
+    {
+      "id": "bleep-profanity",
+      "on": "2026-12-01",
+      "krish": "show me again why-ladder-v5, bleep profanity, go",
+      "asked": [
+        "Profanity in his takes is bleeped."
+      ],
+      "why": "The edge-case register (config/ve/edge-cases.json, words.profanity) had no rule for profanity and asked him: bleep, cut or keep.",
+      "means": "Ruling (Krish, 2026-12-01): every listed profane word he says is bleeped: silenced on the dialogue with a tone in its span (ve premix), and shown on screen as its first letter and asterisks (ve compile), from config/ve/profanity.json.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/profanity.json",
+          "contains": "\"treatment\": \"bleep\"",
+          "how": "the words, the stems and the tone"
+        },
+        {
+          "file": "scripts/velib/profanity.py",
+          "contains": "def bleep(",
+          "how": "the silence and the tone, and the mask"
+        },
+        {
+          "file": "scripts/velib/compile.py",
+          "contains": "'text': _mask(text)",
+          "how": "every word on screen masked"
+        },
+        {
+          "file": "scripts/ve.py",
+          "contains": "profanity.bleep(",
+          "how": "ve premix bleeps the dialogue before the mix"
+        },
+        {
+          "file": "tests/ve_profanity_test.py",
+          "contains": "def test_a_profane_word_never_reaches_the_screen_unmasked",
+          "how": "both halves proved"
+        }
+      ]
+    },
+    {
+      "id": "recap-no-picture-grid",
+      "on": "2026-12-01",
+      "krish": "yes, take the grid off, go",
+      "asked": [
+        "The why-ladder-v5 recap card shows no picture grid."
+      ],
+      "why": "On his phone the recap's 2x2 grid shrank wide page captures to unreadable strips (\"There are weird dark patches\"), and each source already had its own card earlier in the video.",
+      "means": "Ruling (Krish, 2026-12-01): the v5 recap is the three reasons alone, with their strength tags, set larger and centred; it takes no images.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "packages/contracts/src/why-ladder-v5.ts",
+          "contains": "v5_recap: z.object({ rows: z.array(row).min(1).max(3) }).strict()",
+          "how": "the recap's params take no images"
+        },
+        {
+          "file": "apps/renderer/src/engine/v5/Cards.tsx",
+          "contains": "The three reasons alone, larger and centred",
+          "how": "the card draws the reasons only"
+        }
+      ]
     }
   ]
 }

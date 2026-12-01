@@ -130,6 +130,9 @@ change to one, is measured again before it is offered.
 
 Choose one with `style.captions.theme`. The words below are what the publish board shows (`config/caption-themes.json`).
 
+Faces named in these rows are each style's own design. From 1 Dec 2026 a cut with `style.layout.one_typeface` (every new
+cut) sets every caption in Outfit, one family a frame, with emphasis by weight and slant ("Caption face", below).
+
 | Name | On the board | What the viewer sees |
 |---|---|---|
 | `pop` | Pop | Bold capitals land word by word, and the word being said wears the series colour. |
@@ -211,8 +214,9 @@ Krish, 1 Dec 2026, of the Skool x Jack Roberts reference: graphics never share t
 cuts away to a full frame for one phrase and back. A beat with `shot: cutaway` (`kit/cutaway.tsx`, contracts `VE_SHOTS`,
 `config/ve/shot-grammar.json` `cutaway`):
 
-- lasts 1 to 3 s and starts and ends on its phrase's own word timings (compile refuses anything else, and a cutaway that
-  opens the cut); hard cut in and out, never a dissolve;
+- holds 2 to 3.5 s on its whole phrase, starting and ending on the phrase's own word timings (compile refuses anything
+  else, and a cutaway that opens the cut); it eases in over 8 frames and out over 10, dipping through dark (Krish, 1 Dec
+  2026: "envelope, dip through dark"), never a dissolve;
 - draws a dark, grainy, warm-vignette ink ground (cream light at the middle, ink-deep at the edges, moving grain);
 - sets its span's own words as a lock-up in the top third: the plain words Outfit Light, the key words (`cutaway.key_w`)
   Outfit Black slanted and larger, all cream, each on the frame it is said; the captions leave these words to it, and no
@@ -240,8 +244,8 @@ crap (huge caption animations with 3D visuals on top etc)". `ve lint` checks eve
 
 Every caption style is weighed quiet or loud, and every heavy device and motion style is listed, in that file; a new
 caption style is refused until it is weighed (the test checks the list against the contract). The weights are a first
-reading of each style's description and are his to change. Still to come with the edge-case matrix: a walk-and-talk
-take takes only a quiet caption style.
+reading of each style's description and are his to change. A walk-and-talk take is matched only to the fallback,
+`just-him-clean`, whose caption style is the quiet `outfit-quiet` (edge case `take.walk_match`, `config/ve/edge-cases.json`).
 
 ## Plate looks: how a generated picture is made (1 Dec 2026)
 

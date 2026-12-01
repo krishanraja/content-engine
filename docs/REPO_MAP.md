@@ -1214,10 +1214,15 @@ A permanent, independent film jury for Mindmake's explanatory films.
 The panel: who judges, and the one question each of them owns.
 
 - `const ROSTER_VERSION`
-- `type Gate = 'idea' | 'draft'`
+- `type Gate = 'idea' | 'draft' | 'curation'`
 - `interface Judge`
 - `const IDEA_JUDGES: Judge[]`
 - `const DRAFT_JUDGES: Judge[]`
+- `const CURATION_JUDGES: Judge[]`
+- `const CURATION_LENSES_NEEDED`
+- `const CURATION_PASS_AT`
+- `const CURATION_PROSECUTOR_MAX`
+- `function curationPasses(verdicts: Array<{ judge: string; score: number | null; verdict: string; adversarial?: boolean }…`
 - `function rosterFor(gate: Gate): Judge[]`
 - `const MATERIAL_DISAGREEMENT_POINTS`
 - `interface RouterVerdict`
@@ -4800,13 +4805,20 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 ### `apps/control-plane/lib/hub/editorial.ts`
 
 - `function outletCount(rows: Candidate[]): number`
+- `const PER_SECTOR`
+- `const RELEVANT_MAX`
 - `function shortlist(rows: Candidate[])`
 - `function trendShortlist(rows: Candidate[])`
 - `async function classify(rows: Candidate[]): Promise<Group[]>`
 - `async function classifyTrends(rows: Candidate[]): Promise<Group[]>`
+- `function hubQuestion(raw: unknown): string | null`
+- `function hubFactOk(fact: FactCheck, body: string, why: string): boolean`
 - `function hubBudget(week: number | null, edition: number | null, a: { weekly_usd: number; edition_usd?: number } = HUB):…`
 - `async function writeTrendLine(lane: { key: string; label: string }, items: TrendStory[]): Promise<{ moving: string; why…`
 - `type Edition = { drafts: Draft[]; trends: Trend[] }`
+- `const MIN_ITEMS`
+- `const MAX_ITEMS`
+- `const TREND_ITEMS`
 - `async function writeEdition(rows: Candidate[], now: number = Date.now()): Promise<Edition>`
 
 ### `apps/control-plane/lib/hub/feeds.ts`
@@ -4864,6 +4876,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Ticker`
 - `type Image`
 - `type Entity = { name: string; wiki_title: string }`
+- `type Lens = 'idea' | 'angle' | 'question'`
 - `type Story`
 - `type Draft`
 - `type TrendStory`

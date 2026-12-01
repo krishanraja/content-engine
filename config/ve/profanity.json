@@ -1,0 +1,11 @@
+{
+  "schema": "ve-profanity/1",
+  "about": "Profanity in his takes (Ruling, Krish, 2026-12-01: \"bleep profanity\"). Every listed word he says is bleeped: on the dialogue the word is silenced and a tone fills its span, and on screen (captions, lock-ups, the title) it shows its first letter and asterisks. Applied by ve compile (the words on screen) and ve premix (the dialogue), velib/profanity.py; a word matches when it equals a listed word or starts with a listed stem, ignoring case and punctuation.",
+  "treatment": "bleep",
+  "words": ["fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty", "bullshit", "cunt", "bitch", "bastard", "dick", "dickhead", "cock", "prick", "twat", "wanker", "asshole", "arsehole", "piss", "pissed", "bollocks"],
+  "stems": ["fuck", "motherfuck", "shit", "bullshit", "cunt", "bitch", "wank", "asshole", "arsehole"],
+  "tone_hz": 1000,
+  "tone_dbfs": -18,
+  "pad_s": 0.03,
+  "ramp_s": 0.005
+}

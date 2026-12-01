@@ -39,7 +39,7 @@
 //   npx tsx scripts/check-judges.ts
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { DRAFT_JUDGES, IDEA_JUDGES, ROSTER_VERSION, rosterFor } from '../api/_judges/roster.js'
+import { CURATION_JUDGES, DRAFT_JUDGES, IDEA_JUDGES, ROSTER_VERSION, curationPasses, rosterFor } from '../api/_judges/roster.js'
 import { buildJudgePrompt, parseVerdict, summarise, standing } from '../api/_judges/panel.js'
 import { deterministicFindings, voiceMechanics } from '../api/_judges/deterministic.js'
 
@@ -51,8 +51,9 @@ const TASTE_READ = /\bqueue\b[^\n]*=\s*[^\n]*\bmeta\b|meta\??\.queue|week_option
 const tasteRead = (src: string): string | null => src.match(TASTE_READ)?.[0] ?? null
 
 // ── 1. One judge, one question ──────────────────────────────────────────────
-for (const [gate, roster] of [['idea', IDEA_JUDGES], ['draft', DRAFT_JUDGES]] as const) {
-  assert.ok(roster.length >= 5, `${gate} panel is too small to disagree with itself`)
+for (const [gate, roster] of [['idea', IDEA_JUDGES], ['draft', DRAFT_JUDGES], ['curation', CURATION_JUDGES]] as const) {
+  // The curation gate is three lenses and a prosecutor (Ruling, Krish, 2026-12-01): four, each on its own axis.
+  assert.ok(roster.length >= (gate === 'curation' ? 4 : 5), `${gate} panel is too small to disagree with itself`)
   const keys = roster.map(j => j.key)
   assert.equal(new Set(keys).size, keys.length, `${gate} panel has a duplicate judge key`)
   for (const judge of roster) {
@@ -75,6 +76,17 @@ for (const [gate, roster] of [['idea', IDEA_JUDGES], ['draft', DRAFT_JUDGES]] as
 }
 assert.deepEqual(rosterFor('idea'), IDEA_JUDGES)
 assert.deepEqual(rosterFor('draft'), DRAFT_JUDGES)
+assert.deepEqual(rosterFor('curation'), CURATION_JUDGES)
+// The curation pass rule: the prosecutor clears it and two of the three lenses pass. An abstaining prosecutor never clears.
+{
+  const v = (judge: string, score: number | null, verdict = 'pass', adversarial = false) => ({ judge, score, verdict, adversarial })
+  assert.equal(curationPasses([v('idea', 8), v('angle', 7), v('question', 3, 'revise'), v('prosecutor', 2, 'pass', true)]).passes, true)
+  assert.equal(curationPasses([v('idea', 8), v('angle', 6, 'revise'), v('question', 3, 'revise'), v('prosecutor', 2, 'pass', true)]).passes, false)
+  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', 8, 'kill', true)]).passes, false)
+  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', null, 'abstain', true)]).passes, false)
+  assert.doesNotMatch(CURATION_JUDGES.map(j => j.rubric + j.question).join(' '), /Krish (likes|liked|approved)|his picks|approvals/i,
+    'the curation judges must never read what Krish approved')
+}
 assert.match(ROSTER_VERSION, /^[a-z0-9][a-z0-9._-]{0,39}$/)
 // Ruling (Krish, 2026-11-26): the buyer judge is kept as the paying reader. Its
 // key stays 'buyer' so stored verdicts join; its label says what it asks.

@@ -155,7 +155,7 @@ export function parseVerdict(judge: Judge, raw: string): JudgeVerdict {
 
 export function buildJudgePrompt(judge: Judge, gate: Gate): string {
   return [
-    `You are one judge${judge.label ? `, the ${judge.label.toLowerCase()} judge,` : ''} on a panel reading ${gate === 'idea' ? 'a content idea' : 'a draft'} for Krish Raja.`,
+    `You are one judge${judge.label ? `, the ${judge.label.toLowerCase()} judge,` : ''} on a panel reading ${gate === 'idea' ? 'a content idea' : gate === 'curation' ? 'a story for the daily makeyourmindup Edition' : 'a draft'} for Krish Raja.`,
     '',
     `THE ONLY QUESTION YOU OWN: ${judge.question}`,
     '',
@@ -279,7 +279,7 @@ export async function runPanel(input: PanelInput): Promise<PanelResult> {
   // its real length, against this model's real minimum. Reasoning about the
   // floor from the documentation is what produced this entry.
   const brief = ['## Context you may use', input.context].join('\n')
-  const artifact = [input.gate === 'idea' ? '## The idea' : '## The draft', input.artifact].join('\n')
+  const artifact = [input.gate === 'idea' ? '## The idea' : input.gate === 'curation' ? '## The story' : '## The draft', input.artifact].join('\n')
 
   const call = input.call || callClaude
   // Why each judge that could not be reached could not be reached. See the

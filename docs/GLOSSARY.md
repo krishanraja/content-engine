@@ -42,6 +42,13 @@ this repository start with a retired name.
   subjects, boundary, naming rule, peg, close and hard gates. It lives only in
   `venture_formats.mandate` and is read live by the draft, revise, final pass,
   draft judges and router. Never copy it into code or a document.
+- **Brain Food.** The Saturday email's public name (Ruling, Krish, 2026-12-01: "Agreed with Brain Food"): its
+  subject line opens "Brain Food: " and the site's splash reads "Brain Food for visionaries and creatives". Never
+  "AI Brain Food". The engine's internal label and Drive folder stay `makeyourmindup weekly` (`config/weekly-edition.json`).
+- **Curation gate.** The permanent judge on every daily Edition story (`_judges/roster.ts`, gate `curation`;
+  `docs/HUB-PIPELINE.md`): three lenses, an idea, another angle and a question, and a prosecutor asking whether it is
+  just plain news. A story passes when the prosecutor clears it and two lenses score 7 or more; the writer adds a
+  question to sit with. makeyourmindup `panel/PANEL.md` records it in the canon.
 - **Boundary rule.** How a contested subject is placed: ask what the reader
   changes next. A price, budget or contract means follow.the.money; what they
   build or buy means under.the.hood; how they think or what they expect means
@@ -197,9 +204,10 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 - **Depth caption.** A caption style (`depth-split`, `depth-dek`, `depth-chip`, 29 Nov 2026) that draws one line behind his
   head through the subject matte and the rest in front, on anchor or canvas only; only the behind line may cross his head,
   above his eye line (`config/ve/depth-captions.json`).
-- **Cutaway.** A shot (`shot: cutaway`, 1 Dec 2026, from the Skool x Jack Roberts reference Krish liked): for 1 to 3 s on one
-  phrase of his, the frame hard cuts from his face to a dark grainy ground with the phrase's own words as a lock-up on top
-  and ONE device in the middle acting them out, then hard cuts back (`kit/cutaway.tsx`; docs/ve/INGREDIENTS.md, "The cutaway").
+- **Cutaway.** A shot (`shot: cutaway`, 1 Dec 2026, from the Skool x Jack Roberts reference Krish liked): for 2 to 3.5 s on one
+  phrase of his, the frame dips through dark from his face (in 8 frames, out 10) to a dark grainy ground, or a full
+  scene_plate in the piece's plate look, with the phrase's own words as a lock-up of up to 8 words on top and ONE device in
+  the middle acting them out, then dips back (`kit/cutaway.tsx`; docs/ve/INGREDIENTS.md, "The cutaway").
 - **Caption face, one family a frame.** Outfit (Ruling, Krish, 2026-12-01: captions in Outfit); emphasis by weight and a
   10 degree slant, never a second face. `style.layout.one_typeface` sets every caption, device and ground on a cut in it.
 - **Colour by the ground.** A caption's `tone`, ink or cream, measured by compile from the pixels behind it
@@ -207,6 +215,13 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 - **Canvas.** The fifth staging (29 Nov 2026): his wall cut away by the subject matte and him over a designed ground, a
   **type wall** (one giant Anton word behind him) or an **echo grid** (halftone tiles of his own frames).
 - **Harmony rules.** Class and minimalism checked by `ve lint` (`config/ve/harmony.json`, 1 Dec 2026): a loud caption style never sits on heavy (3D, photoreal or full-frame) pictures, and a beat shows one heavy picture at most. See `docs/ve/INGREDIENTS.md`.
+- **Profanity bleep.** Every word in `config/ve/profanity.json` (or starting with a listed stem) is silenced in his dialogue
+  with a 1 kHz tone by `ve premix`, and shown on screen as its first letter and asterisks by `ve compile` (Ruling, Krish,
+  2026-12-01: "bleep profanity"). Written copy is not masked.
+- **Template (recipe) matching.** `ve match` picks a cut's template: his board pick ("Pick the template"), else the best
+  rated recipe whose `fits` match the video type and the take (`ve classify`, `ve takeprobe`), else the fallback
+  `just-him-clean`. `ve match --bank` writes `config/ve/recipe-bank.json`, what the board lists; `ve edgecases` reports
+  every video type against every take (`config/ve/edge-cases.json`).
 - **Video type.** The one key `ve match` reads (`config/ve/video-types.json`, 1 Dec 2026): the story type (`config/story-score.json`), the series, each cut (short or long) and where the picture comes from (take, voiceover, no face). `ve classify` derives it; a recipe says what it fits in the same words (`fits`).
 - **Framing.** How a 9:16 canvas, stage or anchor cut frames his take (`props.layout.framing`, 29 Nov 2026): `close` on a
   tight close-up (his face over 0.2 of the take's height, measured from his face track), him smaller or lower with the
