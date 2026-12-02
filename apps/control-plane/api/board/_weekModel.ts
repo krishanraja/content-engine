@@ -1528,7 +1528,9 @@ function editionItem(d: DayView, e: ViewEdition): ModelItem {
   const stage = EDITION_PATH[done - 1]
   const path: ModelStep[] = EDITION_PATH.map((s, k) => ({ key: s.key, label: s.label, state: k < done ? 'done' : k === done ? 'current' : 'todo',
     when: k === 1 && approved && e.approved_at ? e.approved_at.slice(0, 10) : null }))
-  const counts = `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${e.news.items} news ${e.news.items === 1 ? 'item' : 'items'}, each checked against its primary source`
+  // Format 2 (Ruling, Krish, 2026-12-02): the question's evidence and the week in numbers are checked as the news is, so
+  // the line counts every claim he approves, not only the news section's items.
+  const counts = `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${e.sources.length} ${e.sources.length === 1 ? 'claim' : 'claims'}, each checked against its primary source`
   const line = approved
     ? `Approved for send. Growth's Substack step schedules it for 08:00 New York on ${d.label} and reads it back; nothing else is sent.`
     : e.state === 'changed' ? (e.why || 'The edition changed after you approved it: approve again.')

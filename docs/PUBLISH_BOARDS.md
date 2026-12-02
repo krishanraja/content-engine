@@ -1832,7 +1832,7 @@ Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/D
 recommendation): one email a week, **makeyourmindup weekly**, every Saturday at 08:00 New York, sent only on his press.
 The Friday run (`.github/workflows/weekly-edition.yml`, `.agents/skills/weekly-edition/SKILL.md`) drafts it and files
 the package in the library like a post: `3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/
-edition.draft.json` (`content-engine-edition/1`, `scripts/edition/edition.py package`) with `edition.preview.html` beside
+edition.draft.json` (`content-engine-edition/2`, `scripts/edition/edition.py package`) with `edition.preview.html` beside
 it. It writes records only; the live board shows the edition at its next read.
 
 - **In the view:** Saturday's `edition` (`apps/control-plane/api/board/_edition.ts`) is the library's newest ready copy

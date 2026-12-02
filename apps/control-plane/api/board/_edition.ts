@@ -9,7 +9,7 @@ import { approvedWhen } from './_gate.js'
 // Krish, 2026-11-25 (growth-makeyourmindup docs/plans/2026-11-25-weekly-edition/DESIGN.md, approved with every
 // recommendation): one email a week, "makeyourmindup weekly", every Saturday at 08:00 New York. The Friday run
 // (.github/workflows/weekly-edition.yml) drafts it and files the package in the library like a post:
-// 3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/edition.draft.json (content-engine-edition/1), with
+// 3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/edition.draft.json (content-engine-edition/2), with
 // its preview beside it. This reads that draft the way the piece manifest is read (_manifest.ts): the library's newest
 // ready copy, its bytes checked against the sha256 the library recorded, and puts it on the week's Saturday with one
 // press, Approve for send (picks/sat-edition, kind approve_send), bound to the draft's sha256. A press bound to another
@@ -94,12 +94,19 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
   const contents = sections.find(s => s.kind === 'contents')
   const groups = (sections.find(s => s.kind === 'news')?.groups as unknown[] | undefined ?? []).filter(isObj)
   const items = groups.flatMap(g => (Array.isArray(g.items) ? g.items : []).filter(isObj))
+  // Format 2 (Ruling, Krish, 2026-12-02): the week's question carries news as its evidence and the week in numbers its
+  // own sources, so every source he approves is listed, not only the news section's.
+  const listOf = (kind: string, key: string) => {
+    const v = sections.find(s => s.kind === kind)?.[key]
+    return (Array.isArray(v) ? v : []).filter(isObj)
+  }
+  const cited = [...listOf('thread', 'evidence'), ...listOf('numbers', 'items'), ...items]
   return {
     edition_date: date, sha256: sha256(bytes), subject: d.subject, preview_text: d.preview_text,
     checks: { voice: 'pass', kill_list: 'pass', sources: 'pass', words: checks.words },
     contents: (Array.isArray(contents?.lines) ? contents!.lines : []).filter((l): l is string => typeof l === 'string'),
     pieces, news: { items: items.length, topics: groups.map(g => text(g.topic)).filter(Boolean) },
-    sources: items.filter(i => typeof i.source_url === 'string' && /^https:\/\//.test(i.source_url))
+    sources: cited.filter(i => typeof i.source_url === 'string' && /^https:\/\//.test(i.source_url))
       .map(i => ({ label: text(i.source_name) || 'Source', href: String(i.source_url) })),
   }
 }

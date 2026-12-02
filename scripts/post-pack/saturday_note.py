@@ -59,7 +59,7 @@ def saturday_of(text):
 
 
 def edition_facts(edition):
-    """What the writer is shown of the edition: its subject, opener and piece titles (content-engine-edition/1)."""
+    """What the writer is shown of the edition: its subject, opener and piece titles (content-engine-edition/2)."""
     if not isinstance(edition, dict):
         return []
     out = []

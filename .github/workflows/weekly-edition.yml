@@ -173,7 +173,7 @@ jobs:
           cp "$draft" "$out/0 Publish/edition.draft.json"
           python3 scripts/edition/edition.py check "$out/0 Publish/edition.draft.json" --date "$SATURDAY"
           python3 scripts/edition/edition.py render "$out/0 Publish/edition.draft.json" --out "$out/0 Publish/edition.preview.html"
-          python3 scripts/post-pack/send.py "$out" --as "3 Posts/$FOLDER" --purpose "The weekly edition for $SATURDAY (content-engine-edition/1) and its preview: what Krish approves for send, bound to the draft's sha256."
+          python3 scripts/post-pack/send.py "$out" --as "3 Posts/$FOLDER" --purpose "The weekly edition for $SATURDAY (content-engine-edition/2) and its preview: what Krish approves for send, bound to the draft's sha256."
           echo "filed=true" >> "$GITHUB_OUTPUT"
 
       - name: The edition is on the Saturday card

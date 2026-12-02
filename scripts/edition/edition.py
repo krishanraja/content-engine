@@ -18,7 +18,7 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
     python3 scripts/edition/edition.py link    URL --date YYYY-MM-DD --place PLACE
         One link with the edition's four tags (utm_content edition-<date>-<place>), the only way a link is written.
     python3 scripts/edition/edition.py check   DRAFT [--json]
-        The draft against the contract (content-engine-edition/1) and the copy rules: section order, word budgets, every
+        The draft against the contract (content-engine-edition/2) and the copy rules: section order, word budgets, every
         news item with its primary source address and the quote that supports it, every link with its four tags and
         the right place, no em dash or en dash used as a dash, no exclamation mark, British spelling, never naming
         Krish, mind/make or CTRL, the copy lint and the publication's kill list (vendor/makeyourmindup/kill-list/).
@@ -77,10 +77,16 @@ DOUBLE_HYPHEN = re.compile(r'(?<!-)--(?!-)')
 EXCLAMATION = re.compile(r'[!！ǃ]')
 TOP_KEYS = ('schema', 'edition_date', 'week_of', 'name', 'subject', 'preview_text', 'sections', 'checks')
 ITEM_KEYS = ('text', 'source_name', 'source_url', 'quote', 'checked_at')
+NUMBER_KEYS = ('figure',) + ITEM_KEYS
+# Format 2 (Ruling, Krish, 2026-12-02: "Go but switch over now"): one question a week runs through his pieces with the
+# week's news as its evidence, then the pieces with their figures, the week in numbers, and the rest of the news in
+# clusters under questions.
 SECTION_KEYS = {
-    'opener': ('kind', 'text'),
+    'opener': ('kind', 'text', 'signed'),
     'contents': ('kind', 'lines'),
-    'piece': ('kind', 'day', 'label', 'title', 'summary', 'url', 'video_url', 'cover'),
+    'thread': ('kind', 'question', 'paragraphs', 'pieces', 'evidence', 'figure'),
+    'piece': ('kind', 'day', 'label', 'title', 'summary', 'url', 'video_url', 'cover', 'figure'),
+    'numbers': ('kind', 'items', 'counts', 'card'),
     'news': ('kind', 'groups'),
     'pass_it_on': ('kind', 'text', 'url'),
     'close': ('kind', 'text'),
@@ -252,10 +258,19 @@ def prose_fields(pkg: dict) -> list[tuple[str, str]]:
             out.append((f'{at} text', s.get('text')))
         elif kind == 'contents':
             out += [(f'{at} line {k + 1}', line) for k, line in enumerate(s.get('lines') or [])]
+        elif kind == 'thread':
+            out.append((f'{at} question', s.get('question')))
+            out += [(f'{at} paragraph {k + 1}', para) for k, para in enumerate(s.get('paragraphs') or [])]
+            out.append((f'{at} figure alt', _alt(s.get('figure'))))
         elif kind == 'piece':
-            cover = s.get('cover') if isinstance(s.get('cover'), dict) else {}
             out += [(f'{at} {s.get("day")} label', s.get('label')), (f'{at} {s.get("day")} title', s.get('title')),
-                    (f'{at} {s.get("day")} summary', s.get('summary')), (f'{at} {s.get("day")} cover alt', cover.get('alt'))]
+                    (f'{at} {s.get("day")} summary', s.get('summary')), (f'{at} {s.get("day")} cover alt', _alt(s.get('cover'))),
+                    (f'{at} {s.get("day")} figure alt', _alt(s.get('figure')))]
+        elif kind == 'numbers':
+            for i, item in enumerate(s.get('items') or []):
+                if isinstance(item, dict):
+                    out += [(f'{at} item {i + 1} figure', item.get('figure')), (f'{at} item {i + 1}', item.get('text'))]
+            out.append((f'{at} card alt', _alt(s.get('card'))))
         elif kind == 'news':
             for g, group in enumerate(s.get('groups') or []):
                 if not isinstance(group, dict):
@@ -266,10 +281,56 @@ def prose_fields(pkg: dict) -> list[tuple[str, str]]:
     return [(where, text) for where, text in out if isinstance(text, str)]
 
 
+def _alt(picture):
+    return picture.get('alt') if isinstance(picture, dict) else None
+
+
 def total_words(pkg: dict) -> int:
-    """The words a reader reads: every prose line but the subject, the preview text and the cover alt text."""
+    """The words a reader reads: every prose line but the subject, the preview text, a number's figure (it is in its
+    sentence) and the pictures' alt text."""
     return sum(words_in(text) for where, text in prose_fields(pkg)
-               if where not in ('subject', 'preview_text') and not where.endswith('cover alt'))
+               if where not in ('subject', 'preview_text') and not where.endswith(' alt') and not where.endswith(' figure'))
+
+
+def picture_problems(picture, where: str, required: bool) -> list[str]:
+    """A picture is an https address with alt text that states its point (config/weekly-edition.json figures), or
+    null where it may be left out."""
+    if picture is None and not required:
+        return []
+    if not isinstance(picture, dict) or not str(picture.get('url') or '').startswith('https://') or not str(picture.get('alt') or '').strip():
+        return [f'{where}: needs an https url and plain alt text that states its point' + ('' if required else ', or null')]
+    extra = [k for k in picture if k not in ('url', 'alt')]
+    return [f'{where}: unknown keys {", ".join(extra)}'] if extra else []
+
+
+def source_problems(item, where: str, cfg: dict, keys=ITEM_KEYS) -> list[str]:
+    """An item against its primary source: who published it, its address exactly as published (never one of the
+    edition's own tagged links), the words on it that support the item, and when it was read."""
+    if not isinstance(item, dict):
+        return [f'{where}: not an object']
+    out = []
+    extra = [k for k in item if k not in keys]
+    if extra:
+        out.append(f'{where}: unknown keys {", ".join(extra)}')
+    if not str(item.get('text') or '').strip():
+        out.append(f'{where}: text missing')
+    if not str(item.get('source_name') or '').strip():
+        out.append(f'{where}: source_name missing (who published the primary source)')
+    url = item.get('source_url')
+    parts = urllib.parse.urlsplit(url) if isinstance(url, str) else None
+    if not parts or parts.scheme != 'https' or not parts.netloc:
+        out.append(f'{where}: source_url is not an https address of the primary source')
+    elif any(k == 'utm_source' and v == cfg['links']['utm_source'] for k, v in urllib.parse.parse_qsl(parts.query)):
+        out.append(f'{where}: source_url carries the edition\'s tags; it is the primary source exactly as published')
+    if not str(item.get('quote') or '').strip():
+        out.append(f'{where}: quote missing (the words in the source that support the item)')
+    if not ISO.match(str(item.get('checked_at') or '')):
+        out.append(f'{where}: checked_at is not an ISO 8601 time')
+    return out
+
+
+def _digits(text) -> str:
+    return re.sub(r'[^0-9]', '', str(text or ''))
 
 
 def voice_problems(pkg: dict, cfg: dict) -> list[str]:
@@ -370,12 +431,16 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
             ranks.append(order.index(kind))
     if ranks != sorted(ranks):
         problems.append(f'sections are out of order: {", ".join(str(k) for k in kinds)}; the order is {", ".join(order)}')
+    optional = set(cfg.get('optional_sections') or [])
     for kind in order:
         count = kinds.count(kind)
         if kind == 'piece':
             if not (cfg['pieces']['min'] <= count <= cfg['pieces']['max']):
                 problems.append(f'{count} piece sections; an edition carries {cfg["pieces"]["min"]} to {cfg["pieces"]["max"]} '
                                 '(a week with no live piece sends no edition)')
+        elif kind in optional:
+            if count > 1:
+                problems.append(f'{count} {kind} sections; there is at most one')
         elif count != 1:
             problems.append(f'{count} {kind} sections; there is exactly one')
     for n, x in enumerate(sections):
@@ -388,6 +453,7 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
     for x in sections:
         if isinstance(x, dict):
             by_kind.setdefault(x.get('kind'), []).append(x)
+    sources_ok = True
 
     opener = (by_kind.get('opener') or [{}])[0]
     o = words['opener']
@@ -396,6 +462,8 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
         problems.append(f'opener: {n_sent} sentences; it is {o["min_sentences"]} to {o["max_sentences"]}')
     if words_in(opener.get('text')) > o['max_words']:
         problems.append(f'opener: {words_in(opener.get("text"))} words; at most {o["max_words"]}')
+    if not isinstance(opener.get('signed'), bool):
+        problems.append('opener: signed is true only when the opener is his own words, given by him, else false')
 
     pieces = by_kind.get('piece') or []
     days = [x.get('day') for x in pieces]
@@ -422,90 +490,142 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
             problems += link_problems(x.get('video_url'), date, place_of('video', day, cfg), f'{where} video_url', cfg)
         elif 'video_url' not in x:
             problems.append(f'{where}: video_url missing (a tagged link, or null)')
-        cover = x.get('cover')
-        if not isinstance(cover, dict) or not str(cover.get('url') or '').startswith('https://') or not str(cover.get('alt') or '').strip():
-            problems.append(f'{where}: cover needs an https url and plain alt text')
+        problems += picture_problems(x.get('cover'), f'{where} cover', required=True)
+        if 'figure' not in x:
+            problems.append(f'{where}: figure missing (the piece\'s own figure from its live page, or null)')
+        else:
+            problems += picture_problems(x.get('figure'), f'{where} figure', required=False)
 
     contents = (by_kind.get('contents') or [{}])[0]
     lines = contents.get('lines')
+    c = words['contents']
     if not isinstance(lines, list) or not all(isinstance(line, str) and line.strip() for line in lines):
         problems.append('contents: lines missing')
-    elif len(lines) != len(pieces) + 1:
-        problems.append(f'contents: {len(lines)} lines; one per piece ({len(pieces)}) then one "Also" line')
-    elif not lines[-1].startswith('Also'):
-        problems.append('contents: the last line is the "Also" line naming the news topics')
+    elif not (c['min_lines'] <= len(lines) <= c['max_lines']):
+        problems.append(f'contents: {len(lines)} lines; it is {c["min_lines"]} to {c["max_lines"]}, one a section')
+
+    thread = (by_kind.get('thread') or [{}])[0]
+    t = words['thread']
+    question = thread.get('question')
+    if not isinstance(question, str) or not question.strip().endswith('?') or len(question.strip()) > t['question_max_chars']:
+        problems.append(f'thread: question is the week\'s one question, ending in a question mark, at most {t["question_max_chars"]} characters')
+    paragraphs = thread.get('paragraphs')
+    if not isinstance(paragraphs, list) or not paragraphs or not all(isinstance(x, str) and x.strip() for x in paragraphs):
+        problems.append('thread: paragraphs missing')
+    else:
+        tw = sum(words_in(x) for x in paragraphs)
+        if not (t['min_words'] <= tw <= t['max_words']):
+            problems.append(f'thread: {tw} words; it is {t["min_words"]} to {t["max_words"]}')
+        if not paragraphs[-1].strip().endswith('?'):
+            problems.append('thread: the last paragraph ends on an open question, never on advice or a lesson')
+    through = thread.get('pieces')
+    if not isinstance(through, list) or not through:
+        problems.append('thread: pieces names the day of at least one of the week\'s pieces it runs through')
+    elif any(d not in days for d in through):
+        problems.append(f'thread: runs through {through}, but the edition\'s pieces are {days}')
+    evidence = thread.get('evidence')
+    if not isinstance(evidence, list):
+        problems.append('thread: evidence is a list of the news items it uses (it may be empty in a thin week)')
+        evidence = []
+    elif len(evidence) > t['max_evidence']:
+        problems.append(f'thread: {len(evidence)} pieces of evidence; at most {t["max_evidence"]}')
+    for i, item in enumerate(evidence):
+        found = source_problems(item, f'thread evidence {i + 1}', cfg)
+        problems += found
+        sources_ok = sources_ok and not found
+    if 'figure' not in thread:
+        problems.append('thread: figure missing (a picture that makes the question\'s one point, or null)')
+    else:
+        problems += picture_problems(thread.get('figure'), 'thread figure', required=False)
+
+    numbers = (by_kind.get('numbers') or [{}])[0]
+    nb = words['numbers']
+    items = numbers.get('items')
+    if not isinstance(items, list):
+        problems.append('numbers: items is a list (it may be empty in a week with no checked number)')
+        items = []
+    elif not (nb['min_items'] <= len(items) <= nb['max_items']):
+        problems.append(f'numbers: {len(items)} items; it is {nb["min_items"]} to {nb["max_items"]}')
+    for i, item in enumerate(items):
+        where = f'numbers item {i + 1}'
+        found = source_problems(item, where, cfg, NUMBER_KEYS)
+        if isinstance(item, dict):
+            figure = str(item.get('figure') or '').strip()
+            if not figure or not _digits(figure):
+                found.append(f'{where}: figure is the number itself, as it reads ("$2.7 billion", "9 of 31")')
+            elif _digits(figure) not in _digits(item.get('quote')):
+                found.append(f'{where}: the figure {figure!r} is not in the quote from its source')
+        problems += found
+        sources_ok = sources_ok and not found
+    nw = sum(words_in(x.get('text')) for x in items if isinstance(x, dict))
+    if nw > nb['max_words']:
+        problems.append(f'numbers: {nw} words; at most {nb["max_words"]}')
+    counts = numbers.get('counts')
+    if not isinstance(counts, dict) or not isinstance(counts.get('stories'), int) or not isinstance(counts.get('by_industry'), list):
+        problems.append('numbers: counts are the week\'s stories counted by industry, copied from gather (stories, by_industry)')
+    else:
+        rows = [r for r in counts['by_industry'] if isinstance(r, dict)]
+        heads = head_labels(cfg, heads_cfg)
+        if any(r.get('industry') not in heads or not isinstance(r.get('stories'), int) or r['stories'] < 0 for r in rows) \
+                or len(rows) != len(counts['by_industry']):
+            problems.append('numbers: each count is {industry: a subsector head, stories: a whole number}')
+        elif sum(r['stories'] for r in rows) != counts['stories']:
+            problems.append(f'numbers: the counts by industry add up to {sum(r["stories"] for r in rows)}, not {counts["stories"]}')
+    if 'card' not in numbers:
+        problems.append('numbers: card missing (a v5 Library render of the numbers, or null)')
+    else:
+        problems += picture_problems(numbers.get('card'), 'numbers card', required=False)
 
     news = (by_kind.get('news') or [{}])[0]
-    groups = news.get('groups')
-    heads = head_labels(cfg, heads_cfg)
+    groups = news.get('groups') if by_kind.get('news') else []
     good = cfg['good_news']
     per_topic = cfg['news']['per_topic_max']
     topics_min, topics_max = cfg['news']['topics_min'], cfg['news']['topics_max']
     items_total = 0
-    sources_ok = True
-    if not isinstance(groups, list) or not groups:
-        problems.append('news: groups missing')
-        groups = []
-        sources_ok = False
-    if groups and not (topics_min <= len(groups) <= topics_max):
-        problems.append(f'news: {len(groups)} topics; an edition has {topics_min} to {topics_max}, the good-news group among them')
+    if by_kind.get('news'):
+        if not isinstance(groups, list) or not groups:
+            problems.append('news: groups missing (leave the section out in a week with no story for it)')
+            groups = []
+        elif not (topics_min <= len(groups) <= topics_max):
+            problems.append(f'news: {len(groups)} groups; it is {topics_min} to {topics_max}, the good-news group among them')
     seen = set()
+    topics = [g.get('topic') for g in groups if isinstance(g, dict)]
+    if good['topic'] in topics and topics[-1] != good['topic']:
+        problems.append(f'news: the {good["topic"]!r} group comes last')
     for g in groups:
         if not isinstance(g, dict):
             problems.append('news: a group is not an object')
             continue
         topic = g.get('topic')
-        if topic not in heads:
-            problems.append(f'news: topic {topic!r} is not a subsector head from config/hub-sources.json or {good["topic"]!r}')
+        if topic != good['topic'] and (not isinstance(topic, str) or not topic.strip().endswith('?')):
+            problems.append(f'news: the heading {topic!r} is a question its stories answer (ending in a question mark), or {good["topic"]!r}')
         if topic in seen:
-            problems.append(f'news: topic {topic!r} twice; one group a topic')
+            problems.append(f'news: heading {topic!r} twice; one group a heading')
         seen.add(topic)
-        items = g.get('items')
-        if not isinstance(items, list) or not items:
+        gi = g.get('items')
+        if not isinstance(gi, list) or not gi:
             problems.append(f'news {topic}: no items')
             continue
-        if topic == good['topic'] and len(items) > good['max_items']:
-            problems.append(f'news {topic}: {len(items)} items; at most {good["max_items"]}')
-        elif topic != good['topic'] and len(items) > per_topic:
-            problems.append(f'news {topic}: {len(items)} items; at most {per_topic} a subsector')
-        for i, item in enumerate(items):
+        if topic == good['topic'] and len(gi) > good['max_items']:
+            problems.append(f'news {topic}: {len(gi)} items; at most {good["max_items"]}')
+        elif topic != good['topic'] and len(gi) > per_topic:
+            problems.append(f'news {topic}: {len(gi)} items; at most {per_topic} a group')
+        for i, item in enumerate(gi):
             where = f'news {topic} item {i + 1}'
             items_total += 1
-            if not isinstance(item, dict):
-                problems.append(f'{where}: not an object')
-                sources_ok = False
-                continue
-            extra = [k for k in item if k not in ITEM_KEYS]
-            if extra:
-                problems.append(f'{where}: unknown keys {", ".join(extra)}')
-            ns = len(sentences(item.get('text')))
-            b = words['news_item']
-            if not (b['min_sentences'] <= ns <= b['max_sentences']):
-                problems.append(f'{where}: {ns} sentences; an item is {b["min_sentences"]} or {b["max_sentences"]}')
-            if not str(item.get('source_name') or '').strip():
-                problems.append(f'{where}: source_name missing (who published the primary source)')
-                sources_ok = False
-            url = item.get('source_url')
-            parts = urllib.parse.urlsplit(url) if isinstance(url, str) else None
-            if not parts or parts.scheme != 'https' or not parts.netloc:
-                problems.append(f'{where}: source_url is not an https address of the primary source')
-                sources_ok = False
-            elif any(k == 'utm_source' and v == cfg['links']['utm_source'] for k, v in urllib.parse.parse_qsl(parts.query)):
-                problems.append(f'{where}: source_url carries the edition\'s tags; it is the primary source exactly as published')
-                sources_ok = False
-            if not str(item.get('quote') or '').strip():
-                problems.append(f'{where}: quote missing (the words in the source that support the item)')
-                sources_ok = False
-            if not ISO.match(str(item.get('checked_at') or '')):
-                problems.append(f'{where}: checked_at is not an ISO 8601 time')
-                sources_ok = False
+            found = source_problems(item, where, cfg)
+            problems += found
+            sources_ok = sources_ok and not found
+            if isinstance(item, dict):
+                ns = len(sentences(item.get('text')))
+                b = words['news_item']
+                if not (b['min_sentences'] <= ns <= b['max_sentences']):
+                    problems.append(f'{where}: {ns} sentences; an item is {b["min_sentences"]} to {b["max_sentences"]}')
     n = cfg['news']
     if items_total > n['max_items']:
         problems.append(f'news: {items_total} items; at most {n["max_items"]}')
     elif items_total < n['send_min_items']:
         problems.append(f'news: {items_total} items; the edition goes with at least {n["send_min_items"]}')
-    elif items_total < n['min_items']:
-        warnings.append(f'news: {items_total} items, under the {n["min_items"]} an edition aims for (it still sends with {n["send_min_items"]} or more)')
 
     pio = (by_kind.get('pass_it_on') or [{}])[0]
     if len(sentences(pio.get('text'))) != 1:
@@ -530,7 +650,7 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
     elif total < t['min_words']:
         warnings.append(f'{total} words, under the {t["min_words"]} a full week runs to')
     checks = {'voice': 'fail' if voice else 'pass', 'kill_list': 'fail' if vetoes else 'pass',
-              'sources': 'pass' if sources_ok and items_total else 'fail', 'words': total}
+              'sources': 'pass' if sources_ok else 'fail', 'words': total}
     if 'checks' in pkg and pkg['checks'] != checks:
         problems.append(f'checks {pkg["checks"]} are not what the check finds ({checks}); package fills them')
     return {'problems': problems, 'warnings': warnings, 'checks': checks}
@@ -559,6 +679,8 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
            '<style>body{font:17px/1.6 Georgia,serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#111;background:#fff}'
            'h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.25}img{max-width:100%;height:auto}'
            '.note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#444;border:1px solid #999;padding:.5rem .75rem}'
+           'figure{margin:1.25rem 0}.k{font:13px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:2rem 0 0}'
+           '.nums b{font-family:Arial,Helvetica,sans-serif}'
            'a{color:#0645ad}</style>',
            '</head>', '<body>',
            '<!-- The v5 Library newsletter template is not wired in yet (config/weekly-edition.json template): this preview is the '
@@ -566,31 +688,65 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
            '<p class="note">Preview of the weekly edition, structure only. Nothing here is sent until Krish presses Approve for send.</p>',
            '<header>', f'<p>{e(pkg.get("name", ""))}, {e(_long_date(pkg.get("edition_date")))}</p>',
            f'<h1>{e(pkg.get("subject", ""))}</h1>', f'<p><em>{e(pkg.get("preview_text", ""))}</em></p>', '</header>', '<main>']
+    def picture(p, cls='fig'):
+        return f'<figure class="{cls}"><img src="{e(p["url"])}" alt="{e(p.get("alt", ""))}"></figure>' if isinstance(p, dict) and p.get('url') else ''
     for s in by_kind.get('opener', []):
-        out.append(f'<section aria-label="Opener"><p>{e(s.get("text", ""))}</p></section>')
+        out.append(f'<section aria-label="Opener"><p>{e(s.get("text", ""))}</p>')
+        if s.get('signed'):
+            out.append('<p class="note">His signature block goes here: placed by the Substack step from his private files, '
+                       'never part of the package.</p>')
+        out.append('</section>')
     for s in by_kind.get('contents', []):
         out.append(f'<section aria-labelledby="contents"><h2 id="contents">{e(heads["contents"])}</h2><ul>')
         out += [f'<li>{e(line)}</li>' for line in s.get('lines') or []]
         out.append('</ul></section>')
-    for s in by_kind.get('piece', []):
+    for s in by_kind.get('thread', []):
+        out.append(f'<section aria-labelledby="thread"><h2 id="thread">{e(s.get("question", ""))}</h2>')
+        paras = s.get('paragraphs') or []
+        fig = picture(s.get('figure'))
+        for k, para in enumerate(paras):
+            out.append(f'<p>{e(para)}</p>')
+            if k == 1 and fig:
+                out.append(fig)
+                fig = ''
+        if fig:
+            out.append(fig)
+        out.append('</section>')
+    pieces = by_kind.get('piece', [])
+    if pieces:
+        out.append(f'<section aria-labelledby="pieces"><h2 id="pieces">{e(heads.get("pieces", ""))}</h2>')
+    for s in pieces:
         day = e(str(s.get('day')))
-        cover = s.get('cover') or {}
-        out.append(f'<section aria-labelledby="piece-{day}"><h2 id="piece-{day}">{e(s.get("label", ""))}</h2>')
-        out.append(f'<h3>{e(s.get("title", ""))}</h3>')
-        if cover.get('url'):
-            out.append(f'<p><img src="{e(cover["url"])}" alt="{e(cover.get("alt", ""))}"></p>')
+        out.append(f'<article aria-labelledby="piece-{day}"><p class="k">{e(s.get("label", ""))}</p>')
+        out.append(f'<h3 id="piece-{day}">{e(s.get("title", ""))}</h3>')
+        out.append(picture(s.get('figure')) or picture(s.get('cover')))
         out.append(f'<p>{e(s.get("summary", ""))}</p>')
         links = [f'<a href="{e(s["url"])}">Read the full piece</a>'] if s.get('url') else []
         if s.get('video_url'):
             links.append(f'<a href="{e(s["video_url"])}">Watch the 5-minute video</a>')
-        out.append(f'<p>{" | ".join(links)}</p></section>')
+        out.append(f'<p>{" | ".join(links)}</p></article>')
+    if pieces:
+        out.append('</section>')
+    for s in by_kind.get('numbers', []):
+        out.append(f'<section aria-labelledby="numbers"><h2 id="numbers">{e(heads["numbers"])}</h2>')
+        out.append(picture(s.get('card'), 'card'))
+        rows = [i for i in s.get('items') or [] if isinstance(i, dict)]
+        if rows:
+            out.append('<ul class="nums">')
+            out += [f'<li><b>{e(i.get("figure", ""))}</b> {e(i.get("text", ""))} <a href="{e(i.get("source_url", ""))}">{e(i.get("source_name", ""))}</a></li>' for i in rows]
+            out.append('</ul>')
+        counts = s.get('counts') or {}
+        by = [r for r in counts.get('by_industry') or [] if isinstance(r, dict) and r.get('stories')]
+        if isinstance(counts.get('stories'), int):
+            spread = ', '.join(f'{r["industry"]} {r["stories"]}' for r in by)
+            out.append(f'<p>The daily editions carried {counts["stories"]} stories this week' + (f': {e(spread)}.' if spread else '.') + '</p>')
+        out.append('</section>')
     for s in by_kind.get('news', []):
         out.append(f'<section aria-labelledby="news"><h2 id="news">{e(heads["news"])}</h2>')
         for g in s.get('groups') or []:
-            out.append(f'<h3>{e(g.get("topic", ""))}</h3><ul>')
+            out.append(f'<h3>{e(g.get("topic", ""))}</h3>')
             for item in g.get('items') or []:
-                out.append(f'<li>{e(item.get("text", ""))} <a href="{e(item.get("source_url", ""))}">{e(item.get("source_name", ""))}</a></li>')
-            out.append('</ul>')
+                out.append(f'<p>{e(item.get("text", ""))} <a href="{e(item.get("source_url", ""))}">{e(item.get("source_name", ""))}</a></p>')
         out.append('</section>')
     for s in by_kind.get('pass_it_on', []):
         out.append(f'<section aria-labelledby="pass"><h2 id="pass">{e(heads["pass_it_on"])}</h2>'
@@ -598,8 +754,11 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
     for s in by_kind.get('close', []):
         out.append(f'<footer><p>{e(s.get("text", ""))}</p></footer>')
     out.append('</main>')
-    # For Krish, never the email: what each news item was checked against.
-    evidence = [(g.get('topic', ''), item) for s in by_kind.get('news', []) for g in s.get('groups') or [] for item in g.get('items') or []]
+    # For Krish, never the email: what each claim was checked against.
+    evidence = [('The question', item) for s in by_kind.get('thread', []) for item in s.get('evidence') or []]
+    evidence += [('The week in numbers', item) for s in by_kind.get('numbers', []) for item in s.get('items') or []]
+    evidence += [(g.get('topic', ''), item) for s in by_kind.get('news', []) for g in s.get('groups') or [] for item in g.get('items') or []]
+    evidence = [(where, item) for where, item in evidence if isinstance(item, dict)]
     if evidence:
         out.append('<aside class="note" aria-labelledby="checked"><h2 id="checked">Checked against the source (not in the email)</h2><ol>')
         for topic, item in evidence:
@@ -726,6 +885,10 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
     left_out = {'outside_window': 0, 'avoid_list': 0, 'no_subsector': 0, 'unreadable': 0, 'repeat': 0}
     days = [d for d in answer.get('days') or [] if isinstance(d, dict) and isinstance(d.get('edition_date'), str)]
     by_key: dict[str, dict] = {}
+    # The week's stories by industry, as the daily editions carried them: each story once, inside the window, before the
+    # beat's avoid list (it is a count of what the site showed, not of what the edition may use). The numbers section
+    # copies it; nobody counts by hand.
+    counted: dict[str, int] = {}
     for day in sorted(days, key=lambda d: d['edition_date']):
         left_out['unreadable'] += _count(day.get('skipped'), 0)
         for it in day.get('items') or []:
@@ -748,6 +911,7 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
             if not at or not (start <= at <= end):
                 left_out['outside_window'] += 1
                 continue
+            counted[it['subsector']] = counted.get(it['subsector'], 0) + 1
             if avoid_of(' '.join((it['headline'], it['dek'])), beat_cfg):
                 left_out['avoid_list'] += 1
                 continue
@@ -758,7 +922,9 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
     candidates = sorted(by_key.values(), key=lambda c: (order.index(c['subsector']), -c['coverage'], -len(c['days']), c['date']))
     hub = {'from': answer.get('from'), 'to': answer.get('to'),
            'days_read': [d['edition_date'] for d in sorted(days, key=lambda d: d['edition_date'])],
-           'days_missing': list(answer.get('missing') or [])}
+           'days_missing': list(answer.get('missing') or []),
+           'counts': {'stories': sum(counted.values()),
+                      'by_industry': [{'industry': heads[k], 'stories': counted.get(k, 0)} for k in order]}}
     return candidates, left_out, hub
 
 
@@ -808,7 +974,7 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
     return {'week_of': monday.isoformat(), 'edition_date': sat.isoformat(), 'name': cfg['name'],
             'news_window': {'from': start.isoformat(), 'to': end.isoformat()},
             'pieces': pieces, 'not_live': not_live, 'good_news': good, 'candidates': candidates, 'left_out': left_out,
-            'hub': hub, 'heads': head_labels(cfg, heads_cfg), 'per_topic_max': cfg['news']['per_topic_max'],
+            'hub': hub, 'week_counts': hub['counts'], 'heads': head_labels(cfg, heads_cfg), 'per_topic_max': cfg['news']['per_topic_max'],
             'library': library_paths(sat, cfg), 'send_holds': not pieces,
             'rule': cfg['news']['from_hub']['rule']}
 

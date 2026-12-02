@@ -15,7 +15,7 @@ import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
 
 // The weekly edition on the Saturday card, and his one press, Approve for send (contract 1.35.0; Krish, 2026-11-25: one
 // email a week, "makeyourmindup weekly", every Saturday at 08:00 New York, sent only on his press). The package the Friday
-// run files (scripts/edition/edition.py package, content-engine-edition/1) is read here as the board reads it, his press
+// run files (scripts/edition/edition.py package, content-engine-edition/2) is read here as the board reads it, his press
 // binds its sha256, and a press bound to another sha256 is refused, 409, as the piece manifest's is.
 
 type Body = Record<string, any>
@@ -52,8 +52,10 @@ describe('the edition the Friday run packages is the edition the board reads', (
     const e = parseEdition(bytes, SATURDAY)!
     expect(e.sha256).toBe(createHash('sha256').update(bytes).digest('hex'))
     expect([e.subject, e.pieces.map(p => p.day), e.news.items, e.news.topics.length, e.checks]).toEqual([
-      'Brain Food: Who got paid when an AI app went bust, and a UK number two', ['mon', 'wed', 'fri'], 8, 4,
-      { voice: 'pass', kill_list: 'pass', sources: 'pass', words: 705 }])
+      'Brain Food: Who gets paid when AI helps make the work?', ['mon', 'wed', 'fri'], 3, 2,
+      { voice: 'pass', kill_list: 'pass', sources: 'pass', words: 857 }])
+    // Format 2: the question's evidence and the week in numbers are listed with the news, every source he approves.
+    expect(e.sources.length).toBe(8)
     expect(e.sources[0]).toEqual({ label: 'Example Records', href: 'https://example.org/records/news/ai-licence' })
     expect(e.contents).toHaveLength(4)
     expect(editionDate(WEEK)).toBe(SATURDAY)
@@ -90,7 +92,7 @@ describe('the Saturday carries the edition and his Approve for send, bound to it
       `edition:${SATURDAY}`, 'post', 'Weekly edition', e.draft.subject, 'drafted', true, sat.edition!.press])
     expect(it.path.map(s => `${s.key}:${s.state}`)).toEqual(['drafted:done', 'approved:current', 'scheduled:todo', 'sent:todo'])
     expect(it.links.map(l => l.href)).toEqual([`https://controlcenter.krishraja.com/api/board/${WEEK}/edition/preview`, `https://controlcenter.krishraja.com/api/board/${WEEK}/edition/draft`])
-    expect(it.line).toBe('Drafted: 3 pieces and 8 news items, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.')
+    expect(it.line).toBe('Drafted: 3 pieces and 8 claims, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.')
     expect(it.read.sources).toHaveLength(8)
     expect(modelProblems(v.model!, v.days)).toEqual([])
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })))).toEqual([])

@@ -71,25 +71,29 @@ class TheSettings(unittest.TestCase):
     def test_its_shape(self):
         self.assertEqual(CONFIG['schema'], 'content-engine-weekly-edition-config/1')
         self.assertEqual(CONFIG['name'], 'makeyourmindup weekly')
-        self.assertEqual(CONFIG['package_schema'], 'content-engine-edition/1')
+        # Format 2 (Ruling, Krish, 2026-12-02: "Go but switch over now").
+        self.assertEqual(CONFIG['package_schema'], 'content-engine-edition/2')
         self.assertEqual({k: CONFIG['send'][k] for k in ('day', 'time', 'timezone')}, {'day': 'sat', 'time': '08:00', 'timezone': 'America/New_York'})
-        self.assertEqual(CONFIG['sections'], ['opener', 'contents', 'piece', 'news', 'pass_it_on', 'close'])
-        self.assertEqual(set(CONFIG['section_heads']), {'contents', 'news', 'pass_it_on'})
+        self.assertEqual(CONFIG['sections'], ['opener', 'contents', 'thread', 'piece', 'numbers', 'news', 'pass_it_on', 'close'])
+        self.assertEqual(CONFIG['optional_sections'], ['news'])
+        self.assertEqual(set(CONFIG['section_heads']), {'contents', 'pieces', 'numbers', 'news', 'pass_it_on'})
         self.assertEqual((CONFIG['subject']['min_chars'], CONFIG['subject']['max_chars'], CONFIG['preview_text']['max_chars']), (30, 70, 120))
         self.assertEqual(CONFIG['subject']['prefix'], 'Brain Food: ')
         w = CONFIG['words']
-        self.assertEqual((w['opener']['min_sentences'], w['opener']['max_sentences'], w['opener']['max_words']), (2, 4, 60))
-        self.assertEqual((w['piece_summary']['min_words'], w['piece_summary']['max_words']), (50, 80))
-        self.assertEqual((w['news_item']['min_sentences'], w['news_item']['max_sentences']), (1, 2))
-        self.assertEqual((w['total']['min_words'], w['total']['max_words']), (700, 1000))
-        self.assertEqual((CONFIG['news']['min_items'], CONFIG['news']['max_items'], CONFIG['news']['send_min_items']), (6, 10, 4))
-        self.assertEqual(CONFIG['news']['per_topic_max'], 2)
-        self.assertEqual((CONFIG['news']['topics_min'], CONFIG['news']['topics_max']), (2, 4))
+        self.assertEqual((w['opener']['min_sentences'], w['opener']['max_sentences'], w['opener']['max_words']), (2, 5, 90))
+        self.assertEqual((w['thread']['min_words'], w['thread']['max_words'], w['thread']['max_evidence']), (220, 400, 4))
+        self.assertEqual((w['piece_summary']['min_words'], w['piece_summary']['max_words']), (60, 110))
+        self.assertEqual((w['numbers']['max_items'], w['numbers']['max_words']), (4, 130))
+        self.assertEqual((w['news_item']['min_sentences'], w['news_item']['max_sentences']), (1, 3))
+        self.assertEqual((w['total']['min_words'], w['total']['max_words']), (800, 1100))
+        self.assertEqual((CONFIG['news']['min_items'], CONFIG['news']['max_items'], CONFIG['news']['send_min_items']), (0, 8, 0))
+        self.assertEqual(CONFIG['news']['per_topic_max'], 3)
+        self.assertEqual((CONFIG['news']['topics_min'], CONFIG['news']['topics_max']), (1, 4))
         self.assertEqual((CONFIG['news']['from_hub']['route'], CONFIG['news']['from_hub']['table']),
                          ('GET /api/board/<Monday>/edition/news', 'hub_snapshots'))
         self.assertEqual((CONFIG['pieces']['min'], CONFIG['pieces']['max'], CONFIG['pieces']['days']), (1, 3, ['mon', 'wed', 'fri']))
         self.assertEqual(set(CONFIG['pieces']['day_words']), set(CONFIG['pieces']['days']))
-        self.assertEqual(CONFIG['good_news'], {**CONFIG['good_news'], 'topic': 'Good news', 'max_items': 3})
+        self.assertEqual(CONFIG['good_news'], {**CONFIG['good_news'], 'topic': 'Good news', 'max_items': 2})
         self.assertEqual(CONFIG['news_window']['days'], 7)
         self.assertEqual(CONFIG['news_window']['ends'], {'day': 'fri', 'time': '12:00', 'timezone': 'America/New_York'})
 
@@ -200,9 +204,14 @@ class Gather(unittest.TestCase):
             ('Publishing & Media', '06'), ('Art & Design', '07')])
         self.assertEqual(g['left_out'], {'outside_window': 2, 'avoid_list': 1, 'no_subsector': 1, 'unreadable': 1, 'repeat': 1})
         self.assertEqual(g['heads'], ed.head_labels())
-        self.assertEqual(g['per_topic_max'], 2)
+        self.assertEqual(g['per_topic_max'], 3)
+        # The week's stories by industry, counted once each inside the window, before the avoid list: the numbers section copies it.
+        counts = {'stories': 9, 'by_industry': [{'industry': 'Music', 'stories': 3}, {'industry': 'Film & TV', 'stories': 1}, {'industry': 'Gaming', 'stories': 2},
+                                                {'industry': 'Sport', 'stories': 1}, {'industry': 'Publishing & Media', 'stories': 1}, {'industry': 'Art & Design', 'stories': 1}]}
         self.assertEqual(g['hub'], {'from': '2026-11-06', 'to': '2026-11-13', 'days_read': ['2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-13'],
-                                    'days_missing': ['2026-11-07', '2026-11-08', '2026-11-12']})
+                                    'days_missing': ['2026-11-07', '2026-11-08', '2026-11-12'], 'counts': counts})
+        self.assertEqual(g['week_counts'], counts)
+        self.assertEqual(section(draft(), 'numbers')['counts'], counts)
         # The same story on two days, its address spelt two ways, is one candidate: the most outlets any day counted, both days.
         first = g['candidates'][0]
         self.assertEqual((first['coverage'], first['days'], first['report_url'], first['report_source']),
@@ -276,7 +285,7 @@ class Check(unittest.TestCase):
     def test_the_fixture_draft_is_clean(self):
         result = ed.check(draft())
         self.assertEqual((result['problems'], result['warnings']), ([], []))
-        self.assertEqual(result['checks'], {'voice': 'pass', 'kill_list': 'pass', 'sources': 'pass', 'words': 705})
+        self.assertEqual(result['checks'], {'voice': 'pass', 'kill_list': 'pass', 'sources': 'pass', 'words': 857})
 
     def test_the_real_kill_list_runs_and_vetoes(self):
         if not shutil.which('node'):
@@ -342,56 +351,107 @@ class Check(unittest.TestCase):
             return problems(d)
         self.assertTrue(any('out of order' in p for p in broken(lambda d: d['sections'].insert(0, d['sections'].pop(1)))))
         self.assertTrue(any('opener: 1 sentences' in p for p in broken(lambda d: section(d, 'opener').update(text='One sentence only.'))))
-        self.assertTrue(any('at most 60' in p for p in broken(lambda d: section(d, 'opener').update(text='We read it. ' + 'Word ' * 60 + 'end.'))))
+        self.assertTrue(any('at most 90' in p for p in broken(lambda d: section(d, 'opener').update(text='We read it. ' + 'Word ' * 90 + 'end.'))))
         self.assertTrue(any('summary is 4 words' in p for p in broken(lambda d: section(d, 'piece').update(summary='Too short to read.'))))
-        self.assertTrue(any('contents: 3 lines' in p for p in broken(lambda d: section(d, 'contents')['lines'].pop())))
+        self.assertTrue(any('contents: 2 lines' in p for p in broken(lambda d: section(d, 'contents').update(lines=section(d, 'contents')['lines'][:2]))))
         self.assertTrue(any('label' in p for p in broken(lambda d: section(d, 'piece').update(label='Who gets paid'))))
-        self.assertTrue(any('in day order' in p for p in broken(lambda d: d['sections'].insert(2, d['sections'].pop(3)))))
+        self.assertTrue(any('in day order' in p for p in broken(lambda d: d['sections'].insert(3, d['sections'].pop(4)))))
         self.assertTrue(any('is a Sunday' in p for p in broken(lambda d: d.update(edition_date='2026-11-15'))))
         self.assertTrue(any('week_of' in p for p in broken(lambda d: d.update(week_of='2026-11-02'))))
         self.assertTrue(any('subject is 9 characters' in p for p in broken(lambda d: d.update(subject='Brain Food: Too short'))))
         # Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food in its subject line.
         self.assertTrue(any("must start 'Brain Food:'" in p for p in broken(lambda d: d.update(subject='Who got paid when an AI app went bust, and a UK number two'))))
         self.assertTrue(any('not a key' in p for p in broken(lambda d: d.update(signed_by='someone'))))
-        self.assertTrue(any("topic 'Weather'" in p for p in broken(lambda d: section(d, 'news')['groups'][0].update(topic='Weather'))))
-        self.assertTrue(any('at most 3' in p for p in broken(lambda d: section(d, 'news')['groups'][-1]['items'].append(copy.deepcopy(section(d, 'news')['groups'][-1]['items'][0])))))
-        self.assertTrue(any('1 or 2' in p for p in broken(lambda d: section(d, 'news')['groups'][0]['items'][0].update(text='One. Two. Three.'))))
+        self.assertTrue(any("heading 'Music' is a question" in p for p in broken(lambda d: section(d, 'news')['groups'][0].update(topic='Music'))))
+        self.assertTrue(any('at most 2' in p for p in broken(lambda d: section(d, 'news')['groups'][-1]['items'].append(copy.deepcopy(section(d, 'news')['groups'][-1]['items'][0])))))
+        self.assertTrue(any('1 to 3' in p for p in broken(lambda d: section(d, 'news')['groups'][0]['items'][0].update(text='One. Two. Three. Four.'))))
         self.assertTrue(any('0 piece sections' in p for p in broken(lambda d: d.update(sections=[s for s in d['sections'] if s['kind'] != 'piece']))))
 
-    def test_six_to_ten_items_and_at_least_four_to_send(self):
+    def test_the_news_clusters_shrink_before_the_edition_does(self):
+        # Up to eight items in one to four groups, each headed by a question its stories answer; the section may be left out.
         def with_items(n):
             d = draft()
             item = section(d, 'news')['groups'][0]['items'][0]
-            labels = [row['label'] for row in HUB['subsectors']]
-            section(d, 'news')['groups'] = [{'topic': labels[i // 2], 'items': [copy.deepcopy(item) for _ in range(min(2, n - i))]}
-                                            for i in range(0, n, 2)]
+            section(d, 'news')['groups'] = [{'topic': f'Question number {i // 3 + 1}?', 'items': [copy.deepcopy(item) for _ in range(min(3, n - i))]}
+                                            for i in range(0, n, 3)]
             return ed.check(d, kill=CLEAN)
-        self.assertTrue(any('at most 10' in p for p in with_items(11)['problems']))
-        self.assertTrue(any('at least 4' in p for p in with_items(3)['problems']))
-        five = with_items(5)
-        self.assertFalse(any('items' in p for p in five['problems']), five['problems'])
-        self.assertTrue(any('under the 6' in w for w in five['warnings']))
-
-    def test_at_most_two_items_a_subsector(self):
+        self.assertTrue(any('at most 8' in p for p in with_items(9)['problems']))
+        self.assertFalse(any('items' in p for p in with_items(8)['problems']), with_items(8)['problems'])
         d = draft()
-        music = section(d, 'news')['groups'][0]
-        music['items'] = [copy.deepcopy(music['items'][0]) for _ in range(3)]
-        self.assertIn('news Music: 3 items; at most 2 a subsector', problems(d))
-        music['items'].pop()
-        self.assertFalse(any('a subsector' in p for p in problems(d)))
+        d['sections'] = [x for x in d['sections'] if x['kind'] != 'news']
+        self.assertEqual(problems(d), [])
+        d = draft()
+        section(d, 'news')['groups'] = []
+        self.assertTrue(any('leave the section out' in p for p in problems(d)))
 
-    def test_two_to_four_topics_as_the_librarys_template_lays_them_out(self):
-        # The locked Library's newsletter-weekly-edition has topic_0 to topic_3, and PRODUCTION-PLAYBOOK says two to four.
-        def topics(n):
+    def test_at_most_three_items_a_group_and_good_news_last(self):
+        d = draft()
+        group = section(d, 'news')['groups'][0]
+        group['items'] = [copy.deepcopy(group['items'][0]) for _ in range(4)]
+        self.assertTrue(any('4 items; at most 3 a group' in p for p in problems(d)))
+        d = draft()
+        section(d, 'news')['groups'].reverse()
+        self.assertTrue(any("'Good news' group comes last" in p for p in problems(d)))
+
+    def test_the_weeks_question_runs_through_the_pieces(self):
+        def broken(change):
             d = draft()
-            item = section(d, 'news')['groups'][0]['items'][0]
-            labels = [row['label'] for row in HUB['subsectors']]
-            section(d, 'news')['groups'] = [{'topic': labels[i], 'items': [copy.deepcopy(item)]} for i in range(n)]
-            return [p for p in problems(d) if 'topics' in p]
-        self.assertEqual(topics(1), ['news: 1 topics; an edition has 2 to 4, the good-news group among them'])
-        self.assertEqual(topics(2), [])
-        self.assertEqual(topics(4), [])
-        self.assertEqual(topics(5), ['news: 5 topics; an edition has 2 to 4, the good-news group among them'])
+            change(d)
+            return problems(d)
+        self.assertTrue(any('ending in a question mark' in p for p in broken(lambda d: section(d, 'thread').update(question='Who gets paid.'))))
+        self.assertTrue(any('ends on an open question' in p for p in broken(lambda d: section(d, 'thread')['paragraphs'].__setitem__(-1, 'So pay people fairly.'))))
+        self.assertTrue(any('names the day of at least one' in p for p in broken(lambda d: section(d, 'thread').update(pieces=[]))))
+        no_fri = lambda d: d.update(sections=[x for x in d['sections'] if not (x['kind'] == 'piece' and x['day'] == 'fri')])
+        self.assertTrue(any("the edition's pieces are ['mon', 'wed']" in p for p in broken(no_fri)))
+        self.assertTrue(any('thread: ' in p and 'words; it is 220 to 400' in p for p in broken(lambda d: section(d, 'thread').update(paragraphs=['Too short. Is it?']))))
+        self.assertTrue(any('at most 4' in p for p in broken(lambda d: section(d, 'thread')['evidence'].extend(copy.deepcopy(section(d, 'thread')['evidence'][:2])))))
+        d = draft()
+        section(d, 'thread')['evidence'][0]['quote'] = ''
+        result = ed.check(d, kill=CLEAN)
+        self.assertTrue(any('thread evidence 1: quote missing' in p for p in result['problems']))
+        self.assertEqual(result['checks']['sources'], 'fail')
+
+    def test_every_number_names_its_producer_and_the_counts_add_up(self):
+        def broken(change):
+            d = draft()
+            change(d)
+            return problems(d)
+        self.assertTrue(any("figure '£45' is not in the quote" in p for p in broken(lambda d: section(d, 'numbers')['items'][0].update(figure='£45'))))
+        self.assertTrue(any('figure is the number itself' in p for p in broken(lambda d: section(d, 'numbers')['items'][0].update(figure='a lot'))))
+        self.assertTrue(any('numbers item 1: source_name missing' in p for p in broken(lambda d: section(d, 'numbers')['items'][0].update(source_name=''))))
+        self.assertTrue(any('add up to 9, not 10' in p for p in broken(lambda d: section(d, 'numbers')['counts'].update(stories=10))))
+        self.assertTrue(any('a subsector head' in p for p in broken(lambda d: section(d, 'numbers')['counts']['by_industry'][0].update(industry='Weather'))))
+        self.assertTrue(any('numbers: 5 items' in p for p in broken(lambda d: section(d, 'numbers')['items'].extend(copy.deepcopy(section(d, 'numbers')['items'] * 2)[:3]))))
+
+    def test_his_signed_opener_and_the_pictures(self):
+        d = draft()
+        section(d, 'opener')['signed'] = True
+        self.assertEqual(problems(d), [])
+        self.assertIn('signature block goes here', ed.render(d))
+        self.assertNotIn('signature block', ed.render(draft()))
+        self.assertTrue(any('opener: signed' in p for p in problems({**draft(), 'sections': [{**section(draft(), 'opener'), 'signed': 'yes'}] + draft()['sections'][1:]})))
+        for kind, key, says in [('thread', 'figure', 'thread figure: needs an https url'), ('piece', 'figure', 'piece mon figure: needs an https url'),
+                                ('numbers', 'card', 'numbers card: needs an https url')]:
+            d = draft()
+            section(d, kind)[key] = {'url': 'https://example.org/x.png', 'alt': ' '}
+            self.assertTrue(any(says in p for p in problems(d)), kind)
+            d = draft()
+            section(d, kind)[key] = None
+            self.assertFalse(any(says in p for p in problems(d)), kind)
+        d = draft()
+        section(d, 'piece').pop('figure')
+        self.assertTrue(any('piece mon: figure missing' in p for p in problems(d)))
+
+    def test_a_thin_week_still_sends(self):
+        # One live piece, no checked number and no other news: the question runs through the one piece, and the edition sends.
+        d = draft()
+        d['sections'] = [x for x in d['sections'] if x['kind'] != 'news' and not (x['kind'] == 'piece' and x['day'] != 'wed')]
+        section(d, 'thread').update(pieces=['wed'], evidence=[])
+        section(d, 'numbers')['items'] = []
+        result = ed.check(d, kill=CLEAN)
+        self.assertEqual(result['problems'], [])
+        self.assertTrue(any('under the 800' in w for w in result['warnings']))
+        self.assertEqual(result['checks']['sources'], 'pass')
 
     def test_a_package_cannot_claim_checks_it_did_not_pass(self):
         d = draft()
@@ -403,10 +463,13 @@ class RenderAndPackage(unittest.TestCase):
     def test_the_preview_is_plain_accessible_and_real_text(self):
         page = ed.render(draft())
         self.assertTrue(page.startswith('<!doctype html>\n<html lang="en-GB">'))
-        self.assertIn('<h1>Brain Food: Who got paid when an AI app went bust, and a UK number two</h1>', page)
-        for head in ('In this edition', 'Also this week', 'Pass it on', 'Music', 'Good news', 'Saturday 14 November 2026'):
+        self.assertIn('<h1>Brain Food: Who gets paid when AI helps make the work?</h1>', page)
+        for head in ('In this edition', '<h2 id="thread">Who gets paid when AI helps make the work?</h2>', "This week&#x27;s pieces",
+                     'The week in numbers', 'The daily editions carried 9 stories this week', 'Also worth knowing',
+                     'Who directs the pictures when AI draws them?', 'Pass it on', 'Good news', 'Saturday 14 November 2026'):
             self.assertIn(head, page)
-        self.assertIn('alt="The Monday cover: the app&#x27;s logo on an empty office chair."', page)
+        self.assertIn('alt="The Wednesday cover: a chart position, number two, over a phone playing a short video."', page)
+        self.assertIn('src="https://example.org/makeyourmindup/figures/mon-who-got-paid.png"', page)
         self.assertIn('not in the email', page)
         self.assertNotIn('<script', page)
         d = draft()
@@ -425,7 +488,7 @@ class RenderAndPackage(unittest.TestCase):
             self.assertEqual(data, (json.dumps(pkg, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8'))
             self.assertTrue(data.endswith(b'}\n') and b'\r' not in data)
             self.assertEqual(list(pkg), sorted(pkg))
-            self.assertEqual(pkg['checks'], {'kill_list': 'pass', 'sources': 'pass', 'voice': 'pass', 'words': 705})
+            self.assertEqual(pkg['checks'], {'kill_list': 'pass', 'sources': 'pass', 'voice': 'pass', 'words': 857})
             self.assertEqual(done['draft_path'], '3 Posts/2026-11-14 Sat edition - makeyourmindup weekly/0 Publish/edition.draft.json')
             self.assertTrue((out / '0 Publish' / 'edition.preview.html').read_text(encoding='utf-8').startswith('<!doctype html>'))
             self.assertEqual(ed.check(pkg, kill=CLEAN)['problems'], [])
