@@ -152,6 +152,12 @@ jobs:
           # requirements-ci.txt carries openpyxl, which reads his Instagram inspo sheet for the lookalike step.
           python -m pip install --require-hashes --no-deps -r requirements-ci.txt
           python -c "import openpyxl"  # the lookalike step needs it; say so here, not halfway through the run
+          # The humour reads (touch stage s2-humour-reads, scripts/post-pack/humour_check.py) need the humour engine's
+          # package. Without it every read is "not read" and story_floor refuses every meme and short: the run of
+          # 2 Dec (46849774543) failed on exactly that, 234 reads unread. krishanraja/humour-engine is public.
+          python -m pip install -r requirements-humour.txt
+          python -m pip install --no-deps -r requirements-humour-engine.txt
+          python -c "import humour_engine" || { echo "::error::The humour engine package did not install, so every meme and short would fail its floor."; exit 1; }
           npm ci
           # The Claude Code installer needs its launcher directory to exist (the docs steward's fix, 2026-09-08).
           mkdir -p "$HOME/.local/bin"
