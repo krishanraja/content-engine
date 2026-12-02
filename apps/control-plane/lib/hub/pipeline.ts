@@ -27,6 +27,7 @@ export async function refresh(mode: Mode, now: number) {
 
   const readMarket = () => optional('market stage',null,() => markets(now,previous?.ticker))
   const generated_at = new Date(now).toISOString()
+  let stages: Record<string, number> | undefined
   let snapshot: Snapshot
   if (mode === 'prices') {
     const market = await readMarket()
@@ -39,7 +40,9 @@ export async function refresh(mode: Mode, now: number) {
       optional('editorial stage',{ drafts: [], trends: [] },() => discover(now).then(rows => writeEdition(rows,now)),['editorial_budget_unavailable']),
     ])
     const { drafts, trends } = edition
-    if (drafts.length < MIN_ITEMS) throw Error('insufficient_verified_stories')
+    const funnel = 'funnel' in edition ? edition.funnel : undefined
+    if (drafts.length < MIN_ITEMS) throw Object.assign(Error('insufficient_verified_stories'), { funnel })
+    stages = funnel
     const wiki = wikiClient(now + 580_000)
     const items = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
     const entities = new Map(drafts.flatMap(d => [...d.people,...d.organisations]).map(e => [e.wiki_title.replace(/_/g,' ').toLowerCase(),e]))
@@ -62,7 +65,7 @@ export async function refresh(mode: Mode, now: number) {
   const finished = await supabase.from('hub_runs').update({ complete: true }).eq('day',date).eq('mode',mode)
   if (finished.error) throw Error('run_record_failed')
   const summary = { edition_date: snapshot.edition_date, items: snapshot.items.length, stocks: Object.keys(snapshot.ticker.stocks).length }
-  return mode === 'daily' ? { ...summary, indexnow: await announceEdition() } : summary
+  return mode === 'daily' ? { ...stages, ...summary, indexnow: await announceEdition() } : summary
 }
 
 export function cron(mode: Mode) {
@@ -72,7 +75,9 @@ export function cron(mode: Mode) {
     catch (err) {
       const reason = err instanceof Error && /^[a-z_]+$/.test(err.message) ? err.message : 'hub_stage_failed'
       console.error('hub',mode,reason)
-      return res.status(503).json({ ok: false, error: reason })
+      // The stage counts ride on the failure too, so the run record says where a thin day thinned.
+      const funnel = (err as { funnel?: Record<string, number> } | null)?.funnel
+      return res.status(503).json({ ok: false, error: reason, ...(funnel || {}) })
     }
   }
 }

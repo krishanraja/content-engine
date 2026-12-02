@@ -252,8 +252,8 @@ export const DRAFT_JUDGES: Judge[] = [
  *  qualified for being helpful for creativity, neurodivergence, and critical thinking. That's what it should elicit in
  *  a reader."). It replaced the draft gate on hub items, whose hook, personality, voice and channel judges were built for
  *  his signature essays and held three-sentence wire items to a bar they could not meet, so no edition was stored from
- *  27 Nov 2026. Three lenses and a prosecutor; the fact gate still runs whole before them. An item passes when the
- *  prosecutor does not find it plain news and at least two of the three lenses pass (curationPasses below). The judges
+ *  27 Nov 2026. Three lenses and a prosecutor, scored at once beside the fact gate and added into one acceptance score
+ *  (curationPasses below; Ruling, Krish, 2026-12-02). The judges
  *  read form and substance only, never which subjects Krish has liked. */
 export const CURATION_JUDGES: Judge[] = [
   {
@@ -305,23 +305,38 @@ export const CURATION_JUDGES: Judge[] = [
   },
 ]
 
-/** Lenses an item must pass, of the three, and the prosecutor's ceiling. */
-export const CURATION_LENSES_NEEDED = 2
+/** The curation rule is one acceptance score, not a row of gates (Ruling, Krish, 2026-12-02: "Think about criteria not
+ *  as an ever set of tightening gates one after the other but a parallel set of scored criteria that all add up to an
+ *  overall acceptance score"). Four criteria are scored at once and count equally: an idea, another angle, a question,
+ *  and how far the item is more than plain news (11 minus the prosecutor's score, so his 1 counts 10 and his 10
+ *  counts 1). A strong idea can carry a thin question. Two things stay floors, because no score buys them back: a
+ *  kill from any judge is a veto that clears only by fixing the work, and every judge must score, since the gate runs
+ *  whole or not at all. The fact gate runs alongside the judges and stays a floor too: truth is never weighed. */
+export const CURATION_ACCEPT_AT = 6
+/** A lens shown on the item as a strength: the chips the site prints. It no longer decides acceptance. */
 export const CURATION_PASS_AT = 7
-export const CURATION_PROSECUTOR_MAX = 4
 
-/** Which lenses passed, and whether the item earns its place: the prosecutor scored it at or below
- *  CURATION_PROSECUTOR_MAX and did not kill it, and at least two lenses passed at CURATION_PASS_AT or above.
- *  An abstention never passes. Pure, so the rule is tested without a model. */
+export type CurationCriterion = 'idea' | 'angle' | 'question' | 'beyond_news'
+
+/** The acceptance score and its parts. `score` is the acceptance itself, so the edition orders by it. Pure, so the
+ *  rule is tested without a model. */
 export function curationPasses(verdicts: Array<{ judge: string; score: number | null; verdict: string; adversarial?: boolean }>):
-  { passes: boolean; lenses: Array<'idea' | 'angle' | 'question'>; score: number | null } {
+  { passes: boolean; lenses: Array<'idea' | 'angle' | 'question'>; score: number | null; parts: Partial<Record<CurationCriterion, number>>; veto: string | null } {
   const lensKeys = ['idea', 'angle', 'question'] as const
-  const lenses = lensKeys.filter(k => verdicts.some(v => v.judge === k && v.verdict === 'pass' && v.score !== null && v.score >= CURATION_PASS_AT))
-  const scored = lensKeys.map(k => verdicts.find(v => v.judge === k)?.score).filter((n): n is number => typeof n === 'number')
-  const score = scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length * 10) / 10 : null
+  const num = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n)
+  const parts: Partial<Record<CurationCriterion, number>> = {}
+  for (const k of lensKeys) {
+    const v = verdicts.find(x => x.judge === k && !x.adversarial)
+    if (v && v.verdict !== 'abstain' && num(v.score)) parts[k] = v.score
+  }
   const p = verdicts.find(v => v.adversarial || v.judge === 'prosecutor')
-  const cleared = !!p && p.score !== null && p.score <= CURATION_PROSECUTOR_MAX && p.verdict !== 'kill' && p.verdict !== 'abstain'
-  return { passes: cleared && lenses.length >= CURATION_LENSES_NEEDED, lenses: [...lenses], score }
+  if (p && p.verdict !== 'abstain' && num(p.score)) parts.beyond_news = 11 - p.score
+  const values = Object.values(parts)
+  const score = values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length * 10) / 10 : null
+  const killed = verdicts.find(v => v.verdict === 'kill')
+  const veto = killed ? killed.judge : values.length < 4 ? 'incomplete' : null
+  const lenses = lensKeys.filter(k => (parts[k] ?? 0) >= CURATION_PASS_AT)
+  return { passes: !veto && score !== null && score >= CURATION_ACCEPT_AT, lenses: [...lenses], score, parts, veto }
 }
 
 export function rosterFor(gate: Gate): Judge[] {

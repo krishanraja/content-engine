@@ -85,7 +85,8 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
 
   expect(await response()).toMatchObject({ code:503,body:{ok:false},headers:{'Cache-Control':'no-store'} })
   expect((await response('POST')).code).toBe(405)
-  expect(await refresh('daily',now)).toMatchObject({ edition_date:'2026-11-26',items:8,indexnow:'skipped' })
+  const ran = await refresh('daily',now)
+  expect(ran).toMatchObject({ edition_date:'2026-11-26',items:8,indexnow:'skipped' })
   const morning = await response()
   expect(morning.code).toBe(200)
   expect(morning.headers).toMatchObject({ 'Access-Control-Allow-Origin':'*','Cache-Control':expect.stringContaining('s-maxage=300') })
@@ -94,8 +95,12 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   expect(morning.body.pieces).toHaveLength(3)
   expect(morning.body.items.every((i:any) => i.coverage === 2)).toBe(true)
   expect(morning.body.items.filter((i:any) => i.image.brief)).toHaveLength(3)
-  // Each story carries the lenses it passed and its mean lens score; a question that preaches is dropped, never shown.
-  expect(morning.body.items.every((i:any) => i.lenses?.join() === 'idea,angle,question' && i.curation === 8)).toBe(true)
+  // Each story carries its strong lenses and its acceptance score, the mean of four criteria scored at once (Ruling,
+  // Krish, 2026-12-02): idea 8, angle 7, question 9 and 11 minus the prosecutor's 2. A question that preaches is dropped.
+  expect(morning.body.items.every((i:any) => i.lenses?.join() === 'idea,angle,question' && i.curation === 8.3)).toBe(true)
+  // The run says where the day thinned: its stage counts ride on the answer, so content_engine_runs.counts keeps them.
+  expect((ran as any).accepted).toBe(8)
+  expect((ran as any).vetoed).toBeGreaterThan(0)
   expect(morning.body.items.filter((i:any) => i.question)).toHaveLength(7)
   expect(morning.body.items.find((i:any) => i.headline.endsWith(' 3')).question).toBeUndefined()
   expect(morning.body.subsectors.find((s:any) => s.key === 'music').story_count).toBe(8)

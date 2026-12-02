@@ -77,13 +77,20 @@ for (const [gate, roster] of [['idea', IDEA_JUDGES], ['draft', DRAFT_JUDGES], ['
 assert.deepEqual(rosterFor('idea'), IDEA_JUDGES)
 assert.deepEqual(rosterFor('draft'), DRAFT_JUDGES)
 assert.deepEqual(rosterFor('curation'), CURATION_JUDGES)
-// The curation pass rule: the prosecutor clears it and two of the three lenses pass. An abstaining prosecutor never clears.
+// The curation rule is one acceptance score (Ruling, Krish, 2026-12-02): four criteria count equally, a strong one
+// carries a weak one, a kill is a veto, and a gate that did not run whole never passes.
 {
   const v = (judge: string, score: number | null, verdict = 'pass', adversarial = false) => ({ judge, score, verdict, adversarial })
-  assert.equal(curationPasses([v('idea', 8), v('angle', 7), v('question', 3, 'revise'), v('prosecutor', 2, 'pass', true)]).passes, true)
-  assert.equal(curationPasses([v('idea', 8), v('angle', 6, 'revise'), v('question', 3, 'revise'), v('prosecutor', 2, 'pass', true)]).passes, false)
-  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', 8, 'kill', true)]).passes, false)
-  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', null, 'abstain', true)]).passes, false)
+  const strongIdea = curationPasses([v('idea', 9), v('angle', 5, 'revise'), v('question', 5, 'revise'), v('prosecutor', 4, 'pass', true)])
+  assert.equal(strongIdea.passes, true, 'a strong idea carries a thin angle and question')
+  assert.equal(strongIdea.score, 6.5)
+  assert.deepEqual(strongIdea.parts, { idea: 9, angle: 5, question: 5, beyond_news: 7 })
+  assert.deepEqual(strongIdea.lenses, ['idea'])
+  assert.equal(curationPasses([v('idea', 4, 'revise'), v('angle', 3, 'revise'), v('question', 5, 'revise'), v('prosecutor', 8, 'pass', true)]).passes, false, 'plain news scores low')
+  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', 8, 'kill', true)]).veto, 'prosecutor')
+  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', 8, 'kill', true)]).passes, false, 'a kill is a veto, never out-voted')
+  assert.equal(curationPasses([v('idea', 9), v('angle', 9), v('question', 9), v('prosecutor', null, 'abstain', true)]).passes, false, 'the gate runs whole or not at all')
+  assert.equal(curationPasses([v('idea', 6, 'revise'), v('angle', 6, 'revise'), v('question', 6, 'revise'), v('prosecutor', 5, 'pass', true)]).passes, true, 'exactly at the bar passes')
   assert.doesNotMatch(CURATION_JUDGES.map(j => j.rubric + j.question).join(' '), /Krish (likes|liked|approved)|his picks|approvals/i,
     'the curation judges must never read what Krish approved')
 }
