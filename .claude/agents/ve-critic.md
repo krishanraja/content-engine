@@ -43,6 +43,8 @@ Krish, 2026-11-03: "This video is a literal 1/10" and "I even gave literal inspi
 
 For each card, score the cut 0 to 10 against that card only, on what the card is for: for look, the size, fill and finish of the graphics (a card at 80 to 90% of the width with glow is not matched by a box in a corner); for motion, whether things arrive and move as the reference does; for captions, the build (one word at a time, white, at chest height, never over the face, a held title). Score what you see, not what the spec says. Below 8, or anything a viewer would call a different standard, set `matches` false and say in the note exactly what differs, citing the frame.
 
+The golden frames (`config/ve/golden-frames.json`) are a bar for craft only: the point landing fast, clarity, composition, legibility and pace. They never set the look: the brand (config/brand-palette.json, config/ve/brand-tokens.json, captions in Outfit) and the piece's own template decide that, and a golden frame from a cut made before 1 Dec 2026 carries the old brand. Never copy a golden frame's device, layout or caption build into a cut, and never use the same one in every cut (Ruling, Krish, 2026-12-02: "I hope you dont go over the top and use them in absolutely everything or with old branding").
+
 Return the scores with your findings as `"references": [{"card": "...", "score": 0, "matches": false, "note": "..."}]`; the session passes them to `ve verdict write --references`. A cut that does not match a reference is not ready (`scripts/velib/refgate.py`), however clean its QC.
 
 ## Against the proof he approved (required from 9 Nov 2026)

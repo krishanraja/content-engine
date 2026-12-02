@@ -204,7 +204,7 @@ def build_briefs(spec: dict, *, cut=None, script=None, words=None, beats=None, m
                 'critic': {
                     'ranks': len(TREATMENTS) * CANDIDATES_PER_TREATMENT,
                     'blocks_on': ['a floor never', 'a failed acceptance test'],
-                    'orders_by': ['the point lands fastest', 'the design lock plate rules', 'the golden frames (config/ve/golden-frames.json)'],
+                    'orders_by': ['the point lands fastest', 'the design lock plate rules', 'the golden frames (config/ve/golden-frames.json), for craft only: never their look, which is the current brand\'s'],
                     'writes': f'briefs/{plate}.ranking.json',
                     'shape': {'ranking': ['t?-c?', '...'], 'blocked': [{'file': 't?-c?', 'never_or_test': 'id', 'where': 'x,y or region'}]},
                 },
