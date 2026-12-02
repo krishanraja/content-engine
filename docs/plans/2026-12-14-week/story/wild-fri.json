@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "fri",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "AI match previews that field players who have left",
+      "mechanism": "First-principles: a preview is only as good as how fresh its information is, and model knowledge has a cutoff plus a retrieval layer that sometimes fails. Before the Christmas NBA and Boxing Day football fixtures, generate previews with the consumer assistants that apps and publishers build on. Check every named player against current squads, injuries and transfers. Each mistake is a concrete case of a 'real-time' claim running on a stale roster.",
+      "whyNonObvious": "Tests of AI sports content usually check prose quality, not whether the people named still play for the team.",
+      "firstStep": "Generate 20 previews across four assistants for 26 December fixtures and mark each player mention as correct, transferred, injured or retired.",
+      "lens": "multi",
+      "score": 0.657
+    },
+    {
+      "rank": 2,
+      "title": "The per-work licensing rate index",
+      "mechanism": "Who-pays: break each announced AI training licence into a price per song, book or image by dividing the reported deal value by catalogue size, then subtract the share the label, publisher or distributor keeps. Rank the resulting creator-side figures next to each other. The pattern this tests is that licensing money pays most to whoever holds the biggest back catalogue, so a living indie artist ends up with less per track than an estate.",
+      "whyNonObvious": "Each deal gets reported as a headline lump sum, and nobody normalizes them to a single unit or follows the split down to the person who made the work.",
+      "firstStep": "Collect the disclosed value, catalogue size and split terms from every 2026 AI licensing deal into one sheet, and email three affected authors or artists to ask for their actual statement line.",
+      "lens": "multi",
+      "score": 0.596
+    },
+    {
+      "rank": 3,
+      "title": "Every café got the same Christmas poster",
+      "mechanism": "Scale-shift to a single obvious prompt. Run 'cozy Christmas poster for a small café' 100 times in Figma, Canva, Firefly and a chatbot image tool, and perceptual-hash the outputs to measure how tightly they cluster. Then reverse-search those clusters against real local business posters on Instagram and Google Maps. The gap is between 'unique on-brand assets in seconds' and thousands of small businesses unknowingly sharing one look.",
+      "whyNonObvious": "Each user only ever sees their own six variations, so the collision only becomes visible across users at the level of one prompt.",
+      "firstStep": "Generate the 400 images, hash them, and run the 10 most central ones through reverse image search filtered to December 2026.",
+      "lens": "multi",
+      "score": 0.62
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "1355720532",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}
