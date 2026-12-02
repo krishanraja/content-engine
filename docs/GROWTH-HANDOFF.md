@@ -292,11 +292,18 @@ Content-engine drafts it; Growth's Substack step (Codex on the worker, Substack'
 of 25 Nov) builds the Substack draft from it and schedules it on his press. "Growth adds no article": Growth writes
 none of it.
 
-1. **The package.** One JSON file, `content-engine-edition/1`: `schema`, `edition_date` (the Saturday), `week_of`,
-   `name`, `subject`, `preview_text`, `sections` (opener, contents, one to three pieces in day order, news in topic
-   groups, pass_it_on, close) and `checks` (`voice`, `kill_list`, `sources`: pass; `words`). UTF-8, keys sorted,
-   two-space indent, a trailing newline; its sha256 is over those exact bytes. Every news item carries `source_name`,
-   `source_url` (the primary source exactly as published, untagged), the `quote` that supports it and `checked_at`.
+1. **The package.** One JSON file, `content-engine-edition/2` (format 2 from the edition of 5 Dec 2026; Ruling, Krish,
+   2026-12-02: "Go but switch over now"): `schema`, `edition_date` (the Saturday), `week_of`, `name`, `subject`,
+   `preview_text`, `sections` and `checks` (`voice`, `kill_list`, `sources`: pass; `words`). The sections, in order:
+   `opener` (`text`, `signed`: when true, place his signature block after it and as the footnote, from his private
+   files; it is never in the package), `contents`, `thread` (the week's `question` as a heading, its `paragraphs`, an
+   optional `figure`), one to three `piece`s in day order (each with its `cover` and an optional `figure`), `numbers`
+   (its `items`, each with its `figure`, then one line from `counts`, and an optional `card` picture), `news` (optional:
+   groups headed by a question, "Good news" last), `pass_it_on`, `close`. Every picture is `{url, alt}`: place it with
+   its alt text, and keep every heading and sentence as real text. UTF-8, keys sorted, two-space indent, a trailing
+   newline; its sha256 is over those exact bytes. Every claim (`thread.evidence`, `numbers.items`, news items) carries
+   `source_name`, `source_url` (the primary source exactly as published, untagged), the `quote` that supports it and
+   `checked_at`; the evidence is for checking and is not printed apart from the claim's own sentence.
    Written and checked by `scripts/edition/edition.py` (`check`, `package`); every setting is a row in
    `config/weekly-edition.json`.
 2. **Where it is.** The library, like a post: `3 Posts/<edition_date> Sat edition - makeyourmindup weekly/0 Publish/

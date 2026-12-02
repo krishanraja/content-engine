@@ -17,7 +17,7 @@ import saturday_note as sn  # noqa: E402
 SAT = dt.date(2026, 11, 28)
 WORDS = ('This week the labels stopped giving their catalogues away. The deals are small, the terms are not, and they '
          'decide who gets paid when a model learns from a song. I went through what was signed and what it is worth.')
-EDITION = {'schema': 'content-engine-edition/1', 'edition_date': '2026-11-28', 'subject': 'The labels start charging',
+EDITION = {'schema': 'content-engine-edition/2', 'edition_date': '2026-11-28', 'subject': 'The labels start charging',
            'sections': [{'kind': 'opener', 'text': 'A week of catalogue deals.'},
                         {'kind': 'piece', 'day': 'mon', 'label': 'Monday: who gets paid', 'title': 'The catalogue is the product'}]}
 

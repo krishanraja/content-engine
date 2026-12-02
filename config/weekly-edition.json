@@ -1,10 +1,10 @@
 {
-  "_about": "The weekly edition, as rows (Krish, 2026-11-25: one email a week, \"makeyourmindup weekly\", every Saturday at 08:00 New York; the design is growth-makeyourmindup docs/plans/2026-11-25-weekly-edition/DESIGN.md, approved by him that day with every recommendation). It carries the week's live Monday, Wednesday and Friday pieces, then six to ten news items from the creative industries, chosen from the week's daily hub editions and each checked against its primary source, then a Pass it on line and one closing line. Read by scripts/edition/edition.py (gather, check, render, package), scripts/weekly_edition.py (the Friday run's guard), apps/control-plane/api/board/_edition.ts (the Saturday card and its one press, Approve for send) and tests/edition_test.py, which holds this file to its shape. A setting is a row here, never code. The package it describes is content-engine-edition/1, the contract shared with growth-makeyourmindup's Substack step: change that only in both places at once.",
+  "_about": "The weekly edition, as rows (Krish, 2026-11-25: one email a week, \"makeyourmindup weekly\", every Saturday at 08:00 New York; the design is growth-makeyourmindup docs/plans/2026-11-25-weekly-edition/DESIGN.md, approved by him that day with every recommendation). It carries the week's live Monday, Wednesday and Friday pieces, then six to ten news items from the creative industries, chosen from the week's daily hub editions and each checked against its primary source, then a Pass it on line and one closing line. Read by scripts/edition/edition.py (gather, check, render, package), scripts/weekly_edition.py (the Friday run's guard), apps/control-plane/api/board/_edition.ts (the Saturday card and its one press, Approve for send) and tests/edition_test.py, which holds this file to its shape. A setting is a row here, never code. The package it describes is content-engine-edition/2, the contract shared with growth-makeyourmindup's Substack step: change that only in both places at once. Format 2 (Ruling, Krish, 2026-12-02: \"Go but switch over now\", on the redesign filed that day as research brain-food-redesign-2026-12-02): one question a week runs through his pieces, the week's news arrives as its evidence, then the pieces with their figures, the week in numbers, and the rest of the news in clusters under questions; 800 to 1,100 words.",
   "schema": "content-engine-weekly-edition-config/1",
   "name": "makeyourmindup weekly",
   "public_name": "Brain Food",
   "name_note": "Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food (his words: \"Agreed with Brain Food\"). name stays the internal label because it builds the library folder and every package checks it; readers see public_name, in the subject prefix.",
-  "package_schema": "content-engine-edition/1",
+  "package_schema": "content-engine-edition/2",
   "send": {
     "day": "sat",
     "time": "08:00",
@@ -13,47 +13,115 @@
   },
   "draft_run": {
     "workflow": ".github/workflows/weekly-edition.yml",
-    "crons_utc": ["17 20 * * 5", "47 23 * * 5"],
+    "crons_utc": [
+      "17 20 * * 5",
+      "47 23 * * 5"
+    ],
     "why": "Friday 15:17 and 18:47 New York in winter, after Friday's piece usually goes live (about 12:30): GitHub's schedule runs hours late, so it fires twice and the guard (scripts/weekly_edition.py) makes the second firing do nothing once the week's edition draft is on the board."
   },
   "news_window": {
     "days": 7,
-    "ends": {"day": "fri", "time": "12:00", "timezone": "America/New_York"},
+    "ends": {
+      "day": "fri",
+      "time": "12:00",
+      "timezone": "America/New_York"
+    },
     "why": "DESIGN.md section 3, rule 1: an item happened in the seven days to Friday 12:00 New York."
   },
-  "sections": ["opener", "contents", "piece", "news", "pass_it_on", "close"],
+  "sections": [
+    "opener",
+    "contents",
+    "thread",
+    "piece",
+    "numbers",
+    "news",
+    "pass_it_on",
+    "close"
+  ],
   "section_heads": {
     "contents": "In this edition",
-    "news": "Also this week",
+    "pieces": "This week's pieces",
+    "numbers": "The week in numbers",
+    "news": "Also worth knowing",
     "pass_it_on": "Pass it on"
   },
-  "subject": {"min_chars": 30, "max_chars": 70, "rule": "Led by the week's strongest story (decision 4), never by the change of rhythm.",
+  "subject": {
+    "min_chars": 30,
+    "max_chars": 70,
+    "rule": "Led by the week's question, which runs through one of his pieces, never by the loudest news story or the change of rhythm.",
     "prefix": "Brain Food: ",
-    "prefix_ruling": "Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food in its subject line (his words: \"Agreed with Brain Food\"). min_chars and max_chars count the words after the prefix."},
-  "preview_text": {"min_chars": 1, "max_chars": 120},
+    "prefix_ruling": "Ruling (Krish, 2026-12-01): the Saturday email is called Brain Food in its subject line (his words: \"Agreed with Brain Food\"). min_chars and max_chars count the words after the prefix."
+  },
+  "preview_text": {
+    "min_chars": 1,
+    "max_chars": 120
+  },
   "words": {
-    "opener": {"min_sentences": 2, "max_sentences": 4, "max_words": 60},
-    "piece_summary": {"min_words": 50, "max_words": 80},
-    "news_item": {"min_sentences": 1, "max_sentences": 2},
-    "pass_it_on": {"max_sentences": 1},
-    "close": {"max_sentences": 1},
-    "total": {"min_words": 700, "max_words": 1000, "rule": "About five minutes to read. Over the most fails the check; under the least is said as a warning, since a week with one or two live pieces sends with what went live."}
+    "opener": {
+      "min_sentences": 2,
+      "max_sentences": 5,
+      "max_words": 90
+    },
+    "contents": {
+      "min_lines": 3,
+      "max_lines": 6
+    },
+    "thread": {
+      "min_words": 220,
+      "max_words": 400,
+      "question_max_chars": 110,
+      "max_evidence": 4,
+      "rule": "One question a week that runs through at least one of the week's live pieces. The week's news arrives as its evidence, each claim checked against its primary source, in the order: the everyday version of the question, the claim, the evidence with its dates and numbers, the complication or counterweight, what is still unknown. It ends on an open question, never on advice or a lesson."
+    },
+    "piece_summary": {
+      "min_words": 60,
+      "max_words": 110
+    },
+    "numbers": {
+      "min_items": 0,
+      "max_items": 4,
+      "max_words": 130,
+      "rule": "Up to four numbers from the week's checked stories, chosen for who got paid or what it cost, each with who produced it and the words on the source page that carry it, and the week's stories counted by industry from the daily editions (gather counts them, never by hand)."
+    },
+    "news_item": {
+      "min_sentences": 1,
+      "max_sentences": 3
+    },
+    "pass_it_on": {
+      "max_sentences": 1
+    },
+    "close": {
+      "max_sentences": 1
+    },
+    "total": {
+      "min_words": 800,
+      "max_words": 1100,
+      "rule": "About five minutes to read (Krish, 2 Dec 2026: it does not need to be as long as the example). Over the most fails the check; under the least is said as a warning, since a thin week sends what it has."
+    }
   },
   "pieces": {
     "min": 1,
     "max": 3,
-    "days": ["mon", "wed", "fri"],
-    "day_words": {"mon": "Monday", "wed": "Wednesday", "fri": "Friday"},
+    "days": [
+      "mon",
+      "wed",
+      "fri"
+    ],
+    "day_words": {
+      "mon": "Monday",
+      "wed": "Wednesday",
+      "fri": "Friday"
+    },
     "rule": "Only a piece that went live that week. A week with none sends no edition: it holds and asks Krish (DESIGN.md section 1)."
   },
   "news": {
-    "min_items": 6,
-    "max_items": 10,
-    "send_min_items": 4,
-    "per_topic_max": 2,
-    "topics_min": 2,
+    "min_items": 0,
+    "max_items": 8,
+    "send_min_items": 0,
+    "per_topic_max": 3,
+    "topics_min": 1,
     "topics_max": 4,
-    "rule": "Six to ten items, at most two a subsector, in two to four topics (the good-news group counts as one): the week in a few stories a subsector, as the Library's newsletter-weekly-edition lays them out (topic_0 to topic_3; docs/ve/cards/library/PRODUCTION-PLAYBOOK.md). An item whose primary source cannot be found, or does not say what the item says, is dropped, never softened; the edition still goes with at least four (DESIGN.md section 4, What stops a send).",
+    "rule": "The rest of the week's news, in clusters: each group is headed by a question (ending in a question mark) that two or three related stories answer, at most three items a group, or the good-news group, \"Good news\", last, at most two items. Every item is one to three sentences with its primary source. The section shrinks before the edition does: a week with no story that survives the source check sends without it, as long as the question's own evidence holds (the redesign, section 4).",
     "from_hub": {
       "route": "GET /api/board/<Monday>/edition/news",
       "table": "hub_snapshots",
@@ -70,7 +138,7 @@
   },
   "good_news": {
     "topic": "Good news",
-    "max_items": 3,
+    "max_items": 2,
     "from": "the week's Saturday good-news option (the Saturday good-news run's stories, each already checked against its primary source)"
   },
   "links": {
@@ -79,15 +147,34 @@
     "utm_medium": "email",
     "utm_campaign": "weekly",
     "utm_content_pattern": "^edition-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{1,40}$",
-    "places": ["forward", "subscribe", "piece-mon", "piece-wed", "piece-fri", "video-mon", "video-wed", "video-fri", "note"],
+    "places": [
+      "forward",
+      "subscribe",
+      "piece-mon",
+      "piece-wed",
+      "piece-fri",
+      "video-mon",
+      "video-wed",
+      "video-fri",
+      "note"
+    ],
     "rule": "Every link in the weekly edition carries all four tags; utm_content is edition-<the Saturday, YYYY-MM-DD>-<place>. A subscribe link goes to the one page; a piece link goes to the piece's own address with the same four tags.",
     "subscribe_page": "https://home.makeyourmindup.ai/subscribe",
-    "place_of": {"piece": "piece-{day}", "video": "video-{day}", "pass_it_on": "forward"},
+    "place_of": {
+      "piece": "piece-{day}",
+      "video": "video-{day}",
+      "pass_it_on": "forward"
+    },
     "sources_untagged": "A news item's source_url is the primary source exactly as its publisher gives it: a citation, never one of the edition's own links, so it carries no tags."
   },
   "copy": {
-    "never_name": ["Krish", "mind/make", "mindmake", "CTRL"],
-    "rules": "No em dash, no en dash used as a dash, no exclamation mark, British spelling, plain facts, nothing vague or smart, every line makes sense read aloud (Krish, 2026-11-25: \"Copy like that which is vague and smart arse needs to be banned.\"). The opener is unsigned: makeyourmindup never names Krish, mind/make or CTRL.",
+    "never_name": [
+      "Krish",
+      "mind/make",
+      "mindmake",
+      "CTRL"
+    ],
+    "rules": "No em dash, no en dash used as a dash, no exclamation mark, British spelling, plain facts, nothing vague or smart, every line makes sense read aloud (Krish, 2026-11-25: \"Copy like that which is vague and smart arse needs to be banned.\"). The opener is his own, signed, when he has written it (Krish, 26 Nov 2026, growth docs/V5-REBRAND.md section 3: the Saturday email's signed footnote and his own handwritten opener, signed \"Krish\" with his signature, headshot and krishraja.com, and one line that links mindmake.co); the signature block is drawn from his private files by the Substack step and is never in the package's words, so the words still never name him. When he has not written it by the Friday run, the opener is the publication's \"we\", unsigned, and the edition still waits for his press.",
     "copy_lint_surface": "channel_copy"
   },
   "library": {
@@ -112,5 +199,15 @@
     "library": "the v5 Library on main, docs/ve/cards/library/ (newsletter-weekly-edition)",
     "approved": false,
     "rule": "The template is in the v5 Library, whose look Krish locked on 25 Nov 2026. Wiring it into render is the next step, done as part of the v5 Substack branding, which lands before anything sends. Until then the preview is structure only, plain and accessible, real text throughout, and TEMPLATES in scripts/edition/edition.py is empty. approved turns true here only when that wiring lands and the template is registered there; render refuses a template until both hold, and nothing of the template is copied in or invented."
+  },
+  "optional_sections": [
+    "news"
+  ],
+  "signoff": {
+    "rule": "opener.signed is true only when the opener is his own words, given by him; the Substack step then places his signature block (his name, signature, headshot, krishraja.com and one mindmake.co line, from his private files, never committed) after the opener and as the footnote. Nothing of it is in the package.",
+    "assets": "private, never committed (growth docs/V5-REBRAND.md section 3)"
+  },
+  "figures": {
+    "rule": "A figure is a picture that makes one point: a piece's own figure from its live page, or a v5 Library render (newsletter-figure-chart, newsletter-figure-document). Every figure is an https address with alt text that states its point, and that point is also in the words, so the edition reads whole with pictures off. No news photos."
   }
 }

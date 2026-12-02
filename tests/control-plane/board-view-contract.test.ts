@@ -58,15 +58,18 @@ const WHYS: Body = {
   problems: [{ rung: 2, problem: 'Why 2 needs a second source' }],
 }
 
-/** The week's edition (1.35.0), as the Friday run packages it (content-engine-edition/1), cut to one piece and one item. */
+/** The week's edition (1.35.0), as the Friday run packages it (content-engine-edition/2: the week's question and the week
+ *  in numbers, both kept empty of sources here so the frozen view does not move), cut to one piece and one item. */
 const EDITION: Body = {
-  schema: 'content-engine-edition/1', edition_date: '2026-11-21', week_of: WEEK, name: 'makeyourmindup weekly',
+  schema: 'content-engine-edition/2', edition_date: '2026-11-21', week_of: WEEK, name: 'makeyourmindup weekly',
   subject: 'The cheap model got dearer, and who pays for it', preview_text: 'The week\'s piece, then the creative news, checked.',
   checks: { kill_list: 'pass', sources: 'pass', voice: 'pass', words: 312 },
   sections: [
-    { kind: 'opener', text: 'This week we followed one price. Here it is.' },
+    { kind: 'opener', text: 'This week we followed one price. Here it is.', signed: false },
     { kind: 'contents', lines: ['Monday: who pays when the cheap model gets dearer.', 'Also: music.'] },
+    { kind: 'thread', question: 'Who pays when the cheap model gets dearer?', paragraphs: ['One price moved. Who pays?'], pieces: ['mon'], evidence: [], figure: null },
     { kind: 'piece', day: 'mon', label: 'Monday: who pays', title: 'Piece 8287. It says one thing.', summary: 'A summary.', url: 'https://example.org/p/mon', video_url: null, cover: { url: 'https://example.org/c.png', alt: 'A cover.' } },
+    { kind: 'numbers', items: [], counts: { stories: 1, by_industry: [{ industry: 'Music', stories: 1 }] }, card: null },
     { kind: 'news', groups: [{ topic: 'Music', items: [{ text: 'A label licensed its catalogue.', source_name: 'Example Records', source_url: 'https://example.org/records', quote: 'We licensed it.', checked_at: '2026-11-20T15:00:00Z' }] }] },
     { kind: 'pass_it_on', text: 'Forward it to one person.', url: 'https://home.makeyourmindup.ai/subscribe' },
     { kind: 'close', text: 'That is the week.' },

@@ -1,24 +1,68 @@
 {
-  "_about": "A fixture draft of the weekly edition (content-engine-edition/1) for Saturday 14 Nov 2026, the dry run's week (decision 10), written by hand for tests/edition_test.py. The three pieces are the week's real ones, summarised here in our own words from the repository's records; every news item, source, address and quote is invented (example.org), never a real report. Not a package: _about is not a key of the contract, so the tests drop it first.",
-  "schema": "content-engine-edition/1",
+  "_about": "A fixture draft of the weekly edition (content-engine-edition/2) for Saturday 14 Nov 2026, the dry run's week (decision 10), written by hand for tests/edition_test.py. The three pieces are the week's real ones, summarised here in our own words from the repository's records; every news item, number, source, address and quote is invented (example.org), never a real report. Format 2 (Ruling, Krish, 2026-12-02): the week's question runs through the pieces with the news as its evidence. Not a package: _about is not a key of the contract, so the tests drop it first.",
+  "schema": "content-engine-edition/2",
   "edition_date": "2026-11-14",
   "week_of": "2026-11-09",
   "name": "makeyourmindup weekly",
-  "subject": "Brain Food: Who got paid when an AI app went bust, and a UK number two",
-  "preview_text": "The week's three pieces, then the creative news worth knowing, each item checked against its source.",
+  "subject": "Brain Food: Who gets paid when AI helps make the work?",
+  "preview_text": "Three deals each counted something different. Our pieces show why the count decides who gets paid.",
   "sections": [
     {
       "kind": "opener",
-      "text": "This week we followed the money in three places: an AI app that went bust, a hit song with AI in its credits, and a workplace that ranked staff by how much AI they used. Below are the three pieces, then the news from the creative industries, each item checked against its source."
+      "signed": false,
+      "text": "This week a record label, a group of songwriters and a games studio each put a price on work that AI helps make, and each chose something different to count. Our three pieces show why the thing you count decides who gets paid. Below is the week's question, then the pieces, the week in numbers and the rest of the news, each item checked against its source."
     },
     {
       "kind": "contents",
       "lines": [
-        "Monday: who walked away with the money when an AI app millions loved went bust.",
-        "Wednesday: how a Reiki master came to write a UK number two with an AI music app.",
-        "Friday: what happened when staff were ranked by how much AI they used.",
-        "Also: music, film and TV, gaming, and three pieces of good news."
+        "The week's question: who gets paid when AI helps make the work, with three new deals as the evidence.",
+        "This week's pieces: an AI app that went bust, a UK number two, and staff ranked by their AI use.",
+        "The week in numbers, from the stories we checked.",
+        "Also: who directs the pictures when AI draws them, and two pieces of good news."
       ]
+    },
+    {
+      "kind": "thread",
+      "question": "Who gets paid when AI helps make the work?",
+      "pieces": [
+        "mon",
+        "wed",
+        "fri"
+      ],
+      "paragraphs": [
+        "A song reached number two in the UK this year, and one of its writers started it with her own lyrics and an AI music app. Once the money comes in, somebody has to decide what each part of that work was worth.",
+        "Three deals this week each answered that in a different way. Example Records will be paid on every track an AI music app makes in its style, and says its artists share the fee. Example Songwriters published the fixed fee it wants each time one of its members' songs is used to train a model, and members can sign up to collect it from January. Demo Games pays each actor whose licensed voice its minor characters speak, for every line.",
+        "Each deal counts something: tracks made, songs used in training, lines spoken. Monday's piece shows what is left when the count is all there is. When Character.AI went bust, Google had already paid a reported $2.7 billion to use its technology, and the lawsuits stayed with what was left of the company.",
+        "Friday's piece adds a caution about counts themselves. Staff ranked by how much AI they used soon used more of it, a lot of it on nothing. A fee for every track or every line pays for volume, which is easy to count, and says little about whose work made the track worth hearing.",
+        "None of the three deals says yet how a share is split when a person and a model both shape the same song, as Wednesday's piece found they did. If the count decides the pay, which part of the work will people start making more of?"
+      ],
+      "evidence": [
+        {
+          "text": "Example Records agreed to licence its back catalogue to an AI music app, and is paid on every track the app makes in the label's style. The label says this is the first deal of its kind it has signed, and that its artists share the fee.",
+          "source_name": "Example Records",
+          "source_url": "https://example.org/records/news/ai-licence",
+          "quote": "We have licensed our catalogue to an AI music app, paid on every track it makes in our style.",
+          "checked_at": "2026-11-13T15:10:00Z"
+        },
+        {
+          "text": "Example Songwriters, a group of working songwriters in London, asked AI companies for a fixed fee each time one of its members' songs is used to train a model. It published the rate it wants on its own site and says its members can sign up to collect it from January.",
+          "source_name": "Example Songwriters",
+          "source_url": "https://example.org/songwriters/training-rate",
+          "quote": "We ask for a fixed fee each time a member's song is used to train a model, at the rate set out below.",
+          "checked_at": "2026-11-13T15:20:00Z"
+        },
+        {
+          "text": "Demo Games shipped a game whose minor characters speak with AI voices made from actors who licensed them for it. Each actor is paid a fee for every line, at rates the studio published in its announcement.",
+          "source_name": "Demo Games",
+          "source_url": "https://example.org/demo-games/voices",
+          "quote": "Every actor is paid for every line their licensed voice speaks.",
+          "checked_at": "2026-11-13T15:30:00Z"
+        }
+      ],
+      "figure": {
+        "url": "https://example.org/makeyourmindup/figures/edition-what-each-deal-counts.png",
+        "alt": "What each deal counts: tracks made for the label, songs used in training for the songwriters, lines spoken for the actors."
+      }
     },
     {
       "kind": "piece",
@@ -31,6 +75,10 @@
       "cover": {
         "url": "https://example.org/makeyourmindup/covers/mon.png",
         "alt": "The Monday cover: the app's logo on an empty office chair."
+      },
+      "figure": {
+        "url": "https://example.org/makeyourmindup/figures/mon-who-got-paid.png",
+        "alt": "Where the money went when the app went bust: the payment to use its technology went before the collapse, and the claims stayed with what was left."
       }
     },
     {
@@ -44,7 +92,8 @@
       "cover": {
         "url": "https://example.org/makeyourmindup/covers/wed.png",
         "alt": "The Wednesday cover: a chart position, number two, over a phone playing a short video."
-      }
+      },
+      "figure": null
     },
     {
       "kind": "piece",
@@ -57,52 +106,69 @@
       "cover": {
         "url": "https://example.org/makeyourmindup/covers/fri.png",
         "alt": "The Friday cover: a leaderboard of names beside a rat's tail."
+      },
+      "figure": {
+        "url": "https://example.org/makeyourmindup/figures/fri-count-becomes-goal.png",
+        "alt": "A count becomes the goal: AI use rose once staff were ranked by it, while the work it was meant to help did not."
       }
+    },
+    {
+      "kind": "numbers",
+      "items": [
+        {
+          "figure": "£40",
+          "text": "Demo Games pays each actor £40 for every 100 lines their licensed voice speaks, according to its announcement.",
+          "source_name": "Demo Games",
+          "source_url": "https://example.org/demo-games/voices",
+          "quote": "Each actor is paid £40 for every 100 lines their licensed voice speaks.",
+          "checked_at": "2026-11-13T15:30:00Z"
+        },
+        {
+          "figure": "7 days",
+          "text": "Sample Animation says storyboarding one episode now takes seven days, down from ten, and its artists still draw over every board.",
+          "source_name": "Sample Animation",
+          "source_url": "https://example.org/sample-animation/storyboards",
+          "quote": "Storyboarding an episode now takes 7 days, down from 10.",
+          "checked_at": "2026-11-13T15:20:00Z"
+        }
+      ],
+      "counts": {
+        "stories": 9,
+        "by_industry": [
+          {
+            "industry": "Music",
+            "stories": 3
+          },
+          {
+            "industry": "Film & TV",
+            "stories": 1
+          },
+          {
+            "industry": "Gaming",
+            "stories": 2
+          },
+          {
+            "industry": "Sport",
+            "stories": 1
+          },
+          {
+            "industry": "Publishing & Media",
+            "stories": 1
+          },
+          {
+            "industry": "Art & Design",
+            "stories": 1
+          }
+        ]
+      },
+      "card": null
     },
     {
       "kind": "news",
       "groups": [
         {
-          "topic": "Music",
+          "topic": "Who directs the pictures when AI draws them?",
           "items": [
-            {
-              "text": "Example Records agreed to licence its back catalogue to an AI music app, and is paid on every track the app makes in the label's style. The label says this is the first deal of its kind it has signed, and that its artists share the fee.",
-              "source_name": "Example Records",
-              "source_url": "https://example.org/records/news/ai-licence",
-              "quote": "We have licensed our catalogue to an AI music app, paid on every track it makes in our style.",
-              "checked_at": "2026-11-13T15:10:00Z"
-            },
-            {
-              "text": "Example Songwriters, a group of working songwriters in London, asked AI companies for a fixed fee each time one of its members' songs is used to train a model. It published the rate it wants on its own site and says its members can sign up to collect it from January.",
-              "source_name": "Example Songwriters",
-              "source_url": "https://example.org/songwriters/training-rate",
-              "quote": "We ask for a fixed fee each time a member's song is used to train a model, at the rate set out below.",
-              "checked_at": "2026-11-13T15:20:00Z"
-            }
-          ]
-        },
-        {
-          "topic": "Film & TV",
-          "items": [
-            {
-              "text": "Sample Animation says an AI tool cut the time it takes to storyboard one episode from ten days to seven. Its own artists still draw over every board before it goes to the director.",
-              "source_name": "Sample Animation",
-              "source_url": "https://example.org/sample-animation/storyboards",
-              "quote": "Storyboarding an episode now takes seven days, down from ten.",
-              "checked_at": "2026-11-13T15:20:00Z"
-            }
-          ]
-        },
-        {
-          "topic": "Gaming",
-          "items": [
-            {
-              "text": "Demo Games shipped a game whose minor characters speak with AI voices made from actors who licensed them for it. Each actor is paid a fee for every line, at rates the studio published in its announcement.",
-              "source_name": "Demo Games",
-              "source_url": "https://example.org/demo-games/voices",
-              "quote": "Every actor is paid for every line their licensed voice speaks.",
-              "checked_at": "2026-11-13T15:30:00Z"
-            },
             {
               "text": "Example Studio hired six artists to direct the concept art its AI tools make for its next game. The studio says every picture that ships in the game is chosen and finished by one of the six.",
               "source_name": "Example Studio",
@@ -128,13 +194,6 @@
               "source_url": "https://example.org/bakery/results",
               "quote": "In three months we threw away 20 per cent less bread.",
               "checked_at": "2026-11-13T16:05:00Z"
-            },
-            {
-              "text": "Three village choirs used an AI tool to keep time while they rehearsed together over video calls, and sang their first joint concert in November.",
-              "source_name": "Example Choirs",
-              "source_url": "https://example.org/choirs/valley",
-              "quote": "Three choirs rehearsed together online and sang as one in November.",
-              "checked_at": "2026-11-13T16:10:00Z"
             }
           ]
         }

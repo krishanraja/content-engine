@@ -1,6 +1,6 @@
 ---
 name: weekly-edition
-description: Draft Brain Food, the one email a week that sends on Saturday at 08:00 New York, from the week's live Monday, Wednesday and Friday pieces and six to ten creative-industry news items, each checked against its primary source, then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
+description: Draft Brain Food, the one email a week that sends on Saturday at 08:00 New York, in format 2 (one question a week that runs through the week's live Monday, Wednesday and Friday pieces with the week's creative-industry news as its evidence, then the pieces with their figures, the week in numbers and the rest of the news in clusters, every claim checked against its primary source), then check, render and package it for Krish's one press, Approve for send, on the Saturday card. Use when the Friday weekly edition run fires in GitHub Actions, or when Krish asks to draft or redraft a week's edition. It proposes; it never sends, schedules or publishes.
 ---
 
 # The weekly edition
@@ -13,8 +13,11 @@ growth's Substack step builds the Substack draft from the package and schedules 
 package's sha256. You draft it. Nothing you do sends, schedules, publishes, posts or spends.
 
 Every setting is a row in `config/weekly-edition.json` (sections, word budgets, news counts, link tags, the library
-folder, the press); the topic heads are the hub's subsectors in `config/hub-sources.json`, read by key. The tool is
-`python3 scripts/edition/edition.py` (gather, link, check, render, package). Read both files once before you start.
+folder, the press); the industries are the hub's subsectors in `config/hub-sources.json`, read by key. The tool is
+`python3 scripts/edition/edition.py` (gather, link, check, render, package). Since 2 Dec 2026 the edition is format 2
+(Ruling, Krish, 2026-12-02: "Go but switch over now"): read `.agents/skills/weekly-edition/references/format-2.md`
+whole before you write; it says
+how each section is written, the pictures and what to do when the week goes wrong.
 
 ## The walls
 
@@ -52,17 +55,17 @@ folder, the press); the topic heads are the hub's subsectors in `config/hub-sour
    his Cold Ideas and Inspo folder that week, which the Friday run cannot read (no Drive connector there): say so in the
    done report. A candidate is where an item may come from, never its source.
 
-3. **Choose the items.** An item goes in only when all five hold (DESIGN.md section 3):
-   1. it happened in the seven days to Friday 12:00 New York;
-   2. it sits in one of the hub's subsectors, never on the beat's avoid list (governance, regulation, security,
-      privacy, and enterprise productivity with no creative angle);
-   3. it names one concrete thing: a company, a deal, a number, a product or a person;
-   4. a reader in those industries would decide, buy, say or do something differently for knowing it;
-   5. it is not one of the week's own pieces.
-   Aim for six to ten, at most two a subsector. The economics of AI inside these sectors stays in: who gets paid,
-   what it costs, who wins.
+3. **Find the week's question, then its evidence** (`references/format-2.md`, "The order of work"). The question runs
+   through at least one of the week's live pieces; choose it by how well it fits the pieces, never by how loud the news
+   was or what Krish approved before. A news item may be evidence, a number or a cluster item only when all five hold
+   (DESIGN.md section 3): it happened in the seven days to Friday 12:00 New York; it sits in one of the hub's subsectors,
+   never on the beat's avoid list (governance, regulation, security, privacy, and enterprise productivity with no
+   creative angle); it names one concrete thing (a company, a deal, a number, a product or a person); a reader in those
+   industries would decide, buy, say or do something differently for knowing it; and it is not one of the week's own
+   pieces.
 
-4. **Check each item against its primary source, the same day.** The primary source is the company's own
+4. **Check every claim against its primary source, the same day**: the question's evidence, each number and each
+   cluster item. The primary source is the company's own
    announcement, the filing, the court record, the dataset or the official statement, never only an article about it.
    Find it (web search finds the page; a hub candidate's `report_url` is the report the hub read), open it with web
    fetch and read it. Record:
@@ -72,37 +75,26 @@ folder, the press); the topic heads are the hub's subsectors in `config/hub-sour
    - `checked_at`: when you read it (ISO 8601, with its zone).
    An item whose primary source cannot be found, or does not say what the item says, is **dropped, never softened**,
    and named with its reason in the done report. The good-news stories were checked when they were found, often two
-   weeks ago: check each again on its own page. The edition still sends with four items; with fewer than four it
-   holds: report `blocked` with the count and stop.
+   weeks ago: check each again on its own page. Fewer stories shrink the clusters, never the edition: it sends as long as
+   the question's own claims hold.
 
 5. **Write the draft**, `docs/plans/<Monday>-week/edition/edition.json`, in the contract's shape
-   (`content-engine-edition/1`), section by section (DESIGN.md section 2):
-   - `opener`: two to four plain sentences, at most 60 words, on what the week was about, in the publication's "we".
-   - `contents`: one line per piece, then one line starting "Also" that names the news topics.
-   - `piece`, one per live piece, in day order: `label` is the day and its question ("Monday: who gets paid");
-     `title` is the piece's own approved title as its record has it; `summary` is 50 to 80 words that say the facts
-     plainly and leave the landing for the piece; `cover` is the piece's own cover picture (the `og:image` its live page
-     carries, else its video's thumbnail; never a picture from anywhere else) with plain alt text; `url` and
-     `video_url` are the piece's live addresses from `gathered.json`, each made with
-     `python3 scripts/edition/edition.py link <address> --date <Saturday> --place piece-<day>` (and `video-<day>`);
-     `video_url` is null when the piece has no video.
-   - `news`: two to four groups (the good-news group counts as one; the Library's template has four topic places),
-     under the topic heads in `gathered.json` `heads`, in that order, at most two items a subsector, each
-     item one or two sentences
-     with its source fields; the good-news group, "Good news", last, at most three items.
-   - `pass_it_on`: one sentence asking the reader to forward the edition to one person in their industry; its `url`
-     is `python3 scripts/edition/edition.py link https://home.makeyourmindup.ai/subscribe --date <Saturday> --place forward`.
-   - `close`: one line.
-   - `subject`: "Brain Food: " then 30 to 70 characters, led by the week's strongest story; `preview_text`:
-     up to 120 characters.
+   (`content-engine-edition/2`): `opener`, `contents`, `thread`, one `piece` a live piece, `numbers`, `news` (optional),
+   `pass_it_on`, `close`, each written as `references/format-2.md` says. Links are made only with
+   `python3 scripts/edition/edition.py link <address> --date <Saturday> --place <place>` (`piece-<day>`, `video-<day>`,
+   `forward`); a source address is the primary source exactly as published, untagged. `numbers.counts` is copied from
+   `gathered.json` `week_counts`. `subject`: "Brain Food: " then 30 to 70 characters, led by the week's question;
+   `preview_text`: up to 120 characters.
    The voice (approved taste, voice lane): plain facts, nothing vague or smart (Krish, 2026-11-25: "Copy like that
-   which is vague and smart arse needs to be banned."), every line makes sense read aloud, names the real thing and uses
-   no insider shorthand. No em dash, no en dash used as a dash, no exclamation mark, British spelling. The tone is the
-   beat's own: what AI lets makers, performers and the businesses around them do, earn and express.
+   which is vague and smart arse needs to be banned."), every line makes sense read aloud, names the real thing, uses
+   no insider shorthand, and headings hold the finding back as a question. No em dash, no en dash used as a dash, no
+   exclamation mark, British spelling. The tone is the beat's own: what AI lets makers, performers and the businesses
+   around them do, earn and express.
 
 6. **Check.** `python3 scripts/edition/edition.py check docs/plans/<Monday>-week/edition/edition.json --date <Saturday>`.
    Fix every problem it names (section order, word budgets, the four link tags and their place, every item's source
-   fields, the copy rules, the copy lint and the publication's kill list) and run it again until it is clean. Never cut
+   fields, the question's shape, the numbers against their quotes, the pictures' alt text, the copy rules, the copy lint
+   and the publication's kill list) and run it again until it is clean. Never cut
    a fact to fit a word budget: cut a sentence. Say each warning in the done report.
 
 7. **Render and read it.** `python3 scripts/edition/edition.py render docs/plans/<Monday>-week/edition/edition.json --out docs/plans/<Monday>-week/edition/edition.preview.html`,
@@ -118,7 +110,7 @@ folder, the press); the topic heads are the hub's subsectors in `config/hub-sour
    its preview again from the draft, and files both into that library folder, and the live board's Saturday card shows
    the edition, its preview and **Approve for send** at its next read. In a session Krish started on his own computer,
    `python3 scripts/post-pack/send.py docs/plans/<Monday>-week/edition/pack` files it. Then report `done` on Saturday's
-   card: the subject, the sha256, how many pieces and news items, every item dropped and why, and each warning.
+   card: the subject, the week's question, the sha256, how many pieces and checked claims, every item dropped and why, every fallback that fired, and each warning.
 
 ## After his press
 
