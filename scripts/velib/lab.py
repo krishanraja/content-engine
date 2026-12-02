@@ -731,6 +731,10 @@ def _override_problem(path: str, value) -> str | None:
         'style.captions.placement': lambda v: v in PLACEMENTS,
         'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
         'style.energy': lambda v: v in ('calm', 'medium', 'high'),
+        'style.layout.one_typeface': lambda v: v is True,
+        # The plate look a generated plate is made in (config/ve/plate-looks.json; 1 Dec 2026), so the harmony rules see it.
+        'style.plates': lambda v: isinstance(v, dict) and set(v) == {'look', 'reason'}
+        and v['look'] in load_json(CONFIG / 'plate-looks.json')['looks'],
     }
     if path not in checks:
         return f'{path} is not a spec path the looks route sets ({", ".join(checks)})'
@@ -795,6 +799,16 @@ def check_looks(cfg: dict | None = None) -> list[str]:
             faults.append(f'{look_id}: takes is a list of take ids from looks.takes, not {item.get("takes")!r}')
         if item.get('devices') not in (None, False):
             faults.append(f'{look_id}: devices is false (every device off the cut) or absent, not {item["devices"]!r}')
+        faults += [f'{look_id}: {p}' for p in motion_problems(item)]
+        theme = override.get('style.captions.theme')
+        if override.get('style.layout.one_typeface') and theme:
+            from .compile import caption_families  # noqa: PLC0415
+            try:
+                families = caption_families(theme)
+            except ValueError as error:
+                families = [str(error)]
+            if len(families) > 1:
+                faults.append(f'{look_id}: one_typeface, but the caption theme {theme} is designed on {", ".join(families)}')
         world = item.get('world')
         if world is not None and not (isinstance(world, dict) and set(world) == {'beat', 'text', 'at_w'}
                                       and isinstance(world['at_w'], int) and 1 <= len(str(world['text'])) <= 4):
@@ -807,6 +821,97 @@ def check_looks(cfg: dict | None = None) -> list[str]:
             if known is None or sample.get('id') not in known():
                 faults.append(f'{look_id}: sample {sample!r} is not a staging, finish or caption style the catalogue lists')
     return faults
+
+
+MOTION_KEYS = {'beat', 'objects', 'events', 'datasets'}
+CUTAWAY_KEYS = {'beat', 'from_w', 'to_w', 'key_w', 'point', 'objects', 'events', 'assets'}
+
+
+def motion_problems(item: dict) -> list[str]:
+    """What is wrong with a look's `motion` (one live device on one beat, changing on its words) or `cutaway` (a beat cut out
+    of one of the take's beats for a 1 to 3 s full-frame plate): at most one object, verbs its device draws
+    (config/ve/devices.json), every event on the objects it names, inside its words; nothing else."""
+    out = []
+    verbs = load_json(CONFIG / 'devices.json')['devices']
+    for key, allowed in (('motion', MOTION_KEYS), ('cutaway', CUTAWAY_KEYS)):
+        block = item.get(key)
+        if block is None:
+            continue
+        if not isinstance(block, dict) or not set(block) <= allowed or 'beat' not in block:
+            out.append(f'{key} is {{{", ".join(sorted(allowed))}}}')
+            continue
+        objects = block.get('objects') or []
+        if len(objects) != 1:
+            out.append(f'{key} puts back exactly one device (one on screen at a time), not {len(objects)}')
+        names = {o.get('obj'): o.get('device') for o in objects if isinstance(o, dict)}
+        for o in objects:
+            if o.get('device') not in verbs:
+                out.append(f'{key}: device {o.get("device")!r} is not in config/ve/devices.json')
+        low, high = (block.get('from_w'), block.get('to_w')) if key == 'cutaway' else (None, None)
+        if key == 'cutaway' and not (isinstance(low, int) and isinstance(high, int) and low <= high):
+            out.append('cutaway: from_w and to_w are the phrase\'s first and last word')
+        if key == 'cutaway' and not (block.get('key_w') and all(isinstance(k, int) and low <= k <= high for k in block['key_w'])):
+            out.append('cutaway: key_w names words of its own phrase')
+        for e in block.get('events') or []:
+            device = names.get(e.get('obj'))
+            if device is None:
+                out.append(f'{key}: event on {e.get("obj")!r}, which is not its object')
+            elif e.get('verb') not in verbs.get(device, {}).get('verbs', []):
+                out.append(f'{key}: {device} does not draw verb {e.get("verb")!r}')
+            if key == 'cutaway' and isinstance(low, int) and isinstance(high, int) and not low <= e.get('at_w', -1) <= high:
+                out.append(f'cutaway: event at word {e.get("at_w")} is outside its phrase {low}-{high}')
+    if item.get('motion') and item.get('cutaway'):
+        out.append('a look has motion or a cutaway, not both (one device on screen at a time)')
+    return out
+
+
+def _put_back(trial: dict, beat_id: str, block: dict) -> None:
+    """Put one look's own device on a beat: its object (persisting on that beat only), its dataset and its events."""
+    for obj in block['objects']:
+        trial.setdefault('objects', []).append({**json.loads(json.dumps(obj)), 'persist': {'from_beat': beat_id, 'to_beat': beat_id}})
+    for dataset in block.get('datasets') or []:
+        trial.setdefault('datasets', []).append(json.loads(json.dumps(dataset)))
+    # A generated plate the device draws (a cutaway's scene_plate): its asset record, with its tool, job and sha256, so
+    # compile's generated-plate rule checks it like any piece's.
+    for asset in block.get('assets') or []:
+        trial.setdefault('assets', []).append(json.loads(json.dumps(asset)))
+
+
+def apply_motion(trial: dict, beats: list[dict], block: dict, look_id: str) -> None:
+    """`motion`: the beat shows the look's one device, changing state on the words its events name (data only from his own
+    words: the producer label says so)."""
+    beat = next((b for b in beats if b.get('id') == block['beat']), None)
+    if beat is None:
+        raise ValueError(f'{look_id}: motion.beat {block["beat"]!r} is not a beat of the cut')
+    beat['uses'] = [o['obj'] for o in block['objects']]
+    beat['events'] = json.loads(json.dumps(block.get('events') or []))
+    _put_back(trial, beat['id'], block)
+
+
+def apply_cutaway(trial: dict, beats: list[dict], block: dict, look_id: str) -> None:
+    """`cutaway`: the phrase from_w..to_w of one beat becomes a beat of its own with shot `cutaway` (kit/cutaway.tsx), the
+    words before and after it staying on his face; its one device and events, its lock-up's key words."""
+    index = next((i for i, b in enumerate(beats) if b.get('id') == block['beat']), None)
+    if index is None:
+        raise ValueError(f'{look_id}: cutaway.beat {block["beat"]!r} is not a beat of the cut')
+    beat = beats[index]
+    lo, hi = block['from_w'], block['to_w']
+    span = beat['span']
+    if not span['from_w'] < lo <= hi <= span['to_w']:
+        raise ValueError(f'{look_id}: the cutaway {lo}-{hi} is not inside beat {beat["id"]}\'s words after its first')
+    away = {k: v for k, v in beat.items() if k not in ('uses', 'events', 'shot', 'world', 'span', 'id', 'point', 'plate')}
+    away.update(id=f'{beat["id"]}-away', span={'from_w': lo, 'to_w': hi}, shot='cutaway', plate={'source': 'none'},
+                point=block.get('point') or f'cutaway on his words {lo}-{hi}', cutaway={'key_w': list(block['key_w'])},
+                uses=[o['obj'] for o in block['objects']], events=json.loads(json.dumps(block.get('events') or [])))
+    before = {**beat, 'span': {'from_w': span['from_w'], 'to_w': lo - 1}}
+    parts = [before, away]
+    if hi < span['to_w']:
+        after = {**json.loads(json.dumps(beat)), 'id': f'{beat["id"]}-back', 'span': {'from_w': hi + 1, 'to_w': span['to_w']}}
+        after.pop('events', None)
+        after.pop('uses', None)
+        parts.append(after)
+    beats[index:index + 1] = parts
+    _put_back(trial, away['id'], block)
 
 
 def set_path(doc: dict, path: str, value) -> None:
@@ -878,6 +983,12 @@ def look_spec(spec: dict, item: dict, take: dict | None = None) -> dict:
         strip_devices(trial, [beat])
     if item.get('devices') is False:
         strip_devices(trial, beats)
+    if item.get('motion'):
+        strip_devices(trial, beats)
+        apply_motion(trial, beats, item['motion'], item['id'])
+    if item.get('cutaway'):
+        strip_devices(trial, beats)
+        apply_cutaway(trial, beats, item['cutaway'], item['id'])
     for key in REASONED:
         if isinstance(style.get(key), dict) and not style[key].get('reason'):
             style[key]['reason'] = LOOK_REASON

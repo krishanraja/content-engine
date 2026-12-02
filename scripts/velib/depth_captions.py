@@ -56,15 +56,90 @@ def clean(text) -> str:
     return re.sub(r'[,.;:]+$', '', str(text))   # captions/kit.ts clean
 
 
-def face_text(face: str, text: str) -> str:
-    return text if face == 'fraunces_italic' else text.upper()
+def said_case(text: str) -> str:
+    """A word as the caption face sets it: lower case, an acronym ("AI") and "I" keeping their capitals
+    (captions/styles/outfit-quiet.tsx quietCase)."""
+    word = clean(text)
+    letters = re.sub(r"[^A-Za-z0-9']", '', word)
+    if re.fullmatch(r"[A-Z0-9]{2,}[a-z']*", letters) or re.match(r"I($|')", word):
+        return word
+    return word.lower()
+
+
+def face_text(face: str, text: str, cfg: dict | None = None) -> str:
+    if face == 'fraunces_italic':
+        return text
+    case = ((cfg or settings())['faces'].get(face) or {}).get('case')
+    if case == 'said':
+        return ' '.join(said_case(w) for w in text.split(' '))
+    return text.upper()
+
+
+def role_face(theme: str, role_key: str, cfg: dict | None = None) -> str:
+    """The face a theme sets a role in: its theme_faces entry, else the role's own."""
+    cfg = cfg or settings()
+    return ((cfg.get('theme_faces') or {}).get(theme) or {}).get(role_key) or cfg['roles'][role_key]['face']
+
+
+# The hero score of captions/kit.ts heroScore, word for word, so compile and the renderer pick the same key word.
+_STOP = set(('the a an and or but of to in on at for with from by as it its is was are were be been being have has had '
+             'should would could will can may might must do does did they them their we our you your i me my he she his her him '
+             'that this these those there here just so very really then than if when what which who how about into over up down '
+             'out all some any more most much many also too even still only').split())
+_REVERSAL = re.compile(r"n't$|^(no|never|not|none|nothing|nobody|without|instead|yet)$", re.I)
+
+
+def hero_score(texts: list[str], swipe_index: int | None, i: int) -> int:
+    raw = clean(texts[i])
+    w = raw.lower()
+    s = 0
+    stop = w in _STOP
+    if re.search(r'\d', raw):
+        s += 5
+    elif not stop and len(w) >= 4:
+        s += 2
+    if _REVERSAL.search(w):
+        s += 5
+    if swipe_index == i:
+        s += 2
+    if len(raw) <= 10:
+        s += 1
+    if stop and not _REVERSAL.search(w):
+        s -= 3
+    return s
+
+
+def hero(texts: list[str], swipe_index: int | None = None) -> int:
+    """captions/kit.ts hero: the highest score of 4 or more, the later word on a tie; -1 when none."""
+    best, best_score = -1, -10 ** 9
+    for i in range(len(texts)):
+        score = hero_score(texts, swipe_index, i)
+        if score >= 4 and score >= best_score:
+            best, best_score = i, score
+    return best
+
+
+def key_word(texts: list[str], swipe_index: int | None = None) -> int:
+    """The page's key word (outfit-quiet quietKey): its emphasis, else its hero, else -1."""
+    if swipe_index is not None and 0 <= swipe_index < len(texts):
+        return swipe_index
+    return hero(texts, swipe_index)
+
+
+def never_behind(texts: list[str], swipe_index: int | None = None) -> set[int]:
+    """The words never set behind his head: the key word and any word with a digit (depth-captions.json key_never_behind)."""
+    out = {i for i, t in enumerate(texts) if re.search(r'\d', t)}
+    k = key_word(texts, swipe_index)
+    if k >= 0:
+        out.add(k)
+    return out
 
 
 def text_width(face: str, text: str, size: float, tracking_em: float = 0.0, cfg: dict | None = None) -> float:
     cfg = cfg or settings()
     spec = cfg['faces'][face]
     table = metrics()[spec['metrics']]
-    shown = face_text(face, text)
+    shown = face_text(face, text, cfg)
     per = sum(table.get(ch, 560) for ch in shown) / 1000 * spec.get('italic_scale', 1.0)
     return per * size + tracking_em * size * max(0, len(shown) - 1)
 
@@ -78,6 +153,11 @@ def split(theme: str, texts: list[str], swipe_index: int | None = None) -> dict[
         return {}
     if theme == 'depth-split':
         cut = math.ceil(n / 2)
+        if settings().get('key_never_behind'):
+            # The key word and any number are never behind him: the cut moves left of the first of them.
+            kept = never_behind(texts, swipe_index)
+            if kept:
+                cut = min(cut, min(kept))
         return {k: v for k, v in (('behind', list(range(cut))), ('front', list(range(cut, n)))) if v}
     if theme == 'depth-dek':
         return {k: v for k, v in (('behind', list(range(n - 1))), ('hero', [n - 1])) if v}
@@ -155,6 +235,40 @@ def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, he
                 box = _box(x_for(w), lifted_bottom - h, w, h)
         return box, size
 
+    def spans_of(face_key, idx, box, size):
+        """(word, x0, x1) of each word of a line set in its box, from the face's advance widths."""
+        out_spans, x = [], box['left']
+        space = text_width(face_key, ' ', size, 0.0, cfg)
+        for i in idx:
+            w = text_width(face_key, words[i], size, 0.0, cfg)
+            out_spans.append((words[i], x, x + w))
+            x += w + space
+        return out_spans
+
+    def behind_line(face_key, idx):
+        """The line behind him, clear space first (depth-captions.json clear_gap_px; Krish, 30 Nov 2026: "considering how
+        much space there is to work with"): fully above his hair when it fits there at min_size or more; else its bottom
+        a little onto his hair (max_edge_overlap); else down to his eye line; the last two only when the keep-out's
+        behind rule, per word, lets it. None when no place reads, and the page then goes in front."""
+        role = roles_cfg['behind']
+        text = ' '.join(words[i] for i in idx)
+        gap, edge = cfg.get('clear_gap_px', 16), cfg.get('max_edge_overlap', 0.0)
+        bottoms = [('clear', head['top'] - gap), ('edge', None), ('eye', eye - role['eye_gap_px'])]
+        for kind, bottom in bottoms:
+            if kind == 'edge':
+                probe = _fit(face_key, text, role, aspect, usable, cfg, (head['top'] - safe_top) / role['line_height'])
+                bottom = head['top'] + edge * probe * role['line_height']
+            size = _fit(face_key, text, role, aspect, usable, cfg, (bottom - safe_top) / role['line_height'])
+            if size < role['min_size'][aspect]:
+                continue
+            w, h = text_width(face_key, text, size, 0.0, cfg), size * role['line_height']
+            box = _box(x_for(w), bottom - h, w, h)
+            if kind == 'clear' or behind_ok is None:
+                return box
+            if behind_ok(_tuple(box), spans_of(face_key, idx, box, size)) is None:
+                return box
+        return None
+
     def low(role_key, face_key, idx):
         """A line in front, lower: under his chin, over his chest."""
         role = roles_cfg[role_key]
@@ -168,14 +282,52 @@ def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, he
         w, h = text_width(face_key, text, size, 0.0, cfg), size * role['line_height']
         return _box(x_for(w), top, w, h)
 
+    def lockup_above(idx_b, idx_f):
+        """depth-split as one lock-up (Krish, 1 Dec 2026: "I dont like it when different parts of a sentence are
+        physically so far apart from one another"): the behind half and the front half stacked, max_line_gap_px apart,
+        both in the clear space above his hair. None when they do not both fit there at their roles' min sizes."""
+        rb, rf = roles_cfg['behind'], roles_cfg['front']
+        fb, ff = role_face(theme, 'behind', cfg), role_face(theme, 'front', cfg)
+        tb, tf = ' '.join(words[i] for i in idx_b), ' '.join(words[i] for i in idx_f)
+        bottom = head['top'] - cfg.get('clear_gap_px', 16)
+        room = bottom - safe_top
+        sb = _fit(fb, tb, rb, aspect, usable, cfg)
+        sf = _fit(ff, tf, rf, aspect, usable, cfg)
+        gap = cfg['max_line_gap_px'][aspect]
+        tall = sb * rb['line_height'] + gap + sf * rf['line_height']
+        if tall > room:
+            scale = (room - gap) / max(1e-6, tall - gap)
+            sb, sf = sb * scale, sf * scale
+        if sb < rb['min_size'][aspect] or sf < rf['min_size'][aspect]:
+            return None
+        hb, hf = sb * rb['line_height'], sf * rf['line_height']
+        wb, wf = text_width(fb, tb, sb, 0.0, cfg), text_width(ff, tf, sf, 0.0, cfg)
+        front_box = _box(x_for(wf), bottom - hf, wf, hf)
+        return _box(x_for(wb), front_box['top'] - gap - hb, wb, hb), front_box
+
     parts = split(theme, words, swipe_index)
-    if theme in ('depth-split', 'depth-dek'):
+    if theme == 'depth-split':
+        # One sentence, one lock-up: both halves above his hair, or the whole page in front under his chin. Never his
+        # head between the two halves of a line (the old behind-at-the-hair, front-on-the-chest split).
+        boxes = lockup_above(parts['behind'], parts['front']) if parts.get('behind') and parts.get('front') else None
+        if boxes is not None:
+            out['behind'] = {'words': parts['behind'], 'box': boxes[0]}
+            out['front'] = {'words': parts['front'], 'box': boxes[1]}
+        else:
+            every = list(range(len(words)))
+            out['front'] = {'words': every, 'box': low('front', role_face(theme, 'front', cfg), every)}
+    elif theme == 'depth-dek':
+        key = 'hero'
         if parts.get('behind'):
-            box, _size = line('behind', roles_cfg['behind']['face'], parts['behind'])
-            out['behind'] = {'words': parts['behind'], 'box': box}
-        key = 'front' if theme == 'depth-split' else 'hero'
+            box = behind_line(role_face(theme, 'behind', cfg), parts['behind'])
+            if box is None:
+                # Nowhere behind him reads (clear space, his hair's edge, his eye line): the whole page goes in front.
+                parts = {'front': list(range(len(words)))}
+                key = 'front'
+            else:
+                out['behind'] = {'words': parts['behind'], 'box': box}
         if parts.get(key):
-            out[key] = {'words': parts[key], 'box': low(key, roles_cfg[key]['face'], parts[key])}
+            out[key] = {'words': parts[key], 'box': low(key, role_face(theme, key, cfg), parts[key])}
     else:
         kick = roles_cfg['kicker']
         kicker_h = kick['size'][aspect] * kick['line_height'] if parts.get('kicker') else 0
@@ -199,6 +351,23 @@ def place(theme: str, texts: list[str], swipe_index: int | None, aspect: str, he
             top = min(below + tag['gap_px'], safe_bottom - h)
             out['tag'] = {'words': parts['tag'], 'box': _box(x_for(w), top, w, h)}
     return out, problems
+
+
+def behind_spans(theme: str, texts: list[str], role: dict, cfg: dict | None = None) -> list[list]:
+    """[word, x0, x1] of each word of a behind role, laid across its box in proportion to the face's advance widths (the
+    renderer fits the line to the box), for keepout.behind_refusal's per-word rule."""
+    cfg = cfg or settings()
+    face = role_face(theme, 'behind', cfg)
+    words = [clean(texts[i]) for i in role['words']]
+    widths = [text_width(face, w, 1.0, 0.0, cfg) for w in words]
+    space = text_width(face, ' ', 1.0, 0.0, cfg)
+    total = sum(widths) + space * max(0, len(words) - 1)
+    k = role['box']['width'] / max(total, 1e-6)
+    out, x = [], role['box']['left']
+    for w, width in zip(words, widths):
+        out.append([w, round(x, 1), round(x + width * k, 1)])
+        x += (width + space) * k
+    return out
 
 
 def _overlap(a, b) -> bool:
@@ -276,8 +445,8 @@ def apply(props: dict, record: dict, keeps: dict[str, tuple], take_frame: dict |
         keep = _union(under)
         eye_y = min(k[1] + cfg['eye_line'] * k[3] for k in under) if under else None
 
-        def behind_ok(box, page=page, keep=keep):
-            return keepout.behind_refusal(props, page, box, keep, record, take_frame)
+        def behind_ok(box, spans=None, page=page, keep=keep):
+            return keepout.behind_refusal(props, page, box, keep, record, take_frame, spans=spans)
         roles, found = place(theme, texts, page.get('swipeIndex'), aspect, head, keep, cfg, behind_ok, eye_y)
         problems += [f'depth_captions: {p}' for p in found]
         if roles.get('behind'):

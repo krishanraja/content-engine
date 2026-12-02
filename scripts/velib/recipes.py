@@ -58,4 +58,8 @@ def rate(recipe_id: str, score=None, *, approved: bool = False, words: str, on: 
     recipe = load_json(path)
     recipe['rated'] = block
     write_json(path, recipe)
+    if root is None:
+        # The board's recipe bank follows every rating (config/ve/recipe-bank.json, velib/matcher.py).
+        from . import matcher  # noqa: PLC0415
+        matcher.write_bank()
     return block

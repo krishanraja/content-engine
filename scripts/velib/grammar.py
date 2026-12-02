@@ -40,7 +40,8 @@ RULING_GENERATED = ('Ruling, Krish, 2026-11-20: generated imagery, photoreal inc
 WORDS_PER_SECOND = 2.6          # velib.lint: his measured read rate, before ingest gives real times
 STAGED_SHOTS = ('band', 'stage', 'anchor', 'canvas')
 WORLD_STAGINGS = ('anchor', 'canvas')   # stagings that set type behind him: his head whole over his wall or a ground
-FACELESS = ('plate', 'end')
+FACELESS = ('plate', 'end', 'cutaway')
+CUTAWAY = 'cutaway'
 FRAME = {'9:16': (1080, 1920), '16:9': (1920, 1080)}
 
 
@@ -135,12 +136,38 @@ def staging_lints(spec: dict, cut_id: str, mode: str | None) -> list[str]:
         if shot == 'title' and not (((spec.get('title_moment') or {}).get('spans') or {}).get(cut_id)):
             out.append(f'{at}: a title shot with no title_moment span on this cut is a detached title card (Wed 18\'s 6 s '
                        'card); the title builds on the line he says (title_moment.spans)')
+        if shot == CUTAWAY:
+            out += cutaway_lints(spec, beat, at)
         if shot == 'end' and i != len(cut['beats']) - 1:
             out.append(f'{at}: the end card is the last beat')
         if i + 1 < len(cut['beats']):
             nxt = cut['beats'][i + 1].get('shot')
             if nxt and _kind(shot, body) in allowed and _kind(nxt, body) not in t['transitions'][_kind(shot, body)]:
                 out.append(f'{at}: {shot} may not hand to {nxt} (the transition matrix, docs/ve/INGREDIENTS.md "Shot grammar")')
+    return out
+
+
+def cutaway_lints(spec: dict, beat: dict, at: str) -> list[str]:
+    """A cutaway beat (shot-grammar.json cutaway): one device acting the phrase out, a lock-up of the span's own words
+    with its key words inside the span, and never the first beat (the cut opens on his face and his hook)."""
+    rule = table()[CUTAWAY]
+    out = []
+    objects = {o['obj']: o for o in spec.get('objects') or []}
+    uses = [u for u in beat.get('uses') or [] if u in objects]
+    if len(uses) != rule['devices']:
+        out.append(f'{at}: a cutaway shows ONE device acting the words out in the middle, not {len(uses)}')
+    span = beat['span']
+    if span['to_w'] - span['from_w'] + 1 > rule['max_lockup_words']:
+        out.append(f'{at}: a cutaway\'s lock-up is its span\'s words, at most {rule["max_lockup_words"]}; this span has '
+                   f'{span["to_w"] - span["from_w"] + 1}')
+    keys = (beat.get('cutaway') or {}).get('key_w') or []
+    if not keys:
+        out.append(f'{at}: a cutaway names the key words of its lock-up (cutaway.key_w), set heavy and slanted')
+    elif any(not span['from_w'] <= k <= span['to_w'] for k in keys):
+        out.append(f'{at}: cutaway.key_w {keys} is outside the beat\'s words {span["from_w"]}-{span["to_w"]}')
+    for event in beat.get('events') or []:
+        if not span['from_w'] <= event['at_w'] <= span['to_w']:
+            out.append(f'{at}: a cutaway\'s device changes on its own words; event at word {event["at_w"]} is outside them')
     return out
 
 
@@ -160,6 +187,9 @@ def face_run_lints(spec: dict, cut_id: str, mode: str | None, seconds: list[floa
         if beat.get('shot') == 'chapter' and seconds[i] > t['chapter_max_s']['value'] + 1e-6:
             out.append(f'{where}.beats.{i}: a chapter mark holds {seconds[i]:.1f} s; at most {t["chapter_max_s"]["value"]} s, '
                        'him on screen')
+        if beat.get('shot') == CUTAWAY and not t[CUTAWAY]['min_s'] - 1e-6 <= seconds[i] <= t[CUTAWAY]['max_s'] + 1e-6:
+            out.append(f'{where}.beats.{i}: a cutaway holds {seconds[i]:.1f} s; it holds {t[CUTAWAY]["min_s"]:g} to '
+                       f'{t[CUTAWAY]["max_s"]:g} s ({t[CUTAWAY]["from"][:60]}...)')
         if beat.get('shot') == 'end' and not t['end_card_s']['min'] - 1e-6 <= seconds[i] <= t['end_card_s']['max'] + 1e-6:
             out.append(f'{where}.beats.{i}: the end card holds {seconds[i]:.1f} s; it holds {t["end_card_s"]["min"]} to '
                        f'{t["end_card_s"]["max"]} s')
@@ -184,6 +214,8 @@ def face_run_lints(spec: dict, cut_id: str, mode: str | None, seconds: list[floa
                    f'({t["face_share_min"]["from"]})')
     runs: list[list] = []   # [face_on, seconds, first beat index]
     for i, (b, s) in enumerate(body):
+        if b.get('shot') == CUTAWAY:
+            continue   # the reference's own rhythm (shot-grammar.json cutaway): not a run, not a switch
         state = face_on(b)
         if runs and runs[-1][0] == state:
             runs[-1][1] += s
@@ -655,7 +687,7 @@ def ladder_lints(spec: dict, cut_id: str) -> list[str]:
         params = card['params']
         if card['device'] == 'v5_title' and ' '.join(params['lines']) != spec.get('title_moment', {}).get('title'):
             out.append(f'{where}: title lines must spell the spoken title')
-        images = params.get('images', []) if card['device'] == 'v5_recap' else []
+        images = []
         if card['device'] in ('v5_evidence', 'v5_challenger'):
             images = [params['image']]
         if any(img['src'] not in sources for img in images):
