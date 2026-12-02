@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-01
+as_of: 2026-12-02
 head: 98dff7c
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,33 +32,32 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-01)
+## Where it is right now (as of 2026-12-02)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The standards check-in of 2026-12-02 grouped the new floor standards; config/floor-groups.json holds 98 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-02)
 - why-ladder-v5 is approved (Ruling, Krish, 2026-12-01: "approve why-ladder-v5, go"), so `ve match` gives it to every voiceover and no-face video (all 54 such cells of the edge-case matrix); STATUS, RUNBOOK and the ve skill's matching reference say so, Learning `why-ladder-v5-approved`. (2026-12-01)
 - The board view carries the whole week's Claude production prompt (`weekPrompt` in `apps/control-plane/api/board/_weekModel.ts`, view contract 1.37.0, `model.week_prompt`): every item's own Claude production prompt, word for word and in the order it is due, with each PromptAction listed beside it and what is not a session's (his presses, Growth's posting) named apart. Held by `tests/control-plane/board-week-prompt.test.ts`. The UX-feedback email prompt is unchanged. (2026-12-01)
 - the ve docs and skills say what the engine does after 1 Dec: cutaway holds 2 to 3.5 s and dips through dark (INGREDIENTS, GLOSSARY), caption styles yield to Outfit under one_typeface, a walk take gets just-him-clean's quiet captions, ENGINE lists classify, takeprobe, match and edgecases, RUNBOOK says his board pick wins and faceless videos are refused until why-ladder-v5 is rated, STATUS covers Outfit, the cutaway, plate looks, harmony and ve-previews, GLOSSARY has the bleep and template matching, the ve skill names the template route, the brand book's recap has no grid, and brand tokens no longer give Archivo the captions. (2026-12-01)
 - the why-ladder-v5 recap card has no picture grid (Ruling, Krish, 2026-12-01: "yes, take the grid off, go"): the three reasons alone with their strength tags, larger and centred, each on one line (`packages/contracts/src/why-ladder-v5.ts`, `apps/renderer/src/engine/v5/Cards.tsx`, Learning `recap-no-picture-grid`). The v5 previews were re-rendered with his real Library images pulled from Drive through the engine (hashes match the fixture); the TIME and Fortune captures are not in his Drive. (2026-12-01)
 - The daily Edition had stored nothing since 27 Nov: every 06:00 run failed with insufficient_verified_stories. The meter showed the fact gate dropping most items on their interpretive why line (10 written, 3 cleared on 1 Dec; 12 and 5 on 30 Nov; 20 and 9 on 29 Nov), then the essay draft panel holding the rest to a bar built for signature pieces. Now the headline and dek are verified strictly and the why line may interpret without a figure the source lacks; a permanent curation gate replaces the draft panel on sector stories (an idea, another angle, a question, and a prosecutor asking whether it is plain news; pass when the prosecutor clears it and two lenses pass at 7); the writer adds one question to sit with; relevance sees a wider net (36 events) and asks for creative, lateral and critical-thinking value; an edition publishes with three stories, best first by lens score; an 08:30 UTC retry runs when the morning fails; the hub allowance is $30 a week and $3.50 an edition; the Saturday email's subject starts "Brain Food: ". (2026-12-01)
 - profanity is bleeped (Ruling, Krish, 2026-12-01: "bleep profanity"): `config/ve/profanity.json` lists the words and stems; `ve premix` silences each in the dialogue and lays a 1 kHz tone in its span before the mix, and `ve compile` masks it on screen as its first letter and asterisks (`velib/profanity.py`, Learning `bleep-profanity`, edge case words.profanity guarded). The why-ladder-v5 cards were rendered from the engine's preview set and sent to him to rate. (2026-12-01)
-- Every email content-engine sends Krish (the UX feedback email and the inbox test) is built by api/_ownerEmail.ts, a mirror of control-center src/lib/ownerEmail.ts, and goes out as multipart/alternative: the plain text with the approved design beside it (api/_google.ts mimeMessage, api/_alert.ts notifyKrishEmail html). The feedback email follows the 1 Dec rules: "Ready: <venture> feedback, <name> (2 min)", one lead sentence, the prompt and the folder as presses, and the prompt last in its own card. tests/control-plane/owner-email.test.ts builds each email from fixtures and fails on a banned word or a broken design. Nothing was sent. (2026-12-01)
-- checked live after #1060 and control-center#1051 merged: the board's view is on contract 1.36.0 and Monday, Wednesday and Friday each carry "Pick the template" with the seven rated templates; no recommendation yet because no piece of this week has a spec for ve match to read. The live read showed two templates ve cannot draw yet (ladder, living-screen) offered as pickable; the recipe bank now carries `ready` and the board marks them "not ready yet" and refuses a pick of them (409 not_drawable_yet), as it does a motion style. (2026-12-01)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", last moved 2026-11-18). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-11-19)
 
 ## What changed recently
 
 - 2026-12-01 apps/control-plane/lib/hub/editorial.ts, api/_judges/roster.ts, api/_judges/panel.ts, lib/hub/types.ts, lib/hub/snapshot.ts, lib/hub/pipeline.ts, vercel.json, config/chain-cap.json, config/weekly-edition.json, scripts/edition/edition.py, the weekly-edition skill, docs/HUB-PIPELINE.md, the new migration and their tests.
-Older lines: `docs/history/2026-12-01-NOW-moved-7.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-02-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-01): the next voiceover or off-day short is matched to why-ladder-v5 by `ve match --write`.
+- Next (2026-12-02): Krish answers the new items on the standards check-in page.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
-- North Star check (2026-12-01): holds.
+- North Star check (2026-12-02): holds.
 
 ## Read next
 
