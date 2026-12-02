@@ -1,0 +1,141 @@
+Story key: mon/33973411-6c8f-4d2f-b2e6-e03f4b567501
+What happened: AFP, 1 Dec 2026, quoting singer Kim Jaejoong after the win: "The real number one today was the singers on stage" (his post ends on an exclamation mark); TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no songwriting royalties are paid through it.
+Sources:
+https://global.topstarnews.net/en/articleView.html?idxno=16287778
+https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger
+
+Story key: wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0
+What happened: Press Gazette, 24 Nov 2026: Press Gazette is the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay that checks articles and photos before publication; "an editorial override is needed in order to publish an article or photo which shows signs of AI manipulation", and its words and pictures "will include a 'human made' badge which links through to an authenticity certificate held by Made By Humans".
+Sources:
+https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/
+
+Story key: fri/bf3f60f0-dd37-4558-8352-ead945899989
+What happened: PocketGamer.biz, 23 Nov 2026: GTA VI generated $3.79 billion in day-one sales; RNZ, 27 Nov 2026: Take-Two's Strauss Zelnick said generative AI had "zero part" in it and its worlds are "handcrafted".
+Sources:
+https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/
+https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want
+
+Story key: fri/73de974b-305f-46df-bc4d-815493173529
+What happened: TechCrunch, 30 Nov 2026: the model named the Vicomte de Chabot as the artist; Mark Humphries: "What AI was able to do is triangulate".
+Sources:
+https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/
+https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/
+
+Story key: tue/sandboxsplit
+What happened: PocketGamer.biz, 1 Dec 2026: all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales; a $20,000 game jam at launch.
+Sources:
+https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/
+
+Story key: tue/aiclicks
+What happened: The Decoder, 1 Dec 2026: Google is "finally showing website owners how much traffic AI-powered search actually sends them".
+Sources:
+https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/
+
+Story key: tue/royaltymap
+What happened: TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no lyricist, composer or arranger royalties are paid through the society; KOMCA's AI registration rules lasted 22 days.
+Sources:
+https://global.topstarnews.net/en/articleView.html?idxno=16287778
+
+Story key: tue/siripay
+What happened: TechCrunch, 30 Nov 2026: about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated; publishers are paid from a shared revenue pool, The Information reported.
+Sources:
+https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/
+
+Story key: tue/handmadememe
+What happened: RNZ, 27 Nov 2026: Zelnick said generative AI had "zero part" in GTA VI and its worlds are "handcrafted".
+Sources:
+https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want
+
+Story key: tue/tplspeedupset
+What happened: IShowSpeed, on a stream, goes from fine to furious in a second. It becomes the AI moment the caption names, in the reader's world.
+Sources:
+https://www.tiktok.com/@greenscreenmemes.com/video/7705152514815003918
+
+Story key: tue/tplisiteasy
+What happened: Michael Scott answers his own questions with a flat no, one after another, at his desk. It becomes the AI moment the caption names, in the reader's world.
+Sources:
+https://www.tiktok.com/@clipcache1/video/7699943511474408726
+
+Story key: tue/tplhailmary
+What happened: In Project Hail Mary, Ryan Gosling's character takes back something he has just said: it was only something you say. It becomes the AI moment the caption names, in the reader's world.
+Sources:
+https://www.tiktok.com/@chiefgreenscreens/video/7671745278101179679
+
+Story key: thu/archivefind
+What happened: TechCrunch, 30 Nov 2026: Mark Humphries said "What AI was able to do is triangulate".
+Sources:
+https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/
+
+Story key: thu/fourworlds
+What happened: PR Newswire, 1 Dec 2026: THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow.
+Sources:
+https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html
+
+Story key: thu/handcrafted
+What happened: PocketGamer.biz, 23 Nov 2026: $3.79 billion in day-one sales, the biggest entertainment launch in history.
+Sources:
+https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/
+
+Story key: thu/humanstamp
+What happened: Press Gazette, 24 Nov 2026: the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay.
+Sources:
+https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/
+
+Story key: thu/realnumberone
+What happened: AFP, 1 Dec 2026: Kim Jaejoong posted "The real number one today was the singers on stage" (his post ends on an exclamation mark)
+Sources:
+https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger
+https://entertainment.inquirer.net/692192/kim-jaejoong-questions-ai-songs-winning-south-korean-music-shows
+https://en.koreadaily.com/ai-music-human-creators-shape-future/
+
+Story key: thu/tplhamster
+What happened: A hamster eats steadily, cheeks filling, without looking up. It becomes the AI moment the caption names, for the writers, musicians and artists whose work it eats.
+Sources:
+https://www.tiktok.com/@greenscreenmemes.com/video/7714264113681141005
+
+Story key: thu/tplpowers
+What happened: An AI-made reel drops a tech chief executive into an Austin Powers scene, grinning through a sixties set. It becomes the AI moment the caption names, in the reader's world.
+Sources:
+https://www.instagram.com/evolving.ai/reel/Dfp0O3GghPP/
+
+Story key: thu/tplthisgood
+What happened: Someone tries something, stops, and says they were not expecting it to be this good. It becomes the AI moment the caption names, for the filmmakers, artists and musicians trying the tools.
+Sources:
+https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486
+
+Story key: sat/goodnews
+What happened: Ludo.ai launched a Tileset Generator on 26 November 2026 that makes a matching set of 2D map tiles from a text description, at half a credit per tile, aimed at solo and small-team developers. rAIna's "gAIze", which reworks a Monteverdi aria with an AI trained on the singer Raina Murnak's voice, was one of the finalists at the AI Song Contest 2026 award show in Bangkok on 29 November. The creator anabology publishes the AI pop singer Claudia as an open character, with 10 films and 3,723 free images on claudia.gallery under the line "An open character: use her.", and other musicians such as Telosapien are putting her in their own music videos, AI Music Preneur reported on 28 November 2026. Walt Disney Imagineering's research team uses Adobe Firefly Foundry with a sketch-to-image model that turns hand-drawn ideas into finished 2D concept art, under the Disney and Adobe alliance announced on 9 November 2026, which you saved in your Instagram inspo sheet.
+Sources:
+https://www.pocketgamer.biz/ludoai-launches-ai-powered-tileset-generator-for-2d-game-development/
+https://www.aisongcontest.com/the-2026-finalists
+https://claudia.gallery
+https://news.adobe.com/news/2026/11/adobe-and-the-walt-disney-company-alliance
+
+Story key: sat/backcatalogue
+What happened: Ja Rule told Yahoo Finance on 26 November 2026 that an AI app turned one of his tracks into a '70s record that sounded "amazing", and that he is thinking of "repurposing like one of my whole albums like that and just put it out as a '70s vibe." Musixmatch launched its enhanced Pro for Artists on 25 November 2026, used by more than 1.5 million artists, with a Wallet for earnings, lyric merchandise artists sell to fans, and Music Lens, an AI agent that helps artists explore their catalogues, Music Business Worldwide reported.
+Sources:
+https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html
+https://www.musicbusinessworldwide.com/musixmatch-launches-enhanced-pro-for-artists-platform-adding-fan-engagement-analytics-and-lyric-merch-sales-with-optional-ai-licensing-coming-soon/
+https://www.aimusicpreneur.com/ai-music-news/ja-rule-ai-70s-remake-put-it-on-me-whole-album-2026/
+
+Story key: sat/courtside
+What happened: SportAI launched SportAI Coach on 25 November 2026, backed by tennis world No. 18 Casper Ruud and Magnus Carlsen: racket sports players film themselves for instant analysis and tips, and coaches add notes and earn from remote coaching, free to try, then $9.99 a month for players and $49.99 for coaches.
+Sources:
+https://sportai.com/news/sportai-coach-launches?hsLang=en
+https://sportai.com/news/acenta-group-enters-strategic-distribution-agreement-with-sportai?hsLang=en
+https://sportai.com/
+
+Story key: sat/refvocal
+What happened: On A Perfect Interview with Anthony Fantano, uploaded on 30 November 2026, the rapper Denzel Curry described AI as a tool and suggested making a reference vocal for melodies outside his range, then having real singers record it, AI Music Preneur reported on 1 December.
+Sources:
+https://www.youtube.com/watch?v=lFpRR37MFgE
+https://www.aimusicpreneur.com/ai-music-news/kenny-beats-suno-ceo-fight-fantano-interview-denzel-curry-ai-tool/
+https://shorefire.com/releases/entry/talkhouse-the-needle-drop-announcea-perfect-interview-with-anthony-fantano
+
+Story key: sat/ridesong
+What happened: A driver in Rome played his passenger Tobin Stone a song made with AI that named her and her hotel; her post of it on X on 26 November 2026 had 1,463,801 views about 43 hours later, AI Music Preneur reported on 28 November.
+Sources:
+https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/
+https://x.com/tobinjstone/status/2125761155314446557
+https://www.tiktok.com/@theprankcabshow/video/7653016106868755743
+

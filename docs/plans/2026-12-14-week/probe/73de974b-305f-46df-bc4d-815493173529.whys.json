@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why could GPT-6.2 Astra name the artist of an 1808 sketchbook in about 20 minutes when the historian looking for him had not in years?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the model name the Vicomte de Chabot as the artist?",
+      "answer": "It checked the dated drawings against where Humphries' two candidates were, ruled both out, found a diary note placing Chabot on the route, and found a footnote in a 2014 thesis on French émigrés pointing to Chabot's own journals. Humphries then read those journals and found an entry describing one of the sketches.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+          "domain": "techcrunch.com",
+          "date": "2026-11-30",
+          "quote": "The apparent breakthrough was the model finding a footnote in a 2014 PhD thesis about refugees from the French revolution that referenced de Chabot’s written journals, which had been held at two archives but were largely unknown to historians."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "The model pointed to a footnote in a 2014 dissertation by historian Juliette Reboul about French émigrés."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "After Humphries gave it the diary, the model itself kept doubting the attribution, partly because the diary was unsigned (the-decoder.com). The confirmation rests on Humphries' own reading of the handwriting and the 18 June 1808 entry; no other historian's check appears in the sources read."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why had no historian linked Chabot to the sketchbook before?",
+      "answer": "The pointer sat in a thesis from another field: a Leeds PhD on French émigrés in Britain, citing the journals in one footnote for an unrelated purpose. Humphries says fur-trade and Canadian historians would never read it, and he had never connected the Frobisher diary he already knew to the sketchbook.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+          "domain": "techcrunch.com",
+          "date": "2026-11-30",
+          "quote": "“Fur trade historians, Canadian historians, would never read that. That’s not a thing you’d ever come across, right? And [the French historian] used it in one specific footnote for a purpose that has nothing to do with anything that we’re doing."
+        },
+        {
+          "url": "https://etheses.whiterose.ac.uk/id/eprint/8254/",
+          "domain": "etheses.whiterose.ac.uk",
+          "date": "2018-10-15",
+          "quote": "French emigration in Great-Britain in response to the French revolution: memories, integrations, cultural transfers."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "Humphries already knew the diary from his own research but had never connected it to the sketchbook."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Humphries told Business Insider, as the-decoder.com reports, that a human could in theory have done the same research. That fur-trade historians would not read the thesis is his view; no survey of who cites it was found in the pages read."
+      },
+      "mechanism_type": "the field boundary",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why could the model cross that boundary in minutes when people had not in years?",
+      "answer": "By Humphries' account it searched across large, unrelated record sets at once, working forward from the sketchbook's clues and backward from the surviving records of 1808, and triangulated between them. Checking the hundreds of people named in those records one by one would take a person an enormous amount of time.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+          "domain": "techcrunch.com",
+          "date": "2026-11-30",
+          "quote": "The LLM’s ability to search across vast and not obviously related databases exceeded what he would expect for human historians."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "It worked forward from the few clues in the sketchbook and backward from the wealth of surviving records about British North America in 1808."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "But checking hundreds of people mentioned in the sources one by one would have taken an enormous amount of time."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both accounts come from Humphries alone. Anthropic's Fable 5.2, given the same prompt, also named Chabot in about 35 minutes but did not find the travel diary (the-decoder.com), so the result is not unique to one model. Humphries retraced the route from summaries of the model's reasoning and tool calls, not a full record."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the model reach that one footnote in that thesis?",
+      "answer": "Nothing read answers this. Humphries says it is not clear exactly how the model found the footnote; he could reconstruct the route only from summaries of its reasoning and tool calls.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "Humphries says it's not clear exactly how the AI found that footnote."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "Using summaries of its reasoning and tool calls, Humphries retraced how the model likely got there."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the TechCrunch and The Decoder articles and the thesis record page. Humphries' own post was unreadable (bot challenge)."
+      },
+      "mechanism_type": "the model",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The find turns on one footnote in a 2014 thesis about French émigrés in Britain, a field fur-trade historians did not read, which pointed to Chabot's largely unknown journals. The model searched across unrelated records and reached it; Humphries confirmed the attribution from the journals. How the model reached that footnote is not on record, even to him.",
+    "open_question": "When the route a model took to a source cannot be retraced, what does a historian need to see before citing what it found?"
+  }
+}

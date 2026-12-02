@@ -1,0 +1,202 @@
+Google Says No AI Click Reporting News Yet, Ahead Of UK Deadline
+ Skip to content
+ Subscribe
+ AI Search 
+ SEO 
+ All SEO
+ SEO News
+ Technical SEO
+ Local SEO
+ Links & PR
+ Enterprise SEO
+ Google Updates
+ SEO Conferences
+ Columns
+ Search Visibility & Value With Bill HuntNEW
+ Enterprise SEO With Dan Taylor
+ Ask An SEO
+ SEO Pulse
+ Duane Forrester Decodes
+ No Hacks with Slobodan Manic
+ Webinar 
+ Get Your Site Ready For AI Buyer Research
+Learn how to prioritize page fixes, check agent access and measure readiness for your 2027 SEO plan.
+ Save Your Seat 
+ Paid Media 
+ All Paid Media
+ PPC News
+ Social MediaAdvertising
+ Video Advertising
+ Columns
+ Ask A PPC ExpertNEW
+ PPC Pulse
+ Rundown 
+ The Practical Guide To Google Ads Automation
+Learn strategies to get more, high-quality leads from Google Ads in the age of AI automated promos. 4 articles. Better Google Ads.
+ Get The Rundown 
+ Digital Marketing 
+ All Digital Marketing
+ Analytics & Data
+ Ecommerce
+ Lead Generation
+ Content Marketing
+ Social
+ Platforms
+ Google
+ YouTube
+ Reddit
+ LinkedIn
+ TikTokNEW
+ WordPress
+ Other CMS Platforms
+ SEJ Live 
+ How to Get Found & Chosen in AI Search in 2027
+Finalize your AI search priorities for 2027 with the SEJ Newsroom and industry experts. Free • Live online • December 9, 2026.
+ Save Your Spot 
+ Resources 
+ SEJ Live
+ Webinars
+ Rundowns
+ PodcastNEW
+ State of Search Report
+ All Resources
+ Ebook 
+ State Of Search 2027
+Where search leaders are putting 2027 budget, plus the AI visibility scorecard that replaces session reporting.
+ Download The Report 
+ Webinars 
+ About Us 
+ SEJ Pro Login
+ Subscribe
+ About
+ Write for SEJ
+ Contact
+ Careers
+ Privacy Policy
+ Do Not Sell My Info
+ SEJ Pro 
+ SEJ Pro: compare AI search notes in private
+Ask the SEJ experts you already read what AI, agents, and algorithm changes mean for your traffic. Private, human to human. $97/mo.
+ Join Us 
+ Advertise 
+ Advertising On SEJ
+ Case Study: B2B SaaS
+ Banner Ads
+ Subscribe 
+Webinar: Scaling AI Agents For AEO? Learn Which Data Gaps To Fix First.
+ Save Your Spot
+ SEJ
+ ⋅ 
+ AI Search
+ Google Says No AI Click Reporting News Yet, Ahead Of UK Deadline 
+Google's Illyes says the team wants to share more data, with nothing announced yet.
+Search Console's AI report counts impressions, while AI clicks sit inside the standard Performance report.
+The UK's competition regulator expects AI click metrics under rules that take effect next month.
+Google says it has nothing to announce on adding more AI search data to Search Console, ahead of a UK compliance date.
+ SEJ STAFF 
+ Matt G. Southern 
+ November 2, 2026 
+⋅
+4 min read
+ SEJ STAFF Matt G. Southern
+ Senior News Writer at Search Engine Journal
+ Bio
+ Follow
+1.4K
+READS
+According to Gary Illyes of Google, the team is “super interested in giving more data,” but the search company has nothing to announce yet about more Search Console data. In response to a LinkedIn post referencing anonymous comments by Google staff regarding the potential arrival of click and query data for AI Mode and AI Overviews, Illyes stated that he didn’t think Google had phrased it like that.
+The Search Console Generative AI Performance Report counts impressions for both AI Mode and AI Overviews collectively. The clicks from each of these features are included within the standard Performance report as part of all web results.
+In the UK, the Competition and Markets Authority (CMA) lists clicks and click-through rate among the AI search metrics Google must provide, in a summary of its publisher rules. The CMA gives Google until Dec. 3 to comply.
+What Illyes Said
+In his LinkedIn post, SEO professional Rajeev Lekhwar attributes a quote about Search Console click and query data to unnamed Google staff. He tags several Googlers, including Illyes and John Mueller, but doesn’t identify the speaker. The quote reads:
+“The clicks and queries data is the most requested data set by website owners and SEOs. We are also anticipating this data to be available in Google Search Console but, even we don’t know by when this data will be added”.
+Illyes replied in the comments early Monday:
+“I don’t think we’ve phrased it like this. The team is super interested in giving more data, data that makes sense, but we don’t have anything to announce yet.”
+Lekhwar’s post includes the hashtags #searchcentrallive2026 and #sclblr2026, which point to Google’s Search Central Live event in Bengaluru on Oct. 30. According to Google’s announcement, the event was in person only, with no live stream or recording available.
+In a separate Bluesky thread about Illyes’ comment, Mueller wrote that there’s “lots of helpful data which isn’t currently in Search Console” and that what counts as helpful data changes over time.
+What Search Console Reports Now
+The Generative AI Report provided in Search Console counts impressions (each time AI Overviews or AI Mode shows links to your site) and provides a breakdown of those impressions by page, country, device, and date according to its help page. However, the page doesn’t list clicks, CTR, or queries. As I previously reported, Google announced the roll-out of this report to all sites globally on Aug. 31.
+AI clicks are included in the standard Performance report. According to Google’s help page regarding how clicks are counted, when you click on a link within an AI Overview or AI Mode it will be considered one click; additionally if you ask another question using AI Mode it is considered a new query. The standard performance report lists Search Appearance Types, and none of them covers AI Overviews or AI Mode.
+What The CMA Expects By December
+Google will have to provide publishers with “clear and detailed metrics on user engagement” (the CMA’s summary lists “impressions, clicks, and click-through rate, aggregated across features such as AI Overviews and AI Mode”) with their content when using the company’s AI search functions; this is according to the CMA’s rules.
+According to the CMA’s interpretive notes, these metrics should also include a breakdown of all data by each individual publisher, as well as being able to distinguish whether or not a publisher’s content was shown in an AI feature versus in an organic search result. This information should be provided via “a commonly accessible platform, such as Google Search Console.” Google can meet the rules another way if it shows the CMA it complies, and they cover AI features shown to UK users.
+Why This Matters
+You can see how frequently your pages show up in AI Overviews and AI Mode combined, however the click-throughs from these will be muddled within your web search totals and there is no way through the performance report to segregate this out using the dimensions as defined by Google. Illyes does not provide an estimated time frame for when this data would start being reported, so for now AI search reporting will need to be built around impressions.
+Looking Ahead
+Under the CMA’s rules, page-level controls for AI search features are due three months after the Dec. 3 compliance date. Google’s first compliance report to the CMA covers June 3 through Dec. 3 and is due Jan. 3, 2027. The CMA says it expects to issue a separate notice requiring Google to publish a summary or non-confidential version of each report.
+Featured Image: Mijansk786/Shutterstock
+ Category
+ News
+ AI Search
+ Add SEJ as a preferred source on Google
+ Read Full Bio
+ SEJ STAFF 
+ Matt G. Southern 
+ Senior News Writer at Search Engine Journal
+ Follow on YouTube. Matt G. Southern is the Senior News Writer at Search Engine Journal, where he’s covered Google, SEO, and AI for over 13 years. 
+ The AI Search & SEO News That Matters 
+Breaking news and insights to help you lead search strategies.
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+ Suggested Articles
+ Checking In: Where Are We With The Google Lawsuits? 
+ Google Validates Leak, Igniting Questions Around Search Transparency 
+ Google I/O 2025: The Background Google Didn't Tell You 
+ The AI Search & SEO News That Matters 
+Breaking news and insights to help you lead search strategies.
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+ How to Get Found & Chosen in AI Search in 2027 
+ Add SEJ as a preferred source on Google
+ State Of Agentic AEO For 2027: What's Scaling & What's Stalling 
+Advertisement
+ Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? 
+ The AI Search & SEO News That Matters 
+Breaking news and insights to help you lead search strategies.
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+In a world ruled by algorithms, SEJ brings timely, relevant information for SEOs, marketers, and entrepreneurs to optimize and grow their businesses -- and careers.
+ Google News
+ LinkedIn
+ YouTube
+ Facebook
+ Twitter
+ Bluesky
+ Instagram
+ Reddit
+ Rss
+ Add SEJ as a preferred source on Google
+ Sections
+ News
+ SEO
+ Paid Media
+ Content
+ Social Media
+ Digital Experience
+ WordPress
+ Topics
+ Link Building
+ Local Search
+ Mobile Search
+ International Search
+ Enterprise SEO
+ PPC
+ Analytics Data
+ Reddit
+ Resources
+ Webinars
+ Rundowns
+ Library
+ E-Books
+ SEJ Show
+ Google Algorithm Updates
+ SEO Conferences
+ Advertise
+ Advertising on SEJ
+ Case Study: B2B SaaS
+ Banner Ads
+ Company
+ Subscribe
+ About
+ Contact
+ Careers
+ Privacy Policy
+ Do Not Sell My Personal Info
+ Copyright © 2026 Search Engine Journal. All rights reserved. Published by Alpha Brand Media.

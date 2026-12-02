@@ -1,0 +1,141 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a song made with Suno win SBS Inkigayo on 29 November 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did a song made with Suno win SBS Inkigayo on 29 November 2026?",
+      "answer": "Inkigayo's ranking counts streaming, and streaming carried the win. Meomuru's song scored 4,883 points from online streaming against 1 point from viewer pre-voting, for 4,997 in total, ahead of TXT and ILLIT. The song had already topped the Melon chart that month.",
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "The track \"The Adult I Dreamed Of\" claimed the top spot on Sunday on the long-running weekly show SBS Inkigayo, which calculates its ranking using factors including digital streaming figures."
+        },
+        {
+          "url": "https://en.koreadaily.com/ai-music-human-creators-shape-future/",
+          "domain": "en.koreadaily.com",
+          "date": "2026-11-30",
+          "quote": "While viewer pre-voting scores reached only 1 point, the track accumulated 4,883 points in online streaming scores, rising to the top with a total of 4,997 points."
+        },
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "Its popularity has grown, and it topped South Korea's Melon music chart earlier this month."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither page gives the full scoring formula or the rival songs' scores, so how close the result was is not shown. The Korea Daily page also says the song was conceived by two human producers and its lyrics were written by people, so 'made with Suno' covers the melody, arrangement and vocals, not the whole song."
+      },
+      "mechanism_type": "the rule: a chart ranking weighted to streaming scores",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why could an AI-made song compete in the same ranking as human groups such as TXT?",
+      "answer": "Neither page describes any chart rule that treats AI-made songs differently. Artists and fans asked for clearer parameters for AI songs in charts, and Kim Jaejoong asked for laws and ethical standards separating the roles of humans and AI. That points to no such rule existing, but neither page says so outright.",
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "Some artists and fans said clearer parameters were necessary for AI-generated and assisted songs in music charts."
+        },
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "\"But shouldn't discussions on laws, institutions and ethical standards that distinguish the roles, rights, and responsibilities of humans and AI progress as rapidly as technology itself?\" he wrote."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Labelling exists on platforms: Meomuru's Spotify account is tagged as an AI persona and YouTube flags the song as AI. Neither page says whether Inkigayo sees or uses those labels."
+      },
+      "mechanism_type": "the rule: chart eligibility",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why are there no settled standards for AI-made songs in Korea?",
+      "answer": "The Korea Music Copyright Association set criteria in August recognising human creative contribution to AI-assisted songs for royalties, then withdrew them. Copyright registration is now unavailable if AI is used at all, so such songs earn 0 won in copyright fees. A first public hearing on standards was held on 30 November.",
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "The Korean Music Copyright Association introduced regulations in August allowing the registration of AI songs for royalties"
+        },
+        {
+          "url": "https://en.koreadaily.com/ai-music-human-creators-shape-future/",
+          "domain": "en.koreadaily.com",
+          "date": "2026-11-30",
+          "quote": "The Korea Music Copyright Association previously announced trust criteria recognizing human creative contribution to AI-utilized songs in August, but withdrew them citing a lack of public debate."
+        },
+        {
+          "url": "https://en.koreadaily.com/ai-music-human-creators-shape-future/",
+          "domain": "en.koreadaily.com",
+          "date": "2026-11-30",
+          "quote": "At present, copyright registration remains unavailable if AI is utilized in any capacity."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "These are copyright and royalty rules, not chart rules; neither page links the association's standards to how Inkigayo ranks songs."
+      },
+      "mechanism_type": "the money: copyright registration and royalties",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why were the August criteria withdrawn?",
+      "answer": "Both pages give the same stated reason: the association withdrew them for want of public discussion, and held its first hearing on Monday 30 November.",
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "However, it withdrew those rules following calls for public discussions on the matter, with a first hearing taking place on Monday."
+        },
+        {
+          "url": "https://en.koreadaily.com/ai-music-human-creators-shape-future/",
+          "domain": "en.koreadaily.com",
+          "date": "2026-11-30",
+          "quote": "but withdrew them citing a lack of public debate."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; scope: the philstar.com and en.koreadaily.com pages. The inquirer.net page could not be read."
+      },
+      "mechanism_type": "the rule: the association's trust criteria",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why was public debate called for, and by whom?",
+      "answer": "Neither page says who called for public discussion or what they objected to in the August criteria.",
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "philstar.com",
+          "date": "2026-12-01",
+          "quote": "However, it withdrew those rules following calls for public discussions on the matter, with a first hearing taking place on Monday."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the philstar.com and en.koreadaily.com pages, neither of which links the association's own notice or the hearing record; the inquirer.net page returned HTTP 403."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The win came almost entirely from streaming points, 4,883 of 4,997, in a ranking that has no stated rule separating AI-made songs from human ones. The nearest rules, copyright criteria for AI-assisted songs, were set in August and withdrawn for want of public debate, so such songs now earn no copyright fees. Who asked for that debate is not in the record read.",
+    "open_question": "If a chart counts listeners and not who sang, what would it have to measure for the singers on stage to be the real number one?"
+  }
+}

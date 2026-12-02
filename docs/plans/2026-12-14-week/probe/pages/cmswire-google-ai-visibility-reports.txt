@@ -1,0 +1,183 @@
+Google Search Console Gets AI Overviews Data
+Editorial Channels
+Marketing & CX Leadership
+Customer Experience
+AI in Customer Experience
+Modern Customer Service
+Contact Centers
+AI in Call Centers
+Component Content Management
+Voice of the Customer
+Digital Experience
+Digital Experience Platforms (DXPs)
+Digital & Media Asset Management
+Hyper-Personalization
+Journey Orchestration
+Customer Data Platforms
+Modern Ecommerce
+View All Topics
+Shows
+The Digital Experience
+Beyond The Call
+CMO Circle
+View All
+Podcasts
+CX Decoded Podcast
+Research
+Research Reports
+Market Guides
+White Papers
+View All
+Events
+Webinars
+Conferences
+View All
+About Us
+Editorial Calendar
+IMPACT Awards
+CX Decoded Podcast
+Press Releases
+Product Directory
+Advertise Here
+Become a ContributorJoin us
+Marketing & CX Leadership
+CMSWire's Marketing & Customer Experience Leadership channel is the go-to hub for actionable research, editorial and opinion for CMOs, aspiring CMOs and today's customer experience innovators. Our dedicated editorial and research teams focus on bringing you the data and information you need to navigate today's complex customer, organizational and technical landscapes. We've got you covered. 
+News
+Netomi & OpenAI Launch Agentic Digital Experience (ADX) Studio
+Read now
+News
+AWS Expands Amazon Connect With Four New AI Agents
+Read now
+Editorial
+Safe Delegation: Which Commercial Decisions to Hand to an AI Agent
+Read now
+Digital Experience Platforms (DXPs): Your 2027 Comprehensive Guide
+Why the Missing Variable in Your AI ROI Is Customer Trust
+Who Won Black Friday Conversions? AI in a Landslide
+What Kevin Durant's Austin Sports Club Teaches Brands About CX
+Replatforming a CMS in the Age of AI: What Has Actually Changed? 
+Customers Are Bringing Their Own AI to the Customer JourneyExplore the Marketing & CX Leadership Channel
+Latest CoverageCMSWire TVWebinarsResearchIMPACT AwardsPodcastsEvents CalendarBe a ContributorEditorial CalendarAdvertising
+Join us
+News
+Google Adds AI Visibility Reports to Search Console
+2 MINUTE READ|Digital ExperienceDigital Experience|Jun 3, 2026
+Article Contents
+AI in the Google Search Console Feature Breakdown
+Context: Search Console & AI Attribution Gaps
+The Attribution Blind Spot
+More Impressions, Fewer Clicks
+Fitting AI Data Into Workflows
+Recent Google News
+Google Background
+Share
+Share
+Copy link
+Email
+LinkedIn
+X
+Bluesky
+Facebook
+Telegram
+Save
+SAVED
+Add CMSWire as a Preferred Source in Google News
+By Dom Nicastro
+JUN 3, 2026
+Share
+Share
+Copy link
+Email
+LinkedIn
+X
+Bluesky
+Facebook
+Telegram
+Save
+SAVED
+Add CMSWire as a Preferred Source in Google News
+Site owners can now isolate impressions from AI Overviews, AI Mode and Discover, closing a key visibility gap as generative search reshapes traffic patterns.
+The Gist 
+ AI visibility reporting. New reports track site impressions in generative AI features. 
+ Detailed data breakdown. Reports include metrics on pages, countries, devices and dates. 
+ Gradual rollout impact. Webmasters gain early insights to optimize content strategy as features expand. 
+Google launched dedicated Search Console reports on June 3 that isolate site impressions inside generative AI surfaces, giving SEO teams their first clean view of AI-driven visibility. 
+The reports cover AI Overviews and AI Mode in Search, along with generative AI features in Discover. According to Google, they aim to help site owners understand visibility within these AI-driven experiences. 
+The data also flows into the existing overall performance report, but the new dedicated view isolates generative AI metrics for the first time. Google said it is rolling the reports out to a subset of websites initially to gather feedback before broader availability. 
+AI in the Google Search Console Feature Breakdown 
+The new reports offer five data dimensions, according to Google: 
+CapabilityDescription
+ImpressionsTracks how often site URLs appeared in AI features
+PagesShows which specific URLs appeared within AI features
+CountriesBreaks down AI feature visibility by country
+DevicesIdentifies devices used when viewing results (Search only)
+DatesMonitors performance from hourly to monthly granularity
+Article Contents
+AI in the Google Search Console Feature Breakdown
+Context: Search Console & AI Attribution Gaps
+The Attribution Blind Spot
+More Impressions, Fewer Clicks
+Fitting AI Data Into Workflows
+Recent Google News
+Google Background 
+Context: Search Console & AI Attribution Gaps 
+Search Console already tracks AI Mode performance through clicks, impressions and position, as earlier CMSWire reporting detailed. Follow-up questions in AI Mode are treated as new queries, with metrics resetting on each prompt. 
+The Attribution Blind Spot 
+Despite expanded metrics, a measurement gap persists. AI Mode traffic blends into standard web search reporting and cannot be isolated cleanly. Referrer data from AI Mode often stays hidden, compounding the problem for teams trying to attribute visits to AI-driven results. 
+More Impressions, Fewer Clicks 
+BrightEdge data shows search impressions jumped 49% year over year while click-through rates dropped 30%. Ahrefs found a 34.5% decline in position-one click-through rates when AI Overviews appear — a visibility-without-engagement pattern that complicates ROI calculations.
+Add CMSWire as a Preferred News Source 
+Semrush's AI Visibility Index, analyzing 2,500 prompts across five industries, found brand mentions in Google AI Mode dropped 4% from August to October 2025, while source diversity rose 13%.
+Fitting AI Data Into Workflows 
+Search Console remains a foundational free tool. Its integration with Google Analytics lets teams connect AI SEO visibility to downstream conversion data, prioritizing optimization by business impact over raw traffic volume. 
+Existing Performance Report workflows need minimal adjustment to incorporate AI Mode data. But the inability to filter AI Mode traffic separately means trend analysis must account for blended signals. 
+Recent Google News
+Google has repositioned Gemini as a platform-wide intelligence layer across its product ecosystem. The November 2025 release of Gemini 3 — featuring enhanced reasoning and a 1 million-token context window — deployed simultaneously across Search and developer platforms, contributing to a 65% stock rally and pushing Alphabet's market cap near $4 trillion.
+At Google Marketing Live 2026, Google extended Gemini into advertising with journey-aware bidding, Smart Bidding Exploration, demand-led pacing and a Universal Commerce Protocol spanning YouTube Shopping and Demand Gen. Google also closed its $32 billion acquisition of Wiz and agreed to acquire Intersect for $4.75 billion to expand AI data center capacity.
+Alphabet posted its first-ever $100 billion revenue quarter in Q3 2025 at $102.3 billion, up 16% year over year. Q1 2026 accelerated further, with revenue reaching $109.9 billion, up 22%, and Google Cloud surging 63% to $20 billion.
+Regulatory headwinds are intensifying. A U.S. federal judge barred Google from exclusive search deals and denied the company's request to pause remedies in May, while the European Commission levied a €2.95 billion fine over ad-tech practices. UK regulators separately pushed Google to share search algorithms with competitors. Meanwhile, Google's search market share dropped below 90% for the first time in nearly a decade as ChatGPT Search and Perplexity gain ground.
+Google Background 
+Founded in 1998 and headquartered in Mountain View, California, Google is a subsidiary of Alphabet Inc. It serves organizations and consumers through Search, Android, Chrome, Maps, Gmail and YouTube. Google Cloud delivers infrastructure, data analytics and AI services, while Google Workspace provides productivity and collaboration tools.
+ Have a tip to share with our editorial team? Drop us a line: Main image: Luis G. Vergara | Adobe Stock
+About the Author
+Dom Nicastro is editor-in-chief of CMSWire and an award-winning journalist with a passion for technology, customer experience and marketing. With more than 20 years of experience, he has written for various publications, like the Gloucester Daily Times and Boston Magazine. He has a proven track record of delivering high-quality, informative, and engaging content to his readers. Dom works tirelessly to stay up-to-date with the latest trends in the industry to provide readers with accurate, trustworthy information to help them make informed decisions.
+Tags
+ngrvcontent strategygooglesearch engine optimizationanalyticsartificial intelligencenewsdigital marketing
+Most Read Today
+Editorial
+Digital Experience
+How to Audit What ChatGPT and Google Say About Your Business
+Feature
+Digital Experience
+Top Digital Customer Experience Terms to Know for 2027
+Feature
+Digital Experience
+8 LLM Frameworks Behind Agentic Marketing, From LangChain to vLLM
+About CMSWire
+For over two decades CMSWire, produced by Simpler Media Group, has been the world's leading community of customer experience professionals. 
+Today the CMSWire community consists of over 5 million influential customer experience, customer service and digital experience leaders, the majority of whom are based in North America and employed by medium to large organizations. 
+Our sister community, Reworked, covers employee experience news and digital workplace news and gathers the world's leading employee experience and digital workplace professionals. And our newest community, VKTR, covers enterprise AI news and is home for AI-focused professionals building agentic AI, prompt engineering and enterprise AI skills, and tracking the top AI chip companies.Explore CMSWIRE
+CMSWire TVCX Decoded PodcastCMSWire IMPACT AwardsCustomer Experience ResearchPurchase ReportsCMSWire Editorial CalendarState of Customer Experience ReportState of the CMO ReportBecome a CMSWire ContributorThe Wire (Press Releases)CMSWire Advertising & Sponsorship
+Popular Articles
+What Is Customer Satisfaction Score (CSAT) and How Do You Calculate Your Score?What's Adobe Doing With Its Multibillion Dollar Magento, Marketo Acquisitions?Predictive AI in Customer Experience: What Works TodayHubSpot Launches First CRM Deep Research Connector to ChatGPTWho Won the FAA Ground Stop for Customer Experience: Humans or AI?Acquia Says Attackers May Have Copied Configuration Data, Customer CredentialsEditorial Channels
+AI in Customer ExperienceCustomer Data ManagementCustomer Experience PracticesContact CentersDigital Experience LeadershipDigital Experience StacksEcommerceHyper-PersonalizationMarketing AutomationVoice of the Customer
+Join the Community
+Not yet a CMSWire member? We serve over 5 million of the world's top customer experience practitioners. Join us today — unlock member benefits and accelerate your career, all for free.Join us
+Add CMSWire as a Preferred Source in Google News
+Published by Simpler Media Group, Inc.
+Explore our Family of Brands
+Privacy|
+Terms|
+Contact|
+Sitemap|
+AdvertisingAbout CMSWire
+For over two decades CMSWire, produced by Simpler Media Group, has been the world's leading community of customer experience professionals. 
+Today the CMSWire community consists of over 5 million influential customer experience, customer service and digital experience leaders, the majority of whom are based in North America and employed by medium to large organizations. 
+Our sister community, Reworked, covers employee experience news and digital workplace news and gathers the world's leading employee experience and digital workplace professionals. And our newest community, VKTR, covers enterprise AI news and is home for AI-focused professionals building agentic AI, prompt engineering and enterprise AI skills, and tracking the top AI chip companies.Join the Community
+Join us
+Add CMSWire as a Preferred Source in Google News
+Privacy|
+Terms|
+Contact|
+Sitemap|
+Advertising

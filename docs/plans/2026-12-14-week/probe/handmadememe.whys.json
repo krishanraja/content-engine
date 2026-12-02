@@ -1,0 +1,141 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Take-Two say generative AI had zero part in GTA VI, when almost half of new Steam games disclose using it?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Take-Two's chief executive say generative AI had zero part in GTA VI?",
+      "answer": "He presents human-built worlds as the thing that sets Rockstar's games apart. In his words the game is built street by street and neighbourhood by neighbourhood, not procedurally generated.",
+      "evidence": [
+        {
+          "url": "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6",
+          "domain": "gamesindustry.biz",
+          "date": "2026-02-03",
+          "quote": "Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted. That's what differentiates them."
+        },
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "“Their worlds are handcrafted. That’s what differentiates them.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In the same interview he says Take-Two uses AI widely: \"right now we have hundreds of pilots and implementations across our company, including within our studios. And we're already seeing instances where generative AI tools are driving costs and time efficiencies.\" (gamesindustry.biz). The claim is about GTA VI's content, not the company."
+      },
+      "mechanism_type": "product differentiation",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would handmade worlds set a game apart from AI-made ones?",
+      "answer": "Zelnick's stated view is that AI models work from past data, so they look backward and produce derivative work. He says tools alone have not been shown to make great entertainment, and that creativity cannot exist in a data-driven model.",
+      "evidence": [
+        {
+          "url": "https://www.cnbc.com/2025/10/28/can-ai-create-next-grand-theft-auto-take-two-interactive-ceo-says-no.html",
+          "domain": "cnbc.com",
+          "date": "2025-10-28",
+          "quote": "\"There is no creativity that can exist by definition in any AI model, because it is data-driven,\" Strauss added."
+        },
+        {
+          "url": "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6",
+          "domain": "gamesindustry.biz",
+          "date": "2026-02-03",
+          "quote": "do I think tools by themselves create great entertainment properties? No, there's no evidence that that's the case and it won't be the case in the future."
+        },
+        {
+          "url": "https://www.cnbc.com/2025/10/28/can-ai-create-next-grand-theft-auto-take-two-interactive-ceo-says-no.html",
+          "domain": "cnbc.com",
+          "date": "2025-10-28",
+          "quote": "A, you can't do that yet, and B, I am of the view that you wouldn't end up with anything very good. You end up with something pretty derivative."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both sites carry the same person's opinion, not a test of it. RNZ's experts partly agree but on different grounds, cost and memory: \"Not only cost-wise, but logic-wise, it doesn't have the sort of memory capacity to make something of that scale.\" No saved source compares AI-made and handmade worlds directly."
+      },
+      "mechanism_type": "the model (trained on past data)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would players reward a game for leaving AI out?",
+      "answer": "On Steam, games that disclose AI get fewer positive reviews on average, and only 17% of new games with over 1,000 reviews disclose it. Gamers RNZ spoke to said they are wary of AI-made characters, worlds and stories.",
+      "evidence": [
+        {
+          "url": "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/",
+          "domain": "cnet.com",
+          "date": "2026-11-10",
+          "quote": "Games with AI disclosures received fewer positive reviews on average than those without. And among all newly released games with more than 1,000 reviews, only 17% include an AI disclosure."
+        },
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "New Zealand gamers told RNZ they are wary of AI-generated characters, worlds and stories. Instead, they value games where the human touch is still visible."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The share of new Steam games disclosing AI keeps rising: \"This increased to 13.4% by the end of 2024, then to 24% by the end of 2025. It now sits at 49.9%.\" (cnet.com). CNET also says most AI-disclosing games are small, so the review gap may track studio size as much as AI. RNZ's gamers are a handful of interviews."
+      },
+      "mechanism_type": "market signal (reviews)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do Take-Two's lines on AI fall between tools and what players see?",
+      "answer": "Zelnick gives one more reason besides quality: intellectual property made with AI cannot be protected, and others' rights must be respected. Only one source says this, and none ties it to GTA VI directly.",
+      "evidence": [
+        {
+          "url": "https://www.cnbc.com/2025/10/28/can-ai-create-next-grand-theft-auto-take-two-interactive-ceo-says-no.html",
+          "domain": "cnbc.com",
+          "date": "2025-10-28",
+          "quote": "\"If you create intellectual property with AI, it's not protectable.\""
+        },
+        {
+          "url": "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6",
+          "domain": "gamesindustry.biz",
+          "date": "2026-02-03",
+          "quote": "it was deployed in tools rather than creativity"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found that disputes it. The gamesindustry.biz interview gives quality, not IP, as the reason for GTA VI. Scope: the RNZ, gamesindustry.biz, CNBC and CNET pages only."
+      },
+      "mechanism_type": "the rule (copyright protection)",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why should anyone take \"zero part\" as checked rather than claimed?",
+      "answer": "Nothing in the sources checks it. Steam's disclosure covers only player-facing content and is self-reported, there is no AI audit, and big studios' use is hard to measure. The claim rests on Take-Two's word.",
+      "evidence": [
+        {
+          "url": "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/",
+          "domain": "cnet.com",
+          "date": "2026-11-10",
+          "quote": "Bigger studios may be using AI in their development, but it’s hard to tell the scale. There’s no such thing as an AI audit yet, and the industry seems to be relying on voluntary disclosure for now."
+        },
+        {
+          "url": "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/",
+          "domain": "cnet.com",
+          "date": "2026-11-10",
+          "quote": "The AI disclosure is only required for games that use AI to create player-facing content, such as artwork, sound, character dialogue and localization."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "None found. No saved page records any independent check of GTA VI's production; RNZ repeats the claim without testing it."
+      },
+      "mechanism_type": "the rule (voluntary disclosure)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Take-Two sells handmade worlds as the difference, on its chief executive's view that AI only remixes past data, and Steam reviews and a few gamers suggest players lean that way. The same company uses generative AI in its tools, and the only check on what is in a game is the maker's own voluntary disclosure.",
+    "open_question": "If no one can audit a game for AI, what is a \"handcrafted\" label actually worth to the player who buys it?"
+  }
+}

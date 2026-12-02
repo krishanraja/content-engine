@@ -1,0 +1,583 @@
+Higgsfield Global Film Festival | $1,000,000 AI Film Contest
+
+Higgsfield
+
+Explore
+Image
+Video
+Audio
+MCP
+API
+
+Cinema Studio
+GenjutsuTop
+Short DramaNew
+MiracleSoon
+Contests
+ShortsNew
+Ads StudioNew
+GPUNew
+Playable
+Supercomputer
+Community
+Academy
+Plugins
+Canvas
+
+EnterprisePricing
+Get started
+
+Community
+Higgsfield AIDiscovery
+
+ProjectsShotsCreatorsContestsRoomsBlogsOriginals
+
+ProjectsShotsCreatorsContestsRoomsBlogsOriginalsMore
+
+EnterprisePricing
+Get started
+
+Contests
+/Higgsfield Festival
+WinnersWinnersGeneralTimelineRulesSubmissions
+
+Higgsfield Global Film Festival — Official Rules
+
+Effective: August 10, 2026 · Last updated: September 16, 2026
+
+Welcome, and thank you for making something with us.
+
+The Higgsfield Global Film Festival is our way of putting real money behind the filmmakers pushing what AI cinema can be. We built these Rules to be fair to you, easy to follow, and clear about what we’re each committing to.
+
+If anything here is unclear, please write to us at the address in Section 16. We would rather answer a question than see a great film disqualified over a misunderstanding.
+
+Timeline
+
+MilestoneDate
+Competition opensAug 10, 2026
+Final submission deadlineSep 16, 2026, 11:59 PM UTC
+Screening & shortlist compilationSep 17 – Oct 8, 2026
+Jury reviewOct 9 – Oct 14, 2026
+Winners announcedEnd week of October 2026 (exact date to be confirmed)
+
+In short: we may finish screening or announce winners earlier than the dates above, but we will never move your submission deadline earlier. If dates change, the Timeline section on the festival website is always the current, authoritative schedule.
+
+Higgsfield may complete screening, shortlist selection, jury review, and winner announcement earlier than scheduled. Submission and generation deadlines can only be extended, never shortened (see Section 13).
+
+Overview
+
+The Higgsfield Global Film Festival (the “Festival”) is a $1,000,000 USD cash-prize competition of skill for filmmakers creating short cinematic work entirely within the Higgsfield ecosystem. Winners are determined by judging on merit — chance plays no part.
+
+The Festival is organized by Higgsfield Inc. (“Higgsfield,” “we,” “us”). These Official Rules are the single source of truth for eligibility, submission requirements, judging, and prizes. If anything on the website or in marketing materials conflicts with this document, these Official Rules govern. By entering, you agree to these Rules, Higgsfield’s Terms of Service, and Privacy Policy.
+
+Void where prohibited by law.
+
+At a Glance
+
+ItemDetails
+Who can enterAny registered Higgsfield user, 18+. No paid subscription required to submit. Solo creators or teams of up to 4, with one team leader.
+WhereOpen worldwide, except where prohibited by law or where payouts are legally not possible.
+FormatFreeform — a single open track. Any genre, any style.
+EntriesUnlimited entries per participant or team. Each entry must be a separate, standalone film.
+RuntimeMinimum 3:00 minutes (hard requirement). Recommended maximum 5:00 minutes — longer films remain fully eligible.
+LanguageAny language, real or fictional, with English subtitles or voice-over.
+Prize pool$1,000,000 USD in cash across 14 placements.
+Competition opensAugust 10, 2026
+Generation windowApproximately 24 days for new AI generations — from the moment the competition opens (Aug 10) until the final submission deadline (Sep 16). AI-generated audio may have been created earlier (see Section 4).
+Cinema Studio festival projectDedicated project inside the Cinema Studio on higgsfield.ai in which all AI video and image generations for an Entry must be kept, and where the Team Leader manages the Entry and its assets. Each Entry has exactly one Cinema Studio festival project.
+
+1. Definitions
+
+A few terms we use throughout — worth a quick read so nothing feels like jargon later.
+
+Higgsfield Ecosystem — the higgsfield.ai platform and all models available on it, together with its tools and features, including Festival submission projects.
+
+Entry — a single, standalone film submitted to the Festival, together with its submission project.
+
+Participant — an individual entrant, or in the case of a team, each team member.
+
+Team Leader — the owner of the submission project; the team’s single point of contact and payee.
+
+Generation Window — the period starting when the competition opens (Aug 10, 2026) and ending at the final submission deadline (Sep 16, 2026, 11:59 PM UTC), during which any new AI video and image generations for an Entry must occur on Higgsfield. Your own prior work and AI-generated audio are exempt from this timing rule under Section 4.
+
+Minimal Viable Submission (MVS) — the mandatory components listed in Section 4 that an Entry must include to compete.
+
+Track Prize — a prize awarded to the 1st, 2nd, or 3rd Place winner selected by the jury.
+
+Audience Choice Award — the single prize awarded to the shortlisted film with the highest number of valid community votes.
+
+2. Eligibility
+
+In short: you need to be 18+ and a registered Higgsfield user — no paid subscription required to submit a film.Teams up to 4 are welcome. A few people connected to the Festival can’t compete — that’s to keep judging fair, not to exclude anyone we don’t want here.
+
+Who can submit an Entry
+
+You must be a registered Higgsfield user — an account in good standing — both when your submission project is created and at the time of submission. A paid subscription is not required to enter or win.
+
+You may enter solo or as a team of up to 4 people. Team composition is locked at submission. Every team member must individually meet all eligibility requirements.
+
+The Team Leader is the owner of the submission project and the team’s payee.
+
+All participants must be 18 or older, or the age of majority in their jurisdiction, whichever is higher.
+
+The Festival is open worldwide, except where prohibited by law or where sanctions make participation or payouts impossible. Sanctioned persons and residents of embargoed territories are not eligible. See Section 6 for prizes that cannot legally be paid.
+
+Excluded persons: employees, officers, and directors of Higgsfield and its affiliates; members of the jury; anyone involved in screening or winner selection; and the immediate family or household members of any of the above are not eligible to enter or win. Higgsfield creative partners and contractors who are not involved in judging or selection may participate. Persons subject to US sanctions or listed on a designated nationals list are not eligible.
+
+3. Format & Entries
+
+In short: it’s freeform. Make what you want, in the genre and style you want. Enter as many separate short films as you like — but a top prize goes to one film per participant or team.
+
+The Festival is a single freeform track. Any genre, style, subject, and narrative approach is welcome, subject to Section 5 (Prohibited Content).
+
+Entry limits. There is no cap on the number of Entries a participant or team may submit, but:
+
+Each Entry must be a separate, standalone film.
+
+The same film — or substantially the same film — may not be entered more than once.
+
+Higgsfield may treat near-duplicate Entries as a single Entry for judging purposes.
+
+One prize per participant or team. A participant or team may receive only one Festival prize in total across all their Entries — whether that’s a Track Prize (1st, 2nd, or 3rd Place), the Audience Choice Award, or an Honorable Mention. Prizes do not stack. See Section 6 for how ties and multi-prize situations are resolved.
+
+4. Film Requirements
+
+In short: at least 3 minutes long. AI video and image generation happens inside a dedicated Cinema Studio festival project on higgsfield.ai. Traditional (non-AI) tools like Blender, After Effects, and DaVinci Resolve are welcome for editing, compositing, and 3D. All audio must be AI-generated. Keep your project assets in place so we can verify your work, and post your finished film to social with our watermark.
+
+RequirementDetails
+RuntimeMinimum 3:00 minutes — a hard requirement. We recommend up to 5:00 minutes; longer films are fully eligible. Submissions must be uploaded by 11:59 PM UTC on the deadline day.
+LanguageAny language, real or fictional, with English subtitles or voice-over.
+FormatMP4 or MOV, up to 4K.
+Aspect ratioAny aspect ratio is accepted. 16:9 and 21:9 are recommended, but not required.
+WatermarkThe official Higgsfield watermark and packshot are available inside your submission project. They must appear on your final video and on the version you post to social media.
+
+Where generation must happen
+
+AI generation must happen on Higgsfield. AI video and image generation must take place inside the dedicated Cinema Studio submission project on the higgsfield.ai platform. Higgsfield aggregates models from multiple companies — any model available through Higgsfield is eligible. Generating AI video or images outside of Higgsfield — on any other AI platform or third-party AI tool — is not allowed.
+
+Traditional (non-AI) tools are allowed. Traditional 3D, animation, editing, compositing, and design software — such as Blender, After Effects, DaVinci Resolve, Premiere, Photoshop, and similar — may be used freely at any stage of your film, provided they are not used to generate new AI imagery. Content produced in these tools counts as your own hand-made work.
+
+External editing rules. External tools may be used for cutting and assembly, color grading, precise mask-based retouching, titles, transitions, compositing, and traditional (non-AI) 3D and animation.
+
+All audio must be AI-generated. Music, voice, lipsync, dialogue, and sound design in your film must be produced with AI audio tools. Human-composed music, licensed stock music, recorded acoustic instruments, live vocals, human-recorded voice-over, and any other non-AI-generated audio are not allowed — including tracks you own or hold a license for. AI-generated audio may have been created at any point, before or during the Generation Window. Every audio file you use must be uploaded into your submission project, and you must be able to identify the AI tool used to generate it on request.
+
+Official Higgsfield material and integrations are exempt. Official Higgsfield open-source packs, Higgsfield projects such as HellGrind, Academy drops and similar may be used freely.
+
+Everything is public after submission. Once the submission deadline passes, every eligible submission project — including its final film, prompts, generation history, and all assets kept inside the project — becomes openly viewable to everyone on higgsfield.ai. Other users can inspect how your film was made, and Higgsfield uses the same visibility for auditing. If an Entry’s final footage does not match its own generation history, Higgsfield may investigate and disqualify the Entry.
+
+Keep your assets in the project. All assets and generations used in your film must remain inside the Cinema Studio project — that is how we verify your generation history. If a project does not retain enough of its underlying assets to support that check, Higgsfield may mark the Entry non-eligible.
+
+Minimal Viable Submission (MVS)
+
+Every Entry must include, before the deadline:
+
+Final video — with the official Higgsfield watermark and packshot.
+
+Social media post — a valid public link on Instagram, YouTube, X (Twitter), or Reddit, showing your final film with watermark and packshot intact. Posting is a mandatory step, not optional.
+
+The social media post is a submission requirement, not a judging criterion — the jury evaluates the film itself, never its social performance, views, or engagement. The post must remain publicly available through the end of the Festival: deleting or hiding it may make your Entry non-eligible. Involuntary removals — such as an account suspension or a platform action outside your control — are excused, provided the link was valid at the time of submission. Your post and account must both be public. The post must be published from a public account, not a private, protected, restricted, close-friends, or followers-only account, and must be viewable without logging in or requesting to follow. Please double-check this before you submit — posting a valid link from an account that is set to private (or that you set to private later) is the most common reason we mark an otherwise-strong Entry non-eligible.
+
+Project covers, briefs, and additional materials are optional but encouraged — they help discovery and your chances in the Audience Choice Award. Any Entry missing an MVS component will be marked incomplete.
+
+5. Prohibited Content
+
+In short: don’t submit anything that would put you, us, or another person at legal or reputational risk. If any of the below is in your film, we can’t accept it — and if it slips through and is found later, the prize must be returned.
+
+Entries containing any of the following are disqualified at any stage — including after a prize has been paid, in which case Higgsfield may require the prize to be returned (see Section 8):
+
+Protected intellectual property — characters, franchises, brands, logos, music, or other third-party IP used without authorization
+
+Pornographic or explicitly sexual content
+
+Violence against real individuals
+
+Political statements, endorsements, propaganda, or misinformation
+
+Religious statements, proselytizing, or disparagement
+
+Illegal, defamatory, or rights-violating content
+
+Content otherwise prohibited under Higgsfield’s usage restrictions
+
+Likenesses and voices of real people. Do not depict the likeness of any identifiable real person — whether captured, filmed, photographed, AI-generated, drawn, animated, or reproduced by any other means — and do not use a cloned, imitated, or otherwise reproduced voice of any identifiable real person. This rule applies to every real individual without exception: yourself, your team members, family, friends, public figures, celebrities, historical figures, and any other identifiable person. Consent does not override this rule. Films should feature only fully fictional AI-generated characters and voices.
+
+Depictions of children (under 18). Fictional AI-generated characters that appear to be children are permitted only when all of the following conditions are met: (i) the character is entirely fictional and does not resemble any identifiable real child; (ii) the character does not appear in any sexualized, romantic, suggestive, exploitative, or otherwise harmful context; (iii) the character is not depicted as a victim or perpetrator of graphic violence, self-harm, or abuse; (iv) the depiction complies with all applicable laws, including child protection laws in the participant’s jurisdiction and in the United States. Real children — including your own, your family’s, or any other identifiable child — may not be depicted, and their voices may not be used.
+
+6. Prize Pool — $1,000,000 (All Cash)
+
+In short: every dollar of the prize pool is real cash paid to filmmakers. One film wins one prize — Track Prizes, the Audience Choice Award, and Honorable Mentions do not stack, so the pool spreads across as many filmmakers as possible. Teams get one payment to the Team Leader, who splits it with the team.
+
+PrizeWinnersAmount EachTotal
+1st Place1$500,000$500,000
+2nd Place1$200,000$200,000
+3rd Place1$100,000$100,000
+Audience Choice Award1$100,000$100,000
+Honorable Mention10$10,000$100,000
+Total14$1,000,000
+
+One prize per film. One prize per participant or team. Track Prizes (1st, 2nd, 3rd Place), the Audience Choice Award, and Honorable Mentions do not stack — a single film may receive only one of them, and a participant or team may receive only one Festival prize in total, regardless of how many Entries they submitted.
+
+Insufficient entries. If the Festival does not receive enough eligible Entries of sufficient quality, Higgsfield may reallocate any placement’s prize to additional Honorable Mentions or otherwise adjust the distribution, with the intent of awarding the pool as fully as possible across eligible work.
+
+Prizes are non-transferable. No substitution is available; prizes are paid in cash (USD) via the payment method specified during winner verification.
+
+Payout terms
+
+Team prizes are paid to the Team Leader, who is solely responsible for splitting funds among the team. Higgsfield has no liability for, and will not mediate, intra-team distribution.
+
+If the Team Leader cannot complete verification or legally receive payment, the team may designate another verified team member as substitute payee within the verification window.
+
+Winners must complete verification (Section 8) — including identity checks, eligibility confirmation and affidavit, tax forms, and payment details — within 14 days of notification. Failure to respond or complete verification within that period may result in forfeiture, and the prize may be reallocated to the next eligible Entry.
+
+Payments are issued within 45 days of completed verification.
+
+Recipients are responsible for any applicable taxes. Higgsfield may withhold or report amounts where required by law.
+
+If a winning Entry is based in a jurisdiction where Higgsfield is legally unable to issue payment (for example, due to sanctions), the prize will not be paid to that Entry and Higgsfield may reallocate it to the next eligible placement.
+
+7. Judging & Audience Choice
+
+In short: we screen every submission first. Then Higgsfield’s creative team compiles a shortlist from the eligible pool. The shortlist goes to two things in parallel: the community votes on it to decide the Audience Choice Award, and an independent jury review the same shortlist to select the 1st, 2nd, 3rd Place winners and the Honorable Mentions. Fourteen filmmakers win in total.
+
+The Festival uses a staged process so that both the community and an expert jury shape the outcome.
+
+Stage 1 — Screening (eligibility). The Higgsfield team reviews every submission against Sections 2, 4, and 5 — runtime, format, content compliance, generation history, and MVS completeness. Entries that don’t meet these thresholds are marked non-eligible and do not proceed.
+
+Stage 2 — Shortlist compilation. From the eligible Entries, Higgsfield’s creative team compiles a Festival shortlist, selected against the four judging criteria below. Shortlist selection is not subject to community vote counts.
+
+The four judging criteria used at every judging stage are:
+
+Directing & Storytelling — narrative clarity, emotional impact, cinematic point of view
+
+Visual Craft — composition, cinematography, world-building, coherence of AI-generated imagery
+
+Sound & Editing — sound design, music integration, pacing, and rhythm
+
+Originality & Concept — creative ambition, novelty of idea, effective use of the medium
+
+Until final winners are announced, shortlist positions are marked preliminary on the festival website. A film may be removed from the shortlist during Stage 3 only for a material violation of these Rules (compliance failure, refusal to complete verification, or vote-manipulation finding) — never on taste or editorial grounds after seating.
+
+Stage 3 — Two parallel tracks on the same shortlist
+
+The shortlist opens two parallel processes running on the exact same set of films:
+
+(a) Shortlist voting → Audience Choice Award. The full shortlist is published on the festival website for a focused round of community voting. Voting mechanics, opening date, and closing date are announced when the shortlist goes live. Every shortlisted film is eligible for votes throughout the voting window. Voting is limited to Higgsfield users with an active paid subscription at the moment the vote is cast.
+
+Vote manipulation — automated bots, fake accounts, purchased votes, or coordinated inauthentic activity — is not allowed. Organic sharing, cross-posting, and asking your own community to vote for you are all welcome and encouraged. Higgsfield may exclude votes that appear manipulated, and may exclude a film from the Audience Choice Award if it identifies a manipulation pattern tied to that film.
+
+The Audience Choice Award goes to the shortlisted film with the highest number of valid community votes cast during Stage 3, provided the film also passes compliance review (Sections 4, 5, and 8). If the top-voted film is disqualified on compliance grounds, the award moves to the next film by valid vote count.
+
+(b) Jury → 1st, 2nd, 3rd Place, and Honorable Mentions. In parallel with Stage 3 community voting, an independent jury reviews the shortlist against the four judging criteria. Jury members apply the four judging criteria in good faith, recuse themselves from any Entry they have a conflict with, and select the 1st, 2nd, and 3rd Place winners and the Honorable Mentions (as defined in Section 6).
+
+The jury’s selections — like all judging and selection decisions under these Rules — are final and binding, and are not subject to appeal or further review.
+
+At any point during Stage 3, Higgsfield may remove a film from further consideration if:
+
+A compliance issue is identified — for example, an IP concern, likeness or voice issue, missing documentation, or a Section 5 violation surfaced during voting or review;
+
+Verification requested during this stage is not completed on time;
+
+Vote manipulation tied to the film was material enough to warrant broader disqualification.
+
+If a film is removed for one of these reasons, the next film in the applicable ranking (community votes for Audience Choice, creative team / jury ranking for the other prizes) moves up to fill the vacated slot.
+
+Final result: 14 winning films. Between the two parallel tracks, a total of fourteen filmmakers or teams win a Festival prize — one Audience Choice Award, one 1st Place, one 2nd Place, one 3rd Place, and ten Honorable Mentions. One film is awarded only one prize, and one participant or team receives only one Festival prize in total (Section 6).
+
+Creative Partnership Program. Participants and winners may be invited to join Higgsfield’s Creative Partnership Program and receive platform credits and other benefits based on that program’s terms. Invitation to the program is separate from prize payouts and is entirely optional.
+
+8. Verification, Fraud & Disqualification
+
+Verification. Before any prize is paid, Higgsfield will verify the winner’s identity and eligibility. This may include identity (KYC) checks, sanctions screening, confirmation of age and account standing, a signed eligibility affidavit and publicity documents, and tax forms. Prizes are paid only after successful verification.
+
+Audit rights. Higgsfield may request an Entry’s sources — generation history, prompts, project files, and information identifying the AI tools used to generate any externally produced audio — at any time, before or after winners are announced. Participants must retain this information for at least 24 months following submission and provide it on request. Refusal to provide requested materials is grounds for disqualification.
+
+Grounds for disqualification include:
+
+Generating video or images outside the higgsfield.ai platform
+
+Using non-AI-generated audio in violation of Section 4
+
+Using previously generated third-party assets in violation of Section 4
+
+Using third-party protected content or content prohibited under Section 5
+
+Vote manipulation — automated bots, fake accounts, or purchased votes
+
+Submitting someone else’s work as your own
+
+Refusing to provide project assets or sources when requested
+
+Any material violation of these Rules or Higgsfield’s Terms of Service
+
+Consequences. Depending on severity, Higgsfield may mark an Entry non-eligible, disqualify it, or permanently ban the participant from this and future Higgsfield contests.
+
+Post-payment discovery. If a violation is discovered after a prize has been paid, the recipient must return the prize upon Higgsfield’s written demand. Higgsfield will apply this remedy proportionately and only for material violations of these Rules.
+
+9. Rights & Licensing
+
+You keep your rights. All copyright and other rights in your film remain with you, the author. Submitting to the Festival grants Higgsfield the licenses in this Section — keeping authorship doesn’t prevent Higgsfield from using your submitted materials as described below.
+
+License to Higgsfield — Festival and product marketing. By submitting an Entry, you grant Higgsfield a non-exclusive, perpetual, irrevocable, worldwide, royalty-free license to screen, publish, reproduce, distribute, display, and use your film — and fragments of it, including stills, clips, and generation history — to:
+
+run and promote the Festival and future Higgsfield festivals and creator events, including on festival websites, Higgsfield’s social channels, press materials, and partner channels;
+
+showcase what can be made on Higgsfield with the platform’s credits and tools — including in marketing videos, landing pages, in-product examples, presentations, conference materials, and paid advertising for Higgsfield’s products.
+
+Publication timing. Immediately after the deadline, all Entries published openly for the community to explore. Incomplete projects are not published and do not compete.
+
+10. Your Warranties & Responsibility
+
+By submitting an Entry, you represent and warrant that:
+
+The film is your (or your team’s) original work, created within the Generation Window in accordance with Section 4.
+
+You own, or hold a license sufficient for use under these Rules (including publication and Higgsfield’s marketing and distribution licenses in Section 9), for all elements of the Entry. Your use complies with the terms of any external tools involved.
+
+All audio in the film — including music, voice, lipsync, dialogue, and sound design — is AI-generated. No human-composed, licensed, stock, or recorded acoustic audio is used. You have retained information sufficient to identify the AI tools used to generate each audio element and will provide it to Higgsfield on request.
+
+The film does not depict the likeness of any identifiable real person — whether captured, filmed, photographed, AI-generated, drawn, animated, or reproduced by any other means — including yourself, your team members, family, friends, public figures, celebrities, or historical figures. The film contains no cloned, imitated, or reproduced voice of any identifiable real person. All characters and voices in the film are fully fictional.
+
+The Entry contains no content prohibited under Section 5 and violates no law or third-party right.
+
+All information you provide during registration, submission, and verification is accurate.
+
+You agree to indemnify and hold Higgsfield harmless from any third-party claim arising out of your Entry or your breach of these warranties.
+
+11. Disputes Between Participants
+
+Higgsfield does not mediate, investigate, or adjudicate disputes between participants, including claims that one Entry copies or infringes another.
+
+Higgsfield is not obligated to share any participant’s prompts, files, account data, or other materials with another participant.
+
+Higgsfield will only disclose such information where required by an official external legal process — for example, a valid subpoena, court order, or other lawful demand.
+
+Any infringement dispute between participants must be resolved directly between those parties. Higgsfield may exercise its discretionary right to disqualify an Entry depending on the circumstances.
+
+12. Platform Availability & Festival Integrity
+
+Higgsfield does not guarantee uninterrupted platform availability. Scheduled maintenance and unforeseen outages may occur.
+
+If a widespread technical failure materially affects participants’ ability to generate or submit during the Generation Window, Higgsfield may extend the affected dates in accordance with Section 13 at its sole discretion.
+
+If fraud, technical failure, or events beyond Higgsfield’s reasonable control compromise the integrity of the Festival, Higgsfield may suspend or adjust the affected process (for example, Audience Choice voting) to the extent needed to protect fairness. In all cases, Higgsfield will aim to award prizes on the basis of eligible Entries received.
+
+13. Schedule Changes
+
+Higgsfield may extend any date in this Festival — adding time to the competition opening, submission deadline, judging periods, or ceremony. Submission and generation dates will never be moved earlier or shortened. Higgsfield may, however, complete internal screening, shortlist selection, jury review, and winner announcement earlier than the scheduled dates if the process allows. Any change will be reflected in the Timeline section and announced on the festival website.
+
+14. Privacy & Publicity
+
+Participant data is processed in accordance with Higgsfield’s Privacy Policy.
+
+Winners agree that Higgsfield may publish their name or username, country, likeness, and excerpts of their film in connection with Festival results and promotion, without additional compensation, except where prohibited by law.
+
+15. Limitation of Liability
+
+To the maximum extent permitted by law, Higgsfield and its affiliates are not liable for any indirect, incidental, consequential, special, exemplary, or punitive damages arising out of or relating to the Festival. Higgsfield’s total aggregate liability to any participant arising out of or relating to the Festival, regardless of the theory of liability, will not exceed ten thousand US dollars ($10,000 USD). Nothing in these Rules excludes or limits liability that cannot be excluded or limited by law, and nothing in this Section limits Higgsfield’s obligation to pay a prize duly awarded and verified under these Rules.
+
+16. General Legal
+
+Governing law & disputes. These Rules and any dispute arising out of or relating to the Festival are governed by the laws of the State of California, without regard to conflict-of-laws principles. Any dispute arising out of or relating to the Festival will be resolved in accordance with the dispute resolution provisions of Higgsfield’s Terms of Service, including its arbitration agreement and class action waiver, which are incorporated into these Rules by reference. For any matter not subject to arbitration under the Terms of Service, the state and federal courts located in San Francisco, California, will have exclusive jurisdiction, and each participant consents to personal jurisdiction and venue in those courts.
+
+Final authority. Higgsfield has full and final authority over the interpretation and implementation of these Rules and may update them at its discretion. Material updates will be announced on the festival website; continued participation constitutes acceptance.
+
+Severability. If any provision of these Rules is held unenforceable, the remaining provisions stay in full force.
+
+Entire agreement. These Rules, together with Higgsfield’s Terms of Service and Privacy Policy, form the entire agreement for the Festival. In case of conflict regarding the Festival, these Rules control.
+
+Translations. These Rules may be translated for convenience; the English version controls.
+
+Contact. Questions about the Festival: https://discord.gg/hkZEK3XGRn.
+
+Thank you for being part of this. We can’t wait to see what you make.
+
+Public rules
+
+Effective: August 11, 2026
+
+These Create-in-Public Rules (the "Rules") describe how to publish work in progress on higgsfield.ai during the Higgsfield Global Film Festival, how the community selects films for the Festival shortlist, how Higgsfield grants platform credits, and how Open-Source Mode works. They apply to every user who publishes a Project, casts a vote, or receives a Grant on higgsfield.ai between August 11 and September 12, 2026. By taking any of those actions you agree to these Rules, to the Higgsfield Global Film Festival Official Rules dated August 10, 2026 (the "Festival Official Rules"), to Higgsfield's Terms of Service, and to its Privacy Policy. Participation in Create-in-Public is voluntary. On matters within the scope of these Rules, these Rules control; on all other matters, the Festival Official Rules govern. Higgsfield Inc. ("Higgsfield," "we," "us") operates the platform and runs the Festival. Void where prohibited by law.
+
+Definitions
+
+WIP Cut — an unfinished cut uploaded to a Published WIP Project. A WIP Cut is not itself an Entry.
+
+First Publication Date — the timestamp at which a Project first entered the Published WIP State; immutable (Section 4).
+
+Slot — an available position for participation in the Race. Each Participant and each Team has two (2) Slots (Section 5).
+
+Race / Race Shortlist — the community-facing ranking of Published WIP Projects; the up to fifty (50) Projects added to the Festival shortlist from the Race.
+
+Vote / Up-vote / Down-vote — an eligible user's expression of support (up-vote) or dissent (down-vote) on a Project. Up-votes are publicly visible on the Project's page as the Likes counter; down-votes are private and are not displayed to any user, including the Project's author. Both up-votes and down-votes are inputs to the Race ranking (Section 6). A voter may cast only one (1) vote per Project — an up-vote or a down-vote, not both — and may change or withdraw the vote before Community Voting closes.
+
+Engagement — the community-engagement signals that Higgsfield uses to rank Projects in the Race, including up-votes, down-votes, followers, and comments. The specific weighting is set by Higgsfield and is not disclosed.
+
+Likes — the publicly displayed counter of up-votes on a Project's page. The Likes counter is display-only and is not, by itself, the ranking value.
+
+Early Pick — a Project designated by Higgsfield's creative team during August 2026 as a candidate for the Festival shortlist, in parallel with and independent of the Race.
+
+Open-Source Mode — an optional Project setting that publicly exposes the Project's AI generations and their prompts (Section 8).
+
+Grant — a discretionary award of Higgsfield platform credits allocated to a specific Published WIP Project (Section 9).
+
+Report — a moderation-facing control on a Project page used to flag a suspected Rules violation; distinct from a down-vote (Section 12).
+
+Who Can Participate
+
+Any registered higgsfield.ai user in good standing, subject to the eligibility requirements of Section 2 of the Festival Official Rules, may publish a Project. A paid Higgsfield subscription is not required to publish, participate in the Race, receive a Grant, or submit a Final Entry. Voting on Projects is limited to users with an active paid subscription at the moment the vote is cast.
+
+Project States
+
+Every festival Project exists in exactly one of four States. Going directly from Draft to Submitted Final without ever publishing a WIP is a valid path.
+
+Draft. Visible only to the Team. May remain in Draft through the final submission deadline.
+
+Published WIP. Public page with a "Work in Progress" badge. In this State the Project may participate in the Race, receive votes, be selected as an Early Pick, and be a Grant candidate.
+
+Submitted Final. Final film published on the same Project page; the WIP badge is removed; prior WIP Cuts move to the public Evolution history.
+
+Burned. Was Published WIP but did not transition to Submitted Final by the deadline. Remains publicly visible for transparency, but is ineligible for any Festival prize and is removed from the Race Shortlist.
+
+The Project URL is created once at First Publication and does not change through any State transition. Followers, votes, and comments remain attached to the same URL.
+
+Publishing a Project
+
+Publication is initiated via the Submit control inside the festival card on the Project's Cinema Studio screen. The Project transitions to Published WIP and appears in public feeds and, if eligible, in the Race view. The official Higgsfield watermark and packshot are applied automatically to every video published in the Cinema Studio.
+
+Immutable First Publication Date. The First Publication Date is set exactly once, at the first transition to Published WIP, and is not modified thereafter. Returning a Project to Draft and republishing it does not reset the First Publication Date.
+
+Race Eligibility and Slots
+
+A Project participates in the Race only if all of the following are simultaneously true:
+
+(i) the Project is in the Published WIP State and remains publicly viewable;
+
+(ii) the First Publication Date is on or before September 12, 2026, 11:59 PM UTC;
+
+(iii) the Project contains at least one WIP Cut, a poster, and a project brief on its public page;
+
+(iv) the Team has activated the Race participation toggle and holds at least one available Slot.
+
+Slots. Each Participant and each Team may hold a maximum of two (2) active Slots in the Race at any given time. The Slot limit applies only to Race participation — a Participant may publish any number of Projects in the Published WIP State without restriction. A Slot may be reassigned to a different Project at any time up to and including September 12, 2026, 11:59 PM UTC; reassignment removes the previously occupied Project from the Race and freezes its accumulated votes. After that moment, Slot assignments are locked.
+
+One prize. The Slot limit does not modify the "one prize per Participant or Team" rule in Sections 3 and 6 of the Festival Official Rules. Holding two Slots and reaching the Race Shortlist with both Projects does not entitle a Team to two prizes.
+
+Community Voting and Race Shortlist
+
+Voting. Only users with an active paid Higgsfield subscription may vote, and no Participant may vote on a Project on which the Participant or any of their Team members is listed as an author. On any given Project, an eligible voter may cast either one (1) up-vote or one (1) down-vote — not both simultaneously. A voter may switch their vote (from up to down, or vice versa) or withdraw it entirely at any time before Community Voting closes at 11:59 PM UTC on September 12, 2026. Vote manipulation — automated bots, fake accounts, purchased votes, or coordinated inauthentic activity — is prohibited. Filing coordinated or bad-faith Reports is separately prohibited under Section 12. Organic sharing and asking one's own community to vote are expressly permitted. Race voting is separate from and does not carry over to Audience Choice voting under Section 7 of the Festival Official Rules.
+
+Ranking. Race positions are determined by Higgsfield based on community engagement, including up-votes, down-votes, followers, and comments. The specific weighting is set by Higgsfield and is not disclosed. Public rankings display positions only; no vote counts, ranking values, or other engagement numbers are displayed in the Race view.
+
+Race Shortlist. At 11:59 PM UTC on September 12, 2026, Higgsfield ranks Published WIP Projects that meet Section 5 eligibility and adds up to fifty (50) of them to the Festival shortlist. In the event of a tie in ranking, the Project with the earlier First Publication Date ranks higher — this tie-breaker deliberately rewards earlier publication. Fifty is a ceiling, not a floor: if fewer qualifying Projects clear the compliance review, the Race Shortlist consists of the qualifying Projects only.
+
+Unpublishing. If a Project is returned to Draft it is removed from the Race and from all public rankings; existing votes are not deleted but frozen. If the Project is republished before the final submission deadline, frozen votes are automatically restored. The First Publication Date does not change.
+
+Preliminary and compliance review. Race Shortlist positions are marked preliminary until Higgsfield completes compliance review. During the review window, Higgsfield may remove a Project from the Race Shortlist only for a material violation of these Rules or the Festival Official Rules (including compliance failures under Sections 2, 4, and 5 of the Festival Official Rules, refusal to complete verification, or vote-manipulation findings). Removal on grounds of taste or editorial preference is not permitted at this stage.
+
+Interaction with the creative-team shortlist. The Race Shortlist is added to the shortlist compiled by Higgsfield's creative team under Section 7 of the Festival Official Rules. Both sets then proceed to Stage 3 of the Festival Official Rules — parallel Community Voting for the Audience Choice Award and independent jury review for the 1st, 2nd, 3rd Place and the Honorable Mentions.
+
+Early Picks
+
+At any time during August 2026, Higgsfield's creative team may designate a Published WIP Project as an Early Pick candidate for the Festival shortlist, independently of the Race and without regard to any ranking or engagement value. Early Pick designation is a preliminary indication of interest and does not, by itself, confer any prize; final shortlist inclusion is decided under Section 7 of the Festival Official Rules. The conflict-of-interest and recusal rules that apply to the jury under Section 7 of the Festival Official Rules apply equally to creative-team members participating in Early Pick review.
+
+Open-Source Mode
+
+Open-Source Mode is an optional Project setting, controlled by a toggle distinct from and unrelated to the publication toggle. Because activation results in the public disclosure of prompts, the toggle may be activated only by the Project owner (for solo Participants) or by the Team Leader for Teams. When enabled, the Project's AI generations and their prompts are published on the Project's public page as they are created. Disabling Open-Source Mode hides both the live generation stream and all previously published generations from the public page, and does not affect Race participation or Slot occupancy.
+
+Content published through Open-Source Mode remains subject to Section 4 (permitted tools, audio, retention) and Section 5 (prohibited content) of the Festival Official Rules. Publishing prompts under Open-Source Mode does not place them in the public domain and does not waive copyright in any protectable expression.
+
+Reuse of prompts by other users. By enabling Open-Source Mode, you grant every registered higgsfield.ai user a non-exclusive, royalty-free, worldwide licence to view, copy, adapt, and use the prompts published on your Project's public page solely for the purpose of generating content on higgsfield.ai. The licence does not extend to use of the prompts on any other platform, service, or offline, and does not authorise any commercial redistribution of the prompts as a standalone product. No attribution is required, but attribution is welcomed. Disabling Open-Source Mode revokes this licence with respect to prompts that have not yet been reused, but does not affect any use another user has already made in reliance on the licence while it was in force.
+
+Generations remain the author's. The AI generations (video, image, and audio outputs) published through Open-Source Mode are not licensed for reuse under this Section. All copyright and related rights in the generations remain with the Project's author (or Team). Reusing a prompt under this Section to produce your own new generation is permitted; reproducing, redistributing, or building on another Participant's generation is not.
+
+Reuse and originality. Reusing a prompt published under this Section does not, by itself, breach the originality warranty in Section 10 of the Festival Official Rules or in Section 14 of these Rules. However, reuse does not shield the reuser from disqualification if the resulting Entry is substantially a copy of another Participant's Entry, and does not create any right in the resulting generation as against the author of the prompt.
+
+Grants
+
+No application, discretionary. There is no application, form, or submission required for a Grant. Publishing a Project in the Published WIP State automatically renders the Project a Grant candidate. Grant decisions are made by Higgsfield in its sole and absolute discretion, based on community engagement and other signals as Higgsfield determines, without rounds, published criteria, quotas, or obligations. Higgsfield may issue more than one Grant to the same Project as the Project develops.
+
+Amount. Each Grant is denominated in Higgsfield platform credits. The maximum aggregate amount awarded to any single Project is up to one hundred thousand (100,000) credits, whether awarded as a single Grant or across multiple Grants to the same Project.
+
+Restrictions. Grant credits (i) are attached to the specific Project for which the Grant was issued and may not be spent on any other Project or on generic account activity; (ii) are non-transferable; (iii) expire on September 14, 2026 at 11:59 PM UTC; unused credits are not refunded or carried over; and (iv) have no cash value and are not exchangeable for currency, prizes, or any benefit outside higgsfield.ai.
+
+Publicity and misuse. A Project that has received a Grant must remain in the Published WIP State (or transition to Submitted Final) through and including September 14, 2026; the unpublish control is disabled at the platform level for granted Projects. Misuse of Grant credits or attempts to circumvent the unpublish block are grounds for disqualification under Section 13 and clawback of any remaining Grant balance. Higgsfield may decline to issue a Grant to any Project whose Team includes a Participant resident in a jurisdiction where Higgsfield is legally unable to award credits.
+
+Not a prize. For clarity, a Grant is not a Track Prize, an Audience Choice Award, or an Honorable Mention under Section 6 of the Festival Official Rules. Receipt of a Grant does not count toward the "one prize per Participant or Team" limit and does not preclude a Grant-receiving Project from winning any Festival prize.
+
+Final Submission and Continuity
+
+Final Submission follows the same procedure whether or not the Project was previously published as WIP, and requires: (i) a final film satisfying Section 4 of the Festival Official Rules and the Minimal Viable Submission; (ii) mandatory metadata and tags; (iii) confirmation of the Team roster with individual acknowledgment from every listed Team member; (iv) all legal confirmations and warranties required under Section 10 of the Festival Official Rules; and (v) the mandatory social-media post required under Section 4 of the Festival Official Rules.
+
+For any Project not previously published as WIP, privacy ends at the final submission deadline: at that moment, the Final film becomes public on higgsfield.ai in all cases.
+
+Continuity. If a Project was published as WIP, the Final must be a good-faith continuation of the WIP Cuts previously published on the Project page. Cosmetic revisions, restructuring, extension, and creative iteration between WIP and Final are expected and permitted. Wholesale substitution of an unrelated film for the WIP shown throughout August is a material Rules violation and grounds for disqualification. Enforcement operates through the public Evolution history on the Project page and through Reports; this requirement is not amenable to fully automated detection. A Final Submission may be re-submitted, replacing the prior Final on the same Project, at any time up to September 16, 2026 at 11:59 PM UTC.
+
+Updates Between Cuts
+
+Replacing a WIP Cut on a Published WIP Project is quiet — no notifications, no cap. Posting an update is a distinct action that publishes new media to the Project's page and notifies followers; updates may be posted no more than once per twenty-four (24) hours and only when new media content is being added. The two actions are separately labeled in Cinema Studio.
+
+Reports
+
+Reports and down-votes serve different purposes and route to different places. A down-vote is a vote (Section 6), private to the voter and Higgsfield, and it is one of the inputs to the Race ranking. A Report is a separate control used to flag a suspected violation of these Rules, the Festival Official Rules, or Higgsfield's Terms of Service; it is routed to Higgsfield moderation for review under Section 13. Reports are reviewed on their merits; a high number of Reports is not, by itself, evidence of a violation. Higgsfield will not disclose the identity of reporters. Participants who file Reports in bad faith or in a coordinated manner may themselves be subject to enforcement action under Section 13.
+
+Disqualification and Enforcement
+
+In addition to the grounds listed in Section 8 of the Festival Official Rules, Higgsfield may take enforcement action for: generating video or images outside higgsfield.ai; using non-AI-generated audio; submitting content prohibited under Section 5 of the Festival Official Rules; vote manipulation; coordinated or bad-faith Reports; misuse of Grant credits; wholesale substitution of an unrelated film for a previously published WIP; circumventing platform-level restrictions, including the Grant-lock unpublish block; submitting someone else's work as your own; refusing to provide project assets or sources when requested; or any material violation of these Rules, the Festival Official Rules, or Higgsfield's Terms of Service.
+
+Depending on severity, Higgsfield may mark a Project non-eligible, disqualify a Project from the Race Shortlist and any Festival prize, cancel a Grant and claw back unused credits, or permanently ban the Participant from this and future Higgsfield contests. If a violation is discovered after a Festival prize has been paid, the recipient must return the prize upon written demand, consistent with Section 8 of the Festival Official Rules.
+
+Rights, Warranties, and Liability
+
+Rights. All copyright and other rights in your WIP Cuts, updates, generations, prompts, and Final film remain with you (or your Team). For content published in the Published WIP State, you grant Higgsfield the technical rights necessary to host, display, transcode, and distribute that content on higgsfield.ai for the purpose of operating Create-in-Public. The broader Festival marketing and distribution licenses described in Section 9 of the Festival Official Rules attach at Final Submission and do not attach at First Publication.
+
+Warranties. By publishing a Project, casting a vote, or receiving a Grant, you represent and warrant that the Project is your (or your Team's) original work, created in accordance with Section 4 of the Festival Official Rules; that you hold sufficient rights in all elements of the Project; that no element depicts the likeness or reproduces the voice of any identifiable real person, consistent with Section 5 of the Festival Official Rules; that all audio in generations published under Create-in-Public, whether in WIP Cuts or in the Final Submission, is AI-generated in accordance with Section 4 of the Festival Official Rules; that the Project contains no content prohibited under Section 5 of the Festival Official Rules and violates no law or third-party right; that you have not engaged in vote manipulation and have not filed bad-faith or coordinated Reports; and that Grant credits, if any, will be used solely for AI generations tied to the specific Project for which the Grant was issued. You agree to indemnify Higgsfield against third-party claims arising from the Project, your voting activity, your use of Grant credits, or your breach of these warranties.
+
+By casting a vote or filing a Report, you represent and warrant that you have not engaged in vote manipulation and have not filed bad-faith or coordinated Reports. By accepting a Grant, you additionally warrant that Grant credits will be used solely for AI generations tied to the Project for which the Grant was issued.
+
+Publicity. Teams who reach the Race Shortlist, receive a Grant, or win a Festival prize agree that Higgsfield may publish their name or username, country, likeness, and excerpts of their Project on higgsfield.ai in connection with Festival results, without additional compensation, except where prohibited by law.
+
+Liability. To the maximum extent permitted by law, Higgsfield and its affiliates are not liable for any indirect, incidental, consequential, special, exemplary, or punitive damages arising out of Create-in-Public. Higgsfield's aggregate liability is limited as set out in Section 15 of the Festival Official Rules. Nothing in these Rules limits Higgsfield's obligation to pay a Festival prize duly awarded and verified.
+
+General Legal
+
+Governing law. These Rules and any dispute arising out of Create-in-Public are governed by the laws of the State of California, without regard to conflict-of-laws principles. Disputes are resolved in accordance with the dispute-resolution provisions of Higgsfield's Terms of Service, including arbitration and class-action waiver, incorporated by reference. Nothing in this Section deprives a Participant of mandatory consumer protections available under the laws of their country of residence.
+
+Precedence and no estoppel. In case of conflict between these Rules and the Festival Official Rules on matters within the scope of these Rules, these Rules control; on all other matters, the Festival Official Rules govern. The absence of an automatic enforcement mechanism for any given rule (including the WIP-scene requirement in Section 5 and the continuity requirement in Section 10) does not waive the rule and does not create any estoppel or reliance defense against later enforcement.
+
+Miscellaneous. Section headings are provided for convenience only and do not modify the operative provisions. Higgsfield has final authority over the interpretation of these Rules and may update them at its discretion; material updates will be announced on the Festival website and continued participation constitutes acceptance. If any provision is held unenforceable, the remaining provisions stay in full force. These Rules may be translated for convenience; the English version controls. Together with the Festival Official Rules, Terms of Service, and Privacy Policy, these Rules form the entire agreement for Create-in-Public.
+
+GOT ANY QUESTIONS LEFT?
+
+How do I join the festival?
+
+Submissions have closed, so it’s no longer possible to enter a film. You can still be part of the festival by voting for the Audience Choice Award until October 15, 11:59 PM UTC: watch the shortlisted films and support the ones you love.
+
+What were the requirements for a film to be submitted?
+
+How do I vote in the Audience Choice Award?
+
+What if I’m having trouble voting?
+
+Do all submissions go on to the jury and Audience Choice voting?
+
+Why do shortlisted films have different badges?
+
+Can the shortlist still change?
+
+How is voting kept fair?
+
+How do I flag a concern about a film?
+
+How are winners chosen?
+
+When are the winners announced?
+
+What are the prizes, and can I win more than one?
+
+© 2026 Higgsfield, Inc. All rights reserved.
+
+Help center
+Cookie Notice
+Terms
+Privacy
+Affiliate Terms
+Report a vulnerability

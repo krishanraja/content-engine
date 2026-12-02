@@ -1,0 +1,259 @@
+{
+ "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501": {
+  "total": 65.8,
+  "type": "wildcard",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0": {
+  "total": 63.4,
+  "type": "wildcard",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "fri/bf3f60f0-dd37-4558-8352-ead945899989": {
+  "total": 72.0,
+  "type": "hero_fri",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "fri/73de974b-305f-46df-bc4d-815493173529": {
+  "total": 65.8,
+  "type": "wildcard",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "tue/aiclicks": {
+  "total": 66.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "tue/sandboxsplit": {
+  "total": 64.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "tue/royaltymap": {
+  "total": 60.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "tue/siripay": {
+  "total": 52.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "tue/tplisiteasy": {
+  "total": 50.8,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "tue/handmadememe": {
+  "total": 50.7,
+  "type": "offday_short",
+  "floors_failed": [
+   "a short leads on humour the engine can read (not read)",
+   "a short's joke never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "tue/tplspeedupset": {
+  "total": 46.2,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "tue/tplhailmary": {
+  "total": 38.5,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "thu/fourworlds": {
+  "total": 62.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "thu/archivefind": {
+  "total": 55.3,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "thu/handcrafted": {
+  "total": 52.0,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "thu/humanstamp": {
+  "total": 46.7,
+  "type": "explainer",
+  "floors_failed": [],
+  "unread": [
+   "absurdity_humour",
+   "mechanism"
+  ],
+  "floored": false
+ },
+ "thu/realnumberone": {
+  "total": 58.0,
+  "type": "offday_short",
+  "floors_failed": [
+   "a short leads on humour the engine can read (not read)",
+   "a short's joke never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "thu/tplhamster": {
+  "total": 41.5,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "thu/tplthisgood": {
+  "total": 41.5,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "thu/tplpowers": {
+  "total": 35.4,
+  "type": "offday_meme",
+  "floors_failed": [
+   "a meme's humour reads as supported (not read)",
+   "a meme never needs explaining (not read)"
+  ],
+  "unread": [
+   "absurdity_humour"
+  ],
+  "floored": false
+ },
+ "sat/goodnews": {
+  "total": 65.3,
+  "type": "goodnews",
+  "floors_failed": [],
+  "unread": [
+   "wonder"
+  ],
+  "floored": false
+ },
+ "sat/backcatalogue": {
+  "total": 71.2,
+  "type": "goodnews",
+  "floors_failed": [],
+  "unread": [
+   "wonder"
+  ],
+  "floored": false
+ },
+ "sat/courtside": {
+  "total": 62.4,
+  "type": "goodnews",
+  "floors_failed": [],
+  "unread": [
+   "wonder"
+  ],
+  "floored": false
+ },
+ "sat/ridesong": {
+  "total": 59.4,
+  "type": "goodnews",
+  "floors_failed": [],
+  "unread": [
+   "wonder"
+  ],
+  "floored": false
+ },
+ "sat/refvocal": {
+  "total": 51.8,
+  "type": "goodnews",
+  "floors_failed": [],
+  "unread": [
+   "wonder"
+  ],
+  "floored": false
+ }
+}

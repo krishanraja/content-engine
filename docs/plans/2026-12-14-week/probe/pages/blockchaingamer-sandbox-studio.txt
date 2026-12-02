@@ -1,0 +1,97 @@
+ 
+ The Sandbox goes AI, announcing Studio creation platform - BlockchainGamerBiz
+PART OF THE STEEL MEDIA BUSINESS NETWORK
+PocketGamer.biz
+PCGamesInsider.biz
+BeyondGames.biz
+ BlockChainGamer - Where the games business meets blockchain - Where the games business meets blockchain
+News
+Features
+Events
+Profiles
+Top 50 in Blockchain
+Top 50 People in Blockchain 2024 » NOMINATE NOW!
+Top 50 Blockchain Game Companies 2024
+About Us
+ The Sandbox goes AI, announcing Studio creation platform
+News
+ By Jon Jordan 
+Last updated Aug 24, 2026
+ Share
+Following the lead of Roblox, which has been rapidly integrating AI into its creation tools, The Sandbox has announced The Sandbox Studio, positioning it as a “complete creation environment designed for AI-native workflows”.
+Soon to be available in alpha, The Sandbox Studio is built on the experience of hundreds of creators who have been building in The Sandbox over the years. It enables creators to plug in whichever LLM they are using, whether Claude Code, Cursor or OpenAI Codex, with Studio providing the framework to ensure everything works properly.
+“The Sandbox Studio allows any creator to start with a raw concept and produce a live, published multiplayer game in under two hours,” it states.
+The Sandbox Studio will launch with six production-ready TypeScript templates, including first-person shooters, vehicle simulators and side-scrollers. It will also include over 300,000 voxel assets, although creators will be able to make their games using any art style they want, not just The Sandbox’s characteristic blocky aesthetic.
+In addition, The Sandbox is keen to stress that this workflow extends beyond simply making an interactive experience, with Studio also handling business tasks such as monetization and publishing.
+Currently, games can be distributed on desktop, mobile web or Telegram Mini Apps, with options such as Steam, mobile app stores, YouTube Playables and other major platforms being added over time. 
+The Sandbox Studio will also take a small revenue share from games that monetize their players.
+Find out more and sign up for the alpha at The Sandbox website. 
+ Sandbox StudioThe Sandbox 
+ Share
+ FacebookTwitterTelegramLinkedinEmail 
+ Jon Jordan
+ 1195 posts
+ 2 comments
+Data fiend Jon Jordan has been writing/speaking about the games industry since 1999. He predicts blockchain is the next great disruption. You can contact him at [email protected]
+ Prev Post 
+Nexpace’s Sunyoung Hwang on how MapleStory moves from an ownership economy to a builder ecosystem
+Next Post 
+YGG Play releases Planetarium’s AI-developed Ragnarok Breaker
+ You might also like
+ More from author
+News 
+ The Sandbox Studio adds multiplayer and creator payments ahead of public launch on… 
+News 
+ The Sandbox is paying out $50 per game* 
+News 
+ The Sandbox adds Xsolla payments to Studio 
+News 
+ The Sandbox founders announce $1 million Hollywood Hills film campaign 
+ Prev 
+ Next 
+ Comments are closed. 
+Subscribe to our newsletter
+Sign up here to get the latest news and updates delivered directly to your inbox.
+SUBSCRIBE
+You can unsubscribe at any time
+ FEATURED ICOs 
+ Hoard 
+ Trending Stories 
+ Updated: Yield Fields’ first harvest will drop $550,000 from 2nd December 
+Dec 1, 2026
+ EVE Frontier developer Fenris Creations cuts 25 more jobs 
+Dec 1, 2026
+ The Sandbox Studio adds multiplayer and creator payments ahead of public launch on 1st December 
+Nov 30, 2026
+Blockchaingamer.biz dedicated to illuminating and explaining the world of blockchain technology as applied in the games space.
+ Contact us: [email protected]
+ Profiles 
+ Why Xsolla still sees opportunity in blockchain… 
+Nov 18, 2026
+ EVE Frontier, AI agents and the future of gaming 
+Oct 7, 2026
+ CEO Robby Yung on how AI reboots The Sandbox 
+Sep 7, 2026
+ Tokens 
+ MapleStory Universe is burning $1.7 million NXPC… 
+ Updated: Gaming DePIN network Beamable launches its… 
+ Immutable’s IMX is the first blue chip gaming… 
+Home
+News
+Features
+Profiles
+Top 50 People in Blockchain Gaming 2024 » NOMINATE NOW!
+ © 2026 - Steel Media Ltd. All Rights Reserved. 
+ Legal Notice: Terms & Conditions 
+ Sign in 
+Welcome, Login to your account.
+ Login with Facebook 
+ Google 
+ Twitter 
+Or
+ Forget password?
+ Remember me
+ Sign in
+Recover your password.
+A password will be e-mailed to you.
+ X

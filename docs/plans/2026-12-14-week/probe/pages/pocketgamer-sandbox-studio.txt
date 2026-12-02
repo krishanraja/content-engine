@@ -1,0 +1,40 @@
+The Sandbox Studio launches as AI-native multiplayer game creation platform | PocketGamer.biz
+Menu
+PocketGamer.biz
+Search
+Home
+>   News
+The Sandbox Studio launches as AI-native multiplayer game creation platform
+More than 120 games are available at launch following a four-month testing period
+By Isa Muhammad
+December 1, 2026
+Share:
+Share
+Facebook
+X
+LinkedIn
+Prefer PocketGamer.biz on Google
+Games can be published through a single link and played across web browsers and Telegram mini apps.
+Celebrating the release, creators keep 100% of game revenue, minus payment processing fees, until December 31st, 2026.
+The Sandbox, Xsolla and Meshy are hosting a Game Jam with a $20,000 prize pool.
+Stay Informed
+Get Industry News In Your Inbox…
+Sign Up Today
+Animoca Brands has launched The Sandbox Studio as an AI-native multiplayer game creation platform designed to help creators turn prototypes into published games.
+The platform aims to address challenges that often stop AI-built games from reaching launch, including multiplayer infrastructure, monetisation, asset management, server hosting and distribution. It also supports mobile game development.
+The Sandbox Studio draws on the company’s network of more than 400 game studios, over 1,000 shipped games and millions of players. Its launch includes more than 120 community-built games created during four months of closed alpha and beta testing by over 100 creators.
+From idea to launch
+With AI tools lowering the barrier to entry across games development, The Sandbox Studio now allows creators to use natural language, templates or their preferred AI coding and asset tools within a TypeScript-native environment. The platform handles matchmaking, multiplayer synchronisation, asset hosting and cloud server scaling.
+Games can be published to the web through a single URL and accessed on desktop, tablet and mobile browsers, as well as Telegram mini apps. The company said this removes the need for app store approval, downloads, installs or player accounts.
+Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees. After that, they will receive 70% of in-game purchases and 50% of cosmetic item sales on the official marketplace.
+"We launched The Sandbox Studio with a simple premise: every game idea deserves players. As AI democratises game development for a new generation of creators, The Sandbox Studio provides the critical infrastructure, tools, and distribution necessary to turn game ideas into finished products," said The Sandbox CEO Robby Yung.
+The Sandbox is also hosting a Game Jam with Xsolla and Meshy, offering a $20,000 prize pool.
+#Artificial Intelligence
+#The Sandbox
+Companies
+Related
+Quranium secures Animoca Brands investment with focus on web3, AI, metaverse and games
+The Sandbox raises $20 million to empower creators in the open metaverse
+The Sandbox expands to Germany with acquisition of developer Sviper
+Cosmo Media Labs launches with investment from The Sandbox
+Square Enix to bring Dungeon Siege to The Sandbox

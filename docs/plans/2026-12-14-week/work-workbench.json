@@ -1,0 +1,12 @@
+{"action": "upsert_items", "client": "claude_code", "items": [
+ {"id": "week-publish-board-2026-12-14", "lane": "on_you", "rank": 0, "area": "This week",
+  "title": "This week's publish board, 14 to 19 December",
+  "detail": "One page for Monday, Wednesday and Friday and the off days. Tick each step as you do it; every tick is saved at once, and the next session copies it onto the piece. Researched with web search only: Drive and Firecrawl were not connected, so the Cold Ideas & Inspo folder was not read.",
+  "only_you": "post", "closes_on": "week_published",
+  "link": "https://controlcenter.krishraja.com/#/content?week=2026-12-14",
+  "link_label": "Open this week's publish board"},
+ {"id": "week-2026-12-14", "lane": "on_you", "title": "Plan the week of 14 December",
+  "detail": "Researched with web search only: Drive and Firecrawl were not connected, so the Cold Ideas & Inspo folder was not read.",
+  "only_you": "judgment", "link": "https://controlcenter.krishraja.com/#/week", "link_label": "Open the week",
+  "closes_on": "week_planned"}
+]}

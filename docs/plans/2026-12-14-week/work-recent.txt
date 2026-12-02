@@ -1,0 +1,73 @@
+R| {"id": "5d55e729-43fd-433b-b4e5-056f5329cb05", "idea": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capita
+R| {"id": "a4b34048-ab39-49da-a251-eaa58ebe2eaf", "idea": "Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid
+R| {"id": "8c6c717d-00b4-4d26-b837-06b89709220a", "idea": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk s
+R| {"id": "08442c41-534a-4523-9818-0884e2fc985a", "idea": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand manager
+R| {"id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba", "idea": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT 
+R| {"id": "bf0fddae-2fcf-4687-9079-190729234ed3", "idea": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creati
+O| AI put songwriters and bands in front of millions. A Korean chart with an AI-assisted ballad at number one, a new boy group's debut, and a g
+O| This month AI turned solo creators into studios. A desi Batman riding a buffalo, a fantasy film made for $28,775, and an alternate-history t
+O| This month AI helped newsrooms keep readers and save time. Norway's biggest paper checking AI headlines, Der Spiegel spotting who will cance
+O| AI helped film and TV makers try something new. A mythology epic with an AI lead actor, seven Korean directors' AI shorts, and an Oscar winn
+O| AI helped footballers, a race team and cinemas get noticed. A teenager's video reaching a European club, a NASCAR car answering guests, and 
+O| Runway now cuts people out of clips, no green screen. A dancer lifted out of a street scene onto a new background. Runway added LTX Alphagen
+O| Figma now gives you six AI pictures from one prompt. A design canvas with six image options in a grid. Figma's image tools now return two, f
+O| Pixelmator Pro now repaints part of a photo from words. A photo where only the sky changes colour as a sentence is typed. Pixelmator Pro 5.0
+O| Roblox's AI helper can now watch your game being played, and fix it. A game scene with a door stuttering, and a recording light on. Roblox S
+O| People taught a $70 synth new tricks with chatbots, and the music gear makers opened up. A tiny $70 synth with a chat window open beside it.
+O| The heroes run in together A leader calls his team and heroes charge in from every side of the battlefield to stand together. A leader calls
+O| The headliner brings the legends backstage A singer dances down a backstage corridor surrounded by country music legends before walking out 
+O| A fantasy game remade in another decade by AI A famous fantasy video game's best-known scenes are rebuilt with AI in a 1960s setting, cart r
+O| The touchdown with three seconds left Trailing with the clock almost gone, the quarterback finds his receiver in the end zone and the whole 
+O| The champion on his back in Turin Match point goes in, the winner drops flat on his back on the court, then disappears under his team in the
+O| Final Cut Pro now writes captions in 23 more languages. A video timeline with subtitles appearing in five languages at once. Final Cut Pro 1
+O| Logic on iPad now splits a song's drums apart. A drum kit exploding into separate pieces, each on its own track. Logic Pro for iPad 4.0's St
+O| Google patented a TV channel starring you, made by AI. The examiner said no. A TV schedule where every show stars the same face: the viewer'
+O| The New York Times told photographers: do not update Photoshop. A Photoshop update button with a big newspaper hand over it. The New York Ti
+O| Spotify will turn your self-published book into an audiobook, free. A book cover turning into a pair of headphones. Spotify opened its audio
+O| The buzzer-beater at the Garden A player hits the winning shot as the clock runs out, the arena erupts and his team-mates swarm him on the f
+O| Carragher cheers, Neville sinks: the 4-0 comms cam On the Anfield gantry one pundit laughs and leans out of his seat at each goal while the 
+O| The manager's fist pumps to the Kop After the full-time handshakes the head coach walks towards the stand and pumps his fist at the crowd, a
+O| Two perfect legs in one match One player throws a perfect nine-dart leg and his opponent grins at the replay, then throws a perfect nine-dar
+O| The Warriors' big screen now talks back. Three more to find. A packed arena, the giant videoboard answering a fan's question. The Warriors, 
+O| This month AI helped makers reach millions, and gave fans Motty back. A gentleman with an umbrella helping New Yorkers, a painted Bible epic
+O| Make a song in one app, post it in another, in one tap. Three months free. A song flying from one phone app straight onto a SoundCloud page.
+O| He got tired of YouTube's picks, so he built a video site in two hours. A wall of video thumbnails, each pinned up by a hand rather than a m
+O| Thirty seconds of film from 15 of your own pictures. Fifteen photos on a corkboard becoming one moving shot. Kling 4.0 makes single AI video
+O| Upload three versions. YouTube tells you which opening worked. Three thumbnails racing, one pulling ahead. YouTube lets creators test up to 
+O| Arnold Schwarzenegger is watching Arnold Schwarzenegger stares, unblinking, nodding slowly to a dance track. Arnold Schwarzenegger stares, u
+O| The singing Chihuahua A Chihuahua throws its head back and sings, fully committed and slightly off key. A Chihuahua throws its head back and
+O| Stephen A. Smith: "you might be one of the dumbest folks on the planet" Stephen A. Smith turns slowly to camera and, affectionately, calls s
+O| Your chatbot just invited a video studio to the table. A board table of apps as people, one passing a note by pigeon to the video studio. A 
+O| Spotify's AI DJ can finally stop talking. A radio presenter's microphone with a mute switch, then nine name badges. Spotify's AI DJ now has 
+O| An animation studio for $0: four free tools that do the expensive jobs. A studio desk where each expensive box is swapped for a free one. Fr
+O| Take any song apart on your own laptop. $259 until 7 December. A finished track splitting into vocals, drums, bass and the rest, card by car
+O| A free music studio with 3 million sounds. The catch is the export button. A beat being built from the sample library by voice, then the exp
+O| Will Ferrell: "I guess I'm feeling a little confused" Will Ferrell looks around, lost, and says he is feeling a little confused. Will Ferrel
+O| Steve Carell: "No, God, please, no" Steve Carell, as Michael Scott, shouts "No, God, please, no" at the sky. Steve Carell, as Michael Scott,
+O| Jamie Lee Curtis: "I don't know what day it is, I'm just trying to push through" Jamie Lee Curtis, frazzled, says she does not know what day
+O| POV: the AI that needs to think without being disturbed A character waves off anyone who comes near because they need to think, undisturbed.
+O| Football fans in 200 nations, and four more good AI sport stories. A cover of a Bundesliga stadium with a phone in a fan's hand answering in
+O| A 4,000-year-old ritual in Berghain, and three more good AI art stories. A cover of Berghain's concrete hall lit for a ritual, then one card
+O| This week AI gave a K-pop duo its late singer back. Four more good things. A cover of DEUX's new album sleeve with the late singer's name on
+O| A lost 1938 film, a $450,000 prize, 200,000 games: AI on screen. A cover of a surviving 1938 film still beside the rebuilt frame, then one c
+O| This month AI gave singers their voices, and their names, back. A cover of a singing teacher back at the microphone, then one card per story
+O| An actor rented his face to an AI drama. Guess what a face goes for. A face on a price tag hanging in a shop window, then a quiz card: what 
+O| David Fincher fixed his new film's lines with AI. Guess how many were re-recorded. A tiny sound booth with a dusty "closed" sign on the door
+O| Reuters licenses its stories to AI firms. Its reporters want a cut. A newsroom notepad on a scale against a stack of coins, then a quiz card
+O| Tidal is deleting 29 million AI songs. Guess how many were ever played. A record-shop skip overflowing with unplayed songs, then a quiz card
+O| Hollywood studios to VFX houses: no AI plan? Don't bother. Panel one: a studio lawyer stamping NO AI on a VFX bid. Panel two: the same lawye
+O| Free AI now has adverts. Here is the bill. A cover of a till receipt printed by a chatbot, each line an advert, then one card per line of th
+O| Here's an ad while we create your image. A two-panel meme: top, a person excitedly typing 'make my dog a pirate'; bottom, the same person st
+O| $75,000 for an AI school day. Here is the receipt. A cover of a school report card printed like a till receipt, then one card each for the f
+O| What is MCP, actually? A grand boardroom painting: people in suits with the Slack, Google Drive, GitHub and Claude logos for heads, sitting 
+O| Your AI walked off a cliff. Then it fixed its own notes. A cartoon robot walks off a cliff in a pixel game; afterwards it reads its own diar
+O| $75,000 for an AI school day. What is AI really doing to school? A cover of a school report card printed like a till receipt; then the rumou
+===
+P| piece:bf0fddae-2fcf-4687-9079-190729234ed3 | 2026-11-30 | Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator | Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put a
+P| piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba | 2026-12-01 | So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary quest | So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now a
+P| piece:8c6c717d-00b4-4d26-b837-06b89709220a | 2026-12-02 | A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright clai | A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down w
+P| piece:08442c41-534a-4523-9818-0884e2fc985a | 2026-12-02 | TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in | TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection fe
+P| off-thu-videoplugin | 2026-12-03 | Your chatbot just invited a video studio to the table. | Your chatbot just invited a video studio to the table. A board table of apps as people, one passing a note by pigeon to 
+P| piece:a4b34048-ab39-49da-a251-eaa58ebe2eaf | 2026-12-04 | Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from pen drawings to diffu | Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from p
+P| piece:5d55e729-43fd-433b-b4e5-056f5329cb05 | 2026-12-04 | 91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported | 91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+
+P| off-sat-goodnews | 2026-12-05 | This month AI helped makers reach millions, and gave fans Motty back. | This month AI helped makers reach millions, and gave fans Motty back. A gentleman with an umbrella helping New Yorkers, 

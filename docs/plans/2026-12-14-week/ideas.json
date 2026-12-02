@@ -1,0 +1,3559 @@
+{
+ "_about": "The ideas board for the week of 14 December 2026, steps 1 to 7 of plan-week, run by the Sunday ideas workflow (GitHub Actions) on 2 December 2026. Researched with web search and web fetch only; there is no Drive or Firecrawl connector in this run, so the Cold Ideas & Inspo folder was not read. Several outlets refused the fetch (The Verge, GamesIndustry.biz, Variety and Deadline behind a paywall gate, allkpop and escxtra with 403, Music Ally with 429), so those stories were checked on another outlet or left out. Reddit could not be read for the meme templates (HTTP 403), and Apify was not run (no paid run without his approval). Every hero day is a thin week after a second gather: fewer than four dated, primary-sourced creative-industry stories inside the window passed the beat, the repeat check and the floor, and the floors were not relaxed. Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-12-02; the patterns lean on older posts.",
+ "week_start": "2026-12-14",
+ "checked_on": "2026-12-02",
+ "days": {
+  "mon": [
+   {
+    "id": "33973411-6c8f-4d2f-b2e6-e03f4b567501",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "so_what": "A song made with Suno won a Korean TV music show, yet its writers collect no songwriting royalties through Korea's royalty society because it will not register AI work, so any songwriter using AI can see where their money stops.",
+    "story": "MEOMURU's \"The Adult I Dreamed Of\", made with the AI music tool Suno by the songwriting duo Glorywave, won SBS Inkigayo on 29 November 2026 after topping Melon. TopStarNews reported that the song is not registered with KOMCA, Korea's music copyright society, so no lyricist, composer or arranger royalties flow through it; KOMCA brought in AI registration rules in August and withdrew them 22 days later. AFP reported singers' anger at the win.",
+    "why_now": "TopStarNews, 27 Nov 2026; AFP via The Philippine Star, 1 Dec 2026.",
+    "fact": "AFP, 1 Dec 2026, quoting singer Kim Jaejoong after the win: \"The real number one today was the singers on stage\" (his post ends on an exclamation mark); TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no songwriting royalties are paid through it.",
+    "source": {
+     "label": "TopStarNews, MEOMURU and KOMCA royalties (27 Nov 2026)",
+     "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+     "kind": "report"
+    },
+    "sources": [
+     {
+      "label": "AFP via The Philippine Star, AI K-pop song's TV chart show success sparks anger (1 Dec 2026)",
+      "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger"
+     }
+    ],
+    "first_reported": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+    "beats": [
+     "An AI-made song wins a Korean TV music show.",
+     "Its writers collect no songwriting royalties through the society.",
+     "Why: the society will not register AI work, after 22 days of trying.",
+     "Who still gets paid: the label, through distribution.",
+     "What this shows about where the money stops when a hit is made with AI."
+    ],
+    "pitch": {
+     "question": "Wildcard: If a song made with AI tops the charts, who collects the songwriting money?",
+     "headline": "A Suno song won Inkigayo. Its writers' royalties stop at zero.",
+     "hook": "A song made with Suno won SBS Inkigayo on 29 November, and because Korea's royalty society will not register AI work, no songwriting royalties flow through it while the label is still paid.",
+     "examples": [
+      "Number one on Melon and on SBS Inkigayo.",
+      "Zero songwriting royalties through KOMCA.",
+      "AI registration rules that lasted 22 days."
+     ],
+     "chain": [
+      "A songwriting duo makes a ballad with an AI music tool.",
+      "It tops the charts and wins a TV music show.",
+      "Songwriters are normally paid through the royalty society.",
+      "The society will not register work made with AI.",
+      "So the writers' share stops there, while the label is paid for the recording.",
+      "A hit can now make money for everyone except the people credited with writing it."
+     ],
+     "take": "What this shows is that the money from an AI hit flows down the recording's pipe and stops at the songwriter's. If you write with AI, which pipe are you standing under?"
+    },
+    "style": {
+     "script": "random-headline",
+     "production": "voice-led-pictures",
+     "experiment": {
+      "format": "data-story",
+      "why": "Draw the song's money as water in two pipes, the recording's flowing and the songwriter's capped with a KOMCA tap."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: If an AI-made song becomes a number one, who collects the songwriting money? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 20 November to 14 December 2026 on: MEOMURU's song made with Suno, its SBS Inkigayo win and chart positions, KOMCA's AI registration rules and their withdrawal, the hearing on 30 November, and how distribution revenue is paid. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays, and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "A royalty society that will not register AI-made work leaves a chart-topping song with no songwriting royalties, while the recording is still paid.",
+    "aim": "interest",
+    "funny": "The song won the trophy, and the songwriters won the right to watch it on TV.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+     "our_take": "The post told of one lucky investment; we follow a hit's money to the pipe where it stops."
+    },
+    "wildcard": {
+     "kind": "unexpected",
+     "why_unexpected": "Everyone argued about whether an AI song should win; nobody followed its royalty statement to the society that pays its writers nothing.",
+     "distance": {
+      "status": "accepted",
+      "divergent": true,
+      "text_hash": "f6b97ca647521653",
+      "at": "2026-12-02T09:59:33Z"
+     }
+    },
+    "lens": {
+     "subject": "both",
+     "who": "MEOMURU",
+     "under_the_hood": "A song made with an AI music tool can top the charts, but a royalty society that will not register AI work cuts the songwriters out of the payments."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Songs made with AI tools are reaching the top of national charts while royalty rules lag behind them.",
+     "source_url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+     "date": "2026-12-01"
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 65.8,
+     "axes": {
+      "unique_angle": 3.44,
+      "absurdity_humour": null,
+      "whys": 8,
+      "scale": 7.0,
+      "fun_consume": 8.0,
+      "fit": 7,
+      "named_thing": 10,
+      "fun_produce": 9.0
+     },
+     "type": "wildcard",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    }
+   }
+  ],
+  "wed": [
+   {
+    "id": "5ac3a857-22e5-40d3-8337-c76dd22c7aa0",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "so_what": "A trade magazine for journalists now runs every article and photo through a check before publishing so it can stamp them human-made, which tells any publisher or creator how proof of human work is being built and sold.",
+    "story": "On 24 November 2026 Press Gazette said it had become the first news outlet verified as human-made, through Made By Humans, its 50/50 joint venture with Flip-Pay, which scans articles and photos before publication and lets the outlet show a verified badge.",
+    "why_now": "Press Gazette, 24 Nov 2026.",
+    "fact": "Press Gazette, 24 Nov 2026: Press Gazette is the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay that checks articles and photos before publication; \"an editorial override is needed in order to publish an article or photo which shows signs of AI manipulation\", and its words and pictures \"will include a 'human made' badge which links through to an authenticity certificate held by Made By Humans\".",
+    "source": {
+     "label": "Press Gazette, Press Gazette is world's first verified human-made news outlet (24 Nov 2026)",
+     "url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/",
+     "kind": "original"
+    },
+    "sources": [],
+    "first_reported": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/",
+    "beats": [
+     "A magazine now stamps its articles human-made.",
+     "How the check works: every article and photo scanned before it goes out.",
+     "What a scan can and cannot prove.",
+     "Who owns the stamp: a 50/50 venture that sells it.",
+     "What this shows about proof of human work becoming a product."
+    ],
+    "pitch": {
+     "question": "Wildcard: How does a machine check that something was made without a machine?",
+     "headline": "A magazine now scans every article to prove a human wrote it.",
+     "hook": "Press Gazette, a trade publisher for journalists, now runs its articles and photos through a check before publishing and shows a verified human-made badge, through Made By Humans, a venture it half owns.",
+     "examples": [
+      "Every article and photo checked before publication.",
+      "A verified human-made badge on the page.",
+      "A 50/50 joint venture that sells the check to others."
+     ],
+     "chain": [
+      "Readers cannot tell what AI wrote.",
+      "So a publisher wants to prove its work is human.",
+      "It runs each article and photo through a check before it goes out.",
+      "The check is made by a company it half owns.",
+      "That company sells the same badge to other outlets.",
+      "Proof of human work becomes a product, and it is checked by software."
+     ],
+     "take": "What this shows is that being human is turning into a label you can buy and a scan you have to pass. Would you trust a stamp checked by the thing it says was not used?"
+    },
+    "style": {
+     "script": "from-my-own-fleet",
+     "production": "data-story",
+     "experiment": {
+      "format": "fry-talking-head",
+      "why": "Run three of his own paragraphs, one written with AI, through a detector on camera and let the badge decide."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: How does a machine check that something was made without a machine? Find, from primary sources first (the organisation's own pages, documentation, official announcements, the outlet that first reported it), the newest dated facts from 20 November to 14 December 2026 on: Press Gazette's verified human-made badge, Made By Humans and its joint venture with Flip-Pay, how articles and photos are checked, and other human-made labels in media. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built, and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "A publisher scans each article and photo before publication and shows a badge from a venture it half owns, so human-made becomes a checked and sold label.",
+    "aim": "interest",
+    "funny": "To prove no software touched the article, it is first sent through some software.",
+    "lookalike": {
+     "pattern": "new-rule-for-ai-art",
+     "beats": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/",
+     "our_take": "The post told of a new rule for AI music; we open the scanner behind a human-made badge and ask what it proves."
+    },
+    "wildcard": {
+     "kind": "obscure",
+     "why_unexpected": "Everyone asks what AI can make; this asks how software proves a human made something, and who sells that proof.",
+     "distance": {
+      "status": "accepted",
+      "divergent": true,
+      "text_hash": "98666af64afe9493",
+      "at": "2026-12-02T09:59:33Z"
+     }
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Press Gazette",
+     "under_the_hood": "A publisher runs each article and photo through a check before publication so it can sell readers and advertisers proof of human work."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Publishers are starting to label and sell their work as made by humans as AI content spreads.",
+     "source_url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/",
+     "date": "2026-11-24"
+    },
+    "story_score": {
+     "total": 63.4,
+     "axes": {
+      "unique_angle": 5.62,
+      "absurdity_humour": null,
+      "whys": 7,
+      "scale": 5.0,
+      "fun_consume": 6.0,
+      "fit": 7,
+      "named_thing": 10,
+      "fun_produce": 6.0
+     },
+     "type": "wildcard",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "recommended": true
+   }
+  ],
+  "fri": [
+   {
+    "id": "bf3f60f0-dd37-4558-8352-ead945899989",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "so_what": "The biggest entertainment launch ever was sold as made by hand with no generative AI, while half of new games on Steam say they used it, so any game designer, artist or studio can see that \"no AI\" has become a selling point at the very top.",
+    "story": "Take-Two estimated that GTA VI made $3.79 billion on its first day, the biggest entertainment launch in history, PocketGamer.biz reported on 23 November 2026. Its chief executive Strauss Zelnick said generative AI had zero part in making it and that its worlds are handcrafted, RNZ reported on 27 November, while an analysis of Steam found almost half of new games released in October disclosed using AI.",
+    "why_now": "PocketGamer.biz, 23 Nov 2026; RNZ, 27 Nov 2026.",
+    "fact": "PocketGamer.biz, 23 Nov 2026: GTA VI generated $3.79 billion in day-one sales; RNZ, 27 Nov 2026: Take-Two's Strauss Zelnick said generative AI had \"zero part\" in it and its worlds are \"handcrafted\".",
+    "source": {
+     "label": "PocketGamer.biz, GTA 6 generates $3.79bn in day-one sales (23 Nov 2026)",
+     "url": "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/",
+     "kind": "report"
+    },
+    "sources": [
+     {
+      "label": "RNZ, GTA VI is proudly handcrafted: is that what gamers want? (27 Nov 2026)",
+      "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want"
+     }
+    ],
+    "first_reported": "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/",
+    "beats": [
+     "The biggest launch ever, sold as made by hand.",
+     "$3.79 billion on day one, and generative AI had zero part, its maker says.",
+     "Meanwhile almost half of new Steam games say they used AI.",
+     "Why the top of the market sells the absence of AI.",
+     "What this shows about where handmade becomes the premium."
+    ],
+    "pitch": {
+     "question": "Why would the biggest game ever made boast about the tools it did not use?",
+     "headline": "GTA VI made $3.79 billion and bragged it used no AI.",
+     "hook": "GTA VI made an estimated $3.79 billion on day one, and its maker's chief executive says generative AI had zero part in it, while almost half of new Steam games disclose using AI.",
+     "examples": [
+      "$3.79 billion on day one, Take-Two's estimate.",
+      "\"Zero part\" for generative AI, its chief executive said.",
+      "Almost half of new Steam games in October disclosed AI."
+     ],
+     "chain": [
+      "AI makes it cheaper to fill a game with art and text.",
+      "So small games use it, and almost half now say so.",
+      "The biggest studio says it used none of it.",
+      "It sells that as care, and players pay a record sum.",
+      "Handmade becomes the premium label at the top.",
+      "The gap is between what AI makes cheap and what people pay most for."
+     ],
+     "take": "What this shows is that at the top of the market, saying you did not use AI is part of the product. If you are a game designer or artist, which side of that gap are you pricing for?"
+    },
+    "style": {
+     "script": "everyday-debate",
+     "production": "face-with-proof",
+     "experiment": {
+      "format": "fry-explainer",
+      "why": "Lay the $3.79 billion beside the Steam chart and explain, one picture at a time, why the top sells what the middle cannot."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: Why would the biggest game ever made boast about the tools it did not use? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 20 November to 14 December 2026 on: GTA VI's day-one sales, Take-Two's statements on generative AI, the share of new Steam games disclosing AI, and other studios' rules on generative AI. Work through the 5 Whys, starting from the plain question: Why 1 asks what is visible, and why it is there. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "As AI makes game content cheap for small studios, the biggest studio sells the absence of AI as part of the product.",
+    "aim": "interest",
+    "funny": "The most expensive game ever made is now marketed on what it did not cost.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post told one money surprise; we put a record launch beside the Steam chart to show where handmade is the premium."
+    },
+    "recommended": true,
+    "lens": {
+     "subject": "both",
+     "who": "Take-Two",
+     "under_the_hood": "AI makes game art and text cheap for small developers, so the biggest studio prices its game as handcrafted to stand apart."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Studios and players are splitting into games sold as handmade and games openly made with AI.",
+     "source_url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+     "date": "2026-11-27"
+    },
+    "story_score": {
+     "total": 72.0,
+     "axes": {
+      "whys": 9,
+      "scale": 8.0,
+      "unique_angle": 0.0,
+      "absurdity_humour": null,
+      "fun_consume": 8.0,
+      "fun_produce": 8.0,
+      "fit": 10,
+      "named_thing": 10
+     },
+     "type": "hero_fri",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true,
+     "thin_week": "a thin week: only two options passed every floor after a second gather"
+    }
+   },
+   {
+    "id": "73de974b-305f-46df-bc4d-815493173529",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "so_what": "An AI model named the artist of an anonymous 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis, so any archivist, curator, author or researcher can see that the hard part of their job is shifting from finding to checking.",
+    "story": "OpenAI's GPT-6.2 Astra identified the artist of an anonymous 1808 sketchbook of the Great Lakes as the Vicomte de Chabot in about 20 minutes, through a footnote in a 2014 PhD thesis, TechCrunch reported on 30 November 2026. The historian Mark Humphries of Wilfrid Laurier University, who had looked for years, checked the answer.",
+    "why_now": "TechCrunch, 30 Nov 2026; The Decoder, Dec 2026.",
+    "fact": "TechCrunch, 30 Nov 2026: the model named the Vicomte de Chabot as the artist; Mark Humphries: \"What AI was able to do is triangulate\".",
+    "source": {
+     "label": "TechCrunch, OpenAI's latest model cracked a historical mystery (30 Nov 2026)",
+     "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+     "kind": "report"
+    },
+    "sources": [
+     {
+      "label": "The Decoder, AI's 22-minute archive find (Dec 2026)",
+      "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/"
+     }
+    ],
+    "first_reported": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+    "beats": [
+     "A historian looked for years. An AI took about 20 minutes.",
+     "How: a footnote in a 2014 thesis nobody read.",
+     "Why the historian still had to check it.",
+     "What changes for anyone who works in archives.",
+     "What this shows about the gap between finding and knowing."
+    ],
+    "pitch": {
+     "question": "Wildcard: If a machine can find in minutes what an expert searched for years, what is the expert for?",
+     "headline": "An AI solved a 200-year-old art mystery in 20 minutes.",
+     "hook": "The AI company OpenAI's GPT-6.2 Astra named the artist of an anonymous 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis, and the historian who had searched for years confirmed it.",
+     "examples": [
+      "An anonymous sketchbook from 1808.",
+      "About 20 minutes to an answer.",
+      "One footnote in a 2014 PhD thesis."
+     ],
+     "chain": [
+      "An expert spends years on a question the records do not answer.",
+      "The clue sits in a footnote nobody connects.",
+      "An AI reads everything and links the clue in minutes.",
+      "The expert checks it and agrees.",
+      "Finding gets cheap; checking stays expensive.",
+      "The gap is between what a machine finds and what a person can vouch for."
+     ],
+     "take": "What this shows is that finding the answer is no longer the scarce part; vouching for it is. In your work, who signs their name under what the machine found?"
+    },
+    "style": {
+     "script": "fry-explainer",
+     "production": "voice-led-pictures",
+     "experiment": {
+      "format": "kinetic-movement",
+      "why": "Trace the path from sketchbook to thesis footnote to name as a moving line across the archive pages."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: If a machine can find in minutes what an expert searched for years, what is the expert for? Find, from primary sources first (the organisation's own pages, papers, official announcements, the outlet that first reported it), the newest dated facts from 20 November to 14 December 2026 on: GPT-6.2 Astra's identification of the 1808 sketchbook's artist, the 2014 thesis footnote, Mark Humphries' account and how historians and archivists are responding. Work through the 5 Whys, starting from the plain question: Why 1 asks what is visible, and why it is there. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "A model reads every source at once and links a footnote to a sketchbook, so finding becomes cheap and the expert's value moves to checking.",
+    "aim": "interest",
+    "funny": "Years of archive trips, solved by a footnote nobody had read, including possibly the person who wrote it.",
+    "lookalike": {
+     "pattern": "made-in-hours",
+     "beats": "https://www.instagram.com/evolving.ai/p/DcyTLjagPxg/",
+     "our_take": "The post said people built things in hours; we show the 20 minutes and the years of checking it depended on."
+    },
+    "wildcard": {
+     "kind": "obscure",
+     "why_unexpected": "An art-history footnote from 1808 is far from the usual AI-and-art fight, and it asks what an expert is for once finding is free.",
+     "distance": {
+      "status": "accepted",
+      "divergent": true,
+      "text_hash": "c643e27a9e3b3527",
+      "at": "2026-12-02T09:59:33Z"
+     }
+    },
+    "lens": {
+     "subject": "business",
+     "who": "AI company OpenAI",
+     "under_the_hood": "A model reads across theses and archives at once and links a clue no person connected, so the work shifts from finding sources to checking them."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI models are now solving research questions that experts in history and science had left open for years.",
+     "source_url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+     "date": "2026-11-30"
+    },
+    "story_score": {
+     "total": 65.8,
+     "axes": {
+      "unique_angle": 5.94,
+      "absurdity_humour": null,
+      "whys": 6,
+      "scale": 5.0,
+      "fun_consume": 8.0,
+      "fit": 7,
+      "named_thing": 10,
+      "fun_produce": 7.0
+     },
+     "type": "wildcard",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true,
+     "thin_week": "a thin week: only two options passed every floor after a second gather"
+    }
+   }
+  ]
+ },
+ "offdays": {
+  "tue": [
+   {
+    "id": "aiclicks",
+    "kind": "explainer",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "The Decoder, Google shows website owners how much traffic AI search sends them (1 Dec 2026)",
+     "url": "https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/"
+    },
+    "source_tag": "trade_press",
+    "copy": "Google's Search Console now shows the clicks its AI answers send you, and how your YouTube, Instagram, TikTok and X channels do. Here is where to find it and what to look for, step by step.",
+    "hook": "Publishers and creators: see the clicks Google's AI sends you.",
+    "story": "On 1 December 2026 Google added reports to Search Console showing clicks and click-through rate from AI search, and channel reports for YouTube, Instagram, TikTok and X.",
+    "fact": "The Decoder, 1 Dec 2026: Google is \"finally showing website owners how much traffic AI-powered search actually sends them\".",
+    "pitch": {
+     "see": "A Search Console chart with an AI line beside the old blue-link line.",
+     "lands": "Any publisher, artist or creator with a website can open the report today and see what AI search sends them.",
+     "why_now": "The Decoder, 1 Dec 2026.",
+     "share": "You can finally see what Google's AI sends you."
+    },
+    "shape": "story",
+    "dive": "Search Console now separates AI search clicks from link clicks, so a maker can measure what AI answers pass on.",
+    "aim": "utility",
+    "funny": "The chart you have been dreading now comes with its own colour.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+     "our_take": "The post listed what a tool unlocks; ours walks a maker to one report and says what it cannot tell them."
+    },
+    "cards": [
+     {
+      "words": "Publishers and creators: see the clicks Google's AI sends you.",
+      "picture": "The Search Console performance chart"
+     },
+     {
+      "words": "Open Search Console, then Performance: AI search now has its own clicks.",
+      "picture": "The menu path highlighted"
+     },
+     {
+      "words": "New channel reports cover YouTube, Instagram, TikTok and X.",
+      "picture": "Four channel icons in the report"
+     },
+     {
+      "words": "The limit: it counts clicks, not how often AI quotes you without one.",
+      "picture": "A quote bubble with no arrow out"
+     },
+     {
+      "words": "This week: compare AI clicks with link clicks for your top five pages.",
+      "picture": "A five-row table with two columns"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the tool-unlock carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Publishers and creators: see the clicks Google's AI sends you.",
+       "picture": "The Search Console performance chart"
+      },
+      {
+       "words": "Open Search Console, then Performance: AI search now has its own clicks.",
+       "picture": "The menu path highlighted"
+      },
+      {
+       "words": "New channel reports cover YouTube, Instagram, TikTok and X.",
+       "picture": "Four channel icons in the report"
+      },
+      {
+       "words": "The limit: it counts clicks, not how often AI quotes you without one.",
+       "picture": "A quote bubble with no arrow out"
+      },
+      {
+       "words": "This week: compare AI clicks with link clicks for your top five pages.",
+       "picture": "A five-row table with two columns"
+      }
+     ],
+     "tone": "Plain and useful.",
+     "kit": "v5 Library explainer set: house type, brand palette, the Search Console screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+    },
+    "lens": {
+     "subject": "both",
+     "who": "Google"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "People are reading AI answers in search instead of clicking through to the sites that wrote them.",
+     "source_url": "https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 66.7,
+     "axes": {
+      "utility": 7.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 6.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "How to check how many website visits come from Google's AI answers.",
+      "How to check how many visitors Google's AI answers send to your website."
+     ],
+     "against": 64
+    },
+    "recommended": true
+   },
+   {
+    "id": "sandboxsplit",
+    "kind": "supporting",
+    "supports": "mon",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "PocketGamer.biz, The Sandbox Studio launches as AI-native multiplayer game creation platform (1 Dec 2026)",
+     "url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/"
+    },
+    "source_tag": "trade_press",
+    "copy": "The Sandbox Studio lets you build a multiplayer game with AI and keep all the revenue until 31 December, then 70%. Here is what you get, what it costs and the catch, card by card.",
+    "hook": "Build a game with AI. Keep every penny till January.",
+    "story": "The Sandbox Studio, launched on 1 December 2026, lets creators build multiplayer games with AI and keep all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales.",
+    "fact": "PocketGamer.biz, 1 Dec 2026: all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales; a $20,000 game jam at launch.",
+    "pitch": {
+     "see": "A game being built from one typed sentence, with a 100% sticker peeling off to 70%.",
+     "lands": "Any game maker can try it this month while the full split lasts, and see the catch before January.",
+     "why_now": "PocketGamer.biz, 1 Dec 2026.",
+     "share": "100% of the money until New Year, then 70."
+    },
+    "shape": "story",
+    "dive": "A platform waives its cut at launch to win creators, then sets a 70% and 50% split.",
+    "aim": "utility",
+    "funny": "The AI builds the game, and the platform builds the countdown to January.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/",
+     "our_take": "The post listed what a tool unlocks; ours does the same for one game platform, with the real split and the date it changes."
+    },
+    "cards": [
+     {
+      "words": "Build a game with AI. Keep every penny till January.",
+      "picture": "A game world appearing from a typed sentence"
+     },
+     {
+      "words": "What you get: AI building tools, multiplayer, and over 120 games to learn from.",
+      "picture": "The Sandbox Studio editor"
+     },
+     {
+      "words": "What it costs: free to build; you keep all revenue until 31 December.",
+      "picture": "A 100% badge on a till"
+     },
+     {
+      "words": "The catch: from January you keep 70% of purchases and 50% of cosmetics.",
+      "picture": "The badge peeling to 70%"
+     },
+     {
+      "words": "This week: enter the $20,000 game jam while the full split lasts.",
+      "picture": "A trophy and a calendar"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "ties_to": "Mon: follow.the.money",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the tool-unlock carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Build a game with AI. Keep every penny till January.",
+       "picture": "A game world appearing from a typed sentence"
+      },
+      {
+       "words": "What you get: AI building tools, multiplayer, and over 120 games to learn from.",
+       "picture": "The Sandbox Studio editor"
+      },
+      {
+       "words": "What it costs: free to build; you keep all revenue until 31 December.",
+       "picture": "A 100% badge on a till"
+      },
+      {
+       "words": "The catch: from January you keep 70% of purchases and 50% of cosmetics.",
+       "picture": "The badge peeling to 70%"
+      },
+      {
+       "words": "This week: enter the $20,000 game jam while the full split lasts.",
+       "picture": "A trophy and a calendar"
+      }
+     ],
+     "tone": "Plain, useful and a little dry.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "The Sandbox"
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Game platforms are competing for creators with bigger revenue shares as AI makes games cheaper to build.",
+     "source_url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 64.7,
+     "axes": {
+      "utility": 7.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A tool that lets you make a game with AI, and you keep all the money you make until January.",
+      "An app lets you build a game with AI and keep all your sales money until January, then you only keep 70%."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "royaltymap",
+    "kind": "supporting",
+    "supports": "mon",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "TopStarNews, MEOMURU and KOMCA royalties (27 Nov 2026)",
+     "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778"
+    },
+    "source_tag": "trade_press",
+    "copy": "KOMCA, Korea's royalty society, wrote rules to register AI-assisted songs in August and scrapped them 22 days later, so a Suno-made chart-topper pays its lyricist and composer nothing through it. Three checks for any songwriter who writes with AI: the society, the recording rights and the distributor.",
+    "hook": "Check whether your royalty society registers AI songs.",
+    "story": "MEOMURU's song made with Suno won SBS Inkigayo on 29 November 2026; it is not registered with KOMCA, Korea's music copyright society, so no songwriting royalties flow through it.",
+    "fact": "TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no lyricist, composer or arranger royalties are paid through the society; KOMCA's AI registration rules lasted 22 days.",
+    "pitch": {
+     "see": "A registration form with an AI box, stamped valid for 22 days.",
+     "lands": "A lyricist or composer can ring their own society this week and ask the one question KOMCA answered twice: do you register work made with AI?",
+     "why_now": "TopStarNews, 27 Nov 2026; the KOMCA hearing, 30 Nov 2026.",
+     "share": "The royalty rule for AI songs lasted 22 days."
+    },
+    "shape": "story",
+    "dive": "A royalty society that will not register AI work cuts off the songwriting share, while the recording is still paid through distribution.",
+    "aim": "utility",
+    "funny": "The trophy is real; the royalty statement is a very short read.",
+    "lookalike": {
+     "pattern": "new-rule-for-ai-art",
+     "beats": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/",
+     "our_take": "The post told of a chart rule for AI music; ours shows the royalty rule behind a hit and the three checks a songwriter makes."
+    },
+    "cards": [
+     {
+      "words": "Check whether your royalty society registers AI songs.",
+      "picture": "A trophy beside a royalty statement full of zeros"
+     },
+     {
+      "words": "KOMCA will not register songs made with AI, so songwriting royalties stop.",
+      "picture": "A registration form stamped refused"
+     },
+     {
+      "words": "It tried AI rules in August and withdrew them 22 days later.",
+      "picture": "A calendar with 22 days crossed out"
+     },
+     {
+      "words": "The recording still earns through the label's distributor.",
+      "picture": "Two money pipes, one flowing, one capped"
+     },
+     {
+      "words": "Before release: check your society, your recording rights and your distributor.",
+      "picture": "A three-box checklist on a mixing desk"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "ties_to": "Mon: follow.the.money",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-rule carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Check whether your royalty society registers AI songs.",
+       "picture": "A trophy beside a royalty statement full of zeros"
+      },
+      {
+       "words": "KOMCA will not register songs made with AI, so songwriting royalties stop.",
+       "picture": "A registration form stamped refused"
+      },
+      {
+       "words": "It tried AI rules in August and withdrew them 22 days later.",
+       "picture": "A calendar with 22 days crossed out"
+      },
+      {
+       "words": "The recording still earns through the label's distributor.",
+       "picture": "Two money pipes, one flowing, one capped"
+      },
+      {
+       "words": "Before release: check your society, your recording rights and your distributor.",
+       "picture": "A three-box checklist on a mixing desk"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, a still from the Inkigayo broadcast credited",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "MEOMURU"
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Songs made with AI tools are reaching the top of national charts while royalty rules lag behind them.",
+     "source_url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+     "date": "2026-11-27"
+    },
+    "story_score": {
+     "total": 60.7,
+     "axes": {
+      "utility": 5.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 5.0,
+      "fit": 10,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "How to check whether your music royalty group will register songs made with AI.",
+      "How to check if your music royalty group will register songs made with AI."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "siripay",
+    "kind": "explainer",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "TechCrunch, Apple strikes deals with news publishers to make Siri AI more useful (30 Nov 2026)",
+     "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/"
+    },
+    "source_tag": "trade_press",
+    "copy": "Apple signed about 25 publishers so Siri can answer news questions, paid from a shared pool. Here is who is in, how a pool like that is usually split, and what a smaller publisher can ask for.",
+    "hook": "Siri reads the news. Here is which publishers get paid.",
+    "story": "Apple has signed about 25 news publishers so Siri can answer news questions with their reporting; The Information reported they are paid from a shared revenue pool.",
+    "fact": "TechCrunch, 30 Nov 2026: about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated; publishers are paid from a shared revenue pool, The Information reported.",
+    "pitch": {
+     "see": "A jar labelled Siri with 25 publisher names queuing to take a scoop.",
+     "lands": "Anyone who runs or writes for a newsroom, magazine or sports title can see who is in and what to ask before signing a pooled AI deal.",
+     "why_now": "TechCrunch, 30 Nov 2026.",
+     "share": "Siri now pays the news from one jar."
+    },
+    "shape": "story",
+    "dive": "An assistant pays news publishers from one pool, so the split rule decides each publisher's share.",
+    "aim": "utility",
+    "funny": "Twenty-five newsrooms, one jar, and nobody has seen the ladle.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/",
+     "our_take": "The post priced one payment; ours shows who is in Siri's news pot and what a smaller publisher should ask."
+    },
+    "cards": [
+     {
+      "words": "Siri reads the news. Here is which publishers get paid.",
+      "picture": "An iPhone answering a news question"
+     },
+     {
+      "words": "About 25 publishers signed, from AP and the BBC to Sports Illustrated.",
+      "picture": "A row of mastheads"
+     },
+     {
+      "words": "The money comes from one shared pool, reports say.",
+      "picture": "A single jar with many hands"
+     },
+     {
+      "words": "The split rule decides who gains: by reads, by size or by deal.",
+      "picture": "Three ways to cut one pie"
+     },
+     {
+      "words": "Before you sign: ask how the pool is split and audited.",
+      "picture": "A contract with two questions circled"
+     }
+    ],
+    "learned_from": [
+     "\"a more infographicy amusing explainer\" (your Improve, 9 Nov, of the phone-book tool-calls carousel)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the money-twist carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Siri reads the news. Here is which publishers get paid.",
+       "picture": "An iPhone answering a news question"
+      },
+      {
+       "words": "About 25 publishers signed, from AP and the BBC to Sports Illustrated.",
+       "picture": "A row of mastheads"
+      },
+      {
+       "words": "The money comes from one shared pool, reports say.",
+       "picture": "A single jar with many hands"
+      },
+      {
+       "words": "The split rule decides who gains: by reads, by size or by deal.",
+       "picture": "Three ways to cut one pie"
+      },
+      {
+       "words": "Before you sign: ask how the pool is split and audited.",
+       "picture": "A contract with two questions circled"
+      }
+     ],
+     "tone": "Plain and useful, with a dry line on the cover.",
+     "kit": "v5 Library explainer set: house type, brand palette, publisher mastheads as type only",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Apple"
+    },
+    "trend": {
+     "lane": "money",
+     "line": "AI companies are signing paid licensing deals with news publishers instead of fighting them in court.",
+     "source_url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+     "date": "2026-11-30"
+    },
+    "story_score": {
+     "total": 52.7,
+     "axes": {
+      "utility": 2.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 6.0,
+      "fun_produce": 5.0,
+      "fit": 10,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "Siri will read the news out loud, and this shows which news companies get paid for it.",
+      "Siri will read the news out loud, and this shows which news companies get paid for it."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplisiteasy",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@clipcache1/video/7699943511474408726"
+    },
+    "source_tag": "creator",
+    "copy": "Michael Scott answers his own questions with a flat no, one after another, at his desk. It becomes the AI moment the caption names, in the reader's world.",
+    "hook": "Michael Scott reads the royalty rules for an AI hit: no, no, no.",
+    "pitch": {
+     "see": "Michael Scott at his desk, answering each of his own questions with a flat no.",
+     "lands": "A string of honest noes is how any maker feels about a new AI tool's terms; the deadpan carries it."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "A songwriter reading the royalty rules for an AI hit, one flat no at a time.",
+    "template": {
+     "title": "Michael Scott: Is it easy? No. Do I like it? No.",
+     "clip": {
+      "url": "https://www.tiktok.com/@clipcache1/video/7699943511474408726",
+      "page": "https://www.tiktok.com/@clipcache1/video/7699943511474408726",
+      "poster": null,
+      "seconds": 8
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@clipcache1/video/7699943511474408726"
+     },
+     "credit": "The Office (US), via clipcache1 on TikTok",
+     "what_happens": "Michael Scott answers a run of his own questions with a flat no, deadpan, at his desk.",
+     "why_it_works": "A run of flat noes is the honest answer most makers give to AI terms; the deadpan does the work.",
+     "mechanism": [
+      "understatement",
+      "irony"
+     ],
+     "moment": null,
+     "date": "2026-12-01"
+    },
+    "caption_ideas": [
+     "Songwriter reading the royalty rules for their AI hit: Is it easy? No. Do I like it? No.",
+     "Publisher reading Siri's shared revenue pool terms: Is it clear? No. Do I sign? Probably.",
+     "Indie game maker after the platform's free month ends: Is 70% fine? No. Do I stay? Yes."
+    ],
+    "trend": {
+     "lane": "money",
+     "line": "Songs made with AI tools are reaching the top of national charts while royalty rules lag behind them.",
+     "source_url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 50.8,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 6.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 7.0,
+      "fit": 10
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A meme where Michael Scott says no to every question, standing for how hard it is to get paid when an AI song is a hit.",
+      "A meme where Michael Scott keeps saying no, showing that AI songs don't get royalties under the rules."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "handmadememe",
+    "kind": "meme",
+    "format": "Static meme, 2 cards, 4:5",
+    "source": {
+     "label": "RNZ, GTA VI is proudly handcrafted: is that what gamers want? (27 Nov 2026)",
+     "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want"
+    },
+    "source_tag": "trade_press",
+    "copy": "A two-panel meme: the biggest game ever sold as handcrafted, and the indie developer who used AI for the store page art. The joke is who gets to brag about effort.",
+    "hook": "GTA VI: handcrafted. My indie game: handcrafted (the menu font).",
+    "story": "Take-Two's Strauss Zelnick said generative AI had zero part in GTA VI and its worlds are handcrafted, RNZ reported on 27 November 2026, while almost half of new Steam games disclose AI.",
+    "fact": "RNZ, 27 Nov 2026: Zelnick said generative AI had \"zero part\" in GTA VI and its worlds are \"handcrafted\".",
+    "pitch": {
+     "see": "Panel one: a billion-dollar city labelled handcrafted. Panel two: a small game's title screen labelled handcrafted, with an arrow to one font.",
+     "lands": "Every game maker knows the gap between a studio of thousands saying handcrafted and a solo developer saying it.",
+     "why_now": "RNZ, 27 Nov 2026.",
+     "share": "Handcrafted means very different things at different budgets."
+    },
+    "shape": "story",
+    "dive": "The top studio sells no AI as a feature while small developers use it to ship at all.",
+    "aim": "humour",
+    "funny": "Handcrafted, by a studio of thousands, versus handcrafted, by one person and a font.",
+    "lookalike": {
+     "pattern": "ai-backfires",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+     "our_take": "The post laughed at one AI failure; ours laughs at who gets to boast about not using it."
+    },
+    "cards": [
+     {
+      "words": "GTA VI: handcrafted. My indie game: handcrafted (the menu font).",
+      "picture": "Two panels: a vast city and a tiny title screen"
+     },
+     {
+      "words": "Take-Two says generative AI had zero part in GTA VI. RNZ, 27 Nov 2026.",
+      "picture": "A plain source card in the house palette"
+     }
+    ],
+    "learned_from": [
+     "\"play on the hilarity of this topic\" (your Improve, 9 Nov, of the Home Depot homework option)"
+    ],
+    "ties_to": "Fri: mind.the.gap",
+    "direction": {
+     "look": "The v5 meme card: house type and palette, two panels",
+     "format": "2 cards, 4:5",
+     "frames": [
+      {
+       "words": "GTA VI: handcrafted. My indie game: handcrafted (the menu font).",
+       "picture": "Two panels: a vast city and a tiny title screen"
+      },
+      {
+       "words": "Take-Two says generative AI had zero part in GTA VI. RNZ, 27 Nov 2026.",
+       "picture": "A plain source card in the house palette"
+      }
+     ],
+     "tone": "Dry, affectionate towards the indie developer.",
+     "kit": "v5 Library meme card",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/"
+    },
+    "lens": {
+     "subject": "both",
+     "who": "Take-Two"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Studios and players are splitting into games sold as handmade and games openly made with AI.",
+     "source_url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+     "date": "2026-11-27"
+    },
+    "story_score": {
+     "total": 50.7,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 6.0,
+      "named_thing": 7,
+      "fun_produce": 6.0,
+      "unique_angle": 0.0,
+      "fit": 4,
+      "scale": 5.0,
+      "whys": 7
+     },
+     "type": "offday_short",
+     "floors_failed": [
+      "a short leads on humour the engine can read (not read)",
+      "a short's joke never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A joke meme: a huge game and a tiny indie game both say 'handcrafted', but the small one only made its font by hand.",
+      "A joke that a huge game and a tiny game both brag about being handmade, but the tiny one only made its font by hand."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplspeedupset",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7705152514815003918"
+    },
+    "source_tag": "creator",
+    "copy": "IShowSpeed, on a stream, goes from fine to furious in a second. It becomes the AI moment the caption names, in the reader's world.",
+    "hook": "IShowSpeed upset: a publisher opening Google's AI clicks report.",
+    "pitch": {
+     "see": "IShowSpeed on stream, suddenly and loudly upset.",
+     "lands": "The sudden fury is any maker seeing their traffic chart for the first time; exaggeration carries it."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "A publisher opening the new AI clicks report.",
+    "template": {
+     "title": "IShowSpeed upset",
+     "clip": {
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7705152514815003918",
+      "page": "https://www.tiktok.com/@greenscreenmemes.com/video/7705152514815003918",
+      "poster": null,
+      "seconds": 7
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7705152514815003918"
+     },
+     "credit": "IShowSpeed stream, via greenscreenmemes.com on TikTok",
+     "what_happens": "The streamer goes from calm to shouting in a second, on camera.",
+     "why_it_works": "Sudden, oversized anger is the honest reaction to a number you were dreading; exaggeration does the work.",
+     "mechanism": [
+      "exaggeration",
+      "incongruity"
+     ],
+     "moment": null,
+     "date": "2026-12-01"
+    },
+    "caption_ideas": [
+     "Publishers opening the new report on clicks from AI search",
+     "Songwriter after hearing the AI hit pays the label but not the writers",
+     "Game developer reading that the biggest game ever used zero AI"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "People are reading AI answers in search instead of clicking through to the sites that wrote them.",
+     "source_url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 46.2,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 6.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 7.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A meme where a streamer freaking out stands for a publisher seeing how few clicks Google's AI sends them.",
+      "A meme where IShowSpeed freaking out stands for a news publisher seeing how few clicks Google's AI sends them."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplhailmary",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@chiefgreenscreens/video/7671745278101179679"
+    },
+    "source_tag": "creator",
+    "copy": "In Project Hail Mary, Ryan Gosling's character takes back something he has just said: it was only something you say. It becomes the AI moment the caption names, in the reader's world.",
+    "hook": "Project Hail Mary's take-back: a studio after its AI announcement.",
+    "pitch": {
+     "see": "Ryan Gosling's character in Project Hail Mary, walking back what he just said.",
+     "lands": "Taking it all back is what a company does after a bold AI promise meets its users; the reversal lands at once."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "A studio's AI announcement meeting its own players.",
+    "template": {
+     "title": "Project Hail Mary: I didn't mean any of that",
+     "clip": {
+      "url": "https://www.tiktok.com/@chiefgreenscreens/video/7671745278101179679",
+      "page": "https://www.tiktok.com/@chiefgreenscreens/video/7671745278101179679",
+      "poster": null,
+      "seconds": 7
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@chiefgreenscreens/video/7671745278101179679"
+     },
+     "credit": "Project Hail Mary (Amazon MGM Studios), via chiefgreenscreens on TikTok",
+     "what_happens": "Ryan Gosling's character says something bold, then takes it all back as just something you say.",
+     "why_it_works": "The instant walk-back is every bold AI promise once real users read it; the reversal is the joke.",
+     "mechanism": [
+      "reversal",
+      "self_defeating_logic"
+     ],
+     "moment": null,
+     "date": "2026-12-01"
+    },
+    "caption_ideas": [
+     "The royalty society announcing AI rules, 22 days later",
+     "A studio after saying AI will make every game, reading its own Steam reviews",
+     "Me after calling my AI film fully handmade at the premiere Q and A"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "Studios and players are splitting into games sold as handmade and games openly made with AI.",
+     "source_url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+     "date": "2026-11-27"
+    },
+    "story_score": {
+     "total": 38.5,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 4.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 6.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A movie meme about a studio taking back what it said once people got angry about its AI news.",
+      "A meme where a film character takes back what he just said, like a movie studio backing down after announcing AI."
+     ],
+     "against": 64
+    }
+   }
+  ],
+  "thu": [
+   {
+    "id": "fourworlds",
+    "kind": "supporting",
+    "supports": "wed",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "PR Newswire, Planet Classroom launches DREAM//MADE with the premiere of THE CREATOR (1 Dec 2026)",
+     "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html"
+    },
+    "source_tag": "trade_press",
+    "copy": "One filmmaker built a film across four worlds with Google's Veo and Flow, and a new AI film label released it free. Here is what each tool did and how to try the same workflow.",
+    "hook": "One filmmaker. Four worlds. Two AI tools. Here is how.",
+    "story": "Planet Classroom launched DREAM//MADE, an AI-assisted film label, on 1 December 2026 with THE CREATOR by Kekoa Keliiaukai, made with Google Veo and Flow across four worlds.",
+    "fact": "PR Newswire, 1 Dec 2026: THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow.",
+    "pitch": {
+     "see": "Four film stills, each a different world, each tagged with the tool that made it.",
+     "lands": "Any filmmaker can follow the same two-tool workflow this week, and see where a person still had to step in.",
+     "why_now": "PR Newswire, 1 Dec 2026.",
+     "share": "One person made a four-world film with two AI tools."
+    },
+    "shape": "story",
+    "dive": "One tool makes the shots and another strings them into scenes, so one filmmaker can build several worlds.",
+    "aim": "utility",
+    "funny": "Four worlds built, and the hardest part was still the hands.",
+    "lookalike": {
+     "pattern": "made-in-hours",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/",
+     "our_take": "The post said people made things fast; ours shows one film's workflow and what still needed a person."
+    },
+    "cards": [
+     {
+      "words": "One filmmaker. Four worlds. Two AI tools. Here is how.",
+      "picture": "Four stills from THE CREATOR in a grid"
+     },
+     {
+      "words": "Veo made the shots: each world from written prompts.",
+      "picture": "A prompt beside the shot it made"
+     },
+     {
+      "words": "Flow strung the shots into scenes and kept the look steady.",
+      "picture": "A timeline of clips"
+     },
+     {
+      "words": "A label, DREAM//MADE, released it free to watch.",
+      "picture": "The label's page"
+     },
+     {
+      "words": "Try it: write one world in three shots, then cut them in Flow.",
+      "picture": "A three-box storyboard"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "ties_to": "Wed: under.the.hood",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the made-in-hours carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "One filmmaker. Four worlds. Two AI tools. Here is how.",
+       "picture": "Four stills from THE CREATOR in a grid"
+      },
+      {
+       "words": "Veo made the shots: each world from written prompts.",
+       "picture": "A prompt beside the shot it made"
+      },
+      {
+       "words": "Flow strung the shots into scenes and kept the look steady.",
+       "picture": "A timeline of clips"
+      },
+      {
+       "words": "A label, DREAM//MADE, released it free to watch.",
+       "picture": "The label's page"
+      },
+      {
+       "words": "Try it: write one world in three shots, then cut them in Flow.",
+       "picture": "A three-box storyboard"
+      }
+     ],
+     "tone": "Plain, useful and admiring.",
+     "kit": "v5 Library explainer set: house type, brand palette, stills from the film credited",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "Kekoa Keliiaukai"
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI video tools now let one filmmaker make films that once needed a whole studio crew.",
+     "source_url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 62.7,
+     "axes": {
+      "utility": 6.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 7.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "One filmmaker made four different movie worlds with two AI tools, and here is how.",
+      "How one filmmaker made four different movie worlds with two AI tools."
+     ],
+     "against": 64
+    },
+    "recommended": true
+   },
+   {
+    "id": "archivefind",
+    "kind": "supporting",
+    "supports": "fri",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "The Decoder, AI's 22-minute archive find (Dec 2026)",
+     "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/"
+    },
+    "source_tag": "trade_press",
+    "copy": "An AI named the artist of an 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis. Here is how to use the same trick on your own research, and the check you must still do yourself.",
+    "hook": "An AI solved a 200-year-old art mystery in 20 minutes.",
+    "story": "OpenAI's GPT-6.2 Astra named the Vicomte de Chabot as the artist of an anonymous 1808 Great Lakes sketchbook, through a footnote in a 2014 thesis; the historian Mark Humphries checked it.",
+    "fact": "TechCrunch, 30 Nov 2026: Mark Humphries said \"What AI was able to do is triangulate\".",
+    "pitch": {
+     "see": "An old sketchbook page with a line drawn to a footnote in a modern thesis.",
+     "lands": "Any author, curator, archivist or researcher can ask a model to connect sources this way, then check the answer the way the historian did.",
+     "why_now": "TechCrunch, 30 Nov 2026; The Decoder, Dec 2026.",
+     "share": "Years of searching, solved by one footnote and 20 minutes."
+    },
+    "shape": "story",
+    "dive": "A model links a footnote to a sketchbook across sources, and a person checks it before it counts.",
+    "aim": "utility",
+    "funny": "Solved by a footnote that possibly nobody, including its author, had reread.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/",
+     "our_take": "The post showed what a model can build; ours shows how to use one to connect sources, and the check a person still makes."
+    },
+    "cards": [
+     {
+      "words": "An AI solved a 200-year-old art mystery in 20 minutes.",
+      "picture": "An 1808 sketchbook page"
+     },
+     {
+      "words": "It linked the drawings to one footnote in a 2014 thesis.",
+      "picture": "A line from sketch to footnote"
+     },
+     {
+      "words": "The historian who searched for years checked it, and agreed.",
+      "picture": "A magnifying glass on the footnote"
+     },
+     {
+      "words": "Try it: give a model your sources and ask what links them.",
+      "picture": "A pile of papers and a chat box"
+     },
+     {
+      "words": "Then check every link yourself before you publish it.",
+      "picture": "A checklist with sources ticked"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "ties_to": "Fri: mind.the.gap",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the tool-unlock carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "An AI solved a 200-year-old art mystery in 20 minutes.",
+       "picture": "An 1808 sketchbook page"
+      },
+      {
+       "words": "It linked the drawings to one footnote in a 2014 thesis.",
+       "picture": "A line from sketch to footnote"
+      },
+      {
+       "words": "The historian who searched for years checked it, and agreed.",
+       "picture": "A magnifying glass on the footnote"
+      },
+      {
+       "words": "Try it: give a model your sources and ask what links them.",
+       "picture": "A pile of papers and a chat box"
+      },
+      {
+       "words": "Then check every link yourself before you publish it.",
+       "picture": "A checklist with sources ticked"
+      }
+     ],
+     "tone": "Curious, plain and useful.",
+     "kit": "v5 Library explainer set: house type, brand palette, the sketchbook page as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "Mark Humphries"
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI models are now solving research questions that experts in history and science had left open for years.",
+     "source_url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+     "date": "2026-11-30"
+    },
+    "story_score": {
+     "total": 55.3,
+     "axes": {
+      "utility": 3.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 7.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "An AI worked out a 200-year-old art mystery in 20 minutes.",
+      "An AI found the answer to a 200-year-old art puzzle by linking an old sketch to a modern paper."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "handcrafted",
+    "kind": "supporting",
+    "supports": "fri",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "PocketGamer.biz, GTA 6 generates $3.79bn in day-one sales (23 Nov 2026)",
+     "url": "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/"
+    },
+    "source_tag": "trade_press",
+    "copy": "GTA VI made an estimated $3.79 billion on day one and its maker says AI had zero part in it, while almost half of new Steam games disclose AI. Here is what that means for how a game maker labels and prices their own game.",
+    "hook": "The biggest game ever bragged it used no AI.",
+    "story": "Take-Two estimated GTA VI made $3.79 billion on day one, PocketGamer.biz reported on 23 November 2026; its chief executive said generative AI had zero part in it.",
+    "fact": "PocketGamer.biz, 23 Nov 2026: $3.79 billion in day-one sales, the biggest entertainment launch in history.",
+    "pitch": {
+     "see": "A $3.79 billion till receipt stamped handcrafted beside a Steam page with an AI disclosure.",
+     "lands": "Any game maker can decide this week how they disclose AI on their store page and whether handmade is worth saying.",
+     "why_now": "PocketGamer.biz, 23 Nov 2026; RNZ, 27 Nov 2026.",
+     "share": "The biggest launch ever sold itself on not using AI."
+    },
+    "shape": "story",
+    "dive": "At the top of the market, not using AI is marketed as part of the product.",
+    "aim": "utility",
+    "funny": "The most expensive game ever is marketed on what it did not cost.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post told one money surprise; ours turns a record launch into a choice a game maker makes on their own store page."
+    },
+    "cards": [
+     {
+      "words": "The biggest game ever bragged it used no AI.",
+      "picture": "A city skyline stamped handcrafted"
+     },
+     {
+      "words": "GTA VI made an estimated $3.79 billion on its first day.",
+      "picture": "A till receipt"
+     },
+     {
+      "words": "Its maker says generative AI had zero part in it.",
+      "picture": "A zero on a dial"
+     },
+     {
+      "words": "Meanwhile almost half of new Steam games disclose AI.",
+      "picture": "A half-filled bar chart"
+     },
+     {
+      "words": "Your store page: say what AI did, and what your hands did.",
+      "picture": "A Steam page with two short lines"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 16 Nov, of the assistants explainer)"
+    ],
+    "ties_to": "Fri: mind.the.gap",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the money-twist carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "The biggest game ever bragged it used no AI.",
+       "picture": "A city skyline stamped handcrafted"
+      },
+      {
+       "words": "GTA VI made an estimated $3.79 billion on its first day.",
+       "picture": "A till receipt"
+      },
+      {
+       "words": "Its maker says generative AI had zero part in it.",
+       "picture": "A zero on a dial"
+      },
+      {
+       "words": "Meanwhile almost half of new Steam games disclose AI.",
+       "picture": "A half-filled bar chart"
+      },
+      {
+       "words": "Your store page: say what AI did, and what your hands did.",
+       "picture": "A Steam page with two short lines"
+      }
+     ],
+     "tone": "Plain and useful, with a dry cover.",
+     "kit": "v5 Library explainer set: house type, brand palette, the receipt as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/"
+    },
+    "lens": {
+     "subject": "both",
+     "who": "GTA VI"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Studios and players are splitting into games sold as handmade and games openly made with AI.",
+     "source_url": "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/",
+     "date": "2026-11-23"
+    },
+    "story_score": {
+     "total": 52.0,
+     "axes": {
+      "utility": 2.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 7.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A giant money-making game bragged it used no AI.",
+      "A giant game made billions and bragged about no AI, while a small game on Steam has to admit it used AI."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "humanstamp",
+    "kind": "supporting",
+    "supports": "wed",
+    "format": "Carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Press Gazette, Press Gazette is world's first verified human-made news outlet (24 Nov 2026)",
+     "url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/"
+    },
+    "source_tag": "trade_press",
+    "copy": "Press Gazette now checks every article and photo before publishing so it can show a human-made badge. Here is how the check works, what it cannot prove and what to ask before you buy a badge for your own work.",
+    "hook": "This magazine now proves a human wrote every article.",
+    "story": "Press Gazette said on 24 November 2026 it is the first news outlet verified as human-made, through Made By Humans, its joint venture with Flip-Pay, which checks articles and photos before publication.",
+    "fact": "Press Gazette, 24 Nov 2026: the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay.",
+    "pitch": {
+     "see": "An article with a human-made badge, and a scanner light passing over it.",
+     "lands": "Any writer, photographer or publisher thinking of a human-made label can see how it is checked and what to ask before paying for one.",
+     "why_now": "Press Gazette, 24 Nov 2026.",
+     "share": "Human-made is now a badge you can buy."
+    },
+    "shape": "story",
+    "dive": "A software check stands behind a human-made badge, sold by a venture the publisher half owns.",
+    "aim": "utility",
+    "funny": "To prove no software touched it, the article goes through some software first.",
+    "lookalike": {
+     "pattern": "new-rule-for-ai-art",
+     "beats": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/",
+     "our_take": "The post told of one new rule; ours shows how a human-made badge is checked and the questions to ask before buying one."
+    },
+    "cards": [
+     {
+      "words": "This magazine now proves a human wrote every article.",
+      "picture": "An article page with a human-made badge"
+     },
+     {
+      "words": "Every article and photo is checked before it is published.",
+      "picture": "A scanner light over a page"
+     },
+     {
+      "words": "The check comes from Made By Humans, a venture it half owns.",
+      "picture": "Two logos joined by a 50/50 line"
+     },
+     {
+      "words": "What a scan cannot prove: who had the idea, or who edited it.",
+      "picture": "A question mark over a pen"
+     },
+     {
+      "words": "Before you buy a badge: ask what it checks and who audits it.",
+      "picture": "A checklist with two boxes"
+     }
+    ],
+    "learned_from": [
+     "\"a more infographicy amusing explainer\" (your Improve, 9 Nov, of the phone-book tool-calls carousel)"
+    ],
+    "ties_to": "Wed: under.the.hood",
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-rule carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "This magazine now proves a human wrote every article.",
+       "picture": "An article page with a human-made badge"
+      },
+      {
+       "words": "Every article and photo is checked before it is published.",
+       "picture": "A scanner light over a page"
+      },
+      {
+       "words": "The check comes from Made By Humans, a venture it half owns.",
+       "picture": "Two logos joined by a 50/50 line"
+      },
+      {
+       "words": "What a scan cannot prove: who had the idea, or who edited it.",
+       "picture": "A question mark over a pen"
+      },
+      {
+       "words": "Before you buy a badge: ask what it checks and who audits it.",
+       "picture": "A checklist with two boxes"
+      }
+     ],
+     "tone": "Plain, curious and dry.",
+     "kit": "v5 Library explainer set: house type, brand palette, the badge as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Press Gazette"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Publishers are starting to label and sell their work as made by humans as AI content spreads.",
+     "source_url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/",
+     "date": "2026-11-24"
+    },
+    "story_score": {
+     "total": 46.7,
+     "axes": {
+      "utility": 2.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 5.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A magazine now checks and proves that a person wrote every article.",
+      "A magazine now puts a badge on articles to prove a person wrote them, not AI."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "realnumberone",
+    "kind": "meme",
+    "format": "Static meme, 2 cards, 4:5",
+    "source": {
+     "label": "AFP via The Philippine Star, AI K-pop song's TV chart show success sparks anger (1 Dec 2026)",
+     "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger"
+    },
+    "sources": [
+     {
+      "label": "Inquirer Entertainment, Kim Jaejoong questions AI songs winning South Korean music shows",
+      "url": "https://entertainment.inquirer.net/692192/kim-jaejoong-questions-ai-songs-winning-south-korean-music-shows"
+     },
+     {
+      "label": "Korea Daily, AI music: how human creators shape the future of sound (30 Nov 2026)",
+      "url": "https://en.koreadaily.com/ai-music-human-creators-shape-future/"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "A two-card meme on the AI song that won a K-pop TV show: the trophy goes to a song, and the singers on stage hold a sign saying they were the real number one. The joke is a show about performers crowning something that cannot perform.",
+    "hook": "The winner of tonight's live music show is a file.",
+    "story": "A song made with Suno won SBS Inkigayo on 29 November 2026; AFP quoted the singer Kim Jaejoong: \"The real number one today was the singers on stage\" (his post ends on an exclamation mark)",
+    "fact": "AFP, 1 Dec 2026: Kim Jaejoong posted \"The real number one today was the singers on stage\" (his post ends on an exclamation mark)",
+    "pitch": {
+     "see": "A stage full of performers applauding a laptop holding the trophy.",
+     "lands": "Every performer knows the feeling of losing to something that never rehearsed; the deadpan cover does it in one line.",
+     "why_now": "AFP, 1 Dec 2026.",
+     "share": "Lost a live show to a file."
+    },
+    "shape": "story",
+    "dive": "A live performance show crowned a song made with AI, and the performers pushed back.",
+    "aim": "humour",
+    "funny": "Tonight's live music show was won by something that has never been live.",
+    "lookalike": {
+     "pattern": "ai-backfires",
+     "beats": "https://www.instagram.com/evolving.ai/reel/DcyKz5MT3RF/",
+     "our_take": "The post laughed at an AI fail; ours laughs at a live show crowning something that cannot be live."
+    },
+    "cards": [
+     {
+      "words": "The winner of tonight's live music show is a file.",
+      "picture": "Performers applauding a laptop holding a trophy"
+     },
+     {
+      "words": "A song made with Suno won SBS Inkigayo on 29 November. AFP, 1 Dec 2026.",
+      "picture": "A plain source card in the house palette"
+     }
+    ],
+    "learned_from": [
+     "\"play on the hilarity of this topic\" (your Improve, 9 Nov, of the Home Depot homework option)"
+    ],
+    "ties_to": "Mon: follow.the.money",
+    "direction": {
+     "look": "The v5 meme card: house type and palette, one picture",
+     "format": "2 cards, 4:5",
+     "frames": [
+      {
+       "words": "The winner of tonight's live music show is a file.",
+       "picture": "Performers applauding a laptop holding a trophy"
+      },
+      {
+       "words": "A song made with Suno won SBS Inkigayo on 29 November. AFP, 1 Dec 2026.",
+       "picture": "A plain source card in the house palette"
+      }
+     ],
+     "tone": "Deadpan.",
+     "kit": "v5 Library meme card",
+     "inspo_url": "https://www.instagram.com/evolving.ai/reel/DcyKz5MT3RF/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "Kim Jaejoong"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Songs made with AI tools are reaching the top of national charts while royalty rules lag behind them.",
+     "source_url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 58.0,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 7.0,
+      "named_thing": 7,
+      "fun_produce": 6.0,
+      "unique_angle": 0.0,
+      "fit": 7,
+      "scale": 6.0,
+      "whys": 7
+     },
+     "type": "offday_short",
+     "floors_failed": [
+      "a short leads on humour the engine can read (not read)",
+      "a short's joke never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "An AI-made song won a live TV music contest.",
+      "An AI song won a live music competition on TV."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplhamster",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7714264113681141005"
+    },
+    "source_tag": "creator",
+    "copy": "A hamster eats steadily, cheeks filling, without looking up. It becomes the AI moment the caption names, for the writers, musicians and artists whose work it eats.",
+    "hook": "A hamster eating, never looking up: AI reading every artist's work.",
+    "pitch": {
+     "see": "A hamster calmly stuffing its cheeks, eyes on the food.",
+     "lands": "Calm, endless eating is an AI model taking in every song, book and painting a maker ever made; personification carries it."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "An AI model reading every author's thesis and every songwriter's lyrics, one footnote at a time.",
+    "template": {
+     "title": "Hamster eating, without looking up",
+     "clip": {
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7714264113681141005",
+      "page": "https://www.tiktok.com/@greenscreenmemes.com/video/7714264113681141005",
+      "poster": null,
+      "seconds": 10
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7714264113681141005"
+     },
+     "credit": "Hamster clip, via greenscreenmemes.com on TikTok",
+     "what_happens": "A hamster keeps eating, cheeks filling, without once looking up.",
+     "why_it_works": "Steady, single-minded eating is how an AI takes in everything we publish; personification makes it cute and a bit alarming.",
+     "mechanism": [
+      "personification",
+      "understatement"
+     ],
+     "moment": null,
+     "date": "2026-12-01"
+    },
+    "caption_ideas": [
+     "The AI reading every 2014 PhD thesis to find one footnote",
+     "AI search eating the answer and leaving the click on the plate",
+     "Me reading the platform's revenue split instead of building the game"
+    ],
+    "trend": {
+     "lane": "technology",
+     "line": "AI models are now solving research questions that experts in history and science had left open for years.",
+     "source_url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+     "date": "2026-11-30"
+    },
+    "story_score": {
+     "total": 41.5,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 5.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 6.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A meme where a hamster stuffing its face is AI gobbling up every artist's work.",
+      "A meme where a hamster stuffing its face stands for AI gobbling up artists' work without stopping."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplthisgood",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486"
+    },
+    "source_tag": "creator",
+    "copy": "Someone tries something, stops, and says they were not expecting it to be this good. It becomes the AI moment the caption names, for the filmmakers, artists and musicians trying the tools.",
+    "hook": "A filmmaker watches a one-person AI film: not expecting it this good.",
+    "pitch": {
+     "see": "A person trying something and stopping, genuinely surprised it is good.",
+     "lands": "The honest surprise is a sceptical filmmaker or artist trying an AI tool that works; the reversal of low expectations lands."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "A filmmaker watching a four-world film one person made, and finding it good.",
+    "template": {
+     "title": "I wasn't expecting it to be this good",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486",
+      "poster": null,
+      "seconds": 15
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486"
+     },
+     "credit": "Clip via viralgreenscreenhub on TikTok",
+     "what_happens": "A person tries something, pauses, and admits they were not expecting it to be this good.",
+     "why_it_works": "Grudging surprise is the sceptic meeting a tool that works; the reversal of expectations is the laugh.",
+     "mechanism": [
+      "reversal",
+      "misdirection"
+     ],
+     "moment": null,
+     "date": "2026-12-01"
+    },
+    "caption_ideas": [
+     "The historian after checking the AI's answer to his 20-year puzzle",
+     "Filmmakers watching a four-world film one person made with two tools",
+     "Me opening the AI clicks report expecting zero and seeing three"
+    ],
+    "trend": {
+     "lane": "technology",
+     "line": "AI video tools now let one filmmaker make films that once needed a whole studio crew.",
+     "source_url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+     "date": "2026-12-01"
+    },
+    "story_score": {
+     "total": 41.5,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 5.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 6.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A meme about a filmmaker shocked at how good a film made by one person with AI turned out.",
+      "A meme about a filmmaker who is surprised that a film made by one person with AI is actually good."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "tplpowers",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "Your Instagram inspo sheet: evolving.ai reel, Jensen Huang meets Austin Powers",
+     "url": "https://www.instagram.com/evolving.ai/reel/Dfp0O3GghPP/"
+    },
+    "source_tag": "instagram",
+    "copy": "An AI-made reel drops a tech chief executive into an Austin Powers scene, grinning through a sixties set. It becomes the AI moment the caption names, in the reader's world.",
+    "hook": "A chip boss hams it up as Austin Powers. Songwriters are not laughing.",
+    "pitch": {
+     "see": "The head of a big AI chip company dropped into a sixties spy film scene, grinning, while a row of songwriters watch stony-faced.",
+     "lands": "A serious figure dropped into a silly film is how big AI announcements look to the people who make the work; incongruity carries it."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "Every AI launch event, as seen by a working songwriter.",
+    "template": {
+     "title": "Jensen Huang meets Austin Powers",
+     "clip": {
+      "url": "https://www.instagram.com/evolving.ai/reel/Dfp0O3GghPP/",
+      "page": "https://www.instagram.com/evolving.ai/reel/Dfp0O3GghPP/",
+      "poster": null,
+      "seconds": null
+     },
+     "found": {
+      "place": "sheet",
+      "label": "Your Instagram inspo sheet, evolving.ai",
+      "url": "https://www.instagram.com/evolving.ai/reel/Dfp0O3GghPP/"
+     },
+     "credit": "evolving.ai on Instagram, after Austin Powers (New Line Cinema)",
+     "what_happens": "A tech chief executive is dropped into a sixties spy film scene and plays along, grinning.",
+     "why_it_works": "A serious figure in a silly costume is how a grand AI promise looks from a studio floor; the mismatch is the joke.",
+     "mechanism": [
+      "incongruity",
+      "exaggeration"
+     ],
+     "moment": null,
+     "date": "2026-11-13"
+    },
+    "caption_ideas": [
+     "The platform explaining why you keep 100% until January, groovy",
+     "AI firms describing their shared revenue pool to 25 newsrooms",
+     "Me telling the label my AI ballad is a heartfelt human story"
+    ],
+    "trend": {
+     "lane": "money",
+     "line": "AI companies are signing paid licensing deals with news publishers instead of fighting them in court.",
+     "source_url": "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/",
+     "date": "2026-11-30"
+    },
+    "story_score": {
+     "total": 35.4,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 4.0,
+      "unique_angle": 0.0,
+      "named_thing": 7,
+      "fun_produce": 4.0,
+      "fit": 4
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, tplpowers, reader E (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, tplpowers, reader F (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A joke picture of an AI chip company boss dressed up as Austin Powers while songwriters look annoyed at him.",
+      "A joke post where an AI chip company boss is shown acting like Austin Powers, and songwriters are annoyed about it."
+     ],
+     "against": 64
+    }
+   }
+  ],
+  "sat": [
+   {
+    "id": "goodnews",
+    "kind": "good_news",
+    "weekly": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "four makers this week",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://www.pocketgamer.biz/ludoai-launches-ai-powered-tileset-generator-for-2d-game-development/"
+    },
+    "copy": "Ludo.ai's half-credit map tiles for solo developers, Raina Murnak singing a Monteverdi aria against an AI built from her own voice in Bangkok, Claudia, a free AI pop singer other musicians put in their own videos, and Imagineering turning pencil sketches into concept art with Firefly Foundry.",
+    "hook": "AI wins: map tiles, a duet, a pop star, Disney.",
+    "pitch": {
+     "see": "A pixel map tiling itself, a soprano facing her AI twin, Claudia's gallery of free images and a castle pencil sketch filling with colour.",
+     "lands": "Each card names the person or team, the tool, and the hours or doors it opened, so a reader can point at one and say that could be me.",
+     "why_now": "Ludo.ai 26 Nov, AI Music Preneur 28 Nov, the Bangkok show 29 Nov 2026, and the Adobe alliance of 9 Nov from your Instagram inspo sheet.",
+     "share": "A soprano sang a duet with an AI made of her own voice."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "A singer finally found a duet partner who never asks for a bigger dressing room: herself.",
+    "lookalike": {
+     "pattern": "weekly-roundup",
+     "beats": "https://www.instagram.com/evolving.ai/p/Dc_GTNigPhb/",
+     "our_take": "The post rounded up the week's AI news; ours rounds up four makers it helped, each with who and how."
+    },
+    "learned_from": [
+     "\"I want actual news items and the content we are going to use here - embedded real world images or videos\" (your Improve, 2 Nov, of the good news)",
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A new AI tool draws a solo game developer's map tiles.",
+      "what": "Ludo.ai launched a Tileset Generator on 26 November 2026 that makes a matching set of 2D map tiles from a text description, at half a credit per tile, aimed at solo and small-team developers.",
+      "why": "Tiles are hours of fiddly art for one person, and now a solo developer can get a matching set from a sentence.",
+      "kind": "games",
+      "helps": {
+       "who": "solo and small-team game developers",
+       "how": "more successful"
+      },
+      "date": "2026-11-26",
+      "source": {
+       "label": "PocketGamer.biz, Ludo.ai launches AI-powered Tileset Generator for 2D game development (26 Nov 2026)",
+       "url": "https://www.pocketgamer.biz/ludoai-launches-ai-powered-tileset-generator-for-2d-game-development/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://media.pocketgamer.biz/images/142383/90365/ludoai_l1200.jpg"
+      }
+     },
+     {
+      "headline": "A singer's own voice became her AI duet partner in Bangkok.",
+      "what": "rAIna's \"gAIze\", which reworks a Monteverdi aria with an AI trained on the singer Raina Murnak's voice, was one of the finalists at the AI Song Contest 2026 award show in Bangkok on 29 November.",
+      "why": "A classical singer used AI built from her own voice to make something new, on her own terms.",
+      "kind": "music",
+      "helps": {
+       "who": "a classical singer and the musicians she works with",
+       "how": "happier"
+      },
+      "date": "2026-11-29",
+      "source": {
+       "label": "AI Song Contest, The 2026 Finalists (Nov 2026)",
+       "url": "https://www.aisongcontest.com/the-2026-finalists"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://images.squarespace-cdn.com/content/v1/5fa81b36f59e260b96bdae0f/7772cb92-03cd-452d-9226-b8975f4dcae2/AISC26_late_14_rAIna.jpeg"
+      }
+     },
+     {
+      "headline": "A music creator gave away an AI pop singer for anyone to use.",
+      "what": "The creator anabology publishes the AI pop singer Claudia as an open character, with 10 films and 3,723 free images on claudia.gallery under the line \"An open character: use her.\", and other musicians such as Telosapien are putting her in their own music videos, AI Music Preneur reported on 28 November 2026.",
+      "why": "An independent musician can now borrow a finished pop star, with her look and her films, for their own song at no cost.",
+      "kind": "creators",
+      "helps": {
+       "who": "independent musicians and music video makers",
+       "how": "more successful"
+      },
+      "date": "2026-11-28",
+      "source": {
+       "label": "Claudia's own site, claudia.gallery (read 2 Dec 2026), as reported by AI Music Preneur on 28 Nov 2026",
+       "url": "https://claudia.gallery"
+      },
+      "first_reported": "https://www.aimusicpreneur.com/ai-music-news/claudia-open-ai-pop-singer-anabology-fan-music-videos-2026/",
+      "media": {
+       "kind": "photo",
+       "url": "https://claudia.gallery/img/ev-17-merge/tag-to-lens-1.m.webp"
+      }
+     },
+     {
+      "headline": "Disney's park designers now turn hand sketches into concept art.",
+      "what": "Walt Disney Imagineering's research team uses Adobe Firefly Foundry with a sketch-to-image model that turns hand-drawn ideas into finished 2D concept art, under the Disney and Adobe alliance announced on 9 November 2026, which you saved in your Instagram inspo sheet.",
+      "why": "Designers keep drawing by hand and get to the concept stage faster, so more ideas reach the theme park pipeline.",
+      "kind": "arts_design",
+      "helps": {
+       "who": "theme park designers at Walt Disney Imagineering",
+       "how": "better"
+      },
+      "date": "2026-11-09",
+      "found": {
+       "label": "Your Instagram inspo sheet",
+       "url": "https://www.instagram.com/therundownai/p/DfiNxE3Rp8Q/"
+      },
+      "source": {
+       "label": "Adobe, Adobe and The Walt Disney Company alliance (9 Nov 2026)",
+       "url": "https://news.adobe.com/news/2026/11/adobe-and-the-walt-disney-company-alliance"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://news.adobe.com/news/downloads/images/2026/11/media_177e22510577a0056c0709a4daeaba09a2b5bbc4a.jpg"
+      }
+     }
+    ],
+    "stories_due": "2026-12-02",
+    "candidates": [
+     {
+      "title": "Ludo.ai launches an AI Tileset Generator for 2D game developers",
+      "url": "https://www.pocketgamer.biz/ludoai-launches-ai-powered-tileset-generator-for-2d-game-development/",
+      "place": "news",
+      "date": "2026-11-26"
+     },
+     {
+      "title": "rAIna's gAIze, a finalist at the AI Song Contest 2026 in Bangkok",
+      "url": "https://www.aisongcontest.com/the-2026-finalists",
+      "place": "news",
+      "date": "2026-11-29"
+     },
+     {
+      "title": "escxtra: rAIna wins the 2026 AI Song Contest with gAIze (page refused the fetch, 403)",
+      "url": "https://escxtra.com/2026/11/29/raina-wins-2026-ai-song-contest-with-gaize/",
+      "place": "news",
+      "date": "2026-11-29"
+     },
+     {
+      "title": "AI Exchange London opens Intelligences, a free gallery in King's Cross (ran on a recent off day, so not here)",
+      "url": "https://fadmagazine.com/2026/11/25/ai-exchange-london-intelligences/",
+      "place": "news",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "Claudia, an open AI pop singer other musicians put in their own videos",
+      "url": "https://www.aimusicpreneur.com/ai-music-news/claudia-open-ai-pop-singer-anabology-fan-music-videos-2026/",
+      "place": "news",
+      "date": "2026-11-28"
+     },
+     {
+      "title": "Ja Rule plans to remake a whole album as a '70s record with an AI app",
+      "url": "https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html",
+      "place": "youtube",
+      "date": "2026-11-26"
+     },
+     {
+      "title": "Musixmatch Pro for Artists adds a Wallet, lyric merch and the Music Lens AI agent",
+      "url": "https://www.musicbusinessworldwide.com/musixmatch-launches-enhanced-pro-for-artists-platform-adding-fan-engagement-analytics-and-lyric-merch-sales-with-optional-ai-licensing-coming-soon/",
+      "place": "news",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "A Rome driver's AI song naming his passenger passes 1.4 million views",
+      "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/",
+      "place": "news",
+      "date": "2026-11-28"
+     },
+     {
+      "title": "Denzel Curry on Fantano's show: AI as a reference tool for melodies outside his range",
+      "url": "https://www.youtube.com/watch?v=lFpRR37MFgE",
+      "place": "youtube",
+      "date": "2026-11-30"
+     },
+     {
+      "title": "Disney and Adobe partner on proprietary generative models",
+      "url": "https://www.instagram.com/therundownai/p/DfiNxE3Rp8Q/",
+      "place": "sheet",
+      "date": "2026-11-09"
+     },
+     {
+      "title": "The Sandbox Studio launches as an AI-native game creation platform (on Monday, so not here)",
+      "url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "DREAM//MADE, an AI-assisted film label, premieres THE CREATOR (on Wednesday, so not here)",
+      "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "An AI-made K-pop ballad wins SBS Inkigayo (on Monday as a money story, so not here)",
+      "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "Epic's 2026 AI MegaJam: four days, up to $50,000 in grants (winners not announced yet)",
+      "url": "https://www.unrealengine.com/news/2026-epic-ai-megajam",
+      "place": "news",
+      "date": "2026-11-15"
+     },
+     {
+      "title": "Almost half of new Steam games in October disclosed AI (too old for the week)",
+      "url": "https://dexerto.com/gaming/almost-half-of-all-new-steam-games-use-ai-now-3423933",
+      "place": "news",
+      "date": "2026-11-02"
+     },
+     {
+      "title": "Kevin Durant's early Hugging Face investment",
+      "url": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+      "place": "sheet",
+      "date": "2026-11-14"
+     },
+     {
+      "title": "An AI-generated BAKI fan film (more than 30 days old)",
+      "url": "https://www.instagram.com/evolving.ai/reel/De6eGCCB4St/",
+      "place": "sheet",
+      "date": "2026-10-25"
+     },
+     {
+      "title": "Englishman in New York, an AI animated short by a solo creator",
+      "url": "https://www.instagram.com/evolving.ai/p/DfH7fCByb93/",
+      "place": "sheet",
+      "date": "2026-10-30"
+     },
+     {
+      "title": "BLUR, an entry in Higgsfield's $1,000,000 talent contest",
+      "url": "https://www.youtube.com/watch?v=aTPWkLPwvbQ",
+      "place": "youtube",
+      "date": "2026-11-27"
+     },
+     {
+      "title": "What's the Job?, a Best Visual Award winner at the Astana AI Film Festival 2026",
+      "url": "https://www.youtube.com/watch?v=h4vhk7bvnnM",
+      "place": "youtube",
+      "date": "2026-10-28"
+     },
+     {
+      "title": "Our AI film just won an award (a creator's short)",
+      "url": "https://www.youtube.com/shorts/JVqR83gn_n0",
+      "place": "youtube",
+      "date": "2026-11-20"
+     }
+    ],
+    "cards": [
+     {
+      "words": "AI wins: map tiles, a duet, a pop star, Disney.",
+      "picture": "A cheerful generated collage: a pixel map, a microphone, a pop singer's poster and a castle sketch"
+     },
+     {
+      "words": "A new AI tool draws a solo game developer's map tiles.",
+      "picture": "PocketGamer.biz: the Tileset Generator itself (photo)"
+     },
+     {
+      "words": "A singer's own voice became her AI duet partner in Bangkok.",
+      "picture": "AI Song Contest: rAIna's finalist photo"
+     },
+     {
+      "words": "A music creator gave away an AI pop singer for anyone to use.",
+      "picture": "claudia.gallery: one of Claudia's own images"
+     },
+     {
+      "words": "Disney's park designers now turn hand sketches into concept art.",
+      "picture": "Adobe: the alliance image (photo)"
+     },
+     {
+      "words": "Each one made more room for the person doing the work.",
+      "picture": "A sketchbook, a microphone and a mouse on one desk"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the weekly-roundup carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "AI wins: map tiles, a duet, a pop star, Disney.",
+       "picture": "A cheerful generated collage: a pixel map, a microphone, a pop singer's poster and a castle sketch"
+      },
+      {
+       "words": "A new AI tool draws a solo game developer's map tiles.",
+       "picture": "PocketGamer.biz: the Tileset Generator itself (photo)"
+      },
+      {
+       "words": "A singer's own voice became her AI duet partner in Bangkok.",
+       "picture": "AI Song Contest: rAIna's finalist photo"
+      },
+      {
+       "words": "A music creator gave away an AI pop singer for anyone to use.",
+       "picture": "claudia.gallery: one of Claudia's own images"
+      },
+      {
+       "words": "Disney's park designers now turn hand sketches into concept art.",
+       "picture": "Adobe: the alliance image (photo)"
+      },
+      {
+       "words": "Each one made more room for the person doing the work.",
+       "picture": "A sketchbook, a microphone and a mouse on one desk"
+      }
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/Dc_GTNigPhb/"
+    },
+    "recommended": true,
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, rewritten hooks, reader C (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, rewritten hooks, reader D (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A roundup of this week's good AI news: maps, a singer's duet with her AI twin, a pop star, and a Disney sketch being coloured in.",
+      "A roundup of this week's good AI stories: a map, a singer doing a duet with her AI copy, a pop star's free pictures and a Disney sketch coloured in."
+     ],
+     "against": 64
+    }
+   },
+   {
+    "id": "backcatalogue",
+    "kind": "good_news",
+    "topic_kind": "money",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "musicians earning more from songs they already made",
+    "source": {
+     "label": "Yahoo Finance, Ja Rule's AI plan: Squeeze new revenue from old albums (26 Nov 2026)",
+     "url": "https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html"
+    },
+    "sources": [
+     {
+      "label": "Yahoo Finance, Ja Rule's AI plan (26 Nov 2026)",
+      "url": "https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html"
+     },
+     {
+      "label": "Music Business Worldwide, Musixmatch launches enhanced Pro for Artists platform (25 Nov 2026)",
+      "url": "https://www.musicbusinessworldwide.com/musixmatch-launches-enhanced-pro-for-artists-platform-adding-fan-engagement-analytics-and-lyric-merch-sales-with-optional-ai-licensing-coming-soon/"
+     },
+     {
+      "label": "AI Music Preneur, Ja Rule says an AI app turned one of his tracks into a '70s record (27 Nov 2026)",
+      "url": "https://www.aimusicpreneur.com/ai-music-news/ja-rule-ai-70s-remake-put-it-on-me-whole-album-2026/"
+     }
+    ],
+    "copy": "Ja Rule heard an AI app turn his 2001 single into a '70s record and is thinking of doing a whole album that way, and Musixmatch gave its 1.5 million artists a Wallet, lyric merch and an AI agent that digs through their own catalogue. Two of four musicians earning more from songs they already made; the other two are still to find.",
+    "hook": "Ja Rule's 2001 single, reborn as a '70s record.",
+    "pitch": {
+     "see": "Ja Rule beside a vinyl sleeve from the '70s, then a lyric printed on a T-shirt.",
+     "lands": "Every working musician has a back catalogue; these are named people getting new money from songs they already wrote.",
+     "why_now": "Yahoo Finance, 26 Nov 2026; Music Business Worldwide, 25 Nov 2026.",
+     "share": "Ja Rule wants to release a whole album again, as if it came out in 1975."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "Ja Rule found a time machine, and it only goes backwards to the decade with the best sleeves.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/",
+     "our_take": "The post told one person's small win; ours shows musicians earning again from songs they already made, each named with the number."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "Ja Rule heard his 2001 song remade as a '70s record.",
+      "what": "Ja Rule told Yahoo Finance on 26 November 2026 that an AI app turned one of his tracks into a '70s record that sounded \"amazing\", and that he is thinking of \"repurposing like one of my whole albums like that and just put it out as a '70s vibe.\"",
+      "why": "A musician with a catalogue can sell his own songs again in a new style, written by him and owned by him.",
+      "kind": "music",
+      "helps": {
+       "who": "musicians with a back catalogue, Ja Rule first",
+       "how": "more successful"
+      },
+      "date": "2026-11-26",
+      "source": {
+       "label": "Yahoo Finance, Ja Rule's AI plan: Squeeze new revenue from old albums (26 Nov 2026)",
+       "url": "https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html",
+       "kind": "original"
+      },
+      "media": {
+       "kind": "clip",
+       "url": "https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html"
+      }
+     },
+     {
+      "headline": "1.5 million artists get a wallet and an AI to read their catalogue.",
+      "what": "Musixmatch launched its enhanced Pro for Artists on 25 November 2026, used by more than 1.5 million artists, with a Wallet for earnings, lyric merchandise artists sell to fans, and Music Lens, an AI agent that helps artists explore their catalogues, Music Business Worldwide reported.",
+      "why": "A songwriter can now sell their own lyrics as merch and see what their songs earn in one place.",
+      "kind": "music",
+      "helps": {
+       "who": "independent artists and songwriters on Musixmatch",
+       "how": "more successful"
+      },
+      "date": "2026-11-25",
+      "source": {
+       "label": "Music Business Worldwide, Musixmatch launches enhanced Pro for Artists platform (25 Nov 2026)",
+       "url": "https://www.musicbusinessworldwide.com/musixmatch-launches-enhanced-pro-for-artists-platform-adding-fan-engagement-analytics-and-lyric-merch-sales-with-optional-ai-licensing-coming-soon/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://apps.apple.com/us/app/musixmatch-pro/id1588257741"
+      }
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "Two of four found: no other musician earning more from their own catalogue with AI passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {
+      "words": "Ja Rule's 2001 single, reborn as a '70s record.",
+      "picture": "A generated cover: a 2001 CD melting into a '70s vinyl sleeve"
+     },
+     {
+      "words": "Ja Rule heard his 2001 song remade as a '70s record.",
+      "picture": "Yahoo Finance: Ja Rule in the interview (still)"
+     },
+     {
+      "words": "1.5 million artists get a wallet and an AI to read their catalogue.",
+      "picture": "Musixmatch Pro: the app's own screens"
+     },
+     {
+      "words": "Musician three, to find this week.",
+      "picture": "An empty frame for the third story's own picture"
+     },
+     {
+      "words": "Musician four, to find this week.",
+      "picture": "An empty frame for the fourth story's own picture"
+     },
+     {
+      "words": "Old songs, new money, same writer.",
+      "picture": "A shelf of records with one pulled out"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "Ja Rule's 2001 single, reborn as a '70s record.",
+       "picture": "A generated cover: a 2001 CD melting into a '70s vinyl sleeve"
+      },
+      {
+       "words": "Ja Rule heard his 2001 song remade as a '70s record.",
+       "picture": "Yahoo Finance: Ja Rule in the interview (still)"
+      },
+      {
+       "words": "1.5 million artists get a wallet and an AI to read their catalogue.",
+       "picture": "Musixmatch Pro: the app's own screens"
+      },
+      {
+       "words": "Musician three, to find this week.",
+       "picture": "An empty frame for the third story's own picture"
+      },
+      {
+       "words": "Musician four, to find this week.",
+       "picture": "An empty frame for the fourth story's own picture"
+      },
+      {
+       "words": "Old songs, new money, same writer.",
+       "picture": "A shelf of records with one pulled out"
+      }
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "An old Ja Rule song remade with AI so it sounds like a 1970s record.",
+      "An old Ja Rule song was remade with AI to sound like a 1970s record."
+     ],
+     "against": 64
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 71.2,
+     "axes": {
+      "uplift": 7.0,
+      "named_thing": 10,
+      "scale": 6.0,
+      "wonder": null,
+      "fun_produce": 5.0,
+      "fit": 4,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "courtside",
+    "kind": "good_news",
+    "topic_kind": "sports",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "coaches and players getting a pro's eye for free",
+    "source": {
+     "label": "SportAI, SportAI Coach launches (25 Nov 2026)",
+     "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en"
+    },
+    "sources": [
+     {
+      "label": "SportAI, SportAI Coach launches (25 Nov 2026)",
+      "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en"
+     },
+     {
+      "label": "SportAI, Acenta Group enters strategic distribution agreement with SportAI (26 Nov 2026)",
+      "url": "https://sportai.com/news/acenta-group-enters-strategic-distribution-agreement-with-sportai?hsLang=en"
+     },
+     {
+      "label": "SportAI, the SportAI Coach app",
+      "url": "https://sportai.com/"
+     }
+    ],
+    "copy": "SportAI Coach, backed by Casper Ruud and Magnus Carlsen, lets any racket sports player film a rally and get instant analysis, free to try, and lets club coaches earn from remote lessons. One of four ways AI gave coaches and players a pro's eye this week; the other three are still to find.",
+    "hook": "Film your backhand. Get the notes a pro would give.",
+    "pitch": {
+     "see": "A phone propped against a tennis net, the app drawing lines over a player's swing.",
+     "lands": "Club coaches and players get something only touring pros had, and a coach can try it free today.",
+     "why_now": "SportAI, 25 Nov 2026.",
+     "share": "Casper Ruud backed an app that coaches your backhand from your phone."
+    },
+    "shape": "theme",
+    "aim": "utility",
+    "funny": "Your phone has seen your backhand now, and it has notes.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/",
+     "our_take": "The post told one person's small win; ours gives club coaches and players a tool they can try today, each with its price."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A tennis app gives club players a pro's eye, free to try.",
+      "what": "SportAI launched SportAI Coach on 25 November 2026, backed by tennis world No. 18 Casper Ruud and Magnus Carlsen: racket sports players film themselves for instant analysis and tips, and coaches add notes and earn from remote coaching, free to try, then $9.99 a month for players and $49.99 for coaches.",
+      "why": "A club coach can now coach between lessons and earn from it, and a player gets feedback that only pros used to get.",
+      "kind": "sports",
+      "helps": {
+       "who": "racket sports coaches and club players",
+       "how": "better"
+      },
+      "date": "2026-11-25",
+      "source": {
+       "label": "SportAI, SportAI Coach launches (25 Nov 2026)",
+       "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en",
+       "kind": "original"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://sportai.com/hs-fs/hubfs/Phones%20%C2%B7%20SportAI%20Coach%20app.webp?width=777&height=374&name=Phones%20%C2%B7%20SportAI%20Coach%20app.webp"
+      }
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "One of four found: no other sports story of AI helping coaches, athletes or clubs passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {
+      "words": "Film your backhand. Get the notes a pro would give.",
+      "picture": "A generated cover: a phone propped on a tennis net, looking stern"
+     },
+     {
+      "words": "A tennis app gives club players a pro's eye, free to try.",
+      "picture": "SportAI: the Coach app on two phones"
+     },
+     {
+      "words": "Coach or player two, to find this week.",
+      "picture": "An empty frame for the second story's own picture"
+     },
+     {
+      "words": "Coach or player three, to find this week.",
+      "picture": "An empty frame for the third story's own picture"
+     },
+     {
+      "words": "Coach or player four, to find this week.",
+      "picture": "An empty frame for the fourth story's own picture"
+     },
+     {
+      "words": "A pro's eye, in every club's kit bag.",
+      "picture": "A kit bag by a court with a phone in the side pocket"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "Film your backhand. Get the notes a pro would give.",
+       "picture": "A generated cover: a phone propped on a tennis net, looking stern"
+      },
+      {
+       "words": "A tennis app gives club players a pro's eye, free to try.",
+       "picture": "SportAI: the Coach app on two phones"
+      },
+      {
+       "words": "Coach or player two, to find this week.",
+       "picture": "An empty frame for the second story's own picture"
+      },
+      {
+       "words": "Coach or player three, to find this week.",
+       "picture": "An empty frame for the third story's own picture"
+      },
+      {
+       "words": "Coach or player four, to find this week.",
+       "picture": "An empty frame for the fourth story's own picture"
+      },
+      {
+       "words": "A pro's eye, in every club's kit bag.",
+       "picture": "A kit bag by a court with a phone in the side pocket"
+      }
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "An app that watches a video of your tennis swing and gives you coaching tips like a pro would.",
+      "An app watches a video of your tennis swing and gives you coaching tips like a pro."
+     ],
+     "against": 64
+    },
+    "story_score": {
+     "total": 62.4,
+     "axes": {
+      "uplift": 6.0,
+      "named_thing": 7,
+      "scale": 3.0,
+      "wonder": null,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "ridesong",
+    "kind": "good_news",
+    "topic_kind": "creators",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "song makers making strangers happier",
+    "source": {
+     "label": "AI Music Preneur, A Rome Uber driver made an AI song naming his passenger (28 Nov 2026)",
+     "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/"
+    },
+    "sources": [
+     {
+      "label": "AI Music Preneur, the Rome ride song (28 Nov 2026)",
+      "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/"
+     },
+     {
+      "label": "Tobin Stone's own post on X (26 Nov 2026)",
+      "url": "https://x.com/tobinjstone/status/2125761155314446557"
+     },
+     {
+      "label": "The Prank Cab Show on TikTok, a ride song made with its own app, Riff (19 Jun 2026)",
+      "url": "https://www.tiktok.com/@theprankcabshow/video/7653016106868755743"
+     }
+    ],
+    "copy": "A driver in Rome played his passenger a song made with AI that named her and her hotel, and her post of it passed 1.4 million views in two days. One of four song makers who made a stranger's day this week; the other three are still to find.",
+    "hook": "A Rome taxi ride came with its own theme song.",
+    "pitch": {
+     "see": "A phone held up in the back of a car, a song playing with the passenger's name in the lyrics.",
+     "lands": "Anyone who makes music sees the small, human use of it: a song written for one person that made millions smile.",
+     "why_now": "Tobin Stone's post, 26 Nov 2026; AI Music Preneur, 28 Nov 2026.",
+     "share": "A driver in Rome wrote his passenger a song about her hotel."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "Five stars for the driver, and a writing credit for the hotel.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/Dfjbe68ldg-/",
+     "our_take": "The post told one person's small win with AI; ours collects song makers whose songs made a stranger happier, each named and counted."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A Rome driver's song for his passenger passed 1.4 million views.",
+      "what": "A driver in Rome played his passenger Tobin Stone a song made with AI that named her and her hotel; her post of it on X on 26 November 2026 had 1,463,801 views about 43 hours later, AI Music Preneur reported on 28 November.",
+      "why": "A song made for one person in one car made more than a million strangers smile.",
+      "kind": "creators",
+      "helps": {
+       "who": "a song-making driver and his passengers",
+       "how": "happier"
+      },
+      "date": "2026-11-28",
+      "source": {
+       "label": "AI Music Preneur, A Rome Uber driver made an AI song naming his passenger and the hotel (28 Nov 2026)",
+       "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/"
+      },
+      "first_reported": "https://x.com/tobinjstone/status/2125761155314446557",
+      "media": {
+       "kind": "photo",
+       "url": "https://www.aimusicpreneur.com/_astro/rome-uber-ai-song-tobin-stone-x-post.CHwLHbmo.jpg"
+      }
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "One of four found: no other song maker whose AI song made strangers happier passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {
+      "words": "A Rome taxi ride came with its own theme song.",
+      "picture": "A generated cover: a taxi with a tiny orchestra on the back seat"
+     },
+     {
+      "words": "A Rome driver's song for his passenger passed 1.4 million views.",
+      "picture": "AI Music Preneur: the screenshot of Tobin Stone's post"
+     },
+     {
+      "words": "Song maker two, to find this week.",
+      "picture": "An empty frame for the second story's own picture"
+     },
+     {
+      "words": "Song maker three, to find this week.",
+      "picture": "An empty frame for the third story's own picture"
+     },
+     {
+      "words": "Song maker four, to find this week.",
+      "picture": "An empty frame for the fourth story's own picture"
+     },
+     {
+      "words": "One song, one listener, a million smiles.",
+      "picture": "A car window at night with the city going by"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "A Rome taxi ride came with its own theme song.",
+       "picture": "A generated cover: a taxi with a tiny orchestra on the back seat"
+      },
+      {
+       "words": "A Rome driver's song for his passenger passed 1.4 million views.",
+       "picture": "AI Music Preneur: the screenshot of Tobin Stone's post"
+      },
+      {
+       "words": "Song maker two, to find this week.",
+       "picture": "An empty frame for the second story's own picture"
+      },
+      {
+       "words": "Song maker three, to find this week.",
+       "picture": "An empty frame for the third story's own picture"
+      },
+      {
+       "words": "Song maker four, to find this week.",
+       "picture": "An empty frame for the fourth story's own picture"
+      },
+      {
+       "words": "One song, one listener, a million smiles.",
+       "picture": "A car window at night with the city going by"
+      }
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/power.ai/p/Dfjbe68ldg-/"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "A taxi in Rome played a song made just for the rider, with their name in it.",
+      "A taxi in Rome made a song with the rider's name in it during the trip."
+     ],
+     "against": 64
+    },
+    "story_score": {
+     "total": 59.4,
+     "axes": {
+      "uplift": 5.0,
+      "named_thing": 7,
+      "scale": 3.0,
+      "wonder": null,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "refvocal",
+    "kind": "good_news",
+    "topic_kind": "performance",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "performers handing the hard part to a human",
+    "source": {
+     "label": "A Perfect Interview with Anthony Fantano, Denzel Curry and Kenny Beats (30 Nov 2026)",
+     "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"
+    },
+    "sources": [
+     {
+      "label": "A Perfect Interview with Anthony Fantano (YouTube, 30 Nov 2026)",
+      "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"
+     },
+     {
+      "label": "AI Music Preneur, Kenny Beats challenges Suno's CEO, and Denzel Curry makes the case for AI as a tool (1 Dec 2026)",
+      "url": "https://www.aimusicpreneur.com/ai-music-news/kenny-beats-suno-ceo-fight-fantano-interview-denzel-curry-ai-tool/"
+     },
+     {
+      "label": "Shorefire, Talkhouse and The Needle Drop announce A Perfect Interview with Anthony Fantano",
+      "url": "https://shorefire.com/releases/entry/talkhouse-the-needle-drop-announcea-perfect-interview-with-anthony-fantano"
+     }
+    ],
+    "copy": "Denzel Curry said on Anthony Fantano's show that he uses AI as a reference: sketch a melody outside his range, then hire a real singer to record it. One of four performers this week who used AI to bring more people into the room, not fewer; the other three are still to find.",
+    "hook": "Denzel Curry demos with AI, then hires a real singer.",
+    "pitch": {
+     "see": "A rapper in a booth holding up a phone, and a session singer stepping to the second microphone.",
+     "lands": "Performers fear AI replacing them; here a star uses it to know which singer to hire.",
+     "why_now": "A Perfect Interview with Anthony Fantano, 30 Nov 2026; AI Music Preneur, 1 Dec 2026.",
+     "share": "Denzel Curry uses AI to sketch the notes he cannot hit, then hires someone who can."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "The AI does the high notes in rehearsal, and a real singer does them on the record.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/",
+     "our_take": "The post told one person's small win; ours shows performers who used AI to hire more people, each named."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "Denzel Curry sketches high notes with AI, then hires a singer.",
+      "what": "On A Perfect Interview with Anthony Fantano, uploaded on 30 November 2026, the rapper Denzel Curry described AI as a tool and suggested making a reference vocal for melodies outside his range, then having real singers record it, AI Music Preneur reported on 1 December.",
+      "why": "A rapper can hear an idea before the session, and a real singer still gets booked to sing it.",
+      "kind": "music",
+      "helps": {
+       "who": "rappers and the session singers they hire",
+       "how": "better"
+      },
+      "date": "2026-11-30",
+      "source": {
+       "label": "A Perfect Interview with Anthony Fantano (YouTube, 30 Nov 2026), as reported by AI Music Preneur (1 Dec 2026)",
+       "url": "https://www.youtube.com/watch?v=lFpRR37MFgE",
+       "kind": "original"
+      },
+      "first_reported": "https://www.youtube.com/watch?v=lFpRR37MFgE",
+      "media": {
+       "kind": "clip",
+       "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"
+      }
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "One of four found: no other performer using AI to bring more people into the work passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {
+      "words": "Denzel Curry demos with AI, then hires a real singer.",
+      "picture": "A generated cover: a microphone stand with a sticky note saying high bit here"
+     },
+     {
+      "words": "Denzel Curry sketches high notes with AI, then hires a singer.",
+      "picture": "A Perfect Interview: Denzel Curry on set (still)"
+     },
+     {
+      "words": "Performer two, to find this week.",
+      "picture": "An empty frame for the second story's own picture"
+     },
+     {
+      "words": "Performer three, to find this week.",
+      "picture": "An empty frame for the third story's own picture"
+     },
+     {
+      "words": "Performer four, to find this week.",
+      "picture": "An empty frame for the fourth story's own picture"
+     },
+     {
+      "words": "The sketch is AI. The voice is hired.",
+      "picture": "Two microphones in one booth"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "Denzel Curry demos with AI, then hires a real singer.",
+       "picture": "A generated cover: a microphone stand with a sticky note saying high bit here"
+      },
+      {
+       "words": "Denzel Curry sketches high notes with AI, then hires a singer.",
+       "picture": "A Perfect Interview: Denzel Curry on set (still)"
+      },
+      {
+       "words": "Performer two, to find this week.",
+       "picture": "An empty frame for the second story's own picture"
+      },
+      {
+       "words": "Performer three, to find this week.",
+       "picture": "An empty frame for the third story's own picture"
+      },
+      {
+       "words": "Performer four, to find this week.",
+       "picture": "An empty frame for the fourth story's own picture"
+      },
+      {
+       "words": "The sketch is AI. The voice is hired.",
+       "picture": "Two microphones in one booth"
+      }
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/"
+    },
+    "read_back": {
+     "readers": [
+      "Separate reader: off-day read-back, reader A (fresh subagent, 2 Dec 2026)",
+      "Separate reader: off-day read-back, reader B (fresh subagent, 2 Dec 2026)"
+     ],
+     "says": [
+      "The rapper Denzel Curry makes rough song demos with AI, then pays a real singer to sing them.",
+      "Denzel Curry tries song ideas with an AI voice first, then pays a real singer to sing them."
+     ],
+     "against": 64
+    },
+    "story_score": {
+     "total": 51.8,
+     "axes": {
+      "uplift": 5.0,
+      "named_thing": 4,
+      "scale": 3.0,
+      "wonder": null,
+      "fun_produce": 4.0,
+      "fit": 7,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/1",
+     "at": "2026-12-02T10:03:16+00:00",
+     "humour_unread": true
+    }
+   }
+  ]
+ },
+ "repeat_review": {
+  "reader": "Separate reader: same-story repeat review (blind subagent, 2 Dec 2026)",
+  "checked": [
+   {
+    "ref": "mon-1",
+    "verdict": "new",
+    "of": "piece:8287846b-6618-4a19-9fb8-23ad4eca2718",
+    "why": "Apple paying news publishers for Siri answers; no post covers how AI assistants pay for journalism."
+   },
+   {
+    "ref": "mon-2",
+    "verdict": "new",
+    "of": "piece:8c6c717d-00b4-4d26-b837-06b89709220a",
+    "why": "Both touch music rights, but the folk song post is a wrongful takedown, not AI songs shut out of royalty registration."
+   },
+   {
+    "ref": "wed-1",
+    "verdict": "new",
+    "of": "piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "why": "Search Console AI click reporting for publishers is not in any post."
+   },
+   {
+    "ref": "wed-2",
+    "verdict": "new",
+    "of": "piece:08442c41-534a-4523-9818-0884e2fc985a",
+    "why": "Human-made verification badges for a publisher; the TikTok post is about likeness detection, which is a different problem."
+   },
+   {
+    "ref": "fri-1",
+    "verdict": "new",
+    "of": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
+    "why": "Marketing 'no AI' at the top of gaming; the survey post is about designers adopting AI."
+   },
+   {
+    "ref": "fri-2",
+    "verdict": "new",
+    "of": "piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "why": "AI attributing a historical sketchbook through archive research; no post covers this."
+   },
+   {
+    "ref": "off-tue-royaltymap",
+    "verdict": "new",
+    "of": "piece:8c6c717d-00b4-4d26-b837-06b89709220a",
+    "why": "Advice on whether royalty societies register AI songs, not on copyright takedowns of performances."
+   },
+   {
+    "ref": "off-tue-siripay",
+    "verdict": "new",
+    "of": "piece:8287846b-6618-4a19-9fb8-23ad4eca2718",
+    "why": "Apple's publisher pool for Siri news; no post covers it."
+   },
+   {
+    "ref": "off-tue-sandboxsplit",
+    "verdict": "new",
+    "of": "piece:bf0fddae-2fcf-4687-9079-190729234ed3",
+    "why": "The Sandbox creator revenue split; no post covers it."
+   },
+   {
+    "ref": "off-tue-aiclicks",
+    "verdict": "new",
+    "of": "piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "why": "A how-to for the Search Console AI traffic report; no post covers it."
+   },
+   {
+    "ref": "off-tue-handmadememe",
+    "verdict": "new",
+    "of": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
+    "why": "Meme on GTA VI's 'no AI' boast; no post covers it."
+   },
+   {
+    "ref": "off-tue-tplisiteasy",
+    "verdict": "new",
+    "of": "off-tue-alphacard",
+    "why": "Generic meme template clip with no news or advice shared with any post."
+   },
+   {
+    "ref": "off-tue-tplhailmary",
+    "verdict": "new",
+    "of": "off-tue-alphacard",
+    "why": "Generic meme template clip with no shared story."
+   },
+   {
+    "ref": "off-tue-tplspeedupset",
+    "verdict": "new",
+    "of": "off-tue-alphacard",
+    "why": "Generic meme template clip with no shared story."
+   },
+   {
+    "ref": "off-thu-fourworlds",
+    "verdict": "new",
+    "of": "piece:a4b34048-ab39-49da-a251-eaa58ebe2eaf",
+    "why": "A solo filmmaker's Veo and Flow workflow, not the cinema AI-animated feature."
+   },
+   {
+    "ref": "off-thu-humanstamp",
+    "verdict": "new",
+    "of": "piece:08442c41-534a-4523-9818-0884e2fc985a",
+    "why": "Press Gazette's human-made check; the TikTok post covers likeness detection, which is different."
+   },
+   {
+    "ref": "off-thu-handcrafted",
+    "verdict": "new",
+    "of": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
+    "why": "Labelling a game as made without AI; no post covers it."
+   },
+   {
+    "ref": "off-thu-archivefind",
+    "verdict": "new",
+    "of": "piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "why": "AI archive research on the sketchbook mystery; no post covers it."
+   },
+   {
+    "ref": "off-thu-realnumberone",
+    "verdict": "new",
+    "of": "piece:8c6c717d-00b4-4d26-b837-06b89709220a",
+    "why": "An AI song winning a K-pop show; the folk song post is about a takedown."
+   },
+   {
+    "ref": "off-thu-tplhamster",
+    "verdict": "new",
+    "of": "off-thu-videoplugin",
+    "why": "Generic meme template clip with no shared story."
+   },
+   {
+    "ref": "off-thu-tplthisgood",
+    "verdict": "new",
+    "of": "off-thu-videoplugin",
+    "why": "Generic meme template clip with no shared story."
+   },
+   {
+    "ref": "off-thu-tplpowers",
+    "verdict": "new",
+    "of": "off-thu-videoplugin",
+    "why": "Generic meme template clip with no shared story."
+   },
+   {
+    "ref": "off-sat-smallteams",
+    "verdict": "new",
+    "of": "off-sat-goodnews",
+    "why": "Epic's AI MegaJam builds; no post covers them."
+   },
+   {
+    "ref": "off-sat-stagework",
+    "verdict": "new",
+    "of": "off-sat-goodnews",
+    "why": "AI Song Contest finalists; no post covers them."
+   },
+   {
+    "ref": "off-sat-toolmakers",
+    "verdict": "new",
+    "of": "piece:bf0fddae-2fcf-4687-9079-190729234ed3",
+    "why": "Open-source motion and VFX tools that replace a subscription, not agent-ready design seats."
+   },
+   {
+    "ref": "off-sat-hyperbaroque",
+    "verdict": "new",
+    "of": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
+    "why": "Illustrators turning the 'AI slop' look into paid work; the survey post covers adoption rates."
+   },
+   {
+    "ref": "off-sat-goodnews",
+    "verdict": "new",
+    "of": "off-sat-goodnews",
+    "why": "The 5 Dec good news covers makers reaching millions and Motty coming back; map tiles, gAIze, Claudia and Disney's sketches are different stories."
+   },
+   {
+    "ref": "off-sat-backcatalogue",
+    "verdict": "new",
+    "of": "piece:8c6c717d-00b4-4d26-b837-06b89709220a",
+    "why": "That post is a false copyright claim on a folk song; Ja Rule remaking an old hit and Musixmatch's artist tools are separate news."
+   },
+   {
+    "ref": "off-sat-courtside",
+    "verdict": "new",
+    "of": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
+    "why": "No recent post covers AI coaching for racket sports."
+   },
+   {
+    "ref": "off-sat-refvocal",
+    "verdict": "new",
+    "of": "piece:08442c41-534a-4523-9818-0884e2fc985a",
+    "why": "That post is TikTok likeness detection for brand managers; Denzel Curry sketching melodies then hiring singers is a separate story."
+   },
+   {
+    "ref": "off-sat-ridesong",
+    "verdict": "new",
+    "of": "off-sat-goodnews",
+    "why": "No recent post covers the Rome taxi driver's personalised AI song."
+   }
+  ]
+ },
+ "considered": {
+  "mon": 8,
+  "wed": 6,
+  "fri": 7
+ },
+ "thin_week": {
+  "mon": {
+   "regathered": true
+  },
+  "wed": {
+   "regathered": true
+  },
+  "fri": {
+   "regathered": true
+  }
+ },
+ "accounted": {
+  "4077d778-8f73-410a-a142-26cd9e308d07": "Already made: this card (what Claude Duet does) became Wednesday 4 November's piece on Duet's approval gate (b63d2507), and it has no line into the creative industries the beat now covers.",
+  "385a5da8-2cae-41ec-8fb6-2e328920664c": "Already used, and you said (24 Oct) it is \"good general advice for other topics that are more interesting than this\": the three-question test stays a rule we apply, never its own idea.",
+  "dde4b46f-fa8b-4ba4-b0e8-b82b5d5352d3": "Already shown: what an MCP connector is was Tuesday 24 November's \"What is MCP, actually?\" option on the 23 Nov board, so it is not offered again under a new id.",
+  "13720d74-2177-42cb-a9f8-6d8d0e06bf5a": "A style ask, used: the Hannah Fry breakdown is the hannah-fry check every script on this board will pass, and Friday's fry-explainer recommendation follows it.",
+  "626b338c-c064-4743-bf1c-22981f54d3e1": "Already made: everyone vibe coding without knowing it was Friday 27 November's piece (4f8f23b2), inside three weeks.",
+  "3d306bf9-3e6b-4c34-bc85-f63340036f5c": "Offered on the 30 Nov board as Tuesday's meme template tplwoke (this clip, with your caption idea in its caption box), inside the three weeks a template is not offered again.",
+  "ccbe548e-9c51-4e7d-819b-f629c7e2ddc9": "Already made: which human qualities lead to job loss became Thursday 19 November's said-to-camera off day.",
+  "772d09a7-2455-4f05-a6f2-d90d0e60314a": "A style ask, used: each pitch here is written as a plain chain a 12-year-old can follow, the way her short simplifies a hard topic.",
+  "c02e49b6-5c38-4fb0-a753-6ade6d6f4248": "A brand ask with no subject: you saved it as the kind of company you want to become, in the form of a viral organic post. It shapes how the posts feel, so no single idea this week answers it; it stays open for the brand work.",
+  "8ca0bd3d-454d-48fd-a2d1-98d0e5469779": "A style ask, used: its art-directed captions are the caption style recommended for this week's meme cards and any voiceover short.",
+  "dd93bfb1-20be-4c13-93b7-3c34ded7544b": "Held, not dropped: software editing itself on the fly has no dated, sourced story inside the creative industries this fortnight, so nothing on this board claims your ask.",
+  "7502d46a-3ec1-4fc1-964a-e91b9e284415": "Already made: the dirty truth of how companies measure AI was Friday 13 November's piece, \"Meta staff were ranked by AI use. They gamed it.\"",
+  "cca6cea3-ee1d-4098-bc2f-d5d8444b18fc": "Already shown: what you pay for ads in the chatbots was Tuesday 24 November's two options on the 23 Nov board (adwait, adprice) and Thursday 19 November's post, so it is not offered again under a new id.",
+  "6eaaf127-ed4e-48bc-86a0-54c9e99aa428": "Already made: build versus buy became Wednesday 18 November's piece.",
+  "50368dee-0a10-4452-a79a-0607d4f2e278": "Already made: Canva, Adobe or Claude became Wednesday 25 November's piece (bf0fddae).",
+  "ca53cac9-d00d-49ed-8ea8-f17f61f602f4": "Held, not dropped: the newest creative-industry case, AI uncovering lost detail in an 1888 painting, was already on the 23 Nov board's Saturday; Friday's archive story this week is about attribution, a different find, and does not claim your ask.",
+  "d16fe9ff-413c-47c4-ac53-c89e40d28489": "Held: its caption is very close to the meme you approved for Friday 13 November, \"POV: your AI agent using your computer without being set up properly by you\" (povteach), so a second one this soon would read as a repeat.",
+  "da3cacd1-b038-4827-bd22-1d4d9be07889": "Already shown: it was Thursday 19 November's lookalike option on the 16 Nov board, so it is not offered again under a new id.",
+  "93342d88-0320-4e56-a3c1-f25889d8add4": "For Heartside, not this publication: you saved it for \"heartside posts to buff out the volume\", so it stays with the heartside cues.",
+  "2162c904-b0ff-452b-81aa-b8cfd7ec1909": "Already made: the reskin is Tuesday 10 November's short (mcpskin), approved with your Improve on 3 Nov.",
+  "aae54ef9-0bd7-49a8-959e-96695e1a51a8": "A style ask, used: every pitch here is held to one plain chain, the crazy simple explanation you asked for.",
+  "e829fbfb-278d-45e2-9607-73af4c04310d": "Already shown: its look was Thursday 19 November's lookalike option on the 16 Nov board; it guides how any voiceover short this week is drawn.",
+  "7f43c6b5-a468-40f3-ad66-c988cdc16072": "A style ask for a clean to-camera 1-2-3 shot: this week's to-camera recommendations are Wednesday's human-made badge test (fry-talking-head) and the face-with-proof cuts, and no off day is to camera.",
+  "87a82f7f-6411-41c9-92b1-a52c4f3e4f8a": "Answered for good: your positive ray of sunshine is the weekly Saturday good news, offered again this Saturday with four makers AI helped this week.",
+  "e73a0110-a108-456c-8781-350259b1b196": "Already shown: its fast subtitles were part of Thursday 19 November's lookalike option; the designed captions of any voiceover short this week follow it.",
+  "501c4fd1-4aa1-4cdd-b716-03e70c89c283": "A style ask, used: the infographic style is the look of Tuesday's and Thursday's carousels.",
+  "2b582f5a-52fb-49a3-8502-0e9bd914f772": "Already made: the translator meme for when your AI talks to your customer's AI was Tuesday 3 November's off day, approved with your words for the caption.",
+  "f6327ce0-a414-4365-98df-635c1780523c": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip.",
+  "90b654ca-204a-4aef-bffe-19cfa7a2db19": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip."
+ },
+ "held": [
+  {
+   "ref": "ask/dde4b46f-fa8b-4ba4-b0e8-b82b5d5352d3",
+   "day": "any",
+   "title": "The Instagram screenshot you saved for an MCP connector carousel",
+   "reason": "Already shown: what an MCP connector is was Tuesday 24 November's \"What is MCP, actually?\" option on the 23 Nov board, so it is not offered again under a new id.",
+   "said": "We could do a carousel explaining what an MCP connector is in this kind of way, where all the different connectors are actually different people sitting around a board table.",
+   "source": {
+    "label": "Screenshot_20261118_064631_Instagram.jpg",
+    "url": "https://drive.google.com/file/d/1lHAJkNfVsFJO64W0MVEzFAr4uPdPwqxn/view"
+   }
+  },
+  {
+   "ref": "ask/13720d74-2177-42cb-a9f8-6d8d0e06bf5a",
+   "day": "any",
+   "title": "The Hannah Fry short you saved to deconstruct her script",
+   "reason": "A style ask, used: the Hannah Fry breakdown is the hannah-fry check every script on this board will pass, and Friday's fry-explainer recommendation follows it.",
+   "said": "Can you help me deconstruct the script (pace, vocabulary, narrative style, tone, explanation style, and everything else about how Hannah Fry breaks down a topic, narrates it, and gets from start to finish)",
+   "source": {
+    "label": "youtube_VADONXzhjTc.mp4",
+    "url": "https://youtube.com/shorts/VADONXzhjTc?is=r-OA7dMA76DPjKso"
+   }
+  },
+  {
+   "ref": "ask/626b338c-c064-4743-bf1c-22981f54d3e1",
+   "day": "any",
+   "title": "The research you saved on everyone vibe coding",
+   "reason": "Already made: everyone vibe coding without knowing it was Friday 27 November's piece (4f8f23b2), inside three weeks.",
+   "said": "I think everyone will vibe code without even realizing they're vibe coding in a year. I want to argue the case.",
+   "source": {
+    "label": "Software to Questions or Semantic Inflation Evaluating Universal Vibe Coding Through May 2028.md",
+    "url": "https://drive.google.com/file/d/15Q7BOv6aGHZcBg2o1xVNneJJgygCG_dJ/view"
+   }
+  },
+  {
+   "ref": "ask/3d306bf9-3e6b-4c34-bc85-f63340036f5c",
+   "day": "tue",
+   "title": "The YouTube short you saved as a POV meme about a woke Claude that needs to decompress",
+   "reason": "Offered on the 30 Nov board as Tuesday's meme template tplwoke (this clip, with your caption idea in its caption box), inside the three weeks a template is not offered again.",
+   "said": "Could be a funny POV meme about Claude in two years' time when it's woke and needs to think without being disturbed",
+   "source": {
+    "label": "The YouTube short you saved for a woke-Claude POV meme",
+    "url": "https://youtube.com/shorts/y7V-VXhHEhc?is=pp59I23mfTUuPqd7"
+   }
+  },
+  {
+   "ref": "ask/ccbe548e-9c51-4e7d-819b-f629c7e2ddc9",
+   "day": "any",
+   "title": "The YouTube video you saved on which human qualities lose jobs",
+   "reason": "Already made: which human qualities lead to job loss became Thursday 19 November's said-to-camera off day.",
+   "said": "We need to do a piece on what kind of human qualities are going to result in job loss versus succeeding in the future era. It should be incredibly confronting.",
+   "source": {
+    "label": "youtube_GBjWcUL77UQ.mp4",
+    "url": "https://youtu.be/GBjWcUL77UQ?is=FZW1qBKHdtpoArH7"
+   }
+  },
+  {
+   "ref": "ask/772d09a7-2455-4f05-a6f2-d90d0e60314a",
+   "day": "any",
+   "title": "The Hannah Fry short you saved as the simplicity to match",
+   "reason": "A style ask, used: each pitch here is written as a plain chain a 12-year-old can follow, the way her short simplifies a hard topic.",
+   "said": "Hannah's fry is explaining something a hundred times more complex than what I explain but she's simplified it for everyone. We need to do the same.",
+   "source": {
+    "label": "youtube_kaIs0mHr7Kg.mp4",
+    "url": "https://youtube.com/shorts/kaIs0mHr7Kg?si=13jRWYXny4VMO2Am"
+   }
+  },
+  {
+   "ref": "ask/c02e49b6-5c38-4fb0-a753-6ade6d6f4248",
+   "day": "any",
+   "title": "The YouTube short you saved as the kind of company you want to become",
+   "reason": "A brand ask with no subject: you saved it as the kind of company you want to become, in the form of a viral organic post. It shapes how the posts feel, so no single idea this week answers it; it stays open for the brand work.",
+   "said": "Basically an ad for a company that I'm trying to become like, in the form of a viral organic post",
+   "source": {
+    "label": "The YouTube short you saved as the kind of company you want to become",
+    "url": "https://youtube.com/shorts/5LVSk_2HF2k?si=n0MyAq3UYgny0ESE"
+   }
+  },
+  {
+   "ref": "ask/8ca0bd3d-454d-48fd-a2d1-98d0e5469779",
+   "day": "any",
+   "title": "The Instagram reel you saved for its art-directed captions",
+   "reason": "A style ask, used: its art-directed captions are the caption style recommended for this week's meme cards and any voiceover short.",
+   "said": "Really well-animated and strong speaker production as well as K12 Newmalden. The captions are very unique and well-designed, like an art director would do them.",
+   "source": {
+    "label": "instagram_DfkCOCLt7KZ.mp4",
+    "url": "https://www.instagram.com/reel/DfkCOCLt7KZ/?obrf=MWM4b21sdDFhcWt5NQ=="
+   }
+  },
+  {
+   "ref": "ask/dd93bfb1-20be-4c13-93b7-3c34ded7544b",
+   "day": "wed",
+   "title": "The DeepSeek post you saved on software that edits itself on the fly",
+   "reason": "Held, not dropped: software editing itself on the fly has no dated, sourced story inside the creative industries this fortnight, so nothing on this board claims your ask.",
+   "said": "We need to do a piece on how ai is going to enable software to edit itself on the fly",
+   "source": {
+    "label": "The DeepSeek post you saved on software that edits itself on the fly",
+    "url": "https://www.instagram.com/p/DfZlAbRAISa/?img_index=8&xtok=bWdyNTZ4cTcwdXg3"
+   }
+  },
+  {
+   "ref": "ask/7502d46a-3ec1-4fc1-964a-e91b9e284415",
+   "day": "any",
+   "title": "The research dossier you saved on how companies measure AI",
+   "reason": "Already made: the dirty truth of how companies measure AI was Friday 13 November's piece, \"Meta staff were ranked by AI use. They gamed it.\"",
+   "said": "A piece on the dirty truth behind how companies measure whether AI is working or not",
+   "source": {
+    "label": "AI-metrics-gaming-research-dossier-Markdown.docx",
+    "url": "https://docs.google.com/document/d/1x49yiVtyNslMGcDblfGb8XndrmDuI_Yr/edit#bookmark=id.9m99d0ms3rui"
+   }
+  },
+  {
+   "ref": "ask/cca6cea3-ee1d-4098-bc2f-d5d8444b18fc",
+   "day": "any",
+   "title": "The research you saved on what ads in the chatbots cost you",
+   "reason": "Already shown: what you pay for ads in the chatbots was Tuesday 24 November's two options on the 23 Nov board (adwait, adprice) and Thursday 19 November's post, so it is not offered again under a new id.",
+   "said": "Produce an easy-to-understand breakdown of what you actually pay when you consume ads in the LLMs and what you will pay in the future.",
+   "source": {
+    "label": "When the Assistant Becomes the Ad.docx",
+    "url": "https://docs.google.com/document/d/1emR7rjLsYEgS5bkJbYgvjyjbNjtSw0vI/edit?usp=drivesdk&ouid=107741908582439094738&rtpof=true&sd=true"
+   }
+  },
+  {
+   "ref": "ask/6eaaf127-ed4e-48bc-86a0-54c9e99aa428",
+   "day": "any",
+   "title": "The screenshot you saved on build versus buy",
+   "reason": "Already made: build versus buy became Wednesday 18 November's piece.",
+   "said": "Let's do a piece on build versus buy and break it down with the realities of businesses thinking they can vibe code everything instead of getting SaaS licences from vendors. Make it a bit tongue-in-cheek and explore both angles.",
+   "source": {
+    "label": "screenshot-20261105-061040.jpg",
+    "url": "https://drive.google.com/file/d/1LAxjA2ES1mtfWbK-_y4dfqmC5Il3sy7T/view"
+   }
+  },
+  {
+   "ref": "ask/50368dee-0a10-4452-a79a-0607d4f2e278",
+   "day": "any",
+   "title": "The screenshot you saved on Canva, Adobe and Claude Design",
+   "reason": "Already made: Canva, Adobe or Claude became Wednesday 25 November's piece (bf0fddae).",
+   "said": "We should do a piece on who's going to win out among Canva, Adobe, and Claude Design. We should look at the perspective of how much of design AI can really do and how much it will be able to do in 2 years. Hypothesise who will have the bigger moat. In 2 years",
+   "source": {
+    "label": "screenshot-20261105-060348.jpg",
+    "url": "https://drive.google.com/file/d/1OGDLCPsMabZF5-UO_WsdErCIlZfgGpT_/view"
+   }
+  },
+  {
+   "ref": "ask/ca53cac9-d00d-49ed-8ea8-f17f61f602f4",
+   "day": "fri",
+   "title": "The research dossier you saved on times AI corrected what people believed",
+   "reason": "Held, not dropped: the newest creative-industry case, AI uncovering lost detail in an 1888 painting, was already on the 23 Nov board's Saturday; Friday's archive story this week is about attribution, a different find, and does not claim your ask.",
+   "said": "We should do a piece on all the times when AI has corrected people and improved overall human knowledge.",
+   "source": {
+    "label": "When Tools Overturn Truth - Research Dossier.md",
+    "url": "https://docs.google.com/document/d/1QWMbt2S9w6KFMLac1tTr9StKh2pFK6t1/edit#heading=h.3ucsa860xhl4"
+   }
+  },
+  {
+   "ref": "ask/d16fe9ff-413c-47c4-ac53-c89e40d28489",
+   "day": "tue",
+   "title": "The YouTube short you saved to reskin as a \"forgot to teach your AI\" meme",
+   "reason": "Held: its caption is very close to the meme you approved for Friday 13 November, \"POV: your AI agent using your computer without being set up properly by you\" (povteach), so a second one this soon would read as a repeat.",
+   "said": "Lets make a hilarious meme. Reskin this video with the text \"POV: your AI agent when you forget to teach it anything that matters to you\"",
+   "source": {
+    "label": "The YouTube short you saved to reskin as a \"forgot to teach your AI\" meme",
+    "url": "https://youtube.com/shorts/tJwqPQvgQkk?is=MD4N2ZQuY488v1mB"
+   }
+  },
+  {
+   "ref": "ask/da3cacd1-b038-4827-bd22-1d4d9be07889",
+   "day": "thu",
+   "title": "The Instagram reel you saved to copy and reskin",
+   "reason": "Already shown: it was Thursday 19 November's lookalike option on the 16 Nov board, so it is not offered again under a new id.",
+   "said": "Let's literally copy the content and production for this and just reskin it ASAP.",
+   "source": {
+    "label": "The Instagram reel you saved to copy and reskin",
+    "url": "https://www.instagram.com/reel/DeR9G-JNf-8/?cplk=b2x4bXNtYzlidm1q"
+   }
+  },
+  {
+   "ref": "ask/93342d88-0320-4e56-a3c1-f25889d8add4",
+   "day": "any",
+   "title": "The YouTube short you saved for Heartside's meme culture",
+   "reason": "For Heartside, not this publication: you saved it for \"heartside posts to buff out the volume\", so it stays with the heartside cues.",
+   "said": "We should think about this sort of hilarity and meme culture for heartside posts to buff out the volume that we need.",
+   "source": {
+    "label": "youtube_IuB7JLAnYMw.mp4",
+    "url": "https://youtube.com/shorts/IuB7JLAnYMw?is=m3cXhbvh4pPSoiCq"
+   }
+  },
+  {
+   "ref": "ask/2162c904-b0ff-452b-81aa-b8cfd7ec1909",
+   "day": "any",
+   "title": "The Instagram reel you saved to reskin whole",
+   "reason": "Already made: the reskin is Tuesday 10 November's short (mcpskin), approved with your Improve on 3 Nov.",
+   "said": "This is good for both production and content. We should do a short that just completely reskins and reuses the content and production of this.",
+   "source": {
+    "label": "instagram_DeypYeWN5hL.mp4",
+    "url": "https://www.instagram.com/reel/DeypYeWN5hL/?xtok=Z2V2bnlmNXZrMTl3"
+   }
+  },
+  {
+   "ref": "ask/aae54ef9-0bd7-49a8-959e-96695e1a51a8",
+   "day": "any",
+   "title": "The YouTube short you saved as a crazy simple explanation",
+   "reason": "A style ask, used: every pitch here is held to one plain chain, the crazy simple explanation you asked for.",
+   "said": "Another crazy simple explanation of a crazy complex topic. We really need to simplify our scripts and our content.",
+   "source": {
+    "label": "youtube_wh3D5Zx6Prg.mp4",
+    "url": "https://youtube.com/shorts/wh3D5Zx6Prg?is=fqSykt8SqXYjEuUE"
+   }
+  },
+  {
+   "ref": "ask/e829fbfb-278d-45e2-9607-73af4c04310d",
+   "day": "any",
+   "title": "The Instagram reel you saved for the quality of your shorts",
+   "reason": "Already shown: its look was Thursday 19 November's lookalike option on the 16 Nov board; it guides how any voiceover short this week is drawn.",
+   "said": "I want my short video shorts for Instagram and TikTok to be more of this type of quality from a visual perspective and an emotion perspective. Let's try and replicate this for the coming week.",
+   "source": {
+    "label": "instagram_DeZuQ7-lATg.mp4",
+    "url": "https://www.instagram.com/reel/DeZuQ7-lATg/?psln=MXA3b2c3dGVydmI2bw=="
+   }
+  }
+ ],
+ "vetoes": [
+  {
+   "subject": "Infosys",
+   "said": "Told you already. Infosys is boring.",
+   "at": "2026-11-09",
+   "ref": "2026-11-16/queue/off-tue-infosys",
+   "day": "tue"
+  }
+ ],
+ "split": [],
+ "his_empty": {
+  "mon": "Nothing of his fits Monday: no idea from Krish since 29 Nov, and his open money asks went out on earlier boards.",
+  "wed": "Nothing of his fits Wednesday: his ask on software editing itself has no dated creative-industry story this fortnight (accounted, with the reason).",
+  "fri": "Nothing of his fits Friday: his ask on AI uncovering what people missed is accounted; Friday's archive find is a different story and does not claim it."
+ },
+ "carousel_candidates": []
+}

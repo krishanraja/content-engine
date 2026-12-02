@@ -1,0 +1,136 @@
+Google's Gary Illyes Implies Click Data Not Coming To Search Console AI Reporting
+Google
+Bing
+Algorithm Updates
+Maps
+Ads
+Search
+Subscribe
+More
+Menu
+The Pulse of the search community
+Follow
+Subscribe
+Subscribe Options
+Browse By
+Browse by Date
+Find by Category
+Discover by Author
+Scan Most Recent
+See Comments
+Is it new?
+Weekly Stats
+View Tag Cloud
+Light / Dark Mode Settings
+Light
+Dark
+Use Device Settings
+Advertise
+Contact Us
+Home / Google News / Google SEO / Gary Illyes Implies Click Data Not Coming To Google Search Console AI Reporting
+Gary Illyes Implies Click Data Not Coming To Google Search Console AI Reporting
+Nov 2, 2026 - 7:41 am
+5
+—
+by
+Barry Schwartz
+Barry Schwartz
+/ Executive Editor
+Barry Schwartz is the CEO of RustyBrick and a technologist, a New York Web service firm specializing in customized online technology that helps companies decrease costs and increase sales. Barry is also the founder of the Search Engine Roundtable and the News Editor of Search Engine Land. He is well known & respected for his expertise in the search marketing industry. He only provides consulting services to expert SEOs and also performs search marketing expert witness services. Barry graduated from the City University of New York and lives with his family in the NYC region.  You can follow Barry on Twitter at @rustybrick or on LinkedIn and read his full bio over here.
+39,730 Articles as
+barry.schwartz
+Filed Under
+Google Search Engine Optimization
+Gary Illyes from Google has implied that click data and query data are likely not coming to the AI performance report in Google Search Console.  Gary Illyes wrote that the Search Console team is interested in bringing "data that makes sense" to the report but didn't say clicks or query data was that data that made sense or was useful.
+This came up on a LinkedIn post that quoted a Googler saying that click data and query data may be coming soon.  The quote was from the Google Search Central live but not attributed to a specific Googler.  The quote was:
+The clicks and queries data is the most requested data set by website owners and SEOs. We are also anticipating this data to be available in Google Search Console but, even we don't know by when this data will be added.
+Gary Illyes from Google replied:
+I don't think we've phrased it like this. The team is super interested in giving more data, data that makes sense, but we don't have anything to announce yet.
+The truth is, this is the line Google has been giving us for years...
+I mean, I am sure that click and query data are the most asked for metrics for this AI performance report but it also seems that Google does not think click or query data makes sense to provide in those reports.
+If click data does not make sense, then what does? I mean, click data is in the main Search Console performance reports. Do we not want to know if searchers are clicking to our sites from within AI Overviews or AI Mode results? Are the click-through rates not important metrics for us to understand?
+It is how Google charges for most of its ads in Google Ads, on a cost-per-click basis (although that is changing).  It is what we call the whole PPC (pay-per-click) industry in search.
+What data makes more sense than click data?
+Here is a screenshot of the posts (I cropped it a bit to fit better):
+Forum discussion at LinkedIn.
+John Mueller from Google posted a response on Bluesky that it was a weird way of reading the comment - so maybe click data is coming? I doubt it...
+Copied!
+Popular Categories
+Google
+Bing
+Algorithm Updates
+Maps
+Ads
+The Pulse of the search community
+Follow
+Subscribe
+Subscribe Options
+Google Search Volatility
+More Details
+Search Video Recaps
+Video Details
+More Videos
+Subscribe to Videos
+Most Recent Articles
+Search Forum Recap
+Daily Search Forum Recap: December 1, 2026
+Dec 1, 2026 - 10:00 am
+0
+-
+by
+Barry Schwartz
+Google Search Engine Optimization
+Google Search Console Generative Al Click, Query & Impression Share Data
+Dec 1, 2026 - 8:30 am
+23
+-
+by
+Barry Schwartz
+Google Search Engine Optimization
+Google Search Console Cross Property Dashboard For Web, Social & Video
+Dec 1, 2026 - 8:30 am
+0
+-
+by
+Barry Schwartz
+Google
+Google Search Profiles Goes Global With Insights
+Dec 1, 2026 - 8:30 am
+0
+-
+by
+Barry Schwartz
+Google
+Google Favorites Combines Preferred Sources & Follow Features
+Dec 1, 2026 - 8:30 am
+0
+-
+by
+Barry Schwartz
+Google
+Google Search Console Sends Out Google Publisher Pulse Survey
+Dec 1, 2026 - 7:51 am
+0
+-
+by
+Barry Schwartz
+Previous Story:
+Google Ads Strategists Using AI-Generated Fake Names & Profile Photos
+Next Story:
+November 2026 Google Webmaster Report
+Submit a Thread
+Forum Search
+Awards
+About Us
+Comments Policy
+Advertise
+Contact
+The content at
+the Search Engine Roundtable are the sole opinion of the authors and
+in no way reflect views of RustyBrick ®, Inc
+Copyright © 1994-2026
+RustyBrick ®, Inc.
+Web Development All Rights Reserved.
+This work by Search Engine Roundtable is licensed under a Creative Commons Attribution 3.0 United States License.
+Creative Commons License and YouTube videos under YouTube's
+ToS.

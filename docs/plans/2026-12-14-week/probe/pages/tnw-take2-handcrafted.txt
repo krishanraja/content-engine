@@ -1,0 +1,75 @@
+GTA 6 is entirely handcrafted with zero generative AI, Take-Two CEO confirms Skip to content Toggle Navigation News
+Events TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+-->
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on May 19, 2026 GMT
+Artificial Intelligence
+GTA 6 is entirely handcrafted with zero generative AI, Take-Two CEO confirms
+May 19, 2026 - 12:50 pm GMT
+TL;DRTake-Two CEO Strauss Zelnick confirmed that generative AI plays “zero part” in GTA 6’s development, calling Rockstar’s worlds “handcrafted” down to every building and street. The game launches 19 November 2026 on PS5 and Xbox Series X/S, roughly 18 months behind its original internal target. While Take-Two uses AI for testing and productivity across some 200 internal projects, Zelnick drew a firm line against using it for creative content.
+When the most anticipated game in history finally arrives on 19 November 2026, not a single building, street corner, or neighbourhood in its sprawling open world will have been conjured by a large language model. That is the unequivocal message from Take-Two Interactive CEO Strauss Zelnick, who confirmed that generative AI has “zero part” in what Rockstar Games is building for Grand Theft Auto VI.
+“Their worlds are handcrafted. That’s what differentiates them,” Zelnick said. “They’re built from the ground up, building by building, street by street, neighbourhood by neighbourhood.”
+The statement lands at a moment when the games industry, like every other creative sector, is grappling with where generative AI belongs in the production pipeline. Google’s Project Genie and a growing roster of startups have demonstrated that AI systems can synthesise game-like environments from text prompts and video clips. Elon Musk even suggested that AI could produce something on the scale of GTA 6, a remark Zelnick parried by noting that AI could just as easily replace chief executives.
+A handcrafted bet in an automated age
+Take-Two is not ignoring artificial intelligence. The company provides its staff with enterprise versions of ChatGPT and Claude, and roughly 200 internal projects are exploring how AI can improve productivity across both creative and executive workflows. The distinction Zelnick draws is between AI as a support tool, useful for testing, optimisation, and AI-assisted development, and AI as a creative engine capable of generating the assets, narratives, and world-building that define a flagship title.
+“Do I think tools by themselves create great entertainment properties? No, there’s no evidence that’s the case,” Zelnick said.
+That position puts Take-Two on one side of an increasingly polarised debate. Across the tech industry, companies converting payroll into AI capital expenditure are betting that generative models will soon handle tasks once reserved for human specialists. In gaming, studios have begun using AI to draft dialogue, generate texture variations, and populate environments at scale. The promise is faster development cycles and lower costs. The risk, as critics and many developers argue, is a homogenisation of creative output and the quality and security challenges of AI-generated code.
+Why Rockstar can afford to say no
+Rockstar’s ability to reject generative shortcuts rests on an unusual financial foundation. GTA V, released in 2013, has generated billions in revenue through its online ecosystem, giving the studio a level of commercial security that few developers enjoy. That cushion has allowed it to absorb a delay of roughly 18 months from its original internal target of spring 2025 without triggering the kind of investor panic that forces other studios into premature launches or cost-cutting measures.
+GTA 6 will arrive on PlayStation 5 and Xbox Series X/S with expected pricing tiers ranging from a standard edition at around $69.99 to premium packages that could reach $119.99, though final pricing has not been officially confirmed. A major global marketing campaign is planned to begin in summer 2026, signalling that Take-Two is preparing for one of the largest entertainment launches in recent memory.
+The deeper question for creative industries
+Zelnick’s stance matters beyond gaming because it challenges a narrative that has become almost axiomatic in Silicon Valley: that generative AI will inevitably subsume creative labour. Jensen Huang told graduates earlier this year that AI would reshape every profession, and the investment flowing into generative tools suggests the market agrees. Yet here is the CEO of the world’s most valuable gaming publisher arguing that handcrafted work remains the differentiator, not a legacy cost to be optimised away.
+The tension is not binary. Take-Two’s own use of AI for testing and workflow optimisation shows that even studios committed to human-led creation find value in machine assistance. The question the industry has yet to answer is where the line sits, and whether audiences can tell the difference. Early experiments in how AI will change storytelling suggest that consumers are more discerning than some technologists assume, particularly when it comes to the dense, interlocking systems that define open-world games.
+For now, GTA 6 represents the most expensive and most public test of the proposition that human craft still commands a premium. If Rockstar delivers a world that feels meaningfully richer than anything a generative model could produce, Zelnick’s bet will look prescient. If the gap narrows faster than expected, the next generation of blockbuster games may not have the luxury of saying no.
+Story by Darius Popa
+Technology enthusiast and intern at The Next Web, contributing to research-backed content and investigating new technologies and global even (show all) Technology enthusiast and intern at The Next Web, contributing to research-backed content and investigating new technologies and global events. Interested in business and how the narrative and perception of technology is shaped.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our Privacy Statement.
+May 19, 2026 - 12:50 pm UTC
+Get more TNW on Google
+Popular articles
+1 Magnific passes $300M ARR and may raise outside money next year
+2 Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+3 Everful raises $48.5M for AI agents that source products from factories
+4 Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+5 The Apple executive behind the iPhone’s Camera app has left
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our Privacy Statement.
+Related Articles
+Magnific passes $300M ARR and may raise outside money next year
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+Everful raises $48.5M for AI agents that source products from factories
+Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+The Apple executive behind the iPhone’s Camera app has left
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

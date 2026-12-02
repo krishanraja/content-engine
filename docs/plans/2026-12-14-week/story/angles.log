@@ -1,0 +1,18 @@
+{
+ "angles": 188,
+ "provoked": [
+  "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501",
+  "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0",
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989",
+  "fri/73de974b-305f-46df-bc4d-815493173529"
+ ],
+ "unread": [],
+ "ledger": {
+  "budget_usd": 3.0,
+  "spent_usd": 2.4,
+  "today": "2026-12-02",
+  "today_usd": 2.4,
+  "today_divergent_ops": 10,
+  "calls": 10
+ }
+}

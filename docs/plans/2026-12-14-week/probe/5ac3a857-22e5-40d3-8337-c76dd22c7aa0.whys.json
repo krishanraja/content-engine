@@ -1,0 +1,62 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Press Gazette build a tool to verify its own journalism as human-made, and badge every article with it?",
+  "rungs": [
+    {"n": 1, "question": "Why did Press Gazette set up Made By Humans?",
+     "answer": "Its Reality Wars investigations found more than 1,000 articles in mainstream media quoting fake or AI-generated experts, and its editor says hundreds of stories were taken down. It took the concept to Flip-Pay, its paywall supplier, which built the tool. It launched in September 2026; the outlet's own verification followed in November.",
+     "evidence": [
+       {"url": "https://itbrief.co.uk/story/press-gazette-launches-ai-content-checker-for-editors", "domain": "itbrief.co.uk", "date": "2026-09-18", "quote": "The product grew out of Press Gazette's Reality Wars investigations, which identified more than 1,000 published articles in mainstream media that cited fake or AI-generated experts."},
+       {"url": "https://www.ukaop.org/members/resources/press-gazette-launches-newsroom-tool-enabling-editors-to-check-for-ai-generated-content-before-publishing", "domain": "ukaop.org", "date": "2026-09-10", "quote": "The project came about after Press Gazette’s own investigations surfaced more than 1,000 examples of articles published in the mainstream media citing fake or AI-generated experts."},
+       {"url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/", "domain": "pressgazette.co.uk", "date": "2026-11-24", "quote": "Press Gazette approached Flip-Pay to develop Made By Humans after investigating the extent to which misleading and often AI-generated content was being run by mainstream publishers."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Every site repeats the same launch text, so the motive is Press Gazette's own account. Its editor also frames it as a commercial opening: \"I believe there will be huge value for publishers who stick to the human-made path and can prove to readers they are doing this.\""},
+     "mechanism_type": null, "stop": null},
+    {"n": 2, "question": "Why was fake expert comment reaching mainstream publishers at all?",
+     "answer": "Search rankings. A link from a newspaper lifts a commercial site in search results, so SEO operators send out comment from invented, often AI-generated experts, and papers that run it hand over those links.",
+     "evidence": [
+       {"url": "https://pressgazette.co.uk/news/named-50-experts-and-linked-brands-publishers-should-treat-with-caution/", "domain": "pressgazette.co.uk", "date": "2026-01-09", "quote": "It’s done in the name of search-engine optimisation (SEO), with links from high-quality sites such as newspapers hugely valuable in boosting the rankings of commercial sites ranging from sex toy shops to trade-finder websites."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Only Press Gazette's January investigation says this; no second site was read on it. SEO is not the only route the sources name: \"Press Gazette also exposed fake freelance Margaux Blanchard who used AI to pitch invented news features which made it into publication.\""},
+     "mechanism_type": "money: newspaper backlinks raise search rankings for commercial sites",
+     "stop": null},
+    {"n": 3, "question": "Why could editors not catch it with the checks they already had?",
+     "answer": "Most said they had no reliable way to check. In Press Gazette's survey of 200-plus industry people, 63.5% said their publication could not reliably check for unauthorised AI use, and the companies argue synthetic media is getting harder to spot by eye. The tool scans inside the CMS before publication.",
+     "evidence": [
+       {"url": "https://itbrief.co.uk/story/press-gazette-launches-ai-content-checker-for-editors", "domain": "itbrief.co.uk", "date": "2026-09-18", "quote": "The companies behind the service argue that synthetic media is becoming harder to identify through manual review alone."},
+       {"url": "https://inpublishing.co.uk/articles/press-gazette-and-flip-pay-launch-newsroom-tool-26912", "domain": "inpublishing.co.uk", "date": "2026-09-11", "quote": "A Press Gazette survey of more than 200 publishers, editors and journalists, found 95.3% of respondents believe AI-generated content should be flagged to readers, yet almost two-thirds (63.5%) said their publication has no way of reliably checking for unauthorised AI use."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The survey is Press Gazette's own and the 'harder to identify' claim comes from the sellers. identifAI's own executive says manual checks often work: \"Many are picked up by hard-working fact-checkers and picture desks before they make it into the public domain\". The tool is not a hard block: \"an editorial override is needed in order to publish\" a flagged article."},
+     "mechanism_type": "workflow rule: a pre-publication scan in the CMS with an editorial override and an audit trail",
+     "stop": null},
+    {"n": 4, "question": "Why sell it to other publishers with a public badge, rather than keep it as an internal check?",
+     "answer": "Two pulls are named. Article 50 of the EU AI Act makes editors label AI content not closely reviewed by a human, with fines, and the tool keeps an audit trail for that. A trust badge signals responsible AI use to readers and advertisers. Press Gazette owns half the venture, which sells pay-as-you-use access.",
+     "evidence": [
+       {"url": "https://itbrief.co.uk/story/press-gazette-launches-ai-content-checker-for-editors", "domain": "itbrief.co.uk", "date": "2026-09-18", "quote": "Article 50 of the EU AI Act requires editors to label AI-generated content in public-interest journalism if it has not been closely reviewed by a human, with fines for non-compliance."},
+       {"url": "https://www.ukaop.org/members/resources/press-gazette-launches-newsroom-tool-enabling-editors-to-check-for-ai-generated-content-before-publishing", "domain": "ukaop.org", "date": "2026-09-10", "quote": "Publications can also generate reports and earn a trust badge to display on their websites signalling responsible use of AI to readers and advertisers."},
+       {"url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/", "domain": "pressgazette.co.uk", "date": "2026-11-24", "quote": "The technology was developed by Press Gazette in a 50/50 joint venture with Flip-Pay, the company which runs our paywall technology."},
+       {"url": "https://www.ukaop.org/members/resources/press-gazette-launches-newsroom-tool-enabling-editors-to-check-for-ai-generated-content-before-publishing", "domain": "ukaop.org", "date": "2026-09-10", "quote": "Made by Humans is available now as a pay-as-you-use format, and can be instantly accessed via madebyhumans.press."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The outlet announcing the first verification co-owns the verifier, and its own article hedges the claim: \"what is believed to be the the first news outlet in the world to be publicly and independently verified\". The two sites that state the Article 50 point carry near-identical launch wording, so they may share one origin. No source gives the venture's prices, customers or revenue."},
+     "mechanism_type": "the model and the rule: a co-owned verification service sold pay-as-you-use, with a per-article certificate and an audit trail aimed at EU AI Act labelling",
+     "stop": null},
+    {"n": 5, "question": "Why should a reader take the badge to mean the work is human-made?",
+     "answer": "Nothing read answers this independently. The accuracy figures are the detection vendors' own benchmarks and claims. 'Human-made' still allows AI for transcription, research and data analysis, and Press Gazette's badge says only that the words were checked for AI text. The Made By Humans site and certificate pages would not load.",
+     "evidence": [
+       {"url": "https://www.ukaop.org/members/resources/press-gazette-launches-newsroom-tool-enabling-editors-to-check-for-ai-generated-content-before-publishing", "domain": "ukaop.org", "date": "2026-09-10", "quote": "In identifAI's own benchmarking, its lead image model detects AI-generated images with 99.8% accuracy, while its audio model, built to catch cloned and synthetic voices, reaches 91.8%."},
+       {"url": "https://pressgazette.co.uk/news/press-gazette-launches-newsroom-tool-to-stop-ai-fakes-before-publication/", "domain": "pressgazette.co.uk", "date": "2026-09-10", "quote": "Its latest model, Pangram 4, records increased accuracy detecting the latest AI models, and claims to generate just one in 10,000 false positives."},
+       {"url": "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/", "domain": "pressgazette.co.uk", "date": "2026-11-24", "quote": "The words in this article have been checked for AI-generated text. Images are checked separately."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; scope: the six listed sources, the January fake-experts investigation they cite, and madebyhumans.press and one verify certificate (both Cloudflare 403). No independent test of Pangram or identifAI was read."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Press Gazette found fake, often AI-made experts in more than 1,000 published articles, which its own investigation ties to firms buying search rankings through newspaper links. Most editors it surveyed said they had no reliable check, so it built a pre-publication scan editors can override, and sells it with an audit trail aimed at EU labelling rules and a public badge, through a venture it half owns. The detection figures behind the badge are the vendors' own.",
+    "open_question": "When the outlet wearing the first human-made badge co-owns the company that awards it, and the accuracy numbers come from the detectors' makers, what would a reader need to see before the badge means anything?"
+  }
+}

@@ -1,0 +1,8 @@
+{"week_start": "2026-12-14", "series": "mind_the_gap", "options": [
+ {"id": "bf3f60f0-dd37-4558-8352-ead945899989", "rank": 1, "recommended": true,
+  "pitch": "GTA VI made an estimated $3.79 billion on day one. Its maker's chief executive says generative AI had zero part in it, while almost half of new Steam games disclose using AI.",
+  "why_now": "PocketGamer.biz, 23 Nov 2026; RNZ, 27 Nov 2026."},
+ {"id": "73de974b-305f-46df-bc4d-815493173529", "rank": 2, "recommended": false,
+  "pitch": "OpenAI's GPT-6.2 Astra named the artist of an anonymous 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis. The historian who had searched for years confirmed it.",
+  "why_now": "TechCrunch, 30 Nov 2026; The Decoder, Dec 2026."}
+]}

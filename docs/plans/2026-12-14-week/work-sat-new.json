@@ -1,0 +1,147 @@
+   {
+    "id": "courtside",
+    "kind": "good_news",
+    "topic_kind": "sports",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "coaches and players getting a pro's eye for free",
+    "source": {
+     "label": "SportAI, SportAI Coach launches (25 Nov 2026)",
+     "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en"
+    },
+    "sources": [
+     {"label": "SportAI, SportAI Coach launches (25 Nov 2026)", "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en"},
+     {"label": "SportAI, Acenta Group enters strategic distribution agreement with SportAI (26 Nov 2026)", "url": "https://sportai.com/news/acenta-group-enters-strategic-distribution-agreement-with-sportai?hsLang=en"},
+     {"label": "SportAI, the SportAI Coach app", "url": "https://sportai.com/"}
+    ],
+    "copy": "SportAI Coach, backed by Casper Ruud and Magnus Carlsen, lets any racket sports player film a rally and get instant analysis, free to try, and lets club coaches earn from remote lessons. One of four ways AI gave coaches and players a pro's eye this week; the other three are still to find.",
+    "hook": "Film your backhand. Get the notes a pro would give.",
+    "pitch": {
+     "see": "A phone propped against a tennis net, the app drawing lines over a player's swing.",
+     "lands": "Club coaches and players get something only touring pros had, and a coach can try it free today.",
+     "why_now": "SportAI, 25 Nov 2026.",
+     "share": "Casper Ruud backed an app that coaches your backhand from your phone."
+    },
+    "shape": "theme",
+    "aim": "utility",
+    "funny": "Your phone has seen your backhand now, and it has notes.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/",
+     "our_take": "The post told one person's small win; ours gives club coaches and players a tool they can try today, each with its price."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A tennis app gives club players a pro's eye, free to try.",
+      "what": "SportAI launched SportAI Coach on 25 November 2026, backed by tennis world No. 18 Casper Ruud and Magnus Carlsen: racket sports players film themselves for instant analysis and tips, and coaches add notes and earn from remote coaching, free to try, then $9.99 a month for players and $49.99 for coaches.",
+      "why": "A club coach can now coach between lessons and earn from it, and a player gets feedback that only pros used to get.",
+      "kind": "sports",
+      "helps": {"who": "racket sports coaches and club players", "how": "better"},
+      "date": "2026-11-25",
+      "source": {"label": "SportAI, SportAI Coach launches (25 Nov 2026)", "url": "https://sportai.com/news/sportai-coach-launches?hsLang=en", "kind": "original"},
+      "media": {"kind": "photo", "url": "https://sportai.com/hs-fs/hubfs/Phones%20%C2%B7%20SportAI%20Coach%20app.webp?width=777&height=374&name=Phones%20%C2%B7%20SportAI%20Coach%20app.webp"}
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "One of four found: no other sports story of AI helping coaches, athletes or clubs passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {"words": "Film your backhand. Get the notes a pro would give.", "picture": "A generated cover: a phone propped on a tennis net, looking stern"},
+     {"words": "A tennis app gives club players a pro's eye, free to try.", "picture": "SportAI: the Coach app on two phones"},
+     {"words": "Coach or player two, to find this week.", "picture": "An empty frame for the second story's own picture"},
+     {"words": "Coach or player three, to find this week.", "picture": "An empty frame for the third story's own picture"},
+     {"words": "Coach or player four, to find this week.", "picture": "An empty frame for the fourth story's own picture"},
+     {"words": "A pro's eye, in every club's kit bag.", "picture": "A kit bag by a court with a phone in the side pocket"}
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {"words": "Film your backhand. Get the notes a pro would give.", "picture": "A generated cover: a phone propped on a tennis net, looking stern"},
+      {"words": "A tennis app gives club players a pro's eye, free to try.", "picture": "SportAI: the Coach app on two phones"},
+      {"words": "Coach or player two, to find this week.", "picture": "An empty frame for the second story's own picture"},
+      {"words": "Coach or player three, to find this week.", "picture": "An empty frame for the third story's own picture"},
+      {"words": "Coach or player four, to find this week.", "picture": "An empty frame for the fourth story's own picture"},
+      {"words": "A pro's eye, in every club's kit bag.", "picture": "A kit bag by a court with a phone in the side pocket"}
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/"
+    }
+   },
+   {
+    "id": "refvocal",
+    "kind": "good_news",
+    "topic_kind": "performance",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "performers handing the hard part to a human",
+    "source": {
+     "label": "A Perfect Interview with Anthony Fantano, Denzel Curry and Kenny Beats (30 Nov 2026)",
+     "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"
+    },
+    "sources": [
+     {"label": "A Perfect Interview with Anthony Fantano (YouTube, 30 Nov 2026)", "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"},
+     {"label": "AI Music Preneur, Kenny Beats challenges Suno's CEO, and Denzel Curry makes the case for AI as a tool (1 Dec 2026)", "url": "https://www.aimusicpreneur.com/ai-music-news/kenny-beats-suno-ceo-fight-fantano-interview-denzel-curry-ai-tool/"},
+     {"label": "Shorefire, Talkhouse and The Needle Drop announce A Perfect Interview with Anthony Fantano", "url": "https://shorefire.com/releases/entry/talkhouse-the-needle-drop-announcea-perfect-interview-with-anthony-fantano"}
+    ],
+    "copy": "Denzel Curry said on Anthony Fantano's show that he uses AI as a reference: sketch a melody outside his range, then hire a real singer to record it. One of four performers this week who used AI to bring more people into the room, not fewer; the other three are still to find.",
+    "hook": "Denzel Curry's AI demo ends with a real singer at the mic.",
+    "pitch": {
+     "see": "A rapper in a booth holding up a phone, and a session singer stepping to the second microphone.",
+     "lands": "Performers fear AI replacing them; here a star uses it to know which singer to hire.",
+     "why_now": "A Perfect Interview with Anthony Fantano, 30 Nov 2026; AI Music Preneur, 1 Dec 2026.",
+     "share": "Denzel Curry uses AI to sketch the notes he cannot hit, then hires someone who can."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "The AI does the high notes in rehearsal, and a real singer does them on the record.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/",
+     "our_take": "The post told one person's small win; ours shows performers who used AI to hire more people, each named."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 9 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "Denzel Curry sketches high notes with AI, then hires a singer.",
+      "what": "On A Perfect Interview with Anthony Fantano, uploaded on 30 November 2026, the rapper Denzel Curry described AI as a tool and suggested making a reference vocal for melodies outside his range, then having real singers record it, AI Music Preneur reported on 1 December.",
+      "why": "A rapper can hear an idea before the session, and a real singer still gets booked to sing it.",
+      "kind": "music",
+      "helps": {"who": "rappers and the session singers they hire", "how": "better"},
+      "date": "2026-11-30",
+      "source": {"label": "A Perfect Interview with Anthony Fantano (YouTube, 30 Nov 2026), as reported by AI Music Preneur (1 Dec 2026)", "url": "https://www.youtube.com/watch?v=lFpRR37MFgE", "kind": "original"},
+      "first_reported": "https://www.youtube.com/watch?v=lFpRR37MFgE",
+      "media": {"kind": "clip", "url": "https://www.youtube.com/watch?v=lFpRR37MFgE"}
+     }
+    ],
+    "stories_to_find": true,
+    "stories_short": "One of four found: no other performer using AI to bring more people into the work passed its source and date checks inside the seven days; the board's Find the other stories press finds the rest.",
+    "cards": [
+     {"words": "Denzel Curry's AI demo ends with a real singer at the mic.", "picture": "A generated cover: a microphone stand with a sticky note saying high bit here"},
+     {"words": "Denzel Curry sketches high notes with AI, then hires a singer.", "picture": "A Perfect Interview: Denzel Curry on set (still)"},
+     {"words": "Performer two, to find this week.", "picture": "An empty frame for the second story's own picture"},
+     {"words": "Performer three, to find this week.", "picture": "An empty frame for the third story's own picture"},
+     {"words": "Performer four, to find this week.", "picture": "An empty frame for the fourth story's own picture"},
+     {"words": "The sketch is AI. The voice is hired.", "picture": "Two microphones in one booth"}
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {"words": "Denzel Curry's AI demo ends with a real singer at the mic.", "picture": "A generated cover: a microphone stand with a sticky note saying high bit here"},
+      {"words": "Denzel Curry sketches high notes with AI, then hires a singer.", "picture": "A Perfect Interview: Denzel Curry on set (still)"},
+      {"words": "Performer two, to find this week.", "picture": "An empty frame for the second story's own picture"},
+      {"words": "Performer three, to find this week.", "picture": "An empty frame for the third story's own picture"},
+      {"words": "Performer four, to find this week.", "picture": "An empty frame for the fourth story's own picture"},
+      {"words": "The sketch is AI. The voice is hired.", "picture": "Two microphones in one booth"}
+     ],
+     "tone": "Warm and real, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: each story's own photo, house type and palette",
+     "inspo_url": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/"
+    }
+   },

@@ -1,0 +1,80 @@
+   {
+    "id": "1a2ebf50-4bbc-4fe2-8afd-6be75b5c69d6",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "so_what": "An AI video company is paying $1,000,000 in prizes for AI films made only inside its own tool, and every entrant gives it a perpetual, royalty-free licence to use their film to promote itself, so any filmmaker can see what a contest prize really buys.",
+    "story": "Higgsfield, the AI video company, ran a Talent Contest for AI films from 12 to 26 November 2026 with $1,000,000 in cash across 20 awards, $200,000 for first place, and potential winners named on 3 December. Its rules say all AI video and image generation for an entry must take place in the entrant's Contest Project on higgsfield.ai, and that entrants keep their copyright but grant Higgsfield a non-exclusive, perpetual, irrevocable, worldwide, royalty-free licence to screen, publish and reproduce their published materials to promote the contest and its products. ContentGrip called Higgsfield's earlier $1 million film festival a creator-acquisition campaign.",
+    "why_now": "Entries closed on 26 November 2026; Higgsfield names its potential winners on 3 December 2026 (its official rules, effective 12 November 2026).",
+    "fact": "Higgsfield's Talent Contest rules, effective 12 November 2026: \"The prize pool is $1,000,000 USD in cash across 20 awards.\" Entrants grant Higgsfield a \"non-exclusive, perpetual, irrevocable, worldwide, royalty-free licence to screen, publish, reproduce\" their published materials.",
+    "source": {
+     "label": "Higgsfield, Talent Contest official rules (effective 12 Nov 2026)",
+     "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "ContentGrip, Higgsfield's US$1M film festival turns creators into its next growth channel (25 Aug 2026)",
+      "url": "https://www.contentgrip.com/higgsfield-film-festival-growth/"
+     },
+     {
+      "label": "Higgsfield, Talent Contest page",
+      "url": "https://higgsfield.ai/contests/talent-contest"
+     }
+    ],
+    "first_reported": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+    "beats": [
+     "An AI video company offers $1,000,000 for AI films.",
+     "The catch: every frame must be made inside its own tool.",
+     "And every entrant hands it a perpetual, royalty-free licence to use the film in its marketing.",
+     "Twenty winners share the money; every other entrant's film is still free marketing.",
+     "What this shows about who pays whom when a tool runs a talent contest."
+    ],
+    "pitch": {
+     "question": "When a software company runs a film contest, who is paying whom?",
+     "headline": "Higgsfield's $1,000,000 film prize, and the licence every entrant signs.",
+     "hook": "Higgsfield is paying $1,000,000 across 20 prizes for AI films, and every entrant, winner or not, gave it a perpetual, royalty-free licence to use their film to promote Higgsfield.",
+     "examples": [
+      "$200,000 for first place, $30,000 for each of 15 category awards.",
+      "Every frame had to be generated inside Higgsfield.",
+      "A perpetual, royalty-free licence from every entrant."
+     ],
+     "chain": [
+      "A video tool wants more filmmakers to use it, and to be seen using it.",
+      "It offers $1,000,000 in prizes for AI films.",
+      "The rules say every frame must be generated inside its own tool.",
+      "So every entrant spends days making things with that tool.",
+      "Every entrant also licenses their film to the tool for its marketing, for ever.",
+      "Twenty people share the prize; the tool keeps every film as an advert."
+     ],
+     "take": "What this shows is that the prize money buys hours of use and a library of adverts as much as it rewards talent. If you enter a contest run by a tool, what are you selling it?"
+    },
+    "style": {
+     "script": "follow-the-receipt",
+     "production": "receipt-animation",
+     "experiment": {
+      "format": "data-story",
+      "why": "Draw the $1,000,000 as a stack of 20 envelopes, then show the hundreds of entries flowing the other way into Higgsfield's marketing folder."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by people who make the calls or make the work in music, film, games, publishing, art, media and sport. Plain question: When a software company runs a film contest, who is paying whom? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 12 November to 14 December 2026 on: Higgsfield's Talent Contest, its $1,000,000 prize pool, its rules on where entries are generated, the licence entrants grant, the winners named on 3 December, and how many entered. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays, and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "A tool's film prize pays 20 winners in cash, and in return every entrant spends hours in the tool and licenses their film to it for its marketing.",
+    "aim": "interest",
+    "funny": "First prize is $200,000; every other entrant wins the honour of starring in Higgsfield's adverts for ever.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post told of a chip maker quietly backing its customers' bills; we follow a film prize's money to the licence every entrant signs."
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Higgsfield",
+     "under_the_hood": "A contest that requires every frame to be made in the tool and licenses every entry to it turns prize money into product use and marketing."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "AI video tools are paying creators through contests and taking licences to their work in return.",
+     "source_url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+     "date": "2026-11-26"
+    }
+   }

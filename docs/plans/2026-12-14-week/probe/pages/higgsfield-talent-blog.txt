@@ -1,0 +1,457 @@
+Higgsfield Talent Contest: $1,000,000 in Cash Prizes for AI Films
+Higgsfield
+Explore
+Image
+Video
+Audio
+MCP
+API
+Cinema Studio
+Genjutsu
+Top
+Short Drama
+New
+Miracle
+Soon
+Contests
+Shorts
+New
+Ads Studio
+New
+GPU
+New
+Playable
+Supercomputer
+Community
+Academy
+Plugins
+Canvas
+Higgsfield
+New drops
+Drops
+New drops
+Drops
+Home
+Image
+Video
+Audio
+MCP
+Agentic
+Studios
+Community
+Contests
+Learn
+More
+Creator Hub
+Creator Hub
+Help Center
+Blog
+Changelog
+Customer Stories
+Back
+Blog
+/
+Higgsfield Talent Contest: $1,000,000 in Cash Prizes for AI Films
+Nov 12, 2026
+Higgsfield Talent Contest: $1,000,000 in Cash Prizes for AI Films
+Higgsfield
+10 min
+Higgsfield’s Talent Contest offers $1,000,000 in cash prizes across 20 awards for original AI films. Creators can enter solo or in teams with films running three to seven minutes. Submissions close November 26, 2026, at 7:00 PM UTC, with potential winners announced December 3. This guide covers eligibility, production requirements, submissions, grants, judging, voting, and what happens to projects after submission.
+Key Takeaways
+Free to enter:
+No purchase or paid subscription is required. Generation credits are used as usual.
+Original films, three to seven minutes:
+Create your film in a dedicated Higgsfield Talent Contest project between November 12 and November 26, 2026, at 7:00 PM UTC.
+$1,000,000 in cash prizes:
+The Higgsfield Talent Contest has 20 awards: three main prizes, two Audience Choice prizes, and 15 category awards.
+Two shortlist routes:
+A film reaches the shortlist through community engagement on higgsfield.ai or through selection by Higgsfield’s creative team.
+Credit grants:
+Selected public projects may receive credits to support production.
+Public disclosure at the deadline:
+Every submitted project, including Private entries, becomes permanently public at the submission deadline, together with its prompts, generation history, and assets.
+Your browser does not support the video.
+Who Can Enter the Higgsfield Talent Contest?
+The Higgsfield Talent Contest is open to individuals who are at least 18 and have reached the age of majority in their country, if higher. You need a Higgsfield account in good standing when you create your contest project and when you submit.
+You can enter alone or as a team of up to four people. The project owner serves as Team Leader, acts as the contest contact, and receives any prize payment. The team roster is fixed when the entry is submitted. Every member must meet the eligibility requirements and accept the rules.
+Entries must be submitted by individuals, rather than through a company or agency. Additional accounts created to obtain credits, grants, votes, or entries are prohibited.
+Higgsfield employees, jury members, people involved in screening or selection, and their immediate family and household members cannot participate.
+For eligibility requirements and location-specific restrictions, see the “Who can enter” section of the Official Rules on the contest page.
+What Kind of Film Can You Submit?
+The Higgsfield Talent Contest has an open theme. Your entry must be an original film created for this contest, with a qualifying running time of 3:00 to 7:00 inclusive. End credits, the Higgsfield packshot, and filler added only to reach the minimum are excluded from the qualifying running time.
+What Kind of Film Can You Submit?
+Requirement
+Details
+Qualifying running time
+3:00 to 7:00, excluding end credits, the Higgsfield packshot, and filler
+Language
+Any language, including an invented language, with English subtitles or English voice-over
+File format
+MP4 or MOV
+Resolution
+Up to 4K
+Aspect ratio
+16:9 or 21:9
+Required branding
+Fully visible, unaltered Higgsfield watermark and packshot
+Creation workspace
+A dedicated contest project on higgsfield.ai
+Creation window
+November 12 to 26, 2026, ending at 7:00 PM UTC on November 26
+Films made before the contest opened or for another competition cannot be submitted. Each entry needs its own contest project so that its materials and generation history can be reviewed.
+The official watermark and packshot are added automatically. Keep them intact in both the submitted film and the version published on social media. Auto-cover and Katana are optional, and using them does not affect judging.
+What Are the Prizes?
+The Higgsfield Talent Contest offers $1,000,000 in cash prizes across 20 awards. Prizes are paid in US dollars.
+What Are the Prizes?
+Award
+Winners
+Amount per winner
+Total
+1st place
+1
+$200,000
+$200,000
+2nd place
+1
+$150,000
+$150,000
+3rd place
+1
+$100,000
+$100,000
+Audience Choice
+2
+$50,000
+$100,000
+Category awards: five categories, three winners each
+15
+$30,000
+$450,000
+Total
+20
+-
+$1,000,000
+The three winners within each category receive equal prizes. Category names are listed on the contest page.
+Each participant or team can receive only one prize. Awards do not stack: if an entrant qualifies for multiple awards, they receive the largest.
+Potential winners must complete verification within 14 days of notification, including identity checks, required declarations, and tax documentation. Failure to complete the process may result in the prize passing to another entry.
+Payments are made within 45 days after verification is complete. For team entries, the Team Leader receives the payment and is responsible for distributing it among members. Recipients are responsible for applicable taxes, and legally required withholding may apply.
+What Is the Contest Timeline?
+The Higgsfield Talent Contest runs from November 12, 2026, to December 3, 2026, when potential winners are announced. All times are in UTC.
+What Is the Contest Timeline?
+Stage
+Date
+Creation window opens
+November 12, 2026
+Submission, generation, and engagement deadline
+November 26, 2026, at 7:00 PM
+Submitted Private projects become public
+At the submission deadline
+Screening and shortlist selection
+November 27 to 29, 2026
+Audience Choice voting
+November 30, 2026, at 12:00 AM to December 2, 2026, at 11:59 PM
+Jury review
+November 30 to December 2, 2026
+Potential winners announced
+December 3, 2026
+Winner verification
+Within 14 days of notification
+Prize payment
+Within 45 days after verification
+How Do You Join and Submit?
+1. Create Your Contest Project
+Open the
+Talent Contest page
+, select Create contest project, sign in, and complete the Enter the contest form with your creator name, contact email, and country. Confirm that you are 18 or older, accept the Official Rules, Terms of Use, and Privacy Policy, and select Create contest project again.
+2. Choose Public or Private
+A contest project starts private. To share your work in progress with the community, select Create in public at the top right of the project, then Make public. To keep the project visible only to your team until the deadline, leave it private.
+3. Create Your Film and Publish It on YouTube
+Once your film is ready, publish it publicly on YouTube. The video and the channel must be public, and the video must be viewable without signing in. You may also post the film on Instagram, X, or other platforms, but the YouTube link is required.
+The social version must retain the Higgsfield watermark and packshot. Keep the YouTube video public until the winners are announced. If the platform removes the post or blocks the account after submission, that removal is not itself treated as a violation.
+4. Submit from Your Project
+In the contest project, select Create in public at the top right to open the Submit project panel. Under Submit final work, select Submit before the deadline. A complete entry requires:
+The final film submitted from its contest project, with the required branding.
+A link to the film published publicly on YouTube.
+For teams, confirmation of the members and each member’s acceptance of the rules.
+Missing any required component makes the entry ineligible for consideration. You can replace the final film before the deadline.
+The social post is a submission requirement. Its views, likes, and other social media engagement are not judged.
+What Becomes Public at the Deadline?
+Every submitted project becomes permanently public, including:
+The final film and work in progress.
+The cover and description.
+Prompts and generation history.
+Project assets, including external source files.
+Submitting a Private project early does not reveal it before the deadline. A Public project without a submitted final film remains visible but does not compete. An unsubmitted Private project stays private.
+Which Tools and Assets Can You Use?
+AI Images and Video
+All AI images and video appearing in the finished film must be generated in your contest project on
+higgsfield.ai
+during the creation window. You can use any Higgsfield model.
+AI visuals from other services can be used only as source material for a
+Qualifying Higgsfield Edit.
+Upload the external asset into your contest project and process it with a generative Higgsfield model that creates new or changed visual content, such as image-to-video, video-to-video, restyling, relighting, inpainting, or object or character replacement. Only that output, or a later Higgsfield generation built from it, may appear in the final film.
+Upscaling, sharpening, cropping, trimming, changing speed, adjusting color, or changing format or resolution does not qualify.
+Keep the external source file, the name of the service used, the Higgsfield generation record, model, settings, prompt, and resulting asset in the project. The external source may predate the contest, but the qualifying generation must happen during the creation window.
+Editing, Compositing, and 3D
+Traditional editing and manual work in tools such as Premiere, DaVinci Resolve, After Effects, Photoshop, and Blender are allowed.
+Their generative AI features follow the external-source restrictions. Outputs from generative fill, AI object insertion, AI upscaling, or AI frame interpolation cannot go directly into the finished film without a Qualifying Higgsfield Edit.
+Music, Voices, and Sound
+Music, voices, dialogue, and lip-sync must be AI-generated. You may create them with any AI tool, on Higgsfield or elsewhere, including before the contest begins.
+Human-composed or performed music, licensed or stock music, live instruments, human vocals, and human-recorded voice-over are not allowed, even if you hold the rights.
+Sound effects may be non-AI if you have the necessary rights. Voices cannot clone or imitate an identifiable real person.
+Project Materials
+Keep all generations and source materials in the contest project so the finished film can be verified. Official Higgsfield materials, including open-source packs, Higgsfield projects, and Academy drops, may be used.
+What Content Is Not Allowed?
+Characters and voices must be fully fictional. The likeness or voice of an identifiable real person is prohibited, including your own, a team member’s, a friend’s, a celebrity’s, or a historical figure’s. Consent does not make the use eligible.
+Other prohibited content includes:
+Unauthorized use of another party’s characters, franchises, brands, logos, music, or artwork.
+NSFW content.
+Violence against real people.
+Political statements, campaigning, propaganda, or misinformation.
+Religious statements, preaching, or insults.
+Illegal, defamatory, or rights-infringing material.
+Real children and their voices cannot appear. Fictional characters under 18 must not resemble a real child or appear in sexualized, romantic, harmful, violent, or abusive contexts.
+Review the complete content restrictions in the Official Rules before developing your film.
+Can You Get Credits to Make Your Film?
+Higgsfield’s creative team may select Public projects for production credit grants. There is no separate application.
+Grant credits can be used only in the contest project that receives them. They cannot be transferred or exchanged for money, and they expire at the final submission deadline. Unused credits are not refunded or carried over.
+A project receiving a grant must remain Public through the deadline. Higgsfield’s creative team may also give optional creative feedback, which is not ongoing mentorship.
+Grants and recommendations do not guarantee shortlist selection or affect jury scoring. Grants are separate from the $1,000,000 cash prize pool and do not count toward the one-prize limit.
+How Does a Film Reach the Shortlist?
+Every submitted entry first goes through screening for compliance with eligibility, runtime, format, submission, generation-history, source-asset, and content requirements.
+The shortlist then combines two routes.
+Engagement Shortlist
+Up to 25 Public projects can qualify through community engagement on
+higgsfield.ai
+. Signals include likes, comments, followers, and project-page views from first publication until the deadline.
+Only organic engagement from users with an active paid subscription at the time of the action counts. Inauthentic activity is excluded, and the weighting of individual signals is not published. Twenty-five is the maximum number selected through this route, rather than a guaranteed shortlist size.
+Team Selection
+Higgsfield’s creative team selects additional films, including Private entries revealed at the deadline. There is no fixed number of selections through this route.
+All shortlisted films compete equally for every award.
+How Does the Jury Choose Winners?
+An independent jury of filmmakers and industry professionals selects the first-, second-, and third-place winners and the 15 category award winners. The jury will be announced on the contest page before Audience Choice voting opens.
+Each shortlisted film receives scores from 1 to 10 across six equally weighted criteria:
+How Does the Jury Choose Winners?
+Criterion
+What the jury scores
+Directing and Storytelling
+Narrative clarity, emotional impact, cinematic point of view
+Visual Quality
+Composition, cinematography, coherence of imagery
+Art Direction
+World-building, production design, visual style
+Sound
+Sound design, music, voice
+Editing
+Pacing, rhythm, structure
+Originality and Concept
+Creative ambition, novelty of idea, effective use of the medium
+Ties are resolved first by Originality and Concept, then by Directing and Storytelling.
+How Does Audience Choice Voting Work?
+Audience Choice is a separate vote among shortlisted films. It runs from
+November 30 at 12:00 AM UTC through December 2 at 11:59 PM UTC
+.
+Users need an active paid Higgsfield subscription when voting. Each eligible user may cast one vote per shortlisted film and may change or withdraw votes before voting closes. Participants cannot vote for a project they are part of.
+Likes and engagement collected during the creation period do not carry over. Audience Choice starts with a separate vote.
+Creators may invite their communities to watch and vote. Fake accounts, automated voting, and other manipulation are prohibited. The two films receiving the most valid votes win the Audience Choice awards.
+Who Owns the Film and Project Materials?
+You or your team retain ownership of the film. Publishing a project or submitting an entry grants Higgsfield a perpetual, irrevocable, nonexclusive license to use the film and project materials for promotion. This covers Higgsfield’s website, social channels, and advertising, and the promotion of this and future contests.
+For Public projects, that permission begins with the first publication, even if the project later becomes Private or is never submitted. For Private projects, it begins upon submission.
+External source files have narrower treatment: Higgsfield may display them on the website while they are public, but does not use them in advertising.
+Once prompts become public, other Higgsfield users may use them for their own generations on
+higgsfield.ai
+. This does not give them permission to reuse your project’s videos, images, or audio.
+Keep generation records, prompts, files, and external sources for
+24 months after the deadline
+. Higgsfield may request these materials to verify how the film was made. An entry may be disqualified if the required materials cannot be provided. See the Official Rules for the full licensing and verification terms.
+Where Can You Find Inspiration and Production Help?
+Explore Previous Films
+The
+Higgsfield Global Film Festival gallery
+is a place to study earlier films. Watch how creators establish a story, connect shots, use sound, and build toward an ending.
+For a production example, read how
+Eric Hsiao made THE THAW
+, a six-minute drama created solo over approximately three and a half weeks of part-time work.
+The Global Film Festival is a separate competition. Use its films for inspiration and follow the Talent Contest’s own rules for your entry.
+Find Tool Guidance in Creator Hub
+The
+Higgsfield Creator Hub
+covers model selection, tools, settings, and credits, including guidance for Cinema Studio and Supercomputer. Test a technique on one shot before applying it throughout your film.
+Build Skills with Higgsfield Academy
+Higgsfield Academy
+offers seven beginner lessons with an estimated running time of 90 minutes. Topics include prompting, references, camera movement, and improving generations, with PDF guides and practical exercises.
+Lessons are free to watch. Completing required homework and unlocking later lessons requires an active subscription and credits.
+Get Feedback in Discord
+Join the
+Higgsfield Discord community
+and visit these contest channels:
+#talent-contest-info:
+The Higgsfield team posts official contest updates and announcements.
+#contest-chat:
+Chat with other participants, share works in progress, and discuss ideas.
+To report a suspected rule violation, use the Report option on the project page.
+What Support Is Available Beyond the Contest?
+The
+Higgsfield Creator Partnership Program
+offers ongoing support to accepted creators, including a monthly plan, credit support for larger projects, early access to models and features, and direct contact with the team.
+Partners can also access a creator community, audience-growth guidance, and opportunities to have their work featured. Applications are handled through the program’s own page.
+Higgsfield Talent Contest: $1,000,000 in Cash Prizes for AI Films
+Enter the Talent Contest
+Got any questions left?
+Do I need a paid subscription to enter?
+No. Entering and winning the Higgsfield Talent Contest does not require a purchase or paid plan.
+Can I submit more than one film?
+Yes. The Higgsfield Talent Contest has no entry limit, but each film needs its own contest project.
+Can I submit a film I already made?
+No. The film must be created for this contest during its creation window. Films made earlier or for another competition are not eligible.
+Can I keep my prompts and source files private after entering?
+No. At the submission deadline, every submitted project becomes permanently public, including prompts, generation history, and source assets.
+Do Instagram, YouTube, or X views help my entry win?
+No. A public YouTube video of the film is required for submission, but social views and engagement are not judged.
+Where do I find the latest rules and dates?
+Visit the Talent Contest page. Its Rules tab has the Official Rules and the Timeline, with the current requirements and deadlines. Jury announcements and voting information are posted on the same page.
+When is the Higgsfield Talent Contest deadline?
+Submissions close on November 26, 2026, at 7:00 PM UTC. Potential winners are announced on December 3, 2026.
+by Higgsfield
+How to Make AI Videos Directly in ChatGPT (Full Guide)
+How to Scale AI Video Production for Clients (Full Guide)
+Contents
+Key Takeaways
+Who Can Enter the Higgsfield Talent Contest?
+What Kind of Film Can You Submit?
+What Are the Prizes?
+What Is the Contest Timeline?
+How Do You Join and Submit?
+1. Create Your Contest Project
+2. Choose Public or Private
+3. Create Your Film and Publish It on YouTube
+4. Submit from Your Project
+What Becomes Public at the Deadline?
+Which Tools and Assets Can You Use?
+AI Images and Video
+Editing, Compositing, and 3D
+Music, Voices, and Sound
+Project Materials
+What Content Is Not Allowed?
+Can You Get Credits to Make Your Film?
+How Does a Film Reach the Shortlist?
+Engagement Shortlist
+Team Selection
+How Does the Jury Choose Winners?
+How Does Audience Choice Voting Work?
+Who Owns the Film and Project Materials?
+Where Can You Find Inspiration and Production Help?
+Explore Previous Films
+Find Tool Guidance in Creator Hub
+Build Skills with Higgsfield Academy
+Get Feedback in Discord
+What Support Is Available Beyond the Contest?
+Discover more
+View all
+Editorials
+Higgsfield Discord 200K Contest: How to Enter, Rules, and 200,000 Credits in Prizes
+8 min
+·
+Oct 7, 2026
+Editorials
+Higgsfield Global Film Festival: How to Enter, Rules, and the $1,000,000 Prize Pool
+8 min
+·
+Aug 10, 2026
+AI-native creative suite
+Create
+AI Video
+AI Video Effects
+AI Image to Video
+AI Text to Video
+AI Video Editor
+Shorts Studio
+Faceless Studio
+AI Explainer
+AI Image
+Edit Image
+Inpaint
+AI Image Upscaler
+AI Video Upscaler
+Mixed Media
+AI Face Swap
+AI Influencer
+Apps
+Video Models
+Seedance 2.5
+Seedance 2.0
+Kling 4.0
+Kling 3.0
+Veo 3.1
+Magi-2
+Wan 2.6
+Grok Imagine 1.5
+Gemini Omni Flash
+MiniMax H3
+Image Models
+Nano Banana
+Flux 2
+Seedream 5
+GPT Image 2.6
+GPT Image 2
+Ideogram 4.5
+Studios
+Cinema Studio
+Short Drama
+Ads Studio
+Marketing Studio
+Lipsync Studio
+Higgsfield Popcorn
+Higgsfield Canvas
+Higgsfield Mangaka
+Soul
+Soul 2.0
+Soul ID Character
+Soul Cinema
+Platform
+Supercomputer
+AI Motion Designer
+MCP/CLI
+API
+Collab
+Games
+Reference Extension
+Resources
+Blog
+Help Center
+Academy
+Prompt Guide
+Company
+About
+Trust
+Report a vulnerability
+Enterprise
+Team
+Pricing
+Careers
+Contact
+Community
+Community
+Contests
+Creative Partners
+X / Twitter
+Youtube
+LinkedIn
+Tiktok
+Discord
+535 Mission St., 14th Floor, San Francisco, California 94105
+X / Twitter
+Youtube
+LinkedIn
+Tiktok
+Discord
+©
+2026
+Higgsfield, Inc.
+All rights reserved.
+Help center
+Cookie Notice
+Terms
+Privacy
+Affiliate Terms
+Report a vulnerability

@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Google start showing publishers the clicks and click-through rate they get from its AI search features on 1 December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Google add clicks and click-through rate to its AI search reports on 1 December 2026?",
+      "answer": "Its AI reports had counted only impressions. A UK rule requires Google to give publishers clicks and click-through rate for AI Overviews and AI Mode, with a compliance date of 3 December 2026, two days after the launch. Google's own post gives a different reason and does not mention the rule.",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+          "domain": "developers.google.com",
+          "date": "2026-12-01",
+          "quote": "When we first launched the generative AI performance reports for Search results (including AI Overviews and AI Mode) and Discover, the reports focused on impressions. Starting today, we are adding clicks and average CTR to both reports."
+        },
+        {
+          "url": "https://searchenginejournal.com/google-ai-click-reporting-uk-deadline/595663",
+          "domain": "searchenginejournal.com",
+          "date": "2026-11-02",
+          "quote": "In the UK, the Competition and Markets Authority (CMA) lists clicks and click-through rate among the AI search metrics Google must provide, in a summary of its publisher rules. The CMA gives Google until Dec. 3 to comply."
+        },
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf",
+          "domain": "assets.publishing.service.gov.uk",
+          "date": "2026-08-03",
+          "quote": "transparency metrics for search AI features, including impressions, clicks, and click-through rate, aggregated across features such as AI Overviews and AI Mode"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Google's post says its goal is to give 'a more complete view' and names no regulator; the launch is global and also covers YouTube, Instagram, TikTok and X channels and Favorites, none of which the UK rule asks for. A month earlier Google's Gary Illyes wrote that the team was 'super interested in giving more data, data that makes sense, but we don't have anything to announce yet' (Search Engine Roundtable, 2 November 2026). Scope: the five readable sources, Google's post and the two CMA documents; Search Engine Land would not load."
+      },
+      "mechanism_type": "the rule",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does a UK regulator require Google to give publishers those click figures?",
+      "answer": "In October 2025 the CMA designated Google as having strategic market status in general search. Under the Digital Markets, Competition and Consumers Act 2024 it then imposed a Publisher Conduct Requirement, which obliges Google to give publishers clear and detailed metrics on engagement with their content in its AI search features.",
+      "evidence": [
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf",
+          "domain": "assets.publishing.service.gov.uk",
+          "date": "2026-06-03",
+          "quote": "On 10 October 2025, the Competition and Markets Authority (CMA) published its decision to designate Google as having strategic market status (SMS) in respect of general search services."
+        },
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf",
+          "domain": "assets.publishing.service.gov.uk",
+          "date": "2026-06-03",
+          "quote": "Google shall provide publishers with clear and detailed metrics on user engagement with their Search Content where it is used in its search generative AI features."
+        },
+        {
+          "url": "https://searchenginejournal.com/google-ai-click-reporting-uk-deadline/595663",
+          "domain": "searchenginejournal.com",
+          "date": "2026-11-02",
+          "quote": "Google will have to provide publishers with “clear and detailed metrics on user engagement” (the CMA’s summary lists “impressions, clicks, and click-through rate, aggregated across features such as AI Overviews and AI Mode”) with their content when using the company’s AI search functions; this is according to the CMA’s rules."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The rule covers only AI outputs shown to people in the UK, and the notice lets Google take a different approach if it can show the CMA it complies, so the rule does not by itself require a worldwide Search Console report. Scope: the CMA notice, the CMA summary and Search Engine Journal."
+      },
+      "mechanism_type": "the rule",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the CMA want publishers to see how their content performs in Google's AI features?",
+      "answer": "The CMA says the rule serves fair dealing and trust and transparency: publishers should get clear information on how their content is used, attributed and engaged with. The same rule gives them controls to withhold content from AI features. That the click figures are meant to inform that choice is a reading of the rule, not its words.",
+      "evidence": [
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf",
+          "domain": "assets.publishing.service.gov.uk",
+          "date": "2026-06-03",
+          "quote": "obliging Google to provide clear, relevant, accurate and accessible information to publishers about general search services: in particular, how their content, collected for the purpose of general search, is used, attributed and engaged with"
+        },
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf",
+          "domain": "assets.publishing.service.gov.uk",
+          "date": "2026-08-03",
+          "quote": "Publishers, (any party that makes content available on the web)  will now be able to prevent their content being used to power Google's AI search features in the UK."
+        },
+        {
+          "url": "https://searchenginejournal.com/google-ai-click-reporting-uk-deadline/595663",
+          "domain": "searchenginejournal.com",
+          "date": "2026-11-02",
+          "quote": "Under the CMA’s rules, page-level controls for AI search features are due three months after the Dec. 3 compliance date."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found in the CMA notice, the CMA summary or Search Engine Journal. The notice says its full reasons are in the Publisher CR Final Decision, which none of the sources links and which was not read."
+      },
+      "mechanism_type": "the rule",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does it matter to publishers how many clicks Google's AI features send?",
+      "answer": "Because their Google traffic has been falling as more questions are answered on Google's own page by AI Overviews and AI Mode. Figures cited in the reporting show sites appearing more often while fewer people click through.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-01",
+          "quote": "Publishers have been losing significant traffic, as more users’ questions are answered directly on Google’s platform through its AI features, like AI Overviews and AI Mode."
+        },
+        {
+          "url": "https://www.cmswire.com/digital-experience/google-adds-ai-visibility-reports-to-search-console/",
+          "domain": "cmswire.com",
+          "date": "2026-06-03",
+          "quote": "BrightEdge data shows search impressions jumped 49% year over year while click-through rates dropped 30%."
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-01",
+          "quote": "Axios reported in July that Google Search traffic to publishers was down 34% over the past year. By October, that number was 40.2%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Google says people are twice as likely to click through to a site they have designated as a preferred source, and that use of that feature grew more than sevenfold this year (TechCrunch). The traffic figures are third-party estimates relayed second hand; the Axios source would not load."
+      },
+      "mechanism_type": "the product model",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The click figures arrived two days before a UK legal deadline that names clicks and click-through rate for AI Overviews and AI Mode, though Google's post cites its own goals and launches the reports worldwide. Under the rule sits a CMA finding of strategic market status, controls letting publishers withhold content from AI features, and publishers' falling Google traffic. Why Google answers on its own page while AI Search earns it less is motive, and the sources do not say.",
+    "open_question": "Now that a publisher can count the clicks Google's AI answers send it, how many would it take to be worth letting Google use its pages to write those answers?"
+  }
+}

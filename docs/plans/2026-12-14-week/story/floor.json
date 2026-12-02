@@ -1,0 +1,131 @@
+{
+ "week": "2026-12-14",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-sandboxsplit",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-aiclicks",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-royaltymap",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-siripay",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-handmadememe",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplspeedupset",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplisiteasy",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplhailmary",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-archivefind",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-fourworlds",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-handcrafted",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-humanstamp",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-realnumberone",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplhamster",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplpowers",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplthisgood",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-backcatalogue",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-courtside",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-refvocal",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-ridesong",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

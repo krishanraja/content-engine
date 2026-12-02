@@ -1,0 +1,18 @@
+cover: NOT READY:
+  Monday: 1 idea(s); give at least 2 to pick from
+  Wednesday: 1 idea(s); give at least 2 to pick from
+  Monday: 1 script format(s) across its ideas; give at least 2
+  Wednesday: 1 script format(s) across its ideas; give at least 2
+  story_floor: off-tue-tplisiteasy fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-handmadememe fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplspeedupset fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplhailmary fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-realnumberone fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplhamster fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplthisgood fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplpowers fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: mon carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  lens: off-tue-aiclicks says it is about a business, but what it leads on (its question, headline, hook and first sentence) names no company, label, studio, platform, club, league or market, so it is creator-led (Rulings, Krish, 2026-11-27 and 2026-11-28: a mix of businesses and creators, layered where it can be, and what AI changes under the hood; config/lens.json)
+  lens: off-tue-siripay says it is about a business, but what it leads on (its question, headline, hook and first sentence) names no company, label, studio, platform, club, league or market, so it is creator-led (Rulings, Krish, 2026-11-27 and 2026-11-28: a mix of businesses and creators, layered where it can be, and what AI changes under the hood; config/lens.json)
+  lens: off-tue-explainers is not a mix: 0 business, 2 creator, 0 both (off-tue-aiclicks, off-tue-siripay); it needs at least 1 with a business side, and a layered story (both) counts on each side (Ruling, Krish, 2026-11-28: "I want a mix, not a lean."; config/lens.json)

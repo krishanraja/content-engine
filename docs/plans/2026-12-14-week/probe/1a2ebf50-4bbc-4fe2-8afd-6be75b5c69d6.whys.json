@@ -1,0 +1,182 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Higgsfield put $1,000,000 behind a film contest whose AI footage had to be generated inside its own platform?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why must all AI video and image generation happen in the entrant's Contest Project on higgsfield.ai?",
+      "answer": "The rules tie it to verification: every generation and edit stays in the project so Higgsfield can match the finished film to its history, and an entry whose footage does not match can be marked non-eligible. ContentGrip described the same rule in the earlier festival the same way.",
+      "evidence": [
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Keep everything in your project so we can verify it, and post your film publicly with our watermark."
+        },
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "If a project doesn't keep enough of its underlying assets for us to verify the film, or the final footage doesn't match the project's history, we may investigate and mark the Entry non-eligible."
+        },
+        {
+          "url": "https://higgsfield.ai/blog/higgsfield-talent-contest",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Each entry needs its own contest project so that its materials and generation history can be reviewed."
+        },
+        {
+          "url": "https://www.contentgrip.com/higgsfield-film-festival-growth/",
+          "domain": "contentgrip.com",
+          "date": "2026-08-25",
+          "quote": "the relevant assets must remain inside each festival project so the company can verify how the film was made."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The lock is not total: the rules let entrants bring in AI images or video made elsewhere once transformed by a model on Higgsfield, and music, voices and dialogue may come from any AI tool. ContentGrip's quote describes the earlier Global Film Festival rules, not this contest's."
+      },
+      "mechanism_type": "rule",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does it matter to Higgsfield, beyond verification, that the work is made and kept on its platform?",
+      "answer": "The finished projects become public showcases. At the deadline every entry is revealed with its prompts and generation history, the film must go on YouTube with Higgsfield's watermark, and a perpetual licence lets Higgsfield use the materials in its own marketing, including paid advertising. ContentGrip calls this turning entries into product demonstrations.",
+      "evidence": [
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "you grant Higgsfield a non-exclusive, perpetual, irrevocable, worldwide, royalty-free licence to screen, publish, reproduce, distribute, display and use your published project materials and your film"
+        },
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "showcase what can be made on Higgsfield, including in marketing videos, landing pages, in-product examples, presentations, conference materials and paid advertising for Higgsfield's products."
+        },
+        {
+          "url": "https://higgsfield.ai/blog/higgsfield-talent-contest",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Publishing a project or submitting an entry grants Higgsfield a perpetual, irrevocable, nonexclusive license to use the film and project materials for promotion."
+        },
+        {
+          "url": "https://www.contentgrip.com/higgsfield-film-festival-growth/",
+          "domain": "contentgrip.com",
+          "date": "2026-08-25",
+          "quote": "the public project histories turn entries into product demonstrations"
+        },
+        {
+          "url": "https://runtimewire.com/article/higgsfield-1-million-ai-film-festival-public-prompts",
+          "domain": "runtimewire.com",
+          "date": "2026-08-03",
+          "quote": "The 14-prize festival requires a subscription and opens entrants' prompts and generation histories after the August 31st deadline."
+        },
+        {
+          "url": "https://www.all-ai.de/news/news26/higgsfield-talent-contest-1-million-start",
+          "domain": "all-ai.de",
+          "date": "2026-11-14",
+          "quote": "Zum Einsendeschluss werden eingereichte Projekte samt Prompts, Entwürfen, Erstellungsverlauf und Uploads öffentlich."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Entrants keep copyright, and the marketing licence excludes External Source Assets and other uploads, which get only a hosting licence. ContentGrip wrote about the earlier festival's rules, not this contest's. Runtime Wire's page is mostly behind a sign-in wall; only its opening paragraphs were readable, and it gives the earlier festival's deadline as 31 August where the festival rules, last updated 16 September, give 16 September."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would Higgsfield pay cash for films rather than buy sponsored posts?",
+      "answer": "ContentGrip's reading is that the prize rewards creators for a deep workflow inside the product, making the cash an incentive for intensive trial: a creator-acquisition campaign. Higgsfield's own rules never use that word; they describe a hackathon-style contest that is free to enter.",
+      "evidence": [
+        {
+          "url": "https://www.contentgrip.com/higgsfield-film-festival-growth/",
+          "domain": "contentgrip.com",
+          "date": "2026-08-25",
+          "quote": "Higgsfield is not paying creators merely to mention the product or post a sponsored clip. It is rewarding them for completing a relatively deep workflow inside the product, from generation through project management and final submission."
+        },
+        {
+          "url": "https://www.contentgrip.com/higgsfield-film-festival-growth/",
+          "domain": "contentgrip.com",
+          "date": "2026-08-25",
+          "quote": "The cash pool therefore functions partly as an incentive for intensive product trial."
+        },
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "The Higgsfield Talent Contest is a short, hackathon-style film contest: two weeks, an open theme, and real money for the filmmakers who make the most of it."
+        },
+        {
+          "url": "https://higgsfield.ai/blog/higgsfield-talent-contest",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "No purchase or paid subscription is required. Generation credits are used as usual."
+        },
+        {
+          "url": "https://www.all-ai.de/news/news26/higgsfield-talent-contest-1-million-start",
+          "domain": "all-ai.de",
+          "date": "2026-11-14",
+          "quote": "Wer mitmachen möchte, kann in den nächsten 12 Stunden noch ein Abo mit bis zu 60% Rabatt abschließen."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Entry is free and the rules say a paid subscription is not required to enter, compete or win. ContentGrip itself says whether creators stay active afterwards is a separate question, the piece is about the earlier festival, and the page says it is produced by ContentGrow, a branded media service. Higgsfield's own blog points to a separate Creator Partnership Program for ongoing support, not to the contest. All-AI reports a subscription discount offered at launch, but neither it nor the rules link that discount to the prize money."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would a contest that is free to enter count only the engagement and votes of paying subscribers?",
+      "answer": "The rules state the condition but give no reason. The Top 25 shortlist counts only engagement from users with an active paid subscription, and only paid subscribers may vote for Audience Choice. All-AI reports the same rule. The nearest text concerns excluding inauthentic engagement. The earlier festival had the same paid-only voting rule.",
+      "evidence": [
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Only organic engagement from users with an active paid Higgsfield subscription at the time of the engagement counts, and we may exclude engagement we determine is inauthentic."
+        },
+        {
+          "url": "https://higgsfield.ai/contests/talent-contest?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Only users with an active paid Higgsfield subscription when they vote may vote."
+        },
+        {
+          "url": "https://higgsfield.ai/blog/higgsfield-talent-contest",
+          "domain": "higgsfield.ai",
+          "date": "2026-11-12",
+          "quote": "Only organic engagement from users with an active paid subscription at the time of the action counts."
+        },
+        {
+          "url": "https://higgsfield.ai/contests/higgsfield-global-film-festival?tab=rules",
+          "domain": "higgsfield.ai",
+          "date": "2026-09-16",
+          "quote": "Voting is limited to Higgsfield users with an active paid subscription at the moment the vote is cast."
+        },
+        {
+          "url": "https://www.all-ai.de/news/news26/higgsfield-talent-contest-1-million-start",
+          "domain": "all-ai.de",
+          "date": "2026-11-14",
+          "quote": "Für die Publikumswahl ist ein aktives Bezahlabo nötig."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the contest page, the contest rules, Higgsfield's contest blog post, the festival rules, the ContentGrip article, the readable part of the Runtime Wire article and the All-AI article. Runtime Wire says the earlier festival required a subscription to enter, which this contest does not, but gives no reason for either rule."
+      },
+      "mechanism_type": "rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Higgsfield's own rules document a contest built so every entry is made, kept and verified on its platform, then shown in public with its full process and licensed for Higgsfield's marketing forever. The creator-acquisition reading comes from one trade site writing about an earlier contest, and the rules do not say why only paying users' engagement and votes count.",
+    "open_question": "If entering costs nothing, why should a film's place on the shortlist depend on likes and votes from people who pay Higgsfield?"
+  }
+}
