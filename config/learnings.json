@@ -3444,6 +3444,34 @@
           "how": "every faceless cell of the matrix gets it"
         }
       ]
+    },
+    {
+      "id": "golden-frames-craft-only",
+      "on": "2026-12-02",
+      "krish": "Approved the golden frames but I hope you dont go over the top and use them in absolutely everything or with old branding",
+      "asked": [
+        "Golden frames are not used in everything, and never carry the old branding into new cuts."
+      ],
+      "why": "The frames he approved come from cuts made before the 1 Dec brand changes (Outfit captions, the current palette), and the Critic and the plate brief rank against them.",
+      "means": "Ruling (Krish, 2026-12-02): golden frames judge craft only (clarity, composition, legibility, pace), never the look, which is the current brand and the piece's template; no golden frame's device, layout or caption build is copied into a cut.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "config/ve/golden-frames.json",
+          "contains": "\"craft_only\"",
+          "how": "the rule beside the slots"
+        },
+        {
+          "file": ".claude/agents/ve-critic.md",
+          "contains": "are a bar for craft only",
+          "how": "the Critic scores craft against them, never the look"
+        },
+        {
+          "file": "scripts/velib/brief.py",
+          "contains": "for craft only: never their look",
+          "how": "the plate ranking orders by them for craft only"
+        }
+      ]
     }
   ]
 }

@@ -52,5 +52,6 @@
       "slot": "g10",
       "status": "empty"
     }
-  ]
+  ],
+  "craft_only": "Golden frames set the bar for craft only: the point landing fast, clarity, composition, legibility and pace. They never set the look: the brand (config/brand-palette.json, config/ve/brand-tokens.json, captions in Outfit) and the piece's own template decide that, and a golden frame from a cut made before 1 Dec 2026 carries the old brand. Never copy a golden frame's device, layout or caption build into a cut, and never use the same one in every cut (Ruling, Krish, 2026-12-02: \"I hope you dont go over the top and use them in absolutely everything or with old branding\")."
 }
