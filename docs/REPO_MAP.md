@@ -4892,7 +4892,9 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 
 ### `apps/control-plane/lib/hub/wiki.ts`
 
-- `function commonsImage(info: any, kind: 'person' | 'company', accusation = false): Image | null`
+- `type PhotoContext = { name?: string; sector?: string }`
+- `const coreName = (name: string) =>`
+- `function commonsImage(info: any, kind: 'person' | 'company', accusation = false, context: PhotoContext = {}): Image | n…`
 - `function parseViews(entity: Entity, payload: any, end: string): Attention | null`
 - `function wikiClient(deadline = Infinity)`
 - `function generateStill(brief: string): Image`

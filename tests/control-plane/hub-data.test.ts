@@ -132,6 +132,38 @@ describe('Wikimedia', () => {
       expect(requests[1]?.searchParams.get('gsrsearch')).toContain('incategory:"Example"')
     } finally { vi.unstubAllGlobals() }
   })
+  // Krish, 2 Dec 2026, "fix the image chooser": a Busan film festival story showed a baseball stadium, and a dubbing
+  // start-up showed its investor's office.
+  it('uses a company photo only when it names the company, and a stadium only on a sport story', () => {
+    const photo = (description: string, file = 'Building.jpg') => ({ ...info, descriptionurl:'https://commons.wikimedia.org/wiki/File:' + file,
+      extmetadata:{ ...info.extmetadata, ImageDescription:{ value:description } } })
+    expect(commonsImage(photo('Busan Sajik Stadium, home of the Lotte Giants'),'company',false,{ name:'Busan', sector:'film_tv' })).toBeNull()
+    expect(commonsImage(photo('Busan Sajik Stadium, home of the Lotte Giants'),'company',false,{ name:'Busan', sector:'sport' })?.kind).toBe('company')
+    expect(commonsImage(photo('Jio LYF building in Mumbai'),'company',false,{ name:'NeuralGarage', sector:'film_tv' })).toBeNull()
+    expect(commonsImage(photo('Spotify headquarters building in Stockholm'),'company',false,{ name:'Spotify AB', sector:'music' })?.kind).toBe('company')
+    expect(commonsImage(photo('The Walt Disney Company headquarters building'),'company',false,{ name:'The Walt Disney Company' })?.kind).toBe('company')
+  })
+  it('only pictures a company the headline or summary names', async () => {
+    const investor = { name:'Jio Platforms', wiki_title:'Jio Platforms' }, startup = { name:'NeuralGarage', wiki_title:'NeuralGarage' }
+    const item = { headline:'NeuralGarage raises $3m to expand AI lip-sync tools for film dubbing', dek:'The round values the start-up at $20m.', subsector:'film_tv' }
+    const lookup = vi.fn(async () => null)
+    await chooseImage({ people:[], organisations:[investor, startup], accusation:false, subject:'', item } as unknown as Draft, 0, lookup)
+    expect(lookup.mock.calls.map(c => (c[0] as { name: string }).name)).toEqual(['NeuralGarage'])
+    expect(lookup.mock.calls[0]?.[3]).toBe('film_tv')
+  })
+  it('gives no company photo to a place named as an organisation', async () => {
+    const city = { name:'Busan', wiki_title:'Busan' }
+    const photo = { ...info, extmetadata:{ ...info.extmetadata, ImageDescription:{ value:'Busan city hall building' } } }
+    vi.stubGlobal('fetch', async (input: string) => {
+      const url = new URL(input)
+      if (url.hostname === 'en.wikipedia.org') return Response.json({ query:{ pages:[{ ns:0, title:'Busan', pageimage:'Busan.jpg', pageprops:{ wikibase_item:'Q16520' } }] } })
+      if (url.hostname === 'www.wikidata.org') return Response.json({ entities:{ Q16520:{ claims:{ P31:[{}], P1082:[{}] } } } })
+      return Response.json({ query:{ pages:[{ title:'File:Busan.jpg', imageinfo:[photo] }] } })
+    })
+    try {
+      expect(await wikiClient().image(city,'company',false,'film_tv')).toBeNull()
+    } finally { vi.unstubAllGlobals() }
+  })
   it('compares a completed day to exactly 30 preceding days, independently of row order', () => {
     const end = '2026-11-25'
     const items = Array.from({ length:31 },(_,i) => ({ timestamp:isoDay(Date.parse(end) - i * dayMs).replace(/-/g,'') + '00',views:i === 0 ? 30 : 10 }))
