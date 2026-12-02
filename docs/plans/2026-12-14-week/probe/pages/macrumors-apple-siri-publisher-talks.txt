@@ -1,0 +1,455 @@
+Apple in Talks to Pay Publishers for News Content to Power Siri AI - MacRumors
+
+Skip to Content
+
+Got a tip for us?Let us know
+
+a. Send us an email
+
+b. Anonymous form
+
+close
+
+Front Page 
+Roundups 
+
+Guides
+How Tos
+Deals
+Buyer's Guide
+ForumsForums 
+
+Login
+Register
+New Posts
+Visit Forums
+
+New Posts
+Login
+Register
+Visit Forums
+
+Alerts
+Direct messages
+Watched
+New Posts
+Visit Forums
+
+Apple HomeView
+iPhone Duo
+iPhone 18 Pro
+Mac mini
+Mac Studio
+iOS 27
+iPadOS 27
+macOS Golden Gate
+MacBook Neo
+iPhone 17e
+AirTag
+iPhone 18
+iOS 26
+iPhone 17
+macOS Tahoe
+Apple Black Friday
+MacBook Pro
+iPadOS 26
+iMac
+HomePod
+Apple TV
+iPad Pro
+iPhone Air
+Apple Vision Pro
+iPhone 16
+AirPods 5
+Apple Watch Ultra 4
+HomePod mini 2
+MacBook Air
+iPad
+AirPods Max 2
+AirPods Pro 3
+Apple Deals
+Apple Watch 12
+Apple Watch SE 3
+Studio Display
+iPad Air 
+iPad mini
+watchOS 27
+CarPlay
+Apple Pay
+watchOS 26
+All >
+
+Front Page 
+Roundups 
+Guides
+How Tos
+Deals
+Buyer's Guide
+Upcoming Products
+Forums
+Archives
+Tips / Contact Us
+
+Apple in Talks to Pay Publishers for News Content to Power Siri AI
+
+Wednesday August 12, 2026 5:03 pm PDT by Juli Clover
+
+Apple has approached publishers to establish content deals that would give Siri AI access to current news and information, reports The Wall Street Journal.
+
+Apple is proposing multiyear agreements where publishers would receive payment when their content is used, which is different from standard AI deals. Typical deals between AI companies and news organizations have set fees for broad content access. Apple has discussed a nine-figure budget for the payments.
+
+The Wall Street Journal says Apple previously inked deals that included AI training rights. Apple has also worked with publishers for its Apple News+ service since 2019, though some publishers were unhappy with the content deals and ended their partnerships.
+
+‌Siri‌ AI is set to launch this fall in iOS 27, iPadOS 27, and macOS 27. ‌Siri‌ AI is a major departure from the prior version of ‌Siri‌, and Apple has an incentive to ensure accurate news headlines. An iOS 18 notification summary feature turned out to be an embarrassment after Apple Intelligence generated false headlines that misled users. Apple ended up removing news summaries for more than a year while it made improvements.
+
+Tag: Siri Guide
+
+[ 29 comments ]
+
+Get weekly top MacRumors stories in your inbox.Leave this field empty
+
+Popular Stories
+
+Siri AI Settlement: Here's How Much Apple Will Pay You
+Saturday November 21, 2026 9:08 am PST by Joe Rossignol
+In May, Apple agreed to pay $250 million to settle a U.S. class action lawsuit over Siri AI's delayed launch, and there is one month remaining to submit a claim through the settlement website. In a court document earlier this week, lawyers said that claimants will likely receive at least $61 per eligible iPhone, based on early participation data so far. 
+The exact payment amount per eligible ...
+Read Full Article • 55 comments
+
+iOS 27.3 Beta Adds Daily Siri AI Limits and iCloud+ Upgrades
+Monday November 16, 2026 10:14 am PST by Juli Clover
+With the latest iOS 27.3, iPadOS 27.3, and macOS 27.3 betas, Apple is starting to test limits and paid upgrades for Siri AI and Apple Intelligence features.
+Every Apple device gets a free daily access allowance for Siri AI and Apple Intelligence features that rely on server-side AI processing, such as Image Playground and Clean Up in Photos. When that limit is hit, there will be an option to ...
+Read Full Article • 96 comments
+
+Apple Releases tvOS 27.2.1 With Siri AI for Older Apple TVs
+Friday November 13, 2026 11:26 am PST by Juli Clover
+Apple today released tvOS 27.2.1, an update to the tvOS 27 operating system that launched in September. tvOS 27.2.1 comes nearly three weeks after Apple released tvOS 27.2.
+tvOS 27.2.1 brings Siri AI support to the 2nd- and 3rd-generation Apple TV 4K models, but it is available for all Apple TV 4K models that support tvOS 27.
+Apple announced Siri AI for the Apple TV when debuting the...
+Read Full Article • 95 comments
+
+Top Rated Comments
+
+F
+
+Falco McGregor
+
+16 weeks ago
+I remain shocked there hasn’t been more consequences for Anthropic and OpenAI given their outright intellectual property theft.
+Score: 21 Votes (Like | Disagree)
+
+sputnikBA
+
+16 weeks ago
+Good.
+
+Responsible sourcing and fair compensation for your work is healthy for any ecosystem. The way AI systems are set up now massively devalues creation of content as they scrape, and are designed to keep everyone inside chat bots instead of passing people back to the sources.
+Score: 21 Votes (Like | Disagree)
+
+J
+
+Johnstrass2
+
+16 weeks ago
+
+Good.
+
+Responsible sourcing and fair compensation for your work is healthy for any ecosystem. The way AI systems are set up now massively devalues creation of content as they scrape, and are designed to keep everyone inside chat bots instead of passing people back to the sources.
+exactly !! Sometimes, doing the right thing actually pays off.
+Score: 12 Votes (Like | Disagree)
+
+R
+
+Rradcircless
+
+16 weeks ago
+
+"Hey guys, we will pay you now to make you obsolete in the future! Any takers?? Yes! You at the back! No, we will not be serving cake, next!"
+This completely misinterprets the purpose of Apple licensing news.
+Score: 9 Votes (Like | Disagree)
+
+KENESS
+
+16 weeks ago
+
+You struck a sore but important point. Just because a media agency or corporation publishes something as news does not mean that it is therefore reliable. It's nice that Apple is properly paying to source their news information for AI use, but that still does not mean that the news itself was accurate or reliable.
+But the existence of unreliable news has been universal since the beginning of time with the first human to tell something to another human.
+
+So it really is a separate issue/concept entirely.
+
+This is more about paying sources for their content rather than just TAKING it. It isn't a guarantee of quality, that's up to the reader to determine. (Sigh.)
+Score: 7 Votes (Like | Disagree)
+
+Will Co
+
+16 weeks ago
+We’re all reading less and it’s making us dumb. Read news written by humans from trustworthy sources that have an independent reputation to defend. There are few of these left, but they exist. And read from several different sources and then try to discern the truth. Or just swallow the hallucinations and biases of the tech bros and their products until you don’t know what truth is anymore. It really is up to you. Stop consuming the slop.
+Score: 6 Votes (Like | Disagree)
+Read All Comments
+
+Next Article
+
+Honda Vehicles Could Soon Support iPhone Car Keys
+
+Videos
+
+iPhone 18, 18e and iPhone Air 2 LEAKS: Everything Coming This SpringWatch on YouTube
+
+iPhone 18, 18e and iPhone Air 2 LEAKS: Everything Coming This Spring
+
+Everything Coming With iPhone 18, 18e, and iPhone Air 2 | Episode 220
+
+The Ultimate 4K Home Cinema Setup: LG CineBeam S & AI UST Projector
+
+Black Friday Tech Deals 2026: TVs, Headphones, Soundbars and More
+
+HOROW X70 Smart Toilet: Exactly What My Apple Home Was Missing? (+ Giveaway)
+
+See more videos
+
+Guides
+
+iOS 27 Features
+
+Our comprehensive guide highlighting every major new addition in iOS 27, plus how-tos that walk you through using the new features.
+
+50 macOS Golden Gate Features
+
+New features and lesser-known changes to check out if you're upgrading.
+
+iOS 27.2 Features
+
+Siri AI improvements, Suggestions in Messages, Apple Music rebrand, and more.
+
+Just Got an iPhone Duo? Try These Features First
+
+Apple's iPhone Duo is in customers' hands, and our dedicated how-to series explains the new features worth trying first. 
+
+• iPhone 18 Pro vs iPhone 16 Pro 
+
+• iPhone 18 Pro: The New Features You Should Try First 
+
+• iPhone Mirroring Not Working? 
+
+• Apple Watch Series 12 vs Ultra 4 
+
+• Apple Intelligence Guide 
+
+• 21 Time-Saving iPhone Tips 
+
+• 14 macOS Tips to Make Your Life Easier 
+
+• One AirPod Not Working? 
+
+See more guides
+
+Upcoming
+
+iPhone 18
+ Spring 2027
+
+Apple's cheapest flagship model won't get an update until early 2027.
+
+See full product calendar
+
+Other Stories
+
+Surprise! Apple is Launching Two More Products Soon
+
+1 week ago by Joe Rossignol
+
+Apple Wallet Driver's License Feature Coming to Three More U.S. States
+
+1 week ago by Joe Rossignol
+
+Apple Reveals 2026 Black Friday Deals
+
+2 weeks ago by Joe Rossignol
+
+Is GTA 6 Available on Mac or Apple TV?
+
+2 weeks ago by Joe Rossignol
+
+Apple is Down Today: Services, Stores, iPhones Unable to Activate
+
+2 weeks ago by Joe Rossignol
+
+MacRumors attracts a broad audience of both consumers and professionals interested in the latest technologies and products. We also boast an active community focused on purchasing decisions and technical aspects of the iPhone, iPad, Mac, and other Apple platforms.
+
+About MacRumors.com
+
+Advertise on MacRumors
+
+Our Staff
+
+Arnold Kim
+Editorial Director
+Email • X.com 
+
+Eric Slivka
+Editor in Chief
+Email • X.com 
+
+Juli Clover
+Managing Editor
+Email • X.com 
+
+Joe Rossignol
+Senior Reporter
+Email • X.com 
+
+Mitchel Broussard
+Deals Editor
+Email • X.com
+
+Tim Hardwick
+Senior Editor
+Email • X.com
+
+Hartley Charlton
+Senior Editor
+Email • X.com
+
+Marianne Schultz
+Project Manager
+Email • X.com
+
+Dan Barbera
+Video Content Producer
+Email • X.com
+
+Ryan Barrieau
+Graphic Designer
+Email • X.com
+
+Steve Moser
+Contributing Writer
+Email • X.com
+
+Aaron Perris
+Contributor
+Email • X.com
+
+Related Links
+
+YouTube
+
+iPhone 18, 18e and iPhone Air 2 LEAKS: Everything Coming This Spring
+
+The Ultimate 4K Home Cinema Setup: LG CineBeam S & AI UST Projector
+
+Black Friday Tech Deals 2026: TVs, Headphones, Soundbars and More
+
+HOROW X70 Smart Toilet: Exactly What My Apple Home Was Missing? (+ Giveaway)
+
+Best Apple Black Friday Deals 2026 - AirPods, Apple Watch, MacBooks & More
+
+The MacRumors Show
+
+Everything Coming With iPhone 18, 18e, and iPhone Air 2 | Episode 220
+
+What’s Next for iPhone Duo? | Episode 219
+
+HomeView and Apple TV 4K First Impressions | Episode 218
+
+iOS 27.3 Beta's HUGE Features: Siri AI, Health, Fitness+ and More | Episode 217
+
+Apple Announces Touchscreen OLED MacBook Pro, iPad Mini 8, and More! | Episode 216
+
+Copyright © 2000-2026 MacRumors.com, LLC. 
+Privacy / DMCA contact / Affiliate and FTC Disclosure
+Accessibility Statement
+[ Featured On/Off ] [ Full Articles On/Off ] [ Fluid | Fluid HD ] [ Auto | Light | Dark ]
+
+Latest Stories
+
+Honda Vehicles Could Soon Support iPhone Car Keys
+18 minutes ago
+
+Anthropic Launches Claude App for Apple Watch
+1 hour ago
+
+Apple Releases Firmware Update for Beats 360
+2 hours ago
+
+YouTube Recap 2026 Now Available: How to See Yours
+3 hours ago
+
+Meta Launches $299 Muse Charm
+4 hours ago
+
+Third iOS 27.3 and macOS Golden Gate 27.3 Public Betas Now Available
+4 hours ago
+
+Apple Reveals 'The Studio' Season 2 Release Date and First Teaser
+5 hours ago
+
+iOS 27.3 Will Let You Buy App Subscriptions for Groups
+6 hours ago
+
+Djay Pro 6 Debuts With TrackSense Music Intelligence Features
+7 hours ago
+
+Get These Black Friday/Cyber Monday Apple Deals Before They're Gone
+7 hours ago
+
+North Carolina Delays Mobile ID Rollout Until Spring 2027
+8 hours ago
+
+iPhone 18 Downgrades Could Blur the Line With Cheaper iPhone 18e
+8 hours ago
+
+Apple's Battersea Christmas Display Project Returns
+9 hours ago
+
+iPhone 18 and iPhone 18e Rumored to Share A20 Chip and 9GB RAM
+10 hours ago
+
+iPhone 18e Could Feature Dynamic Island
+10 hours ago
+
+PSA: Don't Update Google Authenticator on iOS 27 Right Now [Update: Fixed]
+20 hours ago
+
+Google Adding AI Training Opt-Out for Search History
+20 hours ago
+
+Anthropic Delays Next Claude Model, Wants Rivals to Follow
+22 hours ago
+
+Spyware Disguised as Network Test App Hid in App Store for Months
+22 hours ago
+
+HomePod Mini 2 Supports Siri AI With Latest Betas
+23 hours ago
+
+macOS Golden Gate 27.3 Beta 3 Now Available for Developers
+1 day ago
+
+Apple Releases Third Betas of iOS 27.3 and iPadOS 27.3
+1 day ago
+
+Apple Releases Third watchOS 27.3, tvOS 27.3 and visionOS 27.3 Betas
+1 day ago
+
+OpenAI Accuses Apple of Stealing Hardware Secrets and Pressuring Suppliers
+1 day ago
+
+WhatsApp Drops Support for Older iPhones, Warns About Security Vulnerabilities
+1 day ago
+
+Best Cyber Monday Accessory Discounts From Amazon, Anker, Sonos, and More
+1 day ago
+
+Apple Podcasts Now Has Its Own Year-End Replay
+1 day ago
+
+Apple Music's Most Popular Song in 2026 Revealed
+1 day ago
+
+Last Chance Holiday Streaming Deals: Apple TV and Disney+/Hulu Offers End Today
+1 day ago
+
+Apple Music Replay 2026 Now Fully Available
+1 day ago

@@ -1,0 +1,242 @@
+
+
+	Google is finally showing website owners how much traffic AI-powered search actually sends them
+
+Ad
+
+	Skip to content
+
+							Log In						
+
+						Subscribe					
+													See plans
+													DESwitch to German
+
+					Open menu
+
+						Log In					
+
+					Subscribe				
+										DESwitch to German
+
+				Open menu
+
+								See plans								
+
+								Sign In								
+
+					Subscribe Now				
+
+The Decoder
+
+						Discord
+						LinkedIn
+
+				Matthias Bastian
+
+						View the LinkedIn Profile of Matthias Bastian
+
+				Dec 1, 2026
+
+							Short News						
+
+Google is finally showing website owners how much traffic AI-powered search actually sends them
+
+Google is adding four features to Search Console for AI search and brand overviews. Site owners can now see clicks and average click-through rates, alongside impressions, for AI features in Search (AI Overviews and AI Mode) and in Discover. Google says a new card in the Insights report also groups similar AI search queries and shows a site's share of links across five tiers. The new query groups are rolling out gradually to select websites and channels worldwide. Individual queries aren't listed for privacy reasons, according to Google, because AI searches are often long and personal.
+The performance report for generative AI features in Google Search Console now shows clicks, average click-through rate (CTR), and a page-by-page breakdown alongside impressions.
+
+Verified channels on YouTube, Instagram, TikTok, and X also get their own AI performance reports starting now. New property groups automatically bundle a brand's related websites, social media accounts, and video channels. They let you review all traffic from Search, Discover, and Google News, along with each channel's AI performance, in one place.
+
+The announcement comes amid rumors that Google plans to make Search even more of an "agentic" experience next year.
+
+Ad
+
+Ad
+
+						THE DECODER+
+
+AI News Without the Hype – Curated by Humans
+
+Every Plus article and the full archive
+
+No ad banners
+
+Frontier Radar: 6 deep dives a year
+
+			What is included →
+
+											First month −50%
+										Monthly
+											$4.99 for the first month
+						Then $9.99 a month. Cancel any time.
+										Subscribe monthly
+
+					Best value
+					Yearly
+					$8.25 a month
+					$99 once a year.
+					Subscribe yearly
+
+			Already a subscriber? Sign in
+
+				Source: Google Search Central
+
+								Comment
+
+				Copy link
+
+				Share
+
+			Earlier coverage
+
+					Dec 1, 2026
+					Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses
+
+The Decoder newsletter
+
+The AI week in five minutes
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+				Enter your email
+
+				Sign up free
+
+				Free and weekly. Unsubscribe any time.
+
+Ad
+
+			Top
+Stories		
+
+								Three studies from Meta and AMI Labs back Yann LeCun's bet on JEPA world models over large language models							
+
+								Microsoft details how state-backed hackers use the ARTEX AI framework to automate cyberattacks							
+
+								Former OpenAI researcher says the Riemann proof matters less than the fact that an AI system can produce it							
+
+								Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation							
+
+								Google Deepmind's "Humanity's First Exam" shows top AI models still fail simple everyday tasks under repeated runs							
+
+The AI week
+in five minutes
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+				Your email address
+
+					Subscribe to our Newsletter
+
+			Most
+Popular		
+
+								OpenAI’s data suggests that frontier models are hiding their thoughts because developers optimize for capability and compute							
+
+								Frontier Radar #5: If AGI is so close, why is everyone leaving? The neolabs and their bets							
+
+								Anthropic says one AI agent beats many subagents now that models can handle complexity alone							
+
+								Meta's new frontier model Muse Wonder Full breaks into the AI top tier							
+
+								Anthropic's Claude Fable 5.2 doesn't generate images, it paints them							
+
+								Anthropic wants you to know Claude leads a quarter of its research, but "lead" doesn't mean what you think							
+
+			AI Community 
+& Insights		
+
+The Decoder
+
+					Follow The Decoder for AI news, background stories and expert analyses.				
+
+							Opens LinkedIn in a new tab						
+
+							Opens Discord in a new tab						
+
+Ad
+
+				AI-generated from this article
+
+					Own question
+
+"Ask AI" with your Decoder subscription
+
+AI perspectives on the topic
+
+More context from the archive
+
+Get technical terms explained
+
+Ask your own questions
+
+				Subscribe now
+				Already subscribed? Sign in
+
+	wpDiscuz
+
+Insert
+
+                    Ask AI
+                    Beta
+
+                    New
+
+Ask a question about the article or an AI topic. You can ask follow-up questions.
+
+                Your question
+
+AI answers can contain errors. The sources are linked.
+
+			Newsletter - THE DECODER
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+		Your email address
+
+			Subscribe to our Newsletter
+
+				Discord
+				LinkedIn
+
+				Information			
+
+						About					
+
+						Advertise					
+
+						Publish with us					
+
+							Login						
+
+				Topics			
+
+AI and society
+
+AI in practice
+
+AI research
+
+Frontier Radar
+
+Short News
+
+				Legal			
+
+Privacy Policy
+
+Privacy Manager
+
+Imprint
+
+Terms and Conditions
+
+Cancellation & Refund
+
+			THE DECODER by DEEP CONTENT by heise | All rights reserved 2026		
+
+wpDiscuz
+
+Insert
+
+

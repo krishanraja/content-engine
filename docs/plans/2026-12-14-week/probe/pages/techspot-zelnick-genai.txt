@@ -1,0 +1,100 @@
+Login
+Trending AI
+Jensen Huang
+Decompilation
+GTA 6
+(Bad) GPU Prices
+VMware
+Anatomy of a CPU
+Features Tech Culture
+Must Reads
+Explainers
+Legends of Tech
+Hardware
+Software
+Gaming
+Reviews Outstanding
+CPU
+Graphics
+Monitors
+PC Buying Guide
+Software
+Benchmarks
+Downloads Software Essentials
+Popular Apps
+DOTW
+Chrome
+VMWare
+Minecraft
+Drivers
+PS3 Firmware
+The Best Best CPUs
+Best GPUs
+Best Monitors
+Best Phones
+Best iPads
+Best Mouse
+Best SSD
+Best PC Games
+Tech DB CPU Bench Database
+GPU Bench Database
+Product Finder Search
+Forums Join TechSpot Elite
+New Forum Posts
+Gaming
+take-two
+Take-Two CEO says the company is embracing generative AI, but promises it has "zero part" in GTA 6
+The comments follow Take-Two's stock crash after Google's Project Genie announcement
+Feb 4, 2026, 9:02
+Serving tech enthusiasts for over 25 years. TechSpot means tech analysis and advice you can trust. A hot potato: Take-Two Interactive CEO Strauss Zelnick has made a concerning announcement: the GTA maker is "actively embracing generative AI." But, obviously aware of any potential backlash from fans, he emphasized that generative AI has "zero part" in GTA 6.
+Zelnick was responding to a question about Google's Project Genie AI tool. Announced last week, the experimental system transforms simple text instructions into short, explorable video environments – interactive worlds, essentially.
+Google's announcement of Project Genie caused Take-Two's stock price to fall to an 11-month low, a reaction that Zelnick said left him "a little confused."
+"The video game business, since its inception, was built on the back of machine learning and artificial intelligence," he explained. "We create our games in computers with technology and, ever since questions began about generative AI about months ago, I've been incredibly enthusiastic about what the future can bring."
+Zelnick added that Take-Two is currently actively embracing generative AI with hundreds of pilots testing its implementation across the company, including within its studios.
+The CEO then rolled out the line we hear so often from executives – that AI will reduce the time spent on mundane tasks to drive efficiencies and reduce costs. It seems Zelnick hasn't read the two recent reports showing the majority of companies are seeing no financial benefits from introducing AI systems.
+GTA VI has no online mode yet, but a fan-made PC port already does multiplayer
+European game dev unions publish a manifesto calling on studios to ditch generative AI
+"That said, do I think [AI] tools by themselves create great entertainment properties? No, there's no evidence that that's the case and it won't be the case in the future," Zelnick continued.
+He added that "specifically with regards to GTA 6, generative AI has zero part in what Rockstar Games is building." Zelnick said Rockstar Games' worlds are handcrafted, built from the ground up, building by building, street by street, neighborhood by neighborhood. The CEO pledged that these environments are not procedurally generated – and they shouldn't be.
+GTA 6 will almost certainly become a global success when it arrives in November, but any use of generative AI could have potentially impacted sales. There was a slew of anger against Black Ops 7, Anno 117, Arc Raiders, and others over the games' use of the technology.
+Baldur's Gate 3 studio Larian recently had to confirm that AI assets wouldn't appear in the next Divinity game that was unveiled at the Game Awards last year. The announcement followed a Bloomberg report that Larian had been pushing hard on generative AI, which employees denied.
+Last month, Jack Buser, global director for games at Google Cloud, said that generative AI was the "Iron Man suit" of game development, in that it allows people to do things they previously couldn't. A few days later, a survey found that over 50% of game developers say generative AI is harming the industry, the highest level to date.
+Featured on TechSpot
+Sony patents AI that predicts a game's next frame
+Nvidia may have set RTX 6000 release schedules
+13 comments Huawei says it can build better memory chips than Samsung, SK Hynix, and Micron, but the proof is still to come
+30 comments The Best GPUs of 2026: Don't Buy a GPU
+9 Gigabyte's RGB software made games stutter in sync with lighting effects, team allegedly axed
+16 North Korea's hacker army doesn't need to hide, and that's what makes it so dangerous
+48 Jensen Huang berated Nvidia employees for decades, NYT report claims
+19 New York is ending car features locked behind subscriptions, with a few big exceptions
+7 Anthropic says AI found a crack in the encryption meant to survive quantum computers
+See more commented news stories
+Tech News
+Reviews
+Features
+Downloads
+The Best
+Tech DB
+Product Finder
+News Archive
+Decompilation on Steroids: Why AI is Cracking Software Open
+The Best GPU for Budget PCs
+Best Gaming Monitors 2026
+GeForce RTX 5070 vs. Radeon RX 9070 XT
+Best Laptops 2026
+The RTX 5090 Is No Longer Fast Enough
+TechSpot PC Buying Guide
+Essential Apps for Windows and Mac
+Tech's Boldest Predictions, and How They Aged
+Legends of Tech
+How CPUs are Designed and Built
+Gone But Not Forgotten
+A Decade of Ryzen CPUs Tested
+Anatomy of Hardware
+The History of the Modern Graphics Processor
+About Ethics Statement Terms of Use Privacy Policy Manage Ad Consent
+TECHSPOT : Tech Enthusiasts, Power Users, Gamers
+TechSpot is a registered trademark and may not be used by third parties without express written permission.
+TechSpot is represented by Future PLC. Learn about advertising opportunities.
+© 1998 - 2026 TechSpot, Inc. All Rights Reserved.

@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Planet Classroom launch an AI-assisted film label, DREAM//MADE?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Planet Classroom launch DREAM//MADE?",
+      "answer": "By its own account, to give emerging filmmakers who lack access to traditional production a place to show short films made with AI tools, and to put those films in front of a worldwide audience through its free network.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "\"DREAM//MADE is about opening the door wider."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Its mission is to connect talented storytellers with global audiences while demonstrating how technology can support, rather than replace, human creativity."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source was read: Planet Classroom's own press release on prnewswire.com, which links to no other record. No second site confirms this. The stated mission is the label's own framing, not an outside account of its reasons."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would emerging filmmakers need AI tools to make these films?",
+      "answer": "The release says the barrier is cost: small budgets, expensive equipment and no access to professional resources. The launch film's own plot is a young filmmaker who finds his Hawaii-inspired story is unaffordable by traditional means.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "For generations, emerging filmmakers have faced significant barriers to production, from limited budgets and expensive equipment to restricted access to professional filmmaking resources."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "appears impossible when he discovers the cost of traditional production."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source was read: Planet Classroom's own press release on prnewswire.com, which links to no other record. No second site confirms this. The release gives no figure for what THE CREATOR cost or what a traditional version would have cost."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do Veo and Flow lower that barrier for one filmmaker?",
+      "answer": "The release says the tools generated the film's four visual worlds, while Keliiaukai did the storytelling, storyboarding, prompting, choosing which generated material to keep, and editing. The human work becomes directing and selecting rather than building each frame.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "THE CREATOR was developed using Google Veo and Flow, with Keliiaukai guiding the storytelling, storyboarding, visual prompting, asset selection, and editing decisions."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "These AI-powered tools helped the filmmaker experiment with different animation styles, environments, and visual sequences while maintaining a consistent creative vision."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source was read: Planet Classroom's own press release on prnewswire.com, which links to no other record. No second site confirms this. The director's own words describe trial and error and early doubt: \"you learn through trial and error, patience, and importantly, creativity\". No time, cost or crew numbers are given."
+      },
+      "mechanism_type": "production model: generative video tools replace crews and sets, the filmmaker prompts, selects and edits",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does a free network fund and host an AI film label?",
+      "answer": "Nothing read answers it. The release says the network is produced by CMRubinWorld and its programming is free, but names no revenue, sponsor, payment to filmmakers, or any arrangement with Google.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Planet Classroom Network, produced by CMRubinWorld, is a global media platform"
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Its programming is available free of charge."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope was the one press release, which has no outbound links to a filing, sponsor page or Google announcement."
+      },
+      "mechanism_type": "the money",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The only record is the label's own press release. It says the label exists to show films by emerging makers who cannot afford traditional production, and that Google's Veo and Flow let one director produce four visual worlds by prompting, selecting and editing. It does not say what the film cost, who pays for a free network, or whether Google is involved beyond its tools.",
+    "open_question": "If a free network's AI film label names Google's tools in its launch but says nothing about who pays for it, what is the label actually selling?"
+  }
+}

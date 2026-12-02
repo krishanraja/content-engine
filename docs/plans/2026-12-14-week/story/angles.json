@@ -1,0 +1,2195 @@
+{
+ "options": {
+  "mon/66ccefa3-6734-4930-8918-397820ff5c53": [
+   {
+    "lens": "series",
+    "text": "Apple is paying for the news Siri reads out, but the money comes from one shared pot, so a publisher's cheque depends on how the whole pot is split, not just on its own stories.",
+    "rests_on": "they are paid from a shared revenue pool"
+   },
+   {
+    "lens": "series",
+    "text": "About 25 publishers signed. For anyone selling creative work to an AI company, that is a market that pays a club rather than a market that pays per piece.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Apple has signed up about 25 newsrooms to make Siri smarter, and they all share one pot of money, so every publisher is now quietly hoping the others write less.",
+    "rests_on": "they are paid from a shared revenue pool"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "It took about 25 news publishers to help Siri answer a question, which is roughly one per thing Siri has ever misheard.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple made Siri more useful by signing about 25 newsrooms, then put them all in one shared pot of money. It works like a tip jar, except the customers are the news.",
+    "rests_on": "they are paid from a shared revenue pool"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "About 25 rival publishers, who compete for every reader all day, now split the same revenue pool every time Siri answers a question.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri"
+   },
+   {
+    "lens": "funny",
+    "text": "Twenty-five newsrooms, one pot, and a voice assistant holding the ladle.",
+    "rests_on": "they are paid from a shared revenue pool"
+   }
+  ],
+  "mon/8c612e68-001a-43c0-9a16-59ef038a1aac": [
+   {
+    "lens": "series",
+    "text": "For one month creators keep nearly everything, then the platform's cut arrives: 30% of in-game purchases and half of every cosmetic sale.",
+    "rests_on": "creators keep all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "series",
+    "text": "Cosmetics, the thing players buy to look good, earn the maker less per sale than the items that change the game.",
+    "rests_on": "70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "For one month, game creators keep everything except the card fees; on 1 January the platform pulls up a chair and asks for its half of the hats.",
+    "rests_on": "creators keep all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On this platform the actual game earns you more per sale than the outfit your character wears in it, a split no fashion house would ever accept.",
+    "rests_on": "70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Creators keep everything until 31 December 2026, then the split changes, so the most generous deal in games lasts about as long as an advent calendar.",
+    "rests_on": "creators keep all revenue minus processing until 31 December 2026"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "On this platform, selling someone a hat for their character earns you less than selling them a power-up: 50% on cosmetics against 70% on in-game purchases.",
+    "rests_on": "70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI builds the game, the creator keeps the money, and the platform keeps its fingers crossed until January.",
+    "rests_on": "creators keep all revenue minus processing until 31 December 2026"
+   }
+  ],
+  "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501": [
+   {
+    "lens": "series",
+    "text": "An AI song topped a TV chart show, and because it is not registered with KOMCA, nobody collects songwriting royalties through the society for it.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it"
+   },
+   {
+    "lens": "series",
+    "text": "The singer credited the people on stage with the real win; the royalty system, for its part, has no songwriter to pay.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most human moment of the night came from a singer correcting the scoreboard in one line: the real number one was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI-made song topped a TV chart show, and because it is not registered with the royalty society, its songwriter's cut of the win is exactly nothing.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI song won a K-pop chart show, and the human on stage had to remind everyone who the real number one was.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The winning song is not registered with KOMCA, so no songwriting royalties are paid through it. The number one song has nobody to pay for writing it.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it"
+   },
+   {
+    "lens": "funny",
+    "text": "The song won the trophy, and the songwriters won the right to watch it on TV.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it"
+   }
+  ],
+  "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12": [
+   {
+    "lens": "series",
+    "text": "Google is now giving website owners a number for how much traffic its AI search sends them, which turns a vague worry into something you can check.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "series",
+    "text": "The same company whose AI answers keep readers on the search page is the one handing publishers new tools to cope with it.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google is handing publishers new tools in the same week the headline describes their search traffic as drying up, like a gift of buckets during a drought.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Website owners have been asked to trust AI search for a while; now, \"finally\", they get to see the receipt.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's answer to traffic drying up is more tools for publishers, which is a bit like handing out new buckets in a drought.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline news is that Google will \"finally\" tell websites how much traffic its AI search sends them. The word doing the work is \"finally\".",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "funny",
+    "text": "After two years of falling traffic, publishers finally get a chart that shows exactly how far they fell.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\""
+   }
+  ],
+  "wed/ac2ae8cb-5212-46ca-aad8-acf37d49f99b": [
+   {
+    "lens": "series",
+    "text": "A film label has opened for AI-assisted work, and its first premiere names the tools on the credits: Google Veo and Flow.",
+    "rests_on": "the premiere of THE CREATOR by Kekoa Keliiaukai, made with Google Veo and Flow"
+   },
+   {
+    "lens": "series",
+    "text": "How it works now: an AI-made film gets a named director, a label and a premiere, the same scaffolding a film shot on cameras gets.",
+    "rests_on": "Planet Classroom launches DREAM//MADE, an AI-assisted film label"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The first premiere on a new AI-assisted film label is a film called THE CREATOR, a title that leaves the audience to decide who it is about.",
+    "rests_on": "the premiere of THE CREATOR by Kekoa Keliiaukai, made with Google Veo and Flow"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The first film on a new AI film label is called THE CREATOR, and it was made with tools called Veo and Flow. The title does a lot of heavy lifting about who the creator is.",
+    "rests_on": "the premiere of THE CREATOR by Kekoa Keliiaukai, made with Google Veo and Flow"
+   },
+   {
+    "lens": "funny",
+    "text": "He built four whole worlds and still had to fix the hands.",
+    "rests_on": "made with Google Veo and Flow"
+   }
+  ],
+  "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0": [
+   {
+    "lens": "series",
+    "text": "\"Human-made\" is now a label a publisher can earn, by having its articles and photos checked before they go out.",
+    "rests_on": "checks articles and photos before publication"
+   },
+   {
+    "lens": "series",
+    "text": "The checking service is half owned by the outlet it certifies, which is worth knowing when you read the stamp.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "News has reached the point where a trade magazine needs a joint venture and a pre-publication check to prove a person wrote it.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay that checks articles and photos before publication"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Being written by people is now a world first, which is quite a promotion for something every newspaper did by default for three centuries.",
+    "rests_on": "Press Gazette is the world's first verified human-made news outlet"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A news outlet now has a certificate saying humans wrote it, and it took a whole joint venture to issue it. Being made by a person is now a product feature with a business partner.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay that checks articles and photos before publication"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In 2026 a trade paper can claim a world first for being written by people, which is what every newspaper did for centuries.",
+    "rests_on": "Press Gazette is the world's first verified human-made news outlet"
+   },
+   {
+    "lens": "funny",
+    "text": "To prove no software touched the article, it is first sent through some software.",
+    "rests_on": "checks articles and photos before publication"
+   },
+   {
+    "lens": "series",
+    "text": "At Press Gazette a scanner now sits between the editor and the publish button: an article or photo that shows signs of AI manipulation cannot go out without an editorial override, and the badge on the page links to a certificate held by a venture Press Gazette half owns.",
+    "rests_on": "an editorial override is needed in order to publish an article or photo which shows signs of AI manipulation"
+   }
+  ],
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989": [
+   {
+    "lens": "series",
+    "text": "The biggest launch in entertainment came from a company saying AI had no part in it, which makes \"handcrafted\" a sales line as much as a description.",
+    "rests_on": "Strauss Zelnick said generative AI had \"zero part\" in it and its worlds are \"handcrafted\""
+   },
+   {
+    "lens": "series",
+    "text": "The claim is one executive's word; the evidence on offer is a sales figure, which shows people bought it, not how it was made.",
+    "rests_on": "GTA VI generated $3.79 billion in day-one sales"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The biggest selling point of the biggest launch in entertainment, after the crime and the cars, turned out to be the craft: worlds described by their maker as \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "$3.79 billion on day one, and the boss still made a point of adding how much of it came from generative AI: \"zero part\".",
+    "rests_on": "generative AI had \"zero part\" in it"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The biggest selling point of the biggest launch in history turned out to be something it did not use: generative AI had \"zero part\" in it.",
+    "rests_on": "generative AI had \"zero part\" in it"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "$3.79 billion in one day for worlds described as \"handcrafted\". Handmade now sells like a blockbuster, because it is one.",
+    "rests_on": "GTA VI generated $3.79 billion in day-one sales"
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive game ever made is now marketed on what it did not cost.",
+    "rests_on": "generative AI had \"zero part\" in it"
+   }
+  ],
+  "fri/73de974b-305f-46df-bc4d-815493173529": [
+   {
+    "lens": "series",
+    "text": "The model named an artist, and a historian describes what it did as triangulating, which is a modest word for a headline-sized claim.",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "series",
+    "text": "An attribution is a claim; the question for anyone in the arts is what evidence sits under the name the model gave.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An unsolved art mystery ended with a model naming a French viscount, giving the Vicomte de Chabot a late career boost he never asked for.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A historian's summary of the breakthrough is one word every detective novel already owns: the machine did not guess, it got to \"triangulate\".",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI model solved an art history mystery and named the Vicomte de Chabot as the artist, a nobleman getting his credit centuries late from a machine.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The historian's explanation of the breakthrough fits in one word: the machine was able to \"triangulate\", which is what researchers have always done, just faster.",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "funny",
+    "text": "Years of archive trips, solved by a footnote nobody had read, including possibly the person who wrote it.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist"
+   }
+  ],
+  "tue/royaltymap": [
+   {
+    "lens": "series",
+    "text": "The rules for registering AI songs at Korea's music rights society lasted 22 days, so a chart hit now sits outside the royalty map entirely.",
+    "rests_on": "KOMCA's AI registration rules lasted 22 days"
+   },
+   {
+    "lens": "series",
+    "text": "No lyricist, no composer, no arranger collects through the society on this song: three jobs, zero royalty lines.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The royalty society's rules for registering AI songs lasted 22 days, shorter than most songs spend in the charts.",
+    "rests_on": "KOMCA's AI registration rules lasted 22 days"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A chart-topping song with no lyricist, composer or arranger royalties is the rare hit where everyone in the credits is paid the same.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "No lyricist, composer or arranger royalties are paid through the society for this song: a hit with three empty credit lines.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society"
+   },
+   {
+    "lens": "funny",
+    "text": "The trophy is real; the royalty statement is a very short read.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society"
+   }
+  ],
+  "tue/siripay": [
+   {
+    "lens": "series",
+    "text": "The BBC and Sports Illustrated now share one pot of Apple money, so a sports desk and a public broadcaster are in the same split.",
+    "rests_on": "about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated"
+   },
+   {
+    "lens": "series",
+    "text": "A shared pool means each publisher's pay depends on the others in it, which is how a band splits a gig fee rather than how a writer gets paid per piece.",
+    "rests_on": "publishers are paid from a shared revenue pool"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Siri's new reading list runs from AP and the BBC to Sports Illustrated, so it can finally tell you the news and the score in the same breath.",
+    "rests_on": "about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Some of the world's biggest newsrooms are paid like a group of friends splitting a bill, from a shared revenue pool.",
+    "rests_on": "publishers are paid from a shared revenue pool"
+   },
+   {
+    "lens": "funny",
+    "text": "Twenty-five newsrooms, one jar, and nobody has seen the ladle.",
+    "rests_on": "publishers are paid from a shared revenue pool"
+   }
+  ],
+  "tue/sandboxsplit": [
+   {
+    "lens": "series",
+    "text": "Everything minus processing until New Year's Eve, then a 70/50 split: the generous part has a date on it.",
+    "rests_on": "all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "series",
+    "text": "The launch prize is a $20,000 game jam; after the free month, the house keeps half of every cosmetic sale.",
+    "rests_on": "a $20,000 game jam at launch"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Creators keep everything until 31 December, then hand over half of every cosmetic sale, so the cheapest New Year's resolution is selling hats early.",
+    "rests_on": "all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A digital outfit for your character earns its maker less than a power-up does: 50% of cosmetic sales against 70% of in-game purchases.",
+    "rests_on": "70% of in-game purchases and 50% of cosmetic sales"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI builds the game, and the platform builds the countdown to January.",
+    "rests_on": "all revenue minus processing until 31 December 2026"
+   }
+  ],
+  "tue/aiclicks": [
+   {
+    "lens": "series",
+    "text": "\"Finally\" is doing a lot of work: until now, sites could not see how many visitors AI search actually sent them.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most telling word in the story is \"finally\": website owners are being shown the number they have been asking about since AI search turned up.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The news is that website owners can now see how much traffic AI search \"actually\" sends them. That \"actually\" tells you nobody could see it before.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   },
+   {
+    "lens": "funny",
+    "text": "The chart you have been dreading now comes with its own colour.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\""
+   }
+  ],
+  "tue/handmadememe": [
+   {
+    "lens": "series",
+    "text": "\"Handcrafted\" used to describe furniture; now it is how the boss of a games company describes a whole open world.",
+    "rests_on": "its worlds are \"handcrafted\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A game about stealing cars now sells itself the way a farmers' market sells jam: \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The boast for a game with cars, guns and a whole city is the one you would find on a jar of jam at a farm shop: \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\""
+   },
+   {
+    "lens": "funny",
+    "text": "Handcrafted, by a studio of thousands, versus handcrafted, by one person and a font.",
+    "rests_on": "its worlds are \"handcrafted\""
+   }
+  ],
+  "thu/fourworlds": [
+   {
+    "lens": "series",
+    "text": "The film's tools are listed like a cast: Google Veo and Flow, alongside the director's name.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A film called THE CREATOR, made with Google's Veo and Flow, invites the credits question nobody has quite settled yet.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI-made film premiered under the title THE CREATOR, made with Google Veo and Flow, and the credits leave you to work out which creator it means.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow"
+   },
+   {
+    "lens": "funny",
+    "text": "Four worlds built, and the hardest part was still the hands.",
+    "rests_on": "made with Google Veo and Flow"
+   }
+  ],
+  "thu/humanstamp": [
+   {
+    "lens": "series",
+    "text": "A news outlet is now selling the fact that people made it, with a stamp to prove it, as if human were a new ingredient.",
+    "rests_on": "the world's first verified human-made news outlet"
+   },
+   {
+    "lens": "series",
+    "text": "The verifier is half owned by the verified, so the stamp's value rests on trusting that arrangement.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Writing the news yourself is now a certified world first, with a 50/50 joint venture to vouch for it.",
+    "rests_on": "the world's first verified human-made news outlet"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Being written by people is now a world first, like a dish that comes with a label saying it was cooked.",
+    "rests_on": "the world's first verified human-made news outlet"
+   },
+   {
+    "lens": "funny",
+    "text": "To prove no software touched it, the article goes through some software first.",
+    "rests_on": "the world's first verified human-made news outlet"
+   }
+  ],
+  "thu/handcrafted": [
+   {
+    "lens": "series",
+    "text": "The biggest entertainment launch in history came on day one, before anyone could argue about how it was made.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One video game took $3.79 billion in a single day and became the biggest entertainment launch in history, bigger than any film opening.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history"
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive game ever is marketed on what it did not cost.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history"
+   }
+  ],
+  "thu/archivefind": [
+   {
+    "lens": "series",
+    "text": "A historian's own word for what the AI did is \"triangulate\", the same thing researchers do with three sources and a lot of patience.",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Historians spent years on the mystery; the expert's verdict on the machine that cracked it was a surveyor's word, \"triangulate\".",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The historian's word for the AI's big feat is \"triangulate\", the method every archive researcher already uses, now done by a machine in minutes.",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   },
+   {
+    "lens": "funny",
+    "text": "Solved by a footnote that possibly nobody, including its author, had reread.",
+    "rests_on": "\"What AI was able to do is triangulate\""
+   }
+  ],
+  "thu/realnumberone": [
+   {
+    "lens": "series",
+    "text": "After an AI song won, a singer named the real winners: the people who actually stood on the stage.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI song won the chart show, and a singer settled the result in one line of his own: the real number one was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI song topped the show, and a singer had to post that the real number one that day was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   },
+   {
+    "lens": "funny",
+    "text": "Tonight's live music show was won by something that has never been live.",
+    "rests_on": "\"The real number one today was the singers on stage\""
+   }
+  ]
+ },
+ "obvious": [
+  "Apple pays news publishers for Siri answers",
+  "The Sandbox launches an AI game builder for creators",
+  "An AI song wins a K-pop TV chart show",
+  "Google adds AI search traffic reports for publishers",
+  "A new label premieres an AI-assisted film",
+  "Press Gazette launches a human-made badge",
+  "GTA VI breaks sales records and says it used no AI",
+  "OpenAI's model solves an art history mystery",
+  "AI is changing who gets paid for creative work",
+  "Creators should learn AI tools or fall behind"
+ ],
+ "pooled": {
+  "mon/66ccefa3-6734-4930-8918-397820ff5c53": [
+   {
+    "lens": "own",
+    "text": "Apple has signed about 25 publishers, from the BBC to Sports Illustrated, so Siri can answer news questions with their reporting, and reports say they are paid from one shared revenue pool.",
+    "rests_on": "TechCrunch, 30 Nov 2026: Apple struck deals with about 25 news publishers for Siri, and The Information reported they are paid from a shared revenue pool.",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#494fd521b4d4",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Apple is paying for the news Siri reads out, but the money comes from one shared pot, so a publisher's cheque depends on how the whole pot is split, not just on its own stories.",
+    "rests_on": "they are paid from a shared revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#ba4edf339895",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "About 25 publishers signed. For anyone selling creative work to an AI company, that is a market that pays a club rather than a market that pays per piece.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#ed43db4212ee",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Apple has signed up about 25 newsrooms to make Siri smarter, and they all share one pot of money, so every publisher is now quietly hoping the others write less.",
+    "rests_on": "they are paid from a shared revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#922777a054a4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "It took about 25 news publishers to help Siri answer a question, which is roughly one per thing Siri has ever misheard.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#706648363b33",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple made Siri more useful by signing about 25 newsrooms, then put them all in one shared pot of money. It works like a tip jar, except the customers are the news.",
+    "rests_on": "they are paid from a shared revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#304baa027578",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "About 25 rival publishers, who compete for every reader all day, now split the same revenue pool every time Siri answers a question.",
+    "rests_on": "Apple struck deals with about 25 news publishers for Siri",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#0f434264ef68",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Twenty-five newsrooms, one pot, and a voice assistant holding the ladle.",
+    "rests_on": "they are paid from a shared revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#804d14d08680",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "What the abbot owes the house A second lesson from monastic orders is accountability. The abbot held the common purse, and the Rule made him answer for every distribution, in this life and the next. The angle turns that onto the holder of the pot. If Apple holds one shared pool for about 25 publishers, the piece asks what account the holder gives to the members. It lists the kinds of accounting a steward of a common purse has historically owed, then asks readers which of these the reported deal mentions. The answer the story supports is none so far.",
+    "rests_on": null,
+    "run_id": "1705949223",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#a67a399ca567",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The entry form that does not exist yet Imagine the pot at 1,000 times its size, roughly 25,000 publishers. Deal-by-deal signing would collapse at that scale, so a pot that size would need a published entry rule. That thought experiment shows the real gap at today's scale: the story names about 25 signed publishers and gives no public criteria for joining. The angle drafts the entry form that would have to exist, field by field, and invites small arts, music and local sports titles to test themselves against it.",
+    "rests_on": null,
+    "run_id": "1705949223",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#615b79e3db91",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Is a theatre review news? At 1,000 times the scale, a pot for spoken AI answers would have to decide which kinds of writing count. That turns the boundary of 'news' into the main question. The story says the deals let Siri answer news questions. For arts magazines, music titles and culture desks, the angle asks whether reviews, listings, previews and interviews fall inside that word. It frames the question for culture editors without claiming an answer the story does not give.",
+    "rests_on": null,
+    "run_id": "1705949223",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#d7f97a09f1d0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501": [
+   {
+    "lens": "own",
+    "text": "A song made with Suno won SBS Inkigayo on 29 November, and because Korea's royalty society will not register AI work, no songwriting royalties flow through it while the label is still paid.",
+    "rests_on": "AFP, 1 Dec 2026, quoting singer Kim Jaejoong after the win: \"The real number one today was the singers on stage\"; TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no songwriting royalties are paid through it.",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#aba87a29f065",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI song topped a TV chart show, and because it is not registered with KOMCA, nobody collects songwriting royalties through the society for it.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#09a2a5f34c16",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The singer credited the people on stage with the real win; the royalty system, for its part, has no songwriter to pay.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#f4c90366195d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most human moment of the night came from a singer correcting the scoreboard in one line: the real number one was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#215bd1b299a5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI-made song topped a TV chart show, and because it is not registered with the royalty society, its songwriter's cut of the win is exactly nothing.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#eedd4bdd3f3c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI song won a K-pop chart show, and the human on stage had to remind everyone who the real number one was.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#468ea025c608",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The winning song is not registered with KOMCA, so no songwriting royalties are paid through it. The number one song has nobody to pay for writing it.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#c2ddf9b745c2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The song won the trophy, and the songwriters won the right to watch it on TV.",
+    "rests_on": "the song is not registered with KOMCA, so no songwriting royalties are paid through it",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#7f7fdb98ccda",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The 22 days as the story Drop the money and the trophy and tell only the registration attempt: 22 days of trying, then a refusal. Label managers and publishers plan release calendars, so a fixed 22-day span gives them a planning number they can lay over their own schedule. The piece asks one question: what would your release plan have looked like if you had known on day one how day 22 would end?",
+    "rests_on": null,
+    "run_id": "492253603",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#a2dad4313520",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The building with no water meter At city scale, a collecting society works like the meter system on a utility: water still reaches a building without a meter, it just goes unmeasured. The song reached a national TV stage, and the distribution pipe had a meter that paid the label, while the society pipe had none for the songwriting. Drawing the song as one building with two pipes, one metered and one not, makes the gap readable to a venue owner or promoter in seconds.",
+    "rests_on": null,
+    "run_id": "492253603",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#a5ecb68a154a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Dead stones still sit on the board In Go, a stone can look alive during play but is removed only at the final count, so the score is settled after the game ends. The win was the game, and the royalty count is the scoring phase, where the songwriting share comes up empty through the society. The angle tells creators to judge an AI-made release by the count, not by the board position on the night.",
+    "rests_on": null,
+    "run_id": "492253603",
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#746484592789",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12": [
+   {
+    "lens": "own",
+    "text": "Google's Search Console now reports clicks from AI search, plus channel reports for YouTube, Instagram, TikTok and X, as publishers' Google traffic keeps falling.",
+    "rests_on": "TechCrunch, 1 Dec 2026: Google expanded its tools for publishers \"as search traffic dries up\"; The Decoder, 1 Dec 2026: Google is \"finally showing website owners how much traffic AI-powered search actually sends them\".",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#0576ef0114e4",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Google is now giving website owners a number for how much traffic its AI search sends them, which turns a vague worry into something you can check.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#fcab66c80f53",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The same company whose AI answers keep readers on the search page is the one handing publishers new tools to cope with it.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#d0bea4d478a9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google is handing publishers new tools in the same week the headline describes their search traffic as drying up, like a gift of buckets during a drought.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#2f98520ef4bc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Website owners have been asked to trust AI search for a while; now, \"finally\", they get to see the receipt.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#d6a7de8b1fa8",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's answer to traffic drying up is more tools for publishers, which is a bit like handing out new buckets in a drought.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#3ea9aad31685",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline news is that Google will \"finally\" tell websites how much traffic its AI search sends them. The word doing the work is \"finally\".",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#8f487d03ecf8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "After two years of falling traffic, publishers finally get a chart that shows exactly how far they fell.",
+    "rests_on": "Google expanded its tools for publishers \"as search traffic dries up\"",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#257e78bc830b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A redemption window for every page A pawn shop gives every item a fixed window. If nobody redeems it, the item changes status. Treat each new evergreen page the same way. It gets a set period to earn AI search clicks. If it earns none, it moves out of the open site into a member area, a newsletter archive or a paid back catalogue, where it stops working for free.",
+    "rests_on": null,
+    "run_id": "1853726261",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#ea30fda7e5c9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The Monday door count Under the seven-year-old rule the whole report becomes one sentence: did Google's robot send anyone to our door this week? A gallery, theatre or club adds that one number to the Monday meeting, written next to box office or footfall. Nobody reads a dashboard. The number lives beside the counts the room already cares about, so a falling line gets noticed by people who make the calls.",
+    "rests_on": null,
+    "run_id": "1853726261",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#30d814db7868",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Price evergreen commissions by what AI sends back By 2100 no editor commissions a piece without knowing what that kind of work typically returns in visitors. Commissioning budgets carry a measured return line. The first version today: an arts or sports desk sorts its past pieces into types, such as explainers, reviews, previews and profiles, and records the AI clicks each type earned. Before approving a new evergreen explainer, the editor checks that line and either cuts the fee or changes the format.",
+    "rests_on": null,
+    "run_id": "1853726261",
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#80d9c2faf35f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0": [
+   {
+    "lens": "own",
+    "text": "Press Gazette, a trade publisher for journalists, now runs its articles and photos through a check before publishing and shows a verified human-made badge, through Made By Humans, a venture it half owns.",
+    "rests_on": "Press Gazette, 24 Nov 2026: Press Gazette is the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay that checks articles and photos before publication.",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#77b66f68a93d",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "\"Human-made\" is now a label a publisher can earn, by having its articles and photos checked before they go out.",
+    "rests_on": "checks articles and photos before publication",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#6e5080742347",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The checking service is half owned by the outlet it certifies, which is worth knowing when you read the stamp.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#9d2846a0d0b2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "News has reached the point where a trade magazine needs a joint venture and a pre-publication check to prove a person wrote it.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay that checks articles and photos before publication",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#488a2a1a6820",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Being written by people is now a world first, which is quite a promotion for something every newspaper did by default for three centuries.",
+    "rests_on": "Press Gazette is the world's first verified human-made news outlet",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#2c4a6188a357",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A news outlet now has a certificate saying humans wrote it, and it took a whole joint venture to issue it. Being made by a person is now a product feature with a business partner.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay that checks articles and photos before publication",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#a54a1f1bdf14",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In 2026 a trade paper can claim a world first for being written by people, which is what every newspaper did for centuries.",
+    "rests_on": "Press Gazette is the world's first verified human-made news outlet",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#3b2e63b3719b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "To prove no software touched the article, it is first sent through some software.",
+    "rests_on": "checks articles and photos before publication",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#72aca95b31ba",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "In 2050 the drafts are the proof Picture a 2050 where human work is shown by the trail left while making it, and people find it quaint that the 2020s checked the finished article and photo at a gate. The first version that could ship today is modest: keep the drafts, outtakes and contact sheets for each piece alongside whatever check is run. The angle uses the Press Gazette check as the starting point and asks what record of making your team already throws away.",
+    "rests_on": null,
+    "run_id": "2085783921",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#77001b7eb2f1",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The ticket belongs to the item, not the person A pawn shop issues a ticket for one specific object and does not vouch for the customer. The story says the same thing about this check: articles and photos are checked, not reporters or photographers. The angle tells commissioners and agents that a trusted freelancer's next piece has to be checked from scratch like any other, because the stamp attaches to the work.",
+    "rests_on": null,
+    "run_id": "2085783921",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#a1cfae52730a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The stencil before the needle Tattoo artists put a stencil on the skin and get the client's sign-off before the needle touches, because ink cannot be undone. Publication is the media version of ink, and the story places its check at that same point, before release. The angle asks creative leads to name the one irreversible moment in their own pipeline, such as a master sent to distribution, a trailer dropped or a photo filed to wires. Proof is worth most just before that moment.",
+    "rests_on": null,
+    "run_id": "2085783921",
+    "id": "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0#578914554c14",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989": [
+   {
+    "lens": "own",
+    "text": "GTA VI made an estimated $3.79 billion on day one, and its maker's chief executive says generative AI had zero part in it, while almost half of new Steam games disclose using AI.",
+    "rests_on": "PocketGamer.biz, 23 Nov 2026: GTA VI generated $3.79 billion in day-one sales; RNZ, 27 Nov 2026: Take-Two's Strauss Zelnick said generative AI had \"zero part\" in it and its worlds are \"handcrafted\".",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#78cf6d7b2d72",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The biggest launch in entertainment came from a company saying AI had no part in it, which makes \"handcrafted\" a sales line as much as a description.",
+    "rests_on": "Strauss Zelnick said generative AI had \"zero part\" in it and its worlds are \"handcrafted\"",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#889c9b617051",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim is one executive's word; the evidence on offer is a sales figure, which shows people bought it, not how it was made.",
+    "rests_on": "GTA VI generated $3.79 billion in day-one sales",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#37a8409ddd4a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The biggest selling point of the biggest launch in entertainment, after the crime and the cars, turned out to be the craft: worlds described by their maker as \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\"",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#c801b18aa2f9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "$3.79 billion on day one, and the boss still made a point of adding how much of it came from generative AI: \"zero part\".",
+    "rests_on": "generative AI had \"zero part\" in it",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#2798c0a52d11",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The biggest selling point of the biggest launch in history turned out to be something it did not use: generative AI had \"zero part\" in it.",
+    "rests_on": "generative AI had \"zero part\" in it",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#c3d9fc9cb30d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "$3.79 billion in one day for worlds described as \"handcrafted\". Handmade now sells like a blockbuster, because it is one.",
+    "rests_on": "GTA VI generated $3.79 billion in day-one sales",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#94f55f27e997",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive game ever made is now marketed on what it did not cost.",
+    "rests_on": "generative AI had \"zero part\" in it",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#794f7e33674e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The story template: a record plus a refusal The piece works because it pairs a giant number with something deliberately not used, which is why the line about marketing the most expensive game on what it did not cost lands. Sports, music and media writers can use the same two-part frame for their own subjects: the result, then the tool or shortcut that was declined. Absence gives the number a character it would not have alone.",
+    "rests_on": null,
+    "run_id": "842090694",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#cb230326b939",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Zero is the only number that can be broken Zelnick did not say 'little' or 'mostly handmade', he said 'zero part'. An absolute claim stays true only until a single counterexample appears, so stating it is like posting a bond: the bigger the launch, the more people motivated to find the exception. The angle is that the claim's credibility comes from how easily one leak would destroy it, which turns the risk of exposure into the thing that makes the statement worth believing.",
+    "rests_on": null,
+    "run_id": "842090694",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#b430ac40ea65",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Nobody quoted says no-AI caused the sales The story is two separately sourced facts from two outlets: a sales figure and a CEO statement about how the game was made. Neither source, as quoted, says the absence of AI drove the $3.79 billion. The angle for editors and commissioners is that the causal link is built by commentators stitching two reports together, and the 'bragged' headline is the stitch.",
+    "rests_on": null,
+    "run_id": "842090694",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#0504c44dd9e2",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/73de974b-305f-46df-bc4d-815493173529": [
+   {
+    "lens": "own",
+    "text": "The AI company OpenAI's GPT-6.2 Astra named the artist of an anonymous 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis, and the historian who had searched for years confirmed it.",
+    "rests_on": "TechCrunch, 30 Nov 2026: the model named the Vicomte de Chabot as the artist; Mark Humphries: \"What AI was able to do is triangulate\".",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#54ea7e099b78",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The model named an artist, and a historian describes what it did as triangulating, which is a modest word for a headline-sized claim.",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#b49d06a7f2b8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An attribution is a claim; the question for anyone in the arts is what evidence sits under the name the model gave.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#8195ae67c064",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An unsolved art mystery ended with a model naming a French viscount, giving the Vicomte de Chabot a late career boost he never asked for.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#dfe03154c49e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A historian's summary of the breakthrough is one word every detective novel already owns: the machine did not guess, it got to \"triangulate\".",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#d1b5f94e27a4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI model solved an art history mystery and named the Vicomte de Chabot as the artist, a nobleman getting his credit centuries late from a machine.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#451a7f940793",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The historian's explanation of the breakthrough fits in one word: the machine was able to \"triangulate\", which is what researchers have always done, just faster.",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#28f3c8235d48",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Years of archive trips, solved by a footnote nobody had read, including possibly the person who wrote it.",
+    "rests_on": "the model named the Vicomte de Chabot as the artist",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#c5ca026746e9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A recurring 'Twenty-Minute Mysteries' segment built on audience questions A broadcaster, club channel or music magazine runs a regular slot. Fans submit a long-unsolved question about their own field, a model gets about 20 minutes, and a named expert then checks the lead on air or in print. The Chabot case is the pilot episode. The fixed time box and the public check give the segment a shape fans can follow and come back to.",
+    "rests_on": null,
+    "run_id": "1901444488",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#0ff9d2420976",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Anonymity is now something you can lose by accident Picture this at the scale of a billion people asking models the same kind of question. If an anonymous 1808 work can be attributed from one footnote in about 20 minutes, then ghostwriters, pseudonymous artists, uncredited co-writers and anonymous designers could all be identified from stray written traces. The angle tells talent managers, publishers and artists who rely on anonymity to treat any written mention of a real name as a possible leak.",
+    "rests_on": null,
+    "run_id": "1901444488",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#0106355ef3a7",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A collaboration between two people who never met Fungal hyphae from separate networks fuse when they touch, a process called anastomosis, and after that they share resources. The thesis author in 2014 and the historian searching for years were two separate strands that never touched, and the model was the point where they fused. The angle tells the story as a two-hander between them, with the machine as the junction, which suits podcast and documentary producers who need human characters.",
+    "rests_on": null,
+    "run_id": "1901444488",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#de02425ab20b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "tue/royaltymap": [
+   {
+    "lens": "own",
+    "text": "The trophy is real; the royalty statement is a very short read.",
+    "rests_on": "TopStarNews, 27 Nov 2026: the song is not registered with KOMCA, so no lyricist, composer or arranger royalties are paid through the society; KOMCA's AI registration rules lasted 22 days.",
+    "id": "tue/royaltymap#fdcc7953d374",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The rules for registering AI songs at Korea's music rights society lasted 22 days, so a chart hit now sits outside the royalty map entirely.",
+    "rests_on": "KOMCA's AI registration rules lasted 22 days",
+    "id": "tue/royaltymap#63956b72cea8",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "No lyricist, no composer, no arranger collects through the society on this song: three jobs, zero royalty lines.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society",
+    "id": "tue/royaltymap#5e367eb8bd75",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The royalty society's rules for registering AI songs lasted 22 days, shorter than most songs spend in the charts.",
+    "rests_on": "KOMCA's AI registration rules lasted 22 days",
+    "id": "tue/royaltymap#83ad047cefb3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A chart-topping song with no lyricist, composer or arranger royalties is the rare hit where everyone in the credits is paid the same.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society",
+    "id": "tue/royaltymap#bd32fca779c2",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "No lyricist, composer or arranger royalties are paid through the society for this song: a hit with three empty credit lines.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society",
+    "id": "tue/royaltymap#fd21d47f3415",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The trophy is real; the royalty statement is a very short read.",
+    "rests_on": "no lyricist, composer or arranger royalties are paid through the society",
+    "id": "tue/royaltymap#28059a1d97d2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/siripay": [
+   {
+    "lens": "own",
+    "text": "Twenty-five newsrooms, one jar, and nobody has seen the ladle.",
+    "rests_on": "TechCrunch, 30 Nov 2026: about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated; publishers are paid from a shared revenue pool, The Information reported.",
+    "id": "tue/siripay#a35e3b9444da",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The BBC and Sports Illustrated now share one pot of Apple money, so a sports desk and a public broadcaster are in the same split.",
+    "rests_on": "about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated",
+    "id": "tue/siripay#251af2579e64",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A shared pool means each publisher's pay depends on the others in it, which is how a band splits a gig fee rather than how a writer gets paid per piece.",
+    "rests_on": "publishers are paid from a shared revenue pool",
+    "id": "tue/siripay#5c0afdf7114c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Siri's new reading list runs from AP and the BBC to Sports Illustrated, so it can finally tell you the news and the score in the same breath.",
+    "rests_on": "about 25 publishers including AP, the BBC, CNN, The Guardian and Sports Illustrated",
+    "id": "tue/siripay#38b9f7442744",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Some of the world's biggest newsrooms are paid like a group of friends splitting a bill, from a shared revenue pool.",
+    "rests_on": "publishers are paid from a shared revenue pool",
+    "id": "tue/siripay#70d72465b72b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Twenty-five newsrooms, one jar, and nobody has seen the ladle.",
+    "rests_on": "publishers are paid from a shared revenue pool",
+    "id": "tue/siripay#360f81503645",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/sandboxsplit": [
+   {
+    "lens": "own",
+    "text": "The AI builds the game, and the platform builds the countdown to January.",
+    "rests_on": "PocketGamer.biz, 1 Dec 2026: all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales; a $20,000 game jam at launch.",
+    "id": "tue/sandboxsplit#a1147010bba1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Everything minus processing until New Year's Eve, then a 70/50 split: the generous part has a date on it.",
+    "rests_on": "all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales",
+    "id": "tue/sandboxsplit#7dfd4e357eb3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The launch prize is a $20,000 game jam; after the free month, the house keeps half of every cosmetic sale.",
+    "rests_on": "a $20,000 game jam at launch",
+    "id": "tue/sandboxsplit#7680ceb256c6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Creators keep everything until 31 December, then hand over half of every cosmetic sale, so the cheapest New Year's resolution is selling hats early.",
+    "rests_on": "all revenue minus processing until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales",
+    "id": "tue/sandboxsplit#2a4139cf164f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A digital outfit for your character earns its maker less than a power-up does: 50% of cosmetic sales against 70% of in-game purchases.",
+    "rests_on": "70% of in-game purchases and 50% of cosmetic sales",
+    "id": "tue/sandboxsplit#d0ff1f5603ad",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI builds the game, and the platform builds the countdown to January.",
+    "rests_on": "all revenue minus processing until 31 December 2026",
+    "id": "tue/sandboxsplit#29783e5eb170",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/aiclicks": [
+   {
+    "lens": "own",
+    "text": "The chart you have been dreading now comes with its own colour.",
+    "rests_on": "The Decoder, 1 Dec 2026: Google is \"finally showing website owners how much traffic AI-powered search actually sends them\".",
+    "id": "tue/aiclicks#554c16d7042c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "\"Finally\" is doing a lot of work: until now, sites could not see how many visitors AI search actually sent them.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "tue/aiclicks#12428954d8d3",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most telling word in the story is \"finally\": website owners are being shown the number they have been asking about since AI search turned up.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "tue/aiclicks#57b226b8ec74",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The news is that website owners can now see how much traffic AI search \"actually\" sends them. That \"actually\" tells you nobody could see it before.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "tue/aiclicks#c4a7850d706b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The chart you have been dreading now comes with its own colour.",
+    "rests_on": "Google is \"finally showing website owners how much traffic AI-powered search actually sends them\"",
+    "id": "tue/aiclicks#57f322f7a8f1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/handmadememe": [
+   {
+    "lens": "own",
+    "text": "Handcrafted, by a studio of thousands, versus handcrafted, by one person and a font.",
+    "rests_on": "RNZ, 27 Nov 2026: Zelnick said generative AI had \"zero part\" in GTA VI and its worlds are \"handcrafted\".",
+    "id": "tue/handmadememe#eb601032be53",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "\"Handcrafted\" used to describe furniture; now it is how the boss of a games company describes a whole open world.",
+    "rests_on": "its worlds are \"handcrafted\"",
+    "id": "tue/handmadememe#38f222e58eff",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A game about stealing cars now sells itself the way a farmers' market sells jam: \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\"",
+    "id": "tue/handmadememe#0e6e4c153546",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The boast for a game with cars, guns and a whole city is the one you would find on a jar of jam at a farm shop: \"handcrafted\".",
+    "rests_on": "its worlds are \"handcrafted\"",
+    "id": "tue/handmadememe#0ec2af0aba12",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Handcrafted, by a studio of thousands, versus handcrafted, by one person and a font.",
+    "rests_on": "its worlds are \"handcrafted\"",
+    "id": "tue/handmadememe#07744a4d8f0b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplisiteasy": [
+   {
+    "lens": "own",
+    "text": "A songwriter reading the royalty rules for an AI hit, one flat no at a time.",
+    "rests_on": null,
+    "id": "tue/tplisiteasy#5da7c4247390",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplhailmary": [
+   {
+    "lens": "own",
+    "text": "A studio's AI announcement meeting its own players.",
+    "rests_on": null,
+    "id": "tue/tplhailmary#ef2252c50e5b",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplspeedupset": [
+   {
+    "lens": "own",
+    "text": "A publisher opening the new AI clicks report.",
+    "rests_on": null,
+    "id": "tue/tplspeedupset#413b9b410a52",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/fourworlds": [
+   {
+    "lens": "own",
+    "text": "Four worlds built, and the hardest part was still the hands.",
+    "rests_on": "PR Newswire, 1 Dec 2026: THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow.",
+    "id": "thu/fourworlds#d8fbe5060155",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The film's tools are listed like a cast: Google Veo and Flow, alongside the director's name.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow",
+    "id": "thu/fourworlds#c5366ae798d0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A film called THE CREATOR, made with Google's Veo and Flow, invites the credits question nobody has quite settled yet.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow",
+    "id": "thu/fourworlds#4f28e1343e3b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI-made film premiered under the title THE CREATOR, made with Google Veo and Flow, and the credits leave you to work out which creator it means.",
+    "rests_on": "THE CREATOR by Kekoa Keliiaukai premiered on DREAM//MADE, made with Google Veo and Flow",
+    "id": "thu/fourworlds#567ea047ea5a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Four worlds built, and the hardest part was still the hands.",
+    "rests_on": "made with Google Veo and Flow",
+    "id": "thu/fourworlds#e724303013d7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/humanstamp": [
+   {
+    "lens": "own",
+    "text": "To prove no software touched it, the article goes through some software first.",
+    "rests_on": "Press Gazette, 24 Nov 2026: the world's first verified human-made news outlet, through Made By Humans, a 50/50 joint venture with Flip-Pay.",
+    "id": "thu/humanstamp#86d76ad4e83b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A news outlet is now selling the fact that people made it, with a stamp to prove it, as if human were a new ingredient.",
+    "rests_on": "the world's first verified human-made news outlet",
+    "id": "thu/humanstamp#6078362e487c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The verifier is half owned by the verified, so the stamp's value rests on trusting that arrangement.",
+    "rests_on": "a 50/50 joint venture with Flip-Pay",
+    "id": "thu/humanstamp#e311db88d659",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Writing the news yourself is now a certified world first, with a 50/50 joint venture to vouch for it.",
+    "rests_on": "the world's first verified human-made news outlet",
+    "id": "thu/humanstamp#c3b688bd36c3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Being written by people is now a world first, like a dish that comes with a label saying it was cooked.",
+    "rests_on": "the world's first verified human-made news outlet",
+    "id": "thu/humanstamp#256117aa9fb2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "To prove no software touched it, the article goes through some software first.",
+    "rests_on": "the world's first verified human-made news outlet",
+    "id": "thu/humanstamp#2260236a0c57",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/handcrafted": [
+   {
+    "lens": "own",
+    "text": "The most expensive game ever is marketed on what it did not cost.",
+    "rests_on": "PocketGamer.biz, 23 Nov 2026: $3.79 billion in day-one sales, the biggest entertainment launch in history.",
+    "id": "thu/handcrafted#fc8426206557",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The biggest entertainment launch in history came on day one, before anyone could argue about how it was made.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history",
+    "id": "thu/handcrafted#d92905dffad3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One video game took $3.79 billion in a single day and became the biggest entertainment launch in history, bigger than any film opening.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history",
+    "id": "thu/handcrafted#17830d301b28",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive game ever is marketed on what it did not cost.",
+    "rests_on": "$3.79 billion in day-one sales, the biggest entertainment launch in history",
+    "id": "thu/handcrafted#2f1cdb20db19",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/archivefind": [
+   {
+    "lens": "own",
+    "text": "Solved by a footnote that possibly nobody, including its author, had reread.",
+    "rests_on": "TechCrunch, 30 Nov 2026: Mark Humphries said \"What AI was able to do is triangulate\".",
+    "id": "thu/archivefind#58e6edf60582",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A historian's own word for what the AI did is \"triangulate\", the same thing researchers do with three sources and a lot of patience.",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "thu/archivefind#c6066c0dc76e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Historians spent years on the mystery; the expert's verdict on the machine that cracked it was a surveyor's word, \"triangulate\".",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "thu/archivefind#bf53f5922e68",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The historian's word for the AI's big feat is \"triangulate\", the method every archive researcher already uses, now done by a machine in minutes.",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "thu/archivefind#bf39f8bfaba8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Solved by a footnote that possibly nobody, including its author, had reread.",
+    "rests_on": "\"What AI was able to do is triangulate\"",
+    "id": "thu/archivefind#a33f4f7e2508",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/realnumberone": [
+   {
+    "lens": "own",
+    "text": "Tonight's live music show was won by something that has never been live.",
+    "rests_on": "AFP, 1 Dec 2026: Kim Jaejoong posted \"The real number one today was the singers on stage\"",
+    "id": "thu/realnumberone#55ee51c5b0cb",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "After an AI song won, a singer named the real winners: the people who actually stood on the stage.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "thu/realnumberone#f94267da12fe",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI song won the chart show, and a singer settled the result in one line of his own: the real number one was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "thu/realnumberone#edbacb9eaccf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI song topped the show, and a singer had to post that the real number one that day was the people on stage.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "thu/realnumberone#2aeaf3326b93",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Tonight's live music show was won by something that has never been live.",
+    "rests_on": "\"The real number one today was the singers on stage\"",
+    "id": "thu/realnumberone#398303a80247",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplhamster": [
+   {
+    "lens": "own",
+    "text": "An AI model reading every author's thesis and every songwriter's lyrics, one footnote at a time.",
+    "rests_on": null,
+    "id": "thu/tplhamster#c7fddb640a27",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/tplthisgood": [
+   {
+    "lens": "own",
+    "text": "A filmmaker watching a four-world film one person made, and finding it good.",
+    "rests_on": null,
+    "id": "thu/tplthisgood#9b537969679a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/tplpowers": [
+   {
+    "lens": "own",
+    "text": "Every AI launch event, as seen by a working songwriter.",
+    "rests_on": null,
+    "id": "thu/tplpowers#15eddb9935cb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "A singer finally found a duet partner who never asks for a bigger dressing room: herself.",
+    "rests_on": null,
+    "id": "sat/goodnews#4c752f009ca5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/smallteams": [
+   {
+    "lens": "own",
+    "text": "The AI made the tiles; the developer still argued with it about the colour of grass.",
+    "rests_on": null,
+    "id": "sat/smallteams#e2fbf5db9d31",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/stagework": [
+   {
+    "lens": "own",
+    "text": "The AI learned the choreography in a second and still cannot take a bow.",
+    "rests_on": null,
+    "id": "sat/stagework#2d9c81e55b00",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/toolmakers": [
+   {
+    "lens": "own",
+    "text": "The tool saved her six hours, and she spent four of them choosing a font.",
+    "rests_on": null,
+    "id": "sat/toolmakers#dff6bbba6c7a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/hyperbaroque": [
+   {
+    "lens": "own",
+    "text": "The internet called it slop; the illustrators called it a price list.",
+    "rests_on": null,
+    "id": "sat/hyperbaroque#04e19ebfca95",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ "unread": [],
+ "at": "2026-12-02T09:02:20+00:00"
+}

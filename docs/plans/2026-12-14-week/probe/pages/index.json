@@ -1,0 +1,161 @@
+{
+  "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/": {
+    "file": "pocketgamer-sandbox-studio.txt"
+  },
+  "https://pressgazette.co.uk/news/press-gazette-is-worlds-first-verified-human-made-news-outlet/": {
+    "file": "pg-human-made.txt"
+  },
+  "https://pressgazette.co.uk/news/named-50-experts-and-linked-brands-publishers-should-treat-with-caution/": {
+    "file": "pg-fake-experts.txt"
+  },
+  "https://madebyhumans.press/": {
+    "unreadable": "Cloudflare challenge, HTTP 403"
+  },
+  "https://madebyhumans.press/verify/e46fcfabf6626f0cad95d4144121b2e93aea9b08d966d222a4edcfe815e4465a": {
+    "unreadable": "Cloudflare challenge, HTTP 403"
+  },
+  "https://www.prnewswire.com/news-releases/planet-classroom-launches-dreammade-a-new-ai-assisted-film-label-with-premiere-of-the-creator-302953475.html": {
+    "file": "prn-dreammade.txt"
+  },
+  "https://global.topstarnews.net/en/articleView.html?idxno=16287778": {
+    "file": "topstarnews-meomuru-komca.txt"
+  },
+  "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger": {
+    "file": "philstar-afp-ai-kpop-inkigayo.txt"
+  },
+  "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/": {
+    "file": "techcrunch-apple-siri-publishers.txt"
+  },
+  "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/": {
+    "file": "pressgazette-ai-deals-roundup.txt"
+  },
+  "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/": {
+    "file": "apple-newsroom-siri-news-partnerships.txt"
+  },
+  "https://www.theinformation.com/briefings/apple-pays-publishers-revenue-pool-improve-siri-ai-news-answers": {
+    "unreadable": "403, paywalled"
+  },
+  "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/": {
+    "file": "techcrunch-google-publisher-tools.txt"
+  },
+  "https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/": {
+    "file": "decoder-google-ai-search-traffic.txt"
+  },
+  "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights": {
+    "file": "google-search-central-ai-insights.txt"
+  },
+  "https://www.axios.com/2026/07/31/google-search-publishers-seo-geo-llms-ai": {
+    "unreadable": "403 blocked by the site"
+  },
+  "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/": {
+    "file": "pocketgamer-gta6-day-one.txt"
+  },
+  "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want": {
+    "file": "rnz-gta6-handcrafted.txt"
+  },
+  "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records": {
+    "file": "take2-gta6-release.txt"
+  },
+  "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6": {
+    "file": "gi-zelnick-genai.txt"
+  },
+  "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/": {
+    "file": "cnet-steam-ai-half.txt"
+  },
+  "https://www.reddit.com/r/Steam/comments/1xlexwi/almost_half_of_the_games_released_on_steam_in/": {
+    "unreadable": "Reddit returned 403 blocked"
+  },
+  "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/": {
+    "file": "techcrunch-astra-sketchbook.txt"
+  },
+  "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/": {
+    "file": "decoder-astra-archive-find.txt"
+  },
+  "https://etheses.whiterose.ac.uk/id/eprint/8254/": {
+    "file": "whiterose-reboul-thesis.txt"
+  },
+  "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical": {
+    "unreadable": "403, bot challenge page"
+  },
+  "https://collections.library.yale.edu/catalog/32369099": {
+    "unreadable": "empty 202 response"
+  },
+  "https://thenextweb.com/news/take-two-gta6-no-generative-ai-handcrafted": {
+    "file": "tnw-take2-handcrafted.txt"
+  },
+  "https://www.gamesradar.com/games/grand-theft-auto/their-worlds-are-handcrafted-gta-6-owner-says-generative-ai-has-zero-part-in-what-rockstar-games-is-building-despite-take-two-boss-being-enthusiastic-about-ai-in-game-development": {
+    "file": "gamesradar-zelnick-handcrafted.txt"
+  },
+  "https://www.techspot.com/news/111193-take-two-ceo-company-embracing-generative-ai-but.html": {
+    "file": "techspot-zelnick-genai.txt"
+  },
+  "https://egamers.io/the-sandbox-spent-three-years-rebuilding-its-editor-and-aimed-it-at-unity-pros-not-no-code-creators/": {
+    "file": "egamers-sandbox-studio.txt"
+  },
+  "https://cryptobriefing.com/sandbox-ai-game-engine-studio-launch/": {
+    "file": "cryptobriefing-sandbox-studio.txt"
+  },
+  "https://playtoearn.com/news/the-sandbox-launches-ai-game-engine-that-turns-an-idea-into-a-live-multiplayer-game-in-under-two-hours": {
+    "unreadable": "Cloudflare challenge, HTTP 403"
+  },
+  "https://www.blockchaingamer.biz/?p=42409": {
+    "file": "blockchaingamer-sandbox-studio.txt"
+  },
+  "https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use": {
+    "file": "tnw-apple-siri-pay-per-use.txt"
+  },
+  "https://www.eweek.com/news/apple-siri-publisher-payments/": {
+    "file": "eweek-apple-siri-publisher-payments.txt"
+  },
+  "https://macrumors.com/2026/08/12/apple-siri-ai-publisher-talks": {
+    "file": "macrumors-apple-siri-publisher-talks.txt"
+  },
+  "https://pressgazette.co.uk/news/press-gazette-launches-newsroom-tool-to-stop-ai-fakes-before-publication/": {
+    "file": "pg-made-by-humans-launch.txt"
+  },
+  "https://itbrief.co.uk/story/press-gazette-launches-ai-content-checker-for-editors": {
+    "file": "itbrief-made-by-humans.txt"
+  },
+  "https://www.niemanlab.org/reading/press-gazette-launches-a-newsroom-tool-to-stop-ai-fakes-before-publication/": {
+    "file": "nieman-made-by-humans.txt"
+  },
+  "https://inpublishing.co.uk/articles/press-gazette-and-flip-pay-launch-newsroom-tool-26912": {
+    "file": "inpublishing-made-by-humans.txt"
+  },
+  "https://www.ukaop.org/members/resources/press-gazette-launches-newsroom-tool-enabling-editors-to-check-for-ai-generated-content-before-publishing": {
+    "file": "ukaop-made-by-humans.txt"
+  },
+  "https://www.malaymail.com/news/showbiz/2026/11/01/no-human-voice-no-songwriting-royalties-the-hit-that-has-south-korea-asking-what-an-artiste-is/241608": {
+    "file": "malaymail-meomuru-royalties.txt"
+  },
+  "https://www.koreajoongangdaily.com/entertainment/aigenerated-ballad-conquers-melon-chart/12973647": {
+    "file": "joongang-meomuru-melon.txt"
+  },
+  "https://magica.com/news/ai-ballad-adult-i-dreamed-of-melon-chart": {
+    "file": "magica-meomuru-melon.txt"
+  },
+  "https://view.asiae.co.kr/en/article/2026083116360854659": {
+    "file": "asiae-komca-ai-withdrawal.txt"
+  },
+  "https://www.khan.co.kr/article/202611131817001": {
+    "file": "khan-meomuru-melon-no1.txt"
+  },
+  "https://www.khan.co.kr/article/202610160900001/amp": {
+    "file": "khan-glorywave-interview.txt"
+  },
+  "https://searchenginejournal.com/google-ai-click-reporting-uk-deadline/595663": {
+    "file": "sej-google-ai-clicks-uk-deadline.txt"
+  },
+  "https://www.cmswire.com/digital-experience/google-adds-ai-visibility-reports-to-search-console/": {
+    "file": "cmswire-google-ai-visibility-reports.txt"
+  },
+  "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports": {
+    "file": "google-search-central-genai-reports-june.txt"
+  },
+  "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf": {
+    "file": "cma-publisher-cr-notice.txt"
+  },
+  "https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf": {
+    "file": "cma-publisher-cr-summary.txt"
+  }
+}

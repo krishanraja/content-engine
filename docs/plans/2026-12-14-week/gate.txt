@@ -1,0 +1,18 @@
+gate: REFUSED:
+  story_floor: mon-2 (66ccefa3) fails its floor (a hero reaches five whys, documented plus labelled inferred; a Monday follows the money: it needs a sourced money figure); replace it or fix what the floor names
+  story_floor: wed-1 (0f05173b) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: wed-2 (5ac3a857) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give); replace it or fix what the floor names
+  story_floor: off-tue-handmadememe fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read); a short rests on at least one documented why (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplspeedupset fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplisiteasy fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplhailmary fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-realnumberone fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read); a short rests on at least one documented why (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplhamster fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplpowers fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplthisgood fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-sat-stagework fails its floor (at least half a good-news carousel's stories are in a focus sector (not read)); replace it or fix what the floor names
+  story_floor: off-sat-hyperbaroque fails its floor (at least half a good-news carousel's stories are in a focus sector (not read)); replace it or fix what the floor names
+  story_floor: off-sat-smallteams fails its floor (at least half a good-news carousel's stories are in a focus sector (not read)); replace it or fix what the floor names
+  story_floor: off-sat-toolmakers fails its floor (at least half a good-news carousel's stories are in a focus sector (not read)); replace it or fix what the floor names
+  story: mon carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

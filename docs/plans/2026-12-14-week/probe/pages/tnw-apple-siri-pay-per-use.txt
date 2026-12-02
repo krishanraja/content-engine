@@ -1,0 +1,289 @@
+Apple wants to pay publishers per use, not per year, to give Siri the news
+
+ Skip to content
+
+ Toggle Navigation
+
+ News
+
+ Events
+
+ TNW Conference
+
+ All Events
+
+ Newsletters
+
+ Advertise with us
+
+Jobs
+
+Contact
+
+ News
+
+ News
+ News
+ News
+
+ Latest
+
+ Deep tech
+
+ Sustainability
+
+ Ecosystems
+
+ Data and security
+
+ Fintech and ecommerce
+
+ Future of work
+
+ More
+
+ Startups and technology
+
+ Investors and funding
+
+ Government and policy
+
+ Corporates and innovation
+
+This article was published on August 14, 2026 GMT
+
+ Apple
+
+Apple wants to pay publishers per use, not per year, to give Siri the news
+
+Apple is discussing multiyear deals that would pay news publishers each time Siri uses their reporting, with a possible nine-figure budget. The Apple Siri publisher deals would break with an industry that pays guaranteed fees for broad access.
+
+August 14, 2026 - 1:23 pm GMT
+
+ Add as a preferred source
+ Read more TNW news
+
+COLOGNE, GERMANY OCTOBER, 2017: Apple Logo on a Apple store. Apple is the multinational technology company headquartered in. ideal for websites and magazines layouts
+
+ Credit: Rclassenlayouts via Dreamstime
+
+Alexandra Bruell reported the talks for the Wall Street Journal on 12 August, citing people familiar with the matter.
+
+Apple has approached publishers over recent months. The content would give Siri AI access to current news and information, the kind that changes hour by hour.
+
+Apple declined to comment to the Journal. It did not respond to TechCrunch either.
+
+The structure is the story
+
+Apple has proposed variable compensation. Publishers would receive payment when their content is used, rather than a fixed licensing fee.
+
+That inverts the norm. Standard deals between large AI companies and news organisations set guaranteed fees tied to broad access, the Journal reports.
+
+The scale of the difference is easy to see in the deals already signed. News Corp’s agreement with OpenAI was reported by Variety as potentially worth more than $250m over five years.
+
+Amazon agreed to pay the New York Times between $20m and $25m a year, Engadget reported last year. Both are floors, paid whether or not anyone reads the content.
+
+Pay-per-use has no floor. A publisher whose reporting Siri rarely surfaces earns rarely, and one that dominates a news cycle earns more that month.
+
+The nine-figure budget sets the ceiling for the whole programme rather than for any single title. Apple has not said how it would count a use, and that definition is where the money lives.
+
+Apple has been here before
+
+The company already pays publishers. Apple News+ launched in 2019 and has provided meaningful revenue for a handful of news and magazine titles, though some have since pulled out.
+
+It has also bought content for AI specifically. In December 2023 the New York Times reported that Apple had discussed multiyear deals worth at least $50m with Condé Nast, NBC News and IAC. The right it wanted was to train on their archives.
+
+The Journal says earlier Apple deals included AI training rights. This round is different in what it buys, because training on an archive is not the same as answering a question about this morning.
+
+The last time Apple mixed AI and news
+
+The precedent is not encouraging, and every publisher in these talks knows it. Apple Intelligence shipped in late 2024 with a feature that summarised news notifications.
+
+It rewrote alerts inaccurately, and it attributed the results to the outlets whose alerts it had compressed.
+
+One summary said the BBC had reported that the suspect in the killing of a US insurance executive had shot himself. He had not.
+
+Another said the BBC had announced that Rafael Nadal came out as gay, and described him as Brazilian. He is Spanish.
+
+Others had a darts player winning a final nobody had played yet. Two more put an arrest in the New York Times and a sacking in the Washington Post, neither of which had happened.
+
+ProPublica editor Ken Schwencke flagged the quality problem in November 2024, Gizmodo noted this week. Apple suspended the feature for news apps in January 2025 after publisher complaints.
+
+The summaries returned in July 2025 carrying a red warning about accuracy. That warning is still there.
+
+What Siri AI actually is now
+
+The assistant Apple wants to feed is new. Siri AI arrived at WWDC in June, rebuilt on a custom Google Gemini model with 1.2 trillion parameters.
+
+It runs on three tiers. Simple tasks stay on the device, moderate ones go to Private Cloud Compute, and heavy reasoning routes to Google Cloud.
+
+It is in beta now, with general release expected this autumn alongside the next iPhone. Retrieving current web information was one of the capabilities Apple demonstrated.
+
+That capability is what the publisher money is for. An assistant that cannot answer what happened today is an assistant people stop asking.
+
+The European asterisk
+
+None of this reaches EU iPhones. Apple said on 8 June that it could not ship Siri AI in the EU with iOS 27 and iPadOS 27. It blamed the Digital Markets Act.
+
+Mac and Vision Pro users in the EU do get it. Apple Watch users do not, because the watch needs a paired iPhone running the feature.
+
+Craig Federighi put the blame on Brussels. Regulators’ “refusal to engage constructively” means “we do not currently have a timeline”, he said.
+
+The desk covered that second delay when Apple announced it. The Commission’s position is that Apple’s proposed safeguards do not meet the interoperability requirements.
+
+So a pay-per-use programme rewards publishers in proportion to queries on devices most Europeans cannot use for this. European titles are not excluded from signing, but the largest pool of paying queries sits outside the EU.
+
+The fight this lands in
+
+Publishers are split on whether to sign at all. News Corp and Axel Springer have deals with OpenAI, while the New York Times is suing OpenAI and Microsoft over the use of its reporting.
+
+The infrastructure is moving too. Cloudflare set a September deadline for AI crawlers to pay publishers or be blocked by default.
+
+The reason any of this is urgent shows up in the traffic. Google’s AI Overviews cut publisher clicks by 58 per cent before Google started adding features to send some back.
+
+Europe is arguing the same question in court. Denmark intervened in a Court of Justice case over how Belgium applies publishers’ rights under EU copyright law.
+
+Two disclosures worth stating
+
+The Journal broke this story about a company its owner does business with. News Corp has a commercial agreement to supply news through Apple services, as the Journal itself notes, and the Journal was among the first Apple News+ participants.
+
+Mashable, which also covered the talks, carries its own disclosure. Its parent Ziff Davis sued OpenAI in April 2025 over the use of its copyrights.
+
+Neither fact makes the reporting wrong. Both are the shape of a beat where nearly every outlet covering AI licensing is also negotiating it.
+
+What would settle it
+
+Three things, and none of them is a press release. The first is which publishers sign, because a deal without a wire service or a national daily buys Siri very little.
+
+The second is whether Apple publishes usage data. Pay-per-use is only auditable if the publisher can see the count.
+
+The third is whether anyone follows. If pay-per-use spreads, the guaranteed floor that News Corp and the New York Times negotiated becomes the exception rather than the market rate.
+
+ Story by
+
+ Ana Maria Constantin
+
+ With expertise in digital marketing, product management, and branding &amp; identity, Ana Maria Constantin develops strategies that resonate (show all)
+
+ With expertise in digital marketing, product management, and branding & identity, Ana Maria Constantin develops strategies that resonate with our target audience in the software/SaaS industry. Collaboration and teamwork are paramount to her, as she loves empowering her colleagues to achieve outstanding results and unlock their full potential.
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Also tagged with
+
+ Apple
+
+Published 
+August 14, 2026 - 1:23 pm UTC
+ Back to top
+
+Get more TNW on Google
+
+ Add as a preferred source
+ Read more TNW news
+
+ Follow on Google
+ @thenextweb
+
+ Story by a
+ Ana Maria Constantin
+
+Popular articles
+
+ 1
+
+Adobe’s Project Indigo camera app adds a Long Exposure mode for iPhone
+
+ 2
+
+The Apple executive behind the iPhone’s Camera app has left
+
+ 3
+
+Google’s Gemini can now take over tasks on your Mac
+
+ 4
+
+Apple blames an internal update for its iCloud and Apple Pay outage
+
+ 5
+
+Apple’s iPhone Duo can now unlock with your face, but it isn’t Face ID
+
+ Get the TNW newsletter
+
+ ✕ Close
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Related Articles
+
+ photography
+
+ Adobe’s Project Indigo camera app adds a Long Exposure mode for iPhone
+
+ apple
+
+ The Apple executive behind the iPhone’s Camera app has left
+
+ apple
+
+ Google’s Gemini can now take over tasks on your Mac
+
+ apple
+
+ Apple blames an internal update for its iCloud and Apple Pay outage
+
+ apple
+
+ Apple’s iPhone Duo can now unlock with your face, but it isn’t Face ID
+
+The heart of tech
+
+More TNW
+
+Media
+
+Events
+
+Newsletters
+
+About TNW
+
+Advertise with us
+
+Terms & Conditions
+
+Cookie Statement
+
+Privacy Statement
+
+Consent Preferences
+
+A Tekpon Company
+
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

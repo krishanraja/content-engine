@@ -1,0 +1,230 @@
+New task
+TasksProjectsLibraryToolsAPI / MCPUnfair Advantage
+No tasks yet
+Magica 101Learn what Magica can do
+Less
+
+Claim Offer
+
+Sign inMagica 101
+Sign inSign up
+
+ \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / 
+ \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / 
+ \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / 
+
+Magica is your AI worker, always at hand, anywhere you are, ready to work.
+ProductHomeMagica 101PricingToolsLibraryAPI / MCP (opens in a new tab)iOS app (opens in a new tab)Android app (opens in a new tab)
+ExploreBlogAI NewsAI FeaturesFree UtilitiesYouTube Summaries
+CommunityTelegram (opens in a new tab)YouTube (opens in a new tab)Twitter / X (opens in a new tab)LinkedIn (opens in a new tab)Instagram (opens in a new tab)TikTok (opens in a new tab)
+CompanyHelp Center (opens in a new tab)Affiliate ProgramCareers (opens in a new tab)Privacy (opens in a new tab)Terms (opens in a new tab)[email protected]
+Meomuru AI ballad tops Melon as royalty rules remain unresolved | Magica
+
+Table of contents
+An audience built over nearly five months
+Human direction, synthetic melody and voice
+A hit does not establish demand for every kind of AI music
+The unresolved decision is how to assess human contributions
+
+Meomuru’s AI-assisted ballad tops Melon with songwriting royalties unresolved
+
+Editorial Team
+•
+November 15, 2026•📖7 min read
+
+Table of contents
+An audience built over nearly five months
+Human direction, synthetic melody and voice
+A hit does not establish demand for every kind of AI music
+The unresolved decision is how to assess human contributions
+Veteran songwriting team Glorywave used Suno to turn human-written lyrics into Meomuru’s chart-topping ballad. Recording revenue is settled separately, but songwriting royalties remain unavailable through Korea’s collecting association as rules for human contributions to AI-assisted music remain unresolved.
+
+Meomuru’s “The Adult I Dreamed Of” became the first song composed and sung using AI to top Melon’s Top 100, reaching No. 1 on November 13.
+
+Its creators are experienced songwriters who wrote the lyrics and revised AI output; the synthetic voice does not mean the production was fully automated.
+
+Recording-producer revenue is settled separately from the songwriting royalties the project is not receiving through Korea’s collecting association.
+
+“The Adult I Dreamed Of,” released by Meomuru, an AI music project devised by veteran songwriting team Glorywave, became the first song composed and sung using AI to lead Melon’s Top 100. The ballad reached No. 1 on South Korea’s Melon Top 100 at 5 p.m. on November 13, 2026, and was still first at 5 p.m. on November 15, according to the chart report.
+
+Glorywave comprises composers and producers Lee Yong-seok, known as Martin East, and Choi Seong-hyeok, known as Beatzalu. Working together since 2013, they have made ballads for singers including Hwang Chi-yeul, Gilgu Bonggu and Kim Jun-su. The production history places experienced ballad makers behind the synthetic voice.
+
+Yet the song is not registered for trust management with the Korea Music Copyright Association, the organization that administers entrusted music rights and collects songwriting royalties. A November 15 analysis reports that Meomuru receives no lyric-writing, composition or arrangement royalties through that system, while the recording-producer share of distribution revenue is settled separately. Popularity, recording income and recognition of songwriting contributions are distinct questions.
+
+Company-reported Melon listener shares for Meomuru’s ballad. The measurement window and listener count were not disclosed; unreported ages are omitted. Source: Yonhap News Agency.
+
+An audience built over nearly five months
+
+Released on June 23 under the Korean title “꿈꾸던 어른이 되었나요?”, the song contrasts childhood expectations of adulthood with financial pressures, responsibilities and anxiety about the future. Its rise preceded the No. 1 milestone: the chart report traces exposure through YouTube and use as background music in Instagram Reels, YouTube Shorts and other short videos. It topped YouTube’s daily trending music-video chart on September 2 and reached No. 29 on Melon on October 2.
+
+Sources
+Korea JoongAng Daily
+Yonhap News Agency
+Newsis
+JoongAng Ilbo
+Kyunghyang Shinmun
+Kakao Entertainment
+Deezer
+Kyunghyang Shinmun — Glorywave interview
+IFPI
+Stay ahead of what matters in AI
+Get concise AI news and useful context from the Magica team.Read the newsletter
+Related news
+
+Artificial Intelligence
+House chair says Huang reversed stance on chip smuggling to China
+House Foreign Affairs chair Brian Mast says Nvidia founder and CEO Jensen Huang reversed his stance on chip smuggling to China. Accounts differ over which chips he acknowledged were diverted, while his written defense denies knowingly supplying diversion.
+
+2 hours agoEditorial Team
+Artificial Intelligence
+Meet Magica
+Your autonomous AI super agent for getting work done.
+Use the best AI models, a browser, apps, and a full computer from one autonomous agent.Try Magica
+
+Melon is a major South Korean streaming service. Kakao Entertainment announced its merger with Melon in 2021, bringing streaming, production and distribution into one music division. Melon’s Top 100 combines usage over the preceding 24 hours and the latest hour, the November analysis explains. Leading that chart is a specific platform milestone, rather than a measure of the entire Korean music market.
+
+Melon figures cited in the listener breakdown put people in their 30s at 36% of the song’s audience and those in their 40s at 30%—a combined 66%. Those in their 20s accounted for 19% and those in their 50s for 11%. The report gives neither the measurement window nor the listener count, so the shares describe the reported audience without establishing why people listened.
+
+The ballad overtook new releases by girl groups Rescene, A2O Lite and ILLIT. Its breakthrough also had precedents and outside amplification. The November analysis says “Forest of the Mind,” released by YouTube channel Chosun Hip-Hop using generative AI, had already reached No. 89 on Melon’s Top 100. Meomuru’s song topped Bugs and Genie before Melon. A report on the song’s ascent also notes renewed attention after actor Gong Yoo sang it at a fan meeting.
+
+Human direction, synthetic melody and voice
+
+Glorywave planned the song and wrote its lyrics, then used Suno, a generative music service, to produce melody, arrangement and vocals. The November analysis describes further work in Cubase, conventional music-production software: the producers changed lyrics and syllables to address awkward Korean pronunciation, adjusted melody and chord progressions, and repeatedly returned material to the AI system.
+
+Meomuru disclosed in the release description that Suno generated the vocals and that the project handled planning, lyrics and overall production direction, according to the production account. That account supports describing the track as AI-assisted while identifying the substantial musical elements generated by the software.
+
+The project began as a way to make music more freely, using AI to test melodies and arrangements quickly instead of working through the conventional sequence of arranging, recruiting musicians and recording guide vocals, according to a report on its working method.
+
+Glorywave explained the change in an October written interview: with Meomuru, the pair set the direction from planning through production. They also described a constraint. Regenerating one section can alter another section they wanted to keep, requiring work in conventional production software before returning material to AI. This is a faster way to try ideas, but the available accounts provide no song budget, production hours or quantified savings.
+
+Deezer’s illustration of its AI-generated content label. Its company-reported detection policy focuses on fully generated music and does not typically tag AI-assisted tracks. Source: Deezer.
+
+A hit does not establish demand for every kind of AI music
+
+Other platforms show why supply, listening and eligibility need separate treatment. In its April 20 disclosure, French streaming service Deezer said it received almost 75,000 fully AI-generated tracks a day, roughly 44% of daily uploads. A later FAQ on the same page, updated to July 2026, put daily deliveries near 90,000 and said their upload share had exceeded 50% at its June peak.
+
+Deezer said fully generated music represented only 1%–3% of total streams. Those figures come from its own detection system, and its policies influence exposure: detected tracks are excluded from algorithmic recommendations and editorial playlists. The company says its system focuses on fully generated music and does not typically tag AI-assisted tracks. Deezer also said up to 85% of streams of fully generated tracks were fraudulent in 2025 and that it excludes manipulated streams from royalty payments. It sells access to its detection technology. Its figures therefore cannot be treated as a direct comparison with Meomuru’s production or a measure of Korean listeners’ preferences.
+
+Chart rules can impose another threshold. IFPI, the organization representing the recording industry worldwide, announced principles on July 30 requiring a properly authorized and lawful AI service, substantially human-made work and no stream or chart manipulation concerns. It said it would apply them first to charts it directly manages while seeking wider adoption. These are conditions for that chart network, not evidence that Melon applies the same test or that Meomuru has been assessed against it. The November analysis also says the Australian Recording Industry Association (ARIA) treats tracks with AI-generated lead vocals as ineligible. Human production work therefore does not necessarily satisfy every chart’s rules.
+
+The unresolved decision is how to assess human contributions
+
+The royalty question turns on rules that were briefly introduced and then withdrawn. In early August, the Korea Music Copyright Association allowed trust registration for portions of AI-assisted works in which people had made substantive, leading contributions to lyrics, composition or arrangement, according to the November analysis. Fully automated output made through prompts alone was excluded.
+
+The association withdrew those criteria on August 25 after objections about proceeding without wider agreement and an August 18 request from the Ministry of Culture, Sports and Tourism for broader discussion. A September 22 parliamentary forum considered creators’ control and predictability, along with independent modification, selection and arrangement of AI output. Concrete replacement criteria remained unresolved in the November account.
+
+Glorywave has argued that judging every work alike simply because AI was used overlooks the complexity of production. Its stake is practical: the team has human-written lyrics and a record of revisions, but is not receiving the associated songwriting royalties through the collecting system. The next substantive test is whether replacement criteria can identify and assess those contributions separately from generated material. A No. 1 ranking shows that people listened; it supplies no rule for deciding which parts qualify for collective royalty administration.
+
+Senate chair threatens Lutnick subpoena over Nvidia chip exports
+
+Senate Banking Chairman Tim Scott says he is prepared to compel Commerce Secretary Howard Lutnick to testify after he backed out. The inquiry concerns chip export approvals, suspected diversion to China and the administration’s handling of allegations involving Nvidia chief Jensen Huang.
+
+6 hours agoEditorial Team
+
+Artificial Intelligence
+39-step SHA-256 attack claims lower cost, but no collision yet
+A November preprint estimates a cheaper collision attack on 39 of SHA-256’s 64 steps using one MiB of memory. The AI-assisted research remains theoretical, depends on stated assumptions and does not break the full hash function.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Amazon pitches faster AI with Trainium3SR; Turbo pricing is still pending
+Amazon pairs its new open-weight Ergo model with Trainium3SR, claiming up to 2,200 output tokens per second. The inference system is in limited preview, with Turbo pricing undisclosed and competing approaches already in development.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Ghana says banking cyberattacks are under control as digital restrictions persist
+Ghana’s cybersecurity regulator says attacks on banks and payment platforms are largely under control, while service suspensions and transaction limits continue. Officials report no indication that customer deposits have been compromised, but the scale and causes remain under investigation.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+AI-guided blends bring alcohol-like flavor to alcohol-free drinks
+Belgian researchers combined machine learning with tasting panels to mimic some of ethanol’s sensory effects. Small trials improved alcoholic impression in beers and gin-and-tonics, but preference gains were uneven and commercial recipes still need work.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Democrats Seek Probe of Google’s AI Conditions for School Search
+House Democrats want DOJ and FTC to investigate Google’s planned school Search restrictions. Schools can reportedly reject separate Gemini tools while keeping Search, but cannot disable its AI answers—a distinction lawmakers want Google to explain by December 15.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Google DeepMind releases CellGemma to help choose cancer experiments
+Google's open model predicts cellular responses on workstation hardware and helped nominate drugs that improved immune-cell killing in some thyroid cancer cell lines. Its benchmarks and laboratory results support experiment selection, with broader biological and therapeutic benefits still unproven.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Meta opens $299 Muse Charm orders, adding hardware to an existing AI agent
+Meta’s $299 Muse Charm gives its cloud-based personal AI agent a dedicated screen and cellular connection. Existing app and watch access, phone-dependent setup and an unlisted cellular renewal price shape its value.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Google adds AI click data as publishers weigh search visibility
+Google is adding clicks, click-through rates, AI query groups and reporting across websites and social accounts to Search Console, giving publishers more evidence about AI referrals while leaving the wider traffic trade-off unresolved.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Claude Managed Agents reaches Bedrock with AWS running the service
+Anthropic's agent service is available in preview on Amazon Bedrock across 14 AWS Regions. AWS operates and bills it, giving enterprises a Claude-specific managed service within their existing permissions and infrastructure, while leaving model and resource costs payable.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+GPT-6.2 Astra solves UK cyber test in five hours, with safeguards disabled
+OpenAI’s model completed the AI Security Institute’s hardest simulated network attack in every run, at a lower median cost than GPT-6 Astra. An unintended foothold and the absence of live defenders limit what the result establishes.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+AWS previews Greenlight to verify AI agent rules—with limits on the proof
+Amazon’s cloud division is previewing Greenlight, which checks business rules mathematically before deploying them to external agent controls. Its documentation shows why verified policies still depend on tool behavior, session history and the surrounding infrastructure.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Mercedes and Meta plan to move calls off cabin speakers
+Mercedes-Benz plans a 2027 U.S. rollout of controls that route calls and navigation to compatible Meta glasses while cabin music keeps playing. The audio-only integration builds on existing wearables, with questions remaining about supported glasses, cost and acoustic privacy.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Amazon releases Ergo, betting open weights will sell more cloud computing
+Amazon’s first internally developed open-weight model pairs downloadable weights with paid AWS hosting for coding and business agents. Its own tests show competitive performance, but newer proprietary rivals, hosting-license restrictions and undisclosed Turbo pricing limit the pitch.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Micron adds multiyear memory deals as it forecasts tighter supply through 2028
+Micron says it has signed more long-term customer agreements as it reiterates a memory shortage forecast through 2028. Deposits and purchase commitments support factory planning, but some contracts cap its gains from rising prices.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Google adds chat to Family Link’s existing parental controls
+Ask Family Link adds Gemini-powered conversation to Google's parental-control app, letting parents adjust device settings and seek guidance based on children's screen-time data. The rollout starts in the U.S. in English, with questions remaining about chat privacy and practical usefulness.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Coinbase Sees No Immediate Crypto Threat From Anthropic Quantum Result
+Coinbase says Anthropic’s quantum algorithm offers no practical attack on deployed cryptography or Bitcoin and Ethereum. The longer-term challenge remains choosing defenses that survive scrutiny without overwhelming blockchain costs or leaving users behind.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+AWS launches Nvidia Rubin P7 servers as Trainium widens the inference contest
+AWS has made Nvidia Rubin P7 infrastructure generally available, with claimed inference gains over GB300, while expanding its own Trainium systems. The choice turns on workload costs, software and deployment readiness—not raw compute alone.
+
+December 1, 2026Editorial Team
+
+Artificial Intelligence
+Musk promises Groktimus Diablo IV test, with autonomy still unproven
+Elon Musk plans to livestream an early Groktimus beta playing Diablo IV through video input and keyboard-and-mouse output. The proposed test could reveal how independently Tesla’s software operates, but would not establish its ability to handle broader computer tasks.
+
+December 1, 2026Editorial Team

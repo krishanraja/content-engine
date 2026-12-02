@@ -1,0 +1,62 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did The Sandbox launch The Sandbox Studio with creators keeping all revenue until 31 December 2026, then 70% of in-game purchases and 50% of cosmetic sales?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did The Sandbox build The Sandbox Studio?",
+      "answer": "To run the parts an AI tool leaves undone. The company's line is that a language model can make an impressive demo, but multiplayer, monetisation, hosting and publishing are what turn it into a game people can play and pay for. Studio says it handles those parts.",
+      "evidence": [
+        {"url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/", "domain": "pocketgamer.biz", "date": "2026-12-01", "quote": "The platform aims to address challenges that often stop AI-built games from reaching launch, including multiplayer infrastructure, monetisation, asset management, server hosting and distribution."},
+        {"url": "https://egamers.io/the-sandbox-spent-three-years-rebuilding-its-editor-and-aimed-it-at-unity-pros-not-no-code-creators/", "domain": "egamers.io", "date": "2026-09-16", "quote": "An LLM can create a demo that looks incredible. But it’s not a game: progression, monetization, multiplayer… the boring parts are what make it a real product."},
+        {"url": "https://www.blockchaingamer.biz/?p=42409", "domain": "blockchaingamer.biz", "date": "2026-06-10", "quote": "with Studio also handling business tasks such as monetization and publishing."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Crypto Briefing (9 June 2026) pitches it the other way, as prompt-to-game: \"Type what you want your game to be, and the engine builds it.\" eGamers quotes the CEO saying the opposite: \"The goal here is not to automate game creation,\" Yung said."},
+      "mechanism_type": "the model: the platform runs the multiplayer, hosting and publishing back end so the creator does not",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does The Sandbox run those parts itself rather than leave them to creators?",
+      "answer": "Because running monetisation is how it earns from the games. It takes a share of what creators' games make: after 31 December 2026, creators keep 70% of in-game purchases and 50% of cosmetic sales on the official marketplace, and the rest stays with the platform.",
+      "evidence": [
+        {"url": "https://www.blockchaingamer.biz/?p=42409", "domain": "blockchaingamer.biz", "date": "2026-06-10", "quote": "The Sandbox Studio will also take a small revenue share from games that monetize their players."},
+        {"url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/", "domain": "pocketgamer.biz", "date": "2026-12-01", "quote": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees. After that, they will receive 70% of in-game purchases and 50% of cosmetic item sales on the official marketplace."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The revenue share is not the only money route described. eGamers (16 September 2026) says \"SAND is being folded into the monetization framework for digital purchases, subscriptions and developer transactions\", and that LAND holders' creators \"receive preferred monetization mechanics and a larger share of what their games earn. The company hasn’t disclosed the revenue splits.\" So 70/50 may not be the rate every creator gets."},
+      "mechanism_type": "the money: a platform cut of creator sales, with a lower creator share on cosmetics",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does it send games out to the web and Telegram instead of keeping them inside its own world?",
+      "answer": "The CEO's reason, in one interview, is arithmetic: The Sandbox does not have an audience big enough to support most professional developers on its own, so letting one game reach several platforms multiplies what it can earn. Only one site gives this reason.",
+      "evidence": [
+        {"url": "https://egamers.io/the-sandbox-spent-three-years-rebuilding-its-editor-and-aimed-it-at-unity-pros-not-no-code-creators/", "domain": "egamers.io", "date": "2026-09-16", "quote": "Locking down distribution makes little sense, he said, when The Sandbox doesn’t currently have an audience large enough to support most professional developers."},
+        {"url": "https://www.blockchaingamer.biz/?p=42409", "domain": "blockchaingamer.biz", "date": "2026-06-10", "quote": "Currently, games can be distributed on desktop, mobile web or Telegram Mini Apps"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Crypto Briefing (9 June 2026) still describes the token-based world as central: \"The SAND token remains the economic backbone of the whole operation\". Searched the four readable pages only."},
+      "mechanism_type": "distribution: one title published to several platforms to widen its paying audience",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why waive the platform's cut until 31 December 2026, and why does it come back at 70% and 50%?",
+      "answer": "The only reason given is that the full payout celebrates the release. No page read explains the length of the waiver, how the 70% and 50% rates were set, or why cosmetic sales pay the creator less.",
+      "evidence": [
+        {"url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/", "domain": "pocketgamer.biz", "date": "2026-12-01", "quote": "Celebrating the release, creators keep 100% of game revenue, minus payment processing fees, until December 31st, 2026."}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found. Searched the four readable pages; the PlayToEarn page was unreadable (Cloudflare challenge) and no source linked the company's own announcement."},
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Three sites agree The Sandbox built Studio to run the multiplayer, hosting, monetisation and publishing work that AI coding tools leave undone, and two say it earns by taking a cut of creators' sales. Its CEO says its own audience is too small, so games go out to the web and Telegram. Why the cut is waived for one month and set at 70% and 50% is never explained.",
+    "open_question": "If AI makes the first version of a game cheap, is the money now in the boring parts it cannot build?"
+  }
+}

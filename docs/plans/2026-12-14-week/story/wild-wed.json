@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "wed",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Rebuild the dynamic ticket price curve from fan receipts",
+      "mechanism": "Fans forward the order confirmation emails from a dynamically priced tour or a cup final. Each confirmation carries a timestamp, seat, base price and final price. In return each fan gets a personal note showing where their purchase sat on the reconstructed demand curve. A few hundred receipts are enough to show the trigger thresholds, how fast prices moved, and whether queue position changed the price.",
+      "whyNonObvious": "The unit of value is the receipt and the payment is a personal answer, so the people who were overcharged end up funding the audit with data instead of money.",
+      "firstStep": "Open a dedicated inbox and a one-page consent form, and announce in two fan forums for a December 2026 tour that is already on sale that receipts will be traded for personal price reports.",
+      "lens": "multi",
+      "score": 0.739
+    },
+    {
+      "rank": 2,
+      "title": "Pay insiders for corrections, not leaks",
+      "mechanism": "Publish a draft teardown of Valve's VACnet anti-cheat with every claim numbered, and pay a fixed $50 for each verified correction sent through an anonymous form. A correction counts only when two independent submitters agree or when it can be confirmed by public replay data. Engineers who would never leak are often willing to fix a wrong statement, and the money rewards accuracy rather than secrets.",
+      "whyNonObvious": "Teardown budgets usually go to tools or writers, and nobody thinks to buy error reports from the people who built the thing.",
+      "firstStep": "Write a 20-claim draft on VACnet's review pipeline, set up an anonymous form with a payout ledger, and post it in two cheat-detection and Counter-Strike developer communities.",
+      "lens": "multi",
+      "score": 0.724
+    },
+    {
+      "rank": 3,
+      "title": "Use cosmetic purchases as the controlled variable in matchmaking",
+      "mechanism": "Recruit 20 players with stable skill records who play fixed sessions. Half buy a cheap cosmetic at a set point and half do not. Then log opponent ratings, win streaks and lobby times over the next 30 matches. If engagement-optimized matchmaking of the kind described in Activision's patent is live, the buyers' match quality will shift, and the budget for skins becomes the probe.",
+      "whyNonObvious": "Spending money is normally seen as a cost of research, not as the independent variable that exposes whether a matchmaker reacts to revenue.",
+      "firstStep": "Budget $200 for skins, recruit volunteers from a ranked-play Discord, and write the session protocol with match-history export instructions.",
+      "lens": "multi",
+      "score": 0.734
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "1765962482",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

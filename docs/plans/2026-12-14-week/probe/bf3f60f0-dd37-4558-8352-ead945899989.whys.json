@@ -1,0 +1,166 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Take-Two sell the biggest entertainment launch in history as a game generative AI had no part in, when almost half of new Steam games now disclose AI?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Take-Two's chief executive say generative AI had zero part in GTA VI?",
+      "answer": "Strauss Zelnick presents handcrafting as what sets Rockstar apart: its worlds are built by hand, building by building, street by street, and are not procedurally generated. He said it in February 2026, nine months before launch; RNZ repeated it after the record sales.",
+      "evidence": [
+        {
+          "url": "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6",
+          "domain": "gamesindustry.biz",
+          "date": "2026-02-03",
+          "quote": "Specifically with regards to GTA 6, Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted. That's what differentiates them."
+        },
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "Generative AI had “zero part” in creating the game, Take-Two Interactive chief executive Strauss Zelnick says."
+        },
+        {
+          "url": "https://www.gamesradar.com/games/grand-theft-auto/their-worlds-are-handcrafted-gta-6-owner-says-generative-ai-has-zero-part-in-what-rockstar-games-is-building-despite-take-two-boss-being-enthusiastic-about-ai-in-game-development",
+          "domain": "gamesradar.com",
+          "date": "2026-02-04",
+          "quote": "They're not procedurally generated; they shouldn't be. That's what makes great entertainment."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In the same interview Zelnick says Take-Two uses AI widely, in tools rather than creative work: \"right now we have hundreds of pilots and implementations across our company, including within our studios. And we're already seeing instances where generative AI tools are driving costs and time efficiencies.\" (gamesindustry.biz, 2026-02-03). The claim covers what Rockstar builds for GTA VI, not the company."
+      },
+      "mechanism_type": "product positioning",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was the chief executive of a games company talking about generative AI at all that week?",
+      "answer": "Investors had sold games shares after Google showed Project Genie, a tool that turns text prompts into explorable worlds. Take-Two's stock hit an 11-month low, and Zelnick was asked about AI ahead of his quarterly results. He answered by splitting AI tools, which he embraces, from creative work, which he says they cannot do.",
+      "evidence": [
+        {
+          "url": "https://www.techspot.com/news/111193-take-two-ceo-company-embracing-generative-ai-but.html",
+          "domain": "techspot.com",
+          "date": "2026-02-04",
+          "quote": "Google's announcement of Project Genie caused Take-Two's stock price to fall to an 11-month low, a reaction that Zelnick said left him \"a little confused.\""
+        },
+        {
+          "url": "https://www.gamesindustry.biz/strauss-zelnick-generative-ai-has-zero-part-in-what-rockstar-games-is-building-with-gta-6",
+          "domain": "gamesindustry.biz",
+          "date": "2026-02-03",
+          "quote": "He was speaking ahead of the release of the company's Q3 financial results, which followed a week in which the company's stock price plunged to an 11-month-low following Google's announcement of experimental AI \"playable world\" tool Project Genie."
+        },
+        {
+          "url": "https://www.gamesradar.com/games/grand-theft-auto/their-worlds-are-handcrafted-gta-6-owner-says-generative-ai-has-zero-part-in-what-rockstar-games-is-building-despite-take-two-boss-being-enthusiastic-about-ai-in-game-development",
+          "domain": "gamesradar.com",
+          "date": "2026-02-04",
+          "quote": "Zelnick was asked about AI in game development following Google Genie's widespread effect on share prices across the industry"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "TechSpot reads the remark as aimed at players as much as shareholders: \"obviously aware of any potential backlash from fans, he emphasized that generative AI has \"zero part\" in GTA 6.\" That is the writer's reading, not Zelnick's words; no source read records which audience he meant."
+      },
+      "mechanism_type": "the market (share price reaction to a rival AI tool)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is 'handcrafted' a distinction at all?",
+      "answer": "Because AI-made content has become ordinary on the biggest PC store. Steam requires developers to disclose AI used in player-facing content, and 49.9% of new games in October did, up from 1.4% when the rule began in January 2024.",
+      "evidence": [
+        {
+          "url": "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/",
+          "domain": "cnet.com",
+          "date": "2026-11-10",
+          "quote": "Valve implemented the AI disclosure policy in January 2024 to increase developer transparency. At the time, only 1.4% of newly released games used AI. This increased to 13.4% by the end of 2024, then to 24% by the end of 2025. It now sits at 49.9%."
+        },
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "Half of new games on buy-and-play app Steam in October used AI, according to CNET."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both sites trace the figure to one Reddit user's count of Steam's public disclosures, and the original post returned 403 and could not be read. CNET also notes the disclosure covers only player-facing content: \"The 49.9% figure is specific to these types of games and doesn't account for developers who use AI for behind-the-scenes tasks such as coding and bug fixes.\" Zelnick's own company uses AI in tools, so the line between handcrafted and AI-assisted is drawn at what players see."
+      },
+      "mechanism_type": "the rule (Valve's AI disclosure policy)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would a visible absence of AI matter to players?",
+      "answer": "In both sources players lean away from AI-disclosed games. On Steam those games average fewer positive reviews and make up only 17% of new games with over 1,000 reviews; New Zealand gamers told RNZ AI material does not feel genuine.",
+      "evidence": [
+        {
+          "url": "https://www.cnet.com/tech/gaming/50-percent-new-steam-games-ai/",
+          "domain": "cnet.com",
+          "date": "2026-11-10",
+          "quote": "Games with AI disclosures received fewer positive reviews on average than those without. And among all newly released games with more than 1,000 reviews, only 17% include an AI disclosure."
+        },
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "New Zealand gamers told RNZ they are wary of AI-generated characters, worlds and stories. Instead, they value games where the human touch is still visible."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The RNZ evidence is a handful of interviews, and CNET says most AI-disclosed games are small: \"Around 47% of new games with fewer than 10 reviews have an AI disclosure.\" Low review counts may reflect small, cheap games as much as player dislike of AI. Makers keep shipping them anyway; an indie producer told RNZ \"there's also games that have been released in the last two months where the developer said that it was pretty much all generated.\""
+      },
+      "mechanism_type": "the market (player reviews and attention)",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why could Rockstar not have built a world this size with generative AI anyway?",
+      "answer": "Academics quoted by RNZ say current generative AI is too costly and lacks the memory for a world on GTA's scale, makes only basic models and animations, and struggles with design judgement such as the game's police that remember a player's appearance.",
+      "evidence": [
+        {
+          "url": "https://www.rnz.co.nz/life/screens/games/gta-vi-is-proudly-handcrafted-is-that-what-gamers-want",
+          "domain": "rnz.co.nz",
+          "date": "2026-11-27",
+          "quote": "Jeremy Cameron, game developer and lecturer at Massey University, believes it would be too expensive for studios to make games on a Grand Theft Auto scale using generative AI."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one site says this, through two academics' opinions. Zelnick says the opposite about cost: \"generative AI tools are driving costs and time efficiencies\" (gamesindustry.biz, 2026-02-03). If the tools could not do the job, the 'zero part' boast would describe a limit as much as a choice; nothing read settles which. The Next Web gives a different reason Rockstar can refuse, money rather than capability: \"Rockstar's ability to reject generative shortcuts rests on an unusual financial foundation.\" (thenextweb.com, 2026-05-19), pointing to GTA V's online earnings. That too is one site's analysis."
+      },
+      "mechanism_type": "the model (capability and cost of generative tools)",
+      "stop": null
+    },
+    {
+      "n": 6,
+      "question": "Why did GTA VI make $3.79 billion on day one: did handcrafting drive the sales?",
+      "answer": "Nothing read answers this. Take-Two's own release credits a 99 Metacritic score and a record 32.5 million pre-release units, and says nothing about AI. No source links the sales to the absence of generative AI.",
+      "evidence": [
+        {
+          "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "domain": "take2games.com",
+          "date": "2026-11-20",
+          "quote": "Achieving a near perfect score of 99 on Metacritic and resounding critical acclaim, Grand Theft Auto VI sold 32.5 million units pre-release, a new record across all platforms."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/gta-6-generates-379bn-in-day-one-sales-to-become-the-biggest-entertainment-launch-in-history/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-11-23",
+          "quote": "The figure sets a new record for entertainment across all mediums, with sales based on company estimates through the end of November 19th worldwide, when the game was released."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the eight readable pages (PocketGamer.biz, RNZ, Take-Two's release, GamesIndustry.biz, CNET, GamesRadar, TechSpot, The Next Web). TechSpot, writing in February, only supposed that \"any use of generative AI could have potentially impacted sales\". The $3.79 billion is Take-Two's own estimate of retail sales, not an audited figure."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Take-Two's chief executive called GTA VI handcrafted, with generative AI playing no part, while answering questions after a Google AI demo had pushed his company's shares to an 11-month low; the same company runs hundreds of generative AI pilots in its tools. The line lands as AI disclosure becomes normal on Steam, where about half of new games carry it and players review those games less kindly. Academics say a world this size is beyond generative AI; one outlet says Rockstar's GTA V earnings let it refuse. No source ties the record launch to the absence of AI.",
+    "open_question": "If the biggest launch in entertainment history was built by hand, is 'no AI' becoming something a game sells, or simply something only the richest studios can afford to say?"
+  }
+}

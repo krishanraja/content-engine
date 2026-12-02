@@ -1,0 +1,165 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does a song that topped Melon and won SBS Inkigayo pay its writers no songwriting royalties through KOMCA?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does the song pay its lyricists, composers and arrangers nothing through KOMCA?",
+      "answer": "Because Glorywave, the duo behind Meomuru, has not registered the song in trust with KOMCA, so the association collects and pays no songwriting royalties for it. Distribution revenue still reaches them through their distributor, so the zero covers only the KOMCA route.",
+      "evidence": [
+        {
+          "url": "https://www.khan.co.kr/article/202610160900001/amp",
+          "domain": "www.khan.co.kr",
+          "date": "2026-10-16",
+          "quote": "곡이 음원차트 상위에 올랐지만 글로리웨이브는 현재 머무르의 곡을 한국음악저작권협회에 신탁 등록하지 않아 일반적인 작사·작곡·편곡 저작권료는 받고 있지 않다. 음원 유통으로 발생하는 수익은 유통사를 통해 정산받고 있다."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "the track is not registered in trust with the Korea Music Copyright Association (KOMCA), meaning no lyricist, composer, or arranger royalties are being collected or paid through the association."
+        },
+        {
+          "url": "https://www.malaymail.com/news/showbiz/2026/11/01/no-human-voice-no-songwriting-royalties-the-hit-that-has-south-korea-asking-what-an-artiste-is/241608",
+          "domain": "www.malaymail.com",
+          "date": "2026-11-01",
+          "quote": "Glorywave told the Kyunghyang Shinmun daily that they have not registered the song with the Korea Music Copyright Association (Komca) and are not collecting standard songwriting or arrangement royalties."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "TopStarNews limits the zero: \"The current “zero won” figure refers specifically to settlements processed through KOMCA.\" Magica adds that \"the recording-producer share of distribution revenue is settled separately\". The writers are not shown to earn nothing, only nothing through KOMCA."
+      },
+      "mechanism_type": "the money: collective songwriting royalties against distribution revenue",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is the song not registered with KOMCA?",
+      "answer": "KOMCA currently has no criteria for taking AI-assisted songs into trust. Rules it brought in on 3 August were withdrawn on 25 August, songs awaiting review were put on hold, and its current rules make AI-generated songs ineligible. No source says Glorywave applied and was refused, so the link to this song is pointed to, not stated.",
+      "evidence": [
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026083116360854659",
+          "domain": "view.asiae.co.kr",
+          "date": "2026-09-07",
+          "quote": "As a result, reviews and registrations of new music works partially created with AI have been put on hold again."
+        },
+        {
+          "url": "https://www.koreajoongangdaily.com/entertainment/aigenerated-ballad-conquers-melon-chart/12973647",
+          "domain": "koreajoongangdaily.com",
+          "date": "2026-11-15",
+          "quote": "Under its current rules, all AI-generated songs are ineligible for copyright registration."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "In August, KOMCA briefly introduced criteria allowing trust registration of AI-assisted songs limited to portions that were substantively created by humans, but withdrew the guidelines just 22 days later"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "TopStarNews reports that \"Guidance from the Korea Copyright Commission states that sections where human creative contribution is recognized can be registered for copyright\", and the lyrics are human-written, so a government registration route exists for the human part. The Asia Business Daily notes that this system and KOMCA's trust management \"operate in separate domains\". Scope: the seven saved pages."
+      },
+      "mechanism_type": "the rule: KOMCA trust registration criteria for AI-assisted works",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did KOMCA withdraw its rules for AI-assisted songs?",
+      "answer": "The National Assembly said public debate should come first, and on 18 August the Ministry of Culture, Sports and Tourism recommended wider discussion across the arts. KOMCA withdrew the rules a week later, began cancelling registrations already made and set a public hearing for members, held on 30 November.",
+      "evidence": [
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026083116360854659",
+          "domain": "view.asiae.co.kr",
+          "date": "2026-09-07",
+          "quote": "However, after the National Assembly pointed out that social debate should take precedence, and the Ministry of Culture, Sports and Tourism also recommended broad-based discussion in the cultural and arts sectors on August 18, KOMCA retracted the regulations."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "withdrew the guidelines just 22 days later after the National Assembly and the Ministry of Culture, Sports and Tourism called for further discussion."
+        },
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "www.philstar.com",
+          "date": "2026-12-01",
+          "quote": "However, it withdrew those rules following calls for public discussions on the matter, with a first hearing taking place on Monday."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Malay Mail gives a different trigger: KOMCA withdrew the criteria \"after pushback from the creative community\". Kyunghyang gives the stated reason as no social consensus having been reached (사회적 합의가 이뤄지지 않았다는 이유로 철회했다). The accounts agree on the withdrawal and differ on who pushed."
+      },
+      "mechanism_type": "the rule: oversight of the copyright society by the Assembly and the culture ministry",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is there still no agreed way to pay the human part of an AI-assisted song?",
+      "answer": "Korean law protects only human creative work, but KOMCA's royalty distribution rules name composers, lyricists and arrangers and have no article for an AI share. Nobody has settled whether a human who contributed gets the whole royalty or a share in proportion, and collecting societies abroad answer it differently.",
+      "evidence": [
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026083116360854659",
+          "domain": "view.asiae.co.kr",
+          "date": "2026-09-07",
+          "quote": "At present, KOMCA’s “Regulations for Distribution of Music Copyright Royalties” only specify criteria for composers, lyricists, and arrangers, with no articles for separately calculating AI contributions."
+        },
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026083116360854659",
+          "domain": "view.asiae.co.kr",
+          "date": "2026-09-07",
+          "quote": "The key contention is whether the entire 100 won should be given when there is creative input from the human, or only the amount proportional to the human’s contribution."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "KOMCA plans to hold a public hearing for its members at 2 p.m. on the 30th to discuss how far to recognize human-created portions and how to collect and distribute royalties."
+        },
+        {
+          "url": "https://www.philstar.com/music/2026/12/01/2573869/ai-k-pop-songs-tv-chart-show-success-sparks-anger",
+          "domain": "www.philstar.com",
+          "date": "2026-12-01",
+          "quote": "South Korea's music copyright association holds a public hearing on Monday to develop standards for whether, and how, songs generated by artificial intelligence can be copyrighted or are eligible for royalties."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Working answers exist elsewhere. The Asia Business Daily reports that \"BMI pays full royalties for the entire work if the human contributions meet creativity standards, even if human involvement is as little as 10 percent\", while Norway's TONO and the Netherlands' BumaStemra pay only for separable human portions and JASRAC manages the human share at 50 percent. So the gap is Korea's, not a gap in every system."
+      },
+      "mechanism_type": "the rule: royalty distribution regulations with no category for AI contribution",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does the songwriting share of the song's streaming money not reach anyone by another route?",
+      "answer": "Melon's operator told a National Assembly forum that streaming services have no way to process copyright royalties themselves, and Melon says the copyright portion of AI-music revenue is held as unsettled money. Only one source reports this, and none says how much is held or what happens to it.",
+      "evidence": [
+        {
+          "url": "https://www.khan.co.kr/article/202610160900001/amp",
+          "domain": "www.khan.co.kr",
+          "date": "2026-10-16",
+          "quote": "멜론을 운영하는 카카오 엔터테인먼트의 신지영 실장은 지난달 22일 국회에서 열린 AI 활용 음악 신탁기준 토론회에서 “음원 사이트에서 자체적으로 저작권료를 처리할 방법이 없다”며 정산 기준 마련을 촉구하기도 했다."
+        },
+        {
+          "url": "https://www.khan.co.kr/article/202610160900001/amp",
+          "domain": "www.khan.co.kr",
+          "date": "2026-10-16",
+          "quote": "멜론 측에 따르면 현재 AI 음원으로 발생한 수익금 중 저작권료 부분은 미 정산금 형태로 남아 있다."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "none found, within the seven saved pages; no other source mentions the held money, its size or its rules."
+      },
+      "mechanism_type": "the money: the platform's unsettled royalty share",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The song reached number one with no route to pay its writers as writers. Glorywave never registered it with KOMCA, KOMCA has had no criteria for AI-assisted songs since it withdrew its 22-day rule after the Assembly and the culture ministry asked for wider debate, and its distribution rules have no place for an AI share. Melon, by Kyunghyang's account, holds the songwriting money unsettled. Kim Jaejoong asked whether rules on human and AI rights should \"progress as rapidly as technology itself\".",
+    "open_question": "If people wrote the words and Suno wrote the tune and the voice, how much of a number one's songwriting money should reach the people?"
+  }
+}

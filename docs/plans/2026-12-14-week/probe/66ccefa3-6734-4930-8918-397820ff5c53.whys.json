@@ -1,0 +1,78 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why is Apple paying news publishers to supply Siri AI's answers?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Apple want publishers' reporting inside Siri AI?",
+      "answer": "Apple says the reporting feeds Siri AI's broad world knowledge answers so they can be up to date and accurate. Past and real-time stories from the partner publishers are built into those answers, which link back to the sources.",
+      "evidence": [
+        {"url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/", "domain": "apple.com", "date": "2026-11-30", "quote": "These partnerships allow Siri AI to reference a broad set of up-to-date news sources, helping to deliver responses that are even more timely and accurate."},
+        {"url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/", "domain": "techcrunch.com", "date": "2026-11-30", "quote": "Apple on Monday said it had struck a new series of partnerships with news publishers that will allow its built-in AI assistant, Siri AI, to offer more up-to-date information when answering users’ questions."},
+        {"url": "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/", "domain": "pressgazette.co.uk", "date": "2026-12-01", "quote": "Responses will include links to sources referenced so users can click through to the publisher website, Apple said."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Licensing gives permission, not accuracy: eWeek notes it \"would not ensure that Siri accurately represents the underlying reporting\", and Apple's earlier AI news summaries misreported BBC and New York Times alerts (The Next Web, MacRumors)."},
+      "mechanism_type": "product capability",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the money move by use rather than as a fixed licence fee?",
+      "answer": "The reported structure pays each publisher when Siri uses its content, from a shared pool, instead of the guaranteed fee for broad access that is usual in AI news deals. Apple itself has not published the terms.",
+      "evidence": [
+        {"url": "https://macrumors.com/2026/08/12/apple-siri-ai-publisher-talks", "domain": "macrumors.com", "date": "2026-08-12", "quote": "Apple is proposing multiyear agreements where publishers would receive payment when their content is used, which is different from standard AI deals. Typical deals between AI companies and news organizations have set fees for broad content access."},
+        {"url": "https://www.eweek.com/news/apple-siri-publisher-payments/", "domain": "eweek.com", "date": "2026-08-13", "quote": "Under the proposal, payments would vary based on how participating publishers' content is used."},
+        {"url": "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/", "domain": "pressgazette.co.uk", "date": "2026-12-01", "quote": "According to The Information, publishers will\nget paid based on how much their content is used."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Apple has confirmed none of it: TechCrunch says \"Terms of the deals were not disclosed\", the August reports describe talks, not signed terms, and The Information's report on the revenue pool was paywalled and not read."},
+      "mechanism_type": "payment model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does paying by use change what a publisher can count on?",
+      "answer": "Under a use-based model there is no guaranteed minimum. A title Siri rarely draws on earns little, and one it draws on often earns more. The Next Web reports the budget caps the whole programme, so titles share a fixed total.",
+      "evidence": [
+        {"url": "https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use", "domain": "thenextweb.com", "date": "2026-08-14", "quote": "Pay-per-use has no floor. A publisher whose reporting Siri rarely surfaces earns rarely, and one that dominates a news cycle earns more that month."},
+        {"url": "https://www.eweek.com/news/apple-siri-publisher-payments/", "domain": "eweek.com", "date": "2026-08-13", "quote": "A usage-based model could pay them when their reporting contributes to Siri responses, while its value would depend on how Apple measures use and whether users can identify or visit the original source."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The fixed-total point rests on The Next Web alone (\"The nine-figure budget sets the ceiling for the whole programme rather than for any single title\"), reported before any deal was signed; no source read gives the final pool size or split."},
+      "mechanism_type": "revenue share",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would publishers sign a deal with no guaranteed floor?",
+      "answer": "The publishers quoted speak of fair pay and recognition for their reporting. Reach, on its own usage-based deal with Amazon, said it gave more control and visibility. Each publisher's own reasons for taking Apple's terms are not stated in what was read.",
+      "evidence": [
+        {"url": "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/", "domain": "pressgazette.co.uk", "date": "2026-12-01", "quote": "It’s crucial that technology companies work with the news and information industry to create commercial models that both protect intellectual property and provide fair compensation."},
+        {"url": "https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/", "domain": "pressgazette.co.uk", "date": "2026-12-01", "quote": "This gives us more control over how our content is used, what we get in return, and crucially, more visibility."},
+        {"url": "https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use", "domain": "thenextweb.com", "date": "2026-08-14", "quote": "The reason any of this is urgent shows up in the traffic. Google’s AI Overviews cut publisher clicks by 58 per cent before Google started adding features to send some back."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Other publishers sue instead of signing (The Next Web: \"the New York Times is suing OpenAI and Microsoft\"; Press Gazette lists USA Today Co suing OpenAI while signing with Apple), and some Apple News+ partners \"ended their partnerships\" (MacRumors)."},
+      "mechanism_type": "incentive",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why would one publisher's share come out larger or smaller than another's?",
+      "answer": "Nothing read answers this. The share turns on how Apple counts a use, and no source says how Apple counts it or how publishers can check the count.",
+      "evidence": [
+        {"url": "https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use", "domain": "thenextweb.com", "date": "2026-08-14", "quote": "Apple has not said how it would count a use, and that definition is where the money lives."},
+        {"url": "https://www.eweek.com/news/apple-siri-publisher-payments/", "domain": "eweek.com", "date": "2026-08-13", "quote": "Apple has not disclosed how it would measure usage, calculate payments when Siri draws on publisher content or let publishers verify those figures."}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found; searched the six source pages, including Apple's own announcement, which gives no payment terms."},
+      "mechanism_type": "metering",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Apple is paying for current news so Siri AI can answer timely questions with links, and the reported deal pays each publisher by use from a shared, capped pool instead of a guaranteed fee. That moves each publisher's income onto a count only Apple keeps, and nothing published says how that count is made.",
+    "open_question": "If a publisher is paid by how often Siri uses its reporting, who checks the count?"
+  }
+}

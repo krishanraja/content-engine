@@ -1,0 +1,1450 @@
+{
+ "rubric_version": "story-score/1",
+ "week": "2026-12-14",
+ "at": "2026-12-02T09:04:20+00:00",
+ "options": {
+  "mon/66ccefa3-6734-4930-8918-397820ff5c53": {
+   "total": 62.0,
+   "axes": {
+    "whys": 7,
+    "scale": 7.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": null,
+    "fun_consume": 6.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [
+    "a hero reaches five whys, documented plus labelled inferred",
+    "a Monday follows the money: it needs a sourced money figure"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.8,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 4,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "whys": "3 documented, 1 inferred",
+    "scale": "Apple, a major named player, signing about 25 publishers from the BBC to Sports Illustrated onto one shared revenue pool sets a payment model for news across the sector, but the story gives no sourced figure for the pot",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"one pot, and a voice assistant holding the ladle\" is worth repeating, but the split itself is unknown, so the piece speculates \"by reads, by size or by deal\" and has no payoff",
+    "fun_produce": "follow-the-receipt and the icon-pictogram who-pays-whom system fit a named publisher list flowing into one pot, close to the growth evidence's \"who got paid, named\" winner, but there is no number to print on the receipt",
+    "fit": "focus sector and its economics in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#494fd521b4d4",
+    "lens": "own",
+    "text": "Apple has signed about 25 publishers, from the BBC to Sports Illustrated, so Siri can answer news questions with their reporting, and reports say they are paid from one shared revenue pool.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501": {
+   "total": 77.4,
+   "axes": {
+    "unique_angle": 7.81,
+    "absurdity_humour": null,
+    "whys": 8,
+    "scale": 6.0,
+    "fun_consume": 8.0,
+    "fit": 7,
+    "named_thing": 10,
+    "fun_produce": 8.0
+   },
+   "type": "wildcard",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "whys": "3 documented, 2 inferred",
+    "scale": "a royalty society refusing to register AI work stops songwriting money for every AI-assisted writer in Korea, but the case is one song and the story gives no money figure",
+    "fun_consume": "the trophy against zero royalties, Kim Jaejoong's \"The real number one today was the singers on stage\" and the 22 days of rules are each worth sending on",
+    "fit": "focus sector in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "random-headline and the itemised receipt (label paid, writers at zero) fit, the Inkigayo win is something to show, and the growth evidence's AI-song chart hit (uk_number_two, 28.5 s watch, 4 shares) is the same shape"
+   },
+   "angle": {
+    "id": "mon/33973411-6c8f-4d2f-b2e6-e03f4b567501#aba87a29f065",
+    "lens": "own",
+    "text": "A song made with Suno won SBS Inkigayo on 29 November, and because Korea's royalty society will not register AI work, no songwriting royalties flow through it while the label is still paid.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12": {
+   "total": 60.5,
+   "axes": {
+    "whys": 7,
+    "scale": 8.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": null,
+    "fun_consume": 5.0,
+    "fun_produce": 7.0,
+    "fit": 7,
+    "named_thing": 10
+   },
+   "type": "hero_wed",
+   "floors_failed": [
+    "a hero reaches five whys, documented plus labelled inferred"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.8,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 4,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "whys": "3 documented, 1 inferred",
+    "scale": "Google reporting AI-search clicks reaches every publisher and creator on search, YouTube, Instagram, TikTok and X while their traffic falls, though no traffic figure is given",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "it is useful but reads as a product update, lifted only by the \"chart that shows exactly how far they fell\" line",
+    "fun_produce": "face-with-proof with screen-proof fits: the new Search Console report is a real screen to show, but there is no named number or surprise of the kind the growth winners open on",
+    "fit": "focus sector in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "wed/0f05173b-0c08-437a-8290-3ab7c8b07a12#0576ef0114e4",
+    "lens": "own",
+    "text": "Google's Search Console now reports clicks from AI search, plus channel reports for YouTube, Instagram, TikTok and X, as publishers' Google traffic keeps falling.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "wed/5ac3a857-22e5-40d3-8337-c76dd22c7aa0": {
+   "total": 43.9,
+   "axes": {
+    "unique_angle": 0.0,
+    "absurdity_humour": null,
+    "whys": 7,
+    "scale": 4.0,
+    "fun_consume": 6.0,
+    "fit": 7,
+    "named_thing": 10,
+    "fun_produce": 5.0
+   },
+   "type": "wildcard",
+   "floors_failed": [
+    "truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 4,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 2,
+    "counter_rungs": 3,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "unique_angle": "no sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "whys": "3 documented, 1 inferred",
+    "scale": "it concerns one trade magazine and its own 50/50 venture with Flip-Pay, a local consequence with no adoption figure",
+    "fun_consume": "the irony \"to prove no software touched the article, it is first sent through some software\" is worth repeating, but the rest is a process description",
+    "fit": "focus sector in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the verified badge could sit on a dark object card, but the check itself is abstract and the piece would mostly be said rather than shown"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989": {
+   "total": 72.0,
+   "axes": {
+    "whys": 9,
+    "scale": 8.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": null,
+    "fun_consume": 8.0,
+    "fun_produce": 8.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.8,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "$3.79 billion on day one, the biggest entertainment launch ever, sold as having \"zero\" generative AI while almost half of new Steam games disclose AI sets a market signal for the whole games sector",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "a named giant, a huge sourced number and the line \"marketed on what it did not cost\" make a stranger want to pass it on",
+    "fun_produce": "random-headline, one-number-after and a data-story of $3.79bn against the half of Steam games fit, with the named_then_money pattern the growth evidence says holds people",
+    "fit": "focus sector and its economics in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#78cf6d7b2d72",
+    "lens": "own",
+    "text": "GTA VI made an estimated $3.79 billion on day one, and its maker's chief executive says generative AI had zero part in it, while almost half of new Steam games disclose using AI.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "fri/73de974b-305f-46df-bc4d-815493173529": {
+   "total": 59.9,
+   "axes": {
+    "unique_angle": 4.06,
+    "absurdity_humour": null,
+    "whys": 6,
+    "scale": 5.0,
+    "fun_consume": 8.0,
+    "fit": 7,
+    "named_thing": 10,
+    "fun_produce": 7.0
+   },
+   "type": "wildcard",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 3,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 2,
+    "counter_rungs": 3,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "whys": "3 documented, 0 inferred",
+    "scale": "one model naming one sketchbook's artist is a notable demonstration, and the effect on archivists and researchers is argued rather than measured",
+    "fun_consume": "the mystery, years against 20 minutes and a footnote nobody read form a story a stranger would retell",
+    "fit": "focus sector in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the Fry explainer fits (one historian, one sketchbook, the mechanism of triangulating) and the 1808 sketchbook and the thesis footnote can be shown, though there is no money angle of the kind the growth winners carry"
+   },
+   "angle": {
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#54ea7e099b78",
+    "lens": "own",
+    "text": "The AI company OpenAI's GPT-6.2 Astra named the artist of an anonymous 1808 sketchbook in about 20 minutes by finding a footnote in a 2014 thesis, and the historian who had searched for years confirmed it.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/royaltymap": {
+   "total": 62.0,
+   "axes": {
+    "utility": 5.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 5.0,
+    "fun_produce": 6.0,
+    "fit": 10,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "a songwriter can look up their own society's rule, but the story gives no societies, links or steps beyond the KOMCA case",
+    "mechanism": "not probed",
+    "named_thing": "named, the number or twist in the body",
+    "fun_consume": "the \"very short read\" royalty statement line lands, but a check-your-society carousel is read once",
+    "fun_produce": "a five-card carousel can show the song, KOMCA's refusal and the 22-day rule, though carousels hold less than video on the growth evidence",
+    "fit": "focus sector and its economics in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "tue/royaltymap#5e367eb8bd75",
+    "lens": "series",
+    "text": "No lyricist, no composer, no arranger collects through the society on this song: three jobs, zero royalty lines.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/siripay": {
+   "total": 46.0,
+   "axes": {
+    "utility": 2.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 6.0,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the aim is utility, but a reader has nothing to do with the news beyond knowing it",
+    "mechanism": "not probed",
+    "named_thing": "named, the number or twist in the body",
+    "fun_consume": "the named publishers (AP, the BBC, CNN, The Guardian, Sports Illustrated) and \"nobody has seen the ladle\" carry it, but the split is unknown",
+    "fun_produce": "a named-logo row and a pot diagram can be drawn across five cards, without a figure to anchor them",
+    "fit": "focus sector only in the body",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "tue/siripay#5c0afdf7114c",
+    "lens": "series",
+    "text": "A shared pool means each publisher's pay depends on the others in it, which is how a band splits a gig fee rather than how a writer gets paid per piece.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/sandboxsplit": {
+   "total": 64.7,
+   "axes": {
+    "utility": 7.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 5.0,
+    "fun_produce": 6.0,
+    "fit": 7,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "a game maker can sign up this month and keep all revenue minus processing, with the terms given, but the steps come from a trade site rather than The Sandbox's own documents",
+    "mechanism": "not probed",
+    "named_thing": "named, the number or twist in the body",
+    "fun_consume": "the deal terms are clear but flat, and the countdown line is mild",
+    "fun_produce": "the revenue split (all until 31 December, then 70% and 50%) and the $20,000 jam give one number per card to show",
+    "fit": "focus sector in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "tue/sandboxsplit#7dfd4e357eb3",
+    "lens": "series",
+    "text": "Everything minus processing until New Year's Eve, then a 70/50 split: the generous part has a date on it.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/aiclicks": {
+   "total": 64.0,
+   "axes": {
+    "utility": 8.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 5.0,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "any site owner can open Search Console and read the AI clicks this week with no new tool, though the steps are sourced from The Decoder, not Google's own documents",
+    "mechanism": "not probed",
+    "named_thing": "named, the number or twist in the body",
+    "fun_consume": "it is useful but flat; \"the chart you have been dreading\" is the only moment",
+    "fun_produce": "the new Search Console report is a real screen to put on a card, but a carousel of a dashboard is a still",
+    "fit": "focus sector only in the body",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/handmadememe": {
+   "total": 62.7,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 7.0,
+    "named_thing": 7,
+    "fun_produce": 6.0,
+    "unique_angle": 7.5,
+    "fit": 4,
+    "scale": 4.0,
+    "whys": null
+   },
+   "type": "offday_short",
+   "floors_failed": [
+    "a short leads on humour the engine can read (not read)",
+    "a short's joke never needs explaining (not read)",
+    "a short rests on at least one documented why (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"Handcrafted (the menu font)\" is a sendable joke about the gap between a studio of thousands and one person",
+    "named_thing": "named, the number or twist in the body",
+    "fun_produce": "a static two-panel card is quick to make and clear, but it is one still with no motion",
+    "unique_angle": "best sound angle",
+    "fit": "a focus-sector word only beside the fact, never in the sentence that carries it",
+    "scale": "the meme rides a huge launch but its own consequence is a joke for indie developers",
+    "whys": "not probed"
+   },
+   "angle": {
+    "id": "tue/handmadememe#0ec2af0aba12",
+    "lens": "most_absurd_true",
+    "text": "The boast for a game with cars, guns and a whole city is the one you would find on a jar of jam at a farm shop: \"handcrafted\".",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/tplisiteasy": {
+   "total": 41.5,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 6.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 7.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "Michael Scott's flat \"no\" mapped to a songwriter reading the AI royalty rules is recognisable and fits the week's story",
+    "unique_angle": "no sound angle",
+    "named_thing": "named, no number or twist",
+    "fun_produce": "the clip already does the showing and the caption ties it to the Suno royalty piece, in 9:16 video, which the growth evidence says is the best organic format",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/tplhailmary": {
+   "total": 36.9,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 5.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 6.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"a studio's AI announcement meeting its own players\" is vague, with no named studio or moment",
+    "unique_angle": "no sound angle",
+    "named_thing": "named, no number or twist",
+    "fun_produce": "the clip is ready-made video, but the caption does not land on one specific story",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "tue/tplspeedupset": {
+   "total": 44.6,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 7.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 7.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"a publisher opening the new AI clicks report\" fits the fine-to-furious clip exactly and ties to the week's Google story",
+    "unique_angle": "no sound angle",
+    "named_thing": "named, no number or twist",
+    "fun_produce": "it is a ready video template with a sharp caption in 9:16, the format the growth evidence favours",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/fourworlds": {
+   "total": 54.7,
+   "axes": {
+    "utility": 4.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 5.0,
+    "fun_produce": 6.0,
+    "fit": 7,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the reader would need Google Veo and Flow and the story names no steps or settings",
+    "mechanism": "not probed",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_consume": "one filmmaker and four worlds is a nice hook, but the story gives no detail on how it was made",
+    "fun_produce": "stills from THE CREATOR can fill five cards, though the \"here is how\" steps are not in the story",
+    "fit": "focus sector in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "thu/fourworlds#c5366ae798d0",
+    "lens": "series",
+    "text": "The film's tools are listed like a cast: Google Veo and Flow, alongside the director's name.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/humanstamp": {
+   "total": 50.0,
+   "axes": {
+    "utility": 3.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 5.0,
+    "fun_produce": 5.0,
+    "fit": 7,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the aim is utility, but a reader cannot get the stamp or use the check from what is given",
+    "mechanism": "not probed",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_consume": "the software irony is the one good moment in an otherwise informational card set",
+    "fun_produce": "the badge can be shown, but the check is abstract and a carousel of a process reads as said, not shown",
+    "fit": "focus sector in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "thu/humanstamp#e311db88d659",
+    "lens": "series",
+    "text": "The verifier is half owned by the verified, so the stamp's value rests on trusting that arrangement.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/handcrafted": {
+   "total": 53.3,
+   "axes": {
+    "utility": 2.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 7.0,
+    "fun_produce": 7.0,
+    "fit": 7,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the aim is utility, but there is nothing a reader can do with it",
+    "mechanism": "not probed",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_consume": "$3.79 billion and \"the biggest game ever bragged it used no AI\" holds a reader, with the \"did not cost\" line to repeat",
+    "fun_produce": "the day-one number and the \"zero part\" quote give one strong figure per card, but as a carousel it misses the video lift",
+    "fit": "focus sector in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "thu/handcrafted#fc8426206557",
+    "lens": "own",
+    "text": "The most expensive game ever is marketed on what it did not cost.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/archivefind": {
+   "total": 58.7,
+   "axes": {
+    "utility": 4.0,
+    "mechanism": null,
+    "named_thing": 7,
+    "fun_consume": 7.0,
+    "fun_produce": 6.0,
+    "fit": 7,
+    "absurdity_humour": null
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "absurdity_humour",
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "researchers are told the job is shifting, but are given nothing to try with tools they have",
+    "mechanism": "not probed",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_consume": "the 200-year mystery solved in 20 minutes keeps a reader to the end",
+    "fun_produce": "the sketchbook and the footnote can be shown on cards, but the source cited is The Decoder's \"22-minute\" piece while the What happened cites TechCrunch and the hook says 20, a mismatch to fix before making",
+    "fit": "focus sector in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle None"
+   },
+   "angle": {
+    "id": "thu/archivefind#bf53f5922e68",
+    "lens": "funniest_true",
+    "text": "Historians spent years on the mystery; the expert's verdict on the machine that cracked it was a surveyor's word, \"triangulate\".",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/realnumberone": {
+   "total": 65.3,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 7.0,
+    "named_thing": 7,
+    "fun_produce": 5.0,
+    "unique_angle": 7.5,
+    "fit": 7,
+    "scale": 5.0,
+    "whys": null
+   },
+   "type": "offday_short",
+   "floors_failed": [
+    "a short leads on humour the engine can read (not read)",
+    "a short's joke never needs explaining (not read)",
+    "a short rests on at least one documented why (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"the winner of tonight's live music show is a file\" is a sharp, sendable line",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "it is a single static card with nothing moving or shown beyond the line",
+    "unique_angle": "best sound angle",
+    "fit": "focus sector in the sentence that carries the fact",
+    "scale": "the meme points at an AI song winning a national TV chart show, a notable moment with no figure",
+    "whys": "not probed"
+   },
+   "angle": {
+    "id": "thu/realnumberone#55ee51c5b0cb",
+    "lens": "own",
+    "text": "Tonight's live music show was won by something that has never been live.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/tplhamster": {
+   "total": 40.0,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 6.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 6.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "a hamster eating without looking up mapped to a model reading every thesis and lyric is a clear picture, if a familiar complaint",
+    "unique_angle": "no sound angle",
+    "named_thing": "named, no number or twist",
+    "fun_produce": "the clip is ready-made video, but the caption is general rather than tied to one named story",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/tplthisgood": {
+   "total": 32.3,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 4.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 5.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"finding it good\" is a soft punchline with no tension",
+    "unique_angle": "no sound angle",
+    "named_thing": "named in the body only",
+    "fun_produce": "the clip is easy to reskin, but the caption gives it little to land on",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "thu/tplpowers": {
+   "total": 35.4,
+   "axes": {
+    "absurdity_humour": null,
+    "fun_consume": 5.0,
+    "unique_angle": 0.0,
+    "named_thing": 4,
+    "fun_produce": 5.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [
+    "a meme's humour reads as supported (not read)",
+    "a meme never needs explaining (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "absurdity_humour"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 6.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle None",
+    "fun_consume": "\"every AI launch event, as seen by a working songwriter\" is generic and does not match a grinning chief executive clearly",
+    "unique_angle": "no sound angle",
+    "named_thing": "named, no number or twist",
+    "fun_produce": "the source is someone else's AI-made reel from an inspiration sheet, not a meme template, so the clip and its rights are less certain",
+    "fit": "focus sector only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "sat/goodnews": {
+   "total": 70.6,
+   "axes": {
+    "uplift": 7.0,
+    "named_thing": 10,
+    "scale": 5.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "evidence": 10
+   },
+   "type": "goodnews",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": 1.0,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "named people are helped: solo developers, a named singer, artists who are paid and Disney's designers, at a modest scale",
+    "named_thing": "named in the hook, with a number or twist",
+    "scale": "four small, named stories (Ludo.ai, Raina Murnak, Platform 37, Imagineering) each have a local consequence and no figures beyond half-credit tiles",
+    "wonder": null,
+    "fun_produce": "each card has a named thing to show (map tiles, a Bangkok duet, a King's Cross show, pencil to concept art), but as a carousel",
+    "fit": "focus sector only in the body",
+    "evidence": "every story sourced and dated"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "sat/smallteams": {
+   "total": 49.3,
+   "axes": {
+    "uplift": 5.0,
+    "named_thing": 7,
+    "scale": 4.0,
+    "wonder": null,
+    "fun_produce": 4.0,
+    "fit": 4,
+    "evidence": null
+   },
+   "type": "goodnews",
+   "floors_failed": [
+    "at least half a good-news carousel's stories are in a focus sector (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "evidence",
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 1,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "small teams can win continuation grants, but the people helped are not yet named",
+    "named_thing": "named in the body, with a number or twist",
+    "scale": "one Epic game jam with $50,000 grants is a notable company's local event",
+    "wonder": null,
+    "fun_produce": "the four teams and their builds are still \"to find\", so there is nothing yet to show",
+    "fit": "focus sector only in the body",
+    "evidence": "no stories"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "sat/stagework": {
+   "total": 55.3,
+   "axes": {
+    "uplift": 6.0,
+    "named_thing": 7,
+    "scale": 4.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "evidence": null
+   },
+   "type": "goodnews",
+   "floors_failed": [
+    "at least half a good-news carousel's stories are in a focus sector (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "evidence",
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "named performers are shown making work with AI, at a small scale",
+    "named_thing": "named, the number or twist in the body",
+    "scale": "one contest with 14 finalists is a niche event with no money or reach figure",
+    "wonder": null,
+    "fun_produce": "named acts (DADABOTS, Maai, A Chicken Dies) and one stage give something to show, though the four acts are still to find",
+    "fit": "focus sector only in the body",
+    "evidence": "no stories"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "sat/toolmakers": {
+   "total": 39.3,
+   "axes": {
+    "uplift": 3.0,
+    "named_thing": 4,
+    "scale": 2.0,
+    "wonder": null,
+    "fun_produce": 3.0,
+    "fit": 10,
+    "evidence": null
+   },
+   "type": "goodnews",
+   "floors_failed": [
+    "at least half a good-news carousel's stories are in a focus sector (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "evidence",
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "saving a subscription helps someone, but the people and tools are vague",
+    "named_thing": "named, no number or twist",
+    "scale": "no tool, maker or figure is named, and What happened only repeats the hook",
+    "wonder": null,
+    "fun_produce": "the tools are \"to find\" and the source is an Instagram post, so there is nothing to show yet",
+    "fit": "focus sector and its economics in the sentence that carries the fact",
+    "evidence": "no stories"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  },
+  "sat/hyperbaroque": {
+   "total": 52.0,
+   "axes": {
+    "uplift": 5.0,
+    "named_thing": 7,
+    "scale": 4.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "evidence": null
+   },
+   "type": "goodnews",
+   "floors_failed": [
+    "at least half a good-news carousel's stories are in a focus sector (not read)"
+   ],
+   "notes": [],
+   "unread": [
+    "evidence",
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": true,
+   "read_weight": 7.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": null,
+    "needs_explaining": null,
+    "steps_verifiable": null,
+    "goodnews_sector_share": null,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "illustrators turning a mocked look into commissions is good news, but only sute_aca is named",
+    "named_thing": "named, the number or twist in the body",
+    "scale": "one magazine asking whether a look is a movement, led by one artist's poster, has a local consequence",
+    "wonder": null,
+    "fun_produce": "the gilded, overloaded look is strongly visual and sute_aca's poster can be shown, though the four illustrators are still to find",
+    "fit": "focus sector only in the body",
+    "evidence": "no stories"
+   },
+   "angle": null,
+   "rubric_version": "story-score/1",
+   "at": "2026-12-02T09:04:16+00:00"
+  }
+ },
+ "unscored": [],
+ "close_calls": [
+  {
+   "day": "tue",
+   "keys": [
+    "tue/sandboxsplit",
+    "tue/aiclicks"
+   ],
+   "why": "within 5 of 100 (64.7 and 64.0)",
+   "council": null,
+   "says": "close call, your pick"
+  },
+  {
+   "day": "thu",
+   "keys": [
+    "thu/archivefind",
+    "thu/fourworlds"
+   ],
+   "why": "within 5 of 100 (58.7 and 54.7)",
+   "council": null,
+   "says": "close call, your pick"
+  }
+ ]
+}
