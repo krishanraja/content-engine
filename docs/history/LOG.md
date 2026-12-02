@@ -5,6 +5,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-02
+
+- reconciled at `ed70c63`: NOW.md re-stamped from `98dff7c` (118 non-steward commits; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet was a list of files; it is restated as what was built and why, from the commit body of `ee45502c` ("Unblock the daily Edition and add the curation judge"). The stale stamps the digest lists (docs/CONTENT_ENGINE.md, GLOSSARY, STATE, STUDIO, SYSTEM_MAP) were not bumped, because their bodies were not checked against this range in this run.
+- rolled from NOW.md, verbatim (replaced by the restated bullet):
+  2026-12-01 apps/control-plane/lib/hub/editorial.ts, api/_judges/roster.ts, api/_judges/panel.ts, lib/hub/types.ts, lib/hub/snapshot.ts, lib/hub/pipeline.ts, vercel.json, config/chain-cap.json, config/weekly-edition.json, scripts/edition/edition.py, the weekly-edition skill, docs/HUB-PIPELINE.md, the new migration and their tests.
+
 ## 2026-11-30
 
 - reconciled at `3423196`: NOW.md re-stamped from `ea28ec5` (34 non-steward commits; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet was a list of files; it is restated as what was built and why, from PR #1045 and the two folded notes. The Next line said to render both takes "when his wider recording lands", but the later final-slate note records that his wider 29 Nov take landed and is a lab piece with its looks rendered, so that clause is dropped and the depth-chip colour question stays as the one next action.

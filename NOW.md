@@ -2,7 +2,7 @@
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
 as_of: 2026-12-02
-head: 98dff7c
+head: ed70c63
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -53,7 +53,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
-- 2026-12-01 apps/control-plane/lib/hub/editorial.ts, api/_judges/roster.ts, api/_judges/panel.ts, lib/hub/types.ts, lib/hub/snapshot.ts, lib/hub/pipeline.ts, vercel.json, config/chain-cap.json, config/weekly-edition.json, scripts/edition/edition.py, the weekly-edition skill, docs/HUB-PIPELINE.md, the new migration and their tests.
+- 2026-12-01 The daily Edition was unblocked: no edition had been stored since 27 Nov because every 06:00 run failed with insufficient_verified_stories, the fact gate dropping most items on their interpretive why line. The why line may now interpret, an edition publishes with three stories, a curation judge replaced the draft panel on sector stories, and the Saturday email is Brain Food (Ruling, Krish, 2026-12-01; `ee45502c`).
 Older lines: `docs/history/2026-12-02-NOW-moved-3.md` (it names every earlier move) and `LOG.md`.
 
 
