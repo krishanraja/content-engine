@@ -1,0 +1,3 @@
+Status: The Sunday ideas run now re-gathers a short hero day by itself: when the gate says Monday, Wednesday or Friday carries too few passing options, one more Claude turn gathers those days again and the gate runs a second time (scripts/post-pack/regather.py, scripts/post-pack/ideas_gate.sh). The week of 14 Dec is still empty on its hero days and Saturday: the fourth run (46858139084) hit Control Center's daily humour cap and found one passing option per hero day.
+Next: Dispatch the Sunday ideas workflow for the week of 14 Dec (force) on 3 Dec, once the humour cap has reset, and check every day on the live board.
+North Star check (2026-12-02): holds.

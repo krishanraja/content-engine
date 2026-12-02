@@ -109,6 +109,9 @@ an honestly built board, and cannot be met by adding words without the fact chan
   gather once more (the hub, the series pools, the trade press). If still fewer than 3 pass, the day may carry the 2
   that do: write `"thin_week": {"<day>": {"regathered": true}}` in `ideas.json` and run `order`, which writes the plain
   line on each card. The floors are never relaxed, and one passing option is never a day.
+  In the Sunday ideas run the workflow does the re-gather by itself (Ruling, Krish, 2026-12-02): when the gate names a
+  hero day short, `scripts/post-pack/regather.py` reads those days from `gate.txt`, one more Claude turn gathers them
+  again, and the gate runs a second time; the week goes on the board only if that last gate passes.
 4. **The whys probe**, below: one blind `whys-prober` subagent per hero candidate and per off-day short (a short's floor
    needs one documented why). It costs nothing.
 5. **The probe check.** `node --import tsx scripts/whys-probe-check.ts <Monday>`, and write its JSON, as printed, to

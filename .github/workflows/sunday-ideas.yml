@@ -434,42 +434,113 @@ jobs:
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
+        run: bash scripts/post-pack/ideas_gate.sh
+
+      - name: Which hero days are short, to gather again
+        id: short
+        if: always() && steps.guard.outputs.go == 'true' && steps.gate.outputs.passed != 'true'
+        env:
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          DAYS: ${{ steps.guard.outputs.days }}
         run: |
-          # A re-run of some days changed only the open options on them (board_feed.py keep), against the copy and the
-          # status taken before Claude ran, which it could not write. From sources.json and ideas.json only: no engine key.
-          if [ -n "$DAYS" ]; then
-            if ! python3 scripts/post-pack/board_feed.py keep "$MONDAY" --days "$DAYS" --before "$RUNNER_TEMP/ideas-before.json" \
-                --status "$RUNNER_TEMP/status.json" --status "$RUNNER_TEMP/status-after.json" > "$RUNNER_TEMP/keep.txt" 2>&1; then
-              echo "passed=false" >> "$GITHUB_OUTPUT"
-              echo "::error::The re-run of $DAYS changed options it may not: $(grep -c '^  ' "$RUNNER_TEMP/keep.txt" || true) line(s)."
-              cp "$RUNNER_TEMP/keep.txt" "docs/plans/$MONDAY-week/keep.txt" 2>/dev/null || true
-              exit 0
-            fi
-          fi
-          # The ideas quality plan, item 1 (Krish, 2026-11-09: "I just said that Infosys is boring so why did you make the
-          # piece about Infosys?"): a subject he refused offered again, a warned option placed first or shown without
-          # his words, or a return no deeper fails the run, and the week does not go on the live board. Only counts go to
-          # this log; the findings are kept beside the week's ideas for the Sunday room.
-          folder="docs/plans/$MONDAY-week"
-          if [ ! -f "$folder/ideas.json" ]; then echo "passed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # A re-run of some days answers for those days only: a problem the board had on another day is reported, never
-          # this run's to fail on (the week of 16 Nov carried answered repeats on Mon and Tue).
-          base=()
-          if [ -n "$DAYS" ]; then base=(--base "$RUNNER_TEMP/ideas-before.json" --days "$DAYS" --status "$RUNNER_TEMP/status.json" --status "$RUNNER_TEMP/status-after.json"); fi
-          if python3 scripts/post-pack/board_feed.py gate "$MONDAY" "${base[@]}" > "$folder/gate.txt" 2>&1; then
-            echo "passed=true" >> "$GITHUB_OUTPUT"
-            echo "The gate passed: nothing he refused is offered again."
+          # Ruling (Krish, 2026-12-02): the run re-gathers by itself. The week of 14 Dec (46858139084) reached the gate
+          # with one passing option on each hero day and never gathered again, which the thin-week rule needs before a
+          # day may carry two. Days only, from the gate's own lines; nothing else of the refusal reaches this log.
+          days=$(python3 scripts/post-pack/regather.py days "docs/plans/$MONDAY-week/gate.txt" --days "$DAYS")
+          echo "days=$days" >> "$GITHUB_OUTPUT"
+          if [ -n "$days" ]; then
+            cp "docs/plans/$MONDAY-week/gate.txt" "docs/plans/$MONDAY-week/gate-before-regather.txt"
+            echo "Short hero days, gathered again next: $days"
           else
-            echo "passed=false" >> "$GITHUB_OUTPUT"
-            echo "::error::The gate refused $(grep -c '^  ' "$folder/gate.txt" || true) option(s): see $folder/gate.txt on the run's branch."
+            echo "No hero day is short: nothing to gather again."
           fi
+
+      - name: Gather the short hero days again, in Claude Code on his subscription
+        id: claude_regather
+        if: always() && steps.guard.outputs.go == 'true' && steps.short.outputs.days != ''
+        uses: anthropics/claude-code-action@v1
+        env:
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
+          CC_HARNESS_KEY: ${{ secrets.CC_HARNESS_KEY }}
+          MONDAY: ${{ steps.guard.outputs.monday }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --max-turns 250
+            --allowedTools "Bash(python3 scripts/check_failures.py:*),Bash(python3 scripts/floor.py:*),Bash(python3 scripts/engine.py:*),Bash(python3 scripts/sunday_ideas.py:*),Bash(python3 scripts/post-pack/board_web.py read:*),Bash(python3 scripts/post-pack/board_feed.py:*),Bash(python3 scripts/post-pack/lookalike.py:*),Bash(python3 scripts/post-pack/divergent.py:*),Bash(python3 scripts/post-pack/meme_templates.py gather:*),Bash(python3 scripts/post-pack/making.py:*),Bash(python3 scripts/post-pack/live_board.py:*),Bash(python3 scripts/post-pack/board_session.py:*),Bash(python3 scripts/post-pack/copy_lint.py:*),Bash(python3 scripts/post-pack/story_floor.py:*),Bash(python3 scripts/post-pack/story_score.py:*),Bash(python3 scripts/post-pack/touch.py:*),Bash(node --import tsx scripts/whys-probe-check.ts:*),Bash(node vendor/makeyourmindup/kill-list/kill-list.mjs:*),Bash(git status:*),Bash(git diff:*),Read,Glob,Grep,Edit(docs/plans/**),Write(docs/plans/**),WebSearch,WebFetch,Task,TodoWrite"
+            --disallowedTools "Read(//proc/**)"
+          prompt: |
+            The re-gather of the Sunday ideas run for the week starting Monday ${{ steps.guard.outputs.monday }}, fired by
+            GitHub Actions (.github/workflows/sunday-ideas.yml) after the ideas stage. No one reads this run's chat.
+            Ruling (Krish, 2026-12-02): the run re-gathers by itself.
+
+            The gate refused, and these hero days carry fewer than 3 options that pass every floor:
+            ${{ steps.short.outputs.days }}. The refusal is docs/plans/<Monday>-week/gate.txt; read it first. Work on those
+            days only, and change nothing on any other day.
+
+            Follow .agents/skills/plan-week/references/story-score.md, "A thin week, never an empty board": gather once
+            more for each short day, from sources the first gather did not use (the hub, the series pools, the trade
+            press, the primary outlets behind this week's stories; python3 scripts/post-pack/board_feed.py gather <Monday>
+            for the pools, then the built-in web search and web fetch). Look for stories that can reach five whys with at
+            least three documented in their own pages; a Monday also needs a sourced money figure. For each new
+            candidate run the whys probe (one blind whys-prober subagent each), whys-probe-check, the floor, the judge,
+            then python3 scripts/post-pack/story_score.py score and order with --status ${{ runner.temp }}/status.json
+            and --before ${{ runner.temp }}/ideas-before.json when they exist, else order --fresh. Replace an option the
+            gate named as failing its floor with one that passes; never relax a floor, never invent a why.
+            Write each day's new options through /api/week/options as the skill says, and report on each day you work
+            (python3 scripts/post-pack/board_session.py day:<Monday>/<day> start, progress or done, and add <file>).
+
+            When a day still has fewer than 3 passing options after this gather but at least 2, it is a thin week: write
+            "thin_week": {"<day>": {"regathered": true}} in ideas.json and run order again, which writes the plain line
+            on each card. Write that mark only for a day you gathered again in this turn. One passing option is never a
+            day: say so in your reply.
+
+            Run python3 scripts/post-pack/board_feed.py gate <Monday> before you stop and fix what it names on these days.
+            Do not touch the off-day memes and shorts: a humour read Control Center refused for its daily cap is not this
+            turn's to fix. Every subagent's description begins "Separate reader: "; every command, read and subagent runs
+            in the foreground; write only under docs/plans/ with Write and Edit; never commit or push. End with a short
+            reply, day by day: how many options pass now, what you added, and what still refuses.
+
+      - name: How the re-gather ended (counts only)
+        if: always() && steps.claude_regather.outcome != 'skipped' && steps.claude_regather.outcome != ''
+        continue-on-error: true
+        env:
+          EXECUTION_FILE: ${{ steps.claude_regather.outputs.execution_file }}
+          MONDAY: ${{ steps.guard.outputs.monday }}
+        run: |
+          python3 - <<'PY2'
+          import json, os, pathlib
+          try:
+              doc = json.loads(pathlib.Path(os.environ.get('EXECUTION_FILE') or '').read_text(encoding='utf-8'))
+          except (OSError, ValueError) as e:
+              print(f'::warning::No readable execution file ({type(e).__name__}).'); raise SystemExit(0)
+          rows = doc if isinstance(doc, list) else [doc]
+          result = next((r for r in reversed(rows) if isinstance(r, dict) and r.get('type') == 'result'), {})
+          print(f"Re-gather: {result.get('subtype')}, {result.get('num_turns')} turns, {len(result.get('permission_denials') or [])} refusals.")
+          last = str(result.get('result') or '').strip()
+          if last:
+              week = pathlib.Path(f"docs/plans/{os.environ['MONDAY']}-week")
+              week.mkdir(parents=True, exist_ok=True)
+              (week / 'run-report-regather.md').write_text(last[:8000] + '\n', encoding='utf-8')
+              print('Its last message: run-report-regather.md on the run\'s branch.')
+          PY2
+
+      - name: The gate again, after the re-gather
+        id: gate2
+        if: always() && steps.claude_regather.outcome != 'skipped' && steps.claude_regather.outcome != ''
+        env:
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          DAYS: ${{ steps.guard.outputs.days }}
+        run: bash scripts/post-pack/ideas_gate.sh
 
       - name: Keep the week's ideas for the Sunday room
         if: always() && steps.guard.outputs.go == 'true'
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           RUN_ID: ${{ github.run_id }}
-          GATE: ${{ steps.gate.outputs.passed }}
+          # The last gate that ran: the one after the re-gather when there was one (Ruling, Krish, 2026-12-02).
+          GATE: ${{ steps.gate2.outputs.passed || steps.gate.outputs.passed }}
           GH_TOKEN: ${{ github.token }}
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: |
@@ -504,7 +575,7 @@ jobs:
           fi
 
       - name: The options are on the live board
-        if: steps.guard.outputs.go == 'true' && steps.gate.outputs.passed == 'true'
+        if: steps.guard.outputs.go == 'true' && (steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'true'
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           MONDAY: ${{ steps.guard.outputs.monday }}
