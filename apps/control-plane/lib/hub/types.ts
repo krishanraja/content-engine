@@ -30,7 +30,9 @@ export type Trend = { key: string; label: string; line: string; moving: string |
 export type Attention = Entity & { views_today: number; avg_30d: number; spiking: boolean; as_of: string }
 export type Snapshot = { ok: true; version: 1; generated_at: string; edition_date: string;
   subsectors: { key: string; label: string; line: string; story_count: number; index: Index }[];
-  items: Story[]; ticker: Ticker; attention: Attention[]; pieces: CatalogueEntry[]; trends?: Trend[] }
+  items: Story[]; ticker: Ticker; attention: Attention[]; pieces: CatalogueEntry[]; trends?: Trend[];
+  /** A question to sit with for each of the publication's own pieces, keyed by the piece's address (pieceQuestions.ts). */
+  piece_questions?: Record<string, string> }
 
 export async function mapLimit<T, U>(rows: T[], limit: number, fn: (row: T) => Promise<U>): Promise<U[]> {
   const output: U[] = []

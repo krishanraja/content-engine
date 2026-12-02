@@ -20,6 +20,10 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   const rows: any[] = []
   const read = vi.fn(async (input: any, init: any) => {
     const u = new URL(input)
+    // The publication's own Substack archive: two pieces, so each gets its question to sit with.
+    if (u.origin === 'https://home.makeyourmindup.ai') return new Response(JSON.stringify({ posts:[
+      { canonical_url:'https://home.makeyourmindup.ai/p/one', title:'One piece', subtitle:'What happened first.' },
+      { canonical_url:'https://home.makeyourmindup.ai/p/two?utm=x', title:'Two piece', subtitle:'What happened next.' }] }),{ headers:{ 'Content-Type':'application/json' } })
     expect(u.origin).toBe('https://fixture.invalid')
     const table = u.pathname.split('/').at(-1)
     const body = init.body ? JSON.parse(init.body) : null
@@ -55,6 +59,7 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   io.readArticle.mockImplementation(async url => ({ url,text:'Published account of AI music licensing event '+url.split('/').at(-1) }))
   io.model.mockImplementation(async opts => {
     const input = JSON.parse(opts.user)
+    if (opts.agent === 'hub-piece-question') return JSON.stringify({ question: JSON.parse(opts.user).title === 'One piece' ? 'Who pays when the first version is free?' : 'You must read this!' })
     if (opts.agent === 'hub-relevance') return JSON.stringify({ stories:input.map((r:any) => ({ ids:[r.id],subsector:'music' })) })
     return JSON.stringify({ headline:input.title,dek:'The publisher documented the offer.',why:'The licence covers studios.',
       question:input.title.endsWith(' 3') ? 'Leaders must act now, so what will you do?' : 'Who decides what counts as the song once a machine has heard it?',
@@ -86,6 +91,8 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   expect(await response()).toMatchObject({ code:503,body:{ok:false},headers:{'Cache-Control':'no-store'} })
   expect((await response('POST')).code).toBe(405)
   const ran = await refresh('daily',now)
+  // Each piece gets one question, checked like a story's: the preaching one is dropped, never shown.
+  expect(rows[0].payload.piece_questions).toEqual({ 'https://home.makeyourmindup.ai/p/one':'Who pays when the first version is free?' })
   expect(ran).toMatchObject({ edition_date:'2026-11-26',items:8,indexnow:'skipped' })
   const morning = await response()
   expect(morning.code).toBe(200)

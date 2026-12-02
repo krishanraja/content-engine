@@ -4846,6 +4846,13 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function equalWeight(histories: Point[][]): Index`
 - `function buildMarkets(now: number, saved: Close[], charts: Record<string, Chart | null>, prior?: Ticker)`
 
+### `apps/control-plane/lib/hub/pieceQuestions.ts`
+
+- `const ARCHIVE`
+- `const PIECES`
+- `const pieceKey = (url: string) =>`
+- `async function pieceQuestions(previous: Record<string, string> = {}, read: typeof fetch = fetch): Promise<Record<string…`
+
 ### `apps/control-plane/lib/hub/pipeline.ts`
 
 - `async function refresh(mode: Mode, now: number)`

@@ -34,6 +34,7 @@ const shape = z.object({
   pieces: z.array(z.object({ piece_id: z.string(), title: z.string(), series: z.string().nullable(), published_at: z.string(),
     article_url: z.url().nullable(), video, short: video })).max(3),
   trends: z.array(trend).max(3).optional(),
+  piece_questions: z.record(z.url(), z.string().min(2).max(200).endsWith('?')).optional(),
 })
 export function readSnapshot(payload: unknown): Snapshot | null {
   const result = shape.safeParse(payload)
