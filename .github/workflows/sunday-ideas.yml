@@ -391,6 +391,16 @@ jobs:
               shown = ' '.join(w if '/' not in w or w.startswith('scripts/') else w.rsplit('/', 1)[-1] for w in words)
               print(f'::warning::Refused: {tool}' + (f' ({shown} ...)' if shown else ''))
           week = pathlib.Path(f"docs/plans/{os.environ['MONDAY']}-week")
+          # Its last message, kept beside the week (2 Dec 2026: the run of 46834017098 ended "success" after 55 of 400
+          # turns with no ideas.json, and nothing said why). The week's folder already goes on the run's branch with
+          # its ideas, so the reason travels with them and never into this public log.
+          last = str(result.get('result') or '').strip()
+          if last:
+              week.mkdir(parents=True, exist_ok=True)
+              (week / 'run-report.md').write_text(last[:8000] + '\n', encoding='utf-8')
+              print(f'Its last message: {week}/run-report.md on the run\'s branch.')
+          else:
+              print('::warning::The Claude step left no last message.')
           for f in ('story/probes.json', 'story/floor.json', 'story/angles.json', 'story/judge-brief.md', 'story/judge.md', 'story/judged.json', 'scores.json'):
               print(f"{f}: {'written' if (week / f).exists() else 'missing'}")
           PY
