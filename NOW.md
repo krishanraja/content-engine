@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The Edition's curation is one acceptance score: idea, angle, question and beyond-news scored at once beside the fact gate and averaged, accepted at 6, with the fact gate, any kill and an incomplete panel as the only floors (Ruling, Krish, 2026-12-02). Relevance ranks instead of dropping, the net is 24 a sector and 48 events, six stories are written at once inside a 390 second window, and each run records its stage counts and one decision line per story. The 06:00 run on 2 Dec failed with 23 written, 7 past the fact gate and fewer than 3 past the old serial curation rule. (2026-12-02)
 - taste_evidence_source_check now lists engine_amend (supabase/migrations/20261229090000_taste_evidence_engine_amend.sql, applied live), so the taste engine files Krish's rewording of a growth engine's draft as krish_action evidence (Ruling, Krish, 2026-12-02). (2026-12-02)
 - The standards check-in of 2026-12-02 grouped the new floor standards; config/floor-groups.json holds 98 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-02)
 - why-ladder-v5 is approved (Ruling, Krish, 2026-12-01: "approve why-ladder-v5, go"), so `ve match` gives it to every voiceover and no-face video (all 54 such cells of the edge-case matrix); STATUS, RUNBOOK and the ve skill's matching reference say so, Learning `why-ladder-v5-approved`. (2026-12-01)
@@ -54,7 +55,7 @@ Older lines: `docs/history/2026-12-02-NOW-moved-1.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-02): Read the taste engine's next daily run for engine_amends_wording above 0 and no engine_amend_source_missing.
+- Next (2026-12-02): Read content_engine_runs.counts for the 08:30 run on 2 Dec and the hub decision log lines; if the fact gate is still the main drop, look at which claims fail there.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
