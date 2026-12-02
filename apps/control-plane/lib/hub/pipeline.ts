@@ -8,6 +8,8 @@ import { announceEdition } from './announce.js'
 import { buildMarkets } from './markets.js'
 import { chooseImage, wikiClient } from './wiki.js'
 import { isoDay, sectors, optional, type Attention, type Snapshot } from './types.js'
+import { pieceQuestions } from './pieceQuestions.js'
+import { meterScope, OWN_ALLOWANCES } from '../../api/_meter.js'
 
 type Mode = 'daily' | 'prices'
 
@@ -53,8 +55,11 @@ export async function refresh(mode: Mode, now: number) {
       if (entry) attention.push(entry)
       else console.warn('hub pageviews missing',entity.wiki_title)
     }
+    // Each of the publication's own pieces carries a question to sit with, written once and carried forward.
+    const piece_questions = await optional('piece questions', previous?.piece_questions ?? {},
+      () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => pieceQuestions(previous?.piece_questions)))
     const fallback = buildMarkets(now,[],{})
-    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends,
+    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends, piece_questions,
       ticker: market?.ticker ?? previous?.ticker ?? fallback.ticker,
       subsectors: sectors.map(({ key,label,line }) => ({ key,label,line,story_count: items.filter(i => i.subsector === key).length,
         index: market?.indexes[key] ?? previous?.subsectors.find(s => s.key === key)?.index ?? fallback.indexes[key] })) }
