@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a generative AI feature that was meant to be cheap cost Intelliflicks more than $500,000 before marketing?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the budget for Maharaja in Denims pass $500,000?",
+      "answer": "Because the team made much of the film more than once. Singh says close to an hour of it was redone three times as the tools improved, and the stills for the whole film were rebuilt three times before a look was locked. Each redo meant paying again.",
+      "evidence": [
+        {
+          "url": "https://variety.com/2026/film/news/generative-ai-feature-maharaja-in-denims-april-2027-release-1236957865/",
+          "domain": "variety.com",
+          "date": "2026-11-25",
+          "quote": "Singh says new technology usually cuts costs to around a tenth, but the team redid close to an hour of the film three times as the tools improved. He puts the cost at more than $500,000, excluding marketing, which has yet to begin."
+        },
+        {
+          "url": "https://www.vp-land.com/stories/generative-ai-feature-maharaja-in-denims-sets-april-2027-release-after-rebuilding-every-st",
+          "domain": "vp-land.com",
+          "date": "2026-11-26",
+          "quote": "Singh says new technology usually cuts costs to around a tenth, but redoing close to an hour of the film three times as the tools improved pushed the budget past $500,000."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In April 2026 AFP reported Singh saying AI had cut costs, not raised them: \"But Singh said AI had slashed costs to roughly a tenth.\" The same piece said the film was \"set for cinematic release this summer\", a date that has since moved to April 2027. VP Land's account is drawn from Variety and AFP, so it is not a separate interview."
+      },
+      "mechanism_type": "the money: repeated generation and software spend",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the team redo work as the tools improved?",
+      "answer": "Each new tool made the earlier footage look worse by comparison, and the shot-to-shot consistency a realistic film needs only became reachable late in production. Singh says the pull of the newest tool cost money because the software was paid for again.",
+      "evidence": [
+        {
+          "url": "https://www.digitaljournal.com/article/indias-maharaja-in-denims-stakes-claim-in-ai-film-race/",
+          "domain": "digitaljournal.com",
+          "date": "2026-04-15",
+          "quote": "You are tempted to use the latest technology, so what was made before didn’t look as appealing,"
+        },
+        {
+          "url": "https://www.vp-land.com/stories/generative-ai-feature-maharaja-in-denims-sets-april-2027-release-after-rebuilding-every-st",
+          "domain": "vp-land.com",
+          "date": "2026-11-26",
+          "quote": "\"But then it also burns cash, because you are spending again for the software.\""
+        },
+        {
+          "url": "https://variety.com/2026/film/news/generative-ai-feature-maharaja-in-denims-april-2027-release-1236957865/",
+          "domain": "variety.com",
+          "date": "2026-11-25",
+          "quote": "Even so, Singh says near-perfect shot-to-shot consistency only became achievable four or five months ago. The team rebuilt the stills for the entire film three times before locking a look."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The team did stop chasing at one point: \"When Higgsfield began allowing moving shots to be generated straight from character sheets, switching over would have added time and money, so the team animated the stills it already had.\" (Variety). So not every improvement triggered a redo."
+      },
+      "mechanism_type": "the model: tool capability changing mid-production",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why was consistency so hard that the early versions did not hold up?",
+      "answer": "The makers chose realism, where faces, costumes and sets must match exactly across every shot, and the models handled Indian faces and Sikh historical figures poorly. That forced repeated troubleshooting and heavy manual fixes with face-swapping software, Photoshop and Firefly.",
+      "evidence": [
+        {
+          "url": "https://variety.com/2026/film/news/generative-ai-feature-maharaja-in-denims-april-2027-release-1236957865/",
+          "domain": "variety.com",
+          "date": "2026-11-25",
+          "quote": "Choosing realism over mythology or sci-fi made consistency the central problem."
+        },
+        {
+          "url": "https://www.digitaljournal.com/article/indias-maharaja-in-denims-stakes-claim-in-ai-film-race/",
+          "domain": "digitaljournal.com",
+          "date": "2026-04-15",
+          "quote": "AI models were poorly trained for Indian faces and Sikh historical figures, forcing the team to repeatedly troubleshoot."
+        },
+        {
+          "url": "https://www.vp-land.com/stories/generative-ai-feature-maharaja-in-denims-sets-april-2027-release-after-rebuilding-every-st",
+          "domain": "vp-land.com",
+          "date": "2026-11-26",
+          "quote": "AFP reported the models were poorly trained for Indian faces and Sikh historical figures, and Singh told the agency, \"Had we known the challenges, we would have picked a different script.\""
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In the April 2026 AFP piece Singh also said the startup had \"cracked\" the process of AI filmmaking, which sits uneasily beside the later account of three rebuilds. Searched the three saved pages only."
+      },
+      "mechanism_type": "the model: realism demands exact continuity across generated shots",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why were the models weaker on Indian faces and Sikh historical figures?",
+      "answer": "Singh's explanation is that the models were trained for Western films, so a Western story would have been easier. No source shows what the models were trained on; Intelliflicks says that question belongs to the companies that own the models.",
+      "evidence": [
+        {
+          "url": "https://www.digitaljournal.com/article/indias-maharaja-in-denims-stakes-claim-in-ai-film-race/",
+          "domain": "digitaljournal.com",
+          "date": "2026-04-15",
+          "quote": "A Western movie would be “much easier to generate, because the models are trained for that”, he said."
+        },
+        {
+          "url": "https://variety.com/2026/film/news/generative-ai-feature-maharaja-in-denims-april-2027-release-1236957865/",
+          "domain": "variety.com",
+          "date": "2026-11-25",
+          "quote": "What data the AI models were trained on is one for the companies that own them."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found in the three saved pages; no model maker's own statement on training data was cited by any source, so the claim rests on Singh's account alone."
+      },
+      "mechanism_type": "the model: training data coverage",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The cost did not come from making the film once with AI but from making it repeatedly: each tool upgrade during a two-year production made earlier footage look dated, and a realistic Punjabi period story exposed gaps in how the models drew Indian faces and Sikh dress, so close to an hour was redone three times. The sources stop at Singh's own account of why the models fell short.",
+    "open_question": "When the tools a film is made with keep improving during production, what tells a team the version it has is the one to finish?"
+  }
+}

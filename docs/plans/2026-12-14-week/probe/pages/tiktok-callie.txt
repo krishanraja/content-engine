@@ -1,0 +1,5 @@
+Fetched https://www.tiktok.com/@calliecirilli/video/7711876242219306254
+author: calliecirilli
+createTime: 2026-11-24T22:59:00Z
+desc: I still don’t know how to feel about this… what do you guys think #uber #homefortheholidays 
+stats: {"diggCount": 536, "shareCount": 43, "commentCount": 71, "playCount": 10500, "collectCount": "10"}

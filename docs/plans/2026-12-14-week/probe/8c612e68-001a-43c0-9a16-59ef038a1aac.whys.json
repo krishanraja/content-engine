@@ -1,0 +1,97 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Animoca Brands launch The Sandbox Studio and let creators keep all their game revenue until 31 December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did The Sandbox build a platform for taking games from prototype to publication?",
+      "answer": "Its announcement says AI coding tools made prototypes quick to build, but the later steps (multiplayer infrastructure, monetisation, asset management, server hosting and distribution) still need resources and expertise, so many AI-built games stay unlaunched demos. Studio is pitched at that gap.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/the-sandbox-studio-launches-enabling-creators-to-turn-concept-prototypes-into-published-monetizable-multiplayer-games-302953674.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Consequently, many AI-built games remain unlaunched demos or prototypes that never reach their potential audiences. The Sandbox Studio was built to overcome those challenges in game creation and distribution."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-12-01",
+          "quote": "The platform aims to address challenges that often stop AI-built games from reaching launch, including multiplayer infrastructure, monetisation, asset management, server hosting and distribution."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both pages carry the company's own framing: PocketGamer.biz restates the press release and quotes no outside data on how many AI-built games go unlaunched. Scope: the two source pages only."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a creator publish through Studio rather than assemble that stack themselves?",
+      "answer": "Studio runs matchmaking, multiplayer sync, asset hosting and server scaling itself, publishes a game to the web behind one link with no app store approval, downloads or player accounts, and plugs into Xsolla for payments in over 200 territories. Creators can keep their own AI coding tools.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/the-sandbox-studio-launches-enabling-creators-to-turn-concept-prototypes-into-published-monetizable-multiplayer-games-302953674.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Built-in enterprise infrastructure: Studio natively handles backend matchmaking, multiplayer synchronization, asset hosting, and cloud server scaling without requiring manual configuration."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-12-01",
+          "quote": "The company said this removes the need for app store approval, downloads, installs or player accounts."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The launch catalogue of more than 120 games came from \"over 100 curated creators\" in closed testing (press release), so the pages show no uptake yet by creators outside that curated group. A separate PocketGamer.biz interview (30 November 2026, not about Studio) quotes Kate Edwards' worry about how much creative control developers give up: \"If everyone uses similar tools, games risk sameness, and dominant cultures could crowd out others.\" Scope: the three source pages only."
+      },
+      "mechanism_type": "the model: the platform hosts, runs and distributes the game in exchange for a share of its sales",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the revenue split change on 1 January 2027?",
+      "answer": "The 100% share, less payment processing fees, is described as a launch celebration that ends on 31 December 2026. After that the platform keeps 30% of in-game purchases and 50% of cosmetic item sales on the sandbox.game marketplace, and charges no hosting or distribution fees.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/the-sandbox-studio-launches-enabling-creators-to-turn-concept-prototypes-into-published-monetizable-multiplayer-games-302953674.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "After that, creators keep 70% of in-game purchases and 50% of cosmetic item sales on the sandbox.game player marketplace, with no hosting or distribution fees."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/the-sandbox-studio-launches-as-ai-native-multiplayer-game-creation-platform/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-12-01",
+          "quote": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees. After that, they will receive 70% of in-game purchases and 50% of cosmetic item sales on the official marketplace."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither page says whether payment processing fees still come off the creator's 70% or 50% after 31 December, or how revenue earned outside the marketplace is split. Scope: the two source pages only."
+      },
+      "mechanism_type": "the money: a platform revenue share, waived for one month, then 30% and 50% kept by the platform",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does the platform keep half of cosmetic item sales but under a third of other in-game purchases?",
+      "answer": "Nothing read explains it. Both pages state the two rates side by side and give no reason for the difference.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the press release and the PocketGamer.biz report, which cites no other primary record."
+      },
+      "mechanism_type": "the money",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The sources document the stated reason for Studio (AI made prototypes cheap but left multiplayer, hosting, payments and distribution hard), how it works (it runs that stack and publishes behind one link) and how it is paid (nothing taken in December 2026, then 30% of in-game purchases and 50% of cosmetic sales). Both pages rest on the company's own announcement, and neither explains why cosmetics carry the higher cut.",
+    "open_question": "If the infrastructure is the hard part, why does the platform charge more for cosmetic items than for the rest of a game's sales?"
+  }
+}

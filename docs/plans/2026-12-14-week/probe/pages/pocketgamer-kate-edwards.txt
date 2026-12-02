@@ -1,0 +1,108 @@
+"We need to remain the authors of our culture": Geogrify's Kate Edwards on AI and the future of games | PocketGamer.biz
+
+ Home
+   >   Industry Voices
+
+ "We need to remain the authors of our culture": Geogrify's Kate Edwards on AI and the future of games
+
+ The culturalisation expert explains how to take games global and why AI puts culture at risk
+
+ By Mariam Ahmad
+
+ November 30, 2026
+
+ Share:
+
+ Prefer PocketGamer.biz on Google
+
+ A single asset, even a map shown for seconds, can get a game banned in some markets.
+
+ Fictional worlds are judged by how closely they mirror real cultures.
+
+ Indies can start by asking academics for cultural feedback.
+
+ Stay Informed
+
+ Get Industry News In Your Inbox…
+
+ Sign Up Today
+
+ Kate Edwards has spent more than 30 years helping games avoid cultural missteps around the world.
+
+"Localisation helps players understand a game," the Geogrify CEO and former Microsoft geopolitical strategist said during an In the Hot Seat interview. "Culturalisation really helps ensure that the game understands the players."
+
+Her biggest recent project was Indiana Jones and the Great Circle, released on PC and console, which she advised on for more than three years. Unlike a film, a game keeps players in a place for hours, so the team worked with cultural consultants, archaeologists and geologists to get the details right.
+
+"It really wasn't about rewriting history to make it more comfortable for a contemporary audience," Edwards says. "We wanted to represent history with awareness of its complexity."
+
+That care paid off. An Egyptian article later called the game the best portrayal of Egyptian culture it had seen in film or games. Most players will never notice that level of detail, but "the people who are represented, they absolutely will," she says.
+
+Fiction is no shield
+
+The same thinking applies to fantasy worlds. Edwards calls the gap between an invented culture and its real-world inspiration "allegorical distance". Many developers assume fiction protects them, but players bring their own knowledge and identity to every game.
+
+She points to Natlan in Genshin Impact, which drew criticism because players could easily see the African, Indigenous American and Pacific cultures behind it. Māori tattoo designs are another common case. Her advice is not to avoid such inspiration, but to build more distance from it. "The allegorical distance isn't ultimately determined by the creator's intention," she says. "It's really by the audience's recognition."
+
+Standing your ground
+
+Real places are harder still. Edwards used the example of Kashmir, which is claimed by India, Pakistan and China, so any map of it will upset someone. Show it the wrong way, even for a few seconds as the game loads, and the game can be banned. "Culturalisation is a risk management discipline," Edwards says. "It's not about eliminating an offence."
+
+“Culturalisation is a risk management discipline - it's not about eliminating an offence.”Kate Edwards
+
+Social media has made that risk harder to manage. Two groups of players in the same country can now read one creative choice in opposite ways. Edwards' answer is cultural resilience: withstanding controversy without losing a studio's identity. She cites Rockstar, which has faced criticism over Grand Theft Auto for years.
+
+"They stand by what they make, they are not apologetic for what they make," she says. The skill is telling real criticism from outrage. "There is signal in that noise."
+
+In her lectures, she makes the point directly, asking audiences to repeat after her: "Someone will hate my game, someone will hate my team and someone will hate me."
+
+Three steps for indies
+
+Culturalisation doesn't need a triple-A budget. Edwards advises small teams to focus on the choices that would cost most to change later, such as the core story and main character.
+
+Know your allegorical goals. Decide how closely your world mirrors real cultures and whether that is intended.
+
+Check the cultural evidence. Review names, symbols, characters and settings for links that are too obvious.
+
+Get outside feedback. Ask someone who knows the culture, rather than relying on assumptions or AI tools.
+
+For teams with no budget, she suggests contacting academics, who often help for little more than a game credit.
+
+Exploring games, culture and AI at PGC London
+
+Edwards' concern about AI ties into her Pocket Gamer Connects London talk, titled 'Evidence of Us: Games, Culture and Generative AI', which asks what the games we leave behind will say about us. As a geographer, Edwards sees games as cultural artefacts that preserve our values and ways of thinking.
+
+She is not against AI and uses it for research while always checking its sources. Her worry is how much creative control developers give up. If everyone uses similar tools, games risk sameness, and dominant cultures could crowd out others.
+
+"We need to remain the authors of our culture, including games," she says. "We can't just be the consumers of an algorithmic reconstruction of what it interprets as our culture."
+
+PGC London takes place on January 18th and 19th - tickets are available here.
+
+ #Culturalisation
+
+ #Artificial Intelligence
+
+ #Pocket Gamer Connects
+
+ #Game Development
+
+ #Indie Developers
+
+ #Pocket Gamer Connects London 2027
+
+ Companies
+
+ People
+
+ Events
+
+ Related
+
+ Sir Ian Livingstone to speak at PGC London
+
+ Unity CEO Matt Bromberg and Eric Seufert to talk AI, discovery and growth at PGC London
+
+ New event: Co-Dev Summit joins PG Connects London
+
+ Who will you meet at PG Connects London 2027?
+
+ Five tips to make the most of Pocket Gamer Connects London 2027

@@ -1,0 +1,79 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does a song that won SBS Inkigayo pay its lyricist, composer and arranger no songwriting royalties?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do the song's lyricist, composer and arranger collect no songwriting royalties?",
+      "answer": "In Korea those royalties are collected and paid through KOMCA, and the song is not registered with it. Nothing flows through that channel. The money from distributing the recording is still settled separately.",
+      "evidence": [
+        {
+          "url": "https://www.hankyung.com/article/2026112973317",
+          "domain": "hankyung.com",
+          "date": "2026-11-29",
+          "quote": "이 곡은 한국음악저작권협회에 등록돼 있지 않아 일반적인 방식의 작사, 작곡, 편곡의 저작권료를 받고 있지 않다."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "the track is not registered in trust with the Korea Music Copyright Association (KOMCA), meaning no lyricist, composer, or arranger royalties are being collected or paid through the association."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The song is not earning nothing: both sources say distribution revenue is paid. Hankyung: \"다만 음원 유통으로 발생하는 수익은 정산받고 있다.\" TopStarNews: \"The current “zero won” figure refers specifically to settlements processed through KOMCA.\""
+      },
+      "mechanism_type": "collecting society registration",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is the song not registered with KOMCA?",
+      "answer": "Neither source states the reason outright. They point to it: people wrote the theme and lyrics, but Suno generated the melody, arrangement and vocals, and KOMCA has no standing rule for registering songs made partly by AI.",
+      "evidence": [
+        {
+          "url": "https://www.hankyung.com/article/2026112973317",
+          "domain": "hankyung.com",
+          "date": "2026-11-29",
+          "quote": "이들은 누구에게 어떤 이야기를 전달할지 기획을 한 후, 음악 생성 AI 수노(Suno)로 멜로디와 편곡, 보컬을 만들고 수정하는 과정을 반복하면서 곡을 완성했다."
+        },
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "In August, KOMCA briefly introduced criteria allowing trust registration of AI-assisted songs limited to portions that were substantively created by humans, but withdrew the guidelines just 22 days later"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "TopStarNews reports a different body's guidance that human-made parts can be registered for copyright: \"Guidance from the Korea Copyright Commission states that sections where human creative contribution is recognized can be registered for copyright.\" So the human-written lyrics are not obviously unregistrable; the gap is KOMCA's trust registration, not copyright as such. Neither source quotes Glorywave or KOMCA on why this song is unregistered."
+      },
+      "mechanism_type": "the rule",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does KOMCA have no rule for registering the human-made parts of an AI-assisted song?",
+      "answer": "It had one briefly. In August KOMCA allowed registration limited to the parts people substantively made, then withdrew it 22 days later after the National Assembly and the culture ministry called for more discussion. Only one source reports this.",
+      "evidence": [
+        {
+          "url": "https://global.topstarnews.net/en/articleView.html?idxno=16287778",
+          "domain": "global.topstarnews.net",
+          "date": "2026-11-27",
+          "quote": "withdrew the guidelines just 22 days later after the National Assembly and the Ministry of Culture, Sports and Tourism called for further discussion."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found within the two saved pages. Hankyung does not mention the August criteria or their withdrawal. TopStarNews also reports the question was still being worked on: \"KOMCA plans to hold a public hearing for its members at 2 p.m. on the 30th to discuss how far to recognize human-created portions and how to collect and distribute royalties.\""
+      },
+      "mechanism_type": "the rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The zero is narrow and procedural. The song earns distribution money, but no songwriting royalties, because it sits outside KOMCA, and KOMCA withdrew its only rule for registering the human-made parts of AI-assisted songs after lawmakers and the culture ministry asked for more discussion. Why they asked, and why this song in particular was not registered, is not in the sources.",
+    "open_question": "When a person writes the words and a machine writes the tune, which part of the song should earn its writer a royalty?"
+  }
+}

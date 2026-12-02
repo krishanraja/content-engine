@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Beatline Sports keep publishing more than 300 AI-hosted sports podcast episodes a day when it carries no ads and draws little audience?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why can Beatline run without ads at all?",
+      "answer": "Because, by its founder's own account, it costs almost nothing to run: about 5 cents a day in total, using free voice models on ordinary computer processors. Every outlet's cost figure traces back to his own posts; none of the sources checked it.",
+      "evidence": [
+        {
+          "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+          "domain": "defector.com",
+          "date": "2026-11-18",
+          "quote": "The whole thing costs me like 5 cents daily though, altogether."
+        },
+        {
+          "url": "https://podnews.net/update/ai-sports-slopcaster",
+          "domain": "podnews.net",
+          "date": "2026-11-19",
+          "quote": "He produces over 2,000 podcasts - more than a hundred hours of audio - every day, for an apparent cost of 5 cents."
+        },
+        {
+          "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+          "domain": "defector.com",
+          "date": "2026-11-18",
+          "quote": "The current weak link is the voice because I’m using free model with super limited capabilities on CPU, thus it sounds super monotone."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figure is self-reported and unverified; the founder's own X posts returned 404 here. He also says a premium voice would change the sums entirely: If I used a premium voice like Eleven Labs, the expenses would be closer to $50,000 a month. Podnews counts over 2,000 podcasts a day, not 300, so the scope behind the 5 cents differs between sources."
+      },
+      "mechanism_type": "cost",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does it carry no ads, and how could it earn anything instead?",
+      "answer": "Podnews reports that no podcast host that pays out advertising money would take him, so he hosts the shows himself. The only income route the sources found is tip requests through Buy Me a Coffee, pushed on every page and episode.",
+      "evidence": [
+        {
+          "url": "https://podnews.net/update/ai-sports-slopcaster",
+          "domain": "podnews.net",
+          "date": "2026-11-19",
+          "quote": "since our story in April, he’s been unable to sign up with a podcast host that will earn him any money with advertising. Instead, Farabi is promoting BuyMeACoffee donations, and forced to use his own podcast hosting."
+        },
+        {
+          "url": "https://awfulannouncing.com/podcasts/beatline-sports-podcast-network-ai-generated.html",
+          "domain": "awfulannouncing.com",
+          "date": "2026-11-17",
+          "quote": "Across the site’s blogs and podcast episodes, viewers are inundated with links to “Buy Me a Coffee,” the virtual tipping platform."
+        },
+        {
+          "url": "https://awfulannouncing.com/podcasts/beatline-sports-podcast-network-ai-generated.html",
+          "domain": "awfulannouncing.com",
+          "date": "2026-11-17",
+          "quote": "They do not have any advertisements. The owner is likely making very little money."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The no-ads fact and the tip route are on two sites; the reason (ad-paying hosts refusing him) is in Podnews only, and no source shows how much the tips bring in. Searched: all three source pages and the Beatline About page."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would a network with no ads and little audience still reach listeners?",
+      "answer": "It is built to be found in podcast app search: keyword-packed descriptions, a new episode almost every day per team, artwork echoing the Locked On network, and an About page describing human hosts. Podnews counts 158,208 downloads in 30 days and says it is pulling listeners from other shows.",
+      "evidence": [
+        {
+          "url": "https://awfulannouncing.com/podcasts/beatline-sports-podcast-network-ai-generated.html",
+          "domain": "awfulannouncing.com",
+          "date": "2026-11-17",
+          "quote": "Beyond being eerie, the shows are clearly manipulating Spotify and Apple’s search functions. Episode descriptions are jammed with keywords, and each feed publishes a new episode almost daily."
+        },
+        {
+          "url": "https://podnews.net/update/ai-sports-slopcaster",
+          "domain": "podnews.net",
+          "date": "2026-11-19",
+          "quote": "Even so, his slopcasts are diverting listeners away from better shows: his network apparently had 158,208 downloads in the last 30 days."
+        },
+        {
+          "url": "https://www.beatlinesports.com/about/",
+          "domain": "beatlinesports.com",
+          "date": "2026-12-02",
+          "quote": "each Beatline show is dedicated to a single team and hosted by people who follow every snap, possession, and pitch."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Awful Announcing judges the audience small: For now, the shows do not appear to be bringing in much of an audience. The download figure is hedged as \"apparently\" and its source is not named. Podnews also says none of the shows disclose AI."
+      },
+      "mechanism_type": "distribution",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does the founder keep it running if it earns so little?",
+      "answer": "The sources point to two things without settling either: it runs by itself, so it needs no further effort, and he presents it as an experiment in a technique he says can extend to anything. Defector reads it against his AI lab, AI999X. His reasons are stated only by him.",
+      "evidence": [
+        {
+          "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+          "domain": "defector.com",
+          "date": "2026-11-18",
+          "quote": "And Beatline is literally my worst product, didn’t even expect it’ll get this attention, it’s just running autonomously."
+        },
+        {
+          "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+          "domain": "defector.com",
+          "date": "2026-11-18",
+          "quote": "coming after and harassing someone who’s minding his own business and experimenting with new technology"
+        },
+        {
+          "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+          "domain": "defector.com",
+          "date": "2026-11-18",
+          "quote": "Beatline is a poor advertisement for AI999X."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Defector argues the aim is money, not experiment: to scoop up a share of the industry's dwindling revenue. No source shows him earning anything from it, and nothing read states his intentions beyond his own replies."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a network whose running cost, by the founder's own unverified figure, is close to nothing, so it needs neither ads nor a large audience to keep going. Ad-paying hosts would not take it, its only income route is tips, and it reaches listeners through search-shaped feeds and look-alike branding, with no AI disclosure. Why he keeps it running rests on his own word.",
+    "open_question": "When a show for every team can be made for pennies and is built to surface first in search, how does a fan looking up their team's podcast tell who, or what, is talking?"
+  }
+}

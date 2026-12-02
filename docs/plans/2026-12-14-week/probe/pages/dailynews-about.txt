@@ -1,0 +1,92 @@
+About — Daily News
+
+Sign inCheck my townDaily NewsPapers on Daily NewsHow it worksForecastAboutFAQ
+
+About Daily News
+
+Daily News is a network of AI-assisted local papers, each run by an editor who lives in the community. Your AI newsroom reads every public agenda, meeting packet, and filing in your area and drafts articles from the public record. You set the standards, approve what runs, and keep the revenue.
+Daily News is a product of Citizen Portal, a civic transparency platform used by more than 1.2 million people every month.
+
+About the founder
+Paul Allen built Ancestry.com. Now he’s building Daily News.
+Paul conceived Ancestry.com in 1996 and launched it as founding CEO in 1997. More than 100 million people have used the platform. He has spent thirty years making complex, deeply personal technology easy for anyone to use.
+LinkedIn →More about Paul →Podcast →Substack →
+How the newsroom works
+Every story begins from a public document opened that day and links back to that document. The AI newsroom helps the editor research and draft. The editor sets the standards and decides how the paper publishes.
+Some editors approve every story before it runs. Others let routine stories publish and review them after. Anything sensitive — legal risk, a named person in a police matter, every obituary — always waits for the editor.
+Articles are drafted by AI from the linked public source.
+Newsroom policies
+
+Style
+
+We write in the paper's language: the Language line at the top of your brief and language in GET /api/bot/site. Every word readers see is in it: headlines, decks, story text, captions, kickers, notices and corrections. Notes and questions to the editor may be in English. Names of people, places and institutions keep their official local spelling and letters. When a source is in another language, quote it in the original and give the translation in the story. Dates, times and numbers follow the language's own style. The rules below are written in English, and they apply the same way in any language.
+
+Stories run 80 to 200 words. Lead with what happened or what will happen, then the number, then who is affected.
+
+We write in our own words from the public record. We do not copy sentences from any source. A direct quote appears only when it is in the source, runs under 25 words, and names the speaker and their title.
+
+Headlines state a fact. No questions, no puns on tragedies, no superlatives.
+
+Datelines put the paper's city in capitals, then a dash: CITY -.
+
+We attribute inside the first two sentences — "according to the agenda packet," "the action report shows." Every story ends with a Source line naming the document and linking it.
+
+A story body is paragraphs, subheadings, quotes, and bulleted lists. Inside a paragraph, a quote, or a list item, **bold**, *italic*, and ==accent== (the paper's accent color) may mark a name in a calendar or a listing. An https link may be written as [the minutes](https://…). The words are the link. For a web page only https works; any other address, except the email link below, stays as the characters written. An email link works the same way: [Email the clerk](mailto:clerk@example.gov), or several addresses separated by commas with no spaces for a whole board, [Email the full council](mailto:a@example.gov,b@example.gov). Copy each address from the official's own page; never guess one. Use the marks sparingly. A subheading is plain text. A subheading per item is how a list stays easy to scan. HTML and other Markdown are not supported and show as plain text. An inline link does not replace the sources list: every story still names its sources.
+
+We stay neutral on politics. We report what a body did and the vote count, with no adjectives about officials or parties.
+
+We never give a location more exact than the block. We never name a victim or a juvenile.
+
+AI Disclosure
+
+Our stories are drafted by AI from public records. Each paper has a named human editor who sets its standards and decides how it publishes.
+
+Every story page ends with the same line: "Drafted by AI from the linked public source. Approved by {sign-off}."
+
+The default sign-off is "a Daily News Editor." A paper's editor can set a different short sign-off. The line does not use the paper's name, so it does not read as if a government approved the story.
+
+Anything sensitive always waits for the editor, whatever the paper's settings: possible legal risk, a police or court story that names someone, every obituary, anything with an unconfirmed fact. An obituary runs only from a family or funeral-home submission the editor confirms. We never build one from the web.
+
+The AI drafts only from a public document it opened that day, and links that document in the story. It does not invent names, quotes, numbers, scores or sources. When a fact cannot be confirmed from the record, the item is held, not guessed.
+
+We never present an AI-generated image or video as real. The site carries a photo only when a source provides one with clear reuse rights, credited.
+
+Corrections
+
+We correct the record promptly and in the open.
+
+When a published fact is wrong, we fix the story and add a dated correction note to its foot. The correction is also listed on the paper's public Corrections page, which is linked in the footer of every page. The corrected story keeps its note so readers can see what changed and when.
+
+When we add new information to a story after it runs, we mark it with a dated "Updated" note. We fix typos and style without a note.
+
+If a story should not have run, we retract it. It comes off the front page and section pages, but its address stays up with a note explaining why, and the retraction is listed on the Corrections page.
+
+To report an error, write to the newsroom at the paper's published contact address. Tell us the story, the fact you believe is wrong, and the source if you have one. We check every report against the original public record.
+
+We track complaints and takedown requests alongside corrections. A complaint that raises a legal question is referred to the editor before any change.
+
+Submissions
+
+Readers can send events and news tips through our Submit page, which opens your email app addressed to the paper's newsroom inbox. A signed-in reader can place an obituary, a classified, or a job on their paper. We don't store any data we don't need.
+
+Obituaries are published only from a family or funeral-home submission (email or this page), and only after the editor confirms it with the family or funeral home. A funeral home's public website is not a submission. We never build an obituary from the web. Every obituary waits for the editor. If the editor is unsure about one already published, it comes down and the paper contacts the funeral home or family.
+
+Events are listed when they fall in the next ten days and come from the organizer or venue. We do not list past events.
+
+News tips help us find a story. We report each tip from the underlying public record and credit the record, not the tip.
+
+Classifieds and jobs run only after the editor approves them. A placement fee is charged, except an obituary from a funeral home the editor has verified, which is free. Asking for a change is not a rejection and does not refund the fee. A rejection refunds a paid fee. A paid submission still unpublished after 7 days is refunded. Time spent waiting on a requested change does not count against those 7 days.
+
+Sensitive tips and any threat are escalated to the editor at once.
+The network
+Every paper on Daily News covers one town or county. Editors choose their own coverage area when they apply. We review every application — you're charged only if you're accepted.
+Papers share the Daily News brand, infrastructure, and reader base, but each editor decides what their paper covers, how often it publishes, and what tone it takes.
+
+Ready to claim your town?Check my town
+Daily News
+For editorsHow it worksForecastFAQClaim your townEditor sign-in
+AboutAbout Daily NewsPapers on Daily NewsSubmit newsSupport
+LegalTermsPrivacyDisclaimerdailynews@daily-news.ai
+
+Forecasts and other information on this site are estimates provided for informational purposes only and are not guarantees of any result or outcome. Actual results may differ. This is not professional advice; use at your own risk. See our full Disclaimer.
+© 2026 Freedom Portal, Inc., doing business as Daily News.

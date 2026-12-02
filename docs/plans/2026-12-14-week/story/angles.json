@@ -1,0 +1,3123 @@
+{
+ "options": {
+  "mon/8c612e68-001a-43c0-9a16-59ef038a1aac": [
+   {
+    "lens": "series",
+    "text": "The split depends on what you sell: a creator keeps 70% of an in-game purchase but only half of a cosmetic item sold on the marketplace.",
+    "rests_on": "creators keep 70% of in-game purchases and 50% of cosmetic item sales"
+   },
+   {
+    "lens": "series",
+    "text": "For one month the creator keeps nearly everything, and then the standard split takes over.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees."
+   },
+   {
+    "lens": "series",
+    "text": "Hosting and distribution normally cost a game maker money. Here the platform takes its share from the sales instead.",
+    "rests_on": "with no hosting or distribution fees"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The Sandbox gives creators every penny of game revenue, apart from the card fees, but only for one month. After that the full 100% falls back to 70%.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A platform now advertises charging nothing for the two things platforms usually charge for.",
+    "rests_on": "with no hosting or distribution fees"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "For one month creators keep everything they earn. After midnight on New Year's Eve, keeping 70% is pitched as the perk.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Cosmetic items, the hats and skins that cost nothing to make twice, are where the platform takes its biggest cut: half.",
+    "rests_on": "50% of cosmetic item sales on the sandbox.game player marketplace"
+   },
+   {
+    "lens": "funny",
+    "text": "The platform's launch offer is free money for exactly as long as everyone is on holiday.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees."
+   }
+  ],
+  "mon/66ccefa3-6734-4930-8918-397820ff5c53": [
+   {
+    "lens": "series",
+    "text": "Publishers are not paid per answer Siri gives. They share one pool, and the stories do not say how big it is or how it is divided.",
+    "rests_on": "publishers are paid from a revenue pool, its sources said."
+   },
+   {
+    "lens": "series",
+    "text": "A broad range of publishers splitting one pool means each one's share shrinks as more sign up.",
+    "rests_on": "commercial partnerships with a broad range of news publishers"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Siri now reads you the news, and the newspapers get paid from a shared pot. It is the paper round with a voice assistant doing the delivering.",
+    "rests_on": "publishers are paid from a revenue pool"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple announced it is paying newsrooms for the news, and how the newsrooms get paid only came out because a newsroom had sources.",
+    "rests_on": "publishers are paid from a revenue pool, its sources said."
+   },
+   {
+    "lens": "funny",
+    "text": "The assistant that answers every question will not answer the one about how much it pays.",
+    "rests_on": "publishers are paid from a revenue pool"
+   }
+  ],
+  "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e": [
+   {
+    "lens": "series",
+    "text": "The same number of views now earns about a tenth of what it did a year ago.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent"
+   },
+   {
+    "lens": "series",
+    "text": "At the bottom of the range, 10,000 views of an AI comic drama now pays 75 US cents.",
+    "rests_on": "between CNY5 (USD0.75) and CNY10"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Ten thousand views can now earn 75 US cents. That is about 13,000 views for a single dollar.",
+    "rests_on": "CNY5 (USD0.75)"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Inside one year, a creator's views lost nearly nine tenths of what they earned.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ten thousand people can now watch your video and you earn about enough for a single sweet from the corner shop.",
+    "rests_on": "between CNY5 (USD0.75) and CNY10"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A crowd the size of a small football stadium watching your work now pays less than a dollar, down from up to CNY100 a year earlier.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent"
+   },
+   {
+    "lens": "funny",
+    "text": "AI made the cartoon cost less than a phone, and the cartoon now earns about what the phone case does.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent"
+   }
+  ],
+  "wed/637a942d-9f44-47f9-8c77-89a42fcf760e": [
+   {
+    "lens": "series",
+    "text": "Making the images was not the slow part. Deciding what the film should look like was: the team remade every still three times before settling on a look.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look."
+   },
+   {
+    "lens": "series",
+    "text": "An AI-made feature still cost more than half a million dollars, and that is before any marketing.",
+    "rests_on": "He puts the cost at more than $500,000, excluding marketing"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI was supposed to save work. The team still redid every still in the film three times over.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Over half a million dollars spent, and the marketing still has not begun.",
+    "rests_on": "excluding marketing, which has yet to begin"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "They did not tweak the look, they rebuilt every still in the whole film, three times over, before deciding.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Half a million dollars spent, and the bit where anyone is told the film exists has not started yet.",
+    "rests_on": "excluding marketing, which has yet to begin."
+   },
+   {
+    "lens": "funny",
+    "text": "The cheapest way to make a film turned out to be making it three times.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look."
+   }
+  ],
+  "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45": [
+   {
+    "lens": "series",
+    "text": "In a code-built scene every word, shape and number is a named object, so it reads the same in the last frame as in the first.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects."
+   },
+   {
+    "lens": "series",
+    "text": "This is why a video model mangles your logo. It guesses at every frame, so letters and numbers drift as the clip goes on.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Video models can paint you a sunset, but they struggle to keep a logo or a number looking the same from one second to the next.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cutting-edge fix for AI video that cannot keep a logo or a number still is to write the words down as words again.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Video models can slowly melt a company's own logo while you watch, which is a hard sell to that company.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time."
+   },
+   {
+    "lens": "funny",
+    "text": "AI finally learned to spell in a video, by giving up on drawing it.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects."
+   }
+  ],
+  "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec": [
+   {
+    "lens": "series",
+    "text": "People called the poster for a film named Artificial AI slop, but a human artist and an agency made it.",
+    "rests_on": "very much made by a human, specifically artist Mike Thompson along with marketing agency Gravillis Inc."
+   },
+   {
+    "lens": "series",
+    "text": "Looking like AI slop is now a style a person can choose on purpose, and a film studio used it to sell a film.",
+    "rests_on": "a lot of people online went right after it for being AI slop. I mean, that's the whole point."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A poster meant to look like AI slop got called AI slop. That was the plan all along.",
+    "rests_on": "a lot of people online went right after it for being AI slop. I mean, that's the whole point."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The poster the internet took for a machine's work was drawn by a person, who got the AI look right on purpose.",
+    "rests_on": "very much made by a human"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The internet called a poster AI slop, and it turned out a human artist and a whole marketing agency had made it look that way on purpose.",
+    "rests_on": "very much made by a human, specifically artist Mike Thompson along with marketing agency Gravillis Inc."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "People shouting that a poster looked like AI slop was not the backlash, it was the brief.",
+    "rests_on": "I mean, that's the whole point."
+   },
+   {
+    "lens": "funny",
+    "text": "It took a skilled painter to make something bad enough to pass for AI.",
+    "rests_on": "very much made by a human"
+   }
+  ],
+  "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b": [
+   {
+    "lens": "series",
+    "text": "The machine drafts each story from council papers and links it to the document it came from, so a reader can check the original.",
+    "rests_on": "drafts the day's stories, each one linked to its source."
+   },
+   {
+    "lens": "series",
+    "text": "The editor credit on the local page names a team, not a person.",
+    "rests_on": "Edited by Daily News Team."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI reads the council minutes so nobody else has to, and it links every story back to its source.",
+    "rests_on": "each one linked to its source"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The stories are drafted by AI, but the byline credits a team.",
+    "rests_on": "Edited by Daily News Team."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI newsroom writes the stories from council minutes, and the byline for the humans checking it is simply a team with no names.",
+    "rests_on": "Edited by Daily News Team."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The pitch for the newsroom of the future is a machine that reads the town's meeting minutes so nobody else has to.",
+    "rests_on": "Your AI newsroom reads what your town posted — agendas, minutes, budgets, reports — and drafts the day's stories"
+   },
+   {
+    "lens": "funny",
+    "text": "The town finally got its paper back, and the editor is called 'the team'.",
+    "rests_on": "Edited by Daily News Team."
+   }
+  ],
+  "fri/3e7709a3-5a88-4419-93de-27c2d5861bee": [
+   {
+    "lens": "series",
+    "text": "The founder says the whole network costs about 5 cents a day to run. Set that against what listeners get: keyword-stuffed descriptions and a new episode almost every day.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether."
+   },
+   {
+    "lens": "series",
+    "text": "Descriptions packed with keywords and nearly daily episodes look built for search results rather than for listeners.",
+    "rests_on": "Episode descriptions are jammed with keywords, and each feed publishes a new episode almost daily."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A whole network of podcast feeds costs less to run each day than a single sweet from a vending machine.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "These shows put out an episode almost every day, which is more often than most human hosts manage a holiday.",
+    "rests_on": "each feed publishes a new episode almost daily"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A whole network of near-daily sports podcasts runs for about the price of nothing at all.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The episode descriptions are written for search engines first and listeners somewhere after.",
+    "rests_on": "Episode descriptions are jammed with keywords"
+   },
+   {
+    "lens": "funny",
+    "text": "Every team finally has its own podcast, and none of the hosts has seen a game.",
+    "rests_on": "each feed publishes a new episode almost daily"
+   }
+  ],
+  "fri/9df89d58-facc-4a0c-b22e-ea92131144fd": [
+   {
+    "lens": "series",
+    "text": "Cinemas gave the film more than 66,000 screenings in its first week, and on average each one sold less than a single ticket.",
+    "rests_on": "fewer than one ticket per screening."
+   },
+   {
+    "lens": "series",
+    "text": "The claim is that AI makes films cheaper. Here it saved some shooting and rendering costs, but the labour and the time stayed the same.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The film had more screenings than tickets sold, so on average every showing had less than one person watching.",
+    "rests_on": "fewer than one ticket per screening"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI cut the shooting and rendering bills, but the hours of labour stayed where they were.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The film was shown more times than anyone bought a ticket, so on average every screening played to less than one person.",
+    "rests_on": "In the first seven days the film was given 66,231 screenings and sold 49,551 tickets, fewer than one ticket per screening."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI made the pictures cheaper, and the people and the hours stayed exactly as expensive as before.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time."
+   },
+   {
+    "lens": "funny",
+    "text": "The film needed no actors, and the cinemas found it needed no audience either.",
+    "rests_on": "fewer than one ticket per screening"
+   }
+  ],
+  "fri/4f5bead2-0776-4012-9599-987d1ac2669b": [
+   {
+    "lens": "series",
+    "text": "An AI title costs a tenth of a Los Angeles shoot, yet live action still holds most of the top spots. Making it cheaper has not won the viewers.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track."
+   },
+   {
+    "lens": "series",
+    "text": "The cost gap is huge. An AI-made micro-drama costs about a tenth of one filmed in Los Angeles.",
+    "rests_on": "An AI-made title costs about a tenth of a series filmed in Los Angeles."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI titles cost a tenth as much to make. The viewers, though, kept watching the expensive live-action ones.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The shows got ten times cheaper to make and the audience barely noticed they were meant to switch.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track."
+   },
+   {
+    "lens": "funny",
+    "text": "The apps found a way to make shows ten times cheaper, and an audience that still wants the expensive ones.",
+    "rests_on": "An AI-made title costs about a tenth of a series filmed in Los Angeles."
+   }
+  ],
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989": [
+   {
+    "lens": "series",
+    "text": "The biggest launch in any medium came from a studio whose owner said generative AI has zero part in what it builds.",
+    "rests_on": "Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted."
+   },
+   {
+    "lens": "series",
+    "text": "The all-media record comes with an asterisk, and the record is for retail sales.",
+    "rests_on": "day one retail sales*"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The biggest launch day in all of entertainment went to a game whose maker says its worlds are built by hand.",
+    "rests_on": "Their worlds are handcrafted."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The biggest launch day in the history of any entertainment medium went to a game whose owner said AI had zero part in it.",
+    "rests_on": "Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One game took more in a single day than most films take in their whole lives, and the record it broke covers every medium, not just games.",
+    "rests_on": "Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium"
+   },
+   {
+    "lens": "funny",
+    "text": "Half the new games were made with AI, and the one that made $3.79 billion in a day is bragging about doing it the slow way.",
+    "rests_on": "Their worlds are handcrafted."
+   }
+  ],
+  "tue/loudlymcp": [
+   {
+    "lens": "series",
+    "text": "Splitting stems, mixing and mastering used to each need their own tool. Here every step is a sentence you type.",
+    "rests_on": "split stems, mix with FX and master audio by asking in plain language."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Mastering used to be a dark art. Now you can do it by asking nicely.",
+    "rests_on": "master audio by asking in plain language"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Writing, splitting, mixing and mastering a song, roughly four separate careers, now fit in one sentence typed to a chatbot.",
+    "rests_on": "You can generate music, analyze songs, split stems, mix with FX and master audio by asking in plain language."
+   },
+   {
+    "lens": "funny",
+    "text": "The chatbot that has never heard a song can now master one.",
+    "rests_on": "master audio by asking in plain language"
+   }
+  ],
+  "tue/audiotoolplugins": [
+   {
+    "lens": "series",
+    "text": "Instead of scrolling through presets, you describe the instrument you want and the tool helps build it.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can now invent an instrument just by describing it, the way a child explains the noise they want.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You can now invent a musical instrument the way you would describe one to a friend in the pub.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it."
+   },
+   {
+    "lens": "funny",
+    "text": "The new plugin brief is one sentence. The knobs come later.",
+    "rests_on": "describe an instrument or effect in plain language"
+   }
+  ],
+  "tue/stringmirror": [
+   {
+    "lens": "series",
+    "text": "The note depends on where your finger crosses the string, not on which button you press.",
+    "rests_on": "Where you cross it decides the note."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A new music app's big idea is that where your finger touches a string picks the note, which is also roughly how a guitar works.",
+    "rests_on": "Where you cross it decides the note."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new instrument's big idea, touching a string to make a note, is also how the oldest instruments work.",
+    "rests_on": "Sweep a fingertip across a string. Where you cross it decides the note."
+   },
+   {
+    "lens": "funny",
+    "text": "Decades of air guitar, and it finally makes a sound.",
+    "rests_on": "Sweep a fingertip across a string."
+   }
+  ],
+  "tue/paperbags": [
+   {
+    "lens": "series",
+    "text": "A shopper heard a loud pop song about paper bags. With AI, a song can now be about something as small as the bag itself.",
+    "rests_on": "a loud pop song about paper bags"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One shopper's trip to the shops came with a loud pop song about paper bags.",
+    "rests_on": "a loud pop song about paper bags"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Somewhere in Ireland a shop played its customers a loud pop song whose subject was paper bags.",
+    "rests_on": "one shopper described a loud pop song about paper bags"
+   },
+   {
+    "lens": "funny",
+    "text": "AI can write a song about anything, and the shop chose paper bags. Then it made the tote bag sequel.",
+    "rests_on": "a loud pop song about paper bags"
+   }
+  ],
+  "tue/romeuber": [
+   {
+    "lens": "series",
+    "text": "The soundtrack in a Rome taxi was a song about the very ride the passenger was taking.",
+    "rests_on": "“immediately started playing an AI song” about the ride to the hotel"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In Rome, a taxi passenger heard a song about the very ride they were on while they were still on it.",
+    "rests_on": "immediately started playing an AI song"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A taxi in Rome now comes with a theme tune written about the taxi ride you are in.",
+    "rests_on": "the driver “immediately started playing an AI song” about the ride to the hotel"
+   },
+   {
+    "lens": "funny",
+    "text": "Five stars for the ride, and the driver had the theme song ready before you'd buckled up.",
+    "rests_on": "immediately started playing an AI song"
+   }
+  ],
+  "tue/tpljensen": [
+   {
+    "lens": "funny",
+    "text": "Running full pelt to beat a credit reset.",
+    "rests_on": null
+   }
+  ],
+  "tue/tpldruski": [
+   {
+    "lens": "funny",
+    "text": "The start-up is outraged that the songwriter wants the full price.",
+    "rests_on": null
+   }
+  ],
+  "tue/tplsyoma": [
+   {
+    "lens": "funny",
+    "text": "The mastering tool does not take notes well.",
+    "rests_on": null
+   }
+  ],
+  "thu/seedaudio": [
+   {
+    "lens": "series",
+    "text": "The model gives you voices, sound effects and background ambience as separate tracks, so an editor can mix each one on its own instead of getting one fixed blend.",
+    "rests_on": "output voices, sound effects, and ambience as separate tracks"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The thing every sound mixer begs a client for, the separate tracks, now comes straight out of the AI.",
+    "rests_on": "Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The machine now hands back the voice, the bangs and the room tone on separate tracks, the tidy habit sound editors spent careers enforcing.",
+    "rests_on": "Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI does dialogue, footsteps and rain on separate tracks, and admits they may still leak into each other.",
+    "rests_on": "output voices, sound effects, and ambience as separate tracks"
+   }
+  ],
+  "thu/elevenlong": [
+   {
+    "lens": "series",
+    "text": "One request can now produce about 100 minutes of audio, roughly the length of a feature film.",
+    "rests_on": "about 100 minutes of audio can come from one request."
+   },
+   {
+    "lens": "series",
+    "text": "The limit went up tenfold, from 10,000 characters to 100,000.",
+    "rests_on": "accept up to 100,000 characters, up from 10,000"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One request can now give you about 100 minutes of audio, roughly the length of a feature film.",
+    "rests_on": "about 100 minutes of audio can come from one request"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One request can now produce about a feature film's worth of talking.",
+    "rests_on": "so about 100 minutes of audio can come from one request."
+   },
+   {
+    "lens": "funny",
+    "text": "An hour and forty minutes of narration in one go. The free plan covers the first ten.",
+    "rests_on": "about 100 minutes of audio can come from one request"
+   }
+  ],
+  "thu/mozarttreblo": [
+   {
+    "lens": "series",
+    "text": "Under the terms, if anything Treblo makes causes legal trouble, the user is the one who must cover it.",
+    "rests_on": "users must defend and indemnify the Company Entities, which now include Treblo for Treblo output"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You pay to make the music, and the terms also make you the defence team.",
+    "rests_on": "users must defend and indemnify the Company Entities"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Use the tool and you promise to defend the maker of the tool from trouble over what the tool made.",
+    "rests_on": "users must defend and indemnify the Company Entities, which now include Treblo for Treblo output"
+   },
+   {
+    "lens": "funny",
+    "text": "Asked what Treblo learned from, its co-founder said: probably the same songs everyone else is.",
+    "rests_on": "which now include Treblo for Treblo output"
+   }
+  ],
+  "thu/claudiaopen": [
+   {
+    "lens": "series",
+    "text": "This is a character released the way open-source code is, with permission given up front for anyone to use her.",
+    "rests_on": "An open character: use her."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A whole licence for a character, written in five words.",
+    "rests_on": "An open character: use her."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A character's whole licence agreement fits in five words.",
+    "rests_on": "An open character: use her."
+   },
+   {
+    "lens": "funny",
+    "text": "Top prize for the best fan video of her is $420.69.",
+    "rests_on": "An open character: use her."
+   }
+  ],
+  "thu/offputting": [
+   {
+    "lens": "series",
+    "text": "The reason the creator was given was a feeling rather than a rule they could check their work against.",
+    "rests_on": "YouTube's reason was \"off-putting content\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The reason YouTube gave for its decision was two words long, and the creator was left to work out the rest.",
+    "rests_on": "off-putting content"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The official reason given for turning the creator away was that the content was off-putting, which is a review, not a rule.",
+    "rests_on": "YouTube's reason was \"off-putting content\""
+   },
+   {
+    "lens": "funny",
+    "text": "4.3 million streams, and the official review was one word: off-putting.",
+    "rests_on": "off-putting content"
+   }
+  ],
+  "thu/tplcatcash": [
+   {
+    "lens": "funny",
+    "text": "Counting the pay for 10,000 views takes one paw.",
+    "rests_on": null
+   }
+  ],
+  "thu/tplbaki": [
+   {
+    "lens": "funny",
+    "text": "Five menacing models, one shared answer about where they learned.",
+    "rests_on": null
+   }
+  ],
+  "thu/tplshocked": [
+   {
+    "lens": "funny",
+    "text": "The poster was so bad it had to be done by a professional.",
+    "rests_on": null
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "series",
+    "text": "One day of recording her voice now earns her more than $4,500 a month, because the licences keep paying after the session ends.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences"
+   },
+   {
+    "lens": "series",
+    "text": "An AI song contest drew 365 entries, so the winner was picked from hundreds of songs.",
+    "rests_on": "won the 2026 AI Song Contest in Bangkok on 29 November, out of 365 entries."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The winning song beat 365 entries, enough for a new one every day of the year.",
+    "rests_on": "out of 365 entries"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One day of recording now pays a voice-over artist every month, which is a better return on a Tuesday than most of us get.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One working day in a recording booth now pays her more than $4,500 every month.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The winning AI song beat 364 others and put the letters AI inside its own title.",
+    "rests_on": "Their song gAIze won the 2026 AI Song Contest in Bangkok on 29 November, out of 365 entries."
+   },
+   {
+    "lens": "funny",
+    "text": "The AI voice that won the contest needed its human to sing the same aria 42 times first.",
+    "rests_on": "about 42 takes of a 400-year-old Monteverdi aria"
+   }
+  ],
+  "sat/makers": [
+   {
+    "lens": "funny",
+    "text": "Shaggy says AI is just a help, like Auto-Tune, which is exactly what everyone said about Auto-Tune.",
+    "rests_on": "He calls it a help, like Auto-Tune."
+   }
+  ],
+  "sat/finds": [
+   {
+    "lens": "series",
+    "text": "The machine suggested a name in about 20 minutes, and a person confirmed it by reading the man's own journals.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals."
+   },
+   {
+    "lens": "series",
+    "text": "Payouts to creators doubled in a year, spread across 426 people in 51 countries.",
+    "rests_on": "paid its game creators $1.37 million between January and November 2026, up 102% on a year before, across 426 creators in 51 countries."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI took about twenty minutes to name a suspect, and the historian checked it the old way, in the man's own journals.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Creator payouts more than doubled, and they went to people in 51 countries.",
+    "rests_on": "up 102% on a year before, across 426 creators in 51 countries"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A historical puzzle fell in about the time it takes to make lunch, and the answer was then confirmed in the suspect's own diaries.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A game platform's creator payouts doubled, spread across 426 people in 51 countries.",
+    "rests_on": "across 426 creators in 51 countries."
+   },
+   {
+    "lens": "funny",
+    "text": "The model took 20 minutes to solve what a historian had chased for years, then kept doubting itself like a historian.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot"
+   }
+  ],
+  "sat/paid": [
+   {
+    "lens": "funny",
+    "text": "Ja Rule's AI turned a 2001 hit into a 1970s record, so the song is now older than he is.",
+    "rests_on": "an AI app remade his 2001 single Put It On Me as a 1970s-style record"
+   }
+  ],
+  "sat/helpers": [
+   {
+    "lens": "series",
+    "text": "The league's own staff built the agents themselves, and there are about four agents for every person trained.",
+    "rests_on": "2,111 AI agents since 1 July"
+   },
+   {
+    "lens": "series",
+    "text": "The agents took on more than 75,000 tasks in six months and saved 9,000 hours of work.",
+    "rests_on": "handling more than 75,000 tasks in 180 days, saving 9,000 hours of work"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A football league now has about four AI agents for every person trained to use them. That squad is bigger than any club's.",
+    "rests_on": "staff have built 2,111 AI agents since 1 July"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The agents saved the league 9,000 hours, which is more than a year of nonstop work.",
+    "rests_on": "saving 9,000 hours of work"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A football league now has more AI agents than trained staff by roughly four to one.",
+    "rests_on": "its staff have built 2,111 AI agents since 1 July"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Only 507 people were trained, and between them they built more than two thousand agents in five months.",
+    "rests_on": "507 people have been trained."
+   },
+   {
+    "lens": "funny",
+    "text": "A football league built 2,111 AI helpers in six months, which is more signings than any transfer window.",
+    "rests_on": "2,111 AI agents since 1 July"
+   }
+  ]
+ },
+ "obvious": [
+  "Keep 100% of your game's money. Until 31 December.",
+  "Siri now pays newsrooms. Nobody will say how much.",
+  "10,000 views of an AI cartoon now pays about 75 cents.",
+  "This AI film was remade three times. By itself.",
+  "This AI animates by writing code, so the words stop wobbling.",
+  "A human painted this poster to look like AI slop.",
+  "This town's daily paper is written by software. The editor is 'the team'.",
+  "300 sports podcasts a day. Running cost: 5 cents.",
+  "66,231 screenings. 49,551 tickets.",
+  "AI makes 75% of new phone dramas. People watch the other 25%.",
+  "Half of new games use AI. The biggest one says it doesn't.",
+  "Your chatbot can now mix and master a song.",
+  "Describe an instrument in a sentence and play it today.",
+  "A free air guitar you play through your webcam.",
+  "An Irish shop played AI pop songs about its own paper bags.",
+  "A Rome Uber driver had a theme song ready for his passenger.",
+  "AI sound for your film now comes on separate tracks.",
+  "One request, about 100 minutes of narration.",
+  "Your music app's model menu decides who carries the risk.",
+  "An AI pop singer anyone is allowed to use.",
+  "4.3 million streams. YouTube called it 'off-putting'.",
+  "Four people AI paid, credited or put on show.",
+  "A Hawaiian AI short, Shaggy's demos, a basketball advert.",
+  "AI found answers, and gave a forgotten name back.",
+  "Meta licensed Vogue's publisher. Songwriters got a lyric wallet.",
+  "LaLiga got 9,000 hours back. Denzel Curry demos with AI."
+ ],
+ "pooled": {
+  "mon/8c612e68-001a-43c0-9a16-59ef038a1aac": [
+   {
+    "lens": "own",
+    "text": "The Sandbox's new Studio lets creators publish multiplayer games made with AI coding tools and keep all the revenue in December; from January the platform keeps 30% of in-game purchases and half of cosmetic sales.",
+    "rests_on": "The Sandbox, 1 Dec 2026: \"After that, creators keep 70% of in-game purchases and 50% of cosmetic item sales on the sandbox.game player marketplace, with no hosting or distribution fees.\" PocketGamer.biz: \"Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees.\"",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#64005ca2e4c2",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The split depends on what you sell: a creator keeps 70% of an in-game purchase but only half of a cosmetic item sold on the marketplace.",
+    "rests_on": "creators keep 70% of in-game purchases and 50% of cosmetic item sales",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#a70522e6b751",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "For one month the creator keeps nearly everything, and then the standard split takes over.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees.",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#b26c8d66140c",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Hosting and distribution normally cost a game maker money. Here the platform takes its share from the sales instead.",
+    "rests_on": "with no hosting or distribution fees",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#6865c6546574",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The Sandbox gives creators every penny of game revenue, apart from the card fees, but only for one month. After that the full 100% falls back to 70%.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees.",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#3a8701a4d4e9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A platform now advertises charging nothing for the two things platforms usually charge for.",
+    "rests_on": "with no hosting or distribution fees",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#899515c7ff41",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "For one month creators keep everything they earn. After midnight on New Year's Eve, keeping 70% is pitched as the perk.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees.",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#8d96de3b518b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Cosmetic items, the hats and skins that cost nothing to make twice, are where the platform takes its biggest cut: half.",
+    "rests_on": "50% of cosmetic item sales on the sandbox.game player marketplace",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#106ff7740ae9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The platform's launch offer is free money for exactly as long as everyone is on holiday.",
+    "rests_on": "Until December 31st, 2026, creators will keep 100% of game revenue minus payment processing fees.",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#7fe5f1469250",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Scope the game to the date, not the idea Field hospitals do what the hours allow and leave the rest for later. Here the creator fixes 31 December as the deadline and cuts the game to whatever can earn in the 100% window. Further features come later and are judged against the January split. This reverses the usual order, in which the idea sets the scope and the release date slips.",
+    "rests_on": null,
+    "run_id": "1378995427",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#df484c2fcd0b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Processing fees are the floor that never goes away Strip the story to its money: players pay, a payment processor takes a cut, and the platform takes a cut. In December the platform's share is zero, yet the creator still does not keep 100% of the gross, because processing comes off first. The angle points out that payment processing is the one cost that survives even a free offer, so it is the real floor for anyone pricing small digital items.",
+    "rests_on": null,
+    "run_id": "1378995427",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#468a84870a5a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A triage night for the prototype drawer A field hospital sorts by who can be saved in the time available. A studio, label or agency holding AI-built game prototypes runs one session that sorts each into three groups: can ship before 31 December, worth shipping under the January terms, or not worth shipping at all. The fixed date forces the sorting that open-ended prototyping never does.",
+    "rests_on": null,
+    "run_id": "1378995427",
+    "id": "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#173b062ff499",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/66ccefa3-6734-4930-8918-397820ff5c53": [
+   {
+    "lens": "own",
+    "text": "Apple signed paid deals with more than 20 news publishers so Siri AI can answer with their reporting, and the only report on the money says they share one revenue pool.",
+    "rests_on": "Apple, 30 Nov 2026: \"Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.\" TechCrunch: \"publishers are paid from a revenue pool, its sources said.\"",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#2d8ba6bb3ff9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Publishers are not paid per answer Siri gives. They share one pool, and the stories do not say how big it is or how it is divided.",
+    "rests_on": "publishers are paid from a revenue pool, its sources said.",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#ace7e8456c85",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A broad range of publishers splitting one pool means each one's share shrinks as more sign up.",
+    "rests_on": "commercial partnerships with a broad range of news publishers",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#e6b9d1d5a6f5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Siri now reads you the news, and the newspapers get paid from a shared pot. It is the paper round with a voice assistant doing the delivering.",
+    "rests_on": "publishers are paid from a revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#979886d5b598",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple announced it is paying newsrooms for the news, and how the newsrooms get paid only came out because a newsroom had sources.",
+    "rests_on": "publishers are paid from a revenue pool, its sources said.",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#b4c7b15c44ed",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The assistant that answers every question will not answer the one about how much it pays.",
+    "rests_on": "publishers are paid from a revenue pool",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#6d18c2dd4134",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The story with no masthead Picture a listener who shares no language with the outlet and only hears a voice give them an answer. To them the brand, layout and headline vanish, and only the hard fact survives. A newsroom tests its own work this way: read the first two sentences aloud, stripped of all design, to someone who knows nothing about the subject. The same cut helps every listener, because a spoken answer leaves only the part that carries the fact.",
+    "rests_on": null,
+    "run_id": "944136548",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#98e20f469164",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Numbers are the part that travels For a listener with no shared language, a score, a date, a chart position or a figure is often the only thing that lands. Spoken answers lean on the same pieces for everyone, because a figure is short and easy to repeat. Desks that produce original numbers, such as stats teams, data journalists and chart writers, may hold the most quotable material inside a partner outlet. The angle asks which teams generate figures nobody else has.",
+    "rests_on": null,
+    "run_id": "944136548",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#31d1cb93a657",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Rank your stories by cost and by askability The money question rests on two primitives: what a story cost to report, and whether anyone would ask an assistant about it. An editor scores last month's output on both. Cheap stories people ask about often sit in one corner, and costly investigations nobody would think to ask about sit in another. The mismatch shows which parts of the newsroom an assistant payment could ever support and which it never will.",
+    "rests_on": null,
+    "run_id": "944136548",
+    "id": "mon/66ccefa3-6734-4930-8918-397820ff5c53#ca5612ccd5cf",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e": [
+   {
+    "lens": "own",
+    "text": "Payouts for Chinese AI-made comic dramas fell almost 90% to CNY5 to CNY10 per 10,000 views, because the apps pay for minutes watched and the cheap series flooded in.",
+    "rests_on": "Yicai Global, 16 Nov 2026: \"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10 from between CNY30 (USD4.50) and CNY100 in the second half of 2025, industry insiders told Yicai.\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#7ab8d4cc4c69",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The same number of views now earns about a tenth of what it did a year ago.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#5355cdae7039",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "At the bottom of the range, 10,000 views of an AI comic drama now pays 75 US cents.",
+    "rests_on": "between CNY5 (USD0.75) and CNY10",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#c04713263a3e",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Ten thousand views can now earn 75 US cents. That is about 13,000 views for a single dollar.",
+    "rests_on": "CNY5 (USD0.75)",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#c32bf1c65510",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Inside one year, a creator's views lost nearly nine tenths of what they earned.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#59d4255eae59",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ten thousand people can now watch your video and you earn about enough for a single sweet from the corner shop.",
+    "rests_on": "between CNY5 (USD0.75) and CNY10",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#0518984df80a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A crowd the size of a small football stadium watching your work now pays less than a dollar, down from up to CNY100 a year earlier.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#b359c9e4b5e2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI made the cartoon cost less than a phone, and the cartoon now earns about what the phone case does.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#be391d4cb2e3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Count the cut in folds In fold mathematics each fold halves the paper's area, so you can describe shrinkage by counting folds. A fall from CNY100 to CNY10 is one tenth, between three folds (one eighth) and four (one sixteenth). The angle offers a reusable scale: a 50 percent cut is one fold, this one is three and a bit, and readers can picture a banknote folded down to a tenth of its face.",
+    "rests_on": null,
+    "run_id": "33858632",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#d1bb4fd0c75a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Manufacture more insiders The problem would be easy if every maker could see current payouts the moment they move. The only reason this figure exists is that industry insiders told Yicai. So make that observation true on purpose: an anonymous sheet where makers log their own per-10,000-view payouts, the same thing the insiders did, but for any app or format. A shared private record turns rumour into a number before it reaches the news.",
+    "rests_on": null,
+    "run_id": "33858632",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#5767b4618118",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Last year's worst beats this year's best by three times The old range and the new range do not overlap. The old floor of CNY30 is three times the new ceiling of CNY10. That gives a clean comic line backed by the quote: the weakest-paid series in the second half of 2025 earned three times what the best-paid series earns now per 10,000 views.",
+    "rests_on": null,
+    "run_id": "33858632",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#9c84dd462cd6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/637a942d-9f44-47f9-8c77-89a42fcf760e": [
+   {
+    "lens": "own",
+    "text": "The makers of Maharaja in Denims, an Indian feature made with generative AI, rebuilt the whole film's stills three times as the models improved, and the budget passed $500,000.",
+    "rests_on": "Variety, 25 Nov 2026: \"The team rebuilt the stills for the entire film three times before locking a look.\" and \"He puts the cost at more than $500,000, excluding marketing, which has yet to begin.\"",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#29a92e39edc5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Making the images was not the slow part. Deciding what the film should look like was: the team remade every still three times before settling on a look.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look.",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#3836f82131b5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI-made feature still cost more than half a million dollars, and that is before any marketing.",
+    "rests_on": "He puts the cost at more than $500,000, excluding marketing",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#d96c9315cd5c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI was supposed to save work. The team still redid every still in the film three times over.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look.",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#74f1aabb04b5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Over half a million dollars spent, and the marketing still has not begun.",
+    "rests_on": "excluding marketing, which has yet to begin",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#fbe5850b74e0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "They did not tweak the look, they rebuilt every still in the whole film, three times over, before deciding.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look.",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#581c4c4a1ae4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Half a million dollars spent, and the bit where anyone is told the film exists has not started yet.",
+    "rests_on": "excluding marketing, which has yet to begin.",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#9b31f51f68cf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The cheapest way to make a film turned out to be making it three times.",
+    "rests_on": "The team rebuilt the stills for the entire film three times before locking a look.",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#3a0e5dad2f57",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The kit changed three times before kick-off For sports readers the one-sentence version is: 'They changed the team's kit three times before the first game.' The image fits because a kit is the visible surface while the squad stays the same, which matches stills being rebuilt for the whole film. It lets sport and music decision-makers see the story in their own terms and ask what their own 'kit' would cost to redo.",
+    "rests_on": null,
+    "run_id": "142017922",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#97ef01f4100a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "What does a completion bond cover when nothing fails? Financiers insure films against not getting finished. Here the film could be finished at any of three points, and the cost passed $500,000 because the team chose to keep rebuilding. The angle puts the question to bond companies and backers: who pays when the risk is a better tool, not a disaster?",
+    "rests_on": null,
+    "run_id": "142017922",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#1eede084e266",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Why three and not four? The story gives the count of rebuilds and that the look was locked, but not the reason the team stopped. That missing reason is the most useful fact for any maker facing the same choice: a deadline, a budget, a model that was finally good enough, or simple fatigue. The angle reports the stopping rule rather than the overrun.",
+    "rests_on": null,
+    "run_id": "142017922",
+    "id": "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#54619f77cb3f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45": [
+   {
+    "lens": "own",
+    "text": "Krea Motion, launched on 26 November, has a language model write each animation as code instead of generating frames, so logos, text and numbers do not drift, and coding agents can request one directly.",
+    "rests_on": "AlphaSignal, 26 Nov 2026: \"Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects.\" and video models' \"probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time.\"",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#dab9edaf5f61",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "In a code-built scene every word, shape and number is a named object, so it reads the same in the last frame as in the first.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects.",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#1e4e708ab5cb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "This is why a video model mangles your logo. It guesses at every frame, so letters and numbers drift as the clip goes on.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time.",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#154affc4fd2f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Video models can paint you a sunset, but they struggle to keep a logo or a number looking the same from one second to the next.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#52590e167da1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cutting-edge fix for AI video that cannot keep a logo or a number still is to write the words down as words again.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects.",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#f983d5ba214f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Video models can slowly melt a company's own logo while you watch, which is a hard sell to that company.",
+    "rests_on": "probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time.",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#eae0f792e7e6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI finally learned to spell in a video, by giving up on drawing it.",
+    "rests_on": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects.",
+    "id": "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#b7302977fa2c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec": [
+   {
+    "lens": "own",
+    "text": "Neon's poster for Artificial, the OpenAI film, was attacked online as AI slop on release day; it was hand-painted by Mike Thompson, AI mistakes and all, with a tag saying \"Artwork made by Humans\".",
+    "rests_on": "World of Reel, 19 Nov 2026: \"Of course, when the poster dropped earlier today, a lot of people online went right after it for being AI slop. I mean, that's the whole point.\" Dark Horizons: \"very much made by a human, specifically artist Mike Thompson along with marketing agency Gravillis Inc.\"",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#0b712880bae2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "People called the poster for a film named Artificial AI slop, but a human artist and an agency made it.",
+    "rests_on": "very much made by a human, specifically artist Mike Thompson along with marketing agency Gravillis Inc.",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#c5d0fbb22331",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Looking like AI slop is now a style a person can choose on purpose, and a film studio used it to sell a film.",
+    "rests_on": "a lot of people online went right after it for being AI slop. I mean, that's the whole point.",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#3db31a9ebba8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A poster meant to look like AI slop got called AI slop. That was the plan all along.",
+    "rests_on": "a lot of people online went right after it for being AI slop. I mean, that's the whole point.",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#1d3bc079a147",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The poster the internet took for a machine's work was drawn by a person, who got the AI look right on purpose.",
+    "rests_on": "very much made by a human",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#b3827a15070d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The internet called a poster AI slop, and it turned out a human artist and a whole marketing agency had made it look that way on purpose.",
+    "rests_on": "very much made by a human, specifically artist Mike Thompson along with marketing agency Gravillis Inc.",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#9ff9fca584f1",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "People shouting that a poster looked like AI slop was not the backlash, it was the brief.",
+    "rests_on": "I mean, that's the whole point.",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#1f93179fa0b3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "It took a skilled painter to make something bad enough to pass for AI.",
+    "rests_on": "very much made by a human",
+    "id": "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#3181f465470d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b": [
+   {
+    "lens": "own",
+    "text": "Daily News's AI drafts a daily paper for Champaign-Urbana from council agendas, minutes and budgets, signed off by the Daily News team, not a local editor; any editor can take over a town from $299 a month.",
+    "rests_on": "Daily News, read 2 Dec 2026: \"Your AI newsroom reads what your town posted — agendas, minutes, budgets, reports — and drafts the day's stories, each one linked to its source.\" Its Champaign-Urbana page: \"Edited by Daily News Team.\"",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#cc26ee322c81",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The machine drafts each story from council papers and links it to the document it came from, so a reader can check the original.",
+    "rests_on": "drafts the day's stories, each one linked to its source.",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#10ef79d3d69d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The editor credit on the local page names a team, not a person.",
+    "rests_on": "Edited by Daily News Team.",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#7035f8600935",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI reads the council minutes so nobody else has to, and it links every story back to its source.",
+    "rests_on": "each one linked to its source",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#47ca0b47654e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The stories are drafted by AI, but the byline credits a team.",
+    "rests_on": "Edited by Daily News Team.",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#f01e967b59ae",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI newsroom writes the stories from council minutes, and the byline for the humans checking it is simply a team with no names.",
+    "rests_on": "Edited by Daily News Team.",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#e006ba6bfbcd",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The pitch for the newsroom of the future is a machine that reads the town's meeting minutes so nobody else has to.",
+    "rests_on": "Your AI newsroom reads what your town posted — agendas, minutes, budgets, reports — and drafts the day's stories",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#89e6139e06aa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The town finally got its paper back, and the editor is called 'the team'.",
+    "rests_on": "Edited by Daily News Team.",
+    "id": "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#445d2e945f6d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "fri/3e7709a3-5a88-4419-93de-27c2d5861bee": [
+   {
+    "lens": "own",
+    "text": "Beatline Sports runs AI-hosted podcasts for every team in eight leagues, more than 300 episodes a day, with no ads; its founder says the whole thing costs about 5 cents a day.",
+    "rests_on": "Defector, 18 Nov 2026, quoting its founder: \"The whole thing costs me like 5 cents daily though, altogether.\" Awful Announcing: \"Episode descriptions are jammed with keywords, and each feed publishes a new episode almost daily.\"",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#c3b21b9cdfc0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The founder says the whole network costs about 5 cents a day to run. Set that against what listeners get: keyword-stuffed descriptions and a new episode almost every day.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether.",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#6141cea2887a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Descriptions packed with keywords and nearly daily episodes look built for search results rather than for listeners.",
+    "rests_on": "Episode descriptions are jammed with keywords, and each feed publishes a new episode almost daily.",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#e23b707df0f9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A whole network of podcast feeds costs less to run each day than a single sweet from a vending machine.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether.",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#e4954d9a7984",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "These shows put out an episode almost every day, which is more often than most human hosts manage a holiday.",
+    "rests_on": "each feed publishes a new episode almost daily",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#fdc2ebcda32b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A whole network of near-daily sports podcasts runs for about the price of nothing at all.",
+    "rests_on": "The whole thing costs me like 5 cents daily though, altogether.",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#dcc855898581",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The episode descriptions are written for search engines first and listeners somewhere after.",
+    "rests_on": "Episode descriptions are jammed with keywords",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#691f11572c0b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Every team finally has its own podcast, and none of the hosts has seen a game.",
+    "rests_on": "each feed publishes a new episode almost daily",
+    "id": "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#1f2f8e21790f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/9df89d58-facc-4a0c-b22e-ea92131144fd": [
+   {
+    "lens": "own",
+    "text": "China's first fully AI-generated feature, Sanxingdui: Future Past, sold fewer than one ticket per screening in its first week and had taken RMB1.88m after five weeks; nearly 100 people spent two years on it.",
+    "rests_on": "Filmbunch, 28 Nov 2026: \"In the first seven days the film was given 66,231 screenings and sold 49,551 tickets, fewer than one ticket per screening.\" and \"AI cut some shooting and rendering costs but not labour and time.\"",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#f53c17efe1fb",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Cinemas gave the film more than 66,000 screenings in its first week, and on average each one sold less than a single ticket.",
+    "rests_on": "fewer than one ticket per screening.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#79477ecb3112",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim is that AI makes films cheaper. Here it saved some shooting and rendering costs, but the labour and the time stayed the same.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#245c622cc883",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The film had more screenings than tickets sold, so on average every showing had less than one person watching.",
+    "rests_on": "fewer than one ticket per screening",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#c9d89bc62809",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI cut the shooting and rendering bills, but the hours of labour stayed where they were.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#a5031403df82",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The film was shown more times than anyone bought a ticket, so on average every screening played to less than one person.",
+    "rests_on": "In the first seven days the film was given 66,231 screenings and sold 49,551 tickets, fewer than one ticket per screening.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#1c985ffe7680",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI made the pictures cheaper, and the people and the hours stayed exactly as expensive as before.",
+    "rests_on": "AI cut some shooting and rendering costs but not labour and time.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#702fec2ae966",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The film needed no actors, and the cinemas found it needed no audience either.",
+    "rests_on": "fewer than one ticket per screening",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#009c651b155e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/4f5bead2-0776-4012-9599-987d1ac2669b": [
+   {
+    "lens": "own",
+    "text": "AI-made titles went from 15% to 75% of new microdrama listings outside China, at a tenth of the cost of a live shoot, and live action still holds the top titles on most platforms.",
+    "rests_on": "Vertical Charts, 27 Nov 2026: \"An AI-made title costs about a tenth of a series filmed in Los Angeles.\" and \"Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track.\"",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#67f3ecc36111",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI title costs a tenth of a Los Angeles shoot, yet live action still holds most of the top spots. Making it cheaper has not won the viewers.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track.",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#2f3f31a6dd19",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The cost gap is huge. An AI-made micro-drama costs about a tenth of one filmed in Los Angeles.",
+    "rests_on": "An AI-made title costs about a tenth of a series filmed in Los Angeles.",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#7d47a2749961",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI titles cost a tenth as much to make. The viewers, though, kept watching the expensive live-action ones.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track.",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#d6121f7ca243",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The shows got ten times cheaper to make and the audience barely noticed they were meant to switch.",
+    "rests_on": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track.",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#8560db7475a2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The apps found a way to make shows ten times cheaper, and an audience that still wants the expensive ones.",
+    "rests_on": "An AI-made title costs about a tenth of a series filmed in Los Angeles.",
+    "id": "fri/4f5bead2-0776-4012-9599-987d1ac2669b#e72587dc75fd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/bf3f60f0-dd37-4558-8352-ead945899989": [
+   {
+    "lens": "own",
+    "text": "Grand Theft Auto VI took $3.79 billion in day-one retail sales and is sold as handcrafted with no generative AI, in the same month over half of more than 5,000 new Steam games disclosed using it.",
+    "rests_on": "Take-Two, 20 Nov 2026: \"Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium\". Strauss Zelnick (GamesIndustry.biz, 3 Feb 2026): \"Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted.\"",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#98bb1439ed65",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The biggest launch in any medium came from a studio whose owner said generative AI has zero part in what it builds.",
+    "rests_on": "Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted.",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#5ad7f64e0579",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The all-media record comes with an asterisk, and the record is for retail sales.",
+    "rests_on": "day one retail sales*",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#ccbcdc283570",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The biggest launch day in all of entertainment went to a game whose maker says its worlds are built by hand.",
+    "rests_on": "Their worlds are handcrafted.",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#1cb9865813b2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The biggest launch day in the history of any entertainment medium went to a game whose owner said AI had zero part in it.",
+    "rests_on": "Generative AI has zero part in what Rockstar Games is building. Their worlds are handcrafted.",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#9b4bb92f55e7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One game took more in a single day than most films take in their whole lives, and the record it broke covers every medium, not just games.",
+    "rests_on": "Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#69d319ba6c2a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Half the new games were made with AI, and the one that made $3.79 billion in a day is bragging about doing it the slow way.",
+    "rests_on": "Their worlds are handcrafted.",
+    "id": "fri/bf3f60f0-dd37-4558-8352-ead945899989#6d751cbbdb90",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/loudlymcp": [
+   {
+    "lens": "own",
+    "text": "The chatbot that has never heard a song can now master one.",
+    "rests_on": "Loudly: \"You can generate music, analyze songs, split stems, mix with FX and master audio by asking in plain language.\"",
+    "id": "tue/loudlymcp#8c4e0d1c884e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Splitting stems, mixing and mastering used to each need their own tool. Here every step is a sentence you type.",
+    "rests_on": "split stems, mix with FX and master audio by asking in plain language.",
+    "id": "tue/loudlymcp#260371389bc1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Mastering used to be a dark art. Now you can do it by asking nicely.",
+    "rests_on": "master audio by asking in plain language",
+    "id": "tue/loudlymcp#6166e1545b41",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Writing, splitting, mixing and mastering a song, roughly four separate careers, now fit in one sentence typed to a chatbot.",
+    "rests_on": "You can generate music, analyze songs, split stems, mix with FX and master audio by asking in plain language.",
+    "id": "tue/loudlymcp#2f6cbbd690d8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The chatbot that has never heard a song can now master one.",
+    "rests_on": "master audio by asking in plain language",
+    "id": "tue/loudlymcp#306fe8e7d1cf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/audiotoolplugins": [
+   {
+    "lens": "own",
+    "text": "The new plugin brief is one sentence. The knobs come later.",
+    "rests_on": "Audiotool, 23 Nov 2026: \"With Spaces in Google Flow Music, you can describe an instrument or effect in plain language and let AI help you build it.\"",
+    "id": "tue/audiotoolplugins#5cbcc189f46b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Instead of scrolling through presets, you describe the instrument you want and the tool helps build it.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it.",
+    "id": "tue/audiotoolplugins#9f6db6ab00e6",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can now invent an instrument just by describing it, the way a child explains the noise they want.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it",
+    "id": "tue/audiotoolplugins#5e10633a6159",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You can now invent a musical instrument the way you would describe one to a friend in the pub.",
+    "rests_on": "describe an instrument or effect in plain language and let AI help you build it.",
+    "id": "tue/audiotoolplugins#8acfdc45ea9c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The new plugin brief is one sentence. The knobs come later.",
+    "rests_on": "describe an instrument or effect in plain language",
+    "id": "tue/audiotoolplugins#e14ee414084c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/stringmirror": [
+   {
+    "lens": "own",
+    "text": "Decades of air guitar, and it finally makes a sound.",
+    "rests_on": "String Mirror: \"Sweep a fingertip across a string. Where you cross it decides the note.\"",
+    "id": "tue/stringmirror#e163cb9bd2fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The note depends on where your finger crosses the string, not on which button you press.",
+    "rests_on": "Where you cross it decides the note.",
+    "id": "tue/stringmirror#3ebe1747938c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A new music app's big idea is that where your finger touches a string picks the note, which is also roughly how a guitar works.",
+    "rests_on": "Where you cross it decides the note.",
+    "id": "tue/stringmirror#89c8ad036137",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new instrument's big idea, touching a string to make a note, is also how the oldest instruments work.",
+    "rests_on": "Sweep a fingertip across a string. Where you cross it decides the note.",
+    "id": "tue/stringmirror#af8b7cb22cd4",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Decades of air guitar, and it finally makes a sound.",
+    "rests_on": "Sweep a fingertip across a string.",
+    "id": "tue/stringmirror#b56d2840a789",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/paperbags": [
+   {
+    "lens": "own",
+    "text": "AI can write a song about anything, and the shop chose paper bags. Then it made the tote bag sequel.",
+    "rests_on": "The AI Musicpreneur, 30 Nov 2026: \"In a r/CasualIreland post on November 29, one shopper described a loud pop song about paper bags\".",
+    "id": "tue/paperbags#44cf69b5edf3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A shopper heard a loud pop song about paper bags. With AI, a song can now be about something as small as the bag itself.",
+    "rests_on": "a loud pop song about paper bags",
+    "id": "tue/paperbags#e94fad857ff8",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One shopper's trip to the shops came with a loud pop song about paper bags.",
+    "rests_on": "a loud pop song about paper bags",
+    "id": "tue/paperbags#7b544c71173f",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Somewhere in Ireland a shop played its customers a loud pop song whose subject was paper bags.",
+    "rests_on": "one shopper described a loud pop song about paper bags",
+    "id": "tue/paperbags#8428579f0c56",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI can write a song about anything, and the shop chose paper bags. Then it made the tote bag sequel.",
+    "rests_on": "a loud pop song about paper bags",
+    "id": "tue/paperbags#65d8697ce83c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/romeuber": [
+   {
+    "lens": "own",
+    "text": "Five stars for the ride, and the driver had the theme song ready before you'd buckled up.",
+    "rests_on": "The AI Musicpreneur: \"Tobin Stone got into an Uber in Rome, and the driver “immediately started playing an AI song” about the ride to the hotel\".",
+    "id": "tue/romeuber#74089a7f591e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The soundtrack in a Rome taxi was a song about the very ride the passenger was taking.",
+    "rests_on": "“immediately started playing an AI song” about the ride to the hotel",
+    "id": "tue/romeuber#f5abed96a9c1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In Rome, a taxi passenger heard a song about the very ride they were on while they were still on it.",
+    "rests_on": "immediately started playing an AI song",
+    "id": "tue/romeuber#e160f1b6702e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A taxi in Rome now comes with a theme tune written about the taxi ride you are in.",
+    "rests_on": "the driver “immediately started playing an AI song” about the ride to the hotel",
+    "id": "tue/romeuber#4f842cf02ab4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Five stars for the ride, and the driver had the theme song ready before you'd buckled up.",
+    "rests_on": "immediately started playing an AI song",
+    "id": "tue/romeuber#a7f7bac992ba",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/tpljensen": [
+   {
+    "lens": "own",
+    "text": "Running full pelt to beat a credit reset.",
+    "rests_on": null,
+    "id": "tue/tpljensen#1d8b1e81c3da",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Running full pelt to beat a credit reset.",
+    "rests_on": null,
+    "id": "tue/tpljensen#e1d29f4033d1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tpldruski": [
+   {
+    "lens": "own",
+    "text": "The start-up is outraged that the songwriter wants the full price.",
+    "rests_on": null,
+    "id": "tue/tpldruski#45ab66006482",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The start-up is outraged that the songwriter wants the full price.",
+    "rests_on": null,
+    "id": "tue/tpldruski#e1f57ca4d4cb",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplsyoma": [
+   {
+    "lens": "own",
+    "text": "The mastering tool does not take notes well.",
+    "rests_on": null,
+    "id": "tue/tplsyoma#0d48de59ccec",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The mastering tool does not take notes well.",
+    "rests_on": null,
+    "id": "tue/tplsyoma#3a73635cc2af",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/seedaudio": [
+   {
+    "lens": "own",
+    "text": "The AI does dialogue, footsteps and rain on separate tracks, and admits they may still leak into each other.",
+    "rests_on": "ByteDance Seed, 30 Nov 2026: \"Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks\".",
+    "id": "thu/seedaudio#d8c1f8d31f27",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The model gives you voices, sound effects and background ambience as separate tracks, so an editor can mix each one on its own instead of getting one fixed blend.",
+    "rests_on": "output voices, sound effects, and ambience as separate tracks",
+    "id": "thu/seedaudio#07ad798cfb52",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The thing every sound mixer begs a client for, the separate tracks, now comes straight out of the AI.",
+    "rests_on": "Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks",
+    "id": "thu/seedaudio#aeda938e67a6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The machine now hands back the voice, the bangs and the room tone on separate tracks, the tidy habit sound editors spent careers enforcing.",
+    "rests_on": "Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks",
+    "id": "thu/seedaudio#5e37b134609b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI does dialogue, footsteps and rain on separate tracks, and admits they may still leak into each other.",
+    "rests_on": "output voices, sound effects, and ambience as separate tracks",
+    "id": "thu/seedaudio#7837b324b150",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/elevenlong": [
+   {
+    "lens": "own",
+    "text": "An hour and forty minutes of narration in one go. The free plan covers the first ten.",
+    "rests_on": "ElevenLabs changelog, 23 Nov 2026: \"accept up to 100,000 characters, up from 10,000, so about 100 minutes of audio can come from one request.\"",
+    "id": "thu/elevenlong#e7b4c7a0c09a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "One request can now produce about 100 minutes of audio, roughly the length of a feature film.",
+    "rests_on": "about 100 minutes of audio can come from one request.",
+    "id": "thu/elevenlong#c679d752a4ed",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The limit went up tenfold, from 10,000 characters to 100,000.",
+    "rests_on": "accept up to 100,000 characters, up from 10,000",
+    "id": "thu/elevenlong#72e0a9abf98a",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One request can now give you about 100 minutes of audio, roughly the length of a feature film.",
+    "rests_on": "about 100 minutes of audio can come from one request",
+    "id": "thu/elevenlong#58d6e9f32be2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One request can now produce about a feature film's worth of talking.",
+    "rests_on": "so about 100 minutes of audio can come from one request.",
+    "id": "thu/elevenlong#e5516659f343",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "An hour and forty minutes of narration in one go. The free plan covers the first ten.",
+    "rests_on": "about 100 minutes of audio can come from one request",
+    "id": "thu/elevenlong#41c1426f52dc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/mozarttreblo": [
+   {
+    "lens": "own",
+    "text": "Asked what Treblo learned from, its co-founder said: probably the same songs everyone else is.",
+    "rests_on": "Mozart AI's terms, section 10.3: users must defend and indemnify the Company Entities, which now include Treblo for Treblo output (The AI Musicpreneur, 26 Nov 2026).",
+    "id": "thu/mozarttreblo#8c43ff549d82",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Under the terms, if anything Treblo makes causes legal trouble, the user is the one who must cover it.",
+    "rests_on": "users must defend and indemnify the Company Entities, which now include Treblo for Treblo output",
+    "id": "thu/mozarttreblo#afe54608cf00",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You pay to make the music, and the terms also make you the defence team.",
+    "rests_on": "users must defend and indemnify the Company Entities",
+    "id": "thu/mozarttreblo#2df618e103e7",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Use the tool and you promise to defend the maker of the tool from trouble over what the tool made.",
+    "rests_on": "users must defend and indemnify the Company Entities, which now include Treblo for Treblo output",
+    "id": "thu/mozarttreblo#b0cddf7c6d77",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Asked what Treblo learned from, its co-founder said: probably the same songs everyone else is.",
+    "rests_on": "which now include Treblo for Treblo output",
+    "id": "thu/mozarttreblo#315fec01a423",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/claudiaopen": [
+   {
+    "lens": "own",
+    "text": "Top prize for the best fan video of her is $420.69.",
+    "rests_on": "claudia.gallery: \"An open character: use her.\"",
+    "id": "thu/claudiaopen#576cbf97e775",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "This is a character released the way open-source code is, with permission given up front for anyone to use her.",
+    "rests_on": "An open character: use her.",
+    "id": "thu/claudiaopen#6d5a774ccfa1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A whole licence for a character, written in five words.",
+    "rests_on": "An open character: use her.",
+    "id": "thu/claudiaopen#0bdf24f7ef28",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A character's whole licence agreement fits in five words.",
+    "rests_on": "An open character: use her.",
+    "id": "thu/claudiaopen#953c7761db84",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Top prize for the best fan video of her is $420.69.",
+    "rests_on": "An open character: use her.",
+    "id": "thu/claudiaopen#f25882ea4cfb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/offputting": [
+   {
+    "lens": "own",
+    "text": "4.3 million streams, and the official review was one word: off-putting.",
+    "rests_on": "The AI Musicpreneur: \"YouTube's reason was \\\"off-putting content\\\", the creator wrote on r/SunoAI on November 25, 2026.\"",
+    "id": "thu/offputting#e6276fd7fbe0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The reason the creator was given was a feeling rather than a rule they could check their work against.",
+    "rests_on": "YouTube's reason was \"off-putting content\"",
+    "id": "thu/offputting#4af0d2ab1b66",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The reason YouTube gave for its decision was two words long, and the creator was left to work out the rest.",
+    "rests_on": "off-putting content",
+    "id": "thu/offputting#6f5eeb37e6ec",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The official reason given for turning the creator away was that the content was off-putting, which is a review, not a rule.",
+    "rests_on": "YouTube's reason was \"off-putting content\"",
+    "id": "thu/offputting#ad44274d3d69",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "4.3 million streams, and the official review was one word: off-putting.",
+    "rests_on": "off-putting content",
+    "id": "thu/offputting#79f0e1563172",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/tplcatcash": [
+   {
+    "lens": "own",
+    "text": "Counting the pay for 10,000 views takes one paw.",
+    "rests_on": null,
+    "id": "thu/tplcatcash#724ca9dfd2d2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Counting the pay for 10,000 views takes one paw.",
+    "rests_on": null,
+    "id": "thu/tplcatcash#98a46b9e9f6c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/tplbaki": [
+   {
+    "lens": "own",
+    "text": "Five menacing models, one shared answer about where they learned.",
+    "rests_on": null,
+    "id": "thu/tplbaki#392392b293c3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Five menacing models, one shared answer about where they learned.",
+    "rests_on": null,
+    "id": "thu/tplbaki#9b03102cdea0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplshocked": [
+   {
+    "lens": "own",
+    "text": "The poster was so bad it had to be done by a professional.",
+    "rests_on": null,
+    "id": "thu/tplshocked#7da96570bc46",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The poster was so bad it had to be done by a professional.",
+    "rests_on": null,
+    "id": "thu/tplshocked#30aade87e877",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "The AI voice that won the contest needed its human to sing the same aria 42 times first.",
+    "rests_on": null,
+    "id": "sat/goodnews#f940c97742b7",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "One day of recording her voice now earns her more than $4,500 a month, because the licences keep paying after the session ends.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences",
+    "id": "sat/goodnews#78fa38e6ae2f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI song contest drew 365 entries, so the winner was picked from hundreds of songs.",
+    "rests_on": "won the 2026 AI Song Contest in Bangkok on 29 November, out of 365 entries.",
+    "id": "sat/goodnews#663086577a8e",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The winning song beat 365 entries, enough for a new one every day of the year.",
+    "rests_on": "out of 365 entries",
+    "id": "sat/goodnews#9eb1573ed8af",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One day of recording now pays a voice-over artist every month, which is a better return on a Tuesday than most of us get.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences",
+    "id": "sat/goodnews#0b5e81e69796",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One working day in a recording booth now pays her more than $4,500 every month.",
+    "rests_on": "spent one day recording her voice for AI companies and now earns over $4,500 a month from licences",
+    "id": "sat/goodnews#4904df043224",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The winning AI song beat 364 others and put the letters AI inside its own title.",
+    "rests_on": "Their song gAIze won the 2026 AI Song Contest in Bangkok on 29 November, out of 365 entries.",
+    "id": "sat/goodnews#0df0c050d8b3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI voice that won the contest needed its human to sing the same aria 42 times first.",
+    "rests_on": "about 42 takes of a 400-year-old Monteverdi aria",
+    "id": "sat/goodnews#6976763871d3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "sat/makers": [
+   {
+    "lens": "own",
+    "text": "Shaggy says AI is just a help, like Auto-Tune, which is exactly what everyone said about Auto-Tune.",
+    "rests_on": null,
+    "id": "sat/makers#60ad84850bef",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Shaggy says AI is just a help, like Auto-Tune, which is exactly what everyone said about Auto-Tune.",
+    "rests_on": "He calls it a help, like Auto-Tune.",
+    "id": "sat/makers#e06ea5070eb5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/finds": [
+   {
+    "lens": "own",
+    "text": "The model took 20 minutes to solve what a historian had chased for years, then kept doubting itself like a historian.",
+    "rests_on": null,
+    "id": "sat/finds#b6feecb5f197",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The machine suggested a name in about 20 minutes, and a person confirmed it by reading the man's own journals.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals.",
+    "id": "sat/finds#7de348634e46",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Payouts to creators doubled in a year, spread across 426 people in 51 countries.",
+    "rests_on": "paid its game creators $1.37 million between January and November 2026, up 102% on a year before, across 426 creators in 51 countries.",
+    "id": "sat/finds#374761f51d27",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI took about twenty minutes to name a suspect, and the historian checked it the old way, in the man's own journals.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals.",
+    "id": "sat/finds#6b1106bd8919",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Creator payouts more than doubled, and they went to people in 51 countries.",
+    "rests_on": "up 102% on a year before, across 426 creators in 51 countries",
+    "id": "sat/finds#6e858489496f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A historical puzzle fell in about the time it takes to make lunch, and the answer was then confirmed in the suspect's own diaries.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot, and Humphries confirmed it in de Chabot's own journals.",
+    "id": "sat/finds#ca60cbdfa2f0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A game platform's creator payouts doubled, spread across 426 people in 51 countries.",
+    "rests_on": "across 426 creators in 51 countries.",
+    "id": "sat/finds#54266114c841",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The model took 20 minutes to solve what a historian had chased for years, then kept doubting itself like a historian.",
+    "rests_on": "In about 20 minutes it pointed to the Vicomte de Chabot",
+    "id": "sat/finds#95b553a750e6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/paid": [
+   {
+    "lens": "own",
+    "text": "Ja Rule's AI turned a 2001 hit into a 1970s record, so the song is now older than he is.",
+    "rests_on": null,
+    "id": "sat/paid#d48fd941628d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Ja Rule's AI turned a 2001 hit into a 1970s record, so the song is now older than he is.",
+    "rests_on": "an AI app remade his 2001 single Put It On Me as a 1970s-style record",
+    "id": "sat/paid#e36c7351eb71",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/helpers": [
+   {
+    "lens": "own",
+    "text": "A football league built 2,111 AI helpers in six months, which is more signings than any transfer window.",
+    "rests_on": null,
+    "id": "sat/helpers#1ae6396efc57",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The league's own staff built the agents themselves, and there are about four agents for every person trained.",
+    "rests_on": "2,111 AI agents since 1 July",
+    "id": "sat/helpers#8be541326002",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The agents took on more than 75,000 tasks in six months and saved 9,000 hours of work.",
+    "rests_on": "handling more than 75,000 tasks in 180 days, saving 9,000 hours of work",
+    "id": "sat/helpers#bf5117939f77",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A football league now has about four AI agents for every person trained to use them. That squad is bigger than any club's.",
+    "rests_on": "staff have built 2,111 AI agents since 1 July",
+    "id": "sat/helpers#2d526aab7816",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The agents saved the league 9,000 hours, which is more than a year of nonstop work.",
+    "rests_on": "saving 9,000 hours of work",
+    "id": "sat/helpers#b7f35c7b3f82",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A football league now has more AI agents than trained staff by roughly four to one.",
+    "rests_on": "its staff have built 2,111 AI agents since 1 July",
+    "id": "sat/helpers#94873c7bc3e6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Only 507 people were trained, and between them they built more than two thousand agents in five months.",
+    "rests_on": "507 people have been trained.",
+    "id": "sat/helpers#bb7b9ae6560f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A football league built 2,111 AI helpers in six months, which is more signings than any transfer window.",
+    "rests_on": "2,111 AI agents since 1 July",
+    "id": "sat/helpers#ff7d709c0a57",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ]
+ },
+ "unread": [
+  "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45 provoke: divergent-thinker not served (429, daily_quick_cap_reached)",
+  "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec provoke: divergent-thinker not served (429, daily_quick_cap_reached)",
+  "fri/3e7709a3-5a88-4419-93de-27c2d5861bee provoke: divergent-thinker not served (429, daily_quick_cap_reached)",
+  "fri/9df89d58-facc-4a0c-b22e-ea92131144fd provoke: divergent-thinker not served (429, daily_quick_cap_reached)"
+ ],
+ "at": "2026-12-02T11:19:09+00:00"
+}

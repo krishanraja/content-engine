@@ -1,0 +1,246 @@
+
+
+Micro-Drama Economy 2026: $20B Revenue, Thin Profits
+
+ Skip to content
+
+Home
+
+Charts
+
+Performers
+
+News
+
+Methodology
+
+Show Guides
+
+ Hamburger Toggle Menu
+
+Home
+
+Charts
+
+Performers
+
+News
+
+Methodology
+
+Show Guides
+
+ Hamburger Toggle Menu
+
+Login
+
+ By Nick Patel 
+
+ 27 Nov, 2026 
+
+ Industry 
+
+Micro-Dramas Hit $20 Billion but Profits Lag: What MPA’s New Report Means for the Vertical 52
+
+By Nirav Patel, Founder, Vertical Charts
+
+Key findings, in brief: Media Partners Asia puts the 2026 micro-drama market at about $20 billion, with 76% of that in China. Outside China, 56 cents of every dollar goes to marketing. DramaBox’s 2025 net margin was 3.2%; ReelShort lost $12 million in 2025 and turned an $8 million profit in the first quarter of 2026. Our Vertical 52 adds the attention layer: which ReelShort and DramaBox shows people are actually watching and saving.
+
+Related: November 26 chart recap · Sensor Tower ad-spend report · This week’s #1 show
+
+Micro-dramas are now a $20 billion business, and almost nobody outside China is making real money on them. That’s the core finding of Media Partners Asia’s second annual Micro-Drama Economy report, which Deadline covered on November 25. The report is about money: revenue, marketing costs, margins. Our Vertical 52 is about attention: which ReelShort and DramaBox shows people are watching and saving right now. Put them side by side and you get a clearer picture of where the business is heading than either one gives alone.
+
+What the MPA report says
+
+The headline numbers, as Deadline reported them:
+
+Global revenue: about $20 billion in 2026, up 24% from last year, rising to $32 billion by 2031 (about 9.8% a year).
+
+China is most of it: 76% of revenue, or $15.2 billion. In China, ad-funded free viewing overtook paid viewing last year and makes up 69% of revenue this year. ByteDance alone (Hongguo and Douyin) takes 59% of China’s revenue.
+
+Outside China, marketing eats the margin: of every dollar the apps take in, 56 cents goes to marketing and another 18 cents to app stores and payment providers.
+
+The two biggest apps barely profit: DramaBox posted a 3.2% net margin in 2025, and ReelShort lost $12 million, though it turned an $8 million profit in the first quarter of 2026.
+
+Concentration: DramaBox and GoodShort (which announced their merger at the end of October), ReelShort, Kunlun and NetShort together hold 65% of revenue outside China.
+
+India is the fastest-growing market: revenue tripled this year to $322 million.
+
+AI floods the shelves: new title listings on apps outside China jumped from about 100,000 in 2025 to 440,000 in 2026, and 75% were made with AI. An AI-made title costs about a tenth of a series filmed in Los Angeles.
+
+MPA CEO Vivek Couto’s summary is blunt: the leading apps “spend more than half of their revenue to acquire viewers, and most of those viewers do not pay,” and the companies that last will be the ones that “retain their viewers, bill them directly and invest in titles worth returning to.”
+
+That last phrase is the one our chart can actually test.
+
+Plays are not the same as loyalty
+
+The November 26 Vertical 52 holds 26 ReelShort shows and 26 DramaBox shows. We pick the same number from each platform by design, so the split itself tells you nothing. What happens inside the split is more interesting.
+
+By raw audience, ReelShort dominates. Its 26 charted titles add up to about 4.66 billion plays, roughly two-thirds of the 7.0 billion total on the chart. DramaBox’s 26 come to about 2.36 billion views. But DramaBox holds 9 of the top 10 and 17 of the top 25. The only ReelShort show in the top 10 is My X-Ray Vision Sees Right Through You at #2, with about 258 million plays.
+
+The gap comes from what VertiScore measures. Total reach is only a quarter of the score. The rest is velocity (how fast a show is adding viewers), placement on the app’s own lists, and save rate, meaning how many viewers bookmark a show to come back to it. On save rate the two platforms look very different: the median DramaBox show on this week’s chart is saved by about 3.4% of viewers, against about 1.0% for the median ReelShort show. The two apps count saves and plays differently, so treat that as a rough comparison rather than a precise one. Even so, a threefold gap is hard to explain away.
+
+It lines up with the money. MPA’s numbers say DramaBox has been profitable on thin margins while ReelShort only recently got there. A catalog where more viewers bookmark a show is a catalog that probably needs to spend less to win each viewer back, which is exactly the “titles worth returning to” point. Our data can’t prove the link, since we don’t see either company’s books, but the direction is consistent.
+
+Who earns the top spots
+
+Look at the shows doing the work. Love Is A Dangerous Game, back at #1 with a VertiScore of 88.0, has about 128.6 million views in its first 66 days, and about 3.8% of its viewers have saved it. Five Years of Hate, a Lifetime of Regret at #3 is only 39 days old. Then there’s I Wish It Were You at #9. It’s been on DramaBox for more than 960 days, has about 441 million views, and has the highest save rate in this week’s top 10 at about 6%. A show that is still charting after more than two and a half years is the kind of asset MPA is describing: something viewers come back to without the app having to buy them again.
+
+ReelShort’s catalog skews toward big, fast reach. The Great and Powerful Genie has roughly 600 million plays but sits at #21. That’s a reminder that a giant audience doesn’t automatically become a loyal one.
+
+The AI gap: 75% of new listings, a sliver of the hits
+
+MPA’s most striking number is that three-quarters of new titles outside China are now AI-made. Its lead analyst, Myat Pan Phyu, added the caveat that matters: “Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track.”
+
+Our chart agrees. ReelShort labels AI-generated titles on its show pages, and we record that label. Only 4 of the 26 ReelShort shows on the November 26 chart carry it: Rejecting My Five Female Mates (#18), The Great and Powerful Genie (#21), Married to My Triplets’ Alpha Dad (#30) and The Last Dragon Bride (#41). That’s about 15%. Across the 288 ReelShort titles we scored this week, including those that didn’t chart, 22 are labeled AI, under 8%. DramaBox doesn’t publish an equivalent label, so we can’t run the same count there. When we did this exercise for the October 29 chart, the number was 5 of 26. AI is getting cheaper and more common, but it hasn’t taken over the top of the chart.
+
+This is the economic trap MPA is pointing at. If an AI title costs a tenth as much to make but still has to compete for attention with 440,000 other listings, the money you save making it can go straight into the 56 cents of marketing. Cheap supply doesn’t fix expensive demand.
+
+What to watch next
+
+The DramaBox and GoodShort merger. Earlier this month we covered Webtoon becoming a DramaBox shareholder as GoodShort folds in. If MPA is right that consolidation has begun, a bigger DramaBox catalog could tilt our chart further.
+
+Free, ad-supported viewing. China moved to ad-funded viewing first, and MPA expects TikTok’s free PineDrama app to gain scale in the U.S. We’ve tracked how much of a hit you can watch free in our free feeds analysis.
+
+Ad spend versus in-app revenue. MPA’s marketing figure lines up with what Sensor Tower found about apps buying growth with ads while in-app revenue falls.
+
+For viewers, the takeaway is simple: the shows that hold up on our chart week after week are the ones the apps need most, and they’re usually the ones worth your coins. You can follow those shows every Thursday on the Vertical 52.
+
+ Tags: 
+
+ AI micro-dramas DramaBox micro-drama Micro-Drama Industry ReelShort Vertical 52 
+
+ Share:
+
+ Prev Post
+
+Vertical 52 Recap, Nov.
+
+ Next Post
+
+Mafia Romance Is Taking.
+
+See the full Vertical 52 chart
+Shows in this story
+Love Is A Dangerous Game
+My X-Ray Vision Sees Right Through You
+Five Years of Hate, a Lifetime of Regret
+More from Vertical Charts
+DramaBox Vanishes From Vietnam’s App Store While ReelShort Stays: What Our Chart Says Is at Stake
+Short Drama Apps Are Buying Growth: Sensor Tower’s New Data vs the Vertical 52
+Toyota’s DramaBox Microdrama 3 Days Till I Do: A 12-Episode Branded Romance vs the Vertical 52
+
+Leave a Comment
+
+ Cancel reply
+
+ Your Name*
+
+ Your Email*
+
+ Message*
+
+ Save my name, email, and website in this browser for the next time I comment.
+
+Post Comment 
+
+Search
+Search
+
+Love Is A Dangerous Game Took Back #1: Four Weeks at the Top, and What the Views ShowDecember 1, 2026
+Love Is A Dangerous Game held #1 for three weeks, slipped to #2 on November 19, and took it back on November 26. Here are the ranks, view counters and VertiScore parts behind that return.
+
+My Billionaire Patient Is My Baby Daddy: Where to Watch Free, Episodes, Cast and Ending ExplainedDecember 1, 2026
+My Billionaire Patient Is My Baby Daddy is #10 on the Vertical 52. Here's where to watch it on DramaBox, how many of its 45 episodes are free, who's in it, and how it ends.
+
+ReelShort vs DramaBox After Six Weekly Charts: DramaBox Owns the Top 10, ReelShort Is Closing InDecember 1, 2026
+Six Vertical 52 charts, 312 slots: DramaBox took 52 of 60 top-10 seats and #1 five times, but ReelShort's average VertiScore rose every week and the gap between the two apps shrank from 9.5 points to 4.3.
+
+DramaBox Vanishes From Vietnam’s App Store While ReelShort Stays: What Our Chart Says Is at StakeNovember 30, 2026
+DramaBox, NetShort, DramaWave and CashFlicks disappeared from Vietnam's App Store on November 23 while ReelShort stayed listed. We explain the Cinema Department directive behind the review and what the Vertical 52 says DramaBox has at stake.
+
+Where This Week’s Micro-Drama Views Went: The Bottom of the Vertical 52 Out-Gained the Top 10November 29, 2026
+The 42 shows on both of our last two charts added 92.6 million views in a week, and the seven ranked #40 or lower took 52% of them. Dragon fantasy led the gains, while the 200-million-view giants barely moved.
+
+Charts
+
+Drama Series
+
+Industry
+
+The Vertical Micro-Drama Insider. Independent rankings, transparent methodology, editorial integrity. 
+
+ Tiktok
+
+ X-twitter
+
+ Instagram
+
+Navigation 
+
+Methodology
+
+About Us
+
+Performers
+
+Charts
+
+Affiliate Disclosure
+
+Show Guides
+
+Contact US 
+
+Contact Us
+
+Privacy Policy
+
+Sign in
+
+Affiliate Disclosure
+
+Terms of Use · Editorial Policy 
+
+Vertical Charts participates in affiliate programs: when you click some links and then subscribe, purchase or install an app, we may earn a commission at no extra cost to you. Affiliate relationships do not determine chart positions. Affiliate Disclosure
+© 2026 Vertical Charts™. All rights reserved. 
+
+We use cookies for analytics (Google Analytics 4), advertising (Google AdSense), and site features. See our Privacy Policy.
+
+ Reject non-essential
+ Accept
+
+ ×
+
+Welcome to Vertical Charts
+
+ Sign up to unlock personalized features and track your favorite content
+
+ ❤️
+
+ Save Favorites
+
+Keep track of your favorite series
+
+ 🔔
+
+ Track Performers
+
+Get updates on your favorite stars
+
+ 📈
+
+ Personalized Dashboard
+
+View custom insights and trends
+
+ Sign Up Free - Get Newsletter 🚀
+ Continue as guest
+
+#1 this week might surprise you. Get the Vertical 52 + where to watch free, every Thursday.Email addressGet it×
+
+×
+The Vertical 52, every Thursday
+This week’s top 52 vertical shows, plus where to watch each one free. One email, no spam.Email addressSend me Thursday's list
+Free. Unsubscribe in one click.
+

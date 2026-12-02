@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did YouTube demonetise the Aether Elf AI music channel?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did YouTube demonetise the Aether Elf channel?",
+      "answer": "By the creator's account, YouTube said the channel showed \"off-putting content\" and turned down the appeal for the same reason. The phrase matches a named category in YouTube's channel monetisation policies.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/youtube-off-putting-content-policy-ai-music-channel-demonetized-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "YouTube’s reason was “off-putting content”, the creator wrote on r/SunoAI on November 25, 2026."
+        },
+        {
+          "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "domain": "support.google.com",
+          "date": "2025-07-15",
+          "quote": "Unsatisfying or Off-putting Content"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The only record of YouTube's reason is the creator's own Reddit post, relayed by one site; the post itself returned 403 and was not read, and YouTube's notice to the creator is not published. The Google page names the category but says nothing about this channel."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does being judged \"off-putting\" take away a channel's earnings?",
+      "answer": "YouTube's policy defines off-putting content as videos built on emotionally manipulative formulas, interchangeable copies of existing formats, or shock for views, and says channels that fall below that bar are not eligible for the Partner Program, which is how creators earn from ads.",
+      "evidence": [
+        {
+          "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "domain": "support.google.com",
+          "date": "2025-07-15",
+          "quote": "Unsatisfying or off-putting content refers to content that relies heavily on emotionally manipulative formulas, mimics existing formats or stories to a degree that the videos feel interchangeable, or appears designed to shock or surprise viewers for the sole purpose of getting views."
+        },
+        {
+          "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "domain": "support.google.com",
+          "date": "2025-07-15",
+          "quote": "Channels that do not meet that bar will not be eligible for the YouTube Partner Program."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/youtube-off-putting-content-policy-ai-music-channel-demonetized-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "It covers content that “relies heavily on emotionally manipulative formulas, mimics existing formats or stories to a degree that the videos feel interchangeable, or appears designed to shock or surprise viewers for the sole purpose of getting views.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The same policy says AI is allowed when the result shows the creator's own vision, so AI use alone does not trigger it: \"If you use automated tools or templates to help create your content, the final product must still demonstrate your creative vision and provide educational or entertainment value.\""
+      },
+      "mechanism_type": "the rule (platform monetisation policy)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does YouTube have a rule against off-putting content at all?",
+      "answer": "YouTube says its monetisation rules reward original, authentic content. In July 2025 it renamed its repetitious content policy to inauthentic content to cover mass-produced videos, saying such content was always ineligible. The off-putting category sits under that policy.",
+      "evidence": [
+        {
+          "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "domain": "support.google.com",
+          "date": "2025-07-15",
+          "quote": "We are also renaming this policy from “repetitious content” to “inauthentic content.” This type of content has always been ineligible for monetization under our existing policies, where creators are rewarded for original and authentic content."
+        },
+        {
+          "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "domain": "support.google.com",
+          "date": "2025-07-15",
+          "quote": "Our policies are designed to reward channels that offer original, satisfying content."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/youtube-off-putting-content-policy-ai-music-channel-demonetized-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "YouTube renamed its “repetitious content” policy to “inauthentic content” on July 15, 2025 , saying the content “has always been ineligible for monetization”."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The source dates the naming of the off-putting category to July 2026 on Tubefilter's report, which was not read here; the Google page's own update log reads no July 2026 entry, its latest dated entry being 15 July 2025. The page states YouTube's purpose, not why reviewers apply it as they do."
+      },
+      "mechanism_type": "the rule (platform monetisation policy)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why were Aether Elf's videos, made from the creator's own guitar songs, placed in that category?",
+      "answer": "Nothing read answers this. YouTube's reasoning about these particular videos is not published, and the appeal video showing the guitar demos did not change the decision. Commenters guessed at brigading or AI review, which the source says cannot be checked.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/youtube-off-putting-content-policy-ai-music-channel-demonetized-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "Aether Elf made an appeal video showing their guitar songs before they go into AI, plus the work behind the videos. YouTube turned it down, again citing off-putting content, and the creator’s pending payout was cancelled, they wrote in the thread ."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/youtube-off-putting-content-policy-ai-music-channel-demonetized-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "Neither guess can be checked from the outside."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the aimusicpreneur report and YouTube's channel monetisation policies page; the Reddit thread was unreadable (403)."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder reaches the rule and stops at the case. YouTube's policy is written down: off-putting content means manipulative formulas, interchangeable copies or shock for views, and it bars a channel from the Partner Program, while AI that shows the creator's own vision is allowed. What is missing is any record of how YouTube applied that rule to this channel; the creator's guitar demos did not move the appeal, and YouTube's reasons for these videos are not public.",
+    "open_question": "If a written rule allows AI that shows your own creative vision, and showing the guitar songs behind the music did not count, what would a creator have to show to prove it?"
+  }
+}

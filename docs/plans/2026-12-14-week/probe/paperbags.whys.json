@@ -1,0 +1,54 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why was Irish discount chain Mr Price playing AI-generated pop songs about paper bags in its stores?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why do people say Mr Price was playing AI-generated songs?",
+     "answer": "A shopper posted on r/CasualIreland on 29 November describing a loud pop song about paper bags, then one about tote bags, playing in a Mr Price store. Nobody in what I could read has confirmed the songs were made with AI; the claim rests on shoppers' ears.",
+     "evidence": [
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/mr-price-ireland-ai-generated-in-store-music-reddit-november-2026/", "domain": "aimusicpreneur.com", "date": "2026-11-30", "quote": "one shopper described a loud pop song about paper bags, with the lyrics “rustle, rustle, take me home, paper bags paper bags, is my favourite thing”, followed by another about tote bags."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The Reddit thread itself would not load (403), so only one readable site reports the post. The article reports the AI claim as what shoppers say, and quotes no confirmation from Mr Price or anyone else that the songs were AI-made."},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 2,
+     "question": "Why would those songs be in Mr Price's stores at all: who chooses its music?",
+     "answer": "Mr Price appears as a client of Almotech, an in-store media firm in Tuam, Co. Galway, whose homepage shows Mr Price's logo under 'Trusted by'. A Reddit commenter named Almotech as the supplier. Neither company has said Almotech supplies these particular songs.",
+     "evidence": [
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/mr-price-ireland-ai-generated-in-store-music-reddit-november-2026/", "domain": "aimusicpreneur.com", "date": "2026-11-30", "quote": "names the supplier as Almotech, an in-store media company in Tuam, Co. Galway"},
+       {"url": "https://almotech.com/", "domain": "almotech.com", "date": "2026-08-17", "quote": "https://almotech.com/wp-content/uploads/2026/07/Mr_price-logo.png"},
+       {"url": "https://almotech.com/", "domain": "almotech.com", "date": "2026-08-17", "quote": "We deliver professional audio systems with licensed music, voiceovers and scheduled messaging across Ireland and the UK"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The same commenter thinks the songs come from the royalty-free library Epidemic Sound, also unconfirmed: aimusicpreneur.com says \"thinks the songs come from the royalty-free library Epidemic Sound, which is unconfirmed too.\" The client listing is documented; that Almotech supplied these songs is not."},
+     "mechanism_type": "the contract: retailer outsources in-store music to a media supplier",
+     "stop": null},
+    {"n": 3,
+     "question": "Why could a supplier's in-store music include tracks that are not ordinary licensed songs?",
+     "answer": "Almotech says its in-store audio is curated from a library of more than 190,000 tracks made up of licensed, rights-inclusive playlists and digitally synthesised ambient streams. It does not say whether any of those tracks are made with AI, and branded pop songs with lyrics are not ambient streams.",
+     "evidence": [
+       {"url": "https://almotech.com/audio-experiences/in-store-audio/", "domain": "almotech.com", "date": "2026-07-22", "quote": "Our music specialists curate licensed, rights-inclusive playlists and digitally synthesised ambient streams, matched to your brand voice and mapped across zones for different areas of your space."},
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/mr-price-ireland-ai-generated-in-store-music-reddit-november-2026/", "domain": "aimusicpreneur.com", "date": "2026-11-30", "quote": "Almotech’s site doesn’t say whether any of those tracks are made with AI, and I couldn’t find a statement from Mr Price."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Almotech's pages read describe licensed music and synthesised ambient streams only; nothing on them mentions AI-generated songs or songs written about products."},
+     "mechanism_type": "the product: a rights-inclusive music library sold with the audio service",
+     "stop": null},
+    {"n": 4,
+     "question": "Why would a shop or its supplier use AI tracks in place of licensed songs?",
+     "answer": "The one source read says background music is where AI tracks are already replacing licensed songs: cafés have switched to AI playlists to avoid licence fees, and a Dutch rights society is suing a firm for selling Suno-made background music to gyms. Nothing read says this was Mr Price's or Almotech's reason.",
+     "evidence": [
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/mr-price-ireland-ai-generated-in-store-music-reddit-november-2026/", "domain": "aimusicpreneur.com", "date": "2026-11-30", "quote": "Background music is where AI tracks are already replacing licensed songs."},
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/mr-price-ireland-ai-generated-in-store-music-reddit-november-2026/", "domain": "aimusicpreneur.com", "date": "2026-11-30", "quote": "to skip licence fees"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found in the three readable pages; but the licence-fee motive is reported only for other businesses (cafés, gyms), and no statement from Mr Price or Almotech gives any reason."},
+     "mechanism_type": "the money: avoiding public-performance licence fees for background music",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder shows a shopper's report of AI-sounding songs about paper and tote bags in Mr Price, a documented client link between Mr Price and the in-store audio firm Almotech, and an Almotech library pitched as licensed, rights-inclusive and partly synthesised. It stops before any party confirms the songs were AI-made or says why they were chosen; the licence-fee motive is reported only for other businesses.",
+    "open_question": "If a shop's music comes from a supplier's rights-inclusive library, who decides whether the songs shoppers hear were written by people or by a machine, and who tells the shoppers?"
+  }
+}

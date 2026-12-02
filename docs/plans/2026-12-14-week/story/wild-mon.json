@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "mon",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Session player claims on separated stems",
+      "mechanism": "Laptop stem splitters and Logic's drum separation now let anyone pull a single drummer or bassist out of an old record and sample that part alone. A registry matches separated stems against union session reports and studio logs to find out which player cut that specific part. It then files sample and neighboring-rights claims for that player rather than for the whole master. The registry keeps a contingency fee, and the retired session player gets paid for an isolated performance that used to be buried in a mix.",
+      "whyNonObvious": "Royalty thinking treats the recording as the unit, but stem separation has turned each individual performance into a sellable asset whose author has never been paid separately.",
+      "firstStep": "Run five heavily sampled 1970s soul tracks through a stem splitter, pull the AFM session reports for those dates, and see if you can name the drummer on each isolated loop.",
+      "lens": "multi",
+      "score": 0.623
+    },
+    {
+      "rank": 2,
+      "title": "Sponsor marks that travel with fan re-cuts",
+      "mechanism": "Leagues release AI-tagged raw angles of moments like the buzzer-beater at the Garden with a sponsor mark built into the footage that survives cropping and re-editing. Every fan re-cut, remix or pirated clip carries the mark, and a counter reads it across platforms to bill the sponsor per verified view. Clippers who register get a share of what their clip earned. More people cutting and reposting means more sponsor inventory, so the system improves the more it is 'pirated'.",
+      "whyNonObvious": "Leagues spend money suppressing unofficial clips, while this design turns every unauthorized edit into a paid placement, with the fan clipper on the payroll.",
+      "firstStep": "Take one public highlight, embed a robust visual watermark, give it to 20 TikTok clip accounts, and measure how many re-cuts still read the mark after a week.",
+      "lens": "multi",
+      "score": 0.603
+    },
+    {
+      "rank": 3,
+      "title": "Human-layer cue sheet",
+      "mechanism": "Imagine every AI-assisted release already came with a sheet listing exactly which layers were human-made: the lyrics, the Foley, the final color pass. Build that sheet as a contract rider that guilds attach to hiring agreements. The human layers on it carry their own residual rate and payment trigger, tied to the work's revenue. Disclosure rules push producers to fill it in anyway, so the same document becomes the payment instruction for the people whose work stayed human.",
+      "whyNonObvious": "Disclosure is usually framed as a labeling burden about the AI part, not as a billing document for the human part.",
+      "firstStep": "Draft a one-page rider with a sound editors' guild local and offer it free to the next three AI-hybrid shorts submitting to an animation festival.",
+      "lens": "multi",
+      "score": 0.611
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "1614515479",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

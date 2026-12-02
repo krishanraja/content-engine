@@ -1,0 +1,116 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Krea build Krea Motion to write motion graphics as code, and open it to coding agents?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Krea Motion write each scene as code instead of generating video frames?",
+      "answer": "Video models guess pixels frame by frame, so logos, letters and numbers can warp over a clip. In code, text, shapes, values and timing are fixed objects, so a finished scene renders the same frames each time.",
+      "evidence": [
+        {
+          "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code",
+          "domain": "alphasignal.ai",
+          "date": "2026-11-26",
+          "quote": "Their probabilistic rendering can distort logos, letterforms, interface elements, and numeric labels over time."
+        },
+        {
+          "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code",
+          "domain": "alphasignal.ai",
+          "date": "2026-11-26",
+          "quote": "Code-driven scenes define text, shapes, values, transitions, and timing as explicit objects."
+        },
+        {
+          "url": "https://www.vp-land.com/stories/krea-launches-krea-motion-an-ai-motion-graphics-editor-that-builds-scenes-from-code",
+          "domain": "vp-land.com",
+          "date": "2026-11-28",
+          "quote": "In a code-driven scene, text, shapes, values, transitions and timing are explicit objects."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "VP Land attributes this explanation to AlphaSignal (\"By AlphaSignal's account\"), so the two sites are one line of reporting, not two. Krea's own launch post gives no reason for choosing code: \"we spent weeks designing workflows capable of generating incredible motion graphics with AI.\" krea.ai/motion returned no readable text."
+      },
+      "mechanism_type": "the model: code generation versus diffusion rendering",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the fixed output hold only once a scene exists, not every time someone asks?",
+      "answer": "The language model that writes the code is itself probabilistic. The same prompt can give different code; only re-rendering a scene already written stays stable.",
+      "evidence": [
+        {
+          "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code",
+          "domain": "alphasignal.ai",
+          "date": "2026-11-26",
+          "quote": "The language model remains probabilistic while it writes the scene. Repeating a prompt may produce different code, while rendering an existing scene should remain stable."
+        },
+        {
+          "url": "https://www.vp-land.com/stories/krea-launches-krea-motion-an-ai-motion-graphics-editor-that-builds-scenes-from-code",
+          "domain": "vp-land.com",
+          "date": "2026-11-28",
+          "quote": "The language model is still probabilistic, so the same prompt can produce different code, while re-rendering an existing scene should stay stable."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Which model writes the code is reported inconsistently. AlphaSignal's takeaways say \"Powered by Anthropic's Claude Fable 5.2\", while the same article's open questions say \"Krea has not publicly specified the language model or version that generates scenes.\" Again VP Land relays AlphaSignal."
+      },
+      "mechanism_type": "the model: probabilistic code writer, deterministic renderer",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why ship an MCP server with it?",
+      "answer": "MCP is a standard way for AI clients to call outside tools. With it, a coding agent such as Claude Code or Cursor can read copy or data in a project and request an animation without leaving that project.",
+      "evidence": [
+        {
+          "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code",
+          "domain": "alphasignal.ai",
+          "date": "2026-11-26",
+          "quote": "Krea’s MCP server allows an agent in Claude Code, Cursor, or another compatible client to request an animation while working with repository context."
+        },
+        {
+          "url": "https://www.vp-land.com/stories/krea-launches-krea-motion-an-ai-motion-graphics-editor-that-builds-scenes-from-code",
+          "domain": "vp-land.com",
+          "date": "2026-11-28",
+          "quote": "A native MCP server lets Claude Code, Cursor and other compatible clients request animations from inside a project."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "How it works in practice is thin: AlphaSignal says \"Public details on authentication, request schemas, response formats, rate limits, and error handling are limited.\" The claim that the asset then stays in the pipeline \"instead of a separate request passed to a designer\" is AlphaSignal's reading, not Krea's stated aim."
+      },
+      "mechanism_type": "the contract: Model Context Protocol tool interface",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is Krea giving it away free, and what does it gain when agents call it?",
+      "answer": "Nothing read answers this. Krea says only that it is free to try; pricing, quotas and licensing for generated assets are not stated.",
+      "evidence": [
+        {
+          "url": "https://x.com/krea_ai/status/2125990539933978753",
+          "domain": "x.com",
+          "date": "2026-11-26",
+          "quote": "try it out now for free"
+        },
+        {
+          "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code",
+          "domain": "alphasignal.ai",
+          "date": "2026-11-26",
+          "quote": "Commercial terms: The free trial does not establish future quotas, pricing, or licensing for generated assets."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the four saved pages and krea.ai/motion, which returned no readable text"
+      },
+      "mechanism_type": "the money",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds on how it works: code keeps text, logos and numbers fixed where frame-by-frame video models warp them, the code writer itself still varies from prompt to prompt, and an MCP server lets coding agents ask for animations from inside a project. Almost all of this traces to one outlet, AlphaSignal, which also contradicts itself on which model writes the code. Krea's own words give no reason and no business terms.",
+    "open_question": "If the code that draws each scene can change every time it is asked for, who checks that the numbers in an agent-made chart are the right ones?"
+  }
+}

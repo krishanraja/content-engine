@@ -1,0 +1,188 @@
+YouTube Demonetises AI Music Channel Over 'Off-Putting'
+Skip to content New: Read this week's AI Music Briefing → 20k+ readers trust this site monthly
+AI Music News
+AI Tools Directory
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins
+Editorial
+All Articles
+Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates
+AI Music Industry Editorial
+All Articles
+The AI Music Briefing
+Resources
+Artist Index
+Music Conferences
+AI Music Promotion
+Knowledge Base Knowledge Base
+Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary
+About About
+About Me
+Work With Me
+Newsletter
+AI Music News
+AI Tools
+Directory
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins
+Editorial
+All Articles
+Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates
+AI Music Industry
+Editorial
+All Articles
+The AI Music Briefing
+Resources
+Artist Index
+Music Conferences
+AI Music Promotion
+Knowledge Base
+Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary
+About
+About Me
+Work With Me
+Home /
+AI Music News
+Published November 28, 2026
+YouTube demonetised an AI music channel for 'off-putting content', a category it named in July 2026
+By Christopher Wieduwilt
+My stack My fav 6 tools for AI music after testing 70+ 20k+ readers trust this site monthly ElevenMusic · Music generation ElevenMusic 2.5 is a big enough leap that it sits level with Suno v6 for me right now.
+Moises · Stem separation Cleanest splits I've tested, with practice tools thrown in.
+Controlla · Voice swap & cloning 661 licensed voices, 30+ languages, and no claim on your masters.
+Cryo Mix · Mixing + mastering Prompt the mix and master through its Nova agent, with every decision still yours.
+Neural Frames · Music videos Audio-reactive video that moves with your stems, not a generic clip.
+ONCE · Distribution Chat-based releases with copyright scanning before the track ships.
+Some links are affiliate links — I earn a commission at no cost to you. Every tool here
+is one I run myself and truly believe in. This stack is proven.
+Video thumbnail: Aether Elf on YouTube
+Key highlights
+• AI music creator Aether Elf wrote on November 25, 2026 that YouTube demonetised their channel and rejected the appeal, citing 'off-putting content'.
+• 'Unsatisfying or Off-putting Content' is one of 3 categories YouTube named in July 2026 under its inauthentic content policy, which covers repetitive and mass-produced videos.
+• YouTube's policy page says AI used 'to visualize a unique character and narrative you invented' can still be monetised.
+• Aether Elf said most of their 4.3 million streams came from YouTube, and an appeal video showing the guitar demos behind the songs didn't change the decision.
+A musician who posts AI music videos as Aether Elf lost YouTube monetisation this week, and the appeal failed too. YouTube’s reason was “off-putting content”, the creator wrote on r/SunoAI on November 25, 2026.
+That phrase isn’t a reviewer’s mood. “Unsatisfying or Off-putting Content” is a category in YouTube’s own channel monetization policies , one of 3 that YouTube spelled out in July 2026 under its inauthentic content rule, as Tubefilter reported at the time.
+If you put Suno songs on YouTube and earn from them, that category is the one to read before your next upload. It never mentions AI. It covers content that “relies heavily on emotionally manipulative formulas, mimics existing formats or stories to a degree that the videos feel interchangeable, or appears designed to shock or surprise viewers for the sole purpose of getting views.”
+Aether Elf, who said they’re new to YouTube and came over from Instagram and Facebook, wrote that the channel had been doing well. Their songs have 4.3 million streams, most of them on YouTube, according to the post . When I checked on November 27, the music videos “Way Down” and “E.T” had 159,389 and 138,972 views.
+The appeal is the part that stings. Aether Elf made an appeal video showing their guitar songs before they go into AI, plus the work behind the videos. YouTube turned it down, again citing off-putting content, and the creator’s pending payout was cancelled, they wrote in the thread .
+The policy itself has been around longer than the name. YouTube renamed its “repetitious content” policy to “inauthentic content” on July 15, 2025 , saying the content “has always been ineligible for monetization”. In July 2026 it split that policy into 3 named parts: generic or repetitive content, unsatisfying or off-putting content, and AI that poses as a human expert giving advice on health, legal, financial or political topics. Tubefilter called the update “a communications fix” rather than new rules.
+YouTube’s policy page also lists what’s allowed, and AI is on it. Its examples include “using AI to visualize a unique character and narrative you invented”, and it says that if you use automated tools or templates, “the final product must still demonstrate your creative vision and provide educational or entertainment value.”
+The thread under Aether Elf’s post ran to more than 200 comments. The most upvoted reply guessed the channel had been “brigaded by anti ai people”, and the next one said YouTube was “using AI to judge other people’s AI”. Neither guess can be checked from the outside. Another commenter wrote that their own channel of Midjourney-made videos had a payout of 500 cancelled too, without saying in which currency.
+I’ve said this about the word “slop”, and it applies to “off-putting” as well. If platforms are going to use a word like that, they should spell out what it means, so the spam gets cut and real artists don’t get caught in it. YouTube has written its definition down. Aether Elf’s appeal shows how hard it is to argue with: a video of the guitar demos behind the songs didn’t change the decision.
+Aether Elf’s channel is still online without monetisation, and their latest update in the thread says the appeal was not accepted.
+Frequently asked questions
+What is 'unsatisfying or off-putting content' on YouTube?
+It is one of the categories under YouTube's inauthentic content policy. YouTube defines it as content that relies heavily on emotionally manipulative formulas, mimics existing formats or stories so closely that videos feel interchangeable, or seems designed to shock or surprise viewers only to get views, and it can't be monetised.
+Can you monetise AI-generated music videos on YouTube in 2026?
+YouTube's channel monetization policies allow AI-made content when the final product shows the creator's own vision, and give 'using AI to visualize a unique character and narrative you invented' as an example of what can be monetised. Channels that look mass-produced, repetitive or interchangeable can lose monetisation under the inauthentic content policy.
+I track AI music tools & industry shifts so you don't have to.
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros .
+Trusted by industry leaders
+About the author
+Christopher Wieduwilt
+AI Music Educator & Journalist
+Covering AI music tools, industry shifts, and news for music creators and professionals. Twice-weekly newsletter at aimusicpreneur.com.
+Linkedin
+Tiktok
+Instagram
+Youtube
+Share this article
+X
+LinkedIn
+Facebook
+Email
+Keep reading
+AI Music News Meomuru's AI song won SBS Inkigayo with 0 album, SNS or live-vote points, and a petition wants AI music off Korea's charts
+Nov 30, 2026
+AI Music News Tidal bans fully AI-generated music from December 9, but it reaches about 1% of music subscribers
+Nov 24, 2026
+Latest video Suno's CEO Just Got Brutally HONEST
+Watch now
+Freshly Updated in Nov. 2026 Best AI music video generator in 2026: I ranked 8 tools for musicians (free and paid)
+Read now
+Newsletter
+I track AI music tools & industry shifts so you don't have to.
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros .
+Trusted by industry leaders
+Work with me
+Put your AI music tool in front of 50,000+ music creators
+I've helped some of the biggest names in music tech roll out their tools, including:
+ElevenLabs
+Google
+LANDR
++ more
+See offers and prices
+Follow
+Follow along
+Linkedin
+Tiktok
+Instagram
+Youtube
+FREE AI music newsletter
+The AI music tools & news worth your time —
+2× a week, read by 2,000+ pros.
+Trusted by industry leaders
+FREE AI music newsletter AI music news, tools, reviews and tutorials for music creators and professionals.
+Content
+AI Music News
+AI Music Promotion
+The AI Music Briefing
+Tools
+All AI Tools
+Tool Reviews
+Tutorials
+Explainers
+Comparisons
+Knowledge Base
+Connect
+About Christopher
+Newsletter
+Work With Me
+Book as Speaker
+Contact
+© 2026 The AI Musicpreneur · Christopher Wieduwilt · Made with care in the EU
+Impressum · Privacy Policy · Cookie Policy · Cookie Settings
+Browse
+AI Music News
+AI Tools directory
+Tutorials
+Knowledge Base
+Latest articles
+ATEEZ's Hongjoong says "we can't lose to AI" after meeting songwriters abroad this year
+Kenny Beats challenges Suno's CEO on Fantano's show, and Denzel Curry makes the case for AI as a tool
+KOMCA says Meomuru's songwriter royalties are staying with Melon, as 73% of Korean creators use or plan to use AI
+Namibia's music awards will disqualify entries with more than 30% AI content in 2027
+rAIna wins the 2026 AI Song Contest with a voice model its singer trained on 42 takes of one aria
+Sumerian Records founder Ash Avildsen announces bands.com, a human-only platform where Sumerian's new songs will premiere from March 16, 2027
+↑ ↓ navigate ↵ open esc close
+We use analytics cookies to see how visitors use the site. Videos, posts
+and players from YouTube, X, TikTok, Instagram and Spotify set their own
+cookies. Both run only if you accept.
+See our Privacy Policy .
+Decline Accept

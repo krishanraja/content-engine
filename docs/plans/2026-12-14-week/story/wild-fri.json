@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "fri",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Vendor declination table",
+      "mechanism": "A compass reads magnetic north, and a navigator applies a known declination to get true north. The newsletter computes each vendor's historical offset between what its announcements claimed and what was later measured, then prints it as a correction next to every new claim from that vendor. Readers can adjust a press release the same way a hiker adjusts a bearing.",
+      "whyNonObvious": "It treats hype as a stable, measurable bias per source rather than as random noise to be debunked item by item.",
+      "firstStep": "Take five vendors with at least three past claims that have later numbers, compute each ratio, and publish the first table.",
+      "lens": "multi",
+      "score": 0.767
+    },
+    {
+      "rank": 2,
+      "title": "Canary motifs seeded across a catalog",
+      "mechanism": "A songwriter or illustrator deliberately plants a recurring, meaningless signature across their whole public body of work: a five-note figure, an invented word in lyrics, a specific hand-drawn glyph in backgrounds. When generated output reproduces it, fans and the creator can trace it back with a simple search, and each sighting becomes both evidence of training and a pointer to the original. The creator changes what they make so that scraping produces attribution, with no court or platform needed to grant it.",
+      "whyNonObvious": "Most people treat imitation as something to block, and do not think to design work so that copying it produces a traceable return address.",
+      "firstStep": "Pick one invented lyric word or motif, put it in three new releases this week, and set up a weekly search of Suno, Udio and YouTube outputs for it.",
+      "lens": "multi",
+      "score": 0.684
+    },
+    {
+      "rank": 3,
+      "title": "The one-question exit note to lost clients",
+      "mechanism": "Freelancers who lose a repeat client send a standard, friendly one-line note: 'Did you move this work in-house, to another person, or to a tool?' with a small discount offered for any future job in exchange for an answer. Answers are pooled anonymously by role and published weekly. This manufactures the missing observation, direct testimony about substitution from the buyers, which no earnings survey captures.",
+      "whyNonObvious": "Everyone studies what creators lost, but the people who actually know why the work disappeared are the clients, and nobody asks them in a way they will answer.",
+      "firstStep": "Draft the note, recruit 30 freelance translators and voice actors to send it to their last lost client, and count replies by Friday.",
+      "lens": "multi",
+      "score": 0.696
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "205694997",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

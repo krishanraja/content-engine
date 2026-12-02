@@ -1,0 +1,480 @@
+{
+ "mon/8c612e68-001a-43c0-9a16-59ef038a1aac": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#64005ca2e4c2": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#a70522e6b751": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#b26c8d66140c": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#6865c6546574": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#3a8701a4d4e9": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#899515c7ff41": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#8d96de3b518b": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#106ff7740ae9": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#7fe5f1469250": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#df484c2fcd0b": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#468a84870a5a": null,
+   "mon/8c612e68-001a-43c0-9a16-59ef038a1aac#173b062ff499": null
+  }
+ },
+ "mon/66ccefa3-6734-4930-8918-397820ff5c53": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#2d8ba6bb3ff9": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#ace7e8456c85": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#e6b9d1d5a6f5": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#979886d5b598": {
+    "comic_reading": "supported",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "incongruity"
+    ],
+    "target": [
+     "situation"
+    ]
+   },
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#b4c7b15c44ed": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#6d18c2dd4134": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#98e20f469164": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#31d1cb93a657": null,
+   "mon/66ccefa3-6734-4930-8918-397820ff5c53#ca5612ccd5cf": null
+  }
+ },
+ "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#7ab8d4cc4c69": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#5355cdae7039": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#c04713263a3e": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#c32bf1c65510": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#59d4255eae59": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#0518984df80a": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#b359c9e4b5e2": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#be391d4cb2e3": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#d1bb4fd0c75a": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#5767b4618118": null,
+   "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#9c84dd462cd6": null
+  }
+ },
+ "wed/637a942d-9f44-47f9-8c77-89a42fcf760e": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#29a92e39edc5": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#3836f82131b5": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#d96c9315cd5c": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#74f1aabb04b5": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#fbe5850b74e0": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#581c4c4a1ae4": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#9b31f51f68cf": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#3a0e5dad2f57": {
+    "comic_reading": "supported",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "incongruity",
+     "reversal"
+    ],
+    "target": [
+     "situation"
+    ]
+   },
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#97ef01f4100a": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [
+     "incongruity"
+    ],
+    "target": []
+   },
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#1eede084e266": null,
+   "wed/637a942d-9f44-47f9-8c77-89a42fcf760e#54619f77cb3f": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   }
+  }
+ },
+ "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#dab9edaf5f61": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#1e4e708ab5cb": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#154affc4fd2f": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#52590e167da1": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#f983d5ba214f": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#eae0f792e7e6": null,
+   "wed/e0728d88-d0a3-411d-a5af-f8ee13de7e45#b7302977fa2c": {
+    "comic_reading": "supported",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "self_defeating_logic",
+     "incongruity"
+    ],
+    "target": [
+     "institution"
+    ]
+   }
+  }
+ },
+ "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#0b712880bae2": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#c5d0fbb22331": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#3db31a9ebba8": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#1d3bc079a147": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#b3827a15070d": {
+    "comic_reading": "ambiguous",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#9ff9fca584f1": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#1f93179fa0b3": null,
+   "wed/6714c7ee-915b-42e3-82cb-5cf72519f7ec#3181f465470d": null
+  }
+ },
+ "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#cc26ee322c81": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#10ef79d3d69d": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#7035f8600935": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#47ca0b47654e": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#f01e967b59ae": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#e006ba6bfbcd": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#89e6139e06aa": null,
+   "wed/b6260355-e345-4b5c-901f-d4db53ad2b1b#445d2e945f6d": null
+  }
+ },
+ "fri/3e7709a3-5a88-4419-93de-27c2d5861bee": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#c3b21b9cdfc0": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#6141cea2887a": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#e23b707df0f9": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#e4954d9a7984": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#fdc2ebcda32b": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#dcc855898581": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#691f11572c0b": null,
+   "fri/3e7709a3-5a88-4419-93de-27c2d5861bee#1f2f8e21790f": null
+  }
+ },
+ "fri/9df89d58-facc-4a0c-b22e-ea92131144fd": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#f53c17efe1fb": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#79477ecb3112": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#245c622cc883": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#c9d89bc62809": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#a5031403df82": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#1c985ffe7680": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#702fec2ae966": null,
+   "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#009c651b155e": null
+  }
+ },
+ "fri/4f5bead2-0776-4012-9599-987d1ac2669b": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#67f3ecc36111": null,
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#2f3f31a6dd19": null,
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#7d47a2749961": null,
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#d6121f7ca243": null,
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#8560db7475a2": null,
+   "fri/4f5bead2-0776-4012-9599-987d1ac2669b#e72587dc75fd": null
+  }
+ },
+ "fri/bf3f60f0-dd37-4558-8352-ead945899989": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#98bb1439ed65": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#5ad7f64e0579": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#ccbcdc283570": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#1cb9865813b2": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#9b4bb92f55e7": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#69d319ba6c2a": null,
+   "fri/bf3f60f0-dd37-4558-8352-ead945899989#6d751cbbdb90": null
+  }
+ },
+ "tue/loudlymcp": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/loudlymcp#8c4e0d1c884e": null,
+   "tue/loudlymcp#260371389bc1": null,
+   "tue/loudlymcp#6166e1545b41": null,
+   "tue/loudlymcp#2f6cbbd690d8": null,
+   "tue/loudlymcp#306fe8e7d1cf": null
+  }
+ },
+ "tue/audiotoolplugins": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {
+   "tue/audiotoolplugins#5cbcc189f46b": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/audiotoolplugins#9f6db6ab00e6": null,
+   "tue/audiotoolplugins#5e10633a6159": null,
+   "tue/audiotoolplugins#8acfdc45ea9c": null,
+   "tue/audiotoolplugins#e14ee414084c": null
+  }
+ },
+ "tue/stringmirror": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/stringmirror#e163cb9bd2fc": null,
+   "tue/stringmirror#3ebe1747938c": null,
+   "tue/stringmirror#89c8ad036137": null,
+   "tue/stringmirror#af8b7cb22cd4": null,
+   "tue/stringmirror#b56d2840a789": null
+  }
+ },
+ "tue/paperbags": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/paperbags#44cf69b5edf3": {
+    "comic_reading": "ambiguous",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/paperbags#e94fad857ff8": null,
+   "tue/paperbags#7b544c71173f": null,
+   "tue/paperbags#8428579f0c56": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/paperbags#65d8697ce83c": null
+  }
+ },
+ "tue/romeuber": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/romeuber#74089a7f591e": null,
+   "tue/romeuber#f5abed96a9c1": null,
+   "tue/romeuber#e160f1b6702e": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/romeuber#4f842cf02ab4": null,
+   "tue/romeuber#a7f7bac992ba": null
+  }
+ },
+ "tue/tpljensen": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tpljensen#1d8b1e81c3da": null,
+   "tue/tpljensen#e1d29f4033d1": null
+  }
+ },
+ "tue/tpldruski": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tpldruski#45ab66006482": null,
+   "tue/tpldruski#e1f57ca4d4cb": null
+  }
+ },
+ "tue/tplsyoma": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tplsyoma#0d48de59ccec": null,
+   "tue/tplsyoma#3a73635cc2af": null
+  }
+ },
+ "thu/seedaudio": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/seedaudio#d8c1f8d31f27": null,
+   "thu/seedaudio#07ad798cfb52": null,
+   "thu/seedaudio#aeda938e67a6": null,
+   "thu/seedaudio#5e37b134609b": null,
+   "thu/seedaudio#7837b324b150": null
+  }
+ },
+ "thu/elevenlong": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/elevenlong#e7b4c7a0c09a": null,
+   "thu/elevenlong#c679d752a4ed": null,
+   "thu/elevenlong#72e0a9abf98a": null,
+   "thu/elevenlong#58d6e9f32be2": null,
+   "thu/elevenlong#e5516659f343": null,
+   "thu/elevenlong#41c1426f52dc": null
+  }
+ },
+ "thu/mozarttreblo": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/mozarttreblo#8c43ff549d82": null,
+   "thu/mozarttreblo#afe54608cf00": null,
+   "thu/mozarttreblo#2df618e103e7": null,
+   "thu/mozarttreblo#b0cddf7c6d77": null,
+   "thu/mozarttreblo#315fec01a423": null
+  }
+ },
+ "thu/claudiaopen": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/claudiaopen#576cbf97e775": null,
+   "thu/claudiaopen#6d5a774ccfa1": null,
+   "thu/claudiaopen#0bdf24f7ef28": null,
+   "thu/claudiaopen#953c7761db84": null,
+   "thu/claudiaopen#f25882ea4cfb": null
+  }
+ },
+ "thu/offputting": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/offputting#e6276fd7fbe0": null,
+   "thu/offputting#4af0d2ab1b66": null,
+   "thu/offputting#6f5eeb37e6ec": null,
+   "thu/offputting#ad44274d3d69": null,
+   "thu/offputting#79f0e1563172": null
+  }
+ },
+ "thu/tplcatcash": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/tplcatcash#724ca9dfd2d2": null,
+   "thu/tplcatcash#98a46b9e9f6c": null
+  }
+ },
+ "thu/tplbaki": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/tplbaki#392392b293c3": null,
+   "thu/tplbaki#9b03102cdea0": null
+  }
+ },
+ "thu/tplshocked": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/tplshocked#7da96570bc46": null,
+   "thu/tplshocked#30aade87e877": null
+  }
+ },
+ "sat/goodnews": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/goodnews#f940c97742b7": null,
+   "sat/goodnews#78fa38e6ae2f": null,
+   "sat/goodnews#663086577a8e": null,
+   "sat/goodnews#9eb1573ed8af": null,
+   "sat/goodnews#0b5e81e69796": null,
+   "sat/goodnews#4904df043224": null,
+   "sat/goodnews#0df0c050d8b3": null,
+   "sat/goodnews#6976763871d3": null
+  }
+ },
+ "sat/makers": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/makers#60ad84850bef": null,
+   "sat/makers#e06ea5070eb5": null
+  }
+ },
+ "sat/finds": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/finds#b6feecb5f197": null,
+   "sat/finds#7de348634e46": null,
+   "sat/finds#374761f51d27": null,
+   "sat/finds#6b1106bd8919": null,
+   "sat/finds#6e858489496f": null,
+   "sat/finds#ca60cbdfa2f0": null,
+   "sat/finds#54266114c841": null,
+   "sat/finds#95b553a750e6": null
+  }
+ },
+ "sat/paid": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/paid#d48fd941628d": null,
+   "sat/paid#e36c7351eb71": null
+  }
+ },
+ "sat/helpers": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/helpers#1ae6396efc57": null,
+   "sat/helpers#8be541326002": null,
+   "sat/helpers#bf5117939f77": null,
+   "sat/helpers#2d526aab7816": null,
+   "sat/helpers#b7f35c7b3f82": null,
+   "sat/helpers#94873c7bc3e6": null,
+   "sat/helpers#bb7b9ae6560f": null,
+   "sat/helpers#ff7d709c0a57": null
+  }
+ }
+}

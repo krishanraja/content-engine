@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "wed",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "The repair log",
+      "mechanism": "Extreme-user: bring in a top mix engineer or Foley artist and give them one AI-generated finished piece to bring up to broadcast standard on screen. Every fix gets logged with a timestamp, the tool used, and the reason (phase smear on cymbals, fake room reverb, sibilance on cloned vocals). Published as an annotated waveform, it shows the exact seams where generation fails, which helps every hobbyist who uses the same tool.",
+      "whyNonObvious": "It finds out what AI made by measuring what an expert had to undo, which a generalist would never think to count.",
+      "firstStep": "Book one mastering engineer for a four-hour screen-recorded session on a single chart-adjacent AI track and ask them to narrate each fix aloud.",
+      "lens": "multi",
+      "score": 0.671
+    },
+    {
+      "rank": 2,
+      "title": "The invoice teardown",
+      "mechanism": "First-principles: the irreducible parts of a creative job are hours, money and who gets paid. Get the real invoices from one small studio for the same kind of job (a 30-second regional TV ad, say) done in 2023 and again in late 2026. Lay them side by side line by line: which roles disappeared, which new lines appeared (model credits, cleanup, legal review), and where the client's money now ends up.",
+      "whyNonObvious": "It takes apart the money flow of one job, not the software, and that is where 'what AI changed' actually shows up.",
+      "firstStep": "Ask three regional ad agencies that used ITV's free first-advert offer whether they would share redacted invoices for a comparable pre-AI job.",
+      "lens": "multi",
+      "score": 0.659
+    },
+    {
+      "rank": 3,
+      "title": "The layer slider player",
+      "mechanism": "Future-back: in 2035, every released work carries an origin layer, and listeners slide a control to fade AI-made parts in or out, the way they toggle subtitles today. A version that could ship now: take one song, split it into stems with on-device separation, label each stem human, AI or hybrid with the artist's sign-off, and publish a web player with one mute toggle per origin. Readers hear exactly what the track loses without the machine, and what it loses without the person.",
+      "whyNonObvious": "It turns the disclosure debate into something the reader can hear, instead of a label they have to take on trust.",
+      "firstStep": "Build a simple four-stem web player with origin toggles and test it on one consenting indie artist's single.",
+      "lens": "multi",
+      "score": 0.63
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "1740872869",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

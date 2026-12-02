@@ -1,0 +1,367 @@
+Krea
+Toggle Sidebar
+Krea
+Home
+Image
+More
+Video
+More
+Enhancer
+More
+Ad Studio
+More
+Edit
+More
+Motion
+More
+More
+:not(:empty)))]:hidden">
+Pricing
+70% off
+Enterprise
+MCP
+Get started
+Generate for free
+Cyber
+Monday
+70% off
+Expires
+--
+hrs
+--
+mins
+--
+secs
+Toggle Sidebar
+Home
+Video
+Image
+Agent
+More
+Final
+hours,
+up
+to
+75% off
+Cyber
+Monday
+·
+The
+best
+Seedance
+2.5
+price
+on
+the
+market
+Expiring in
+21
+Hours
+16
+Minutes
+35
+Seconds
+svg]:px-8 rounded-full group/btn active:scale-98 motion-reduce:transition-none" href="/pricing">
+Claim offer
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn active:scale-98 motion-reduce:transition-none" href="/pricing">
+See plans
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-motion-editor-announcement-hero-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Motion Editor
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+View announcement
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: unset;">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Video Swap
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+View announcement
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-bots-hero-announcement-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Sign up to the Waitlist
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+View announcement
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-video-2-hero-2-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Video 2.0
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-adslaunch-webm-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Open Ad Studio
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-K3-Logo-Resolve-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Announcement
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Krea 3
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-nb21wide10mb-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Nano Banana 2.1
+Nano Banana 2.1
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-aftereffects-webm-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Get the plugin
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+Krea
+After Effects
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-krea-ideogram45-compressed-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Ideogram 4.5
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+Ideogram 4.5
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-krea-66a2e171-5401-4b0d-9d88-55e3ccd88a91-1-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Open Agent
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-gpt25-webm-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try GPT Image 2.5
+GPT Image 2.5
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-news-agent-beta-agent-launch-demo-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Open Agent
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-Seedance-Studio-4k-webm-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Open Seedance Studio
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-seedance-25-hero-2-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Seedance 2.5
+Seedance 2.5
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-minih3-webm-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try MiniMax H3
+MiniMax H3
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-krea-2-video-6s-mp4-256.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Krea 2
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+div]:min-h-80 [&amp;_p]:max-w-sm home-card" style="background-image: url('https://optim-images.krea.ai/https---s-krea-ai-contra-png.webp');">
+svg]:px-8 rounded-full group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Try Krea 2
+svg]:px-8 rounded-full glass-button dark:backdrop-blur-sm group/btn opacity-0 transition-[opacity,scale,background-color] duration-[500ms,150ms,150ms] ease-out group-focus-within:opacity-100 group-hover:opacity-100 active:scale-98 motion-reduce:transition-none max-sm:opacity-100" type="button">
+Read more
+Introducing Motion Editor – AI motion designer
+Previous slide
+Next slide
+Krea Agent
+Turn an idea into images and videos. Agent plans, creates, and refines them with you.
+svg]:px-8 rounded-full active-scale-98" style="background-color: black; color: white;">Open Agent
+Create images
+Nano Banana, GPT &amp; more.
+Create with plugins
+Use Krea in your creative software.
+Create videos
+Seedance, MiniMax &amp; more.
+Make ads
+Complete ad campaigns in seconds.
+Connect your agent
+Krea in Claude &amp; ChatGPT.
+Realtime
+Create on a live canvas.
+Create with Krea Agent
+Previous slide
+Next slide
+YouTube Thumbnail
+Pitch various titles and thumbnails based on research for a YouTube video
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0 89.88); color: oklch(0 0 89.88);">Use template
+One Park, Four Seasons
+The same cinematic composition reimagined from spring through winter
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0 89.88); color: oklch(0 0 89.88);">Use template
+Noodle Craving
+Create close-up food content for restaurant ads, food Reels, or your next menu launch.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Industrial Lookbook
+Turn a model photo into a moving lookbook for your next collection launch.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Scale-Play Music Video
+Promote a track with surreal music-video clips built around oversized performers.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Action Movie Scene
+Turn your character into the lead of an action teaser for a film, game, or social series.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.026 19.24); color: oklch(0 0.026 19.24);">Use template
+Camera Moves Showcase
+Turn a still subject into cinematic footage for your next edit, with no camera rig.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+POV Rainy Arcade
+Make immersive POV stories for a faceless channel, without appearing on camera.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Problem → Relief
+Make a creator-style ad that shows how your product solves an everyday problem.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Metro Fashion Film
+Showcase a collection in a cinematic fashion film, without a location shoot.
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.02 260); color: oklch(0 0.02 260);">Use template
+Introducing
+Krea
+3
+Get Krea into ChatGPT
+Get the world’s best image, video, and upscaling
+models in ChatGPT in 3 simple steps.
+svg]:px-8 rounded-full svelte-sidabv">Add to ChatGPT
+Try video models
+Previous slide
+Next slide
+Featured
+New
+Seedance 2.5
+ByteDance's flagship video model: cinematic 30-second clips at up to 1080p with 20% better prompt adherence, native synchronized audio, tagged image/video/audio references, region-level editing, and frame animation.
+~850
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.0376 20.23); color: oklch(0 0.0376 20.23);">Generate video
+Featured
+New
+MiniMax H3
+Minimax frontier video model rendering at 2K. Generate from text, animate between start and end frames, or condition on tagged image, video, and audio references.
+~500
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.0537 53.06); color: oklch(0 0.0537 53.06);">Generate video
+New
+Gemini Omni Flash
+Google's video-first multimodal model. Generate from text, a starting image, or tagged image references — with native speech and sound effects, plus single-clip video editing.
+~750
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.0424 82.85); color: oklch(0 0.0424 82.85);">Generate video
+Featured
+New
+Seedance 2.0
+ByteDance frontier video model with cinematic motion, native synchronized audio, tagged image/video/audio references, and support for animating between start and end frames.
+~550
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.03 60); color: oklch(0 0.03 60);">Generate video
+New
+Kling 3.0
+Latest frontier model from Kling with native audio and extended durations up to 15 seconds.
+~300
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.06 30); color: oklch(0 0.06 30);">Generate video
+Explore image models
+Previous slide
+Next slide
+Featured
+Krea 2 Large
+More powerful version of Krea 2 optimized for expressive photorealism.
+20
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.1 130); color: oklch(0 0.1 130);">Generate image
+Featured
+Krea 2 Medium
+A smaller variant of Krea 2. Works best with illustrations and graphic design
+9
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.15 85); color: oklch(0 0.15 85);">Generate image
+Featured
+Krea 2 Turbo
+The fastest Krea 2 model. Best for quickly iterating on expressive illustrations.
+2
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0.03 55); color: oklch(0 0.03 55);">Generate image
+Featured
+New
+ChatGPT 2
+Smartest model. Excellent prompt following. Best for complex diagrams, characters, and image editing.
+~75
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(1 0 89.88); color: oklch(0 0 89.88);">Generate image
+Featured
+Nano Banana Pro
+Smartest model. World's best prompt adherence. Best model for complex tasks and image editing.
+~100
+svg]:px-8 rounded-full active-scale-98" style="background-color: oklch(0 0.021 106.78); color: oklch(1 0.021 106.78);">Generate image
+Krea 2
+An image model built for aesthetics.
+Search
+minimalist illustration
+Drop to search by image
+svg]:px-3 rounded-full text-primary-950 dark:text-primary-0 font-book! bg-transparent! text-base!" type="button" aria-pressed="true">
+Images
+svg]:px-3 rounded-full text-primary-500 dark:text-primary-400 font-book! bg-transparent! text-base!" type="button" aria-pressed="false">
+Moodboards
+svg]:px-3 rounded-full bg-action hover:bg-action-hover pointer-events-auto text-white" href="/feed">
+See more
+Create
+AI Image Generator
+AI Video Generator
+Image to Video
+AI Drama Generator
+Krea Agent
+New
+Ad Studio
+New
+Sketch to Image
+AI Character Generator
+3D Model Generator
+T-Shirt Design Maker
+Polaroid Photo Generator
+Video Models
+Seedance 2.5
+Kling 4
+Kling AI
+Veo 3.1
+MiniMax H3
+MiniMax H3 Max
+Wan 3.0
+Runway
+All Video Models
+Edit
+AI Image Editor
+Image to Image
+AI Hairstyle Changer
+AI Clothes Changer
+Face Swap
+Video Face Swap
+Remove Text from Image
+Object Remover
+Photo to Cartoon
+Change Lighting
+Motion Transfer
+Lip Sync
+Image Models
+Krea 3
+New
+Krea 2
+Nano Banana Pro
+ChatGPT Images 2
+FLUX 3
+Seedream 5.0 Pro
+All Image Models
+Enhance
+Photo Enhancer
+Image Upscaler
+Video Upscaler
+Background Remover
+AI Vectorizer
+Unblur Image
+Colorize Photo
+All AI Apps
+Solutions
+Architecture
+Interior Design
+Gaming
+All Solutions
+Krea
+Pricing
+Enterprise
+All Models
+API
+MCP
+Plugins
+Resources
+Blog
+Guides
+Academy
+Customer Stories
+Krea Alternatives
+Release Notes
+Ask AI about Krea
+Ask ChatGPT about Krea
+Ask Claude about Krea
+Ask Gemini about Krea
+Ask Perplexity about Krea
+Ask Grok about Krea
+© 2026 Krea
+Terms
+Privacy
+Security
+Subprocessors
+Careers
+Press
+Documentation
+X
+LinkedIn
+Reddit
+YouTube
+Discord

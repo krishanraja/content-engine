@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Champaign-Urbana have a daily paper written by AI with no dedicated editor of its own?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is there a Champaign-Urbana paper with no dedicated editor?",
+      "answer": "Daily News sells towns to editors who 'claim' them, but its Champaign-Urbana paper already publishes daily under the masthead 'Edited by Daily News Team', not a named local editor. The pages read point to the company running the paper itself; none says why or for how long.",
+      "evidence": [
+        {
+          "url": "https://daily-news.ai/champaign-urbana",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "© 2026 Champaign-Urbana · Edited by Daily News Team. Drafted with AI from public records, published under a human editor's standards; the editor can hold, correct or retract any story."
+        },
+        {
+          "url": "https://daily-news.ai/",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "Claim your town and run its daily paper. Your AI newsroom reads every agenda and drafts from the public record."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The company's About page says every paper is run by a local editor: \"Daily News is a network of AI-assisted local papers, each run by an editor who lives in the community.\" The Daily Illini report, which the 'no dedicated editor' claim comes from, could not be read (Cloudflare block)."
+      },
+      "mechanism_type": "the operating model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can a daily paper be produced without reporters?",
+      "answer": "Software reads what a council or board posts (agendas, minutes, budgets) and drafts short stories from it, each linked to its source document. A human approves or reviews. Daily News describes this for its own papers; the Waltham Times reports other AI local sites working the same way.",
+      "evidence": [
+        {
+          "url": "https://daily-news.ai/",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "Your AI newsroom reads what your town posted — agendas, minutes, budgets, reports — and drafts the day's stories, each one linked to its source."
+        },
+        {
+          "url": "https://walthamtimes.org/2026/12/01/behind-the-ai-websites-publishing-local-news/",
+          "domain": "walthamtimes.org",
+          "date": "2026-12-01",
+          "quote": "AI tools help monitor public records, identify developments and prepare drafts, which journalists check against source material, edit and put into context before publication."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Dan Kennedy, quoted by the Waltham Times, backs AI as a newsroom tool but says \"AI-written content should never be published by a newsroom\"; that judges the model rather than disputing how it works. The Waltham quote describes Surround Sound Media, not Daily News."
+      },
+      "mechanism_type": "the production model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would anyone pay to run a paper like this?",
+      "answer": "The editor pays a monthly fee from $299, keeps all revenue until the fee is covered, then half of everything above it. Revenue comes from $5 monthly reader subscriptions and $50 obituaries, classifieds and job posts. Only the company's own pages state these terms.",
+      "evidence": [
+        {
+          "url": "https://daily-news.ai/faq",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "You keep 100% of your paper's revenue until it covers your monthly fee. After that, you keep 50% of everything above it."
+        },
+        {
+          "url": "https://daily-news.ai/champaign-urbana",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "The whole paper and its archive for $5 a month."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The company calls its own revenue figures estimates: \"Forecasts and other information on this site are estimates provided for informational purposes only and are not guarantees of any result or outcome.\" Nothing read shows what any paper actually earns."
+      },
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is there room for papers built this way?",
+      "answer": "Daily News pitches to towns that have lost their paper, and the Waltham Times reports the United States has lost more than a third of its newspapers in 20 years. Neither source says Champaign-Urbana lacks local coverage.",
+      "evidence": [
+        {
+          "url": "https://daily-news.ai/",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "Has your town lost its paper? You can bring it back."
+        },
+        {
+          "url": "https://walthamtimes.org/2026/12/01/behind-the-ai-websites-publishing-local-news/",
+          "domain": "walthamtimes.org",
+          "date": "2026-12-01",
+          "quote": "The United States has lost more than a third of its newspapers in the past 20 years."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The same Waltham Times paragraph reports a revival: \"In the past few years, senior reporters and editors have left their newsrooms to start their own local nonprofit papers.\" Champaign-Urbana itself was covered by The Daily Illini, which broke this story."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why, with no dedicated editor, is anyone checking what the Champaign-Urbana paper publishes?",
+      "answer": "Daily News says sensitive stories always wait for an editor and some editors let routine stories run unreviewed. Nothing read says who that editor is for Champaign-Urbana or how many papers the 'Daily News Team' covers. The Waltham Times found one rival's producers each run about a dozen sites.",
+      "evidence": [
+        {
+          "url": "https://daily-news.ai/about",
+          "domain": "daily-news.ai",
+          "date": "2026-12-02",
+          "quote": "Some editors approve every story before it runs. Others let routine stories publish and review them after."
+        },
+        {
+          "url": "https://walthamtimes.org/2026/12/01/behind-the-ai-websites-publishing-local-news/",
+          "domain": "walthamtimes.org",
+          "date": "2026-12-01",
+          "quote": "In addition to being the only human working on the Courier, Joyce also manages 15 other news sites across Georgia, Texas and Massachusetts."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the Daily News home, About, FAQ and Champaign-Urbana pages and the Waltham Times article. The Daily Illini report could not be read."
+      },
+      "mechanism_type": "the review rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Daily News's own pages describe an AI newsroom that drafts short stories from public documents, a fee-and-split deal for local editors and $5 reader subscriptions, and the Champaign-Urbana paper runs under 'Daily News Team' rather than a named editor. Only the production method is confirmed by a second site, and that site describes other companies.",
+    "open_question": "When a town's paper is signed off by a company team instead of someone who lives there, who is answerable to readers for what it prints?"
+  }
+}

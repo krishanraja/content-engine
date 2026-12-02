@@ -1,0 +1,26 @@
+gate: REFUSED:
+  story_floor: mon-2 (8c612e68) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: mon-3 (66ccefa3) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a Monday follows the money: it needs a sourced money figure); replace it or fix what the floor names
+  story: mon-3 (66ccefa3) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-2 (637a942d) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: wed-3 (b6260355) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: wed-3 (b6260355) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-4 (e0728d88) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: fri-2 (bf3f60f0) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-2 (bf3f60f0) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-3 (4f5bead2) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-3 (4f5bead2) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-4 (9df89d58) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-4 (9df89d58) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: off-tue-paperbags fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-romeuber fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tpldruski fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tpljensen fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplsyoma fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-offputting fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplcatcash fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplshocked fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplbaki fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: mon carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: fri carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

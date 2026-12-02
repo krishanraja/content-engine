@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why have payouts for Chinese AI-made comic dramas fallen to CNY5 to CNY10 per 10,000 views?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is each 10,000 views of an AI comic drama earning so much less than in late 2025?",
+      "answer": "The market filled with cheap, mass-produced AI series. Yicai says oversupply and low-quality output cut revenue per title, and only 1.3% of the 221,900 new AI dramas in the first half reached the break-even line. A Chinese report on the platforms says the old bet of flooding the market to find a hit has stopped paying.",
+      "evidence": [
+        {
+          "url": "https://www.yicaiglobal.com/news/making-money-from-ai-comic-dramas-gets-harder-as-platform-payouts-shrink",
+          "domain": "yicaiglobal.com",
+          "date": "2026-11-16",
+          "quote": "The market is severely oversupplied, while an influx of low-quality productions has directly contributed to the declining project survival rates and falling revenue per title."
+        },
+        {
+          "url": "https://www.yicaiglobal.com/news/making-money-from-ai-comic-dramas-gets-harder-as-platform-payouts-shrink",
+          "domain": "yicaiglobal.com",
+          "date": "2026-11-16",
+          "quote": "Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10 from between CNY30 (USD4.50) and CNY100 in the second half of 2025, industry insiders told Yicai."
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20261104A0DGNQ00",
+          "domain": "news.qq.com",
+          "date": "2026-11-04",
+          "quote": "过去AI剧靠海量上新赌爆款的逻辑，在红果的批量清退和抖音的分发降权下，投入产出比急剧恶化。"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 90% figure comes from unnamed 'industry insiders', and Yicai's own article gives a second, different earlier baseline: 'Previously, a show could generate between CNY600 (USD90) and CNY700 for every 10,000 views'. The yage.ai piece also says payouts are 'not calculated by view counts', so a per-view rate is a derived figure, not the rate platforms set."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a view be worth so little, if platforms pay per view?",
+      "answer": "They do not pay per view. ByteDance's free drama apps pay for effective watch time multiplied by a unit rate that floats with the platform's net ad and ad-free membership income. A view that lasts three seconds before the viewer swipes away earns almost nothing.",
+      "evidence": [
+        {
+          "url": "https://yage.ai/share/ai-micro-drama-duration-settlement-en-20261113.html",
+          "domain": "yage.ai",
+          "date": "2026-11-13",
+          "quote": "free micro-dramas settle payouts by multiplying viewers’ effective watch duration by a dynamic unit rate drawn from the platform’s net ad revenue and ad-free membership pool."
+        },
+        {
+          "url": "https://yage.ai/share/ai-micro-drama-duration-settlement-en-20261113.html",
+          "domain": "yage.ai",
+          "date": "2026-11-13",
+          "quote": "Tapping into a video for three seconds and swiping away counts as a view, but earns almost nothing in watch-time payouts."
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20251110A06M1R00",
+          "domain": "news.qq.com",
+          "date": "2025-11-10",
+          "quote": "2、单价：为播出平台根据免费净收益（含广告、免广会员等净收益）计算的动态结算单价。"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The watch-time formula is not new: the news.qq.com report quoting Douyin's guidelines is dated 10 November 2025, so paying for watch time predates the 2026 fall and cannot alone explain its timing. No source I read says how the floating unit rate itself moved, or that more titles diluted it. Yicai never mentions watch time; it blames oversupply and rising compute costs."
+      },
+      "mechanism_type": "money: watch time multiplied by a floating unit rate from the platform's net ad and membership income",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did payouts for the cheapest AI series fall further in late 2026?",
+      "answer": "On 27 October 2026 Hongguo removed 20,426 low-quality or copy-paste dramas, and Douyin said AI dramas with stiff, static characters or a switch to voiceover would be paid at the lower commentary-drama rate and shown less. Hongguo also began shutting its 'watch dramas to earn coins' feature, which cleared out reward-farming viewers.",
+      "evidence": [
+        {
+          "url": "https://news.qq.com/rain/a/20261104A0DGNQ00",
+          "domain": "news.qq.com",
+          "date": "2026-11-04",
+          "quote": "对于上述低质剧，平台将按解说剧结算分成并做减少分发处理；如内容质量严重劣化，平台将采取停止分发、下架等处置。"
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20261104A0DGNQ00",
+          "domain": "news.qq.com",
+          "date": "2026-11-04",
+          "quote": "截至2026年10月27日，红果已集中处置《别*****女》《败*****惹》《八******富》《离***摊》《一**起》《泼***家》等存在低质和同质化问题的微短剧20426部。"
+        },
+        {
+          "url": "https://yage.ai/share/ai-micro-drama-duration-settlement-en-20261113.html",
+          "domain": "yage.ai",
+          "date": "2026-11-13",
+          "quote": "it stops settling them at standard drama rates, downgrades them to the much lower-paying commentary tier, and throttles their recommendation exposure."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Yicai's figure compares with the second half of 2025, well before the late-October rules, so the rules may explain only part of the fall. Yicai does not mention the takedowns or the commentary tier. Searched: the four pages saved for this story."
+      },
+      "mechanism_type": "rule: low-quality AI dramas settled at the commentary rate with reduced distribution",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the platforms move against low-quality AI dramas now?",
+      "answer": "The pages show context but not the platforms' own reasons. DataEye read the two notices as meant to speed the clear-out of low-quality dramas, and China's micro-drama management rules, covering AI content labelling, took effect on 1 September 2026. Whether the platforms acted for advertisers, viewers, regulators or their own margins is not stated in anything I read.",
+      "evidence": [
+        {
+          "url": "https://news.qq.com/rain/a/20261104A0DGNQ00",
+          "domain": "news.qq.com",
+          "date": "2026-11-04",
+          "quote": "DataEye研究院表示，红果、抖音两天内先后发布公告，意在加速出清低质剧。"
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20261104A0DGNQ00",
+          "domain": "news.qq.com",
+          "date": "2026-11-04",
+          "quote": "今年9月1日起，《微短剧发展管理办法》正式施行，覆盖分类备案、AI内容标识和算法治理。"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "none found; the platforms' own notices were not among the pages cited as primary records, and the China Business Journal interview in which Hongguo explained its rules would not load."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The fall in pay per 10,000 views traces to a flood of cheap AI series sharing a pay pool that rewards watch time, not views, and then to late-2026 rules that pay low-quality AI dramas at a lower tier and remove thousands of them. The watch-time formula itself dates from 2025; why the platforms tightened now is not stated.",
+    "open_question": "If a view was never what the platforms paid for, what was a CNY5 view ever worth to the person who made it?"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are three in four new microdrama listings outside China now AI-made when live action still leads what people watch?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why are the apps listing so many AI-made titles?",
+     "answer": "Because an AI-made title costs about a tenth of a series filmed in Los Angeles, Media Partners Asia says. Listings outside China went from about 100,000 in 2025 to a forecast 440,000 in 2026, and the AI share rose from 15% to 75%.",
+     "evidence": [
+       {"url": "https://verticalcharts.com/mpa-micro-drama-economy-report-20-billion-profits-reelshort-dramabox-vertical-52/", "domain": "verticalcharts.com", "date": "2026-11-27", "quote": "An AI-made title costs about a tenth of a series filmed in Los Angeles."},
+       {"url": "https://news.sulat.com/2026/11/26/microdrama-revenue/", "domain": "news.sulat.com", "date": "2026-11-26", "quote": "MPA puts the cost of an AI-made title at roughly 10% of a Los Angeles shoot."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both sites repeat one paid report as relayed by Deadline and Variety; neither read the study. Sulat notes the count is of listings, not shows: \"Each listing is one title in one language on one app, so a series offered in several languages or on several apps is counted more than once.\""},
+     "mechanism_type": "production cost",
+     "stop": null},
+    {"n": 2,
+     "question": "Why does a cheaper title matter so much to these apps?",
+     "answer": "Because the apps outside China keep very little of each dollar. Marketing takes 56 cents and app stores and payment firms 18 more, leaving about 26 cents for content, staff and profit. DramaBox's 2025 net margin was 3.2%. The sources do not say outright that this squeeze is why studios turned to AI.",
+     "evidence": [
+       {"url": "https://verticalcharts.com/mpa-micro-drama-economy-report-20-billion-profits-reelshort-dramabox-vertical-52/", "domain": "verticalcharts.com", "date": "2026-11-27", "quote": "Outside China, marketing eats the margin: of every dollar the apps take in, 56 cents goes to marketing and another 18 cents to app stores and payment providers."},
+       {"url": "https://news.sulat.com/2026/11/26/microdrama-revenue/", "domain": "news.sulat.com", "date": "2026-11-26", "quote": "By my arithmetic that leaves 26 cents for content, staff and profit."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Sulat says production was already the small cost before AI: \"Production is the cheap part: the streamer Mansa makes microdramas on budgets of US$100,000 to US$250,000 a series.\""},
+     "mechanism_type": "the money: revenue split",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does marketing take more than half of every dollar?",
+     "answer": "Because the apps pay to win viewers and most of those viewers never pay. Downloads are growing far faster than the money spent in the apps, and most new downloads come from markets where spending is low.",
+     "evidence": [
+       {"url": "https://verticalcharts.com/mpa-micro-drama-economy-report-20-billion-profits-reelshort-dramabox-vertical-52/", "domain": "verticalcharts.com", "date": "2026-11-27", "quote": "spend more than half of their revenue to acquire viewers, and most of those viewers do not pay,"},
+       {"url": "https://news.sulat.com/2026/11/26/microdrama-revenue/", "domain": "news.sulat.com", "date": "2026-11-26", "quote": "Short-drama apps passed 850 million downloads in the first quarter of 2026, up 140%, but in-app revenue was about US$750 million, up 20%."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Sulat notes Sensor Tower counts only Apple and Google in-app purchases, \"with ads and web payments left out\", so the download-to-revenue gap may overstate how little viewers pay."},
+     "mechanism_type": "the money: paid viewer acquisition",
+     "stop": null},
+    {"n": 4,
+     "question": "Why has cheaper supply not eased that squeeze?",
+     "answer": "Because the AI titles are not where the viewing is. Live action holds most top places on five of the six platforms MPA tracks outside China, and in China about nine in ten 2026 titles are AI-made yet bring in 20% of revenue. Vertical Charts argues the saving goes straight into marketing to stand out among 440,000 listings.",
+     "evidence": [
+       {"url": "https://verticalcharts.com/mpa-micro-drama-economy-report-20-billion-profits-reelshort-dramabox-vertical-52/", "domain": "verticalcharts.com", "date": "2026-11-27", "quote": "Viewing has moved far less: live action still dominates the leading titles on most of the platforms we track."},
+       {"url": "https://news.sulat.com/2026/11/26/microdrama-revenue/", "domain": "news.sulat.com", "date": "2026-11-26", "quote": "In China about nine in ten titles released in 2026 are AI-made, and they bring in 20% of the year’s revenue."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Vertical Charts' own ReelShort count shows AI-labelled shows on its chart are few but not absent, 4 of 26 this week against 5 of 26 on 29 October; it says it cannot prove the link to money: \"Our data can’t prove the link, since we don’t see either company’s books\"."},
+     "mechanism_type": "the market: supply against attention",
+     "stop": null},
+    {"n": 5,
+     "question": "Why do viewers still choose live-action microdramas over AI-made ones?",
+     "answer": "Nothing read answers this. Both sources report that live action leads viewing and AI leads listings, but neither gives a reason viewers pick one over the other.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; searched both source pages in full. The MPA study itself is sold and was not read."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "AI has cut the cost of making a microdrama to about a tenth, and the apps outside China have flooded their shelves with AI titles. But making the show was never the big cost: buying viewers is, and most viewers do not pay. The AI titles fill the listings while live action still holds the viewing and, in China, most of the money.",
+    "open_question": "If making a show gets ten times cheaper but people keep watching the ones with real actors, what exactly is the cheap show buying?"
+  }
+}

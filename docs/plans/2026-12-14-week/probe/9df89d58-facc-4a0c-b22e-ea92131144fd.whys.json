@@ -1,0 +1,43 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did China's first fully AI-generated feature take only RMB1.88m in cinemas when Bona says it cost more than RMB10m to make?",
+  "rungs": [
+    {"n": 1, "question": "Why were the cinema takings so small?", "answer": "Few people bought tickets. In its first seven days the film had 66,231 screenings and sold 49,551 tickets, fewer than one per screening. Most of the money came in the opening weekend, then cinemas cut it to 1,051 screenings by the fifth week.",
+     "evidence": [
+       {"url": "https://www.filmbunch.com/2026/11/sanxingdui-future-past-ai-film-china-box-office-rmb-1-88m/", "domain": "filmbunch.com", "date": "2026-11-28", "quote": "In the first seven days the film was given 66,231 screenings and sold 49,551 tickets, fewer than one ticket per screening. By the fifth week cinemas had cut it to 1,051 screenings in total."},
+       {"url": "https://thenextweb.com/news/sanxingdui-china-first-ai-film-box-office", "domain": "thenextweb.com", "date": "2026-10-28", "quote": "Only four people were at the opening-day screening AFP attended."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Trackers disagree on the totals: TNW reported an estimated $180,000 for the first four days from Maoyan, and FilmBunch notes the national platform's weekly sums and its cumulative total differ by about RMB17,000, unexplained. The direction (thin attendance) is not disputed in any source read."},
+     "mechanism_type": "box office: screenings allocated against tickets sold",
+     "stop": null},
+    {"n": 2, "question": "Why did so few people buy tickets?", "answer": "The sources point to audiences being wary of AI at feature length rather than in short form. A film scholar told Fortune audiences accept AI in short films but stay sceptical in features, and in China AI titles are most microdrama releases yet bring in a fifth of the revenue. No audience survey was read.",
+     "evidence": [
+       {"url": "https://thenextweb.com/news/sanxingdui-china-first-ai-film-box-office", "domain": "thenextweb.com", "date": "2026-10-28", "quote": "He told Fortune that audiences accept AI in short films but remain sceptical of it in feature films."},
+       {"url": "https://news.sulat.com/2026/11/26/microdrama-revenue/", "domain": "news.sulat.com", "date": "2026-11-26", "quote": "In China about nine in ten titles released in 2026 are AI-made, and they bring in 20% of the year’s revenue."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "AI-made short work does draw large audiences in China: TNW, citing AFP, reports AI-generated short dramas on Douyin had more than 200 billion views in September alone. No source read gives a reason audiences themselves stated for skipping this film, and none separates the AI label from the story, marketing or reviews."},
+     "mechanism_type": "audience demand by format",
+     "stop": null},
+    {"n": 3, "question": "Why did the film still cost more than RMB10m when there was no live-action shoot?", "answer": "AI replaced the shoot, not the people or the time. Bona says AI cut some shooting and rendering costs but not labour and time: nearly 100 people worked on it for about two years, generating more than 1.2 million base images through five major rebuilds.",
+     "evidence": [
+       {"url": "https://www.filmbunch.com/2026/11/sanxingdui-future-past-ai-film-china-box-office-rmb-1-88m/", "domain": "filmbunch.com", "date": "2026-11-28", "quote": "AI cut some shooting and rendering costs but not labour and time."},
+       {"url": "https://thenextweb.com/news/sanxingdui-china-first-ai-film-box-office", "domain": "thenextweb.com", "date": "2026-10-28", "quote": "Nearly 100 people spent more than two years making it, Bona told the agency."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The cost itself is not settled: Bona said more than RMB10m while the producer put production investment in the tens of millions of yuan, and FilmBunch says neither figure has been itemised. Against the producer's own figure of RMB800m to 900m for a live-action version, the AI cost is small."},
+     "mechanism_type": "production cost structure: labour and time versus shooting and rendering",
+     "stop": null},
+    {"n": 4, "question": "Why did Bona put it in cinemas at all?", "answer": "Bona says the box office was not its main goal: it wanted to test a workable path for AI in film and be the first through the permit and the audience. The sources report this as Bona's stated aim; why it chose a theatrical release over other outlets is a motive the sources do not open up.",
+     "evidence": [
+       {"url": "https://www.filmbunch.com/2026/11/sanxingdui-future-past-ai-film-china-box-office-rmb-1-88m/", "domain": "filmbunch.com", "date": "2026-11-28", "quote": "Bona executive Jiang Defu has said in interviews that the company did not make box office its main goal and wanted to test a workable path for AI in film"},
+       {"url": "https://thenextweb.com/news/sanxingdui-china-first-ai-film-box-office", "domain": "thenextweb.com", "date": "2026-10-28", "quote": "We are the first to try it, the first to get a theatrical release permit and the first to be tested by the audience. I think that is not easy at all."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Stanley Rosen, quoted by TNW from Fortune, calls it a financial loss, which reads the release as a commercial result rather than a test. No Bona filing or cost-and-revenue disclosure beyond cinemas was found in the sources read."},
+     "mechanism_type": null,
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {"shows": "The national data show thin attendance from the first week, with fewer than one ticket per screening and most takings in the opening weekend. Bona's own account is that AI removed the shoot but not the labour: nearly 100 people for about two years, at a cost reported as more than RMB10m. The sources tie the weak demand to scepticism of AI at feature length only by inference.", "open_question": "If AI took out the shoot but left the hundred people and the two years, what exactly did it make cheaper?"}
+}

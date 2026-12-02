@@ -1,0 +1,166 @@
+{
+ "week": "2026-12-14",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-audiotoolplugins",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-stringmirror",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-loudlymcp",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-paperbags",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-romeuber",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpldruski",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpljensen",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplsyoma",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-claudiaopen",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-seedaudio",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-mozarttreblo",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-elevenlong",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-offputting",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplcatcash",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplshocked",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplbaki",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-paid",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-helpers",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-finds",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-dreammade",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

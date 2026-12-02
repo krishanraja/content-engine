@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a Rome Uber driver play his passenger an AI song that named him and his hotel?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why could a driver he had just met sing his name and his hotel back to him?",
+      "answer": "The ride itself hands the driver both. A booking gives the driver the passenger's name and destination, and the article says the driver types those into an AI song tool. Stone's own post confirms the song named him and his hotel; it does not say how it was made.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "The driver takes the name and the destination you gave for the ride and types them into an AI tool, and a name plus a hotel already says where to find someone."
+        },
+        {
+          "url": "https://x.com/tobinjstone/status/2125761155314446557",
+          "domain": "x.com",
+          "date": "2026-11-26",
+          "quote": "the driver immediately started playing an AI song that was about how he was taking me to my hotel, and mentioned me and my hotel by name."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found that contradicts it, but the article's account of the mechanism is general, not reported from this driver: it also says \"Stone doesn't say which app made the song, and neither does anyone in the replies.\" Scope: the article, Stone's post and three TikTok posts the article links."
+      },
+      "mechanism_type": "the data: name and destination from the ride booking fed into a song generator",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why read this as more than one driver's trick?",
+      "answer": "Because the same move shows up across other rides and creators. Uber drivers and prank creators on TikTok play passengers songs built around their name or job, and at least one names the app he used, Jam AI. The article lists a ride filmed two days earlier and one from June 2025.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "The TikTok creator Gremlin Raps asks an Uber passenger about their job, then plays a song about it with the passenger’s name in it, and the caption says “I used @Jam AI to make the song!”"
+        },
+        {
+          "url": "https://www.tiktok.com/@gremlinraps/video/7696689509722901773",
+          "domain": "tiktok.com",
+          "date": "2026-10-15",
+          "quote": "Also I used @Jam AI to make the song! #prank #uber #funny #song"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Callie Cirilli's own TikTok caption does not mention AI or a song (\"I still don’t know how to feel about this… what do you guys think #uber #homefortheholidays\"); that her driver made an AI song rests on the article's account of the video. Gremlin Raps is a staged creator format, not a working driver like the one in Rome."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the format keep being made?",
+      "answer": "For the biggest account doing it, the clips sell an app. The creator of The Prank Cab Show built his own song app, Riff, says it is what makes the songs, and tells viewers to download it free. That is a money motive for that creator; it is not shown for the Rome driver.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "In September its creator revealed the app behind the songs: “I’ve worked so hard to make my own app called Riff, it’s what I use to make these songs.”"
+        },
+        {
+          "url": "https://www.tiktok.com/@theprankcabshow/video/7688005798458314015",
+          "domain": "tiktok.com",
+          "date": "2026-09-21",
+          "quote": "I’ve worked so hard to make my own app called Riff, it’s what I use to make these songs. Download and try it for free!"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Gremlin Raps uses a third-party app (Jam AI), not his own, so app promotion is not the motive across every account. Nothing read links the Rome driver to Riff, Jam AI or any creator account."
+      },
+      "mechanism_type": "the money: viral prank clips as marketing for the creator's own app",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the Rome driver himself do it, and with what tool?",
+      "answer": "Nothing read answers it. Stone does not name the app, nobody in the replies does, and the driver's reason is not recorded. Stone's line about small business owners is a joke, not the driver's account.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/rome-uber-driver-ai-song-passenger-name-hotel-viral-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-11-28",
+          "quote": "Stone doesn’t say which app made the song, and neither does anyone in the replies."
+        },
+        {
+          "url": "https://x.com/tobinjstone/status/2125761155314446557",
+          "domain": "x.com",
+          "date": "2026-11-26",
+          "quote": "The small business owners must be stopped by any means necessary."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the article, Stone's post text and the three linked TikTok posts. The replies to Stone's post and the clip itself were not readable as text."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The song needed nothing secret: the ride already gives a driver the passenger's name and destination, and a song tool turns them into lyrics. The same move is a repeating format on TikTok, and its biggest maker uses the clips to sell his own app. Which tool the Rome driver used, and why he played it, are not on record.",
+    "open_question": "When a ride app hands a stranger your name and where you are sleeping, whose say should it be before those two facts go into a song?"
+  }
+}

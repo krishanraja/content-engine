@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Neon put out a hand-painted poster for Artificial that was made to look like bad AI art?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why paint a poster to look like AI slop?",
+      "answer": "Both reports say the point was for people to mistake it for AI slop and attack it, which they did on release day; the human-made reveal is the joke.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Of course, when the poster dropped earlier today, a lot of people online went right after it for being AI slop. I mean, that's the whole point."
+        },
+        {
+          "url": "https://www.darkhorizons.com/artificial-gets-a-human-made-ai-style-poster/",
+          "domain": "darkhorizons.com",
+          "date": "2026-11-19",
+          "quote": "When initially launched this morning, a bunch of people immediately criticised it as pure AI slop – and that’s the gag."
+        },
+        {
+          "url": "https://x.com/neonrated/status/2123506690327024033",
+          "domain": "x.com",
+          "date": "2026-11-19",
+          "quote": "Art made by humans (Gravillis Inc. and Mike Thompson)."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both are the writers' readings of the intent. Neon's own post says only \"Art made by humans (Gravillis Inc. and Mike Thompson).\" and states no aim. Scope: the two sources and Neon's cited X post."
+      },
+      "mechanism_type": "marketing: provoke the accusation, then reveal",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would being mistaken for AI slop help the film?",
+      "answer": "The mistake and the reveal (a corner tag, Neon's credit post and a making-of video) got people talking about the film, which both reports name as the result.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Either way, everyone is talking about it, which is the job of a poster."
+        },
+        {
+          "url": "https://www.darkhorizons.com/artificial-gets-a-human-made-ai-style-poster/",
+          "domain": "darkhorizons.com",
+          "date": "2026-11-19",
+          "quote": "The result has gotten people talking about the film"
+        },
+        {
+          "url": "https://x.com/neonrated/status/2123506690327024033",
+          "domain": "x.com",
+          "date": "2026-11-19",
+          "quote": "Art made by humans (Gravillis Inc. and Mike Thompson)."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither report gives any measure of the attention (no counts of posts, views or ticket sales); \"everyone is talking about it\" is a claim without a figure. Scope: the two sources and Neon's post."
+      },
+      "mechanism_type": "attention: the backlash itself is the publicity",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why an AI-slop look for this film in particular?",
+      "answer": "The film dramatises OpenAI, the company behind ChatGPT, with Andrew Garfield as Sam Altman, and the poster copies the errors AI images are known for: a half-sunk bridge, an upside-down plane, a waxy face.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Neon has released a new poster for Luca Guadagnino's \"Artificial,\" starring Andrew Garfield as Sam Altman."
+        },
+        {
+          "url": "https://www.darkhorizons.com/artificial-gets-a-human-made-ai-style-poster/",
+          "domain": "darkhorizons.com",
+          "date": "2026-11-19",
+          "quote": "On the surface, it appears to be a generative AI work, complete with a few key mistakes that often come with ChatGPT’s tech – from a bridge that’s half sunk to mismatched lighting."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither source quotes Neon, Thompson or Gravillis on why this film got this look; the fit is the writers' framing. Neon's post names only the makers. Scope: the two sources and Neon's cited post (its link opens the same post's video)."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would Neon want a poster that mocks AI?",
+      "answer": "One writer reads it as a jab at Altman and the AI industry, noting Neon picked the film up after Amazon/MGM dropped it. The other calls it clever but names no target.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Neon picked it up and is clearly having fun with it. This poster is a not-so-subtle jab at Altman and the whole AI industry."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only World of Reel calls it a jab; Dark Horizons calls it clever but says nothing about a target, and Neon's post names only the makers. Scope: the two sources and Neon's post."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did Amazon/MGM drop the film, leaving Neon free to market it this way?",
+      "answer": "Nothing read says. World of Reel sets the drop beside Amazon's $50 billion OpenAI investment but gives no stated reason or link between them.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Let's not forget that Amazon/MGM dropped this movie back in June, a few months after Amazon put $50 billion into OpenAI."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the two sources and Neon's post, none of which quote Amazon, MGM or Neon on the change of distributor."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Two film sites on the same day report that Neon's poster was painted by Mike Thompson with Gravillis Inc. to pass as AI slop, that people attacked it as slop, and that the reveal got the film talked about. Neon's own post credits the makers and states no aim. The poster as a jab at the AI industry rests on one writer, and why Amazon/MGM let the film go rests on a juxtaposition of dates with no stated reason.",
+    "open_question": "If a studio can earn attention by being wrongly accused of using AI, what does an \"Artwork made by Humans\" label prove to someone looking at the poster?"
+  }
+}
