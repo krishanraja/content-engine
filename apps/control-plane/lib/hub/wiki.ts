@@ -2,7 +2,18 @@ import { plain } from './feeds.js'
 import { dayMs, isoDay, optional, userAgent, type Attention, type Draft, type Entity, type Image } from './types.js'
 
 const none = (): Image => ({ kind: null, url: null })
-export function commonsImage(info: any, kind: 'person' | 'company', accusation = false): Image | null {
+/** What a company photo must match to be used: the company's own name in the file's description, and the story's
+ *  industry, so a stadium only ever illustrates sport (Krish, 2 Dec 2026, "fix the image chooser": a Busan film festival
+ *  story was shown with a baseball stadium, and a dubbing start-up with its investor's office). */
+export type PhotoContext = { name?: string; sector?: string }
+export const coreName = (name: string) =>
+  plain(name).toLowerCase().replace(/\b(?:the|inc|corp|corporation|company|co|ltd|limited|llc|plc|ab|ag|sa|se|nv|gmbh|spa|kk|group|holdings|entertainment|interactive)\b\.?/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
+const names = (text: string, name: string) => {
+  const core = coreName(name)
+  return !!core && (' ' + plain(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + core + ' ')
+}
+
+export function commonsImage(info: any, kind: 'person' | 'company', accusation = false, context: PhotoContext = {}): Image | null {
   const meta = info?.extmetadata
   const licence = plain(String(meta?.LicenseShortName?.value ?? '')).trim()
   if (!/^(?:public domain|CC0(?: 1\.0)?|CC BY(?:-SA)? \d\.\d(?: [A-Z]{2})?)$/i.test(licence)) return null
@@ -18,6 +29,9 @@ export function commonsImage(info: any, kind: 'person' | 'company', accusation =
     const property = /\b(?:headquarters|head office|facade|façade|building|campus|exterior|offices|storefront|stadium)\b/i.test(subject)
     const object = /\b(?:products?|console|equipment|cameras?|recording studio|signage|venues?|hardware|factory)\b/i.test(subject)
     if (/\b(?:portraits?|headshots?|CEO|founders?|speakers?)\b/i.test(subject) || !(property || (!accusation && object))) return null
+    // A venue or building says nothing unless it is this company's own, and a stadium only belongs on a sport story.
+    if (context.name && !names(subject + ' ' + decodeURIComponent(info.descriptionurl).replace(/[_-]/g, ' '), context.name)) return null
+    if (/\bstadium\b/i.test(subject) && context.sector !== 'sport') return null
   }
   return { kind, url: info.url, credit: 'Photo: ' + artist + ', ' + licence + ', via Wikimedia Commons', file_page: info.descriptionurl }
 }
@@ -65,7 +79,8 @@ export function wikiClient(deadline = Infinity) {
       action: 'query', format: 'json', formatversion: '2', redirects: '1', ...params }))
     return data?.query?.pages || []
   }
-  async function image(entity: Entity, kind: 'person' | 'company', accusation = false) {
+  async function image(entity: Entity, kind: 'person' | 'company', accusation = false, sector?: string) {
+    const context: PhotoContext = { name: entity.name, sector }
     const [found] = await query('en.wikipedia.org', { titles: entity.wiki_title, prop: 'pageimages|pageprops' + (kind === 'company' ? '|images' : ''),
       piprop: 'name', pilicense: 'free', imlimit: '40' })
     const page = found && !found.missing && found.ns === 0 && found.pageprops?.disambiguation === undefined ? found : null
@@ -76,6 +91,14 @@ export function wikiClient(deadline = Infinity) {
         action: 'wbgetclaims', format: 'json', entity: id, property: 'P31' }))
       if (!data.claims?.P31?.some((c: any) => c.mainsnak?.datavalue?.value?.id === 'Q5')) return null
     }
+    if (kind === 'company' && /^Q\d+$/.test(page?.pageprops?.wikibase_item || '')) {
+      // Only a business or organisation gets a company photo: a city, a country or an event named as an "organisation"
+      // has no industry, headquarters, listing, owner or chief executive on Wikidata.
+      const data = await json('https://www.wikidata.org/w/api.php?' + new URLSearchParams({
+        action: 'wbgetentities', format: 'json', ids: page.pageprops.wikibase_item, props: 'claims' }))
+      const claims = data?.entities?.[page.pageprops.wikibase_item]?.claims || {}
+      if (!['P452', 'P159', 'P414', 'P127', 'P169', 'P749', 'P112'].some((p) => claims[p]?.length)) return null
+    }
     const names: string[] = page?.pageimage ? ['File:' + page.pageimage] : []
     if (kind === 'company') {
       names.push(...(page?.images || []).map((im: any) => String(im.title)).filter((t: string) =>
@@ -85,7 +108,7 @@ export function wikiClient(deadline = Infinity) {
     const files = names.length ? await query('commons.wikimedia.org', { titles: names.join('|'), ...properties }) : []
     for (const name of names) {
       const file = files.find((p: any) => p.title?.replace(/_/g,' ') === name.replace(/_/g,' '))
-      const result = commonsImage(file?.imageinfo?.[0], kind, accusation)
+      const result = commonsImage(file?.imageinfo?.[0], kind, accusation, context)
       if (result) return result
     }
     if (kind === 'company') {
@@ -95,7 +118,7 @@ export function wikiClient(deadline = Infinity) {
       const matches = await query('commons.wikimedia.org', { generator: 'search', gsrnamespace: '6', gsrlimit: '6',
         gsrsearch: subject + ' filetype:bitmap', ...properties })
       for (const file of matches) {
-        const photo = commonsImage(file.imageinfo?.[0],kind,accusation)
+        const photo = commonsImage(file.imageinfo?.[0],kind,accusation,context)
         if (photo) return photo
       }
     }
@@ -117,14 +140,17 @@ export function generateStill(brief: string): Image {
 }
 
 export async function chooseImage(draft: Draft, index: number, lookup: ReturnType<typeof wikiClient>['image']) {
+  const sector = draft.item?.subsector
+  const told = draft.item ? draft.item.headline + ' ' + draft.item.dek : ''
   if (!draft.accusation) {
     for (const person of draft.people) {
       const photo = await optional('person photo', null, () => lookup(person,'person'))
       if (photo) return photo
     }
   }
-  for (const company of draft.organisations) {
-    const photo = await optional('company photo', null, () => lookup(company,'company',draft.accusation))
+  // Only a company the headline or summary names: an investor or a partner mentioned in passing is not the story.
+  for (const company of draft.organisations.filter((c) => !told || names(told, c.name))) {
+    const photo = await optional('company photo', null, () => lookup(company,'company',draft.accusation,sector))
     if (photo) return photo
   }
   if (draft.organisations.length || index >= 3 || !draft.subject) return none()
