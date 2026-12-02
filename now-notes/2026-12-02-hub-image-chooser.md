@@ -1,3 +1,0 @@
-Status: the Edition's image chooser uses a company photo only when the file's description names that company, only for a company the headline or summary names, only for a real organisation on Wikidata (industry, headquarters, listing, owner, chief executive or founder), and a stadium only on a sport story; otherwise the story takes its industry photograph on the site. A Busan film festival story had been shown with a baseball stadium, and a dubbing start-up with its investor's office.
-Next: check tomorrow's 06:00 edition for any picture that does not belong to its story.
-North Star check (2026-12-02): holds.
