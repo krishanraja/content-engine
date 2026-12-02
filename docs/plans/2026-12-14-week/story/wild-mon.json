@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "mon",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Tool-border stamps written into the asset file",
+      "mechanism": "A passport stamp is applied by the authority at the crossing, is dated, and lives on the holder's document rather than in a central database. Apply that to game and film assets: each tool an asset passes through appends a signed, dated entry to the file's own metadata, the way Suno already leaves 'made with Suno' in music files. Insurers who write errors and omissions cover for indie games price policies off these stamps, so studios with complete stamp trails pay less. Money moves from undisclosed-AI risk into insurance premiums, and honest small studios get cheaper cover.",
+      "whyNonObvious": "It treats the leak that exposed an unlabeled game as the design itself, and routes the payoff through insurers rather than platforms.",
+      "firstStep": "Ask two media E&O brokers what discount they would give a Steam release that ships a full per-asset tool log.",
+      "lens": "multi",
+      "score": 0.682
+    },
+    {
+      "rank": 2,
+      "title": "Seasonal likeness visas with exit dates",
+      "mechanism": "A visa allows entry for a fixed period and then expires. Athletes and commentators, including estates of dead broadcasters whose voices fans are now hearing again, license their likeness for AI highlights and fan content for one season at a time. When the term ends, generated assets must come down unless renewed. Estates and retired players get a recurring renewal fee instead of a single buyout, and the licensee carries the cost of taking things down, which keeps prices honest.",
+      "whyNonObvious": "Likeness deals are usually perpetual, and the expiry date is what turns a one-time sale into an annuity for families of retired talent.",
+      "firstStep": "Draft a one-season likeness term sheet and offer it to the estate of one retired regional commentator whose voice has already been recreated without a deal.",
+      "lens": "multi",
+      "score": 0.649
+    },
+    {
+      "rank": 3,
+      "title": "Bonded copyright claims against claim farms",
+      "mechanism": "Design for the hostile actor: a company running 500 YouTube channels that files claims to take down a singer's public-domain folk recording. That actor needs claims to be free and unpunished. The fix is that each claim requires a small posted bond, forfeited to the claimed creator if the claim is overturned. Claim farms stop being profitable, and small performers receive cash when wrongly targeted. Large legitimate rights holders lose almost nothing because their claims mostly stand.",
+      "whyNonObvious": "Starting from the attacker shows the problem is the zero cost of a claim, not weak detection.",
+      "firstStep": "Collect 100 disputed claims from folk and classical performers and calculate what share would have been overturned and what a 5 dollar bond would have paid them.",
+      "lens": "multi",
+      "score": 0.6
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "2121197725",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}
