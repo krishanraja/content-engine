@@ -3472,6 +3472,34 @@
           "how": "the plate ranking orders by them for craft only"
         }
       ]
+    },
+    {
+      "id": "ideas-run-regathers-itself",
+      "on": "2026-12-02",
+      "krish": "yes, make it re-gather by itself, then rerun tomorrow",
+      "asked": [
+        "When a hero day is short of passing options, the Sunday ideas run gathers that day again by itself before giving up."
+      ],
+      "why": "The week of 14 Dec (run 46858139084) reached the gate with one passing option on Monday, Wednesday and Friday, and its session never re-gathered, so the thin-week rule could not apply and the days stayed empty.",
+      "means": "Ruling (Krish, 2026-12-02): the Sunday ideas run re-gathers a short hero day by itself: the workflow reads the short days from the gate, runs one more Claude turn on those days only, then runs the gate again.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": ".github/workflows/sunday-ideas.yml",
+          "contains": "claude_regather",
+          "how": "the re-gather step and the second gate"
+        },
+        {
+          "file": "scripts/post-pack/regather.py",
+          "contains": "def short_days",
+          "how": "the short days read from the gate's own lines"
+        },
+        {
+          "file": "tests/regather_test.py",
+          "contains": "test_reads_every_short_hero_day_in_week_order",
+          "how": "the parser held to run 46858139084's refusal"
+        }
+      ]
     }
   ]
 }
