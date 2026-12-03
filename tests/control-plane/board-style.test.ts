@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { CAPTIONS, EXPERIMENTS, LAST_MOTION, StyleError, dayStyle, motionBank, nextStyle, sampleUrl, saveStyle, stylePick, undrawableMotion, type MotionModule, type StyleInputs } from '../../apps/control-plane/api/board/_style.js'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
+import { lookPresses } from '../../apps/control-plane/api/board/_weekModel.js'
 vi.mock('../../packages/core/src/media-rollout.js', () => ({ mediaQualityEnforced: () => false, mediaQualityRollout: () => ({ status: 'candidate_pending_calibration' }) }))
 
 // The style choices on a piece (view contract 1.4.0, day.path.style; docs/PUBLISH_BOARDS.md, "The style choices"):
@@ -65,6 +66,35 @@ describe('the motion styles on a piece', () => {
     const s = dayStyle(inputs({ points: ['number'] }))
     expect(s.motion.options.find(o => o.id === 'undrawn')).toMatchObject({ ready: false, recommended: false })
     expect(ids(s.motion.options)).toEqual(['ladder', 'swiss'])
+  })
+
+  it('shows a Creago style like any other, with its credit, and Coming soon until its home computer is registered (Krish, 2026-12-03)', () => {
+    const credit = { maker: 'Addy Osmani', handle: '@addyosmani', url: 'https://x.com/addyosmani/status/2103009037164110327' }
+    const bankOf = (route: string[]) => motionBank({ bank: [...BANK.map(x => ({ ...x, layer: 'motion' })),
+      { id: 'creago-c023', layer: 'motion', name: 'Storybook and blueprint explainer', how: 'Two worlds.', rules: ['r'], point_types: ['number'],
+        formats: ['long_video', 'short_video'], fits: 'often', krish_verdict: 'liked', ve_route: route, renderer: 'creago', creago_id: 'C023', credit }] })
+    const waiting = dayStyle(inputs({ motion: bankOf(['creago', 'needs_host']), points: ['number'] }))
+    expect(waiting.motion.options.find(o => o.id === 'creago-c023')).toMatchObject({ ready: false, recommended: false, credit })
+    expect(undrawableMotion({ bank: [{ id: 'creago-c023', layer: 'motion', ve_route: ['creago', 'needs_host'] }] })).toEqual(new Set(['creago-c023']))
+    const hosted = dayStyle(inputs({ motion: bankOf(['creago']), points: ['number'] }))
+    expect(hosted.motion.options.find(o => o.id === 'creago-c023')).toMatchObject({ ready: true, recommended: true, credit })
+    // The Pick the motion style press carries the same credit on the option (1.38.0).
+    const press = lookPresses(PIECE, hosted).find(a => (a as Body).choose?.path === 'motion') as Body
+    expect(press.choose.options.find((o: Body) => o.value === 'creago-c023').credit).toEqual(credit)
+    expect(press.choose.options.find((o: Body) => o.value === 'ladder').credit).toBeUndefined()
+    // A house style carries no credit; an outside link that is not https is never carried.
+    expect(hosted.motion.options.find(o => o.id === 'ladder')!.credit).toBeUndefined()
+    expect(motionBank({ bank: [{ id: 'x', layer: 'motion', credit: { maker: 'Someone', url: 'javascript:alert(1)' } }] })[0]!.credit).toBeUndefined()
+  })
+
+  it('the bank\'s Creago styles all carry a credit and wait on their home computer until it is registered', () => {
+    const styles = JSON.parse(readFileSync('config/style-references.json', 'utf8'))
+    const tools = JSON.parse(readFileSync('config/ve/tools.json', 'utf8'))
+    const creago = motionBank(styles).filter(x => x.id.startsWith('creago-'))
+    expect(creago.length).toBeGreaterThan(0)
+    expect(creago.every(x => x.credit && x.credit.url.startsWith('https://'))).toBe(true)
+    const waiting = !tools.tools.creago.host
+    expect(creago.every(x => x.ve_route.includes('needs_host') === waiting)).toBe(true)
   })
 
   it('never recommends one he called not for us, or one he said Not this to on this piece', () => {

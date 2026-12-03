@@ -75,7 +75,14 @@ def motion_section(style_id: str) -> str:
         sys.exit(f've card: Krish marked motion style {style_id!r} not for us')
     rules = '\n'.join(f'- {r}' for r in m.get('rules') or [])
     avoid = '\n'.join(f'- {r}' for r in m.get('avoid') or [])
-    return (f'\n## Motion style: {m["name"]} ({style_id}, {m.get("krish_verdict")})\n{m["how"]}\n'
+    creago = ''
+    if m.get('renderer') == 'creago':
+        credit = m.get('credit') or {}
+        creago = (f'Rendered by Creago style {m["creago_id"]} on the Creago home computer (config/ve/tools.json creago), '
+                  'never in the cloud: one plate per beat this card names, silent, no captions, at the cut\'s aspect. '
+                  f'Creago\'s own example request: "{m.get("example_request", "")}"; rewrite it for each beat\'s point. '
+                  f'Credit: style after {credit.get("maker", "")} {credit.get("handle", "")} ({credit.get("url", "")}).\n')
+    return (f'\n## Motion style: {m["name"]} ({style_id}, {m.get("krish_verdict")})\n{m["how"]}\n{creago}'
             f'Build to these rules; brand roles (config/ve/brand-tokens.json) and the design lock win where they differ.\n'
             f'{rules}\nNever:\n{avoid}\n')
 

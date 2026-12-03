@@ -170,6 +170,30 @@ alchemist."
   picked once makes it `liked`, picked twice `tested`. The bank learns. The
   base changes only when he changes a house rule.
 
+
+### Creago styles: a second renderer, the same bank (3 Dec 2026)
+
+Krish, 2026-12-03: "can we include this in our bank to select from? It might be a slightly different backend but the
+front end experience should be uniform". Creago styles are motion entries like any other, with three more fields:
+`renderer: "creago"`, `creago_id` (C0NN) and `credit` ({maker, handle, url}), plus Creago's `example_request`.
+
+- `config/ve/creago-styles.json` is the snapshot read from the Creago MCP (`creago_styles`, `creago_style`), with the
+  curated list. `python scripts/ve/creago_bank.py import` writes the curated ones into the bank and leaves every house
+  entry and his verdicts as they are; `check` fails when they disagree.
+- They render on one home computer with the Creago client, never in a cloud container (Krish, 2026-12-03: "Home
+  computer"; the one-time plan allows three computers). Until that computer is named in `config/ve/tools.json`
+  (`creago.host`) their route says `needs_host`: the board shows them "Coming soon", the ranking skips them and `ve
+  lint` refuses them, exactly as `needs_device` does. Name the host, then run the import again.
+- On the board they are ordinary options; the one difference he sees is a quiet "Style after <maker>" credit line,
+  which any credited style carries (view contract 1.38.0).
+- A card for a piece on a Creago style names the Creago id, its example request and the credit; the home computer
+  draws silent plates per beat, and `ve render` composes them with the brand open and close, his captions and the bed.
+- The home computer is Lorimer (Krish, 2026-12-03: "this PC lorimer"). Its board still is cut from Creago's own render
+  of the style there, never a frame of his recordings: `python scripts/ve/creago_bank.py still <creago-cNNN> <render.mp4>`
+  writes a 540x960 JPEG and `stills.json` (source creago) under `.cache/ve/creago/stills`; it is watched, filed in Inbox
+  from My AI as "Style still - motion - <id>.jpg", read back, then recorded with `python scripts/ve.py lab still --layer
+  motion --module <id> --drive-id <its Drive id> --file <the jpg>`, which checks the file against `stills.json`.
+
 ## Formats: whole-piece styles he chooses from
 
 Krish, 2026-10-24: "It should also be able to suggest script and production

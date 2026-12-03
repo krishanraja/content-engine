@@ -414,8 +414,9 @@ class Styles(unittest.TestCase):
         options, skipped = styles.shortlist(FIXTURE, CUT, 3)
         bank = creative_direction.motion_modules()
         self.assertEqual(len(options), 3)
-        self.assertTrue(all('needs_device' not in bank[m]['ve_route'] for m, _ in options))
-        self.assertTrue(skipped and all('needs_device' in bank[m]['ve_route'] for m, _ in skipped))
+        waits = ('needs_device', 'needs_host')  # needs_host: a Creago style before its home computer is registered
+        self.assertTrue(all(not set(waits) & set(bank[m]['ve_route']) for m, _ in options))
+        self.assertTrue(skipped and all(set(waits) & set(bank[m]['ve_route']) for m, _ in skipped))
 
     def test_one_clip_per_style_on_the_same_window(self):
         with tempfile.TemporaryDirectory() as tmp:

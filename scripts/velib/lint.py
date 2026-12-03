@@ -305,9 +305,17 @@ def motion_not_drawable(spec: dict) -> list[str]:
     """style.motion names a style the renderer cannot draw yet (kit/motion-profiles.json needs_device): compile would
     carry only its id and the cut would render in the house motion without a word (fleet audit 14 Nov, ve-1). Refused
     here until its device is built and Krish says yes to its test render."""
-    from .compile import MOTION_PROFILES  # noqa: PLC0415
+    from .compile import MOTION_PROFILES, STYLE_BANK  # noqa: PLC0415
     module = ((spec.get('style') or {}).get('motion') or {}).get('module')
     if not module:
+        return []
+    bank = json.loads(STYLE_BANK.read_text(encoding='utf-8'))
+    style = next((m for m in bank.get('bank') or [] if m.get('id') == module and m.get('layer') == 'motion'), {})
+    if style.get('renderer') == 'creago':
+        if 'needs_host' in (style.get('ve_route') or []):
+            return [f'motion.not_drawable style.motion.module: {module} is a Creago style and no Creago home computer is '
+                    'registered yet (config/ve/tools.json creago.host), so nothing can draw its plates; pick a style the '
+                    'renderer draws, or register the host and run python scripts/ve/creago_bank.py import']
         return []
     table = json.loads(MOTION_PROFILES.read_text(encoding='utf-8'))
     if module in table.get('needs_device', []):
