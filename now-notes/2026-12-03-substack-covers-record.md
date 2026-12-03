@@ -1,0 +1,4 @@
+Status: 18 Substack covers for the live series posts are rendered on the image-led systems with no mark and approved by Krish ("Approve the set (Recommended)", 3 Dec 2026); their facts and manifest are in docs/plans/2026-12-03-substack-covers/. The Higgsfield video post keeps its live cover by his choice. Filing to Drive through send.py was refused (unauthorized) from the cloud Default environment on 3 Dec.
+Next: file the 18 covers into each post's 2 Covers and images folder (send.py, or by hand from the files sent in chat), then Krish runs the Growth Cowork brief docs/briefs/2026-12-03-cowork-substack-covers.md.
+Changed: scripts/covers/proof.py pdf_text_page() calls browser.request, which a Playwright Browser does not have, so PDF evidence proofs fail; use browser.new_context().request. Not fixed here.
+North Star check (2026-12-03): holds.

@@ -1,0 +1,61 @@
+{
+ "subchannel": "follow.the.money",
+ "date": "2026-10-12",
+ "headline": "Warner sued Suno, and now it’s taking a cut. Who else is going to get paid?",
+ "sources": {
+  "s1": [
+   "Suno, 9 September 2026: Introducing v6, developed with our industry partners, including Warner Music Group, BMG and Believe",
+   "https://suno.com/blog/introducing-v6"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "A fan's AI song.",
+   "Who gets paid?"
+  ],
+  "proof": {
+   "page": {
+    "url": "https://suno.com/blog/introducing-v6",
+    "height": 1400,
+    "crop": [
+     0.26,
+     0.73,
+     0.74,
+     0.86
+    ]
+   },
+   "source": "s1",
+   "tag": "SUNO, SEPTEMBER 2026",
+   "alt": "Suno, 9 September 2026: v6, a new generation of music models developed with our industry partners, including Warner Music Group, BMG and Believe"
+  },
+  "rows": [
+   {
+    "name": "Suno",
+    "logo": "logos/suno-logo-cream.svg"
+   },
+   {
+    "name": "Warner Music Group and BMG",
+    "logo": "logos/cover-partners-cream.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "WHO GETS",
+   "PAID?"
+  ]
+ },
+ "image_led": {
+  "proof_caption": "Suno, 9 September 2026",
+  "previous_published": {
+   "date": "2026-10-07",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  },
+  "wide_headline": {
+   "youtube": "Who gets paid?"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+deezer-symbol.svg: docs/plans/2026-11-11-wednesday/logos/deezer-symbol.svg
+deezer.svg: docs/plans/2026-11-11-wednesday/logos/deezer.svg
+suno-cream.svg: docs/plans/2026-11-11-wednesday/logos/suno-cream.svg
+grammys-cream.svg: docs/plans/2026-11-11-wednesday/logos/grammys-cream.svg
+suno.svg: docs/plans/2026-11-11-wednesday/logos/suno.svg
+grammys.svg: docs/plans/2026-11-11-wednesday/logos/grammys.svg

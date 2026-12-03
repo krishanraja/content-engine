@@ -1,0 +1,42 @@
+{
+ "subchannel": "under.the.hood",
+ "date": "2026-10-14",
+ "substack_post_id": 220383556,
+ "headline": "VIDEO: We unpack Meta's Muse and look at why it’s on par with Siri but for OPPOSITE reasons!",
+ "video_title": "Muse's real rival: Siri.",
+ "cover": {
+  "headline": [
+   "Muse's real",
+   "rival: Siri."
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "MUSE'S REAL",
+   "RIVAL: SIRI."
+  ]
+ },
+ "image_led": {
+  "wide_headline": {
+   "substack": "Muse's real rival: Siri.",
+   "youtube": "Muse's real rival: Siri."
+  },
+  "person": {
+   "name": "Mark Zuckerberg",
+   "role": "Meta CEO",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_F8_2019_Keynote_(32830578717)_(cropped).jpg",
+   "artist": "Anthony Quintano",
+   "license": "CC BY 2.0",
+   "own_story": true,
+   "company_accusation": false,
+   "image": "cover-assets/zuckerberg.jpg"
+  },
+  "previous_published": {
+   "date": "2026-10-14",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "evidence"
+   }
+  }
+ }
+}

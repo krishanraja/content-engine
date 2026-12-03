@@ -1,0 +1,66 @@
+{
+ "subchannel": "mind.the.gap",
+ "date": "2026-10-19",
+ "headline": "Why Claude and ChatGPT model launches keep speeding up, and why it doesn’t matter as much as you think.",
+ "substack_post_id": 221118602,
+ "sources": {
+  "s1": [
+   "Anthropic, Claude Platform Docs: Model deprecations, model status table",
+   "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "New Claude. New ChatGPT.",
+   "Does it even matter?"
+  ],
+  "proof": {
+   "page": {
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "width": 760,
+    "height": 4200,
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "source": "s1",
+   "tag": "ANTHROPIC, MODEL DEPRECATIONS",
+   "alt": "Anthropic's model status table: claude-opus-5-5, claude-opus-5 and claude-opus-4-8 all active"
+  },
+  "rows": [
+   {
+    "name": "ChatGPT",
+    "logo": "logos/openai-symbol-cream.svg"
+   },
+   {
+    "name": "Claude",
+    "logo": "logos/claude-cream.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "NEW CLAUDE.",
+   "DOES IT MATTER?"
+  ]
+ },
+ "image_led": {
+  "wide_headline": {
+   "substack": "New Claude. New ChatGPT. Does it even matter?",
+   "youtube": "Does it even matter?"
+  },
+  "proof_caption": "Anthropic, Claude model status table",
+  "proof_capture": "cover-assets/proof.png",
+  "proof_photo_free": true,
+  "previous_published": {
+   "date": "2026-10-14",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  }
+ }
+}

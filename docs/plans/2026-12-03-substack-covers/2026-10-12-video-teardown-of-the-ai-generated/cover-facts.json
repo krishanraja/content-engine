@@ -1,0 +1,39 @@
+{
+ "subchannel": "follow.the.money",
+ "date": "2026-10-12",
+ "headline": "VIDEO: Teardown of the AI generated music licensing wars!",
+ "cover": {
+  "headline": [
+   "Teardown of the AI generated",
+   "music licensing wars!"
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "WHO GETS",
+   "PAID?"
+  ]
+ },
+ "image_led": {
+  "wide_headline": {
+   "substack": "Teardown of the AI generated music licensing wars!"
+  },
+  "person": {
+   "name": "Robert Kyncl",
+   "role": "Warner Music Group CEO",
+   "file_page": "https://commons.wikimedia.org/wiki/File:RK_YT_BJH_1126M1.3_(cropped).jpg",
+   "artist": "BazzaJ",
+   "license": "CC BY-SA 4.0",
+   "own_story": true,
+   "company_accusation": false,
+   "image": "assets/kyncl-crop.jpg"
+  },
+  "previous_published": {
+   "date": "2026-10-12",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "evidence"
+   }
+  }
+ }
+}
