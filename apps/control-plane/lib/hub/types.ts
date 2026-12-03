@@ -20,9 +20,11 @@ export type Entity = { name: string; wiki_title: string }
 /** question, lenses and curation come from the curation gate (Ruling, Krish, 2026-12-01): an open question to sit with,
  *  the lenses it passed (an idea, another angle, a question) and the mean lens score. Optional, so an older edition reads. */
 export type Lens = 'idea' | 'angle' | 'question'
+/** A public comment quoted word for word under a story (voices.ts): YouTube's words, author and link, never a model's. */
+export type Voice = { text: string; author: string; platform: 'youtube'; likes?: number; url: string }
 export type Story = { id: string; subsector: string; date: string; source: string; url: string;
   headline: string; dek: string; why: string; question?: string; lenses?: Lens[]; curation?: number;
-  companies: string[]; tickers: string[]; coverage: number; image: Image }
+  companies: string[]; tickers: string[]; coverage: number; image: Image; voices?: Voice[] }
 /** A fact the publisher's own text states, with the span that says it, found word for word (api/_claimReader.ts). */
 export type QuotedFact = { claim: string; quote: string }
 export type Draft = { item: Story; people: Entity[]; organisations: Entity[]; accusation: boolean; subject: string; trend?: string; facts?: QuotedFact[] }
@@ -37,6 +39,8 @@ export type Snapshot = { ok: true; version: 1; generated_at: string; edition_dat
   items: Story[]; ticker: Ticker; attention: Attention[]; pieces: CatalogueEntry[]; trends?: Trend[];
   /** A question to sit with for each of the publication's own pieces, keyed by the piece's address (pieceQuestions.ts). */
   piece_questions?: Record<string, string>
+  /** What people are saying about each of the publication's own pieces, keyed by the piece's address (voices.ts). */
+  piece_voices?: Record<string, Voice[]>
   /** What this week means for you: one card per industry for the last seven days (weekCards.ts). */
   week_cards?: { subsector: string; story_id: string; date: string; headline: string; change: string; you: string;
     source: string; url: string; money: number; written_on: string }[] }

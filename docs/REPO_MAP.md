@@ -4968,6 +4968,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Image`
 - `type Entity = { name: string; wiki_title: string }`
 - `type Lens = 'idea' | 'angle' | 'question'`
+- `type Voice`
 - `type Story`
 - `type QuotedFact = { claim: string; quote: string }`
 - `type Draft`
@@ -4977,6 +4978,28 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Snapshot`
 - `async function mapLimit<T, U>(rows: T[], limit: number, fn: (row: T) => Promise<U>): Promise<U[]>`
 - `async function optional<T>(stage: string, fallback: T, read: () => Promise<T>, keep: readonly string[] = []): Promise<T>`
+
+### `apps/control-plane/lib/hub/voices.ts`
+
+- `export type { Voice }`
+- `type Candidate`
+- `type Video`
+- `type Pick`
+- `type Query`
+- `type Deps = { read?: Read; pick?: Pick; query?: Query; key?: string }`
+- `const VOICES_MIN`
+- `const VOICES_MAX`
+- `const STORIES_PER_RUN`
+- `const PIECES_PER_RUN`
+- `function fitComment(text: unknown, authorChannel: unknown, videoChannel: string): string | null`
+- `async function gather(query: string, since: string, key: string, read: Read): Promise<{ videos: Video[]; candidates: Ca…`
+- `const PICKER`
+- `const pickWithClaude: Pick`
+- `const QUERY_WRITER`
+- `const queryWithClaude: Query`
+- `async function voicesFor(topic: { headline: string; summary: string; date: string }, key: string, deps: Deps = {}): Pro…`
+- `async function storyVoices(items: Story[], deps: Deps = {}): Promise<Story[]>`
+- `async function pieceVoices(previous: Record<string, Voice[]> = {}, deps: Deps = {}): Promise<Record<string, Voice[]>>`
 
 ### `apps/control-plane/lib/hub/weekCards.ts`
 

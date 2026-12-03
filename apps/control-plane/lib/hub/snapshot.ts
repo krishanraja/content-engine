@@ -11,6 +11,10 @@ const image = z.object({ kind: z.enum(['person','company','generated']).nullable
     return !!photo.credit?.trim() && !!photo.file_page?.startsWith('https://commons.wikimedia.org/wiki/File:') &&
       !!photo.url?.startsWith('https://upload.wikimedia.org/wikipedia/commons/')
   })
+// A public comment quoted under a story (voices.ts); the shape makeyourmindup.ai reads (apps/cover/lib/hub.ts voices()).
+const voice = z.object({ text: z.string().min(1).max(400), author: z.string().min(1).max(60), platform: z.literal('youtube'),
+  likes: z.int().nonnegative().optional(), url: z.url().startsWith('https://') })
+const voices = z.array(voice).min(2).max(5)
 const sector = z.string().refine(s => sectors.some(row => row.key === s))
 const trendKey = z.string().refine(t => trendLanes.some(row => row.key === t))
 const trend = z.object({ key: trendKey, label: z.string().min(1), line: z.string(), moving: z.string().min(1).nullable(), why: z.string().min(1).nullable(),
@@ -25,7 +29,7 @@ const shape = z.object({
     headline: z.string().min(1), dek: z.string().min(1), why: z.string().min(1),
     question: z.string().min(1).max(160).optional(), lenses: z.array(z.enum(['idea','angle','question'])).max(3).optional(),
     curation: z.number().min(0).max(10).optional(), companies: z.array(z.string()),
-    tickers: z.array(z.string()), coverage: z.int().positive(), image })).min(3).max(12),
+    tickers: z.array(z.string()), coverage: z.int().positive(), image, voices: voices.optional() })).min(3).max(12),
   ticker: z.object({ as_of: z.string().nullable(), index: index.extend({ name: z.literal('Creative 24') }),
     stocks: z.record(z.string(),z.object({ name: z.string(), subsector: sector, price: number, currency: z.string().nullable(),
       day_pct: number, month_pct: number, spark: z.array(z.number()), spark_dates: z.array(z.iso.date()).optional(),
@@ -36,6 +40,7 @@ const shape = z.object({
     article_url: z.url().nullable(), video, short: video })).max(3),
   trends: z.array(trend).max(3).optional(),
   piece_questions: z.record(z.url(), z.string().min(2).max(200).endsWith('?')).optional(),
+  piece_voices: z.record(z.url(), voices).optional(),
   week_cards: z.array(z.object({ subsector: sector, story_id: z.string().min(1), date: z.iso.date(), headline: z.string().min(1),
     change: z.string().min(1).max(260), you: z.string().min(8).max(260).startsWith('If you '), source: z.string().min(1), url: z.url(),
     money: z.number().nonnegative(), written_on: z.iso.date() })).max(6)
