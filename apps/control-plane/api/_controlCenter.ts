@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mintAccessValue } from './_accessCookie.js'
 import { supabase } from './_supabase.js'
+import { controlCenterUrl } from './_fleet.js'
 
 // The engine asks Control Center's done-check sweep to look at a piece's
 // board items now, after a step lands on the piece (step 4, ADR-036 there).
@@ -22,15 +23,11 @@ import { supabase } from './_supabase.js'
 // ticks included, answers up to 3 seconds later. It never fails the write:
 // when Control Center is slow or down, its cron looks within 15 minutes.
 
-export const DEFAULT_CONTROL_CENTER_URL = 'https://controlcenter.krishraja.com'
+export { DEFAULT_CONTROL_CENTER_URL, controlCenterUrl } from './_fleet.js'
 /** How long a making write (and the publish watcher) waits for the ask before it answers. */
 export const ASK_MS = 3_000
 /** The most keys one ask may carry (Control Center's route takes 1 to 10). */
 const MAX_KEYS = 10
-
-export function controlCenterUrl(env: Record<string, string | undefined> = process.env): string {
-  return (env.CONTROL_CENTER_URL || DEFAULT_CONTROL_CENTER_URL).replace(/\/+$/, '')
-}
 
 /** The cookie Control Center's edge gate issues for the access code (v2 when ACCESS_COOKIE_V2=1), or null when there is none. */
 export function accessCookie(env: Record<string, string | undefined> = process.env): string | null {

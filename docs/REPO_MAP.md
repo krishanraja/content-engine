@@ -461,6 +461,22 @@ The card contract, enforced. Final brief section 2 (27 Aug), superseding the
 - `interface ChainCapResult`
 - `async function enforceChainCap(now: Date, deps: ChainCapDeps = chainCapDeps, o: { scheduled: boolean; write?: boolean }…`
 
+### `apps/control-plane/api/_claimReader.ts`
+
+The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on the fleet route (Control Center's
+
+- `interface AnchoredClaim`
+- `interface ClaimRead`
+- `const CLAIM_READ_MAX_CHARS`
+- `const CLAIM_READ_MAX_CLAIMS`
+- `const CLAIM_READ_MAX_TOKENS`
+- `const MIN_QUOTE_CHARS`
+- `function forMatch(s: string): string`
+- `function anchorClaims(raw: unknown, pageText: string): AnchoredClaim[]`
+- `function buildClaimReadPrompt(page: { url: string; title?: string | null; text: string }): { system: string; user: stri…`
+- `type Chat`
+- `async function readPageClaims( page: { url: string; title?: string | null; text: string }, opts: { label: string; chat?…`
+
 ### `apps/control-plane/api/_classify.ts`
 
 The step that was missing: an arc gets a lens and, where one honestly fits,
@@ -531,9 +547,8 @@ _content — shared helpers for the Content Engine API routes
 
 ### `apps/control-plane/api/_controlCenter.ts`
 
-- `const DEFAULT_CONTROL_CENTER_URL`
+- `export { DEFAULT_CONTROL_CENTER_URL, controlCenterUrl } from './_fleet.js'`
 - `const ASK_MS`
-- `function controlCenterUrl(env: Record<string, string | undefined> = process.env): string`
 - `function accessCookie(env: Record<string, string | undefined> = process.env): string | null`
 - `type FetchLike`
 - `interface Look`
@@ -752,6 +767,26 @@ _finalPass — the per-venture Final Pass rubric, prompt, and parse helpers.
 - `interface PassResult`
 - `function normalizePass(raw: any): PassResult`
 - `function applyAutofixes(draft: string, fixes: Autofix[]): string`
+
+### `apps/control-plane/api/_fleet.ts`
+
+The fleet model route: Control Center's cheap models, for a read or an embedding this engine would otherwise pay for
+
+- `const FLEET_CALLER`
+- `const DEFAULT_CONTROL_CENTER_URL`
+- `const FLEET_ERRORS`
+- `const FLEET_MAX_EMBED_INPUTS`
+- `const FLEET_MAX_EMBED_CHARS`
+- `const FLEET_TIMEOUT_MS`
+- `type FleetFetch`
+- `interface FleetDeps`
+- `interface FleetChatRequest`
+- `type FleetChatResult`
+- `type FleetEmbedResult`
+- `function controlCenterUrl(env: Record<string, string | undefined> = process.env): string`
+- `function fleetUrl(env: Record<string, string | undefined> = process.env): string`
+- `async function fleetChat(req: FleetChatRequest, deps: FleetDeps = {}): Promise<FleetChatResult>`
+- `async function fleetEmbed(input: string[], opts: { label?: string; dimensions?: 256 | 512 | 1024; model?: string } = {}…`
 
 ### `apps/control-plane/api/_formats.ts`
 
@@ -979,7 +1014,11 @@ _harness: the budgeted evidence-gathering layer for the MYMU: Teardown
 - `interface MeteredResult`
 - `interface MeteredOpts`
 - `async function callMetered(opts: MeteredOpts, budget: RunBudget): Promise<MeteredResult>`
+- `interface FetchStatus`
 - `interface FetchedPage`
+- `function readableType(contentType: string | null): boolean`
+- `const MIN_BLOCK_CHARS`
+- `function extractPageText(html: string): { text: string; from: FetchStatus['from'] }`
 - `async function fetchPage(url: string, budget: RunBudget): Promise<FetchedPage>`
 - `async function fetchPages(urls: string[], budget: RunBudget): Promise<FetchedPage[]>`
 - `interface SearchResult`
@@ -1121,6 +1160,9 @@ _investigation: the MYMU: Teardown weekly investigation: anchor selection, claim
 - `interface SplitAttempt`
 - `interface SplitOutcome`
 - `async function splitClaims( headline: string, sourceText: string, pillarEvidence: string[], call: (opts: MeteredOpts) =…`
+- `const CLAIM_READ_MAX_PAGES`
+- `async function anchorDescentEvidence( rows: { ref: string; url: string; domain: string; headline: string; pageText: str…`
+- `function rungSourceText(rows: { ref: string; headline: string; pageText: string }[], evidence: DescentEvidence[]): stri…`
 - `interface RunResult`
 - `async function runInvestigation(opts: RunOpts = {}): Promise<RunResult>`
 - `function buildManifest(m: ManifestInput): string`
@@ -1253,6 +1295,7 @@ _ladder: prompts and parsing for the why-ladder. Pure module: builds strings
 - `function readClaims(parsed: unknown): RawClaim[]`
 - `interface RawRung`
 - `interface DescentEvidence`
+- `function descentRow(e: DescentEvidence): Record<string, unknown>`
 - `function buildDescentPrompt( question: string, rung: number, priorRungs: string[], evidence: DescentEvidence[], ): { sy…`
 - `function buildVendorEntityPrompt(sentence: string, candidate: string | null): { system: string; user: string }`
 - `function buildPublisherBeatPrompt(triples: { domain: string; headline: string; claim: string }[]): { system: string; us…`
@@ -1790,6 +1833,28 @@ _relevance — shared topic/vertical relevance classifier for triage clearing.
 - `interface ClassifyOpts`
 - `async function classifyRelevance(items: RelevanceItem[], opts: ClassifyOpts): Promise<RelevanceVerdict[]>`
 - `function relevanceReasonCode(prefix: string, verdict: Verdict): string`
+
+### `apps/control-plane/api/_researchChunks.ts`
+
+The research library's whole documents, embedded in chunks (2026-12-03; migration
+
+- `const CHUNK_CHARS`
+- `const CHUNK_OVERLAP`
+- `const EMBED_BATCH`
+- `const EMBED_MAX_CHUNKS_PER_RUN`
+- `const EMBED_MAX_TEXTS_PER_RUN`
+- `const EMBED_DIMENSIONS`
+- `const RESEARCH_KINDS`
+- `const RESEARCH_ROLES`
+- `interface Chunk`
+- `function chunkText(text: string, size = CHUNK_CHARS, overlap = CHUNK_OVERLAP): Chunk[]`
+- `interface ChunkRow`
+- `interface ChunkStore`
+- `type Embed`
+- `interface EmbedReport`
+- `const vectorLiteral = (v: number[]) =>`
+- `async function embedPending(store: ChunkStore, embed: Embed, opts: { maxChunks?: number; maxTexts?: number; deadline?: …`
+- `function supabaseChunkStore(db: Db): ChunkStore`
 
 ### `apps/control-plane/api/_researchLibrary.ts`
 
@@ -4814,6 +4879,8 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function classifyTrends(rows: Candidate[]): Promise<Group[]>`
 - `type Funnel`
 - `const emptyFunnel = (): Funnel =>`
+- `const TREND_FACTS`
+- `async function laneFacts(url: string, title: string, text: string, chat?: Parameters<typeof readPageClaims>[1]['chat'])…`
 - `function hubQuestion(raw: unknown): string | null`
 - `function hubLineClean(text: string): boolean`
 - `function hubFactOk(fact: FactCheck, body: string, why: string): boolean`
@@ -4891,6 +4958,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Entity = { name: string; wiki_title: string }`
 - `type Lens = 'idea' | 'angle' | 'question'`
 - `type Story`
+- `type QuotedFact = { claim: string; quote: string }`
 - `type Draft`
 - `type TrendStory`
 - `type Trend`

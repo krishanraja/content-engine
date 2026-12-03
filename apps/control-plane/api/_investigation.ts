@@ -40,6 +40,8 @@ import {
   buildVendorEntityPrompt, buildPublisherBeatPrompt, readClaims,
   type RawClaim, type RawRung,
 } from './_ladder.js'
+import { readPageClaims, type AnchoredClaim, type ClaimRead, type Chat } from './_claimReader.js'
+import type { DescentEvidence } from './_ladder.js'
 import {
   rankAnchors, numberSentence, ANCHOR_WINDOW_DAYS,
   type AnchorCandidate, type RankedAnchor,
@@ -383,6 +385,50 @@ export async function splitClaims(
 
 // ── The run ─────────────────────────────────────────────────────────────────
 
+/** The most evidence pages one run sends to the quote-anchored claim reader (api/_claimReader.ts). With the read
+ *  capped at 40,000 characters a page, a run stays well inside this engine's $0.30 a day on the fleet route. */
+export const CLAIM_READ_MAX_PAGES = 6
+const CLAIM_READ_CONCURRENCY = 3
+
+/** The descent's evidence rows: each of the first CLAIM_READ_MAX_PAGES pages read whole on the fleet route, its
+ *  anchored claims standing in for the 900-character cut; a page the reader could not read, or found no anchored
+ *  claim on, keeps its snippet, so a refused or failed route leaves the ladder as it was. Never throws. */
+export async function anchorDescentEvidence(
+  rows: { ref: string; url: string; domain: string; headline: string; pageText: string; title?: string | null }[],
+  fullText: Map<string, string>,
+  opts: { runId: string; chat?: Chat } = { runId: 'run' },
+): Promise<{ evidence: DescentEvidence[]; reads: (ClaimRead & { ref: string })[] }> {
+  const reads: (ClaimRead & { ref: string })[] = []
+  const toRead = rows.slice(0, CLAIM_READ_MAX_PAGES)
+  const queue = [...toRead]
+  await Promise.all(Array.from({ length: Math.min(CLAIM_READ_CONCURRENCY, queue.length) }, async () => {
+    for (;;) {
+      const r = queue.shift()
+      if (!r) return
+      const text = fullText.get(r.url) || r.pageText
+      const read = await readPageClaims({ url: r.url, title: r.title ?? r.headline, text }, {
+        label: `investigation:${opts.runId}`.toLowerCase().replace(/[^a-z0-9._:-]/g, '-').slice(0, 64), chat: opts.chat,
+      }).catch((e): ClaimRead => ({ claims: [], outcome: 'failed', offered: 0, error: String((e as Error)?.message || e).slice(0, 120), costUsd: 0, model: null }))
+      reads.push({ ...read, ref: r.ref })
+    }
+  }))
+  const byRef = new Map<string, AnchoredClaim[]>(reads.map(r => [r.ref, r.claims]))
+  const evidence = rows.map(r => {
+    const claims = byRef.get(r.ref) || []
+    return { ref: r.ref, domain: r.domain, headline: r.headline, snippet: r.pageText.slice(0, 900), ...(claims.length ? { claims } : {}) }
+  })
+  return { evidence, reads: reads.sort((a, b) => a.ref.localeCompare(b.ref, 'en', { numeric: true })) }
+}
+
+/** The text a rung's quote is grounded against: each cited row's headline and stored page text, and the quotes of its
+ *  anchored claims, which may sit past the 12,000 characters the store keeps. Pure. */
+export function rungSourceText(rows: { ref: string; headline: string; pageText: string }[], evidence: DescentEvidence[]): string {
+  return rows.map(r => {
+    const quotes = (evidence.find(e => e.ref === r.ref)?.claims || []).map(c => c.quote)
+    return [`${r.headline} ${r.pageText}`, ...quotes].join('\n')
+  }).join('\n')
+}
+
 interface StoredEvidence {
   ref: string
   url: string
@@ -706,7 +752,26 @@ export async function runInvestigation(opts: RunOpts = {}): Promise<RunResult> {
   // 6. G4. The descent. Loop bound, not prompt, enforces MAX_RUNGS.
   const rung0 = survivorsC[0]
   const rung0Text = decision.rung0Question || String(rung0.x.claim.text || '')
-  const descentEvidence = citable.slice(0, 10).map(s => ({ ref: s.ref, domain: s.domain, headline: s.headline, snippet: s.pageText.slice(0, 900) }))
+  // Each cited page is read whole by the quote-anchored claim reader on the fleet route, before the Opus ladder, and
+  // its anchored claims replace the 900-character cut (2026-12-03). A failed or refused read keeps the cut.
+  const anchored = await anchorDescentEvidence(
+    citable.slice(0, 10).map(s => ({ ref: s.ref, url: s.url, domain: s.domain, headline: s.headline, pageText: s.pageText, title: s.pageTitle })),
+    new Map(pages.map(p => [p.url, p.text])),
+    { runId },
+  )
+  const descentEvidence = anchored.evidence
+  const claimReadFails = anchored.reads.filter(r => r.outcome === 'failed')
+  if (anchored.reads.length && claimReadFails.length === anchored.reads.length) {
+    degraded.push(`claim reader: no page read (${claimReadFails[0].error || 'no answer'}), so the ladder read each page's first 900 characters`)
+  }
+  await logGate(ctx, {
+    gate: 'G5_harness', subject_kind: 'evidence', subject_ref: 'claim_reader', subject_label: 'quote-anchored claims for the descent',
+    action: anchored.reads.some(r => r.claims.length) ? 'pass' : 'flag',
+    score: anchored.reads.reduce((n, r) => n + r.claims.length, 0), model_calls: 0,
+    checks: [check('claims_anchored', anchored.reads.some(r => r.claims.length),
+      anchored.reads.map(r => ({ ref: r.ref, outcome: r.outcome, offered: r.offered, kept: r.claims.length, error: r.error, cost_usd: r.costUsd, model: r.model })),
+      'each read claim kept only when its quote is in the page word for word', false)],
+  })
   const ladder: Record<string, unknown>[] = [{ rung: 0, ref: rung0.ref, text: rung0Text, mechanism_type: rung0.x.claim.mechanism_type || null, priority: rung0.r.priority }]
   const priorTexts = [rung0Text]
   const priorAbstraction: number[] = []
@@ -743,7 +808,7 @@ export async function runInvestigation(opts: RunOpts = {}): Promise<RunResult> {
 
     const refs = Array.isArray(raw.evidence_refs) ? raw.evidence_refs.map(String) : []
     const rows = refs.map(r => citable.find(s => s.ref === r)).filter(Boolean) as StoredEvidence[]
-    const rungSource = rows.map(r => `${r.headline} ${r.pageText}`).join('\n')
+    const rungSource = rungSourceText(rows, descentEvidence)
     const g = rungSource ? groundClaim(answer, String(raw.quote || ''), rungSource) : null
 
     const rr = gateRung({

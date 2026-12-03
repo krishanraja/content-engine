@@ -26,12 +26,18 @@ import { runMirror } from '../_researchLibraryGoogle.js'
 // The same hourly run makes a moved piece's folder in 3 Posts follow it to its new date and day (api/_postFolder.ts
 // followMovedPieces; Krish, 2026-11-18: "close the gap"): it renames only that folder, by its ID, and never fails the
 // mirror; the answer's post_folders says how many followed and which were held, and why.
+//
+// And it embeds the research library's whole documents in chunks (api/_researchChunks.ts, 2026-12-03): the chunks still
+// missing from the newest research texts, at most 64 a run, with Titan V2 on Control Center's fleet route, into
+// material_text_chunks (migration 20261231090000_material_text_chunks.sql). It never fails the mirror; the answer's
+// chunks says what it embedded, or why it spent nothing (the table missing before that migration, a daily cap reached).
 
 export const config = { maxDuration: 120 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 async function handler(req: VercelRequest, res: VercelResponse) {
+  const startedAt = Date.now()
   // A session on the engine key may run it by hand (a backfill, a check); everything else is the cron guard's.
   if (!(req.method === 'POST' && operatorBearerAllowed(req)) && guardCronRoute(req, res)) return
   res.setHeader('Cache-Control', 'no-store')
@@ -48,8 +54,17 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     const { supabase } = await import('../_supabase.js')
     return followMovedPieces(supabase as never).catch(() => ({ followed: 0, held: [{ piece: '*', why: 'the sweep failed' }] }))
   })()
+  const chunks = material ? null : await (async () => {
+    const { embedPending, supabaseChunkStore } = await import('../_researchChunks.js')
+    const { fleetEmbed } = await import('../_fleet.js')
+    const { supabase } = await import('../_supabase.js')
+    // Inside the function's 120 seconds: no embed call starts past 100, and none may run past 110.
+    const deadline = startedAt + 100_000
+    return embedPending(supabaseChunkStore(supabase as never),
+      (input, opts) => fleetEmbed(input, opts, { timeoutMs: Math.max(1_000, startedAt + 110_000 - Date.now()) }), { deadline })
+  })().catch(e => ({ ok: false, stopped: String((e as Error)?.message || e).slice(0, 160) }))
   // The ledger keeps counts, never payloads: the links stay in the answer only.
-  return res.status(200).json({ ...report, failed: report.failed.slice(0, 20), copies: report.copies.filter(c => c.created).slice(0, 50), ...(post_folders ? { post_folders } : {}) })
+  return res.status(200).json({ ...report, failed: report.failed.slice(0, 20), copies: report.copies.filter(c => c.created).slice(0, 50), ...(post_folders ? { post_folders } : {}), ...(chunks ? { chunks } : {}) })
 }
 
 export default withContentRun('research_library_mirror', handler)

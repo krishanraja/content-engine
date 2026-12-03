@@ -916,7 +916,10 @@ export function terminalStatement(reason: TerminalReason, ctx: TerminalContext =
 
 export const MAX_EVIDENCE_FETCHES_PER_RUN = 24
 export const FETCH_CONCURRENCY = 6
-export const FETCH_BYTES = 40_000
+/** The most of a page's body a fetch reads before it stops (about 400 KB). The reader streams the body and cancels
+ *  the rest, so a long article reaches its last paragraph while a huge page still costs a bounded read (2026-12-03;
+ *  it was a 40 KB ranged GET, which cut most articles off before the paragraph carrying the number). */
+export const FETCH_BYTES = 400_000
 export const FETCH_TIMEOUT_MS = 6000
 export const HEADLINE_MATCH_JACCARD = 0.35
 export const DATE_SANITY_DAYS = 3

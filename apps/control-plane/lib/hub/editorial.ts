@@ -9,8 +9,9 @@ import { runPanel } from '../../api/_judges/panel.js'
 import { curationPasses } from '../../api/_judges/roster.js'
 import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.json' with { type: 'json' }
 import { readArticle } from './articles.js'
+import { readPageClaims } from '../../api/_claimReader.js'
 import { onBeat, type Candidate } from './feeds.js'
-import { sectors, stocks, validSector, validTrend, trendLanes, optional, mapLimit, isoDay, type Entity, type Draft, type Trend, type TrendStory } from './types.js'
+import { sectors, stocks, validSector, validTrend, trendLanes, optional, mapLimit, isoDay, type Entity, type Draft, type Trend, type TrendStory, type QuotedFact } from './types.js'
 
 type Group = { sector: string; members: Candidate[]; trend?: string }
 const direct = (row: Candidate) => new URL(row.url).hostname !== 'news.google.com'
@@ -182,6 +183,9 @@ async function writeGroup(group: Group, funnel: Funnel = emptyFunnel()): Promise
       accepted: factOk && !!curation?.passes }))
     if (!factOk || !curation?.passes) return null
   } else if (!factOk) return null
+  // A lane story carries the article's own claims with their exact quotes (2026-12-03): one cheap read on the fleet
+  // route, only for a story that passed the fact gate, so at most TREND_ITEMS a lane a day. A failed read carries none.
+  const facts = group.trend ? await laneFacts(article.url, headline, article.text) : []
   const organisations = entities(raw.companies,article.text)
   const people = entities(raw.people,article.text).filter(e => body.toLowerCase().includes(e.name.toLowerCase()))
   const tickers: string[] = []
@@ -192,7 +196,17 @@ async function writeGroup(group: Group, funnel: Funnel = emptyFunnel()): Promise
     ...(question ? { question } : {}), ...(curation ? { lenses: curation.lenses, ...(curation.score !== null ? { curation: curation.score } : {}) } : {}),
     companies: organisations.map(e => e.name), tickers, coverage: outletCount(group.members), image: { kind: null,url: null } },
     organisations, people, accusation: raw.accusation !== false || /\b(?:accus\w*|alleg\w*|lawsuit|su(?:e[ds]?|ing)|complaint|investigat\w*|misconduct|fraud)\b/i.test([body,row.title,article.text].join(' ')),
-    subject: typeof raw.subject === 'string' ? raw.subject.trim().slice(0,250) : '', ...(group.trend ? { trend: group.trend } : {}) }
+    subject: typeof raw.subject === 'string' ? raw.subject.trim().slice(0,250) : '', ...(group.trend ? { trend: group.trend } : {}),
+    ...(facts.length ? { facts } : {}) }
+}
+
+/** The most quoted facts a lane story carries. */
+export const TREND_FACTS = 5
+
+/** A lane story's quoted facts: the claim reader's anchored claims on the publisher's text, at most TREND_FACTS. Never throws. */
+export async function laneFacts(url: string, title: string, text: string, chat?: Parameters<typeof readPageClaims>[1]['chat']): Promise<QuotedFact[]> {
+  const read = await readPageClaims({ url, title, text }, { label: 'hub:trend-facts', chat }).catch(() => null)
+  return (read?.claims || []).slice(0, TREND_FACTS)
 }
 
 const HUB = OWN_ALLOWANCES.hub
@@ -314,7 +328,7 @@ export async function writeEdition(rows: Candidate[], now: number = Date.now()):
         const list = byLane.get(lane.key)!
         if (d && !list.some(x => x.id === d.item.id) && !accepted.some(x => x.item.id === d.item.id)) {
           const { id, date, source, url, headline, dek, why, coverage } = d.item
-          list.push({ id, trend: lane.key, date, source, url, headline, dek, why, coverage })
+          list.push({ id, trend: lane.key, date, source, url, headline, dek, why, coverage, ...(d.facts?.length ? { facts: d.facts } : {}) })
           funnel.trend_accepted++
         } else console.warn('hub trend item held', lane.key)
       }

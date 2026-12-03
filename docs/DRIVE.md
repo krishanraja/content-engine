@@ -214,6 +214,14 @@ screenshot) is not searched. Filters (OPEN-ITEMS D3, 14 Nov): `since=<YYYY-MM-DD
 or `publication` is Make Your Mind Up's). Each hit says `fresh`; the answer says what it searched and `shelf_size`, so an
 empty shelf reads differently from no match (migration `20261203100000_research_find_filters.sql`).
 
+**Whole documents, in chunks (3 Dec).** Full text reaches only a document's first 200,000 characters, so the hourly sweep
+also cuts every research text, first character to last, into overlapping chunks of about 6,000 characters and embeds
+each with Titan V2 on Control Center's fleet model route (`api/_researchChunks.ts`, `api/_fleet.ts`; at most 64 chunks a
+run, newest research first, stopped by the engine's daily cap there). The vectors go to `material_text_chunks`, keyed by
+the text's sha256, with where each chunk starts and ends and never a copy of its words (migration
+`20261231090000_material_text_chunks.sql`, written and not yet applied: until it is, the sweep spends nothing and its
+answer's `chunks` says `chunk_table_unavailable`). Nothing searches the vectors yet.
+
 **How.** The engine writes as the owner of his Drive (`GOOGLE_DRIVE_OWNER`, the delegated `drive` scope, as the feedback
 lane does). In Drive it adds week, piece, day and `Sources` folders inside the library and files inside them, and makes
 one rename: the hourly sweep renames a piece's folder, by its ID, when the piece's title, date or series changed since
