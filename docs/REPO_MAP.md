@@ -277,6 +277,7 @@ Every tracked TypeScript module outside tests, with its leading comment and its 
 - `function aeoSignalRow(packet: AeoPacket, rec: AeoRecommendation, subjectName: string, now = new Date()): AeoSignalRow`
 - `function aeoSignalSummary(meta: AeoSignalRow['meta']['aeo'], thesis: string): string`
 - `function probeRows(packet: AeoPacket): Array<Record<string, unknown>>`
+- `function currentLanding<T extends Record<string, unknown>>(rows: T[], digests: Array<Record<string, unknown>>): T[]`
 - `function queryRows(packet: AeoPacket): Array<Record<string, unknown>>`
 - `interface CitedPageRow`
 - `function citedPageRows(packet: AeoPacket, stored: ReadonlyArray<Pick<CitedPageRow, 'url' | 'mention' | 'mention_ok' | '…`
@@ -4873,6 +4874,8 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function outletCount(rows: Candidate[]): number`
 - `const PER_SECTOR`
 - `const RELEVANT_MAX`
+- `function rankedGroups(rows: Candidate[])`
+- `const PER_LANE`
 - `function shortlist(rows: Candidate[])`
 - `function trendShortlist(rows: Candidate[])`
 - `async function classify(rows: Candidate[]): Promise<Group[]>`
@@ -4886,7 +4889,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function hubFactOk(fact: FactCheck, body: string, why: string): boolean`
 - `function hubBudget(week: number | null, edition: number | null, a: { weekly_usd: number; edition_usd?: number } = HUB):…`
 - `async function writeTrendLine(lane: { key: string; label: string }, items: TrendStory[]): Promise<{ moving: string; why…`
-- `type Edition = { drafts: Draft[]; trends: Trend[]; funnel?: Funnel }`
+- `type Edition`
 - `const MIN_ITEMS`
 - `const MAX_ITEMS`
 - `const TREND_ITEMS`
@@ -4914,6 +4917,14 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function fetchMarkets(now: number)`
 - `function equalWeight(histories: Point[][]): Index`
 - `function buildMarkets(now: number, saved: Close[], charts: Record<string, Chart | null>, prior?: Ticker)`
+
+### `apps/control-plane/lib/hub/observe.ts`
+
+- `type HubStage`
+- `type HubOutcome`
+- `class HubLedger`
+- `type HubRecord`
+- `async function recordHub(ledger: HubLedger, day: string, opts: { withdraw?: DropReason; write?: typeof recordObservatio…`
 
 ### `apps/control-plane/lib/hub/pieceQuestions.ts`
 
