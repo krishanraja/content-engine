@@ -169,7 +169,7 @@ for y,passes in [(50,True),(49,False),(25,False)]:
     if compare(card,check,native=True)['passed']!=passes:errors.append('Native spacing boundary')
 if compare(card,intervals,native=True)['passed'] or difference_bounds(back,back) is not None:
     errors.append('Missing ink accepted')
-marks={'s3h':(0,700,35,631),'v9':(0,90,0,90),'v4':(0,89,0,89),'d':(17,86,17,86)}
+marks={'s3h':(0,700,35,631),'oneline':(0,89,0,89),'v4':(0,89,0,89),'d':(17,86,17,86)}
 spacing_report={}
 for ident,raw in result['arts'].items():
     item=active[ident]

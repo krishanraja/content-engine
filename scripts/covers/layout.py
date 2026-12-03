@@ -25,7 +25,7 @@ def stylesheet():
 
 
 def wordmark(dark):
-    svg = (ROOT / "assets/brand/makeyourmindup/v5/v9.svg").read_text(encoding="utf-8")
+    svg = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
     if dark:
         token = read(ROOT / "config/ve/brand-tokens.json")["cover_wordmark"]["mint-on-cream"]
         svg = svg.replace('color="#F4EFE4"', 'color="#0C1512"', 1).replace('fill="#7EF0C0"', f'fill="{token}"', 1)

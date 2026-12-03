@@ -26,7 +26,7 @@ vm.runInContext(prepare('library.html',source),context);
 // font's measured first-pixel bearing for browser-free poster proofs.
 context.posterBearing=(letter,font,em)=>native?Math.round(native(letter,'Anton',em,400,false).actualBoundingBoxLeft):-Math.round((metrics.Anton[letter]?.[3]||0)*em);
 // The browser probe measures nested path geometry; these fixtures supply bounds in Node.
-vm.runInContext("for(const [id,x,y,w,h] of [['s3h',26,37.64014434814453,644.9999389648438,626.6893310546875],['v9',0,0,931,90],['v4',0,0,753,89],['d',12,17,88,86]])markBounds.set(id,{x,y,width:w,height:h})",context);
+vm.runInContext("for(const [id,x,y,w,h] of [['s3h',26,37.64014434814453,644.9999389648438,626.6893310546875],['oneline',0,0,799,89],['v4',0,0,753,89],['d',12,17,88,86]])markBounds.set(id,{x,y,width:w,height:h})",context);
 return context;
 }
 module.exports={artworkContext};

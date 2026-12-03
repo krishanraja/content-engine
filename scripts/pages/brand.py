@@ -41,7 +41,7 @@ AUTHOR = 'Krish Raja'
 # /brand/*.png files with v5, so they are never fetched again.
 V5 = ROOT / 'assets' / 'brand' / 'makeyourmindup' / 'v5'
 LOCAL = {
-    'masthead': V5 / 'v9.svg',
+    'masthead': V5 / 'oneline.svg',
     'mark': V5 / 'd-face-off.svg',
     'wordmark': V5 / 'v4.svg',
 }
