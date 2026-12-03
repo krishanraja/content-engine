@@ -136,5 +136,7 @@ export function resolveMotion(motion: EngineMotion | undefined): MotionProfile |
   if (motion.profile) return clampToFloor(motion.profile)
   if (Object.hasOwn(MOTION_PROFILES, motion.style)) return clampToFloor(MOTION_PROFILES[motion.style]!)
   if (NEEDS_DEVICE.includes(motion.style)) return undefined
+  // A Creago style draws its own plates on the Creago home computer; the frame around them keeps the house motion.
+  if (motion.renderer === 'creago') return undefined
   throw new Error(`ve: unknown motion style ${motion.style}`)
 }

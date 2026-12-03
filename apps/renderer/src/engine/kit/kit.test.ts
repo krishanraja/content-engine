@@ -94,6 +94,8 @@ describe('motion style profiles', () => {
     expect(EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'creago', creago_id: 'C023' })).toEqual({ style: 'creago-c023', renderer: 'creago', creago_id: 'C023' })
     expect(() => EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'runway' })).toThrow()
     expect(() => EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'creago', creago_id: 'c023' })).toThrow()
+    expect(resolveMotion({ style: 'creago-c023', renderer: 'creago', creago_id: 'C023' })).toBeUndefined()
+    expect(() => resolveMotion({ style: 'creago-c023' })).toThrow(/unknown motion style/)
   })
 
   it.each(Object.entries(MOTION_PROFILES))('%s parses and sits inside the signed floor', (id, profile) => {
