@@ -206,12 +206,19 @@ const SERMON = /\b(you should|we should|you must|we must|need to|leaders|the les
 export function hubQuestion(raw: unknown): string | null {
   if (typeof raw !== 'string') return null
   const q = raw.trim().replace(/\s+/g, ' ')
-  if (!q || q.length > 160 || !q.endsWith('?') || /[\u2014\u2013!<>\n]/.test(q) || SERMON.test(q)) return null
-  for (const v of VETOES) {
-    if (v.pattern && new RegExp(v.pattern).test(q)) return null
-    if (v.words?.some(w => new RegExp('(^|[^A-Za-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z]|$)', 'i').test(q))) return null
-  }
+  if (!q || q.length > 160 || !q.endsWith('?') || !hubLineClean(q)) return null
   return q
+}
+
+/** A line the edition may print: no dash used as a dash, no exclamation mark, no markup, nothing that preaches, and no
+ *  veto from makeyourmindup's kill list. The question to sit with and the weekly cards (weekCards.ts) both use it. */
+export function hubLineClean(text: string): boolean {
+  if (/[\u2014\u2013!<>\n]/.test(text) || SERMON.test(text)) return false
+  for (const v of VETOES) {
+    if (v.pattern && new RegExp(v.pattern).test(text)) return false
+    if (v.words?.some(w => new RegExp('(^|[^A-Za-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z]|$)', 'i').test(text))) return false
+  }
+  return true
 }
 
 /** The fact rule for a hub item. The headline and dek state facts, so every claim in them is verified on the source.

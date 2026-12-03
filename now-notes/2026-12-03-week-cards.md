@@ -1,0 +1,3 @@
+Status: the daily edition writes What this week means for you (snapshot week_cards, lib/hub/weekCards.ts): one card per industry for the last seven days, from the week's story with the most to do with who gets paid or what it costs, said as what changed and, beginning "If you", what follows for the people it touches; checked against that already-checked story, screened for preaching and the kill list, carried forward and rewritten only when a story with more money in it replaces it. No share move appears on a card: no source in the edition explains one.
+Next: makeyourmindup.ai shows the cards on the phone, the desktop front page and the industry pages.
+North Star check (2026-12-03): holds.

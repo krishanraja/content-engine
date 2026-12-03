@@ -32,7 +32,10 @@ export type Snapshot = { ok: true; version: 1; generated_at: string; edition_dat
   subsectors: { key: string; label: string; line: string; story_count: number; index: Index }[];
   items: Story[]; ticker: Ticker; attention: Attention[]; pieces: CatalogueEntry[]; trends?: Trend[];
   /** A question to sit with for each of the publication's own pieces, keyed by the piece's address (pieceQuestions.ts). */
-  piece_questions?: Record<string, string> }
+  piece_questions?: Record<string, string>
+  /** What this week means for you: one card per industry for the last seven days (weekCards.ts). */
+  week_cards?: { subsector: string; story_id: string; date: string; headline: string; change: string; you: string;
+    source: string; url: string; money: number; written_on: string }[] }
 
 export async function mapLimit<T, U>(rows: T[], limit: number, fn: (row: T) => Promise<U>): Promise<U[]> {
   const output: U[] = []

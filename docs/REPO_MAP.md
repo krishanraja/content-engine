@@ -4814,6 +4814,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Funnel`
 - `const emptyFunnel = (): Funnel =>`
 - `function hubQuestion(raw: unknown): string | null`
+- `function hubLineClean(text: string): boolean`
 - `function hubFactOk(fact: FactCheck, body: string, why: string): boolean`
 - `function hubBudget(week: number | null, edition: number | null, a: { weekly_usd: number; edition_usd?: number } = HUB):…`
 - `async function writeTrendLine(lane: { key: string; label: string }, items: TrendStory[]): Promise<{ moving: string; why…`
