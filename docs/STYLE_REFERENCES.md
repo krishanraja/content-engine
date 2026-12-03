@@ -201,6 +201,10 @@ front end experience should be uniform". Creago styles are motion entries like a
   computer files a still through its `H:` mount into Inbox from My AI and reads it back by name and byte size with the
   Drive connector; the engine's library route takes only brand-kit and post paths. The project folders live in
   `.scratch/creago-stills-<date>` on that computer, never in the repository.
+- A redone still is filed beside the first one as "Style still - motion - <id> v2.jpg" (a Drive overwrite is refused) and
+  recorded from its new Drive id; the first version stays in the inbox. Krish had c011, c063 and c064 redone on
+  3 Dec 2026 ("redo c011, c063 and c064"), and c064's redo carries no verdict or figures, since a style still may not
+  state an invented claim.
 - `creago_bank.py import` writes the bank with LF line endings on every host, so an import on Windows changes only the
   Creago blocks.
 

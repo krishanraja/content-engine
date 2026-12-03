@@ -1,0 +1,3 @@
+Status: At Krish's word ("redo c011, c063 and c064") the three weakest Creago board stills were rebuilt on Lorimer and recorded in `config/ve/style-samples.json` from "Style still - motion - creago-cNNN v2.jpg" in Inbox from My AI, each read back at its byte size; the first versions stay in the inbox (a Drive overwrite was refused). creago-c011 is now a dense cut-open studio with one violet voice ribbon; creago-c063 fills the frame with a mastering console; creago-c064 no longer states a verdict: matching tanks, unitless counters, ending on a question mark.
+Next: Krish hovers the 15 Creago styles on the board and presses Yes or Not this on each still.
+North Star check (2026-12-03): holds.
