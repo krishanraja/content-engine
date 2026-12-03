@@ -96,3 +96,58 @@ class CreagoRoute(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CreagoStill(unittest.TestCase):
+    """A Creago style's board still is cut from Creago's own render of it, never a frame of his recordings, and is
+    recorded only once its home computer is set."""
+
+    def setUp(self):
+        import tempfile
+        self.dir = Path(tempfile.mkdtemp())
+        sys.path.insert(0, str(ROOT / 'scripts' / 'quick-edit'))
+        import archive
+        self.archive = archive
+        rebuilt = creago_bank.built_bank(STYLES, SNAPSHOT, True)
+        self.data = rebuilt
+        self.id = rebuilt['bank'][-1]['id']
+        self.render = self.dir / 'render.mp4'
+        self.render.write_bytes(b'fake')
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def fake_ffmpeg(self, cmd, check):
+        Path(cmd[-1]).write_bytes(self.archive.jpeg_header(540, 960))
+
+    def test_still_cuts_a_frame_and_names_it_and_lab_records_it(self):
+        from unittest.mock import patch
+        from velib import lab
+        doc = creago_bank.still(self.id, self.render, 1.5, self.dir / 'stills', data=self.data, run=self.fake_ffmpeg)
+        row = doc['stills'][0]
+        self.assertEqual((doc['source'], row['id'], row['layer']), ('creago', self.id, 'motion'))
+        jpeg = Path(row['path'])
+        samples = self.dir / 'samples.json'
+        samples.write_text(json.dumps({'motion': {}, 'stills': {}}))
+        modules = {m['id']: m for m in self.data['bank'] if m.get('layer') == 'motion'}
+        drive_id = '1' + 'a' * 32
+        with patch.object(cd, 'motion_modules', return_value=modules):
+            out = lab.record_still('motion', self.id, drive_id, jpeg, path=samples)
+            self.assertEqual(out['stills']['motion'][self.id], f'/api/board/sign-offs?file={drive_id}')
+            jpeg.write_bytes(self.archive.jpeg_header(540, 960) + b'x')  # a changed file no longer matches its sha256
+            with self.assertRaises(ValueError) as caught:
+                lab.record_still('motion', self.id, drive_id, jpeg, path=samples)
+            self.assertIn('Creago still', str(caught.exception))
+            waiting = {k: {**v, 've_route': ['creago', 'needs_host']} for k, v in modules.items()}
+        with patch.object(cd, 'motion_modules', return_value=waiting):
+            with self.assertRaises(ValueError) as caught:
+                lab.record_still('motion', self.id, drive_id, jpeg, path=samples)
+            self.assertIn('needs_host', str(caught.exception))
+
+    def test_still_refuses_a_style_waiting_on_its_host_or_a_house_style(self):
+        waiting = creago_bank.built_bank(STYLES, SNAPSHOT, False)
+        with self.assertRaises(ValueError):
+            creago_bank.still(self.id, self.render, data=waiting, out=self.dir, run=self.fake_ffmpeg)
+        with self.assertRaises(ValueError):
+            creago_bank.still('paper-cutout', self.render, data=self.data, out=self.dir, run=self.fake_ffmpeg)

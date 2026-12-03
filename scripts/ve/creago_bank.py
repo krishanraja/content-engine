@@ -4,6 +4,10 @@ the ranking, ve lint, compile and the cards treat them like every house style; o
 
   python scripts/ve/creago_bank.py import   write the curated styles of config/ve/creago-styles.json into the bank
   python scripts/ve/creago_bank.py check    fail when the bank and the snapshot (or the render host) disagree
+  python scripts/ve/creago_bank.py still <creago-cNNN> <render.mp4> [--at SECONDS]
+                                            cut the board's 540x960 still from a Creago render of that style into
+                                            .cache/ve/creago/stills, with stills.json beside it (source creago), for
+                                            python scripts/ve.py lab still --layer motion --module <id> --file <it>
 
 A Creago style renders on the one home computer that holds the Creago client (config/ve/tools.json `creago.host`;
 Krish, 2026-12-03: "Home computer"), never in a cloud container. Until a host is registered its route carries
@@ -12,8 +16,11 @@ import after the host is set clears it. Krish's verdicts and trials on an entry 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,6 +28,9 @@ ROOT = Path(__file__).resolve().parents[2]
 STYLES = ROOT / 'config' / 'style-references.json'
 SNAPSHOT = ROOT / 'config' / 've' / 'creago-styles.json'
 TOOLS = ROOT / 'config' / 've' / 'tools.json'
+STILLS = ROOT / '.cache' / 've' / 'creago' / 'stills'
+STILLS_MANIFEST = 'stills.json'
+STILL_W, STILL_H = 540, 960
 
 RENDERER = 'creago'
 NEEDS_HOST = 'needs_host'
@@ -162,6 +172,41 @@ def problems(data: dict, snapshot: dict, tools: dict) -> list[str]:
     return []
 
 
+def still(style_id: str, video: Path, at: float = 2.0, out: Path = STILLS, data: dict | None = None,
+          run=subprocess.run) -> dict:
+    """The board's still of a Creago style: one 540x960 JPEG cut from a Creago render of it (made on its home computer,
+    never a frame of his recordings), with stills.json beside it (source creago) naming the style, its Creago id and the
+    file's sha256, which ve lab still checks before it records the still. Nothing here files or commits it."""
+    data = load(STYLES) if data is None else data
+    module = next((m for m in data.get('bank') or [] if m.get('id') == style_id), None)
+    if not module or module.get('renderer') != RENDERER:
+        raise ValueError(f'{style_id} is not a Creago style in config/style-references.json')
+    if NEEDS_HOST in (module.get('ve_route') or []):
+        raise ValueError(f'{style_id} waits on its home computer: set creago.host in config/ve/tools.json and run import first')
+    video = Path(video)
+    if not video.is_file():
+        raise ValueError(f'{video}: no such render')
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    jpeg = out / f'motion-{style_id}.jpg'
+    exe = shutil.which('ffmpeg')
+    if not exe:
+        raise ValueError('ffmpeg is not on PATH')
+    run([exe, '-y', '-loglevel', 'error', '-ss', f'{at:.3f}', '-i', str(video), '-frames:v', '1',
+         '-vf', f'scale={STILL_W}:{STILL_H}:force_original_aspect_ratio=increase,crop={STILL_W}:{STILL_H}',
+         '-q:v', '3', str(jpeg)], check=True)
+    manifest = out / STILLS_MANIFEST
+    doc = load(manifest) if manifest.is_file() else {}
+    if doc.get('source') not in (None, RENDERER):
+        raise ValueError(f'{manifest} belongs to another source ({doc.get("source")}): use an empty folder')
+    rows = [r for r in doc.get('stills') or [] if not (r.get('layer') == 'motion' and r.get('id') == style_id)]
+    rows.append({'layer': 'motion', 'id': style_id, 'creago_id': module['creago_id'], 'path': str(jpeg),
+                 'sha256': hashlib.sha256(jpeg.read_bytes()).hexdigest(), 'from': video.name, 'at': at})
+    doc = {'schema': 've-lab-stills/1', 'source': RENDERER, 'stills': rows}
+    manifest.write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8')
+    return doc
+
+
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else 'check'
     text = STYLES.read_text(encoding='utf-8')
@@ -177,6 +222,11 @@ def main(argv: list[str]) -> int:
         for p in found:
             print(p)
         return 1 if found else 0
+    if cmd == 'still' and len(argv) >= 4:
+        at = float(argv[argv.index('--at') + 1]) if '--at' in argv else 2.0
+        doc = still(argv[2], Path(argv[3]), at, data=data)
+        print(next(r['path'] for r in doc['stills'] if r['id'] == argv[2]))
+        return 0
     print(__doc__)
     return 2
 

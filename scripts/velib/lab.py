@@ -596,6 +596,14 @@ def treatments() -> list[str]:
     return list(creative_direction.bank()[2])
 
 
+def _creago_module(style_id: str) -> dict | None:
+    """The bank entry of a Creago motion style (renderer creago), or None."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
+    import creative_direction  # noqa: PLC0415
+    module = creative_direction.motion_modules().get(style_id) or {}
+    return module if module.get('renderer') == creative_direction.CREAGO else None
+
+
 def record_still(layer: str, still_id: str, drive_id: str, file: Path | None = None, path: Path = STYLE_SAMPLES) -> dict:
     """One still, filed in his Drive, recorded as the picture the board shows when he hovers a look, a motion style or
     a caption style: its value the same Drive file route as a sample (/api/board/sign-offs?file=<drive id>), its Drive id
@@ -610,7 +618,11 @@ def record_still(layer: str, still_id: str, drive_id: str, file: Path | None = N
         raise ValueError(f'"{drive_id}" is not a Drive file id (the id in drive.google.com/file/d/<id>/view)')
     if layer == 'treatment' and still_id not in treatments():
         raise ValueError(f'{still_id} is not a look (config/style-references.json formats.production)')
-    if layer == 'motion' and still_id not in {look['id'] for look in looks(config()) if look['kind'] == 'style'}:
+    creago = layer == 'motion' and _creago_module(still_id)
+    if creago and 'needs_host' in (creago.get('ve_route') or []):
+        raise ValueError(f'{still_id} is drawn by Creago on its home computer, which is not set yet (ve_route needs_host): '
+                         'it has no still')
+    if layer == 'motion' and not creago and still_id not in {look['id'] for look in looks(config()) if look['kind'] == 'style'}:
         sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
         import creative_direction  # noqa: PLC0415
         module = creative_direction.motion_modules().get(still_id) or {}
@@ -637,7 +649,16 @@ def record_still(layer: str, still_id: str, drive_id: str, file: Path | None = N
         if made.get('take_sha256') or made.get('source') == 'take':
             raise ValueError(f'{file} is a frame of a take; a board still is the StyleStill cover art '
                              '(card ve-style-still-template-1), never a frame of his recordings')
-        if layer in ('motion', 'captions'):
+        if creago:
+            # A Creago style's still is cut from Creago's own render of it on its home computer (creago_bank.py still),
+            # never a frame of his recordings.
+            rows = (made.get('stills') or []) if made.get('source') == 'creago' else []
+            row = next((r for r in rows if r.get('layer') == 'motion' and r.get('id') == still_id
+                        and r.get('creago_id') == creago.get('creago_id')), None)
+            if not row or Path(str(row.get('path'))).name != file.name or sha256_file(file) != row.get('sha256'):
+                raise ValueError(f'{file} is not the Creago still of {still_id} ({STILLS_MANIFEST} beside it, source creago, '
+                                 'from python scripts/ve/creago_bank.py still)')
+        elif layer in ('motion', 'captions'):
             rows = (made.get('stills') or []) if made.get('source') == 'template' else []
             row = next((r for r in rows if r.get('layer') == layer and r.get('id') == still_id), None)
             if not row or Path(str(row.get('path'))).name != file.name or sha256_file(file) != row.get('sha256'):
