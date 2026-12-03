@@ -58,6 +58,8 @@ export type DropReason =
   // failed its own checks, the fact gate, a curation veto, below the curation bar, or the curation panel unread.
   | 'below_shortlist' | 'not_relevant' | 'not_reached' | 'unreadable' | 'write_failed'
   | 'fact_failed' | 'curation_vetoed' | 'below_bar' | 'panel_unavailable'
+  // A day too thin to print: every story it accepted is kept, never surfaced, because nobody saw it.
+  | 'edition_thin'
 
 export interface ObservationInput {
   observedOn?: string          // 'YYYY-MM-DD'; defaults to today UTC

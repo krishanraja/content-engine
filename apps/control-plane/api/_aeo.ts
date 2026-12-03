@@ -618,8 +618,6 @@ export function probeRows(packet: AeoPacket): Array<Record<string, unknown>> {
         subject_kind: packet.subject.kind,
         run_id: packet.run_id,
         query_id: q.query_id,
-        // The week this landing belongs to, so a reader can take the newest landing per (subject, week).
-        week_start: packet.week_start,
         question: pr.question,
         engine: pr.engine,
         answer_snapshot: pr.answer_snapshot.slice(0, 1800),
@@ -641,22 +639,25 @@ export function probeRows(packet: AeoPacket): Array<Record<string, unknown>> {
   return rows
 }
 
-/** The newest landing of each (subject, week, run kind). A re-land of a research week appends beside the earlier one
- *  and deletes nothing (aeo/ingest.ts), so every reader of growth_geo_probes or growth_aeo_queries that wants one
- *  reading of a week keeps only the rows of the run that landed last: the run whose rows are latest by `at` (run_at
- *  for probes, created_at for queries; the run id breaks a tie). A row with no subject, week or run is kept as it is:
- *  rows from before 3 Dec 2026 were already one landing a week, because the earlier landing was deleted. */
-export function newestLanding<T extends Record<string, unknown>>(rows: T[], at: keyof T & string): T[] {
-  const key = (r: T) => (r.subject_id && r.week_start && r.run_id) ? [r.subject_id, r.week_start, r.run_kind ?? 'research'].join('|') : null
-  const newest = new Map<string, { run: string; at: string }>()
-  for (const r of rows) {
-    const k = key(r)
-    if (!k) continue
-    const when = String(r[at] ?? ''), run = String(r.run_id)
-    const cur = newest.get(k)
-    if (!cur || when > cur.at || (when === cur.at && run > cur.run)) newest.set(k, { run, at: when })
+/** The current landing of each subject-week. A re-land of a research week appends beside the earlier one and deletes
+ *  nothing (aeo/ingest.ts), and the week's digest is upserted to point at the run that landed last. So a reader of
+ *  growth_geo_probes or growth_aeo_queries that wants one reading of a week keeps a row only when its run is a run a
+ *  digest of its subject points at now, the rule Control Center's api/_mirror.ts already reads by. It needs no new
+ *  column, so it reads the same before and after the migration. A row it cannot place is kept as it is: one with no
+ *  subject or no run, or one whose subject has no digest among `digests` (the reader did not read that far back). */
+export function currentLanding<T extends Record<string, unknown>>(rows: T[], digests: Array<Record<string, unknown>>): T[] {
+  const runs = new Map<string, Set<string>>()
+  for (const d of digests) {
+    if (!d.subject_id || !d.run_id) continue
+    const k = String(d.subject_id)
+    if (!runs.has(k)) runs.set(k, new Set())
+    runs.get(k)!.add(String(d.run_id))
   }
-  return rows.filter(r => { const k = key(r); return !k || newest.get(k)!.run === String(r.run_id) })
+  return rows.filter(r => {
+    if (!r.subject_id || !r.run_id) return true
+    const current = runs.get(String(r.subject_id))
+    return !current || current.has(String(r.run_id))
+  })
 }
 
 /** The query rows one packet writes into growth_aeo_queries. */

@@ -4,7 +4,7 @@ import { supabase } from '../_supabase.js'
 import { loadConfig, loadVoiceBlock } from '../_content.js'
 import { loadCuratedVoices } from '../_creators.js'
 import { LANE_SLUG, mondayOf } from '../_growth.js'
-import { CONTEXT_FEATURES, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, brandChecksOf, brandNamesOf, heldProducts, newestLanding, searchSignalsFor, shippedFor, subjectHostsOf, type SearchSignals } from '../_aeo.js'
+import { CONTEXT_FEATURES, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, brandChecksOf, brandNamesOf, heldProducts, currentLanding, searchSignalsFor, shippedFor, subjectHostsOf, type SearchSignals } from '../_aeo.js'
 // The room lane stays in Control Center, so its 293-line helper does not come
 // with this route for one column list. Copied deliberately, named so a drift is
 // findable: api/_room.ts CONTACT_COLUMNS in krishanraja/control-center.
@@ -134,7 +134,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const since = new Date(Date.now() - PROBE_WINDOW_DAYS * 86_400_000).toISOString()
     const weekStart = mondayOf(new Date())
 
-    const [voiceBlock, canonConfig, ratedVoices, touchpoints, striking, probes, digests, rooms, engines] = await Promise.all([
+    // A probe read since `since` can belong to a research week that began up to six days before it.
+    const landingsSince = new Date(Date.parse(since) - 7 * 86_400_000).toISOString().slice(0, 10)
+    const [voiceBlock, canonConfig, ratedVoices, touchpoints, striking, probes, digests, rooms, engines, landings] = await Promise.all([
       // Told to the OS once, on the Content side, and read here ever since.
       loadVoiceBlock().catch(() => ''),
       loadConfig(['mindmake_canon']).catch(() => ({} as Record<string, unknown>)),
@@ -152,7 +154,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .limit(50 * laneSlugs.length)
         : Promise.resolve({ data: [], error: null }),
       supabase.from('growth_geo_probes')
-        .select('id, product_slug, subject_id, subject_kind, question, engine, we_cited, competitors_cited, run_at, run_id, query_id, week_start')
+        .select('id, product_slug, subject_id, subject_kind, question, engine, we_cited, competitors_cited, run_at, run_id, query_id')
         .gte('run_at', since)
         // A verify run's probes (an off-week re-check) never stand in for a research week (brief, section I).
         .eq('run_kind', 'research')
@@ -160,7 +162,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .order('run_at', { ascending: false })
         .limit(500 * ids.length),
       supabase.from('growth_aeo_digests')
-        .select('id, subject_id, week_start, watch_list, recommendations, competitor_gap, strongest_signal')
+        .select('id, subject_id, week_start, run_id, watch_list, recommendations, competitor_gap, strongest_signal')
         .in('subject_id', ids)
         .lt('week_start', weekStart)
         .order('week_start', { ascending: false })
@@ -172,8 +174,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         : Promise.resolve({ data: [], error: null }),
       // Which ventures' growth engines Krish holds: AEO measures them and builds no kit for them (brief, B4).
       supabase.from('growth_engines').select('product_slug, role, activation_state'),
+      // Which run each subject-week's digest points at now: the current landing of a re-landed week (currentLanding).
+      supabase.from('growth_aeo_digests').select('subject_id, week_start, run_id')
+        .in('subject_id', ids).gte('week_start', landingsSince)
+        .limit(ids.length * 8),
     ])
-    for (const r of [touchpoints, striking, probes, digests, rooms, engines]) if (r.error) throw new Error(r.error.message)
+    for (const r of [touchpoints, striking, probes, digests, rooms, engines, landings]) if (r.error) throw new Error(r.error.message)
     const held = heldProducts((engines.data || []) as Row[])
 
     // The prior week's queries, one read for every subject's latest digest week.
@@ -183,13 +189,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let priorQueries: Row[] = []
     if (priorKeys.length) {
       const pq = await supabase.from('growth_aeo_queries')
-        .select('subject_id, week_start, query_id, query, demand_score, status, trend, panel, run_id, created_at')
+        .select('subject_id, week_start, query_id, query, demand_score, status, trend, panel, run_id')
         .in('subject_id', priorKeys.map(d => String(d.subject_id)))
         .in('week_start', [...new Set(priorKeys.map(d => String(d.week_start)))])
         .limit(120 * priorKeys.length)
       if (pq.error) throw new Error(pq.error.message)
-      // A re-landed week keeps both landings; the newest one is the week's reading.
-      priorQueries = newestLanding((pq.data || []) as Row[], 'created_at')
+      // A re-landed week keeps both landings; the one its digest points at is the week's reading.
+      priorQueries = currentLanding((pq.data || []) as Row[], priorKeys)
     }
     // The cited-pages sheet as AEO last sent it, its own columns only (brief,
     // section J), so the next run can say a mention was acquired or lost.
@@ -269,8 +275,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           query: r.query, current_position: r.current_position ?? null, previous_position: r.previous_position ?? null,
           search_volume: r.search_volume ?? null, priority: r.priority ?? null, last_checked_at: r.last_checked_at ?? null,
         })) : [],
-        // A re-landed week keeps both landings; only the newest is the week's reading (_aeo.ts, newestLanding).
-        probes_4w: newestLanding((probes.data || []) as Row[], 'run_at')
+        // A re-landed week keeps both landings; only the one its digest points at is the week's reading (currentLanding).
+        probes_4w: currentLanding((probes.data || []) as Row[], (landings.data || []) as Row[])
           .filter(p => p.subject_id === id || (p.subject_id == null && p.subject_kind === 'venture' && product && p.product_slug === product))
           .map(p => ({
             id: p.id, question: p.question, engine: p.engine, we_cited: !!p.we_cited,

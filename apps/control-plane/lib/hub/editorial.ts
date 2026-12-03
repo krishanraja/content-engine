@@ -11,7 +11,7 @@ import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.j
 import { readArticle } from './articles.js'
 import { readPageClaims } from '../../api/_claimReader.js'
 import { onBeat, type Candidate } from './feeds.js'
-import { HubLedger, recordHub } from './observe.js'
+import { HubLedger } from './observe.js'
 import { sectors, stocks, validSector, validTrend, trendLanes, optional, mapLimit, isoDay, type Entity, type Draft, type Trend, type TrendStory, type QuotedFact } from './types.js'
 
 type Group = { sector: string; members: Candidate[]; trend?: string }
@@ -304,7 +304,9 @@ export async function writeTrendLine(lane: { key: string; label: string }, items
   return { moving, why }
 }
 
-export type Edition = { drafts: Draft[]; trends: Trend[]; funnel?: Funnel }
+/** `ledger` is every ranked candidate with its outcome. The edition does not write it: pipeline.ts records it once the
+ *  snapshot is saved, or withdrawn when the day is too thin to print, so a surfaced row always went out. */
+export type Edition = { drafts: Draft[]; trends: Trend[]; funnel?: Funnel; ledger?: HubLedger }
 /** An edition publishes with three: the site leads with "Today, in three" and lists the rest (Ruling, Krish,
  *  2026-12-01: "Love it all"). Until then it needed eight, and none was ever stored. */
 export const MIN_ITEMS = 3, MAX_ITEMS = 12, TREND_ITEMS = 2
@@ -386,9 +388,8 @@ export async function writeEdition(rows: Candidate[], now: number = Date.now()):
       trends.push({ key: lane.key, label: lane.label, line: lane.line, moving: line?.moving ?? null, why: line?.why ?? null, items })
     }
     funnel.accepted = accepted.length
-    // The record of every ranked candidate. It never fails the edition; a failure is a count in the run ledger.
-    Object.assign(funnel, await recordHub(ledger, isoDay(now)))
     console.info('hub funnel', JSON.stringify(funnel))
-    return { drafts: accepted, trends, funnel }
+    // The record of every ranked candidate goes back with the edition; pipeline.ts writes it once the edition is saved.
+    return { drafts: accepted, trends, funnel, ledger }
   })
 }

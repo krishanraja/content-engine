@@ -3,9 +3,11 @@ import type { Candidate } from './feeds.js'
 
 // The edition's permanent record (AI observatory plan, 2026-12-03). The edition prints a dozen stories a day and,
 // until now, the hundred or so ranked candidates it turned down existed only in a log line. Every candidate the hub
-// ranked is written to trend_observations once the edition is decided: the ones it printed as surfaced, every other
-// one with the stage that turned it down and why. Nothing here calls a model: it records what the stages already
-// decided. A failure to record never fails the edition; it is counted in the run ledger (observations_failed).
+// ranked is written to trend_observations once the edition is saved (pipeline.ts): the ones it printed as surfaced,
+// every other one with the stage that turned it down and why. A day too thin to print is recorded with every
+// candidate withdrawn (`edition_thin`), because nobody saw any of it. Nothing here calls a model: it records what the
+// stages already decided. A failure to record never fails the edition; it is counted in the run ledger
+// (observations_failed).
 
 /** The stage a candidate last reached, which names the collector (hub/<stage>). */
 export type HubStage = 'shortlist' | 'relevance' | 'write' | 'fact' | 'curation' | 'trend' | 'edition'
@@ -47,11 +49,15 @@ export class HubLedger {
   get size() { return this.entries.length }
 
   /** One observation per ranked candidate. A printed story's read candidate is surfaced; the rest of its coverage
-   *  says it was a duplicate of it, so no row ever claims a human saw a page they did not. */
-  observations(day: string): ObservationInput[] {
+   *  says it was a duplicate of it, so no row ever claims a human saw a page they did not. The relevance call can
+   *  merge several ranked groups into one story, so only the group holding the read candidate has a surfaced row;
+   *  every other group of that story is a duplicate. `withdraw` turns every would-be surfaced outcome into that drop
+   *  reason, for an edition that was never printed. */
+  observations(day: string, withdraw?: DropReason): ObservationInput[] {
     const out: ObservationInput[] = []
-    for (const { group, lane, outcome } of this.entries) {
-      const shown = outcome.surfaced ? (outcome.read && group.includes(outcome.read) ? outcome.read : group[0]) : null
+    for (const { group, lane, outcome: decided } of this.entries) {
+      const outcome: HubOutcome = withdraw && decided.surfaced ? { ...decided, stage: 'edition', surfaced: false, reason: withdraw } : decided
+      const shown = outcome.surfaced && outcome.read && group.includes(outcome.read) ? outcome.read : null
       for (const c of group) {
         const surfaced = c === shown
         out.push({
@@ -78,11 +84,13 @@ export class HubLedger {
 
 export type HubRecord = { observations_written: number; observations_failed: number }
 
-/** Write the ledger. Never throws: a failure is a count, never a failed edition. */
-export async function recordHub(ledger: HubLedger, day: string, write = recordObservations): Promise<HubRecord> {
+/** Write the ledger. Never throws: a failure is a count, never a failed edition. Called once the edition is saved, or
+ *  with `withdraw` when it will not be printed, so no row says a human saw a story that never went out. */
+export async function recordHub(ledger: HubLedger, day: string, opts: { withdraw?: DropReason; write?: typeof recordObservations } = {}): Promise<HubRecord> {
+  const write = opts.write ?? recordObservations
   let rows: ObservationInput[] = []
   try {
-    rows = ledger.observations(day)
+    rows = ledger.observations(day, opts.withdraw)
     if (!rows.length) return { observations_written: 0, observations_failed: 0 }
     const result = await write(rows)
     if (!result.ok) console.warn('hub observations not recorded:', result.reason)
