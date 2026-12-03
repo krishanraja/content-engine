@@ -83,10 +83,11 @@ def load(path=FLOOR):
 
 def derive_makers(doc, path=MAKERS):
     """Add the makers config/floor-makers.json selects from the floor (the book's, from 3 Dec 2026), in place. Each is
-    only standards already on the floor, by id, with the records they cite: it invents nothing, and a maker the
-    Rejections engine writes under the same name wins. A listed standard a rebuild re-hashed or a ruling retired is
-    skipped and kept in the entry's `missing`, so the read can name it. Applied when a maker is read, never by --check
-    or another reader of the floor."""
+    only standards already on the floor, kept by id and by their exact words, with the records they cite: it invents
+    nothing, and a maker the Rejections engine writes under the same name wins. A standard a rebuild re-hashed with its
+    words unchanged is found by its words, in a format the maker draws from; one whose words changed, or that a ruling
+    retired, is skipped and kept in the entry's `missing`, so the read can name it. Applied when a maker is read, never
+    by --check or another reader of the floor."""
     path = Path(path)
     if doc is None or not path.is_file():
         return doc
@@ -94,8 +95,20 @@ def derive_makers(doc, path=MAKERS):
     for fmt, m in (spec.get('makers') or {}).items():
         if fmt in doc['formats']:
             continue
-        listed = list(m.get('standards') or [])
-        on = [ref for ref in listed if ref in doc['standards']]
+        sources = set(m.get('from') or [])
+        by_words = {}
+        for ref, s in doc['standards'].items():
+            if sources & set(s.get('formats') or []):
+                by_words.setdefault(s.get('never_beneath'), ref)
+        on, missing = [], []
+        for item in m.get('standards') or []:
+            ref, words = (item.get('id'), item.get('words')) if isinstance(item, dict) else (item, None)
+            found = ref if ref in doc['standards'] and (words is None or doc['standards'][ref].get('never_beneath') == words) \
+                else by_words.get(words) if words else None
+            if found and found not in on:
+                on.append(found)
+            elif not found:
+                missing.append(ref)
         records = []
         for ref in on:
             for rec in doc['standards'][ref].get('records') or []:
@@ -107,7 +120,7 @@ def derive_makers(doc, path=MAKERS):
             'draft': [ref for ref in on if doc['standards'][ref].get('standing') == 'draft'],
             'rejected': records,
             'derived': {'from': list(m.get('from') or []), 'note': m.get('note', ''), 'groups_note': m.get('groups_note', ''),
-                        'missing': [ref for ref in listed if ref not in doc['standards']]},
+                        'curated_against': m.get('curated_against'), 'missing': missing},
         }
     return doc
 

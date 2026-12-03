@@ -1,7 +1,7 @@
 {
   "_about": [
     "Makers this repository reads from the rejection floor that the Rejections engine (krishanraja/taste-engine) does not write yet. config/rejection-floor.json is never edited by hand; a maker here is only a selection of standards already on that floor, by id, with the records they cite. It invents no standard and no rejection: Krish made every one of them about another format. scripts/floor.py applies this file when a session reads a maker (--format, --formats, the summary), never to --check or to any other reader of the floor. A maker the engine writes itself, under the same name, wins and this entry is ignored.",
-    "A standard here that a rebuild re-hashed or a ruling retired is skipped and named when the maker is read, so a session re-curates it; nothing fails."
+    "Each standard is kept by its id and its exact words (never_beneath, as the floor reads after Krish's rulings). A rebuild that re-hashes a standard without changing its words still finds it by its words, in a format this maker draws from; one whose words changed, or that a ruling retired, is skipped and named when the maker is read, so a session re-curates it, and nothing fails. curated_against is the floor version the list was last checked against: tests/floor_book_test.py holds every entry to that floor exactly."
   ],
   "makers": {
     "book": {
@@ -13,35 +13,112 @@
       ],
       "note": "Ruling (Krish, 2026-12-03): the book is the one ruled exception to Make Your Mind Up's no-name rule, under his byline in its own section of makeyourmindup.ai. He has rejected nothing in a book yet, so this floor starts as the standards he set for articles and scripts that hold for any long-form prose in his voice: plain, unambiguous words a 12 year old can follow, prose that never reads as AI-written, no 'Not X, Y' in either order, analogies whole and true, no hedging disclaimers, no copy stripped of its meaning, jokes kept sharp, chapter titles that say who did what, openings that hook on the reader's world. Left out on purpose: anything about video, voice, cards, cuts, captions, a call to action, an article's length or register, predictions and scores, and the series opener. A rejection he makes of a chapter goes to his taste ledger as usual and, once the engine writes a book maker, that maker replaces this one.",
       "groups_note": "These groups were decided for articles and scripts. Where a group's words are about that format itself (an article's register, keeping analogies for the spoken cut, never naming Krish, a script being only the words he will say), they do not bind the book, which carries his byline (Ruling, Krish, 2026-12-03); the rest of each group's words, and every standard below, hold.",
+      "curated_against": "875419ab1ca3b9e288f27ccc4154fb19",
       "standards": [
-        "s2239d0e0bc",
-        "s40aaded355",
-        "s01c87d074d",
-        "s351da09852",
-        "s6753bc0997",
-        "s81a2b228d6",
-        "s826d2652cd",
-        "sa8c009ea56",
-        "sd0985cdcd0",
-        "sd5635dd708",
-        "sfd229e2dcf",
-        "s8aa6b0491d",
-        "sbffad006a8",
-        "sf71f5d1cbe",
-        "sb4ce7304e0",
-        "s0236f71faa",
-        "s04b3c6c26e",
-        "s1db4701a44",
-        "s455d3850f5",
-        "s9050e10cd3",
-        "s9a2bdf2349",
-        "sb5acb3d7cf",
-        "scb71b1f946",
-        "sd5b5e78754",
-        "sdba9011485",
-        "s9202ead00b",
-        "sabf7a2777b",
-        "sc867508545"
+        {
+          "id": "s2239d0e0bc",
+          "words": "Never use clever or ambiguous wording that can be misread; always say plainly who did what and what happens next."
+        },
+        {
+          "id": "s40aaded355",
+          "words": "Never let article prose read as AI-generated; always write it with Krish's natural humanisms and contractions."
+        },
+        {
+          "id": "s01c87d074d",
+          "words": "Never mix parts of two different analogies that don't belong together; if an analogy is used, keep it whole and consistent."
+        },
+        {
+          "id": "s351da09852",
+          "words": "Never pad the piece with disclaimers about not having tested something; always write it as a confident insider deep dive built on sourced material."
+        },
+        {
+          "id": "s6753bc0997",
+          "words": "Never use a vague or confusing stand-in term when a precise, clear term exists; always name the thing plainly."
+        },
+        {
+          "id": "s81a2b228d6",
+          "words": "Never open a piece by framing a new AI tool with doomsaying."
+        },
+        {
+          "id": "s826d2652cd",
+          "words": "Never use the 'Not X, Y' or 'Y, not X' construction anywhere in article copy."
+        },
+        {
+          "id": "sa8c009ea56",
+          "words": "Never mix parts of two different analogies that don't belong together; if an analogy is used, keep it whole and consistent."
+        },
+        {
+          "id": "sd0985cdcd0",
+          "words": "Never phrase a title so that it can be misread about who did what or when; always state the relationship between the named entities plainly and correctly."
+        },
+        {
+          "id": "sd5635dd708",
+          "words": "Always open on the real-world consequence for the reader, never on the writer's own forced opinion."
+        },
+        {
+          "id": "sfd229e2dcf",
+          "words": "Never present raw benchmark numbers without translating them into a plain comparison the viewer can picture."
+        },
+        {
+          "id": "s8aa6b0491d",
+          "words": "Never use clever or ambiguous wording that can be misread; always say plainly who did what and what happens next."
+        },
+        {
+          "id": "sbffad006a8",
+          "words": "Always give video scripts personality and opinion through dry wit, sarcasm, exaggeration or analogy, never flat factual delivery."
+        },
+        {
+          "id": "sf71f5d1cbe",
+          "words": "Never open a long-form script by previewing the parts of the story to come; always let the narrative start directly in the scene and unfold end-to-end."
+        },
+        {
+          "id": "sb4ce7304e0",
+          "words": "Never let article prose read as AI-generated; always pass it through a sounds-like-Krish edit with contractions and humanisms until it stops flagging as AI-written."
+        },
+        {
+          "id": "sea07160e89",
+          "words": "Never use an analogy whose parts don't match how they're actually used in reality; always verify each analogy element is accurate before using it."
+        },
+        {
+          "id": "s1db4701a44",
+          "words": "Never let jokes run long or fall flat; always keep humor sharp, concise, and genuinely funny."
+        },
+        {
+          "id": "s99c54370cd",
+          "words": "Never use clever or ambiguous words that can be misread; always choose crystal-clear terms anyone can understand immediately."
+        },
+        {
+          "id": "s9050e10cd3",
+          "words": "Never use vague or smart-arse copy that obscures its own meaning; always state what the copy means in plain terms."
+        },
+        {
+          "id": "s9a2bdf2349",
+          "words": "Never hedge a piece with repeated disclaimers that you haven't personally tested the product; always write it as a confident insider deep dive built on verified sources."
+        },
+        {
+          "id": "scb71b1f946",
+          "words": "Never strip copy down until it loses substance; always keep enough words to retain the full meaning and detail."
+        },
+        {
+          "id": "s6e5f88f22d",
+          "words": "Never use the 'Not X, Y' construction in article copy; always write direct, natural sentences instead."
+        },
+        {
+          "id": "sdba9011485",
+          "words": "Never write a title with vague placeholder words like 'they'; always make titles clear and specific about the claim."
+        },
+        {
+          "id": "s9202ead00b",
+          "words": "Never leave scripts complex with raw jargon, statistics, or legal detail that a 12-year-old couldn't follow; always simplify to plain comparisons anyone can grasp instantly."
+        },
+        {
+          "id": "sabf7a2777b",
+          "words": "Never use clever or ambiguous words that can be misread; always choose crystal-clear terms anyone can understand immediately."
+        },
+        {
+          "id": "sc867508545",
+          "words": "Never open a script with a flat factual statement that fails to hook; always start with a strong, hooking opening line."
+        }
       ]
     }
   }
