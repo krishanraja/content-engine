@@ -150,6 +150,15 @@ never copied into this library: the mirror keeps to Make Your Mind Up and skips 
 address or a phone number. `scripts/recover_research.py` files a recovered document naming exactly one other venture on
 its shelf.
 
+**The book's shelf (Rulings, Krish, 2026-12-03).** The book krishanraja/ghostwriter writes is Make Your Mind Up's, the
+one ruled exception to its no-name rule, in its own section; its research has no piece, so it goes on a registered
+research shelf apart from any venture: scope `shelf:book` (`POST /api/content-ideas/store?op=text` with `shelf: 'book'`,
+searched with `GET /api/research-library/find?shelf=book`). The registry is the `research_shelves` table, one row per
+shelf with the repository that owns it. Same door and refusals as a venture shelf, never copied into this library, never
+in Make Your Mind Up's search. The table and the scope arrive with migration `20261230090000_research_book_shelf.sql`,
+written in this repository and applied only by Krish's say-so; until it is applied every `shelf` write and search is
+refused, never filed or searched loose. Control Center's `find_research` and `add_piece_material` pass no `shelf` yet.
+
 | Inside the library | Found by | What it holds |
 |---|---|---|
 | `00 Index`, a Google Sheet | its ID, `1UejePwOc_6abqX1A3TrKXDZxej4C1OOvwVM3K3C29lo` | One row per document copied in: week, day, piece, series, kind, title, date added, Drive link, sha256, version, who added it, piece id and material id. One row per material: the sweep adds a row for each new copy and removes any later row for a material already listed. |

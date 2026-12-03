@@ -71,6 +71,33 @@ describe('finding research the store already holds', () => {
     expect(res.body).toMatchObject({ ok: true, venture: 'mindmake', shelf_size: 0, count: 0, hits: [] })
   })
 
+  it('takes one research shelf, the book\'s, never beside a venture (Rulings, Krish, 2026-12-03)', () => {
+    expect(parseFindQuery({ q: 'thinking', shelf: 'Book' })).toEqual({ q: 'thinking', limit: 10, ...NONE, shelf: 'book' })
+    for (const bad of [{ shelf: 'the book' }, { shelf: 'book', venture: 'mindmake' }]) expect(parseFindQuery({ q: 'thinking', ...bad })).toBeNull()
+  })
+
+  it('asks the shelf\'s own functions, says an unknown shelf, and never answers a shelf from Make Your Mind Up\'s pieces', async () => {
+    const calls: Array<{ fn: string; args: Record<string, unknown> }> = []
+    const shelfDb = (size: unknown, findError = false) => ({ rpc: (async (fn: string, args: Record<string, unknown>) => {
+      calls.push({ fn, args })
+      if (fn === 'research_size_of_shelf') return { data: size, error: null }
+      if (fn === 'research_find_on_shelf') return findError ? { data: null, error: { message: 'does not exist' } } : { data: [{ ...HIT, scope: 'shelf:book', piece_id: null }], error: null }
+      return { data: [HIT], error: null }
+    }) as Rpc })
+    const res = await call(createFindHandler(async () => shelfDb(3)), { q: 'thinking', shelf: 'book', kinds: 'research' })
+    expect(calls).toEqual([
+      { fn: 'research_find_on_shelf', args: { p_query: 'thinking', p_limit: 10, p_since: null, p_kinds: ['research'], p_fresh: null, p_shelf: 'book' } },
+      { fn: 'research_size_of_shelf', args: { p_shelf: 'book' } },
+    ])
+    expect(res.body).toMatchObject({ ok: true, venture: null, shelf: 'book', shelf_size: 3, count: 1 })
+    expect(res.body.hits[0]).toMatchObject({ scope: 'shelf:book', venture: null })
+    expect((await call(createFindHandler(async () => shelfDb(null)), { q: 'thinking', shelf: 'novel' })).body).toEqual({ ok: false, error: 'unknown_shelf', shelf: 'novel' })
+    calls.length = 0
+    const before = await call(createFindHandler(async () => shelfDb(null, true)), { q: 'thinking', shelf: 'book' })
+    expect(before.statusCode).toBe(503)
+    expect(calls.some(c => c.fn === 'research_find')).toBe(false)
+  })
+
   it('refuses without the engine key, a bad query or another method, and says so when the index is down', async () => {
     const handler = createFindHandler(async () => db(() => ({ data: null, error: { message: 'down' } })))
     expect((await call(handler, { q: 'oracle' }, false)).statusCode).toBe(401)

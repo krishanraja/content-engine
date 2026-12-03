@@ -21,6 +21,9 @@ import { DECISIONS_RULE } from '../board/_decisions.js'
 //   POST op=text or op=link with { venture: <slug> } in place of a piece or a day: another venture's research shelf
 //        (I-30), store only, never copied to the Drive library; refused for publication, an unknown or inactive slug, and
 //        a text holding a key, an email address or a phone number (api/_pieceStore.ts, shelfRefusal)
+//   POST op=text or op=link with { shelf: <slug> } in place of a piece, a day or a venture: a registered research shelf
+//        apart from any venture (the book's, 'book', krishanraja/ghostwriter; Rulings, Krish, 2026-12-03), the same
+//        door and refusals, and an unknown or inactive slug refused (migration 20261230090000_research_book_shelf.sql)
 //   POST /api/content-ideas/store?op=upload-url  { piece_id | week+day, name, sha256, bytes }   then PUT the bytes, then:
 //   POST /api/content-ideas/store?op=confirm     { the same, title?, kind?, role?, note?, session_id?, material_key? }
 //   POST /api/content-ideas/store?op=archive     { id, reason? }   archived, never deleted
@@ -69,8 +72,8 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
   /** A research link's words, filed beside it as research text and copied to the library; never throws. */
   const researchText = async (db: StoreDb, body: Record<string, unknown>, bearer: boolean, by: string): Promise<Record<string, unknown> | null> => {
     const url = typeof body.url === 'string' ? body.url.trim() : ''
-    // A venture's shelf is never copied to his library (I-30), so its links are not read here either.
-    if (!isResearchLink(body) || !driveFileIdOf(url) || !readLink || body.venture) return null
+    // A venture's shelf or a research shelf is never copied to his library (I-30), so its links are not read here either.
+    if (!isResearchLink(body) || !driveFileIdOf(url) || !readLink || body.venture || body.shelf) return null
     try {
       const reader = await readLink()
       if (!reader) return { state: 'later', why: 'no_drive' }

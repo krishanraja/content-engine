@@ -18,6 +18,11 @@ import { guardEngine } from '../_auth.js'
 // kinds=research,corpus,note,paste (any of), fresh=1 (added in the last 90 days) or fresh=0 (older), venture=<slug>
 // (another venture's own shelf, I-30; absent or publication is Make Your Mind Up's). The answer says what it searched
 // and shelf_size, how many research items that shelf holds, so an empty shelf reads differently from no match.
+//
+// shelf=<slug> searches one registered research shelf instead (the book's, 'book', krishanraja/ghostwriter; Rulings,
+// Krish, 2026-12-03), never beside a venture. It goes to research_find_on_shelf and research_size_of_shelf (migration
+// 20261230090000_research_book_shelf.sql); an unknown or inactive shelf answers 404 unknown_shelf, and a shelf search
+// never falls back to Make Your Mind Up's: before that migration is applied it says the index is unavailable.
 
 export const FIND_KINDS = ['research', 'corpus', 'note', 'paste'] as const
 export const FRESH_DAYS = 90
@@ -25,7 +30,7 @@ const VENTURE = /^[a-z][a-z0-9_]{1,40}$/
 
 const freshOf = (at: unknown) => typeof at === 'string' && Date.now() - Date.parse(at) <= FRESH_DAYS * 86_400_000
 
-export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null }
+export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null; shelf?: string }
 
 export const FIND_LIMIT_DEFAULT = 10
 export const FIND_LIMIT_MAX = 50
@@ -98,6 +103,13 @@ export function parseFindQuery(query: unknown): FindQuery | null {
     venture = rawVenture.trim().toLowerCase()
     if (venture === 'publication') venture = null
   }
+  const rawShelf = first(raw.shelf)
+  if (rawShelf !== undefined && rawShelf !== '') {
+    if (typeof rawShelf !== 'string' || !VENTURE.test(rawShelf.trim().toLowerCase())) return null
+    // One shelf at a time: a research shelf is never searched beside a venture's.
+    if (rawVenture !== undefined && rawVenture !== '') return null
+    return { q: text, limit, since, kinds, fresh, venture, shelf: rawShelf.trim().toLowerCase() }
+  }
   return { q: text, limit, since, kinds, fresh, venture }
 }
 
@@ -108,7 +120,20 @@ export function createFindHandler(getDb: () => Promise<Db>) {
     const parsed = parseFindQuery(req.query)
     if (!parsed) return res.status(400).json({ ok: false, error: 'invalid_query' })
     const db = await getDb()
-    const { q, limit, since, kinds, fresh, venture } = parsed
+    const { q, limit, since, kinds, fresh, venture, shelf } = parsed
+    if (shelf) {
+      const [found, size] = await Promise.all([
+        db.rpc('research_find_on_shelf', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, p_shelf: shelf }),
+        db.rpc('research_size_of_shelf', { p_shelf: shelf }),
+      ])
+      if (found.error || size.error || !Array.isArray(found.data)) return res.status(503).json({ ok: false, error: 'research_index_unavailable' })
+      if (size.data === null || size.data === undefined) return res.status(404).json({ ok: false, error: 'unknown_shelf', shelf })
+      const hits = (found.data as FindHit[]).map((h) => ({ ...h, rank: Number(h.rank), bytes: Number(h.bytes), venture: null, fresh: Boolean(h.fresh) }))
+      return res.status(200).json({
+        ok: true, q, venture: null, shelf, searched: { since, kinds, fresh, fresh_days: FRESH_DAYS },
+        shelf_size: Number(size.data), count: hits.length, hits,
+      })
+    }
     const [found, size] = await Promise.all([
       db.rpc('research_find', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, p_venture: venture }),
       db.rpc('research_shelf_size', { p_venture: venture }),

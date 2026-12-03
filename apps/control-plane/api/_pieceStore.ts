@@ -217,6 +217,23 @@ export function ventureOf(body: Body): string | null {
   return v
 }
 
+// ── research shelves (Rulings, Krish, 2026-12-03) ─────────────────────────────────────────────────────────────────────
+//
+// A registered research shelf apart from any venture: the book's (`shelf: 'book'`, krishanraja/ghostwriter), whose
+// venture is Make Your Mind Up's own but whose research never sits on a piece. Same door and same refusals as a venture
+// shelf; scope shelf:<slug>. The database checks the slug against research_shelves (active only) and refuses it beside a
+// piece, a day or a venture (migration 20261230090000_research_book_shelf.sql); until that migration is applied, every
+// shelf write is refused there, never filed loose.
+
+/** The research shelf a write names, or null when it names none; refuses a malformed slug or one mixed with anything else. */
+export function shelfOf(body: Body): string | null {
+  if (body.shelf === undefined || body.shelf === null || body.shelf === '') return null
+  const s = typeof body.shelf === 'string' ? body.shelf.trim().toLowerCase() : ''
+  if (!VENTURE_SLUG.test(s)) throw new StoreError(400, 'invalid_shelf')
+  if (body.piece_id || body.piece || body.week || body.day || body.venture) throw new StoreError(400, 'shelf_and_piece')
+  return s
+}
+
 async function put(db: StoreDb, p: Body): Promise<Body> {
   const r = await call<Body>(db, 'board_material_put', { p })
   if (!r || r.ok !== true) refused(r || {})
@@ -286,8 +303,10 @@ export async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body
 /** A text or a link on a piece or a day. A piece's text up to WORKING_SET_MAX (and any link) also joins the working set
  *  every writer grounds on; the capture trigger files it in the store in the same write. Everything else is the store's alone. */
 export async function addText(db: StoreDb, body: Body, bearer: boolean, by: string): Promise<Body> {
+  const shelf = shelfOf(body)
+  if (shelf) return addToShelf(db, { shelf }, body, bearer, by)
   const venture = ventureOf(body)
-  if (venture) return addToShelf(db, venture, body, bearer, by)
+  if (venture) return addToShelf(db, { venture }, body, bearer, by)
   const isLink = body.op === 'link' || (typeof body.url === 'string' && !body.content)
   const base = materialBase(body, isLink ? 'link' : 'corpus')
   const source = sourceOf(bearer, body)
@@ -328,8 +347,8 @@ export async function addText(db: StoreDb, body: Body, bearer: boolean, by: stri
   return { ...stored, working_set: 'store_only' }
 }
 
-/** A text or a link on a venture's shelf: the store alone (no piece, no working set, no Drive copy). */
-async function addToShelf(db: StoreDb, venture: string, body: Body, bearer: boolean, by: string): Promise<Body> {
+/** A text or a link on a venture's shelf or a research shelf: the store alone (no piece, no working set, no Drive copy). */
+async function addToShelf(db: StoreDb, on: { venture: string } | { shelf: string }, body: Body, bearer: boolean, by: string): Promise<Body> {
   const isLink = body.op === 'link' || (typeof body.url === 'string' && !body.content)
   const kind = (MATERIAL_KINDS as readonly string[]).includes(String(body.kind)) ? body.kind as MaterialKind : isLink ? 'link' : 'research'
   const role = str(body.role, 41)
@@ -348,11 +367,11 @@ async function addToShelf(db: StoreDb, venture: string, body: Body, bearer: bool
   const why = shelfRefusal(isLink ? url : content, title, note)
   if (why) throw new StoreError(422, why)
   const stored = await put(db, {
-    venture, material_key: str(body.material_key, 200), ...(base !== null ? { base_version: base } : {}),
+    ...on, material_key: str(body.material_key, 200), ...(base !== null ? { base_version: base } : {}),
     storage: isLink ? 'link' : 'text', content: isLink ? null : content, url: isLink ? url : null, kind, role, title, note,
     source: sourceOf(bearer, body), source_ref: str(body.source_ref, 500), added_by: by, session_id: session,
   })
-  return { ...stored, working_set: 'store_only', shelf: `venture:${venture}` }
+  return { ...stored, working_set: 'store_only', shelf: 'shelf' in on ? `shelf:${on.shelf}` : `venture:${on.venture}` }
 }
 
 /** A file's extension and the type the library allows for it, or a refusal. */

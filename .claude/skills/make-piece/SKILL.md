@@ -262,6 +262,10 @@ signed lock's His close; with no lock, the question goes on the day's tab.
 **A longer long cut** (TWO_CUTS; Ruling, Krish, 2026-11-14: "lift if worth it"): only through `config/long-cuts.json`;
 read `.agents/skills/make-piece/references/long-cut.md`.
 
+**Who writes** (Ruling, Krish, 2026-12-03): `config/ghostwriter.json` `scripts_writer`. `content-engine`, the default,
+is this session; `ghostwriter` hands it the lock and takes the words back, every gate below unchanged:
+`.agents/skills/make-piece/references/ghostwriter.md`.
+
 1. **Write each script opening straight on the hook and closing on its last line.**
    Krish, 2026-10-21: "we need to cut that opening line from every content
    piece moving forward and just launch straight in to "I put GrokBot and

@@ -206,8 +206,8 @@ const isDate = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{
 /** Is this material research the library keeps a copy of? */
 export function inLibrary(m: Pick<StoredMaterial, 'kind' | 'role' | 'storage' | 'archived_at' | 'bytes'> & { scope?: string | null }): boolean {
   if (m.archived_at) return false
-  // Another venture's shelf (I-30) never reaches Make Your Mind Up's Drive library.
-  if (typeof m.scope === 'string' && m.scope.startsWith('venture:')) return false
+  // Another venture's shelf (I-30) and a research shelf (the book's, 3 Dec 2026) never reach Make Your Mind Up's Drive library.
+  if (typeof m.scope === 'string' && (m.scope.startsWith('venture:') || m.scope.startsWith('shelf:'))) return false
   if (m.storage !== 'text' && m.storage !== 'bucket') return false
   if (!(Number(m.bytes) >= 0) || Number(m.bytes) > MIRROR_FILE_MAX) return false
   return (LIBRARY_KINDS as readonly string[]).includes(m.kind) || (LIBRARY_ROLES as readonly string[]).includes(String(m.role || ''))

@@ -1586,6 +1586,7 @@ The YouTube title and description for a piece's video, and the title and
 - `const VENTURE_SLUG`
 - `function shelfRefusal(...texts: Array<string | null | undefined>): 'holds_a_secret' | 'holds_an_email_address' | 'holds…`
 - `function ventureOf(body: Body): string | null`
+- `function shelfOf(body: Body): string | null`
 - `async function addToWorkingSet(db: StoreDb, pieceId: string, material: Material, tries = 6): Promise<{ ok: true; materi…`
 - `async function removeFromWorkingSet(db: StoreDb, pieceId: string, materialId: string, tries = 6): Promise<{ ok: true; m…`
 - `async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body) => Body, tries = 6): Promise<{ ok: true; met…`

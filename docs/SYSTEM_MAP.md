@@ -49,6 +49,7 @@ happen is a fleet defect, reported to the internal auditor by the cycle's own au
 | Higgsfield | before a generation, the generator's own cost estimate and recipe, saved for the piece (`s7-higgsfield-estimate`), then Control Center's reservation and settlement, all required once a generation is named | `.agents/skills/produce-video` |
 | makeyourmindup | the kill list (pinned in `vendor/makeyourmindup/kill-list/`, its drift checked against upstream) and the publication catalogue | `krishanraja/makeyourmindup` |
 | inspirationhouse | the daily Inspiration House run that turns Krish's feedback into cues (`feedback_cues`); the Rejections engine that writes `config/rejection-floor.json` is krishanraja/taste-engine's since 30 Nov 2026 (the file's `_about`); its runs share the run ledger as the `taste_*` jobs | `krishanraja/inspirationhouse` |
+| ghostwriter | the one engine that writes in Krish's first person: the book, his Mindmake talks, and (once switched over) the Make Your Mind Up scripts the Scripts step asks it for; it drafts and never publishes, presses or sends ("Who writes what", below) | `krishanraja/ghostwriter`, `config/ghostwriter.json` |
 | teleprompter.com | the scripts Krish reads on camera, sent once he approves their exact words | his account, through the Teleprompter connector or the engine's server |
 | n8n (Cleo) | sourcing and distribution arms, including the content factory that turns a draft into a Google Doc | n8n Cloud, called by `save-draft` and `briefs/[week]/push` |
 | Upstream feeds | the CTRL headline pool, Perplexity, Exa, Brave, NewsAPI, Apify, GitHub, the AEO engine | called by the collectors |
@@ -134,6 +135,23 @@ The board's gate (`scripts/post-pack/board_feed.py gate`, codes in `idea_checks.
 scores from the rubric's `from` date: `story`, `story_floor`, `wildcard`, `off_beat` and `carousel_format`, and the
 cycle's own `touch` code for a required touch missing. The engine's proof is a blind A/B against the old boards
 (`docs/plans/proofs/2026-11-26-story-engine-v5/PROTOCOL.md`).
+
+## Who writes what (Rulings, Krish, 2026-12-03)
+
+- **The scripts.** Ruling 10: ghostwriter (`krishanraja/ghostwriter`) becomes the script writer, and make-piece's
+  Scripts step calls it; krish-voice moves from writer to final-prose validator (that routing-contract change belongs
+  to ai-harness). The switch-over happens only after one ghostwriter script passes every content-engine gate and Krish
+  approves it. Until then `config/ghostwriter.json` `scripts_writer` stays `content-engine` and this repository's Scripts
+  step writes, as it always has. Switched or not, this repository keeps every gate it runs (the story check, the humour
+  read, the teaching check, the kill list and copy lint, the three fresh readers, the tone floor), Krish's Approve
+  scripts press and the Teleprompter send; ghostwriter never writes to Teleprompter, the board or the piece. The
+  procedure: `.agents/skills/make-piece/references/ghostwriter.md`.
+- **The book.** Ruling 6: the book is the one ruled exception to Make Your Mind Up's no-name rule. It carries his byline
+  in its own section of makeyourmindup.ai; every other piece of Make Your Mind Up editorial still never names him, and
+  the kill list's `personal_name` veto holds everywhere else. ghostwriter writes it; its research goes on its own shelf,
+  `shelf:book`, apart from the pieces (`docs/DRIVE.md`, "The book's shelf"); its rejection floor is
+  `python3 scripts/floor.py --format book` (`config/floor-makers.json`), the standards he set for articles and scripts
+  that hold for any long-form prose in his voice, until the Rejections engine writes a book maker of its own.
 
 ## The production cycle: one registry, eleven stages
 
