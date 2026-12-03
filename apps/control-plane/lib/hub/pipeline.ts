@@ -9,6 +9,7 @@ import { buildMarkets } from './markets.js'
 import { chooseImage, wikiClient } from './wiki.js'
 import { isoDay, sectors, optional, type Attention, type Snapshot } from './types.js'
 import { pieceQuestions } from './pieceQuestions.js'
+import { weekCards } from './weekCards.js'
 import { meterScope, OWN_ALLOWANCES } from '../../api/_meter.js'
 
 type Mode = 'daily' | 'prices'
@@ -58,8 +59,12 @@ export async function refresh(mode: Mode, now: number) {
     // Each of the publication's own pieces carries a question to sit with, written once and carried forward.
     const piece_questions = await optional('piece questions', previous?.piece_questions ?? {},
       () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => pieceQuestions(previous?.piece_questions)))
+    // What this week means for you: a card per industry, carried forward and rewritten only when a story with more to
+    // do with money replaces it (weekCards.ts; Krish, 2026-12-03).
+    const week_cards = await optional('week cards', previous?.week_cards ?? [],
+      () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => weekCards(items, previous?.week_cards, date)))
     const fallback = buildMarkets(now,[],{})
-    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends, piece_questions,
+    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends, piece_questions, week_cards,
       ticker: market?.ticker ?? previous?.ticker ?? fallback.ticker,
       subsectors: sectors.map(({ key,label,line }) => ({ key,label,line,story_count: items.filter(i => i.subsector === key).length,
         index: market?.indexes[key] ?? previous?.subsectors.find(s => s.key === key)?.index ?? fallback.indexes[key] })) }

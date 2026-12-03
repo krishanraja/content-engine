@@ -61,6 +61,7 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
     const input = JSON.parse(opts.user)
     if (opts.agent === 'hub-piece-question') return JSON.stringify({ question: JSON.parse(opts.user).title === 'One piece' ? 'Who pays when the first version is free?' : 'You must read this!' })
     if (opts.agent === 'hub-relevance') return JSON.stringify({ stories:input.map((r:any) => ({ ids:[r.id],subsector:'music' })) })
+    if (opts.agent === 'hub-week-card') return JSON.stringify({ change:'A label licensed its music for AI training.', you:'If you make music, your label can now license it for AI training.' })
     return JSON.stringify({ headline:input.title,dek:'The publisher documented the offer.',why:'The licence covers studios.',
       question:input.title.endsWith(' 3') ? 'Leaders must act now, so what will you do?' : 'Who decides what counts as the song once a machine has heard it?',
       companies:[],people:[],accusation:false,subject:'a mixing desk in the studio' })
@@ -93,6 +94,8 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   const ran = await refresh('daily',now)
   // Each piece gets one question, checked like a story's: the preaching one is dropped, never shown.
   expect(rows[0].payload.piece_questions).toEqual({ 'https://home.makeyourmindup.ai/p/one':'Who pays when the first version is free?' })
+  // What this week means for you (Krish, 2026-12-03): the music stories are about licensing, so music has its card.
+  expect(rows[0].payload.week_cards.map((c: any) => [c.subsector, c.you])).toEqual([['music','If you make music, your label can now license it for AI training.']])
   expect(ran).toMatchObject({ edition_date:'2026-11-26',items:8,indexnow:'skipped' })
   const morning = await response()
   expect(morning.code).toBe(200)

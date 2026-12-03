@@ -35,6 +35,10 @@ const shape = z.object({
     article_url: z.url().nullable(), video, short: video })).max(3),
   trends: z.array(trend).max(3).optional(),
   piece_questions: z.record(z.url(), z.string().min(2).max(200).endsWith('?')).optional(),
+  week_cards: z.array(z.object({ subsector: sector, story_id: z.string().min(1), date: z.iso.date(), headline: z.string().min(1),
+    change: z.string().min(1).max(260), you: z.string().min(8).max(260).startsWith('If you '), source: z.string().min(1), url: z.url(),
+    money: z.number().nonnegative(), written_on: z.iso.date() })).max(6)
+    .refine(cards => new Set(cards.map(c => c.subsector)).size === cards.length).optional(),
 })
 export function readSnapshot(payload: unknown): Snapshot | null {
   const result = shape.safeParse(payload)
