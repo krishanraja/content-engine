@@ -56,9 +56,9 @@ def points_of(spec: dict) -> list[str]:
 
 
 def built(module: dict, devices: set[str]) -> list[str]:
-    # needs_device holds a style back until Krish's yes on its test render, even once its device exists.
-    route = module.get('ve_route') or []
-    return [] if 'needs_device' in route else [d for d in route if d in devices]
+    # needs_device holds a style back until Krish's yes on its test render, even once its device exists; a Creago
+    # style waits on its home computer (needs_host). One rule, creative_direction.drawn_by.
+    return _cd().drawn_by(module, devices)
 
 
 def shortlist(spec: dict, cut: str, top: int = 3, modules=None, devices=None, points=None):
@@ -72,7 +72,9 @@ def shortlist(spec: dict, cut: str, top: int = 3, modules=None, devices=None, po
     options, skipped = [], []
     for mid, _score, why in ranked:
         if not built(modules[mid], devices):
-            skipped.append((mid, 'needs a ve device that is not built yet (' + ', '.join(modules[mid].get('ve_route') or ['none']) + ')'))
+            why = (cd.waits_on(modules[mid]) if modules[mid].get('renderer') == cd.CREAGO
+                   else 'needs a ve device that is not built yet (' + ', '.join(modules[mid].get('ve_route') or ['none']) + ')')
+            skipped.append((mid, why))
             continue
         if len(options) < top:
             options.append((mid, why))
@@ -208,6 +210,10 @@ def make(spec: dict, cut: str, directory: Path, props: dict, render_fn, top: int
     sample = sample or (lambda clip, seconds: sample_frames(clip, seconds, frames, width))
     ranked, skipped = shortlist(spec, cut, len(modules), modules, devices, points)
     skipped = [{'module': m, 'why': why, 'reason': 'needs_device'} for m, why in skipped]
+    # A Creago style is drawn on its home computer, never by this local render: named, not rendered here as the house look.
+    skipped += [{'module': m, 'why': 'drawn by Creago on its home computer, not by ve styles', 'reason': 'creago_renderer'}
+                for m, _ in ranked if modules[m].get('renderer') == cd.CREAGO]
+    ranked = [(m, why) for m, why in ranked if modules[m].get('renderer') != cd.CREAGO]
     if not ranked:
         raise ValueError('no motion style in the bank can be drawn for this piece yet: ' +
                          '; '.join(f'{s["module"]} {s["why"]}' for s in skipped))

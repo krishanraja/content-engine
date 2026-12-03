@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Creago's styles as ordinary motion styles in the bank (config/style-references.json), so the board's Pick a style,
+the ranking, ve lint, compile and the cards treat them like every house style; only the renderer differs.
+
+  python scripts/ve/creago_bank.py import   write the curated styles of config/ve/creago-styles.json into the bank
+  python scripts/ve/creago_bank.py check    fail when the bank and the snapshot (or the render host) disagree
+
+A Creago style renders on the one home computer that holds the Creago client (config/ve/tools.json `creago.host`;
+Krish, 2026-12-03: "Home computer"), never in a cloud container. Until a host is registered its route carries
+`needs_host`, which the board shows as "Coming soon" and lint refuses, exactly as `needs_device` does. Re-running
+import after the host is set clears it. Krish's verdicts and trials on an entry are kept across imports.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STYLES = ROOT / 'config' / 'style-references.json'
+SNAPSHOT = ROOT / 'config' / 've' / 'creago-styles.json'
+TOOLS = ROOT / 'config' / 've' / 'tools.json'
+
+RENDERER = 'creago'
+NEEDS_HOST = 'needs_host'
+# What each Creago category draws, in the bank's motion_point_types.
+POINTS = {
+    'Explainer': ['mechanism', 'system', 'sequence'],
+    'Data': ['number', 'comparison'],
+    '3D': ['product', 'mechanism', 'system'],
+    'Type': ['claim', 'quote'],
+    'Launch': ['product', 'transformation'],
+    'Story': ['claim', 'mood'],
+    'Character': ['mood'],
+    'Art': ['mood'],
+}
+# Held by every Creago style, whatever its own look: the house frame stays the house frame.
+RULES = [
+    'Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), '
+    'his captions, the music bed and the transitions, so the cut looks like every other house cut',
+    'the plate carries the style\'s own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ',
+    'every picture shows the mechanism the voice names, on the word that names it',
+]
+AVOID = [
+    'on-screen words that repeat what he says',
+    'a Creago voice, music or captions inside the plate (ve owns sound and captions)',
+    'a logo, a real person\'s face or a brand mark Creago invented',
+]
+# Fields Krish's presses write into an entry (creative_direction.style_verdict); import never overwrites them.
+KEPT = ('krish_verdict', 'krish_liked_words', 'trials', 'picks', 'verdicts')
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def bank_id(creago_id: str) -> str:
+    return f'creago-{creago_id.lower()}'
+
+
+def host(tools: dict | None = None) -> str | None:
+    tools = load(TOOLS) if tools is None else tools
+    value = ((tools.get('tools') or {}).get(RENDERER) or {}).get('host')
+    return value if isinstance(value, str) and value.strip() else None
+
+
+def entry(style: dict, has_host: bool, old: dict | None = None) -> dict:
+    """One bank entry for a curated Creago style."""
+    credit = style['credit']
+    out = {
+        'id': bank_id(style['id']),
+        'layer': 'motion',
+        'name': style['name'],
+        'how': style['one_line'],
+        'from': f"Creago {style['id']}, after {credit['maker']} ({credit['url']})",
+        'renderer': RENDERER,
+        'creago_id': style['id'],
+        'credit': {'maker': credit['maker'], 'handle': credit['handle'], 'url': credit['url']},
+        'example_request': style['example_request'],
+        'fits': 'sometimes',
+        'point_types': POINTS.get(style['category'], ['mood']),
+        'formats': ['long_video', 'short_video'],
+        've_route': [RENDERER] if has_host else [RENDERER, NEEDS_HOST],
+        'rules': RULES,
+        'avoid': AVOID,
+        'krish_verdict': 'untested',
+    }
+    for key in KEPT:
+        if old and key in old:
+            out[key] = old[key]
+    return out
+
+
+def built_bank(data: dict, snapshot: dict, has_host: bool) -> dict:
+    """The bank with its Creago entries rebuilt from the snapshot: house entries untouched and in place, the Creago
+    ones after them in the snapshot's curated order."""
+    by_id = {s['id']: s for s in snapshot['styles']}
+    old = {m['id']: m for m in data.get('bank') or [] if m.get('renderer') == RENDERER}
+    house = [m for m in data.get('bank') or [] if m.get('renderer') != RENDERER]
+    creago = []
+    for cid in snapshot['curated']:
+        style = by_id.get(cid)
+        if not style or not style.get('credit') or not style.get('one_line'):
+            raise ValueError(f'{cid} is curated but has no credit or one line in {SNAPSHOT.name}: read it with creago_style first')
+        creago.append(entry(style, has_host, old.get(bank_id(cid))))
+    return {**data, 'bank': house + creago}
+
+
+def _close(text: str, start: int) -> int:
+    """The index of the bracket that closes the one opening at `start`, strings respected."""
+    depth, i, in_str = 0, start, False
+    while i < len(text):
+        ch = text[i]
+        if in_str:
+            if ch == '\\':
+                i += 1
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in '{[':
+            depth += 1
+        elif ch in '}]':
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    raise ValueError('unbalanced JSON')
+
+
+def block(m: dict, indent: str = '    ') -> str:
+    """One entry in the bank file's own hand layout: one key a line, values inline (creative_direction's layout)."""
+    pad = indent + '  '
+    return indent + '{\n' + ',\n'.join(f'{pad}{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in m.items()) \
+        + '\n' + indent + '}'
+
+
+def write_text(text: str, new: dict) -> str:
+    """The bank file with only its Creago blocks rewritten, every house entry left byte for byte."""
+    data = json.loads(text)
+    for m in [x for x in data.get('bank') or [] if x.get('renderer') == RENDERER]:
+        hit = re.search(r',\s*\n[ \t]*(\{)\s*\n\s*"id": ' + re.escape(json.dumps(m['id'])) + r',', text)
+        if not hit:
+            return json.dumps(new, indent=2, ensure_ascii=False) + '\n'
+        text = text[:hit.start()] + text[_close(text, hit.start(1)) + 1:]
+    opening = text.index('[', text.index('"bank":'))
+    end = _close(text, opening)
+    body = text[:end].rstrip()
+    creago = [m for m in new['bank'] if m.get('renderer') == RENDERER]
+    if creago:
+        body += ',\n' + ',\n'.join(block(m) for m in creago)
+    out = body + '\n  ' + text[end:]
+    return out if json.loads(out) == new else json.dumps(new, indent=2, ensure_ascii=False) + '\n'
+
+
+def problems(data: dict, snapshot: dict, tools: dict) -> list[str]:
+    want = built_bank(data, snapshot, host(tools) is not None)
+    if want != data:
+        return ['config/style-references.json differs from config/ve/creago-styles.json and the creago host in '
+                'config/ve/tools.json: run python scripts/ve/creago_bank.py import']
+    return []
+
+
+def main(argv: list[str]) -> int:
+    cmd = argv[1] if len(argv) > 1 else 'check'
+    text = STYLES.read_text(encoding='utf-8')
+    data, snapshot, tools = json.loads(text), load(SNAPSHOT), load(TOOLS)
+    if cmd == 'import':
+        new = built_bank(data, snapshot, host(tools) is not None)
+        STYLES.write_text(write_text(text, new), encoding='utf-8')
+        n = sum(1 for m in new['bank'] if m.get('renderer') == RENDERER)
+        print(f'{n} Creago styles in the bank; host: {host(tools) or "none yet (Coming soon)"}')
+        return 0
+    if cmd == 'check':
+        found = problems(data, snapshot, tools)
+        for p in found:
+            print(p)
+        return 1 if found else 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

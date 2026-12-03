@@ -114,6 +114,28 @@ def motion_modules(path=STYLES):
 
 FITS = {'often': 2, 'sometimes': 1, 'rarely': -2}
 
+CREAGO = 'creago'
+NEEDS_HOST = 'needs_host'
+
+
+def drawn_by(module, devices):
+    """What can draw this motion style now: the ve devices of its route that exist, or, for a Creago style (renderer
+    creago, scripts/ve/creago_bank.py), the Creago client once its home computer is registered (its route then drops
+    needs_host). needs_device always holds a style back, as before."""
+    route = module.get('ve_route') or []
+    if 'needs_device' in route:
+        return []
+    if module.get('renderer') == CREAGO:
+        return [] if NEEDS_HOST in route else [CREAGO]
+    return [d for d in route if d in devices]
+
+
+def waits_on(module):
+    """Why a style cannot be drawn yet, in plain words."""
+    if module.get('renderer') == CREAGO:
+        return 'waits on the Creago home computer (config/ve/tools.json creago.host)'
+    return 'needs a ve device card first'
+
 
 def pick_motion(point_types, fmt, top=3, modules=None, devices=None):
     """A ranked shortlist of motion modules for a piece: only those made for this format, never one Krish marked not
@@ -129,10 +151,10 @@ def pick_motion(point_types, fmt, top=3, modules=None, devices=None):
         if verdict == 'not for us' or fmt not in (m.get('formats') or []):
             continue
         hit = sorted(wanted & set(m.get('point_types') or []))
-        ready = [d for d in m.get('ve_route') or [] if d in devices]
+        ready = drawn_by(m, devices)
         score = (10 if verdict in ('liked', 'tested') else 0) + 3 * len(hit) + FITS.get(m.get('fits'), 0) + (1 if ready else 0)
         why = (f"{verdict}; matches {', '.join(hit) or 'no point type'}; suits the channel {m.get('fits')}; "
-               + (f"drawn by {', '.join(ready)}" if ready else 'needs a ve device card first'))
+               + (f"drawn by {', '.join(ready)}" if ready else waits_on(m)))
         out.append((mid, score, why))
     out.sort(key=lambda x: -x[1])  # stable: ties keep the bank's order
     return out[:top]

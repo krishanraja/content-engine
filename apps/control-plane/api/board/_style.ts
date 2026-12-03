@@ -63,6 +63,10 @@ export interface StyleOption {
    *  The pickers show it when he hovers or picks an option (Ruling, Krish, 2026-11-16: "hover over the captions, look,
    *  and motion style and see a templated screenshot of what it might look like"). */
   still_url?: string | null
+  /** Contract 1.38.0, motion only: who the style is credited to, when it came from someone else's work (a Creago style,
+   *  Krish, 2026-12-03). The pickers show one quiet "Style after <maker>" line for every option that has one, whatever
+   *  renders it, so the picker looks the same for every style. */
+  credit?: { maker: string; handle: string; url: string }
   /** He said "Not this" to it on this piece, or called it not for us. */
   rejected: boolean
   presses: { yes: StylePress; not_this?: StylePress }
@@ -106,7 +110,13 @@ const RECIPE_IDS = new Set(RECIPES.map(r => r.id))
 const RECIPE_NOT_READY = new Set(RECIPES.filter(r => r.ready === false).map(r => r.id))
 
 /** One motion style from the bank's motion layer. */
-export interface MotionModule { id: string; name: string; how: string; rules: string[]; point_types: string[]; formats: string[]; fits: string; krish_verdict: string; ve_route: string[] }
+export interface MotionModule { id: string; name: string; how: string; rules: string[]; point_types: string[]; formats: string[]; fits: string; krish_verdict: string; ve_route: string[]; credit?: { maker: string; handle: string; url: string } }
+
+/** A bank entry's credit ({maker, handle, url}, an https link), or undefined. */
+function creditOf(c: unknown): { maker: string; handle: string; url: string } | undefined {
+  if (!isObj(c) || typeof c.maker !== 'string' || !c.maker.trim() || typeof c.url !== 'string' || !/^https:\/\/[^\s]+$/.test(c.url)) return undefined
+  return { maker: c.maker, handle: typeof c.handle === 'string' ? c.handle : '', url: c.url }
+}
 export interface Look { id: string; name: string; pitch: string; status: string }
 
 interface CaptionTheme { name: string; line: string; rules: string[]; recommended_why?: string }
@@ -121,7 +131,8 @@ export function motionBank(styles: unknown): MotionModule[] {
   const bank = isObj(styles) && Array.isArray(styles.bank) ? styles.bank : []
   return bank.filter(isObj).filter(m => m.layer === 'motion' && !retiredStyle('motion_style', m.id) && !NOT_FOR_US.has(String(m.krish_verdict)) && typeof m.id === 'string')
     .map(m => ({ id: String(m.id), name: String(m.name || m.id), how: String(m.how || ''), rules: strings(m.rules), point_types: strings(m.point_types),
-      formats: strings(m.formats), fits: String(m.fits || ''), krish_verdict: String(m.krish_verdict || 'untested'), ve_route: strings(m.ve_route) }))
+      formats: strings(m.formats), fits: String(m.fits || ''), krish_verdict: String(m.krish_verdict || 'untested'), ve_route: strings(m.ve_route),
+      ...(creditOf(m.credit) ? { credit: creditOf(m.credit) } : {}) }))
 }
 
 /** A rendered sample's same-site path, or null: never an outside link (the view carries none, by the media rule). Its
@@ -189,8 +200,9 @@ const LIKED = new Set(['liked', 'tested'])
  *  stage as Coming Soon and put it last in the list in my UI"). */
 export const LAST_MOTION = 'shape-morph'
 const MOTION_ID = /^[a-z0-9][a-z0-9_.-]{0,79}$/
-/** Whether ve can draw a motion style now: its route does not say needs_device (scripts/velib/styles.py built). */
-const ready = (m: MotionModule) => !m.ve_route.includes('needs_device')
+/** Whether ve can draw a motion style now: its route says neither needs_device nor, for a Creago style, needs_host (no
+ *  Creago home computer registered yet; scripts/velib/styles.py built, creative_direction.drawn_by). */
+const ready = (m: MotionModule) => !m.ve_route.includes('needs_device') && !m.ve_route.includes('needs_host')
 /** The motion styles of the bank ve cannot draw yet: shown on the board and never picked (Krish, 2026-11-17: "Mark them
  *  and build all nine"). A pick of one rendered the house motion instead. */
 export function undrawableMotion(styles: unknown): Set<string> {
@@ -297,6 +309,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const motion: StyleLayer = {
     options: order.map(m => ({ id: m.id, name: m.name, line: m.how, rules: m.rules, point_types: m.point_types, formats: m.formats, ready: ready(m),
       recommended: recommended.has(m.id), why: recommended.get(m.id) ?? null, sample_url: sampleUrl('motion', m.id), sample_drive: sampleDrive('motion', m.id), still_url: stillUrl('motion', m.id),
+      ...(m.credit ? { credit: m.credit } : {}),
       rejected: mine.rejected.motion.includes(m.id) || NOT_FOR_US.has(m.krish_verdict),
       presses: { yes: press('Yes', 'style', { motion: m.id }, `Picked. ${m.name} is the motion style for this piece.`),
         not_this: press('Not this', 'style', { reject: { layer: 'motion', id: m.id } }, 'Noted. It is not recommended for this piece any more.') } })),

@@ -63,7 +63,10 @@ export const MotionProfileSchema = z.object({
 export type MotionProfile = z.infer<typeof MotionProfileSchema>
 
 /** props.motion: the style Krish picked and, when the renderer can draw it, its resolved profile. */
-export const EngineMotionSchema = z.object({ style: z.string().min(1), profile: MotionProfileSchema.optional() }).strict()
+/** A Creago style (renderer creago, scripts/ve/creago_bank.py) carries no profile: its picture arrives as plates drawn on
+ *  the Creago home computer, and the cut keeps the house motion for everything ve itself draws around them. */
+export const EngineMotionSchema = z.object({ style: z.string().min(1), profile: MotionProfileSchema.optional(),
+  renderer: z.literal('creago').optional(), creago_id: z.string().regex(/^C\d{3}$/).optional() }).strict()
 export type EngineMotion = z.infer<typeof EngineMotionSchema>
 
 export const MOTION_PROFILES: Readonly<Record<string, MotionProfile>> = Object.fromEntries(

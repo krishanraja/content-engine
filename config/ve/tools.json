@@ -16,6 +16,12 @@
       "route": "Claude MCP",
       "rule": "as runway; virality_predictor advisory only; Krish 2026-11-01: \"happy to use both tools for makeyourmindup too, if there are spare credits and we can drastically improve production value for a specific piece\": Claude proposes the generation (tool, prompt, credits) for that piece, Codex never calls it (its settings folder keeps no tool connections) and designs from what it returns"
     },
+    "creago": {
+      "slot": "motion_plate: a Creago style's plate for a beat, composed by ve render like any plate",
+      "route": "home computer, Creago client (~/.creago/creago.py), from a card to its build lane; never a cloud container",
+      "host": null,
+      "rule": "Krish, 2026-12-03: Creago styles join the motion bank (renderer creago) and render on one home computer, one of the plan's three. host is that computer's name; while it is null every Creago style is Coming soon and ve lint refuses it. Set it, then run python scripts/ve/creago_bank.py import. One-time plan: each render is recorded (touch.py, cost 0); never a Creago voice, music or captions in a plate"
+    },
     "epidemic_sound": {
       "slot": "music bed (EditRecording to exact or loopable length), SFX house kit",
       "route": "Claude MCP (Codex MCP fallback)",

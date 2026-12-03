@@ -1466,6 +1466,7 @@ def ingredient_props(spec: dict) -> dict | None:
 
 
 MOTION_PROFILES = ROOT / 'apps' / 'renderer' / 'src' / 'engine' / 'kit' / 'motion-profiles.json'
+STYLE_BANK = ROOT / 'config' / 'style-references.json'
 
 
 def motion_props(spec: dict) -> dict | None:
@@ -1477,6 +1478,10 @@ def motion_props(spec: dict) -> dict | None:
     module = ((spec.get('style') or {}).get('motion') or {}).get('module')
     if not module:
         return None
+    style = next((m for m in load_json(STYLE_BANK).get('bank') or [] if m.get('id') == module and m.get('layer') == 'motion'), {})
+    if style.get('renderer') == 'creago':
+        # Drawn as plates on the Creago home computer (scripts/ve/creago_bank.py); ve composes them with the house frame.
+        return {'style': module, 'renderer': 'creago', 'creago_id': style['creago_id']}
     table = load_json(MOTION_PROFILES)
     if module in table['profiles']:
         return {'style': module, 'profile': json.loads(json.dumps(table['profiles'][module]))}

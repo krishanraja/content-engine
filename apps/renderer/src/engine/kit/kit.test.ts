@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { CANVAS, SCRIBBLE, ZONES } from './lock'
 import { scribblePath, type ScribbleSpec } from './scribblePath'
 import { ENTER, progress, setMotionProfile } from '../clock'
-import { MOTION_PROFILES, MotionProfileSchema, NEEDS_DEVICE, clampToFloor, floorProblems, resolveMotion } from './motionProfiles'
+import { EngineMotionSchema, MOTION_PROFILES, MotionProfileSchema, NEEDS_DEVICE, clampToFloor, floorProblems, resolveMotion } from './motionProfiles'
 import { entranceStyle, revealChars, revealLines } from './reveal'
 
 const lock = JSON.parse(readFileSync('config/ve/design-lock.json', 'utf8'))
@@ -73,8 +73,10 @@ describe('approved scribble paths', () => {
 })
 
 describe('motion style profiles', () => {
-  const bank = (JSON.parse(readFileSync('config/style-references.json', 'utf8')).bank as Array<{ id: string; layer: string; ve_route: string[] }>)
-    .filter(style => style.layer === 'motion')
+  // Creago styles (renderer creago, scripts/ve/creago_bank.py) are drawn as plates on the Creago home computer, never by
+  // a motion profile, so they are outside this table.
+  const bank = (JSON.parse(readFileSync('config/style-references.json', 'utf8')).bank as Array<{ id: string; layer: string; ve_route: string[]; renderer?: string }>)
+    .filter(style => style.layer === 'motion' && style.renderer !== 'creago')
 
   // Three styles from his own cuts joined on 13 Nov 2026 (Krish: "Ensure the Character.ai video, the Anthropic eating
   // its own jobs video, the AI music video are used as the basis for their own artistic styles too").
@@ -86,6 +88,12 @@ describe('motion style profiles', () => {
     expect(drawable).toHaveLength(14)
     expect([...NEEDS_DEVICE].sort()).toEqual(bank.filter(style => style.ve_route.includes('needs_device')).map(style => style.id).sort())
     expect(NEEDS_DEVICE).toHaveLength(9)
+  })
+
+  it('takes a Creago style as props.motion with no profile, and nothing else beside it', () => {
+    expect(EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'creago', creago_id: 'C023' })).toEqual({ style: 'creago-c023', renderer: 'creago', creago_id: 'C023' })
+    expect(() => EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'runway' })).toThrow()
+    expect(() => EngineMotionSchema.parse({ style: 'creago-c023', renderer: 'creago', creago_id: 'c023' })).toThrow()
   })
 
   it.each(Object.entries(MOTION_PROFILES))('%s parses and sits inside the signed floor', (id, profile) => {

@@ -1,0 +1,547 @@
+{
+  "_about": "Snapshot of Creago's styles (creago_styles, and creago_style for each curated one), read from the Creago MCP. The plan is one-time (cutoff 2026-12-03): no newer styles arrive. scripts/ve/creago_bank.py writes the curated ones into config/style-references.json's motion layer as renderer \"creago\"; the rest stay here only. Krish's curation, 2026-12-03 (plan approved): the Explainer, Data, 3D, Type and Launch styles that suit makeyourmindup.",
+  "read_on": "2026-12-03",
+  "plan": {
+    "kind": "onetime",
+    "cutoff": "2026-12-03",
+    "computers_max": 3
+  },
+  "curated": [
+    "C008",
+    "C009",
+    "C011",
+    "C022",
+    "C023",
+    "C029",
+    "C031",
+    "C036",
+    "C039",
+    "C047",
+    "C053",
+    "C057",
+    "C063",
+    "C064",
+    "C065"
+  ],
+  "styles": [
+    {
+      "id": "C001",
+      "name": "Ink and gold history",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C002",
+      "name": "Printed paper music video",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C003",
+      "name": "Painted cartoon music video",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C004",
+      "name": "Painted sleeping giant film",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C005",
+      "name": "Bouncing dot showreel",
+      "category": "Art",
+      "in_plan": true
+    },
+    {
+      "id": "C006",
+      "name": "Mascot on blank paper",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C007",
+      "name": "Pen drawn nature film",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C008",
+      "name": "Chart to toy city",
+      "category": "Data",
+      "in_plan": true,
+      "one_line": "A flat dashboard chart tilts up into a soft toy-like 3D city, a clock runs through one morning, and labelled markers and growing lines show the one number that matters.",
+      "grade": "B",
+      "credit": {
+        "maker": "Claude",
+        "handle": "@claude",
+        "url": "https://youtu.be/en0GuyhieQk"
+      },
+      "example_request": "Make a 30 second film of one evening of taxi pickups from my data",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C009",
+      "name": "One shape, many screens",
+      "category": "Launch",
+      "in_plan": true,
+      "one_line": "A single black shape on a plain warm-grey square never cuts; a cursor clicks and drags it from a button to a loader, a music player, a slider, a toggle, tabs, a chart, a search box and a toast, then back to the button so it loops.",
+      "grade": "A",
+      "credit": {
+        "maker": "zero",
+        "handle": "@twoclipping",
+        "url": "https://x.com/twoclipping/status/2103273003555402193"
+      },
+      "example_request": "Make a 15 second looping teaser for my recipe app, square, with music",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C010",
+      "name": "Cartoon people, 3D rooms",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C011",
+      "name": "Cut-open 3D model tour",
+      "category": "3D",
+      "in_plan": true,
+      "one_line": "One cut-open 3D object in flat cartoon shading; the camera flies to each part in turn while a narrator explains it and a white label card names it.",
+      "grade": "A",
+      "credit": {
+        "maker": "Kevin Ngo",
+        "handle": "@kevin_t_ngo",
+        "url": "https://x.com/claudeai/status/2120174844822298730"
+      },
+      "example_request": "Make a 2 minute narrated tour inside a volcano",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C014",
+      "name": "White launch film",
+      "category": "Launch",
+      "in_plan": true
+    },
+    {
+      "id": "C015",
+      "name": "Sketch to finished house",
+      "category": "3D",
+      "in_plan": true
+    },
+    {
+      "id": "C017",
+      "name": "Inked life story",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C018",
+      "name": "Rooms made of text",
+      "category": "Art",
+      "in_plan": true
+    },
+    {
+      "id": "C020",
+      "name": "Flat space what-if",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C021",
+      "name": "Scene through art history",
+      "category": "Art",
+      "in_plan": true
+    },
+    {
+      "id": "C022",
+      "name": "3D zoom inside objects",
+      "category": "3D",
+      "in_plan": true,
+      "one_line": "One object is entered or pulled apart level by level in a single unbroken camera move, with a stage title, spec lines and a live read-out on screen.",
+      "grade": "A",
+      "credit": {
+        "maker": "Bearly AI, a repost",
+        "handle": "@bearlyai",
+        "url": "https://x.com/bearlyai/status/2105784343960629738"
+      },
+      "example_request": "Make a 45 second dive from a wind farm down to one bearing",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C023",
+      "name": "Storybook and blueprint explainer",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "Eighteen two-second scenes explain a technical pipeline by flipping between a hand-drawn storybook world with a small mascot and a navy blueprint world of thin-line diagrams.",
+      "grade": "A",
+      "credit": {
+        "maker": "Addy Osmani",
+        "handle": "@addyosmani",
+        "url": "https://x.com/addyosmani/status/2103009037164110327"
+      },
+      "example_request": "Make a 40 second explainer of how an email gets delivered, no voice",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C024",
+      "name": "Dark narrated history",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C025",
+      "name": "Block singer music video",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C028",
+      "name": "Photo rebuilt in 3D",
+      "category": "3D",
+      "in_plan": true
+    },
+    {
+      "id": "C029",
+      "name": "One red dot launch",
+      "category": "Launch",
+      "in_plan": true,
+      "one_line": "A 33-second launch film for a software product in black, white and one red, where a single red dot starts as the whole screen, becomes the product's \"now\" line, survives every camera move and ends as the dot in the logo.",
+      "grade": "A",
+      "credit": {
+        "maker": "Leon Lin",
+        "handle": "@LexnLin",
+        "url": "https://x.com/LexnLin/status/2104148233106723099"
+      },
+      "example_request": "Make a 30 second launch film for my habit tracker app, no voice",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C030",
+      "name": "Lyrics inside app screens",
+      "category": "Type",
+      "in_plan": true
+    },
+    {
+      "id": "C031",
+      "name": "Pastel city deep dive",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "A calm narrated tour that starts on a pale page, draws a system as a pastel isometric city, and dives one level deeper every minute or so until the screen is dark and the viewer is reading one real decision.",
+      "grade": "A",
+      "credit": {
+        "maker": "Deedy",
+        "handle": "@deedydas",
+        "url": "https://x.com/deedydas/status/2104391577091407965"
+      },
+      "example_request": "Make a 6 minute narrated tour of my open source game engine",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C035",
+      "name": "Red chalk anatomy study",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C036",
+      "name": "Diary in moving type",
+      "category": "Type",
+      "in_plan": true,
+      "one_line": "A narrated short story shown only as typeset text in 3D space, where dated diary lines write themselves on and one key character per entry grows to fill the frame and acts out its meaning.",
+      "grade": "A",
+      "credit": {
+        "maker": "aicreataro",
+        "handle": "@aicreataro",
+        "url": "https://x.com/aicreataro/status/2107794785188864070"
+      },
+      "example_request": "Make a 90 second ghost story told as a ship captain's log",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C037",
+      "name": "Dotted mascot product tour",
+      "category": "Launch",
+      "in_plan": true
+    },
+    {
+      "id": "C039",
+      "name": "Paper-cut science lesson",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "A square lesson with no voice, where every scene is a collage of torn coloured paper and each idea is written or pinned on a paper note.",
+      "grade": "A",
+      "credit": {
+        "maker": "Masahiro Chaen",
+        "handle": "@masahirochaen",
+        "url": "https://x.com/masahirochaen/status/2102722719502704941"
+      },
+      "example_request": "Make a square lesson on why the sky is blue, no voice",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C040",
+      "name": "Black ink brush story",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C041",
+      "name": "Print-dot window journey",
+      "category": "Art",
+      "in_plan": true
+    },
+    {
+      "id": "C042",
+      "name": "Anime sky journey",
+      "category": "Art",
+      "in_plan": true
+    },
+    {
+      "id": "C043",
+      "name": "Ten-chapter brand tour",
+      "category": "Launch",
+      "in_plan": true
+    },
+    {
+      "id": "C045",
+      "name": "Sketches over talking head",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C047",
+      "name": "White room documentary",
+      "category": "Story",
+      "in_plan": true,
+      "one_line": "A fast first-person documentary staged inside one bright white warehouse, where the narration stands in the room as huge black-and-yellow 3D letters, sources hang from wires, and the camera never stops flying between them and real news clips.",
+      "grade": "B",
+      "credit": {
+        "maker": "Matt Shumer",
+        "handle": "@mattshumer_",
+        "url": "https://x.com/masahirochaen/status/2120052133349535806"
+      },
+      "example_request": "Make a 4 minute year in review of electric cars, with sources",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C048",
+      "name": "Tiny hero anime short",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C050",
+      "name": "Old book 3D machine",
+      "category": "3D",
+      "in_plan": true
+    },
+    {
+      "id": "C052",
+      "name": "Web page fly-over",
+      "category": "Launch",
+      "in_plan": true
+    },
+    {
+      "id": "C053",
+      "name": "One picture device explainer",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "A fast voice explains how a thing in your hand really works, with captions at the top and one big close-up picture that keeps changing below.",
+      "grade": "B",
+      "credit": {
+        "maker": "speedy_devv",
+        "handle": "@speedy_devv",
+        "url": "https://www.instagram.com/reel/DeW3kuNM2v5/"
+      },
+      "example_request": "Make a 60 second video on how a microwave heats food",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C054",
+      "name": "Glowing body why-explainer",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C055",
+      "name": "You-choose suspense series",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C056",
+      "name": "Silent stick-figure moral",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C057",
+      "name": "Flying map why-story",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "A fast voice answers one \"why\" question while the camera flies over a map, and each place pops up on the word that names it.",
+      "grade": "B",
+      "credit": {
+        "maker": "geoglobe_tales",
+        "handle": "@geoglobe_tales",
+        "url": "https://www.instagram.com/reel/DaA2UeFMcNR/"
+      },
+      "example_request": "Make a 60 second video on why the Panama Canal needs locks",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C058",
+      "name": "Personality battery bars",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C059",
+      "name": "Two-path kindness cartoon",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C060",
+      "name": "X-ray body explainer",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C061",
+      "name": "Glowing stick-figure sayings",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C062",
+      "name": "Daily glow-up cartoon series",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C063",
+      "name": "Calm grey 3D how-it-works",
+      "category": "3D",
+      "in_plan": true,
+      "one_line": "A calm voice explains how an everyday device works, while a clean grey 3D world shows each thing the moment it is said.",
+      "grade": "B",
+      "credit": {
+        "maker": "Scroll Engineer",
+        "handle": "@scroll.engineer",
+        "url": "https://www.instagram.com/reel/DeNQC7HSlkk/"
+      },
+      "example_request": "Make a 60 second video on how a smoke alarm knows there is smoke",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C064",
+      "name": "3D myth check with numbers",
+      "category": "3D",
+      "in_plan": true,
+      "one_line": "A fast voice checks an everyday belief about cars, machines or phones, with a 3D model acting out each line and numbers that count up the proof.",
+      "grade": "B",
+      "credit": {
+        "maker": "Tapwise",
+        "handle": "@tapwisehq",
+        "url": "https://www.instagram.com/reel/Dfc7lG3KfZY/"
+      },
+      "example_request": "Make a 45 second video on whether open car windows burn more fuel than air conditioning",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C065",
+      "name": "Dark glowing science answer",
+      "category": "Explainer",
+      "in_plan": true,
+      "one_line": "A one-minute answer to an everyday science question, told with dark glowing flat pictures that change on each word.",
+      "grade": "B",
+      "credit": {
+        "maker": "zhscience",
+        "handle": "@zhscience",
+        "url": "https://www.instagram.com/reel/DfbCFfAIQj1/"
+      },
+      "example_request": "Make a one minute video on which is worse for your teeth, juice or soda",
+      "released": "2026-11-14"
+    },
+    {
+      "id": "C066",
+      "name": "Vote-driven cartoon makeover",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C067",
+      "name": "Labelled body tour with host",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C068",
+      "name": "Felt puppet love story",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C069",
+      "name": "Pixel-art roast glow-up",
+      "category": "Character",
+      "in_plan": true
+    },
+    {
+      "id": "C070",
+      "name": "Ball-head mocked-genius story",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C071",
+      "name": "Deep-water animal explainer",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C072",
+      "name": "Glowing-figures study story",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C073",
+      "name": "Locked-in survival plan",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C074",
+      "name": "Cartoon money thriller",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C075",
+      "name": "Stuck with your crush",
+      "category": "Story",
+      "in_plan": true
+    },
+    {
+      "id": "C076",
+      "name": "Door-by-door what-if world",
+      "category": "Explainer",
+      "in_plan": true
+    },
+    {
+      "id": "C077",
+      "name": "Purple-dusk power story",
+      "category": "3D",
+      "in_plan": true
+    },
+    {
+      "id": "C078",
+      "name": "One-year survival log",
+      "category": "Story",
+      "in_plan": true
+    }
+  ]
+}
