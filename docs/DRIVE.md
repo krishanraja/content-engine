@@ -287,6 +287,9 @@ The first three are in `04_Content` (`1ELCdOmMGXWmLpuheEoAKA-_4jvYbmbn3`).
   his pick only: the thumbnail itself reaches the post's `3 Posts` folder through `send.py` after his pick.
 - A style sample for Pick a style (`config/ve/style-samples.json`, recorded with `ve lab sample`): `Inbox from My AI`,
   named `Style sample - motion - <id>.mp4` or `Style sample - captions - <id>.mp4`.
+- A style still for the board's hover (`config/ve/style-samples.json` `stills`, recorded with `ve lab still`): `Inbox from
+  My AI`, named `Style still - <layer> - <id>.jpg`. A Creago style's still is filed from its home computer through the
+  `H:` mount and read back by name and byte size with the Drive connector (`docs/STYLE_REFERENCES.md`, "Creago styles").
 - Sales material: `Sales Materials`.
 - A brand film: `Films`, next number.
 - Nothing loose at the top of `04_Content` except the READ ME.
