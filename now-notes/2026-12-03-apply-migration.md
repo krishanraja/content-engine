@@ -1,3 +1,0 @@
-Status: A reviewed migration can now be applied from GitHub by hand, one named file a run: the workflow "Apply one migration" (`.github/workflows/apply-migration.yml`, `scripts/apply_migration.py`) uses the repository's own Supabase management key and project ref, refuses a version already in the ledger, applies the file and records its version in one transaction, reads back the tables it creates, and lists other files the ledger does not hold. Its first use is `20261231090000_material_text_chunks.sql`, the research library's chunk table.
-Next: once the chunk table is in, read the next research library sweep's report for chunks stored; the embeddings run on Control Center's fleet route, which waits on Bedrock access being restored.
-North Star check (2026-12-03): holds.
