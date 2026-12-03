@@ -23,8 +23,12 @@ export type Lens = 'idea' | 'angle' | 'question'
 export type Story = { id: string; subsector: string; date: string; source: string; url: string;
   headline: string; dek: string; why: string; question?: string; lenses?: Lens[]; curation?: number;
   companies: string[]; tickers: string[]; coverage: number; image: Image }
-export type Draft = { item: Story; people: Entity[]; organisations: Entity[]; accusation: boolean; subject: string; trend?: string }
-export type TrendStory = { id: string; trend: string; date: string; source: string; url: string; headline: string; dek: string; why: string; coverage: number }
+/** A fact the publisher's own text states, with the span that says it, found word for word (api/_claimReader.ts). */
+export type QuotedFact = { claim: string; quote: string }
+export type Draft = { item: Story; people: Entity[]; organisations: Entity[]; accusation: boolean; subject: string; trend?: string; facts?: QuotedFact[] }
+/** A trend lane's story. `facts` (optional, from 3 Dec 2026) are the article's own claims with their exact quotes, at most
+ *  TREND_FACTS; a reader that does not know the field ignores it. */
+export type TrendStory = { id: string; trend: string; date: string; source: string; url: string; headline: string; dek: string; why: string; coverage: number; facts?: QuotedFact[] }
 /** One lane: its checked stories and, when they share a direction, what is moving and why, in their own sources' words. */
 export type Trend = { key: string; label: string; line: string; moving: string | null; why: string | null; items: TrendStory[] }
 export type Attention = Entity & { views_today: number; avg_30d: number; spiking: boolean; as_of: string }

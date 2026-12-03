@@ -6,8 +6,8 @@
 // 1. "We are not pulling huge amounts of data." Depth comes from SELECTIVITY,
 //    not volume. Every probe is capped, every cap is a named constant, and
 //    anything over the cap is REPORTED as skipped rather than silently dropped
-//    (the discipline proven in api/growth/geo-probe.ts). A whole run reads under
-//    1MB of page text: 24 ranged GETs at 40KB each.
+//    (the discipline proven in api/growth/geo-probe.ts). A whole run reads at
+//    most 24 pages, each streamed to about 400KB and then stopped.
 //
 // 2. An enrichment failure is NEVER fatal to the investigation. Every harness
 //    returns a typed result with a verdict, including 'error' and 'budget'.
@@ -183,6 +183,20 @@ export async function callMetered(opts: MeteredOpts, budget: RunBudget): Promise
 
 // ── Page fetch (G5.1 supply) ────────────────────────────────────────────────
 
+/** How a fetch went, kept on the page so a thin page says why it is thin (2026-12-03). */
+export interface FetchStatus {
+  /** The HTTP status, or null when no response came back. */
+  http: number | null
+  /** True when the body went past FETCH_BYTES and the read stopped there, or the timeout cut the read short. */
+  truncated: boolean
+  /** The response's content type as sent (lowercased, parameters dropped), or null when it sent none. */
+  contentType: string | null
+  /** How many bytes of the body were read. */
+  bytes: number
+  /** Which block the text came from: article, main, body, or the whole document (json and plain text included). */
+  from: 'article' | 'main' | 'body' | 'document' | null
+}
+
 export interface FetchedPage {
   url: string
   ok: boolean
@@ -192,6 +206,7 @@ export interface FetchedPage {
   publishedOn: string | null
   text: string
   error?: string | null
+  fetch?: FetchStatus
 }
 
 function pick(html: string, re: RegExp): string | null {
@@ -204,7 +219,7 @@ function stripTags(html: string): string {
     html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      // The 40KB range cut lands mid-document, so the LAST <script> or <style>
+      // A byte cap can land mid-document, so the LAST <script> or <style>
       // usually has no closing tag inside the slice. A non-greedy pair match
       // then never fires and the whole minified blob survives into page_text.
       // Measured on the first live run: Bloomberg and CNBC both filled their
@@ -213,8 +228,11 @@ function stripTags(html: string): string {
       // downstream. Drop any unterminated trailing block.
       .replace(/<script[\s\S]*$/i, ' ')
       .replace(/<style[\s\S]*$/i, ' ')
-      // Leftover CSS rule bodies from inline <style> the slice did close.
-      .replace(/[^{}<>]*\{[^{}]*\}/g, ' ')
+      // Leftover CSS rule bodies from inline <style> the slice did close. A rule
+      // starts only after a tag or another rule closes (the lookbehind), so a
+      // long run of text with no brace in it is scanned once, not once for every
+      // character in it: unanchored, a 400KB page took minutes here.
+      .replace(/(?<=^|[}>])[^{}<>]*\{[^{}]*\}/g, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(/&nbsp;/g, ' ')
       .replace(/&quot;/g, '"')
@@ -229,9 +247,72 @@ function stripTags(html: string): string {
   )
 }
 
-/** Ranged GET, not HEAD: many publishers 405 a HEAD. 40KB is enough for the
- *  title, the dateline and the paragraph carrying the number, and it is the
- *  concrete answer to "not pulling huge amounts of data". */
+/** The content types a page may be read as: html, any text, and json. Anything else (a PDF, an image, a video) is
+ *  not read at all, because its bytes stripped of tags are noise that the number checks downstream would trust. */
+export function readableType(contentType: string | null): boolean {
+  if (!contentType) return true
+  return /^text\//.test(contentType) || /(^|[/+])(html|xhtml\+xml|json)$/.test(contentType) || contentType === 'application/xhtml+xml'
+}
+
+/** The fewest characters a block must carry to stand for the page; below it the next block out is read. */
+export const MIN_BLOCK_CHARS = 200
+
+/** A page's own text: the longest <article>, else <main>, else <body>, else the whole document, with tags stripped.
+ *  An unclosed block (the byte cap cut it) runs to the end of what was read. Pure. */
+export function extractPageText(html: string): { text: string; from: FetchStatus['from'] } {
+  const blocks = (tag: string): string[] => {
+    const out: string[] = []
+    const re = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)(?:<\\/${tag}>|$)`, 'gi')
+    for (const m of html.matchAll(re)) out.push(stripTags(m[1]))
+    return out
+  }
+  const longest = (xs: string[]) => xs.reduce((a, b) => (b.length > a.length ? b : a), '')
+  for (const tag of ['article', 'main', 'body'] as const) {
+    const t = longest(blocks(tag))
+    if (t.length >= MIN_BLOCK_CHARS) return { text: t, from: tag }
+  }
+  return { text: stripTags(html), from: 'document' }
+}
+
+/** Reads at most `cap` bytes of a response body, then cancels the rest. A read the timeout cuts short keeps what
+ *  arrived. Never throws. */
+async function readCapped(r: Response, cap: number): Promise<{ bytes: Uint8Array; truncated: boolean }> {
+  const reader = r.body?.getReader()
+  if (!reader) {
+    const buf = new Uint8Array(await r.arrayBuffer().catch(() => new ArrayBuffer(0)))
+    return { bytes: buf.slice(0, cap), truncated: buf.length > cap }
+  }
+  const chunks: Uint8Array[] = []
+  let size = 0
+  let truncated = false
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value) continue
+      if (size + value.length > cap) {
+        chunks.push(value.slice(0, cap - size))
+        size = cap
+        truncated = true
+        break
+      }
+      chunks.push(value)
+      size += value.length
+    }
+  } catch {
+    // The timeout (or the publisher) ended the read; what arrived is still evidence.
+    truncated = true
+  }
+  if (truncated) await reader.cancel().catch(() => {})
+  const bytes = new Uint8Array(size)
+  let at = 0
+  for (const c of chunks) { bytes.set(c, at); at += c.length }
+  return { bytes, truncated }
+}
+
+/** A GET, not a HEAD (many publishers 405 a HEAD), streamed to at most FETCH_BYTES (about 400 KB) and then stopped,
+ *  so a long article is read to its end while the run's reading stays bounded. Only html, text and json are read;
+ *  the text is the page's own block (article, then main, then body). The fetch status rides on the page. */
 export async function fetchPage(url: string, budget: RunBudget): Promise<FetchedPage> {
   const base: FetchedPage = { url, ok: false, status: null, title: null, ogTitle: null, publishedOn: null, text: '', error: null }
   if (!rootDomain(url)) return { ...base, error: 'unparseable_url' }
@@ -250,26 +331,35 @@ export async function fetchPage(url: string, budget: RunBudget): Promise<Fetched
       headers: {
         Range: `bytes=0-${FETCH_BYTES}`,
         'User-Agent': 'Mozilla/5.0 (compatible; MindmakeVerifier/1.0; +https://home.makeyourmindup.ai)',
-        Accept: 'text/html,application/xhtml+xml',
+        Accept: 'text/html,application/xhtml+xml,text/plain;q=0.8,application/json;q=0.5',
       },
     })
     const status = r.status
+    const contentType = (r.headers?.get?.('content-type') || '').split(';')[0].trim().toLowerCase() || null
     // 206 Partial Content is the success case for a ranged GET.
-    const ok = r.ok || status === 206
-    const html = ok ? (await r.text()).slice(0, FETCH_BYTES) : ''
+    const answered = r.ok || status === 206
+    if (answered && !readableType(contentType)) {
+      await r.body?.cancel().catch(() => {})
+      return { ...base, status, error: 'unsupported_content_type', fetch: { http: status, truncated: false, contentType, bytes: 0, from: null } }
+    }
+    const read = answered ? await readCapped(r, FETCH_BYTES) : { bytes: new Uint8Array(0), truncated: false }
+    const raw = new TextDecoder('utf-8').decode(read.bytes)
+    const markup = !contentType || /html|xml/.test(contentType)
+    const body = markup ? extractPageText(raw) : { text: normalizeSpan(raw), from: 'document' as const }
     return {
-      url, ok, status,
-      title: pick(html, /<title[^>]*>([\s\S]{0,300}?)<\/title>/i),
-      ogTitle: pick(html, /<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']{0,300})["']/i)
-        || pick(html, /<meta[^>]+content=["']([^"']{0,300})["'][^>]+property=["']og:title["']/i),
-      publishedOn: pick(html, /<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']{4,40})["']/i)
-        || pick(html, /<time[^>]+datetime=["']([^"']{4,40})["']/i),
-      text: stripTags(html),
-      error: ok ? null : null,
+      url, ok: answered, status,
+      title: markup ? pick(raw, /<title[^>]*>([\s\S]{0,300}?)<\/title>/i) : null,
+      ogTitle: markup ? (pick(raw, /<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']{0,300})["']/i)
+        || pick(raw, /<meta[^>]+content=["']([^"']{0,300})["'][^>]+property=["']og:title["']/i)) : null,
+      publishedOn: markup ? (pick(raw, /<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']{4,40})["']/i)
+        || pick(raw, /<time[^>]+datetime=["']([^"']{4,40})["']/i)) : null,
+      text: answered ? body.text : '',
+      error: null,
+      fetch: { http: status, truncated: read.truncated, contentType, bytes: read.bytes.length, from: answered ? body.from : null },
     }
   } catch (e) {
     const msg = String((e as Error)?.name === 'AbortError' ? 'timeout' : (e as Error)?.message || e).slice(0, 120)
-    return { ...base, error: msg }
+    return { ...base, error: msg, fetch: { http: null, truncated: false, contentType: null, bytes: 0, from: null } }
   } finally {
     clearTimeout(timer)
   }

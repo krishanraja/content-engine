@@ -15,7 +15,8 @@ const sector = z.string().refine(s => sectors.some(row => row.key === s))
 const trendKey = z.string().refine(t => trendLanes.some(row => row.key === t))
 const trend = z.object({ key: trendKey, label: z.string().min(1), line: z.string(), moving: z.string().min(1).nullable(), why: z.string().min(1).nullable(),
   items: z.array(z.object({ id: z.string().min(1), trend: trendKey, date: z.iso.date(), source: z.string().min(1), url: z.url(),
-    headline: z.string().min(1), dek: z.string().min(1), why: z.string().min(1), coverage: z.int().positive() })).max(3) })
+    headline: z.string().min(1), dek: z.string().min(1), why: z.string().min(1), coverage: z.int().positive(),
+    facts: z.array(z.object({ claim: z.string().min(1).max(300), quote: z.string().min(1).max(400) })).max(5).optional() })).max(3) })
   .refine(t => t.items.every(i => i.trend === t.key) && (t.moving === null) === (t.why === null) && (t.moving === null || t.items.length > 0))
 const shape = z.object({
   ok: z.literal(true), version: z.literal(1), generated_at: z.iso.datetime(), edition_date: z.iso.date(),

@@ -103,7 +103,22 @@ export interface RawRung {
   exhausted_reason?: string
 }
 
-export interface DescentEvidence { ref: string; domain: string; headline: string; snippet: string }
+export interface DescentEvidence {
+  ref: string
+  domain: string
+  headline: string
+  snippet: string
+  /** The page's claims, each with a quote found word for word in the whole page (api/_claimReader.ts). When present
+   *  they stand in for the snippet, which is only the page's first 900 characters. */
+  claims?: { claim: string; quote: string }[]
+}
+
+/** One evidence row as the descent prompt sends it: its anchored claims when it has any, else the 900-character snippet. Pure. */
+export function descentRow(e: DescentEvidence): Record<string, unknown> {
+  return e.claims?.length
+    ? { ref: e.ref, domain: e.domain, headline: e.headline, claims: e.claims.map(c => ({ claim: c.claim, quote: c.quote })) }
+    : { ref: e.ref, domain: e.domain, headline: e.headline, snippet: e.snippet.slice(0, 900) }
+}
 
 /** One descent step. This is the one place where reasoning quality IS the
  *  product, so it runs on opus. The stopping rule is NOT in this prompt: it is
@@ -121,12 +136,12 @@ export function buildDescentPrompt(
     HONESTY_RULES,
     VOICE_RULES,
     '',
-    'Answer ONLY from the supplied evidence rows. Each row has a ref (e1, e2), a domain, a headline and a snippet.',
+    'Answer ONLY from the supplied evidence rows. Each row has a ref (e1, e2), a domain, a headline, and either a snippet or a list of claims, each claim with a quote copied word for word from that page.',
     '',
     'Return JSON:',
     '- "answer": the answer to the question, in at most 60 words. It MUST introduce at least one named entity or number that does NOT appear in any prior rung. An answer that restates the question in grander words will be rejected by code, so do not write one.',
     `- "mechanism_type": the mechanism doing the work, one of: ${MECHANISM_TYPES.join(', ')}. If the honest answer is motive rather than mechanism (someone WANTS an outcome), set this to null and set "exhausted": true with "exhausted_reason": "motive_not_mechanism". That is a respected answer, not a failure.`,
-    '- "quote": a VERBATIM span from one of the supplied snippets that carries the answer.',
+    '- "quote": a VERBATIM span from one of the supplied snippets or claim quotes that carries the answer.',
     '- "evidence_refs": the refs of the rows this answer rests on. At least 2, and they must not all be the same domain.',
     '- "shared_mechanism" and "breaks_if": only if the answer is an analogy to another market. shared_mechanism must be from the same enum. breaks_if must name the specific, dated, observable point at which the analogy stops holding. An analogy with no stated breaking point is a flourish, not evidence.',
     '- "next_question": the next WHY question one rung down, or null if there is none worth asking.',
@@ -140,7 +155,7 @@ export function buildDescentPrompt(
     question,
     rung,
     prior_rungs: priorRungs,
-    evidence: evidence.map(e => ({ ref: e.ref, domain: e.domain, headline: e.headline, snippet: e.snippet.slice(0, 900) })),
+    evidence: evidence.map(descentRow),
   })
   return { system, user }
 }
