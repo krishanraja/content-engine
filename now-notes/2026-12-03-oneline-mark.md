@@ -1,3 +1,0 @@
-Status: the one-line mark (MAKE YOUR MIND/UP with the icon as the O, assets/brand/makeyourmindup/v5/oneline.svg) replaces the horizontal lockup V9 on covers, thumbnails, the publish pages, the Brain Food masthead and the Library's Substack email header, wordmark and article page, at the old letter size. Every mark now has a light drawing beside it, named -ink (ink, with UP and the icon's right half in #0F7A53): the icon, S3h, V4 and the one-line mark, pinned in config/brand-palette.json. V9, V6 and the V10 and V6 ink files are deleted; v10.svg stays while the makeyourmindup-v5 theme still pins it (draft #1025).
-Next: Krish reviews #1025, which retires the last V10 use, then v10.svg goes.
-North Star check (2026-12-03): holds.
