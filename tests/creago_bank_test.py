@@ -43,7 +43,8 @@ class CreagoBank(unittest.TestCase):
     def test_import_keeps_house_entries_byte_for_byte_and_his_verdicts(self):
         text = (ROOT / 'config' / 'style-references.json').read_text(encoding='utf-8')
         data = json.loads(text)
-        self.assertEqual(creago_bank.write_text(text, creago_bank.built_bank(data, SNAPSHOT, False)), text)
+        has_host = creago_bank.host(TOOLS) is not None
+        self.assertEqual(creago_bank.write_text(text, creago_bank.built_bank(data, SNAPSHOT, has_host)), text)
         liked = json.loads(text)
         target = next(m for m in liked['bank'] if m.get('renderer') == 'creago')
         target['krish_verdict'] = 'liked'
@@ -55,7 +56,9 @@ class CreagoBank(unittest.TestCase):
         self.assertEqual([m for m in rebuilt['bank'] if m.get('renderer') != 'creago'], house)
 
     def test_a_changed_host_is_caught_until_import_runs(self):
-        self.assertTrue(creago_bank.problems(STYLES, SNAPSHOT, tools_with('krish-studio')))
+        # A host set or cleared changes the routes (needs_host), so the bank is stale until import runs again.
+        flipped = None if creago_bank.host(TOOLS) else 'krish-studio'
+        self.assertTrue(creago_bank.problems(STYLES, SNAPSHOT, tools_with(flipped)))
 
 
 class CreagoRoute(unittest.TestCase):
@@ -151,3 +154,29 @@ class CreagoStill(unittest.TestCase):
             creago_bank.still(self.id, self.render, data=waiting, out=self.dir, run=self.fake_ffmpeg)
         with self.assertRaises(ValueError):
             creago_bank.still('paper-cutout', self.render, data=self.data, out=self.dir, run=self.fake_ffmpeg)
+
+    def test_lab_still_takes_the_documented_layer_and_module_form(self):
+        # docs/STYLE_REFERENCES.md writes it `ve lab still --layer motion --module <id> --drive-id <id> --file <jpg>`.
+        import contextlib
+        import io
+        from unittest.mock import patch
+        from velib import lab
+        import ve
+        drive_id = '1' + 'b' * 32
+        for argv in (['ve', 'lab', 'still', '--layer', 'motion', '--module', self.id, '--drive-id', drive_id, '--file', 'x.jpg'],
+                     ['ve', 'lab', 'still', 'motion', self.id, '--drive', drive_id, '--file', 'x.jpg']):
+            with patch.object(lab, 'record_still') as record, patch.object(sys, 'argv', argv), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(ve.main(), 0)
+            record.assert_called_once_with('motion', self.id, drive_id, Path('x.jpg'))
+
+    def test_import_writes_lf_on_every_host(self):
+        # The home computer is Windows: import writes LF, so it never rewrites every line of the bank.
+        import contextlib
+        import io
+        from unittest.mock import patch
+        bank = self.dir / 'style-references.json'
+        bank.write_bytes((ROOT / 'config' / 'style-references.json').read_bytes().replace(b'\r\n', b'\n'))
+        with patch.object(creago_bank, 'STYLES', bank), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(creago_bank.main(['creago_bank.py', 'import']), 0)
+        self.assertNotIn(b'\r\n', bank.read_bytes())

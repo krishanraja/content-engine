@@ -1501,10 +1501,13 @@ def cmd_lab(args) -> int:
                   + '; look at each, file it in Drive, then ve lab still <layer> <id> --drive <its Drive id> --file <the jpeg>')
             return 0
         if args.action == 'still':
-            if len(args.target) != 2 or not args.drive_id:
-                raise ValueError('still needs <layer> <id> (layer treatment, motion or captions), --drive <its file in Drive> '
-                                 'and, from the lab, --file <the jpg>')
-            layer, still_id = args.target
+            # Either `still <layer> <id>` or, as docs/STYLE_REFERENCES.md writes it for a Creago still,
+            # `still --layer motion --module <id>`.
+            target = list(args.target) or ([args.layer, args.module] if args.layer and args.module else [])
+            if len(target) != 2 or not args.drive_id:
+                raise ValueError('still needs <layer> <id> (layer treatment, motion or captions) or --layer and --module, '
+                                 '--drive <its file in Drive> and, from the lab, --file <the jpg>')
+            layer, still_id = target
             lab.record_still(layer, still_id, args.drive_id, Path(args.file) if args.file else None)
             print(f've lab: the {layer} still of {still_id} is recorded (config/ve/style-samples.json stills; commit that file only)')
             return 0

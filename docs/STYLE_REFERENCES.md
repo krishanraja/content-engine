@@ -192,7 +192,17 @@ front end experience should be uniform". Creago styles are motion entries like a
   of the style there, never a frame of his recordings: `python scripts/ve/creago_bank.py still <creago-cNNN> <render.mp4>`
   writes a 540x960 JPEG and `stills.json` (source creago) under `.cache/ve/creago/stills`; it is watched, filed in Inbox
   from My AI as "Style still - motion - <id>.jpg", read back, then recorded with `python scripts/ve.py lab still --layer
-  motion --module <id> --drive-id <its Drive id> --file <the jpg>`, which checks the file against `stills.json`.
+  motion --module <id> --drive-id <its Drive id> --file <the jpg>` (or `lab still motion <id> --drive ...`), which checks
+  the file against `stills.json`.
+- How the 15 stills of 3 Dec 2026 were made: on Lorimer, one 6 s silent 9:16 sample per style through Creago's own
+  sample path (`~/.creago/content/<version>/SKILL.md`), from the style's example request reworded for a makeyourmindup
+  idea, with no voice, music, captions, logos or real faces; each still cut at its hero time. They skipped Creago's
+  fresh film judge (`capture.py render --no-judge`, board stills only) and were looked at full size instead. A home
+  computer files a still through its `H:` mount into Inbox from My AI and reads it back by name and byte size with the
+  Drive connector; the engine's library route takes only brand-kit and post paths. The project folders live in
+  `.scratch/creago-stills-<date>` on that computer, never in the repository.
+- `creago_bank.py import` writes the bank with LF line endings on every host, so an import on Windows changes only the
+  Creago blocks.
 
 ## Formats: whole-piece styles he chooses from
 

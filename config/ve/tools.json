@@ -19,7 +19,7 @@
     "creago": {
       "slot": "motion_plate: a Creago style's plate for a beat, composed by ve render like any plate",
       "route": "home computer, Creago client (~/.creago/creago.py), from a card to its build lane; never a cloud container",
-      "host": null,
+      "host": "lorimer",
       "rule": "Krish, 2026-12-03: Creago styles join the motion bank (renderer creago) and render on one home computer, one of the plan's three. host is that computer's name; while it is null every Creago style is Coming soon and ve lint refuses it. Set it, then run python scripts/ve/creago_bank.py import. One-time plan: each render is recorded (touch.py, cost 0); never a Creago voice, music or captions in a plate"
     },
     "epidemic_sound": {

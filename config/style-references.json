@@ -1024,7 +1024,7 @@
       "fits": "sometimes",
       "point_types": ["number", "comparison"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1042,7 +1042,7 @@
       "fits": "sometimes",
       "point_types": ["product", "transformation"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1060,7 +1060,7 @@
       "fits": "sometimes",
       "point_types": ["product", "mechanism", "system"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1078,7 +1078,7 @@
       "fits": "sometimes",
       "point_types": ["product", "mechanism", "system"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1096,7 +1096,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1114,7 +1114,7 @@
       "fits": "sometimes",
       "point_types": ["product", "transformation"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1132,7 +1132,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1150,7 +1150,7 @@
       "fits": "sometimes",
       "point_types": ["claim", "quote"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1168,7 +1168,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1186,7 +1186,7 @@
       "fits": "sometimes",
       "point_types": ["claim", "mood"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1204,7 +1204,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1222,7 +1222,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1240,7 +1240,7 @@
       "fits": "sometimes",
       "point_types": ["product", "mechanism", "system"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1258,7 +1258,7 @@
       "fits": "sometimes",
       "point_types": ["product", "mechanism", "system"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"
@@ -1276,7 +1276,7 @@
       "fits": "sometimes",
       "point_types": ["mechanism", "system", "sequence"],
       "formats": ["long_video", "short_video"],
-      "ve_route": ["creago", "needs_host"],
+      "ve_route": ["creago"],
       "rules": ["Creago draws the plate for a beat; ve composes it with the brand open and close (config/brand-palette.json), his captions, the music bed and the transitions, so the cut looks like every other house cut", "the plate carries the style's own picture; brand colour roles (config/ve/brand-tokens.json) win where they differ", "every picture shows the mechanism the voice names, on the word that names it"],
       "avoid": ["on-screen words that repeat what he says", "a Creago voice, music or captions inside the plate (ve owns sound and captions)", "a logo, a real person's face or a brand mark Creago invented"],
       "krish_verdict": "untested"

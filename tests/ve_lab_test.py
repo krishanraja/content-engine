@@ -312,7 +312,10 @@ class LabTest(unittest.TestCase):
         drawable = {look['id'] for look in lab.looks(self.cfg) if look['kind'] == 'style'}
         self.assertEqual(set(doc['stills']), {'treatment', 'motion', 'captions'})
         self.assertEqual(list(doc['stills']['treatment']), lab.treatments())
-        self.assertEqual(set(doc['stills']['motion']), drawable)
+        # A Creago style's still comes from its home computer (creago_bank.py still), not the lab, once its host is set.
+        bank = json.loads((ROOT / 'config' / 'style-references.json').read_text(encoding='utf-8'))['bank']
+        creago = {m['id'] for m in bank if m.get('renderer') == 'creago' and 'needs_host' not in (m.get('ve_route') or [])}
+        self.assertEqual(set(doc['stills']['motion']), drawable | creago)
         self.assertEqual(list(doc['stills']['captions']), lab.caption_themes())
         self.assertEqual(set(doc['stills_drive']), {'treatment', 'motion', 'captions'})
         for layer, values in doc['stills'].items():
