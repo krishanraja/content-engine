@@ -10,6 +10,7 @@ The headline is now "Creativity, AI and money, simplified." (his decision, 25 No
 1. **At most one wordmark per artefact.** The wordmark forms are V4 (one line), the one-line mark (`oneline`: V4 with D as the O in YOUR, which replaced V9, D beside V4, on 3 Dec 2026) and S3h (the square three-line name with D as the O). V9, V10 and V6 are retired.
    - Every form has a dark drawing (cream, UP and D's right half in mint, on ink) and a light one (ink, UP and D's right half in `#0F7A53`, on cream or paper): Ruling (Krish, 2026-12-03): every logo has a light and a dark version. The files are in `assets/brand/makeyourmindup/v5/`, the light drawing named `-ink`.
    - The D icon on its own is not a wordmark.
+   - Zero is allowed where the page around the artefact already carries the mark. Ruling (Krish, 2026-12-03): Substack post covers carry no wordmark; the publication header above the grid is the one mark.
    - Remove any second wordmark from every item, and record the count per item in library.json (`wordmarks: 0 or 1`).
 2. **The square wordmark is S3h,** and it replaces V6 and V10 in square and stacked spaces. The closing cards end with S3h small, under "Follow for more", in place of V10. S3h already contains the icon, so there is no separate icon above it.
 3. **The headline appears only on the surface where a medium introduces itself, once per medium,** never on per-piece artefacts.

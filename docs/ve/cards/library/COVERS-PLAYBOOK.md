@@ -14,7 +14,7 @@ Use `--wide` for YouTube and Substack, or `--vertical` for Shorts, Reels, TikTok
 
 | System | Order | Words and placement |
 |---|---|---|
-| Wide | Portrait, evidence, number, object | Fraunces headline, DM Mono series and date, one wordmark. On cream use the `mint-on-cream` token. YouTube takes `thumbs.headline` and Substack takes `cover.headline`. |
+| Wide | Portrait, evidence, number, object | Fraunces headline, DM Mono series and date, one wordmark (none on the Substack cover: the publication header above the grid is the one mark, Krish, 3 Dec 2026). On cream use the `mint-on-cream` token. YouTube takes `thumbs.headline` and Substack takes `cover.headline`. |
 | Vertical | Portrait window, receipt, figure | One Anton kicker. Keep words and marks within y 330 to 1180 on the 9:16 canvas, the subject within the y 240 to 1680 grid crop, and the receipt clear of the Reels action column. The 4:5 slide has its own composition. |
 
 Read the immediately preceding **published** piece's `families` from its packed `covers.json`. Record it as `image_led.previous_published` in the facts (a path or an object with `families` and `source`), or as `previous_published` in the piece's `post.json`. A catalogue path in `image_led.catalogue` takes an array of dated records with `status`, `date` and `families`. Without an explicit record, the renderer checks neighbouring piece folders for a published post manifest and its cover receipt. A draft render supplies no publishing history. Each system takes the first supported family that differs from its predecessor. When no predecessor is recorded, the receipt identifies that gap. When no eligible different family exists, hold the piece.
@@ -197,7 +197,8 @@ Ranked by the weight of evidence, strongest first.
 
 ### Shared rules (all families)
 
-- **Parts.** The headline plus at most three parts: one picture, up to three logos (one logo row), the series label. The wordmark is mandatory (floor 65) and sits outside this count. [OWNER]
+- **Parts.** The headline plus at most three parts: one picture, up to three logos (one logo row), the series label. The wordmark is mandatory (floor 65) and sits outside this count, except on the Substack post cover, which carries none. [OWNER]
+- **No mark on Substack post covers.** Ruling (Krish, 2026-12-03): Substack post covers carry no wordmark; the publication header above the grid is the one mark. Every Substack post image sits in a grid under the publication's own header, so a mark on each tile repeats it. YouTube, the tall covers and the carousel keep theirs.
 - **Type.** Anton capitals for the headline, one word may take an accent colour; DM Mono for chips, the series label and credits; Fraunces never on a cover headline. [OWNER, v5]
 - **Wordmark.** V4 (one line) directly under the headline, sharing its left edge, on ink only. The D icon never sits beside a headline. [OWNER, v5]
 - **Logos.** Real, unaltered, cropped from a real document, equal visible size (floors 287/288), below the headline and smaller than it. Never inside tacky boxes (floor 160).
@@ -334,7 +335,7 @@ Run on every cover before Krish sees it; failures go back to the designer.
 - [ ] The headline is the largest thing; at most three parts beside it.
 - [ ] Logos only for companies the headline or picture names; at most 3; the product's own mark; equal visible size; unaltered.
 - [ ] No proof tags or badges; chips only in a verdict row.
-- [ ] V4 wordmark present, under the headline, on ink; never the D beside a headline.
+- [ ] V4 wordmark present, under the headline, on ink; never the D beside a headline. The Substack post cover has none.
 - [ ] Series label at most 4% of height, DM Mono.
 
 **Picture**

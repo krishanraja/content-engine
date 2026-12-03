@@ -30,7 +30,8 @@ async function fitCover() {
     range.selectNodeContents(node);
     for (const rect of range.getClientRects()) bounds('text', rect);
   }
-  bounds('mark', document.querySelector('.wm').getBoundingClientRect());
+  const mark = document.querySelector('.wm');
+  if (mark) bounds('mark', mark.getBoundingClientRect());
   const proof = document.querySelector('.paper');
   if (proof) bounds('proof', proof.getBoundingClientRect());
   const photo = document.querySelector('.ph');

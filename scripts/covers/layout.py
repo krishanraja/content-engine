@@ -80,7 +80,9 @@ def document(facts, base, fmt, family, still=None, proof=None):
         text = facts["headline"]
     marked = facts.get("video_title_emphasis") if family == "portrait" else None
     dark = family in ("number", "figure") or (family == "portrait" and wide)
-    data = {"series": escape(facts["subchannel"]), "colour": colour, "wordmark": wordmark(dark),
+    # Substack post covers carry no mark: the publication header above the grid is the one mark (Krish, 3 Dec 2026).
+    data = {"series": escape(facts["subchannel"]), "colour": colour,
+            "wordmark": "" if fmt == "substack" else wordmark(dark),
             "date": f"{when:%a} {when.day} {when:%b}".upper(), "headline": headline(text, marked, fmt)}
     if family == "portrait":
         person = art["person"]

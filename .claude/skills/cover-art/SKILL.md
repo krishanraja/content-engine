@@ -26,7 +26,7 @@ posts, sends or publishes.
 
 | Channel | Account | Cover |
 |---|---|---|
-| Instagram @makeyourmind.up, Facebook Page, Substack cover and share card | Brand | The image-led cover set (`make_covers.py`). Never his face. |
+| Instagram @makeyourmind.up, Facebook Page, Substack cover and share card | Brand | The image-led cover set (`make_covers.py`). Never his face. The Substack cover carries no wordmark: the publication header above the grid is the one mark (Ruling, Krish, 2026-12-03). |
 | TikTok @therealkrisho, X @TheRealKrisho, LinkedIn, Threads, Substack Notes | His own | Face-led, in the week's face variant (below). His name never appears in the post text. |
 | YouTube @makeyourmind-up | Brand | Both: the image-led wide thumbnail (`make_covers.py`) and the face-led cover, as YouTube's Test & Compare pair; Growth reports click rate. |
 
