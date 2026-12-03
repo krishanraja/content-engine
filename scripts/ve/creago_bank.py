@@ -203,7 +203,7 @@ def still(style_id: str, video: Path, at: float = 2.0, out: Path = STILLS, data:
     rows.append({'layer': 'motion', 'id': style_id, 'creago_id': module['creago_id'], 'path': str(jpeg),
                  'sha256': hashlib.sha256(jpeg.read_bytes()).hexdigest(), 'from': video.name, 'at': at})
     doc = {'schema': 've-lab-stills/1', 'source': RENDERER, 'stills': rows}
-    manifest.write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8')
+    manifest.write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8', newline='\n')
     return doc
 
 
@@ -213,7 +213,8 @@ def main(argv: list[str]) -> int:
     data, snapshot, tools = json.loads(text), load(SNAPSHOT), load(TOOLS)
     if cmd == 'import':
         new = built_bank(data, snapshot, host(tools) is not None)
-        STYLES.write_text(write_text(text, new), encoding='utf-8')
+        # LF on every host: the bank is LF in the repo, and the home computer (lorimer) is Windows.
+        STYLES.write_text(write_text(text, new), encoding='utf-8', newline='\n')
         n = sum(1 for m in new['bank'] if m.get('renderer') == RENDERER)
         print(f'{n} Creago styles in the bank; host: {host(tools) or "none yet (Coming soon)"}')
         return 0
