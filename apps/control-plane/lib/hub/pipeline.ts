@@ -10,6 +10,7 @@ import { chooseImage, wikiClient } from './wiki.js'
 import { isoDay, sectors, optional, type Attention, type Snapshot } from './types.js'
 import { pieceQuestions } from './pieceQuestions.js'
 import { weekCards } from './weekCards.js'
+import { pieceVoices, storyVoices } from './voices.js'
 import { meterScope, OWN_ALLOWANCES } from '../../api/_meter.js'
 
 type Mode = 'daily' | 'prices'
@@ -35,7 +36,12 @@ export async function refresh(mode: Mode, now: number) {
   if (mode === 'prices') {
     const market = await readMarket()
     if (!market?.fresh) throw Error('prices_unavailable')
-    snapshot = { ...previous, generated_at, ticker: market.ticker,
+    // What people are saying: the afternoon run fills any story or piece still without quotes (voices.ts), so an
+    // edition made before a video drew comments picks them up the same day.
+    const scope = { pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }
+    const voicedItems = await optional('voices', previous.items, () => meterScope(scope, () => storyVoices(previous.items)))
+    const piece_voices = await optional('piece voices', previous.piece_voices ?? {}, () => meterScope(scope, () => pieceVoices(previous.piece_voices)))
+    snapshot = { ...previous, generated_at, ticker: market.ticker, items: voicedItems, piece_voices,
       subsectors: previous.subsectors.map(s => ({ ...s, index: market.indexes[s.key] })) }
   } else {
     const [market, catalogue, edition] = await Promise.all([
@@ -47,7 +53,10 @@ export async function refresh(mode: Mode, now: number) {
     if (drafts.length < MIN_ITEMS) throw Object.assign(Error('insufficient_verified_stories'), { funnel })
     stages = funnel
     const wiki = wikiClient(now + 580_000)
-    const items = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
+    const pictured = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
+    // What people are saying: public comments on each story, word for word, picked by number (voices.ts).
+    const items = await optional('voices', pictured,
+      () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => storyVoices(pictured)))
     const entities = new Map(drafts.flatMap(d => [...d.people,...d.organisations]).map(e => [e.wiki_title.replace(/_/g,' ').toLowerCase(),e]))
     const attention: Attention[] = []
     for (const entity of entities.values()) {
@@ -63,8 +72,10 @@ export async function refresh(mode: Mode, now: number) {
     // do with money replaces it (weekCards.ts; Krish, 2026-12-03).
     const week_cards = await optional('week cards', previous?.week_cards ?? [],
       () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => weekCards(items, previous?.week_cards, date)))
+    const piece_voices = await optional('piece voices', previous?.piece_voices ?? {},
+      () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => pieceVoices(previous?.piece_voices)))
     const fallback = buildMarkets(now,[],{})
-    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends, piece_questions, week_cards,
+    snapshot = { ok: true, version: 1, generated_at, edition_date: date, items, attention, pieces: catalogue, trends, piece_questions, piece_voices, week_cards,
       ticker: market?.ticker ?? previous?.ticker ?? fallback.ticker,
       subsectors: sectors.map(({ key,label,line }) => ({ key,label,line,story_count: items.filter(i => i.subsector === key).length,
         index: market?.indexes[key] ?? previous?.subsectors.find(s => s.key === key)?.index ?? fallback.indexes[key] })) }

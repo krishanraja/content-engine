@@ -4957,6 +4957,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Image`
 - `type Entity = { name: string; wiki_title: string }`
 - `type Lens = 'idea' | 'angle' | 'question'`
+- `type Voice`
 - `type Story`
 - `type QuotedFact = { claim: string; quote: string }`
 - `type Draft`

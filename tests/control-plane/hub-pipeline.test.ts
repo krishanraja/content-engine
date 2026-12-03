@@ -101,6 +101,16 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   expect(morning.code).toBe(200)
   expect(morning.headers).toMatchObject({ 'Access-Control-Allow-Origin':'*','Cache-Control':expect.stringContaining('s-maxage=300') })
   expect(readSnapshot(morning.body)).toEqual(morning.body)
+  // What people are saying (voices.ts): with no YouTube key the edition has no quotes and still reads; the quotes it
+  // carries when it has them keep the shape makeyourmindup.ai reads, and a quote with a plain-http link is refused.
+  expect(morning.body.piece_voices).toEqual({})
+  expect(morning.body.items.some((i:any) => i.voices)).toBe(false)
+  const quote = { text:'At least own the fact that it is AI.',author:'viewer',platform:'youtube',likes:3,url:'https://www.youtube.com/watch?v=Vh8JL7bRzfM&lc=t' }
+  const voiced = { ...morning.body,items:morning.body.items.map((i:any,n:number) => n ? i : { ...i,voices:[quote,quote] }),
+    piece_voices:{ 'https://home.makeyourmindup.ai/p/one':[quote,quote] } }
+  expect(readSnapshot(voiced)).toEqual(voiced)
+  expect(readSnapshot({ ...voiced,piece_voices:{ 'https://home.makeyourmindup.ai/p/one':[quote,{ ...quote,url:'http://example.org' }] } })).toBeNull()
+  expect(readSnapshot({ ...voiced,piece_voices:{ 'https://home.makeyourmindup.ai/p/one':[quote] } })).toBeNull()
   expect(morning.body.items).toHaveLength(8)
   expect(morning.body.pieces).toHaveLength(3)
   expect(morning.body.items.every((i:any) => i.coverage === 2)).toBe(true)
