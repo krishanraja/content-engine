@@ -1,3 +1,0 @@
-Status: The daily hub now gathers "What people are saying" (`lib/hub/voices.ts`): public YouTube comments, word for word, under each news story (`voices`) and each of our own pieces (`piece_voices`), which makeyourmindup.ai already shows (its PR #104). A judge picks by number only, so no model writes a quote; more than one view when the comments hold more than one, the agreement as it is when they do not (Krish, 2026-12-03, "Show anyway"). The 06:00 and 15:00 runs both fill what is missing. It reads `YOUTUBE_API_KEY`, copied from Control Center into content-engine's Vercel production settings with Krish's yes.
-Next: read `/api/hub/today` after the next run for `voices` and `piece_voices`, and look at the cards on makeyourmindup.ai.
-North Star check (2026-12-03): holds.
