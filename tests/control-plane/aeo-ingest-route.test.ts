@@ -6,6 +6,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 type Row = Record<string, any>
 const writes: Array<{ table: string; op: string; body: unknown }> = []
 let engines: { data: Row[] | null; error: { message: string } | null } = { data: [], error: null }
+// The week's stored digest (null when the week has not landed) and how many query rows the incoming run already has.
+let digest: Row | null = null
+let landedQueries = 0
 
 function builder(table: string) {
   let op = 'select'
@@ -17,6 +20,8 @@ function builder(table: string) {
     if (table === 'growth_aeo_digests' && op !== 'select') return { data: { id: 'D' }, error: null }
     if (table === 'content_ideas' && op === 'insert') return { data: { id: 'I' }, error: null }
     if (table === 'growth_geo_probes' && op === 'select') return { data: null, count: 0, error: null }
+    if (table === 'growth_aeo_digests' && op === 'select') return { data: digest, error: null }
+    if (table === 'growth_aeo_queries' && op === 'select') return { data: null, count: landedQueries, error: null }
     return { data: op === 'select' ? null : [], error: null }
   }
   const b: any = new Proxy({}, {
@@ -62,7 +67,7 @@ async function ingest(body: Row) {
 const ideaInserts = () => writes.filter(w => w.table === 'content_ideas' && w.op === 'insert')
 const digestWrites = () => writes.filter(w => w.table === 'growth_aeo_digests')
 
-beforeEach(() => { writes.length = 0; engines = { data: [{ product_slug: 'ctrl', role: 'venture', activation_state: 'active' }], error: null } })
+beforeEach(() => { writes.length = 0; digest = null; landedQueries = 0; engines = { data: [{ product_slug: 'ctrl', role: 'venture', activation_state: 'active' }], error: null } })
 
 describe('AEO recommendations route', () => {
   it('the route: kits only when there is one, held and unknown seed nothing', () => {
@@ -107,5 +112,50 @@ describe('AEO recommendations route', () => {
     expect(r.body.run_kind).toBe('verify')
     expect(digestWrites()).toHaveLength(0)
     expect(ideaInserts()).toHaveLength(0)
+  })
+})
+
+// A re-land appends (AI observatory plan, 2026-12-03). Until then a second run for the same subject-week deleted the
+// first run's probes and the week's queries. This fails if the ingest issues a delete on any table again.
+describe('AEO re-land', () => {
+  const withQueries = () => packet({ run_id: 'NEW', kits: [], queries: [{ query_id: 'Q', query: 'who leads', source: 'seed', demand_score: 50,
+    demand_basis: {}, call_evidence: [], gap: {}, trend: 'new', status: 'watch', touchpoint_id: null,
+    probes: [{ question: 'who leads', engine: 'perplexity', answer_snapshot: 'an answer', we_cited: false, citations: [] }] }] })
+
+  it('appends the newer landing beside the earlier one and deletes nothing', async () => {
+    digest = { id: 'D', run_id: 'OLD', recommendations: [] }
+    const r = await ingest(withQueries())
+    expect(r.status).toBe(200)
+    expect(r.body.replaced).toBe(true)
+    expect(writes.filter(w => w.op === 'delete')).toEqual([])
+    const probes = writes.find(w => w.table === 'growth_geo_probes' && w.op === 'insert')!.body as Row[]
+    expect(probes).toHaveLength(1)
+    expect(probes[0]).toMatchObject({ run_id: 'NEW', week_start: '2026-11-09' })
+    const queries = writes.find(w => w.table === 'growth_aeo_queries' && w.op === 'insert')!.body as Row[]
+    expect(queries[0]).toMatchObject({ run_id: 'NEW', query_id: 'Q', week_start: '2026-11-09' })
+    // Neither table's earlier landing is rewritten either.
+    expect(writes.filter(w => ['growth_geo_probes', 'growth_aeo_queries'].includes(w.table) && w.op !== 'insert')).toEqual([])
+  })
+
+  it('a replay of a run that already landed, but is no longer the newest, writes nothing', async () => {
+    digest = { id: 'D', run_id: 'OLD', recommendations: [] }
+    landedQueries = 3
+    const r = await ingest(withQueries())
+    expect(r.body).toMatchObject({ ok: true, deduped: true })
+    expect(writes).toEqual([])
+  })
+})
+
+describe('newestLanding', () => {
+  it('keeps only the last landing of each subject-week, and every row it cannot place', async () => {
+    const { newestLanding } = await import('../../apps/control-plane/api/_aeo.js')
+    const rows = [
+      { id: 1, subject_id: 'S', week_start: '2026-11-09', run_id: 'A', run_at: '2026-11-14T00:00:00Z' },
+      { id: 2, subject_id: 'S', week_start: '2026-11-09', run_id: 'B', run_at: '2026-11-15T00:00:00Z' },
+      { id: 3, subject_id: 'S', week_start: '2026-11-16', run_id: 'C', run_at: '2026-11-21T00:00:00Z' },
+      { id: 4, subject_id: 'S', week_start: null, run_id: 'Z', run_at: '2026-11-01T00:00:00Z' },
+      { id: 5, subject_id: 'S', week_start: '2026-11-09', run_id: 'V', run_kind: 'verify', run_at: '2026-11-13T00:00:00Z' },
+    ]
+    expect(newestLanding(rows, 'run_at').map(r => r.id)).toEqual([2, 3, 4, 5])
   })
 })

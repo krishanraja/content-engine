@@ -277,6 +277,7 @@ Every tracked TypeScript module outside tests, with its leading comment and its 
 - `function aeoSignalRow(packet: AeoPacket, rec: AeoRecommendation, subjectName: string, now = new Date()): AeoSignalRow`
 - `function aeoSignalSummary(meta: AeoSignalRow['meta']['aeo'], thesis: string): string`
 - `function probeRows(packet: AeoPacket): Array<Record<string, unknown>>`
+- `function newestLanding<T extends Record<string, unknown>>(rows: T[], at: keyof T & string): T[]`
 - `function queryRows(packet: AeoPacket): Array<Record<string, unknown>>`
 - `interface CitedPageRow`
 - `function citedPageRows(packet: AeoPacket, stored: ReadonlyArray<Pick<CitedPageRow, 'url' | 'mention' | 'mention_ok' | '…`
@@ -4873,6 +4874,8 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function outletCount(rows: Candidate[]): number`
 - `const PER_SECTOR`
 - `const RELEVANT_MAX`
+- `function rankedGroups(rows: Candidate[])`
+- `const PER_LANE`
 - `function shortlist(rows: Candidate[])`
 - `function trendShortlist(rows: Candidate[])`
 - `async function classify(rows: Candidate[]): Promise<Group[]>`
@@ -4914,6 +4917,14 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function fetchMarkets(now: number)`
 - `function equalWeight(histories: Point[][]): Index`
 - `function buildMarkets(now: number, saved: Close[], charts: Record<string, Chart | null>, prior?: Ticker)`
+
+### `apps/control-plane/lib/hub/observe.ts`
+
+- `type HubStage`
+- `type HubOutcome`
+- `class HubLedger`
+- `type HubRecord`
+- `async function recordHub(ledger: HubLedger, day: string, write = recordObservations): Promise<HubRecord>`
 
 ### `apps/control-plane/lib/hub/pieceQuestions.ts`
 

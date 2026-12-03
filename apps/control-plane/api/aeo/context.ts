@@ -4,7 +4,7 @@ import { supabase } from '../_supabase.js'
 import { loadConfig, loadVoiceBlock } from '../_content.js'
 import { loadCuratedVoices } from '../_creators.js'
 import { LANE_SLUG, mondayOf } from '../_growth.js'
-import { CONTEXT_FEATURES, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, brandChecksOf, brandNamesOf, heldProducts, searchSignalsFor, shippedFor, subjectHostsOf, type SearchSignals } from '../_aeo.js'
+import { CONTEXT_FEATURES, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, brandChecksOf, brandNamesOf, heldProducts, newestLanding, searchSignalsFor, shippedFor, subjectHostsOf, type SearchSignals } from '../_aeo.js'
 // The room lane stays in Control Center, so its 293-line helper does not come
 // with this route for one column list. Copied deliberately, named so a drift is
 // findable: api/_room.ts CONTACT_COLUMNS in krishanraja/control-center.
@@ -152,7 +152,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .limit(50 * laneSlugs.length)
         : Promise.resolve({ data: [], error: null }),
       supabase.from('growth_geo_probes')
-        .select('id, product_slug, subject_id, subject_kind, question, engine, we_cited, competitors_cited, run_at, run_id, query_id')
+        .select('id, product_slug, subject_id, subject_kind, question, engine, we_cited, competitors_cited, run_at, run_id, query_id, week_start')
         .gte('run_at', since)
         // A verify run's probes (an off-week re-check) never stand in for a research week (brief, section I).
         .eq('run_kind', 'research')
@@ -183,12 +183,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let priorQueries: Row[] = []
     if (priorKeys.length) {
       const pq = await supabase.from('growth_aeo_queries')
-        .select('subject_id, week_start, query_id, query, demand_score, status, trend, panel')
+        .select('subject_id, week_start, query_id, query, demand_score, status, trend, panel, run_id, created_at')
         .in('subject_id', priorKeys.map(d => String(d.subject_id)))
         .in('week_start', [...new Set(priorKeys.map(d => String(d.week_start)))])
-        .limit(60 * priorKeys.length)
+        .limit(120 * priorKeys.length)
       if (pq.error) throw new Error(pq.error.message)
-      priorQueries = (pq.data || []) as Row[]
+      // A re-landed week keeps both landings; the newest one is the week's reading.
+      priorQueries = newestLanding((pq.data || []) as Row[], 'created_at')
     }
     // The cited-pages sheet as AEO last sent it, its own columns only (brief,
     // section J), so the next run can say a mention was acquired or lost.
@@ -268,7 +269,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           query: r.query, current_position: r.current_position ?? null, previous_position: r.previous_position ?? null,
           search_volume: r.search_volume ?? null, priority: r.priority ?? null, last_checked_at: r.last_checked_at ?? null,
         })) : [],
-        probes_4w: ((probes.data || []) as Row[])
+        // A re-landed week keeps both landings; only the newest is the week's reading (_aeo.ts, newestLanding).
+        probes_4w: newestLanding((probes.data || []) as Row[], 'run_at')
           .filter(p => p.subject_id === id || (p.subject_id == null && p.subject_kind === 'venture' && product && p.product_slug === product))
           .map(p => ({
             id: p.id, question: p.question, engine: p.engine, we_cited: !!p.we_cited,
