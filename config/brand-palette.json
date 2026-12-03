@@ -176,23 +176,26 @@
   "marks": {
     "icon": {
       "file": "assets/brand/makeyourmindup/v5/d-face-off.svg",
-      "sha256": "ec9ca040a7c7f5862c6683df6b88adcf4cc62fc977bcfb46ebc9c0c68745661b"
+      "sha256": "ec9ca040a7c7f5862c6683df6b88adcf4cc62fc977bcfb46ebc9c0c68745661b",
+      "same_drawing": [
+        "eb1e2fc57b70272097e7342cbb5c3635ce44d32bb67a97bd62c7f91393c19eaa"
+      ]
     },
     "masthead": {
-      "file": "assets/brand/makeyourmindup/v5/v9.svg",
-      "sha256": "6a5cf0e59e3192d7015e6fc18d721e25b80eca4240c5ecb5011a0ffa1e7ddd2b",
+      "file": "assets/brand/makeyourmindup/v5/oneline.svg",
+      "sha256": "f3d0c9053b292aef887599136712b3660f3d34673441cbc11467612770882efe",
       "same_drawing": [
-        "3e80c12c4a4e85f22db36743be2b2754b0cdc0ba00032a08235767aa844e2023"
+        "c58dd798f0fe8f38c5508671de27b6d2246cebb229304f3a5e0b72468cf5c624"
       ]
     },
     "wordmark": {
       "file": "assets/brand/makeyourmindup/v5/v4.svg",
       "sha256": "89ce526d4f63c9c2869d054236dfbe1014f77c5f0fac641ee278cf0cf07f4abe",
       "same_drawing": [
-        "bcb84af5c86d8d4995d0cb01cbc132e9b1e663eea7dd73a85ee39e4c827eda4a"
+        "375e44577b63ed138cc2545b4804f43ded1b2a4307c4860e398e7ebc95f65115"
       ]
     },
-    "source": "the v5 marks Krish locked on 2026-11-25 (\"s3h is great, lock v5\"), in this repository at assets/brand/makeyourmindup/v5 (byte for byte the SVGs in krishanraja/makeyourmindup brand-kit/makeyourmindup-brand-kit.zip logos/): the icon d-face-off.svg, the masthead the horizontal lockup v9.svg, the wordmark v4.svg; same_drawing is the -ink variant for light grounds. The v4 PNGs at makeyourmindup apps/cover/public/brand are retired and gone. Never set as type, never redrawn"
+    "source": "the v5 marks Krish locked on 2026-11-25 (\"s3h is great, lock v5\"), in this repository at assets/brand/makeyourmindup/v5 (byte for byte the SVGs in krishanraja/makeyourmindup brand-kit/makeyourmindup-brand-kit.zip logos/): the icon d-face-off.svg, the masthead the one-line mark oneline.svg (MAKE YOUR MIND/UP on one line with the icon as the O; it replaced the horizontal lockup V9 on 3 Dec 2026), the wordmark v4.svg; same_drawing is the -ink variant for light grounds (ink letters, UP and the right half in #0F7A53; Ruling, Krish, 2026-12-03: every logo has a light and a dark version). S3h has its light copy beside it, s3h-ink.svg. The v4 PNGs at makeyourmindup apps/cover/public/brand are retired and gone. Never set as type, never redrawn"
   },
   "safe": {
     "source": "docs/production/SOCIAL-BEST-PRACTICES-2026.md section 3.5, a house rule dated 12 Nov 2026; verify on the real preview",

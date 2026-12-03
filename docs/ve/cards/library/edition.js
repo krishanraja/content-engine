@@ -23,7 +23,7 @@ function buildEdition(base, groups, pieces=base.pieces) {
     scene.push({kind:'text',slot:id,value,face,color,rect:[X,y,B,height],...(href?{href}:{})});
     next(id,min); y+=height+gap;
   }
-  field(0,94,ink);scene.push({kind:'mark',value:'v9',rect:[X,y,290,42]});next('v9');y=110;
+  field(0,94,ink);scene.push({kind:'mark',value:'oneline',rect:[X,y,248.9,42]});next('oneline');y=110;
   line('opener','When does a play count? This week we look at how Spotify counts the first 30 seconds.','Fraunces','body',26,2);
   line('contents','This week','Anton','headline',39,1);
   const titles=pieces.map(piece=>piece.title);

@@ -7,7 +7,8 @@ Krish's ruling (25 Nov 2026), verbatim: "I like the square MAKEYOURMINDUP wordma
 The headline is now "Creativity, AI and money, simplified." (his decision, 25 Nov). It replaces "WE TAKE AI CLAIMS APART, ONE WHY AT A TIME." everywhere it appeared.
 
 ## Rules to apply to every template
-1. **At most one wordmark per artefact.** The wordmark forms are V4 (one line), V9 (D plus V4), V10 (D above V6) and S3h (the square three-line name with D as the O).
+1. **At most one wordmark per artefact.** The wordmark forms are V4 (one line), the one-line mark (`oneline`: V4 with D as the O in YOUR, which replaced V9, D beside V4, on 3 Dec 2026) and S3h (the square three-line name with D as the O). V9, V10 and V6 are retired.
+   - Every form has a dark drawing (cream, UP and D's right half in mint, on ink) and a light one (ink, UP and D's right half in `#0F7A53`, on cream or paper): Ruling (Krish, 2026-12-03): every logo has a light and a dark version. The files are in `assets/brand/makeyourmindup/v5/`, the light drawing named `-ink`.
    - The D icon on its own is not a wordmark.
    - Remove any second wordmark from every item, and record the count per item in library.json (`wordmarks: 0 or 1`).
 2. **The square wordmark is S3h,** and it replaces V6 and V10 in square and stacked spaces. The closing cards end with S3h small, under "Follow for more", in place of V10. S3h already contains the icon, so there is no separate icon above it.
@@ -22,7 +23,7 @@ The headline is now "Creativity, AI and money, simplified." (his decision, 25 No
      - S3h, the one wordmark, inside the safe area, on ink;
      - no text line.
    - Add a `bio` text item in the profile family listing each platform's bio. The bio carries the headline once, then the subscribe link line. Use only text the brand already has: "Creativity, AI and money, simplified." and "Three pieces a week. Free to read."
-4. **The newsletter weekly edition** keeps V9 once in its masthead and carries no headline.
+4. **The newsletter weekly edition** keeps the one-line mark once in its masthead and carries no headline.
 5. **web-desktop and web-mobile** mirror the site mock: the D icon in the header, S3h once in the hero, the headline once under it.
 6. **Brand-book-facing notes.** Update the Library index rules text to say:
    - "One wordmark per artefact."

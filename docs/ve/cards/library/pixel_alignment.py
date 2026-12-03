@@ -92,7 +92,7 @@ def inspect_item(page, png, item, templates=None):
                 scale = abs(info['scale'])
                 painted.setdefault(member, []).append(((bounds[2]-bounds[0])/scale,
                                                        (bounds[3]-bounds[1])/scale))
-                if member in ('s3h','v4','v9'):
+                if member in ('s3h','v4','oneline'):
                     ground = Image.open(io.BytesIO(png_without)).convert('RGB').crop(bounds)
                     mark = visible.crop((x,y,right,bottom)).crop(bounds)
                     if not wordmark_ground_ok(ground, mark):

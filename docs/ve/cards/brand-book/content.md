@@ -33,7 +33,7 @@ Body: The icon is two half-discs, cream and mint, one beat out of register: two 
 [image: library profile-ig-avatar] [image: library profile-favicon-180] [image: library podcast-show-art]
 
 ## The wordmark
-Body: The wordmark lives on ink only, cream with a mint UP. It has four forms. V4, one line, sits under every headline and shares its left edge. V6, two lines, fills square spaces. V9 puts the icon beside V4 for wide headers. V10 puts the icon above V6 for the closing card. It is always built from the master files, never typed or redrawn.
+Body: The wordmark is cream with a mint UP on ink, and ink with a deep mint UP on cream or paper: every form has a dark and a light drawing. It has three forms. V4, one line, sits under every headline and shares its left edge. The one-line mark sets the icon as the O in YOUR for wide headers and mastheads. S3h stacks the name in three lines, the icon as the O, for square spaces and the closing card. It is always built from the master files, never typed or redrawn.
 [image: library social-feed] [image: library newsletter-substack-email-header] [image: library video-vertical-close]
 
 ## Colour codes the climb

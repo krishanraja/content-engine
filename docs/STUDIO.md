@@ -239,8 +239,8 @@ Fraunces, DM Mono), colours and channel art, and
 `scripts/brand-kit-v5/build.py` in that repository rebuilds it. The same kit
 is in Drive as "1 Brand kit (permanent)". The marks the engine draws are in
 this repository at `assets/brand/makeyourmindup/v5`: `d-face-off.svg` (the
-icon), `v4.svg` (the wordmark), `v9.svg` (the horizontal lockup) and
-`s3h.svg` (the square lockup). `v10`, `v6` and every `-ink` file are retired (wordmark on ink only, Krish, 25 Nov 2026) and stay only for cuts signed before 26 Nov. The
+icon), `v4.svg` (the wordmark), `oneline.svg` (the one-line mark, the icon as the O) and
+`s3h.svg` (the square lockup). Each has a light drawing beside it, named `-ink` (ink, with UP and the icon's right half in `#0F7A53`), for cream or paper: Ruling (Krish, 2026-12-03): every logo has a light and a dark version. `v10` is retired and stays only for cuts signed before 26 Nov; V6 and V9 are gone. The
 active theme `makeyourmindup-v5` in `config/studio.json` pins them by path and
 sha256. The logo is the name, never part of a sentence. If a rebuild ever
 changes a mark, copy it into `assets/brand/makeyourmindup/v5`, pin the new

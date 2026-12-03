@@ -84,7 +84,7 @@ def audit(item, markup, painted=None, raster=None, templates=None):
                 findings.append('2: '+key+' outside its approved leading')
     if 's3h' in signatures and 'd' in signatures:
         findings.append('6: separate D with S3h')
-    if sum(m in ('v4','s3h','v9') for m in signatures)>1:
+    if sum(m in ('v4','s3h','oneline') for m in signatures)>1:
         findings.append('6: multiple wordmarks')
     for el in root.iter('use'):
         name = el.get('data-align-name')
