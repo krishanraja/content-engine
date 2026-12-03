@@ -4898,6 +4898,14 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function mapLimit<T, U>(rows: T[], limit: number, fn: (row: T) => Promise<U>): Promise<U[]>`
 - `async function optional<T>(stage: string, fallback: T, read: () => Promise<T>, keep: readonly string[] = []): Promise<T>`
 
+### `apps/control-plane/lib/hub/weekCards.ts`
+
+- `type WeekCard`
+- `const WEEK_DAYS`
+- `function moneyScore(s: Pick<Story, 'headline' | 'dek' | 'why' | 'curation'>): number`
+- `async function weekCards(items: Story[], previous: WeekCard[] = [], today: string, write: Writer = writeCard): Promise<…`
+- `async function writeCard(story: Story, label: string, today: string): Promise<WeekCard | null>`
+
 ### `apps/control-plane/lib/hub/wiki.ts`
 
 - `type PhotoContext = { name?: string; sector?: string }`
