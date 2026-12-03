@@ -1,0 +1,63 @@
+{
+ "subchannel": "under.the.hood",
+ "date": "2026-10-24",
+ "piece_id": "d7a20885-7001-4661-b444-9d7ca1043416",
+ "headline": "Can Meta’s Muse or Grok Bot run my life? I tested both.",
+ "substack_post_id": 221878282,
+ "sources": {
+  "s1": [
+   "xAI, 11 August 2026: Introducing Grok Bot",
+   "https://x.ai/news/introducing-grok-bot"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "Can Meta’s Muse or Grok Bot",
+   "run my life?"
+  ],
+  "proof": {
+   "page": {
+    "url": "https://x.ai/news/introducing-grok-bot",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "source": "s1",
+   "tag": "XAI, 11 AUG",
+   "alt": "xAI, 11 August 2026: Grok Bot is your team of always-on agents"
+  },
+  "rows": [
+   {
+    "name": "Grok Bot",
+    "logo": "logos/grok-mark.svg"
+   },
+   {
+    "name": "Muse",
+    "logo": "logos/meta-mark.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "MUSE vs GROK BOT"
+  ]
+ },
+ "image_led": {
+  "wide_headline": {
+   "substack": "Can Meta’s Muse or Grok Bot run my life?"
+  },
+  "proof_caption": "xAI, 11 August 2026",
+  "proof_capture": "cover-assets/proof.png",
+  "proof_photo_free": true,
+  "previous_published": {
+   "date": "2026-10-20",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  }
+ }
+}

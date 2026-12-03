@@ -1,0 +1,61 @@
+{
+ "subchannel": "under.the.hood",
+ "date": "2026-10-14",
+ "headline": "Meta’s Muse AI, reviewed. Amazon already locked it out, and Walmart let it right in.",
+ "sources": {
+  "s1": [
+   "Meta, 8 September 2026: Introducing Muse: The World's First Personal AI Agent Built for Everyone",
+   "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "Muse's real",
+   "rival: Siri."
+  ],
+  "proof": {
+   "page": {
+    "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+    "height": 1200,
+    "crop": [
+     0.04,
+     0.2,
+     0.72,
+     0.375
+    ]
+   },
+   "source": "s1",
+   "tag": "META, SEPTEMBER 2026",
+   "alt": "Meta, 8 September 2026: Introducing Muse: The World's First Personal AI Agent Built for Everyone"
+  },
+  "rows": [
+   {
+    "name": "Muse",
+    "logo": "logos/muse-cream.svg"
+   },
+   {
+    "name": "Meta",
+    "logo": "logos/meta-cream.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "MUSE'S REAL",
+   "RIVAL: SIRI"
+  ]
+ },
+ "image_led": {
+  "proof_caption": "Meta newsroom, 8 September 2026",
+  "previous_published": {
+   "date": "2026-10-12",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  },
+  "wide_headline": {
+   "youtube": "Muse's real rival: Siri."
+  }
+ }
+}

@@ -1,0 +1,2 @@
+muse-cream.svg: docs/plans/2026-10-14-wednesday/logos/muse-cream.svg
+meta-cream.svg: docs/plans/2026-10-14-wednesday/logos/meta-cream.svg

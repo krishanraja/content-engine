@@ -1,0 +1,54 @@
+{
+ "subchannel": "follow.the.money",
+ "date": "2026-10-05",
+ "headline": "Muse, Dot and the next wave of agents are now going shopping. When an AI agent does your shopping, who actually gets paid?",
+ "sources": {
+  "s1": [
+   "The Next Web, 21 September 2026: Amazon blocks Meta's Muse and accuses Perplexity of misleading a court",
+   "https://thenextweb.com/news/amazon-blocks-muse-perplexity-amended-complaint"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "When an AI agent does your shopping,",
+   "who gets paid?"
+  ],
+  "proof": {
+   "page": {
+    "url": "https://thenextweb.com/news/amazon-blocks-muse-perplexity-amended-complaint",
+    "height": 1200,
+    "crop": [
+     0.07,
+     0.18,
+     0.93,
+     0.44
+    ]
+   },
+   "source": "s1",
+   "tag": "THE NEXT WEB, SEPTEMBER 2026",
+   "alt": "The Next Web, 21 September 2026: Amazon blocks Meta's Muse and accuses Perplexity of misleading a court"
+  },
+  "rows": [
+   {
+    "name": "Amazon",
+    "logo": "logos/amazon-cream.svg"
+   },
+   {
+    "name": "Meta",
+    "logo": "logos/meta-cream.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "WHO GETS",
+   "PAID?"
+  ]
+ },
+ "image_led": {
+  "proof_caption": "The Next Web, 21 September 2026",
+  "wide_headline": {
+   "youtube": "Who gets paid?"
+  }
+ }
+}

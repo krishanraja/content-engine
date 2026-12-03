@@ -1,0 +1,71 @@
+{
+ "subchannel": "follow.the.money",
+ "date": "2026-11-02",
+ "piece_id": "9a0c97af-f0d6-4d12-a7ce-773c622d4b67",
+ "headline": "Claude's AI is eating the jobs of its own humans. What does that signal for the rest of us?",
+ "video_title": "Claude's AI is eating the jobs of its own humans. What does that signal for the rest of us?",
+ "sources": {
+  "s1": [
+   "Anthropic: How Employment is Changing at Anthropic (16 Oct 2026)",
+   "https://www-cdn.anthropic.com/72628f1863c53432195db83279252dfd2cb53158/Employment%20at%20Anthropic.pdf"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "Claude is eating the jobs",
+   "of its own humans"
+  ],
+  "rows": [
+   {
+    "name": "Claude",
+    "logo": "logos/claude.svg"
+   },
+   {
+    "name": "Anthropic",
+    "logo": "logos/anthropic-symbol-cream.svg"
+   }
+  ],
+  "proof": {
+   "pdf": {
+    "url": "https://www-cdn.anthropic.com/72628f1863c53432195db83279252dfd2cb53158/Employment%20at%20Anthropic.pdf",
+    "page": 4,
+    "crop": [
+     0.0967,
+     0.142,
+     0.5143,
+     0.4217
+    ]
+   },
+   "source": "s1",
+   "tag": "ANTHROPIC'S OWN DATA",
+   "ring": [
+    0.9,
+    0.5753,
+    1.0,
+    0.6733
+   ],
+   "alt": "Anthropic's own chart, How Employment is Changing at Anthropic: the junior share of its technical hires falls to 9%"
+  }
+ },
+ "thumbs": {
+  "headline": [
+   "Claude is eating the jobs",
+   "of its own humans"
+  ]
+ },
+ "image_led": {
+  "proof_caption": "Anthropic, How Employment is Changing at Anthropic, 16 Oct 2026",
+  "previous_published": {
+   "date": "2026-10-24",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  },
+  "proof_capture": "cover-assets/proof.png",
+  "proof_photo_free": true,
+  "wide_headline": {
+   "youtube": "Eating the jobs"
+  }
+ }
+}

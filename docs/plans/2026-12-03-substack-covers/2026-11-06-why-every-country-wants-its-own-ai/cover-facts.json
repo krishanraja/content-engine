@@ -1,0 +1,110 @@
+{
+ "subchannel": "mind.the.gap",
+ "date": "2026-11-06",
+ "headline": "Why every country wants its own AI, and what that means for your business",
+ "video_title": "Why every country wants its own AI",
+ "video_title_emphasis": "its own AI",
+ "comment_question": "WHICH PASSPORTS DOES YOUR AI HOLD?",
+ "cover": {
+  "headline": [
+   "Why every country",
+   "wants its own AI"
+  ],
+  "rows": [
+   {
+    "name": "Claude",
+    "logo": "logos/claude-cream.svg",
+    "tag": "Claude",
+    "colour": "lilac"
+   },
+   {
+    "name": "OpenAI",
+    "logo": "logos/openai-symbol-cream.svg",
+    "tag": "ChatGPT",
+    "colour": "mint"
+   },
+   {
+    "name": "DeepSeek",
+    "logo": "logos/deepseek-symbol-cream.svg",
+    "tag": "DeepSeek",
+    "colour": "butter"
+   }
+  ],
+  "proof": {
+   "html": {
+    "path": "/home/user/content-engine/docs/plans/2026-10-23-friday/pack/figure-our-test.html",
+    "crop": [
+     0.03,
+     0.04,
+     0.81,
+     0.87
+    ]
+   },
+   "source": "figure-our-test",
+   "tag": "OUR OWN TEST, 23 OCT",
+   "ring": [
+    0.712,
+    0.298,
+    0.982,
+    0.465
+   ],
+   "alt": "Our test, 23 October: on the Xinjiang question DeepSeek wrote an answer, then deleted it"
+  }
+ },
+ "thumbs": {
+  "headline": [
+   "Every country",
+   "wants its own AI"
+  ],
+  "rows": [
+   {
+    "name": "Claude",
+    "logo": "logos/claude-cream.svg",
+    "tag": "Claude",
+    "colour": "lilac"
+   },
+   {
+    "name": "OpenAI",
+    "logo": "logos/openai-symbol-cream.svg",
+    "tag": "ChatGPT",
+    "colour": "mint"
+   },
+   {
+    "name": "DeepSeek",
+    "logo": "logos/deepseek-symbol-cream.svg",
+    "tag": "DeepSeek",
+    "colour": "butter"
+   }
+  ],
+  "proof": {
+   "html": {
+    "path": "/home/user/content-engine/docs/plans/2026-10-23-friday/pack/figure-our-test.html",
+    "crop": [
+     0.03,
+     0.04,
+     0.81,
+     0.87
+    ]
+   },
+   "source": "figure-our-test",
+   "tag": "OUR OWN TEST, 23 OCT",
+   "ring": [
+    0.712,
+    0.298,
+    0.982,
+    0.465
+   ],
+   "alt": "Our test, 23 October: on the Xinjiang question DeepSeek wrote an answer, then deleted it"
+  }
+ },
+ "piece_id": "7083d6ad-419e-4fdc-9aba-f3be7f3f3a23",
+ "sources": {
+  "figure-our-test": [
+   "Make Your Mind Up's own test of Claude, ChatGPT and DeepSeek, 23 October 2026",
+   "docs/plans/2026-10-23-friday/pack/figure-our-test.html"
+  ]
+ },
+ "image_led": {
+  "proof_caption": "Our own test, 23 October 2026"
+ }
+}

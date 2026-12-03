@@ -1,0 +1,2 @@
+grok-mark.svg: docs/plans/2026-10-21-wednesday/logos/grok-mark.svg
+meta-mark.svg: docs/plans/2026-10-21-wednesday/logos/meta-mark.svg

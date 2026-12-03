@@ -1,0 +1,68 @@
+{
+ "subchannel": "follow.the.money",
+ "date": "2026-10-20",
+ "headline": "Why Google, OpenAI and Anthropic keep changing AI prices",
+ "substack_post_id": 221327587,
+ "sources": {
+  "s1": [
+   "Google, 13 October 2026: Gemini 4 Argon: Built to solve your hardest problems",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "What will AI",
+   "cost next?"
+  ],
+  "proof": {
+   "page": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "source": "s1",
+   "tag": "GOOGLE, 13 OCT",
+   "alt": "Google, 13 October 2026: Gemini 4 Argon launches at an introductory price of $2 per million input tokens and $10 per million output tokens"
+  },
+  "rows": [
+   {
+    "name": "Google",
+    "logo": "logos/google-cream.svg"
+   },
+   {
+    "name": "OpenAI",
+    "logo": "logos/openai-symbol-cream.svg"
+   },
+   {
+    "name": "Anthropic",
+    "logo": "logos/anthropic-symbol-cream.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "WHAT WILL AI",
+   "COST NEXT?"
+  ]
+ },
+ "image_led": {
+  "wide_headline": {
+   "substack": "What will AI cost next?",
+   "youtube": "What will AI cost next?"
+  },
+  "proof_caption": "Google, 13 October 2026",
+  "proof_capture": "cover-assets/proof.png",
+  "proof_photo_free": true,
+  "previous_published": {
+   "date": "2026-10-20",
+   "source": "backfill 3 Dec 2026",
+   "families": {
+    "wide": "portrait"
+   }
+  }
+ }
+}
