@@ -87,7 +87,8 @@ class ImageLedCoversTest(unittest.TestCase):
                 for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
                     doc, _ = make_covers.document(self.facts, self.base, fmt, family,
                                                   self.base / "scene.jpg", self.base / "proof.png")
-                    self.assertEqual(doc.count('class="wm"'), 1)
+                    # Substack post covers carry no mark (Krish, 3 Dec 2026); every other format carries one.
+                    self.assertEqual(doc.count('class="wm"'), 0 if fmt == "substack" else 1)
                     self.assertNotIn("fonts.googleapis", doc)
                     self.assertNotIn(".codex-input", doc)
                     if fmt in ("youtube", "substack"):

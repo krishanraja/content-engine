@@ -11,7 +11,6 @@ import sys
 from unittest.mock import patch
 
 from PIL import Image
-from playwright.sync_api import sync_playwright
 
 from cover_outputs import OUTPUTS
 from cover_facts import pick, previous_families, resolve_stills
@@ -37,6 +36,8 @@ def write_record(path, value):
 
 @contextmanager
 def browser_session():
+    # Imported here so the tests that never open a browser run where Playwright is not installed (quick CI).
+    from playwright.sync_api import sync_playwright
     if os.name == "nt":
         from render import anonymous_driver
         pipe = patch("asyncio.create_subprocess_exec", anonymous_driver)
