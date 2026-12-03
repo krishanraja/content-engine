@@ -18,6 +18,15 @@ Every job contains `job.json`, append-only `events.jsonl`, immutable stage artif
 
 CLI success is exit code `0`. Stable failure categories are `10` validation, `20` policy or approval block, `30` external service, `40` media tool, `50` job state, and `1` unexpected. Stdout is machine-readable JSON; diagnostics and errors use stderr.
 
+## Applying a migration
+
+A new table or column goes in one file under `supabase/migrations/` (`YYYYMMDDHHMMSS_slug.sql`), merged to main like any other change. It reaches the main database only by hand, through the **Apply one migration** workflow (`.github/workflows/apply-migration.yml`, `scripts/apply_migration.py`), never a blanket `db push`:
+
+1. Run it from main with the file's name and **Apply** unticked. It says what the file creates and whether the ledger already holds its version, and applies nothing.
+2. Run it again with **Apply** ticked. It applies the file and records its version in `supabase_migrations.schema_migrations` in one transaction, then reads back each created table's columns.
+
+It refuses a run off main, a name that is not one file in that folder, and a version the ledger already holds. It uses the repository's `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` secrets, the pair `standards-checkin.yml` uses. The repository is public, so the log carries names and counts only, never a row or the project. It also lists the other migration files the ledger does not hold, for information only; it never applies them. The first file applied this way was `20261231090000_material_text_chunks.sql`, on 2026-12-03.
+
 ## Setup
 
 1. Install Node 24, Python 3.12, Git, FFmpeg and FFprobe.
