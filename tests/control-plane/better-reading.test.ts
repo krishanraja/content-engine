@@ -134,7 +134,7 @@ describe('the claim reader keeps only claims whose quote is in the page', () => 
       label: 'test',
       chat: async req => { seen.push(req); return { ok: true, model: 'bedrock/us.amazon.ergo-1.0', text: JSON.stringify({ claims: [{ claim: 'Revenue share.', quote: NUMBER }] }), costUsd: 0.002, inputTokens: 100, outputTokens: 50 } },
     })
-    expect(seen[0]).toMatchObject({ job: 'read', json: true, label: 'test' })
+    expect(seen[0]).toMatchObject({ job: 'draft', json: true, label: 'test' })
     expect(ok).toMatchObject({ outcome: 'read', offered: 1, claims: [{ claim: 'Revenue share.', quote: NUMBER }] })
 
     const refused = await readPageClaims({ url: 'https://anthropic.com/news', text: PAGE }, {

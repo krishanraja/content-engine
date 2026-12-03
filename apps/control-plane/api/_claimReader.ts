@@ -95,7 +95,9 @@ export async function readPageClaims(
   const { system, user } = buildClaimReadPrompt(page)
   let res: FleetChatResult
   try {
-    res = await (opts.chat ?? fleetChat)({ job: 'read', label: opts.label, system, user, max_tokens: CLAIM_READ_MAX_TOKENS, json: true }, opts.deps)
+    // gpt-oss-120b (the route's draft job), not Ergo: on a long page Ergo costs about ten times as much once its cached input
+    // is priced (Krish, 2026-12-03). A claim is still kept only when its quote is found in the page.
+    res = await (opts.chat ?? fleetChat)({ job: 'draft', label: opts.label, system, user, max_tokens: CLAIM_READ_MAX_TOKENS, json: true }, opts.deps)
   } catch (e) {
     return { ...empty, error: String((e as Error)?.message || e).slice(0, 120) }
   }
