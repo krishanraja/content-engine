@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-03
+
+- reconciled at `8f55ee3`: NOW.md re-stamped from `ed70c63` (40 non-steward commits, among them the hub's week cards, Brain Food format 2, the rejection floor and the book's ghostwriter switch, the one-line mark, the source reader on gpt-oss-120b, the hand migration workflow and the no-mark Substack covers; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet, the `scripts/covers/proof.py` `browser.request` defect, was checked against the code and is still true at this head (line 33), so it stays. The stale stamps the digest lists (docs/CONTENT_ENGINE.md, GLOSSARY, STATE, STUDIO, SYSTEM_MAP) were not bumped, because their bodies were not checked against this range in this run.
+
 ## 2026-12-02
 
 - reconciled at `ed70c63`: NOW.md re-stamped from `98dff7c` (118 non-steward commits; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet was a list of files; it is restated as what was built and why, from the commit body of `ee45502c` ("Unblock the daily Edition and add the curation judge"). The stale stamps the digest lists (docs/CONTENT_ENGINE.md, GLOSSARY, STATE, STUDIO, SYSTEM_MAP) were not bumped, because their bodies were not checked against this range in this run.
