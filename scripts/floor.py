@@ -11,6 +11,7 @@ delivery.
     python3 scripts/floor.py --blocking               # the only taste standards a check may block on: his eight nevers (JSON)
     python3 scripts/floor.py --self-test              # the reader, on a synthetic floor (CI: tests/engine-gates.test.ts)
     python3 scripts/floor.py --format long_video --piece <plan folder or uuid>   # and record the read (preflight.py)
+    python3 scripts/floor.py --format book            # a maker this repository selects from the floor (config/floor-makers.json)
 
 With --piece (or PREFLIGHT_PIECE), a --format read is recorded as the piece's preflight receipt: the maker and the
 floor's hash, on its making record and in its ve/ledger.jsonl (scripts/preflight.py). ve brief and ve render refuse a
@@ -59,6 +60,7 @@ import floor_rulings  # noqa: E402
 
 FLOOR = ROOT / 'config' / 'rejection-floor.json'
 BAR = ROOT / 'config' / 'reference-cuts.json'
+MAKERS = ROOT / 'config' / 'floor-makers.json'
 NO_FLOOR = ('No rejection floor yet: config/rejection-floor.json arrives by pull request from the Rejections engine '
             '(krishanraja/inspirationhouse). Until then, config/failures.json and config/learnings.json hold what he rejected.')
 
@@ -76,6 +78,37 @@ def load(path=FLOOR):
     """The floor as sessions read it: the engine's file with Krish's rulings on wording applied
     (config/floor-rulings.json; Ruling, Krish, 2026-11-14: the rejections engine keeps the ruled wording)."""
     doc, _ = floor_rulings.apply(load_raw(path))
+    return doc
+
+
+def derive_makers(doc, path=MAKERS):
+    """Add the makers config/floor-makers.json selects from the floor (the book's, from 3 Dec 2026), in place. Each is
+    only standards already on the floor, by id, with the records they cite: it invents nothing, and a maker the
+    Rejections engine writes under the same name wins. A listed standard a rebuild re-hashed or a ruling retired is
+    skipped and kept in the entry's `missing`, so the read can name it. Applied when a maker is read, never by --check
+    or another reader of the floor."""
+    path = Path(path)
+    if doc is None or not path.is_file():
+        return doc
+    spec = json.loads(path.read_text(encoding='utf-8'))
+    for fmt, m in (spec.get('makers') or {}).items():
+        if fmt in doc['formats']:
+            continue
+        listed = list(m.get('standards') or [])
+        on = [ref for ref in listed if ref in doc['standards']]
+        records = []
+        for ref in on:
+            for rec in doc['standards'][ref].get('records') or []:
+                if rec in doc['records'] and rec not in records:
+                    records.append(rec)
+        doc['formats'][fmt] = {
+            'maker': m['maker'],
+            'approved': [ref for ref in on if doc['standards'][ref].get('standing') != 'draft'],
+            'draft': [ref for ref in on if doc['standards'][ref].get('standing') == 'draft'],
+            'rejected': records,
+            'derived': {'from': list(m.get('from') or []), 'note': m.get('note', ''), 'groups_note': m.get('groups_note', ''),
+                        'missing': [ref for ref in listed if ref not in doc['standards']]},
+        }
     return doc
 
 
@@ -726,6 +759,14 @@ def show_format(doc, fmt, approved_only, limit, bar=None):
     show_bar(bar, fmt)
     print(f'The rejection floor for {fmt}: {entry["maker"]}')
     print(f'Floor version {doc["version"][:12]}, as of {doc["as_of"]}. Never ship beneath it.\n')
+    derived = entry.get('derived')
+    if derived:
+        print(f'Selected in config/floor-makers.json from the {", ".join(derived["from"])} floors; the Rejections engine '
+              'writes no maker of this name yet, and nothing here is a rejection he did not make.')
+        print(para(derived['note'], indent='') + '\n')
+        if derived['missing']:
+            print(f'No longer on the floor under the same id (a rebuild re-hashed or a ruling retired them; re-curate '
+                  f'config/floor-makers.json): {", ".join(derived["missing"])}\n')
     approved = by_weight(entry.get('approved', []), doc)
     drafts = [] if approved_only else by_weight(entry.get('draft', []), doc)
     print('Blocking: only his eight nevers, above. Every standard below is the kind of thing that does not fly: it guides '
@@ -734,6 +775,8 @@ def show_format(doc, fmt, approved_only, limit, bar=None):
     if touching:
         print(f'His decided groups for this maker ({len(touching) // 3}): the words he decided, above the standards they '
               'hold. Where a group\'s words and a member\'s differ, his group words win.')
+        if entry.get('derived', {}).get('groups_note'):
+            print(para(entry['derived']['groups_note'], indent=''))
         print('\n'.join(touching) + '\n')
     print(f'Approved standards ({len(approved)}): he approved their wording; follow them.')
     for ref in approved:
@@ -1075,6 +1118,7 @@ def main(argv=None):
             show_bar(bar, a.format)
         print(NO_FLOOR)
         return 0
+    derive_makers(doc)
     if a.formats:
         for fmt, entry in sorted(doc['formats'].items()):
             print(f'{fmt}: {entry["maker"]}')

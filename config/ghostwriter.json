@@ -1,0 +1,38 @@
+{
+  "_about": [
+    "Who writes a piece's scripts in make-piece's Scripts step. Ruling (Krish, 2026-12-03): krishanraja/ghostwriter becomes the writer and content-engine's make-piece Scripts step calls it; the switch-over happens only after one ghostwriter script passes every content-engine gate and Krish approves it. Until then the writer is content-engine's own Scripts step, as it has always been.",
+    "scripts_writer is \"content-engine\" (the default, the switch OFF) or \"ghostwriter\". Only a pull request that quotes Krish's approval of that first ghostwriter script turns it to \"ghostwriter\"; a session never turns it on to try it. While it is \"content-engine\", a session may still ask ghostwriter for one trial script, filed as a candidate beside its own, only when Krish asks for the switch-over trial.",
+    "When it is \"ghostwriter\", the step hands ghostwriter the piece id, its signed narrative lock and the format below for each cut, and takes the words back. Every gate content-engine runs today still runs on them, in the same order (the story check, the humour read, the teaching check, the kill list and copy lint, the three fresh readers, the tone floor, the voice score), then Krish's Approve scripts press and the Teleprompter send. ghostwriter never writes to Teleprompter, the board or the piece. The procedure: .agents/skills/make-piece/references/ghostwriter.md."
+  ],
+  "scripts_writer": "content-engine",
+  "writers": ["content-engine", "ghostwriter"],
+  "switch_over": "after one ghostwriter script passes every content-engine gate and Krish approves it",
+  "switched_over": null,
+  "ghostwriter": {
+    "repository": "krishanraja/ghostwriter",
+    "skill": ".claude/skills/mym-script/SKILL.md",
+    "formats": {
+      "long": "mym_long_script",
+      "short": "mym_short_script",
+      "feature": "mym_feature"
+    },
+    "hands_over": ["piece_id", "narrative_lock", "format"],
+    "never": ["teleprompter", "board", "piece_record", "approve_scripts"]
+  },
+  "gates_kept": [
+    "story_check",
+    "humour_check",
+    "hannah_fry_reader",
+    "kill_list",
+    "copy_lint",
+    "read_back",
+    "tone_floor",
+    "voice_score",
+    "approve_scripts_press",
+    "teleprompter_send"
+  ],
+  "rulings": [
+    "Ruling (Krish, 2026-12-03): ghostwriter becomes the writer and content-engine's make-piece Scripts step calls it; the switch-over happens only after one ghostwriter script passes every content-engine gate and Krish approves it.",
+    "Ruling (Krish, 2026-12-03): krish-voice moves from writer to final-prose validator (a routing-contract change that belongs to ai-harness)."
+  ]
+}

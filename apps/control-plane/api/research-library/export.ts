@@ -11,7 +11,8 @@ import { VAULT_RULE, verifyGithubIdentity, type IdentityResult } from '../_githu
 // token from any other repository gets 401. Read only: it writes nothing, moves no bytes and spends nothing.
 //
 // It pages every research text the store holds, oldest first, from the cursor: every version, every shelf (Make Your
-// Mind Up's pieces and days and other ventures' own shelves), never an archived one, by the library's own research rule
+// Mind Up's pieces and days, other ventures' own shelves and the research shelves, such as the book's, whose scope says
+// shelf:<slug>), never an archived one, by the library's own research rule
 // (kind research, corpus, note or paste, or role research, sources, source, corpus or notes). Each item carries its
 // manifest and its exact text; the vault checks each sha256 and zips them. A file kept in the bucket is not in the
 // deposit yet. A page stops before the function's response limit; next_cursor is null when nothing is left.

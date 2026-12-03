@@ -1,0 +1,48 @@
+{
+  "_about": [
+    "Makers this repository reads from the rejection floor that the Rejections engine (krishanraja/taste-engine) does not write yet. config/rejection-floor.json is never edited by hand; a maker here is only a selection of standards already on that floor, by id, with the records they cite. It invents no standard and no rejection: Krish made every one of them about another format. scripts/floor.py applies this file when a session reads a maker (--format, --formats, the summary), never to --check or to any other reader of the floor. A maker the engine writes itself, under the same name, wins and this entry is ignored.",
+    "A standard here that a rebuild re-hashed or a ruling retired is skipped and named when the maker is read, so a session re-curates it; nothing fails."
+  ],
+  "makers": {
+    "book": {
+      "maker": "The book's chapters and proposal: long-form written prose under Krish's byline (krishanraja/ghostwriter)",
+      "from": [
+        "article",
+        "script",
+        "all"
+      ],
+      "note": "Ruling (Krish, 2026-12-03): the book is the one ruled exception to Make Your Mind Up's no-name rule, under his byline in its own section of makeyourmindup.ai. He has rejected nothing in a book yet, so this floor starts as the standards he set for articles and scripts that hold for any long-form prose in his voice: plain, unambiguous words a 12 year old can follow, prose that never reads as AI-written, no 'Not X, Y' in either order, analogies whole and true, no hedging disclaimers, no copy stripped of its meaning, jokes kept sharp, chapter titles that say who did what, openings that hook on the reader's world. Left out on purpose: anything about video, voice, cards, cuts, captions, a call to action, an article's length or register, predictions and scores, and the series opener. A rejection he makes of a chapter goes to his taste ledger as usual and, once the engine writes a book maker, that maker replaces this one.",
+      "groups_note": "These groups were decided for articles and scripts. Where a group's words are about that format itself (an article's register, keeping analogies for the spoken cut, never naming Krish, a script being only the words he will say), they do not bind the book, which carries his byline (Ruling, Krish, 2026-12-03); the rest of each group's words, and every standard below, hold.",
+      "standards": [
+        "s2239d0e0bc",
+        "s40aaded355",
+        "s01c87d074d",
+        "s351da09852",
+        "s6753bc0997",
+        "s81a2b228d6",
+        "s826d2652cd",
+        "sa8c009ea56",
+        "sd0985cdcd0",
+        "sd5635dd708",
+        "sfd229e2dcf",
+        "s8aa6b0491d",
+        "sbffad006a8",
+        "sf71f5d1cbe",
+        "sb4ce7304e0",
+        "s0236f71faa",
+        "s04b3c6c26e",
+        "s1db4701a44",
+        "s455d3850f5",
+        "s9050e10cd3",
+        "s9a2bdf2349",
+        "sb5acb3d7cf",
+        "scb71b1f946",
+        "sd5b5e78754",
+        "sdba9011485",
+        "s9202ead00b",
+        "sabf7a2777b",
+        "sc867508545"
+      ]
+    }
+  }
+}
