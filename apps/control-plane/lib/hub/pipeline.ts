@@ -4,6 +4,7 @@ import { supabase } from '../../api/_supabase.js'
 import { readSnapshot } from './snapshot.js'
 import { latest, discover, markets, pieces, save } from './store.js'
 import { writeEdition, MIN_ITEMS } from './editorial.js'
+import { recordHub, type HubLedger } from './observe.js'
 import { announceEdition } from './announce.js'
 import { buildMarkets } from './markets.js'
 import { chooseImage, wikiClient } from './wiki.js'
@@ -31,6 +32,7 @@ export async function refresh(mode: Mode, now: number) {
   const readMarket = () => optional('market stage',null,() => markets(now,previous?.ticker))
   const generated_at = new Date(now).toISOString()
   let stages: Record<string, number> | undefined
+  let ledger: HubLedger | undefined
   let snapshot: Snapshot
   if (mode === 'prices') {
     const market = await readMarket()
@@ -44,7 +46,12 @@ export async function refresh(mode: Mode, now: number) {
     ])
     const { drafts, trends } = edition
     const funnel = 'funnel' in edition ? edition.funnel : undefined
-    if (drafts.length < MIN_ITEMS) throw Object.assign(Error('insufficient_verified_stories'), { funnel })
+    ledger = 'ledger' in edition ? edition.ledger : undefined
+    if (drafts.length < MIN_ITEMS) {
+      // Nothing is printed, so nothing on the record is surfaced: every candidate is kept, withdrawn (observe.ts).
+      const record = ledger ? await recordHub(ledger, date, { withdraw: 'edition_thin' }) : null
+      throw Object.assign(Error('insufficient_verified_stories'), { funnel: funnel && record ? { ...funnel, ...record } : funnel })
+    }
     stages = funnel
     const wiki = wikiClient(now + 580_000)
     const items = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
@@ -72,6 +79,8 @@ export async function refresh(mode: Mode, now: number) {
 
   if (!readSnapshot(snapshot)) throw Error('invalid_snapshot')
   await save(snapshot,mode === 'prices' ? stored.revision : undefined)
+  // The edition went out, so its record can say what was printed. It never fails the run; a failure is a count.
+  if (ledger) stages = { ...(stages || {}), ...await recordHub(ledger, date) }
   const finished = await supabase.from('hub_runs').update({ complete: true }).eq('day',date).eq('mode',mode)
   if (finished.error) throw Error('run_record_failed')
   const summary = { edition_date: snapshot.edition_date, items: snapshot.items.length, stocks: Object.keys(snapshot.ticker.stocks).length }

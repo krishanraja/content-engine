@@ -41,6 +41,8 @@ export type ObservationOrigin =
   | 'pool_headline' | 'newsletter' | 'exa_lens' | 'creator' | 'zara'
   | 'investigation' | 'gdelt' | 'hn' | 'rss' | 'brave' | 'newsapi' | 'exa'
   | 'control_center' | 'build_signal' | 'purge'
+  // The daily Edition's ranked candidates, printed and turned down (lib/hub/observe.ts).
+  | 'hub'
 
 /** Why an observation never reached a human. A surfaced row carries none. */
 export type DropReason =
@@ -51,6 +53,13 @@ export type DropReason =
   // `not_interesting` is deliberately absent: it is recorded on the row it kept
   // and never acted on, until its false positive rate is known.
   | 'off_vertical' | 'too_technical'
+  // The daily Edition's own stages (lib/hub/observe.ts): ranked but cut from the shortlist, not returned by the
+  // relevance call, never reached before the budget or the time ran out, no readable article, a written item that
+  // failed its own checks, the fact gate, a curation veto, below the curation bar, or the curation panel unread.
+  | 'below_shortlist' | 'not_relevant' | 'not_reached' | 'unreadable' | 'write_failed'
+  | 'fact_failed' | 'curation_vetoed' | 'below_bar' | 'panel_unavailable'
+  // A day too thin to print: every story it accepted is kept, never surfaced, because nobody saw it.
+  | 'edition_thin'
 
 export interface ObservationInput {
   observedOn?: string          // 'YYYY-MM-DD'; defaults to today UTC

@@ -639,6 +639,27 @@ export function probeRows(packet: AeoPacket): Array<Record<string, unknown>> {
   return rows
 }
 
+/** The current landing of each subject-week. A re-land of a research week appends beside the earlier one and deletes
+ *  nothing (aeo/ingest.ts), and the week's digest is upserted to point at the run that landed last. So a reader of
+ *  growth_geo_probes or growth_aeo_queries that wants one reading of a week keeps a row only when its run is a run a
+ *  digest of its subject points at now, the rule Control Center's api/_mirror.ts already reads by. It needs no new
+ *  column, so it reads the same before and after the migration. A row it cannot place is kept as it is: one with no
+ *  subject or no run, or one whose subject has no digest among `digests` (the reader did not read that far back). */
+export function currentLanding<T extends Record<string, unknown>>(rows: T[], digests: Array<Record<string, unknown>>): T[] {
+  const runs = new Map<string, Set<string>>()
+  for (const d of digests) {
+    if (!d.subject_id || !d.run_id) continue
+    const k = String(d.subject_id)
+    if (!runs.has(k)) runs.set(k, new Set())
+    runs.get(k)!.add(String(d.run_id))
+  }
+  return rows.filter(r => {
+    if (!r.subject_id || !r.run_id) return true
+    const current = runs.get(String(r.subject_id))
+    return !current || current.has(String(r.run_id))
+  })
+}
+
 /** The query rows one packet writes into growth_aeo_queries. */
 export function queryRows(packet: AeoPacket): Array<Record<string, unknown>> {
   return packet.queries.map(q => ({

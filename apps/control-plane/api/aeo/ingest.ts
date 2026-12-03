@@ -19,9 +19,14 @@ import {
 //      subject must be an active row in growth_aeo_subjects.
 //   2. Idempotency. The same run_id for the same subject-week is a repeat of
 //      a workflow attempt that already landed: 200, deduped, nothing written.
-//      A different run_id replaces the week: that run's probes and the week's
-//      queries are removed and rewritten, the digest is upserted. Three
-//      workflow attempts can each POST and the week ends up written once.
+//      A different run_id is a newer landing of the week: its probes and
+//      queries are appended beside the earlier landing's, which stay, and the
+//      digest is upserted to point at it. Readers take the newest landing per
+//      (subject, week), the run its digest points at (_aeo.ts, currentLanding). Nothing is deleted (AI
+//      observatory plan, 2026-12-03): the earlier landing was a dated reading
+//      of what the assistants said, and a re-run is a second reading, never a
+//      correction of the first. A replay of a run that already landed, but is
+//      no longer the newest, writes nothing.
 //   3. Probes land in growth_geo_probes (the one probe table), queries in
 //      growth_aeo_queries, the digest in growth_aeo_digests.
 //   4. Recommendations become content_ideas rows (source_type aeo_signal),
@@ -102,13 +107,21 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     if (existing && existing.run_id === packet.run_id) {
       return res.status(200).json({ ok: true, deduped: true, replaced: false, week_start: packet.week_start, subject: packet.subject.slug, probes: 0, queries: 0, recommendations: 0, ms: Date.now() - started })
     }
-    let replaced = false
-    if (existing) {
-      replaced = true
-      const delProbes = await supabase.from('growth_geo_probes').delete().eq('run_id', existing.run_id)
-      if (delProbes.error) throw new Error(`probe replace failed: ${delProbes.error.message}`)
-      const delQueries = await supabase.from('growth_aeo_queries').delete().eq('subject_id', packet.subject.id).eq('week_start', packet.week_start)
-      if (delQueries.error) throw new Error(`query replace failed: ${delQueries.error.message}`)
+    // A newer landing appends; the earlier one is kept and readers move past it (_aeo.ts, currentLanding).
+    const replaced = !!existing
+    // What this run already wrote, table by table, so a retry after a part-written landing writes each table once.
+    const landedIn = async (table: 'growth_geo_probes' | 'growth_aeo_queries') => {
+      const r = await supabase.from(table).select('id', { count: 'exact', head: true }).eq('run_id', packet.run_id)
+      if (r.error) throw new Error(`landing read failed: ${r.error.message}`)
+      return (r.count ?? 0) > 0
+    }
+    const probes = probeRows(packet)
+    const queries = queryRows(packet)
+    const probesLanded = await landedIn('growth_geo_probes')
+    const queriesLanded = await landedIn('growth_aeo_queries')
+    // A replay of a run that already landed in full, but is no longer the newest, writes nothing: its digest moved on.
+    if (existing && (probesLanded || !probes.length) && (queriesLanded || !queries.length) && (probes.length || queries.length)) {
+      return res.status(200).json({ ok: true, deduped: true, replaced: false, week_start: packet.week_start, subject: packet.subject.slug, probes: 0, queries: 0, recommendations: 0, ms: Date.now() - started })
     }
     // A dismissal survives a replace when the same query is recommended again.
     const priorDismissed = new Map<string, string>()
@@ -116,16 +129,19 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       if (typeof r.query_id === 'string' && typeof r.dismissed_at === 'string') priorDismissed.set(r.query_id, r.dismissed_at)
     }
 
-    // 3. Probes and queries.
-    const probes = probeRows(packet)
-    if (probes.length) {
+    // 3. Queries, then probes. Queries go first: until migration 20261231100000_aeo_relands_append.sql is applied,
+    // growth_aeo_queries is unique on (subject_id, week_start, query_id), so a second landing of a week is refused
+    // there, and refused before anything else of it is written. Nothing is deleted to make room (AI observatory plan).
+    if (queries.length && !queriesLanded) {
+      const ins = await supabase.from('growth_aeo_queries').insert(queries)
+      if (ins.error?.code === '23505' && existing) {
+        return res.status(503).json({ ok: false, error: 'aeo_reland_needs_migration', week_start: packet.week_start, subject: packet.subject.slug, ms: Date.now() - started })
+      }
+      if (ins.error) throw new Error(`query insert failed: ${ins.error.message}`)
+    }
+    if (probes.length && !probesLanded) {
       const ins = await supabase.from('growth_geo_probes').insert(probes)
       if (ins.error) throw new Error(`probe insert failed: ${ins.error.message}`)
-    }
-    const queries = queryRows(packet)
-    if (queries.length) {
-      const ins = await supabase.from('growth_aeo_queries').insert(queries)
-      if (ins.error) throw new Error(`query insert failed: ${ins.error.message}`)
     }
 
     // 4. Recommendations into the content spine.
