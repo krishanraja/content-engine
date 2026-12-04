@@ -17,7 +17,9 @@ right moments of the production cycle, reading from them or informing them, in t
 
 Every stage the week has passed shows on the log: running stage N first writes one not_run line for every registry row
 of an earlier stage that has no line at all this week (sweep), and running the last stage (Learn) sweeps every stage,
-itself included, after its own touches. So touches.jsonl shows ran or not_run for every row, every week. A not_run line
+itself included, after its own touches. So touches.jsonl shows ran or not_run for every row, every week. Coverage is
+per row, not per piece: a row with any line this week (for any piece, or none) is not swept again, so a row that ran for
+one piece and never for another shows as ran, and the sweep writes no line per piece. A not_run line
 never completes a required row (check reports it), and a later run of that stage writes over it in the check, which reads
 the last line.
 

@@ -83,21 +83,36 @@ class AiTrends(unittest.TestCase):
         self.assertEqual(trend_tie.ai_trends_counts(None)['status'], 'not_read')
         self.assertEqual(trend_tie.ai_trends_counts({'status': 'ok'})['status'], 'not_read')
 
-    def test_the_reader_needs_a_bearer_and_reads_the_directive(self):
-        calls = []
-        none = trend_tie.read_ai_trends(lambda *a: calls.append(a), environ={})
-        self.assertEqual(none['status'], 'not_read')
-        self.assertIn(trend_tie.AI_TRENDS_TOKEN_ENV, none['reason'])
-        self.assertEqual(calls, [], 'no bearer, no call')
-        env = {trend_tie.AI_TRENDS_TOKEN_ENV: 'k'}
-        got = trend_tie.read_ai_trends(lambda path, token, e: calls.append((path, token)) or {'directive': {'ai_trends': FULL}}, environ=env)
-        self.assertEqual(calls, [('/api/growth/engines/makeyourmindup/directive', 'k')])
-        self.assertEqual(got['status'], 'ok')
-        self.assertNotIn('claim', repr(got))
+    def test_object_valued_or_free_text_fields_never_pass_through(self):
+        bad = {'status': 'ok', 'run_id': 'Run one: the top model will win', 'reported_at': '2026-12-03 and a claim',
+               'reading': {'as_of': '2026-12-01',
+                           'domains': [{'domain': 'money_power', 'observations': {'claim': 'The top model will score above 70.'},
+                                        'momentum': 0.4},
+                                       {'domain': 'Spend is moving to inference.', 'observations': 3}],
+                           'movers': [{'key': 'nvidia', 'domain': {'note': 'Guidance raised.'}, 'direction': 'up: guidance raised',
+                                       'momentum': 1.2}],
+                           'series': [{'series_key': 'aa.intelligence.top', 'points': [0.6, 'probability'],
+                                       'last_observed_on': 'soon, probably'},
+                                      {'series_key': 'aa.top', 'points': 2.5}],
+                           'calls_summary': {'open': {'claim': 'x'}, 'due': True, 'resolved': 1.5, 'not_checkable': 0}}}
+        got = trend_tie.ai_trends_counts(bad)
+        self.assertEqual(got['domains'], [{'domain': 'money_power', 'observations': None, 'momentum': 0.4}])
+        self.assertEqual(got['movers'], [{'key': 'nvidia', 'domain': None, 'direction': None, 'momentum': 1.2}])
+        self.assertEqual([s['points'] for s in got['series']], [None, None])
+        self.assertEqual(got['series'][0]['last_observed_on'], None)
+        self.assertEqual(got['calls_count'], {'not_checkable': 0})
+        self.assertIsNone(got['run_id'])
+        self.assertIsNone(got['reported_at'])
+        text = repr(got)
+        for leak in ('claim', 'probability', 'Guidance', 'Spend', 'top model', 'guidance raised', 'soon'):
+            self.assertNotIn(leak, text, leak)
 
-    def test_an_unreachable_route_is_a_reason_not_a_crash(self):
-        def boom(*_a):
-            raise OSError('unreachable')
-        got = trend_tie.read_ai_trends(boom, environ={trend_tie.AI_TRENDS_TOKEN_ENV: 'k'})
-        self.assertEqual(got['status'], 'not_read')
-        self.assertIn('unreachable', got['reason'])
+    def test_the_reader_is_off_until_a_read_only_route_on_its_own_key(self):
+        calls = []
+        for env in ({}, {'CC_AI_TRENDS_BEARER': 'k', 'CC_AI_TRENDS_ENGINE': 'makeyourmindup'}):
+            got = trend_tie.read_ai_trends(lambda *a: calls.append(a) or {'directive': {'ai_trends': FULL}}, environ=env)
+            self.assertEqual(got['status'], 'not_read')
+            self.assertIn('read-only ai_trends route', got['reason'])
+        self.assertEqual(calls, [], 'no growth engine directive is ever fetched, with or without a bearer')
+        self.assertFalse(hasattr(trend_tie, 'AI_TRENDS_TOKEN_ENV'))
+        self.assertFalse(hasattr(trend_tie, '_get_directive'))
