@@ -19,8 +19,8 @@ vi.mock('../../apps/control-plane/lib/hub/store.js', () => ({
   latest: async () => null, discover: async () => [], markets: async () => null, pieces: async () => [],
   save: io.save,
 }))
-vi.mock('../../apps/control-plane/lib/hub/editorial.js', () => ({ MIN_ITEMS: 3, writeEdition: io.edition }))
-vi.mock('../../apps/control-plane/lib/hub/snapshot.js', () => ({ readSnapshot: io.valid }))
+vi.mock('../../apps/control-plane/lib/hub/editorial.js', () => ({ MIN_ITEMS: 3, MAX_ITEMS: 12, writeEdition: io.edition }))
+vi.mock('../../apps/control-plane/lib/hub/snapshot.js', () => ({ readSnapshot: io.valid, salvage: (s: unknown) => s }))
 vi.mock('../../apps/control-plane/lib/hub/announce.js', () => ({ announceEdition: async () => 'skipped' }))
 vi.mock('../../apps/control-plane/lib/hub/wiki.js', () => ({ wikiClient: () => ({ image: async () => null, attention: async () => null }), chooseImage: async () => null }))
 vi.mock('../../apps/control-plane/lib/hub/pieceQuestions.js', () => ({ pieceQuestions: async () => ({}) }))

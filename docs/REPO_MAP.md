@@ -4902,6 +4902,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Feed`
 - `type Candidate`
 - `const feeds: Feed[]`
+- `function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>)`
 - `function onBeat(row: Candidate)`
 - `function plain(html: string)`
 - `function webUrl(raw: string, base?: string)`
@@ -4941,6 +4942,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 ### `apps/control-plane/lib/hub/snapshot.ts`
 
 - `function readSnapshot(payload: unknown): Snapshot | null`
+- `function salvage<T>(snapshot: T): T`
 
 ### `apps/control-plane/lib/hub/store.ts`
 
