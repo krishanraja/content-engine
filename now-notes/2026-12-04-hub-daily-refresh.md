@@ -1,0 +1,3 @@
+Status: The 4 Dec 06:00 edition was lost to one invalid_snapshot and the 08:30 retry printed nothing because only two stories passed, so the site kept 3 Dec's four stories with three industries empty and a source named in Korean. From now on one broken extra (a comment, question, card or fact) is taken out instead of sinking the edition, and the failing field is logged; a thin day refreshes with the week's stories carried forward, filling each industry up to two; candidates must be in English; and every industry has at least two trade feeds (26 in all).
+Next: read the 06:00 UTC run row and /api/hub/today on 5 Dec: a new edition_date, stories in every industry, no non-English source, and comments where a video fits.
+North Star check (2026-12-04): holds.

@@ -118,6 +118,76 @@
       "subsector": "music",
       "outlet": "Digital Music News",
       "url": "https://www.digitalmusicnews.com/feed/"
+    },
+    {
+      "subsector": "sport",
+      "outlet": "Sports Video Group",
+      "url": "https://www.sportsvideo.org/feed/"
+    },
+    {
+      "subsector": "sport",
+      "outlet": "Inside World Football",
+      "url": "https://www.insideworldfootball.com/feed/"
+    },
+    {
+      "subsector": "sport",
+      "outlet": "Sportico",
+      "url": "https://www.sportico.com/feed/"
+    },
+    {
+      "subsector": "publishing_media",
+      "outlet": "Nieman Lab",
+      "url": "https://www.niemanlab.org/feed/"
+    },
+    {
+      "subsector": "publishing_media",
+      "outlet": "journalism.co.uk",
+      "url": "https://www.journalism.co.uk/feed/"
+    },
+    {
+      "subsector": "publishing_media",
+      "outlet": "Publishing Perspectives",
+      "url": "https://publishingperspectives.com/feed/"
+    },
+    {
+      "subsector": "gaming",
+      "outlet": "Game Developer",
+      "url": "https://www.gamedeveloper.com/rss.xml"
+    },
+    {
+      "subsector": "gaming",
+      "outlet": "PocketGamer.biz",
+      "url": "https://www.pocketgamer.biz/rss/"
+    },
+    {
+      "subsector": "gaming",
+      "outlet": "VGC",
+      "url": "https://www.videogameschronicle.com/feed/"
+    },
+    {
+      "subsector": "film_tv",
+      "outlet": "IndieWire",
+      "url": "https://www.indiewire.com/feed/"
+    },
+    {
+      "subsector": "film_tv",
+      "outlet": "TheWrap",
+      "url": "https://www.thewrap.com/feed/"
+    },
+    {
+      "subsector": "art_design",
+      "outlet": "Creative Bloq",
+      "url": "https://www.creativebloq.com/feed"
+    },
+    {
+      "subsector": "art_design",
+      "outlet": "Artnet News",
+      "url": "https://news.artnet.com/feed"
+    },
+    {
+      "subsector": "music",
+      "outlet": "CMU",
+      "url": "https://completemusicupdate.com/feed/"
     }
   ],
   "sport_keywords": [

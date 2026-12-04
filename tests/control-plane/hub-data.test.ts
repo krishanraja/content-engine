@@ -21,7 +21,7 @@ describe('edition inputs', () => {
     expect(onBeat({ title:'AI data centre spending doubles', summary:'', trend:'money' } as any)).toBe(true)
     expect(onBeat({ title:'Data centre opens in Leeds', summary:'', trend:'money' } as any)).toBe(false)
     expect(trend.subsector).toBe('')
-    expect(feeds).toHaveLength(21)
+    expect(feeds).toHaveLength(35)
     expect(new URL(google.url).searchParams.get('q')).toBe('AI music when:2d')
   })
   it('reads alternate Atom links and rejects malformed XML', () => {
