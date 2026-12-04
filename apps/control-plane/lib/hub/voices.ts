@@ -1,6 +1,7 @@
 import { callClaude, robustJson } from '../../api/_content.js'
 import { JUDGE_MODEL } from '../../api/_models.js'
 import { ARCHIVE, PIECES, pieceKey } from './pieceQuestions.js'
+import { inEnglish, latinShare } from './feeds.js'
 import { dayMs, mapLimit, userAgent, type Story, type Voice } from './types.js'
 export type { Voice }
 
@@ -53,6 +54,9 @@ export function fitComment(text: unknown, authorChannel: unknown, videoChannel: 
   const capitals = clean.match(/\p{Lu}/gu)?.length ?? 0
   if (capitals / letters.length > 0.6) return null
   if (authorChannel && authorChannel === videoChannel) return null
+  // English only, as the stories are (Krish, 2026-12-04: "non english language news feeding in"; the first live quotes
+  // were Korean).
+  if (!inEnglish({ title: clean, summary: '', outlet: '' })) return null
   return clean
 }
 
@@ -66,10 +70,26 @@ async function youtube(path: string, params: Record<string, string>, key: string
   return res.json()
 }
 
+/** A commenter's name as the site will print it: present and in Latin script. */
+const latinName = (author: string) => !!author && (!/\p{L}/u.test(author) || latinShare(author) >= 0.9)
+
+/** Quotes that still pass today's rules (English, a Latin-script name, one quote a person), or none when fewer than two
+ *  are left. Run on quotes carried from an earlier edition too, so a rule added later also clears what is already live. */
+export function keptVoices(voices: Voice[] | undefined): Voice[] | undefined {
+  const authors = new Set<string>()
+  const kept = (voices || []).filter(v => {
+    if (!inEnglish({ title: v.text, summary: '', outlet: '' }) || !latinName(v.author) || authors.has(v.author.toLowerCase())) return false
+    authors.add(v.author.toLowerCase())
+    return true
+  })
+  if (kept.length < VOICES_MIN) return undefined
+  return voices && kept.length === voices.length && kept.length <= VOICES_MAX ? voices : kept.slice(0, VOICES_MAX)
+}
+
 /** The videos about a topic with the most comments, and their comments fit to quote. */
 export async function gather(query: string, since: string, key: string, read: Read): Promise<{ videos: Video[]; candidates: Candidate[] }> {
   const found = await youtube('search', { part: 'snippet', type: 'video', order: 'relevance', maxResults: '5',
-    q: query.slice(0, 150), publishedAfter: since }, key, read)
+    q: query.slice(0, 150), publishedAfter: since, relevanceLanguage: 'en' }, key, read)
   const ids = (found?.items || []).map((i: any) => i?.id?.videoId).filter((id: unknown) => typeof id === 'string' && /^[\w-]{11}$/.test(id))
   if (!ids.length) return { videos: [], candidates: [] }
   const stats = await youtube('videos', { part: 'snippet,statistics', id: ids.join(',') }, key, read)
@@ -85,7 +105,7 @@ export async function gather(query: string, since: string, key: string, read: Re
       const c = t?.snippet?.topLevelComment?.snippet
       const text = fitComment(c?.textDisplay, c?.authorChannelId?.value, video.channel_id)
       const author = String(c?.authorDisplayName || '').replace(/^@/, '').trim()
-      if (!text || !author || author.length > 60 || seen.has(text.toLowerCase()) || typeof t?.id !== 'string') continue
+      if (!text || !latinName(author) || author.length > 60 || seen.has(text.toLowerCase()) || typeof t?.id !== 'string') continue
       seen.add(text.toLowerCase())
       candidates.push({ video: n, text, author, likes: Math.max(0, Math.floor(Number(c?.likeCount) || 0)),
         url: `https://www.youtube.com/watch?v=${video.id}&lc=${encodeURIComponent(t.id)}` })
@@ -139,10 +159,10 @@ export async function voicesFor(topic: { headline: string; summary: string; date
   if (choice.video === null || !videos[choice.video]) return null
   const picks = [...new Set(choice.picks)].filter(i => Number.isInteger(i) && candidates[i]?.video === choice.video).slice(0, VOICES_MAX)
   if (picks.length < VOICES_MIN) return null
-  return picks.map(i => {
+  return keptVoices(picks.map(i => {
     const c = candidates[i]
     return { text: c.text, author: c.author, platform: 'youtube' as const, url: c.url, ...(c.likes > 0 ? { likes: c.likes } : {}) }
-  })
+  })) ?? null
 }
 
 let warned = false
@@ -155,9 +175,17 @@ const youtubeKey = () => {
 /** The day's stories with their quotes: a story that already has some keeps them; the rest, newest first, are tried. */
 export async function storyVoices(items: Story[], deps: Deps = {}): Promise<Story[]> {
   const key = deps.key ?? youtubeKey()
-  if (!key) return items
-  const todo = new Set(items.filter(i => !i.voices).slice(0, STORIES_PER_RUN).map(i => i.id))
-  return mapLimit(items, 3, async item => {
+  // Quotes already on a story are checked against today's rules first; a story left with too few is tried again.
+  const checked = items.map(item => {
+    if (!item.voices) return item
+    const voices = keptVoices(item.voices)
+    if (voices) return voices === item.voices ? item : { ...item, voices }
+    const { voices: _dropped, ...rest } = item
+    return rest as Story
+  })
+  if (!key) return checked.every((item, i) => item === items[i]) ? items : checked
+  const todo = new Set(checked.filter(i => !i.voices).slice(0, STORIES_PER_RUN).map(i => i.id))
+  return mapLimit(checked, 3, async item => {
     if (!todo.has(item.id)) return item
     const voices = await voicesFor({ headline: item.headline, summary: item.dek, date: item.date }, key, deps).catch(() => null)
     return voices ? { ...item, voices } : item
@@ -180,7 +208,8 @@ export async function pieceVoices(previous: Record<string, Voice[]> = {}, deps: 
   for (const post of posts) {
     const k = post.canonical_url ? pieceKey(post.canonical_url) : ''
     if (!k || typeof post.title !== 'string') continue
-    if (previous[k]?.length) { out[k] = previous[k]; continue }
+    const carried = keptVoices(previous[k])
+    if (carried) { out[k] = carried; continue }
     if (!key || tried >= PIECES_PER_RUN) continue
     tried++
     const voices = await voicesFor({ headline: post.title, summary: post.subtitle || post.description || '', date: post.post_date || '' }, key, deps).catch(() => null)

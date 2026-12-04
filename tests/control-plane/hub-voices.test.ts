@@ -7,7 +7,7 @@ vi.hoisted(() => {
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'fixture-only')
 })
 
-import { fitComment, pieceVoices, storyVoices, voicesFor, PIECES_PER_RUN, type Pick, type Query } from '../../apps/control-plane/lib/hub/voices'
+import { fitComment, keptVoices, pieceVoices, storyVoices, voicesFor, PIECES_PER_RUN, type Pick, type Query } from '../../apps/control-plane/lib/hub/voices'
 import type { Story } from '../../apps/control-plane/lib/hub/types'
 
 const comments = [
@@ -142,5 +142,28 @@ describe('the edition', () => {
   it('keeps carried quotes with no key', async () => {
     const { read } = youtube()
     expect(await pieceVoices({ 'https://home.makeyourmindup.ai/p/piece-0': two }, { read, pick: vi.fn(), query, key: '' })).toEqual({ 'https://home.makeyourmindup.ai/p/piece-0': two })
+  })
+})
+
+// The first live quotes (4 Dec 2026) were Korean, under an English edition (Krish, 2026-12-04: "non english language
+// news feeding in"), and one piece showed the same person twice.
+describe('English only, one quote a person', () => {
+  const korean = { text: '노래는 듣는 사람이 판단한다. 좋으면 끝 AI는 거스럴수 없다', author: '꿈같은일장춘몽', platform: 'youtube' as const, url: 'https://www.youtube.com/watch?v=757oTJ4RiTo&lc=a' }
+  const english = (author: string, text = 'Their censorship was horrible and drove users away.') => ({ text, author, platform: 'youtube' as const, url: 'https://www.youtube.com/watch?v=JVVr-5LQ5Js&lc=' + author })
+  it('the gate drops a comment in another language', () => {
+    expect(fitComment(korean.text, 'UC1', 'UCnews')).toBeNull()
+    expect(fitComment('La inteligencia artificial no es música de verdad para los artistas', 'UC1', 'UCnews')).toBeNull()
+    expect(fitComment('A fair point about who gets paid for this song.', 'UC1', 'UCnews')).not.toBeNull()
+  })
+  it('quotes already live are cleared when they break the rule, and a story left with too few is tried again', async () => {
+    expect(keptVoices([korean, { ...korean, author: 'dream725', text: '저의 경우 멜로디와 보컬보단 가사에 대한 공감이 큽니다.' }])).toBeUndefined()
+    expect(keptVoices([english('anonymous1990s'), english('anonymous1990s', 'Disney is producing more of it these days.'), english('bajaninnovations')])?.map(v => v.author))
+      .toEqual(['anonymous1990s', 'bajaninnovations'])
+    const { read, calls } = youtube()
+    const [item] = await storyVoices([story('k', [korean, korean])], { read, pick: async () => ({ video: 0, picks: [0, 1] }), query, key: 'fixture-key' })
+    expect(calls.search).toBe(1)
+    expect(item.voices?.every(v => !/\p{Script=Hangul}/u.test(v.text))).toBe(true)
+    const [cleared] = await storyVoices([story('k', [korean, korean])], { read, pick: vi.fn(), query, key: '' })
+    expect(cleared.voices).toBeUndefined()
   })
 })

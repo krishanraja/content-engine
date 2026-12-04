@@ -4908,6 +4908,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Feed`
 - `type Candidate`
 - `const feeds: Feed[]`
+- `const latinShare = (text: string) =>`
 - `function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>)`
 - `function onBeat(row: Candidate)`
 - `function plain(html: string)`
@@ -5000,6 +5001,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `const STORIES_PER_RUN`
 - `const PIECES_PER_RUN`
 - `function fitComment(text: unknown, authorChannel: unknown, videoChannel: string): string | null`
+- `function keptVoices(voices: Voice[] | undefined): Voice[] | undefined`
 - `async function gather(query: string, since: string, key: string, read: Read): Promise<{ videos: Video[]; candidates: Ca…`
 - `const PICKER`
 - `const pickWithClaude: Pick`
