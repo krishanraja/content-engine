@@ -1,0 +1,453 @@
+{
+ "_about": "Synthetic cases both classifiers answer identically: apps/control-plane/api/_curation.ts and scripts/post-pack/curation.py (tests/curation_test.py, tests/control-plane/curation.test.ts). Regenerate only with a change to config/curation-mix.json and read the diff.",
+ "rev": "curation-mix/1",
+ "classify": [
+  {
+   "title": "Fed warns AI capex boom is propping up GDP growth",
+   "body": "Economists say data centre spending added half a point to growth this quarter.",
+   "bucket": "economics",
+   "sectors": []
+  },
+  {
+   "title": "Anthropic raises $5bn at a $180bn valuation",
+   "body": "Investors bet on enterprise revenue as ARR passes $5bn.",
+   "bucket": "investors",
+   "sectors": [
+    "business"
+   ]
+  },
+  {
+   "title": "What CEOs should change about their operating model for agents",
+   "body": "Three restructuring moves leaders are making as adoption spreads.",
+   "bucket": "leaders",
+   "sectors": []
+  },
+  {
+   "title": "How to write a prompt that saves your team an hour a day",
+   "body": "A step-by-step template you can try this week.",
+   "bucket": "practical",
+   "sectors": []
+  },
+  {
+   "title": "OpenAI launches GPT-6 with a new reasoning model",
+   "body": "The release adds voice mode and a bigger context window.",
+   "bucket": "capabilities",
+   "sectors": []
+  },
+  {
+   "title": "Scaling laws are bending: the research shift to small models",
+   "body": "A paper argues on-device inference is the next wave.",
+   "bucket": "trends",
+   "sectors": []
+  },
+  {
+   "title": "Spotify pays artists for AI-made songs in a new licensing deal",
+   "body": "Record labels and songwriters get royalties on every stream.",
+   "bucket": "creativity",
+   "sectors": [
+    "music",
+    "creator"
+   ]
+  },
+  {
+   "title": "EU AI Act enforcement begins with first fines",
+   "body": "Regulators target compliance gaps; a data breach at a vendor adds pressure.",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "A quiet afternoon",
+   "body": "Nothing here names anything at all.",
+   "bucket": null,
+   "sectors": []
+  },
+  {
+   "title": "Netflix uses AI to cut film production costs by 30%",
+   "body": "Hollywood studios watch the margin shift.",
+   "bucket": "creativity",
+   "sectors": [
+    "film_tv"
+   ]
+  },
+  {
+   "title": "Walmart rolls out shopping agents to every store",
+   "body": "Retail executives call it the biggest workflow change in a decade.",
+   "bucket": "leaders",
+   "sectors": [
+    "retail"
+   ]
+  },
+  {
+   "title": "Hospitals pilot AI scribes",
+   "body": "Doctors and patients report time saved; the healthcare budget question remains.",
+   "bucket": "leaders",
+   "sectors": [
+    "health"
+   ]
+  },
+  {
+   "title": "Premier League clubs license match data to AI firms",
+   "body": "A new revenue line for football leagues.",
+   "bucket": "creativity",
+   "sectors": [
+    "sports"
+   ]
+  },
+  {
+   "title": "Ransomware gang hacks a law firm",
+   "body": "Lawyers lose client files in the breach.",
+   "bucket": "policy",
+   "sectors": [
+    "professional"
+   ]
+  },
+  {
+   "title": "WPP cuts agency headcount as brands move campaigns to AI",
+   "body": "Marketing budgets shift; advertising revenue is flat.",
+   "bucket": "investors",
+   "sectors": [
+    "advertising"
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "id": "i0",
+   "bucket": "economics",
+   "sectors": [],
+   "score": 10.0
+  },
+  {
+   "id": "i1",
+   "bucket": "investors",
+   "sectors": [
+    "business"
+   ],
+   "score": 9.5
+  },
+  {
+   "id": "i2",
+   "bucket": "leaders",
+   "sectors": [],
+   "score": 9.0
+  },
+  {
+   "id": "i3",
+   "bucket": "practical",
+   "sectors": [],
+   "score": 8.5
+  },
+  {
+   "id": "i4",
+   "bucket": "capabilities",
+   "sectors": [],
+   "score": 8.0
+  },
+  {
+   "id": "i5",
+   "bucket": "trends",
+   "sectors": [],
+   "score": 7.5
+  },
+  {
+   "id": "i6",
+   "bucket": "creativity",
+   "sectors": [
+    "music",
+    "creator"
+   ],
+   "score": 7.0
+  },
+  {
+   "id": "i7",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 6.5
+  },
+  {
+   "id": "i8",
+   "bucket": null,
+   "sectors": [],
+   "score": 6.0
+  },
+  {
+   "id": "i9",
+   "bucket": "creativity",
+   "sectors": [
+    "film_tv"
+   ],
+   "score": 5.5
+  },
+  {
+   "id": "i10",
+   "bucket": "leaders",
+   "sectors": [
+    "retail"
+   ],
+   "score": 5.0
+  },
+  {
+   "id": "i11",
+   "bucket": "leaders",
+   "sectors": [
+    "health"
+   ],
+   "score": 4.5
+  },
+  {
+   "id": "i12",
+   "bucket": "creativity",
+   "sectors": [
+    "sports"
+   ],
+   "score": 4.0
+  },
+  {
+   "id": "i13",
+   "bucket": "policy",
+   "sectors": [
+    "professional"
+   ],
+   "score": 3.5
+  },
+  {
+   "id": "i14",
+   "bucket": "investors",
+   "sectors": [
+    "advertising"
+   ],
+   "score": 3.0
+  }
+ ],
+ "fill": [
+  {
+   "shares": {
+    "economics": 20,
+    "investors": 15,
+    "leaders": 20,
+    "practical": 15,
+    "capabilities": 10,
+    "trends": 10,
+    "creativity": 10,
+    "policy": 0
+   },
+   "n": 12,
+   "sectors": [],
+   "ids": [
+    "i0",
+    "i2",
+    "i10",
+    "i11",
+    "i1",
+    "i14",
+    "i3",
+    "i4",
+    "i5",
+    "i6",
+    "i9",
+    "i12"
+   ],
+   "want": {
+    "economics": 3,
+    "investors": 2,
+    "leaders": 2,
+    "practical": 2,
+    "capabilities": 1,
+    "trends": 1,
+    "creativity": 1,
+    "policy": 0
+   },
+   "got": {
+    "economics": 1,
+    "investors": 2,
+    "leaders": 3,
+    "practical": 1,
+    "capabilities": 1,
+    "trends": 1,
+    "creativity": 3,
+    "policy": 0
+   },
+   "short": 0
+  },
+  {
+   "shares": {
+    "economics": 0,
+    "investors": 50,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 50,
+    "policy": 0
+   },
+   "n": 4,
+   "sectors": [
+    "music"
+   ],
+   "ids": [
+    "i1",
+    "i14",
+    "i6",
+    "i9"
+   ],
+   "want": {
+    "economics": 0,
+    "investors": 2,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 2,
+    "policy": 0
+   },
+   "got": {
+    "economics": 0,
+    "investors": 2,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 2,
+    "policy": 0
+   },
+   "short": 0
+  },
+  {
+   "shares": {
+    "economics": 34,
+    "investors": 33,
+    "leaders": 33,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   },
+   "n": 7,
+   "sectors": [],
+   "ids": [
+    "i0",
+    "i1",
+    "i14",
+    "i2",
+    "i10",
+    "i11"
+   ],
+   "want": {
+    "economics": 3,
+    "investors": 2,
+    "leaders": 2,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   },
+   "got": {
+    "economics": 1,
+    "investors": 2,
+    "leaders": 3,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   },
+   "short": 1
+  }
+ ],
+ "allocate": [
+  {
+   "shares": {
+    "economics": 20,
+    "investors": 15,
+    "leaders": 20,
+    "practical": 15,
+    "capabilities": 10,
+    "trends": 10,
+    "creativity": 10,
+    "policy": 0
+   },
+   "n": 3,
+   "want": {
+    "economics": 1,
+    "investors": 1,
+    "leaders": 1,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   }
+  },
+  {
+   "shares": {
+    "economics": 20,
+    "investors": 15,
+    "leaders": 20,
+    "practical": 15,
+    "capabilities": 10,
+    "trends": 10,
+    "creativity": 10,
+    "policy": 0
+   },
+   "n": 12,
+   "want": {
+    "economics": 3,
+    "investors": 2,
+    "leaders": 2,
+    "practical": 2,
+    "capabilities": 1,
+    "trends": 1,
+    "creativity": 1,
+    "policy": 0
+   }
+  },
+  {
+   "shares": {
+    "economics": 34,
+    "investors": 33,
+    "leaders": 33,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   },
+   "n": 2,
+   "want": {
+    "economics": 1,
+    "investors": 1,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 0
+   }
+  },
+  {
+   "shares": {
+    "economics": 0,
+    "investors": 0,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 100
+   },
+   "n": 5,
+   "want": {
+    "economics": 0,
+    "investors": 0,
+    "leaders": 0,
+    "practical": 0,
+    "capabilities": 0,
+    "trends": 0,
+    "creativity": 0,
+    "policy": 5
+   }
+  }
+ ]
+}
