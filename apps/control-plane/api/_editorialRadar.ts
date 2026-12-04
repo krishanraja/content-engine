@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { beatPromptBlock, onTeardownBeat } from './_beat.js'
+import { beatPromptBlock, moneyMechanism } from './_beat.js'
 import { sanitizeVoice } from './_content.js'
 
 export const EDITORIAL_RADAR_SCHEMA_VERSION = 2 as const
@@ -182,9 +182,11 @@ export function buildEditorialLensSystemPrompt(series: EditorialSeries, voice: s
     'Be demanding about semantic meaning, audience value, novelty and proof. Content for content sake is a failure.',
     'Avoid generic advice, bossy language, marketing slogans, AI clichés, fake certainty and em dashes.',
     lens,
-    // Ruling (Krish, 2026-11-24): his focus sectors, not governance,
-    // regulation, security or data breaches. Built from config/beat.json, the
-    // same rows the headline gate reads.
+    // Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+    // business leaders broadly, and one curation mix of bucket shares, set by
+    // him and versioned, steers every stage. The radar is intake, so the block
+    // names the reader and the buckets and bans no topic; the shares bite at
+    // selection. Built from config/beat.json and config/curation-mix.json.
     beatPromptBlock(),
     includeBuildLens ? buildLensBlock(series) : '',
     voice ? `KRISH VOICE\n${voice.slice(0, 5000)}` : '',
@@ -342,7 +344,8 @@ export function parseEditorialLensResponse(
     if (!text(raw.visual_proof) || !sourceMode || !effort) {
       hardBlocks.push('The candidate is missing a usable proof or production route.')
     }
-    if (series === 'money_of_ai' && !onTeardownBeat(`${title || ''} ${angle || ''}`, mechanism)) {
+    // The series' fit ("the event is never the story"), not a topic ban.
+    if (series === 'money_of_ai' && !moneyMechanism(`${title || ''} ${angle || ''}`, mechanism)) {
       hardBlocks.push('The Money of AI candidate does not establish a second-order commercial or labour mechanism.')
     }
     if (signal.build) {

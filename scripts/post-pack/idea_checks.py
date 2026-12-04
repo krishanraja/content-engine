@@ -25,7 +25,11 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from datetime import date
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curation  # noqa: E402  the one classifier and the curation mix (config/curation-mix.json)
 
 # The words that refuse (the plan's list, "boring", "lame", "no point" or "don't understand", and their spellings).
 REFUSE = re.compile(r"\b(?:boring|lame|pointless|no point|(?:do not|don't|dont|don’t)\s+(?:really\s+)?(?:understand|get the point)"
@@ -828,11 +832,18 @@ def considered_findings(ideas):
     return out
 
 
-# A good-news story's kind. From the story score's board the good news is people in the focus sectors doing, earning or
-# making more with AI (Krish, 2026-11-26; config/beat.json offdays.good_news), so each focus sector of config/beat.json
-# is a kind too (music, sports, film_tv ...): a sector is a row there, never here.
-GOOD_NEWS_KINDS = ('business', 'health', 'lab', 'science', 'work', 'money', 'learning', 'climate', 'creative', 'people', 'safety', 'other') + \
-    tuple(row['sector'] for row in json.loads((Path(__file__).resolve().parents[2] / 'config' / 'beat.json').read_text(encoding='utf-8'))['focus_sectors'])
+# A good-news story's kind. The good news is a business, a team or a person in it doing, earning, saving or making more
+# with AI, in any sector (config/beat.json offdays.good_news). Ruling (Krish, 2026-12-04): sliders replace the bans; the
+# reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+# So each sector of config/curation-mix.json is a kind too (music, retail, finance ...), and the sector kinds of the
+# boards before it (config/good-news.json retired_kinds) still read: a sector is a row there, never here.
+def _good_news_kinds():
+    base = ('business', 'health', 'lab', 'science', 'work', 'money', 'learning', 'climate', 'creative', 'people', 'safety', 'other')
+    retired = json.loads((Path(__file__).resolve().parents[2] / 'config' / 'good-news.json').read_text(encoding='utf-8')).get('retired_kinds') or []
+    return tuple(dict.fromkeys(base + tuple(curation.SECTOR_IDS) + tuple(retired)))
+
+
+GOOD_NEWS_KINDS = _good_news_kinds()
 
 
 def goodnews_mix_findings(ideas):
@@ -1485,13 +1496,17 @@ COPY_RUN = 7
 # stuff."). Every rule reads config/good-news.json, so a new topic, limit or keyword is a row there.
 
 def good_news_config():
-    """config/good-news.json, its topics led by the focus sectors of config/beat.json when it says sector_topics (Krish,
-    2026-11-26: the good news is the reader's world), so a music carousel is led by music, not by culture in general."""
+    """config/good-news.json, its topics led by the sectors of config/curation-mix.json when it says sector_topics, so a
+    carousel of retailers is led by retail and a music one by music (Ruling, Krish, 2026-12-04: the sectors are rows of
+    the curation mix, never a ban). A sector whose id is already one of the file's own topics keeps the file's row, and a
+    sector in sector_topics_leave_out (general business, which is every story's world) is never a lead theme."""
     root = Path(__file__).resolve().parents[2] / 'config'
     cfg = json.loads((root / 'good-news.json').read_text(encoding='utf-8'))
     if cfg.get('sector_topics'):
-        sectors = json.loads((root / 'beat.json').read_text(encoding='utf-8'))['focus_sectors']
-        cfg['topics'] = [{'kind': r['sector'], 'label': r['label'], 'keywords': list(r.get('keywords') or [])} for r in sectors] + cfg['topics']
+        own = {r['kind'] for r in cfg['topics']}
+        leave = set(cfg.get('sector_topics_leave_out') or [])
+        cfg['topics'] = [{'kind': r['id'], 'label': r['label'], 'keywords': list(r.get('keywords') or [])}
+                         for r in curation.CONFIG['sectors'] if r['id'] not in own and r['id'] not in leave] + cfg['topics']
     return cfg
 
 
@@ -1511,7 +1526,7 @@ def is_good_news(o):
 
 def topic_kind_of(text):
     """The good-news topic a text is about, by the keywords in config/good-news.json (most hits wins; on a tie the first
-    row, so a focus sector before the general rows), or None. A keyword ending in * matches any ending, as in beat.json."""
+    row, so a curation sector before the general rows), or None. A keyword ending in * matches any ending, as in beat.json."""
     t = ' ' + re.sub(r'[^a-z0-9 ]+', ' ', str(text or '').lower()) + ' '
     best, n = None, 0
     for row in GOOD_NEWS['topics']:
@@ -1985,10 +2000,12 @@ def copied_run(ours, theirs, n=COPY_RUN):
     return None
 
 
-# The beat (Ruling, Krish, 2026-11-24: the engine brings stories in his focus sectors, media, entertainment, content,
-# arts, music, creator tech, with the economics of AI inside them, and not governance, regulation, security or data
-# breaches). Every word reads config/beat.json, as good_news_config() reads its file, so a keyword is a row there; the
-# headline gate in apps/control-plane/api/_beat.ts reads the same rows.
+# The reader and the mix. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly,
+# and one curation mix of bucket shares, set by him and versioned, steers every stage. The topic bans this section held
+# (the avoid list, the enterprise rule, the focus sectors as the only beat, the office ban on the off days) are retired:
+# their words are cues of the buckets in config/curation-mix.json, every option is tagged by the one classifier
+# (curation.option_tag), and an option is off the mix only when its bucket is at 0 in the mix in force. config/beat.json
+# keeps the reader, the tone and the economics keywords; a word is a row there or in the mix, never code here.
 
 def beat_config():
     return json.loads((Path(__file__).resolve().parents[2] / 'config' / 'beat.json').read_text(encoding='utf-8'))
@@ -2007,32 +2024,74 @@ def keyword_pattern(keywords):
 
 
 BEAT = beat_config()
-BEAT_FROM = BEAT['from']
-BEAT_AVOID = [(row['label'], keyword_pattern(row.get('keywords'))) for row in BEAT['avoid']] + \
-    [(BEAT['enterprise']['label'], keyword_pattern(BEAT['enterprise']['keywords']))]
-BEAT_AVOID_EXCEPT = keyword_pattern(BEAT.get('avoid_not_when'))
-BEAT_FOCUS = keyword_pattern([k for row in BEAT['focus_sectors'] for k in row.get('keywords') or []])
-BEAT_FOCUS_EXCEPT = keyword_pattern(BEAT.get('focus_not_when'))
+# The first board the mix steers (config/curation-mix.json from): a board before it is never judged again by a rule that
+# compares it with a mix it was not made under.
+MIX_FROM = curation.CONFIG['from']
+BEAT_FROM = MIX_FROM
+
+# The mix in force for this run. A run reads it once (board_feed.py gather writes it to sources.json curation_mix, and
+# mix_gate.week_mix reads it back) and sets it here with set_mix; until then it is the defaults, so a test is
+# deterministic and a check never reaches the network.
+MIX = curation.default_mix()
 
 
-def off_beat(topic):
-    """(what the avoid list calls it, the word that matched) when a topic is on the beat's avoid list and carries no
-    focus-sector angle of its own, else None. Only the topic is read, never the option's whole body: one passing
-    'design' or 'media' in a so-what would otherwise rescue a governance or breach option. The exception phrases are
-    read first: 'job security' is not a security story and 'state of the art' is not an art story."""
-    if BEAT_FOCUS.search(BEAT_FOCUS_EXCEPT.sub(' ', str(topic or ''))):
-        return None
-    bare = BEAT_AVOID_EXCEPT.sub(' ', str(topic or ''))
-    for label, pattern in BEAT_AVOID:
-        m = pattern.search(bare)
-        if m:
-            return label, m.group(0)
+def set_mix(mix):
+    """Make a mix the one in force for this run (a dict with shares); None puts the defaults back. Returns it."""
+    global MIX
+    MIX = mix if isinstance(mix, dict) and isinstance(mix.get('shares'), dict) else curation.default_mix()
+    return MIX
+
+
+def mix_in_force(mix=None):
+    return mix if isinstance(mix, dict) and isinstance(mix.get('shares'), dict) else MIX
+
+
+def bucket_share(bucket, mix=None):
+    """A bucket's share in the mix in force (0 for no bucket or one the mix does not name)."""
+    return (mix_in_force(mix)['shares'].get(bucket) or 0) if bucket else 0
+
+
+def live_bucket(bucket, mix=None):
+    """Whether a bucket may fill a slot: it is one of the mix's buckets and its share is above 0."""
+    return bucket_share(bucket, mix) > 0
+
+
+def mix_label(mix=None):
+    m = mix_in_force(mix)
+    return f'curation mix version {m.get("version", 0)}' + (' (the defaults)' if m.get('decided_by') == 'default' else '')
+
+
+def option_tag(o, main=True):
+    """An option's curation tag {bucket, sectors}: the one it carries when current (meta.curation or curation, as
+    curation.option_tag keeps it), else read from its words: what it is about (option_topic: on a hero its plain question,
+    headline, hook and first sentence) as the title, and its story, fact and so-what (an off day: its own words, cards
+    and template) as the body."""
+    o = o or {}
+    kept = o.get('curation') or ((o.get('meta') or {}).get('curation') if isinstance(o.get('meta'), dict) else None)
+    if isinstance(kept, dict) and kept.get('rev') == curation.REV:
+        return curation.option_tag(o)
+    title = option_topic(o, main)
+    if main:
+        body = ' '.join(str(o.get(f)) for f in ('story', 'fact', 'so_what', 'summary', 'why') if isinstance(o.get(f), str))
+    else:
+        body = ' '.join(str(p) for p in (o.get('story'), o.get('fact'), offday_words(o)) if isinstance(p, str) and p)
+    return curation.classify(title, body)
+
+
+def off_mix(o, mix=None, main=True):
+    """(bucket, its label) when an option's bucket is at 0 in the mix in force, else None. Ruling (Krish, 2026-12-04):
+    sliders replace the bans, so a bucket at 0 is what a ban used to be. An option with no bucket at all is not off the
+    mix: whether it fits is the story score's fit axis, never a topic refusal."""
+    tag = option_tag(o, main)
+    b = tag.get('bucket')
+    if b and not live_bucket(b, mix):
+        return b, curation.LABELS.get(b, b)
     return None
 
 
 def option_topic(o, main):
     """What an option is about, in its own words: its title and hook, its plain question and headline, and its story's
-    first sentence. Both the avoid list and the focus-sector angle are read here and nowhere else in the option."""
+    first sentence."""
     pitch = o.get('pitch') if isinstance(o.get('pitch'), dict) else {}
     parts = [o.get('title'), o.get('hook')]
     if main:
@@ -2040,22 +2099,25 @@ def option_topic(o, main):
     return ' '.join(str(p) for p in parts if p)
 
 
-def offbeat_findings(ideas, week):
-    """From BEAT_FROM, an option whose topic is on the beat's avoid list (governance, regulation, compliance, policy,
-    security, privacy, surveillance, breaches, enterprise productivity) and carries no focus-sector angle is refused,
-    with the reason in plain words. The weekly good news is its own series with its own check and is left out."""
-    if str(week) < BEAT_FROM:
+def off_mix_line(what, hit, mix=None):
+    return (f'{what} is in {hit[1]}, a bucket at 0 in the {mix_label(mix)}; Krish slides a bucket up in Content, Settings '
+            'when he wants it back (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json). Replace it')
+
+
+def offbeat_findings(ideas, week, mix=None):
+    """From MIX_FROM, an open hero or off-day option whose bucket is at 0 in the mix in force is refused, with the reason
+    in plain words. No topic is refused for itself any more; the weekly good news has its own check
+    (offday_beat_findings) and is left out here."""
+    if str(week) < MIX_FROM:
         return []
     out = []
     for ref, day, main, o in board_raw(ideas):
-        if o.get('weekly'):
+        if o.get('weekly') or o.get('kind') == 'recorded':
             continue
-        hit = off_beat(option_topic(o, main))
+        hit = off_mix(o, mix, main)
         if hit:
             label = f'{ref} ({str(o.get("id") or "")[:8]})' if main else ref
-            out.append({'code': 'off_beat', 'ref': ref, 'line': f'off_beat: {label} is about "{hit[1]}" ({hit[0].lower()}) with no '
-                        'focus-sector angle; the beat is AI in media, entertainment, arts, music, sports and creator tech, their economics '
-                        'included (Ruling, Krish, 2026-11-24; config/beat.json). Find the creative angle or replace it'})
+            out.append({'code': 'off_beat', 'ref': ref, 'line': 'off_beat: ' + off_mix_line(label, hit, mix)})
     return out
 
 
@@ -2076,19 +2138,13 @@ OPEN = ('open', 'held')  # board_feed.REMAKE: an option he never answered
 
 
 # The reader's world on the off days (Ruling, Krish, 2026-11-26: "Make sure all the good news suggestions and meme
-# suggestions are also aligned to the new positioning, as well as the carousels."). From the story score's `from` board
-# every off-day option, the weekly good news and the meme templates included, carries a focus-sector word somewhere in
-# what it says it is about (a dull, neutral one with none is refused, an office one says so), each good-news story is
-# itself in a focus sector, and the weekly good news is held to the avoid list too (offbeat_findings leaves it out). An
-# option he records (kind recorded) is his own words and is never refused here. Every line reads config/beat.json offdays.
+# suggestions are also aligned to the new positioning, as well as the carousels."). Ruling (Krish, 2026-12-04): sliders
+# replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and
+# versioned, steers every stage. So the office ban and the focus-sector refusal are retired: from the mix's `from`
+# board the weekly good news is refused only when it sits in a bucket at 0, and so is each of its stories (the other
+# off-day options are offbeat_findings'). An option he records (kind recorded) is his own words and is never refused.
 
 OFFDAY_BEAT = BEAT.get('offdays') or {}
-BEAT_OFFICE = keyword_pattern(OFFDAY_BEAT.get('office_keywords'))
-
-
-def focus_angle(text):
-    """Whether some words carry a focus-sector keyword, the exception phrases read first ('state of the art' is not art)."""
-    return bool(BEAT_FOCUS.search(BEAT_FOCUS_EXCEPT.sub(' ', str(text or ''))))
 
 
 def offday_words(o):
@@ -2108,17 +2164,21 @@ def story_words(st):
     return ' '.join(str(p) for p in (st.get('headline'), st.get('title'), st.get('what'), st.get('why'), helps.get('who')) if p)
 
 
-def offday_beat_findings(ideas, week):
-    """From STORY_FROM: an off-day option with no focus-sector word in offday_words is refused (office AI said as
-    such), a good-news story with none in its own words is refused, and the weekly good news on the avoid list with no
-    focus-sector angle is refused. An option offbeat_findings already refuses is not said twice."""
-    if str(week) < STORY_FROM:
+def story_bucket(st):
+    """A good-news story's bucket, from what it says happened (its headline or title as the title, the rest as the body)."""
+    return curation.classify(' '.join(str(p) for p in (st.get('headline'), st.get('title')) if p),
+                             ' '.join(str(p) for p in (st.get('what'), st.get('why')) if p))['bucket']
+
+
+def offday_beat_findings(ideas, week, mix=None):
+    """From MIX_FROM: the weekly good news in a bucket at 0 in the mix in force is refused, and so is each good-news story
+    in one. Nothing is refused for its topic or for having no bucket; the other off-day options are offbeat_findings'."""
+    if str(week) < MIX_FROM:
         return []
-    said = OFFDAY_BEAT.get('refusals') or {}
     out = []
 
     def say(ref, line):
-        out.append({'code': 'off_beat', 'ref': ref, 'line': f'off_beat: {ref} {line}'})
+        out.append({'code': 'off_beat', 'ref': ref, 'line': f'off_beat: {line}'})
 
     offdays = (ideas or {}).get('offdays') if isinstance((ideas or {}).get('offdays'), dict) else {}
     for day, opts in offdays.items():
@@ -2126,20 +2186,17 @@ def offday_beat_findings(ideas, week):
             if not isinstance(o, dict) or o.get('kind') == 'recorded':
                 continue
             ref = f'off-{day}-{o.get("id")}'
-            hit = off_beat(' '.join(str(p) for p in (option_topic(o, False), o.get('topic')) if p))
-            if hit and not o.get('weekly'):
-                continue  # offbeat_findings says it
-            if hit:
-                say(ref, f'is about "{hit[1]}" ({hit[0].lower()}) with no focus-sector angle; the good news is the reader\'s world too '
-                         '(Ruling, Krish, 2026-11-26; config/beat.json). Find the creative angle or replace it')
-            stories = [st for st in o.get('stories') or [] if isinstance(st, dict)]
-            words = offday_words(o)
-            if not focus_angle(words) and not (stories and all(focus_angle(story_words(st)) for st in stories)):
-                say(ref, said.get('office') if BEAT_OFFICE.search(words) else said.get('dull'))
-            for i, st in enumerate(stories, 1):
-                if not focus_angle(story_words(st)):
-                    say(ref, f'story {i} ("{str(st.get("headline") or st.get("title") or "")[:60]}") {said.get("story")}')
+            if o.get('weekly'):
+                hit = off_mix(o, mix, False)
+                if hit:
+                    say(ref, off_mix_line(ref, hit, mix))
+            for i, st in enumerate([st for st in o.get('stories') or [] if isinstance(st, dict)], 1):
+                b = story_bucket(st)
+                if b and not live_bucket(b, mix):
+                    head = str(st.get('headline') or st.get('title') or '')[:60]
+                    say(ref, off_mix_line(f'{ref} story {i} ("{head}")', (b, curation.LABELS.get(b, b)), mix))
     return out
+
 
 def status_key(day, main, o):
     """An option's key in board_feed option_status: idea:<id> on a publishing day, off:<day>:<id> on an off day."""
@@ -2270,8 +2327,11 @@ def story_findings(ideas, week, status=None, probes=None, cfg=None, before=None)
     for group, block in (('days', (ideas or {}).get('days')), ('offdays', (ideas or {}).get('offdays'))):
         for day, opts in (block if isinstance(block, dict) else {}).items():
             # An idea from his tick stands after the day's other options (inspiration_act.py place appends it) and is
-            # never ordered: the rest of the day is read as it stood.
-            opts = [o for o in (opts if isinstance(opts, list) else []) if isinstance(o, dict) and not o.get('from_inspiration')]
+            # never checked: the rest of the day is read as it stood. story_score.py order is blind to which option is
+            # his (tests/story_wall_test.py), so it orders the whole day; the gate orders the same whole day (`full`)
+            # and then reads the order and the close call without the tick, so both read one close call.
+            full = [o for o in (opts if isinstance(opts, list) else []) if isinstance(o, dict)]
+            opts = [o for o in full if not o.get('from_inspiration')]
             main = group == 'days'
             movable = [o for o in opts if not o.get('weekly')]
             # Never an empty board, never a relaxed floor: an open hero day, every option scored, carries min_passing options
@@ -2289,12 +2349,13 @@ def story_findings(ideas, week, status=None, probes=None, cfg=None, before=None)
                                 '(ideas.json thin_week, then order); the floors are never relaxed'})
             if len(movable) < 2 or not all(is_open(day, main, o) for o in movable):
                 continue
-            scores = {ss.key_of(day, o): o['story_score'] for o in movable if isinstance(o.get('story_score'), dict)}
-            if len(scores) < len(movable):
+            if sum(1 for o in movable if isinstance(o.get('story_score'), dict)) < len(movable):
                 continue  # an unscored option is already a line above
-            keys = [ss.key_of(day, o) for o in opts]
+            scores = {ss.key_of(day, o): o['story_score'] for o in full if not o.get('weekly') and isinstance(o.get('story_score'), dict)}
+            keys = [ss.key_of(day, o) for o in full]
             council = next((v for v in (s.get('council') for s in scores.values()) if isinstance(v, dict)), None)
-            want, call = ss.order_day(opts, scores, keys, council, cfg)
+            want, call = ss.order_day(full, scores, keys, council, cfg)
+            want = [o for o in want if not o.get('from_inspiration')]
             for n, (have, should) in enumerate(zip(opts, want), 1):
                 if have is not should:
                     ref = f'{day}-{n}' if main else f'off-{day}-{have.get("id")}'
@@ -2383,8 +2444,9 @@ def wildcard_findings(ideas, week, status=None, before=None, cfg=None):
 # first or shown without his words, a return that came back no deeper, a repeat of what went out (Krish, 2026-11-16),
 # from the 23 Nov board an option without its shape, aim, humour and lookalike, and from the 30 Nov board a Saturday
 # option that is not a sheet carousel followed card for card, or a meme template that is not whole (Krish, 2026-11-17).
-# The rest of cover stays the run's to fix before it stops, as before. From the 30 Nov board an option off the beat
-# (offbeat_findings; Ruling, Krish, 2026-11-24) fails it too. From the story score's `from` board an open option with
+# The rest of cover stays the run's to fix before it stops, as before. From the curation mix's `from` board an option
+# whose bucket is at 0 in the mix in force (offbeat_findings, offday_beat_findings; code off_beat kept so older boards
+# read the same; Ruling, Krish, 2026-12-04: sliders replace the bans) fails it too. From the story score's `from` board an open option with
 # no story score, an open day out of the score's order, a hero under three sourced whys (story) and an option that
 # fails its floor (story_floor) fail it too (story_findings; Ruling, Krish, 2026-11-26: his rejections are a floor only),
 # and so does an open hero day with no wildcard, or one whose wildcard is unexplained or unchecked (wildcard_findings;

@@ -53,14 +53,48 @@ class LensTest(unittest.TestCase):
                   hero(4, 'creator', 'Sam Roe', 'What does a painter do with a new brush app?'))
         self.assertEqual(lines(b), [])
 
-    def test_a_lean_either_way_fails_the_day(self):
-        biz = [hero(n, 'business', f'Acme {n}', f'Why is a record label paid {n} times?') for n in range(1, 4)]
-        found = lines(board(*biz, hero(4, 'creator', 'Jo Bloggs', 'How did one singer make an album?')))
-        self.assertEqual(len(found), 1)
-        self.assertTrue(found[0].startswith('lens: wed is not a mix'), found[0])
-        self.assertIn('at least 2 with a creator side', found[0])
+    def test_a_creator_lean_fails_the_day(self):
         makers = [hero(n, 'creator', f'Jo {n}', f'How did singer {n} make an album?') for n in range(1, 4)]
-        self.assertIn('at least 2 with a business side', lines(board(*makers, hero(4, 'business', 'Acme', 'Why is a record label paid twice?')))[0])
+        found = lines(board(*makers, hero(4, 'business', 'Acme', 'Why is a record label paid twice?')))
+        self.assertTrue(found[0].startswith('lens: wed is not a mix'), found[0])
+        self.assertIn('at least 2 with a business side', found[0])
+
+    def test_the_creator_side_follows_the_creativity_share(self):
+        # Rewritten by design. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders
+        # broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The lens stays an
+        # angle rule, but its fixed creator quota contradicted the creativity slider: a day now needs as many creator-side
+        # options as the creativity share of its options gives, at most min_each_per_day, and none at 0. The business
+        # side keeps its minimum.
+        biz = [hero(n, 'business', f'Acme {n}', f'Why is a record label paid {n} times?') for n in range(1, 4)]
+        day = board(*biz, hero(4, 'creator', 'Jo Bloggs', 'How did one singer make an album?'))
+        # The defaults give creativity 10 of 100: no creator slot on a day of four, so a business lean holds.
+        self.assertEqual(ln.creator_need(4, 2), 0)
+        self.assertEqual(lines(day), [])
+        # He slides creativity up to half: two of a day's four options need a creator side, and the lean fails.
+        half = ic.curation.default_mix()
+        half['shares'] = {b: 0 for b in half['shares']}
+        half['shares'].update(creativity=50, economics=50)
+        try:
+            ic.set_mix(half)
+            self.assertEqual(ln.creator_need(4, 2), 2)
+            found = lines(day)
+            self.assertEqual(len(found), 1)
+            self.assertTrue(found[0].startswith('lens: wed is not a mix'), found[0])
+            self.assertIn('at least 2 with a creator side', found[0])
+            self.assertNotIn('business side', found[0])
+        finally:
+            ic.set_mix(None)
+        # Creativity at 0 asks for no creator side at all, whatever the cap.
+        zero = ic.curation.default_mix()
+        zero['shares'] = dict(zero['shares'], creativity=0)
+        self.assertEqual(ln.creator_need(8, 2, zero), 0)
+
+    def test_the_lens_knows_businesses_in_any_sector(self):
+        # Its own business names (business_entities) and words for a company in any sector, not the focus sectors.
+        self.assertNotIn('focus_sectors', ic.BEAT)
+        self.assertIn('Universal Music', ln.LENS['business_entities'])
+        self.assertTrue(ln.business_backed('Why a high street bank rebuilt its call centre around an AI agent'))
+        self.assertTrue(ln.business_backed('Universal Music signs a licence'))
 
     def test_layered_stories_count_on_each_side(self):
         both = [hero(n, 'both', 'Acme Records', f'What does a record label deal {n} do to its singers?') for n in range(1, 5)]

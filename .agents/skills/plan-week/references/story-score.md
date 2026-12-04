@@ -7,7 +7,8 @@ humour reads now run inside step 8 below.
 
 Every content type starts from the biggest, most important, most absurd, funniest or most interesting story, with a
 unique angle that holds the 5 Whys and is fun to make and to read, for the reader in `config/beat.json` (`reader`).
-Three stages, every number a row in `config/story-score.json` (`rubric_version` `story-score/1`), never in code:
+Three stages, every number a row in `config/story-score.json` (`rubric_version` `story-score/2` from the board of 7 Dec
+2026, when fit moved from the focus sectors to the curation mix's buckets; `story-score/1` before it), never in code:
 
 1. **The floor** (`scripts/post-pack/story_floor.py`): the only code that reads his recorded rejections. It says pass
    or refused, with the reasons, and never gives a number.
@@ -19,7 +20,9 @@ Three stages, every number a row in `config/story-score.json` (`rubric_version` 
 
 Rulings behind it: his taste is a floor only, never a score, and the judge wall stays (Krish, 2026-11-26); the
 signature format is the 5 Whys, with nothing that suggests predictions, calls, dates, odds or scores (Krish,
-2026-11-24); the beat is AI in media, entertainment, arts, music, sports and creator tech (Krish, 2026-11-24).
+2026-11-24); and the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders
+broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage; `references/beat.md`),
+which replaced the beat of 24 Nov (AI in media, entertainment, arts, music, sports and creator tech) and its bans.
 
 ## The wall: what no judge, subagent or score ever sees
 
@@ -39,7 +42,7 @@ words are rows in `config/story-score.json` (`wildcard`, `types.wildcard`), neve
 
 1. **Generate it first, wild.** Before writing the day's other options, run `divergent.py wildcard` for the day
    (`references/divergent.md`): it provokes at temperament `wild`, with the worn ground as cliches. Pick at most one
-   spark that is on the beat (a focus sector in `config/beat.json`, nothing on its avoid list).
+   spark whose story sits in a bucket above 0 in the mix in force (`references/beat.md`).
 2. **Then research it like any option.** A real, dated story with a primary source, its fact checked against the
    source the same day; the same floor, whys probe (step 4), angles, humour reads, judges, refute pass and reviewer as
    every option. Strangeness never excuses an unsourced claim, a prediction, odds or a dated call. No spark survives,
@@ -57,7 +60,7 @@ words are rows in `config/story-score.json` (`wildcard`, `types.wildcard`), neve
    Exit 2 (not served) records `skipped: not served`: the session's `why_unexpected` stands, and the run's summary says
    so.
 5. **Its own type.** The score reads it as type `wildcard`: weights lean on unique_angle and absurdity_humour, and its
-   floors are truth (a sound angle on its sourced fact), sources (a primary source), the beat (fit) and the whys (at
+   floors are truth (a sound angle on its sourced fact), sources (a primary source), the mix (fit) and the whys (at
    least 3 documented). It has no series floor and need not beat the day's top score: the order may place it anywhere
    and never drops it, and its angles are always provoked in step 6. A wildcard under a floor is replaced by another
    wildcard, never unmarked to pass.
@@ -80,9 +83,16 @@ go in `docs/plans/<Monday>-week/` (`story/` for the score's own, `probe/` for th
 3. **The deterministic shortlist.** Write the floor's survivors into `ideas.json` as the day's draft options and run
    `python3 scripts/post-pack/story_score.py score <Monday> --floor docs/plans/<Monday>-week/story/floor.json`. At this
    stage it exits 2, since nothing is judged yet: read only `fit`, `named_thing` and the `primary_sources` check in
-   `docs/plans/<Monday>-week/scores.json`. Keep for each hero day the candidates that clear the hero floor those give
-   (named_thing at least 5), best first by fit and with a primary source where the pool has one, up to the day's option
-   count plus two. A candidate under a hard floor is replaced from the pool, not argued for. The hard floors below are
+   `docs/plans/<Monday>-week/scores.json`. Keep the candidates that clear the hero floor those give (named_thing at
+   least 5, fit at its floor, so nothing in a bucket at 0), with a primary source where the pool has one. Then fill the
+   week's hero slots (Monday, Wednesday and Friday together) from the shares of the mix in force (`sources.json`
+   `curation_mix`; the 4 Dec ruling above): tag each candidate with `curation.option_tag`, and fill the way
+   `curation.fill` does (`references/beat.md`, "The shares fill the board"): each bucket gets its share of the slots by
+   largest remainder, the best by fit fills first inside a bucket, a bucket short of candidates gives its slots to the
+   next by share, and a sector he emphasised adds a small lift (`selection.sector_bonus`, 0.5) to a candidate's rank
+   inside its bucket, never across buckets. Keep up to each day's
+   option count plus two. A week the mix leaves thin is re-gathered for the buckets it is short of, never filled from a
+   bucket at 0. A candidate under a hard floor is replaced from the pool, not argued for. The hard floors below are
    never argued with and never met by rewording. An off-day explainer (aim `utility`) may carry `steps: [{"text",
    "checked": "<https vendor document>"}]`; when it does, every step needs its checked link (a note until a ruling
    names it), and with no steps the floor is not read.
@@ -94,17 +104,24 @@ Every hard floor in `config/story-score.json` names a ruling (his words and the 
 an honestly built board, and cannot be met by adding words without the fact changing (failure
 `scripts-regressed-below-ai-music`: caps that could be met by stripping names pushed the writer to game them).
 
-- **A hero is in a focus sector** (fit 7). A sector keyword or one of the sector's named entities (`config/beat.json`
-  `focus_sectors[].entities`) must sit in the topic sentence that carries the fact. A clause that only appends a
-  sector word ("..., which matters for musicians", "what it means for film") counts for nothing (config `fit`). If a
-  story is not in the sectors, replace it; never reword it in. The wildcard slot (`wildcard: true`) needs fit 4.
+- **A hero is in a live bucket** (fit 7; rubric `story-score/2`, the 4 Dec ruling above). The sentence that carries
+  the fact must read as a bucket whose share is above 0 in the mix in force (`curation.classify`), with its economics
+  for a 10. `story_score.fit_axis` classifies each topic sentence on its own, and a sentence counts only when its
+  bucket's share is above 0: 10 when such a sentence carries the fact with an economics word or a money figure, 7
+  without, 4 when a live bucket is only beside the fact or only in the body, and 1 when nothing reads as a live bucket
+  (each sentence and the body in a bucket at 0 or in none). Fit reads sentences, not the option's tag; an option whose
+  tag is at 0 is refused anyway, by the story floor (`off_mix`) and the gate (`off_beat`). A bucket at 0 is what a ban
+  used to be, and moving its slider is how he lets it back in. A clause that only appends a cue ("..., which matters
+  for investors", "what it means for leaders") counts for nothing (config `fit`), and a sector never lifts fit: it only
+  adds a small lift to a candidate's rank inside its bucket. If a story is not in a live bucket, replace it; never
+  reword it in. The wildcard slot (`wildcard: true`) needs fit 4.
 - **A hero has a primary source.** Chase every fact to where it was first reported, which was always the rule ("each
   checked against its primary source"): put that outlet's url in the option's `first_reported`, or mark that source
   `kind: "original"`. The actor's own site and a filing or official data host count too. An aggregator or syndicator
   (`primary_sources.never_primary`: Yahoo News and Finance, MSN, Google News, NewsBreak, Flipboard, Ground News and the
   rest) never counts, whatever its kind says: go past it to the outlet it copied.
-- **A short and a meme are on the beat** (fit 4), and **at least half a good-news carousel's stories are in a focus
-  sector** (in what each story says happened, never in who it helps).
+- **A short and a meme are in a live bucket** (fit 4), and **at least half a good-news carousel's stories are in a
+  bucket above 0** (in what each story says happened, never in who it helps).
 - **A thin week, never an empty board.** When fewer than 3 options for a hero day pass every floor after the gather,
   gather once more (the hub, the series pools, the trade press). If still fewer than 3 pass, the day may carry the 2
   that do: write `"thin_week": {"<day>": {"regathered": true}}` in `ideas.json` and run `order`, which writes the plain
@@ -162,8 +179,10 @@ an honestly built board, and cannot be met by adding words without the fact chan
     Sunday 29 Nov run; Krish, 2026-11-26: "Newgate, 30th of November"), an open option with no story score,
     an open day out of the score's order, a hero under 3 sourced whys (code `story`), an option under its floor
     (code `story_floor`) and an open hero day with no wildcard, or one with no kind, no one-line why_unexpected, no
-    `Wildcard: ` question or no distance read on its present words (code `wildcard`). Fix what it names and run it
-    again; never edit a score or a distance by hand.
+    `Wildcard: ` question or no distance read on its present words (code `wildcard`); and, from the curation mix's
+    first board (7 Dec), an open option in a bucket at 0 in the mix in force (code `off_beat`) and open hero days whose
+    buckets miss the mix's shares by more than `selection.tolerance_slots` (code `mix`). Fix what it names and run it
+    again; never edit a score, a distance or a bucket by hand.
 
 ## The cycle's touches (stages 0 to 2)
 
@@ -198,7 +217,8 @@ logged skipped, never done.
 
 ## What the run's summary says
 
-One short block: how many candidates the floor refused and why, and each hard floor's refusals by name; how many options were probed, with each unreadable
+One short block: the curation mix the week was made under (its version, or "the defaults" and why the engine's could
+not be read) and, per bucket, the slots it wanted and got; how many candidates the floor refused and why, and each hard floor's refusals by name; how many options were probed, with each unreadable
 source named apart from a story that could not hold the whys; each day's order and each option's total; each close
 call and whether the council read it or it stays "close call, your pick"; each day's wildcard, its kind, its why
 unexpected and its distance (or "skipped: not served", with the session's why unexpected standing); every step that exited 2 and what it
@@ -210,8 +230,8 @@ The subagent is blind, like the prober: each story's key, sourced fact and links
 
 ```text
 You are an angle finder. You get some true news stories and one lens. For each story, write up to three angles
-through that lens: one or two plain sentences each, for a reader in creative work, the arts, music, entertainment,
-media or sport. You see nothing about who will read the stories or pick them, and you do not rank them.
+through that lens: one or two plain sentences each, for a business leader in any sector. You see nothing about who
+will read the stories or pick them, and you do not rank them.
 
 Lens: <the lens's brief, from config/story-score.json angle.lenses>
 

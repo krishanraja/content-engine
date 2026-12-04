@@ -2,42 +2,48 @@
   "subsectors": [
     {
       "key": "music",
+      "sector": "music",
       "label": "Music",
       "line": "Recording, rights and live music.",
       "query": "AI music"
     },
     {
       "key": "film_tv",
+      "sector": "film_tv",
       "label": "Film & TV",
       "line": "Production, distribution and streaming.",
       "query": "AI film OR television OR Hollywood"
     },
     {
       "key": "gaming",
+      "sector": "gaming",
       "label": "Gaming",
       "line": "Studios, platforms and the people making games.",
       "query": "AI video games"
     },
     {
       "key": "sport",
+      "sector": "sports",
       "label": "Sport",
       "line": "Clubs, competitions and broadcast rights.",
       "query": "AI sport"
     },
     {
       "key": "publishing_media",
+      "sector": "media",
       "label": "Publishing & Media",
       "line": "Books, newsrooms and the business of publishing.",
       "query": "AI publishing OR newspaper OR books"
     },
     {
       "key": "art_design",
+      "sector": "creator",
       "label": "Art & Design",
       "line": "Visual arts, illustration and design practice.",
       "query": "AI art OR design OR illustration"
     }
   ],
-  "trends_about": "The three trend lanes above the six sectors (Ruling, Krish, 2026-11-28: the news shows the big trends in AI and why they are happening, from macroeconomic to behavioural to technical, and the week's ideas follow what is actually happening). Each lane is one British Google News search over the last two days, read outside the creative-sector filter; its stories pass the same writer, fact gate and draft judges as a sector's, and its line of what is moving and why is checked against those stories' own sources. They ride the edition as snapshot.trends, never as items, so a reader that knows only the six sectors still reads the edition.",
+  "trends_about": "The three trend lanes above the six sectors (Ruling, Krish, 2026-11-28: the news shows the big trends in AI and why they are happening, from macroeconomic to behavioural to technical, and the week's ideas follow what is actually happening). Each lane is one British Google News search over the last two days, read outside the six sector rooms (each room names the curation sector it maps to in its sector field, a row of config/curation-mix.json sectors; Ruling, Krish, 2026-12-04: the reader is business leaders broadly, and the sectors are rows of the curation mix, never a filter); its stories pass the same writer, fact gate and draft judges as a sector's, and its line of what is moving and why is checked against those stories' own sources. They ride the edition as snapshot.trends, never as items, so a reader that knows only the six sectors still reads the edition.",
   "trends": [
     {
       "key": "money",

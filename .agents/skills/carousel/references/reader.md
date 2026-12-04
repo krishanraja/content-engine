@@ -2,26 +2,29 @@
 
 Read from the `carousel` skill (`SKILL.md`, its opening and steps 1 and 3).
 
-## The reader's world (Ruling, Krish, 26 November 2026)
+## The reader's world (Rulings, Krish, 26 November and 4 December 2026)
 
-His words: "Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as
-well as the carousels." The reader is the North Star line in `config/beat.json` `reader` (his "I approve the lines",
-26 Nov): people who make the calls or make the work in the creative, arts, music, entertainment, media and sports
-industries, reading on what AI is doing to how their work makes money. Read the lines in `config/beat.json` `offdays`,
-never a copy:
+His words on 26 Nov: "Make sure all the good news suggestions and meme suggestions are also aligned to the new
+positioning, as well as the carousels." Then Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The
+reader is the `reader` row of `config/beat.json`: business leaders broadly, in any sector, reading on what AI is doing
+to the economy and to how a business makes money, and what it means practically for how they run theirs. Read the
+lines in `config/beat.json` `offdays`, never a copy:
 
-- **Off-day utility, AI tips and how-tos** (`offdays.carousel`): a tool, a deal, a price or a move someone in those
-  industries can use in their own work this week, named in their terms (a session, a release, a rights deal, a matchday,
-  a channel), never a generic office tip. Pick the sheet carousels to model on with that reader in mind.
-- **Saturday good news** (`offdays.good_news`): people in those industries doing, earning or making more with AI, named,
-  with the number that shows it where there is one. A hospital, a farm or a council story is not this reader's good news.
-- **A series piece's carousel**: the piece's own story, already on the beat (`config/beat.json` `focus_sectors`).
-- The tone is `config/beat.json` `tone`: what AI lets makers, performers and the businesses around them do, earn and
-  express, with the economics inside. Governance, security, breaches and enterprise productivity with no creative angle
-  are off the beat.
+- **Off-day utility, AI tips and how-tos** (`offdays.carousel`): a tool, a method, a price, a deal or a move a business
+  leader can use in their own business this week, named in their terms. Office and working life is their world, so a
+  tip for the meeting, the inbox or the spreadsheet is in bounds when it is specific and checked. Pick the sheet
+  carousels to model on with that reader in mind.
+- **Saturday good news** (`offdays.good_news`): a business, a team or a person in it doing, earning, saving or making
+  more with AI, in any sector, named, with the number that shows it where there is one.
+- **A series piece's carousel**: the piece's own story, already on the board through the curation mix.
+- The tone is `config/beat.json` `tone`: what AI lets businesses and the people who run them do, earn and build, with
+  the economics inside.
 
-The ideas gate holds the suggestions to this from the story score's board (`board_feed.py gate`, code `off_beat`); a
-carousel made from an approved option still checks its own words against it before drawing.
+No topic is refused for itself any more. How many of each kind of story reach the board is the curation mix
+(`config/curation-mix.json`, Krish's sliders in Control Centre, Content, Settings; `.agents/skills/plan-week/references/beat.md`):
+the ideas gate refuses a suggestion only when its bucket is at 0 in the mix in force (`board_feed.py gate`, code
+`off_beat`), and a carousel made from an approved option still checks its own words against the reader before drawing.
 
 ## The v5 Library is the only artwork
 

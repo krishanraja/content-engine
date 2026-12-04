@@ -11,10 +11,13 @@
 // data (goal:os:mission) so the ladder and the prompt cannot disagree.
 //
 // The face and the door are the mind/make diagnostic's buyer. The publication
-// (makeyourmindup) writes for its own reader, the North Star line Krish
-// approved on 2026-11-26 (config/beat.json reader, through _beat.ts READER;
-// _beat.ts imports only config, so this module stays pure). Since then every
-// path that generates publication content reads readerBlock(), never the face.
+// (makeyourmindup) writes for its own reader (config/beat.json reader, through
+// _beat.ts READER; _beat.ts imports only config and _curation, which imports
+// only a type, so this module stays pure). Every path that generates
+// publication content reads readerBlock(), never the face. Ruling (Krish,
+// 2026-12-04): sliders replace the bans; the reader is business leaders
+// broadly, and one curation mix of bucket shares, set by him and versioned,
+// steers every stage. The reader was the creative industries from 2026-11-26.
 
 import { READER } from './_beat.js'
 
@@ -93,13 +96,15 @@ export function missionBlock(): string {
   ].join('\n')
 }
 
-/** The publication's reader (config/beat.json reader, approved 2026-11-26), for every path that generates
- *  publication content: the weekly brief, its revisions and the production brief's default audience. */
+/** The publication's reader (config/beat.json reader, business leaders broadly since 2026-12-04), for every path
+ *  that generates publication content: the weekly brief, its revisions and the production brief's default audience.
+ *  The second line is labelled for what it is, the reader's want, not the North Star: docs/NORTH_STAR.md is Krish's
+ *  alone and still quotes the 2026-11-26 line. */
 export function readerBlock(): string {
   return [
     `WHO THIS IS FOR: ${READER.intro}`,
-    `THE NORTH STAR: ${READER.lines[0]}`,
-    'Write for that reader. Name what it changes in their work and how it makes money, not for the industry in general. Cite a source for every claim about the world; a claim without a source is cut.',
+    `WHAT THEY WANT: ${READER.lines[0]}`,
+    'Write for that reader. Name what it changes in how they run their business and how it makes or costs money, not for the industry in general. Cite a source for every claim about the world; a claim without a source is cut.',
   ].join('\n')
 }
 

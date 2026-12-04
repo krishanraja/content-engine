@@ -435,7 +435,45 @@
         "catastroph*",
         "bioweapon*",
         "vulnerabilit*",
-        "exploit*"
+        "exploit*",
+        "exfiltrat*"
+      ],
+      "decisive": [
+        "safety",
+        "unsafe",
+        "alignment",
+        "misalign*",
+        "bioweapon*",
+        "existential",
+        "catastroph*",
+        "red team*",
+        "jailbr*",
+        "breach",
+        "breaches",
+        "breached",
+        "hack",
+        "hacked",
+        "hacking",
+        "hacker*",
+        "malware",
+        "ransomware",
+        "phishing",
+        "exfiltrat*",
+        "vulnerabilit*",
+        "exploit*",
+        "data leak*",
+        "surveillance",
+        "privacy",
+        "governance",
+        "regulat*",
+        "compliance",
+        "eu ai act",
+        "ai act",
+        "executive order",
+        "legislat*",
+        "lawmaker*",
+        "deepfake fraud",
+        "deepfake scam*"
       ]
     }
   ],
@@ -714,5 +752,6 @@
     "_about": "How the shares fill a set of slots (scripts/post-pack/curation.py fill and apps/control-plane/api/_curation.ts fill, held identical by the fixture): each bucket gets its share of the slots by largest remainder, ties to the larger share then to the bucket's order here; within a bucket the best by the existing score fills first; a bucket with too few candidates gives its slots to the next bucket by share; an emphasised sector adds sector_bonus to a candidate's rank inside its bucket, never across buckets.",
     "sector_bonus": 0.5,
     "tolerance_slots": 1
-  }
+  },
+  "_decisive": "A bucket's decisive cues settle the tag outright when one is in the title: a breach that cost money is still a breach story, and a safety pause with a revenue figure in it is still a safety story (the old NEVER_BEAT tier of _beat.ts, now a tag rather than a refusal). In the body they count as ordinary cues. When titles carry decisive cues of more than one bucket, the bucket with most wins, ties to the earlier bucket."
 }

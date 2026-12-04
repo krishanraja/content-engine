@@ -1040,67 +1040,93 @@ class SaturdayGateTest(unittest.TestCase):
             week_plan.read_offdays({'tue': [dict(o, kind='podcast') for o in own]}, week='2026-11-30')
 
 
-class OffBeatTest(unittest.TestCase):
-    """Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors (media, entertainment, content, arts,
-    music, creator tech, with the economics of AI inside them) and not governance, regulation, security or data
-    breaches. config/beat.json holds the words; an option whose topic is on the avoid list and carries no focus-sector
-    angle fails the run from its from date. Every option here is invented."""
+RULING_MIX = ('Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation '
+              'mix of bucket shares, set by him and versioned, steers every stage.')
 
-    WEEK = ic.BEAT_FROM
+
+def mix_with(**shares):
+    """The default mix with some buckets moved (the rest scaled is not needed: only a bucket's share above 0 is read)."""
+    m = ic.curation.default_mix()
+    m['shares'] = dict(m['shares'], **shares)
+    m['version'], m['decided_by'] = 7, 'Krish'
+    return m
+
+
+class OffBeatTest(unittest.TestCase):
+    """Rewritten by design. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly,
+    and one curation mix of bucket shares, set by him and versioned, steers every stage. The old tests here held the
+    topic bans (the avoid list, the enterprise rule, the focus sectors): those are retired. An option is off the mix only
+    when its bucket is at 0 in the mix in force (governance and breaches sit in policy, at 0 in the defaults, so they are
+    still refused there, and come back when he slides policy up). Every option here is invented."""
+
+    WEEK = ic.MIX_FROM
+
+    def tearDown(self):
+        ic.set_mix(None)
 
     def board(self, *mains, off=()):
         return {'week_start': self.WEEK, 'days': {'mon': list(mains)}, 'offdays': {'tue': list(off)}}
 
-    def codes(self, ideas, week=None):
-        return [f for f in ic.offbeat_findings(ideas, week or self.WEEK)]
+    def codes(self, ideas, week=None, mix=None):
+        return [f for f in ic.offbeat_findings(ideas, week or self.WEEK, mix)]
 
-    def test_the_config_is_read_and_the_code_fails_the_run(self):
+    def test_the_mix_is_read_and_the_code_fails_the_run(self):
         self.assertIn('off_beat', ic.GATE_CODES)
-        self.assertEqual(ic.BEAT['from'], ic.BEAT_FROM)
-        self.assertTrue(ic.BEAT['avoid'] and ic.BEAT['focus_sectors'])
+        self.assertEqual(ic.MIX_FROM, ic.curation.CONFIG['from'])
+        self.assertEqual(ic.BEAT_FROM, ic.MIX_FROM)
+        # The topic bans are gone from config/beat.json and from this module.
+        for key in ('avoid', 'focus_sectors', 'enterprise'):
+            self.assertNotIn(key, ic.BEAT)
+        for name in ('off_beat', 'BEAT_AVOID', 'BEAT_FOCUS', 'BEAT_OFFICE', 'focus_angle'):
+            self.assertFalse(hasattr(ic, name), name)
 
-    def test_governance_and_breaches_are_refused_with_a_plain_reason(self):
+    def test_a_bucket_at_0_is_refused_with_a_plain_reason(self):
         found = self.codes(self.board(main_option(pitch={'question': 'What does the EU AI Act vote change?'}),
                                       off=[{'id': 'breach', 'title': 'Data breach at AI firm', 'hook': 'Millions of records.'}]))
         self.assertEqual([f['ref'] for f in found], ['mon-1', 'off-tue-breach'])
-        self.assertTrue(found[0]['line'].startswith('off_beat: mon-1 (22222222) is about "EU AI Act"'), found[0]['line'])
-        self.assertIn('no focus-sector angle', found[0]['line'])
-        self.assertIn('governance', found[0]['line'])
-        self.assertIn('security', found[1]['line'])
+        self.assertTrue(found[0]['line'].startswith('off_beat: mon-1 (22222222) is in Policy, regulation & safety'), found[0]['line'])
+        self.assertIn('a bucket at 0 in the curation mix version 0 (the defaults)', found[0]['line'])
+        self.assertIn('sliders replace the bans', found[0]['line'])
 
-    def test_a_focus_sector_angle_keeps_it(self):
-        # The avoid word is in the topic, and the option is about music: Krish's beat, so it stays.
-        found = self.codes(self.board(main_option(pitch={'question': 'Who gets paid now the EU AI Act labels AI songs?'},
-                                                  so_what='Labels re-price every royalty deal.')))
-        self.assertEqual(found, [])
-        self.assertEqual(self.codes(self.board(off=[{'id': 'album', 'title': 'Artist releases AI album', 'hook': 'It charted.'}])), [])
-        self.assertEqual(self.codes(self.board(off=[{'id': 'suno', 'title': 'Label partners with Suno', 'hook': 'The deal.'}])), [])
+    def test_sliding_the_bucket_up_brings_it_back(self):
+        ideas = self.board(main_option(pitch={'question': 'What does the EU AI Act vote change?'}),
+                           off=[{'id': 'breach', 'title': 'Data breach at AI firm', 'hook': 'Millions of records.'}])
+        self.assertEqual(self.codes(ideas, mix=mix_with(policy=5)), [])
+        # The same through the mix in force for the run (board_feed.wave1 sets it once from sources.json).
+        ic.set_mix(mix_with(policy=5))
+        self.assertEqual(self.codes(ideas), [])
+        ic.set_mix(None)
+        self.assertEqual(len(self.codes(ideas)), 2)
 
-    def test_enterprise_productivity_needs_a_creative_angle(self):
-        plain = {'id': 'copilot', 'title': 'Enterprise rolls out Copilot to staff', 'hook': 'Every desk, by March.'}
-        self.assertEqual([f['ref'] for f in self.codes(self.board(off=[plain]))], ['off-tue-copilot'])
-        studio = dict(plain, hook='Every designer in the studio, by March.')
+    def test_a_bucket_he_slides_to_0_is_refused_like_a_ban(self):
+        studio = {'id': 'set', 'title': 'Every AI edit tool on a film set the night before the premiere', 'hook': 'It shipped.'}
         self.assertEqual(self.codes(self.board(off=[studio])), [])
+        found = self.codes(self.board(off=[studio]), mix=mix_with(creativity=0))
+        self.assertEqual([f['ref'] for f in found], ['off-tue-set'])
+        self.assertIn('Creativity & creative industries', found[0]['line'])
+        self.assertIn('curation mix version 7', found[0]['line'])
 
-    def test_the_exception_phrases_are_read_first(self):
-        self.assertIsNone(ic.off_beat('AI and the job security of session musicians'))
-        self.assertIsNone(ic.off_beat('AI and the job security of call centre staff'))
-        self.assertIsNotNone(ic.off_beat('A state of the art model and the new AI policy'))
+    def test_enterprise_and_office_ai_are_no_longer_refused(self):
+        # The enterprise rule is retired: business leaders broadly are the reader.
+        plain = {'id': 'copilot', 'title': 'Enterprise rolls out Copilot to staff', 'hook': 'Every desk, by March.'}
+        self.assertEqual(self.codes(self.board(off=[plain])), [])
 
-    def test_a_passing_focus_word_in_the_body_does_not_rescue_the_topic(self):
-        # The angle is read from the topic alone: a so-what that mentions design or media in passing keeps it refused.
-        governance = main_option(pitch={'question': 'EU AI Act deadline: what changes on 2 August'},
-                                 so_what='Compliance teams are rewriting their product design docs before the deadline.')
-        breach = {'id': 'breach', 'title': 'Data breach at an AI firm exposes 2m users',
-                  'hook': 'Millions of records.', 'idea': 'The breach hit users of a social media app.'}
-        found = self.codes(self.board(governance, off=[breach]))
-        self.assertEqual([f['ref'] for f in found], ['mon-1', 'off-tue-breach'])
-        self.assertIsNotNone(ic.off_beat('EU AI Act deadline: what changes on 2 August'))
-        self.assertIsNotNone(ic.off_beat('Data breach at an AI firm exposes 2m users'))
+    def test_an_option_with_no_bucket_is_not_refused_here(self):
+        # Whether it fits is the story score's fit axis (fit 1), never a topic refusal.
+        quiet = {'id': 'stems', 'title': 'Split a demo into stems in two minutes', 'hook': 'Tonight.'}
+        self.assertIsNone(ic.curation.option_tag(quiet)['bucket'])
+        self.assertEqual(self.codes(self.board(off=[quiet])), [])
 
-    def test_only_from_the_beat_date_and_never_the_weekly_good_news(self):
+    def test_a_tag_it_carries_is_read_before_its_words(self):
+        tagged = {'id': 'x', 'title': 'Data breach at AI firm', 'meta': {'curation': {'bucket': 'leaders', 'sectors': [], 'rev': ic.curation.REV}}}
+        self.assertEqual(self.codes(self.board(off=[tagged])), [])
+        stale = dict(tagged, meta={'curation': {'bucket': 'leaders', 'sectors': [], 'rev': 'curation-mix/0'}})
+        self.assertEqual(len(self.codes(self.board(off=[stale]))), 1)
+
+    def test_only_from_the_mix_date_and_never_the_weekly_good_news(self):
         ideas = self.board(main_option(pitch={'question': 'What does the EU AI Act vote change?'}))
-        self.assertEqual(self.codes(ideas, '2026-11-23'), [])
+        before = (date.fromisoformat(ic.MIX_FROM) - timedelta(days=7)).isoformat()
+        self.assertEqual(self.codes(ideas, before), [], 'boards before the mix keep the rules they were made with')
         weekly = {'week_start': self.WEEK, 'offdays': {'sat': [{'id': 'goodnews', 'weekly': 'good_news', 'title': 'Privacy wins'}]}}
         self.assertEqual(self.codes(weekly), [])
 
@@ -1110,17 +1136,17 @@ class OffBeatTest(unittest.TestCase):
         self.assertFalse(board_feed.remakeable(line, ['wed']))
 
 
-
 class OffdayBeatTest(unittest.TestCase):
-    """Ruling (Krish, 2026-11-26): "Make sure all the good news suggestions and meme suggestions are also aligned to the
-    new positioning, as well as the carousels." From the story score's from board every off-day option lives in the
-    reader's world (config/beat.json offdays): one with no focus-sector word is refused, an office one says so, each
-    good-news story is itself in a focus sector, and the weekly good news is held to the avoid list. Invented options."""
+    """Rewritten by design. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly,
+    and one curation mix of bucket shares, set by him and versioned, steers every stage. The off days still live in the
+    reader's world (config/beat.json offdays, Krish, 2026-11-26), but the office ban and the focus-sector refusal are
+    retired: from the mix's from board the weekly good news is refused only in a bucket at 0, and so is each good-news
+    story in one. Invented options."""
 
-    WEEK = ic.STORY_FROM
+    WEEK = ic.MIX_FROM
 
-    def found(self, off, week=None):
-        return ic.offday_beat_findings({'week_start': self.WEEK, 'offdays': off}, week or self.WEEK)
+    def found(self, off, week=None, mix=None):
+        return ic.offday_beat_findings({'week_start': self.WEEK, 'offdays': off}, week or self.WEEK, mix)
 
     def story(self, n, headline, who='session musicians'):
         return {'headline': headline, 'what': 'w', 'why': 'y', 'kind': 'music', 'helps': {'who': who, 'how': 'more successful'},
@@ -1128,63 +1154,58 @@ class OffdayBeatTest(unittest.TestCase):
 
     def test_the_config_is_read_and_the_code_fails_the_run(self):
         self.assertIn('off_beat', ic.GATE_CODES)
-        for key in ('line', 'good_news', 'meme', 'carousel', 'office_keywords', 'refusals'):
+        for key in ('line', 'good_news', 'meme', 'carousel'):
             self.assertTrue(ic.BEAT['offdays'].get(key), key)
-        before = (date.fromisoformat(ic.STORY_FROM) - timedelta(days=7)).isoformat()
-        self.assertEqual(self.found({'tue': [{'id': 'eggs', 'title': 'My AI agent bought 72 eggs'}]}, before), [],
-                         'boards before the story score keep the beat they were made with')
+        self.assertNotIn('office_keywords', ic.BEAT['offdays'])
+        before = (date.fromisoformat(ic.MIX_FROM) - timedelta(days=7)).isoformat()
+        weekly = {'id': 'goodnews', 'weekly': 'good_news', 'title': 'Privacy wins', 'hook': 'Five wins for privacy'}
+        self.assertEqual(self.found({'sat': [weekly]}, before), [], 'boards before the mix keep the rules they were made with')
 
-    def test_an_office_meme_is_refused_and_says_so(self):
+    def test_an_office_meme_is_the_readers_world_now(self):
         office = template(1, funny='Every AI agent in the office.', copy='A dog answers every bell. Your caption makes it the office inbox.')
-        found = self.found({'tue': [office]})
-        self.assertEqual([f['ref'] for f in found], ['off-tue-tpl1'])
-        self.assertIn('office or enterprise AI', found[0]['line'])
-        self.assertTrue(found[0]['line'].startswith('off_beat: off-tue-tpl1 '), found[0]['line'])
+        self.assertEqual(self.found({'tue': [office]}), [])
 
-    def test_a_dull_neutral_option_is_refused(self):
-        found = self.found({'thu': [{'id': 'eggs', 'kind': 'voiceover', 'title': 'My AI agent bought 72 eggs', 'hook': 'It meant well.'}]})
-        self.assertEqual(len(found), 1)
-        self.assertIn('no line into the creative, arts, music, entertainment, media or sports industries', found[0]['line'])
+    def test_a_dull_neutral_option_is_not_refused_for_its_topic(self):
+        # No bucket at all: the story score's fit axis reads it, never a refusal here.
+        self.assertEqual(self.found({'thu': [{'id': 'eggs', 'kind': 'voiceover', 'title': 'My AI agent bought 72 eggs', 'hook': 'It meant well.'}]}), [])
 
-    def test_the_readers_world_keeps_it(self):
-        studio = template(2, funny='Every AI edit tool on a film set the night before the premiere.')
-        tip = {'id': 'stems', 'kind': 'explainer', 'aim': 'utility', 'title': 'Split a demo into stems in two minutes',
-               'hook': 'What a songwriter can do with it tonight.'}
-        club = {'id': 'var', 'kind': 'voiceover', 'title': 'The club that let an AI pick its matchday playlist', 'hook': 'The fans voted.'}
-        self.assertEqual(self.found({'tue': [studio, tip], 'thu': [club]}), [])
-
-    def test_a_good_news_story_outside_the_sectors_is_refused(self):
+    def test_a_good_news_story_in_a_bucket_at_0_is_refused(self):
         stories = [self.story(n, f'A drummer earns more from AI stems {n}') for n in range(4)]
-        stories.append(self.story(9, 'AI spots sepsis early in a hospital', who='patients'))
+        stories.append(self.story(9, 'A data breach at a hospital is stopped by AI', who='patients'))
         sat = {'id': 'gn1', 'kind': 'good_news', 'topic': 'musicians earning more', 'hook': 'Five musicians who earn more with AI', 'stories': stories}
         found = self.found({'sat': [sat]})
         self.assertEqual(len(found), 1)
-        self.assertIn('story 5 ("AI spots sepsis early in a hospital")', found[0]['line'])
-        sat['stories'][-1] = self.story(9, 'A theatre sells out with an AI-voiced audio guide', who='theatre producers')
+        self.assertIn('story 5 ("A data breach at a hospital is stopped by AI")', found[0]['line'])
+        self.assertIn('Policy, regulation & safety', found[0]['line'])
+        # A hospital story outside the old focus sectors is no longer refused: health is a sector of the mix.
+        sat['stories'][-1] = self.story(9, 'AI spots sepsis early in a hospital', who='patients')
         self.assertEqual(self.found({'sat': [sat]}), [])
+        # And the policy story comes back when he slides policy up.
+        sat['stories'][-1] = self.story(9, 'A data breach at a hospital is stopped by AI', who='patients')
+        self.assertEqual(self.found({'sat': [sat]}, mix=mix_with(policy=10)), [])
 
-    def test_the_weekly_good_news_is_held_to_the_avoid_list_and_the_sectors(self):
+    def test_the_weekly_good_news_is_held_to_the_mix(self):
         weekly = {'id': 'goodnews', 'weekly': 'good_news', 'title': 'Privacy wins', 'hook': 'Five wins for privacy'}
         found = self.found({'sat': [weekly]})
-        self.assertEqual([f['ref'] for f in found], ['off-sat-goodnews', 'off-sat-goodnews'])
-        self.assertIn('security', found[0]['line'])
-        self.assertIn('no line into', found[1]['line'])
+        self.assertEqual([f['ref'] for f in found], ['off-sat-goodnews'])
+        self.assertIn('a bucket at 0', found[0]['line'])
+        self.assertEqual(self.found({'sat': [weekly]}, mix=mix_with(policy=10)), [])
 
-    def test_his_recorded_idea_and_an_option_offbeat_already_refuses_are_not_said_here(self):
-        mine = {'id': 'mine', 'kind': 'recorded', 'title': 'Why I stopped using Copilot at work'}
-        breach = {'id': 'breach', 'title': 'Data breach at AI firm', 'hook': 'Millions of records.'}
-        self.assertEqual(self.found({'tue': [mine, breach]}), [])
+    def test_his_recorded_idea_is_never_refused(self):
+        mine = {'id': 'mine', 'kind': 'recorded', 'title': 'Why I stopped using Copilot at work after the data breach'}
+        self.assertEqual(self.found({'tue': [mine]}), [])
 
     def test_the_sectors_are_good_news_kinds_and_lead_the_topics(self):
-        self.assertIn('sports', ic.GOOD_NEWS_KINDS)
-        self.assertIn('music', ic.GOOD_NEWS_KINDS)
+        # The sectors of config/curation-mix.json lead the good-news topics; the old focus-sector kinds still read.
+        for kind in ('sports', 'music', 'retail', 'finance', 'games', 'rights'):
+            self.assertIn(kind, ic.GOOD_NEWS_KINDS)
         self.assertEqual(ic.topic_kind_of('Five musicians and a songwriter who earn more with AI'), 'music')
         self.assertEqual(ic.topic_kind_of('A football club and its athletes'), 'sports')
         self.assertEqual(ic.topic_kind_of('Hospital patients and doctors'), 'health')
 
     def test_the_gate_names_it_and_a_days_rerun_can_remake_it(self):
-        line = self.found({'thu': [{'id': 'eggs', 'title': 'My AI agent bought 72 eggs'}]})[0]['line']
-        self.assertTrue(board_feed.remakeable(line, ['thu']))
+        line = self.found({'sat': [{'id': 'goodnews', 'weekly': 'good_news', 'title': 'Privacy wins'}]})[0]['line']
+        self.assertTrue(board_feed.remakeable(line, ['sat']))
         self.assertFalse(board_feed.remakeable(line, ['tue']))
 
 

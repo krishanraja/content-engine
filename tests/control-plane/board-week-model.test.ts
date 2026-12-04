@@ -128,7 +128,9 @@ describe('the week model (contract 1.12.0)', () => {
   const v = buildView(thisWeek())
 
   it('keeps the contract and every rule of the view and the model', () => {
-    expect(v.contract_version).toBe('1.38.0')
+    // 1.39.0 adds the curation mix and each idea's bucket (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+    // business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage).
+    expect(v.contract_version).toBe('1.39.0')
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })), SCHEMA, '$', { open: true })).toEqual([])
     expect(viewProblems(v)).toEqual([])
     expect(modelProblems(v.model!, v.days)).toEqual([])

@@ -175,13 +175,17 @@ The week of 19 October's queue notes are in `docs/history/2026-10-27-workbench-1
   gimmicks (`AGENTS.md`, house rule `VISUAL_EXPLAINS`).
 - His decisions are his alone. Record one only when he made it in words, with
   `decided_by: 'Krish'` (`AGENTS.md`).
-- Pick subjects people find fascinating and aspirational, like AI content
-  creation. Leave out the dull enterprise ones. His words, 2026-10-06, turning
-  down the Salesforce piece: "We need to permanently shift focus away from
-  things as boring as this towards things that are more fasincating and
-  aspirational, like AI content creation for example". The Sunday ideas run
-  checks every option against it (`plan-week`, step 3); the engine's judges and
-  channel briefs do not know it yet.
+- Pick stories people find fascinating and aspirational, never dull. His
+  words, 2026-10-06, turning down the Salesforce piece: "We need to permanently
+  shift focus away from things as boring as this towards things that are more
+  fasincating and aspirational, like AI content creation for example". That is
+  a bar for how a story is told, not a list of topics to leave out: no topic is
+  banned any more. Ruling (Krish, 2026-12-04): sliders replace the bans; the
+  reader is business leaders broadly, and one curation mix of bucket shares,
+  set by him and versioned, steers every stage. Which kinds of story reach the
+  board is his mix (Control Centre, Content, Settings): a bucket at 0 is left
+  out, and the Sunday ideas run fills the days from the shares in force
+  (`plan-week`, step 3; `.agents/skills/plan-week/references/beat.md`).
 - **Always the big picture, never the small headline.** His words,
   2026-10-09, on the Friday workroom: "We need to always focus on the bigger
   picture, never the one small picture temporary news headline - make sure you

@@ -8,8 +8,8 @@
 // citations. Momentum rewards day-spread and recency so a fading theme cannot
 // outrank a live one. Pure module: no I/O, no clients, unit-testable.
 
-// The reader the shifts are written for: config/beat.json reader (Krish, 2026-11-26). _beat.ts imports only config,
-// so this module stays pure.
+// The reader the shifts are written for: config/beat.json reader, business leaders broadly since 2026-12-04 (Ruling,
+// Krish, 2026-12-04). _beat.ts imports only config and _curation, which imports only a type, so this module stays pure.
 import { READER } from './_beat.js'
 
 export const WINDOW_DAYS = 21

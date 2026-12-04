@@ -10,7 +10,9 @@ What refuses a candidate, each reused from where it already lives:
   - a subject he refused, or the idea itself, while the refusal stands (idea_checks.refusals_from and
     refused_findings: his Reject, not for us, a Drop; a soft refusal only warns until he approves P6, and his own tick
     outranks an older refusal, so neither is a floor);
-  - a topic on the beat's avoid list with no focus-sector angle (idea_checks.off_beat; config/beat.json);
+  - a story whose bucket is at 0 in the curation mix in force (idea_checks.off_mix; config/curation-mix.json). Ruling
+    (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+    bucket shares, set by him and versioned, steers every stage. No topic is refused for itself any more;
   - the kill list and config/rejected-lines.json, on the words we would put in front of a reader only;
   - the rejection-floor standards config/story-floor.json lists, read through scripts/floor.py;
   - a script or production format, or a module of one, he marked not for us (config/style-references.json);
@@ -119,14 +121,30 @@ def refusal_reasons(cands, sources, shown_text=None, p6=None, cfg=None):
     return out
 
 
-def offbeat_reasons(cands):
+def tag_of(ref, c, main=True):
+    """The candidate's curation tag: the one it carries when current, else read from its words (a pool story's idea
+    line as the title and its thesis as the body; a board option as curation.option_tag reads it)."""
+    if is_pool(ref):
+        kept = c.get('curation') or ((c.get('meta') or {}).get('curation') if isinstance(c.get('meta'), dict) else None)
+        if isinstance(kept, dict) and kept.get('rev') == ic.curation.REV:
+            return {'bucket': kept.get('bucket'), 'sectors': list(kept.get('sectors') or [])}
+        return ic.curation.classify(c.get('idea') or '', c.get('thesis') or '')
+    return ic.option_tag(c, main)
+
+
+def offbeat_reasons(cands, week=None, mix=None):
+    """From the mix's `from` board, a candidate whose bucket is at 0 in the mix in force is refused (a bucket at 0 is
+    what a ban used to be). One with no bucket is not refused here: its fit is the story score's."""
+    if week and str(week) < ic.MIX_FROM:
+        return {}
     out = {}
     for ref, _day, main, c in cands:
-        if c.get('weekly'):
+        if c.get('weekly') or c.get('kind') == 'recorded':
             continue
-        hit = ic.off_beat(topic_of(ref, main, c))
-        if hit:
-            out.setdefault(ref, []).append(f'off_beat: about "{hit[1]}" ({hit[0].lower()}) with no focus-sector angle (config/beat.json)')
+        b = tag_of(ref, c, main).get('bucket')
+        if b and not ic.live_bucket(b, mix):
+            out.setdefault(ref, []).append(f'off_mix: in {ic.curation.LABELS.get(b, b)}, a bucket at 0 in the {ic.mix_label(mix)} '
+                                           '(Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)')
     return out
 
 
@@ -251,12 +269,12 @@ def repeat_reasons(cands, sources, week, *, poster=None, cfg=None, plans=None):
 
 
 def floor(cands, sources, *, week=None, shown_text=None, p6=None, kill=None, styles=None, floor_doc=None, poster=None,
-          repeat_guard=True, plans=None, cfg=None):
+          repeat_guard=True, plans=None, cfg=None, mix=None):
     """{'week', 'candidates': [{'ref', 'floored', 'reasons'}], 'unread': [...]}. Pass or refused with reasons, in the
     order given; never a number, never reordered."""
     cfg = cfg or config()
     unread = []
-    parts = [refusal_reasons(cands, sources, shown_text, p6, cfg), offbeat_reasons(cands), kill_reasons(cands, kill),
+    parts = [refusal_reasons(cands, sources, shown_text, p6, cfg), offbeat_reasons(cands, week, mix), kill_reasons(cands, kill),
              rejected_line_reasons(cands), format_reasons(cands, week, styles, cfg)]
     got, why = standard_reasons(cands, cfg, floor_doc)
     parts.append(got)
@@ -304,9 +322,15 @@ def main(argv=None, *, poster=None):
     ideas = read(a.ideas or folder / 'ideas.json') if (a.ideas or (folder / 'ideas.json').exists()) else {}
     sources = read(a.sources or folder / 'sources.json')
     import board_feed
+    import mix_gate
     shown_text, _ = board_feed.plans_reader(plans)
+    # The mix the week is made under, read once: the one the gather stamped in sources.json, else the engine's.
+    mix = ic.set_mix(mix_gate.week_mix(sources))
     cands = board_candidates(ideas) + (pool_candidates(sources) if a.pool else [])
-    result = floor(cands, sources, week=a.week, shown_text=shown_text, poster=poster, repeat_guard=not a.no_repeat_guard, plans=plans)
+    result = floor(cands, sources, week=a.week, shown_text=shown_text, poster=poster, repeat_guard=not a.no_repeat_guard, plans=plans,
+                   mix=mix)
+    if mix.get('source') == 'unread':
+        result['unread'].append('curation mix: the engine did not answer, so the bucket check read the defaults')
     print(json.dumps(result, indent=1, ensure_ascii=False) if a.json else render(result))
     return 2 if result['unread'] else 0
 

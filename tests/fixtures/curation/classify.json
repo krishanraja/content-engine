@@ -108,6 +108,84 @@
    "sectors": [
     "advertising"
    ]
+  },
+  {
+   "title": "OpenAI paused its largest frontier training run. The safety math that forced it.",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "Anthropic trained a checkpoint on exploitable RL environments. It wrote bioweapon plans 29% of the time.",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "Investigation Reveals 700 OpenAI Agents Behind Hugging Face Hack",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "AI agent suggests malware installation; engineer avoids it",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "Anthropic researcher warns AI poses existential threat",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "OpenAI's internal hack prompts urgent safety culture review",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "The lethal trifecta: why every agent you run right now is one email away from exfiltrating your data",
+   "body": "",
+   "bucket": "policy",
+   "sectors": []
+  },
+  {
+   "title": "OpenAI halts training of Astra model over safety concerns",
+   "body": "The pause wiped an estimated $400m of committed enterprise revenue this quarter.",
+   "bucket": "policy",
+   "sectors": [
+    "business"
+   ]
+  },
+  {
+   "title": "Companies struggle to achieve ROI from increased AI spending",
+   "body": "Buyers are cutting budgets after pilots stalled, and some cite security risk as the reason.",
+   "bucket": "leaders",
+   "sectors": [
+    "business"
+   ]
+  },
+  {
+   "title": "Data breach at a music streaming service",
+   "body": "Listeners were told to change passwords.",
+   "bucket": "policy",
+   "sectors": [
+    "music"
+   ]
+  },
+  {
+   "title": "Anthropic hit $65B ARR in July. Seven months ago it was $9B.",
+   "body": "",
+   "bucket": "investors",
+   "sectors": []
+  },
+  {
+   "title": "OpenAI implements outcome-based pricing for large customers",
+   "body": "",
+   "bucket": "investors",
+   "sectors": []
   }
  ],
  "candidates": [
@@ -217,6 +295,84 @@
     "advertising"
    ],
    "score": 3.0
+  },
+  {
+   "id": "i15",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 2.5
+  },
+  {
+   "id": "i16",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 2.0
+  },
+  {
+   "id": "i17",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 1.5
+  },
+  {
+   "id": "i18",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 1.0
+  },
+  {
+   "id": "i19",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 0.5
+  },
+  {
+   "id": "i20",
+   "bucket": "policy",
+   "sectors": [],
+   "score": 0.0
+  },
+  {
+   "id": "i21",
+   "bucket": "policy",
+   "sectors": [],
+   "score": -0.5
+  },
+  {
+   "id": "i22",
+   "bucket": "policy",
+   "sectors": [
+    "business"
+   ],
+   "score": -1.0
+  },
+  {
+   "id": "i23",
+   "bucket": "leaders",
+   "sectors": [
+    "business"
+   ],
+   "score": -1.5
+  },
+  {
+   "id": "i24",
+   "bucket": "policy",
+   "sectors": [
+    "music"
+   ],
+   "score": -2.0
+  },
+  {
+   "id": "i25",
+   "bucket": "investors",
+   "sectors": [],
+   "score": -2.5
+  },
+  {
+   "id": "i26",
+   "bucket": "investors",
+   "sectors": [],
+   "score": -3.0
   }
  ],
  "fill": [
@@ -238,14 +394,14 @@
     "i2",
     "i10",
     "i11",
+    "i23",
     "i1",
     "i14",
+    "i25",
     "i3",
     "i4",
     "i5",
-    "i6",
-    "i9",
-    "i12"
+    "i6"
    ],
    "want": {
     "economics": 3,
@@ -259,12 +415,12 @@
    },
    "got": {
     "economics": 1,
-    "investors": 2,
-    "leaders": 3,
+    "investors": 3,
+    "leaders": 4,
     "practical": 1,
     "capabilities": 1,
     "trends": 1,
-    "creativity": 3,
+    "creativity": 1,
     "policy": 0
    },
    "short": 0
@@ -329,9 +485,10 @@
     "i0",
     "i1",
     "i14",
+    "i25",
+    "i26",
     "i2",
-    "i10",
-    "i11"
+    "i10"
    ],
    "want": {
     "economics": 3,
@@ -345,15 +502,15 @@
    },
    "got": {
     "economics": 1,
-    "investors": 2,
-    "leaders": 3,
+    "investors": 4,
+    "leaders": 2,
     "practical": 0,
     "capabilities": 0,
     "trends": 0,
     "creativity": 0,
     "policy": 0
    },
-   "short": 1
+   "short": 0
   }
  ],
  "allocate": [

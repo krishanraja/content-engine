@@ -39,8 +39,8 @@ option, never his ideas), ask for sparks:
 It checks the chain cap first and refuses over it. It passes `cliches` (the recent posts' titles and the earlier boards'
 options), the kill list's banned vocabulary, `target: writing` and temperament `wild` (config/story-score.json
 `wildcard.temperament`; `--temperament` overrides it for one call). Pick at most one spark that fits the series mandate
-and Krish's ruling of 6 October and is on the beat (a focus sector in `config/beat.json`, nothing on its avoid list; Krish,
-2026-11-24), then research it like any option: a dated, sourced fact checked against its source the
+and Krish's ruling of 6 October and whose story sits in a bucket above 0 in the curation mix in force (Ruling, Krish,
+2026-12-04: sliders replace the bans; `references/beat.md`), then research it like any option: a dated, sourced fact checked against its source the
 same day, or leave it out. Strangeness never excuses an unsourced claim or a prediction. The option you write from it is the engine's:
 `source_kind` `engine`, plus `"wildcard": {"kind": "divergent|strange|obscure|unexpected", "why_unexpected": "<one
 line>", "divergent": {"run_id": "<run_id>", "spark": "<the spark's title>"}}`; never his, never posed as his. Its pitch

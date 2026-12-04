@@ -40,8 +40,8 @@ meme rules in `docs/CAROUSEL-STANDARD.md`); it grows as he judges finished memes
 **Every meme**
 
 9. No subchannel colour or name; the mark the only branding (no masthead, series label or URL footer).
-10. Funny first, and true: no invented quote, screenshot or result passed off as real; the reader's world, never
-    office AI (`references/reader.md`).
+10. Funny first, and true: no invented quote, screenshot or result passed off as real; a business leader's
+    world (`references/reader.md`).
 11. Read `python3 scripts/floor.py --format meme` before the brief; any new rejection he gives goes into the standard
     the same day, so the floor only rises.
 

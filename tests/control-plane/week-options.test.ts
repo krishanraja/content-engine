@@ -29,6 +29,8 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => {
       is(k: string, v: unknown) { filters.push(r => (read(r, k) ?? null) === v); return chain },
       gte(k: string, v: string) { filters.push(r => String(read(r, k) ?? '') >= v); return chain },
       lte(k: string, v: string) { filters.push(r => read(r, k) != null && String(read(r, k)) <= v); return chain },
+      // The curation mix read (readMix, for the stamp) orders its versions; the fake keeps the rows as given.
+      order() { return chain },
       limit() { return chain },
       async maybeSingle() { const r = run(); return { data: (r.data as Row[])[0] ?? null, error: null } },
       then(resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown) { try { return Promise.resolve(run()).then(resolve, reject) } catch (e) { return reject(e) } },
@@ -112,6 +114,22 @@ describe('the week options', () => {
     // The Monday purge would have deleted A at 14:00 on the day it was offered for.
     expect(rows[A].expires_at).toBe('2026-10-19T14:00:00.000Z')
     expect(rows[C].expires_at).toBeNull()
+  })
+
+  // Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+  // bucket shares, set by him and versioned, steers every stage. The board stamps the version it was made under.
+  it('stamps every option it writes with the curation mix version in force, the defaults being version 0', async () => {
+    const out = await call('POST', { week_start: '2026-10-12', series: 'follow_the_money', options: [
+      { id: A, rank: 1, pitch: 'The labels sued; now they take a cut.', why_now: 'Second suit filed 18 Sep 2026.' },
+    ] })
+    expect(out.status).toBe(200)
+    expect(out.body.curation_version).toBe(0)
+    expect(db.tables.content_ideas.find(r => r.id === A)!.meta.week_option.curation_version).toBe(0)
+    db.tables.curation_mix_versions = [{ id: NEXT, venture: 'publication', version: 4, shares: { economics: 100 }, sectors: [], note: null, based_on: 3, rev: 'curation-mix/1', decided_at: '2026-10-10T00:00:00Z' }]
+    await call('POST', { week_start: '2026-10-12', series: 'follow_the_money', options: [
+      { id: A, rank: 1, pitch: 'The labels sued; now they take a cut.', why_now: 'Second suit filed 18 Sep 2026.' },
+    ] })
+    expect(db.tables.content_ideas.find(r => r.id === A)!.meta.week_option.curation_version).toBe(4)
   })
 
   it('keeps on the piece the cards and words its option answers, for good, and refuses a bad covers list', async () => {

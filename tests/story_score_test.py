@@ -35,9 +35,13 @@ class Rubric(unittest.TestCase):
         self.axes = {a['id']: a for a in RUBRIC['axes']}
 
     def test_version_and_dates(self):
-        self.assertEqual(RUBRIC['rubric_version'], 'story-score/1')
+        # Bumped by design: the fit axis reads the curation mix's buckets from the mix's own from board.
+        # Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        self.assertEqual(RUBRIC['rubric_version'], 'story-score/2')
         self.assertRegex(RUBRIC['from'], r'^20\d\d-\d\d-\d\d$')
-        self.assertEqual(RUBRIC['from'], '2026-11-30', 'Ruling, Krish, 2026-11-26: "Newgate, 30th of November"')
+        self.assertEqual(RUBRIC['from'], '2026-12-07')
+        self.assertEqual(RUBRIC['from'], ic.curation.CONFIG['from'], 'the rubric and the mix start on the same board')
+        self.assertIn('board of 30 Nov', RUBRIC['from_note'], 'story-score/1 held from the board of 30 Nov and is not re-judged')
 
     def test_axes_are_unique_and_anchored(self):
         self.assertEqual(len(self.axes), len(RUBRIC['axes']), 'axis ids are unique')
@@ -215,15 +219,41 @@ CLEAN = lambda _t: []  # noqa: E731
 
 
 class Deterministic(unittest.TestCase):
-    def test_fit_reads_the_focus_sectors_and_their_economics(self):
+    def test_fit_reads_the_mix_buckets_and_their_economics(self):
+        # Rewritten by design (rubric story-score/2): fit reads the curation mix's buckets, never the focus sectors.
+        # Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
         story = 'It happened this week.'
         cases = [('A record label paid songwriters for training data', 10),
-                 ('A record label trains a model on old demos', 7),
-                 ('A startup trains a model on old demos', 1)]
+                 ('CEOs cut hiring budgets as AI agents arrive', 10),
+                 ('A bank rolls out an AI agent to every branch', 7),
+                 ('A startup trains a model on old demos', 7),
+                 ('A Leeds painter swaps her brushes for a tablet', 1)]
         for hook, want in cases:
             self.assertEqual(ss.fit_axis(ss.blind_view(hero(A, hook, 'x', story=story)), True)[0], want, hook)
-        body_only = hero(A, 'A startup trains a model on old demos', 'Musicians noticed.', story=story, so_what='Musicians noticed.')
+        body_only = hero(A, 'A Leeds painter swaps her brushes for a tablet', 'CEOs noticed.', story=story, so_what='CEOs noticed.')
         self.assertEqual(ss.fit_axis(ss.blind_view(body_only), True)[0], 4)
+
+    def test_a_bucket_at_0_scores_1_until_he_slides_it_up(self):
+        hook = 'The EU AI Act fines a chatbot maker $40 million'
+        view = ss.blind_view(hero(A, hook, 'x', story='It happened this week.'))
+        score, why = ss.fit_axis(view, True)
+        self.assertEqual(score, 1)
+        self.assertIn('a bucket at 0', why)
+        mix = ic.curation.default_mix()
+        mix['shares'] = dict(mix['shares'], policy=10)
+        self.assertEqual(ss.fit_axis(view, True, mix=mix)[0], 10)
+        try:
+            ic.set_mix(mix)  # the mix in force for the run, as story_score.py score sets it from sources.json
+            self.assertEqual(ss.fit_axis(view, True)[0], 10)
+        finally:
+            ic.set_mix(None)
+        self.assertEqual(ss.fit_axis(view, True)[0], 1)
+
+    def test_a_sector_never_lifts_fit(self):
+        # A sector only ranks a candidate inside its bucket (curation.fill): a sector word with no bucket stays at 1.
+        hook = 'A Leeds painter swaps her brushes for a tablet at a bank'
+        self.assertEqual(ic.curation.classify(hook, '')['sectors'], ['finance'])
+        self.assertEqual(ss.fit_axis(ss.blind_view(hero(A, hook, 'x', story='It happened this week.')), True)[0], 1)
 
     def test_named_thing_wants_a_name_and_a_number_or_twist(self):
         lower = 'it changes its app this week.'
@@ -263,26 +293,29 @@ class Deterministic(unittest.TestCase):
         self.assertEqual(ss.primary_sources(story(url='https://www.msn.com/suno')), 0, 'msn is never Suno')
         self.assertEqual(ss.primary_sources(story(first_reported='not a url')), 0)
 
-    def test_fit_reads_named_entities_in_the_sentence_that_carries_the_fact(self):
+    def test_fit_reads_the_bucket_in_the_sentence_that_carries_the_fact(self):
+        # Rewritten by design: the named entities of the focus sectors no longer earn fit; the sentence's bucket does.
         fit = lambda hook, fact: ss.fit_axis(ss.blind_view(hero(A, hook, fact, story=fact, so_what=hook)), True)  # noqa: E731
-        self.assertEqual(fit('Ubisoft lays off 200 staff to build its own models', 'Ubisoft cut 200 jobs.')[0], 7, 'an entity, no economics')
+        self.assertEqual(fit('Ubisoft lays off 200 staff to build its own models', 'Ubisoft cut 200 jobs.')[0], 7, 'in a bucket, no economics')
         self.assertEqual(fit('Warner Music licenses its catalogue to a start-up for $40 million', 'Warner Music was paid $40 million.')[0], 10)
-        self.assertEqual(fit('The FA signs an AI deal with DAZN', 'DAZN signed it.')[0], 10, 'a sports broadcaster, and a deal')
-        self.assertEqual(fit('A start-up trains a model on old demos', 'A start-up trained it.')[0], 1)
+        self.assertEqual(fit('The FA signs an AI deal with DAZN', 'DAZN signed it.')[0], 10, 'a deal')
+        self.assertEqual(fit('A Leeds painter swaps her brushes for a tablet', 'A Leeds painter swapped them.')[0], 1)
 
     def test_keyword_stuffing_never_earns_fit(self):
         """Failure scripts-regressed-below-ai-music: a floor that can be met by changing words is gamed. Adding a sector
         word after the fact, without the fact changing, never lifts fit to a hero's 7."""
-        fact = 'Microsoft cut Copilot prices by 20 percent on Tuesday.'
-        base = 'Microsoft cuts Copilot prices by 20 percent'
+        # Rewritten by design on the curation mix's buckets (the old base, a price cut, is in the mix now): adding a
+        # bucket's words after a fact that is in no bucket never lifts it to a hero's 7.
+        fact = 'A Leeds painter swapped her brushes for a tablet on Tuesday.'
+        base = 'A Leeds painter swaps her brushes for a tablet'
         fit = lambda hook: ss.fit_axis(ss.blind_view(hero(A, hook, fact, story=fact, so_what=hook)), True)[0]  # noqa: E731
         self.assertLess(fit(base), 7)
-        for stuffed in (base + ', which matters for musicians', base + ': what it means for film studios',
-                        base + '. Why it matters for musicians.', base + ', and musicians are watching',
-                        base + '. Musicians, take note.', base + ' (big news for record labels)',
-                        base + ', with lessons for publishers', base + '. Artists should care.'):
+        for stuffed in (base + ', which matters for CEOs', base + ': what it means for investors',
+                        base + '. Why it matters for leaders.', base + ', and CEOs are watching',
+                        base + '. Investors, take note.', base + ' (big news for founders)',
+                        base + ', with lessons for CFOs', base + '. Leaders should care.'):
             self.assertLess(fit(stuffed), 7, stuffed)
-        self.assertEqual(fit('Microsoft cuts Copilot prices for Spotify by 20 percent'), 10, 'a fact about a sector counts')
+        self.assertEqual(fit('A Leeds painter raises $2 million from investors for her tablet'), 10, 'a fact that changed counts')
 
     def test_whys_and_mechanism_from_the_probe(self):
         self.assertEqual(ss.whys_axis(probe(3, 2))[0], 8)
@@ -405,7 +438,7 @@ class Totals(unittest.TestCase):
         self.assertAlmostEqual(s['total'], round(want, 1))
         self.assertLessEqual(s['total'], 100)
         self.assertEqual(s['angle']['id'], 'mon/' + A + '#1')
-        self.assertEqual(s['rubric_version'], 'story-score/1')
+        self.assertEqual(s['rubric_version'], 'story-score/2')
 
     def test_an_unread_axis_abstains_and_too_little_read_is_unscored(self):
         inp = full_inputs(A)
@@ -715,16 +748,19 @@ class Floors(unittest.TestCase):
                 'template': {'title': 'The dog and the doorbell', 'why_it_works': 'Reversal: every AI tool a record label buys.'}}
         self.assertEqual(ss.fit_axis(ss.blind_view(meme), False)[0], 4)
         self.assertEqual(ss.fit_axis(ss.blind_view(dict(meme, template={'title': 'The dog'})), False)[0], 1)
-        cards = {'id': 'c', 'hook': 'Three prompts', 'cards': [{'words': 'A songwriter splits the demo into stems.'}]}
+        cards = {'id': 'c', 'hook': 'Three things', 'cards': [{'words': 'A founder splits the budget in two.'}]}
         self.assertEqual(ss.fit_axis(ss.blind_view(cards), False)[0], 4)
+        # A practical hook is in the mix in its own words (Practical advice & tips), so it scores in the topic.
+        self.assertEqual(ss.fit_axis(ss.blind_view(dict(cards, hook='Three prompts')), False)[0], 7)
 
     def test_the_three_floors_are_hard_again(self):
-        """Ruling, Krish, 2026-11-26: a hero in a focus sector, a hero's primary source and a short or meme on the beat
-        are hard again, each made honest."""
+        """Ruling, Krish, 2026-11-26: a hero's fit, a hero's primary source and a short's or meme's fit are hard again,
+        each made honest. Their reasons now read the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans)."""
         checks = {'probe_documented': 3, 'probe_rungs': 5, 'landing_ok': True, 'primary_sources': 0, 'sound_angle': True,
                   'money_figure_sourced': True}
         failed, noted = ss.floor_lines('hero_mon', {'fit': 4, 'named_thing': 7}, checks)
-        self.assertEqual(set(failed), {"a hero's topic is in a focus sector", 'a hero has at least one primary source'})
+        self.assertEqual(set(failed), {"a hero's topic is in the mix: the sentence that carries the fact is in a bucket with a share above 0",
+                                       'a hero has at least one primary source'})
         self.assertEqual(noted, [])
         failed, _ = ss.floor_lines('hero_mon', {'fit': 7, 'named_thing': 7}, dict(checks, primary_sources=1, money_figure_sourced=False))
         self.assertEqual(failed, ['a Monday follows the money: it needs a sourced money figure'], 'a series floor stays hard')
@@ -738,7 +774,7 @@ class Floors(unittest.TestCase):
                   'money_figure_sourced': True}
         self.assertEqual(RUBRIC['hero_floors']['wildcard_fit_min'], 4)
         self.assertEqual(ss.floors_failed('hero_mon', {'fit': 4, 'named_thing': 7}, checks, wildcard=True), [])
-        self.assertEqual(ss.floors_failed('hero_mon', {'fit': 1, 'named_thing': 7}, checks, wildcard=True), ['a wildcard hero is at least near the beat'])
+        self.assertEqual(ss.floors_failed('hero_mon', {'fit': 1, 'named_thing': 7}, checks, wildcard=True), ['a wildcard hero is at least beside a bucket in the mix'])
         self.assertEqual(ss.floors_failed('hero_mon', {'fit': 4, 'named_thing': 7}, dict(checks, primary_sources=0), wildcard=True),
                          ['a hero has at least one primary source'])
         o = hero(A, 'A startup trains a model on old demos', 'A startup trained it.', wildcard=True)
@@ -827,7 +863,7 @@ class Cli(unittest.TestCase):
         after = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
         self.assertEqual([o['id'] for o in after['days']['mon']], [B, A], 'the sourced money story leads')
         self.assertTrue(after['days']['mon'][0]['recommended'])
-        self.assertEqual(after['days']['mon'][0]['story_score']['rubric_version'], 'story-score/1')
+        self.assertEqual(after['days']['mon'][0]['story_score']['rubric_version'], 'story-score/2')
         self.assertEqual(json.loads((self.folder / 'scores.json').read_text(encoding='utf-8'))['unscored'], [])
         summary = ss.Ledger(self.ledger, today='2026-11-26').summary()
         self.assertLessEqual(summary['spent_usd'], RUBRIC['budget_usd'])

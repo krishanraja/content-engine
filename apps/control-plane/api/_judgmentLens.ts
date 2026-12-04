@@ -117,13 +117,15 @@ const SUPPORT_TERMS: string[] = [
   'tradeoff', 'trade-off', 'distribution', 'headcount', 'reskill', 'adoption', 'autonomy',
   'friction', 'workflow', 'fractional', 'reinvent', 'portfolio', 'community', 'attention',
   'wetware', 'expertise', 'middle managers', 'real deployment', 'roi', 'switching cost',
-  // His focus sectors (Ruling, Krish, 2026-11-24: the engine brings stories in
-  // media, entertainment, content, arts, music and creator tech, with the
-  // economics of AI inside them; config/beat.json). Substrings, like every
-  // term here.
+  // The creative industries, the creativity bucket of the curation mix
+  // (config/curation-mix.json). They joined as his focus sectors on 2026-11-24;
+  // since the 2026-12-04 ruling (sliders replace the bans; the reader is
+  // business leaders broadly, and one curation mix of bucket shares, set by him
+  // and versioned, steers every stage) they are one bucket among eight, and a
+  // term here only raises fit, never refuses. Substrings, like every term here.
   'royalt', 'licensing', 'musician', 'songwriter', 'record label', 'artist', 'album',
   'film', 'studio', 'streaming', 'creator', 'publisher', 'theatre', 'performer', 'designer',
-  // Sports joined the focus sectors (Ruling, Krish, 2026-11-25). Whole words
+  // Sports joined on 2026-11-25 (Ruling, Krish, 2026-11-25). Whole words
   // only, since 'sport' alone would match 'transport' and 'passport'.
   'sports', 'athlete', 'football', 'stadium', 'olympic', 'premier league',
 ]
@@ -157,8 +159,19 @@ export function lensThemeQueries(): string[] {
     'when coordination gets cheap the moat moves to owning the context layer',
     'non-linear careers reinventing around AI - operators who capitalise on judgment',
     'model routing and token cost as the applied-AI differentiator',
-    // His focus sectors, with the economics of AI inside them (Ruling, Krish,
-    // 2026-11-24; config/beat.json).
+    // The reader is business leaders broadly (Ruling, Krish, 2026-12-04: sliders
+    // replace the bans; the reader is business leaders broadly, and one curation
+    // mix of bucket shares, set by him and versioned, steers every stage), so
+    // the radar hunts across the buckets of config/curation-mix.json: the
+    // economics of AI, who invests and monetises, what it means for leaders and
+    // the practical how, as well as the creative industries below. The hunt
+    // stays broad; the mix decides at selection how many of each reach the
+    // board.
+    'the macroeconomics of AI: productivity, prices, wages and which industries gain or lose',
+    'where AI investment is going and which AI businesses are actually making money',
+    'what AI changes for how a company is run: budgets, teams, pricing and competition',
+    'practical AI for business leaders: tools and methods teams are using this month and what they saved',
+    // The creative industries, the creativity bucket (from 2026-11-24).
     'AI music on the charts: who gets paid, royalties and the artists behind the hit',
     'AI in film and TV production: what it costs, who it pays and what studios save',
     'creator tools and how creators monetise AI: income, audiences and the businesses behind them',

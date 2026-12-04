@@ -41,7 +41,7 @@ there as a short slideshow). Each is one of four formats: a meme made fresh
 from a cue, to the carousel standard (`docs/MEME-STANDARD.md`: the same type, palette and picture quality as a carousel
 card; a borrowed format is credited; someone else's image or clip is never reposted, except a meme template's clip,
 below); a good news
-carousel of the reader's industries (below), every claim naming its primary source and dated within 7 days of
+carousel of the reader's world (below), every claim naming its primary source and dated within 7 days of
 its day, each checked against that source the same day and through the fact
 gate before it is made; one level-up move, a single practical way to get more
 from AI; or a snackable cut from a past week's approved master, named by its
@@ -134,24 +134,26 @@ must be fun for me to produce, and must be fun for an audience to consume."). An
 reader would not enjoy reading, is cut before the tab, however useful.
 
 **Every off day is the reader's world** (Ruling, Krish, 2026-11-26: "Make sure all the good news suggestions and meme
-suggestions are also aligned to the new positioning, as well as the carousels."). The reader is the North Star line in
-`config/beat.json` `reader` (his "I approve the lines", 26 Nov): people who make the calls or make the work in the
-creative, arts, music, entertainment, media and sports industries, reading on what AI is doing to how their work makes
-money. Every off-day suggestion is written for them, in the tone of `config/beat.json` `tone` (what AI lets makers,
-performers and the businesses around them do, earn and express), and the lines in `config/beat.json` `offdays` say it for
-each kind; quote them, never restate them:
+suggestions are also aligned to the new positioning, as well as the carousels."; then Ruling, Krish, 2026-12-04:
+sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and
+versioned, steers every stage). The reader is the `reader` row of `config/beat.json`: business leaders broadly, in any
+sector, and the people, teams, customers and money around them. Every off-day suggestion is written for them, in
+the tone of `config/beat.json` `tone`, and the lines in `config/beat.json` `offdays` say it for each kind; quote them,
+never restate them:
 
-- the good news: `offdays.good_news` (people in those industries doing, earning or making more with AI);
-- a meme or a meme template: `offdays.meme` (studios, labels, creators, clubs, leagues, artists, performers and fans;
-  never office or enterprise AI: the inbox, the spreadsheet, the meeting, the boss, the copilot at work);
-- a carousel, a tip, a how-to or a short: `offdays.carousel` (a tool, a deal, a price or a move for their own work).
+- the good news: `offdays.good_news` (a business, a team or a person in it doing, earning, saving or making more with
+  AI, named, in any sector);
+- a meme or a meme template: `offdays.meme` (the business and the people in it: the meeting, the inbox, the
+  spreadsheet, the budget, the board, the customer, the launch and the deadline, and AI turning up in each);
+- a carousel, a tip, a how-to or a short: `offdays.carousel` (a tool, a method, a price, a deal or a move a business
+  leader can use this week).
 
-General AI news, office AI and enterprise productivity with no line into those industries are not offered, however funny
-or useful; governance, security and breaches stay off the beat (`references/beat.md`). From the story score's board
-(`config/story-score.json` `from`) `board_feed.py gate` refuses an off-day option with no focus-sector word in what it says
-it is about (its title, hook, copy, pitch, topic, funny line, cards, and a template's title and why_it_works), says so when
-it is office AI, refuses a good-news story outside the focus sectors, and holds the weekly good news to the avoid list
-(code `off_beat`, `idea_checks.offday_beat_findings`); the story score holds the same fit floor on every off-day type.
+Office and working life is the reader's world now, not a refusal, and no topic is refused for itself. The curation mix
+(`references/beat.md`) steers the off days through their fit: every option is tagged with one bucket, the story
+score's fit reads whether that bucket has a share in the mix in force, and from the mix's first board (`config/curation-mix.json` `from`, 7 Dec) `board_feed.py gate` refuses an
+off-day option, the weekly good news, or one of its stories, only when it sits in a bucket at 0 in the mix in force
+(code `off_beat`, `idea_checks.offbeat_findings` and `offday_beat_findings`). An option with nothing a business leader would recognise, use or share is still
+cut before the tab, as `offdays.line` says, however funny or useful.
 
 A carousel's first `picture` (its cover) names a scene that is the story's object, place or moment, never a robot:
 the felt robot is retired with the v5 look (25 Nov 2026) and a made-up robot was never allowed (Ruling, Krish,
@@ -326,20 +328,21 @@ smarter or better or happier or more successful)." and "Can mix if no1 is implem
 From the 23 Nov board, every rule a row in `config/good-news.json`:
 
 - Saturday offers only good-news carousels (`kind` `good_news`, or the weekly series): at least three, each four great
-  things AI is doing (his words said five; since 26 Nov the carousel carries four (a fifth found is a spare only, never drawn; `config/carousel-format.json` `good_news`, the Library's good-news set order: cover, four items, close)) for people in the creative, arts, music, entertainment, media and sports industries (from the story
-  score's board, `config/beat.json` `offdays.good_news`). Each story says who it helps and how: `"helps": {"who": "<the people>", "how":
-  "smarter" | "better" | "happier" | "more successful"}`. No meme, explainer or one-story carousel on Saturday; the
-  ideas board holds one that slips through, with the reason (`_goodNews.ts`).
+  things AI is doing (his words said five; since 26 Nov the carousel carries four (a fifth found is a spare only, never drawn; `config/carousel-format.json` `good_news`, the Library's good-news set order: cover, four items, close)) for a business, a team or the people in it, in any sector
+  (`config/beat.json` `offdays.good_news`; the 4 Dec ruling widened it from the creative industries). Each story says
+  who it helps and how: `"helps": {"who": "<the people>", "how": "smarter" | "better" | "happier" | "more
+  successful"}`. No meme, explainer or one-story carousel on Saturday; the ideas board holds one that slips through,
+  with the reason (`_goodNews.ts`).
 - A carousel may mix topics. This supersedes the one-topic rule of 13 Nov ("The Saturday carousel is supposed to be five
   good news stories on that same topic"). Where three or more of its stories share a theme (or its `topic_kind` says
   so), that theme leads it.
 - No two Saturday options led by one theme or carrying one story; no lead a Saturday carried in the four weeks before.
 - No medicine-led carousel while the last four Saturdays carried two medical stories; any other carousel carries at most
-  one medical story. Health stories dominate search results for "AI good news", so search each focus sector on its own
-  (music, film and TV, games, creators, art and design, theatre and performance, sports, media, creative tools, licensing
-  and rights: `config/beat.json` `focus_sectors`) and pick the four best there, a fifth as a spare only. Each focus sector is a lead theme and a
-  story `kind` of its own (`config/good-news.json` `sector_topics`), so the lead and repeat rules spread the Saturdays
-  across the sectors.
+  one medical story. Health stories dominate search results for "AI good news", so search the sectors of the curation
+  mix one by one (`config/curation-mix.json` `sectors`: music, film and TV, media, gaming, sports, creators, advertising,
+  retail, finance, health, education, professional services and industry) and pick the four best, a fifth as a spare
+  only. Each sector is a lead theme and a story `kind` of its own (`config/good-news.json` `sector_topics`, general
+  business left out as every story's world), so the lead and repeat rules spread the Saturdays across the sectors.
 - A carousel short of four stories says `stories_to_find: true`, the board's "Find the other N stories".
 
 `board_feed.py gate` fails the run on any of these (code `goodnews`, `idea_checks.goodnews_findings`). Explainer and
@@ -390,14 +393,13 @@ scripts/saturday_goodnews.py check` names; a session can run the same steps):
    business stories might be really good."). First gather at least fifteen candidates from at least three kinds of
    place: the news, Reddit, YouTube, LinkedIn, his sheet and his saved cards. Write them on the option as
    `"candidates": [{"title": "<our words>", "url", "place": "news" | "reddit" | "youtube" | "linkedin" | "sheet" |
-   "card", "date": "YYYY-MM-DD"}]`. Good news is `config/beat.json` `offdays.good_news`: people in the creative, arts,
-   music, entertainment, media and sports industries doing, earning or making more with AI, an artist, musician,
-   performer, writer, creator or athlete, or the label, studio, publisher, broadcaster, club or league around them,
-   named, with the number that shows it where there is one (fans reached, money earned, hours saved, work made). His
-   "successful business stories" are their businesses now: the reader is the North Star line in `config/beat.json`
-   `reader` (26 Nov), not the general business leader of 16 Nov, and a success story in those industries may be the best
-   of all. A story with no line into them (a hospital, a farm, a council) is not offered, however uplifting.
-   Then choose the four great things AI did for people in those industries this week (a fifth found is a spare only;
+   "card", "date": "YYYY-MM-DD"}]`. Good news is `config/beat.json` `offdays.good_news`: a business, a team or a person
+   in it doing, earning, saving or making more with AI, in any sector, named, with the number that shows it where there
+   is one (customers reached, money earned or saved, hours saved, work made). His "successful business stories" of 16
+   Nov are the heart of it again: the reader is business leaders broadly (the 4 Dec ruling), and a success story in any
+   sector may be the best of all. A story with nothing a business leader would recognise is not offered, however
+   uplifting.
+   Then choose the four great things AI did for businesses and the people in them this week (a fifth found is a spare only;
    since 26 Nov the carousel carries four (a fifth found is a spare only, never drawn; `config/carousel-format.json` `good_news`, the Library's good-news set order: cover, four items, close)) (Ruling, Krish, 2026-11-19: "5 great things AI is
    doing for people (ideally things that make people smarter or better or happier or more successful)"; "Can mix if
    no1 is implemented properly", which supersedes the 13 Nov one-topic rule): they may share a topic or mix, write
@@ -406,9 +408,9 @@ scripts/saturday_goodnews.py check` names; a session can run the same steps):
    published in the seven days up to `stories_due` (today), or the thirty for one found in his sheet (step 0), none
    already run (`sources.json` `recent_offdays` urls). A Reddit thread, a video or a post is where a story was found
    (`found`), never its source. Four is the post: three or fewer is not a good-news post yet, and the board says so
-   plainly on Saturday ("1 of 4 stories found"). Tag each story with its `kind`: from the story score's board its focus
-   sector, one of `music`, `film_tv`, `games`, `creators`, `arts_design`, `performance`, `sports`, `media`,
-   `creative_tools` or `rights` (`config/beat.json` `focus_sectors`); the older kinds, `business`, `health`, `lab`, `science`, `work`,
+   plainly on Saturday ("1 of 4 stories found"). Tag each story with its `kind`: from the mix's first board (7 Dec) its
+   sector, a sector id of `config/curation-mix.json` `sectors` (`music`, `retail`, `finance` and the rest; the creative
+   sector kinds of the boards before it, `config/good-news.json` `retired_kinds`, still read); the older kinds, `business`, `health`, `lab`, `science`, `work`,
    `money`, `learning`, `climate`, `creative`, `people`, `safety` or `other`, stay valid; the board shows the week's mix on the option
    ("The mix: 2 health, 1 work, ..."), so he sees it before he presses. Since 19 Nov a carousel on another topic carries at most one health story,
    and Saturday leads on medicine only when the last four Saturdays carried fewer than two medical stories

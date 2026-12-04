@@ -279,7 +279,13 @@ export async function readHubWeek(db: SupabaseClient, week: string): Promise<Hub
     const date = String(row.edition_date ?? '').slice(0, 10)
     const p = row.payload
     if (!ISO_DAY.test(date) || !isObj(p) || p.ok !== true || p.version !== 1 || p.edition_date !== date || !Array.isArray(p.items)) continue
-    const items = (p.items as unknown[]).map(hubItem)
+    // The hub's three trend lanes (money, behaviour, technology) are news too: each trend item is read under its lane's
+    // key, so Brain Food's news reaches past the six creative rooms (Ruling, Krish, 2026-12-04: sliders replace the
+    // bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned,
+    // steers every stage).
+    const trendItems = (Array.isArray(p.trends) ? p.trends as unknown[] : []).filter(isObj)
+      .flatMap(t => (Array.isArray(t.items) ? t.items as unknown[] : []).filter(isObj).map(i => ({ ...i, subsector: t.key })))
+    const items = [...(p.items as unknown[]), ...trendItems].map(hubItem)
     days.push({ edition_date: date, items: items.filter((i): i is HubItem => i !== null), skipped: items.filter(i => i === null).length })
   }
   const read = new Set(days.map(d => d.edition_date))

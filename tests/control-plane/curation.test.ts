@@ -2,7 +2,7 @@
 // Ruling (Krish, 2026-12-04): sliders replace the bans; one curation mix of bucket shares steers every stage.
 import { describe, expect, it } from 'vitest'
 import fixture from '../fixtures/curation/classify.json' with { type: 'json' }
-import { allocate, BUCKET_IDS, checkSectors, checkShares, classify, CURATION_REV, defaultMix, fill, mixGap, tagOf } from '../../apps/control-plane/api/_curation'
+import { allocate, BUCKET_IDS, checkSectors, checkShares, classify, CURATION_REV, defaultMix, fill, mixGap, tagOf } from '../../apps/control-plane/api/_curationMix'
 
 describe('curation classifier', () => {
   it('answers every fixture case as the Python twin does', () => {

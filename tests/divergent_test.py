@@ -119,9 +119,10 @@ class Score(unittest.TestCase):
         self.assertNotIn('judge', body)
         self.assertEqual(len(body['ideas']), len(rows))
         self.assertEqual(body['namespace'], 'content-engine:ideas')
-        # The problem names the reader's subject from config/beat.json reader.about, never the retired business leader.
-        self.assertIn('creative, arts, music, entertainment, media and sports industries', body['problem'])
-        self.assertNotIn('business leaders', body['problem'])
+        # The problem names the reader's subject from config/beat.json reader.about. Changed by design: the business
+        # leader is the reader again, and the creative-only subject is retired. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        self.assertIn('business leader', body['problem'])
+        self.assertNotIn('creative, arts, music, entertainment, media and sports industries', body['problem'])
 
     def test_nothing_to_hold_against_makes_no_call(self):
         poster = Poster()

@@ -1,13 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import { buildSystem, knownPillar } from '../../apps/control-plane/api/_creatorMoves.js'
 
-// Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors
-// (media, entertainment, content, arts, music, creator tech, with the economics
-// of AI inside them), so a creator's move may be grounded there too.
+// A creator's move is grounded in Krish's world. From 2026-11-24 that world was
+// named as AI in media, entertainment, arts and music, his focus sectors then.
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and
+// versioned, steers every stage. So the line widens to business leaders in any
+// sector, the creative industries still in it, and stops naming them alone.
 describe('the grounding line', () => {
-  it('names AI in media, entertainment, arts and music', () => {
+  it('names the economics of AI and business leaders in any sector, the creative industries included', () => {
     const system = buildSystem({ pillars: [], recentAngles: [], minBrandFit: 6 } as any, [])
-    expect(system).toContain('the economics of AI, AI in media, entertainment, arts and music')
+    expect(system).toContain('the economics of AI and what AI means for business leaders in any sector, the creative industries included')
+    expect(system).not.toContain('AI in media, entertainment, arts and music')
   })
 })
 

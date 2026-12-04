@@ -76,8 +76,9 @@ def write_for():
     beat = json.loads((Path(__file__).resolve().parents[2] / 'config' / 'beat.json').read_text(encoding='utf-8'))
     off = beat.get('offdays') or {}
     return {'reader': beat['reader']['audience_short'], 'about': beat['reader']['about'], 'meme': off.get('meme'),
-            'worlds': off.get('worlds') or [], 'gate': 'board_feed.py gate (code off_beat) refuses a template whose funny line and '
-            'why_it_works name nothing in the focus sectors, from the story score board'}
+            'worlds': off.get('worlds') or [], 'gate': 'board_feed.py gate (code off_beat) refuses a template only when its funny '
+            'line and why_it_works sit in a bucket at 0 in the curation mix in force (Ruling, Krish, 2026-12-04: sliders '
+            'replace the bans; config/curation-mix.json)'}
 
 
 def monday(text):

@@ -39,6 +39,7 @@ def _regexes(words):
 
 
 BUCKET_CUES = [(b['id'], _regexes(b['cues'])) for b in CONFIG['buckets']]
+DECISIVE = [(b['id'], _regexes(b.get('decisive') or [])) for b in CONFIG['buckets']]
 SECTOR_CUES = [(s['id'], _regexes(s['keywords'])) for s in CONFIG['sectors']]
 
 
@@ -47,8 +48,9 @@ def _hits(res, text):
 
 
 def classify(title='', body=''):
-    """{bucket, sectors, rev, by, scores}: the bucket whose cues the idea carries most (a title hit counts title_weight
-    times, ties to the earlier bucket), and every sector it names. No cue at all is bucket None, by 'none'."""
+    """{bucket, sectors, rev, by, scores}: a bucket whose decisive cue is in the title settles it (most decisive hits,
+    ties to the earlier bucket); else the bucket whose cues the idea carries most (a title hit counts title_weight
+    times, ties to the earlier bucket). And every sector it names. No cue at all is bucket None, by 'none'."""
     title, body = str(title or ''), str(body or '')
     weight = CONFIG['title_weight']
     scores, best, top = {}, None, 0
@@ -57,6 +59,13 @@ def classify(title='', body=''):
         scores[bid] = s
         if s > top:
             top, best = s, bid
+    settled, most = None, 0
+    for bid, res in DECISIVE:
+        d = _hits(res, title)
+        if d > most:
+            most, settled = d, bid
+    if settled:
+        best = settled
     both = title + '\n' + body
     sectors = [sid for sid, res in SECTOR_CUES if _hits(res, both) > 0]
     return {'bucket': best, 'sectors': sectors, 'rev': REV, 'by': 'rules' if best else 'none', 'scores': scores}
@@ -82,11 +91,15 @@ def default_mix(venture='publication'):
 
 
 def read_mix(venture='publication', base=None, key=None, timeout=15):
-    """The mix in force: GET /api/board/mix on the engine (CONTENT_ENGINE_URL, the operator key), else the defaults.
+    """The mix in force: GET /api/board/mix on the engine (ENGINE_BASE_URL, else the production host when the operator
+    key is set), else the defaults.
     A read that fails is said, never silently the defaults: the result carries 'source' as 'engine', 'default' (no
     engine configured) or 'unread' (the engine did not answer), and the gate reports an unread mix."""
-    base = base if base is not None else os.environ.get('CONTENT_ENGINE_URL') or os.environ.get('ENGINE_URL')
     key = key if key is not None else os.environ.get('ENGINE_OPERATOR_TOKEN') or os.environ.get('CONTENT_ENGINE_OPERATOR_KEY')
+    # With the operator key and no address named, the engine's production host (scripts/engine.py's default), so the
+    # Sunday run, which carries ENGINE_OPERATOR_TOKEN and no address, reads his mix rather than the defaults.
+    base = base if base is not None else (os.environ.get('ENGINE_BASE_URL') or os.environ.get('CONTENT_ENGINE_URL')
+                                          or ('https://content-engine-flame-nu.vercel.app' if key else ''))
     if not base:
         return dict(default_mix(venture), source='default')
     try:

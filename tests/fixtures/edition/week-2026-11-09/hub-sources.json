@@ -1,29 +1,35 @@
 {
-  "_about": "The hub's subsectors as config/hub-sources.json lists them (the hub pipeline's spec, 26 Nov 2026: music, film_tv, gaming, sport, publishing_media, art_design, in that order), for tests/edition_test.py and tests/control-plane/board-edition.test.ts. The edition reads the real file in production; tests/edition_test.py holds this copy to it once the hub pipeline has merged.",
+  "_about": "The hub's subsectors as config/hub-sources.json lists them (the hub pipeline's spec, 26 Nov 2026: music, film_tv, gaming, sport, publishing_media, art_design, in that order), for tests/edition_test.py and tests/control-plane/board-edition.test.ts. The edition reads the real file in production; tests/edition_test.py holds this copy to it once the hub pipeline has merged. Each row carries the curation sector its subsector maps to (config/curation-mix.json sectors), as the real file does.",
   "subsectors": [
     {
       "key": "music",
-      "label": "Music"
+      "label": "Music",
+      "sector": "music"
     },
     {
       "key": "film_tv",
-      "label": "Film & TV"
+      "label": "Film & TV",
+      "sector": "film_tv"
     },
     {
       "key": "gaming",
-      "label": "Gaming"
+      "label": "Gaming",
+      "sector": "gaming"
     },
     {
       "key": "sport",
-      "label": "Sport"
+      "label": "Sport",
+      "sector": "sports"
     },
     {
       "key": "publishing_media",
-      "label": "Publishing & Media"
+      "label": "Publishing & Media",
+      "sector": "media"
     },
     {
       "key": "art_design",
-      "label": "Art & Design"
+      "label": "Art & Design",
+      "sector": "creator"
     }
   ]
 }

@@ -119,9 +119,10 @@ Every Sunday option goes through three stages before Krish sees the board (`docs
 says why; `.agents/skills/plan-week/references/story-score.md` is the procedure):
 
 1. **The floor** (`scripts/post-pack/story_floor.py`, `config/story-floor.json`): the only code that reads his
-   rejections, the kill list, the beat's avoid list and the rejection floor. It answers pass or refused with reasons,
-   never a number (Ruling, Krish, 2026-11-26: his taste is a floor only).
-2. **The blind score** (`scripts/post-pack/story_score.py`, `config/story-score.json`, `story-score/1`): anchored 0 to
+   rejections, the kill list, a story in a curation bucket at 0 and the rejection floor. It answers pass or refused
+   with reasons, never a number (Ruling, Krish, 2026-11-26: his taste is a floor only). It refuses no topic for itself
+   since 4 Dec 2026 (below).
+2. **The blind score** (`scripts/post-pack/story_score.py`, `config/story-score.json`, `story-score/2` from 7 Dec): anchored 0 to
    10 axes (scale, absurdity and humour, unique angle, whys, fit, named thing, fun to read, fun to make), weighted per
    content type (Monday, Wednesday and Friday heroes, off-day shorts and memes, good news, explainers, edition items,
    the wildcard) with hard floors per type. The scorer sees an option only through `blind_view()`; it never reads
@@ -132,9 +133,19 @@ says why; `.agents/skills/plan-week/references/story-score.md` is the procedure)
    option card says "close call, your pick".
 
 The board's gate (`scripts/post-pack/board_feed.py gate`, codes in `idea_checks.GATE_CODES`) holds the order and the
-scores from the rubric's `from` date: `story`, `story_floor`, `wildcard`, `off_beat` and `carousel_format`, and the
-cycle's own `touch` code for a required touch missing. The engine's proof is a blind A/B against the old boards
+scores from the rubric's `from` date: `story`, `story_floor`, `wildcard`, `off_beat` (an option in a bucket at 0),
+`mix` (hero options off his shares, `scripts/post-pack/mix_gate.py`) and `carousel_format`, and the cycle's own `touch`
+code for a required touch missing. The engine's proof is a blind A/B against the old boards
 (`docs/plans/proofs/2026-11-26-story-engine-v5/PROTOCOL.md`).
+
+**The curation mix steers what reaches the board** (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader
+is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). The
+beat no longer refuses topics. Every idea is tagged once with one of eight buckets and its sectors
+(`config/curation-mix.json`, `api/_curation.ts`, `scripts/post-pack/curation.py`); intake stays broad, and his shares,
+saved as versions in `curation_mix_versions` from the sliders in Control Centre's Content tab, decide at selection: the
+hero options' fill and fit, the off days' fit and the weekly edition's news. The fact gate, primary sources, the
+rejection floor and the blind judges stay outside the sliders, and the judges never read the mix. In full:
+`docs/CONTENT_ENGINE.md`, "The curation mix".
 
 ## Who writes what (Rulings, Krish, 2026-12-03)
 

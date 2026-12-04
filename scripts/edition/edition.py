@@ -3,7 +3,7 @@
 
 Krish, 2026-11-25 (growth-makeyourmindup docs/plans/2026-11-25-weekly-edition/DESIGN.md, approved with every
 recommendation): one email a week, "makeyourmindup weekly", every Saturday at 08:00 New York. It carries the week's live
-Monday, Wednesday and Friday pieces, then six to ten news items from the creative industries, each checked against its
+Monday, Wednesday and Friday pieces, then the week's AI news for business leaders broadly, each checked against its
 primary source, then a Pass it on line and one closing line. content-engine produces and drafts it; growth's Substack
 step builds the Substack draft from the package and schedules it only on his press. Every setting is a row in
 config/weekly-edition.json; the topic heads are the hub's subsectors, read from config/hub-sources.json by key.
@@ -13,8 +13,9 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
         (GET /api/board/<Monday>/view and GET /api/content-ideas?id=<piece>), the Saturday good-news stories (the view's
         weekly good-news option), and the news candidates from the week's daily hub editions (GET
         /api/board/<Monday>/edition/news, the hub pipeline's hub_snapshots rows), each under its subsector's head,
-        inside the news window, off the beat's avoid list, the same story once. The edition runs no gathering of its
-        own. --fixture reads the same answers from files (view.json, hub-week.json, pieces/<id>.json), no network.
+        inside the news window, the same story once, each tagged with its curation bucket and sectors, and the news
+        filled by the curation mix's shares (curation.fill; an item in a bucket at 0 is left out, never a topic ban).
+        The edition runs no gathering of its own. --fixture reads the same answers from files (view.json, hub-week.json, pieces/<id>.json), no network.
     python3 scripts/edition/edition.py link    URL --date YYYY-MM-DD --place PLACE
         One link with the edition's four tags (utm_content edition-<date>-<place>), the only way a link is written.
     python3 scripts/edition/edition.py check   DRAFT [--json]
@@ -54,7 +55,6 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONFIG_PATH = ROOT / 'config' / 'weekly-edition.json'
-BEAT_PATH = ROOT / 'config' / 'beat.json'
 HUB_SOURCES_PATH = ROOT / 'config' / 'hub-sources.json'
 KILL_LIST = ROOT / 'vendor' / 'makeyourmindup' / 'kill-list' / 'kill-list.mjs'
 for _path in (ROOT / 'scripts', ROOT / 'scripts' / 'post-pack', ROOT / 'scripts' / 'quick-edit'):
@@ -63,7 +63,7 @@ for _path in (ROOT / 'scripts', ROOT / 'scripts' / 'post-pack', ROOT / 'scripts'
 
 import copy_lint  # noqa: E402  config/copy-lint.json, the deterministic copy lint
 import spelling  # noqa: E402  the British and US spellings of the same word (house rule BRITISH_SPELLING)
-from idea_checks import keyword_pattern  # noqa: E402  the beat's one keyword rule, shared with the Sunday gate
+import curation  # noqa: E402  the curation mix: buckets, sectors and the one fill rule (config/curation-mix.json)
 
 DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
 DAYS_LONG = ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')
@@ -108,10 +108,6 @@ def config(path: Path = CONFIG_PATH) -> dict:
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def beat(path: Path = BEAT_PATH) -> dict:
-    return json.loads(path.read_text(encoding='utf-8'))
-
-
 def hub_sources(path: Path | None = None) -> dict:
     """The hub pipeline's sources and subsectors (config/hub-sources.json), the six rooms of makeyourmindup.ai."""
     path = path or HUB_SOURCES_PATH
@@ -128,7 +124,8 @@ def topic_heads(cfg: dict | None = None, heads_cfg: dict | None = None) -> list[
     heads_cfg = heads_cfg or hub_sources()
     th = cfg['topic_heads']
     out = set(th.get('leave_out') or [])
-    heads = [{'key': row[th['key']], 'label': row[th['label']]} for row in heads_cfg[th['list']] if row[th['key']] not in out]
+    rows = list(heads_cfg[th['list']]) + (list(heads_cfg.get(th['also']) or []) if th.get('also') else [])
+    heads = [{'key': row[th['key']], 'label': row[th['label']]} for row in rows if row[th['key']] not in out]
     return heads + [{'key': 'good_news', 'label': cfg['good_news']['topic']}]
 
 
@@ -832,6 +829,8 @@ def _fixture_reader(folder: Path):
     def read(path: str):
         if path.endswith('/edition/news'):
             name = 'hub-week.json'
+        elif path.startswith('/api/board/mix'):
+            name = 'mix.json'
         elif '/view' in path:
             name = 'view.json'
         elif path.startswith('/api/content-ideas?id='):
@@ -845,17 +844,32 @@ def _fixture_reader(folder: Path):
     return read
 
 
-def avoid_of(text: str, beat_cfg: dict | None = None) -> str | None:
-    """Why a story is on the beat's avoid list (config/beat.json: governance, regulation, security, privacy), read as
-    the headline gate reads it (apps/control-plane/api/_beat.ts), its own exception phrases included; None when it is
-    not. The hub has already placed the story in a subsector, so only the avoid list is read here."""
-    b = beat_cfg or beat()
-    avoid_text = keyword_pattern(b.get('avoid_not_when')).sub(' ', text)
-    for row in b['avoid']:
-        hit = keyword_pattern(row.get('keywords')).search(avoid_text)
-        if hit:
-            return f'on the avoid list ({row["label"].lower()}: "{hit.group(0)}")'
-    return None
+def tag_of(headline: str, dek: str, subsector: str | None = None, heads_cfg: dict | None = None) -> dict:
+    """A hub story's curation tag: its bucket from what it says (the headline as the title, the dek as the body), the
+    sectors it names, and the curation sector its subsector maps to (config/hub-sources.json subsectors[].sector).
+    Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."""
+    t = curation.classify(headline, dek)
+    sectors = list(t['sectors'])
+    row = next((r for r in (heads_cfg or {}).get('subsectors') or [] if r.get('key') == subsector), None)
+    if row and row.get('sector') in curation.SECTOR_IDS and row['sector'] not in sectors:
+        sectors.append(row['sector'])
+    return {'bucket': t['bucket'], 'bucket_label': curation.LABELS.get(t['bucket']) if t['bucket'] else None, 'sectors': sectors,
+            'rev': curation.REV}
+
+
+def mix_of(read=None, mix: dict | None = None) -> dict:
+    """The mix the edition is filled by, read once a run: the one given, else the engine's own (GET /api/board/mix
+    through read), else the defaults with source 'unread', said in the gather and never passed as his mix."""
+    if isinstance(mix, dict) and isinstance(mix.get('shares'), dict):
+        return mix
+    if read is not None:
+        try:
+            got = (read('/api/board/mix?venture=publication') or {}).get('mix')
+            if isinstance(got, dict) and isinstance(got.get('shares'), dict):
+                return dict(got, source='engine')
+        except (EditionError, OSError, ValueError, AttributeError):
+            pass
+    return dict(curation.default_mix(), source='unread')
 
 
 def _when(text) -> dt.datetime | None:
@@ -876,17 +890,21 @@ def _story_key(url: str) -> str:
 
 
 def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict, heads_cfg: dict | None = None,
-                   beat_cfg: dict | None = None) -> tuple[list[dict], dict, dict]:
+                   mix: dict | None = None) -> tuple[list[dict], dict, dict]:
     """The week's daily hub items as the edition's news candidates: each under its subsector's head, inside the news
-    window, off the avoid list, and the same story once however many days carried it (its coverage the most outlets
-    any day counted, its days every daily edition that ran it). Ordered by head, then coverage, days and date."""
+    window, and the same story once however many days carried it (its coverage the most outlets any day counted, its
+    days every daily edition that ran it), each tagged with its curation bucket and sectors (tag_of). No avoid list: a
+    story in a bucket at 0 in the mix is left out (off_mix), which is what a ban used to be. Ordered by head, then
+    coverage, days and date; the hub dict carries the fill by the mix's shares (fill_of)."""
+    heads_cfg = heads_cfg or hub_sources()
+    mix = mix if isinstance(mix, dict) and isinstance(mix.get('shares'), dict) else curation.default_mix()
     heads = {h['key']: h['label'] for h in topic_heads(cfg, heads_cfg) if h['key'] != 'good_news'}
     order = list(heads)
-    left_out = {'outside_window': 0, 'avoid_list': 0, 'no_subsector': 0, 'unreadable': 0, 'repeat': 0}
+    left_out = {'outside_window': 0, 'off_mix': 0, 'no_subsector': 0, 'unreadable': 0, 'repeat': 0}
     days = [d for d in answer.get('days') or [] if isinstance(d, dict) and isinstance(d.get('edition_date'), str)]
     by_key: dict[str, dict] = {}
     # The week's stories by industry, as the daily editions carried them: each story once, inside the window, before the
-    # beat's avoid list (it is a count of what the site showed, not of what the edition may use). The numbers section
+    # mix leaves any out (it is a count of what the site showed, not of what the edition may use). The numbers section
     # copies it; nobody counts by hand.
     counted: dict[str, int] = {}
     for day in sorted(days, key=lambda d: d['edition_date']):
@@ -912,10 +930,12 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
                 left_out['outside_window'] += 1
                 continue
             counted[it['subsector']] = counted.get(it['subsector'], 0) + 1
-            if avoid_of(' '.join((it['headline'], it['dek'])), beat_cfg):
-                left_out['avoid_list'] += 1
+            tagged = tag_of(it['headline'], it['dek'], it['subsector'], heads_cfg)
+            if tagged['bucket'] and not (mix['shares'].get(tagged['bucket']) or 0) > 0:
+                left_out['off_mix'] += 1
                 continue
             by_key[key] = {'id': it['id'], 'topic': heads[it['subsector']], 'subsector': it['subsector'],
+                           'bucket': tagged['bucket'], 'bucket_label': tagged['bucket_label'], 'sectors': tagged['sectors'],
                            'headline': it['headline'], 'dek': it['dek'], 'why': it.get('why') or None,
                            'report_source': it['source'], 'report_url': it['url'], 'date': it['date'],
                            'coverage': _coverage(it), 'days': [day['edition_date']]}
@@ -925,7 +945,20 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
            'days_missing': list(answer.get('missing') or []),
            'counts': {'stories': sum(counted.values()),
                       'by_industry': [{'industry': heads[k], 'stories': counted.get(k, 0)} for k in order]}}
+    hub['mix_fill'] = fill_of(candidates, mix, cfg)
     return candidates, left_out, hub
+
+
+def fill_of(candidates: list[dict], mix: dict, cfg: dict) -> dict:
+    """The edition's news filled by the mix's shares: curation.fill over news.max_items slots, ranked inside a bucket by
+    the hub's own reading of a story (its coverage, then the days that ran it) and an emphasised sector only inside its
+    bucket. {ids, want, got, short, version}: the order the session drafts from; each item is still checked against its
+    own primary source, and one that fails is dropped and the next in its bucket taken."""
+    n = int(cfg['news']['max_items'])
+    rows = [{'id': c['id'], 'bucket': c.get('bucket'), 'sectors': c.get('sectors') or [],
+             'score': c.get('coverage', 1) + len(c.get('days') or []) / 10} for c in candidates]
+    got = curation.fill(rows, mix['shares'], n, mix.get('sectors') or [])
+    return dict(got, version=mix.get('version', 0), source=mix.get('source'))
 
 
 def _count(n, floor: int) -> int:
@@ -936,11 +969,12 @@ def _coverage(item: dict) -> int:
     return _count(item.get('coverage'), 1)
 
 
-def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | None = None, beat_cfg: dict | None = None) -> dict:
-    """What the week offers the edition, from the engine's own read routes (or a fixture of them). Reads only."""
+def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | None = None, mix: dict | None = None) -> dict:
+    """What the week offers the edition, from the engine's own read routes (or a fixture of them). Reads only. mix: the
+    curation mix in force (default: mix_of(), read once for the run)."""
     cfg = cfg or config()
     heads_cfg = heads_cfg or hub_sources()
-    beat_cfg = beat_cfg or beat()
+    mix = mix_of(read, mix)
     sat = edition_date(monday)
     start, end = news_window(monday, cfg)
     view = read(f'/api/board/{monday.isoformat()}/view')
@@ -970,13 +1004,15 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
                       'href': st.get('href'), 'option': o.get('id'), 'stories_fresh': o.get('stories_fresh')}
                      for st in o['stories'] if isinstance(st, dict)]
     answer = read(f'/api/board/{monday.isoformat()}/edition/news')
-    candidates, left_out, hub = hub_candidates(answer, start, end, cfg, heads_cfg, beat_cfg)
+    candidates, left_out, hub = hub_candidates(answer, start, end, cfg, heads_cfg, mix)
     return {'week_of': monday.isoformat(), 'edition_date': sat.isoformat(), 'name': cfg['name'],
             'news_window': {'from': start.isoformat(), 'to': end.isoformat()},
             'pieces': pieces, 'not_live': not_live, 'good_news': good, 'candidates': candidates, 'left_out': left_out,
             'hub': hub, 'week_counts': hub['counts'], 'heads': head_labels(cfg, heads_cfg), 'per_topic_max': cfg['news']['per_topic_max'],
             'library': library_paths(sat, cfg), 'send_holds': not pieces,
-            'rule': cfg['news']['from_hub']['rule']}
+            'rule': cfg['news']['from_hub']['rule'],
+            'curation_mix': {k: mix.get(k) for k in ('version', 'decided_by', 'decided_at', 'shares', 'sectors', 'source')},
+            'news_fill': hub['mix_fill']}
 
 
 # ---------------------------------------------------------------- the command line

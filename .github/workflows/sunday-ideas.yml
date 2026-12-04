@@ -248,10 +248,10 @@ jobs:
             well"): python3 scripts/post-pack/lookalike.py goodnews <Monday>, then pick the posts on the topic; one found
             there may be up to thirty days old, one from the web stays within the seven. Look wide before choosing the
             good news's topic: fifteen candidates or more from at least three of the news, Reddit, YouTube, LinkedIn,
-            his sheet and his saved cards. The good news is config/beat.json offdays.good_news: people in the
-            creative, arts, music, entertainment, media and sports industries doing, earning or making more with AI,
-            their successful businesses included (Krish, 2026-11-16: "In fact successful business stories might be
-            really good"; the reader narrowed to those industries on 2026-11-26, config/beat.json reader). Then run
+            his sheet and his saved cards. The good news is config/beat.json offdays.good_news: people and businesses in any
+            sector doing, earning or making more with AI, their successful businesses included (Krish, 2026-11-16: "In
+            fact successful business stories might be really good"; the reader is business leaders broadly since
+            2026-12-04, config/beat.json reader). Then run
             board_feed.py gather and cover again.
 
             The lookalike step, after the gather (Krish, 2026-11-16: "build a lookalike model of stories that pull from
@@ -285,10 +285,12 @@ jobs:
             Every off-day option is the reader's world (Krish, 2026-11-26: "Make sure all the good news suggestions and
             meme suggestions are also aligned to the new positioning, as well as the carousels."): read the reader and
             the offdays lines in config/beat.json (good_news, meme, carousel) and .agents/skills/plan-week/references/offdays.md,
-            "Every off day is the reader's world". Memes, meme templates, carousels, tips and shorts are set in the
-            creative, arts, music, entertainment, media and sports industries (studios, labels, creators, clubs, leagues,
-            artists, performers), never office or enterprise AI or general AI news; board_feed.py gate refuses one with no
-            focus-sector word, and a good-news story outside the focus sectors (off_beat).
+            "Every off day is the reader's world". The reader is business leaders broadly, so memes, meme templates,
+            carousels, tips and shorts may be set in any business, the office included. What decides how much of each
+            kind reaches the board is the curation mix Krish sets in Control Centre (config/curation-mix.json buckets,
+            his shares read from GET /api/board/mix; Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.) board_feed.py gate
+            refuses an option whose bucket he has at 0 (off_beat), and a week whose hero options sit more than a slot
+            away from his shares (mix); a short bucket is gathered again.
 
             Saturday is only good-news carousels (Ruling, Krish, 2026-11-19: "Sat should just be good news carousels -
             5 great things AI is doing for people (ideally things that make people smarter or better or happier or more
@@ -299,9 +301,8 @@ jobs:
             mix topics ("Can mix if no1 is implemented properly"). No two options led by one theme or carrying one
             story, no lead a Saturday carried in the four weeks before, no medicine-led carousel while the last four
             Saturdays already carried two medical stories, and at most one medical story in any other carousel. Health
-            stories dominate search results for "AI good news", so search each focus sector on its own (music, film and
-            TV, games, creators, art and design, theatre and performance, sports, media, creative tools, licensing and
-            rights) and pick the four best there, a fifth as a spare only; tag each story with its sector as its kind. No meme, explainer or
+            stories dominate search results for "AI good news", so search sectors on their own (the sectors of
+            config/curation-mix.json, those Krish emphasised in his mix first) and pick the four best there, a fifth as a spare only; tag each story with its sector as its kind. No meme, explainer or
             one-story carousel on Saturday.
             board_feed.py gate refuses the rest (goodnews).
 
@@ -448,6 +449,10 @@ jobs:
           # day may carry two. Days only, from the gate's own lines; nothing else of the refusal reaches this log.
           days=$(python3 scripts/post-pack/regather.py days "docs/plans/$MONDAY-week/gate.txt" --days "$DAYS")
           echo "days=$days" >> "$GITHUB_OUTPUT"
+          # The curation mix's buckets the hero options are short of, bucket=n, from the gate's own mix lines.
+          buckets=$(python3 scripts/post-pack/regather.py buckets "docs/plans/$MONDAY-week/gate.txt")
+          echo "buckets=$buckets" >> "$GITHUB_OUTPUT"
+          if [ -n "$buckets" ]; then echo "Buckets short of his mix: $buckets"; fi
           if [ -n "$days" ]; then
             cp "docs/plans/$MONDAY-week/gate.txt" "docs/plans/$MONDAY-week/gate-before-regather.txt"
             echo "Short hero days, gathered again next: $days"
@@ -457,7 +462,7 @@ jobs:
 
       - name: Gather the short hero days again, in Claude Code on his subscription
         id: claude_regather
-        if: always() && steps.guard.outputs.go == 'true' && steps.short.outputs.days != ''
+        if: always() && steps.guard.outputs.go == 'true' && (steps.short.outputs.days != '' || steps.short.outputs.buckets != '')
         uses: anthropics/claude-code-action@v1
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
@@ -476,8 +481,15 @@ jobs:
             Ruling (Krish, 2026-12-02): the run re-gathers by itself.
 
             The gate refused, and these hero days carry fewer than 3 options that pass every floor:
-            ${{ steps.short.outputs.days }}. The refusal is docs/plans/<Monday>-week/gate.txt; read it first. Work on those
+            ${{ steps.short.outputs.days || 'none' }}. The refusal is docs/plans/<Monday>-week/gate.txt; read it first. Work on those
             days only, and change nothing on any other day.
+
+            The curation mix's buckets the week's hero options are short of, as bucket=n (Krish's shares, the mix gate's
+            lines in gate.txt; config/curation-mix.json names each bucket): ${{ steps.short.outputs.buckets || 'none' }}.
+            When any are named, gather options in those buckets for the hero days with the fewest passing options, and
+            where a day is full replace its lowest-scoring option of a bucket the gate says is over by one in a short
+            bucket. 
+
 
             Follow .agents/skills/plan-week/references/story-score.md, "A thin week, never an empty board": gather once
             more for each short day, from sources the first gather did not use (the hub, the series pools, the trade

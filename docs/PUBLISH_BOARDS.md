@@ -665,8 +665,10 @@ passes the story floor (his rejections refuse it, with reasons, never a number),
 (`scripts/post-pack/story_score.py`, `config/story-score.json`) with the pre-pick whys probe, and the open days are put
 in that order; a day he already answered keeps its order. The gate fails a board whose scores are missing or out of
 order (`story`), that carries a floored option (`story_floor`), a hero day with no checked wildcard (`wildcard`, the
-option's question starting "Wildcard: "), an option off the beat or an off-day option outside the reader's world (`off_beat`), a carousel deck that
-breaks the format (`carousel_format`) or a required stage 2 touch missing (`touch`). A close call no council decided is
+option's question starting "Wildcard: "), an option or an off-day option in a curation bucket at 0 (`off_beat`, which no
+longer refuses a topic: Ruling, Krish, 2026-12-04, sliders replace the bans), hero options that miss his bucket shares by
+more than `selection.tolerance_slots` (`mix`), a carousel deck that breaks the format (`carousel_format`) or a required
+stage 2 touch missing (`touch`). A close call no council decided is
 said first on its option card, "close call, your pick" (`_viewExtras.ts` `closeCall`); the gate refuses one whose card
 does not carry it. The procedure: `.agents/skills/plan-week/references/story-score.md`.
 
@@ -676,6 +678,31 @@ does not carry it. The procedure: `.agents/skills/plan-week/references/story-sco
 its written rule, each press labelled, ids and labels only. The history test (`scripts/post-pack/ideas_history.py`,
 `tests/ideas_history_test.py`, and the eval suite `ideas-history`) replays every check on his past boards with only
 what was known before each.
+
+## The curation mix: his sliders fill the ideas board (contract 1.39.0)
+
+Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+bucket shares, set by him and versioned, steers every stage. The whole design, the eight buckets and the ledger are in
+`docs/CONTENT_ENGINE.md`, "The curation mix"; what the board does with it is here.
+
+- **Where he sets it.** Control Centre's Content tab, Settings: one slider a bucket, the sectors he wants first, a note,
+  and a preview of what those shares would put on a board of twelve before he saves (`POST /api/board/mix/preview`,
+  which writes and spends nothing). Save is his alone (`POST /api/board/mix`, 403 `his_decision` for anyone else) and
+  makes a new dated version; a save from a stale tab is refused (409 `stale_version`) rather than undoing a newer one.
+  Going back is a new save of an old version (`GET /api/board/mix/versions`).
+- **When it steers.** The Sunday gather reads the mix in force once and writes it into `sources.json`; a save after the
+  gather steers next week's board. From the board of 7 Dec 2026 the hero options of Monday, Wednesday and Friday fill
+  each bucket to its share (twelve slots, largest remainder, best by the story score first inside a bucket), and the
+  gate holds them to it (`mix`). A bucket at 0 never fills a slot (`off_beat`).
+- **The stamp.** `POST /api/week/options` writes the version in force on every option (`meta.week_option.curation_version`),
+  and the view's `mix` is the version the week was made under, so a later save never rewrites what a past board says it
+  was made under. A week with no stamped option shows the version in force with `stamped: false`; a mix that cannot be
+  read is `null`, never the defaults on a guess.
+- **On each idea.** Every idea on the ideas board carries its `bucket`, `bucket_label` (the slider's name) and
+  `sectors`, read from the one tag (`meta.curation`); `bucket` is null when no cue of any bucket is in its words. Never
+  set by hand.
+- **Outside the sliders.** The fact gate, primary sources, his rejection floor and the blind judges. The judges never
+  read the mix.
 
 ## The view's contract: add freely; never remove or rename a field
 
@@ -865,6 +892,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
     Teleprompter try) is set aside before the approval is checked (`asWritten`), so Tue 17's `picks/tue-scripts-words`,
     held, still counts. A `send` written by anyone else is still refused.
 
+- **1.39.0 (4 Dec 2026)** adds **`mix`** to the view (`{ version, decided_by, decided_at, rev, shares, sectors, note, stamped }`, or null when it cannot be read): the curation mix the week's options were made under (`meta.week_option.curation_version`), else the version in force; and **`bucket`**, **`bucket_label`** and **`sectors`** to each model idea, from its curation tag (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). "The curation mix" above.
 - **1.38.0 (3 Dec 2026)** adds `credit` ({maker, handle, url}) to a motion style option in `path.style.motion.options` and to its option in the Pick the motion style press (`choose.options`): who a style is credited to when it came from someone else's work. The Creago styles (`renderer: "creago"` in the bank, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry one; the house styles none. A Creago style is `ready: false` ("Coming soon") while its route says `needs_host`, until the Creago home computer is registered.
 - **1.37.0 (1 Dec 2026)** adds `model.week_prompt` (`weekPrompt` in `_weekModel.ts`): the whole week's Claude production prompt (`action`), every item whose next action is its Claude production prompt with that PromptAction itself, in the order it is due (`order`), and what is not a session's to do (`waiting`: his presses, Growth's posting). Null when no item waits on a Claude session.
 - **1.36.0 (1 Dec 2026)** adds `path.style.recipe`: the video template (a ve recipe Krish rated or approved, `config/ve/recipe-bank.json`) that `ve match` picked from the piece's video type and its takes, recommended with its reason, and every other rated template. Its pick press is `op: style` with `choose.path: recipe` (`{piece_id, recipe}` saved to `meta.style.recipe`); it stays on the piece after a take is recorded, when the other picks have gone. ve match keeps his pick.

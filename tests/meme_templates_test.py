@@ -95,8 +95,12 @@ class GatherTest(unittest.TestCase):
             self.assertIn('blocked', by['reddit:r/memes']['error'])
             self.assertEqual(doc['offered_before'], 1)
             # The roaster reads the reader's world beside the clips (config/beat.json offdays.meme, Krish, 2026-11-26).
+            # Rewritten by design: Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The office ban is retired, so the meme line
+            # now names the office as the reader's world, and the gate refuses only a bucket at 0.
             self.assertIn('studios', doc['write_for']['worlds'])
-            self.assertIn('Never office or enterprise AI', doc['write_for']['meme'])
+            self.assertIn('the meeting, the inbox, the spreadsheet', doc['write_for']['meme'])
+            self.assertNotIn('Never office or enterprise AI', doc['write_for']['meme'])
+            self.assertIn('a bucket at 0 in the curation mix', doc['write_for']['gate'])
             self.assertEqual([c['title'] for c in doc['candidates']], ['Green screen: man slowly closing laptop'])
             self.assertEqual(path.name, 'meme-template-candidates.json')
 

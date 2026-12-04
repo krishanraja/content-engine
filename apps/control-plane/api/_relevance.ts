@@ -31,6 +31,10 @@ import * as meter from './_meter.js'
 // North Star reader line on 2026-11-26 ("I approve the lines"). A direct JSON
 // import, as _beat.ts does, keeps this module dependency-light.
 import beat from '../../../config/beat.json' with { type: 'json' }
+// The one classifier (config/curation-mix.json): every verdict carries the
+// story's bucket and sectors, so a caller that keeps the item tags it once.
+// _curation imports only a type and plain data, so this stays dependency-light.
+import { classify } from './_curationMix.js'
 
 const READER = beat.reader
 
@@ -40,11 +44,12 @@ const READER = beat.reader
  * false).
  *
  * The other two verdicts ask what a story is ABOUT. This one asks whether the
- * publication's reader would care. Since 2026-11-26 that reader is the North
- * Star's: people who make the calls or make the work in the creative, arts,
- * music, entertainment, media and sports industries. Until then it was a
- * commercial leader who might hire Krish for thirty days; that reader is
- * retired.
+ * publication's reader would care. Ruling (Krish, 2026-12-04): sliders
+ * replace the bans; the reader is business leaders broadly, and one curation
+ * mix of bucket shares, set by him and versioned, steers every stage. So the
+ * reader is a business leader in any sector (config/beat.json reader). It was
+ * the creative, arts, music, entertainment, media and sports industries from
+ * 2026-11-26, and a consultancy buyer before that; both are retired.
  *
  * It is recorded and not enforced because a new refusal has to be measured
  * before it is trusted. The pool corpus is what the synthesis engine reads
@@ -71,14 +76,26 @@ export interface RelevanceVerdict {
   confidence: number
   /** <= ~12 words, for the feedback_queue reason_text / audit trail. */
   rationale: string
+  /** The curation mix bucket the one classifier puts it in (_curation.ts), or null when no cue matched. */
+  bucket: string | null
+  /** The sectors it names (config/curation-mix.json sectors). */
+  sectors: string[]
 }
 
 // The user's policy (2026-06-17), encoded as the muted vertical set. KEEP
 // anything with an AI / agents / economics angle; these are cut only when the
-// card is primarily about the domain on its OWN terms. Consumer / retail / DTC
-// / adtech are intentionally NOT here: since 2026-11-26 the prompt's media line
-// (config/beat.json reader.media_line) keeps adtech as the money of media and
-// consumer stories only with a focus-sector angle.
+// card is primarily about the domain on its OWN terms, with no AI angle at all.
+// They are not topic bans: an AI story in any of them is kept and tagged, and
+// the curation mix decides how many reach the board. Consumer / retail / DTC /
+// adtech are intentionally NOT here.
+//
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and
+// versioned, steers every stage. governance_regulation and security_breach
+// were muted here from 2026-11-24 even when the story was about AI. They are
+// retired: AI governance, regulation, security and safety are the policy
+// bucket of config/curation-mix.json, at 0 until he slides it up, so the
+// filter keeps them and the mix decides.
 export const DEFAULT_MUTED_VERTICALS = [
   'finance',            // traditional finance, markets, banking, personal finance, fintech-as-vertical
   'tax',
@@ -88,13 +105,6 @@ export const DEFAULT_MUTED_VERTICALS = [
   'climate_energy',     // climate / energy / cleantech
   'real_estate',        // real estate / proptech
   'geopolitics_defense', // geopolitics / defense / public-sector
-  // Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors
-  // (media, entertainment, content, arts, music, creator tech, with the
-  // economics of AI inside them) and not governance, regulation, security or
-  // data breaches. Muted even through an AI lens (see the prompt); the words of
-  // the beat are rows in config/beat.json.
-  'governance_regulation', // AI governance / regulation / compliance / policy / EU AI Act / executive orders
-  'security_breach',       // security / privacy / surveillance / data leaks / breaches / deepfake fraud
 ] as const
 
 export interface ClassifyOpts {
@@ -122,14 +132,13 @@ function policyPrompt(muted: readonly string[], surface: string): string {
     : surface === 'visibility' ? 'speaking / visibility targets'
     : 'network contacts'
   return [
-    `You are a relevance filter for Krish Raja's triage. Krish publishes "MYMU" and "Signal & Noise": sharp writing about the ECONOMICS of AI, autonomous agents, the builder economy, AI-native operating, and platform / marketplace / VC dynamics. ${READER.intro}`,
+    `You are a relevance filter for Krish Raja's triage. Krish publishes "MYMU" and "Signal & Noise": sharp writing about the ECONOMICS of AI, what it means for how a business is run, autonomous agents, the builder economy, AI-native operating, and platform / marketplace / VC dynamics. ${READER.intro}`,
     ``,
     `You are filtering ${subject}. For each item return one verdict:`,
     ``,
     `${READER.keep_line} ${READER.media_line}`,
-    `- "keep", first of all: AI in media, entertainment, arts, music, sports and creator tech, including their economics (who gets paid, royalties, licensing, rights, what a studio, label, publisher, club, league or creator earns or spends). These are Krish's focus sectors.`,
     ``,
-    `- "off_vertical": the item is PRIMARILY about one of these domains on its OWN terms, NOT through an AI / agent lens: ${muted.join(', ')}. (finance = traditional finance, markets, banking, personal finance, fintech-as-a-vertical; law = legal / litigation / regulation-as-news; crypto = web3 / blockchain / tokens.) If the SAME topic is framed as an AI / agents story, KEEP it instead, with two exceptions: governance_regulation (AI governance, regulation, compliance, policy, the EU AI Act, executive orders) and security_breach (security, privacy, surveillance, data leaks, breaches, deepfake fraud) are off_vertical even when the story is about AI, unless it is mainly a media, entertainment, arts, music, sports or creator story, such as a copyright or licensing fight over AI music.`,
+    `- "off_vertical": the item is PRIMARILY about one of these domains on its OWN terms, NOT through an AI / agent lens: ${muted.join(', ')}. (finance = traditional finance, markets, banking, personal finance, fintech-as-a-vertical; law = legal / litigation / regulation-as-news; crypto = web3 / blockchain / tokens.) If the SAME topic is framed as an AI / agents story, KEEP it instead, always: AI governance, regulation, security and safety stories are kept like any other AI story.`,
     ``,
     `- "too_technical": low-level engineering / infrastructure / devops with no strategic angle — cloud-ops (AWS / GCP / Azure), Kubernetes, database internals, framework release notes, library changelogs. BUT keep builder-economy "how we built X with agents" strategic-technical pieces.`,
     ``,
@@ -144,6 +153,12 @@ function policyPrompt(muted: readonly string[], surface: string): string {
     `Return ONLY a JSON array, one object per item, same order and ids:`,
     `[{"id":"<id>","verdict":"keep|off_vertical|too_technical|not_interesting","vertical":"<one muted key or null>","confidence":0.0-1.0,"rationale":"<=12 words"}]`,
   ].join('\n')
+}
+
+/** The classifier's bucket and sectors for an item (rules only, no model, no spend). */
+function tagFields(it: RelevanceItem): { bucket: string | null; sectors: string[] } {
+  const tag = classify({ title: it.title, body: it.text ?? '' })
+  return { bucket: tag.bucket, sectors: tag.sectors }
 }
 
 function chunk<T>(arr: T[], n: number): T[][] {
@@ -208,6 +223,7 @@ async function classifyBatch(items: RelevanceItem[], opts: ClassifyOpts): Promis
       vertical: verdict === 'off_vertical' && typeof o.vertical === 'string' ? o.vertical : null,
       confidence,
       rationale: typeof o.rationale === 'string' ? o.rationale.slice(0, 120) : '',
+      ...tagFields(it),
     }
   })
 }
@@ -222,7 +238,7 @@ export async function classifyRelevance(items: RelevanceItem[], opts: ClassifyOp
     try {
       out.push(...await classifyBatch(part, opts))
     } catch {
-      for (const it of part) out.push({ id: it.id, verdict: 'keep', vertical: null, confidence: 0, rationale: 'classifier_error_kept' })
+      for (const it of part) out.push({ id: it.id, verdict: 'keep', vertical: null, confidence: 0, rationale: 'classifier_error_kept', ...tagFields(it) })
     }
   }
   return out

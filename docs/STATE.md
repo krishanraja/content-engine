@@ -65,6 +65,13 @@ Each line names the commit or file it was checked in; none of it is live until t
 - **The reader.** `config/beat.json` carries sports as a focus sector (25 Nov) and the `reader` row with the North Star
   line Krish approved on 26 Nov ("I approve the lines"; `docs/NORTH_STAR.md`). `_relevance.ts`, the reader and buyer
   judges (`panel-v3`) and `humour_check.py` read it (`5ca87d1b`).
+- **The reader and the curation mix (4 Dec, not committed when this line was written).** Ruling (Krish, 2026-12-04):
+  sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him
+  and versioned, steers every stage. The creative industries reader above and the focus sectors are retired;
+  `config/beat.json` `reader` is business leaders in any sector, and the mix (`config/curation-mix.json`,
+  `curation_mix_versions`) fills the board from 7 Dec (`docs/CONTENT_ENGINE.md`, "The curation mix"). The ledger and
+  tag migrations wait to be applied to the live database. `docs/NORTH_STAR.md` still states the 26 Nov reader; only
+  Krish changes it.
 - **The story engine.** The floor (`1c89d076`), the blind score's rubric and core (`b5646db0`, `ac1c1411`, `a8089bd9`),
   the pre-pick whys probe check (`f0c6ee1d`), the Sunday gate's `story` and `story_floor` codes from the rubric's `from`
   date, 2026-12-07 (`18602a2a`), close calls on the option card (`76d1a43a`), the off days on the reader's beat

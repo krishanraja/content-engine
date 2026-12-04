@@ -1,7 +1,8 @@
 import { SaxesParser } from 'saxes'
 import { decode } from 'html-entities'
 import sources from '../../../../config/hub-sources.json' with { type: 'json' }
-import { inFocusSector, keywordRegex, onAvoidList } from '../../api/_beat.js'
+import { keywordRegex } from '../../api/_beat.js'
+import { classify as curationTag } from '../../api/_curationMix.js'
 import { dayMs, isoDay, sectors, trendLanes } from './types.js'
 
 export type Feed = { url: string; subsector: string; outlet: string; trend?: string }
@@ -16,11 +17,18 @@ export const feeds: Feed[] = [...sources.trades, ...sectors.map(s => ({
 const aiWords = /\b(?:AI|artificial intelligence|machine learning|generative|ChatGPT|OpenAI|Anthropic|Gemini|LLMs?|chatbots?)\b/i
 const sports = keywordRegex([{ keywords: sources.sport_keywords }])
 const exceptions = keywordRegex([{ keywords: sources.sport_exceptions }], 'gi')
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix
+// of bucket shares, set by him and versioned, steers every stage. So the hub drops nothing for its topic: the avoid list
+// is retired, and a sector row is kept when it is about AI or names any sector of the curation mix
+// (config/curation-mix.json sectors), not only a creative one. What reaches the edition is the curation judges' and the
+// mix's call downstream.
 export function onBeat(row: Candidate) {
   const text = row.title + ' ' + row.summary
-  // A trend lane is read outside the creative-sector filter: it is about AI itself, so it needs AI words, not a sector.
-  if (row.trend) return !onAvoidList(row.title) && aiWords.test(text)
-  return !onAvoidList(row.title) && (inFocusSector(text) || sports.test(text.replace(exceptions, ' ')))
+  // A trend lane is about AI itself, so it needs AI words, not a sector.
+  if (row.trend) return aiWords.test(text)
+  // The sport false-positive exceptions ("sports car") come out before either sector test reads the text.
+  const sectorText = text.replace(exceptions, ' ')
+  return aiWords.test(text) || curationTag(sectorText).sectors.length > 0 || sports.test(sectorText)
 }
 export function plain(html: string) {
   return decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()

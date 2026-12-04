@@ -15,6 +15,7 @@ import type { MediaItem } from './_media.js'
 import { mediaWithAnswers } from './_cuts.js'
 import { dayThumbs, type DayThumbs } from './_thumbs.js'
 import { VIEW_CONTRACT_VERSION } from './_viewContract.js'
+import { readWeekMix, type ViewMix } from './_mix.js'
 import { withResearchPrompts } from './_researchPrompt.js'
 import { liveBoardUrl } from './_liveBoard.js'
 import { ARC, FREEDOM, mockPrompt, researchPrompt, storyPrompt, storyboardPrompt, stepPrompt, type PieceBrief } from './_prompts.js'
@@ -342,11 +343,19 @@ export interface WeekView {
   /** Contract 1.12.0 (_weekModel.ts): the week model the Publish Board draws, the three pieces and the off-day posts he
    *  approved, each with its kind, its path and one next action, and the ideas that wait on the ideas board. */
   model?: WeekModel
+  /** Contract 1.39.0 (_mix.ts readWeekMix; Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business
+   *  leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage): the curation
+   *  mix the week's ideas were made under (the version stamped on its options), else the version in force; null when
+   *  the ledger cannot be read. */
+  mix?: ViewMix | null
 }
 
 export interface ViewInputs {
   /** The sign-off cards as _signOffs.ts built them (contract 1.11.0); undefined in a fixture that has none. */
   sign_offs?: SignOffsView | null
+  /** Contract 1.39.0 (_mix.ts readWeekMix): the curation mix the week's options were made under, else the one in force;
+   *  null when it cannot be read, undefined in a fixture that has none. */
+  mix?: ViewMix | null
   week: string
   now: Date
   pieces: Body[]
@@ -1108,7 +1117,7 @@ export function buildView(i: ViewInputs): WeekView {
   return { contract_version: VIEW_CONTRACT_VERSION, week: i.week, as_of: i.now.toISOString(), days, yours, moved: moved.slice(0, 10), north_star: i.north_star, runs: i.runs,
     sources: { ideas: Boolean(i.ideas), runs: Object.keys(i.runs).length > 0, store: Boolean(i.overlay), approvals: Array.isArray(i.approvals), drive: Array.isArray(i.drive_posts),
       items: Array.isArray(i.items), sign_offs: Boolean(i.sign_offs) },
-    revision: i.revision ?? null, sign_offs: i.sign_offs ?? null, model }
+    revision: i.revision ?? null, sign_offs: i.sign_offs ?? null, model, mix: i.mix ?? null }
 }
 
 /** Every rule the view must keep (PLAN.md): a day not done has a next step, and that step has at least one action. */
@@ -1396,6 +1405,8 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   // One post, one item (contract 1.10.0): every item of every week on a day or in his Ideas for Later, and the plans of
   // the weeks beside this one, so the same post is drawn on one day only and the day it is on says where else it is up.
   // The three video sign-off cards (contract 1.11.0): the manifest and the configs it writes, from main, and his presses.
+  // The curation mix the week was made under (1.39.0): null when it cannot be read, never the defaults on a guess.
+  const mix = readWeekMix(db, week).catch(() => null)
   const signOffs = Promise.all([readSignOffSources(fetcher, mainSha), readSignOffPresses(db).catch(() => null)])
     .then(([s, p]) => signOffsView(s.manifest, p ?? [], s.configs)).catch(() => null)
   const [approvals, items, allItems, recentPieces, ...beside] = await Promise.all([readApprovals(db, week), readItems(db, week), readItemsIn(db, ['offered', 'approved', 'later']),
@@ -1447,7 +1458,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
     drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, items, all_items: allItems, recent_pieces: recentPieces as Body[],
-    plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs })
+    plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix })
 }
 
 /** A week's ideas.json as the view reads it: the week's offday-revise branch first, then main, each at the commit it

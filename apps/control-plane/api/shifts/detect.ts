@@ -16,7 +16,8 @@ import {
   type CorpusItem, type ProposedShift, type VerifiedShift,
 } from '../_trendGate.js'
 import { withContentRun } from '../_runs.js'
-import { onTeardownBeat } from '../_beat.js'
+import { mixInForce, type MixSource } from '../_beat.js'
+import { tagOf, type Mix } from '../_curationMix.js'
 
 // Weekly shift detection (Content Engine v2, spec §4).
 //
@@ -47,7 +48,7 @@ function parseVec(v: unknown): number[] | null {
   return null
 }
 
-async function loadCorpus(): Promise<CorpusItem[]> {
+async function loadCorpus(mix: Pick<Mix, 'shares'>): Promise<CorpusItem[]> {
   const sinceISO = new Date(Date.now() - WINDOW_DAYS * 86_400_000).toISOString()
   const sinceDay = sinceISO.slice(0, 10)
   const { data, error } = await supabase
@@ -85,7 +86,16 @@ async function loadCorpus(): Promise<CorpusItem[]> {
     // An off-beat story is not evidence of a shift in Krish's beat no matter
     // how many outlets ran it, and a corpus of them produces arcs like
     // "Safety incidents are now routine, not exceptional".
-    if (!onTeardownBeat((r as any).idea || '', (r as any).thesis || (r as any).source_snippet || null)) continue
+    //
+    // Since 2026-12-04 "off the beat" is the curation mix's, not a topic list
+    // (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is
+    // business leaders broadly, and one curation mix of bucket shares, set by
+    // him and versioned, steers every stage). A row whose bucket he has at 0
+    // stays out of the corpus; when he slides policy up, its stories count as
+    // evidence again with no code change. The row's own tag is read when it is
+    // current (tagOf), else the row is classified again.
+    const tag = tagOf({ title: (r as any).idea || '', summary: (r as any).thesis || (r as any).source_snippet || null, meta: (r as any).meta })
+    if (tag.bucket && !((mix.shares[tag.bucket] ?? 0) > 0)) continue
     const pool = (r as any).meta?.pool || {}
     // For sweep rows source_captured_at moves on recurrence; created_at is the
     // honest first-citation day. Other sources keep the original semantics.
@@ -290,11 +300,14 @@ async function applyToRegister(v: VerifiedShift, registry: ShiftRow[], vec: numb
 
 export async function runDetect() {
   const week = isoWeekLabel()
-  const corpusAll = await loadCorpus()
+  // An unread mix falls back to the defaults and the result says so.
+  const mix = await mixInForce(supabase)
+  const mixSource: MixSource = mix.source
+  const corpusAll = await loadCorpus(mix)
   const corpus = buildCorpus(corpusAll)
   const distinctDays = new Set(corpus.map(c => c.day)).size
   if (corpus.length < MIN_CORPUS_ITEMS || distinctDays < MIN_CORPUS_DAYS) {
-    return { week, corpus: corpus.length, distinctDays, skipped: 'corpus too thin (honest skip, no forced shifts)' }
+    return { week, corpus: corpus.length, distinctDays, mix_version: mix.version, mix_source: mixSource, skipped: 'corpus too thin (honest skip, no forced shifts)' }
   }
 
   // The model cites evidence by id; raw UUIDs get garbled, so the prompt uses
@@ -355,7 +368,7 @@ export async function runDetect() {
   }
 
   return {
-    week, corpus: corpus.length, distinctDays,
+    week, corpus: corpus.length, distinctDays, mix_version: mix.version, mix_source: mixSource,
     proposed: proposals.length, verified: verified.length,
     created: results.filter(r => r.created).length,
     accrued: results.filter(r => !r.created).length,

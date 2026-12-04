@@ -41,16 +41,20 @@ async function load() {
 }
 
 describe('the buyer test reaches the model', () => {
-  // The reader narrowed on 2026-11-26 (Krish: "I approve the lines"): the
-  // commercial leader who might hire him for thirty days is retired, and the
-  // buyer test now pictures the North Star reader (relevance-reader.test.ts).
+  // The commercial leader who might hire him for thirty days was retired on
+  // 2026-11-26, and the creative-industries reader that replaced it widened on
+  // 2026-12-04. Ruling (Krish, 2026-12-04): sliders replace the bans; the
+  // reader is business leaders broadly, and one curation mix of bucket shares,
+  // set by him and versioned, steers every stage (relevance-reader.test.ts).
   it('names who the reader is and what they are deciding', async () => {
     const { classifyRelevance } = await load()
     await classifyRelevance([{ id: '1', title: 'x' }], { apiKey: 'k' })
     const system: string = sent[0].system
     expect(system).toContain('not_interesting')
-    expect(system).toContain('makes the calls or makes the work in the creative, arts, music, entertainment, media or sports industries')
-    expect(system).toContain('makes the work, prices it, licenses it, gets paid for it, hires for it or builds with AI')
+    expect(system).toContain('The reader is a business leader in any sector')
+    expect(system).toContain('prices, spends, invests, competes, organises their people or builds with AI')
+    expect(system).toContain('Never mark an item not_interesting for its topic')
+    expect(system).not.toContain('creative, arts, music, entertainment, media or sports industries')
     expect(system).not.toContain('commercial leader')
     expect(system).not.toContain('thirty days')
   })
@@ -63,6 +67,10 @@ describe('the buyer test reaches the model', () => {
     // and this is the one criterion nothing else in the system holds.
     expect(system).toContain('commercial, positive, and visionary')
     expect(system).toContain('crappy unimportant one off news items')
+    // The topic half of his 2026-09-09 quote (governance, risk, safety) is the
+    // policy bucket's job since 2026-12-04, so it is no longer quoted to the
+    // classifier as a reason to refuse.
+    expect(system).not.toContain('governance, risk, safety')
   })
 
   it('offers the new verdict in the response schema it asks for', async () => {
@@ -72,34 +80,46 @@ describe('the buyer test reaches the model', () => {
   })
 })
 
-// Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors
-// (media, entertainment, content, arts, music, creator tech, with the economics
-// of AI inside them) and not governance, regulation, security or data breaches.
-describe('the creative beat reaches the model', () => {
-  it('no longer keeps AI regulation and governance', async () => {
-    const { classifyRelevance } = await load()
-    await classifyRelevance([{ id: '1', title: 'x' }], { apiKey: 'k' })
-    const system: string = sent[0].system
-    expect(system).not.toContain('OR AI regulation & governance')
-    expect(system).not.toContain('NOT AI governance')
-  })
-
-  it('mutes governance and security, even through an AI lens', async () => {
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and
+// versioned, steers every stage. From 2026-11-24 these tests held the opposite:
+// governance_regulation and security_breach muted even through an AI lens.
+// Those mutes are retired, because AI governance, regulation, security and
+// safety are the policy bucket of the mix, at 0 until he slides it up. The
+// filter keeps them and tags them; the mix decides at selection.
+describe('the filter bans no AI topic', () => {
+  it('no longer mutes governance or security, and keeps an AI story in any of them', async () => {
     const { classifyRelevance, DEFAULT_MUTED_VERTICALS } = await load()
-    expect(DEFAULT_MUTED_VERTICALS).toContain('governance_regulation')
-    expect(DEFAULT_MUTED_VERTICALS).toContain('security_breach')
+    expect(DEFAULT_MUTED_VERTICALS).not.toContain('governance_regulation')
+    expect(DEFAULT_MUTED_VERTICALS).not.toContain('security_breach')
     await classifyRelevance([{ id: '1', title: 'x' }], { apiKey: 'k' })
     const system: string = sent[0].system
-    expect(system).toContain('governance_regulation')
-    expect(system).toContain('security_breach')
-    expect(system).toContain('off_vertical even when the story is about AI')
+    expect(system).not.toContain('governance_regulation')
+    expect(system).not.toContain('security_breach')
+    expect(system).not.toContain('off_vertical even when the story is about AI')
+    expect(system).toContain('AI governance, regulation, security and safety stories are kept like any other AI story')
   })
 
-  it('keeps media, entertainment, arts, music, sports and creator tech, their economics included', async () => {
+  it('keeps every sector in bounds, the creative industries among them', async () => {
     const { classifyRelevance } = await load()
     await classifyRelevance([{ id: '1', title: 'x' }], { apiKey: 'k' })
     const system: string = sent[0].system
-    expect(system).toContain('AI in media, entertainment, arts, music, sports and creator tech, including their economics')
+    expect(system).toContain('Every sector is in bounds')
+    expect(system).toContain('media, entertainment and sport')
+    expect(system).toContain('never a reason to refuse it')
+  })
+
+  it('returns the bucket and sectors of the one classifier on every verdict, failed calls included', async () => {
+    const { classifyRelevance } = await load()
+    reply = answer([{ id: '1', verdict: 'keep', confidence: 0.9 }])
+    const [kept] = await classifyRelevance([{ id: '1', title: 'Regulators fine AI firm over privacy violations' }], { apiKey: 'k' })
+    expect(kept.bucket).toBe('policy')
+    expect(Array.isArray(kept.sectors)).toBe(true)
+    vi.stubGlobal('fetch', async () => { throw new Error('network down') })
+    const [failed] = await classifyRelevance([{ id: '1', title: 'Record labels price AI licences per song' }], { apiKey: 'k' })
+    expect(failed.rationale).toBe('classifier_error_kept')
+    expect(failed.bucket).toBe('investors')
+    expect(failed.sectors).toContain('music')
   })
 })
 

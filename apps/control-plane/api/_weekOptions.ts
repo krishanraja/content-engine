@@ -8,11 +8,19 @@
 // (control-center src/lib/weekPlan.ts, reading the live rows) shows them, best
 // first, until he picks. Nothing here picks or schedules: a pick is his press.
 
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { readMix } from './_curationMix.js'
+
 /** covers: the Sunday gather's must_cover ids this option answers (Inspiration cards he routed, his words), as on the
  *  board idea it came from. Kept on the piece as meta.covers (by week_start), so the card a picked piece answers is known for good
  *  (inspiration_card_pieces, migration 20261114090000; krishanraja/inspirationhouse docs/TWO_WAY.md, step 3). */
 export interface WeekOptionInput { id: string; rank: number; pitch: string; why_now: string; recommended?: boolean; covers?: string[]; inspiration_action?: string }
-export interface WeekOptionMeta { week_start: string; series: string; rank: number; pitch: string; why_now: string; recommended: boolean; by: string; at: string; inspiration_action?: string }
+/** curation_version: the curation mix version in force when the option was written (_curation.ts readMix; Ruling,
+ *  Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket
+ *  shares, set by him and versioned, steers every stage). The board shows the mix a week was made under from it (view
+ *  contract 1.39.0, board/_mix.ts readWeekMix). Absent when the mix could not be read: an unread mix is unknown, never
+ *  stamped as the defaults. */
+export interface WeekOptionMeta { week_start: string; series: string; rank: number; pitch: string; why_now: string; recommended: boolean; by: string; at: string; inspiration_action?: string; curation_version?: number }
 
 const YMD = /^\d{4}-\d{2}-\d{2}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -101,4 +109,15 @@ export function mergeCovers(held: unknown, weekStart: string, more: string[] | u
   }
   if (more?.length) before[weekStart] = [...new Set([...(before[weekStart] ?? []), ...more])]
   return Object.keys(before).length ? before : null
+}
+
+/** The curation mix version in force for the Sunday board (publication), or null when the ledger cannot be read. Every
+ *  option POST /api/week/options writes carries it as meta.week_option.curation_version. */
+export async function mixVersionInForce(db: Pick<SupabaseClient, 'from'>): Promise<number | null> {
+  try { return (await readMix(db as SupabaseClient, 'publication')).version } catch { return null }
+}
+
+/** One option's week_option, stamped with the mix version when it is known. */
+export function stampOption(option: WeekOptionMeta, version: number | null): WeekOptionMeta {
+  return version === null ? option : { ...option, curation_version: version }
 }

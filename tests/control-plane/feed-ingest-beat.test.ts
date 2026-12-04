@@ -1,13 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-// feed/ingest and the beat (Ruling, Krish, 2026-11-24: the engine brings stories
-// in his focus sectors and not governance, regulation, security or data
-// breaches). The CTRL pool files every story in one of nine lanes, two of them
-// governance and security; a story in either lane with no focus-sector angle in
-// its headline is dropped as off_beat, and lands in trend_observations with that
-// reason like every other drop. A copyright or licensing story in a creative
-// sector, which the pool files under governance, stays on the beat. The database, the pool and the archive are fakes that
-// record what they are handed. Every headline is invented.
+// feed/ingest and the beat. Ruling (Krish, 2026-12-04): sliders replace the
+// bans; the reader is business leaders broadly, and one curation mix of bucket
+// shares, set by him and versioned, steers every stage.
+//
+// From 2026-11-24 this file proved that a story in the CTRL pool's governance
+// or security lane, or with an avoid-list headline, was dropped at intake as
+// off_beat. Those tests change meaning here on purpose: intake stays broad, so
+// nothing is dropped for its topic, and every inserted row is tagged once with
+// its curation bucket and sectors (meta.curation) for the board, the off days
+// and the edition to fill to his shares. A policy story lands tagged policy;
+// with policy at 0 it never takes a slot. What still drops at intake is a
+// duplicate, and a story the relevance filter is confident has no AI angle.
+// The database, the pool and the archive are fakes that record what they are
+// handed. Every headline is invented.
 
 type Row = Record<string, any>
 const inserted: Row[] = []
@@ -71,47 +77,48 @@ beforeEach(() => {
   delete process.env.ANTHROPIC_API_KEY
 })
 
-describe('feed/ingest drops the pool lanes that are off the beat', () => {
-  it('drops a governance or security story with no focus-sector angle as off_beat', async () => {
+describe('feed/ingest keeps every topic and tags it', () => {
+  it('drops no governance, security, regulation or enterprise story for its topic', async () => {
     pool = [
-      // Headlines with no avoid word and no event word: the headline gate would
-      // keep them, so the lane alone drops them.
       story('New AI oversight board formed', 'governance', 1),
       story('Banks weigh AI fraud costs per customer', 'security', 2),
-      story('Artist releases AI album', 'product', 3),
-      story('Label partners with Suno', 'economics', 4),
+      story('EU AI Act vote', 'model', 3),
+      story('Regulators fine AI firm over privacy violations', null, 4),
+      story('Enterprise rolls out Copilot to staff', 'org', 5),
+      story('Artist releases AI album', 'product', 6),
     ]
     const r = await run()
     expect(r.status).toBe(200)
-    expect(r.body.off_beat).toBe(2)
-    expect(inserted.map(x => x.idea)).toEqual(['Artist releases AI album', 'Label partners with Suno'])
-    const dropped = observed.filter(o => !o.surfaced)
-    expect(dropped.map(o => [o.category, o.dropReason])).toEqual([['governance', 'off_beat'], ['security', 'off_beat']])
+    expect(r.body.off_beat).toBeUndefined()
+    expect(inserted.map(x => x.idea)).toEqual(pool.map(p => p.headline))
+    expect(observed.every(o => o.surfaced && o.dropReason === null)).toBe(true)
   })
 
-  it('keeps a focus-sector story the pool filed under governance or security', async () => {
+  it('tags every inserted row with its curation bucket, sectors and rev', async () => {
+    const { CURATION_REV } = await import('../../apps/control-plane/api/_curationMix.js')
     pool = [
-      // Licensing is the money of creative work: the pool files it under
-      // governance, and the beat keeps it.
-      story('Record labels price AI licences per song', 'governance', 1),
-      story('Studio royalties rise as AI dubbing spreads', 'security', 2),
-      // A focus word does not rescue an avoid-list headline: the gate still reads it.
-      story('Music streaming data breach exposes 2m users', 'security', 3),
+      story('Regulators fine AI firm over privacy violations', 'governance', 1),
+      story('Record labels price AI licences per song', 'economics', 2),
+      story('Mistral raises $640M Series C', 'economics', 3),
     ]
     const r = await run()
-    expect(r.body.off_beat).toBe(1)
-    expect(inserted.map(x => x.idea)).toEqual(['Record labels price AI licences per song', 'Studio royalties rise as AI dubbing spreads'])
+    const tags = inserted.map(x => x.meta.curation)
+    expect(tags.map(t => t.bucket)).toEqual(['policy', 'investors', 'investors'])
+    expect(tags[1].sectors).toContain('music')
+    for (const t of tags) {
+      expect(t.rev).toBe(CURATION_REV)
+      expect(t.by).toBe('rules')
+      expect(typeof t.classified_at).toBe('string')
+    }
+    // The pool's own reading stays beside the tag; the tag never replaces meta.
+    expect(inserted[0].meta.pool.category).toBe('governance')
+    expect(r.body.by_bucket).toEqual({ policy: 1, investors: 2 })
   })
 
-  it('still reads the headline in every other lane', async () => {
-    pool = [
-      story('EU AI Act vote', 'model', 5),
-      story('Data breach at AI firm', null, 6),
-      story('Enterprise rolls out Copilot to staff', 'org', 7),
-    ]
-    const r = await run()
-    expect(r.body.off_beat).toBe(3)
-    expect(inserted).toHaveLength(0)
-    expect(observed.every(o => o.dropReason === 'off_beat')).toBe(true)
+  it('still drops a duplicate', async () => {
+    pool = [story('Label partners with Suno', 'economics', 7), { ...story('Label partners with Suno', 'economics', 8), url: 'https://example.com/7' }]
+    await run()
+    expect(inserted).toHaveLength(1)
+    expect(observed.filter(o => !o.surfaced).map(o => o.dropReason)).toEqual(['duplicate'])
   })
 })

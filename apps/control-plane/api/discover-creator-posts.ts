@@ -8,7 +8,8 @@ import { postHash, verbatimCheck } from './_creatorFingerprint.js'
 import { extractCreatorMoves, knownPillar, type CreatorYieldRow, type CreatorPost, type CreatorMove } from './_creatorMoves.js'
 import { checkDuplicate } from './_dedup.js'
 import { canonicalUrl } from './_text.js'
-import { onTeardownBeat } from './_beat.js'
+import { moneyMechanism } from './_beat.js'
+import { classify, metaTag } from './_curationMix.js'
 import { loadConfig } from './_content.js'
 import { withContentRun } from './_runs.js'
 
@@ -25,7 +26,7 @@ import { withContentRun } from './_runs.js'
 //
 // Anti-flood, in order: the open-card governor (skip the run when >=
 // OPEN_GOVERNOR live creator_move cards are still undecided), per-run insert
-// cap, brand-fit + beat + novelty gates, the partial unique index on live
+// cap, brand-fit + series-fit + novelty gates, the partial unique index on live
 // source_url (re-runs cannot duplicate), and the triage deck downstream.
 //
 // Honest-by-construction like the radar: every gate is counted in the
@@ -228,7 +229,13 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       if ((m.brand_fit_score ?? 0) < minBrandFit) { bump(dropped, 'low_fit'); continue }
       if (m.confidence != null && m.confidence < 0.5) { bump(dropped, 'low_confidence'); continue } // the capture contract: confidence >= 0.5 to insert
       if (!m.lane_slot) { bump(dropped, 'off_channel'); continue }
-      if (m.lane_slot === 'money_of_ai' && !onTeardownBeat(m.idea, m.thesis)) { bump(dropped, 'off_beat'); continue }
+      // The Follow the money series' fit, not a topic ban: a move slotted to
+      // money_of_ai must name a money, labour or market mechanism ("the event
+      // is never the story"). Ruling (Krish, 2026-12-04): sliders replace the
+      // bans; the reader is business leaders broadly, and one curation mix of
+      // bucket shares, set by him and versioned, steers every stage. So no move
+      // is dropped for its topic here; each kept row is tagged below.
+      if (m.lane_slot === 'money_of_ai' && !moneyMechanism(m.idea, m.thesis)) { bump(dropped, 'no_money_mechanism'); continue }
       // The premise of taking inspiration from a named creator is that the MOVE
       // transfers and the wording does not. Until now that line was held by a
       // prompt asking a model not to paraphrase, which is not a control. This
@@ -292,6 +299,8 @@ async function handler(req: VercelRequest, res: VercelResponse) {
           temporal_class: temporal,
           source_label: post.creator.name,
           generated_by: 'creator_scout',
+          // Tagged once at insert with the one classifier (_curation.ts).
+          curation: metaTag(classify({ title: m.idea, body: m.thesis })),
         },
       })
       if (error) {

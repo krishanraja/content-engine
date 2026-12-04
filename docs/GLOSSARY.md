@@ -241,24 +241,62 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 
 ## The story engine and the production cycle (branch `story/engine-v5`)
 
-- **The reader (v5).** The people who make the calls or make the work in the
-  creative, arts, music, entertainment, media and sports industries, reading on
-  what AI is doing to how their work makes money. The approved North Star line is
-  in `docs/NORTH_STAR.md`; the row every reader of it reads is `config/beat.json`
-  `reader` (`audience_short`, `about`, `keep_line`, `media_line`, `buyer_test`).
-  The old reader, a commercial leader who might hire Krish, is retired for this
-  publication.
-- **The beat.** `config/beat.json`: the focus sectors (sports among them since
-  25 Nov), the avoid list, the economics keywords and the off-day worlds
-  (`offdays`). A topic on the avoid list with no focus angle is `off_beat`.
+- **The reader.** Business leaders broadly, in any sector (Ruling, Krish,
+  2026-12-04: sliders replace the bans; the reader is business leaders broadly,
+  and one curation mix of bucket shares, set by him and versioned, steers every
+  stage). The row every reader of it reads is `config/beat.json` `reader`
+  (`audience_short`, `about`, `intro`, `keep_line`, `buyer_test`). The creative
+  industries reader of 26 Nov and the consultancy buyer before it are retired
+  for this publication; `docs/NORTH_STAR.md` still states the 26 Nov reader
+  until Krish changes it.
+- **The beat.** `config/beat.json`: the reader, the tone, the off-day lines
+  (`offdays`), the model piece and the economics keywords. It refuses no topic
+  since 4 Dec 2026: the avoid list, the enterprise rule and the focus sectors
+  are retired, and their words are bucket cues in the curation mix.
+- **Curation mix, the mix.** His shares of the ideas board across the eight
+  buckets, and the sectors he wants lifted, set with the sliders in Control
+  Centre's Content tab, Settings. It steers selection only (the Sunday hero
+  options, the off days' fit, the weekly edition's news); intake stays broad.
+  The module is `api/_curationMix.ts` (`readMix`, `saveMix`, `fill`; not
+  `api/_curation.ts`, which is `curationBlock`, the sources on file a draft is
+  written from). The Sunday run reads it from the production engine with
+  `ENGINE_OPERATOR_TOKEN` (`curation.read_mix`). `docs/CONTENT_ENGINE.md`, "The
+  curation mix".
+- **Bucket.** One of the eight kinds of story in `config/curation-mix.json`
+  `buckets`: Economics & macro, Investors & monetisation, What it means for
+  leaders, Practical advice & tips, Capabilities, models & tools, Technical
+  trends & movements, Creativity & creative industries, and Policy, regulation
+  & safety. Every idea is in one, by the one classifier
+  (`api/_curationMix.ts`, `scripts/post-pack/curation.py`), never by hand. A
+  bucket at 0 is what a ban used to be.
+- **Sector.** Where a story sits (music, film and TV, finance, health and the
+  rest of `config/curation-mix.json` `sectors`); an idea may name any number. A
+  sector he emphasises adds a small lift (`selection.sector_bonus`, 0.5) to a
+  candidate's rank inside its bucket, never across buckets, and never lifts a
+  story's fit.
+- **Decisive cue.** A cue in a bucket's `decisive` list (today the policy
+  bucket's: safety, breaches, hacks and the like). In the title it settles the
+  bucket outright, so a breach or safety story is policy even when model or
+  money words ride along; in the body it counts as an ordinary cue.
+- **Curation tag.** `meta.curation` on an idea: `{bucket, sectors, rev, by,
+  classified_at}`, written once at capture or ingest and by the daily sweep
+  (`/api/curation/sweep`) for any idea untagged or tagged under an older `rev`.
+- **Mix version.** One save of the mix in the append-only ledger
+  `curation_mix_versions`, dated and his (`decided_by` Krish); version 0 is the
+  defaults in `config/curation-mix.json`. Going back is a new save of an old
+  version. Every Sunday option is stamped with the version in force
+  (`meta.week_option.curation_version`), and the board view's `mix` says which
+  version the week was made under.
 - **Story engine.** The three stages every Sunday option passes before the board:
   the floor, the blind score and close calls (`docs/SYSTEM_MAP.md`, "The story
   engine").
 - **Story floor.** `scripts/post-pack/story_floor.py`: the only code that reads
   his rejections; it answers pass or refused with reasons, never a number. His
-  taste is a floor only (Ruling, Krish, 2026-11-26).
+  taste is a floor only (Ruling, Krish, 2026-11-26). It also reads the mix for
+  one check: from the 7 Dec board a candidate in a bucket at 0 is refused
+  (`off_mix`).
 - **Story score.** `scripts/post-pack/story_score.py` over `config/story-score.json`
-  (`story-score/1`): anchored 0 to 10 axes weighted per content type to a total
+  (`story-score/2` from 7 Dec 2026, `story-score/1` before it): anchored 0 to 10
   out of 100, with hard floors per type. It orders the open days; it never
   reads picks, taste, cues, why_here or verdicts.
 - **Blind view.** `blind_view()`: the only shape in which the scorer sees an
@@ -278,11 +316,15 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 - **Wildcard.** On every Monday, Wednesday and Friday, at least one option that
   is completely divergent, strange, obscure or unexpected, labelled "Wildcard: ",
   scored as its own type and checked for distance (Ruling, Krish, 2026-11-26).
-- **Gate codes `story`, `story_floor`, `wildcard`, `off_beat`, `carousel_format`,
-  `touch`.** What `board_feed.py gate` refuses a board on from the rubric's
-  `from` date: a missing or out-of-order score, a floored option on the board, a
-  hero day with no checked wildcard, an off-beat option, a carousel deck that
-  breaks the format, a required touch of the cycle missing.
+- **Gate codes `story`, `story_floor`, `wildcard`, `off_beat`, `mix`,
+  `carousel_format`, `touch`.** What `board_feed.py gate` refuses a board on
+  (`story` and `story_floor` from the board of 30 Nov, `config/story-score.json`
+  `from`; `off_beat` and `mix` from the mix's `from`, the board of 7 Dec): a
+  missing or out-of-order score, a floored option on the board, a hero day
+  with no checked wildcard, an option in a curation bucket at 0 (`off_beat`, no longer a topic ban since 4 Dec 2026),
+  hero options that miss his bucket shares by more than
+  `selection.tolerance_slots` (`mix`), a carousel deck that breaks the format,
+  a required touch of the cycle missing.
 - **Blind proof.** The A/B test of the engine against the 16 and 23 Nov boards,
   frozen at a committed engine SHA before any paid call
   (`docs/plans/proofs/2026-11-26-story-engine-v5/PROTOCOL.md`).

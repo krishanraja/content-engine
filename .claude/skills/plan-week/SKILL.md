@@ -119,9 +119,9 @@ opinion of their own." Every idea passes six tests before it reaches him:
    calls back to the hook. An idea that cannot be chained is not ready.
 6. **One named thing, for a leader.** One concrete thing, its business stake next (ONE_CONCRETE_THING, FOR_THE_LEADER).
 
-**The beat** (Krish, 2026-11-24): creative sectors and the economics of AI in
-them, never governance or breaches. Rows: `config/beat.json` (read, never
-copy); his words, `off_beat` and `lens`: `references/beat.md`.
+**The mix** (Ruling, Krish, 2026-12-04: sliders replace the bans): the reader
+is business leaders broadly; his bucket shares (`config/curation-mix.json`,
+versioned) fill the board. Tag, shares, `off_beat`, `mix`: `references/beat.md`.
 
 **His asks.** Every card he typed words on in the 45 days before the week
 (`why_here`, a typed `why_like`, `would_do`), dismissed, style-only or
@@ -299,10 +299,10 @@ he ticks: `references/inspiration-piece.md`.
 2. Flesh out what Krish dropped in first: an idea of his is never ranked below
    an equal one of the engine's.
 3. For each publishing day, find at least four real options. Prefer existing
-   rows. At least one option a day is from a focus sector of the beat
-   (`config/beat.json`). Check each against the series mandate; Krish's ruling of 6 October
-   (fascinating and aspirational, never dull enterprise subjects); the beat
-   (on-beat sector, or refused); freshness
+   rows. Fill the days' slots from the mix in force (`references/beat.md`). Check
+   each against the series mandate; Krish's ruling of 6 October
+   (fascinating and aspirational, never dull); its bucket
+   (above 0 in the mix, or refused); freshness
    (the dated event is inside two weeks); overlap with what was published and
    with the other days; and whether its numbers can be sourced verbatim for
    the fact gate. Run an adversarial pass that tries to refute each option
@@ -340,8 +340,8 @@ he ticks: `references/inspiration-piece.md`.
    **The quality bar, before an idea reaches him** (Krish, 2026-10-24:
    "most importantly focus on improving your own work quality"). Each day's
    ideas are four different stories, never four angles on one headline.
-   Each one's `so_what` names what the reader (`config/beat.json`: who makes
-   the calls or the work) does differently on Monday morning; its hook is
+   Each one's `so_what` names what the reader (`config/beat.json`: business
+   leaders broadly) does differently on Monday morning; its hook is
    a specific, surprising, checked fact, never a category. At least one idea
    a day comes from his own words or his Inspiration House when either has
    anything that fits, and one is a wildcard the engine would not usually
@@ -373,7 +373,7 @@ he ticks: `references/inspiration-piece.md`.
    - *The reader test.* Say, in one plain sentence, what the reader
      (`config/beat.json` reader) can do or decide differently right away
      because of the idea, off days included. If you cannot, he marks it
-     curious-not-convinced (19 Oct, of the old reader: "I just can't figure
+     curious-not-convinced (19 Oct: "I just can't figure
      out how general business leaders would be helped immediately by
      knowing this"), so do not offer it.
    - *Simple first, then unpacked.* A concept idea opens with its plain
