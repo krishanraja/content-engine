@@ -13,6 +13,7 @@ Every word reads config/trend-tie.json. It lives apart from idea_checks.py, as l
 proof's frozen engine files (config/story-proof.json engine_files) are unchanged.
 """
 import json
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -93,3 +94,77 @@ def trend_findings(ideas, week, status=None, before=None, cfg=None):
             for p in problems(o, week, cfg):
                 say(f'off-{day}-{o.get("id")}', p)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The AI observatory's weekly reading, as plan-week's gather reads it (control-center src/lib/aiTrends.ts, protocol
+# 1.56.0, a directive's ai_trends). Momentum and counts only: calls are internal only and never reach content (Ruling,
+# Krish, 2026-12-03), so no call, claim, probability, Brier score, summary or note is kept, even from a full reading.
+# Context for finding the trend an option follows, never a trend's source: the gate above still wants a dated https page.
+#
+# Not read today. Control Center serves ai_trends only inside a growth engine's directive, and that GET is not read-only
+# (it ensures the directive and marks it picked up), so content-engine never fetches one and never borrows a growth
+# engine's bearer. The one proposal is a read-only ai_trends route on content-engine's own operator key; until Control
+# Center offers it, read_ai_trends answers not_read with that reason.
+
+AI_TRENDS_NOT_OFFERED = ('Control Center offers no read-only ai_trends route on content-engine\'s own operator key yet; '
+                         'a growth engine directive is never fetched for it (that GET marks the directive picked up)')
+CALL_COUNTS = ('open', 'due', 'resolved', 'not_checkable')
+SLUG = re.compile(r'^[a-z0-9][a-z0-9_.-]{0,80}$')
+DIRECTIONS = ('up', 'down')
+STAMP = re.compile(r'^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$')
+
+
+def _num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def _whole(v):
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+
+def _slug(v):
+    return v if isinstance(v, str) and SLUG.fullmatch(v) else None
+
+
+def ai_trends_counts(block):
+    """The ai_trends block reduced to momentum and counts: {status: ok, as_of, run_id, reported_at, domains, movers,
+    series, calls_count} or {status: none|not_read, reason}. Unknown is said, never an empty reading. Every kept value
+    is a number, a slug, a date or one of up/down, so no text from the reading can pass through."""
+    if not isinstance(block, dict):
+        return {'status': 'not_read', 'reason': 'no ai_trends block in the answer'}
+    if block.get('status') != 'ok':
+        return {'status': block.get('status') if block.get('status') in ('none', 'not_read') else 'not_read',
+                'reason': str(block.get('reason') or 'no reason given')[:160]}
+    r = block.get('reading')
+    if not isinstance(r, dict) or not _day(r.get('as_of')):
+        return {'status': 'not_read', 'reason': 'ai_trends said ok with no reading'}
+    domains = [{'domain': _slug(d.get('domain')), 'observations': _whole(d.get('observations')), 'momentum': _num(d.get('momentum'))}
+               for d in r.get('domains') or [] if isinstance(d, dict) and _slug(d.get('domain'))]
+    movers = [{'key': _slug(m.get('key')), 'domain': _slug(m.get('domain')),
+               'direction': m.get('direction') if m.get('direction') in DIRECTIONS else None, 'momentum': _num(m.get('momentum'))}
+              for m in r.get('movers') or [] if isinstance(m, dict) and _slug(m.get('key'))]
+    series = [{'series_key': _slug(s.get('series_key')), 'points': _whole(s.get('points')),
+               'last_observed_on': _day(s.get('last_observed_on')), 'momentum': _num(s.get('momentum'))}
+              for s in r.get('series') or [] if isinstance(s, dict) and _slug(s.get('series_key'))]
+    cs = r.get('calls_summary') if isinstance(r.get('calls_summary'), dict) else {}
+    at = block.get('reported_at')
+    return {'status': 'ok', 'as_of': _day(r['as_of']), 'run_id': _slug(block.get('run_id')),
+            'reported_at': at if isinstance(at, str) and STAMP.fullmatch(at) else None,
+            'domains': domains, 'movers': movers, 'series': series,
+            'calls_count': {k: cs[k] for k in CALL_COUNTS if _whole(cs.get(k)) is not None}}
+
+
+def _day(v):
+    try:
+        return date.fromisoformat(str(v)[:10]).isoformat() if v else None
+    except ValueError:
+        return None
+
+
+def read_ai_trends(fetch=None, environ=None):
+    """The reading for the gather. Not read until Control Center offers a read-only ai_trends route on content-engine's
+    own operator key: it answers not_read with the reason, calls nothing and borrows no bearer, so the gather goes on and
+    a thin context is said, never silent. fetch and environ are kept so the gather's call stays unchanged."""
+    del fetch, environ
+    return {'status': 'not_read', 'reason': AI_TRENDS_NOT_OFFERED}

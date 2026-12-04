@@ -364,7 +364,7 @@ def hub_source(wk, read, today=None):
     return {'read_from': read_from, 'items': items, 'trends': trends, 'skipped': skipped}
 
 
-def gather(week, call=None, out_dir=None, read=None):
+def gather(week, call=None, out_dir=None, read=None, ai=None):
     """(path written, summary lines). call: (method, path, body) -> (status, text), the engine key by default."""
     call = call or making._engine_call
     wk = monday(week).isoformat()
@@ -448,6 +448,10 @@ def gather(week, call=None, out_dir=None, read=None):
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
         'hub': hub_source(wk, read),
+        # The AI observatory's weekly reading, momentum and counts only (trend_tie.read_ai_trends; calls are internal only,
+        # Ruling, Krish, 2026-12-03): context for finding the trend an option follows, never its source. not_read with
+        # its reason when Control Center cannot be read.
+        'ai_trends': trend_tie.read_ai_trends(ai),
         # The curation mix in force, read once for the whole run (Ruling, Krish, 2026-12-04: sliders replace the bans; the
         # reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers
         # every stage). The gate holds no engine key, so it reads the mix from here; one the engine did not answer for
