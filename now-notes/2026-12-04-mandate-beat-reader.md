@@ -1,0 +1,3 @@
+Status: The mandate migration 20270101090200_mandate_beat_reader is applied (Krish's yes, 4 Dec): the THE BEAT clause of follow_the_money, under_the_hood and mind_the_gap names business leaders broadly and no longer bans governance, regulation, security or data breaches; each row still holds one THE BEAT clause and nothing else in the mandates changed. Every migration of the curation mix is now live.
+Next: Krish saves his first mix in Control Centre, Content, Settings before the Sunday run of 6 Dec.
+North Star check (2026-12-04): recalibration proposed. docs/NORTH_STAR.md still describes the creative-sector reader, and his 4 Dec ruling makes the reader business leaders broadly; only he can change it.
