@@ -40,14 +40,10 @@ how each section is written, the pictures and what to do when the week goes wron
 1. **Gather.** `python3 scripts/edition/edition.py gather --monday <Monday> --out docs/plans/<Monday>-week/edition/gathered.json`.
    It reads the engine's own routes and writes nothing to them: the week's live series pieces from their records (the
    board's view and each piece's record), Saturday's good-news stories, and the news candidates from the week's daily
-   hub editions (the items makeyourmindup.ai showed; the edition gathers nothing of its own), each under its head (one
-   of the hub's six rooms, or one of its three trend lanes, money, behaviour and technology: `config/weekly-edition.json`
-   `topic_heads.also`, read by `_edition.ts` `readHubWeek` from each day's `trends[].items`), inside the news window
-   (the seven days to Friday 12:00 New York), the same story once with its coverage, nothing left out for its topic.
-   Each candidate is tagged with its curation bucket and sectors; one in a bucket at 0 is left out (`off_mix`), and the
-   rest are filled by the mix's shares into `news_fill` (`edition.py` `fill_of`, `curation.fill`), with the mix itself
-   in `curation_mix` (its version, who set it, its shares and `source`). Say the counts, the hub days missing (`hub`),
-   what it left out, and the mix's version and source. When `send_holds` is true (no piece went live this
+   hub editions (the items makeyourmindup.ai showed; the edition gathers nothing of its own), each under its head,
+   inside the news window (the seven days to Friday 12:00 New York), the same story once with its coverage, nothing
+   left out for its topic, then filled by the curation mix (`references/curation-mix.md`, "Gather"). Say the counts,
+   the hub days missing (`hub`), what it left out (`off_mix`), and the mix's version and source (`curation_mix`). When `send_holds` is true (no piece went live this
    week), the edition holds: report `blocked` with "No piece went live this week, so the edition holds and waits for
    Krish." and stop. A week with one or two live pieces sends with what went live. In the earlier scheduled run
    (the prompt names it, `17 20 * * 5`) only: when `not_live` lists a day with a `piece_id` (a piece picked for this
@@ -68,10 +64,8 @@ how each section is written, the pictures and what to do when the week goes wron
    share above 0 in the mix in force (a bucket at 0 is what the avoid list used to be); it names one concrete thing (a
    company, a deal, a number, a product or a person); a business leader would decide, buy, say or do something
    differently for knowing it; and it is not one of the week's own pieces. The news then follows the mix's shares as
-   the gather filled them: draft it from `gathered.json` `news_fill` (`ids`, in that order, with `want`, `got` and
-   `short` per bucket), the best inside each bucket first by the hub's own reading (coverage, then the days that ran
-   it). An item whose primary source fails (step 4) is dropped and the next in its bucket taken. Say the mix's version
-   (`curation_mix`).
+   the gather filled them: draft it from `gathered.json` `news_fill` (`references/curation-mix.md`, "Drafting the
+   news").
 
 4. **Check every claim against its primary source, the same day**: the question's evidence, each number and each
    cluster item. The primary source is the company's own
