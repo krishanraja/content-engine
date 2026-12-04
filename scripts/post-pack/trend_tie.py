@@ -93,3 +93,71 @@ def trend_findings(ideas, week, status=None, before=None, cfg=None):
             for p in problems(o, week, cfg):
                 say(f'off-{day}-{o.get("id")}', p)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The AI observatory's weekly reading, as plan-week's gather reads it (control-center src/lib/aiTrends.ts, protocol
+# 1.56.0, a directive's ai_trends). Momentum and counts only: calls are internal only and never reach content (Ruling,
+# Krish, 2026-12-03), so no call, claim, probability, Brier score, summary or note is kept, even from a full reading.
+# Context for finding the trend an option follows, never a trend's source: the gate above still wants a dated https page.
+
+AI_TRENDS_ROUTE = '/api/growth/engines/{slug}/directive'
+AI_TRENDS_SLUG_ENV = 'CC_AI_TRENDS_ENGINE'  # the growth engine whose directive carries the reading
+AI_TRENDS_TOKEN_ENV = 'CC_AI_TRENDS_BEARER'  # that engine's own bearer; content-engine holds none today
+AI_TRENDS_SLUG = 'makeyourmindup'
+CALL_COUNTS = ('open', 'due', 'resolved', 'not_checkable')
+
+
+def _num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def ai_trends_counts(block):
+    """The ai_trends block reduced to momentum and counts: {status: ok, as_of, run_id, reported_at, domains, movers,
+    series, calls_count} or {status: none|not_read, reason}. Unknown is said, never an empty reading."""
+    if not isinstance(block, dict):
+        return {'status': 'not_read', 'reason': 'no ai_trends block in the answer'}
+    if block.get('status') != 'ok':
+        return {'status': block.get('status') if block.get('status') in ('none', 'not_read') else 'not_read',
+                'reason': str(block.get('reason') or 'no reason given')[:160]}
+    r = block.get('reading')
+    if not isinstance(r, dict) or not str(r.get('as_of') or ''):
+        return {'status': 'not_read', 'reason': 'ai_trends said ok with no reading'}
+    domains = [{'domain': d.get('domain'), 'observations': d.get('observations'), 'momentum': _num(d.get('momentum'))}
+               for d in r.get('domains') or [] if isinstance(d, dict) and d.get('domain')]
+    movers = [{'key': m.get('key'), 'domain': m.get('domain'), 'direction': m.get('direction'), 'momentum': _num(m.get('momentum'))}
+              for m in r.get('movers') or [] if isinstance(m, dict) and m.get('key')]
+    series = [{'series_key': s.get('series_key'), 'points': s.get('points'), 'last_observed_on': s.get('last_observed_on'),
+               'momentum': _num(s.get('momentum'))}
+              for s in r.get('series') or [] if isinstance(s, dict) and s.get('series_key')]
+    cs = r.get('calls_summary') if isinstance(r.get('calls_summary'), dict) else {}
+    return {'status': 'ok', 'as_of': str(r['as_of'])[:10], 'run_id': block.get('run_id'), 'reported_at': block.get('reported_at'),
+            'domains': domains, 'movers': movers, 'series': series,
+            'calls_count': {k: cs[k] for k in CALL_COUNTS if isinstance(cs.get(k), int) and not isinstance(cs.get(k), bool)}}
+
+
+def read_ai_trends(fetch=None, environ=None):
+    """The reading for the gather: fetch(path, token) -> the directive (a dict), injected in tests. With no bearer it is
+    not read, and says why, so the gather goes on and a thin context is said, never silent."""
+    import os
+    env = os.environ if environ is None else environ
+    token = env.get(AI_TRENDS_TOKEN_ENV) or ''
+    slug = env.get(AI_TRENDS_SLUG_ENV) or AI_TRENDS_SLUG
+    if not token:
+        return {'status': 'not_read', 'reason': f'no {AI_TRENDS_TOKEN_ENV} here: Control Center serves ai_trends only in a '
+                                                'growth engine directive, and content-engine holds no such bearer'}
+    path = AI_TRENDS_ROUTE.format(slug=slug)
+    try:
+        answer = (fetch or _get_directive)(path, token, env)
+    except Exception as error:  # noqa: BLE001  an unreachable route is a reason, never a failed gather
+        return {'status': 'not_read', 'reason': f'{path}: {type(error).__name__} {str(error)[:120]}'}
+    directive = answer.get('directive') if isinstance(answer, dict) and isinstance(answer.get('directive'), dict) else answer
+    return ai_trends_counts((directive or {}).get('ai_trends') if isinstance(directive, dict) else None)
+
+
+def _get_directive(path, token, env):
+    import urllib.request
+    origin = (env.get('CONTROL_CENTER_URL') or 'https://controlcenter.krishraja.com').rstrip('/')
+    req = urllib.request.Request(origin + path, headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read() or b'{}')

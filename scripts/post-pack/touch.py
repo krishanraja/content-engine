@@ -13,6 +13,13 @@ right moments of the production cycle, reading from them or informing them, in t
     python3 scripts/post-pack/touch.py check STAGE --week MONDAY [--piece ID]   exit 1 when a required touch is missing
     python3 scripts/post-pack/touch.py drain [--week MONDAY]                    send what was queued for Control Center
     python3 scripts/post-pack/touch.py list [STAGE]                             the registry, stage by stage
+    python3 scripts/post-pack/touch.py sweep --week MONDAY [--through STAGE]    not_run lines for the stages passed
+
+Every stage the week has passed shows on the log: running stage N first writes one not_run line for every registry row
+of an earlier stage that has no line at all this week (sweep), and running the last stage (Learn) sweeps every stage,
+itself included, after its own touches. So touches.jsonl shows ran or not_run for every row, every week. A not_run line
+never completes a required row (check reports it), and a later run of that stage writes over it in the check, which reads
+the last line.
 
 Connector touches (report_to_taste_engine, record_harness_observation, find_research, get_engine_instruction and its
 ack, get_engine_brief, reserve and settle_credit_spend) go through one JSON-RPC client to Control Center's
@@ -52,7 +59,8 @@ sys.path.insert(0, str(HERE.parent))
 
 CONFIG = ROOT / 'config' / 'cycle.json'
 OK = ('done', 'queued')
-STATUSES = ('done', 'queued', 'skipped', 'failed')
+STATUSES = ('done', 'queued', 'skipped', 'failed', 'not_run')
+LAST_STAGE = 10  # Learn: running it closes the week, so every stage is then passed
 SKIP_KINDS = ('not_applicable', 'not_given', 'not_served', 'refused', 'not_exposed')
 DIRECTIONS = ('read', 'inform')
 KINDS = ('script', 'gh', 'builtin', 'mcp', 'exists', 'manual')
@@ -501,7 +509,26 @@ class Runner:
     # -- a stage
     def run(self, stage, week, piece=None, sets=None, only=None):
         ctx = self.context(monday(week), piece, sets)
-        return [self.touch(r, ctx) for r in rows_of(stage, self.cfg) if not only or r['id'] in only]
+        self.sweep(ctx['week'], int(stage) - 1)
+        lines = [self.touch(r, ctx) for r in rows_of(stage, self.cfg) if not only or r['id'] in only]
+        if int(stage) >= LAST_STAGE and not only:
+            self.sweep(ctx['week'], int(stage))
+        return lines
+
+    # -- the stages a week passed
+    def sweep(self, week, through):
+        """One not_run line for every row of stages 0..through with no line at all on the week's log. Idempotent: a row
+        with any line (not_run included) is left alone. A dry run writes nothing."""
+        week = monday(week)
+        seen = {x.get('id') for x in read_jsonl(_log_file(week, self.plans))}
+        ctx = {'week': week}
+        out = []
+        for row in self.cfg['rows']:
+            if int(row['stage']) > int(through) or row['id'] in seen:
+                continue
+            out.append(self.log(row, ctx, 'not_run', f"stage {int(row['stage'])} passed this week with no touch from this row"))
+            seen.add(row['id'])
+        return out
 
     # -- drain
     def drain(self, week=None):
@@ -668,6 +695,11 @@ def main(argv=None, **inject):
     d = sub.add_parser('drain')
     d.add_argument('--week')
     d.add_argument('--plans')
+    sw = sub.add_parser('sweep')
+    sw.add_argument('--week', required=True)
+    sw.add_argument('--through', type=int, default=LAST_STAGE, help='the last stage passed (default: every stage)')
+    sw.add_argument('--plans')
+    sw.add_argument('--dry', action='store_true')
     li = sub.add_parser('list')
     li.add_argument('stage', nargs='?', type=int)
     a = ap.parse_args(argv)
@@ -684,6 +716,10 @@ def main(argv=None, **inject):
     if a.cmd == 'drain':
         code, _ = runner.drain(a.week)
         return code
+    if a.cmd == 'sweep':
+        if not runner.sweep(a.week, a.through):
+            out(f'every row of stages 0 to {a.through} has a line this week')
+        return 0
     if not any(s['id'] == a.stage for s in cfg['stages']):
         out(f'no stage {a.stage}')
         return 2

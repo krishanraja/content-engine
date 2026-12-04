@@ -154,8 +154,10 @@ class RunTest(Base):
         self.assertEqual(fakes.ghs, ['repos/krishanraja/makeyourmindup/contents/quality/panel/kill-list.v1.json'])
         self.assertEqual({x['id']: x['status'] for x in lines},
                          {'s1-research-find': 'queued', 's1-taste-floor': 'done', 's1-killlist-drift': 'done', 's1-divergent-record': 'done'})
-        self.assertEqual(len(self.log()), 4)
-        for x in self.log():
+        stage1 = [x for x in self.log() if x['stage'] == 1]
+        self.assertEqual(len(stage1), 4)
+        self.assertEqual({x['status'] for x in self.log() if x['stage'] == 0}, {'not_run'}, 'stage 0 was passed untouched')
+        for x in stage1:
             self.assertEqual(set(x) >= {'id', 'stage', 'system', 'direction', 'status', 'reason', 'ref', 'at'}, True)
 
     def test_the_repository_reads_take_the_newest_file(self):
@@ -331,6 +333,57 @@ class RunTest(Base):
         self.assertEqual((fakes.cmds, fakes.ghs, fakes.gets, fakes.posts), ([], [], [], []))
         self.assertEqual(self.log(), [])
         self.assertEqual(self.outbox(), [])
+
+
+class NotRunTest(Base):
+    """Every stage the week passed shows on the log: ran or not_run, for every registry row."""
+
+    def ids(self, stage=None):
+        return {r['id'] for r in self.cfg['rows'] if stage is None or int(r['stage']) == stage}
+
+    def test_running_a_stage_marks_every_untouched_row_of_the_earlier_stages(self):
+        self.runner(Fakes()).run(0, WEEK)
+        self.runner(Fakes()).run(4, WEEK, piece=PIECE)
+        by = {}
+        for x in self.log():
+            by.setdefault(x['id'], []).append(x['status'])
+        for rid in self.ids(1) | self.ids(2) | self.ids(3):
+            self.assertEqual(by.get(rid), ['not_run'], rid)
+        for rid in self.ids(0):
+            self.assertNotIn('not_run', by[rid], 'stage 0 ran, so it is not marked')
+        later = {r['id'] for r in self.cfg['rows'] if int(r['stage']) > 4}
+        self.assertFalse(later & set(by), 'a stage the week has not reached yet is never marked')
+
+    def test_the_last_stage_closes_the_week_and_every_row_has_a_line(self):
+        self.runner(Fakes()).run(touch.LAST_STAGE, WEEK)
+        self.assertEqual({x['id'] for x in self.log()}, self.ids(), 'every registry row: ran or not_run')
+        for x in self.log():
+            self.assertIn(x['status'], touch.STATUSES)
+            if x['status'] == 'not_run':
+                self.assertTrue(x['reason'].startswith(f"stage {x['stage']} passed"))
+
+    def test_sweep_is_idempotent_and_dry_writes_nothing(self):
+        self.runner(Fakes(), dry=True).sweep(WEEK, touch.LAST_STAGE)
+        self.assertEqual(self.log(), [])
+        self.runner(Fakes()).sweep(WEEK, 2)
+        first = len(self.log())
+        self.assertEqual(first, len(self.ids(0) | self.ids(1) | self.ids(2)))
+        self.assertEqual(self.runner(Fakes()).sweep(WEEK, 2), [])
+        self.assertEqual(len(self.log()), first)
+
+    def test_not_run_never_completes_a_required_row_and_a_later_run_does(self):
+        self.runner(Fakes()).sweep(WEEK, 0)
+        found = touch.check(0, WEEK, plans=self.plans, cfg=self.cfg)
+        self.assertIn('s0-cc-instruction', {f['ref'] for f in found})
+        self.assertTrue(any('is not_run' in f['line'] for f in found))
+        self.assertFalse(touch.satisfied({'status': 'not_run', 'reason': 'x', 'direction': 'inform'}))
+        self.runner(Fakes(), env={'CC_HARNESS_KEY': 'k'}).run(0, WEEK)
+        self.assertNotIn('s0-cc-instruction', {f['ref'] for f in touch.check(0, WEEK, plans=self.plans, cfg=self.cfg)})
+
+    def test_the_sweep_command(self):
+        code = touch.main(['sweep', '--week', WEEK, '--through', '1', '--plans', str(self.plans)], cfg=self.cfg, out=self.out.append)
+        self.assertEqual(code, 0)
+        self.assertEqual({x['id'] for x in self.log()}, self.ids(0) | self.ids(1))
 
 
 class CheckTest(Base):
