@@ -685,7 +685,7 @@ Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business lea
 bucket shares, set by him and versioned, steers every stage. The whole design, the eight buckets and the ledger are in
 `docs/CONTENT_ENGINE.md`, "The curation mix"; what the board does with it is here.
 
-- **Where he sets it.** Control Centre's Content tab, Settings: one slider a bucket, the sectors he wants first, a note,
+- **Where he sets it.** Control Centre's Content tab, Settings: one slider a bucket, the sectors he wants lifted, a note,
   and a preview of what those shares would put on a board of twelve before he saves (`POST /api/board/mix/preview`,
   which writes and spends nothing). Save is his alone (`POST /api/board/mix`, 403 `his_decision` for anyone else) and
   makes a new dated version; a save from a stale tab is refused (409 `stale_version`) rather than undoing a newer one.
@@ -701,8 +701,10 @@ bucket shares, set by him and versioned, steers every stage. The whole design, t
 - **On each idea.** Every idea on the ideas board carries its `bucket`, `bucket_label` (the slider's name) and
   `sectors`, read from the one tag (`meta.curation`); `bucket` is null when no cue of any bucket is in its words. Never
   set by hand.
-- **Outside the sliders.** The fact gate, primary sources, his rejection floor and the blind judges. The judges never
-  read the mix.
+- **Outside the sliders.** The fact gate, primary sources, his rejections (his presses, the kill list, the rejected
+  lines and the rejection-floor standards) and the blind judges. The judges never read the mix. The story floor does
+  read it for one check: from the 7 Dec board a candidate in a bucket at 0 is refused (`story_floor.offbeat_reasons`,
+  reason `off_mix`).
 
 ## The view's contract: add freely; never remove or rename a field
 

@@ -154,12 +154,12 @@ sectors, and drops only a story about another domain on its own terms with no AI
 regulation, security and safety are kept like any other AI story. The idea panel's `reader` and `buyer` judges take
 their question and rubric from the same row (`api/_judges/roster.ts`; same keys and eight scoring judges, so
 calibration still joins). `roster.ts` reads `config/beat.json` directly, never through `api/_beat.ts`, because
-`_beat.ts` reads the curation mix; the roster is `ROSTER_VERSION` `panel-v4`. The judges never read the mix (below). Before this ruling the reader was the creative, arts,
-music, entertainment, media and sports industries (from 2026-11-26), and before that a consultancy buyer; both are
-retired for this publication.
+`_beat.ts` reads the curation mix; the roster is `ROSTER_VERSION` `panel-v4`. The judges never read the mix (below).
+Before this ruling the reader was the creative, arts, music, entertainment, media and sports industries (from
+2026-11-26), and before that a consultancy buyer; both are retired for this publication.
 
 **The Sunday order is not this panel's.** The idea panel's scores (`judged_best` in `api/week/options.ts`) are an input
-the Sunday run may read; from the 7 Dec board the order of the week's options is the blind story score's
+the Sunday run may read; from the 30 Nov board the order of the week's options is the blind story score's
 (`scripts/post-pack/story_score.py`, `config/story-score.json`), after the story floor and the pre-pick whys probe
 (`docs/SYSTEM_MAP.md`, "The story engine"). His taste is a floor only and never ranks (Ruling, Krish, 2026-11-26).
 
@@ -187,16 +187,16 @@ education, professional services, industry, and business in general) say where a
 adds a small lift (`selection.sector_bonus`, 0.5) to a candidate's rank inside its bucket, never across buckets, and
 never lifts fit.
 
-**The tag.** One classifier, fixed rules and never a model: `api/_curationMix.ts` (`classify`, `tagOf`, `metaTag`,
-and the mix: `readMix`, `saveMix`, `fill`; renamed from `_curation.ts`, which is a different module, `curationBlock`,
-the sources on file a draft is written from) and its Python twin `scripts/post-pack/curation.py` (`classify`,
-`option_tag`, `read_mix`, `fill`), held to one fixture
-(`tests/fixtures/curation/classify.json`) by `tests/control-plane/curation.test.ts` and `tests/curation_test.py`. The
-tag is `meta.curation` (`{bucket, sectors, rev, by, classified_at}`), written by a jsonb merge through the RPC
-`content_ideas_tag_curation` (migration `20270101090100_curation_tag.sql`), never a whole-meta overwrite. Capture
-(`POST /api/content-ideas`) and the feed ingest tag at insert; the daily sweep (`/api/curation/sweep`, 13:20 UTC, job
-`curation_tag`) tags every idea of the last 30 days whose tag is missing or of an older `rev`. A rule change bumps
-`rev`, and the next sweep re-sorts what was tagged before. Nobody sets a bucket by hand.
+**The tag.** One classifier, fixed rules and never a model: `api/_curationMix.ts` (`classify`, `tagOf`, `metaTag`, and
+the mix: `readMix`, `saveMix`, `fill`; never `api/_curation.ts`, a different module, `curationBlock`, the sources on
+file a draft is written from) and its Python twin `scripts/post-pack/curation.py` (`classify`, `option_tag`,
+`read_mix`, `fill`), held to one fixture (`tests/fixtures/curation/classify.json`) by
+`tests/control-plane/curation.test.ts` and `tests/curation_test.py`. The tag is `meta.curation` (`{bucket, sectors,
+rev, by, classified_at}`), written by a jsonb merge through the RPC `content_ideas_tag_curation` (migration
+`20270101090100_curation_tag.sql`), never a whole-meta overwrite. Capture (`POST /api/content-ideas`) and the feed
+ingest tag at insert; the daily sweep (`/api/curation/sweep`, 13:20 UTC, job `curation_tag`) tags every idea of the
+last 30 days whose tag is missing or of an older `rev`. A rule change bumps `rev`, and the next sweep re-sorts what
+was tagged before. Nobody sets a bucket by hand.
 
 **Decisive cues.** A bucket may carry `decisive` cues beside its ordinary ones (today the policy bucket:
 `config/curation-mix.json` `buckets[policy].decisive`, the old safety and hack tier of `_beat.ts` as a tag rather than a
@@ -258,9 +258,9 @@ check start on 7 Dec.
 **What stays outside the sliders.** The fact gate, primary sources, his rejections (his presses, the kill list, the
 rejected lines and the rejection-floor standards) and the blind judges never move with the mix. The judges never read
 it: `scripts/check-judges.ts` fails a judge that reads the mix, `_curationMix`, `board/_mix` or `_beat` (which reads
-the mix), with a planted read in its own test. The story floor (`story_floor.py`) does read the mix for one check,
-from the 7 Dec board: a candidate in a bucket at 0 is refused (`off_mix`). The mix says how many of each kind reach
-the board; the judges say which are good.
+the mix), and plants such reads in its own run to prove it catches them. The story floor (`story_floor.py`) does read
+the mix for one check, from the 7 Dec board: a candidate in a bucket at 0 is refused (`off_mix`). The mix says how
+many of each kind reach the board; the judges say which are good.
 
 **How to add a bucket or a sector.** A pull request carrying his ruling adds the row to `config/curation-mix.json`
 (the id, label, what it holds, its cues, and its share in `defaults`; a sector's keywords), bumps `rev`, and adds
