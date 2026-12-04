@@ -20,6 +20,9 @@ The report (krish-clone's `clone gate` output, copied beside the piece as <ve di
       ]
     }
 
+krish-clone's own summary file, `gate-report.json` (`"format": "krish-clone.gate-report/1"`), is read as it is: its
+`gated` list carries the same file, sha256, verdict and reasons for every take, so it can be copied in unchanged.
+
 A take is matched by the sha256 of its bytes, never by its name. `verdict` may also be given as `"pass": true|false`. A
 take the report does not name is ungated: it is reported, not refused, so a report about other takes never blocks one.
 """
@@ -31,6 +34,7 @@ from pathlib import Path
 
 REPORT_FILE = 'clone-gate.json'
 SCHEMAS = ('krish-clone-gate/1',)
+KRISH_CLONE_FORMAT = 'krish-clone.gate-report/1'
 SHA = re.compile(r'^[0-9a-f]{64}$')
 
 
@@ -38,8 +42,13 @@ def load(path: str | Path) -> dict:
     """The report, checked: a known schema and every take with a sha256 and a pass or fail verdict."""
     path = Path(path)
     doc = json.loads(path.read_text(encoding='utf-8-sig'))
+    if isinstance(doc, dict) and doc.get('format') == KRISH_CLONE_FORMAT:
+        if not isinstance(doc.get('gated'), list):
+            raise ValueError(f'{path}: a {KRISH_CLONE_FORMAT} summary with no gated list; rerun `clone gate` with '
+                             'a krish-clone that writes each take\'s sha256')
+        doc = {**doc, 'schema': SCHEMAS[0], 'takes': doc['gated']}
     if not isinstance(doc, dict) or doc.get('schema') not in SCHEMAS:
-        raise ValueError(f"{path}: not a clone gate report (schema {', '.join(SCHEMAS)})")
+        raise ValueError(f"{path}: not a clone gate report (schema {', '.join(SCHEMAS)} or format {KRISH_CLONE_FORMAT})")
     takes = doc.get('takes')
     if not isinstance(takes, list):
         raise ValueError(f'{path}: takes must be a list')
