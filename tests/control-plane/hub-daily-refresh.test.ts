@@ -66,6 +66,10 @@ describe('the week carries forward', () => {
     const previous = [{ ...story('same', 'music', '2026-12-04') }, story('x', 'sport', '2026-12-04'), story('y', 'gaming', '2026-12-04')]
     expect(carryForward(previous, fresh, date, 1).map(s => s.id)).toEqual(['x'])
   })
+  it('never carries a story whose source or words are not English', () => {
+    const korean = { ...story('k', 'music', '2026-12-03'), source: '재경일보' }
+    expect(carryForward([korean, story('e', 'music', '2026-12-03')], [], date, 5).map(s => s.id)).toEqual(['e'])
+  })
   it('keeps a carried story\'s own date and its quotes', () => {
     const quoted = { ...story('q', 'art_design', '2026-12-03'), voices: [voice('One quote kept.'), voice('Another quote kept.')] }
     const [kept] = carryForward([quoted], [], date, 5)

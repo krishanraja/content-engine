@@ -18,7 +18,7 @@ const sports = keywordRegex([{ keywords: sources.sport_keywords }])
 const exceptions = keywordRegex([{ keywords: sources.sport_exceptions }], 'gi')
 const ENGLISH = /\b(?:the|and|of|to|in|for|is|on|with|its|that|from|by|as|at|are|has|will|new)\b/gi
 const FOREIGN = /\b(?:el|la|los|las|del|y|que|para|con|una|por|une|les|des|du|est|dans|und|der|die|das|mit|ist|il|di|della|che|per|não|uma|com|het|een|van)\b/gi
-const latinShare = (text: string) => {
+export const latinShare = (text: string) => {
   const letters = text.match(/\p{L}/gu) || []
   return letters.length ? letters.filter(l => /\p{Script=Latin}/u.test(l)).length / letters.length : 0
 }
