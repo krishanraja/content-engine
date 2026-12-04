@@ -107,12 +107,17 @@ class AiTrends(unittest.TestCase):
         for leak in ('claim', 'probability', 'Guidance', 'Spend', 'top model', 'guidance raised', 'soon'):
             self.assertNotIn(leak, text, leak)
 
-    def test_the_reader_is_off_until_a_read_only_route_on_its_own_key(self):
+    def test_the_reader_calls_only_its_own_read_only_route_on_its_own_key(self):
         calls = []
-        for env in ({}, {'CC_AI_TRENDS_BEARER': 'k', 'CC_AI_TRENDS_ENGINE': 'makeyourmindup'}):
-            got = trend_tie.read_ai_trends(lambda *a: calls.append(a) or {'directive': {'ai_trends': FULL}}, environ=env)
-            self.assertEqual(got['status'], 'not_read')
-            self.assertIn('read-only ai_trends route', got['reason'])
-        self.assertEqual(calls, [], 'no growth engine directive is ever fetched, with or without a bearer')
-        self.assertFalse(hasattr(trend_tie, 'AI_TRENDS_TOKEN_ENV'))
-        self.assertFalse(hasattr(trend_tie, '_get_directive'))
+        none = trend_tie.read_ai_trends(lambda *a: calls.append(a), environ={})
+        self.assertEqual(none['status'], 'not_read')
+        self.assertIn('ENGINE_OPERATOR_TOKEN', none['reason'])
+        self.assertEqual(calls, [], 'no key, no call')
+        got = trend_tie.read_ai_trends(lambda u, t: calls.append((u, t)) or (200, {'ok': True, 'ai_trends': FULL}),
+                                       environ={'ENGINE_OPERATOR_TOKEN': 'k'})
+        self.assertEqual(calls, [('https://controlcenter.krishraja.com/api/trends/content-engine', 'k')])
+        self.assertEqual(got, trend_tie.ai_trends_counts(FULL))
+        for status in (401, 403, 500, None):
+            bad = trend_tie.read_ai_trends(lambda u, t: (status, {}), environ={'ENGINE_OPERATOR_TOKEN': 'k'})
+            self.assertEqual(bad['status'], 'not_read')
+        self.assertFalse(hasattr(trend_tie, '_get_directive'), 'a growth engine directive is never fetched')

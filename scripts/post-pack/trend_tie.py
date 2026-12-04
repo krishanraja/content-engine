@@ -102,13 +102,15 @@ def trend_findings(ideas, week, status=None, before=None, cfg=None):
 # Krish, 2026-12-03), so no call, claim, probability, Brier score, summary or note is kept, even from a full reading.
 # Context for finding the trend an option follows, never a trend's source: the gate above still wants a dated https page.
 #
-# Not read today. Control Center serves ai_trends only inside a growth engine's directive, and that GET is not read-only
-# (it ensures the directive and marks it picked up), so content-engine never fetches one and never borrows a growth
-# engine's bearer. The one proposal is a read-only ai_trends route on content-engine's own operator key; until Control
-# Center offers it, read_ai_trends answers not_read with that reason.
+# Read from Control Center's read-only route on content-engine's own operator key (GET /api/trends/content-engine,
+# control-center api/trends/[caller].ts): one select, no directive ensured or marked, Cache-Control: no-store. A growth
+# engine's directive is never fetched and its bearer never borrowed. No key, a refusal or a network failure answers
+# not_read with the reason, so the gather goes on and a thin context is said, never silent.
 
-AI_TRENDS_NOT_OFFERED = ('Control Center offers no read-only ai_trends route on content-engine\'s own operator key yet; '
-                         'a growth engine directive is never fetched for it (that GET marks the directive picked up)')
+ORIGIN = 'https://controlcenter.krishraja.com'
+TOKEN_ENV = 'ENGINE_OPERATOR_TOKEN'
+CALLER = 'content-engine'
+
 CALL_COUNTS = ('open', 'due', 'resolved', 'not_checkable')
 SLUG = re.compile(r'^[a-z0-9][a-z0-9_.-]{0,80}$')
 DIRECTIONS = ('up', 'down')
@@ -162,9 +164,34 @@ def _day(v):
         return None
 
 
+def _get(url, token, timeout=30):
+    """(status, json) from a GET. Never raises for HTTP or network errors (status None when unreachable); never prints
+    the token."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, method='GET', headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read() or b'{}')
+        except ValueError:
+            return e.code, {}
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return None, {'error': type(e).__name__}
+
+
 def read_ai_trends(fetch=None, environ=None):
-    """The reading for the gather. Not read until Control Center offers a read-only ai_trends route on content-engine's
-    own operator key: it answers not_read with the reason, calls nothing and borrows no bearer, so the gather goes on and
-    a thin context is said, never silent. fetch and environ are kept so the gather's call stays unchanged."""
-    del fetch, environ
-    return {'status': 'not_read', 'reason': AI_TRENDS_NOT_OFFERED}
+    """The reading for the gather, from GET /api/trends/content-engine on the engine's own operator key, reduced to
+    momentum and counts by ai_trends_counts. fetch(url, token) -> (status, json) and environ are for tests."""
+    import os
+    env = os.environ if environ is None else environ
+    token = env.get(TOKEN_ENV) or ''
+    if not token:
+        return {'status': 'not_read', 'reason': f'no {TOKEN_ENV} in this run, so the trends route was not called'}
+    url = (env.get('CONTROL_CENTER_URL') or ORIGIN).rstrip('/') + '/api/trends/' + CALLER
+    status, body = (fetch or _get)(url, token)
+    if status != 200 or not isinstance(body, dict):
+        return {'status': 'not_read', 'reason': f'the trends route answered {status if status else "nothing (unreachable)"}'}
+    return ai_trends_counts(body.get('ai_trends'))
