@@ -48,11 +48,55 @@ const shape = z.object({
 })
 export function readSnapshot(payload: unknown): Snapshot | null {
   const result = shape.safeParse(payload)
-  if (!result.success) return null
+  if (!result.success) {
+    // Paths only, never content: the next invalid_snapshot names its field (4 Dec 2026: one failed without saying why).
+    console.warn('hub snapshot invalid at', result.error.issues.slice(0, 8).map(i => i.path.join('.') || '(root)').join(', '))
+    return null
+  }
   const s = result.data
   if (new Set(s.items.map(item => item.id)).size !== s.items.length || sectors.some(({key}) =>
     s.subsectors.find(r => r.key === key)?.story_count !== s.items.filter(i => i.subsector === key).length) ||
     Object.keys(stocks).some(symbol => !Object.hasOwn(s.ticker.stocks, symbol)) ||
     new Set((s.trends || []).map(t => t.key)).size !== (s.trends || []).length) return null
   return s as Snapshot
+}
+
+/** Where an issue sits, if it is inside an enrichment a story or the edition can do without. */
+function droppable(path: PropertyKey[]): PropertyKey[] | null {
+  const [top, a, b, c, d, e] = path
+  if (top === 'items' && typeof a === 'number' && (b === 'voices' || b === 'question' || b === 'lenses' || b === 'curation')) return [top, a, b]
+  if ((top === 'piece_voices' || top === 'piece_questions') && a !== undefined) return [top, a]
+  if (top === 'week_cards') return typeof a === 'number' ? [top, a] : [top]
+  if (top === 'trends' && typeof a === 'number' && b === 'items' && typeof c === 'number' && d === 'facts') return [top, a, b, c, d]
+  void e
+  return null
+}
+
+/**
+ * The edition with any broken enrichment taken out, so one bad comment, question, card or fact never sinks the day's
+ * stories (4 Dec 2026: the 06:00 edition was lost to invalid_snapshot). It removes only what failed, logs the path,
+ * never the words, and leaves everything the edition cannot do without for readSnapshot to judge.
+ */
+export function salvage<T>(snapshot: T): T {
+  const copy = structuredClone(snapshot) as any
+  for (let round = 0; round < 20; round++) {
+    const result = shape.safeParse(copy)
+    if (result.success) break
+    const drops = result.error.issues.map(i => droppable(i.path)).filter((p): p is PropertyKey[] => !!p)
+    if (!drops.length) break
+    // Remove array entries from the end first, so earlier indices stay true.
+    const seen = new Set<string>()
+    for (const path of drops.sort((x, y) => String(y.at(-1)).localeCompare(String(x.at(-1)), undefined, { numeric: true }))) {
+      const id = path.join('.')
+      if (seen.has(id)) continue
+      seen.add(id)
+      const parent = path.slice(0, -1).reduce((o: any, k) => o?.[k as any], copy)
+      const last = path.at(-1) as any
+      if (parent === undefined || parent === null) continue
+      if (Array.isArray(parent)) parent.splice(last, 1)
+      else delete parent[last]
+      console.warn('hub dropped', id)
+    }
+  }
+  return copy as T
 }

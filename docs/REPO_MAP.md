@@ -607,7 +607,7 @@ How a creator's post is identified, and how close to it Krish's version is
 
 ### `apps/control-plane/api/_curationMix.ts`
 
-_curation — the one classifier and the curation mix.
+_curationMix: the one classifier and the curation mix.
 
 - `interface Bucket`
 - `interface Sector`
@@ -4926,6 +4926,12 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function articleText(html: string)`
 - `async function readArticle(link: string)`
 
+### `apps/control-plane/lib/hub/carry.ts`
+
+- `const CARRY_DAYS`
+- `const PER_INDUSTRY`
+- `function carryForward(previous: Story[], fresh: Story[], date: string, room: number): Story[]`
+
 ### `apps/control-plane/lib/hub/editorial.ts`
 
 - `function outletCount(rows: Candidate[]): number`
@@ -4959,6 +4965,8 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Feed`
 - `type Candidate`
 - `const feeds: Feed[]`
+- `const latinShare = (text: string) =>`
+- `function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>)`
 - `function onBeat(row: Candidate)`
 - `function plain(html: string)`
 - `function webUrl(raw: string, base?: string)`
@@ -4998,6 +5006,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 ### `apps/control-plane/lib/hub/snapshot.ts`
 
 - `function readSnapshot(payload: unknown): Snapshot | null`
+- `function salvage<T>(snapshot: T): T`
 
 ### `apps/control-plane/lib/hub/store.ts`
 
@@ -5049,6 +5058,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `const STORIES_PER_RUN`
 - `const PIECES_PER_RUN`
 - `function fitComment(text: unknown, authorChannel: unknown, videoChannel: string): string | null`
+- `function keptVoices(voices: Voice[] | undefined): Voice[] | undefined`
 - `async function gather(query: string, since: string, key: string, read: Read): Promise<{ videos: Video[]; candidates: Ca…`
 - `const PICKER`
 - `const pickWithClaude: Pick`

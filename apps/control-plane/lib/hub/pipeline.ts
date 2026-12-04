@@ -1,9 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { guardOperatorOrCron } from '../../api/_auth.js'
 import { supabase } from '../../api/_supabase.js'
-import { readSnapshot } from './snapshot.js'
+import { readSnapshot, salvage } from './snapshot.js'
 import { latest, discover, markets, pieces, save } from './store.js'
-import { writeEdition, MIN_ITEMS } from './editorial.js'
+import { writeEdition, MIN_ITEMS, MAX_ITEMS } from './editorial.js'
+import { carryForward } from './carry.js'
 import { recordHub, type HubLedger } from './observe.js'
 import { announceEdition } from './announce.js'
 import { buildMarkets } from './markets.js'
@@ -53,14 +54,17 @@ export async function refresh(mode: Mode, now: number) {
     const { drafts, trends } = edition
     const funnel = 'funnel' in edition ? edition.funnel : undefined
     ledger = 'ledger' in edition ? edition.ledger : undefined
-    if (drafts.length < MIN_ITEMS) {
+    // A thin day still refreshes: the week's stories carry forward to fill each industry and reach MIN_ITEMS (carry.ts;
+    // Ruling, Krish, 2026-12-04). A day with no fresh story at all keeps the previous edition.
+    const carried = drafts.length ? carryForward(previous?.items ?? [], drafts.map(d => d.item), date, MAX_ITEMS - drafts.length) : []
+    if (!drafts.length || drafts.length + carried.length < MIN_ITEMS) {
       // Nothing is printed, so nothing on the record is surfaced: every candidate is kept, withdrawn (observe.ts).
       const record = ledger ? await recordHub(ledger, date, { withdraw: 'edition_thin' }) : null
       throw Object.assign(Error('insufficient_verified_stories'), { funnel: funnel && record ? { ...funnel, ...record } : funnel })
     }
     stages = funnel
     const wiki = wikiClient(now + 580_000)
-    const pictured = await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) })))
+    const pictured = [...await Promise.all(drafts.map(async (d,i) => ({ ...d.item, image: await chooseImage(d,i,wiki.image) }))), ...carried]
     // What people are saying: public comments on each story, word for word, picked by number (voices.ts).
     const items = await optional('voices', pictured,
       () => meterScope({ pieceId: null, runId: (OWN_ALLOWANCES.hub?.run_prefix ?? 'hub-edition-') + date }, () => storyVoices(pictured)))
@@ -88,6 +92,7 @@ export async function refresh(mode: Mode, now: number) {
         index: market?.indexes[key] ?? previous?.subsectors.find(s => s.key === key)?.index ?? fallback.indexes[key] })) }
   }
 
+  snapshot = salvage(snapshot)
   if (!readSnapshot(snapshot)) throw Error('invalid_snapshot')
   await save(snapshot,mode === 'prices' ? stored.revision : undefined)
   // The edition went out, so its record can say what was printed. It never fails the run; a failure is a count.

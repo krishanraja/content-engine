@@ -17,6 +17,20 @@ export const feeds: Feed[] = [...sources.trades, ...sectors.map(s => ({
 const aiWords = /\b(?:AI|artificial intelligence|machine learning|generative|ChatGPT|OpenAI|Anthropic|Gemini|LLMs?|chatbots?)\b/i
 const sports = keywordRegex([{ keywords: sources.sport_keywords }])
 const exceptions = keywordRegex([{ keywords: sources.sport_exceptions }], 'gi')
+const ENGLISH = /\b(?:the|and|of|to|in|for|is|on|with|its|that|from|by|as|at|are|has|will|new)\b/gi
+const FOREIGN = /\b(?:el|la|los|las|del|y|que|para|con|una|por|une|les|des|du|est|dans|und|der|die|das|mit|ist|il|di|della|che|per|não|uma|com|het|een|van)\b/gi
+export const latinShare = (text: string) => {
+  const letters = text.match(/\p{L}/gu) || []
+  return letters.length ? letters.filter(l => /\p{Script=Latin}/u.test(l)).length / letters.length : 0
+}
+/** English only (Krish, 2026-12-04: "non english language news feeding in"): the headline, summary and outlet name are in
+ *  Latin script, and the words are English rather than another Latin-script language. */
+export function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>) {
+  const text = (row.title || '') + ' ' + (row.summary || '')
+  if (latinShare(text) < 0.9 || (row.outlet && latinShare(row.outlet) < 0.9)) return false
+  const english = text.match(ENGLISH)?.length ?? 0, foreign = text.match(FOREIGN)?.length ?? 0
+  return !(foreign >= 3 && foreign > english)
+}
 // Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix
 // of bucket shares, set by him and versioned, steers every stage. So the hub drops nothing for its topic: the avoid list
 // is retired, and a sector row is kept when it is about AI or names any sector of the curation mix
@@ -24,6 +38,7 @@ const exceptions = keywordRegex([{ keywords: sources.sport_exceptions }], 'gi')
 // mix's call downstream.
 export function onBeat(row: Candidate) {
   const text = row.title + ' ' + row.summary
+  if (!inEnglish(row)) return false
   // A trend lane is about AI itself, so it needs AI words, not a sector.
   if (row.trend) return aiWords.test(text)
   // The sport false-positive exceptions ("sports car") come out before either sector test reads the text.

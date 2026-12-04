@@ -35,12 +35,12 @@ class Rubric(unittest.TestCase):
         self.axes = {a['id']: a for a in RUBRIC['axes']}
 
     def test_version_and_dates(self):
-        # Bumped by design: the fit axis reads the curation mix's buckets from the mix's own from board.
+        # Bumped by design: the fit axis reads the curation mix's buckets (rubric story-score/2). The gate still starts on
+        # the board of 30 Nov (ruling gate_from); the mix's own gate starts on the mix's from board, 7 Dec.
         # Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
         self.assertEqual(RUBRIC['rubric_version'], 'story-score/2')
         self.assertRegex(RUBRIC['from'], r'^20\d\d-\d\d-\d\d$')
-        self.assertEqual(RUBRIC['from'], '2026-12-07')
-        self.assertEqual(RUBRIC['from'], ic.curation.CONFIG['from'], 'the rubric and the mix start on the same board')
+        self.assertEqual((RUBRIC['from'], ic.curation.CONFIG['from']), ('2026-11-30', '2026-12-07'))
         self.assertIn('board of 30 Nov', RUBRIC['from_note'], 'story-score/1 held from the board of 30 Nov and is not re-judged')
 
     def test_axes_are_unique_and_anchored(self):

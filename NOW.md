@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-03
+as_of: 2026-12-04
 head: 8f55ee3
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,10 +32,12 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-03)
+## Where it is right now (as of 2026-12-04)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The first live "What people are saying" quotes (4 Dec, 15:00 UTC run) were four Korean comments under the Inkigayo story, and one piece quoted the same person twice. Comments must now be in English from a commenter with a Latin-script name, one quote a person, and the YouTube search asks for English videos; quotes already live are rechecked at every run, so the Korean ones clear at the next run. (2026-12-04)
+- The 4 Dec 06:00 edition was lost to one invalid_snapshot and the 08:30 retry printed nothing because only two stories passed, so the site kept 3 Dec's four stories with three industries empty and a source named in Korean. From now on one broken extra (a comment, question, card or fact) is taken out instead of sinking the edition, and the failing field is logged; a thin day refreshes with the week's stories carried forward, filling each industry up to two; candidates must be in English; and every industry has at least two trade feeds (26 in all). (2026-12-04)
 - At Krish's word ("redo c011, c063 and c064") the three weakest Creago board stills were rebuilt on Lorimer and recorded in `config/ve/style-samples.json` from "Style still - motion - creago-cNNN v2.jpg" in Inbox from My AI, each read back at its byte size; the first versions stay in the inbox (a Drive overwrite was refused). creago-c011 is now a dense cut-open studio with one violet voice ribbon; creago-c063 fills the frame with a mastering console; creago-c064 no longer states a verdict: matching tanks, unitless counters, ending on a question mark. (2026-12-03)
 - Creago runs on Lorimer (Krish, 2026-12-03: "this PC lorimer"), 1 of the plan's 3 computers; `creago.host` is "lorimer" and the 15 Creago styles are drawable (no `needs_host`). Each has a board still cut from a 6 s silent Creago render of a makeyourmindup idea, filed in Inbox from My AI as "Style still - motion - creago-cNNN.jpg", read back at its byte size and recorded in `config/ve/style-samples.json`. Weakest stills, first to redo on a Not this: creago-c011 (sparse boxes), creago-c063 (empty bottom third), creago-c064 (an invented "~130x" verdict, tagged illustrative). Renders skipped Creago's fresh film judge (`--no-judge`, board stills only) and studied few reference sheets. `creago_bank.py import` now writes LF (Lorimer is Windows), and `ve lab still --layer motion --module <id>` works as documented. The touch registry (`config/cycle.json`) has no Creago row, so these lab renders are logged only here. (2026-12-03)
 - Creago styles are in the motion bank. 15 curated Creago styles are ordinary motion entries with `renderer: "creago"` and a credit (`config/ve/creago-styles.json`, `scripts/ve/creago_bank.py`). The board lists them like any style, with a "Style after" credit line (view contract 1.38.0). They stay Coming soon, skipped by the ranking and refused by `ve lint`, until the Creago home computer is named in `config/ve/tools.json` (`creago.host`). Compile and cards carry the Creago id; the renderer accepts it. (2026-12-03)
@@ -52,11 +54,11 @@ Older lines: `docs/history/2026-12-03-NOW-moved-6.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-03): Krish hovers the 15 Creago styles on the board and presses Yes or Not this on each still.
+- Next (2026-12-04): read /api/hub/today after the 06:00 UTC run on 5 Dec: no non-English quote, a new edition_date, every industry filled.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
-- North Star check (2026-12-03): holds.
+- North Star check (2026-12-04): holds.
 
 ## Read next
 
