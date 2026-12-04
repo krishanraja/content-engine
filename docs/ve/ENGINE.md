@@ -79,9 +79,10 @@ shots <spec> [--dry-run]
 styles <spec> [--cut <cut>] [--top 3] [--points <a,b>] [--props <props>] [--scale <number>]
 proof <spec> --cut <cut> [--beat <id>] [--props <props>] [--assets-dir <assets>] [--scale <number>] [--no-qc]
 eyeline [<piece>] --media <take> (--backend maxine --maxine-copy <copy> [--maxine-eye] | --lens <receipt>) [--out <dir>] [--no-qc]
-ingest <piece> --take <id> --media <file> --aligner-a <name> --aligner-b <name> [--clock-a <json>] [--clock-b <json>]
+ingest <piece> --take <id> --media <file> --aligner-a <name> --aligner-b <name> [--clock-a <json>] [--clock-b <json>] [--gate-report <clone-gate.json>]
 conform <piece> --cut <cut> [--script <words.json>] [--takes <id> ...] [--crossfade-ms 20..40] [--render --assets-dir <assets> [--joins-reel]]
 said <piece> --take <id> --teleprompter <script.txt>
+coach <piece> --take <id> [--script <text or words.json>] [--recognizer auto|sherpa|whisper|record] [--model-dir <zipformer>] [--chunk-ms 100] [--labels <lines.json> | --against record]
 voice-ab <piece> --cut <cut> --assets-dir <assets> --at <s> [--seconds 10]
 sfx audition <piece> --cut <cut> --assets-dir <assets> --candidates <id> ... [--at-frame <n>] [--beat <id>] | approve --id <id> --words <his words> --on <date> --audition <sfx-audition.json> | stage --assets-dir <assets>
 brief <piece> [--cut <cut>] [--beat <id> ...] [--move <beat>=<move> ...] [--check <dir> --plate <id>]
@@ -131,6 +132,33 @@ Captions use exact Archivo-heavy widths, aspect geometry/swipe padding. Pages: 2
 SFX kits: `config/ve/sfx-kits/<audio.sfx_kit>.json`, names mapped to `{ "path": "sfx/name.wav", "gain_db": -6 }` under assets. Kits are absent today; referenced sounds are omitted/reported, as are unknown names in present kits. Compile writes `props.<cut>.json` and `compile.<cut>.json` in the piece's ve folder; report: lint clean, sfx_missing event ids, props_sha256. Non-empty sfx_missing blocks status. Never mark intended sounds silent to hide gaps. Staged spec assets with declared SHA-256 must match; mismatches name the asset/refuse render.
 
 Render transports string values as ASCII escapes, decoded for drawing. It measures AAC lag against the stem, corrects offsets >1 ms without re-encoding video, prints lag/residual, and fails if residual >1 ms. This does not replace QC. In Bash `. scripts/ve-env.sh` pins ffmpeg n8.1.2 and puts tesseract on PATH. QC --props supplies sync, joins, OCR, brand and cue inputs. Nothing goes before the hook on any cut (Ruling, Krish, 2026-11-12: "Nothing before the hook, ever. Remove the sting exception for good."), so QC's `opening` row (`velib/qc_opening.py`) passes only a file that holds exactly `durationFrames` frames whose first frames are none of the retired sting clips this machine holds, and fails props that carry a sting or an episode card (`qc.lead_frames` is 0). Missing OCR is not_run. Exit 0 means measured checks pass, possibly incomplete; require measured_pass and complete, then status exit 0.
+
+## New capabilities: the coach that listens and the clone gate (4 Dec 2026)
+
+Ruling (Krish, 2026-12-04): do all of the voice-fleet work and merge everything to main with updated docs. Both are tested
+on stand-in words and stand-in reports only; neither has heard a real take yet.
+
+- **`ve coach`, a teleprompter coach that listens (voice-fleet V03; `scripts/velib/coach.py`).** Teleprompter's VoiceGlide
+  already scrolls with his voice, so the coach adds only what it cannot: it replays a take a chunk at a time (100 ms, as
+  live) through a streaming recogniser, follows him line by line through the script he read (or the signed words), and
+  flags each line the moment he leaves it as `skipped` (under half its words said), `fumbled` (a restart, a hesitation,
+  or added words over a third of the line) or `drifting` (said, but under 85% of its words in order). It writes the take
+  log, `coach.<take>.json` and `.md`, bound to the media's and the script's sha256. Advisory only: conform never reads it
+  as a decision, it edits no cut, and Teleprompter is read only. The recognisers sit behind one interface: `sherpa`
+  (sherpa-onnx's streaming Zipformer transducer, an optional install, `pip install sherpa-onnx`, with `--model-dir`
+  holding tokens.txt and the encoder, decoder and joiner; hotwords from his lexicon), `whisper` (the listen pass's
+  faster-whisper, the fallback when sherpa-onnx is absent; not streaming, so its latency means nothing) and `record`
+  (the take record's own clock, free, the reference). The pass bar from V03's one-week test is measured with
+  `--labels` (a reviewer's list of the line numbers that truly went wrong) or `--against record`: recall at least 80%,
+  at most 1 false alarm a minute, real-time factor under 0.5. Next: replay three Inbox takes through sherpa in WSL on a
+  home computer and read the three numbers; done means a separate reviewer heard the takes.
+- **The clone gate's consumer (voice-fleet V02; `scripts/velib/clone_gate.py`).** krish-clone owns the judge (`clone
+  gate`, built there, on his home computer); this repository only reads its verdict. Copy its report beside the piece as
+  `<ve dir>/clone-gate.json` (schema `krish-clone-gate/1`: `takes[]` of `sha256`, `file`, `verdict` pass or fail,
+  `reasons`; the module's docstring has the shape). Then `ve ingest` refuses a take whose bytes it marks fail, and
+  `ve file` refuses a cut whose clone voice it marks fail (`filing.readiness`). A take the report does not name is
+  ungated and said so; with no report the gate is off. It never generates, regenerates or scores anything; a
+  regeneration still needs his yes and a credit booking (`ve voice clone`).
 
 ## New capabilities: the canvas, depth captions, a classy finish and an RVM matte (29 Nov 2026)
 
