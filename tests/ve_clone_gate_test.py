@@ -51,6 +51,24 @@ class CloneGateTest(unittest.TestCase):
             self.assertEqual(len(problems), 1)
             self.assertTrue(problems[0].startswith('clone gate:'))
 
+    def test_krish_clones_own_summary_is_read_unchanged(self):
+        summary = {'format': 'krish-clone.gate-report/1', 'mode': 'takes', 'takes': 2, 'passed': 1,
+                   'verdicts': {'vo-1.wav': 'fail', 'vo-2.wav': 'pass'},
+                   'gated': [{'file': 'vo-1.wav', 'sha256': BAD, 'verdict': 'fail', 'reasons': ['identity']},
+                             {'file': 'vo-2.wav', 'sha256': GOOD, 'verdict': 'pass', 'reasons': []}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / clone_gate.REPORT_FILE
+            path.write_text(json.dumps(summary))
+            loaded = clone_gate.find(tmp)
+            self.assertEqual(clone_gate.verdict(loaded, BAD)['reasons'], ['identity'])
+            self.assertEqual(clone_gate.verdict(loaded, GOOD)['verdict'], 'pass')
+            self.assertTrue(clone_gate.cut_problems(spec(BAD), 'short', tmp))
+            self.assertEqual(clone_gate.cut_problems(spec(GOOD), 'short', tmp), [])
+            del summary['gated']
+            path.write_text(json.dumps(summary))
+            with self.assertRaises(ValueError):
+                clone_gate.find(tmp)
+
     def test_a_malformed_report_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'r.json'

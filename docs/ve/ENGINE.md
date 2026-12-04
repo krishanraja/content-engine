@@ -155,7 +155,8 @@ on stand-in words and stand-in reports only; neither has heard a real take yet.
 - **The clone gate's consumer (voice-fleet V02; `scripts/velib/clone_gate.py`).** krish-clone owns the judge (`clone
   gate`, built there, on his home computer); this repository only reads its verdict. Copy its report beside the piece as
   `<ve dir>/clone-gate.json` (schema `krish-clone-gate/1`: `takes[]` of `sha256`, `file`, `verdict` pass or fail,
-  `reasons`; the module's docstring has the shape). Then `ve ingest` refuses a take whose bytes it marks fail, and
+  `reasons`; the module's docstring has the shape), or krish-clone's own `gate-report.json` unchanged (format
+  `krish-clone.gate-report/1`, read from its `gated` list). Then `ve ingest` refuses a take whose bytes it marks fail, and
   `ve file` refuses a cut whose clone voice it marks fail (`filing.readiness`). A take the report does not name is
   ungated and said so; with no report the gate is off. It never generates, regenerates or scores anything; a
   regeneration still needs his yes and a credit booking (`ve voice clone`).
