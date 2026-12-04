@@ -4869,6 +4869,12 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function articleText(html: string)`
 - `async function readArticle(link: string)`
 
+### `apps/control-plane/lib/hub/carry.ts`
+
+- `const CARRY_DAYS`
+- `const PER_INDUSTRY`
+- `function carryForward(previous: Story[], fresh: Story[], date: string, room: number): Story[]`
+
 ### `apps/control-plane/lib/hub/editorial.ts`
 
 - `function outletCount(rows: Candidate[]): number`
