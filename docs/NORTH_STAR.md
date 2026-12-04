@@ -162,27 +162,35 @@ The publication is **makeyourmindup** (Krish, 2026-09-25): hosted on Substack,
 with its cover page at makeyourmindup.ai. How it looks, sounds and moves on every
 surface is in `docs/CREATIVE_IDENTITY_UPGRADE.md`.
 
-Its North Star, and the reader it is written for (approved by Krish on
-2026-11-26, "I approve the lines"):
+Its North Star, and the reader it is written for (Ruling, Krish, 2026-12-04: "business leaders broadly, sliders
+replace the bans, go"; written into this file on his word that day, "Do both"):
+
+> By December 2027, makeyourmindup is the publication business leaders pay to read on what AI is doing to how their businesses make money. 50,000 people who make the calls read it, and the publication is worth owning on its own.
+
+That line is worded from his ruling, not approved word for word; his own words are quoted above. Only the reader
+widens. The engine's horizon, its number, the subchannels and their cadence above and below do not change. The face in
+Mindmake's own canon (the senior leader quoted above) stays Mindmake's; for this publication and everything the engine
+chooses, the reader is business leaders broadly, in every sector. The line is held as data in `config/beat.json` (its
+`reader` row), which the relevance filter (`apps/control-plane/api/_relevance.ts`), the reader and paying-reader (key
+buyer) judges (`apps/control-plane/api/_judges/roster.ts`, `panel-v4`) and the humour check
+(`scripts/post-pack/humour_check.py`) all read, so no prompt keeps its own copy.
+
+What the reader sees is set by the curation mix, not by any ban: eight buckets (economics, investors, what it means for
+leaders, practical advice, capabilities, technical trends, creativity, policy) whose shares Krish sets with sliders in
+Control Centre, Content, Settings, each save a dated version (`config/curation-mix.json`;
+`.agents/skills/plan-week/references/beat.md`). The mix decides how many of each kind of story reach the board; the
+judges decide which are good and never read it.
+
+The 26 Nov 2026 line it replaces (approved by Krish that day, "I approve the lines"), kept as history:
 
 > By December 2027, makeyourmindup is the publication the creative, arts, music, entertainment, media and sports industries pay to read on what AI is doing to how their work makes money. 50,000 people who make the calls or make the work read it, and the publication is worth owning on its own.
 
-Only the reader narrows. The engine's horizon, its number, the subchannels and
-their cadence above and below do not change. The face in Mindmake's own canon
-(the senior leader quoted above) stays Mindmake's; for this publication and
-everything the engine chooses, the reader is the people who make the calls or
-make the work in those industries. The line is held as data in
-`config/beat.json` (its `reader` row), which the relevance filter
-(`apps/control-plane/api/_relevance.ts`), the reader and paying-reader (key buyer) judges
-(`apps/control-plane/api/_judges/roster.ts`, `panel-v3`) and the humour check
-(`scripts/post-pack/humour_check.py`) all read, so no prompt keeps its own copy.
+### Why it exists, and what makes it different
 
-### Why it exists, why these industries, what makes it different
-
-(approved by Krish, 27 Nov 2026)
+(approved by Krish, 27 Nov 2026; the second line is history since his 4 Dec ruling widened the reader)
 
 - **Why it exists:** "makeyourmindup exists so the people who make the work, and the businesses around them, use AI rather than get used by it: what it lets them make, earn and express, and who gets paid."
-- **Why the creative industries:** "These industries run on creativity, and AI is changing how creative work makes money: who gets paid, what it costs, who wins the market. Our AI Music breakdown showed how much these readers want that explained."
+- **Why the creative industries** (history, 27 Nov to 4 Dec 2026): "These industries run on creativity, and AI is changing how creative work makes money: who gets paid, what it costs, who wins the market. Our AI Music breakdown showed how much these readers want that explained." Creativity and the creative industries are now one bucket of the mix, at the share he sets.
 - **What makes it different:** "We don't hand you a verdict. Every piece climbs five whys from one story to how the money moves, so you make your own mind up. Positive about what AI lets makers do, honest about who gets paid."
 
 Three subchannels, each with a standing question and a mandate that decides
