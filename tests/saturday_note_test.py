@@ -81,8 +81,10 @@ class SaturdayNoteTest(unittest.TestCase):
     def test_the_brief_shows_the_edition_and_the_rules(self):
         b = sn.brief(SAT, EDITION)
         for words in ('The labels start charging', 'Monday: who gets paid: The catalogue is the product', 'Between 30 and 140 words',
-                      'No prediction, odds or dated call', 'creative, arts, music'):
+                      'No prediction, odds or dated call', 'Business leaders broadly'):
             self.assertIn(words, b)
+        # The reader line changed by design: Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        self.assertNotIn('creative, arts, music', b)
 
     def test_the_cli_writes_the_note(self):
         with tempfile.TemporaryDirectory() as d:

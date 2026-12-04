@@ -274,7 +274,7 @@ export function buildProductionBrief(input: {
   const candidate = jsonRecord(route.candidate)
   const sourceUrls = uniqueUrls(candidate.source_urls, meta.sources, row.source_url)
   const thesis = normalizedText(row.thesis) || normalizedText(row.body).split(/\n\n+/)[0] || normalizedText(row.idea)
-  // The publication's reader (config/beat.json reader, Krish, 2026-11-26) unless the candidate names its own; the
+  // The publication's reader (config/beat.json reader, business leaders broadly since Krish's 2026-12-04 ruling) unless the candidate names its own; the
   // Built With AI subchannel keeps its own audience.
   const audience = textFrom(candidate, 'audience_problem', series === 'built_with_ai'
     ? 'AI-native operators and builders deciding how to work'

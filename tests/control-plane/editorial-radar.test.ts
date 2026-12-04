@@ -91,27 +91,51 @@ describe('parseEditorialLensResponse', () => {
   })
 })
 
-// Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors
-// (media, entertainment, content, arts, music, creator tech, with the economics
-// of AI inside them) and not governance, regulation, security or data breaches.
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and
+// versioned, steers every stage. From 2026-11-24 this test held that the radar
+// prompt told the model governance, regulation, compliance and policy were not
+// the beat. It changes meaning: the radar is intake, so its prompt names the
+// reader and the buckets, bans no topic, and leaves the shares to selection.
 describe('the lens prompt carries the beat', () => {
-  it('appends the beat block built from config/beat.json, for both series', async () => {
+  it('appends the beat block for both series, naming the reader and banning no topic', async () => {
     const { buildEditorialLensSystemPrompt } = await import('../../apps/control-plane/api/_editorialRadar.js')
-    const { beatPromptBlock } = await import('../../apps/control-plane/api/_beat.js')
+    const { beatPromptBlock, READER } = await import('../../apps/control-plane/api/_beat.js')
     for (const series of ['money_of_ai', 'built_with_ai'] as const) {
       const system = buildEditorialLensSystemPrompt(series, '', '')
       expect(system).toContain(beatPromptBlock())
-      expect(system).toContain('Governance, regulation, compliance and policy')
+      expect(system).toContain(READER.audience_short)
+      expect(system).toContain('Policy, regulation & safety')
+      expect(system).not.toContain('Not the beat')
+      expect(system).not.toContain('Governance, regulation, compliance and policy')
       expect(system).toContain('a Reiki master wrote a UK number two')
     }
   })
+
+  it('still asks a Money of AI candidate for its money mechanism, a series fit and not a topic ban', () => {
+    const candidate = (title: string, angle: string, mechanism: string) => ({
+      signal_id: 'a', status: 'candidate', title, angle, mechanism,
+      audience_problem: 'Leaders cannot tell what the move costs them.', proposed_hook: 'Look at what changed first.',
+      honest_payoff: 'You will know what it changes.', visual_proof: 'The before and after table.', source_mode: 'extract', production_effort: 'low',
+      editorial: { truth: true, evidence: true, confidentiality: true, rights: true, series_fit: true, meaningful_mechanism: true },
+      growth: { first_beat_tension: 7, clarity: 8, surprise: 6, payoff: 7, delivery_strength: 7, visual_proof: 5, share_save_usefulness: 7, qualified_audience_fit: 8, novelty: 6 },
+    })
+    const MONEY_BLOCK = 'The Money of AI candidate does not establish a second-order commercial or labour mechanism.'
+    const [bare] = parseEditorialLensResponse({ opportunities: [candidate('OpenAI launches a new model', 'It scores higher on benchmarks.', 'The benchmark score rose 12 points.')] }, 'money_of_ai', [signal('a')])
+    expect(bare.hard_blocks).toContain(MONEY_BLOCK)
+    // A regulation story with a money mechanism is not blocked for its topic: the mix decides how many reach the board.
+    const [policy] = parseEditorialLensResponse({ opportunities: [candidate('The EU AI Act reprices compliance', 'Who pays for the audit.', 'Audit costs move into the per-seat price.')] }, 'money_of_ai', [signal('a')])
+    expect(policy.hard_blocks).not.toContain(MONEY_BLOCK)
+  })
 })
 
-describe('the lens radar hunts the focus sectors', () => {
-  it('searches music, film and TV, creators and art and design, and scores their economics on direction', async () => {
+describe('the lens radar hunts across the buckets', () => {
+  it('searches the economics of AI, investors, leaders and practical use as well as the creative industries', async () => {
     const { lensThemeQueries, isOnDirection } = await import('../../apps/control-plane/api/_judgmentLens.js')
     const queries = lensThemeQueries().join(' | ')
-    for (const word of ['music', 'film and TV', 'creator', 'design']) expect(queries).toContain(word)
+    for (const word of ['macroeconomics of AI', 'AI investment', 'how a company is run', 'business leaders', 'music', 'film and TV', 'creator', 'design']) {
+      expect(queries).toContain(word)
+    }
     expect(isOnDirection('Streaming royalties: what the artist behind an AI-assisted hit actually earned')).toBe(true)
   })
 })

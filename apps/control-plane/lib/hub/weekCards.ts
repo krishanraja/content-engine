@@ -52,7 +52,7 @@ export async function weekCards(items: Story[], previous: WeekCard[] = [], today
 /** One card from one checked story, or null when the line is not clean or not supported by the story. */
 export async function writeCard(story: Story, label: string, today: string): Promise<WeekCard | null> {
   const raw = robustJson(await callClaude({ agent: 'hub-week-card', model: UTILITY_MODEL, temperature: 0, maxTokens: 400, timeoutMs: 45_000,
-    system: 'From the one checked story supplied, and nothing else, write JSON {"change":"...","you":"..."} for a weekly card on AI for people who make the work or make the calls in ' + label + '. ' +
+    system: 'From the one checked story supplied, and nothing else, write JSON {"change":"...","you":"..."} for a weekly card on AI for business leaders and the people who work in ' + label + '. ' +
       'change is one sentence saying what changed, in plain words, with only facts and figures the story states. ' +
       'you is one sentence that begins "If you " and names the people it touches by what they do, then states the consequence for them that the story states or that follows directly from it. ' +
       'Never advise, predict, moralise, or tell the reader what to do, feel or think. British English, no exclamation marks, no en or em dashes. ' +

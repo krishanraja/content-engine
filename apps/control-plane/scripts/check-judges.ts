@@ -46,8 +46,14 @@ import { deterministicFindings, voiceMechanics } from '../api/_judges/determinis
 const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
 /** The first read of Krish's taste evidence in a judge's source, or null: the queue marks (by path or destructured from
  *  meta), the week options he chose, Sunday's sources block, the taste ledger (its tables, views and _taste.ts
- *  reader), and his feedback cues (feedback_cues, _feedbackCues.ts). The judges stay blind (Krish, 2026-10-21); the ledger is for the writers only. */
-const TASTE_READ = /\bqueue\b[^\n]*=\s*[^\n]*\bmeta\b|meta\??\.queue|week_option|_weekSources|why_here|\btaste_(profile|claims|evidence|whys)|_taste\.js|loadTasteBlock|feedback_cues|_feedbackCues/
+ *  reader), and his feedback cues (feedback_cues, _feedbackCues.ts). The judges stay blind (Krish, 2026-10-21); the ledger is for the writers only.
+ *  And the curation mix: its module (_curationMix.ts, board/_mix.ts, and _beat.ts, which reads it), its table and its config. Ruling
+ *  (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+ *  bucket shares, set by him and versioned, steers every stage. The mix decides how many of each kind reach the board,
+ *  never how good one piece is, so no judge may read it: not its reads, its taxonomy, its table, its config, a row's
+ *  bucket tag (meta.curation) or _beat.ts, which reads them. _curation.ts is a different module, curationBlock, the sources on file a
+ *  judge checks claims against, which is not the mix, so the module name alone is not a read. */
+const TASTE_READ = /\bqueue\b[^\n]*=\s*[^\n]*\bmeta\b|meta\??\.queue|week_option|_weekSources|why_here|\btaste_(profile|claims|evidence|whys)|_taste\.js|loadTasteBlock|feedback_cues|_feedbackCues|\b(readMix|readVersions|saveMix|defaultMix|mixInForce|mixGap|tagOf|metaTag|CURATION_REV|BUCKET_IDS|SECTOR_IDS)\b|\bCURATION\.(buckets|sectors|defaults|selection)|_beat\.js|_curationMix|board\/_mix|\/_mix\.js|\b(readWeekMix|previewMix|ideaCuration|rowTag)\b|curation_mix|curation-mix\.json|meta\??\.curation\b/
 const tasteRead = (src: string): string | null => src.match(TASTE_READ)?.[0] ?? null
 
 // ── 1. One judge, one question ──────────────────────────────────────────────
@@ -649,9 +655,16 @@ assert.match(ROSTER_VERSION, /^[a-z0-9][a-z0-9._-]{0,39}$/)
   for (const planted of ['const q = row.meta.queue', 'const { queue } = row.meta', 'const { queue: q } = r.meta ?? {}', 'r.meta?.queue?.triage',
     "import { buildSources } from '../_weekSources.js'", 'c.why_here', 'meta.week_option',
     "supabase.from('taste_profile_form')", "import { loadTasteBlock } from '../_taste.js'", 'from public.taste_claims',
-    "supabase.from('feedback_cues')", "import { buildCues } from '../_feedbackCues.js'"]) {
+    "supabase.from('feedback_cues')", "import { buildCues } from '../_feedbackCues.js'",
+    // The curation mix, planted every way a judge could reach it (Ruling, Krish, 2026-12-04).
+    "import { readMix } from '../_curationMix.js'", "import { READER } from '../_beat.js'", "supabase.from('curation_mix_versions')",
+    "db.from('curation_mix_current')", "import mix from '../../../../config/curation-mix.json' with { type: 'json' }",
+    "import { classify, tagOf } from '../_curationMix.js'", 'const bucket = row.meta?.curation?.bucket', 'CURATION.buckets.map(b => b.label)',
+    "import { CURATION } from '../_curationMix.js'", "import { previewMix } from '../board/_mix.js'", "import { x } from './_mix.js'", 'const t = ideaCuration(row)']) {
     assert.ok(tasteRead(planted), `the blindness check misses a planted read: ${planted}`)
   }
+  // The sources on file share the module and are not the mix (content-ideas/[id]/judge.ts reads them).
+  assert.equal(tasteRead("import { curationBlock } from '../../_curation.js'"), null, 'the blindness check must not flag the sources on file')
   assert.equal(tasteRead('const queue = []\nconst m = row.meta'), null, 'the blindness check must not flag an unrelated queue variable')
 }
 

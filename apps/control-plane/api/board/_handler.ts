@@ -25,6 +25,8 @@ import { readLater } from './_later.js'
 import { liveBoardUrl } from './_liveBoard.js'
 import { StandardsError, decideStandard, readStandards, renderStandards } from './_standards.js'
 import { operatorBearerAllowed } from '../_auth.js'
+import { MixError, readMix, readVersions, saveMix } from '../_curationMix.js'
+import { previewMix, taxonomy, ventureOf } from './_mix.js'
 import { qualifyBoard } from '../_mediaQuality.js'
 import { mediaQualityEnforced, mediaQualityRollout } from '../../../../packages/core/src/media-rollout.js'
 
@@ -139,6 +141,35 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
     // read-only view of his Pick a style documents, so a POST there is the style press; `cut-verdict` and `thumb-pick`
     // the same.
     if (!op && !id && method === 'POST' && POST_OPS.has(collection)) { op = collection; collection = '' }
+    // The curation mix's addresses have rewrites of their own (vercel.json); one that reaches the handler through the
+    // week catch-alls (/api/board/mix, /api/board/mix/<op>) is the same op, never a week called "mix".
+    if (!op && scalar(req.query.week) === 'mix') { op = collection ? `mix-${collection}` : 'mix'; collection = '' }
+    if (op === 'mix' || op === 'mix-versions' || op === 'mix-preview') {
+      // The curation mix (_mix.ts, _curation.ts; Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is
+      // business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage).
+      // It reads for his login or the operator's key; only his login saves a version (never a session answering for him),
+      // as on the standards page. The preview reads only and spends nothing.
+      const who = actor(req)
+      if (!who) return res.status(401).json({ ok: false, error: 'unauthorized' })
+      try {
+        const venture = ventureOf(req.query.venture ?? (req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>).venture : undefined))
+        if (op === 'mix') {
+          if (method === 'GET') return res.status(200).json({ ok: true, mix: await readMix(await getDb(), venture), taxonomy: taxonomy() })
+          if (method !== 'POST') return res.status(405).json({ ok: false, error: 'method_not_allowed' })
+          if (who !== 'Krish') return res.status(403).json({ ok: false, error: 'his_decision' })
+          return res.status(200).json({ ok: true, mix: await saveMix(await getDb(), req.body, venture) })
+        }
+        if (op === 'mix-versions') {
+          if (method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed' })
+          return res.status(200).json({ ok: true, versions: await readVersions(await getDb(), venture) })
+        }
+        if (method !== 'POST') return res.status(405).json({ ok: false, error: 'method_not_allowed' })
+        return res.status(200).json({ ok: true, preview: await previewMix(await getDb(), req.body, venture, deps.now ? new Date(deps.now()) : new Date()) })
+      } catch (error) {
+        if (error instanceof MixError) return res.status(error.status).json({ ok: false, error: error.message })
+        return res.status(503).json({ ok: false, error: 'mix_unavailable' })
+      }
+    }
     if (op === 'carry') {
       // The cross-week carry (_carry.ts): the engine operator's key only.
       if (!operatorBearerAllowed(req)) return res.status(401).json({ ok: false, error: 'unauthorized' })

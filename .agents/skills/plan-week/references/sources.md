@@ -30,3 +30,10 @@ Counts only: never a name, an address or a message.
 - It is evidence beside his presses, never above them: his own words and answers still lead, and nothing here is passed
   to a judge.
 - Say the count of measured pieces in your reply, and its line in `empty` when there is one.
+
+## The curation mix in force (`curation_mix`)
+
+The gather reads the mix in force once and writes it here: its `version`, `shares` per bucket, the `sectors` he
+emphasised, `rev`, and `source` (`engine`, or `default` when the engine could not be read, which the run summary says).
+Fill the week's hero slots from it and say its version in your reply (`references/beat.md`, "The shares fill the board").
+Never read the sliders again mid-run: a save he makes after the gather steers next week.

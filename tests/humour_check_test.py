@@ -57,7 +57,9 @@ class Audience(unittest.TestCase):
     def test_the_audience_is_the_reader_row(self):
         beat = json.loads((ROOT / 'config' / 'beat.json').read_text(encoding='utf-8'))
         self.assertEqual(hc.AUDIENCE, beat['reader']['audience_short'])
-        self.assertIn('creative, arts, music, entertainment, media and sports industries', hc.AUDIENCE)
+        # Rewritten by design: Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        self.assertIn('Business leaders broadly', hc.AUDIENCE)
+        self.assertNotIn('creative, arts, music, entertainment, media and sports industries', hc.AUDIENCE)
         self.assertNotIn('follow AI news', hc.AUDIENCE)
 
     def test_a_script_is_about_the_readers_world_not_ai_news(self):

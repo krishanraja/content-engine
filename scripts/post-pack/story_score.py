@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The blind story score: the second of the story engine's three stages (the story engine v5 plan, commits 5 and 6;
-config/story-score.json, rubric_version story-score/1).
+config/story-score.json, rubric_version story-score/2 from 2026-12-07).
 
 Every Sunday option that passed the floor is scored on anchored 0 to 10 axes (scale, absurdity_humour, unique_angle,
 whys, fit, named_thing, fun_consume, fun_produce, and the per-type ones), weighted per content type to a total out of
@@ -13,7 +13,7 @@ tests/story_wall_test.py holds that. The only place where an option came from is
 first at equal totals, and only then.
 
 Where each axis comes from (config/story-score.json axes[].source):
-  deterministic  fit (beat focus sectors and economics keywords), named_thing, evidence, sourcing, freshness
+  deterministic  fit (the curation mix's buckets and economics keywords), named_thing, evidence, sourcing, freshness
   probe          whys and mechanism, from scripts/whys-probe-check.ts output (the pre-pick probe)
   humour         absurdity_humour and wonder, the humour engine's labels mapped by humour_map
   divergent_judge unique_angle: angles pooled from the session's lens subagents and divergent provoke, scored blind in
@@ -183,14 +183,13 @@ ECON = ic.keyword_pattern((ic.BEAT.get('economics_keywords') or {}).get('keyword
 FIGURE = re.compile((ic.BEAT.get('economics_keywords') or {}).get('figure_pattern') or r'(?!)', re.I)
 
 
-FOCUS_ENTITIES = ic.keyword_pattern([e for row in ic.BEAT['focus_sectors'] for e in row.get('entities') or []])
-
-
-def focus_in(text):
-    """A focus-sector keyword or one of a sector's named entities (config/beat.json focus_sectors[].entities) in the
-    words, the exception phrases taken out first."""
-    bare = ic.BEAT_FOCUS_EXCEPT.sub(' ', _s(text))
-    return bool(ic.BEAT_FOCUS.search(bare) or FOCUS_ENTITIES.search(bare))
+def live_in(text, mix=None):
+    """The bucket the words are in when its share is above 0 in the mix in force, else None (Ruling, Krish, 2026-12-04:
+    sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him
+    and versioned, steers every stage). The words are read as a title, as curation.classify reads an idea's headline.
+    A sector never earns fit: a sector only ranks a candidate inside its bucket (curation.fill, sector_bonus)."""
+    b = ic.curation.classify(_s(text), '')['bucket']
+    return b if b and ic.live_bucket(b, mix) else None
 
 
 def _fit_rules(cfg):
@@ -230,27 +229,36 @@ def fact_marks(view, main):
     return marks
 
 
-def fit_axis(view, main, cfg=None):
-    """(score, evidence): 10 a focus sector and an economics word or money figure in the same topic sentence, 7 a focus
-    sector in the topic, 4 a focus sector only in the body, 1 none (the avoid list is the floor's, never a score).
-    A sector counts in the topic only in a sentence that carries the fact (Ruling, Krish, 2026-11-26, floor C1): what
-    only appends a sector word is taken out first (unstuffed), and when any topic sentence names a thing or a figure
+def fit_axis(view, main, cfg=None, mix=None):
+    """(score, evidence) on the curation mix's buckets (rubric story-score/2): 10 the sentence that carries the fact is in
+    a bucket with a share above 0 in the mix in force and carries an economics word or money figure, 7 that sentence is
+    in such a bucket with no economics word or figure, 4 such a bucket only beside the fact or only in the body, 1 no
+    bucket or a bucket at 0. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders
+    broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. Sectors never lift fit.
+    A bucket counts in the topic only in a sentence that carries the fact (Ruling, Krish, 2026-11-26, floor C1): what only
+    appends a word after the fact is taken out first (unstuffed), and when any topic sentence names a thing or a figure
     from the fact, only those sentences are read, so adding words without the fact changing never earns fit."""
     cfg = cfg or RUBRIC
     sents = [(s, unstuffed(s, cfg)) for s in topic_sentences(view, main)]
     marks = fact_marks(view, main)
     carries = [(s, u) for s, u in sents if u and any(re.search(r'(?<!\w)' + re.escape(m) + r'(?!\w)', u.lower()) for m in marks)]
     read = carries if carries else [(s, u) for s, u in sents if u]
-    hits = [u for _s0, u in read if focus_in(u)]
+    hits = [(u, live_in(u, mix)) for _s0, u in read]
+    hits = [(u, b) for u, b in hits if b]
     if hits:
-        if any(ECON.search(u) or FIGURE.search(u) for u in hits):
-            return 10, 'focus sector and its economics in the sentence that carries the fact'
-        return 7, 'focus sector in the sentence that carries the fact'
-    if any(focus_in(u) for _s0, u in sents):
-        return 4, 'a focus-sector word only beside the fact, never in the sentence that carries it'
-    if focus_in(body_text(view, main)):
-        return 4, 'focus sector only in the body'
-    return 1, 'no focus-sector word or entity'
+        names = ', '.join(sorted({ic.curation.LABELS.get(b, b) for _u, b in hits}))
+        if any(ECON.search(u) or FIGURE.search(u) for u, _b in hits):
+            return 10, f'{names}, with its economics, in the sentence that carries the fact'
+        return 7, f'{names} in the sentence that carries the fact'
+    beside = [b for b in (live_in(u, mix) for _s0, u in sents if u) if b]
+    if beside:
+        return 4, f'{ic.curation.LABELS.get(beside[0], beside[0])} only beside the fact, never in the sentence that carries it'
+    b = ic.curation.classify('', body_text(view, main))['bucket']
+    if b and ic.live_bucket(b, mix):
+        return 4, f'{ic.curation.LABELS.get(b, b)} only in the body'
+    if b:
+        return 1, f'in {ic.curation.LABELS.get(b, b)}, a bucket at 0 in the {ic.mix_label(mix)}'
+    return 1, 'in no bucket of the curation mix'
 
 
 def _twist(cfg):
@@ -380,16 +388,19 @@ def primary_sources(view, main=True, cfg=None):
     return n
 
 
-def goodnews_sector_share(view, main=False):
-    """The share of a good-news carousel's stories that are in a focus sector (a keyword or a named entity in what the
-    story says happened: its headline, title, what, story or hook; never who it helps, a label that could be written in
-    without the fact changing), None when it carries no stories (Ruling, Krish, 2026-11-25: the narrower focus holds on
-    every content type)."""
+def goodnews_mix_share(view, main=False, mix=None):
+    """The share of a good-news carousel's stories that are in a bucket with a share above 0 in the mix in force (read
+    from what the story says happened: its headline or title as the title, and what, story or hook as the body; never who
+    it helps, a label that could be written in without the fact changing), None when it carries no stories. Ruling
+    (Krish, 2026-12-04): sliders replace the bans; this replaced the focus-sector share of 2026-11-25."""
     stories = [st for st in view.get('stories') or [] if isinstance(st, dict)]
     if not stories:
         return None
-    words = lambda st: ' '.join(_s(st.get(k)) for k in ('headline', 'title', 'what', 'story', 'hook'))  # noqa: E731
-    return round(sum(1 for st in stories if focus_in(words(st))) / len(stories), 2)
+    def live(st):
+        b = ic.curation.classify(' '.join(_s(st.get(k)) for k in ('headline', 'title')),
+                                 ' '.join(_s(st.get(k)) for k in ('what', 'story', 'hook')))['bucket']
+        return bool(b) and ic.live_bucket(b, mix)
+    return round(sum(1 for st in stories if live(st)) / len(stories), 2)
 
 
 def steps_verifiable(view):
@@ -767,7 +778,7 @@ def score_option(key, day, main, o, inputs=None, cfg=None, at=None):
         'comic_reading': comic.get('comic_reading') if comic else None,
         'needs_explaining': bool(comic.get('needs_explaining')) if comic else None,
         'steps_verifiable': steps_verifiable(view),
-        'goodnews_sector_share': goodnews_sector_share(view, main) if tid == 'goodnews' else None,
+        'goodnews_mix_share': goodnews_mix_share(view, main) if tid == 'goodnews' else None,
     }
     checks.update((inputs.get('checks') or {}).get(key) or {})
 
@@ -1311,30 +1322,54 @@ def score_item(item, week=None, reads=None, judged=None, cfg=None, at=None):
             'unread': unread, 'checks': checks, 'rubric_version': cfg['rubric_version'], 'at': at or now_iso()}
 
 
-def select_edition(items, week=None, reads=None, judged=None, cfg=None):
-    """{items: [(item, story_score)], short, notes}: the best items by total, floored ones left out, at most per_topic a
-    topic and at most the topics' upper bound, up to edition.max; short when fewer than edition.min or topics pass."""
+def select_edition(items, week=None, reads=None, judged=None, cfg=None, mix=None):
+    """{items: [(item, story_score)], short, notes, left_out, mix}: the edition's news filled by the curation mix's shares
+    (curation.fill over edition.max slots; Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business
+    leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). Inside a
+    bucket the best by the story score's total fills first and an emphasised sector only ranks inside its bucket; a
+    floored item and one in a bucket at 0 are left out; at most per_topic a topic and at most the topics' upper bound
+    hold as before. Only when the buckets in the mix run short does an item with no bucket fill a slot, and the notes
+    say so. short when fewer than edition.min or topics pass."""
     cfg = cfg or RUBRIC
     ed = cfg['edition']
+    m = ic.mix_in_force(mix)
     reads, judged = reads or {}, judged or {}
     scored = [(it, score_item(it, week, reads.get(it.get('id')), judged.get(it.get('id')), cfg)) for it in items]
     ok = [(it, s) for it, s in scored if not s['floors_failed'] and s['total'] is not None]
-    ok.sort(key=lambda p: -p[1]['total'])
-    chosen, per = [], {}
-    for it, s in ok:
+    tag = {id(it): ic.curation.classify(_s(it.get('title')), _s(it.get('summary'))) for it, _s0 in ok}
+    by_key = {str(i): pair for i, pair in enumerate(ok)}
+    cands = [{'id': k, 'bucket': tag[id(it)]['bucket'], 'sectors': tag[id(it)]['sectors'], 'score': s['total']}
+             for k, (it, s) in by_key.items()]
+    filled = ic.curation.fill(cands, m['shares'], ed['max'], m.get('sectors') or [])
+    # A picked item the topic bounds skip leaves a slot: the rest of the live buckets (by share, then score) are next in
+    # line before any item with no bucket, so an edition is never short while a live-bucket item waits.
+    live = [b for b in ic.curation.BUCKET_IDS if (m['shares'].get(b) or 0) > 0]
+    rest = sorted((c for c in cands if c['id'] not in filled['ids'] and c['bucket'] in live),
+                  key=lambda c: (-(m['shares'].get(c['bucket']) or 0), -c['score'], c['id']))
+    order = filled['ids'] + [c['id'] for c in rest] + [c['id'] for c in sorted(cands, key=lambda c: -c['score'])
+                                                       if c['id'] not in filled['ids'] and not c['bucket']]
+    chosen, per, untagged = [], {}, 0
+    for k in order:
+        it, s = by_key[k]
         topic = str(it.get('topic') or 'other')
         if per.get(topic, 0) >= ed['per_topic'] or (topic not in per and len(per) >= ed['topics'][1]):
             continue
         chosen.append((it, s))
         per[topic] = per.get(topic, 0) + 1
+        untagged += 0 if tag[id(it)]['bucket'] else 1
         if len(chosen) >= ed['max']:
             break
     notes = []
+    if untagged:
+        notes.append(f'{untagged} item(s) with no bucket filled slots the mix\'s buckets could not')
     if len(chosen) < ed['min']:
         notes.append(f'{len(chosen)} items pass; an edition has at least {ed["min"]}')
     if len(per) < ed['topics'][0]:
         notes.append(f'{len(per)} topic(s); an edition spans at least {ed["topics"][0]}')
-    return {'items': chosen, 'short': bool(notes), 'notes': notes, 'left_out': [it.get('id') for it, s in scored if (it, s) not in chosen]}
+    kept = {id(it) for it, _s0 in chosen}
+    return {'items': chosen, 'short': len(chosen) < ed['min'] or len(per) < ed['topics'][0], 'notes': notes,
+            'left_out': [it.get('id') for it, _s0 in scored if id(it) not in kept],
+            'mix': {'version': m.get('version', 0), 'want': filled['want'], 'got': filled['got']}}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1570,10 +1605,14 @@ def read_status(a):
 
 
 def cmd_score(a, ideas, ideas_path, plans, kill, cfg):
+    # The mix the week is made under, read once from the gather's stamp (mix_gate.week_mix): fit reads its buckets.
+    import mix_gate
+    mix = ic.set_mix(mix_gate.week_mix(load(week_dir(a.week, plans) / 'sources.json', {}) or {}))
     scores = score_board(ideas, inputs_for(a.week, ideas, plans, floor=a.floor, probes=a.probes, kill=kill, lint=_lint, cfg=cfg), cfg)
     unscored = sorted(k for k, s in scores.items() if s['total'] is None and not s['floored'])
     save(file_of(a.week, 'scores', plans, cfg), {'rubric_version': cfg['rubric_version'], 'week': a.week, 'at': now_iso(),
-                                                 'options': scores, 'unscored': unscored})
+                                                 'options': scores, 'unscored': unscored,
+                                                 'curation_mix': {k: mix.get(k) for k in ('version', 'decided_by', 'source', 'shares')}})
     print(json.dumps({k: {'total': s['total'], 'type': s['type'], 'floors_failed': s['floors_failed'], 'unread': s['unread'],
                           'floored': s['floored']} for k, s in scores.items()}, indent=1, ensure_ascii=False))
     return 2 if unscored else 0

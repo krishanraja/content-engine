@@ -1,5 +1,5 @@
 {
-  "_about": "The story floor's rows (scripts/post-pack/story_floor.py; the story engine v5 plan, commit 3). The floor is the only reader of Krish's recorded rejections and returns pass or refused with the reasons, never a number, and never reorders (Ruling, Krish, 2026-11-26: taste is a floor only). It reads: his refusals and the vetoes that stand (idea_checks.refusals_from, refused_findings, active_vetoes), the beat's avoid list (idea_checks.off_beat), the kill list and config/rejected-lines.json on the words we would put in front of a reader, the rejection-floor standards listed in standards below (through scripts/floor.py), the formats and bank rows he marked not for us (config/style-references.json), and the free divergent repeat guard (score with obvious given and no judge: zero model calls). A check that cannot run is listed as unread: never a pass. story_score.py never imports this file or its module.",
+  "_about": "The story floor's rows (scripts/post-pack/story_floor.py; the story engine v5 plan, commit 3). The floor is the only reader of Krish's recorded rejections and returns pass or refused with the reasons, never a number, and never reorders (Ruling, Krish, 2026-11-26: taste is a floor only). It reads: his refusals and the vetoes that stand (idea_checks.refusals_from, refused_findings, active_vetoes), a bucket at 0 in the curation mix in force (idea_checks.off_mix; the topic bans are retired: Ruling, Krish, 2026-12-04, sliders replace the bans), the kill list and config/rejected-lines.json on the words we would put in front of a reader, the rejection-floor standards listed in standards below (through scripts/floor.py), the formats and bank rows he marked not for us (config/style-references.json), and the free divergent repeat guard (score with obvious given and no judge: zero model calls). A check that cannot run is listed as unread: never a pass. story_score.py never imports this file or its module.",
   "refuse_codes": ["refused"],
   "note_codes": ["warned", "warned_first", "his_tick"],
   "note_codes_why": "A soft refusal warns and never refuses until he approves P6 (idea_checks.P6_APPROVED); his own tick outranks an older refusal (Ruling, Krish, 2026-11-12). Neither is a floor.",
@@ -24,7 +24,7 @@
     "not_for_us": "not for us"
   },
   "repeat_guard": {
-    "problem": "Story ideas for makeyourmindup, a publication on AI in the creative, arts, music, entertainment, media and sports industries, for the week of {week}",
+    "problem": "Story ideas for makeyourmindup, a publication on what AI means for business leaders broadly, in any sector, for the week of {week} (Ruling, Krish, 2026-12-04: the reader is business leaders broadly)",
     "refuse_statuses": ["rejected_archive", "rejected_gravity"],
     "own_spark_status": "rejected_archive",
     "own_spark_why": "an engine wildcard's own spark is in the archive by design (divergent.score)"

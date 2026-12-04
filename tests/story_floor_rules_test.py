@@ -50,15 +50,32 @@ class EveryHardFloorNamesItsSource(unittest.TestCase):
                 self.assertTrue(str(f.get('unruled') or '').strip(), f'{tid}: "{f["reason"]}" is a note and does not say why')
 
     def test_the_three_demoted_floors_are_hard_again(self):
+        # The fit floors' reasons and rulings were reworded by design, their numbers kept. Ruling (Krish, 2026-12-04):
+        # sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by
+        # him and versioned, steers every stage. A fit floor now reads the mix's buckets, never the focus sectors.
         by = {(tid, f['reason']): f for tid, f in floors()}
-        for key in (('hero', "a hero's topic is in a focus sector"), ('hero', 'a hero has at least one primary source'),
-                    ('offday_short', 'a short is on the beat'), ('offday_meme', 'a meme is on the beat')):
+        hero_fit = "a hero's topic is in the mix: the sentence that carries the fact is in a bucket with a share above 0"
+        short = 'a short is in the mix: its story is in a bucket with a share above 0'
+        meme = 'a meme is in the mix: its story is in a bucket with a share above 0'
+        for key in (('hero', hero_fit), ('hero', 'a hero has at least one primary source'), ('offday_short', short), ('offday_meme', meme)):
             self.assertIn(key, by)
             self.assertTrue(hard(by[key]), key)
-        self.assertEqual(by[('hero', "a hero's topic is in a focus sector")]['value'], 7)
-        self.assertEqual(by[('offday_short', 'a short is on the beat')]['value'], 4)
-        self.assertEqual(by[('offday_meme', 'a meme is on the beat')]['value'], 4)
+        self.assertEqual(by[('hero', hero_fit)]['value'], 7)
+        self.assertEqual(by[('offday_short', short)]['value'], 4)
+        self.assertEqual(by[('offday_meme', meme)]['value'], 4)
         self.assertEqual(RUBRIC['hero_floors']['wildcard_fit_min'], 4)
+
+    def test_every_fit_floor_reads_the_mix_and_cites_its_ruling(self):
+        fits = [(tid, f) for tid, f in floors() if f.get('axis') == 'fit' or str(f.get('check', '')).startswith('goodnews_')
+                and 'share' in str(f.get('check'))]
+        self.assertEqual(len(fits), 8)
+        for tid, f in fits:
+            self.assertNotIn('focus sector', f['reason'], tid)
+            self.assertIn('2026-12-04', f['ruling'], tid)
+            self.assertIn('sliders replace the bans', f['ruling'], tid)
+        self.assertEqual({f['value'] for _t, f in fits}, {7, 4, 0.5})
+        self.assertIn('curation_mix', {r['id'] for r in RUBRIC['rulings']})
+        self.assertEqual((RUBRIC['rubric_version'], RUBRIC['from']), ('story-score/2', '2026-11-30'))  # the gate still starts on the 30 Nov board; the mix gate from 7 Dec (mix_gate.FROM)
 
     def test_the_rule_is_recorded(self):
         ids = {r['id'] for r in RUBRIC['rulings']}

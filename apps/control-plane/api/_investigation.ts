@@ -16,7 +16,7 @@
 import { randomUUID, createHash } from 'node:crypto'
 import { supabase } from './_supabase.js'
 import { patchMeta, type StoreDb } from './_pieceStore.js'
-import { onTeardownBeat } from './_beat.js'
+import { mixInForce, offBeatReason, type MixShares } from './_beat.js'
 import { robustJson, sanitizeVoice } from './_content.js'
 import { isoWeekLabel } from './_weeks.js'
 import { rootDomain } from './_trendGate.js'
@@ -151,11 +151,20 @@ export async function selectAnchor(
   ranked: RankedAnchor[],
   budget: RunBudget,
   hctx: HarnessContext,
-  opts: { dryRun?: boolean } = {},
+  opts: { dryRun?: boolean; mix?: MixShares } = {},
 ): Promise<AnchorDecision> {
   const verdicts: GateVerdict[] = []
   const attempts: AnchorDecision['attempts'] = []
   const degraded: string[] = []
+  // The curation mix in force decides which buckets may anchor the week (Ruling, Krish, 2026-12-04: sliders replace
+  // the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and
+  // versioned, steers every stage). An unread mix falls back to the defaults and says so.
+  let mix = opts.mix
+  if (!mix) {
+    const read = await mixInForce(supabase)
+    if (read.source === 'unread') degraded.push('curation mix unread: the default shares decided which buckets may anchor')
+    mix = read
+  }
   const stale = lexiconIsStale()
   if (stale.stale) degraded.push(`vendor lexicon last reviewed ${stale.ageDays} days ago`)
 
@@ -168,14 +177,15 @@ export async function selectAnchor(
     const ref = `a${i + 1}`
     const sentence = numberSentence(c)
 
-    // G0 runs before anything that costs money. A capability announcement or a
-    // governance story is off-beat however well it scores, so drop it here
-    // rather than paying for a gate call on a piece that must not be written.
-    if (!onTeardownBeat(c.headline, sentence)) {
-      attempts.push({
-        ref, headline: c.headline, action: 'block',
-        reason: 'off-beat for MYMU: Teardown (event story with no second-order economic effect: pricing, unit economics, positioning, corporate strategy or labour)',
-      })
+    // G0 runs before anything that costs money. Until 2026-12-04 it refused a
+    // capability announcement or a governance story by its topic. Now it asks
+    // the curation mix: a story whose bucket Krish has at 0 is dropped here
+    // rather than paying for a gate call on a piece that must not be written,
+    // and every other bucket goes on to the gates, which still demand the
+    // load-bearing number and the mechanism.
+    const offBeat = offBeatReason(c.headline, sentence, mix)
+    if (offBeat) {
+      attempts.push({ ref, headline: c.headline, action: 'block', reason: `off the beat for MYMU: Teardown: ${offBeat}` })
       continue
     }
 

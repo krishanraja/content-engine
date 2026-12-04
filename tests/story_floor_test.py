@@ -142,9 +142,29 @@ class Refusals(unittest.TestCase):
 
 
 class OtherFloors(unittest.TestCase):
-    def test_off_beat_is_refused(self):
+    def test_a_bucket_at_0_is_refused(self):
+        # Rewritten by design. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders
+        # broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The floor no
+        # longer refuses a topic for itself: from the mix's from board it refuses a story whose bucket is at 0 in the mix
+        # in force (privacy rules sit in policy, at 0 in the defaults), and the same story passes once he slides it up.
+        week = ic.MIX_FROM
+        ideas = dict(board(option(NEW, 'A new data privacy rule for chatbots')), week_start=week)
+        got = by_ref(run(ideas, sources(), week=week))
+        self.assertTrue(any(r.startswith('off_mix: in Policy, regulation & safety, a bucket at 0') for r in got['mon-1']['reasons']),
+                        got['mon-1']['reasons'])
+        mix = ic.curation.default_mix()
+        mix['shares'] = dict(mix['shares'], policy=10)
+        got = by_ref(run(ideas, sources(), week=week, mix=mix))
+        self.assertFalse(any(r.startswith('off_mix') for r in got['mon-1']['reasons']), got['mon-1']['reasons'])
+        # A board before the mix's from is not re-judged by it.
         got = by_ref(run(board(option(NEW, 'A new data privacy rule for chatbots')), sources()))
-        self.assertTrue(any(r.startswith('off_beat: ') for r in got['mon-1']['reasons']))
+        self.assertFalse(any(r.startswith(('off_mix', 'off_beat')) for r in got['mon-1']['reasons']))
+
+    def test_a_pool_story_is_tagged_from_its_idea_and_thesis(self):
+        src = sources()
+        src['unassigned'] = [{'id': NEW, 'idea': 'Regulators fine a chatbot maker over a data breach', 'thesis': 'The fine.'}]
+        pool = by_ref(sf.floor(sf.pool_candidates(src), src, kill=CLEAN, repeat_guard=False, week=ic.MIX_FROM))
+        self.assertTrue(any(r.startswith('off_mix') for r in pool[f'pool/{NEW}']['reasons']))
 
     def test_the_kill_list_and_rejected_lines_read_only_our_own_words(self):
         veto = lambda text: ['em dash'] if '—' in text else []  # noqa: E731

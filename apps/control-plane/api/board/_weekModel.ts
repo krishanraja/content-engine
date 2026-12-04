@@ -19,6 +19,7 @@ import { productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from 
 import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './_productionPlan.js'
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
 import { LIVE_BOARD_URL } from './_liveBoard.js'
+import { ideaCuration } from './_mix.js'
 
 // The week model (contract 1.12.0): the one thing the Publish Board draws.
 //
@@ -202,6 +203,12 @@ export interface ModelIdea {
   actions: PressAction[]
   stories: ModelStory[] | null
   move: MoveSpec | null
+  /** Contract 1.39.0 (_mix.ts ideaCuration; Ruling, Krish, 2026-12-04: sliders replace the bans): the curation bucket
+   *  the idea is in, its label as his sliders say it, and the sectors it names; bucket null when no cue of any bucket is
+   *  in its words. */
+  bucket: string | null
+  bucket_label: string | null
+  sectors: string[]
 }
 export interface ModelDay {
   day: PostedDay
@@ -1444,7 +1451,8 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
     for (const h of (m.heldPieces || []).filter(x => x.day === d.day)) {
       const id = String(h.piece.id).toLowerCase()
       ideas.push({ doc_id: `piece-${id}`, piece_id: id, day: d.day, date: d.date, kind: PIECE_KIND.key, kind_label: d.series, title: cut(h.piece.idea ?? h.piece.thesis, 200),
-        why: 'held_piece', line: 'Held: on this day with no Approve of yours.', read: readOf(null, { row: h.piece }), actions: [h.press], stories: null, move: null })
+        why: 'held_piece', line: 'Held: on this day with no Approve of yours.', read: readOf(null, { row: h.piece }), actions: [h.press], stories: null, move: null,
+        ...ideaCuration({ row: h.piece })})
     }
     // The scripts on every card that holds them (scriptsOnCard; Krish, 2026-11-17).
     for (let n = 0; n < items.length; n++) items[n] = scriptsOnCard(m, d, items[n])
@@ -1516,6 +1524,9 @@ function ideaOf(m: ModelInputs, d: DayView, o: ViewOption, w: { why: ModelIdea['
     actions: o.actions || [],
     stories: kind === 'good_news' ? storiesOf(raw, o) : null,
     move: o.move ?? null,
+    // Its bucket and sectors (1.39.0): from its row when the view has it, else the tag the week's plan kept on the option,
+    // else read from the words shown.
+    ...ideaCuration({ row, kept: raw?.curation, title: o.title, body: o.text }),
   }
 }
 

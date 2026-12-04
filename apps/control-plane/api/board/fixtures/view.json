@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.38.0",
+ "contract_version": "1.39.0",
  "week": "2026-11-16",
  "as_of": "2026-11-16T09:00:00.000Z",
  "days": [
@@ -7850,7 +7850,7 @@
       "day": "sat",
       "edition_date": "2026-11-21",
       "approved": true,
-      "edition_sha256": "e79b03c3a849d5b9ab64d4151cd41830391943b4452cb4ea16e4e5c1c638f389"
+      "edition_sha256": "40cdfb40a00e6c4b7c88e6b8c3018f01e85b2f2a10f57693a7c9c0b3063c1310"
      },
      "stamp": [
       "at"
@@ -7900,7 +7900,7 @@
     "name": "makeyourmindup weekly",
     "subject": "The cheap model got dearer, and who pays for it",
     "preview_text": "The week's piece, then the creative news, checked.",
-    "sha256": "e79b03c3a849d5b9ab64d4151cd41830391943b4452cb4ea16e4e5c1c638f389",
+    "sha256": "40cdfb40a00e6c4b7c88e6b8c3018f01e85b2f2a10f57693a7c9c0b3063c1310",
     "checks": {
      "voice": "pass",
      "kill_list": "pass",
@@ -7952,7 +7952,7 @@
       "day": "sat",
       "edition_date": "2026-11-21",
       "approved": true,
-      "edition_sha256": "e79b03c3a849d5b9ab64d4151cd41830391943b4452cb4ea16e4e5c1c638f389"
+      "edition_sha256": "40cdfb40a00e6c4b7c88e6b8c3018f01e85b2f2a10f57693a7c9c0b3063c1310"
      },
      "stamp": [
       "at"
@@ -8380,7 +8380,7 @@
    "key": "sat-edition:2026-11-21",
    "day": "sat",
    "label": "Sat 21",
-   "next": "Drafted: 1 piece and 1 news item, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
+   "next": "Drafted: 1 piece and 1 claim, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
    "actions": [
     {
      "kind": "press",
@@ -8393,7 +8393,7 @@
       "day": "sat",
       "edition_date": "2026-11-21",
       "approved": true,
-      "edition_sha256": "e79b03c3a849d5b9ab64d4151cd41830391943b4452cb4ea16e4e5c1c638f389"
+      "edition_sha256": "40cdfb40a00e6c4b7c88e6b8c3018f01e85b2f2a10f57693a7c9c0b3063c1310"
      },
      "stamp": [
       "at"
@@ -11707,7 +11707,7 @@
        }
       ],
       "missed": false,
-      "line": "Drafted: 1 piece and 1 news item, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
+      "line": "Drafted: 1 piece and 1 claim, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
       "next": {
        "kind": "press",
        "label": "Approve for send",
@@ -11719,7 +11719,7 @@
         "day": "sat",
         "edition_date": "2026-11-21",
         "approved": true,
-        "edition_sha256": "e79b03c3a849d5b9ab64d4151cd41830391943b4452cb4ea16e4e5c1c638f389"
+        "edition_sha256": "40cdfb40a00e6c4b7c88e6b8c3018f01e85b2f2a10f57693a7c9c0b3063c1310"
        },
        "stamp": [
         "at"
@@ -12157,7 +12157,10 @@
        "day": "tue"
       }
      }
-    }
+    },
+    "bucket": null,
+    "bucket_label": null,
+    "sectors": []
    },
    {
     "doc_id": "off-thu-lookalikes",
@@ -12517,7 +12520,10 @@
        "day": "thu"
       }
      }
-    }
+    },
+    "bucket": null,
+    "bucket_label": null,
+    "sectors": []
    },
    {
     "doc_id": "off-thu-doorbell",
@@ -12877,7 +12883,10 @@
        "day": "thu"
       }
      }
-    }
+    },
+    "bucket": null,
+    "bucket_label": null,
+    "sectors": []
    }
   ],
   "repeats": [],
@@ -13014,10 +13023,11 @@
      "day": "sat",
      "date": "2026-11-21",
      "title": "The cheap model got dearer, and who pays for it",
-     "line": "Drafted: 1 piece and 1 news item, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
+     "line": "Drafted: 1 piece and 1 claim, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.",
      "who": "krish"
     }
    ]
   }
- }
+ },
+ "mix": null
 }

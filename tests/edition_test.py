@@ -29,10 +29,11 @@ sys.path.insert(0, str(ROOT / 'scripts' / 'edition'))
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import edition as ed  # noqa: E402
 import weekly_edition as we  # noqa: E402
+import curation  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'edition' / 'week-2026-11-09'
 CONFIG = json.loads((ROOT / 'config' / 'weekly-edition.json').read_text(encoding='utf-8'))
-BEAT = json.loads((ROOT / 'config' / 'beat.json').read_text(encoding='utf-8'))
+MIX = json.loads((ROOT / 'config' / 'curation-mix.json').read_text(encoding='utf-8'))
 REAL_HUB_SOURCES = ed.HUB_SOURCES_PATH
 ed.HUB_SOURCES_PATH = FIXTURE / 'hub-sources.json'
 HUB = json.loads(ed.HUB_SOURCES_PATH.read_text(encoding='utf-8'))
@@ -109,8 +110,9 @@ class TheSettings(unittest.TestCase):
         text = json.dumps(CONFIG)
         for row in HUB['subsectors']:
             self.assertNotIn(row['label'], text, 'a head is read from config/hub-sources.json, never copied into the edition config')
-        avoid = {row['label'] for row in BEAT['avoid']} | {BEAT['enterprise']['label']}
-        self.assertFalse(avoid & set(ed.head_labels()))
+        # The beat's avoid list no longer narrows the heads: Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        # Every hub subsector names the curation sector it maps to, one of config/curation-mix.json's own.
+        self.assertTrue(all(row.get('sector') in curation.SECTOR_IDS for row in HUB['subsectors']), HUB['subsectors'])
         # A subsector the hub adds is a head at once.
         more = copy.deepcopy(HUB)
         more['subsectors'].append({'key': 'theatre', 'label': 'Theatre'})
@@ -124,7 +126,8 @@ class TheSettings(unittest.TestCase):
     @unittest.skipUnless(REAL_HUB_SOURCES.is_file(), 'config/hub-sources.json arrives with the hub pipeline (hub/daily-pipeline)')
     def test_the_fixtures_subsectors_are_the_hubs_own(self):
         real = json.loads(REAL_HUB_SOURCES.read_text(encoding='utf-8'))
-        self.assertEqual([(r['key'], r['label']) for r in real['subsectors']], [(r['key'], r['label']) for r in HUB['subsectors']])
+        self.assertEqual([(r['key'], r['label'], r.get('sector')) for r in real['subsectors']],
+                         [(r['key'], r['label'], r.get('sector')) for r in HUB['subsectors']])
 
     def test_the_link_tags_are_growths_edition_route(self):
         links = CONFIG['links']
@@ -198,17 +201,24 @@ class Gather(unittest.TestCase):
         # Growth's own posted link joins the piece's links once.
         self.assertIn('https://example.org/video/wed-5-minutes', [x['href'] for x in g['pieces'][1]['links']])
         self.assertEqual(len(g['good_news']), 3)
-        # The hub's items, under its subsectors in the hub's order, the most covered first.
+        # The hub's items, under its subsectors in the hub's order, the most covered first. The streaming-service breach
+        # (08) the beat's avoid list used to drop is left out as off_mix: a breach in the title settles the policy bucket
+        # (config/curation-mix.json policy.decisive), which the defaults hold at 0, so his slider, not a word list,
+        # is what keeps it out. (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.)
         self.assertEqual([(c['topic'], c['id'][-2:]) for c in g['candidates']], [
-            ('Music', '02'), ('Music', '10'), ('Film & TV', '03'), ('Gaming', '04'), ('Gaming', '12'), ('Sport', '05'),
-            ('Publishing & Media', '06'), ('Art & Design', '07')])
-        self.assertEqual(g['left_out'], {'outside_window': 2, 'avoid_list': 1, 'no_subsector': 1, 'unreadable': 1, 'repeat': 1})
+            ('Music', '02'), ('Music', '10'), ('Film & TV', '03'), ('Gaming', '04'), ('Gaming', '12'),
+            ('Sport', '05'), ('Publishing & Media', '06'), ('Art & Design', '07')])
+        self.assertEqual(g['left_out'], {'outside_window': 2, 'off_mix': 1, 'no_subsector': 1, 'unreadable': 1, 'repeat': 1})
+        # The fixture answers no mix, so the edition is filled by the defaults and says the mix was not read.
+        self.assertEqual((g['curation_mix']['source'], g['curation_mix']['version']), ('unread', 0))
+        self.assertEqual((g['news_fill']['source'], g['news_fill']['short']), ('unread', 1))  # eight candidates for the fixture's slots, the breach held out by policy at 0
         self.assertEqual(g['heads'], ed.head_labels())
         self.assertEqual(g['per_topic_max'], 3)
-        # The week's stories by industry, counted once each inside the window, before the avoid list: the numbers section copies it.
+        # The week's stories by industry, counted once each inside the window, before the mix leaves any out: the numbers section copies it.
         counts = {'stories': 9, 'by_industry': [{'industry': 'Music', 'stories': 3}, {'industry': 'Film & TV', 'stories': 1}, {'industry': 'Gaming', 'stories': 2},
                                                 {'industry': 'Sport', 'stories': 1}, {'industry': 'Publishing & Media', 'stories': 1}, {'industry': 'Art & Design', 'stories': 1}]}
-        self.assertEqual(g['hub'], {'from': '2026-11-06', 'to': '2026-11-13', 'days_read': ['2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-13'],
+        self.assertEqual(g['hub']['mix_fill'], g['news_fill'])
+        self.assertEqual({k: v for k, v in g['hub'].items() if k != 'mix_fill'}, {'from': '2026-11-06', 'to': '2026-11-13', 'days_read': ['2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-13'],
                                     'days_missing': ['2026-11-07', '2026-11-08', '2026-11-12'], 'counts': counts})
         self.assertEqual(g['week_counts'], counts)
         self.assertEqual(section(draft(), 'numbers')['counts'], counts)
@@ -216,16 +226,69 @@ class Gather(unittest.TestCase):
         first = g['candidates'][0]
         self.assertEqual((first['coverage'], first['days'], first['report_url'], first['report_source']),
                          (6, ['2026-11-09', '2026-11-10'], 'https://example.org/trade/label-licence', 'Example Trade'))
-        self.assertEqual(set(first), {'id', 'topic', 'subsector', 'headline', 'dek', 'why', 'report_source', 'report_url', 'date', 'coverage', 'days'})
+        self.assertEqual(set(first), {'id', 'topic', 'subsector', 'headline', 'dek', 'why', 'report_source', 'report_url', 'date', 'coverage', 'days',
+                                      'bucket', 'bucket_label', 'sectors'})
+        # Each candidate carries its bucket and the sector its subsector maps to.
+        self.assertEqual((first['bucket'], first['bucket_label']), ('capabilities', 'Capabilities, models & tools'))
+        self.assertIn('music', first['sectors'])
         self.assertIn('never its source', g['rule'])
         self.assertEqual(g['library']['draft'], '3 Posts/2026-11-14 Sat edition - makeyourmindup weekly/0 Publish/edition.draft.json')
 
-    def test_the_beats_avoid_list_still_refuses_a_hub_story_outright(self):
-        self.assertIn('security', ed.avoid_of('Data breach at a streaming service'))
-        self.assertIn('regulation', ed.avoid_of('Lawmakers debate a new AI regulation bill'))
-        self.assertIsNone(ed.avoid_of('A label licenses its catalogue to an AI music app'))
-        # The beat's own exception phrases: job security is not a security story.
-        self.assertIsNone(ed.avoid_of('Musicians ask about job security as AI songs chart'))
+    # Rewritten by design. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+    # The beat's avoid list no longer refuses a hub story outright (avoid_of is gone); a story in a bucket at 0 in the
+    # mix is left out as off_mix, and his slider brings it back.
+    def test_a_story_in_a_bucket_at_0_is_left_out_and_his_slider_brings_it_back(self):
+        self.assertFalse(hasattr(ed, 'avoid_of'))
+        self.assertEqual(ed.tag_of('Lawmakers debate a new AI regulation bill', '')['bucket'], 'policy')
+        no_caps = dict(curation.default_mix(), version=4, decided_by='Krish', source='engine',
+                       shares=dict(curation.default_mix()['shares'], capabilities=0, creativity=20))
+        g = ed.gather(MONDAY, self.read, mix=no_caps)
+        self.assertNotIn('hub-2026-11-02', [c['id'] for c in g['candidates']])
+        # The hub ran that story on two days: each day's row is counted, as the other reasons are; the streaming breach
+        # (08, policy at 0) is the third.
+        self.assertEqual(g['left_out']['off_mix'], 3)
+        self.assertEqual((g['curation_mix']['version'], g['news_fill']['version']), (4, 4))
+        back = dict(no_caps, version=5, shares=dict(no_caps['shares'], capabilities=10, creativity=10))
+        g = ed.gather(MONDAY, self.read, mix=back)
+        self.assertIn('hub-2026-11-02', [c['id'] for c in g['candidates']])
+        self.assertEqual(g['left_out']['off_mix'], 1)
+        # And his policy slider lets the breach back in.
+        policy = dict(back, version=6, shares=dict(back['shares'], policy=10, economics=10))
+        g = ed.gather(MONDAY, self.read, mix=policy)
+        self.assertEqual(g['left_out']['off_mix'], 0)
+
+    def test_a_story_is_tagged_by_what_it_says_and_its_subsector_sector(self):
+        t = ed.tag_of('A football club cuts highlight clips with AI', '', 'sport', HUB)
+        self.assertIn('sports', t['sectors'])
+        self.assertEqual(t['rev'], curation.REV)
+        # A subsector that names no sector adds none.
+        self.assertEqual(ed.tag_of('A quiet afternoon', 'Nothing here names anything at all.', 'nowhere', HUB)['sectors'], [])
+
+    def test_the_news_fills_by_the_shares_and_a_bucket_at_0_fills_nothing(self):
+        cands = [{'id': f'{b}{k}', 'bucket': b, 'sectors': [], 'coverage': 1 + k, 'days': ['d']}
+                 for b in curation.BUCKET_IDS for k in range(4)]
+        mix = curation.default_mix()
+        got = ed.fill_of(cands, mix, CONFIG)
+        n = int(CONFIG['news']['max_items'])
+        self.assertEqual((len(got['ids']), got['short']), (n, 0))
+        self.assertEqual(got['want'], curation.allocate(mix['shares'], n))
+        self.assertEqual(got['got']['policy'], 0)
+        self.assertFalse(any(i.startswith('policy') for i in got['ids']))
+        # Inside a bucket the most covered story goes first.
+        econ = [i for i in got['ids'] if i.startswith('economics')]
+        self.assertEqual(econ, sorted(econ, key=lambda i: -int(i[-1])))
+
+    def test_the_mix_is_read_once_from_the_engine_or_said_unread(self):
+        def read(path):
+            if path.startswith('/api/board/mix'):
+                return {'ok': True, 'mix': dict(curation.default_mix(), version=9, decided_by='Krish')}
+            return self.read(path)
+        self.assertEqual((ed.mix_of(read)['version'], ed.mix_of(read)['source']), (9, 'engine'))
+
+        def broken(path):
+            raise ed.EditionError('the engine did not answer')
+        self.assertEqual((ed.mix_of(broken)['source'], ed.mix_of(broken)['version']), ('unread', 0))
+        self.assertEqual(ed.mix_of(None)['source'], 'unread')
 
     def test_a_subsector_left_out_is_no_head_and_its_stories_no_candidates(self):
         cfg = copy.deepcopy(CONFIG)

@@ -136,6 +136,10 @@
     {
       "path": "/api/research-library/sweep",
       "schedule": "40 * * * *"
+    },
+    {
+      "path": "/api/curation/sweep",
+      "schedule": "20 13 * * *"
     }
   ],
   "functions": {
@@ -177,6 +181,9 @@
     },
     "api/library/drive-review.ts": {
       "maxDuration": 600
+    },
+    "api/curation/sweep.ts": {
+      "maxDuration": 120
     }
   },
   "rewrites": [
@@ -191,6 +198,18 @@
     {
       "source": "/api/board/sign-offs",
       "destination": "/api/board?op=sign-offs"
+    },
+    {
+      "source": "/api/board/mix",
+      "destination": "/api/board?op=mix"
+    },
+    {
+      "source": "/api/board/mix/versions",
+      "destination": "/api/board?op=mix-versions"
+    },
+    {
+      "source": "/api/board/mix/preview",
+      "destination": "/api/board?op=mix-preview"
     },
     {
       "source": "/api/board/:week/judge",

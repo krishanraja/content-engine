@@ -44,7 +44,9 @@ def down(method, path, body, token, timeout=30):
 class BriefTest(unittest.TestCase):
     def test_the_writer_brief_carries_the_reader_the_rules_and_every_channel(self):
         b = cc.brief(FACTS, {'personal': 'P-STYLE', 'publication': 'PUB-STYLE'})
-        self.assertIn('creative, arts, music, entertainment, media and sports', b)
+        # The reader is read from config/beat.json reader.audience_short. Rewritten by design: Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+        self.assertIn('Its reader: Business leaders broadly', b)
+        self.assertNotIn('creative, arts, music, entertainment, media and sports', b)
         self.assertIn('Claim: ' + CLAIM, b)
         self.assertIn('never quote it): keep it dry', b)
         self.assertIn('- x: X, his own account', b)

@@ -32,7 +32,7 @@ const WEEK = 24 * 7
 const FORTNIGHT = 24 * 14
 
 export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
-  { job: 'hub_edition', path: '/api/hub/edition', label: 'Daily creative edition', everyHours: DAY, graceHours: 3 },
+  { job: 'hub_edition', path: '/api/hub/edition', label: 'Daily edition', everyHours: DAY, graceHours: 3 },
   { job: 'hub_prices', path: '/api/hub/prices', label: 'Creative 24 price refresh', everyHours: DAY, graceHours: 3 },
   { job: 'feed_ingest',      path: '/api/feed/ingest',                   label: 'Feed ingest',           everyHours: DAY,  graceHours: 12 },
   { job: 'editorial_radar',  path: '/api/content-opportunities/refresh', label: 'Editorial radar',       everyHours: DAY,  graceHours: 12 },
@@ -74,6 +74,9 @@ export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
   // Hourly: every piece's research copied from the piece store into his Drive's Research library, with a row in its
   // index (docs/DRIVE.md, "The research library"). A failed copy loses nothing: the store is the record.
   { job: 'research_library_mirror', path: '/api/research-library/sweep', label: 'Research library', everyHours: 1, graceHours: 2 },
+  // Daily: every idea of the last 30 days whose curation tag is missing or of an older rev is tagged with one bucket and
+  // its sectors (api/curation/sweep.ts; Ruling, Krish, 2026-12-04: sliders replace the bans).
+  { job: 'curation_tag',     path: '/api/curation/sweep',                label: 'Curation tags',         everyHours: DAY,  graceHours: 12 },
   // The taste engine (krishanraja/inspirationhouse), started by Control Center's clock and recorded by
   // inspirationhouse itself into content_engine_runs (its src/runs.ts). Keys as the ledger records them (read
   // 14 Nov 2026): taste_daily 05:17 UTC, taste_harness 05:47 UTC, taste_weekly Saturday 18:23 UTC; taste_cards and

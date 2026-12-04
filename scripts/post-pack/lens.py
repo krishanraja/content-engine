@@ -16,9 +16,14 @@ min_each_per_day options with a business side and as many with a creator side (a
 each off day's explainers min_each_offday of each. An option from
 his own words (source_kind his) or his Inspiration tick (from_inspiration) is his and is never checked or counted.
 
-Every word reads config/lens.json. It lives apart from idea_checks.py and config/beat.json, as the touch gate does in
-board_feed.py, so the story engine v5 blind proof's frozen engine files (config/story-proof.json engine_files) are
-unchanged.
+Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+bucket shares, set by him and versioned, steers every stage. The lens is an angle rule and stays; where it contradicted
+the mix it follows the mix: the creator side's minimum is as many as the creativity bucket's share of the day's options
+gives (curation.allocate), capped at min_each_per_day, and none when creativity is at 0. The business side keeps its
+minimum. A day with options in no bucket still needs its business side.
+
+Every word reads config/lens.json, its business names included (business_entities, its own list since the focus sectors
+left config/beat.json). It lives apart from idea_checks.py, as the touch gate does in board_feed.py.
 """
 import json
 import re
@@ -35,7 +40,7 @@ BUSINESS = ic.keyword_pattern(LENS.get('business_keywords'))
 CREATOR = ic.keyword_pattern(LENS.get('creator_keywords'))
 NOT_WHEN = ic.keyword_pattern(LENS.get('not_when'))
 _NOT_BUSINESS = {str(e).lower() for e in LENS.get('not_business_entities') or []}
-ENTITIES = [str(e) for row in ic.BEAT['focus_sectors'] for e in row.get('entities') or [] if str(e).lower() not in _NOT_BUSINESS]
+ENTITIES = [str(e) for e in LENS.get('business_entities') or [] if str(e).lower() not in _NOT_BUSINESS]
 
 
 def _bare(text):
@@ -45,7 +50,7 @@ def _bare(text):
 
 def business_backed(text):
     """Whether some words name a business: a business word from the lens row or a named company, body, platform,
-    league or venue of the focus sectors (creator tools, single creators and events left out)."""
+    league or venue the lens knows (business_entities; creator tools, single creators and events left out)."""
     text = _bare(text)
     return bool(BUSINESS.search(text)) or any(ic.mentions(e, text) for e in ENTITIES)
 
@@ -82,19 +87,32 @@ def his(o):
     return bool(o.get('from_inspiration')) or o.get('source_kind') == 'his'
 
 
-def _mix_line(where, kinds, need, ref_list):
-    """The mix line for a day short of either side, or None. A layered option (both) counts on each side."""
+def creator_need(n, cap, mix=None, cfg=None):
+    """How many creator-side options n options need: the share the curation mix in force gives the bucket the lens's
+    creator side follows (creator_side_follows, creativity), by curation.allocate over n, capped at cap. 0 when that
+    bucket is at 0 (Ruling, Krish, 2026-12-04: sliders replace the bans)."""
+    cfg = cfg or LENS
+    bucket = cfg.get('creator_side_follows') or 'creativity'
+    if not n:
+        return 0
+    return min(cap, ic.curation.allocate(ic.mix_in_force(mix)['shares'], n).get(bucket, 0))
+
+
+def _mix_line(where, kinds, need, ref_list, creator=None):
+    """The mix line for a day short of either side, or None. A layered option (both) counts on each side. need is the
+    business side's minimum; creator, the creator side's (need when not given)."""
+    need_of = {'business': need, 'creator': need if creator is None else creator}
     sides = {'business': len(kinds['business']) + len(kinds['both']), 'creator': len(kinds['creator']) + len(kinds['both'])}
-    short = [k for k in ('business', 'creator') if sides[k] < need]
+    short = [k for k in ('business', 'creator') if sides[k] < need_of[k]]
     if not short:
         return None
     counts = ', '.join(f'{len(kinds[k])} {k}' for k in ('business', 'creator', 'both'))
-    want = ' and '.join(f'at least {need} with a {k} side' for k in short)
+    want = ' and '.join(f'at least {need_of[k]} with a {k} side' for k in short)
     return (f'is not a mix: {counts} ({", ".join(ref_list) or "none labelled"}); it needs {want}, and a layered story '
             f'(both) counts on each side (Ruling, Krish, 2026-11-28: "I want a mix, not a lean."; config/lens.json)')
 
 
-def lens_findings(ideas, week, status=None, before=None, cfg=None):
+def lens_findings(ideas, week, status=None, before=None, cfg=None, mix=None):
     """The lens gate lines (code lens), each {code, ref, line}. A day with an answered option is his and is never
     checked, as wildcard_findings does, so a board he already pressed is never asked to change."""
     cfg = cfg or LENS
@@ -164,7 +182,8 @@ def lens_findings(ideas, week, status=None, before=None, cfg=None):
             kind = labelled(ref, o, True)
             if kind:
                 kinds[kind].append(ref)
-        line = _mix_line(day, kinds, min(min_each, len(engine) // 2), kinds['business'] + kinds['creator'] + kinds['both'])
+        cap = min(min_each, len(engine) // 2)
+        line = _mix_line(day, kinds, cap, kinds['business'] + kinds['creator'] + kinds['both'], creator_need(len(engine), cap, mix, cfg))
         if line:
             say(day, line)
 
@@ -179,7 +198,8 @@ def lens_findings(ideas, week, status=None, before=None, cfg=None):
             kind = labelled(ref, o, False)
             if kind:
                 kinds[kind].append(ref)
-        line = _mix_line(day, kinds, min(min_off, len(explainers) // 2), kinds['business'] + kinds['creator'] + kinds['both'])
+        cap = min(min_off, len(explainers) // 2)
+        line = _mix_line(day, kinds, cap, kinds['business'] + kinds['creator'] + kinds['both'], creator_need(len(explainers), cap, mix, cfg))
         if line:
             say(f'off-{day}-explainers', line)
     return out

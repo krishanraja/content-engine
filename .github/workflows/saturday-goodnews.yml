@@ -178,11 +178,10 @@ jobs:
             some successful business stories as well. In fact successful business stories might be really good."):
             gather at least fifteen candidates from at least three of the news, Reddit, YouTube, LinkedIn, his sheet and
             his saved cards, written on the option as candidates. The good news is config/beat.json offdays.good_news:
-            people in the creative, arts, music, entertainment, media and sports industries doing, earning or making
-            more with AI, a business of theirs that succeeded with AI included, with the number that shows it (the
-            reader narrowed to those industries on 2026-11-26, config/beat.json reader; Krish, 2026-11-26: "Make sure
-            all the good news suggestions and meme suggestions are also aligned to the new positioning"). A story with
-            no line into those industries is not offered, and board_feed.py gate refuses it (off_beat). Then choose the
+            people and businesses in any sector doing, earning or making more with AI, a business that succeeded with
+            AI included, with the number that shows it (the reader is business leaders broadly since 2026-12-04,
+            config/beat.json reader; Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.) A story whose curation bucket Krish has at 0 in his mix
+            is not offered, and board_feed.py gate refuses it (off_beat). Then choose the
             topic where four strong candidates meet and find those four, a fifth found as a spare only (the
             3-second carousel format carries four items, config/carousel-format.json good_news, in the Library's
             good-news set order: cover, four items, close)

@@ -8,6 +8,7 @@ import { checkDuplicate, recordDuplicateSource } from './_dedup.js'
 import { embed, vectorLiteral } from './_embeddings.js'
 import { canonicalUrl, titleNorm, contentHash } from './_text.js'
 import { classifyRelevance, relevanceReasonCode } from './_relevance.js'
+import { classify as curationTag, metaTag } from './_curationMix.js'
 import { SYNTHESIS_MODEL } from './_models.js'
 import { recordShip } from './_ships.js'
 import { randomUUID } from 'node:crypto'
@@ -181,6 +182,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // and write the matching feedback_queue −1 vote so Vera clusters the
     // pattern next aggregation. The dedup gate already ran above, so we won't
     // re-classify the same story on every re-ingest.
+    //
+    // Only off_vertical and too_technical drop here. not_interesting is the
+    // buyer test, recorded and never enforced (config/beat.json
+    // reader.buyer_test.enforced is false; _relevance.ts), and its topic is
+    // never a reason: Ruling (Krish, 2026-12-04): sliders replace the bans; the
+    // reader is business leaders broadly, and one curation mix of bucket shares,
+    // set by him and versioned, steers every stage. Until then this gate dropped
+    // on any non-keep verdict, so a not_interesting call deleted a card the
+    // classifier's own contract says to keep. Every row is tagged with its
+    // curation bucket at insert (meta.curation), kept or dropped.
     if (sourceType !== 'manual' && process.env.ANTHROPIC_API_KEY) {
       try {
         const verdicts = await classifyRelevance(
@@ -188,7 +199,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           { apiKey: process.env.ANTHROPIC_API_KEY, surface: 'content' },
         )
         const v = verdicts[0]
-        if (v && v.verdict !== 'keep' && v.confidence >= 0.85) {
+        if (v && (v.verdict === 'off_vertical' || v.verdict === 'too_technical') && v.confidence >= 0.85) {
           const ideaText = sanitizeVoice(rawText.slice(0, 500))
           const snippetText = sanitizeVoice(body.source_snippet || rawText.slice(0, 280))
           const reasonCode = relevanceReasonCode('content', v.verdict)
@@ -213,6 +224,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 vertical: v.vertical,
                 confidence: v.confidence,
                 rationale: v.rationale,
+                curation: metaTag(curationTag({ title: ideaText, body: snippetText })),
               },
             })
             .select('id')
@@ -341,6 +353,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         title_norm,
         content_hash,
         ...(embedding ? { embedding } : {}),
+        // Tagged once, at insert, with the one classifier (_curation.ts): the
+        // board, the off days and the edition fill each bucket to Krish's share.
+        meta: { curation: metaTag(curationTag({ title: ideaText, body: [snippetText, enriched.thesis].filter(Boolean).join('\n') })) },
       })
       .select()
       .single()

@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.38.0",
+ "contract_version": "1.39.0",
  "week": "2026-11-09",
  "as_of": "2026-11-13T15:00:00.000Z",
  "days": [
@@ -10693,7 +10693,10 @@
      }
     ],
     "stories": null,
-    "move": null
+    "move": null,
+    "bucket": null,
+    "bucket_label": null,
+    "sectors": []
    },
    {
     "doc_id": "off-sat-goodnews",
@@ -10920,7 +10923,12 @@
       "href": "https://example.org/goodnews/5"
      }
     ],
-    "move": null
+    "move": null,
+    "bucket": "policy",
+    "bucket_label": "Policy, regulation & safety",
+    "sectors": [
+     "health"
+    ]
    },
    {
     "doc_id": "off-sat-spotai",
@@ -11106,10 +11114,16 @@
      }
     ],
     "stories": null,
-    "move": null
+    "move": null,
+    "bucket": "creativity",
+    "bucket_label": "Creativity & creative industries",
+    "sectors": [
+     "music"
+    ]
    }
   ],
   "repeats": [],
   "week_prompt": null
- }
+ },
+ "mix": null
 }

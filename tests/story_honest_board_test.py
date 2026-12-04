@@ -1,8 +1,13 @@
 """The realistic-board proof for the hard floors (Ruling, Krish, 2026-11-26; learning floors-honest-and-hard): a board
 built honestly, with sector-correct heroes chased to where each fact was first reported, passes the Sunday gate's story
 lines whole; one option changed to break each floor fails for that floor's reason and no other; and the real 23 Nov
-board, scored on fakes, is refused only by hard floors, an off-sector hero by the focus-sector floor. Every option on the
-fixture board is invented; every transport is a fake, so nothing is spent and nothing leaves this machine."""
+board, scored on fakes, is refused only by hard floors, a hero outside the mix by the fit floor. Every option on the
+fixture board is invented; every transport is a fake, so nothing is spent and nothing leaves this machine.
+
+Rewritten by design for rubric story-score/2. Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+The fit floors read the mix's buckets, never the focus sectors, so the off-sector cases became off-mix ones: a hero in
+a bucket at 0 or in none, a short and a meme in a bucket at 0, and a good-news carousel whose stories are in none. The
+honest board's one hero in no bucket now names a bank, a business leader's world."""
 import json
 import shutil
 import sys
@@ -20,11 +25,11 @@ import story_score as ss  # noqa: E402
 import story_score_test as t  # noqa: E402
 
 WEEK = ic.STORY_FROM
-FIT = "a hero's topic is in a focus sector"
+FIT = "a hero's topic is in the mix: the sentence that carries the fact is in a bucket with a share above 0"
 PRIMARY = 'a hero has at least one primary source'
-SHORT = 'a short is on the beat'
-MEME = 'a meme is on the beat'
-SHARE = "at least half a good-news carousel's stories are in a focus sector"
+SHORT = 'a short is in the mix: its story is in a bucket with a share above 0'
+MEME = 'a meme is in the mix: its story is in a bucket with a share above 0'
+SHARE = "at least half a good-news carousel's stories are in a bucket with a share above 0"
 
 
 def hero(oid, hook, fact, url, first=None):
@@ -46,8 +51,8 @@ def story(n, headline, kind='people'):
 
 
 def honest_board():
-    """Three sector-correct heroes a day, each sourced where the fact was first reported (a trade outlet, or the actor's
-    own newsroom), two shorts on the beat and a good-news carousel mostly in the sectors."""
+    """Three heroes a day in the mix, each sourced where the fact was first reported (a trade outlet, or the actor's own
+    newsroom), two shorts in the mix and a good-news carousel mostly in the mix's buckets."""
     mbw = 'https://www.musicbusinessworldwide.com/'
     return {'week_start': WEEK, 'days': {
         'mon': [hero('mon-a', 'Warner Music licenses its catalogue to Suno for $40 million',
@@ -65,8 +70,8 @@ def honest_board():
                      'https://about.netflix.com/vfx')],
         'fri': [hero('fri-a', 'Universal Music says AI songs are 18 percent of uploads, but streams say otherwise',
                      'Universal Music said AI songs were 18 percent of uploads.', 'https://www.universalmusic.com/uploads'),
-                hero('fri-b', 'Penguin Random House bars AI training on 3,000 books, yet the books were already scraped',
-                     'Penguin Random House barred AI training on 3,000 books.', 'https://www.penguinrandomhouse.com/ai'),
+                hero('fri-b', 'NatWest says AI agents saved 2,000 hours a week, yet its customers waited longer',
+                     'NatWest said AI agents saved 2,000 hours a week.', 'https://www.natwestgroup.com/news/ai-agents'),
                 hero('fri-c', 'Premier League clubs say AI scouting found 12 players, but the clubs signed none',
                      'Premier League clubs said AI scouting found 12 players.', 'https://www.premierleague.com/news/ai-scouting')]},
         'offdays': {
@@ -142,17 +147,20 @@ class HonestBoard(unittest.TestCase):
 
     def test_each_floor_fails_for_its_own_reason(self):
         cases = [
-            ('off-sector hero', 'mon', 1, lambda o: o.update(hero('mon-b', 'Microsoft cuts Copilot prices by $5 a seat',
-                                                                    'Microsoft said it cut Copilot prices by $5 a seat.',
-                                                                    'https://news.microsoft.com/copilot')), [FIT]),
-            ('stuffed hero', 'mon', 1, lambda o: o.update(hero('mon-b', 'Microsoft cuts Copilot prices by $5 a seat, which matters for musicians',
-                                                                 'Microsoft said it cut Copilot prices by $5 a seat.',
-                                                                 'https://news.microsoft.com/copilot')), [FIT]),
+            ('hero in a bucket at 0', 'mon', 1, lambda o: o.update(hero('mon-b', 'The EU fines a chatbot maker $5 million under the AI Act',
+                                                                          'The European Commission said it fined a chatbot maker $5 million.',
+                                                                          'https://ec.europa.eu/commission/presscorner/ai-fine')), [FIT]),
+            ('hero in no bucket', 'mon', 1, lambda o: o.update(hero('mon-b', 'A Leeds painter sells her tablet prints for £5 each',
+                                                                      'A Leeds painter said she sold her prints for £5 each.',
+                                                                      'https://www.leedspainter.co.uk/prints')), [FIT]),
+            ('stuffed hero', 'mon', 1, lambda o: o.update(hero('mon-b', 'A Leeds painter sells her tablet prints for £5 each, which matters for CEOs',
+                                                                 'A Leeds painter said she sold her prints for £5 each.',
+                                                                 'https://www.leedspainter.co.uk/prints')), [FIT]),
             ('aggregator only', 'wed', 1, lambda o: o.update(source={'label': 'Yahoo', 'url': 'https://finance.yahoo.com/ubisoft'},
                                                               first_reported='https://finance.yahoo.com/ubisoft'), [PRIMARY]),
-            ('short off the beat', 'tue', 0, lambda o: o.update(short('djloop', 'A bank chatbot approved the same loan 40 times',
-                                                                       'https://www.theverge.com/bank-bot')), [SHORT]),
-            ('good news off the sectors', 'sat', 0, lambda o: o.update(stories=[story(n, f'A village school uses AI to teach maths {n}', 'learning')
+            ('short off the mix', 'tue', 0, lambda o: o.update(short('djloop', 'A data breach leaked the same password 40 times',
+                                                                      'https://www.theverge.com/breach')), [SHORT]),
+            ('good news off the mix', 'sat', 0, lambda o: o.update(stories=[story(n, f'A village school uses AI to teach maths {n}', 'learning')
                                                                                  for n in range(1, 6)]), [SHARE]),
         ]
         for name, day, n, change, want in cases:
@@ -170,18 +178,21 @@ class HonestBoard(unittest.TestCase):
         oid, scored, found = self.break_one('wed', 1, wild)
         self.assertEqual(failed(scored, oid), [], 'fit 4 is enough for the wildcard slot')
 
-    def test_a_meme_off_the_beat_is_refused(self):
-        view = {'id': 'tpl', 'hook': 'A bank chatbot approved the same loan 40 times'}
+    def test_a_meme_off_the_mix_is_refused(self):
+        view = {'id': 'tpl', 'hook': 'A regulator fined the same chatbot 40 times'}
         axes = {'fit': ss.fit_axis(view, False)[0]}
         checks = {'comic_reading': 'supported', 'needs_explaining': False, 'template_ok': True}
         self.assertEqual(ss.floors_failed('offday_meme', axes, checks), [MEME])
         view = {'id': 'tpl', 'hook': "Spotify's AI DJ played the same song 40 times"}
         self.assertEqual(ss.floors_failed('offday_meme', {'fit': ss.fit_axis(view, False)[0]}, checks), [])
+        # The bank chatbot the focus sectors refused is the reader's world now, and in the mix once it says a business.
+        view = {'id': 'tpl', 'hook': 'A bank chatbot approved the same loan 40 times, and the CFO paid for every one'}
+        self.assertEqual(ss.floors_failed('offday_meme', {'fit': ss.fit_axis(view, False)[0]}, checks), [])
 
 
 class Real23Nov(unittest.TestCase):
-    """The real 23 Nov board, scored on fakes: only hard floors refuse, each by its reason, and a hero refused for the
-    focus sector is one whose topic carries no sector in the sentence that carries its fact."""
+    """The real 23 Nov board, scored on fakes under the 7 Dec rubric: only hard floors refuse, each by its reason, and a
+    hero refused for fit is one whose topic carries no bucket in the mix in the sentence that carries its fact."""
 
     def test_only_hard_floors_refuse_and_off_sector_heroes_are_the_fit_refusals(self):
         real = json.loads((ROOT / 'docs' / 'plans' / '2026-11-23-week' / 'ideas.json').read_text(encoding='utf-8'))
@@ -195,7 +206,7 @@ class Real23Nov(unittest.TestCase):
             if FIT in (s.get('floors_failed') or []):
                 n_fit += 1
                 self.assertLess(s['axes']['fit'], 7, o['id'])
-        self.assertGreater(n_fit, 0, 'the 23 Nov heroes were mostly off the sectors: the floor refuses them')
+        self.assertGreater(n_fit, 0, 'a 23 Nov hero outside the mix is still refused by the fit floor')
 
 
 if __name__ == '__main__':

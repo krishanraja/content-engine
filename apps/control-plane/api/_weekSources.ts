@@ -10,7 +10,10 @@
 //           said:<part>; the database refuses any other manual row), or a topic he asked the engine to research
 //           from Control Center ('requested_research' whose record says requested_by 'Krish'). Last 14 days,
 //           the same window as the engine's, so none of his is dropped while the engine's from that day stays.
-//   inspo   what the Drive scan of his Content Inspo folder (once Cold Ideas and Inspo) wrote ('inspiration_sweep'), last 14 days.
+//   inspo   'inspiration_sweep' rows, last 14 days. Almost all of them are the Mindmake Gmail newsletter sweep (n8n's
+//           Inspiration Sweep): 53 of the 54 such rows in the fortnight to 4 Dec 2026 were newsletters, one was the Drive
+//           scan of his Content Inspo folder. So this pool is mostly newsletters, not his saved inspiration, and is
+//           scored by the same curation mix as everything else (Ruling, Krish, 2026-12-04: one pipeline).
 //   engine  every other source, still seeded or researching, last 14 days, with its ladder score.
 // Never offered: buried, absorbed, dropped or library rows, anything scheduled or published, and queued ideas
 // (they are the Queue tab, and "From your queue" on each day).
@@ -210,7 +213,7 @@ export function buildSources(input: { weekStart: string; series: string[]; rows:
   if (!counts.his) empty.push({ source: 'his', why: relayed.length
     ? `no idea rows from Krish since ${win.his_since.slice(0, 10)}; ${relayed.length} relayed board item(s) hold his words (his_relayed)`
     : `nothing from Krish since ${win.his_since.slice(0, 10)}: no idea through Control Center's one door, no topic he asked to research, no relayed board item` })
-  if (!counts.inspo) empty.push({ source: 'inspo', why: `the Drive scan wrote nothing new since ${win.pool_since.slice(0, 10)}; read the Content Inspo folder (Ventures > Inspiration) through the Drive connector` })
+  if (!counts.inspo) empty.push({ source: 'inspo', why: `neither the Gmail newsletter sweep nor the Drive scan wrote anything new since ${win.pool_since.slice(0, 10)}; read the Content Inspo folder (Ventures > Inspiration) through the Drive connector` })
   if (!counts.engine) empty.push({ source: 'engine', why: `no seeded or researching engine idea since ${win.pool_since.slice(0, 10)}` })
   const strip = (t: TasteItem) => ({ id: t.id, idea: t.idea, angle: t.angle, reason: t.reason, at: t.at })
   return {
@@ -229,4 +232,54 @@ export function buildSources(input: { weekStart: string; series: string[]; rows:
       drops: taste.filter(t => t.kind === 'drop').map(strip),
     },
   }
+}
+
+
+// ── The pool as the curation preview reads it ─────────────────────────────
+
+/** The columns the pool reader reads: what buildSources needs, without the embedding (the preview never ranks by
+ *  nearness to his taste, which needs every row's vector), plus the title the classifier reads first. */
+export const POOL_COLS = 'id,idea,title,thesis,state,lane_slot,source_type,source_url,source_ref,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,meta'
+
+export interface PoolRow { row: Row; candidate: Candidate }
+
+/** The Sunday pool for a week, read the way the Sunday gather reads it (GET /api/week/options?include=sources): every
+ *  content_ideas row from the last fifteen days that buildSources would offer, his Reject on an ideas board in the eight
+ *  weeks before taking an idea out the moment he pressed it, each with its candidate in the pool's own order (his
+ *  first, then the ladder score, then newest). Read-only; one failed read throws, never an empty pool. The nearness to
+ *  his taste that buildSources also ranks by is left out: it needs every row's vector, and the preview only asks how a
+ *  mix would fill the board from the pool as it stands. */
+export async function readPool(db: { from: (table: string) => any }, weekStart: string): Promise<{ week_start: string; since: string; pool: PoolRow[] }> {
+  const win = windows(weekStart)
+  const outcomesSince = new Date(Date.parse(`${weekStart}T00:00:00Z`) - 56 * DAY).toISOString().slice(0, 10)
+  const [rows, outcomes] = await Promise.all([
+    db.from('content_ideas').select(POOL_COLS).gte('created_at', win.pool_since).order('created_at', { ascending: false }).limit(600),
+    db.from('idea_outcomes').select('week,doc,idea_id,outcome,decided_at,id').gte('week', outcomesSince).lt('week', weekStart)
+      .order('decided_at', { ascending: false }).order('id', { ascending: false }).limit(2000),
+  ])
+  if (rows.error) throw new Error(`pool: ${String(rows.error.message || 'unreadable')}`)
+  // His latest answer on each idea of each board, as readOutcomes takes it (api/week/options.ts): only a Reject leaves.
+  const refused = new Set<string>()
+  if (!outcomes.error) {
+    const seen = new Set<string>()
+    for (const r of (outcomes.data || []) as Row[]) {
+      const key = `${String(r.week).slice(0, 10)}/${r.doc}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      if (r.outcome === 'rejected' && r.idea_id) refused.add(String(r.idea_id).toLowerCase())
+    }
+  }
+  return { week_start: weekStart, since: win.pool_since, pool: poolOf((rows.data || []) as Row[], weekStart, refused) }
+}
+
+/** The rows buildSources would offer, each with its candidate, in the pool's order. Pure. */
+export function poolOf(rows: Row[], weekStart: string, refused: ReadonlySet<string> = new Set()): PoolRow[] {
+  const win = windows(weekStart)
+  const out: PoolRow[] = []
+  for (const row of rows) {
+    if (refused.has(String(row.id).toLowerCase()) || excluded(row)) continue
+    if (!inWindow(row, sourceKind(row).kind, win)) continue
+    out.push({ row, candidate: candidate(row, []) })
+  }
+  return out.sort((a, b) => rank(a.candidate, b.candidate))
 }

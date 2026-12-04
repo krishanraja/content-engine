@@ -36,9 +36,11 @@ comments (every Save is also posted as a comment, so both accounts read it). His
 capabilities, and update the docs that describe it: the `plan-week` skill (both copies, then
 `python scripts/validate-skills.py --sync-claude`) and `README.md` for the board.
 
-**2. Where ideas come from (read only; nothing new is scraped without Krish's yes).** Every idea is on the beat
-(`config/beat.json`; Krish, 2026-11-24): AI in media, entertainment, arts, music and creator tech, their economics
-included, never governance, regulation, security or breaches. Use what the engine already
+**2. Where ideas come from (read only; nothing new is scraped without Krish's yes).** Every idea is for business
+leaders broadly and sits in a curation bucket above 0 in the mix in force (Ruling, Krish, 2026-12-04: sliders replace
+the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned,
+steers every stage; `config/curation-mix.json`, `GET /api/board/mix`). No topic is refused for itself; the shares fill
+the board. Use what the engine already
 collects, each through its own route or table:
 
 - **Krish's own words:** ideas he said (content ideas with `source_type` `manual` and their `said:` refs) and

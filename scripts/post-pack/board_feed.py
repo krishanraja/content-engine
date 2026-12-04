@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE))
 import making  # noqa: E402
 import idea_checks  # noqa: E402
 import lens  # noqa: E402
+import mix_gate  # noqa: E402
 import trend_tie  # noqa: E402
 import ideas_scorecard  # noqa: E402
 
@@ -447,6 +448,11 @@ def gather(week, call=None, out_dir=None, read=None):
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
         'hub': hub_source(wk, read),
+        # The curation mix in force, read once for the whole run (Ruling, Krish, 2026-12-04: sliders replace the bans; the
+        # reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers
+        # every stage). The gate holds no engine key, so it reads the mix from here; one the engine did not answer for
+        # is stamped with source 'unread' and the gate says so (mix_gate.py).
+        'curation_mix': mix_gate.stamp(mix_gate.read_via(lambda path: get(call, path))),
     }
     folder = Path(out_dir) if out_dir else ROOT / 'docs' / 'plans' / f'{wk}-week'
     folder.mkdir(parents=True, exist_ok=True)
@@ -464,6 +470,9 @@ def gather(week, call=None, out_dir=None, read=None):
     oc = out['outcomes']
     lines.append('  his answers on earlier boards: ' + (', '.join(f'{k} {len(oc.get(k) or [])}' for k in ('filed', 'rejected', 'trend', 'improved'))
                                                        if oc else 'none in the engine\'s answer') + f'; given back {len(out["unvetoed"])}')
+    cm = out['curation_mix']
+    lines.append(f'  curation mix: version {cm.get("version")}, {cm.get("source")}; '
+                 + ', '.join(f'{b} {v}' for b, v in (cm.get('shares') or {}).items()))
     hub = out['hub']
     lines.append(f'  daily hub: {len(hub["items"])} stories from the week before' + (f'; skipped: {hub["skipped"]}' if hub['skipped'] else ''))
     lines.append('  house rules: ' + (', '.join(str(r.get('id')) for r in out['house_rules']) or 'none in the engine\'s answer (the route predates them)'))
@@ -801,6 +810,8 @@ def wave1(ideas, sources, plans=None, p6=None, status=None, before=None):
     board before a `days` re-run, names the options the run made new). Each finding is {code, ref, line}."""
     week = str((ideas or {}).get('week_start') or (sources or {}).get('week_start') or '')
     shown_text, earlier_text16 = plans_reader(plans)
+    # The mix the week is made under, read once from the gather's stamp and put in force for every check below.
+    mix = idea_checks.set_mix(mix_gate.week_mix(sources)) if week >= mix_gate.FROM else idea_checks.set_mix(None)
     opts = idea_checks.board_options(ideas)
     refused = idea_checks.refusals_from(sources, shown_text)
     said = idea_checks.his_words(sources)
@@ -840,11 +851,13 @@ def wave1(ideas, sources, plans=None, p6=None, status=None, before=None):
     # "We should find good news that's not medical stuff"; config/good-news.json).
     if week >= idea_checks.GOOD_NEWS_FROM:
         found += idea_checks.goodnews_findings(ideas, week, idea_checks.goodnews_history(sources, earlier_ideas(week, plans)))
-    # The beat: his focus sectors, not governance, regulation, security or breaches (Krish, 2026-11-24; config/beat.json).
-    found += idea_checks.offbeat_findings(ideas, week)
-    # The reader's world on the off days, from the story score's board (Krish, 2026-11-26: "Make sure all the good news
-    # suggestions and meme suggestions are also aligned to the new positioning, as well as the carousels").
-    found += idea_checks.offday_beat_findings(ideas, week)
+    # No topic bans: an option is off the mix only when its bucket is at 0 in the mix in force, on any day, the weekly
+    # good news and its stories included (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json).
+    found += idea_checks.offbeat_findings(ideas, week, mix)
+    found += idea_checks.offday_beat_findings(ideas, week, mix)
+    # The shares on the week's hero options: a bucket over or under its share by more than tolerance_slots, and a mix
+    # that could not be read (mix_gate.py; regather.py asks for options in a short bucket).
+    found += mix_gate.findings(ideas, week, mix, status, before)
     # The 3-second carousel format on every carousel option (config/carousel-format.json; Krish, 2026-11-26: "Tell the
     # Content-engine story intelligence for makeyourmindup v5 session that it is to enforce carousel formatting").
     found += idea_checks.carousel_format_findings(ideas, week)
@@ -982,7 +995,9 @@ def lookalike_of(week, plans=None):
 # reader that adds it, so the blind proof's frozen idea_checks.py is unchanged. From the lens's board a hero with no lens,
 # a lens that does not hold, or an open hero day led by more than one creator fails it too (lens; scripts/post-pack/lens.py,
 # config/lens.json; Ruling, Krish, 2026-11-27), kept out of idea_checks.py for the same reason.
-GATE_CODES = idea_checks.GATE_CODES + ('touch', lens.CODE, trend_tie.CODE)
+# From the curation mix's `from` board a bucket off its share of the hero options, or a mix that could not be read,
+# fails it too (mix_gate.CODE; Ruling, Krish, 2026-12-04), kept here for the same reason.
+GATE_CODES = idea_checks.GATE_CODES + ('touch', lens.CODE, trend_tie.CODE, mix_gate.CODE)
 
 
 def gate(week, ideas_path=None, plans=None):
@@ -1473,6 +1488,8 @@ def self_test():
     answers['/api/board/2026-10-26/view'] = {'ok': True, 'model': {'days': [], 'ideas': [{'doc_id': 'off-thu-open1', 'why': 'open'},
                                                                                           {'doc_id': 'mon-1', 'piece_id': 'P1', 'why': 'open'}]}}
     answers['/api/board/2026-10-26/outcomes'] = {'ok': True, 'outcomes': [{'doc': 'queue/mon-1', 'idea_id': 'P1', 'outcome': 'filed', 'decided_at': '2026-10-25T10:00:00Z'}]}
+    # The curation mix in force, read once and stamped (Ruling, Krish, 2026-12-04: sliders replace the bans).
+    answers['/api/board/mix?venture=publication'] = {'ok': True, 'mix': dict(mix_gate.curation.default_mix(), version=3, decided_by='Krish')}
     calls = []
 
     def call(method, path, body):
@@ -1482,8 +1499,10 @@ def self_test():
     with tempfile.TemporaryDirectory() as tmp:
         path, lines = gather('2026-10-26', call, tmp, read=lambda p: {})
         data = json.loads(Path(path).read_text(encoding='utf-8'))
-        if {m for m, _ in calls} != {'GET'} or len(calls) != 7:
-            problems.append(f'gather must only read, its two sources, three past boards and this week\'s board ({len(calls)} reads)')
+        if {m for m, _ in calls} != {'GET'} or len(calls) != 8:
+            problems.append(f'gather must only read, its two sources, three past boards, this week\'s board and the curation mix ({len(calls)} reads)')
+        if (data.get('curation_mix') or {}).get('version') != 3 or data['curation_mix'].get('source') != 'engine':
+            problems.append(f'the gather stamps the curation mix in force, its version and where it came from ({data.get("curation_mix")})')
         if [p['key'] for p in data['recent_posts']] != ['off-tue-a1', 'off-tue-a2', 'off-tue-a3'] or data['recent_posts'][0]['primary'] != 'https://www.e.com/1/?utm_source=x' \
                 or 'recent_posts_error' in data or not any('recent posts: 3 on the 3 boards' in x for x in lines):
             problems.append('every post he approved on the last three boards is read, its narrative lock left out, and counted')

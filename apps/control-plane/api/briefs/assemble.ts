@@ -70,7 +70,7 @@ function clip(input: string, max: number): string {
 // the face, names what is coming for that leader in the next two quarters,
 // and cites a source for every claim about the world. A claim without a
 // source is cut, not softened.
-// The reader is the North Star line (config/beat.json reader, Krish, 2026-11-26), no longer the mind/make face.
+// The reader is config/beat.json's (business leaders broadly since Krish's 2026-12-04 ruling), never the mind/make face.
 const BRIEF_FACE = [
   'WHO IT IS FOR (one swing): write this for the reader named above, not for a general audience.',
   'The piece must say, in plain words, what AI is changing in their work and how it makes money, and what they can do first.',

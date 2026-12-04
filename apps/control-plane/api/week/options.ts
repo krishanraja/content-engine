@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../_auth.js'
-import { isMonday, keepThroughWeek, mergeCovers, parseOptions, type WeekOptionMeta } from '../_weekOptions.js'
+import { isMonday, keepThroughWeek, mergeCovers, mixVersionInForce, parseOptions, stampOption, type WeekOptionMeta } from '../_weekOptions.js'
 import { buildSources, windows } from '../_weekSources.js'
 import { buildCorrections, buildHindsight, buildInspiration, CORRECTION_DAYS, FEED_DAYS, LOOKALIKE_FEED_DAYS, RECENT_DAYS, splitFeed } from '../_inspirationSources.js'
 import { CUE_COLS, cuesFrom } from '../_feedbackCues.js'
@@ -124,6 +124,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const by = operatorBearerAllowed(req) ? 'Claude Code' : 'Krish'
   const at = new Date().toISOString()
+  // The curation mix the options were made under, stamped on each (meta.week_option.curation_version; Ruling, Krish,
+  // 2026-12-04: one curation mix, set by him and versioned, steers every stage). Null when it cannot be read: the
+  // options are still written, unstamped, and the board then shows the version in force.
+  const curationVersion = await mixVersionInForce(supabase)
   const ids = options.map(o => o.id)
   const [chosen, previous] = await Promise.all([
     ids.length ? supabase.from('content_ideas').select('id,state,lane_slot,meta,expires_at,updated_at').in('id', ids) : Promise.resolve({ data: [], error: null }),
@@ -140,8 +144,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   for (const o of options) {
     const row = found.get(o.id)!
     const meta = row.meta && typeof row.meta === 'object' ? row.meta : {}
-    const option: WeekOptionMeta = { week_start, series, rank: o.rank, pitch: o.pitch, why_now: o.why_now, recommended: Boolean(o.recommended), by, at,
-      ...(o.inspiration_action ? { inspiration_action: o.inspiration_action } : {}) }
+    const option: WeekOptionMeta = stampOption({ week_start, series, rank: o.rank, pitch: o.pitch, why_now: o.why_now, recommended: Boolean(o.recommended), by, at,
+      ...(o.inspiration_action ? { inspiration_action: o.inspiration_action } : {}) }, curationVersion)
     const covers = mergeCovers(meta.covers, week_start, o.covers)
     const patch: Record<string, unknown> = { meta: { ...meta, week_option: option, ...(covers ? { covers } : {}) }, updated_at: at }
     // A row with no series takes the day's (the judges' ladder fills an empty slot the same way); a stored series is never overwritten.
@@ -160,7 +164,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const up = await supabase.from('content_ideas').update({ meta: rest, updated_at: at }).eq('id', r.id)
     if (!up.error) cleared.push(r.id)
   }
-  return res.status(200).json({ ok: true, week_start, series, written, cleared })
+  return res.status(200).json({ ok: true, week_start, series, written, cleared, curation_version: curationVersion })
 }
 
 const SOURCE_COLS = 'id,idea,thesis,state,lane_slot,source_type,source_url,source_ref,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,embedding,meta'

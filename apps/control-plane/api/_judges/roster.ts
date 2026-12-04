@@ -39,7 +39,12 @@
 // shapes he finishes is a fact about him as a writer. Which subjects he likes
 // is the thing the machine is supposed to be able to surprise him about.
 
-import { READER } from '../_beat.js'
+// The reader straight from config/beat.json, not through _beat.ts: _beat.ts reads the curation mix's taxonomy, and
+// the judges stay blind to the mix (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). The mix
+// decides how many of each kind reach the board; a judge scores one piece and never knows the shares.
+import beat from '../../../../config/beat.json' with { type: 'json' }
+const READER = beat.reader
 
 // panel-v3 (2026-11-26): the reader and buyer judges read the North Star reader
 // Krish approved that day ("I approve the lines") from config/beat.json's reader
@@ -52,7 +57,18 @@ import { READER } from '../_beat.js'
 // retired. Its key stays 'buyer' so stored verdicts still join, and whether its
 // scores ever ranked his picks is reported (config/judges.json
 // review), never taken on faith.
-export const ROSTER_VERSION = 'panel-v3'
+//
+// panel-v4 (2026-12-04): Ruling (Krish, 2026-12-04): sliders replace the bans;
+// the reader is business leaders broadly, and one curation mix of bucket
+// shares, set by him and versioned, steers every stage. The reader and
+// paying-reader judges read the widened reader from config/beat.json (a
+// business leader in any sector), and the curation gate's idea judge asks what
+// any reader could make, try or change in their own work or business, not only
+// a creative one. Same keys and same judges, so calibration still joins; the
+// version moves so a cached verdict made against the old reader is judged
+// again when it is next asked for. The judges never read the curation mix: it
+// decides how many of each kind reach the board, never how good one is.
+export const ROSTER_VERSION = 'panel-v4'
 
 export type Gate = 'idea' | 'draft' | 'curation'
 
@@ -259,13 +275,17 @@ export const CURATION_JUDGES: Judge[] = [
   {
     key: 'idea',
     label: 'An idea',
-    question: 'Does this give a creative reader something they could make, try or change in their own work?',
+    // The reader widens (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly,
+    // and one curation mix of bucket shares, set by him and versioned, steers every stage). Creativity stays what the
+    // 2026-12-01 ruling asked the item to elicit, as a way of thinking, never a sector.
+    question: 'Does this give a reader something they could make, try or change in their own work or business?',
     rubric:
-      'Score creative use. The reader makes the work or makes the calls in music, film and TV, gaming, sport, publishing '
-      + 'or art and design. 10 means the story opens a concrete possibility they could act on in their own practice: a '
-      + 'new way to make, price, credit, license or present work; 5 means it is relevant but leaves them with nothing to '
-      + 'do with it; 1 means it is a corporate event with no bearing on anyone\'s work. Judge only this. Ignore whether '
-      + 'it is surprising or whether it raises a question; other judges own those.',
+      'Score creative use. The reader is a business leader in any sector, the creative industries among them, and '
+      + 'creativity here is a way of thinking, not a sector. 10 means the story opens a concrete possibility they could '
+      + 'act on in their own work or business: a new way to make, price, sell, credit, license, organise or present '
+      + 'something; 5 means it is relevant but leaves them with nothing to do with it; 1 means it is a corporate event '
+      + 'with no bearing on anyone\'s work. Judge only this. Ignore whether it is surprising or whether it raises a '
+      + 'question; other judges own those.',
     evidence: 'Name the thing a reader could make, try or change, and quote the line of the item that offers it.',
   },
   {

@@ -9,7 +9,8 @@ limits were checked again against `main`; the run ledger was not read. On
 2026-11-16 the crons and the replay registry were checked again against
 `vercel.json` and `_jobs.ts`. On 2026-11-26 the reader, the judges' roster
 version, the Sunday story engine and the ownership split were added against
-branch `story/engine-v5` at `46bb11bc` (not on `main` yet).
+branch `story/engine-v5` at `46bb11bc` (not on `main` yet). On 2026-12-04 the reader,
+the curation mix and the crons were rewritten against the curation mix build (not on `main` yet).
 
 Scope: the editorial half of this repository, everything under
 `apps/control-plane/`. The Studio half is in `docs/STUDIO.md`. Why either
@@ -94,7 +95,7 @@ Models are named by constant (`api/_models.ts`): `SYNTHESIS_MODEL` and
 | `POST /api/content-ideas` | capture: refuses a missing or unknown `source_type` (400 `source_type_unknown`, the allowed values in `detail`) (`manual` means Krish's words, filed only by Control Center's filer with `source_ref` `said:<said_parts id>`; a `manual` idea without that ref is refused with 400 `manual_needs_his_words`, and the database CHECK `content_ideas_manual_is_his_words` refuses it at write, validated over every row since 2026-10-20), then dedup, relevance gate for non-manual sources, enrich, embed, insert as `seeded` | Haiku relevance [`relevance-classifier`], Sonnet enrich [`cleo`], OpenAI embeddings |
 | `POST /api/content-ideas/research-topic` | research a topic Krish names; inserts a `drafting` row with a live `lane_slot` | Perplexity `sonar-pro`, then Exa, then Brave; Sonnet [`cleo-research-topic`] |
 | `/api/content-ideas/[id]/materials` | list, attach or remove `meta.materials` | none |
-| `/api/feed/ingest` (cron) | two days of the CTRL corroborated-headlines pool through the beat gate and relevance classifier; every story to `trend_observations`, survivors to `content_ideas` as news that expires at the Monday purge | CTRL Supabase, Haiku [`feed-ingest`] |
+| `/api/feed/ingest` (cron) | two days of the CTRL corroborated-headlines pool through dedup and the relevance classifier (no topic gate since 2026-12-04: each story is tagged with its curation bucket and sectors, below); every story to `trend_observations`, survivors to `content_ideas` as news that expires at the Monday purge | CTRL Supabase, Haiku [`feed-ingest`] |
 | `/api/discover-lens-radar` (cron) | Exa search by theme and creator; writes candidates to `lens_seed_candidates`, never ideas | Exa |
 | `/api/discover-creator-posts` (cron) | Apify LinkedIn scrape, extracts the transferable move, at most 3 ideas a run | Apify (charge cap $0.25), Sonnet [`creator-scout`] |
 | `/api/discover-build-signals` (cron) | Krish's GitHub commits per repo-week become `build_signal` ideas | GitHub |
@@ -145,20 +146,127 @@ without a call, until the reset (or an hour, for a refusal with no reset)
 has passed. `POST /api/content-ideas/:id/judge` answers such a panel with 503
 `model_unavailable` and records nothing.
 
-**The reader every judge and filter reads (branch `story/engine-v5`).** The North Star reader Krish approved on
-2026-11-26 ("I approve the lines"; `docs/NORTH_STAR.md`) is one row, `config/beat.json` `reader`, read through
-`api/_beat.ts` (`READER`). The relevance classifier (`api/_relevance.ts`) keeps a story only when it speaks to what AI
-is doing to how work in the creative, arts, music, entertainment, media and sports industries makes money; it no
-longer keeps "anything about AI". The idea panel's `reader` and `buyer` judges take their question and rubric from
-the same row (`api/_judges/roster.ts`, `ROSTER_VERSION` `panel-v3`; same keys and eight scoring judges, so
-calibration still joins); the buyer judge now asks whether someone in those industries would pay to read it, and
-whether to keep that rewrite or retire the judge is waiting on Krish (`reader.judges.buyer.flag`). The old reader, a
-commercial leader who might hire Krish for thirty days, is retired for this publication.
+**The reader every judge and filter reads.** Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The
+reader is one row, `config/beat.json` `reader`, read through `api/_beat.ts` (`READER`): a business leader in any
+sector. The relevance classifier (`api/_relevance.ts`) keeps any story with an AI angle, tags it with its bucket and
+sectors, and drops only a story about another domain on its own terms with no AI angle at all; AI governance,
+regulation, security and safety are kept like any other AI story. The idea panel's `reader` and `buyer` judges take
+their question and rubric from the same row (`api/_judges/roster.ts`; same keys and eight scoring judges, so
+calibration still joins). `roster.ts` reads `config/beat.json` directly, never through `api/_beat.ts`, because
+`_beat.ts` reads the curation mix; the roster is `ROSTER_VERSION` `panel-v4`. The judges never read the mix (below).
+Before this ruling the reader was the creative, arts, music, entertainment, media and sports industries (from
+2026-11-26), and before that a consultancy buyer; both are retired for this publication.
 
 **The Sunday order is not this panel's.** The idea panel's scores (`judged_best` in `api/week/options.ts`) are an input
-the Sunday run may read; from the 7 Dec board the order of the week's options is the blind story score's
+the Sunday run may read; from the 30 Nov board the order of the week's options is the blind story score's
 (`scripts/post-pack/story_score.py`, `config/story-score.json`), after the story floor and the pre-pick whys probe
 (`docs/SYSTEM_MAP.md`, "The story engine"). His taste is a floor only and never ranks (Ruling, Krish, 2026-11-26).
+
+### The curation mix
+
+Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+bucket shares, set by him and versioned, steers every stage. His words: "I'm always going to want to tweak this week
+over week and we need to find a better way of allowing that in a way that doesn't just undo last weeks edits".
+
+**What it is.** Until 4 Dec 2026 the engine refused stories by topic: the beat's avoid list and enterprise rule, the
+safety and hack tier, the pool's governance and security lanes, the event rule, the relevance filter's muted
+governance and security verticals, the off days' office ban and a reader of the creative industries only. Each
+adjustment to one of those lists undid an earlier one. They are retired. In their place every idea is tagged once with
+one bucket and any number of sectors, nothing is dropped at intake for its topic, and his shares say how many of each
+bucket reach the board. A bucket at 0 is what a ban used to be.
+
+**The eight buckets** (`config/curation-mix.json` `buckets`, in this order, each with its label, what it holds and its
+cues): `economics` (Economics & macro), `investors` (Investors & monetisation), `leaders` (What it means for leaders),
+`practical` (Practical advice & tips), `capabilities` (Capabilities, models & tools), `trends` (Technical trends &
+movements), `creativity` (Creativity & creative industries) and `policy` (Policy, regulation & safety). The words the
+old bans refused are cues now: governance, regulation, security, privacy, safety and breaches are `policy`; launches,
+releases and benchmarks are `capabilities`; the old focus sectors are `creativity` and its sectors. The fourteen
+sectors (`sectors`: music, film and TV, media, gaming, sports, creators, advertising, retail, finance, health,
+education, professional services, industry, and business in general) say where a story sits; a sector he emphasises
+adds a small lift (`selection.sector_bonus`, 0.5) to a candidate's rank inside its bucket, never across buckets, and
+never lifts fit.
+
+**The tag.** One classifier, fixed rules and never a model: `api/_curationMix.ts` (`classify`, `tagOf`, `metaTag`, and
+the mix: `readMix`, `saveMix`, `fill`; never `api/_curation.ts`, a different module, `curationBlock`, the sources on
+file a draft is written from) and its Python twin `scripts/post-pack/curation.py` (`classify`, `option_tag`,
+`read_mix`, `fill`), held to one fixture (`tests/fixtures/curation/classify.json`) by
+`tests/control-plane/curation.test.ts` and `tests/curation_test.py`. The tag is `meta.curation` (`{bucket, sectors,
+rev, by, classified_at}`), written by a jsonb merge through the RPC `content_ideas_tag_curation` (migration
+`20270101090100_curation_tag.sql`), never a whole-meta overwrite. Capture (`POST /api/content-ideas`) and the feed
+ingest tag at insert; the daily sweep (`/api/curation/sweep`, 13:20 UTC, job `curation_tag`) tags every idea of the
+last 30 days whose tag is missing or of an older `rev`. A rule change bumps `rev`, and the next sweep re-sorts what
+was tagged before. Nobody sets a bucket by hand.
+
+**Decisive cues.** A bucket may carry `decisive` cues beside its ordinary ones (today the policy bucket:
+`config/curation-mix.json` `buckets[policy].decisive`, the old safety and hack tier of `_beat.ts` as a tag rather than a
+refusal). A decisive cue in the title settles the bucket outright, so a breach or safety story is policy even when
+model or money words ride along; when titles carry decisive cues of more than one bucket, the bucket with most wins,
+ties to the earlier bucket. In the body a decisive cue counts as an ordinary cue (`_decisive` in the config says the
+same).
+
+**The ledger.** Each save is a dated, append-only version in `curation_mix_versions` (migration
+`20270101090000_curation_mix_versions.sql`: venture, version, shares, sectors, note, `based_on`, `rev`, `decided_by`
+Krish, `decided_at`), read through the view `curation_mix_current`; a trigger refuses any update or delete. Version 0
+is the defaults in `config/curation-mix.json` (`defaults.publication.shares`; `policy` at 0). Going back is a new save
+of an old version (`based_on`), never an edit. The ledger is keyed by venture; only `publication` (Make Your Mind Up)
+has a selection stage today, and there is no Mindmake slider.
+
+**The routes** (`api/board/_mix.ts`, through `api/board/_handler.ts`; Control Centre's Content tab, Settings, calls
+them through its board forwarding):
+
+| Route | What it does |
+|---|---|
+| `GET /api/board/mix?venture=publication` | the mix in force and the taxonomy (`rev`, `from`, the buckets and sectors with their labels); his session or the operator key |
+| `GET /api/board/mix/versions` | every version, newest first, ending with version 0 (the defaults) |
+| `POST /api/board/mix` | `{ shares, sectors, note, base_version, based_on? }` saves a new version. His only (403 `his_decision`); 400 `shares_must_total_100`, `unknown_bucket` or `unknown_sector`; 409 `stale_version` when `base_version` is not the version in force, so two tabs never undo each other; 503 `mix_unavailable` |
+| `POST /api/board/mix/preview` | `{ shares, sectors }` shows what those shares would put on a board of 12 from the last 14 days of the Sunday pool (`want`, `got`, `short` per bucket, and the ideas), beside the version in force. The pool is read the way the Sunday gather reads it (`_weekSources.ts` `readPool`); inside a bucket his ideas come first, then the ladder score, then the newest (the pool's own order, without its taste-nearness tier), and the one `fill` gives each bucket its share. Writes nothing, spends nothing |
+
+`POST /api/week/options` stamps the version in force on every option it writes (`meta.week_option.curation_version`),
+and the board view (contract 1.39.0) carries `mix` (the version the week was made under, else the one in force) and
+each idea's `bucket`, `bucket_label` and `sectors`.
+
+**How the Sunday run reads it.** Once a run, `curation.read_mix` calls `GET /api/board/mix` on the production engine
+with `ENGINE_OPERATOR_TOKEN` (or `ENGINE_BASE_URL` when one is named) and writes the mix into `sources.json` as
+`curation_mix` with its `source`: `engine`, `default` (no engine configured) or `unread` (the engine did not answer,
+so the defaults stand in and the gate says so). A save after the gather steers next week's board.
+
+**Where the shares bite.** At selection only, from the board of 7 Dec 2026 (`from`; a week before it is never judged
+again by a rule that compares it with a mix it was not made under). The story gate (codes `story` and `story_floor`)
+still starts on the board of 30 Nov (`config/story-score.json` `from`): rubric `story-score/2` changes how fit is
+scored, not when that gate starts; the mix's own gate (`mix`, `scripts/post-pack/mix_gate.py`) and the floor's off-mix
+check start on 7 Dec.
+
+- The Sunday hero options: twelve slots across Monday, Wednesday and Friday, filled by largest remainder, best by the
+  story score first inside a bucket; a bucket with too few strong candidates gives its slots to the next by share
+  (`curation.fill`). `board_feed.py gate` holds the board to the shares within `selection.tolerance_slots` (code
+  `mix`) and refuses an option in a bucket at 0 (code `off_beat`). When the gate finds hero options short of a bucket,
+  the Sunday run re-gathers for those buckets (`regather.py buckets`, in `.github/workflows/sunday-ideas.yml`), never
+  from a bucket at 0. An option he recorded himself is never refused for its bucket.
+- The story floor (`story_floor.offbeat_reasons`): a candidate whose bucket is at 0 is refused (reason `off_mix`).
+- The story score's fit (`story-score/2` from 7 Dec): a hero's sentence that carries the fact must read as a live
+  bucket; each topic sentence is classified on its own, and fit is 1 only when nothing reads as a live bucket
+  (`story_score.fit_axis`).
+- The off days' fit: a good-news story, meme or explainer in a bucket at 0 is refused.
+- The weekly edition's news: `scripts/edition/edition.py` (`fill_of`, `curation.fill`) leaves out a candidate in a
+  bucket at 0 (`off_mix`) and fills the rest by the same shares, ranked inside a bucket by the hub's own reading
+  (coverage, then the days that ran it); `gathered.json` carries the order as `news_fill` and the mix as
+  `curation_mix`, and the session drafts from `news_fill` in that order. The candidates are the hub's six rooms and its
+  three trend lanes (money, behaviour, technology), each a head (`config/weekly-edition.json` `topic_heads.also`;
+  `api/board/_edition.ts` `readHubWeek` reads each day's `trends[].items`).
+
+**What stays outside the sliders.** The fact gate, primary sources, his rejections (his presses, the kill list, the
+rejected lines and the rejection-floor standards) and the blind judges never move with the mix. The judges never read
+it: `scripts/check-judges.ts` fails a judge that reads the mix, `_curationMix`, `board/_mix` or `_beat` (which reads
+the mix), and plants such reads in its own run to prove it catches them. The story floor (`story_floor.py`) does read
+the mix for one check, from the 7 Dec board: a candidate in a bucket at 0 is refused (`off_mix`). The mix says how
+many of each kind reach the board; the judges say which are good.
+
+**How to add a bucket or a sector.** A pull request carrying his ruling adds the row to `config/curation-mix.json`
+(the id, label, what it holds, its cues, and its share in `defaults`; a sector's keywords), bumps `rev`, and adds
+cases to `tests/fixtures/curation/classify.json` so both classifiers agree on it. The next sweep and the next gather
+tag every idea again under the new rev, and his next save gives it a slider. Never a keyword list of a route's or a
+skill's own, and never a bucket chosen by a model at run time.
 
 ### 3. Drafting and iteration
 
@@ -624,7 +732,9 @@ with or without it, so it can be applied before or after the deploy.
 
 ## Crons (`apps/control-plane/vercel.json`, all UTC)
 
-There are 25 (2026-11-16). On 2026-09-25 all 20 scheduled then had run-ledger
+`vercel.json` schedules 27 crons for 26 jobs (`hub_edition` runs twice a day, at 06:00 and 08:30); the table has one
+row a job, 26 rows (2026-12-04, read from `vercel.json`: the curation sweep added, the hub's two jobs, three crons, that
+this table had missed added, and `claims_resolve`, which `vercel.json` no longer schedules, taken out). On 2026-09-25 all 20 scheduled then had run-ledger
 rows in the last seven days.
 
 | Schedule | Job | Route |
@@ -635,7 +745,6 @@ rows in the last seven days.
 | daily 03:00 | `triage_sweep` | `/api/triage/sweep` |
 | daily 04:00 | `content_cluster` | `/api/content-ideas/cluster` |
 | daily 06:30 | `runner_watch` | `/api/video-studio/runner/watch` |
-| daily 07:00 | `claims_resolve` | `/api/claims/resolve` |
 | daily 10:00 | `archive_stale` | `/api/content-ideas/archive-stale` |
 | daily 11:30 | `feed_ingest` | `/api/feed/ingest` |
 | daily 12:00 | `editorial_radar` | `/api/content-opportunities/refresh` |
@@ -653,10 +762,13 @@ rows in the last seven days.
 | hourly at :17 | `publish_watch` | `/api/publish/watch` |
 | every 10 min | `recordings_drive_inbox` | `/api/library/recordings/drive-inbox` |
 | hourly at :40 | `research_library_mirror` | `/api/research-library/sweep` |
+| daily 13:20 | `curation_tag` | `/api/curation/sweep` |
+| daily 06:00 and 08:30 | `hub_edition` | `/api/hub/edition` |
+| daily 15:00 | `hub_prices` | `/api/hub/prices` |
 
-The replay registry (`api/content-engine/_jobs.ts`) has 27 entries: the 25
+The replay registry (`api/content-engine/_jobs.ts`) has 28 entries (2026-12-04): the 26
 cron jobs, `judge_ladder` (manual only) and `aeo_ingest`. `check-run-recovery`
-passes (2026-11-04). The dashboard's copy of the schedule is `apps/control-plane/lib/contentEngineSchedule.ts`,
+passed on 2026-11-04. The dashboard's copy of the schedule is `apps/control-plane/lib/contentEngineSchedule.ts`,
 checked against `vercel.json` by `check-content-engine-schedule`.
 
 ## Models and spend

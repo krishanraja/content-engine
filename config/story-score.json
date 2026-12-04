@@ -1,8 +1,8 @@
 {
   "_about": "The story score: how every Sunday option is scored blind and ordered, as rows (the story engine v5 plan, 26 Nov 2026; docs/proposals/2026-11-26-story-engine-gaps.md). Three stages in a fixed order: the floor (scripts/post-pack/story_floor.py, config/story-floor.json: the only reader of his rejections, pass or refused, never a number), the blind score (scripts/post-pack/story_score.py: anchored 0-10 axes, weighted per content type out of 100, with hard floors per type) and the council on close calls only. Taste is a floor only (Ruling, Krish, 2026-11-26): nothing here reads his picks, his approved taste, why_here, cues, scorecards or his verdicts on formats, and nothing is tuned from his picks automatically. Weights and anchors are a first proposal from the growth evidence below and the rulings; only Krish changes them, by a pull request. A weight, anchor, floor, margin or cost is a row here, never code.",
-  "rubric_version": "story-score/1",
+  "rubric_version": "story-score/2",
   "from": "2026-11-30",
-  "from_note": "The first board the Sunday gate holds to the score (codes story and story_floor): the board of 30 Nov, made by the Sunday 29 Nov run (ruling gate_from). Earlier boards keep the order they were made in.",
+  "from_note": "The first board the Sunday gate holds to the score (codes story and story_floor): the board of 30 Nov, made by the Sunday 29 Nov run (ruling gate_from). Earlier boards keep the order they were made in. Rubric story-score/2 (the fit axis on the curation mix's buckets; ruling curation_mix) changes how options are scored, not when the gate starts: the mix's own gate (code mix, scripts/post-pack/mix_gate.py) starts from config/curation-mix.json from, the board of 7 Dec.",
   "rulings": [
     {"id": "floor_only", "at": "2026-11-26", "ruling": "His taste is a floor only: his rejections refuse an option, never score it, and the judges stay blind (check-judges.ts section 4, tests/story_wall_test.py)."},
     {"id": "spend_ceiling", "at": "2026-11-26", "ruling": "The blind proof run spends at most $10, through the ledger, after the protocol is committed."},
@@ -12,6 +12,7 @@
     {"id": "wildcard", "at": "2026-11-26", "ruling": "Every Monday, Wednesday and Friday carries one wildcard option he could pick: a real, dated, primary-sourced story on the beat, far from the obvious takes, its distance checked by the divergence engine, never asserted (the wildcard row below; idea_checks.wildcard_findings), his words: \"Just make sure my Monday, Wednesday, and Friday stories: there's always one completely divergent, strange, obscure, or unexpected story suggestion that I could pick from.\""},
     {"id": "gate_from", "at": "2026-11-26", "said": "Newgate, 30th of November.", "ruling": "The story gate starts on the board of 30 Nov: the Sunday 29 Nov run is the first one gated."},
     {"id": "floors_honest_and_hard", "at": "2026-11-26", "said": "I want a high-quality flexible engine that has learned from all its past mistakes and is upgraded now.", "ruling": "The three demoted floors are hard again, each made honest: a hero's topic in a focus sector (fit 7, a wildcard 4), a hero's primary source (defined properly) and an off-day short or meme on the beat (fit 4), with good news at least half in the sectors. Every hard floor cites a ruling or a recorded failure, passes on a realistic honest board, and cannot be met by adding words without the fact changing (failure scripts-regressed-below-ai-music)."},
+    {"id": "curation_mix", "at": "2026-12-04", "said": "business leaders broadly, sliders replace the bans, go", "ruling": "Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The fit axis and every fit floor read the mix's buckets (config/curation-mix.json): a bucket with a share above 0 counts, a bucket at 0 is what a ban used to be, and a sector only ranks a candidate inside its bucket, never lifting fit. The numeric floors are unchanged."},
     {"id": "paying_reader", "at": "2026-11-26", "said": "On questions 1 and 3 I need your judgement in detail. I want a high-quality flexible engine that has learned from all its past mistakes and is upgraded now.", "ruling": "The buyer judge is kept as the paying-reader judge (config/beat.json reader.judges.buyer); every judge's rank of his picks is recorded and reviewed (config/judges.json review)."}
   ],
   "audience_from": "config/beat.json reader.audience_short",
@@ -40,7 +41,7 @@
   },
   "abstain": {"min_read_weight": 6, "note": "Of 10: an option whose read axes carry less weight than this is unscored (total null), never ranked on what little was read."},
   "fit": {
-    "_about": "How the fit axis reads a topic (story_score.fit_axis; Ruling, Krish, 2026-11-26, floor C1). A sector counts when a focus-sector keyword or one of the sector's named entities (config/beat.json focus_sectors[].entities) sits in the topic sentence that carries the fact. Keyword stuffing never counts (failure scripts-regressed-below-ai-music: caps that could be met by changing words pushed the writer to game them): a clause that only appends a sector word after the fact is taken out first (appended); a sentence that is only a framing is dropped (framing); and when any topic sentence names a thing or a figure from the option's fact, only those sentences are read. The 10 anchor still needs the economics in a sentence that counts.",
+    "_about": "How the fit axis reads a topic (story_score.fit_axis; rubric story-score/2). Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. A topic sentence counts when curation.classify puts it in a bucket whose share is above 0 in the mix in force (config/curation-mix.json, read once a run and stamped in sources.json). Sectors never lift fit; a sector only ranks a candidate inside its bucket. Keyword stuffing never counts (Ruling, Krish, 2026-11-26, floor C1; failure scripts-regressed-below-ai-music: caps that could be met by changing words pushed the writer to game them): a clause that only appends a word after the fact is taken out first (appended); a sentence that is only a framing is dropped (framing); and when any topic sentence names a thing or a figure from the option's fact, only those sentences are read. The 10 anchor still needs the economics in a sentence that counts.",
     "appended": [
       ",?\\s*\\b(?:which|and that|that|this|and this|it)\\s+(?:matters|counts|is (?:big|huge|important|key|relevant|news|a big deal)|means (?:a lot|something|plenty))\\s+(?:to|for)\\b[^.;:!?]*",
       "\\s*[,;:(-]\\s*(?:(?:and\\s+)?what (?:it|this|that) means|(?:big|huge|good|bad|important|relevant|key)(?: news)?|a (?:lesson|warning|signal|wake-up call)|(?:with\\s+)?(?:lessons|implications|consequences))\\s+(?:to|for)\\b[^.;:!?)]*\\)?",
@@ -73,7 +74,7 @@
       "label": "Scale and importance",
       "source": "blind_judge",
       "anchors": {
-        "10": "Changes money, rights or work for a whole sector or for millions of fans and creators, with a sourced figure.",
+        "10": "Changes money, rights or work for a whole sector or for millions of people at work, with a sourced figure.",
         "7": "A major named player's move with a measurable second-order effect on others in the sector.",
         "4": "One notable company or creator, with a local consequence.",
         "1": "Trivia, a personnel move or a version bump."
@@ -116,14 +117,14 @@
     },
     {
       "id": "fit",
-      "label": "On the beat, with its economics",
+      "label": "In the mix, with its economics",
       "source": "deterministic",
-      "reads": ["config/beat.json focus_sectors", "config/beat.json economics_keywords"],
+      "reads": ["config/curation-mix.json buckets", "the curation mix in force (shares)", "config/beat.json economics_keywords"],
       "anchors": {
-        "10": "A focus-sector keyword and an economics keyword or money figure in the topic itself.",
-        "7": "A focus-sector keyword in the topic.",
-        "4": "A focus-sector keyword only in the body.",
-        "1": "No focus-sector keyword anywhere (the avoid list is the floor's, not a score)."
+        "10": "The sentence that carries the fact is in a bucket with a share above 0 and carries an economics word or money figure.",
+        "7": "The sentence that carries the fact is in a bucket with a share above 0, with no economics word or figure.",
+        "4": "A bucket with a share above 0 only beside the fact or only in the body.",
+        "1": "No bucket, or a bucket at 0 in the mix in force."
       }
     },
     {
@@ -202,7 +203,7 @@
       "source": "blind_judge",
       "types": ["explainer"],
       "anchors": {
-        "10": "A reader in the sectors can do the thing today, with steps checked on the vendor's own documents.",
+        "10": "A business leader can do the thing today, with steps checked on the vendor's own documents.",
         "7": "Usable this week with one sign-up or setting.",
         "4": "Interesting but needs tools the reader does not have.",
         "1": "Nothing to do with it."
@@ -258,7 +259,7 @@
     "needs_explaining": "The humour engine needs more than one cultural or topical jump, or has missing context.",
     "template_ok": "idea_checks.template_problems is empty and the captions pass the kill list.",
     "goodnews_checks": "idea_checks.goodnews_findings finds nothing on the option.",
-    "goodnews_sector_share": "The share of a carousel's stories whose own words (headline, title, what, story, hook; never who it helps) carry a focus-sector keyword or named entity (story_score.goodnews_sector_share); null with no stories.",
+    "goodnews_mix_share": "The share of a carousel's stories whose own words (headline or title, then what, story, hook; never who it helps) are in a bucket with a share above 0 in the mix in force (story_score.goodnews_mix_share); null with no stories. It replaced goodnews_sector_share (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.)",
     "carousel_format": "idea_checks.carousel_format_findings finds nothing on a carousel option (config/carousel-format.json); null when the option is not a carousel.",
     "steps_verifiable": "Every step in the option's steps ([{text, checked: <https vendor document>}]) is checked on the vendor's own documents; null when the option gives no steps.",
     "primary_source_own_domain": "The primary source is the actor's own domain or a filing.",
@@ -293,7 +294,7 @@
         {"check": "comic_reading", "op": "in", "value": ["supported", "ambiguous"], "reason": "a short leads on humour the engine can read", "failure": "wed18-not-funny-not-codex"},
         {"check": "needs_explaining", "op": "==", "value": false, "reason": "a short's joke never needs explaining", "failure": "script-line-he-could-not-narrate"},
         {"check": "probe_documented", "op": ">=", "value": 1, "reason": "a short rests on at least one documented why", "ruling": "Krish, 2026-11-24: \"the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores\" (config/floor-rulings.json)"},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "a short is on the beat", "ruling": "Krish, 2026-11-25: \"All of these with the explicit repositioning and narrower focus in to the creative, arts, music, entertainment, media and sports industries\"; and Krish, 2026-11-26 (ruling offday_beat): \"Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as well as the carousels\""}
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "a short is in the mix: its story is in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."}
       ]
     },
     "offday_meme": {
@@ -303,7 +304,7 @@
         {"check": "comic_reading", "op": "in", "value": ["supported"], "reason": "a meme's humour reads as supported", "failure": "wed18-not-funny-not-codex"},
         {"check": "needs_explaining", "op": "==", "value": false, "reason": "a meme never needs explaining", "failure": "script-line-he-could-not-narrate"},
         {"check": "template_ok", "op": "==", "value": true, "reason": "a template is whole and its captions pass the kill list", "failure": "ideas-board-repeats-work-and-drops-templates"},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "a meme is on the beat", "ruling": "Krish, 2026-11-25: \"All of these with the explicit repositioning and narrower focus in to the creative, arts, music, entertainment, media and sports industries\"; and Krish, 2026-11-26 (ruling offday_beat): \"Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as well as the carousels\""}
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "a meme is in the mix: its story is in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."}
       ]
     },
     "goodnews": {
@@ -311,8 +312,8 @@
       "weights": {"uplift": 2.5, "named_thing": 1.5, "scale": 1.5, "wonder": 1.5, "fun_produce": 1, "fit": 1, "evidence": 1},
       "floors": [
         {"check": "goodnews_checks", "op": "==", "value": true, "reason": "the existing good-news checks stay the floor (config/good-news.json)", "failure": "saturday-good-news-not-good-news"},
-        {"check": "goodnews_sector_share", "op": ">=", "value": 0.5, "reason": "at least half a good-news carousel's stories are in a focus sector", "ruling": "Krish, 2026-11-25: \"All of these with the explicit repositioning and narrower focus in to the creative, arts, music, entertainment, media and sports industries\""},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "the good news is people in the focus sectors doing, earning or making more with AI (ruling offday_beat)", "ruling": "Krish, 2026-11-26 (ruling offday_beat): \"Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as well as the carousels\""},
+        {"check": "goodnews_mix_share", "op": ">=", "value": 0.5, "reason": "at least half a good-news carousel's stories are in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."},
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "the good news is in the mix: people doing, earning or making more with AI, in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."},
         {"check": "carousel_format", "op": "==", "value": true, "if_read": true, "reason": "a carousel option holds the 3-second carousel format (config/carousel-format.json; ruling carousel_format_enforced)", "ruling": "Krish, 2026-11-26 (ruling carousel_format_enforced): \"Tell the Content-engine story intelligence for makeyourmindup v5 session that it is to enforce carousel formatting.\""}
       ]
     },
@@ -321,7 +322,7 @@
       "weights": {"utility": 2.5, "mechanism": 1.5, "named_thing": 1.5, "fun_consume": 1.5, "fun_produce": 1, "fit": 1, "absurdity_humour": 1},
       "floors": [
         {"check": "steps_verifiable", "op": "==", "value": true, "if_read": true, "hard": false, "reason": "every step is checked on the vendor's own documents", "unruled": "No ruling or recorded failure names this yet, so it is a note until one does (tests/story_floor_rules_test.py)."},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "an off-day carousel, tip or how-to is for the reader's work: a focus-sector word in what it says (ruling offday_beat)", "ruling": "Krish, 2026-11-26 (ruling offday_beat): \"Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as well as the carousels\""},
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "an off-day carousel, tip or how-to is for the reader's work: what it says is in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."},
         {"check": "carousel_format", "op": "==", "value": true, "if_read": true, "reason": "a carousel option holds the 3-second carousel format (config/carousel-format.json; ruling carousel_format_enforced)", "ruling": "Krish, 2026-11-26 (ruling carousel_format_enforced): \"Tell the Content-engine story intelligence for makeyourmindup v5 session that it is to enforce carousel formatting.\""}
       ]
     },
@@ -331,7 +332,7 @@
       "floors": [
         {"check": "primary_source_own_domain", "op": "==", "value": true, "reason": "an edition item rests on the actor's own domain or a filing", "ruling": "Krish, 2026-11-26: \"I want a high-quality flexible engine that has learned from all its past mistakes and is upgraded now.\""},
         {"check": "in_edition_week", "op": "==", "value": true, "reason": "an edition item is dated inside the edition week", "ruling": "Krish, 2026-11-02: \"find the actual good news on Sunday ... so that the news items are fresh\" (docs/CADENCE.md)"},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "an edition item is on the beat", "ruling": "Krish, 2026-11-26, approving the daily hub: \"just keep it focused on the subsectors\" (content-engine #982, the weekly edition reading it)"}
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "an edition item is in the mix: its story is in a bucket with a share above 0", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."}
       ]
     },
     "wildcard": {
@@ -340,7 +341,7 @@
       "floors": [
         {"check": "sound_angle", "op": "==", "value": true, "reason": "truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give", "ruling": "Krish, 2026-11-26 (ruling wildcard): \"Just make sure my Monday, Wednesday, and Friday stories: there's always one completely divergent, strange, obscure, or unexpected story suggestion that I could pick from.\""},
         {"check": "primary_sources", "op": ">=", "value": 1, "reason": "sources: a wildcard rests on at least one primary source", "ruling": "Krish, 2026-11-26 (ruling wildcard): \"Just make sure my Monday, Wednesday, and Friday stories: there's always one completely divergent, strange, obscure, or unexpected story suggestion that I could pick from.\""},
-        {"axis": "fit", "op": ">=", "value": 4, "reason": "beat: a wildcard is in a focus sector, never off the beat for the sake of strangeness", "ruling": "Krish, 2026-11-26 (ruling wildcard): \"Just make sure my Monday, Wednesday, and Friday stories: there's always one completely divergent, strange, obscure, or unexpected story suggestion that I could pick from.\""},
+        {"axis": "fit", "op": ">=", "value": 4, "reason": "mix: a wildcard is in a bucket with a share above 0, never off the mix for the sake of strangeness", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."},
         {"check": "probe_documented", "op": ">=", "value": 3, "reason": "whys: a wildcard holds at least three documented whys before he picks", "ruling": "Krish, 2026-11-26 (ruling wildcard): \"Just make sure my Monday, Wednesday, and Friday stories: there's always one completely divergent, strange, obscure, or unexpected story suggestion that I could pick from.\""}
       ]
     }
@@ -352,7 +353,7 @@
       {"check": "probe_documented", "op": ">=", "value": 3, "reason": "a hero holds at least three documented whys before he picks", "ruling": "Krish, 2026-11-24: \"the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores\" (config/floor-rulings.json)"},
       {"check": "probe_rungs", "op": ">=", "value": 5, "reason": "a hero reaches five whys, documented plus labelled inferred", "ruling": "Krish, 2026-11-24: \"the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores\" (config/floor-rulings.json)"},
       {"check": "landing_ok", "op": "==", "value": true, "reason": "a hero's ladder lands on an open question, no landing veto", "ruling": "Krish, 2026-11-24: \"the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores\" (config/floor-rulings.json)"},
-      {"axis": "fit", "op": ">=", "value": 7, "reason": "a hero's topic is in a focus sector", "wildcard": "wildcard_fit_min", "wildcard_reason": "a wildcard hero is at least near the beat", "ruling": "Krish, 2026-11-26: \"I want a high-quality flexible engine that has learned from all its past mistakes and is upgraded now.\" Of 26 hero options on the 16 and 23 Nov boards, none was in the creative or sports sectors."},
+      {"axis": "fit", "op": ">=", "value": 7, "reason": "a hero's topic is in the mix: the sentence that carries the fact is in a bucket with a share above 0", "wildcard": "wildcard_fit_min", "wildcard_reason": "a wildcard hero is at least beside a bucket in the mix", "ruling": "Ruling (Krish, 2026-12-04; ruling curation_mix): \"business leaders broadly, sliders replace the bans, go\". Sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage."},
       {"axis": "named_thing", "op": ">=", "value": 5, "reason": "a hero names one concrete thing", "ruling": "Krish, 2026-11-16: \"apply 1 to 6 from the next piece you make this week\" (learning audience-one-concrete-thing: one named, concrete thing)"},
       {"check": "primary_sources", "op": ">=", "value": 1, "reason": "a hero has at least one primary source", "ruling": "Krish, 2026-11-26: \"I want a high-quality flexible engine that has learned from all its past mistakes and is upgraded now.\" The old definition failed 17 of 25 real heroes; primary is now defined properly (primary_sources)."},
       {"check": "sound_angle", "op": "==", "value": true, "reason": "a hero has at least one sound angle", "failure": "packaging-loses-the-story"}

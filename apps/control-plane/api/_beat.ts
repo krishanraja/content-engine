@@ -1,97 +1,43 @@
-// _beat — the MYMU: Teardown beat gate (G0).
+// _beat: who the publication is for, and whether a story is on the beat.
 //
-// Krish, 2026-08-06, defining the beat: "NOT technical news or things about
-// governance, enterprise pilots and boring crap like that, but what are the
-// second order effects of AI on pricing, positioning, corporate strategy, unit
-// economics, the human labor, leaders etc."
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix
+// of bucket shares, set by him and versioned, steers every stage. His words: "business leaders broadly, sliders
+// replace the bans, go. I dont want a smallest step first, I want this built out fully".
 //
-// Enforced in code, not in a prompt, for the same reason the vendor-number rule
-// is: a prompt instruction loses to a high-scoring candidate every time. The
-// interestingness score selects hardest on asymmetry, and capability
-// announcements score beautifully on asymmetry while being precisely the beat
-// Krish excluded.
+// Until that ruling this file refused stories by topic: a safety and hack tier (NEVER_BEAT), config/beat.json's avoid
+// list (governance, regulation, compliance, policy, security, privacy, breaches), an enterprise rule, the pool's
+// governance and security lanes, and an event rule (OFF_BEAT) that dropped a launch, a release or a funding round
+// unless it carried a money sentence or a focus-sector word. Each adjustment to those lists undid an earlier one,
+// which is what he asked to stop. They are retired. Their words are now the cues of the buckets in
+// config/curation-mix.json (policy holds governance, regulation, security, safety and breaches; capabilities holds
+// launches, releases and benchmarks; creativity holds the creative industries), one classifier tags every idea
+// (_curationMix.ts), and his shares decide how many of each kind reach the board. A bucket at 0 is what a ban used to be.
 //
-// The rule is NOT "never mention a model release". It is "the event is never the
-// story, the second-order economic effect is the story". An off-beat headline
-// therefore survives when the load-bearing sentence is about money or labour:
-//   "GPT-5.5 launch quietly repriced the whole agent market"  -> ON beat
-//   "OpenAI launches GPT-5.5 with a 2M token context window"  -> OFF beat
+// So onTeardownBeat no longer asks "is this topic allowed"; it asks "does the mix in force give this story's bucket
+// any share". With the defaults that keeps every bucket but policy, and the moment he slides policy up a regulation
+// story is on the beat with no code change here.
 //
-// Deliberately dependency-free so it can be checked without booting Supabase
-// (see scripts/check-teardown-beat.ts). Its imports are config/beat.json and
-// config/lens.json, both plain data.
+// One test here is not a topic ban and stays: the Follow the money series asks for a second-order economic mechanism
+// ("the event is never the story"), so moneyMechanism says whether a text names money, labour or a market. It is a
+// series-fit test the radar and the creator-post lane use for that one series only, never an intake filter.
 //
-// Ruling (Krish, 2026-11-24): the engine brings stories in his focus sectors
-// (media, entertainment, content, arts, music, creator tech, with the economics
-// of AI inside them) and not governance, regulation, security or data breaches.
-// The words of that beat are rows in config/beat.json, never code here: its
-// avoid list refuses a headline outright (governance, regulation, compliance,
-// policy, security, privacy, surveillance, breaches), its focus sectors keep a
-// focus-sector headline that the event rule below would otherwise drop
-// ("Artist releases AI album" is the beat, "OpenAI launches GPT-5.5" is not),
-// and an enterprise productivity headline is kept only with a focus-sector
-// angle.
+// Deliberately dependency-free so it can be checked without booting Supabase (scripts/check-teardown-beat.ts). Its
+// imports are plain data (config/beat.json, config/lens.json) and _curationMix.ts, which imports only a type.
 
 import beat from '../../../config/beat.json' with { type: 'json' }
 import lens from '../../../config/lens.json' with { type: 'json' }
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { CURATION, classify, defaultMix, readMix, type CurationTag, type Mix } from './_curationMix.js'
 
 /**
- * Event-shaped stories that are not, by themselves, the beat.
+ * Second-order economic substance: money, labour or a market. The Follow the money series' fit test
+ * (moneyMechanism), never a topic filter.
  *
- * Regulation, governance, compliance, EU AI Act, executive order and policy
- * used to sit here, rescuable by an economic sentence. Since Krish's
- * 2026-11-24 ruling they are on config/beat.json's avoid list and refused
- * outright (neverBeat below).
- */
-export const OFF_BEAT =
-  /\b(launch(es|ed)?|releases?|unveil(s|ed)?|announc(e|es|ed|ement)|introduc(e|es|ing)|debuts?|benchmark|leaderboard|state of the art|SOTA|outperform|beats? (GPT|Claude|Gemini|Llama)|model card|context window|parameters?|open.?sourc|guardrails?|pilot programme?|pilot program|proof of concept|POC|partnership|integrat(es|ion) with|funding round|raises? \$|Series [A-F]\b)/i
-
-/**
- * Topics that are never the beat, whatever else rides along in the sentence.
- *
- * The tier above (OFF_BEAT) describes an event-shaped story that a second-order
- * economic sentence can rescue: a model launch becomes the beat when the launch
- * repriced something. These do not get rescued. A breach that cost money is
- * still a breach story, and a safety pause with a revenue figure in it is still
- * a safety story.
- *
- * Krish's 2026-08-06 definition quoted at the top of this file named governance
- * and enterprise pilots, so those went in OFF_BEAT, and safety and security
- * were never enumerated anywhere. Measured on the live corpus 2026-09-09: the
- * gate passed 88 percent of 113 rows and 18 of the passing rows were safety,
- * security and incident stories, including several the upstream pool had
- * already tagged `governance`. Krish, same day, naming what the tab was showing
- * him: "governance, risk, safety, negative things, and overly technical things.
- * That is not what I do." With this tier the gate passes 75 percent and leaks
- * none of them.
- *
- * Deliberately NOT in here: lawsuits, copyright and licensing. "Who actually
- * gets paid when a machine reads the work" is one of the eleven tracked
- * questions, so a copyright suit is on-theme, and licensing is the money of
- * creative work, the centre of the 2026-11-24 beat. "Texas banned hyperscale
- * data centres, the IPO math changed" is a Money story wearing a ban, and a ban
- * is not on the avoid list. Regulation was in this sentence until 2026-11-24,
- * when Krish ruled it off the beat; it now refuses through config/beat.json's
- * avoid list (neverBeat below), beside this tier.
- */
-export const NEVER_BEAT =
-  /\b(safety|unsafe|alignment|misalign\w*|bioweapon|existential|catastrophic|red.?team(ed|ing)?|jailbr\w*|breach(es|ed)?|hacks?|hacked|hacking|malware|ransomware|phishing|exfiltrat\w*|vulnerabilit\w*|exploit(s|ed|able)?|malicious|rogue|intrusion|cyber\w*|threat actor|attack(s|er|ers|ed)?)\b/i
-
-/**
- * Second-order economic substance: the thing that makes a story a Teardown.
- *
- * The price term is prefix-tolerant (`\w*pric...`) because it was not, and the
- * gate therefore failed its own worked example. The header above documents
- * "GPT-5.5 launch quietly repriced the whole agent market" as ON beat; `priced?`
- * does not match "repriced", nothing else in this tier matched either, and
- * OFF_BEAT's "launch" won. So a launch story whose actual payload was a
- * repricing, the exact shape this gate exists to rescue, was being dropped.
- * Found 2026-09-09 by a test written against the comment.
+ * The price term is prefix-tolerant (`\w*pric...`) so "repriced" matches: "GPT-5.5 launch quietly repriced the whole
+ * agent market" is a money story, and was dropped before 2026-09-09 because `priced?` missed it.
  */
 export const ON_BEAT =
   /\b(\w*pric(e|ed|es|ing)|margin|unit econom|cost per|cost to serve|revenue|monetis|monetiz|subsidy|subsidis|subsidiz|charge[sd]?|billing|seat|per.seat|contract value|churn|retention|headcount|layoff|redundanc|hiring|labou?r|job(s)?|role(s)?|wage|salary|procurement|budget|spend|capex|opex|P&L|gross margin|take rate|commission|positioning|competitive|market share|business model)/i
-
-// ── The 2026-11-24 beat, read from config/beat.json ──────────────────────
 
 interface BeatRow { keywords: readonly string[] }
 
@@ -113,95 +59,112 @@ export function keywordRegex(rows: readonly BeatRow[], flags = 'i'): RegExp {
   return new RegExp(`\\b(?:${alts.join('|')})\\b`, flags)
 }
 
-const AVOID_EXCEPT = keywordRegex([{ keywords: beat.avoid_not_when }], 'gi')
-const FOCUS_EXCEPT = keywordRegex([{ keywords: beat.focus_not_when }], 'gi')
-
-/** Topics on Krish's 2026-11-24 avoid list (config/beat.json avoid). */
-export const AVOID_BEAT = keywordRegex(beat.avoid)
-/** His focus sectors (config/beat.json focus_sectors). */
-export const FOCUS_BEAT = keywordRegex(beat.focus_sectors)
-/** Enterprise productivity, kept only with a focus-sector angle. */
-export const ENTERPRISE_BEAT = keywordRegex([beat.enterprise])
-/** The economics of AI inside the focus sectors (config/beat.json
- *  economics_keywords): its keywords, and a money or share figure. */
+/** The economics of AI (config/beat.json economics_keywords): its keywords, and a money or share figure. */
 export const ECONOMICS_BEAT = keywordRegex([beat.economics_keywords])
 export const ECONOMICS_FIGURE = new RegExp(beat.economics_keywords.figure_pattern, 'i')
 
 /**
- * Who the publication is for (config/beat.json reader). Krish approved the
- * North Star reader line on 2026-11-26 ("I approve the lines"): the reader
- * narrows to people who make the calls or make the work in the creative, arts,
- * music, entertainment, media and sports industries. One wording, read by the
- * relevance filter, the reader and paying-reader (key buyer) judges and the humour check.
+ * Who the publication is for (config/beat.json reader): business leaders broadly, in any sector, since the
+ * 2026-12-04 ruling above. One wording, read by the relevance filter, the reader and paying-reader (key buyer) judges,
+ * the mission block, the hub's prompts and the humour check.
  */
 export const READER = beat.reader
 
-/** On the avoid list, the exception phrases ("job security", "royalty
- *  policy") taken out first. */
-export function onAvoidList(text: string): boolean {
-  return AVOID_BEAT.test(text.replace(AVOID_EXCEPT, ' '))
+/** The shares a caller passes: a whole Mix, or just its shares. */
+export type MixShares = Pick<Mix, 'shares'> | Record<string, number>
+
+function sharesOf(mix?: MixShares | null): Record<string, number> {
+  if (!mix) return defaultMix().shares
+  const shares = (mix as Pick<Mix, 'shares'>).shares
+  return shares && typeof shares === 'object' ? shares : (mix as Record<string, number>)
 }
 
-/** In one of the focus sectors, the exception phrases ("state of the art",
- *  "game changer", "AI Studio") taken out first. */
-export function inFocusSector(text: string): boolean {
-  return FOCUS_BEAT.test(text.replace(FOCUS_EXCEPT, ' '))
+/** Where the mix a caller used came from: his save or the defaults read from the engine, or the defaults because the
+ *  read failed (`unread`), as scripts/post-pack/curation.py read_mix labels it. */
+export type MixSource = 'engine' | 'default' | 'unread'
+
+/**
+ * The mix in force for a step that must still run when the mix cannot be read (an investigation, the shift detector):
+ * his latest save, else the defaults, and on a failed read the defaults labelled `unread` so the caller can say so.
+ * A step that shows or saves the mix uses readMix, which throws instead.
+ */
+export async function mixInForce(db: SupabaseClient, venture = 'publication'): Promise<Mix & { source: MixSource }> {
+  try {
+    const mix = await readMix(db, venture)
+    return { ...mix, source: mix.decided_by === 'Krish' ? 'engine' : 'default' }
+  } catch {
+    return { ...defaultMix(venture), source: 'unread' }
+  }
 }
 
-/** Refused outright, whatever rides along: the safety and hack tier above and
- *  the avoid list. Reads the headline only. */
-export function neverBeat(headline: string): boolean {
-  return NEVER_BEAT.test(headline) || onAvoidList(headline)
-}
-
-/** The CTRL pool's own lanes that are off the beat (config/beat.json
- *  pool_categories_off_beat: governance and security). feed/ingest drops a
- *  pool story in one of them as off_beat unless its headline is in a focus
- *  sector (the pool files copyright and licensing under governance). */
-export function poolCategoryOffBeat(category: string | null | undefined): boolean {
-  if (!category) return false
-  return (beat.pool_categories_off_beat as readonly string[]).includes(category.trim().toLowerCase())
-}
-
-/** The beat as a block for a model's system prompt, built from config/beat.json
- *  so the prompt and the gate read one list. */
-export function beatPromptBlock(): string {
-  const sectors = beat.focus_sectors.map(s => s.label).join('; ')
-  const avoid = [...beat.avoid.map(a => a.label), beat.enterprise.label].join('; ')
-  const words = beat.his_words[0]
-  return [
-    'THE BEAT',
-    `Bring stories from Krish's focus sectors: ${sectors}. ${beat.tone}`,
-    // Businesses first, and under the hood (Ruling, Krish, 2026-11-27; config/lens.json).
-    lens.line,
-    `Not the beat: ${avoid}. Return no_angle for a signal that is only one of these.`,
-    `The model piece: "${beat.model_piece.title}". ${beat.model_piece.why}`,
-    words ? `His words (${words.at.slice(0, 10)}): "${words.said}"` : '',
-  ].filter(Boolean).join('\n')
+/** The classifier's tag for a headline and its supporting sentence. */
+export function beatTag(headline: string, sentence?: string | null): CurationTag {
+  return classify({ title: headline, body: sentence || '' })
 }
 
 /**
- * True when a candidate belongs on the MYMU: Teardown beat.
- *
- * Five tiers, in order. A NEVER_BEAT or avoid-list topic is refused outright.
- * An enterprise productivity headline with no focus-sector angle is refused.
- * Otherwise economic substance anywhere wins. Otherwise a focus-sector
- * headline is kept even when it is event-shaped ("Artist releases AI album").
- * Otherwise a pure event story is rejected.
- *
- * The refusals, the focus test and OFF_BEAT read the HEADLINE only, while
- * ON_BEAT reads the number sentence too. That asymmetry is load bearing: the
- * headline says what the story is, and the supporting sentence can only ever
- * rescue it. Testing the refusal against both killed "Companies struggle to
- * achieve ROI from increased AI spending", which is exactly the beat, because
- * its thesis mentioned a risk in passing.
+ * True when a story's bucket has a share above 0 in the mix passed in, else in the default mix. A story the
+ * classifier cannot place (no cue at all) is on the beat: its topic is not a reason to refuse it, and the fill never
+ * gives it a bucket's slot anyway.
  */
-export function onTeardownBeat(headline: string, numberSentence?: string | null): boolean {
-  if (neverBeat(headline)) return false
-  const focus = inFocusSector(headline)
-  if (!focus && ENTERPRISE_BEAT.test(headline)) return false
-  const text = `${headline} ${numberSentence || ''}`
-  if (ON_BEAT.test(text)) return true
-  if (focus) return true
-  return !OFF_BEAT.test(headline)
+export function onTeardownBeat(headline: string, numberSentence?: string | null, mix?: MixShares | null): boolean {
+  const tag = beatTag(headline, numberSentence)
+  if (!tag.bucket) return true
+  return (sharesOf(mix)[tag.bucket] ?? 0) > 0
+}
+
+/** Why a story is off the beat, in plain words, or null when it is on. */
+export function offBeatReason(headline: string, numberSentence?: string | null, mix?: MixShares | null): string | null {
+  if (onTeardownBeat(headline, numberSentence, mix)) return null
+  const tag = beatTag(headline, numberSentence)
+  const label = CURATION.buckets.find(b => b.id === tag.bucket)?.label ?? tag.bucket
+  return `its bucket (${label}) is at 0 in the curation mix`
+}
+
+/**
+ * The Follow the money series' fit test: the text names a second-order economic mechanism (money, labour or a
+ * market: ON_BEAT, the economics keywords or a money figure). "The event is never the story": a launch with a
+ * repricing sentence passes, a bare launch does not. A series-fit test, never a topic ban.
+ */
+export function moneyMechanism(headline: string, sentence?: string | null): boolean {
+  const text = `${headline} ${sentence || ''}`
+  return ON_BEAT.test(text) || ECONOMICS_BEAT.test(text) || ECONOMICS_FIGURE.test(text)
+}
+
+/** The beat as a block for a model's system prompt: the reader, the tone, the lens and the curation mix's buckets,
+ *  built from config/beat.json and config/curation-mix.json so the prompt and the selection read one source. Given a
+ *  mix, each bucket carries its share and the version it came from; given none (an intake prompt, where shares never
+ *  bite), it names the buckets and says the mix decides at selection, so it never claims a version it did not read. */
+export function beatPromptBlock(mix?: (Partial<Mix> & Pick<Mix, 'shares'>) | null): string {
+  const words = beat.his_words[0]
+  let mixLines: string[]
+  if (mix) {
+    const shares = sharesOf(mix)
+    const buckets = CURATION.buckets.map(b => `${b.label} ${shares[b.id] ?? 0}%`).join('; ')
+    const zero = CURATION.buckets.filter(b => (shares[b.id] ?? 0) === 0).map(b => b.label)
+    const sectorIds = Array.isArray(mix.sectors) ? mix.sectors : []
+    const sectors = CURATION.sectors.filter(s => sectorIds.includes(s.id)).map(s => s.label)
+    const version = typeof mix.version === 'number' ? mix.version : 0
+    const who = mix.decided_by === 'Krish' ? 'set by Krish' : 'the defaults'
+    mixLines = [
+      `The curation mix in force (version ${version}, ${who}): ${buckets}.`,
+      zero.length ? `A bucket at 0% (${zero.join(', ')}) gets no place on the board until Krish slides it up.` : '',
+      sectors.length ? `Sectors he is weighting: ${sectors.join(', ')}.` : 'Every sector is in bounds; none is weighted.',
+    ]
+  } else {
+    mixLines = [
+      `Every story falls in one bucket of the curation mix: ${CURATION.buckets.map(b => b.label).join('; ')}. Krish's shares decide how many of each reach the board, at selection, never here.`,
+    ]
+  }
+  return [
+    'THE BEAT',
+    `The reader: ${READER.audience_short}. ${READER.intro}`,
+    beat.tone,
+    // Businesses first, and under the hood (Ruling, Krish, 2026-11-27; config/lens.json).
+    lens.line,
+    ...mixLines,
+    'Never return no_angle for a signal because of its topic: return it only when there is no angle for the reader.',
+    `The model piece: "${beat.model_piece.title}". ${beat.model_piece.why}`,
+    words ? `His words (${words.at.slice(0, 10)}): "${words.said}"` : '',
+  ].filter(Boolean).join('\n')
 }

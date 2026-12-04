@@ -51,8 +51,9 @@ one news item or none as evidence. A forced link reads worse than none.
   or what it cost (a deal size, a payout, a price), each an item with `figure` (the number as it reads, "£40", "9 of
   31") and its source fields; the figure's digits must be in the quote. At most 130 words. `counts` is copied from
   `gathered.json` `week_counts`, never counted by hand. `card` is a v5 Library render of the numbers, or null; every
-  figure is also in the words. A share price goes in only when a creative company moved sharply on an AI story that is
-  already in the edition, with its producer named.
+  figure is also in the words. A share price goes in only when a company moved sharply on an AI story that is already in the
+  edition, with its producer named (a creative company before the 4 Dec ruling widened the reader to business leaders
+  broadly).
 - **`news`** (`groups`): optional. One to four groups, each headed by a question that two or three related stories
   answer, at most three items a group, every item one to three sentences with its source fields, and a caveat where the
   source is thin. The good-news group, "Good news", comes last, at most two items. Leave the section out in a week with

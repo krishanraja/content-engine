@@ -19,7 +19,10 @@
   "scripts/post-pack/humour_check.py",
   "scripts/post-pack/divergent.py",
   "config/style-references.json",
-  "packages/contracts/src/whys.ts"
+  "packages/contracts/src/whys.ts",
+  "scripts/post-pack/curation.py",
+  "scripts/post-pack/mix_gate.py",
+  "config/curation-mix.json"
  ],
  "series_day": {
   "follow_the_money": "mon",

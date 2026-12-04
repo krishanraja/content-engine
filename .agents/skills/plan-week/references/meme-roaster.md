@@ -43,19 +43,21 @@ traits, so this file cannot stand in for them. Never copy them into this reposit
    viral clip people are already remixing). A moment with a clip people reuse is a candidate with place
    `pop_culture` and `moment` set, dated ("The final whistle at the 29 Nov derby, 2026-11-29").
 3. **Pick 6 to 10.** Keep the clips whose action maps cleanly onto an AI situation the reader has lived. The reader is
-   the North Star line in `config/beat.json` `reader` (Krish, 2026-11-26), and a meme's subject is
-   `config/beat.json` `offdays.meme` (the gather writes both into the candidates as `write_for`): AI in the studio, the
-   label, the session, the shoot, the edit, the gallery, the stage, the tour, the club, the league, the matchday and the
-   creator's channel, and the AI hype around them. Never office or enterprise AI (the inbox, the spreadsheet, the
-   meeting, the boss, the copilot at work), however good the clip (Krish, 2026-11-26: "Make sure all the good news
-   suggestions and meme suggestions are also aligned to the new positioning"). The test is one sentence: "this is what
-   happens when ..." in that world. From at least two kinds of place. A clip that needs its own explanation, is only funny
+   the `reader` row of `config/beat.json`, business leaders broadly (Ruling, Krish, 2026-12-04: sliders replace the
+   bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned,
+   steers every stage), and a meme's subject is `config/beat.json` `offdays.meme` (the gather writes both into the
+   candidates as `write_for`): the business and the people in it, the meeting, the inbox, the spreadsheet, the budget,
+   the board, the customer, the launch and the deadline, and AI and the AI hype turning up in each. Office and working
+   life is the reader's world now, no longer a refusal (Krish, 2026-11-26: "Make sure all the good news suggestions and
+   meme suggestions are also aligned to the new positioning"). The test is one sentence: "this is what happens when ..."
+   in that world. From at least two kinds of place. A clip that needs its own explanation, is only funny
    with its sound on (most people watch muted), or shows a private person in a moment they would not want spread is cut.
 4. **Say why it works.** For each: `what_happens` (one plain line: what the viewer sees), `why_it_works` (one line:
    the humour mechanism and the reader's world it fits, named: "every AI mastering tool a label buys") and `mechanism`,
    the humour engine's ids (`idea_checks.MECHANISMS`, from krishanraja/humour-engine `schemas/ontology.json`). Its
-   `funny` line names that world too: from the story score's board `board_feed.py gate` refuses a template whose words
-   name nothing in the focus sectors (`off_beat`; the caption ideas are drafts for him and are not read).
+   `funny` line names that world too. Each template is tagged with one bucket of the curation mix from its words
+   (`references/beat.md`): from the mix's first board (7 Dec) `board_feed.py gate` refuses one whose bucket is at 0 in
+   the mix in force (`off_beat`; the caption ideas are drafts for him and are not read).
 5. **Draft 2 to 4 caption ideas.** In his traits, read live: one observation, a stupid premise, a slightly cruel
    payoff aimed at the AI or the hype, never a person, set in the reader's world of step 3. Surprise over the setup: no predictable pun. Use what the viewer
    can see in the clip; no off-screen premise (no invoice, contract or job the picture does not show). At most 20

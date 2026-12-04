@@ -126,6 +126,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/content-ideas/synthesize`
 - `/api/content-opportunities/refresh`
 - `/api/content-seed-candidates`
+- `/api/curation/sweep`
 - `/api/discover-build-signals`
 - `/api/discover-creator-posts`
 - `/api/discover-lens-radar`
@@ -374,24 +375,21 @@ Step 5: scoring, revised. Final brief section 7.
 
 ### `apps/control-plane/api/_beat.ts`
 
-_beat — the MYMU: Teardown beat gate (G0).
+_beat: who the publication is for, and whether a story is on the beat.
 
-- `const OFF_BEAT`
-- `const NEVER_BEAT`
 - `const ON_BEAT`
 - `function keywordRegex(rows: readonly BeatRow[], flags = 'i'): RegExp`
-- `const AVOID_BEAT`
-- `const FOCUS_BEAT`
-- `const ENTERPRISE_BEAT`
 - `const ECONOMICS_BEAT`
 - `const ECONOMICS_FIGURE`
 - `const READER`
-- `function onAvoidList(text: string): boolean`
-- `function inFocusSector(text: string): boolean`
-- `function neverBeat(headline: string): boolean`
-- `function poolCategoryOffBeat(category: string | null | undefined): boolean`
-- `function beatPromptBlock(): string`
-- `function onTeardownBeat(headline: string, numberSentence?: string | null): boolean`
+- `type MixShares = Pick<Mix, 'shares'> | Record<string, number>`
+- `type MixSource = 'engine' | 'default' | 'unread'`
+- `async function mixInForce(db: SupabaseClient, venture = 'publication'): Promise<Mix & { source: MixSource }>`
+- `function beatTag(headline: string, sentence?: string | null): CurationTag`
+- `function onTeardownBeat(headline: string, numberSentence?: string | null, mix?: MixShares | null): boolean`
+- `function offBeatReason(headline: string, numberSentence?: string | null, mix?: MixShares | null): string | null`
+- `function moneyMechanism(headline: string, sentence?: string | null): boolean`
+- `function beatPromptBlock(mix?: (Partial<Mix> & Pick<Mix, 'shares'>) | null): string`
 
 ### `apps/control-plane/api/_briefNotes.ts`
 
@@ -606,6 +604,34 @@ How a creator's post is identified, and how close to it Krish's version is
 ### `apps/control-plane/api/_curation.ts`
 
 - `function curationBlock( row: { idea: string | null; thesis: string | null; meta: Record<string, any> | null }, instruct…`
+
+### `apps/control-plane/api/_curationMix.ts`
+
+_curationMix: the one classifier and the curation mix.
+
+- `interface Bucket`
+- `interface Sector`
+- `const CURATION`
+- `const BUCKET_IDS: readonly string[]`
+- `const SECTOR_IDS: readonly string[]`
+- `const CURATION_REV`
+- `interface CurationTag`
+- `function classify(input: { title?: string | null; body?: string | null } | string): CurationTag`
+- `function metaTag(tag: CurationTag, at: Date = new Date())`
+- `function ideaText(row: { title?: string | null; summary?: string | null; hook?: string | null; meta?: unknown })`
+- `function tagOf(row: { title?: string | null; summary?: string | null; hook?: string | null; meta?: unknown }): Curation…`
+- `interface Mix`
+- `class MixError`
+- `function defaultMix(venture = 'publication'): Mix`
+- `function checkShares(raw: unknown): Record<string, number>`
+- `function checkSectors(raw: unknown): string[]`
+- `async function readMix(db: SupabaseClient, venture = 'publication'): Promise<Mix>`
+- `async function readVersions(db: SupabaseClient, venture = 'publication', limit = 1000): Promise<Mix[]>`
+- `async function saveMix(db: SupabaseClient, body: any, venture = 'publication'): Promise<Mix>`
+- `function allocate(shares: Record<string, number>, n: number): Record<string, number>`
+- `interface Candidate`
+- `function fill(candidates: readonly Candidate[], shares: Record<string, number>, n: number, sectors: readonly string[] =…`
+- `function mixGap(buckets: readonly (string | null)[], shares: Record<string, number>)`
 
 ### `apps/control-plane/api/_dedup.ts`
 
@@ -1152,7 +1178,7 @@ _investigation: the MYMU: Teardown weekly investigation: anchor selection, claim
 - `async function loadCandidates(windowDays = ANCHOR_WINDOW_DAYS): Promise<AnchorCandidate[]>`
 - `async function priorAnchorHeadlines(): Promise<string[]>`
 - `interface AnchorDecision`
-- `async function selectAnchor( ranked: RankedAnchor[], budget: RunBudget, hctx: HarnessContext, opts: { dryRun?: boolean …`
+- `async function selectAnchor( ranked: RankedAnchor[], budget: RunBudget, hctx: HarnessContext, opts: { dryRun?: boolean;…`
 - `const DECOMPOSE_MAX_TOKENS`
 - `const SHORT_PAGE_CHARS`
 - `function decomposeSource(anchorText: string, pageText: string | null | undefined): { text: string; note: string | null }`
@@ -2304,6 +2330,8 @@ The week's options, as the Sunday session writes them onto the pieces.
 - `function keepThroughWeek(expiresAt: string | null | undefined, weekStart: string): string | null`
 - `function parseOptions(body: unknown): { week_start: string; series: string; options: WeekOptionInput[]; problems: strin…`
 - `function mergeCovers(held: unknown, weekStart: string, more: string[] | undefined): Record<string, string[]> | null`
+- `async function mixVersionInForce(db: Pick<SupabaseClient, 'from'>): Promise<number | null>`
+- `function stampOption(option: WeekOptionMeta, version: number | null): WeekOptionMeta`
 
 ### `apps/control-plane/api/_weekSources.ts`
 
@@ -2328,6 +2356,10 @@ Sunday's idea pool from every source, and the evidence of Krish's taste (GET /ap
 - `function inWindow(row: Row, kind: SourceKind, win: ReturnType<typeof windows>): boolean`
 - `interface Relayed`
 - `function buildSources(input: { weekStart: string; series: string[]; rows: Row[]; tasteRows: Row[]; relayed?: Row[]; rej…`
+- `const POOL_COLS`
+- `interface PoolRow`
+- `async function readPool(db: { from: (table: string) => any }, weekStart: string): Promise<{ week_start: string; since: …`
+- `function poolOf(rows: Row[], weekStart: string, refused: ReadonlySet<string> = new Set()): PoolRow[]`
 
 ### `apps/control-plane/api/_weeks.ts`
 
@@ -2803,6 +2835,21 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `function findMedia(pieces: Body[], id: string): MediaFile | null`
 - `function libraryPaths(file: Pick<MediaFile, 'path' | 'folder'>): string[]`
 - `async function signMedia(db: SupabaseClient, week: string, weekEnd: string, id: string, drive?: (fileId: string) => Pro…`
+
+### `apps/control-plane/api/board/_mix.ts`
+
+The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/board/mix/versions and POST
+
+- `const PREVIEW_SLOTS`
+- `function taxonomy()`
+- `function ventureOf(raw: unknown): string`
+- `function rowTag(row: Record<string, any>): CurationTag`
+- `function ideaCuration(input: { row?: Record<string, any> | null; kept?: unknown; title?: string | null; body?: string |…`
+- `function nextMonday(now: Date): string`
+- `async function previewMix(db: SupabaseClient, body: any, venture = 'publication', now = new Date())`
+- `interface ViewMix`
+- `function stampOf(options: unknown[]): number | undefined`
+- `async function readWeekMix(db: SupabaseClient, week: string, venture = 'publication'): Promise<ViewMix | null>`
 
 ### `apps/control-plane/api/board/_offdayItems.ts`
 
@@ -3678,6 +3725,16 @@ POST /api/content-ideas/:id/fact-check run the fact gate on the current body
 ### `apps/control-plane/api/content-seed-candidates.ts`
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
+
+### `apps/control-plane/api/curation/sweep.ts`
+
+- `const config`
+- `const SWEEP_DAYS`
+- `function tagIsCurrent(kept: unknown): boolean`
+- `interface SweepReport`
+- `async function sweepCuration(db: Db, opts: { now?: Date; days?: number; dryRun?: boolean } = {}): Promise<SweepReport>`
+- `function createCurationSweep(getDb: () => Promise<Db>)`
+- `export default withContentRun('curation_tag', createCurationSweep(async () `
 
 ### `apps/control-plane/api/discover-build-signals.ts`
 
@@ -5107,7 +5164,7 @@ Guards the ranked slate: the forty rulings, the format record derived from
 
 ### `apps/control-plane/scripts/check-teardown-beat.ts`
 
-Checks the MYMU: Teardown beat gate (api/_beat.ts) in BOTH directions.
+Checks the beat (api/_beat.ts) in BOTH directions, against the curation mix.
 
 ### `apps/control-plane/scripts/check-unified-content-spine.ts`
 

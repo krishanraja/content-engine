@@ -40,5 +40,35 @@ class ShortDays(unittest.TestCase):
         self.assertEqual(out.getvalue().strip(), 'mon,fri')
 
 
+# Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
+# bucket shares, set by him and versioned, steers every stage. The re-gather reads the gate's 'mix' lines too, so the one
+# more turn asks for options in the buckets the week holds too few of. The lines below are invented in the gate's shape.
+MIX_GATE = GATE + """  mix: Economics & macro (economics) has 0 of the week's 12 hero options and the curation mix version 3 wants 2, short by 2 (more than 1 away); add options in Economics & macro
+  mix: Capabilities, models & tools (capabilities) has 5 of the week's 12 hero options and the curation mix version 3 wants 1, over by 4 (more than 1 away); swap one for a bucket that is short [mon-1, mon-2]
+  mix: Practical advice & tips (practical) has 0 of the week's 12 hero options and the curation mix version 3 wants 2, short by 2 (more than 1 away); add options in Practical advice & tips
+"""
+
+
+class ShortBuckets(unittest.TestCase):
+    def test_reads_every_short_bucket_in_the_mix_order_and_never_an_over_one(self):
+        self.assertEqual(regather.short_buckets(MIX_GATE), {'economics': 2, 'practical': 2})
+
+    def test_a_gate_with_no_mix_line_asks_for_no_bucket(self):
+        self.assertEqual(regather.short_buckets(GATE), {})
+        self.assertEqual(regather.short_buckets(''), {})
+
+    def test_the_days_read_is_unchanged_by_mix_lines(self):
+        self.assertEqual(regather.short_days(MIX_GATE), ['mon', 'wed', 'fri'])
+
+    def test_the_cli_prints_the_buckets(self):
+        import contextlib, io, tempfile
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+            f.write(MIX_GATE)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            regather.main(['buckets', f.name])
+        self.assertEqual(out.getvalue().strip(), 'economics=2,practical=2')
+
+
 if __name__ == '__main__':
     unittest.main()

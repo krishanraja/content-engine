@@ -2,22 +2,24 @@
 
 Read from the `meme` skill (`SKILL.md`, lines 8 and 10).
 
-## The reader's world (Ruling, Krish, 26 November 2026)
+## The reader's world (Rulings, Krish, 26 November and 4 December 2026)
 
-His words: "Make sure all the good news suggestions and meme suggestions are also aligned to the new positioning, as
-well as the carousels." The reader is the North Star line in `config/beat.json` `reader` (his "I approve the lines",
-26 Nov): people who make the calls or make the work in the creative, arts, music, entertainment, media and sports
-industries. A meme's subject is `config/beat.json` `offdays.meme`; read it there, never from a copy:
+His words on 26 Nov: "Make sure all the good news suggestions and meme suggestions are also aligned to the new
+positioning, as well as the carousels." Then Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The
+reader is the `reader` row of `config/beat.json`: business leaders broadly, in any sector. A meme's subject is
+`config/beat.json` `offdays.meme`; read it there, never from a copy:
 
-- AI in their world: the studio, the label, the session, the shoot, the edit, the gallery, the stage, the tour, the club,
-  the league, the matchday, the creator's channel, and the AI hype around them;
-- never office or enterprise AI: the inbox, the spreadsheet, the meeting, the boss, the copilot at work. A caption that
-  only lands in an office is rewritten into their world or not made;
-- the joke is aimed at the AI or the hype, never at the reader, an artist or a fan.
+- AI in their world: the business and the people in it, the meeting, the inbox, the spreadsheet, the budget, the board,
+  the customer, the launch and the deadline, and the AI hype around them. Office and working life is their world now,
+  no longer a refusal;
+- a joke that needs a specialist's knowledge to land is rewritten into that world or not made;
+- the joke is aimed at the AI or the hype, never at the reader, a worker or a customer.
 
 His own caption is the one used, and text he puts in quotation marks is printed verbatim; when his caption is set in
-another world, it is his call, not this file's. The ideas gate holds the suggestions to this from the story score's board
-(`board_feed.py gate`, code `off_beat`).
+another world, it is his call, not this file's. No topic is refused for itself: the ideas gate refuses a suggestion only
+when its bucket of the curation mix is at 0 in the mix in force (`board_feed.py gate`, code `off_beat`;
+`.agents/skills/plan-week/references/beat.md`).
 
 ## The v5 Library is the only artwork
 

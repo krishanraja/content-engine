@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { guardCronRoute } from '../_auth.js'
 import { supabase } from '../_supabase.js'
 import { fetchPoolDays, poolConfigured } from '../_pool.js'
-import { inFocusSector, onTeardownBeat, poolCategoryOffBeat } from '../_beat.js'
+import { classify, metaTag } from '../_curationMix.js'
 import { purgeBoundary } from '../_weeks.js'
 import { withContentRun } from '../_runs.js'
 import { recordObservations, type ObservationInput } from '../_observations.js'
@@ -38,6 +38,19 @@ import { classifyRelevance, type RelevanceVerdict } from '../_relevance.js'
 // remembering to filter it. The count comes back in the response and lands in
 // content_engine_runs, so the discard is still visible.
 //
+// ── Tagged, never dropped for its topic, since 2026-12-04 ─────────────────
+//
+// Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business
+// leaders broadly, and one curation mix of bucket shares, set by him and
+// versioned, steers every stage. The topic gate above (the pool's governance
+// and security lanes, the avoid list, the event rule) is retired here: intake
+// stays broad, and every row is tagged once with its curation bucket and
+// sectors (meta.curation, _curation.ts) so the board, the off days and the
+// edition can fill each bucket to his share. A policy story is kept and tagged
+// policy; with policy at 0 it never takes a slot, and the moment he slides it
+// up it can. What still drops here is a duplicate, and a story the relevance
+// filter is confident has no AI angle at all (off_vertical, too_technical).
+//
 // ── The observation record, wired in 2026-09-22 ──────────────────────────
 //
 // "The count is still visible" was true and was not enough. content_engine_runs
@@ -72,7 +85,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const since = new Date(Date.now() - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10)
     const { days, stories } = await fetchPoolDays(since)
-    if (!stories.length) return res.json({ ok: true, days, fetched: 0, inserted: 0, off_beat: 0 })
+    if (!stories.length) return res.json({ ok: true, days, fetched: 0, inserted: 0, by_bucket: {} })
 
     // Dedupe by URL (primary) and normalized headline (fallback) against the
     // last 14 days of pool-sourced rows.
@@ -98,7 +111,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     const observe = (
       s: typeof stories[number],
       surfaced: boolean,
-      dropReason?: 'off_beat' | 'duplicate' | 'off_vertical' | 'too_technical',
+      dropReason?: 'duplicate' | 'off_vertical' | 'too_technical',
     ) => {
       observed.push({
         observedOn: s.day,
@@ -117,32 +130,22 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       })
     }
 
-    // Pass 1: the free filters. Dedupe, then the regex beat gate.
+    // Pass 1: the free filter, dedupe. No topic gate (see the 2026-12-04 note
+    // above): the pool's lane and the headline's topic are tagged, never a
+    // reason to drop.
     const candidates: { s: typeof stories[number]; titleNorm: string }[] = []
-    let offBeat = 0
     for (const s of stories) {
       const titleNorm = norm(s.headline)
       if ((s.url && seenUrls.has(s.url)) || seenTitles.has(titleNorm)) { observe(s, false, 'duplicate'); continue }
-      // The pool's own governance and security lanes are off the beat unless the
-      // headline has a focus-sector angle (Ruling, Krish, 2026-11-24: his focus
-      // sectors, "as opposed to governance, data breaches etc."; config/beat.json
-      // pool_categories_off_beat). The pool files copyright and licensing rows
-      // under governance, and those stay on the beat, so the lane alone never
-      // drops a music, film or creator story; the headline gate below still
-      // reads it. Logged in trend_observations like any drop.
-      if (poolCategoryOffBeat(s.category) && !inFocusSector(s.headline)) { offBeat++; observe(s, false, 'off_beat'); continue }
-      // `say` is the pool's one-line reading of the story, which is the number
-      // sentence the gate's middle tier is built to be rescued by.
-      if (!onTeardownBeat(s.headline, s.say)) { offBeat++; observe(s, false, 'off_beat'); continue }
       if (s.url) seenUrls.add(s.url)
       seenTitles.add(titleNorm)
       candidates.push({ s, titleNorm })
     }
 
-    // Pass 2: the model. This lane had none — it was the only path into
-    // content_ideas with nothing but a regex between the source and the table,
-    // and that regex ends on `return !OFF_BEAT.test(headline)`, so a story it
-    // had no word for was admitted rather than judged. That is how a Bloomberg
+    // Pass 2: the model. This lane had none until 2026-09-23: it was the only
+    // path into content_ideas with nothing but a regex between the source and
+    // the table, so a story the regex had no word for was admitted rather than
+    // judged. That is how a Bloomberg
     // bond-yields video interview reached Krish's triage queue while `finance`
     // had been a muted vertical in this very classifier since 2026-06-17.
     //
@@ -175,6 +178,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     // second threshold for the same judgment.
     const DROP_CONFIDENCE = 0.85
     const refused: Record<string, number> = {}
+    const byBucket: Record<string, number> = {}
     let dullButKept = 0
     for (const [i, c] of candidates.entries()) {
       const v = verdicts.get(String(i))
@@ -187,6 +191,11 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       // an item that is dull alone is often a thread in a synthesis, so this
       // number gets watched before it is allowed to delete anything.
       if (v?.verdict === 'not_interesting') dullButKept++
+      // Tagged once, here, with the one classifier: the headline is the title
+      // and the pool's one-line reading is the body, as ideaText reads a row.
+      const tag = classify({ title: c.s.headline, body: c.s.say ?? '' })
+      const key = tag.bucket ?? 'untagged'
+      byBucket[key] = (byBucket[key] || 0) + 1
       observe(c.s, true)
       rows.push({
         idea: c.s.headline,
@@ -204,6 +213,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
         meta: {
           pool: { day: c.s.day, category: c.s.category, source: c.s.source, source_count: c.s.sourceCount, source_urls: c.s.sourceUrls, truncated: c.s.truncated },
           ...(v ? { relevance: { verdict: v.verdict, confidence: v.confidence, rationale: v.rationale } } : {}),
+          curation: metaTag(tag),
         },
       })
     }
@@ -224,7 +234,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     const archive = await recordObservations(observed)
 
     return res.json({
-      ok: true, days, fetched: stories.length, inserted, off_beat: offBeat,
+      ok: true, days, fetched: stories.length, inserted, by_bucket: byBucket,
       classified, refused, dull_but_kept: dullButKept,
       ...(classifierNote ? { classifier_note: classifierNote } : {}),
       observed: archive.attempted, recorded: archive.written,
