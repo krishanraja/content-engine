@@ -14,7 +14,7 @@ package's sha256. You draft it. Nothing you do sends, schedules, publishes, post
 
 Every setting is a row in `config/weekly-edition.json` (sections, word budgets, news counts, link tags, the library
 folder, the press); the news follows the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans;
-`.agents/skills/plan-week/references/beat.md`), and the hub's subsectors are `config/hub-sources.json`. The tool is
+`.agents/skills/plan-week/references/beat.md`), and the hub's subsectors and trend lanes are `config/hub-sources.json`. The tool is
 `python3 scripts/edition/edition.py` (gather, link, check, render, package). Since 2 Dec 2026 the edition is format 2
 (Ruling, Krish, 2026-12-02: "Go but switch over now"): read `.agents/skills/weekly-edition/references/format-2.md`
 whole before you write; it says

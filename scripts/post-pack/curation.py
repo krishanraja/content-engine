@@ -3,7 +3,7 @@
 Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of
 bucket shares, set by him and versioned, steers every stage.
 
-This is the twin of apps/control-plane/api/_curation.ts: classify, allocate, fill and mix_gap answer exactly as it does,
+This is the twin of apps/control-plane/api/_curationMix.ts: classify, allocate, fill and mix_gap answer exactly as it does,
 and tests/fixtures/curation/classify.json holds both to the same answers (tests/curation_test.py and
 tests/control-plane/curation.test.ts). The taxonomy, the cues and the defaults are rows of config/curation-mix.json,
 never code here. The mix in force is read from the engine (GET /api/board/mix) or, with no engine to ask, the defaults.
@@ -139,7 +139,7 @@ def allocate(shares, n):
 
 
 def fill(candidates, shares, n, sectors=()):
-    """Fill n slots from candidates [{id, bucket, sectors, score}] by the shares; the same rule as _curation.ts fill."""
+    """Fill n slots from candidates [{id, bucket, sectors, score}] by the shares; the same rule as _curationMix.ts fill."""
     want = allocate(shares, n)
     bonus = CONFIG['selection']['sector_bonus']
     rank = lambda c: (c.get('score') or 0) + (bonus if any(s in sectors for s in c.get('sectors') or []) else 0)  # noqa: E731

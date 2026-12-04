@@ -126,6 +126,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/content-ideas/synthesize`
 - `/api/content-opportunities/refresh`
 - `/api/content-seed-candidates`
+- `/api/curation/sweep`
 - `/api/discover-build-signals`
 - `/api/discover-creator-posts`
 - `/api/discover-lens-radar`
@@ -602,6 +603,10 @@ How a creator's post is identified, and how close to it Krish's version is
 
 ### `apps/control-plane/api/_curation.ts`
 
+- `function curationBlock( row: { idea: string | null; thesis: string | null; meta: Record<string, any> | null }, instruct…`
+
+### `apps/control-plane/api/_curationMix.ts`
+
 _curation — the one classifier and the curation mix.
 
 - `interface Bucket`
@@ -621,7 +626,7 @@ _curation — the one classifier and the curation mix.
 - `function checkShares(raw: unknown): Record<string, number>`
 - `function checkSectors(raw: unknown): string[]`
 - `async function readMix(db: SupabaseClient, venture = 'publication'): Promise<Mix>`
-- `async function readVersions(db: SupabaseClient, venture = 'publication', limit = 52): Promise<Mix[]>`
+- `async function readVersions(db: SupabaseClient, venture = 'publication', limit = 1000): Promise<Mix[]>`
 - `async function saveMix(db: SupabaseClient, body: any, venture = 'publication'): Promise<Mix>`
 - `function allocate(shares: Record<string, number>, n: number): Record<string, number>`
 - `interface Candidate`
@@ -2831,6 +2836,21 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `function libraryPaths(file: Pick<MediaFile, 'path' | 'folder'>): string[]`
 - `async function signMedia(db: SupabaseClient, week: string, weekEnd: string, id: string, drive?: (fileId: string) => Pro…`
 
+### `apps/control-plane/api/board/_mix.ts`
+
+The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/board/mix/versions and POST
+
+- `const PREVIEW_SLOTS`
+- `function taxonomy()`
+- `function ventureOf(raw: unknown): string`
+- `function rowTag(row: Record<string, any>): CurationTag`
+- `function ideaCuration(input: { row?: Record<string, any> | null; kept?: unknown; title?: string | null; body?: string |…`
+- `function nextMonday(now: Date): string`
+- `async function previewMix(db: SupabaseClient, body: any, venture = 'publication', now = new Date())`
+- `interface ViewMix`
+- `function stampOf(options: unknown[]): number | undefined`
+- `async function readWeekMix(db: SupabaseClient, week: string, venture = 'publication'): Promise<ViewMix | null>`
+
 ### `apps/control-plane/api/board/_offdayItems.ts`
 
 - `const DAYS`
@@ -3705,6 +3725,16 @@ POST /api/content-ideas/:id/fact-check run the fact gate on the current body
 ### `apps/control-plane/api/content-seed-candidates.ts`
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
+
+### `apps/control-plane/api/curation/sweep.ts`
+
+- `const config`
+- `const SWEEP_DAYS`
+- `function tagIsCurrent(kept: unknown): boolean`
+- `interface SweepReport`
+- `async function sweepCuration(db: Db, opts: { now?: Date; days?: number; dryRun?: boolean } = {}): Promise<SweepReport>`
+- `function createCurationSweep(getDb: () => Promise<Db>)`
+- `export default withContentRun('curation_tag', createCurationSweep(async () `
 
 ### `apps/control-plane/api/discover-build-signals.ts`
 

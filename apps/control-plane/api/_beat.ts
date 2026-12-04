@@ -11,7 +11,7 @@
 // which is what he asked to stop. They are retired. Their words are now the cues of the buckets in
 // config/curation-mix.json (policy holds governance, regulation, security, safety and breaches; capabilities holds
 // launches, releases and benchmarks; creativity holds the creative industries), one classifier tags every idea
-// (_curation.ts), and his shares decide how many of each kind reach the board. A bucket at 0 is what a ban used to be.
+// (_curationMix.ts), and his shares decide how many of each kind reach the board. A bucket at 0 is what a ban used to be.
 //
 // So onTeardownBeat no longer asks "is this topic allowed"; it asks "does the mix in force give this story's bucket
 // any share". With the defaults that keeps every bucket but policy, and the moment he slides policy up a regulation
@@ -22,7 +22,7 @@
 // series-fit test the radar and the creator-post lane use for that one series only, never an intake filter.
 //
 // Deliberately dependency-free so it can be checked without booting Supabase (scripts/check-teardown-beat.ts). Its
-// imports are plain data (config/beat.json, config/lens.json) and _curation.ts, which imports only a type.
+// imports are plain data (config/beat.json, config/lens.json) and _curationMix.ts, which imports only a type.
 
 import beat from '../../../config/beat.json' with { type: 'json' }
 import lens from '../../../config/lens.json' with { type: 'json' }

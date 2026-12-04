@@ -1,4 +1,4 @@
-// _curation — the one classifier and the curation mix.
+// _curationMix: the one classifier and the curation mix.
 //
 // Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix
 // of bucket shares, set by him and versioned, steers every stage. His words: "every single adjustment to the curation
