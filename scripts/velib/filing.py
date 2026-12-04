@@ -48,9 +48,11 @@ def readiness(spec: dict, cut: str, directory: Path) -> tuple[list[str], str | N
     """(reasons it may not be filed, the QC-bound video, its sha256): the machine checks `ve status` prints. Krish's
     final approval (state['final']) is left out on purpose: it gates publishing, never filing (Ruling, Krish,
     2026-11-19)."""
-    from . import packet  # noqa: PLC0415
+    from . import clone_gate, packet  # noqa: PLC0415
     state = packet.readiness(spec, cut, directory)
-    return (state['mechanical'] + state['design'] + state.get('codex', []) + state.get('floor', []), state['video'],
+    # A clone voice krish-clone's gate report marks fail is never filed (off with no clone-gate.json; velib/clone_gate.py).
+    gate = clone_gate.cut_problems(spec, cut, directory)
+    return (state['mechanical'] + state['design'] + state.get('codex', []) + state.get('floor', []) + gate, state['video'],
             state['digest'])
 
 

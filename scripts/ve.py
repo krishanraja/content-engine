@@ -25,6 +25,7 @@
   python scripts/ve.py ingest <piece> --take <id> --media <file> --aligner-a <name> --aligner-b <name> [--clock-a/-b <json>]
   python scripts/ve.py conform <piece> --cut <cut> [--render --assets-dir <dir> --joins-reel]
   python scripts/ve.py said <piece> --take <id> --teleprompter <script.txt>   what he said vs the script; proposed words
+  python scripts/ve.py coach <piece> --take <id> [--recognizer sherpa --model-dir <dir>] [--labels L.json]   the coach that listens (advisory)
   python scripts/ve.py voice-ab <piece> --cut <cut> --assets-dir <dir> --at <s>  raw and repaired voice for his ear
   python scripts/ve.py sfx audition <piece> --cut <cut> --assets-dir <dir> --candidates <ids>   big-moment sounds for his ear
   python scripts/ve.py lab render --take <pinned take> --brand-dir <dir> | diff --against <dir> | verdict --module <id> --verdict <v> --said "<his words>" --on <date>
@@ -1043,6 +1044,14 @@ def cmd_ingest(args) -> int:
     from velib import takes
     try:
         spec_file, spec, directory = _ve_dir(args.piece)
+        # A clone take krish-clone's gate marks fail is not ingested (off with no clone-gate.json; velib/clone_gate.py).
+        from velib import clone_gate
+        from velib.common import sha256_file
+        gate = clone_gate.find(directory, getattr(args, 'gate_report', None))
+        if gate:
+            refused = clone_gate.problem(gate, sha256_file(args.media), f'take {args.take}')
+            if refused:
+                raise ValueError(refused)
         path = takes.ingest(directory, spec['piece_id'], args.take, args.media, clock_a=args.clock_a, clock_b=args.clock_b,
                             aligner_a=args.aligner_a, aligner_b=args.aligner_b,
                             script_text=Path(args.teleprompter).read_text(encoding='utf-8-sig') if args.teleprompter else None)
@@ -1195,6 +1204,57 @@ def cmd_hear(args) -> int:
         return 1
 
 
+def cmd_coach(args) -> int:
+    """The teleprompter coach that listens (velib/coach.py): replay the take through a streaming recogniser, follow him
+    line by line through the script, flag what he skipped, fumbled or drifted from, and write the take log. Advisory."""
+    from velib import coach, hear, lexicon, takes
+    try:
+        _spec_file, _spec, directory = _ve_dir(args.piece)
+        record = takes.load_take(directory, args.take)
+        script = Path(args.script) if args.script else directory / 'script.words.json'
+        if not script.is_file():
+            raise ValueError(f'no script at {script}: give --script (the text he read, or the signed words)')
+        tokens, script_sha = coach.load_script(script)
+        duration = float(record['media']['duration_s'])
+        hot = lexicon.hotwords(lexicon.load(), ' '.join(t['w'] for t in tokens))
+        rec = coach.recognizer(args.recognizer, record=record, model_dir=args.model_dir, whisper=args.whisper, hotwords=hot)
+        samples = None
+        if args.recognizer != 'record':
+            problem = takes.check_media(record)
+            if problem:
+                raise ValueError(problem)
+            samples = hear.decode(record['media']['path'])
+
+        def said(flag):
+            print(f"  {flag['at_s']:7.2f} s  line {flag['line']}: {flag['verdict']} ({'; '.join(flag['why'])})")
+
+        result = coach.run(tokens, rec, samples, duration_s=duration, chunk_s=args.chunk_ms / 1000, on_flag=said)
+        truth, source = None, None
+        if args.labels:
+            truth, source = coach.load_labels(args.labels), f'labels {Path(args.labels).name}'
+        elif args.against == 'record':
+            reference = coach.follow(tokens, coach.RecordRecognizer(record).words())
+            truth, source = coach.flagged_lines(reference.log()), f"the take record's clock ({record['aligners']['a']['name']})"
+        doc = coach.report(result, take=args.take, media_sha256=record['media']['sha256'], script_file=script.name,
+                           script_sha256=script_sha, truth=truth, truth_source=source)
+        json_path, md_path = coach.write(doc, directory)
+        counts = doc['counts']
+        print(f"ve coach: {args.take}: {rec.name}; {len(doc['log'])} line(s): " + ', '.join(f'{k} {v}' for k, v in counts.items())
+              + f"; real-time factor {doc['rtf']}")
+        ev = doc.get('evaluation')
+        if ev:
+            print(f"ve coach: against {ev['truth_source']}: recall {ev['recall']}, false alarms {ev['false_alarms_per_min']} a "
+                  f"minute, real-time factor {ev['rtf']}: {'passes' if ev['passes'] else 'does not pass'} the bar")
+        print(f've coach: {json_path}\nve coach: {md_path}')
+        return 0
+    except ImportError as error:
+        print(f've coach: {error}: whisper needs faster-whisper; sherpa needs sherpa-onnx', file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        print(f've coach: {error}', file=sys.stderr)
+        return 1
+
+
 def cmd_lexicon(args) -> int:
     """His lexicon: what the engine has learned of the words he says (velib/lexicon.py)."""
     from velib import lexicon
@@ -1304,6 +1364,9 @@ def cmd_voice_clone(args) -> int:
         print(f"ve voice clone: generated {receipt['voice']['name']} (sha256 {receipt['voice']['sha256'][:12]}) in {args.assets_dir}; "
               f"{spent['charged']:g} credits from {spent['charged_from']}, ledger reservation {spent['reservation']} settled "
               f"-> {receipt_path}")
+        from velib import clone_gate
+        print('  ' + clone_gate.status(clone_gate.find(directory), receipt['voice']['sha256'])
+              + "; run krish-clone's clone gate on it and copy its report here as clone-gate.json before ve ingest")
         print(f"next: settle_credit_spend (spend_id {spent['spend_id']}, actual {spent['charged']:g}, job "
               f"{receipt.get('request_id') or 'none reported'}), then record_credit_balance")
         print('next: add this asset to the spec (every cut already takes it):')
@@ -2847,6 +2910,8 @@ def main() -> int:
     p.add_argument('--aligner-a', required=True, help='for example faster-whisper:large-v3 (the most accurate local model)')
     p.add_argument('--aligner-b', required=True, help='for example faster-whisper:medium.en (no paid aligner)')
     p.add_argument('--teleprompter', help='the script he read: its names prompt the local transcriber (with his lexicon)')
+    p.add_argument('--gate-report', help="krish-clone's clone gate report (default <ve dir>/clone-gate.json when present): "
+                                         'a take it marks fail is refused')
     p.set_defaults(fn=cmd_ingest)
     p = sub.add_parser('conform', help='choose takes line by line, remove flubs, cut only in agreed gaps, write the EDL')
     p.add_argument('piece'); p.add_argument('--cut', required=True); p.add_argument('--script')
@@ -2863,6 +2928,19 @@ def main() -> int:
     p.add_argument('--whisper', help='also hear with a disfluent faster-whisper pass, for example large-v3')
     p.add_argument('--show', type=int, default=40, help='events to print')
     p.set_defaults(fn=cmd_hear)
+    p = sub.add_parser('coach', help='the teleprompter coach that listens: replay a take, flag skipped, fumbled or drifting '
+                                     'lines, write a per-line take log (advisory)')
+    p.add_argument('piece'); p.add_argument('--take', required=True)
+    p.add_argument('--script', help='the script he read (text) or the signed words (.json); default <ve dir>/script.words.json')
+    p.add_argument('--recognizer', choices=('auto', 'sherpa', 'whisper', 'record'), default='auto',
+                   help='auto: sherpa-onnx streaming Zipformer when installed with --model-dir, else faster-whisper; '
+                        "record: the take record's own clock (free, the reference)")
+    p.add_argument('--model-dir', help='sherpa: a streaming Zipformer transducer folder (tokens.txt, encoder, decoder, joiner)')
+    p.add_argument('--whisper', default='small', help='whisper: the faster-whisper model (default small)')
+    p.add_argument('--chunk-ms', type=float, default=100.0, help='audio fed to the recogniser at a time, as live')
+    p.add_argument('--labels', help="a reviewer's labels: JSON list of the line numbers that truly went wrong")
+    p.add_argument('--against', choices=('record',), help="no labels: measure against the tracker over the take record's clock")
+    p.set_defaults(fn=cmd_coach)
     p = sub.add_parser('lexicon', help='his lexicon: names, mishearings, hesitations and the words he adds')
     p.add_argument('action', choices=('show', 'learn')); p.add_argument('piece', nargs='?')
     p.add_argument('--take'); p.add_argument('--teleprompter', help='the script text he read (as for ve said)')
