@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-05
+
+- reconciled at `2bc86a1`: NOW.md re-stamped from `8f55ee3` (53 non-steward commits; no closeout note was left to fold). The NOW.md audit flagged the ve Phase 3 bullet (`old_dated_claims`, dated 2026-11-19): `docs/ve/STATUS.md` still reads 0 of 3 (14 Nov 2026), so the bullet now cites that date and today's read-back instead of "last moved 2026-11-18", which the file does not say. Three bullets the same day's later work had overtaken were corrected: the 4 Dec trend reader bullet said the reader calls nothing and records not_read, which `01321bc` (PR #1111) replaced with Control Center's read-only trends route; the voice-fleet V03 and V02 bullet said "on the branch", but `e96afb3` merged in PR #1107; the curation mix bullet said the mandate migration was not applied, which the mandate bullet above it records as applied on his yes, 4 Dec. The scripts/covers/proof.py `browser.request` defect in "What changed recently" was checked and is still present at line 33.
+
 ## 2026-12-03
 
 - reconciled at `8f55ee3`: NOW.md re-stamped from `ed70c63` (40 non-steward commits, among them the hub's week cards, Brain Food format 2, the rejection floor and the book's ghostwriter switch, the one-line mark, the source reader on gpt-oss-120b, the hand migration workflow and the no-mark Substack covers; sessions had folded their own closeout notes, none was left to fold, and the NOW.md audit passed). The one "What changed recently" bullet, the `scripts/covers/proof.py` `browser.request` defect, was checked against the code and is still true at this head (line 33), so it stays. The stale stamps the digest lists (docs/CONTENT_ENGINE.md, GLOSSARY, STATE, STUDIO, SYSTEM_MAP) were not bumped, because their bodies were not checked against this range in this run.
