@@ -1,0 +1,7 @@
+URL: https://hbr.org/2026/12/research-how-companies-are-organizing-work-around-agents
+Title: Research: How Companies Are Organizing Work Around Agents
+Authors: Drew Johnston, David Holtz, Alex Martin Richmond, Christopher Ong, Prasanna Tambe, Harrison Satcher, and Aaron "Ronnie" Chatterji. Date: December 3, 2026
+(Extraction returned by WebFetch; page shows only title, summary and bios; full text paywalled.)
+"AI agents are beginning to take on complex tasks, and companies are learning how to organize work around them."
+"the benefits remain concentrated among early adopters."
+Second fetch: none of Virgin Atlantic, pods, shared understanding, 67%, 25%, Cisco or two weeks appear in the visible page text.

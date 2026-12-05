@@ -1,0 +1,10 @@
+URL: https://digitaltrends.com/computing/gemini-4-live-translate-cuts-the-awkward-lag-from-translated-google-meet-calls
+Fetched: 2026-12-05 via WebFetch (extracts). Author: Dwayne Cubbins. Date: December 3, 2026
+
+Exact quotes:
+"turns the speech of other participants in a call into a different language in almost real time."
+"cuts the wait before live speech translation starts roughly in half." (quoting Google's post on X)
+"across 70+ languages."
+"Google is first rolling out the improved model to eligible subscribers of Google AI."
+"eligible Google Workspace customers on work accounts expected to get it soon."
+Background (search summary, not read on page): Meet speech translation expanded to 63 languages on 22 October 2026 (Workspace Updates blog).

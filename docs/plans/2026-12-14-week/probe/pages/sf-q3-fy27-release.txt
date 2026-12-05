@@ -1,0 +1,18 @@
+SOURCE: https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx
+FETCH NOTE: direct fetch returned HTTP 403. Text below is the verbatim excerpts returned by the WebFetch tool on 2026-12-05 (exact quotation requested); the full page body could not be saved.
+
+Release date: "December 2, 2026"
+Headline: "Salesforce Delivers Record Third Quarter Fiscal 2027 Results"
+"15.2 billion Agentic Work Units ("AWUs") delivered to date across the Salesforce Platform"
+"7.2 billion in Q3, which now includes our latest Agents, Fin and Qualified"
+"a measure of discrete tasks executed by AI agents and AI-powered features in production across the Salesforce platform"
+"the Company has included the AWU activity associated with certain fiscal 2027 acquisitions in its reported AWU metrics"
+"Prior period amounts for the first quarter and second quarter of fiscal 2027 have been recast"
+Recast AWUs (tool summary, not verbatim): Q1 1.8 billion, Q2 4.0 billion, Q3 7.2 billion.
+"Adoption and consumption of our AI products are accelerating"
+"We delivered another exceptional quarter."
+"Revenue was the highest in our history."
+"smart, targeted acquisitions are bringing frontier AI products to our customers"
+"Data 360 and Platform Flex Credits"
+Tool note: the source contains no mention of ARR; it does not mention AI product bookings.
+Guidance (tool summary, not verbatim): Q4 FY27 revenue $12.14 to $12.29 billion, up 8% to 10% Y/Y; FY27 revenue $46.25 to $46.40 billion.

@@ -1,0 +1,11 @@
+Source: https://openai.com/business/customer-stories/sierra-internal-ai-codex/ (OpenAI customer story, 4 Dec 2026)
+Found via: https://aiweekly.co/alerts/sierra-ships-50000-lines-of-access-control-in-two-days-on-codex (AI Weekly, 5 Dec 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "Sierra completes 3 months of work in 2 days with Codex"
+2 days to build role-based access control (80 permissions), versus an estimated 3 months without Codex.
+Over 100 pull requests and 50,000 lines of code in two days. 90%+ of Sierra using Pinecone (internal platform) within 3 months of launch. End-to-end cloud agent running in one week.
+"Codex has been there the whole way for us." (Allen Chen, Engineer, AI Acceleration, Sierra)
+"He estimates that this work would have taken at least a quarter without Codex."
+"With Codex, I was able to output over a hundred pull requests and 50,000 lines of code"
+Image: none found on the page extract.
+Caveat (AI Weekly): no view of code quality, security review or test coverage; the 3-month baseline is Chen's estimate.

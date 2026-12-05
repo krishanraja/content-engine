@@ -1,0 +1,233 @@
+A new model helps AI and humans team up effectively | MIT News | Massachusetts Institute of Technology
+Skip to content ↓
+Massachusetts Institute of Technology
+MIT Top Menu↓
+Education
+Research
+Innovation
+Admissions + Aid
+Campus Life
+News
+Alumni
+About MIT
+More ↓
+Search MIT
+Search websites, locations, and people
+See More Results
+Suggestions or feedback?
+MIT News | Massachusetts Institute of Technology - On Campus and Around the world
+Subscribe to MIT News newsletter
+Browse
+Enter keywords to search for news articles:
+Submit
+Browse By
+Topics
+View All →
+Explore:
+Machine learning
+Sustainability
+Startups
+Black holes
+Classes and programs
+Departments
+View All →
+Explore:
+Aeronautics and Astronautics
+Brain and Cognitive Sciences
+Architecture
+Political Science
+Mechanical Engineering
+Centers, Labs, & Programs
+View All →
+Explore:
+Abdul Latif Jameel Poverty Action Lab (J-PAL)
+Picower Institute for Learning and Memory
+Media Lab
+Lincoln Laboratory
+Schools
+School of Architecture + Planning
+School of Engineering
+School of Humanities, Arts, and Social Sciences
+Sloan School of Management
+School of Science
+MIT Schwarzman College of Computing
+View all news coverage of MIT in the media →
+Listen to audio content from MIT News →
+Subscribe to MIT newsletter →
+Close
+Breadcrumb
+MIT News
+A new model helps AI and humans team up effectively
+A new model helps AI and humans team up effectively
+MIT researchers developed a system that determines when AI assistance is likely to help or hurt human performance, and offers guidance to improve collaboration.
+Adam Zewe
+|
+MIT News
+Publication Date:
+November 30, 2026
+Press Inquiries
+Press Contact:
+Abby
+Abazorius
+Email:
+abbya@mit.edu
+Phone:
+617-253-2709
+MIT News Office
+Media Download
+↓ Download Image
+Caption:
+“We are interested in situations where humans and machines, together, can be better than either one alone, and that is inherently about effective collaboration,” says Dan Huttenlocher.
+Credits:
+Image: MIT News; Getty Images
+*Terms of Use:
+Images for download on the MIT News office website are made available to non-commercial entities, press and the general public under a
+Creative Commons Attribution Non-Commercial No Derivatives license.
+You may not alter the images provided, other than to crop them to size. A credit line must be used when reproducing images; if one is not provided
+below, credit the images to "MIT."
+Close
+Caption:
+“We are interested in situations where humans and machines, together, can be better than either one alone, and that is inherently about effective collaboration,” says Dan Huttenlocher.
+Credits:
+Image: MIT News; Getty Images
+Previous image
+Next image
+Even the most capable AI assistant won’t improve the accuracy of a human decision-maker if the human doesn’t realize the AI is telling them something they already know. In fact, this misunderstanding can hurt the team’s performance.
+That’s a key finding from a new MIT study that explored how humans can effectively collaborate with AI assistants, like radiologists who consider AI recommendations when making diagnoses or real estate agents who use AI to evaluate housing prices.
+The researchers built a modeling framework that captures how a human’s behavioral biases and an AI model’s underlying mechanisms jointly determine the outcome of their collaboration.
+Their framework shows that human-AI teams can underperform if the human is unaware that the AI is reinforcing their beliefs — especially if those beliefs are incorrect. Performance can also be hindered if the human overreacts or underreacts to the AI’s information because they place the wrong level of trust in the model.
+Taking their model a step further, the researchers applied this framework to identify when certain interventions will improve performance, such as designing the right human-AI interfaces to calibrate trust.
+For instance, the framework could be used to pinpoint situations where a radiologist would be likely to assume their incorrect diagnosis is verified because the AI agrees with them. In this case, the interface could surface the model’s uncertainty to the radiologist and prompt them to seek other information sources.
+The framework can also guide the development of AI models that are trained to compensate for the knowledge gaps of their human collaborators.
+“We are interested in situations where humans and machines, together, can be better than either one alone, and that is inherently about effective collaboration. Our framework can be used to understand when your human-AI team is going to benefit from the assistance or when it is going to impair performance, but it can also be used to feed back into the way people design these systems,” says Dan Huttenlocher, dean of the MIT Schwarzman College of Computing, the Panasonic Professor of Electrical Engineering and Computer Science (EECS), and a co-author of this study.
+He is joined on the paper by lead author Dingwen Kong, an EECS graduate student in the Laboratory of Information and Decision Systems (LIDS) at MIT; Liang Lyu, an EECS graduate student in LIDS; Saurabh Amin, professor of civil and environmental engineering, co-director of the MIT Operations Research Center, and a principal investigator in LIDS; Amine Bennouna PhD ’24, a former MIT postdoc who is now an assistant professor at Northwestern University; and Asu Ozdaglar, deputy dean of academics for the MIT Schwarzman College of Computing, department head of EECS, and a principal investigator in LIDS. The research will be presented at the Conference on Neural Information Processing Systems.
+A clean framework
+Whether AI assistance helps human decision-makers in practice remains an open question.
+While exploring the scientific literature, the researchers found studies where AI assistance improves accuracy, others where it degrades performance, and many where it led to no improvements.
+“There was no clean modeling framework that allows us to accurately understand and map the conditions under which AI might hurt the collaboration, or when it could increase the accuracy of the team,” Amin explains.
+So, the researchers set out to develop one.
+In AI collaboration, the human and model each hold some information only they know. A human radiologist possesses expertise diagnosing fractures from X-rays based on training and clinical experience.
+On the other hand, the AI assistant has knowledge of edge cases or patients with rare characteristics the radiologist may have never encountered in practice.
+“To collaborate effectively, the human needs to combine these two information sources to make a final decision,” Kong says.
+The researchers zeroed in on two forms of human behavioral bias that interfere with that combination process.
+The first, correlation neglect, occurs when the human is unaware of how much overlap exists between the information the AI is providing and their own knowledge. This can cause the human to double-count this shared evidence.
+“If the AI is just repeating to you exactly what you are thinking, it will reinforce your belief without any true, new evidence. It is just an echo chamber, and you become more convinced it is telling you the right thing when it might not be,” says Bennouna.
+The second form of bias is the human’s tendency of over-trust or under-trust in the model because they are not fully aware of its true capabilities.
+Effective AI deployment
+The researchers developed a framework to capture the ways in which these two forms of bias, along with the underlying mechanisms of the model, determine how well the team performs.
+The framework shows that when correlation neglect is high and there is a lot of overlap between information the human and AI possess, the team will perform worse than either would on their own. Performance suffers more if the AI is more capable, since it provides stronger evidence to reinforce the human’s beliefs.
+Interestingly, the researchers found that some undertrust in the AI can counteract correlation neglect and improve the team’s performance.
+“We can calibrate the trust level in an optimal way to account for these misspecifications and make the system work more effectively,” Ozdaglar adds.
+For instance, in a situation where the framework identifies a high level of correlation neglect, one could warn the human collaborator about the AI to reduce their trust level. In situations with a low level of correlation neglect, one could encourage the human to use AI to increase their trust in the system.
+The framework could also inform the development of AI models specifically designed to boost team performance. It shows engineers when they should train a model using examples that differ from a human collaborator’s expertise in a particular application.
+The researchers applied their framework to a real-world case study, in which participants answered multiple choice questions about physics, math, and moral quandaries, with and without the help of AI.
+They found that the level of information overlap between the model and human varies widely, and that more capable models had less overlapping knowledge with humans. For instance, the participants tended to know less about physics equations than a powerful AI model did, but they had more knowledge about human morals.
+“Conceptually, they both have low overlap values, but for very different reasons,” Lyu says.
+While AI assistance improved the participants’ accuracy overall, the researchers found that study participants generally underutilized AI models in situations where they could improve team performance. Calibrating the humans’ level of trust boosted team performance by 2.6 percentage points, with higher gains when a model is more capable.
+Moving forward, the researchers want to continue expanding their framework and evaluate it in more domains, including AI-assisted diagnosis by radiologists.
+“This is a very first step in understanding how AI should be designed and deployed in a way that helps humans flourish and make better decisions,” says Ozdaglar. “We want AI to be a general-purpose technology, but there are some interventions that are needed based on the task at hand and the domain we are working in. Where you deploy matters and with AI, one size does not fit all.”
+Share this news article on:
+X
+Facebook
+LinkedIn
+Reddit
+Print
+Paper
+Paper: “AI-Assisted Classification under Correlation Neglect and Trust”
+Related Links
+Asu Ozdaglar
+Saurabh Amin
+Dan Huttenlocher
+Laboratory for Information and Decision Systems
+Department of Civil and Environmental Engineering
+Department of Electrical Engineering and Computer Science
+School of Engineering
+MIT Schwarzman College of Computing
+Related Topics
+Research
+Computer science and technology
+Artificial intelligence
+Machine learning
+Human-computer interaction
+Data
+Laboratory for Information and Decision Systems (LIDS)
+Electrical engineering and computer science (EECS)
+Civil and environmental engineering
+School of Engineering
+MIT Schwarzman College of Computing
+Related Articles
+Bigger datasets aren’t always better
+The benefits of medical AI assistance vary based on user expertise
+Study reveals why AI models that analyze medical images can be biased
+Automated system teaches users when to collaborate with an AI assistant
+Previous item
+Next item
+More MIT News
+How working toward climate goals might affect housing affordability
+A new study suggests that while building energy codes help reduce carbon emissions, the financial burden falls disproportionately on low-income communities.
+Read full story →
+Could AI be used to predict pregnancy complications?
+Using data routinely gathered during doctor’s visits, MIT researchers looked at whether AI can help predict pregnancy complications and adverse birth outcomes.
+Read full story →
+Seeing the future with enterprise AI
+For more than a decade, MIT computer scientist Kalyan Veeramachaneni has explored how AI can help enterprises predict what will happen — all while solving broader problems.
+Read full story →
+Exploring the “quality of life” factor in drug development
+HASTS doctoral student Thea Applebaum Licht researches the institutional, financial, and societal forces shaping the pharmaceutical industry.
+Read full story →
+Protective casing for microbes may enable therapies for bacterial vaginosis, improving women’s health globally
+A new formulation improves the viability of therapeutic bacteria that could restore balance to the vaginal microbiome, reducing the risk of STIs and preterm birth.
+Read full story →
+Bond-breaking reactions have a surprising preference for loops
+For the first time, chemists have shown that some enzymes preferentially target bonds based on the three-dimensional connectivity of the molecule where they’re located.
+Read full story →
+More news on MIT News homepage →
+More about MIT News at Massachusetts Institute of Technology
+This website is managed by the MIT News Office, part of the Institute Office of Communications.
+News by Schools/College:
+School of Architecture and Planning
+School of Engineering
+School of Humanities, Arts, and Social Sciences
+MIT Sloan School of Management
+School of Science
+MIT Schwarzman College of Computing
+Resources:
+About the MIT News Office
+MIT News Press Center
+Terms of Use
+Press Inquiries
+Filming Guidelines
+RSS Feeds
+Tools:
+Subscribe to MIT Daily/Weekly
+Subscribe to press releases
+Submit campus news
+Guidelines for campus news contributors
+Guidelines on generative AI
+Massachusetts Institute of Technology
+MIT Top Level Links:
+Education
+Research
+Innovation
+Admissions + Aid
+Campus Life
+News
+Alumni
+About MIT
+Join us in building a better world.
+Massachusetts Institute of Technology
+77 Massachusetts Avenue, Cambridge, MA, USA
+Recommended Links:
+Visit
+Map (opens in new window)
+Events (opens in new window)
+People (opens in new window)
+Careers (opens in new window)
+Contact
+Privacy
+Accessibility
+Social Media Hub
+MIT on X
+MIT on Facebook
+MIT on YouTube
+MIT on Instagram

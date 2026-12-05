@@ -1,0 +1,30 @@
+Pages read for candidates that were dropped. Fetched 2026-12-05 via WebFetch (extracts as returned).
+
+HBS (candidate 3)
+URL: https://www.library.hbs.edu/working-knowledge/why-gen-ai-gives-superstar-companies-an-even-bigger-edge
+**Headline:** Gen AI Gives Superstar Companies an Even Bigger Edge
+**Date:** November 18, 2026
+**Author:** Ben Rand
+"these companies' returns outperformed their peers' by 19 percentage points in the year following the platform's launch."
+"which they defined as the top 10% of companies by market value relative to their invested tangible and intangible capital."
+"The gen AI premium ran 28 and 29 points, among firms rich in these two categories of intangible assets"
+"A large superstar firm is, among other things, an expensive machine for moving information."
+
+URL: https://aiinstitute.hbs.edu/genai-advantage-may-belong-to-firms-that-already-have-it/ (HBS, same institution)
+**Date:** June 2, 2026
+"Cross-sectional regressions estimate the interaction at roughly 19 percentage points at one year and 39 at two years"
+Paper: "Generative AI and the Superstar Firm Effect," Harvard Business School Working Paper No. 26-083 (May 2026); Wilbur Chen, Bullipe R. Chintha, and Suraj Srinivasan
+
+Netflix (candidate 4)
+URL: https://www.youtube.com/watch?v=CPFzXqnxIfk : page returned only footer, no title or description.
+URL: https://sozai.app/transcript/netflix-evaluates-ai-no-right-answer-cameron-wolfe/index.md : Cameron Wolfe talk; no passage about two correct answers or lost trust.
+"We're working with several non-deterministic components when we're trying to evaluate models."
+URL: https://www.startuphub.ai/ai-news/artificial-intelligence/2026/netflix-s-agent-suite-gave-two-right-answers : HTTP 403.
+
+SIX (candidate 7)
+URL: https://www.microsoft.com/en/customers/story/27770-six-microsoft-365-copilot
+**Title:** "SIX rolls out Microsoft 365 Copilot to 4,500 users, with 93% active in 30 days"
+**Date:** 12/02/2026
+"93% of the 4,500 licensed users were active within 30 days of rollout."
+"Beer estimates the agents save around an hour or more a day, depending on how complex the code is."
+No independent report found (only welcome.ai, a summary site).

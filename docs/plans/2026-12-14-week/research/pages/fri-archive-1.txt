@@ -1,0 +1,16 @@
+URL: https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** OpenAI's latest model cracked a historical mystery. That's a warning for the future.
+**Date:** November 30, 2026
+**Byline:** Tim Fernholz
+
+"a professor at Wilfrid Laurier University in Waterloo, Canada."
+"the unknown artist behind a sketchbook depicting colonial Canada."
+"in just 20 minutes"
+"written journals, which had been held at two archives but were largely unknown to historians."
+"This looks an awful lot like where math was 11 months ago," Humphries told TechCrunch.
+"qualified guesses about who the author might be."
+"probably three full working days"
+
+Linked post (HTTP 403, not read): https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical

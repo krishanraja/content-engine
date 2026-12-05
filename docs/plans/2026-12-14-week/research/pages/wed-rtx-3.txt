@@ -1,0 +1,11 @@
+URL: https://wccftech.com/overclocker-uses-claude-ai-to-unlock-hidden-nvidia-rtx-3050-power-limit-boosting-performance-by-nearly-18/
+Title: Overclocker Uses Claude AI To Unlock Hidden NVIDIA RTX 3050 Power Limit, Boosting Performance By Nearly 18%
+Author: Sebastian Castellanos. Date: December 3, 2026. Links original: https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/ and https://github.com/SkatterBencher/rtx3050-tool
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"renowned overclocker."
+"uncover and bypass a hidden NVIDIA GeForce RTX 3050 power limitation."
+"developed bespoke diagnostic tools to investigate the underlying cause of the throttling."
+"row 16 of the GPU's VBIOS power policy table."
+"wasn't always correct in its interpretations."
+"thwarted his overclocking efforts for over three years."
+As returned: FurMark 2 scores 4,408 to 5,197 (about 17.9%); 50 W unstable in two of four runs; 45 W highest stable, about 14.7%.

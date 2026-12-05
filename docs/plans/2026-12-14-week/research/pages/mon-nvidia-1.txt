@@ -1,0 +1,12 @@
+URL: https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director
+Outlet: NVIDIA Newsroom (primary). Date: November 23, 2026
+Headline: NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director
+Fetched text (the fetch tool returned the release in excerpt form; quoted words below are verbatim):
+- Effective immediately, the board reinstated Jensen Huang as President, CEO and board member; the vote was unanimous.
+- "The Board of Directors voted unanimously to reinstate Mr. Huang" (also quoted verbatim by Constellation Research from the release)
+- "We are grateful to Colette Kress for her outstanding service as interim CEO" (release text, quoted verbatim by Constellation Research and Verdict)
+- Board satisfied with Huang's candor and ability to lead; input from senior levels of the US government indicated his return poses no national security risk.
+- Harvey C. Jones remains chair; Kress continues as CFO.
+- Committee of independent directors investigating reports that Huang was targeted by a foreign intelligence effort continues.
+- Jones: "the right person to lead NVIDIA."
+Note: the original lead https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-pe returned HTTP 404.

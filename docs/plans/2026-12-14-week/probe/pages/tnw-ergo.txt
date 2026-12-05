@@ -1,0 +1,220 @@
+Amazon releases Ergo, a free 1.1 trillion-parameter open-weight model
+
+ Skip to content
+
+ Toggle Navigation
+
+ News
+
+ Events
+
+ TNW Conference
+
+ All Events
+
+ Newsletters
+
+ Advertise with us
+
+Jobs
+
+Contact
+
+ News
+
+ News
+ News
+ News
+
+ Latest
+
+ Deep tech
+
+ Sustainability
+
+ Ecosystems
+
+ Data and security
+
+ Fintech and ecommerce
+
+ Future of work
+
+ More
+
+ Startups and technology
+
+ Investors and funding
+
+ Government and policy
+
+ Corporates and innovation
+
+ Amazon
+
+Amazon releases Ergo, a free 1.1 trillion-parameter open-weight model
+
+Amazon Ergo beats every US open model on coding, Amazon says, and costs $1 per million input tokens on Bedrock. Independent tests rank it second among open models, behind China’s Kimi K3.1 Pro.
+
+December 2, 2026 - 5:09 pm GMT
+
+ Add as a preferred source
+ Read more TNW news
+
+ Credit: Amazon
+
+Anyone can now download Amazon’s new AI model and run it on their own hardware, even in commercial products. Amazon released Ergo, built for coding and AI agents, on Tuesday in an announcement at AWS re:Invent.
+
+Ergo has 1.1 trillion parameters but uses only 55 billion for each token. It reads up to 1M tokens at once. Amazon says it beats every US open-weight model on all seven coding benchmarks it reports. Among all open-weight models it compared, Ergo ranks first or second.
+
+Built for Amazon’s chips
+
+On Amazon Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens. It runs at more than 400 output tokens per second on Amazon’s Trainium3 chips, the company said.
+
+A turbo mode reaches 2,200 tokens per second on Trainium3SR. That new system pairs Trainium3 with SRAM-based chips that write the answer. Turbo mode is in limited preview, and Amazon has not yet set its price.
+
+“Co-developing the model with the chips turned out to be the key to drive down cost and to drive up speed,” Matt Wood, AWS chief AI and technology officer, told GeekWire.
+
+Ergo runs on other hardware, but not that fast on standard GPUs, Wood told Todd Bishop for GeekWire. Amazon plans to make Trainium3 available to customers outside AWS in 2027, GeekWire reported. In April, Andy Jassy had hinted Amazon could start selling its chips externally.
+
+Why Amazon went open
+
+Wood said open models are now a real alternative and that customers want control over the AI they depend on.
+
+“Today there really isn’t a competitive, viable U.S. based open weights model, and we think that there should be,” Wood told GeekWire.
+
+Nova, Amazon’s earlier model family, is no longer a frontier model, Wood said. Amazon will keep offering it. Nvidia announced its own Nemotron 4 models the same day.
+
+Customers want private prompts and lower costs, AWS chips vice president Ron Diamant told Julie Bort for TechCrunch. Amazon’s own engineers use Claude in some cases, and Ergo when time and cost per task matter most, he said. A day later, AWS said it would run Claude in customers’ data centres.
+
+Where Ergo trails
+
+Ergo does not lead every test in Amazon’s own tables. Moonshot’s Kimi K3.1 Pro beats it on DeepSWE, 77.9 to 74.2, and on Terminal-Bench 4.0, 63.3 to 46.2. On Amazon’s internal coding tasks, Ergo scored 65.4, against 85.3 for Claude Opus 5.5 and 80.8 for GPT-6 Astra.
+
+Artificial Analysis, which tests models independently, scores Ergo 38 on its Intelligence Index. That puts it second among open-weight models, behind Kimi K3.1 Pro at 47. The firm measured 277 output tokens per second and called Ergo somewhat expensive next to open models of a similar size.
+
+The licence is free, with one limit. A company running a model-as-a-service business with more than $20m in revenue over 12 months needs a separate written agreement with Amazon before offering Ergo that way, according to the licence published with the weights. Internal use and features in a company’s own product are exempt.
+
+ Story by
+
+ Ana Maria Constantin
+
+ With expertise in digital marketing, product management, and branding &amp; identity, Ana Maria Constantin develops strategies that resonate (show all)
+
+ With expertise in digital marketing, product management, and branding & identity, Ana Maria Constantin develops strategies that resonate with our target audience in the software/SaaS industry. Collaboration and teamwork are paramount to her, as she loves empowering her colleagues to achieve outstanding results and unlock their full potential.
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Published December 2, 2026 - 5:09 pm UTC
+ Back to top
+
+Get more TNW on Google
+
+ Add as a preferred source
+ Read more TNW news
+
+ Follow on Google
+ @thenextweb
+
+ Story by
+ Ana Maria Constantin
+
+Popular articles
+
+ 1
+
+Anthropic’s Claude can now run inside companies’ own data centres
+
+ 2
+
+Amazon to spend up to $100M on Lila’s AI-run labs to find new materials
+
+ 3
+
+Perplexity’s Comet hit by a privacy class action as Amazon’s suit survives
+
+ 4
+
+AWS Greenlight uses maths to stop AI agents breaking company rules
+
+ 5
+
+Eon raises $250m at a $7bn valuation to rewind AI agents’ mistakes
+
+ Get the TNW newsletter
+
+ ✕ Close
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Related Articles
+
+ amazon
+
+ Amazon releases Ergo, a free 1.1 trillion-parameter open-weight model
+
+ anthropic
+
+ Anthropic’s Claude can now run inside companies’ own data centres
+
+ amazon
+
+ Amazon to spend up to $100M on Lila’s AI-run labs to find new materials
+
+ legal
+
+ Perplexity’s Comet hit by a privacy class action as Amazon’s suit survives
+
+ amazon
+
+ AWS Greenlight uses maths to stop AI agents breaking company rules
+
+The heart of tech
+
+More TNW
+
+Media
+
+Events
+
+Newsletters
+
+About TNW
+
+Advertise with us
+
+Terms & Conditions
+
+Cookie Statement
+
+Privacy Statement
+
+Consent Preferences
+
+A Tekpon Company
+
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

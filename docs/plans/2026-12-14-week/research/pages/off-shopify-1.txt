@@ -1,0 +1,13 @@
+URL: https://www.shopify.com/news/bfcm-data-2026
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: Entrepreneurship in action: Shopify merchants power $18.1 billion in sales over Black Friday Cyber Monday
+Date: December 1, 2026
+
+Exact quotes:
+"Shopify merchants achieved $18.1 billion in sales* this Black Friday Cyber Monday (BFCM), up 24% from last year (25%..."
+"AI-driven traffic to Shopify merchant storefronts was up 5.8x"
+"Orders from AI channels were up 6.6x from 2025..."
+"New buyer orders from AI channels occurred at nearly 2x the rate of other online channels"
+"Top product categories: T-shirts & tanks; Hoodies & sweatshirts; Books; Coats & jackets; Blouses & top"
+"For merchants this BFCM, AI became one more channel to meet shoppers..."
+Caveat (search summary): Shopify did not disclose what share of total BFCM orders came from AI channels.

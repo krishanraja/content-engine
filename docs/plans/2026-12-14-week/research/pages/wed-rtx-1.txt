@@ -1,0 +1,6 @@
+URL: https://slashdot.org/firehose.pl?op=view&id=186959595
+Title: Overclocker uses Claude to crack a three-year-old RTX 3050 bottleneck
+Date and submitter: not shown. No link to the original post on the page.
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"Modder finally overclock his RTX 3050 after three years with Claude's help,"
+"automating testing and data collection proved invaluable in locating hidden power limit."

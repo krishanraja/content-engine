@@ -1,0 +1,11 @@
+Source: https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/ (Salesforce press release, 3 Dec 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week"
+Global Cyber Week online sales $352.4B (+4.7%); AI-influenced global sales $77.5B.
+"One in five shoppers started their Cyber Week journey inside an AI tool"
+Brands with AI shopper agents grew sales 69% faster than competitors without; shoppers who interacted with a brand's agent spent 54% more.
+SharkNinja and Hibbett Sports named with the Carter shopper agent.
+SharkNinja CIO Velia Carboni: "Now live in 14 countries, Agentforce helps us delight consumers around the world"
+Kogan: Agentforce handles about half of its queries (CTO Goran Stefkovski).
+Image: https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/824_1126_T26_Cyber-Week-Results_a_v1_112326.jpg
+Caveat: Salesforce sells the agents; figures are platform data.

@@ -1,0 +1,17 @@
+URL: https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/
+Fetched: 2026-12-05 via WebFetch (the tool returns extracts, not the whole page; text below is what it returned)
+
+**Date:** Oct 27 2026
+**Author:** Joseph Schiavone, Principal Analyst
+
+**Quotes:**
+- "More than half of CIOs will miss their AI-related ROI targets in 2027."
+- "Forty-five percent of AI decision-makers expect a positive return within a year."
+
+---
+URL: https://www.forrester.com/press-newsroom/forresters-2027-technology-and-security-predictions-ai-will-account-for-20-of-all-business-technology-spend/
+Fetched: 2026-12-05 via WebFetch
+
+**Date:** Oct 21 2026
+1. "CIOs and CISOs will face growing pressure to realize returns on their AI investments"
+2. "Forrester's predictions will help CIOs and CISOs anticipate these shifts"

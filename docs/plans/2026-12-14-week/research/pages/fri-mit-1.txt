@@ -1,0 +1,21 @@
+URL: https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130
+Fetched: 2026-12-05 via WebFetch (extracts as returned; the tool declined a verbatim full copy)
+
+Headline: "A new model helps AI and humans team up effectively"
+Byline: Adam Zewe, MIT News
+Publication Date:
+November 30, 2026
+
+"This can cause the human to double-count this shared evidence."
+"The framework shows that when correlation neglect is high and there is a lot of overlap between information the human and AI possess,"
+"the team will perform worse than either would on their own."
+"He is joined on the paper by lead author Dingwen Kong"
+"The research will be presented at the Conference on Neural Information Processing Systems."
+
+Tool summary (paraphrase, not quotable): the AI's agreement reads as independent confirmation; the problem grows with overlap and with AI capability; some distrust offsets correlation neglect.
+
+---
+URL: https://www.eurekalert.org/news-releases/1153904 (MIT's own release, same institution, not independent)
+Date: 30-Nov-2026
+"correlation neglect, occurs when the human is unaware of how much overlap exists."
+"Calibrating the humans' level of trust boosted team performance by 2.6 percentage points."

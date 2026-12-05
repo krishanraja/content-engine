@@ -1,0 +1,10 @@
+URL: https://www.anthropic.com/research/migrating-api-to-rust
+Title: Migrating our Messages API to Rust
+Published: Nov 25, 2026. Team: Engineering. Authors: Lance Martin, Jake Eaton, Arvin Aminpour, Emma Webb, Bharat Mediratta, and Ravi Trivedi, with editorial guidance from Caitlin Love
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"Claude wrote a first version of the API’s core request path in about a week."
+"uses about 70% less CPU per request and cuts median time to first token by about 20%"
+Figure 15 caption: "CPU used per request falls by about 70% and memory used per request by more than 80%"
+"Verification, not generation, had become the bottleneck."
+"To address this, we ran the model once and replayed the model output to Rust."
+Summary as returned: Incremental rewrite first: moving only parsing to Rust cut CPU use by about 8–10%, but each token crossed the language boundary three times, so they went for a full rewrite. Existing tests were coupled to the Python code and incomplete, and about a quarter of production inputs matched at first. Shadowing with checkpoints: they ran the model once and replayed its output to both versions, comparing each step; records described where and how big a difference was, without storing request text; bugs grouped by "fingerprint". Three nested loops: a fast inner loop in sandboxes, an outer loop validating fixes on shadowed production traffic, and a memory loop that turned engineers' corrections into rules and permanent tests. Human gates: engineers reviewed fixes at the seam between loops.

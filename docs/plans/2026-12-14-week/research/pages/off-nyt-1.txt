@@ -1,0 +1,10 @@
+URL: https://thestar.com.my/tech/tech-news/2026/12/02/who-let-ai-agents-buy-things-over-black-friday-hardly-anyone
+Fetched: 2026-12-05 via WebFetch (extracts)
+Date: 02 Dec 2026 (The Star). Authors: Eli Tan and Kim Bhasin. Original: The New York Times
+Headline: Who let AI agents buy things over Black Friday? Hardly anyone
+
+Exact quotes:
+"Amazon blocked Muse after its release in September, as have banks like JPMorgan Chase."
+Stripe agent-driven orders Black Friday to Cyber Monday "totalled only around US$20mil (RM83.12mil)."
+"a negligible amount over the busiest shopping week of the year."
+"agentic purchases accounted for almost none of the transactions over the Black Friday weekend." (retail agency PB&J)

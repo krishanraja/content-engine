@@ -1,0 +1,3875 @@
+{
+ "_about": "The ideas board for the week of 14 December 2026, steps 1 to 7 of plan-week, run by the Sunday ideas workflow (GitHub Actions) on Saturday 5 December 2026. Researched with web search and web fetch only: Drive and Firecrawl were not connected, so the Cold Ideas & Inspo folder was not read; the run's shared web-search budget ran out part-way, so the last checks read pages directly. Reddit could not be read for the meme templates (HTTP 403 from r/MemeTemplatesOfficial and r/memes). Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-12-05; the patterns lean on older posts.",
+ "week_start": "2026-12-14",
+ "checked_on": "2026-12-05",
+ "days": {
+  "mon": [],
+  "wed": [
+   {
+    "id": "5872237d-c32c-47e1-a692-d2b7bdaab3b2",
+    "source_kind": "inspo",
+    "source_tag": "newsletter",
+    "so_what": "Anthropic's AI wrote a new version of the service every Claude customer calls in about a week, and the hard part was proving it worked: for any leader budgeting an AI build, checking is now the slow and costly step.",
+    "story": "Anthropic said on 25 November 2026 that it rewrote the core of the service every customer request passes through from Python to Rust, with its own AI writing the first version of the core request path in about a week. The new code uses about 70% less CPU and over 80% less memory per request, and the hard part was proving it behaved exactly like the old code on live traffic.",
+    "why_now": "Anthropic, 25 Nov 2026; InfoWorld, 25 Nov 2026.",
+    "fact": "Anthropic, 25 Nov 2026: \"Verification, not generation, had become the bottleneck.\"; InfoWorld, 25 Nov 2026: \"When Anthropic decided to port its Messages API from Python to Rust, Claude wrote the code in about a week.\"",
+    "source": {
+     "label": "Anthropic, migrating our API to Rust (25 Nov 2026)",
+     "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "InfoWorld, Anthropic moved its Claude API from Python to Rust (25 Nov 2026)",
+      "url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html"
+     },
+     {
+      "label": "Let's Data Science, Anthropic migrates Messages API to Rust (25 Nov 2026)",
+      "url": "https://letsdatascience.com/news/anthropic-migrates-messages-api-to-rust-using-claude-agents-17458b62"
+     }
+    ],
+    "first_reported": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "beats": [
+     "Claude rewrote the service Anthropic's customers call, in about a week.",
+     "The new version uses far less computing power.",
+     "How they proved it: old and new code answering the same request side by side.",
+     "Why checking took longer than writing.",
+     "What this shows about where the time goes when AI writes the code."
+    ],
+    "pitch": {
+     "question": "If AI writes the code in a week, where should leaders budget the rest of the time?",
+     "headline": "Anthropic's AI rebuilt the firm's own front door in about a week.",
+     "hook": "Anthropic says its own AI wrote the first version of the service every customer request passes through in about a week, and the new code uses about 70% less CPU per request.",
+     "examples": [
+      "About a week to write the core of a service used by every customer.",
+      "About 70% less CPU and over 80% less memory per request.",
+      "For any business: the budget line that grows when AI writes the work is the checking."
+     ],
+     "chain": [
+      "Anthropic wanted its main service in a faster language.",
+      "Claude wrote the new version in about a week.",
+      "But a service every customer uses cannot be nearly right.",
+      "So the old and new code answered the same requests side by side.",
+      "AI agents chased every difference until the answers matched.",
+      "The writing was quick; the proving was the job."
+     ],
+     "take": "What this shows is that when AI does the writing, the work moves to checking it. Who checks the work your AI does?"
+    },
+    "style": {
+     "script": "head-to-head",
+     "production": "scoreboard-test",
+     "experiment": {
+      "format": "fry-explainer",
+      "why": "Show one request going into the old code and the new code at once, and a referee marking every answer that differs."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: If an AI can write the code in a week, what takes the rest of the time? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 20 November to 14 December 2026 on: Anthropic's rewrite of its Messages API from Python to Rust, how long Claude took to write it, how it was checked against live traffic, the computing savings, and any other company that reported AI writing code faster than people could check it. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "Old and new code answer the same live request side by side, and AI agents chase every difference until they match.",
+    "aim": "interest",
+    "funny": "The AI wrote it in a week. Everyone else spent the following months marking its homework.",
+    "lookalike": {
+     "pattern": "made-in-hours",
+     "beats": "https://www.instagram.com/evolving.ai/p/DcyTLjagPxg/",
+     "our_take": "The post showed what people built in a day; we show the part the demos skip, proving it works."
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Anthropic",
+     "under_the_hood": "An AI rewrote a live service in a new language, and teams of AI agents compared old and new answers side by side until they matched."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Software teams are finding AI writes code fast and checking it has become the slow part.",
+     "source_url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html",
+     "date": "2026-11-25"
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 65.5,
+     "axes": {
+      "whys": 8,
+      "scale": 7.0,
+      "unique_angle": 0.0,
+      "absurdity_humour": null,
+      "fun_consume": 7.0,
+      "fun_produce": 7.0,
+      "fit": 10,
+      "named_thing": 10
+     },
+     "type": "hero_wed",
+     "floors_failed": [
+      "a hero reaches five whys, documented plus labelled inferred"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   }
+  ],
+  "fri": [
+   {
+    "id": "087ad04d-aad1-4560-b51f-c1f21ccfedf1",
+    "source_kind": "engine",
+    "source_tag": "engine_research",
+    "so_what": "Anthropic found that how much people used Claude had no link with how they felt, while using it on purpose did: a business dashboard that counts hours of AI use is measuring the wrong thing.",
+    "story": "On 2 December 2026 the AI company Anthropic published a study of about 2,000 of its users that found how much people used its AI had no discernible link with their wellbeing, while people who used it deliberately for specific tasks reported higher wellbeing. 73% scored 3.5 or higher out of 5 on intentional use; the study is observational and self-reported.",
+    "why_now": "Anthropic, 2 Dec 2026; Al Jazeera, 3 Dec 2026.",
+    "fact": "Anthropic, 2 Dec 2026: \"How much people used Claude.ai had no discernible link with their wellbeing\"; Al Jazeera, 3 Dec 2026: \"users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing\".",
+    "source": {
+     "label": "Anthropic, wellbeing and AI use (2 Dec 2026)",
+     "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "Al Jazeera, AI users as satisfied with life as general public (3 Dec 2026)",
+      "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says"
+     },
+     {
+      "label": "Let's Data Science, Anthropic study links Claude users' wellbeing to how they use it (2 Dec 2026)",
+      "url": "https://letsdatascience.com/news/anthropic-study-links-claude-users-wellbeing-to-how-they-use-b1cfa8a8"
+     }
+    ],
+    "first_reported": "https://www.anthropic.com/research/wellbeing-ai-use",
+    "beats": [
+     "More AI use had no link with how people felt.",
+     "Using it on purpose did.",
+     "Why hours of use is the number companies count.",
+     "Where the claim behind those dashboards and the reality part."
+    ],
+    "pitch": {
+     "question": "Does using AI more make people better off, or only using it on purpose?",
+     "headline": "A study by the AI company Anthropic found how much people use its AI has no link with how they feel.",
+     "hook": "New research, a study of about 2,000 people published on 2 December, found the amount they used Anthropic's AI had no discernible link with their wellbeing, and deliberate use did.",
+     "examples": [
+      "About 2,000 people studied.",
+      "73% scored 3.5 or more out of 5 on using it on purpose.",
+      "For any company: a dashboard that counts hours of AI use counts the thing that did not matter here."
+     ],
+     "chain": [
+      "Companies measure AI by how much staff use it.",
+      "Anthropic measured how much and how deliberately people used Claude.",
+      "It also asked how they were doing in life.",
+      "The amount of use showed no link.",
+      "Using it for specific tasks, on purpose, did.",
+      "The usual number is the one that told them least."
+     ],
+     "take": "What this shows is that the purpose of use told the researchers more than the amount. What does your company count when it counts AI use?"
+    },
+    "style": {
+     "script": "everyday-debate",
+     "production": "data-story",
+     "experiment": {
+      "format": "fry-talking-head",
+      "why": "Put two people side by side with the same hours on the clock and different reasons on a sticky note, and ask which one is better off."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Does using AI more make people better off, or only using it on purpose? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 25 November to 14 December 2026 on: Anthropic's study of Claude users' wellbeing and intentional use, its method and limits, and how companies currently measure staff AI adoption (usage dashboards, seat counts, hours). Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "The study scored how deliberately each person used the AI as well as how much, and only the deliberate kind tracked with how they felt.",
+    "aim": "interest",
+    "funny": "Using it more turned out not to be the same as it doing you good, which is also true of meetings.",
+    "lookalike": {
+     "pattern": "new-rule-for-ai-art",
+     "beats": "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/",
+     "our_take": "The post explained where a line was drawn for AI work; we show where a study draws the line between using AI and using it well."
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Anthropic",
+     "under_the_hood": "The study scored how deliberately each person used the AI, not just how long, and only the deliberate kind tracked with how they felt."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Companies count AI by hours of use while new studies find the purpose of use matters more.",
+     "source_url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+     "date": "2026-12-03"
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 58.6,
+     "axes": {
+      "whys": 8,
+      "scale": 6.0,
+      "unique_angle": 0.0,
+      "absurdity_humour": null,
+      "fun_consume": 7.0,
+      "fun_produce": 5.0,
+      "fit": 7,
+      "named_thing": 10
+     },
+     "type": "hero_fri",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7",
+    "source_kind": "engine",
+    "source_tag": "engine_research",
+    "so_what": "MIT found that when people miss how much an AI already knows what they know, they count its agreement as proof and the pair can do worse than either alone: in a business, an AI's second opinion is often your own opinion back.",
+    "story": "MIT researchers described on 30 November 2026 a model of when AI advice helps or hurts human decisions: when people neglect how much the AI shares their knowledge, the team will perform worse than either would on their own. In a quiz case study, calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.",
+    "why_now": "MIT News, 30 Nov 2026; Pulse 2.0, 3 Dec 2026.",
+    "fact": "MIT News, 30 Nov 2026: \"the team will perform worse than either would on their own.\"; Pulse 2.0, 3 Dec 2026: \"Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.\"",
+    "source": {
+     "label": "MIT News, a new model helps AI and humans team up effectively (30 Nov 2026)",
+     "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "Let's Data Science, MIT model predicts when AI assistance helps or hurts (30 Nov 2026)",
+      "url": "https://letsdatascience.com/news/mit-model-predicts-when-ai-assistance-helps-or-hurts-human-d-2ccf732d"
+     },
+     {
+      "label": "Pulse 2.0, MIT framework shows when AI assistance helps or hurts (3 Dec 2026)",
+      "url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions"
+     }
+    ],
+    "first_reported": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+    "beats": [
+     "Asking an AI to check your thinking can make the answer worse.",
+     "Why: it often knows what you know, so its agreement is an echo.",
+     "People count that echo as a second opinion.",
+     "Calibrating trust added 2.6 points in MIT's quiz test.",
+     "Where the claim that people plus AI beat either and the reality part."
+    ],
+    "pitch": {
+     "question": "Wildcard: Can an AI's second opinion make a leader's decision worse?",
+     "headline": "MIT: an AI that agrees with you can make your decision worse.",
+     "hook": "MIT researchers found on 30 November that when people miss how much an AI already knows what they know, a business's human and AI team can do worse than either would alone.",
+     "examples": [
+      "Worse than either alone, when the overlap is missed.",
+      "2.6 percentage points better when trust was calibrated.",
+      "For any company asking staff to check their work with AI: agreement is not the same as a second opinion."
+     ],
+     "chain": [
+      "We ask for a second opinion to catch our own mistakes.",
+      "An AI learned from much of what we learned.",
+      "So it often makes the same mistakes we do.",
+      "When it agrees, we feel twice as sure.",
+      "But the agreement was partly our own view coming back.",
+      "The pair ends up worse than either alone."
+     ],
+     "take": "What this shows is that an AI agreeing with you is not always news. When did your AI last tell you something you did not already think?"
+    },
+    "style": {
+     "script": "everyday-debate",
+     "production": "fry-talking-head",
+     "experiment": {
+      "format": "data-story",
+      "why": "Show two overlapping circles of what a person and an AI know, and a confidence meter that doubles while the overlap does all the talking."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Can asking an AI for a second opinion make your decision worse? Find, from primary sources first (the organisation's own pages, filings, official announcements, the outlet that first reported it), the newest dated facts from 25 November to 14 December 2026 on: MIT's model of correlation neglect in human and AI teams, the paper and its authors, the quiz case study, the 2.6-point result, and other studies of when AI advice helps or hurts decisions. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "When people neglect how much the AI shares their knowledge, they double-count its agreement, and the team's decisions get worse.",
+    "aim": "interest",
+    "funny": "Asking an AI to check your thinking can be like asking your reflection whether you look good.",
+    "lookalike": {
+     "pattern": "ai-backfires",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+     "our_take": "The post showed an AI doing the opposite of the job; we show an AI doing exactly what you asked, agreeing, and that being the problem."
+    },
+    "lens": {
+     "subject": "business",
+     "who": "MIT",
+     "under_the_hood": "When people miss how much the AI shares their knowledge, they double-count its agreement, and the team's decisions get worse."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Teams are using AI as a second opinion on decisions and counting its agreement as proof.",
+     "source_url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions",
+     "date": "2026-12-03"
+    },
+    "wildcard": {
+     "kind": "unexpected",
+     "why_unexpected": "It turns the usual people-plus-AI claim around: the trap is the AI agreeing with you, not the AI being wrong.",
+     "distance": {
+      "status": "rejected_gravity",
+      "divergent": false,
+      "text_hash": "8a58c2bdb25fb9b1",
+      "at": "2026-12-05T22:35:05Z"
+     }
+    },
+    "story_score": {
+     "total": 52.2,
+     "axes": {
+      "unique_angle": 0.0,
+      "absurdity_humour": null,
+      "whys": 8,
+      "scale": 6.0,
+      "fun_consume": 8.0,
+      "fit": 7,
+      "named_thing": 10,
+      "fun_produce": 7.0
+     },
+     "type": "wildcard",
+     "floors_failed": [
+      "truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   }
+  ]
+ },
+ "offdays": {
+  "tue": [
+   {
+    "id": "dotsplus",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "OpenAI, bringing Dots to more people in ChatGPT (2 Dec 2026)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    },
+    "sources": [
+     {
+      "label": "Let's Data Science, OpenAI brings Dots agents to the $20 ChatGPT Plus plan (2 Dec 2026)",
+      "url": "https://letsdatascience.com/news/openai-brings-dots-agents-to-20-chatgpt-plus-plan-fbbc2406"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "OpenAI's Dots, an assistant with its own cloud computer that keeps working between your chats, is now on the $20 ChatGPT Plus plan, the UK and Europe included. Five cards on what it does, what it costs and the catch.",
+    "hook": "OpenAI's ChatGPT Dots now keep working between your chats, for $20 a month, on business plans too.",
+    "story": "OpenAI said on 2 December 2026 that Dots, its standing assistant with its own cloud computer, is now available on ChatGPT Plus as well as Pro and Business plans, rolling out gradually.",
+    "fact": "OpenAI, 2 Dec 2026: \"Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans\".",
+    "pitch": {
+     "see": "A ChatGPT window closed, and a little assistant still working on its own computer behind it.",
+     "lands": "A small business owner on a $20 plan can now hand off a task that runs while they do something else, and the five cards say exactly what it can and cannot do yet.",
+     "why_now": "OpenAI, 2 Dec 2026.",
+     "share": "Your $20 ChatGPT now works while you are not looking."
+    },
+    "shape": "story",
+    "dive": "Dots runs on its own cloud computer, so a task keeps going after the chat window is closed, and an activity view lets you stop it.",
+    "aim": "utility",
+    "funny": "It is the first colleague who keeps working after you close the laptop, and you can see exactly what it is up to.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/",
+     "our_take": "The post listed a new agent's powers; ours says what the $20 plan now gets, the catch, and how to try it."
+    },
+    "cards": [
+     {
+      "words": "ChatGPT's Dots now works between your chats, for $20.",
+      "picture": "A closed chat window with a small assistant still busy behind it"
+     },
+     {
+      "words": "It has its own cloud computer, so a task runs while you do something else.",
+      "picture": "The Dots activity view"
+     },
+     {
+      "words": "On Plus at $20 a month, and on Pro and Business plans.",
+      "picture": "OpenAI's plan table"
+     },
+     {
+      "words": "The catch: it is rolling out gradually, and meeting help is not live yet.",
+      "picture": "A rollout progress bar"
+     },
+     {
+      "words": "This week: give it one task you keep putting off, and watch the activity view.",
+      "picture": "A to-do list with one item handed to Dots"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "ChatGPT's Dots now works between your chats, for $20.",
+       "picture": "A closed chat window with a small assistant still busy behind it"
+      },
+      {
+       "words": "It has its own cloud computer, so a task runs while you do something else.",
+       "picture": "The Dots activity view"
+      },
+      {
+       "words": "On Plus at $20 a month, and on Pro and Business plans.",
+       "picture": "OpenAI's plan table"
+      },
+      {
+       "words": "The catch: it is rolling out gradually, and meeting help is not live yet.",
+       "picture": "A rollout progress bar"
+      },
+      {
+       "words": "This week: give it one task you keep putting off, and watch the activity view.",
+       "picture": "A to-do list with one item handed to Dots"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "OpenAI",
+     "under_the_hood": "Dots runs on its own cloud computer, so a task keeps going after the chat is closed."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI assistants are moving from answering in a chat to working on their own in the background.",
+     "source_url": "https://letsdatascience.com/news/openai-brings-dots-agents-to-20-chatgpt-plus-plan-fbbc2406",
+     "date": "2026-12-02"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "ChatGPT's Dots now keep working after you close the chat, for $20 a month.",
+      "ChatGPT's helpers now keep working after you close the chat, for $20 a month."
+     ],
+     "against": 60
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 81.3,
+     "axes": {
+      "utility": 8.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 6.0,
+      "fun_produce": 7.0,
+      "fit": 10,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "aishoppers",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Adobe, US Cyber Monday hits record (1 Dec 2026)",
+     "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"
+    },
+    "sources": [
+     {
+      "label": "Fox Business, Cyber Monday online shopping hits record (1 Dec 2026)",
+      "url": "https://www.foxbusiness.com/economy/cyber-monday-online-shopping-hits-record-ai-tools-reshape-how-consumers-find-deals"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "Adobe's Cyber Monday data says shoppers who arrived from an AI chatbot bought 72% more often than everyone else. Five cards on what that means for any business that sells online, and one thing to check in your own numbers this week.",
+    "hook": "Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.",
+    "story": "Adobe Analytics reported on 1 December 2026 that AI traffic to US retail sites rose 91% on Cyber Monday, and that those visits converted 72% better and brought 103% more revenue per visit than other traffic.",
+    "fact": "Adobe, 1 Dec 2026: \"On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.\"",
+    "pitch": {
+     "see": "A chatbot reply with a product link, and a checkout ticking over.",
+     "lands": "Any business selling online can check this week whether AI chatbots already send it buyers, using its own analytics.",
+     "why_now": "Adobe, 1 Dec 2026.",
+     "share": "Shoppers who came from AI bought 72% more often."
+    },
+    "shape": "story",
+    "dive": "A shopper asks a chatbot what to buy, clicks its link, and arrives already decided, so the visit converts more often.",
+    "aim": "utility",
+    "funny": "The chatbot does the browsing, and you get the customer who has already made up their mind.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/",
+     "our_take": "The post listed what a new tool can do; ours shows what AI shoppers are already worth, and how to see them in your own numbers."
+    },
+    "cards": [
+     {
+      "words": "AI-sent shoppers bought 72% more often on Cyber Monday.",
+      "picture": "A chatbot reply with a product link, beside a checkout"
+     },
+     {
+      "words": "AI traffic to US shops rose 91%, and each visit brought 103% more revenue.",
+      "picture": "Adobe's Cyber Monday chart"
+     },
+     {
+      "words": "It costs nothing to see: the referrals are already in your analytics.",
+      "picture": "An analytics referral list with chatgpt.com highlighted"
+     },
+     {
+      "words": "The catch: it counts only clicks from an AI, and growth is slowing.",
+      "picture": "Two growth bars, last year's tall, this year's shorter"
+     },
+     {
+      "words": "This week: tag visits from chatgpt.com, Gemini and Perplexity, and compare how often they buy.",
+      "picture": "A filter box in an analytics dashboard"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "AI-sent shoppers bought 72% more often on Cyber Monday.",
+       "picture": "A chatbot reply with a product link, beside a checkout"
+      },
+      {
+       "words": "AI traffic to US shops rose 91%, and each visit brought 103% more revenue.",
+       "picture": "Adobe's Cyber Monday chart"
+      },
+      {
+       "words": "It costs nothing to see: the referrals are already in your analytics.",
+       "picture": "An analytics referral list with chatgpt.com highlighted"
+      },
+      {
+       "words": "The catch: it counts only clicks from an AI, and growth is slowing.",
+       "picture": "Two growth bars, last year's tall, this year's shorter"
+      },
+      {
+       "words": "This week: tag visits from chatgpt.com, Gemini and Perplexity, and compare how often they buy.",
+       "picture": "A filter box in an analytics dashboard"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, Adobe's own chart as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Adobe",
+     "under_the_hood": "Shoppers ask a chatbot what to buy and click its link, arriving at the shop already decided."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Shoppers are starting their gift search in AI chatbots and clicking through ready to buy.",
+     "source_url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+     "date": "2026-12-01"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "People who came from AI chatbots bought more often on Cyber Monday, Adobe says.",
+      "People who clicked through from AI chatbots bought things much more often on Cyber Monday."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 68.7,
+     "axes": {
+      "utility": 6.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 7.0,
+      "fun_produce": 7.0,
+      "fit": 4,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "cioroi",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Forrester, Predictions 2027: the seat at the table (27 Oct 2026)",
+     "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/"
+    },
+    "sources": [
+     {
+      "label": "Lapaas Voice, more than half of CIOs could miss AI ROI targets (30 Nov 2026)",
+      "url": "https://lapaasvoice.com/more-than-half-of-cios-could-miss-ai-roi-targets-by-2027-forrester-predicts/"
+     },
+     {
+      "label": "The Register, Forrester on CIOs and AI returns (21 Oct 2026)",
+      "url": "https://www.theregister.com/a/5304466"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "Forrester expects more than half of CIOs to miss their AI return targets in 2027, because they count users and projects instead of results. Five cards on what to count instead before your next budget meeting.",
+    "hook": "Forrester, the research firm: more than half of CIOs will miss their AI return targets in 2027.",
+    "story": "Forrester's 2027 predictions say more than half of CIOs will miss their AI-related return targets in 2027, and coverage on 30 November 2026 says CIOs will need to show more than the number of staff using AI tools or projects launched.",
+    "fact": "Forrester: \"More than half of CIOs will miss their AI-related ROI targets in 2027.\"; Lapaas Voice, 30 Nov 2026: \"This means CIOs will need to demonstrate more than the number of employees using AI tools or the number of projects launched.\"",
+    "pitch": {
+     "see": "A budget slide with 'users: 4,000' crossed out and 'hours saved: ?' written beside it.",
+     "lands": "Any leader with an AI budget gets the one change to make before the next budget meeting: count a result, not a head.",
+     "why_now": "Forrester's prediction, reported again 30 Nov 2026.",
+     "share": "Counting AI users is not counting AI returns."
+    },
+    "shape": "story",
+    "dive": "Most AI dashboards count people and projects, which says nothing about money saved or earned, so the return cannot be shown.",
+    "aim": "utility",
+    "funny": "The AI budget was a great success: everyone logged in.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+     "our_take": "The post listed what you get from a tool; ours lists what to count so the tool is worth its budget."
+    },
+    "cards": [
+     {
+      "words": "Most CIOs will miss their AI return targets, says Forrester.",
+      "picture": "A target with most arrows outside it"
+     },
+     {
+      "words": "Why: most count users and projects, not money saved or earned.",
+      "picture": "A dashboard showing headcount, not results"
+     },
+     {
+      "words": "What it costs to fix: one process measured before and after.",
+      "picture": "Two stopwatches, before and after"
+     },
+     {
+      "words": "The catch: it is a forecast, and the counting is the hard part.",
+      "picture": "A spreadsheet with an empty results column"
+     },
+     {
+      "words": "This week: pick one process and time it, before the AI and after.",
+      "picture": "A clipboard with one process circled"
+     }
+    ],
+    "learned_from": [
+     "\"I don't get it and it feels boring with not much point to it.\" (your Reject, 3 Nov, of the phonehome direction)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Most CIOs will miss their AI return targets, says Forrester.",
+       "picture": "A target with most arrows outside it"
+      },
+      {
+       "words": "Why: most count users and projects, not money saved or earned.",
+       "picture": "A dashboard showing headcount, not results"
+      },
+      {
+       "words": "What it costs to fix: one process measured before and after.",
+       "picture": "Two stopwatches, before and after"
+      },
+      {
+       "words": "The catch: it is a forecast, and the counting is the hard part.",
+       "picture": "A spreadsheet with an empty results column"
+      },
+      {
+       "words": "This week: pick one process and time it, before the AI and after.",
+       "picture": "A clipboard with one process circled"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, a drawn budget slide as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Forrester",
+     "under_the_hood": "Company AI dashboards count staff and projects instead of money saved or earned, so the return never shows."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Boards are asking for AI returns in money, not in how many staff have logged in.",
+     "source_url": "https://lapaasvoice.com/more-than-half-of-cios-could-miss-ai-roi-targets-by-2027-forrester-predicts/",
+     "date": "2026-11-30"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Forrester says most IT bosses will miss their AI money targets in 2027.",
+      "Most company tech bosses will not get the money back they hoped for from AI next year."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 68.0,
+     "axes": {
+      "utility": 5.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 7.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "c3code",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "C3.ai 8-K, Exhibit 99.1, second-quarter fiscal 2027 results (2 Dec 2026)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm"
+    },
+    "sources": [
+     {
+      "label": "Reuters via The Star, C3.ai withdraws full-year forecast (2 Dec 2026)",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/03/c3ai-withdraws-full-year-forecast-as-it-shifts-to-new-c3-code-business-model"
+     },
+     {
+      "label": "The Motley Fool, why C3.ai stock is down today (3 Dec 2026)",
+      "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "C3.ai withdrew its full-year guidance on 2 December after quarterly revenue fell 29% to $53.2 million, because its one product is now C3 Code, an app builder customers pay for as they use it. Five cards on what pay-per-use pricing changes for C3.ai and for whoever buys from it.",
+    "hook": "C3.ai, the software company, dropped its yearly forecast as it switched to pay-per-use.",
+    "story": "On 2 December 2026 C3.ai reported quarterly revenue of $53.2 million, down 29% on a year earlier, and withdrew its full-year forecast because C3 Code, a pay-as-you-go app builder, is now its only product. Its shares were down 29.5% by midday on 3 December, The Motley Fool reported.",
+    "fact": "C3.ai 8-K, 2 Dec 2026: \"withdrawing its previously-issued guidance for full-year fiscal 2027.\"; The Motley Fool, 3 Dec 2026: \"stock is sinking, down 29.5% as of 12:26 p.m. ET on Thursday, Dec. 3\".",
+    "pitch": {
+     "see": "A software company's price list turning into a meter.",
+     "lands": "A leader buying AI software learns why suppliers are moving to pay-per-use, and what to ask before renewing.",
+     "why_now": "C3.ai results and 8-K, 2 Dec 2026; Reuters, 2 Dec 2026.",
+     "share": "C3.ai, the software company, dropped its yearly forecast as it switched to pay-per-use."
+    },
+    "shape": "story",
+    "dive": "A licence is paid up front, while pay-per-use revenue only arrives as customers build, so the switch empties the near-term revenue line.",
+    "aim": "utility",
+    "funny": "The company that sells forecasting software has stopped forecasting itself.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post followed one surprising money move; ours follows C3.ai's switch to pay-per-use to the question a buyer should ask."
+    },
+    "cards": [
+     {
+      "words": "C3.ai dropped its yearly forecast, and its shares fell 29.5%.",
+      "picture": "C3.ai's results release"
+     },
+     {
+      "words": "Quarterly revenue was $53.2 million, down 29% on a year earlier.",
+      "picture": "A falling bar chart"
+     },
+     {
+      "words": "Its one product now: C3 Code, an app builder paid for as used.",
+      "picture": "The C3 Code page"
+     },
+     {
+      "words": "Paying per use makes its revenue harder to call in advance.",
+      "picture": "A meter in place of a price tag"
+     },
+     {
+      "words": "Before you renew, ask each AI supplier how its price will change.",
+      "picture": "A renewal letter with a question mark"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the money-twist carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "C3.ai dropped its yearly forecast, and its shares fell 29.5%.",
+       "picture": "C3.ai's results release"
+      },
+      {
+       "words": "Quarterly revenue was $53.2 million, down 29% on a year earlier.",
+       "picture": "A falling bar chart"
+      },
+      {
+       "words": "Its one product now: C3 Code, an app builder paid for as used.",
+       "picture": "The C3 Code page"
+      },
+      {
+       "words": "Paying per use makes its revenue harder to call in advance.",
+       "picture": "A meter in place of a price tag"
+      },
+      {
+       "words": "Before you renew, ask each AI supplier how its price will change.",
+       "picture": "A renewal letter with a question mark"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the source's own picture as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "C3.ai",
+     "under_the_hood": "C3.ai is moving from large upfront licences to charging per use of an AI app builder, so its revenue now follows how much customers build."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Software companies are moving from seat licences to pay-per-use pricing as AI agents do more of the work.",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+     "date": "2026-12-02"
+    },
+    "moved_from": "Offered as a hero (3386b318-bfcc-4da9-9e82-a5dab083a2e0) until its whys probe held only 2 documented whys, under the hero floor of 3; offered here as a carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\").",
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "C3.ai cut its yearly sales forecast after it started charging customers per use instead of a set price.",
+      "C3.ai cut its yearly sales forecast after it started charging customers by how much they use it."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 64.7,
+     "axes": {
+      "utility": 4.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 7.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "awsquick",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "About Amazon, AWS Quick's new AI-native productivity tools (30 Nov 2026)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+    },
+    "source_tag": "engine_research",
+    "copy": "Amazon's AWS Quick is adding documents, spreadsheets and slides built for people and AI agents to work in together, with Docs in preview from December and Sheets and Slides from January. Five cards on what it is, who already uses Quick and what is not known yet.",
+    "hook": "Amazon is building office documents for a firm's staff and AI agents to share.",
+    "story": "Amazon said on 30 November 2026 that AWS Quick will add AI-native documents, spreadsheets and presentations built for people and agents to work together, with Quick Docs in preview from December and Quick Sheets and Quick Slides in January 2027.",
+    "fact": "About Amazon, 30 Nov 2026: \"Quick Docs will be available in preview for customers starting in December.\"",
+    "pitch": {
+     "see": "A document with two cursors in it, one a person's and one an agent's.",
+     "lands": "A business leader learns the office suite itself is being rebuilt for agents, and what to ask before moving any team's work into it.",
+     "why_now": "About Amazon, 30 Nov 2026.",
+     "share": "Amazon is rebuilding the office document for AI agents."
+    },
+    "shape": "story",
+    "aim": "utility",
+    "dive": "The documents are built so an AI agent can read and edit them alongside a person, rather than through a chat window beside them.",
+    "funny": "Your next co-author on the quarterly report may not need a desk.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+     "our_take": "The post listed what a new tool can do; ours says what Quick adds, when, who already uses it, and the price nobody has published."
+    },
+    "cards": [
+     {
+      "words": "Amazon is building office documents your AI agents can share.",
+      "picture": "A document with a person's cursor and an agent's cursor"
+     },
+     {
+      "words": "AWS Quick adds docs, spreadsheets and slides built for people and agents together.",
+      "picture": "Amazon's Quick announcement"
+     },
+     {
+      "words": "Docs in preview from December; Sheets and Slides from January 2027.",
+      "picture": "A two-month calendar"
+     },
+     {
+      "words": "3M, Allianz, BMW Group and GoDaddy already use Quick. No price is published yet.",
+      "picture": "The customer names, with a blank price tag"
+     },
+     {
+      "words": "This week: ask whoever runs your Amazon account what the preview costs.",
+      "picture": "An email being written"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "lens": {
+     "subject": "business",
+     "who": "Amazon",
+     "under_the_hood": "Agents edit the same document a person is in, instead of answering in a chat beside it."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Office software is being rebuilt so AI agents work inside the same files as people.",
+     "source_url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "date": "2026-11-30"
+    },
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Amazon is building office documents your AI agents can share.",
+       "picture": "A document with a person's cursor and an agent's cursor"
+      },
+      {
+       "words": "AWS Quick adds docs, spreadsheets and slides built for people and agents together.",
+       "picture": "Amazon's Quick announcement"
+      },
+      {
+       "words": "Docs in preview from December; Sheets and Slides from January 2027.",
+       "picture": "A two-month calendar"
+      },
+      {
+       "words": "3M, Allianz, BMW Group and GoDaddy already use Quick. No price is published yet.",
+       "picture": "The customer names, with a blank price tag"
+      },
+      {
+       "words": "This week: ask whoever runs your Amazon account what the preview costs.",
+       "picture": "An email being written"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Amazon is making shared office documents that staff and AI agents both edit.",
+      "Amazon is making work documents that people and AI helpers can edit together."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 51.3,
+     "axes": {
+      "utility": 4.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 4.0,
+      "fun_produce": 5.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "fiftybillion",
+    "kind": "meme",
+    "format": "Static meme, 2 panels, 4:5, held to the card standard",
+    "source": {
+     "label": "CNBC, OpenAI trails Q4 revenue target, WSJ reports (4 Dec 2026)",
+     "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+    },
+    "sources": [
+     {
+      "label": "Crypto Briefing, neocloud stocks slide after OpenAI revenue miss (4 Dec 2026)",
+      "url": "https://cryptobriefing.com/neocloud-stocks-slide-openai-revenue-miss/"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "OpenAI ended November earning at about $50 billion a year, almost 20% below its internal target, the Wall Street Journal reported, and three AI cloud companies' shares fell more than 11% the same Friday. A two-panel meme: the number, and the reaction.",
+    "hook": "OpenAI earns $50 billion a year. The market: disappointing.",
+    "story": "The Wall Street Journal reported on 4 December 2026 that OpenAI ended November at about $50 billion in annualised revenue, almost 20% below its internal fourth-quarter target, and shares in CoreWeave, Nebius and Iren fell more than 11% that Friday, CNBC reported.",
+    "fact": "Crypto Briefing, 4 Dec 2026: \"OpenAI finished November with an annualized revenue run rate of approximately $50 billion.\"; CNBC, 4 Dec 2026: \"Among neoclouds, CoreWeave declined 12.23%, Nebius fell 11.49% and Iren dopped 11.17% Friday.\"; CNBC, 4 Dec 2026, headline: \"OpenAI trails Q4 revenue target, WSJ reports\"",
+    "pitch": {
+     "see": "Panel one: '$50 billion a year in revenue.' Panel two: a trader's face reading 'disappointing'.",
+     "lands": "Every leader who has hit a big number and still missed the plan knows panel two.",
+     "why_now": "CNBC, 4 Dec 2026.",
+     "share": "$50 billion a year, and it is a miss."
+    },
+    "shape": "story",
+    "dive": "OpenAI's spending and its suppliers' share prices were sized for a higher revenue target, so a huge number still read as a shortfall.",
+    "aim": "humour",
+    "funny": "Fifty billion dollars a year, delivered with the energy of a school report that says 'could try harder'.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfsIpdXgBA1/",
+     "our_take": "The post followed a surprising money move; ours puts a giant number beside the word 'miss' and lets the reader feel the gap."
+    },
+    "cards": [
+     {
+      "words": "OpenAI: $50 billion a year in revenue.",
+      "picture": "A big number on a results screen"
+     },
+     {
+      "words": "Almost 20% short of plan. The market: disappointing.",
+      "picture": "A trader's tired face"
+     }
+    ],
+    "learned_from": [
+     "\"play on the hilarity of this topic\" (your Improve, 3 Nov, of the homework idea)"
+    ],
+    "direction": {
+     "look": "A two-panel meme to the carousel card standard: house type, brand palette, a drawn clock and checkout",
+     "format": "2 panels, 4:5",
+     "frames": [
+      {
+       "words": "OpenAI: $50 billion a year in revenue.",
+       "picture": "A big number on a results screen"
+      },
+      {
+       "words": "Almost 20% short of plan. The market: disappointing.",
+       "picture": "A trader's tired face"
+      }
+     ],
+     "tone": "Deadpan: the second panel does the work.",
+     "kit": "v5 Library meme card: house type, brand palette",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "OpenAI",
+     "under_the_hood": "Its suppliers' spending was sized for the revenue target, so falling short moved their share prices too."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "AI companies' revenue is being judged against the spending built on it.",
+     "source_url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+     "date": "2026-12-04"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "A joke that OpenAI makes $50 billion a year and investors still call it disappointing.",
+      "A joke that OpenAI makes $50 billion a year, yet investors still call that disappointing."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 66.9,
+     "axes": {
+      "absurdity_humour": 2.0,
+      "fun_consume": 8.0,
+      "named_thing": 10,
+      "fun_produce": 7.0,
+      "unique_angle": 6.41,
+      "fit": 10,
+      "scale": 8.0,
+      "whys": null
+     },
+     "type": "offday_short",
+     "floors_failed": [
+      "a short's joke never needs explaining",
+      "a short rests on at least one documented why (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   },
+   {
+    "id": "tpllaugh",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7711722831771487510"
+    },
+    "copy": "A man laughs so hard he can barely breathe. It becomes the sales team hearing the AI agent say the deal is basically closed.",
+    "hook": "The sales team when the AI agent says the deal is basically closed",
+    "pitch": {
+     "see": "Meme: A man laughs so hard he can barely breathe, captioned \"The sales team when the AI agent says the deal is basically closed\".",
+     "lands": "Anyone who has heard an AI tool sound very sure about something it cannot know has had this laugh."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "The AI was certain the deal was closed. The customer had not replied since March.",
+    "template": {
+     "title": "Guy laughing hysterically",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7711722831771487510",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7711722831771487510",
+      "poster": null,
+      "seconds": 10
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7711722831771487510"
+     },
+     "credit": "@viralgreenscreenhub on TikTok",
+     "what_happens": "A man laughs so hard he can barely breathe.",
+     "why_it_works": "Helpless laughter is the sales team reading the AI's confident forecast; the irony is that the AI is the only one in the room who believes it.",
+     "mechanism": [
+      "irony",
+      "exaggeration"
+     ],
+     "moment": null,
+     "date": "2026-11-24"
+    },
+    "caption_ideas": [
+     "The sales team when the AI agent says the deal is basically closed",
+     "Retailers reading that AI agents placed a sliver of all Black Friday orders"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "Companies are learning how far to trust an AI agent's confident answers about customers.",
+     "source_url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions",
+     "date": "2026-12-03"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "A meme mocking sales staff who are told by an AI agent that a deal is nearly done.",
+      "A meme: salespeople laughing at an AI agent that says a deal is as good as done."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 56.9,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 8.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 7.0,
+      "fit": 10
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "tpltverror",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@funnyvide.o/video/7691987750219681045"
+    },
+    "copy": "A television glitches and freezes on an error screen. It becomes the customer service chatbot meeting a customer who wants a refund instead of a recommendation.",
+    "hook": "The customer service chatbot when a customer asks for a refund instead of a recommendation",
+    "pitch": {
+     "see": "Meme: A television glitches and freezes on an error screen, captioned \"The customer service chatbot when a customer asks for a refund instead of a recommendation\".",
+     "lands": "Anyone who has asked a firm's chatbot the one thing it was not built for has seen this screen."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "The chatbot can recommend 400 products and cannot process one refund.",
+    "template": {
+     "title": "TV error",
+     "clip": {
+      "url": "https://www.tiktok.com/@funnyvide.o/video/7691987750219681045",
+      "page": "https://www.tiktok.com/@funnyvide.o/video/7691987750219681045",
+      "poster": null,
+      "seconds": 6
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@funnyvide.o/video/7691987750219681045"
+     },
+     "credit": "@funnyvide.o on TikTok",
+     "what_happens": "A television glitches and freezes on an error screen.",
+     "why_it_works": "A frozen screen is the customer service bot handed a question outside its script; personification turns the TV into the bot's face.",
+     "mechanism": [
+      "personification",
+      "incongruity"
+     ],
+     "moment": null,
+     "date": "2026-10-02"
+    },
+    "caption_ideas": [
+     "The customer service chatbot when a customer asks for a refund instead of a recommendation",
+     "The AI meeting notes when two people talk at once"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "Shoppers are meeting AI agents at the checkout and in customer service this holiday season.",
+     "source_url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+     "date": "2026-11-27"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "A meme about a company chatbot breaking down when a customer asks for a refund.",
+      "A meme: a company chatbot breaks down when a customer asks for a refund."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 52.3,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 8.0,
+      "unique_angle": 0.0,
+      "named_thing": 7,
+      "fun_produce": 7.0,
+      "fit": 4
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "tplexpecting",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486"
+    },
+    "copy": "A man stares at a screen and says he was not expecting it to be that good. It becomes the moment a cheaper AI bill or a pilot's results land better than anyone budgeted for.",
+    "hook": "Finance opening the AI bill after switching to the cheaper model",
+    "pitch": {
+     "see": "Meme: A man stares at a screen and says he was not expecting it to be this good, captioned \"Finance opening the AI bill after switching to the cheaper model\".",
+     "lands": "Every leader who budgeted for an AI pilot to disappoint knows the face."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "Finance opens the AI bill after switching to the cheaper model and is quietly moved.",
+    "template": {
+     "title": "I wasn't expecting it to be this good",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486",
+      "poster": null,
+      "seconds": 15
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486"
+     },
+     "credit": "@viralgreenscreenhub on TikTok",
+     "what_happens": "A man stares at a screen and says he was not expecting it to be this good.",
+     "why_it_works": "Surprised delight is the finance team opening an AI bill after a price cut; the reversal is that the budget meeting is happy for once.",
+     "mechanism": [
+      "reversal",
+      "understatement"
+     ],
+     "moment": null,
+     "date": "2026-06-02"
+    },
+    "caption_ideas": [
+     "Finance opening the AI bill after switching to the cheaper model",
+     "The board seeing the AI pilot's results after budgeting for a disaster"
+    ],
+    "trend": {
+     "lane": "money",
+     "line": "Cloud companies are cutting the price of AI answers, and business AI bills are falling.",
+     "source_url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+     "date": "2026-12-01"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "A meme about finance being pleasantly surprised by a smaller AI bill after moving to a cheaper model.",
+      "A meme: the finance team is pleasantly surprised by the AI bill after moving to a cheaper model."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 46.2,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 6.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 7.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   }
+  ],
+  "thu": [
+   {
+    "id": "workunits",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Salesforce, record third quarter fiscal 2027 results (2 Dec 2026)",
+     "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx"
+    },
+    "sources": [
+     {
+      "label": "Let's Data Science, Salesforce drops Agentforce ARR from Q3 results (3 Dec 2026)",
+      "url": "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284"
+     },
+     {
+      "label": "Crypto Briefing, Salesforce stops reporting Agentforce AI ARR (3 Dec 2026)",
+      "url": "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/"
+     }
+    ],
+    "source_tag": "engine_research",
+    "copy": "Salesforce's results on 2 December reported 7.2 billion 'agentic work units' for its AI agents in the quarter, and, unlike August, no annual revenue figure for them; the release gives no reason. Five cards on reading a supplier's AI numbers.",
+    "hook": "Salesforce, the software company, gave no revenue figure for its AI agents this quarter.",
+    "story": "In its third-quarter results on 2 December 2026 Salesforce counted 7.2 billion units of work done by its AI in the quarter and 15.2 billion to date, and gave no annual recurring revenue figure for its AI product, the number it reported in August. The release gives no reason for the change.",
+    "fact": "Salesforce, 2 Dec 2026: \"15.2 billion Agentic Work Units (\\\"AWUs\\\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3\"; Let's Data Science, 3 Dec 2026: \"The release text contains no Agentforce annual recurring revenue figure.\"",
+    "pitch": {
+     "see": "A results slide where a money figure has been swapped for a count.",
+     "lands": "A leader buying AI learns to ask for the money number when a supplier shows a usage number.",
+     "why_now": "Salesforce third-quarter fiscal 2027 results, 2 Dec 2026.",
+     "share": "Salesforce stopped saying what its AI agents earn, and counts their work instead."
+    },
+    "shape": "story",
+    "dive": "A work unit counts each task an agent completes, which measures use rather than what customers pay for the agents.",
+    "aim": "utility",
+    "funny": "Billions of units of work, and the one number missing is the one with a dollar sign.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+     "our_take": "The post followed a firm's money to a surprising number; ours follows Salesforce's AI numbers to the one it stopped giving."
+    },
+    "cards": [
+     {
+      "words": "Salesforce gave no revenue figure for its AI agents.",
+      "picture": "Salesforce's results release"
+     },
+     {
+      "words": "It now reports 'agentic work units': 7.2 billion last quarter.",
+      "picture": "A big counter"
+     },
+     {
+      "words": "In August it gave an annual revenue figure for its agents.",
+      "picture": "August's figure, faded"
+     },
+     {
+      "words": "This time the release gives no revenue figure, and no reason.",
+      "picture": "A blank where the number was"
+     },
+     {
+      "words": "When a supplier changes the number it shows, ask for the old one.",
+      "picture": "A question on a sticky note"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the money-twist carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Salesforce gave no revenue figure for its AI agents.",
+       "picture": "Salesforce's results release"
+      },
+      {
+       "words": "It now reports 'agentic work units': 7.2 billion last quarter.",
+       "picture": "A big counter"
+      },
+      {
+       "words": "In August it gave an annual revenue figure for its agents.",
+       "picture": "August's figure, faded"
+      },
+      {
+       "words": "This time the release gives no revenue figure, and no reason.",
+       "picture": "A blank where the number was"
+      },
+      {
+       "words": "When a supplier changes the number it shows, ask for the old one.",
+       "picture": "A question on a sticky note"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the source's own picture as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Salesforce",
+     "under_the_hood": "Salesforce now counts each task its AI agents complete as a work unit, which measures use, not what customers pay for the agents."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "AI software companies are reporting how much their agents are used rather than what customers pay for them.",
+     "source_url": "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284",
+     "date": "2026-12-03"
+    },
+    "moved_from": "Offered as a hero (55089fbd-c330-4771-8cea-959d15bd79b1) until its whys probe held only 2 documented whys, under the hero floor of 3; offered here as a carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\").",
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Salesforce stopped giving money figures for its AI agents and gave a count of something instead.",
+      "Salesforce stopped saying how much money its AI agents make and showed a count of something instead."
+     ],
+     "against": 60
+    },
+    "recommended": true,
+    "story_score": {
+     "total": 61.8,
+     "axes": {
+      "utility": 5.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 7.0,
+      "fun_produce": 7.0,
+      "fit": 10,
+      "absurdity_humour": 2.0
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   },
+   {
+    "id": "aiinbox",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Google Workspace blog, December drops: AI Inbox in Gmail and more (2 Dec 2026)",
+     "url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more"
+    },
+    "sources": [
+     {
+      "label": "Google Workspace pricing",
+      "url": "https://workspace.google.com/pricing"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "Gmail's AI Inbox, a panel of suggested to-dos and topics to catch up on, has reached Google Workspace's small-business plans, and Vids now makes short AI video clips. Five cards on what you get on the cheapest plan and the catch.",
+    "hook": "Gmail's AI Inbox feature has reached Google Workspace's small-business plans.",
+    "story": "Google said on 2 December 2026 that AI Inbox in Gmail is now available on Workspace Business Starter, Standard and Plus plans, and that Vids now generates AI video clips of up to 15 seconds.",
+    "fact": "Google Workspace, 2 Dec 2026: \"AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans\"; \"Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality.\"",
+    "pitch": {
+     "see": "A crowded inbox folding into a short list of to-dos.",
+     "lands": "A small team on the cheapest Workspace plan can turn on an AI to-do view of their inbox this week, and the cards say what it costs and where it works.",
+     "why_now": "Google Workspace, 2 Dec 2026.",
+     "share": "Your inbox now writes your to-do list."
+    },
+    "shape": "story",
+    "dive": "Gmail reads the inbox and pulls suggested to-dos and topics into a side panel, so the list comes to you.",
+    "aim": "utility",
+    "funny": "Your inbox has started writing your to-do list, which is only fair, since it caused most of it.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+     "our_take": "The post sold a free offer; ours says what a small business now gets in Gmail, what it costs and the catch."
+    },
+    "cards": [
+     {
+      "words": "Gmail's AI Inbox has reached Google Workspace's small-business plans.",
+      "picture": "A crowded inbox folding into a short to-do list"
+     },
+     {
+      "words": "It pulls suggested to-dos and topics to catch up on into one panel.",
+      "picture": "The AI Inbox side panel"
+     },
+     {
+      "words": "Business Starter lists at $7 a user a month, with a 14-day trial.",
+      "picture": "Workspace's price page"
+     },
+     {
+      "words": "The catch: US and English only for now.",
+      "picture": "A map with one country lit"
+     },
+     {
+      "words": "This week: turn it on for one shared inbox and see what it finds.",
+      "picture": "A settings toggle switched on"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Gmail's AI Inbox has reached Google Workspace's small-business plans.",
+       "picture": "A crowded inbox folding into a short to-do list"
+      },
+      {
+       "words": "It pulls suggested to-dos and topics to catch up on into one panel.",
+       "picture": "The AI Inbox side panel"
+      },
+      {
+       "words": "Business Starter lists at $7 a user a month, with a 14-day trial.",
+       "picture": "Workspace's price page"
+      },
+      {
+       "words": "The catch: US and English only for now.",
+       "picture": "A map with one country lit"
+      },
+      {
+       "words": "This week: turn it on for one shared inbox and see what it finds.",
+       "picture": "A settings toggle switched on"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Google Workspace",
+     "under_the_hood": "Gmail reads the inbox and pulls suggested to-dos into a side panel."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Office software is turning the inbox into an AI-made to-do list for small teams.",
+     "source_url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+     "date": "2026-12-02"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Gmail's AI inbox, which turns emails into a to-do list, now reaches small-business plans.",
+      "Gmail's AI that turns your inbox into a to-do list now comes with small-business Google accounts."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 71.3,
+     "axes": {
+      "utility": 8.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 6.0,
+      "fun_produce": 7.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "gemlive",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Google, Gemini 4 Live and Gemini 4 Live Translate (2 Dec 2026)",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    "sources": [
+     {
+      "label": "PPC Land, Gemini 4 Live cuts spoken reply delay to 0.39 seconds (3 Dec 2026)",
+      "url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/"
+     },
+     {
+      "label": "Let's Data Science, Google launches Gemini 4 Live (2 Dec 2026)",
+      "url": "https://letsdatascience.com/news/google-launches-gemini-4-live-and-live-translate-voice-model-f61cde65"
+     }
+    ],
+    "source_tag": "engine_research",
+    "copy": "Google released Gemini 4 Live on 2 December, a voice model that starts answering in 0.39 seconds, over three times faster than before, and Live Translate, which starts speaking a translation in under two seconds across more than 70 languages. Five cards on what a business could do with a voice that fast.",
+    "hook": "Google's voice AI now answers in 0.39 seconds on its Gemini platform.",
+    "story": "On 2 December 2026 Google released Gemini 4 Live, a voice model that starts answering in 0.39 seconds, over three times faster than the model before it, and Gemini 4 Live Translate, which starts speaking a translation in under two seconds across more than 70 languages. It acknowledges the speaker at once and runs tasks in the background while it talks.",
+    "fact": "Google, 2 Dec 2026: \"Cuts time to first audio by over 3x compared to Gemini 3.8 Live.\"; Let's Data Science, 2 Dec 2026: \"Initial latency falls to 0.39 seconds, from over a second in the previous generation.\"",
+    "pitch": {
+     "see": "A phone with a voice wave, and a stopwatch at 0.39 seconds.",
+     "lands": "A leader with a phone line or a call centre learns how close voice AI is to an ordinary conversation.",
+     "why_now": "Google, 2 Dec 2026; PPC Land, 3 Dec 2026.",
+     "share": "Google's voice AI now answers in 0.39 seconds on its Gemini platform."
+    },
+    "shape": "story",
+    "dive": "The model hears raw audio and answers in speech directly, acknowledging the caller at once while tool work runs in parallel.",
+    "aim": "utility",
+    "funny": "The AI now replies faster than most of us find the unmute button.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/",
+     "our_take": "The post listed a new tool's powers; ours puts one number, 0.39 seconds, against an ordinary phone call."
+    },
+    "cards": [
+     {
+      "words": "Google's voice AI now answers in 0.39 seconds.",
+      "picture": "A stopwatch at 0.39"
+     },
+     {
+      "words": "That is over three times faster than the version before.",
+      "picture": "Two bars, old and new"
+     },
+     {
+      "words": "Live Translate starts speaking a translation in under two seconds.",
+      "picture": "Two people talking in two languages"
+     },
+     {
+      "words": "It works across more than 70 languages.",
+      "picture": "A row of flags"
+     },
+     {
+      "words": "Ask: which of your phone calls would a faster voice change?",
+      "picture": "A call centre headset"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Google's voice AI now answers in 0.39 seconds.",
+       "picture": "A stopwatch at 0.39"
+      },
+      {
+       "words": "That is over three times faster than the version before.",
+       "picture": "Two bars, old and new"
+      },
+      {
+       "words": "Live Translate starts speaking a translation in under two seconds.",
+       "picture": "Two people talking in two languages"
+      },
+      {
+       "words": "It works across more than 70 languages.",
+       "picture": "A row of flags"
+      },
+      {
+       "words": "Ask: which of your phone calls would a faster voice change?",
+       "picture": "A call centre headset"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the source's own picture as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Google",
+     "under_the_hood": "The model listens to raw audio and answers in speech directly, saying something at once while it runs the task in the background."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Voice AI is getting fast enough to hold an ordinary phone conversation with customers.",
+     "source_url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/",
+     "date": "2026-12-03"
+    },
+    "moved_from": "Offered as a hero (732c7706-dadc-47b8-9824-38cc606dfc61) until its whys probe held only 2 documented whys, under the hero floor of 3; offered here as a carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\").",
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Google's Gemini voice AI now replies in 0.39 seconds.",
+      "Google's Gemini voice AI now replies in 0.39 seconds."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 66.0,
+     "axes": {
+      "utility": 5.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 6.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "claudethreads",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Claude Help Center, projects for Team and Enterprise (30 Nov 2026)",
+     "url": "https://support.claude.com/en/articles/18672918"
+    },
+    "source_tag": "trade_press",
+    "copy": "Anthropic's new Claude projects for Team and Enterprise plans split one request into several threads that work at once and report back. Five cards on how it works, what it costs and the setting an owner should check first.",
+    "hook": "Anthropic's Claude now splits one request into threads at once, on its business plans.",
+    "story": "Anthropic's help centre said on 30 November 2026 that in the new Claude projects for Team and Enterprise, users say what needs to be done in one conversation and Claude starts a thread for each piece, with no new price on Team plans.",
+    "fact": "Claude Help Center, 30 Nov 2026: \"users say what needs to be done in one conversation, and Claude starts a thread for each piece.\"",
+    "pitch": {
+     "see": "One request on a whiteboard splitting into four sticky notes, each being worked on at once.",
+     "lands": "A team lead on a Claude Team plan can hand over a job with several parts this week and see each part come back, and the cards say which setting to check.",
+     "why_now": "Claude Help Center, 30 Nov 2026.",
+     "share": "One message, four AI threads working at once."
+    },
+    "shape": "story",
+    "dive": "One request is split into separate threads, each working on a piece at the same time and reporting back to the main conversation.",
+    "aim": "utility",
+    "funny": "You ask once, and four of it get to work, which is more than most project kick-off meetings achieve.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/",
+     "our_take": "The post listed an agent's new powers; ours shows a team how to hand one job to parallel threads, and the setting to check."
+    },
+    "cards": [
+     {
+      "words": "Claude's projects now split one request into threads at once.",
+      "picture": "One sticky note splitting into four"
+     },
+     {
+      "words": "Say what needs doing once, and Claude starts a thread for each piece.",
+      "picture": "A conversation with four threads branching off"
+     },
+     {
+      "words": "Included in Team plans, with no new price.",
+      "picture": "A plan table with a tick"
+     },
+     {
+      "words": "The catch: check the owner setting before it turns on for everyone.",
+      "picture": "Organisation settings, Projects"
+     },
+     {
+      "words": "This week: give it one job with four parts and read what comes back.",
+      "picture": "Four finished cards returning to one desk"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Claude's projects now split one request into threads at once.",
+       "picture": "One sticky note splitting into four"
+      },
+      {
+       "words": "Say what needs doing once, and Claude starts a thread for each piece.",
+       "picture": "A conversation with four threads branching off"
+      },
+      {
+       "words": "Included in Team plans, with no new price.",
+       "picture": "A plan table with a tick"
+      },
+      {
+       "words": "The catch: check the owner setting before it turns on for everyone.",
+       "picture": "Organisation settings, Projects"
+      },
+      {
+       "words": "This week: give it one job with four parts and read what comes back.",
+       "picture": "Four finished cards returning to one desk"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Anthropic",
+     "under_the_hood": "One request is split into separate threads that each work on a piece at once and report back."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Teams are handing one job to several AI threads that work at the same time.",
+     "source_url": "https://support.claude.com/en/articles/18672918",
+     "date": "2026-11-30"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Claude can now split one job into several parts that run at the same time.",
+      "Claude can now split one job into several parts and work on them all at the same time."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 59.4,
+     "axes": {
+      "utility": 7.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "absurdity_humour": 2.0
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   },
+   {
+    "id": "qwenfree",
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Qwen, Qwen4-35B-A3B model card on Hugging Face (Dec 2026)",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "sources": [
+     {
+      "label": "The Standard, Alibaba's Qwen releases Qwen4-35B-A3B (4 Dec 2026)",
+      "url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B"
+     },
+     {
+      "label": "Ultrathink, Qwen4-35B-A3B open weights (5 Dec 2026)",
+      "url": "https://ultrathink.ai/news/qwen4-35b-a3b-open-weights"
+     }
+    ],
+    "source_tag": "newsletter",
+    "copy": "Alibaba's Qwen team released Qwen4-35B-A3B free in early December: it has 35 billion parameters but switches on only about 3 billion for each word, and The Standard reports it matches a much larger Qwen model in certain tasks. Five cards on why switching on a fraction of the model matters to whoever pays the AI bill.",
+    "hook": "Alibaba gave away an AI a business can run on its own servers.",
+    "story": "In early December 2026 Alibaba's Qwen team gave away Qwen4-35B-A3B, free to download, the first Qwen 4 anyone can run on their own servers. It has 35 billion parameters but switches on only about 3 billion for each word, and The Standard reported it matches the hundred-billion-parameter Qwen3.8-Flash in certain capabilities.",
+    "fact": "Qwen model card: \"Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP\"; The Standard, 4 Dec 2026: \"matching the hundred-billion-parameter Qwen3.8-Flash in certain capabilities.\"",
+    "pitch": {
+     "see": "A server rack with only a few lights switched on.",
+     "lands": "A leader paying per question for AI learns that capable free models can run on a business's own machines.",
+     "why_now": "The Standard, 4 Dec 2026; Qwen's model card on Hugging Face.",
+     "share": "Alibaba gave away an AI a business can run on its own servers."
+    },
+    "shape": "story",
+    "dive": "A mixture of experts switches on only the few small specialists each word needs, so the model runs on far less hardware than its size suggests.",
+    "aim": "utility",
+    "funny": "35 billion parts, 3 billion at work at any moment: a staffing ratio some offices will recognise.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/power.ai/p/DfbtORYFfti/",
+     "our_take": "The post listed what a new tool can do; ours explains why a model that uses a fraction of itself costs less to run."
+    },
+    "cards": [
+     {
+      "words": "Alibaba gave away an AI a business can run itself.",
+      "picture": "The Qwen model page"
+     },
+     {
+      "words": "It has 35 billion parts but uses only 3 billion at a time.",
+      "picture": "A rack with a few lights on"
+     },
+     {
+      "words": "So each answer takes far less computing.",
+      "picture": "A small server beside a big one"
+     },
+     {
+      "words": "It matches a much bigger Qwen model in certain tasks.",
+      "picture": "Two models side by side"
+     },
+     {
+      "words": "Ask your IT team: could a free model run on our servers?",
+      "picture": "An email to IT"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Alibaba gave away an AI a business can run itself.",
+       "picture": "The Qwen model page"
+      },
+      {
+       "words": "It has 35 billion parts but uses only 3 billion at a time.",
+       "picture": "A rack with a few lights on"
+      },
+      {
+       "words": "So each answer takes far less computing.",
+       "picture": "A small server beside a big one"
+      },
+      {
+       "words": "It matches a much bigger Qwen model in certain tasks.",
+       "picture": "Two models side by side"
+      },
+      {
+       "words": "Ask your IT team: could a free model run on our servers?",
+       "picture": "An email to IT"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the source's own picture as the hero picture",
+     "inspo_url": "https://www.instagram.com/power.ai/p/DfbtORYFfti/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Alibaba",
+     "under_the_hood": "A mixture of experts switches on only the few small specialists each word needs, so the model runs on far less hardware."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "Open AI models are getting small enough for a business to run on its own servers.",
+     "source_url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B",
+     "date": "2026-12-04"
+    },
+    "moved_from": "Offered as a hero (c5b41249-ea30-480b-a202-5f7e3a031611) until its whys probe held only 2 documented whys, under the hero floor of 3; offered here as a carousel (Krish, 2026-11-28: \"if we are not able to get that deep on a topic it is probably better suited to a carousel only\").",
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Alibaba released a free AI model that companies can run on their own computers.",
+      "Alibaba released a free AI model that companies can run on their own computers."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 49.3,
+     "axes": {
+      "utility": 4.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 5.0,
+      "fit": 4,
+      "absurdity_humour": null
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "talkcosts",
+    "kind": "meme",
+    "format": "Static meme, 2 panels, 4:5, held to the card standard",
+    "source": {
+     "label": "CNBC, AWS Ergo open-weight AI model (1 Dec 2026)",
+     "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html"
+    },
+    "sources": [
+     {
+      "label": "About Amazon, Trainium3SR AI inference chip (1 Dec 2026)",
+      "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+     }
+    ],
+    "source_tag": "trade_press",
+    "copy": "Amazon's new Ergo model on Bedrock costs $1 per million tokens read and $3 per million written, and it uses one chip to read and another to write. A two-panel meme: listening, and talking.",
+    "hook": "Amazon's AI charges $1 to listen and $3 to talk.",
+    "story": "On 1 December 2026 Amazon released Ergo on Bedrock at $1 per million input tokens and $3 per million output tokens, served on Trainium chips that split reading the question from writing the answer.",
+    "fact": "CNBC, 1 Dec 2026: \"On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens\"; Amazon, 1 Dec 2026: \"Trainium3 handles prefill, and the new chip takes over the decode step, speeding up token generation significantly.\"",
+    "pitch": {
+     "see": "Panel one: an AI listening, '$1 per million tokens'. Panel two: the same AI talking, '$3'.",
+     "lands": "Anyone who has paid a consultant knows talking costs more than listening.",
+     "why_now": "CNBC, 1 Dec 2026.",
+     "share": "Even the AI charges more to talk."
+    },
+    "shape": "story",
+    "dive": "Writing each word of an answer is the harder work for the chips, so output is priced at three times input.",
+    "aim": "humour",
+    "funny": "Amazon's AI has the same pricing model as every consultant: listening is cheap, opinions cost extra.",
+    "lookalike": {
+     "pattern": "money-twist",
+     "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+     "our_take": "The post followed a surprising price; ours puts the two prices side by side and lets the reader do the joke."
+    },
+    "cards": [
+     {
+      "words": "Amazon's AI, listening: $1 per million tokens.",
+      "picture": "A calm AI with headphones"
+     },
+     {
+      "words": "Amazon's AI, talking: $3 per million tokens.",
+      "picture": "The same AI at a lectern"
+     }
+    ],
+    "learned_from": [
+     "\"play on the hilarity of this topic\" (your Improve, 3 Nov, of the homework idea)"
+    ],
+    "direction": {
+     "look": "A two-panel meme to the carousel card standard: house type, brand palette, a drawn clock and checkout",
+     "format": "2 panels, 4:5",
+     "frames": [
+      {
+       "words": "Amazon's AI, listening: $1 per million tokens.",
+       "picture": "A calm AI with headphones"
+      },
+      {
+       "words": "Amazon's AI, talking: $3 per million tokens.",
+       "picture": "The same AI at a lectern"
+      }
+     ],
+     "tone": "Deadpan: the second panel does the work.",
+     "kit": "v5 Library meme card: house type, brand palette",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Amazon",
+     "under_the_hood": "One chip reads the question and another writes the answer, and the writing is priced at three times the reading."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "Cloud companies are cutting the price of AI answers with their own chips.",
+     "source_url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+     "date": "2026-12-01"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Amazon's AI costs three times more when it talks than when it listens.",
+      "Amazon's AI costs three times as much when it talks as when it listens."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 57.0,
+     "axes": {
+      "absurdity_humour": 2.0,
+      "fun_consume": 7.0,
+      "named_thing": 10,
+      "fun_produce": 7.0,
+      "unique_angle": 6.03,
+      "fit": 4,
+      "scale": 5.0,
+      "whys": null
+     },
+     "type": "offday_short",
+     "floors_failed": [
+      "a short's joke never needs explaining",
+      "a short rests on at least one documented why (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   },
+   {
+    "id": "tplwaiting",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502"
+    },
+    "copy": "A man leaps up shouting that he has been waiting for this. It becomes the finance director when the AI supplier finally shows a revenue number.",
+    "hook": "The finance director when the AI supplier finally shows a revenue number instead of work units",
+    "pitch": {
+     "see": "Meme: A man leaps up shouting that he has been waiting for this, captioned \"The finance director when the AI supplier finally shows a revenue number instead of work units\".",
+     "lands": "Anyone who has sat through an AI vendor's slide of usage counts knows the joy of a real number."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "Seven billion work units later, the finance director just wanted to know what they cost.",
+    "template": {
+     "title": "I've been waiting for this",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502",
+      "poster": null,
+      "seconds": 7
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502"
+     },
+     "credit": "@viralgreenscreenhub on TikTok",
+     "what_happens": "A man leaps up shouting that he has been waiting for this.",
+     "why_it_works": "Wild excitement over something basic is finance finally getting a money figure from an AI supplier; the exaggeration is how small the ask was.",
+     "mechanism": [
+      "exaggeration",
+      "irony"
+     ],
+     "moment": null,
+     "date": "2026-06-11"
+    },
+    "caption_ideas": [
+     "The finance director when the AI supplier finally shows a revenue number instead of work units",
+     "Finance, on hearing the AI agents' bill is in dollars and not work units"
+    ],
+    "trend": {
+     "lane": "money",
+     "line": "AI software companies are reporting how much their agents are used rather than what customers pay.",
+     "source_url": "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/",
+     "date": "2026-12-03"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026, round 4)",
+      "reader B (fresh subagent, 5 Dec 2026, round 4)"
+     ],
+     "says": [
+      "A short meme video shows a man leaping up cheering that he has been waiting for this, captioned as a finance director's reaction when an AI supplier finally reports revenue instead of work units.",
+      "It is a meme video of a man leaping up in delight, captioned as a finance director's reaction when an AI supplier finally shows revenue instead of work units."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 40.0,
+     "axes": {
+      "absurdity_humour": 2.0,
+      "fun_consume": 5.0,
+      "unique_angle": 0.0,
+      "named_thing": 7,
+      "fun_produce": 6.0,
+      "fit": 10
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported",
+      "a meme never needs explaining"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   },
+   {
+    "id": "tpldogzen",
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7709237585528229142"
+    },
+    "copy": "A dog sits cross-legged with its eyes closed, perfectly calm. It becomes the colleague who never opened the AI training deck and is somehow fine.",
+    "hook": "The one colleague who never opened the AI training deck and is somehow fine",
+    "pitch": {
+     "see": "Meme: A dog sits cross-legged with its eyes closed, perfectly calm, captioned \"The one colleague who never opened the AI training deck and is somehow fine\".",
+     "lands": "Every office has the one person untouched by the AI rollout panic, and the dog is them."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "The firm spent a quarter on AI training, and the calmest person in the office skipped it.",
+    "template": {
+     "title": "Dog meditating",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7709237585528229142",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7709237585528229142",
+      "poster": null,
+      "seconds": 8
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7709237585528229142"
+     },
+     "credit": "@viralgreenscreenhub on TikTok",
+     "what_happens": "A dog sits cross-legged with its eyes closed, perfectly calm.",
+     "why_it_works": "Total calm is the colleague who ignored the AI rollout; the understatement is the dog doing nothing while everyone else is in training.",
+     "mechanism": [
+      "understatement",
+      "incongruity"
+     ],
+     "moment": null,
+     "date": "2026-11-17"
+    },
+    "caption_ideas": [
+     "The one colleague who never opened the AI training deck and is somehow fine",
+     "Me after handing the Christmas shopping to an AI agent and not checking the bank app"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "Companies are measuring how deliberately staff use AI, not only how often.",
+     "source_url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+     "date": "2026-12-03"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "A meme about the calm colleague who skipped the AI training and is doing fine anyway.",
+      "A meme: the colleague who skipped the AI training is calm and doing fine."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 39.0,
+     "axes": {
+      "absurdity_humour": 2.0,
+      "fun_consume": 7.0,
+      "unique_angle": 0.0,
+      "named_thing": 7,
+      "fun_produce": 7.0,
+      "fit": 4
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme never needs explaining"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00"
+    }
+   }
+  ],
+  "sat": [
+   {
+    "id": "goodnews",
+    "weekly": "good_news",
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "stories_due": "2026-12-05",
+    "topic": "businesses AI paid off for this Cyber Week",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://retailtimes.co.uk/?p=192190"
+    },
+    "copy": "A shop assistant that turned chats into sales, a two-person marketing team running like a big one, an online store whose AI answered half its customers, and a magazine publisher with £11 million of new income. Four real business wins from the busiest shopping week of the year, each with who it helped.",
+    "hook": "Four businesses AI paid off for in the busiest shopping week of the year.",
+    "pitch": {
+     "see": "A Myprotein chat window, a Klaviyo email, a Kogan help screen and a shelf of Future's magazines.",
+     "lands": "It is uplifting, real and in the reader's world: four named businesses and the number that shows what AI did for them.",
+     "why_now": "Stories dated 1 to 3 December 2026.",
+     "share": "Four businesses AI actually paid off for this Cyber Week."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "Everyone said AI would ruin Black Friday. These four used it to have a very good one.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/Dfjbe68ldg-/",
+     "our_take": "The post told one person's small win; ours puts four named businesses side by side, each with the number that proves it."
+    },
+    "learned_from": [
+     "\"I want actual news items and the content we are going to use here - embedded real world images or videos\" (your Improve, 2 Nov, of the good news)",
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 3 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "THG's AI shop assistant turned chats into sales.",
+      "what": "Shoppers who chatted with THG's AI helper over Black Friday were 2.2% of visits to its sites but brought in 11.1% of the money.",
+      "why": "Advice at the moment someone is choosing turns browsers into buyers.",
+      "kind": "retail",
+      "helps": {
+       "who": "online shoppers and THG's retail teams",
+       "how": "more successful"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Retail Times, THG's AI shopping assistant results (3 Dec 2026)",
+       "url": "https://retailtimes.co.uk/?p=192190"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://fcdn.thg-corporate.com/thg-ingenuity/AI_Shopping_Assistant_Myprotein_Results_ed8eb1c4c2.jpg"
+      }
+     },
+     {
+      "headline": "Klaviyo's AI earned brands $50 million in a week.",
+      "what": "Brands that let Klaviyo's AI build their marketing over Black Friday made more than $50 million, and a two-person team at Tatcha says it works like an extra colleague.",
+      "why": "Small marketing teams can run campaigns the size of big ones.",
+      "kind": "advertising",
+      "helps": {
+       "who": "small marketing teams and online brands",
+       "how": "more successful"
+      },
+      "date": "2026-12-01",
+      "source": {
+       "label": "Klaviyo newsroom, BFCM 2026 (1 Dec 2026)",
+       "url": "https://www.klaviyo.com/newsroom/bfcm-2026"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://cdn.sanity.io/images/6ct6b26e/marketing-prod/aa0e5fcd379c2f7a3c2982b7237a81e79712365a-800x476.png?w=1600&auto=format"
+      }
+     },
+     {
+      "headline": "Kogan's AI answered half its customers' questions.",
+      "what": "Over Cyber Week the Australian online shop Kogan let an AI agent handle about half of its customer questions, Salesforce reported.",
+      "why": "Service keeps up in the busiest week of the year without extra staff.",
+      "kind": "retail",
+      "helps": {
+       "who": "online shoppers and Kogan's service team",
+       "how": "better"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Salesforce, Cyber Week results 2026 (3 Dec 2026)",
+       "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/824_1126_T26_Cyber-Week-Results_a_v1_112326.jpg"
+      }
+     },
+     {
+      "headline": "A magazine publisher's new AI ad product earned £11 million.",
+      "what": "Future plc, which publishes magazines and websites, made a new kind of advert for the AI age and earned £11 million from it in a year, against nothing the year before.",
+      "why": "A business that AI is squeezing found new income in the same change.",
+      "kind": "media",
+      "helps": {
+       "who": "Future's publishing teams and advertisers",
+       "how": "more successful"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Press Gazette, falling traffic hits Future's 2026 revenue (3 Dec 2026)",
+       "url": "https://pressgazette.co.uk/media_business/falling-traffic-hits-future-2026-revenue-as-b2b-business-sold-to-stagwell/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://pressgazette.co.uk/wp-content/uploads/sites/7/2026/05/futurebrands1-1038x778.webp"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "Four businesses AI paid off for this Cyber Week.",
+      "picture": "A generated cover: four shop fronts lit up on a winter night"
+     },
+     {
+      "words": "THG: chat users were 2.2% of visits but 11.1% of the money.",
+      "picture": "The Myprotein chat assistant"
+     },
+     {
+      "words": "Klaviyo: brands made more than $50 million with its AI over Black Friday.",
+      "picture": "Klaviyo's results chart"
+     },
+     {
+      "words": "Kogan: an AI agent answered about half its customers' questions in Cyber Week.",
+      "picture": "Salesforce's Cyber Week graphic"
+     },
+     {
+      "words": "Future: a new AI-age advert earned £11 million, from nothing a year before.",
+      "picture": "Future's magazine brands"
+     },
+     {
+      "words": "Four businesses, one busy week, and AI paying its way. Which would work in yours?",
+      "picture": "The four pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet, each story on its own real picture",
+     "format": "6 cards, 4:5: cover, four stories, close",
+     "frames": [
+      {
+       "words": "Four businesses AI paid off for this Cyber Week.",
+       "picture": "A generated cover: four shop fronts lit up on a winter night"
+      },
+      {
+       "words": "THG: chat users were 2.2% of visits but 11.1% of the money.",
+       "picture": "The Myprotein chat assistant"
+      },
+      {
+       "words": "Klaviyo: brands made more than $50 million with its AI over Black Friday.",
+       "picture": "Klaviyo's results chart"
+      },
+      {
+       "words": "Kogan: an AI agent answered about half its customers' questions in Cyber Week.",
+       "picture": "Salesforce's Cyber Week graphic"
+      },
+      {
+       "words": "Future: a new AI-age advert earned £11 million, from nothing a year before.",
+       "picture": "Future's magazine brands"
+      },
+      {
+       "words": "Four businesses, one busy week, and AI paying its way. Which would work in yours?",
+       "picture": "The four pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with a funny generated cover.",
+     "kit": "v5 Library good-news set: house type, brand palette, each story's own picture",
+     "inspo_url": "https://www.instagram.com/power.ai/p/Dfjbe68ldg-/"
+    },
+    "candidates": [
+     {
+      "title": "THG's AI shopping assistant turns chats into 11% of Cyber Week revenue",
+      "url": "https://retailtimes.co.uk/?p=192190",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "MVB Bank's 37 digital workers give back 87,000 hours a year",
+      "url": "https://claude.com/customers/mvb-bank",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "Duke Cancer Institute's AI agent frees 7,200 nurse hours a year",
+      "url": "https://healthcaredive.com/news/duke-cancer-institute-to-roll-out-ai-agent-to-nurse-triage-line/876281",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "NHS teams use AI for rotas and paperwork",
+      "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
+      "place": "news",
+      "date": "2026-11-29"
+     },
+     {
+      "title": "The Sandbox Studio opens with 230 AI-built games",
+      "url": "https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "Klaviyo's AI drives $50m for brands over Black Friday",
+      "url": "https://www.klaviyo.com/newsroom/bfcm-2026",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "Tatcha's team of two calls AI almost an extra person",
+      "url": "https://www.klaviyo.com/blog/ai-agents-black-friday-2026",
+      "place": "news",
+      "date": "2026-11-30"
+     },
+     {
+      "title": "Simpson Thacher puts a million lawyer hours into AI tools",
+      "url": "https://www.artificiallawyer.com/2026/12/04/thomson-1-1-llm-simpson-does-ai-netdocuments/",
+      "place": "news",
+      "date": "2026-12-04"
+     },
+     {
+      "title": "Sierra does three months of work in two days with Codex",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+      "place": "news",
+      "date": "2026-12-04"
+     },
+     {
+      "title": "Self-driving trucks haul cement to Crusoe's Texas site",
+      "url": "https://crusoe.ai/resources/newsroom/crusoe-waabi-autonomous-trucking-partnership",
+      "place": "news",
+      "date": "2026-12-02"
+     },
+     {
+      "title": "Future plc's AI ad product earns £11m from nothing",
+      "url": "https://pressgazette.co.uk/media_business/falling-traffic-hits-future-2026-revenue-as-b2b-business-sold-to-stagwell/",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "A 31-person team's AI feature film opens in Los Angeles",
+      "url": "https://www.cbsnews.com/news/gods-dont-give-gifts-first-fully-ai-movie-theaters/",
+      "place": "news",
+      "date": "2026-12-04"
+     },
+     {
+      "title": "Kogan's AI agent handles half its customer questions",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "Development Bank Ghana shows farmers its BoaMi AI adviser",
+      "url": "https://thebftonline.com/article/dbg-leverages-2026-agrifair-to-promote-boami-farmer-ai",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "BigCommerce merchants: UK sales up 20%, AI orders up 196%",
+      "url": "https://channelx.world/2026/12/uk-retailers-see-20-sales-growth-compared-to-8-globally-196-jump-in-ai-orders/",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "Emmay Entertainment and Dashverse plan an AI film and TV slate",
+      "url": "https://deadline.com/2026/12/emmay-entertainment-dashverse-ai-film-tv-slate-1237237037/",
+      "place": "news",
+      "date": "2026-12-03"
+     },
+     {
+      "title": "Amazon's AI-made Prime Day films lift Saudi ad return 3.5x",
+      "url": "https://www.thedrum.com/awards-case-study/prime-daydreams-lifted-saudi-arabia-s-roas-3-5x-year-on-year",
+      "place": "news",
+      "date": "2026-12-02"
+     },
+     {
+      "title": "Ja Rule plans to remake an album as a 70s record with AI",
+      "url": "https://www.complex.com/music/a/will-lavin/ja-rule-ai-music-support-remake-old-album",
+      "place": "news",
+      "date": "2026-11-28"
+     },
+     {
+      "title": "Instructor-built AI lifts exam scores across 19 universities",
+      "url": "https://www.forbes.com/sites/avivalegatt/2026/12/05/ai-improved-exam-scores-in-a-19-university-trial-heres-whats-next/",
+      "place": "news",
+      "date": "2026-12-05"
+     },
+     {
+      "title": "AI traffic to US retail sites up 91% on Cyber Monday",
+      "url": "https://www.fashiontimes.co.uk/ai-retail-traffic-surges-cyber-monday-1769003",
+      "place": "news",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "Small creators land more holiday deals as AI scales campaigns",
+      "url": "https://digiday.com/media/what-2026s-holiday-campaigns-reveal-about-the-future-of-creator-marketing/",
+      "place": "news",
+      "date": "2026-12-04"
+     },
+     {
+      "title": "Disney and Adobe partner on Disney's own generative models",
+      "url": "https://www.instagram.com/therundownai/",
+      "place": "sheet",
+      "date": "2026-11-09"
+     },
+     {
+      "title": "A developer builds AI-assisted open-source office apps",
+      "url": "https://www.instagram.com/power.ai/p/Dfa2apfFSE5/",
+      "place": "sheet",
+      "date": "2026-11-07"
+     },
+     {
+      "title": "ChatGPT helps a user find a lost earbud in gravel",
+      "url": "https://www.instagram.com/power.ai/p/Dfjbe68ldg-/",
+      "place": "sheet",
+      "date": "2026-11-10"
+     },
+     {
+      "title": "Your saved good-news roundup, a positive ray of sunshine",
+      "url": "https://www.instagram.com/p/DfAY9PWFuEX/",
+      "place": "card",
+      "date": "2026-10-28"
+     }
+    ],
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Four shops and publishers that AI helped make money in Black Friday week.",
+      "Four shops and companies where AI helped sell more in the big Black Friday shopping week."
+     ],
+     "against": 60
+    }
+   },
+   {
+    "id": "timeback",
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "teams AI gave hours back",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://claude.com/customers/mvb-bank"
+    },
+    "copy": "A small bank that gave its teams 87,000 hours back, a cancer centre's phone line that frees nurses for patients, a law firm that pays its lawyers to build AI tools, and self-driving lorries hauling cement across Texas. Four real stories of AI giving people time for the work only they can do.",
+    "hook": "Four teams AI gave hours back to this week.",
+    "pitch": {
+     "see": "A bank's loan file, a nurse at a cancer centre, a law firm's desk and a lorry on a Texas highway.",
+     "lands": "It is uplifting and useful: four named organisations, and the hours AI handed back to their people.",
+     "why_now": "Stories dated 2 to 4 December 2026.",
+     "share": "Four teams AI gave hours back to this week."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "The AI did the paperwork, and the humans went back to the jobs they were hired for.",
+    "lookalike": {
+     "pattern": "weekly-roundup",
+     "beats": "https://www.instagram.com/power.ai/p/Dfa2apfFSE5/",
+     "our_take": "The post walked through one developer's project; ours swipes through four teams in four sectors and the hours each got back."
+    },
+    "learned_from": [
+     "\"I want actual news items and the content we are going to use here - embedded real world images or videos\" (your Improve, 2 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A small bank gave its teams 87,000 hours back.",
+      "what": "MVB Bank built 37 AI helpers that read loan papers, so one job fell from six hours to thirty minutes, with a person checking every result.",
+      "why": "A small, regulated firm built its own tools and kept its people in charge.",
+      "kind": "finance",
+      "helps": {
+       "who": "bank staff and borrowers",
+       "how": "smarter"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Anthropic, MVB Bank customer story (Dec 2026)",
+       "url": "https://claude.com/customers/mvb-bank"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://assets.claude.com/503f258b3e2e47c6b75955bde8c57aa6894bba9e.png"
+      }
+     },
+     {
+      "headline": "A cancer centre's AI phone line frees nurses for patients.",
+      "what": "Duke Cancer Institute is putting an AI voice on its nurse phone line first, so fewer calls reach nurses, giving back an estimated 7,200 nursing hours a year.",
+      "why": "Skilled people get back to the work only they can do.",
+      "kind": "health",
+      "helps": {
+       "who": "cancer patients and triage nurses",
+       "how": "better"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Healthcare Dive, Duke Cancer Institute's AI agent for its nurse triage line (3 Dec 2026)",
+       "url": "https://healthcaredive.com/news/duke-cancer-institute-to-roll-out-ai-agent-to-nurse-triage-line/876281"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://imgproxy.divecdn.com/SZpJC6mMaHJNgY4auN8DWzrYGWvOI9-d-8nj5FxP8R4/g:nowe:0:323/c:3200:1807/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Ec2tlX0NhbmNlcl9DZW50ZXJfTm9ydGhfRHVyaGFtLmpwZw==.webp"
+      }
+     },
+     {
+      "headline": "A Wall Street law firm pays its lawyers to build AI tools.",
+      "what": "Simpson Thacher will count well over a million lawyer hours spent building and testing AI tools as billable work, starting with fund paperwork.",
+      "why": "The experts build the tools they will use, and are paid for it.",
+      "kind": "professional",
+      "helps": {
+       "who": "lawyers and their clients",
+       "how": "smarter"
+      },
+      "date": "2026-12-04",
+      "source": {
+       "label": "Artificial Lawyer, Simpson does AI (4 Dec 2026)",
+       "url": "https://www.artificiallawyer.com/2026/12/04/thomson-1-1-llm-simpson-does-ai-netdocuments/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://www.artificiallawyer.com/wp-content/uploads/2026/12/Screenshot-2026-12-04-at-07.38.05-1024x244.png"
+      }
+     },
+     {
+      "headline": "Self-driving lorries now haul cement across Texas.",
+      "what": "Waabi's AI-driven lorries carry cement from Dallas to Crusoe's building site in West Texas, running beside human drivers.",
+      "why": "Hauliers add capacity on long routes without the drivers they cannot find.",
+      "kind": "industry",
+      "helps": {
+       "who": "hauliers and builders",
+       "how": "more successful"
+      },
+      "date": "2026-12-02",
+      "source": {
+       "label": "Crusoe newsroom, Crusoe and Waabi autonomous trucking (2 Dec 2026)",
+       "url": "https://crusoe.ai/resources/newsroom/crusoe-waabi-autonomous-trucking-partnership"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://cdn.prod.website-files.com/6863cc86499b79ce3ab28f8b/6b0635f3b7dd0cafec90609e_Crusoe%20Waabi%20(2).jpg"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "Four teams AI gave hours back to this week.",
+      "picture": "A generated cover: a clock with its hands handing out hours"
+     },
+     {
+      "words": "MVB Bank: a six-hour loan job now takes thirty minutes.",
+      "picture": "MVB Bank's story page"
+     },
+     {
+      "words": "Duke Cancer Institute: an AI answers first, freeing 7,200 nurse hours a year.",
+      "picture": "The Duke Cancer Center building"
+     },
+     {
+      "words": "Simpson Thacher: lawyers are paid to build the AI tools they use.",
+      "picture": "The firm's announcement"
+     },
+     {
+      "words": "Waabi and Crusoe: AI-driven lorries haul cement across Texas.",
+      "picture": "The Waabi lorry"
+     },
+     {
+      "words": "Four teams, four sectors, hours handed back. Where would yours go?",
+      "picture": "The four pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the roundup carousels in your Instagram inspo sheet, each story on its own real picture",
+     "format": "6 cards, 4:5: cover, four stories, close",
+     "frames": [
+      {
+       "words": "Four teams AI gave hours back to this week.",
+       "picture": "A generated cover: a clock with its hands handing out hours"
+      },
+      {
+       "words": "MVB Bank: a six-hour loan job now takes thirty minutes.",
+       "picture": "MVB Bank's story page"
+      },
+      {
+       "words": "Duke Cancer Institute: an AI answers first, freeing 7,200 nurse hours a year.",
+       "picture": "The Duke Cancer Center building"
+      },
+      {
+       "words": "Simpson Thacher: lawyers are paid to build the AI tools they use.",
+       "picture": "The firm's announcement"
+      },
+      {
+       "words": "Waabi and Crusoe: AI-driven lorries haul cement across Texas.",
+       "picture": "The Waabi lorry"
+      },
+      {
+       "words": "Four teams, four sectors, hours handed back. Where would yours go?",
+       "picture": "The four pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with a funny generated cover.",
+     "kit": "v5 Library good-news set: house type, brand palette, each story's own picture",
+     "inspo_url": "https://www.instagram.com/power.ai/p/Dfa2apfFSE5/"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Companies are using AI agents to hand routine hours back to skilled staff.",
+     "source_url": "https://healthcaredive.com/news/duke-cancer-institute-to-roll-out-ai-agent-to-nurse-triage-line/876281",
+     "date": "2026-12-03"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Four workplaces, a bank, a nurse, a law firm and a lorry firm, saved hours with AI.",
+      "Four workplaces, like a bank and a hospital, where AI saved people hours this week."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 71.2,
+     "axes": {
+      "uplift": 8.0,
+      "named_thing": 7,
+      "scale": 6.0,
+      "wonder": null,
+      "fun_produce": 7.0,
+      "fit": 4,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
+    },
+    "recommended": true
+   },
+   {
+    "id": "smallteams",
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "AI taking the paperwork and the waiting out of public services",
+    "stories_to_find": true,
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games"
+    },
+    "copy": "A development bank answering farmers' questions with an AI adviser, NHS clinicians finishing assessments 55% faster with AI notes, and a games platform where 230 titles shipped before launch day. Three real stories of AI taking the waiting out of a service, with a fourth to find.",
+    "hook": "A development bank, NHS notes and a new online platform where AI took the waiting out this week.",
+    "pitch": {
+     "see": "A farmers' fair in Accra, an NHS clinic and a games launch poster.",
+     "lands": "Named organisations giving people answers sooner, each with the number.",
+     "why_now": "Stories dated 29 November to 1 December 2026.",
+     "share": "AI took the waiting out of three services this week."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "The paperwork took 112 minutes less, which is roughly one NHS car park queue.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/",
+     "our_take": "The post told one person's small win; ours shows three small teams in three sectors doing what used to need far more people."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 3 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "Ghana's development bank pushes farmers' adoption of its AI adviser.",
+      "what": "Development Bank Ghana showed farmers BoaMi, an AI helper that answers farming questions, at the AgriFair in Accra.",
+      "why": "A lender that helps its customers farm better gets stronger borrowers.",
+      "kind": "industry",
+      "helps": {
+       "who": "smallholder farmers in Ghana",
+       "how": "smarter"
+      },
+      "date": "2026-12-01",
+      "source": {
+       "label": "Business & Financial Times, DBG promotes BoaMi at AgriFair (1 Dec 2026)",
+       "url": "https://thebftonline.com/article/dbg-leverages-2026-agrifair-to-promote-boami-farmer-ai"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://thebftonline.com/_next/image?url=%2Fapi%2Fmedia%2Ffile%2FScreenshot%25202026-12-01%2520121327.png&w=3840&q=92"
+      }
+     },
+     {
+      "headline": "NHS clinicians finish assessments 55% faster in an AI notes pilot.",
+      "what": "In an NHS trial, AI wrote up clinicians' notes, saving an average of 112 minutes on each assessment, Beam says.",
+      "why": "Paperwork is a hidden cost in every service business, and here it halved.",
+      "kind": "health",
+      "helps": {
+       "who": "NHS clinicians and the patients waiting for them",
+       "how": "happier"
+      },
+      "date": "2026-11-29",
+      "source": {
+       "label": "CNBC, AI for hospital staff scheduling and paperwork (29 Nov 2026)",
+       "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://cdn.prod.website-files.com/698c73400ac4d7d99718e903/69d65749c2bb7ef63be9c664_20260401-NaraBeam-0920.jpg"
+      }
+     },
+     {
+      "headline": "A hundred game makers shipped 230 games with AI.",
+      "what": "The Sandbox opened a free tool where people build games with AI, and the first creators' games have been played more than 670,000 times.",
+      "why": "Small teams can now ship and sell products that once needed a studio.",
+      "kind": "gaming",
+      "helps": {
+       "who": "independent game makers",
+       "how": "more successful"
+      },
+      "date": "2026-12-01",
+      "source": {
+       "label": "The Sandbox press release via Decrypt (1 Dec 2026)",
+       "url": "https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/12/TSBS_Launch_Key_Art_16x9_Blue_1795774006TLcC3w36Jc-gID_7.jpg@webp"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "AI took the paperwork and waiting out of three services.",
+      "picture": "A generated cover: a queue that has vanished"
+     },
+     {
+      "words": "Development Bank Ghana: an AI adviser answers farmers' questions.",
+      "picture": "The AgriFair stand in Accra"
+     },
+     {
+      "words": "NHS: AI notes saved clinicians 112 minutes per assessment.",
+      "picture": "Beam's clinic photo"
+     },
+     {
+      "words": "The Sandbox: 230 games shipped with AI before launch day.",
+      "picture": "The Sandbox Studio launch art"
+     },
+     {
+      "words": "One more story to find before Saturday.",
+      "picture": "An empty frame waiting for its picture"
+     },
+     {
+      "words": "Less waiting, more answers. Where is the queue in your business?",
+      "picture": "The pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet, each story on its own real picture",
+     "format": "6 cards, 4:5: cover, four stories, close",
+     "frames": [
+      {
+       "words": "AI took the paperwork and waiting out of three services.",
+       "picture": "A generated cover: a queue that has vanished"
+      },
+      {
+       "words": "Development Bank Ghana: an AI adviser answers farmers' questions.",
+       "picture": "The AgriFair stand in Accra"
+      },
+      {
+       "words": "NHS: AI notes saved clinicians 112 minutes per assessment.",
+       "picture": "Beam's clinic photo"
+      },
+      {
+       "words": "The Sandbox: 230 games shipped with AI before launch day.",
+       "picture": "The Sandbox Studio launch art"
+      },
+      {
+       "words": "One more story to find before Saturday.",
+       "picture": "An empty frame waiting for its picture"
+      },
+      {
+       "words": "Less waiting, more answers. Where is the queue in your business?",
+       "picture": "The pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with a funny generated cover.",
+     "kit": "v5 Library good-news set: house type, brand palette, each story's own picture",
+     "inspo_url": "https://www.instagram.com/power.ai/p/DfcCbPXlWQ-/"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Small teams are using AI tools to ship work that once needed far more people.",
+     "source_url": "https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games",
+     "date": "2026-12-01"
+    },
+    "stories_short": "Three stories, not four: the fortnight's fourth small-team story with its own real picture and a checked primary source was not found in this run (the web-search budget ran out), so the fourth is to find before Saturday (stories_to_find).",
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026, round 4)",
+      "reader B (fresh subagent, 5 Dec 2026, round 4)"
+     ],
+     "says": [
+      "A six-card good-news carousel about how a development bank, NHS notes and a new online platform used AI to take the waiting out this week.",
+      "This is a six-card good-news carousel about how a development bank, NHS notes and a new online platform used AI to take out waiting time this week."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 70.0,
+     "axes": {
+      "uplift": 8.0,
+      "named_thing": 7,
+      "scale": 6.0,
+      "wonder": null,
+      "fun_produce": 6.0,
+      "fit": 4,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "close_call": "close call, your pick"
+    }
+   },
+   {
+    "id": "unlikely",
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "unlikely people AI helped make something real",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://www.businessinsider.com/thomas-dohmke-entire-14-year-old-ai-intern-github-coding-2026-12"
+    },
+    "copy": "A 14-year-old hired by GitHub's former boss, a Cretan mountain village teaching voice AI its dialect, a Tokyo dance team writing its own stage music and four artists opening a free show in Los Angeles. Four real, unlikely wins from this week.",
+    "hook": "AI helped a schoolboy, a village, a dance team and four artists make something real.",
+    "pitch": {
+     "see": "A 14-year-old coder, a Cretan village, a Tokyo dance team and four LA artists, each with what they made with AI.",
+     "lands": "Real, checked wins a business leader can retell, each with who it helped.",
+     "why_now": "Stories dated 30 November to 5 December 2026.",
+     "share": "A schoolboy, a village, a dance team and four artists."
+    },
+    "shape": "theme",
+    "aim": "humour",
+    "funny": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/",
+     "our_take": "The post told one person's small win; ours swipes through four unlikely people who made something real with AI this week."
+    },
+    "learned_from": [
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 3 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "GitHub's former boss hired a 14-year-old who builds with AI.",
+      "what": "Thomas Dohmke's startup Entire hired a schoolboy, Suhan, at 14 after his work stunned the team; now 15, he can only work 18 hours a week because of school.",
+      "why": "With AI tools, talent turns up from anywhere, so hiring can test the work itself.",
+      "kind": "business",
+      "helps": {
+       "who": "young builders and the startup that hired one",
+       "how": "more successful"
+      },
+      "date": "2026-12-05",
+      "source": {
+       "label": "Business Insider, GitHub's former CEO hired a 14-year-old for his new startup (5 Dec 2026)",
+       "url": "https://www.businessinsider.com/thomas-dohmke-entire-14-year-old-ai-intern-github-coding-2026-12"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://i.insider.com/6b130b5618e77727cb0caef7"
+      }
+     },
+     {
+      "headline": "A Cretan village taught voice AI its dialect in 100 hours.",
+      "what": "ElevenLabs and Greece's Athena Research Center recorded 100 hours of Cretan speech from native speakers in Anogeia, and Cretan will be an option for Greek government services.",
+      "why": "A service can now reach people in their own dialect.",
+      "kind": "education",
+      "helps": {
+       "who": "Cretan speakers using public services",
+       "how": "happier"
+      },
+      "date": "2026-12-02",
+      "source": {
+       "label": "ElevenLabs, Making AI fluent in Cretan (2 Dec 2026)",
+       "url": "https://elevenlabs.io/blog/cretan-language"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/8hs1jc4lq2l-mandolin_canyon_16x9.webp"
+      }
+     },
+     {
+      "headline": "A Tokyo dance team made its own stage music with AI.",
+      "what": "Pro dance team CyberAgent Legit performed three original tracks made with ElevenMusic at its solo show at Toyosu PIT, first reported on 1 December, and one dancer sang his own vocal.",
+      "why": "A team that once commissioned every song can try an idea the same day.",
+      "kind": "music",
+      "helps": {
+       "who": "dancers and choreographers",
+       "how": "happier"
+      },
+      "date": "2026-12-01",
+      "source": {
+       "label": "ElevenLabs, How CyberAgent Legit made music for the dance floor (1 Dec 2026)",
+       "url": "https://elevenlabs.io/blog/cyberagent-legit-elevenmusic"
+      },
+      "media": {
+       "kind": "clip",
+       "url": "https://eleven-public-cdn.elevenlabs.io/payloadcms/video-derived/6b06f28df9cbebf25029464d/h264_1080.mp4"
+      }
+     },
+     {
+      "headline": "Four artists from an AI residency opened a free LA show.",
+      "what": "Google Arts and Culture and Refik Anadol's Dataland opened Plus Ultra, made by four artists from its first AI residency, free in Los Angeles from 2 December to 15 March.",
+      "why": "New tools and a deadline produced finished public work, not only experiments.",
+      "kind": "media",
+      "helps": {
+       "who": "artists and the visiting public",
+       "how": "happier"
+      },
+      "date": "2026-12-01",
+      "source": {
+       "label": "Google blog, 4 artists debut works from our first Dataland residency (1 Dec 2026)",
+       "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/dataland-ai-artist-residency-plus-ultra/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00_Hero_Video_Thumbnail_2096x1182.width-1300.jpg"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "AI helped a schoolboy, a village, dancers and artists.",
+      "picture": "A generated cover: the four squeezed into one group photo"
+     },
+     {
+      "words": "Entire hired a 14-year-old builder. School limits him to 18 hours a week.",
+      "picture": "Thomas Dohmke on stage"
+     },
+     {
+      "words": "A Cretan village recorded 100 hours so AI could speak its dialect.",
+      "picture": "A Cretan musician in a mountain gorge"
+     },
+     {
+      "words": "Tokyo's CyberAgent Legit danced to three tracks it made with AI.",
+      "picture": "The team's show film"
+     },
+     {
+      "words": "Four artists from an AI residency opened a free show in LA.",
+      "picture": "The four artists in their studios"
+     },
+     {
+      "words": "Unlikely makers, real work. Who in your team is next?",
+      "picture": "The four pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the small-win carousels in your Instagram inspo sheet, each story on its own real picture",
+     "format": "6 cards, 4:5: cover, stories, close",
+     "frames": [
+      {
+       "words": "AI helped a schoolboy, a village, dancers and artists.",
+       "picture": "A generated cover: the four squeezed into one group photo"
+      },
+      {
+       "words": "Entire hired a 14-year-old builder. School limits him to 18 hours a week.",
+       "picture": "Thomas Dohmke on stage"
+      },
+      {
+       "words": "A Cretan village recorded 100 hours so AI could speak its dialect.",
+       "picture": "A Cretan musician in a mountain gorge"
+      },
+      {
+       "words": "Tokyo's CyberAgent Legit danced to three tracks it made with AI.",
+       "picture": "The team's show film"
+      },
+      {
+       "words": "Four artists from an AI residency opened a free show in LA.",
+       "picture": "The four artists in their studios"
+      },
+      {
+       "words": "Unlikely makers, real work. Who in your team is next?",
+       "picture": "The four pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with a funny generated cover.",
+     "kit": "v5 Library good-news set: house type, brand palette, each story's own picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfeWM7jADvK/"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "People outside the usual studios and firms are making finished work with AI tools.",
+     "source_url": "https://elevenlabs.io/blog/cretan-language",
+     "date": "2026-12-02"
+    },
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Good news: a schoolboy, a Cretan village, a Tokyo dance team and LA artists each made something with AI.",
+      "Good news: AI helped a 14-year-old, a Cretan village, a Tokyo dance team and four artists make things."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 66.5,
+     "axes": {
+      "uplift": 7.0,
+      "named_thing": 7,
+      "scale": 3.0,
+      "wonder": null,
+      "fun_produce": 7.0,
+      "fit": 7,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "measured",
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "companies that measured what AI took off their hands",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://fortune.com/2026/12/03/nec-div-run-by-ai-agents/"
+    },
+    "copy": "NEC gave its finance work to AI agents and the workload fell to a seventh, Zendesk's best customers let AI resolve up to 90% of support, and Outset's AI interviewers have talked with customers for 10 million minutes. Three real results, and the one thing each measured first.",
+    "hook": "NEC, Zendesk and Outset measured what AI took off their hands.",
+    "pitch": {
+     "see": "NEC's finance team, Zendesk's support desk and Outset's AI interviewers, each with its number.",
+     "lands": "Real, checked wins a business leader can retell, each with who it helped.",
+     "why_now": "Stories dated 30 November to 5 December 2026.",
+     "share": "Three companies measured what AI took off their hands."
+    },
+    "shape": "theme",
+    "aim": "utility",
+    "funny": "The finance team is now mostly agents, and the agents' expenses are suspiciously tidy.",
+    "lookalike": {
+     "pattern": "weekly-roundup",
+     "beats": "https://www.instagram.com/evolving.ai/p/DfXlI-1AEUh/",
+     "our_take": "The post rounded up the week's launches; ours rounds up three companies that measured a job before and after AI, so the reader can copy the measuring."
+    },
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "stories": [
+     {
+      "headline": "NEC handed its finance work to AI agents, and the workload shrank.",
+      "what": "NEC set up a finance division staffed by 70 to 80 AI agents, and its chief technology fellow says the division's workload fell to one-seventh of what it was.",
+      "why": "A big, old company handed a whole back-office job to agents and measured what changed.",
+      "kind": "business",
+      "helps": {
+       "who": "NEC's finance staff and managers",
+       "how": "more successful"
+      },
+      "date": "2026-12-03",
+      "source": {
+       "label": "Fortune, NEC created a division run by AI agents (3 Dec 2026)",
+       "url": "https://fortune.com/2026/12/03/nec-div-run-by-ai-agents/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://fortune.com/img-assets/wp-content/uploads/2026/12/55684163307_5baabd0294_o.jpg?resize=1200,600"
+      }
+     },
+     {
+      "headline": "At Zendesk's top customers, AI agents resolve up to 90% of support.",
+      "what": "Zendesk's chief executive says that at its most advanced customers 80 to 90% of support conversations are resolved by AI agents, and Zendesk charges for each verified resolution, from $0.99.",
+      "why": "Paying per solved problem is a model any service business can copy.",
+      "kind": "business",
+      "helps": {
+       "who": "customers waiting for answers and support teams",
+       "how": "better"
+      },
+      "date": "2026-11-30",
+      "source": {
+       "label": "Fortune, Zendesk CEO says AI is already doing up to 90% of its customer service (30 Nov 2026)",
+       "url": "https://fortune.com/2026/11/30/zendesk-ceo-says-ai-is-already-doing-up-to-90-of-its-customer-service-and-a-second-ipo-lurks-in-its-future/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://fortune.com/img-assets/wp-content/uploads/2026/11/IMG_9141-e1796038892428.jpg?resize=1200,600"
+      }
+     },
+     {
+      "headline": "AI interviewers have talked with customers for 10 million minutes.",
+      "what": "Outset sends AI interviewers to talk with customers for firms like Microsoft, Uber and Nestle, and says it has recorded more than 10 million interview minutes in over 40 languages.",
+      "why": "Customer research that took weeks of booked calls can run at scale, in any language.",
+      "kind": "advertising",
+      "helps": {
+       "who": "product and marketing teams",
+       "how": "smarter"
+      },
+      "date": "2026-12-02",
+      "source": {
+       "label": "Fortune, the research firm that gets you to share your secret desires with bots (2 Dec 2026)",
+       "url": "https://fortune.com/2026/12/02/aaron-cannon-outset-ai-interviews-customer-research/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://fortune.com/img-assets/wp-content/uploads/2026/11/aaron-cannon.png?resize=1200,600"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "NEC, Zendesk and Outset measured what AI took off them.",
+      "picture": "A generated cover: a desk with three in-trays, two of them empty"
+     },
+     {
+      "words": "NEC: a finance division of AI agents cut the workload to one-seventh.",
+      "picture": "NEC's Motoo Nishihara on stage"
+     },
+     {
+      "words": "Zendesk: at its top customers, AI resolves 80 to 90% of support.",
+      "picture": "Zendesk's chief executive on stage"
+     },
+     {
+      "words": "Outset: AI interviewers have talked with customers for 10 million minutes.",
+      "picture": "Outset's founder by the Bay Bridge"
+     },
+     {
+      "words": "What each measured first: the job, before handing it over.",
+      "picture": "A before and after tally"
+     },
+     {
+      "words": "Which job in your business would you measure first?",
+      "picture": "The three pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, modelled on the weekly-roundup carousels in your Instagram inspo sheet, each story on its own real picture",
+     "format": "6 cards, 4:5: cover, stories, close",
+     "frames": [
+      {
+       "words": "NEC, Zendesk and Outset measured what AI took off them.",
+       "picture": "A generated cover: a desk with three in-trays, two of them empty"
+      },
+      {
+       "words": "NEC: a finance division of AI agents cut the workload to one-seventh.",
+       "picture": "NEC's Motoo Nishihara on stage"
+      },
+      {
+       "words": "Zendesk: at its top customers, AI resolves 80 to 90% of support.",
+       "picture": "Zendesk's chief executive on stage"
+      },
+      {
+       "words": "Outset: AI interviewers have talked with customers for 10 million minutes.",
+       "picture": "Outset's founder by the Bay Bridge"
+      },
+      {
+       "words": "What each measured first: the job, before handing it over.",
+       "picture": "A before and after tally"
+      },
+      {
+       "words": "Which job in your business would you measure first?",
+       "picture": "The three pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with a funny generated cover.",
+     "kit": "v5 Library good-news set: house type, brand palette, each story's own picture",
+     "inspo_url": "https://www.instagram.com/evolving.ai/p/DfXlI-1AEUh/"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Companies are handing whole routine jobs to AI agents and measuring the result.",
+     "source_url": "https://fortune.com/2026/12/03/nec-div-run-by-ai-agents/",
+     "date": "2026-12-03"
+    },
+    "stories_short": "Three stories, not four: a fourth checked story with its own real photo was not found before the run's web-search budget ran out (Google Cloud's HardwareDx result has only a chart, and Publicis Sapient only a stock photo).",
+    "stories_to_find": true,
+    "read_back": {
+     "readers": [
+      "reader A (fresh subagent, 5 Dec 2026)",
+      "reader B (fresh subagent, 5 Dec 2026)"
+     ],
+     "says": [
+      "Three companies, NEC, Zendesk and Outset, each give a number for the work AI saved them.",
+      "Three companies, NEC, Zendesk and Outset, give numbers for how much work AI took off them."
+     ],
+     "against": 60
+    },
+    "story_score": {
+     "total": 62.4,
+     "axes": {
+      "uplift": 5.0,
+      "named_thing": 7,
+      "scale": 6.0,
+      "wonder": null,
+      "fun_produce": 7.0,
+      "fit": 4,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-05T22:38:03+00:00",
+     "humour_unread": true
+    }
+   }
+  ]
+ },
+ "considered": {
+  "mon": 8,
+  "wed": 8,
+  "fri": 8
+ },
+ "accounted": {
+  "4077d778-8f73-410a-a142-26cd9e308d07": "Already made: this card (what Claude Duet does) became Wednesday 4 November's piece on Duet's approval gate (b63d2507).",
+  "385a5da8-2cae-41ec-8fb6-2e328920664c": "Already used, and you said (24 Oct) it is \"good general advice for other topics that are more interesting than this\": the three-question test stays a rule we apply, never its own idea.",
+  "13720d74-2177-42cb-a9f8-6d8d0e06bf5a": "A style ask, used: the Hannah Fry breakdown is the hannah-fry check every script on this board will pass, and the fry-explainer recommendations on Wednesday follow it.",
+  "626b338c-c064-4743-bf1c-22981f54d3e1": "Already made: everyone vibe coding without knowing it was Friday 27 November's piece (4f8f23b2), inside three weeks.",
+  "ccbe548e-9c51-4e7d-819b-f629c7e2ddc9": "Already made: which human qualities lead to job loss became Thursday 19 November's said-to-camera off day; its record is in sources.json taste.picks and offday_verdicts.",
+  "772d09a7-2455-4f05-a6f2-d90d0e60314a": "A style ask, used: each pitch here is written as a plain chain a 12-year-old can follow, the way her short simplifies a hard topic.",
+  "c02e49b6-5c38-4fb0-a753-6ade6d6f4248": "A brand ask with no subject: you saved it as the kind of company you want to become, in the form of a viral organic post. It shapes how the posts feel, so no single idea this week answers it; it stays open for the brand work.",
+  "8ca0bd3d-454d-48fd-a2d1-98d0e5469779": "A style ask, used: its art-directed captions are the caption style recommended for this week's voiceover shorts.",
+  "dd93bfb1-20be-4c13-93b7-3c34ded7544b": "Held, not dropped: no dated, sourced story of software editing itself on the fly landed this fortnight; the nearest, the Self-Harness paper, is from 22 June 2026.",
+  "7502d46a-3ec1-4fc1-964a-e91b9e284415": "Already made: the dirty truth of how companies measure AI was Friday 13 November's piece, \"Meta staff were ranked by AI use. They gamed it.\"",
+  "cca6cea3-ee1d-4098-bc2f-d5d8444b18fc": "Already shown: what you pay for ads in the chatbots was Tuesday 24 November's two options on the 23 Nov board (adwait, adprice) and Thursday 19 November's post, so it is not offered again under a new id.",
+  "6eaaf127-ed4e-48bc-86a0-54c9e99aa428": "Already made: build versus buy became Wednesday 18 November's piece; its record is in sources.json taste.picks.",
+  "50368dee-0a10-4452-a79a-0607d4f2e278": "Already made: Canva, Adobe or Claude became Wednesday 25 November's piece; its record is in sources.json earlier_options and outcomes.filed.",
+  "d16fe9ff-413c-47c4-ac53-c89e40d28489": "Held: its caption is very close to the meme you approved for Friday 13 November, \"POV: your AI agent using your computer without being set up properly by you\" (povteach), so a second one this soon would read as a repeat.",
+  "da3cacd1-b038-4827-bd22-1d4d9be07889": "Already shown: it was Thursday 19 November's lookalike option on the 16 Nov board, so it is not offered again under a new id.",
+  "93342d88-0320-4e56-a3c1-f25889d8add4": "For Heartside, not this publication: you saved it for \"heartside posts to buff out the volume\", so it stays with the heartside cues.",
+  "2162c904-b0ff-452b-81aa-b8cfd7ec1909": "Already made: the reskin is Tuesday 10 November's short (mcpskin), approved with your Improve on 3 Nov.",
+  "aae54ef9-0bd7-49a8-959e-96695e1a51a8": "A style ask, used: every pitch here is held to one plain chain, the crazy simple explanation you asked for.",
+  "e829fbfb-278d-45e2-9607-73af4c04310d": "Already shown: its look was Thursday 19 November's lookalike option on the 16 Nov board; it guides how this week's voiceover shorts are drawn.",
+  "7f43c6b5-a468-40f3-ad66-c988cdc16072": "A style ask for a clean to-camera 1-2-3 shot: this week's to-camera recommendations are the hero days' face-with-proof productions, and no off day is to camera.",
+  "87a82f7f-6411-41c9-92b1-a52c4f3e4f8a": "Answered for good: your positive ray of sunshine is the weekly Saturday good news, offered again this Saturday as three good-news carousels.",
+  "e73a0110-a108-456c-8781-350259b1b196": "Already shown: its fast subtitles were part of Thursday 19 November's lookalike option; the designed captions of this week's voiceover shorts follow it.",
+  "501c4fd1-4aa1-4cdd-b716-03e70c89c283": "A style ask, used: the infographic style is the look of Tuesday's and Thursday's tool cards.",
+  "2b582f5a-52fb-49a3-8502-0e9bd914f772": "Already made: the translator meme for when your AI talks to your customer's AI was Tuesday 3 November's off day, approved with your words for the caption.",
+  "f6327ce0-a414-4365-98df-635c1780523c": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip.",
+  "90b654ca-204a-4aef-bffe-19cfa7a2db19": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip.",
+  "d501ae8a-bce1-4964-89a0-63bf076bc641": "A style ask, used: her lit talking head is the production recommended for the hero days' fry-explainer experiments, and her simple chain is the chain every pitch here passes.",
+  "a397253e-bfe1-4a84-babc-27d93fd2779d": "You dismissed the card; its boring-topic, irresistible-headline style is how this week's headlines are written.",
+  "5b865aa9-463c-44c3-9352-73fda39fa18e": "You dismissed the card; its chart-led style is how this week's explainer carousels are drawn.",
+  "dde4b46f-fa8b-4ba4-b0e8-b82b5d5352d3": "Already shown: what an MCP connector is was Tuesday 24 November's \"What is MCP, actually?\" option on the 23 Nov board, so it is not offered again under a new id.",
+  "45e0ead0-310b-4c74-9bd2-54305fb41539": "A style-only card: its frame-by-frame explainer style is the motion recommended for Wednesday's Krea Motion option.",
+  "3d306bf9-3e6b-4c34-bc85-f63340036f5c": "Offered on the 30 Nov board as Tuesday's meme template tplwoke (this clip, with your caption idea in its caption box); that option is still open there and carries onto this board until you answer it, so it is not offered twice.",
+  "ca53cac9-d00d-49ed-8ea8-f17f61f602f4": "Held, not dropped: its one new case this fortnight, AI naming a likely artist for an 1808 sketchbook, was offered on Friday and cut by the separate reviewer (an AI answer as a lead with no action for a business reader, and the same shape as the 23 Nov week's lost Maya site); one case is not yet a piece on all the times AI corrected what people believed."
+ },
+ "held": [
+  {
+   "ref": "ask/c02e49b6-5c38-4fb0-a753-6ade6d6f4248",
+   "day": "any",
+   "title": "The YouTube short you saved as the kind of company you want to become",
+   "reason": "A brand ask with no subject: you saved it as the kind of company you want to become, in the form of a viral organic post. It shapes how the posts feel, so no single idea this week answers it; it stays open for the brand work.",
+   "said": "Basically an ad for a company that I'm trying to become like, in the form of a viral organic post",
+   "source": {
+    "label": "The YouTube short you saved as the kind of company you want to become",
+    "url": "https://youtube.com/shorts/5LVSk_2HF2k?si=n0MyAq3UYgny0ESE"
+   }
+  },
+  {
+   "ref": "ask/d16fe9ff-413c-47c4-ac53-c89e40d28489",
+   "day": "tue",
+   "title": "The YouTube short you saved to reskin as a \"forgot to teach your AI\" meme",
+   "reason": "Held: its caption is very close to the meme you approved for Friday 13 November, \"POV: your AI agent using your computer without being set up properly by you\" (povteach), so a second one this soon would read as a repeat.",
+   "said": "Lets make a hilarious meme. Reskin this video with the text \"POV: your AI agent when you forget to teach it anything that matters to you\"",
+   "source": {
+    "label": "The YouTube short you saved to reskin as a \"forgot to teach your AI\" meme",
+    "url": "https://youtube.com/shorts/tJwqPQvgQkk?is=MD4N2ZQuY488v1mB"
+   }
+  },
+  {
+   "ref": "ask/da3cacd1-b038-4827-bd22-1d4d9be07889",
+   "day": "thu",
+   "title": "The Instagram reel you saved to copy and reskin",
+   "reason": "Already shown: it was Thursday 19 November's lookalike option on the 16 Nov board, so it is not offered again under a new id.",
+   "said": "Let's literally copy the content and production for this and just reskin it ASAP.",
+   "source": {
+    "label": "The Instagram reel you saved to copy and reskin",
+    "url": "https://www.instagram.com/reel/DeR9G-JNf-8/?cplk=b2x4bXNtYzlidm1q"
+   }
+  },
+  {
+   "ref": "ask/dd93bfb1-20be-4c13-93b7-3c34ded7544b",
+   "day": "wed",
+   "title": "The DeepSeek post you saved on software that edits itself on the fly",
+   "reason": "Held, not dropped: no dated, sourced story of software editing itself on the fly landed this fortnight; the nearest, the Self-Harness paper, is from 22 June 2026.",
+   "said": "We need to do a piece on how ai is going to enable software to edit itself on the fly",
+   "source": {
+    "label": "The DeepSeek post you saved on software that edits itself on the fly",
+    "url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+   }
+  },
+  {
+   "ref": "ask/13720d74-2177-42cb-a9f8-6d8d0e06bf5a",
+   "day": "any",
+   "title": "Your saved card youtube_VADONXzhjTc.mp4: Can you help me deconstruct the script (pace, vocabulary, narrative st...",
+   "reason": "A style ask, used: the Hannah Fry breakdown is the hannah-fry check every script on this board will pass, and the fry-explainer recommendations on Wednesday follow it.",
+   "said": "Can you help me deconstruct the script (pace, vocabulary, narrative style, tone, explanation style, and everything else about how Hannah Fry breaks down a topic, narrates it, and gets from start to finish) and recommend how we can use this to power my script skill inside the content engine? If there is not already a script skill, create one and bring everything that applies into this skill that we already know from the engine. And then have that skill be wired into the script creation process for that video length. Or we could just create a Hannah Fry skill that my scripts get checked against…",
+   "source": {
+    "label": "Your saved card youtube_VADONXzhjTc.mp4: Can you help me deconstruct the script (pace, vocabulary, narrative st...",
+    "url": "https://youtube.com/shorts/VADONXzhjTc?is=r-OA7dMA76DPjKso"
+   }
+  },
+  {
+   "ref": "ask/626b338c-c064-4743-bf1c-22981f54d3e1",
+   "day": "any",
+   "title": "Your saved card Software to Questions or Semantic Inflation Evaluating Universal Vibe Coding Through May 2028.md: I think everyone will vibe code without even realizing they're vibe co...",
+   "reason": "Already made: everyone vibe coding without knowing it was Friday 27 November's piece (4f8f23b2), inside three weeks.",
+   "said": "I think everyone will vibe code without even realizing they're vibe coding in a year. I want to argue the case.",
+   "source": {
+    "label": "Your saved card Software to Questions or Semantic Inflation Evaluating Universal Vibe Coding Through May 2028.md: I think everyone will vibe code without even realizing they're vibe co...",
+    "url": "https://drive.google.com/file/d/15Q7BOv6aGHZcBg2o1xVNneJJgygCG_dJ/view"
+   }
+  },
+  {
+   "ref": "ask/ccbe548e-9c51-4e7d-819b-f629c7e2ddc9",
+   "day": "any",
+   "title": "Your saved card youtube_GBjWcUL77UQ.mp4: We need to do a piece on what kind of human qualities are going to res...",
+   "reason": "Already made: which human qualities lead to job loss became Thursday 19 November's said-to-camera off day (701a2c55).",
+   "said": "We need to do a piece on what kind of human qualities are going to result in job loss versus succeeding in the future era. It should be incredibly confronting.",
+   "source": {
+    "label": "Your saved card youtube_GBjWcUL77UQ.mp4: We need to do a piece on what kind of human qualities are going to res...",
+    "url": "https://youtu.be/GBjWcUL77UQ?is=FZW1qBKHdtpoArH7"
+   }
+  },
+  {
+   "ref": "ask/772d09a7-2455-4f05-a6f2-d90d0e60314a",
+   "day": "any",
+   "title": "Your saved card youtube_kaIs0mHr7Kg.mp4: Hannah's fry is explaining something a hundred times more complex than...",
+   "reason": "A style ask, used: each pitch here is written as a plain chain a 12-year-old can follow, the way her short simplifies a hard topic.",
+   "said": "Hannah's fry is explaining something a hundred times more complex than what I explain but she's simplified it for everyone. We need to do the same.",
+   "source": {
+    "label": "Your saved card youtube_kaIs0mHr7Kg.mp4: Hannah's fry is explaining something a hundred times more complex than...",
+    "url": "https://youtube.com/shorts/kaIs0mHr7Kg?si=13jRWYXny4VMO2Am"
+   }
+  },
+  {
+   "ref": "ask/8ca0bd3d-454d-48fd-a2d1-98d0e5469779",
+   "day": "any",
+   "title": "Your saved card instagram_DfkCOCLt7KZ.mp4: Really well-animated and strong speaker production as well as K12 Newm...",
+   "reason": "A style ask, used: its art-directed captions are the caption style recommended for this week's voiceover shorts.",
+   "said": "Really well-animated and strong speaker production as well as K12 Newmalden. The captions are very unique and well-designed, like an art director would do them.",
+   "source": {
+    "label": "Your saved card instagram_DfkCOCLt7KZ.mp4: Really well-animated and strong speaker production as well as K12 Newm...",
+    "url": "https://www.instagram.com/reel/DfkCOCLt7KZ/?obrf=MWM4b21sdDFhcWt5NQ=="
+   }
+  },
+  {
+   "ref": "ask/7502d46a-3ec1-4fc1-964a-e91b9e284415",
+   "day": "any",
+   "title": "Your saved card AI-metrics-gaming-research-dossier-Markdown.docx: A piece on the dirty truth behind how companies measure whether AI is...",
+   "reason": "Already made: the dirty truth of how companies measure AI was Friday 13 November's piece, \"Meta staff were ranked by AI use. They gamed it.\" (f3fcd5e1).",
+   "said": "A piece on the dirty truth behind how companies measure whether AI is working or not",
+   "source": {
+    "label": "Your saved card AI-metrics-gaming-research-dossier-Markdown.docx: A piece on the dirty truth behind how companies measure whether AI is...",
+    "url": "https://docs.google.com/document/d/1x49yiVtyNslMGcDblfGb8XndrmDuI_Yr/edit#bookmark=id.9m99d0ms3rui"
+   }
+  },
+  {
+   "ref": "ask/cca6cea3-ee1d-4098-bc2f-d5d8444b18fc",
+   "day": "any",
+   "title": "Your saved card When the Assistant Becomes the Ad.docx: Produce an easy-to-understand breakdown of what you actually pay when...",
+   "reason": "Already shown: what you pay for ads in the chatbots was Tuesday 24 November's two options on the 23 Nov board (adwait, adprice) and Thursday 19 November's post, so it is not offered again under a new id.",
+   "said": "Produce an easy-to-understand breakdown of what you actually pay when you consume ads in the LLMs and what you will pay in the future.",
+   "source": {
+    "label": "Your saved card When the Assistant Becomes the Ad.docx: Produce an easy-to-understand breakdown of what you actually pay when...",
+    "url": "https://docs.google.com/document/d/1emR7rjLsYEgS5bkJbYgvjyjbNjtSw0vI/edit?usp=drivesdk&ouid=107741908582439094738&rtpof=true&sd=true"
+   }
+  },
+  {
+   "ref": "ask/6eaaf127-ed4e-48bc-86a0-54c9e99aa428",
+   "day": "any",
+   "title": "Your saved card screenshot-20261105-061040.jpg: Let's do a piece on build versus buy and break it down with the realit...",
+   "reason": "Already made: build versus buy became Wednesday 18 November's piece (db9f9f6a).",
+   "said": "Let's do a piece on build versus buy and break it down with the realities of businesses thinking they can vibe code everything instead of getting SaaS licences from vendors. Make it a bit tongue-in-cheek and explore both angles.",
+   "source": {
+    "label": "Your saved card screenshot-20261105-061040.jpg: Let's do a piece on build versus buy and break it down with the realit...",
+    "url": "https://drive.google.com/file/d/1LAxjA2ES1mtfWbK-_y4dfqmC5Il3sy7T/view"
+   }
+  },
+  {
+   "ref": "ask/50368dee-0a10-4452-a79a-0607d4f2e278",
+   "day": "any",
+   "title": "Your saved card screenshot-20261105-060348.jpg: We should do a piece on who's going to win out among Canva, Adobe, and...",
+   "reason": "Already made: Canva, Adobe or Claude became Wednesday 25 November's piece (bf0fddae).",
+   "said": "We should do a piece on who's going to win out among Canva, Adobe, and Claude Design. We should look at the perspective of how much of design AI can really do and how much it will be able to do in 2 years. Hypothesise who will have the bigger moat. In 2 years",
+   "source": {
+    "label": "Your saved card screenshot-20261105-060348.jpg: We should do a piece on who's going to win out among Canva, Adobe, and...",
+    "url": "https://drive.google.com/file/d/1OGDLCPsMabZF5-UO_WsdErCIlZfgGpT_/view"
+   }
+  },
+  {
+   "ref": "ask/93342d88-0320-4e56-a3c1-f25889d8add4",
+   "day": "any",
+   "title": "Your saved card youtube_IuB7JLAnYMw.mp4: We should think about this sort of hilarity and meme culture for heart...",
+   "reason": "For Heartside, not this publication: you saved it for \"heartside posts to buff out the volume\", so it stays with the heartside cues.",
+   "said": "We should think about this sort of hilarity and meme culture for heartside posts to buff out the volume that we need.",
+   "source": {
+    "label": "Your saved card youtube_IuB7JLAnYMw.mp4: We should think about this sort of hilarity and meme culture for heart...",
+    "url": "https://youtube.com/shorts/IuB7JLAnYMw?is=m3cXhbvh4pPSoiCq"
+   }
+  },
+  {
+   "ref": "ask/2162c904-b0ff-452b-81aa-b8cfd7ec1909",
+   "day": "any",
+   "title": "Your saved card instagram_DeypYeWN5hL.mp4: This is good for both production and content. We should do a short tha...",
+   "reason": "Already made: the reskin is Tuesday 10 November's short (mcpskin), approved with your Improve on 3 Nov.",
+   "said": "This is good for both production and content. We should do a short that just completely reskins and reuses the content and production of this.",
+   "source": {
+    "label": "Your saved card instagram_DeypYeWN5hL.mp4: This is good for both production and content. We should do a short tha...",
+    "url": "https://www.instagram.com/reel/DeypYeWN5hL/?xtok=Z2V2bnlmNXZrMTl3"
+   }
+  },
+  {
+   "ref": "ask/aae54ef9-0bd7-49a8-959e-96695e1a51a8",
+   "day": "any",
+   "title": "Your saved card youtube_wh3D5Zx6Prg.mp4: Another crazy simple explanation of a crazy complex topic. We really n...",
+   "reason": "A style ask, used: every pitch here is held to one plain chain, the crazy simple explanation you asked for.",
+   "said": "Another crazy simple explanation of a crazy complex topic. We really need to simplify our scripts and our content.",
+   "source": {
+    "label": "Your saved card youtube_wh3D5Zx6Prg.mp4: Another crazy simple explanation of a crazy complex topic. We really n...",
+    "url": "https://youtube.com/shorts/wh3D5Zx6Prg?is=fqSykt8SqXYjEuUE"
+   }
+  },
+  {
+   "ref": "ask/e829fbfb-278d-45e2-9607-73af4c04310d",
+   "day": "any",
+   "title": "Your saved card instagram_DeZuQ7-lATg.mp4: I want my short video shorts for Instagram and TikTok to be more of th...",
+   "reason": "Already shown: its look was Thursday 19 November's lookalike option on the 16 Nov board; it guides how this week's voiceover shorts are drawn.",
+   "said": "I want my short video shorts for Instagram and TikTok to be more of this type of quality from a visual perspective and an emotion perspective. Let's try and replicate this for the coming week.",
+   "source": {
+    "label": "Your saved card instagram_DeZuQ7-lATg.mp4: I want my short video shorts for Instagram and TikTok to be more of th...",
+    "url": "https://www.instagram.com/reel/DeZuQ7-lATg/?psln=MXA3b2c3dGVydmI2bw=="
+   }
+  },
+  {
+   "ref": "ask/7f43c6b5-a468-40f3-ad66-c988cdc16072",
+   "day": "any",
+   "title": "Your saved card instagram_DePHDr_jRed.mp4: I'm going to be doing a clean shot of me explaining something about AI...",
+   "reason": "A style ask for a clean to-camera 1-2-3 shot: this week's to-camera recommendations are the hero days' face-with-proof productions, and no off day is to camera.",
+   "said": "I'm going to be doing a clean shot of me explaining something about AI and how to build your brain, for example, or just a quick 1-2-3 step. This would be a nice candid way of doing it with nice lighting, a good-quality shot, and nice subtitle builds as well as a really good thumbnail like this one. https://drive.google.com/file/d/1WVmopXVzY0NOKUuQQIH0tubIa1hwLHU_/view?usp=drivesdk",
+   "source": {
+    "label": "Your saved card instagram_DePHDr_jRed.mp4: I'm going to be doing a clean shot of me explaining something about AI...",
+    "url": "https://www.instagram.com/reel/DePHDr_jRed/?mdxt=cnpwdjkxcXJ6aWRl"
+   }
+  },
+  {
+   "ref": "ask/87a82f7f-6411-41c9-92b1-a52c4f3e4f8a",
+   "day": "any",
+   "title": "Your saved card instagram_DfAY9PWFuEX_01.jpg: Just a positive ray of sunshine. I'd love to post a week out that is j...",
+   "reason": "Answered for good: your positive ray of sunshine is the weekly Saturday good news, offered again this Saturday as three good-news carousels.",
+   "said": "Just a positive ray of sunshine. I'd love to post a week out that is just amazing, with positive things being done with AI.",
+   "source": {
+    "label": "Your saved card instagram_DfAY9PWFuEX_01.jpg: Just a positive ray of sunshine. I'd love to post a week out that is j...",
+    "url": "https://www.instagram.com/p/DfAY9PWFuEX/?img_index=4&exln=MWR2ZmtoOW5lbTk1dQ=="
+   }
+  },
+  {
+   "ref": "ask/e73a0110-a108-456c-8781-350259b1b196",
+   "day": "any",
+   "title": "The Instagram reel you saved for its fast, eye-catching subtitles",
+   "reason": "Already shown: its fast subtitles were part of Thursday 19 November's lookalike option; the designed captions of this week's voiceover shorts follow it.",
+   "said": "The speed and visual engagement of the subtitles",
+   "source": {
+    "label": "The Instagram reel you saved for its fast, eye-catching subtitles",
+    "url": "https://www.instagram.com/reel/DdcAPSuEw-o/?exln=MW1rcGduM3czNDJqbQ=="
+   }
+  },
+  {
+   "ref": "ask/501c4fd1-4aa1-4cdd-b716-03e70c89c283",
+   "day": "any",
+   "title": "The Instagram reel you saved for its infographic style",
+   "reason": "A style ask, used: the infographic style is the look of Tuesday's and Thursday's tool cards.",
+   "said": "I love the infographic style.",
+   "source": {
+    "label": "The Instagram reel you saved for its infographic style",
+    "url": "https://www.instagram.com/reel/DdCY4cJAQZk/?vrfl=MWF0cXkzNDl3ZnM4Zg=="
+   }
+  },
+  {
+   "ref": "ask/2b582f5a-52fb-49a3-8502-0e9bd914f772",
+   "day": "any",
+   "title": "Your saved card youtube_7olCmqWw9Wk.mp4: We should reskin this as a hilarious video meme for when your AI talks...",
+   "reason": "Already made: the translator meme for when your AI talks to your customer's AI was Tuesday 3 November's off day, approved with your words for the caption.",
+   "said": "We should reskin this as a hilarious video meme for when your AI talks to your customer's AI.",
+   "source": {
+    "label": "Your saved card youtube_7olCmqWw9Wk.mp4: We should reskin this as a hilarious video meme for when your AI talks...",
+    "url": "https://youtube.com/shorts/7olCmqWw9Wk?is=Z_J7lrCfpLGIX7ON"
+   }
+  },
+  {
+   "ref": "ask/f6327ce0-a414-4365-98df-635c1780523c",
+   "day": "any",
+   "title": "Your saved card youtube_wSsJbXzp3DY.mp4: Here's another video that we're going to include for the AI-generated...",
+   "reason": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip.",
+   "said": "Here's another video that we're going to include for the AI-generated music piece because everyone has seen this and probably isn't aware that half of it's generated by AI.",
+   "source": {
+    "label": "Your saved card youtube_wSsJbXzp3DY.mp4: Here's another video that we're going to include for the AI-generated...",
+    "url": "https://youtube.com/shorts/wSsJbXzp3DY?is=NrD7qIf-brI3ZA4n"
+   }
+  },
+  {
+   "ref": "ask/90b654ca-204a-4aef-bffe-19cfa7a2db19",
+   "day": "any",
+   "title": "Your saved card youtube_oEODyXtV49M.mp4: I want to do a piece on AI-generated music and what that actually is....",
+   "reason": "Already a piece: Wednesday 11 November's AI-in-music piece (36886e0b) uses this clip.",
+   "said": "I want to do a piece on AI-generated music and what that actually is. Here's a video that we are going to want to keep the video and audio for because it will be something I reference in the piece.",
+   "source": {
+    "label": "Your saved card youtube_oEODyXtV49M.mp4: I want to do a piece on AI-generated music and what that actually is....",
+    "url": "https://youtube.com/shorts/oEODyXtV49M?is=q2ENp9Z-Kb3iFARU"
+   }
+  },
+  {
+   "ref": "ask/d501ae8a-bce1-4964-89a0-63bf076bc641",
+   "day": "any",
+   "title": "Your saved card stamp-duty-is-stupid-ytshorts.savetube.vip.mp4: Yeah I really like the explanation style of Hannah Fry. She is a real...",
+   "reason": "A style ask, used: her lit talking head is the production recommended for the hero days' fry-explainer experiments, and her simple chain is the chain every pitch here passes.",
+   "said": "Yeah I really like the explanation style of Hannah Fry. She is a real intellectual but she comes across as really relatable, honest, and sincere. The way she says things and her script writing should be analysed. The lighting and talking-head nature of her videos are really good and the subtitle effects are really nice as well."
+  },
+  {
+   "ref": "ask/a397253e-bfe1-4a84-babc-27d93fd2779d",
+   "day": "any",
+   "title": "Your saved card Screenshot_20261016_204206_Instagram.jpg: I love this because the headline makes you want to know more but the t...",
+   "reason": "You dismissed the card; its boring-topic, irresistible-headline style is how this week's headlines are written.",
+   "said": "I love this because the headline makes you want to know more but the topic is actually about AI ethics, which is, on paper, one of the most boring topics out there. I think that I'm quite a powerful capability to turn boring topics into something really entertaining. As we evolve the Make Your Mind Up Instagram, X, and YouTube channels, I was thinking that we could pump out carousels kind of like this in my branding."
+  },
+  {
+   "ref": "ask/5b865aa9-463c-44c3-9352-73fda39fa18e",
+   "day": "any",
+   "title": "Your saved card Screenshot_20261017_055750_Instagram.jpg: Could be useful for us making visuals but it also could just be useful...",
+   "reason": "You dismissed the card; its chart-led style is how this week's explainer carousels are drawn.",
+   "said": "Could be useful for us making visuals but it also could just be useful to quote in a piece in the near future."
+  },
+  {
+   "ref": "ask/dde4b46f-fa8b-4ba4-b0e8-b82b5d5352d3",
+   "day": "any",
+   "title": "Your saved card Screenshot_20261118_064631_Instagram.jpg: We could do a carousel explaining what an MCP connector is in this kin...",
+   "reason": "Already shown: what an MCP connector is was Tuesday 24 November's \"What is MCP, actually?\" option on the 23 Nov board, so it is not offered again under a new id.",
+   "said": "We could do a carousel explaining what an MCP connector is in this kind of way, where all the different connectors are actually different people sitting around a board table. Then in the next shot they're sending a pigeon carrier to one another. In another one they're shaking hands and in another one they're lifting a log together. In another one Slack is the town crier and Google is the sage, holding a giant book, and so on and so forth. The company's logos replace the heads of the people. The text itself would be explaining what MCP actually is but the images would be absurdly painting the …",
+   "source": {
+    "label": "Your saved card Screenshot_20261118_064631_Instagram.jpg: We could do a carousel explaining what an MCP connector is in this kin...",
+    "url": "https://drive.google.com/file/d/1lHAJkNfVsFJO64W0MVEzFAr4uPdPwqxn/view"
+   }
+  },
+  {
+   "ref": "ask/45e0ead0-310b-4c74-9bd2-54305fb41539",
+   "day": "any",
+   "title": "Your saved card SaveClip.App_AQP6P-DCy7NO_pjNElKDguG_v7k6eDrPLbpSrLvvT_GvZqgKE7uRcpc5VXFzMOQWFweCOjXoGXxg1nPYaOc3FiiPLJDNalps77vPHVo.mp4: This video needs to be watched frame by frame because it's an explaine...",
+   "reason": "A style-only card: its frame-by-frame explainer style is the motion recommended for Wednesday's Krea Motion option.",
+   "said": "This video needs to be watched frame by frame because it's an explainer on how Anthropic and GitHub are interacting and how Anthropic's building a new version of GitHub. I tend to talk about more business-related changes so the topic itself is less relevant even though it is about AI. I'm more showing you that I like the visual style. I like how the visuals support most of the absorption of information and with a powerful voiceover this could be a really nice format for certain topics where appropriate."
+  },
+  {
+   "ref": "ask/3d306bf9-3e6b-4c34-bc85-f63340036f5c",
+   "day": "tue",
+   "title": "The YouTube short you saved as a POV meme about a woke Claude that needs to decompress",
+   "reason": "Offered on the 30 Nov board as Tuesday's meme template tplwoke, with your caption idea; that option is still open there and carries onto this board until you answer it, so it is not offered twice.",
+   "said": "Could be a funny POV meme about Claude in two years' time when it's woke and needs to think without being disturbed",
+   "source": {
+    "label": "The YouTube short you saved for a woke-Claude POV meme",
+    "url": "https://youtube.com/shorts/y7V-VXhHEhc?is=pp59I23mfTUuPqd7"
+   }
+  },
+  {
+   "ref": "ask/ca53cac9-d00d-49ed-8ea8-f17f61f602f4",
+   "day": "fri",
+   "title": "The research dossier you saved on times AI corrected what people believed",
+   "reason": "Held, not dropped: its one new case this fortnight, AI naming a likely artist for an 1808 sketchbook, was offered on Friday and cut by the separate reviewer (an AI answer as a lead with no action for a business reader, and the same shape as the 23 Nov week's lost Maya site); one case is not yet a piece on all the times AI corrected what people believed.",
+   "said": "We should do a piece on all the times when AI has corrected people and improved overall human knowledge."
+  }
+ ],
+ "vetoes": [
+  {
+   "subject": "Infosys",
+   "said": "Told you already. Infosys is boring.",
+   "at": "2026-11-09",
+   "ref": "2026-11-16/queue/off-tue-infosys",
+   "day": "tue"
+  }
+ ],
+ "split": [],
+ "his_empty": {
+  "mon": "Nothing of his fits Monday: no idea from Krish since 29 Nov through Control Center's one door, no topic he asked to research and no relayed board item; his open asks are held below with their reasons.",
+  "wed": "Nothing of his fits Wednesday: his ask on software editing itself has no dated story this fortnight (held, with his words).",
+  "fri": "Nothing of his fits Friday: his ask on AI correcting what people believed had one new case, the Yale sketchbook, which the separate reviewer cut; it is held with his words."
+ },
+ "repeat_review": {
+  "reader": "a fresh subagent with none of the session's reasoning (same-story repeat review), 5 Dec 2026, reading sources.json recent_posts; a second fresh reader checked the replacements; keyed by option id",
+  "checked": [
+   {
+    "ref": "5872237d-c32c-47e1-a692-d2b7bdaab3b2",
+    "verdict": "new",
+    "of": null,
+    "why": "Anthropic's AI rewriting its own service in Rust; the designers' survey post is about design work, not checking AI-built code."
+   },
+   {
+    "ref": "087ad04d-aad1-4560-b51f-c1f21ccfedf1",
+    "verdict": "new",
+    "of": null,
+    "why": "Anthropic's wellbeing study on deliberate use; nearest is the designers' survey post on how much designers use AI, which is a different finding for a different reader."
+   },
+   {
+    "ref": "fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7",
+    "verdict": "new",
+    "of": null,
+    "why": "MIT on AI agreement worsening decisions; no recent post covers human-AI decision teams."
+   },
+   {
+    "ref": "aishoppers",
+    "verdict": "new",
+    "of": null,
+    "why": "Adobe's Cyber Monday AI traffic conversion; no recent post covers AI shopping traffic."
+   },
+   {
+    "ref": "dotsplus",
+    "verdict": "new",
+    "of": null,
+    "why": "OpenAI's Dots arriving on the Plus plan; no recent post covers product launches."
+   },
+   {
+    "ref": "cioroi",
+    "verdict": "new",
+    "of": null,
+    "why": "Forrester on CIOs missing AI return targets; nearest is the designers' survey post on usage rates, which gives different advice."
+   },
+   {
+    "ref": "awsquick",
+    "verdict": "new",
+    "of": null,
+    "why": "AWS Quick documents for people and agents; no recent post covers office tools."
+   },
+   {
+    "ref": "c3code",
+    "verdict": "new",
+    "of": null,
+    "why": "C3.ai's pay-per-use switch and withdrawn forecast; the nearest post, the designers' AI survey, is about design work, not supplier pricing."
+   },
+   {
+    "ref": "fiftybillion",
+    "verdict": "new",
+    "of": null,
+    "why": "OpenAI's missed revenue target and the cloud share falls; none of the three recent posts (designer survey, AI film, good news) covers AI company revenue."
+   },
+   {
+    "ref": "tplexpecting",
+    "verdict": "new",
+    "of": null,
+    "why": "A meme about a cheap AI bill or a pilot's results; no recent post is a meme or covers this."
+   },
+   {
+    "ref": "tpllaugh",
+    "verdict": "new",
+    "of": null,
+    "why": "A meme about a sales agent's overconfidence; no recent post covers it."
+   },
+   {
+    "ref": "tpltverror",
+    "verdict": "new",
+    "of": null,
+    "why": "A meme about a chatbot failing a refund request; no recent post covers it."
+   },
+   {
+    "ref": "aiinbox",
+    "verdict": "new",
+    "of": null,
+    "why": "Gmail AI Inbox on Workspace small-business plans; no recent post covers Workspace."
+   },
+   {
+    "ref": "claudethreads",
+    "verdict": "new",
+    "of": null,
+    "why": "Claude projects splitting a request into threads; no recent post covers this feature."
+   },
+   {
+    "ref": "gemlive",
+    "verdict": "new",
+    "of": null,
+    "why": "Google's faster voice and translation model; no recent post covers voice AI, the nearest being the AI-animated film release."
+   },
+   {
+    "ref": "qwenfree",
+    "verdict": "new",
+    "of": null,
+    "why": "Alibaba's free model to run on your own servers; no recent post covers open models or AI costs, nearest is the designer survey."
+   },
+   {
+    "ref": "workunits",
+    "verdict": "new",
+    "of": null,
+    "why": "Salesforce dropping its AI revenue figure and how to read supplier numbers; nearest post, the designer survey, is about usage, not supplier reporting."
+   },
+   {
+    "ref": "talkcosts",
+    "verdict": "new",
+    "of": null,
+    "why": "Amazon Ergo's input and output pricing; no recent post covers model pricing, nearest is the designer survey."
+   },
+   {
+    "ref": "tpldogzen",
+    "verdict": "new",
+    "of": null,
+    "why": "A meme about skipping AI training; no recent post covers it."
+   },
+   {
+    "ref": "tplwaiting",
+    "verdict": "new",
+    "of": null,
+    "why": "A meme about AI suppliers showing revenue; no recent post covers it."
+   },
+   {
+    "ref": "goodnews",
+    "verdict": "new",
+    "of": null,
+    "why": "Business wins at THG, Klaviyo, Kogan and Future; nearest is the off-sat-goodnews post on makers reaching millions and Motty, which has different stories."
+   },
+   {
+    "ref": "timeback",
+    "verdict": "new",
+    "of": null,
+    "why": "A bank, a cancer centre, a law firm and self-driving lorries; nearest is the off-sat-goodnews makers and Motty post, which has no overlapping story."
+   },
+   {
+    "ref": "smallteams",
+    "verdict": "new",
+    "of": null,
+    "why": "Game makers, NHS clinicians and Ghana's farmers; nearest is the off-sat-goodnews post, whose game world in brush strokes is a different story from 230 games shipped."
+   },
+   {
+    "ref": "measured",
+    "verdict": "new",
+    "of": null,
+    "why": "NEC, Zendesk and Outset results; nearest is the off-sat-goodnews post, which has no overlapping story."
+   },
+   {
+    "ref": "unlikely",
+    "verdict": "new",
+    "of": null,
+    "why": "A schoolboy, a Cretan village, a Tokyo dance team and LA artists; nearest is the off-sat-goodnews makers post and the AI-animated film post, but none of the stories is the same."
+   }
+  ]
+ }
+}

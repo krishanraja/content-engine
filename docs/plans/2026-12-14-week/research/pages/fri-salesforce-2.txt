@@ -1,0 +1,32 @@
+URL: https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** Salesforce drops Agentforce ARR from Q3 results, reports 7.2B work units
+**Date:** December 3, 2026
+**Byline:** By LDS Team
+"The release text contains no Agentforce annual recurring revenue figure."
+"Mugglehead says it put Agentforce and Data 360 ARR at nearly $3.9 billion."
+"15.2 billion AWUs have been delivered to date across the Salesforce Platform, with 7.2 billion in the third quarter."
+"An AWU counts activity rather than revenue, so it cannot stand in for ARR when judging how much Agentforce earns."
+
+---
+URL: https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/
+**Headline:** Salesforce stops reporting annual recurring revenue from AI products
+**Date:** Thu 3 Dec 2026 · 08:04 EST
+**Byline:** Vivian Nguyen
+"An Agentic Work Unit, or AWU, is Salesforce's count of the tasks its AI agents perform."
+"It tracks how much the AI is used, not how much customers pay for it as a separate line item."
+"Agentforce ARR had previously crossed $1 billion in August 2026 and topped $1.5 billion in Q2 FY27."
+"So the metric was still rising when Salesforce stopped showing it."
+
+---
+URL: https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar
+**Headline:** Salesforce delivers strong Q3, Q4 outlook hit by strong US dollar
+**Date:** December 2, 2026
+**Byline:** Larry Dignan
+"our agentic applications are unlocking trapped value."
+"Agentforce powered more than 35 billion conversations and actions, incredible."
+"$46.25 billion to $46.4 billion"
+"a reduced currency tailwind"
+
+Not readable (HTTP 403): fourweekmba.com.

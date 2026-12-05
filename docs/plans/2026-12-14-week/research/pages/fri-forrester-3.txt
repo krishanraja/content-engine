@@ -1,0 +1,22 @@
+URL: https://lapaasvoice.com/more-than-half-of-cios-could-miss-ai-roi-targets-by-2027-forrester-predicts/
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** More Than Half of CIOs Could Miss AI ROI Targets by 2027, Forrester Predicts
+**Date:** November 30, 2026
+**Byline:** Rohan Rawat
+
+- "Companies are expected to demand stronger evidence of financial returns before approving additional AI spending."
+- "This means CIOs will need to demonstrate more than the number of employees using AI tools or the number of projects launched."
+- "Forrester forecasts that AI will account for approximately 20% of total business technology spending in 2027."
+- "The prediction comes as global technology spending is expected to reach approximately $6.1 trillion."
+
+---
+URL: https://www.techtarget.com/news/what-ais-growing-share-of-tech-spending-means-for-enterprises-in-2027/873790/
+**Headline:** What AI's growing share of tech spending means for enterprises in 2027
+**Date:** Published Nov. 4, 2026
+**Byline:** Kinza Yasar, Reporter, AI
+"Forrester forecasts that AI will account for about 20% of business technology spending in 2027."
+"it doesn't mean the average enterprise will devote that share of its own IT budget to AI."
+"Companies that focus only on productivity risk missing the larger opportunities in engagement and transformation."
+
+Not readable (HTTP 403): deccanherald.com, cxotoday.com, analyticsindiamag.com.

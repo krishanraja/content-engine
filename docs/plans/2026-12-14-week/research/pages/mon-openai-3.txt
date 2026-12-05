@@ -1,0 +1,10 @@
+URL: https://morningbeat.net/article/finance/4675655/openai-trails-fourth-quarter-revenue-target-by-nearly-20-wsj-reports
+Outlet: Morningbeat. Date: December 4, 2026. No author; credits CNBC Top News, underlying reporting WSJ (so not fully independent of CNBC).
+Headline: OpenAI trails fourth-quarter revenue target by nearly 20%, WSJ reports
+Verbatim excerpts:
+"OpenAI missed its internal fourth-quarter revenue target by nearly 20 percent"
+"The company ended November with $50 billion in annualized revenue"
+"the internal target of approximately $60 billion"
+"Neocloud stocks fell in premarket trading on Friday following the report."
+"CoreWeave dropped 7.5%, Nebius fell 7%, and Iren declined 6%."
+"Nasdaq futures fell 2.6% and S&P 500 futures fell 1.3% following the news."

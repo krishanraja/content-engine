@@ -1,0 +1,182 @@
+{
+ "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell": {
+  "file": "landline-digitaltrends.txt"
+ },
+ "https://letsdatascience.com/news/ai-booking-bots-push-uk-restaurants-back-to-phones-guardian-bdf8c3ed": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse": {
+  "file": "landline-guardian.txt"
+ },
+ "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/": {
+  "file": "landline-meta-muse-uk.txt"
+ },
+ "https://resy.com/join/resources/restaurant-reservation-fraud/": {
+  "file": "landline-resy-fraud.txt"
+ },
+ "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip": {
+  "file": "aboutamazon-trainium3sr.txt"
+ },
+ "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html": {
+  "file": "cnbc-ergo.txt"
+ },
+ "https://thenextweb.com/news/amazon-ergo-open-weight-model-trainium": {
+  "file": "tnw-ergo.txt"
+ },
+ "https://www.aboutamazon.com/amazon-ergo": {
+  "file": "aboutamazon-ergo.txt"
+ },
+ "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md": {
+  "file": "hf-ergo-license.txt"
+ },
+ "https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips": {
+  "unreadable": "HTTP 429, rate limited on two attempts"
+ },
+ "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B": {
+  "file": "qwen4-thestandard.txt"
+ },
+ "https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+  "file": "qwen4-hf-card.txt"
+ },
+ "https://ultrathink.ai/news/qwen4-35b-a3b-open-weights": {
+  "file": "qwen4-ultrathink.txt"
+ },
+ "https://raw.githubusercontent.com/QwenLM/Qwen4/main/README.md": {
+  "file": "qwen4-github-readme.txt"
+ },
+ "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/LICENSE": {
+  "file": "qwen4-hf-license.txt"
+ },
+ "https://www.anthropic.com/research/wellbeing-ai-use": {
+  "file": "anthropic-wellbeing-ai-use.txt"
+ },
+ "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says": {
+  "file": "aljazeera-anthropic-wellbeing.txt"
+ },
+ "https://letsdatascience.com/news/anthropic-study-links-claude-users-wellbeing-to-how-they-use-b1cfa8a8": {
+  "unreadable": "Cloudflare challenge page, HTTP 403"
+ },
+ "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx": {
+  "file": "sf-q3-fy27-release.txt"
+ },
+ "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284": {
+  "file": "lds-agentforce-arr.txt"
+ },
+ "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/": {
+  "file": "cryptobriefing-agentforce-arr.txt"
+ },
+ "https://www.anthropic.com/research/migrating-api-to-rust": {
+  "file": "anthropic-rust-migration.txt"
+ },
+ "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html": {
+  "file": "infoworld-rust-migration.txt"
+ },
+ "https://finviz.com/news/426451/hpe-reports-fiscal-2026-fourth-quarter-results": {
+  "file": "hpe-q4-finviz.txt"
+ },
+ "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861": {
+  "file": "hpe-q4-blocksandfiles.txt"
+ },
+ "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery": {
+  "file": "forklog-73de.txt"
+ },
+ "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/": {
+  "file": "cryptoslate-73de.txt"
+ },
+ "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html": {
+  "file": "cnbc-agent-blocks.txt"
+ },
+ "https://thestar.com.my/tech/tech-news/2026/12/02/who-let-ai-agents-buy-things-over-black-friday-hardly-anyone": {
+  "file": "thestar-black-friday-agents.txt"
+ },
+ "https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse": {
+  "file": "walmart-muse-gateway.txt"
+ },
+ "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/": {
+  "file": "skatterbencher-rtx3050.txt"
+ },
+ "https://www.club386.com/?p=165469": {
+  "file": "club386-rtx3050.txt"
+ },
+ "https://x.com/ernietedeschi/status/2126761033972727947": {
+  "file": "x-tedeschi-bf-article.txt"
+ },
+ "https://www.a16z.news/p/charts-of-the-week-situation-monitoring": {
+  "file": "a16z-charts-situation.txt"
+ },
+ "https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/": {
+  "file": "ppcland-stripe-link-bf.txt"
+ },
+ "https://futurism.com/artificial-intelligence/ai-agents-black-friday": {
+  "file": "futurism-agents-bf.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm": {
+  "file": "c3ai-sec-ex991.txt"
+ },
+ "https://www.thestar.com.my/tech/tech-news/2026/12/03/c3ai-withdraws-full-year-forecast-as-it-shifts-to-new-c3-code-business-model": {
+  "file": "c3ai-thestar.txt"
+ },
+ "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/": {
+  "file": "c3ai-fool.txt"
+ },
+ "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/": {
+  "file": "fortune-huang-trillion.txt"
+ },
+ "https://verdict.co.uk/nvidia-brings-back-jensen-huang-ceo": {
+  "file": "verdict-huang-back.txt"
+ },
+ "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director": {
+  "file": "nvidia-reinstates-huang.txt"
+ },
+ "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html": {
+  "file": "cnbc-openai-q4-target.txt"
+ },
+ "https://cryptobriefing.com/neocloud-stocks-slide-openai-revenue-miss/": {
+  "file": "cryptobriefing-neocloud-slide.txt"
+ },
+ "https://openai.com/business/customer-stories/sierra-internal-ai-codex": {
+  "file": "openai-sierra-codex.txt"
+ },
+ "https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform": {
+  "file": "pivotnews-sierra-access.txt"
+ },
+ "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/": {
+  "file": "google-gemini4-live.txt"
+ },
+ "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/": {
+  "file": "ppcland-gemini4-live.txt"
+ },
+ "https://deepmind.google/models/model-cards/gemini-4-audio": {
+  "file": "deepmind-gemini4-audio-card.txt"
+ },
+ "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130": {
+  "file": "mit-news-ai-human-team.txt"
+ },
+ "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions": {
+  "file": "pulse2-mit-ai-assistance.txt"
+ },
+ "https://arxiv.org/abs/2611.05870": {
+  "file": "arxiv-2611-05870-abs.txt"
+ },
+ "https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/": {
+  "file": "sf-q2-fy27-release.txt"
+ },
+ "https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar": {
+  "file": "constellationr-sf-q3.txt"
+ },
+ "https://tbreak.com/amazon-ergo-open-weight-ai-model-trainium3sr/": {
+  "file": "tbreak-ergo.txt"
+ },
+ "https://stockanalysis.com/news/nvidia-record-one-day-market-value-gain/": {
+  "file": "stockanalysis-nvda-record-gain.txt"
+ },
+ "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement": {
+  "file": "siliconreview-huang-reinstated.txt"
+ },
+ "https://www.constellationr.com/insights/news/jensen-huang-returns-nvidia-ceo": {
+  "unreadable": "HTTP 403, access refused; no verbatim text"
+ },
+ "https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-pe": {
+  "unreadable": "HTTP 404, page not found"
+ }
+}

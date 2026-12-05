@@ -1,0 +1,11 @@
+URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+Title: Introducing Gemini 4 Live and Gemini 4 Live Translate
+Authors: Bo Li (Principal Research Scientist) and Evan Crew (Member of Technical Staff, on behalf of the Gemini Audio Team). Date: December 2, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"Cuts time to first audio by over 3x compared to Gemini 3.8 Live."
+"cutting initial latency down to 0.39 seconds" (previous generation over one second)
+"Cuts initial live translation start time nearly in half across more than 70 languages."
+"S2S AutoMQM scores translation accuracy and fluency."
+developers can "adjust their thinking levels to match the situation."
+"imperceptible SynthID watermark so AI-generated speech stays detectable"
+Not on the page: pricing; any mention of ElevenLabs or OpenAI.

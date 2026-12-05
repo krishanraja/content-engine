@@ -1,0 +1,199 @@
+Restaurant Reservation Fraud: What You Can Do | Join Resy
+Skip to content
+Tock is now part of the Resy network.
+Learn more
+Sign In
+Support
+Make a Resy
+English
+English (Canada)
+Français (Canada)
+Solutions
+Run your business
+Essential tools for hospitality
+Go beyond reservations
+Experiences & events
+Drive demand
+How we help to keep seats filled year-round
+Personalize hospitality
+Know your guests to grow your business
+Make data-driven decisions
+Guest data & reporting tools
+Get discovered
+High-value Amex
+®
+Card Members & marketing
+Protect your business
+Security & safeguards
+Unlock partner discounts
+Exclusive perks from Resy and Amex
+Build a stronger industry
+Our commitment to you—and to the industry
+Business Type
+Restaurants & bars
+Wineries
+Hotels
+Hospitality groups
+Integrations
+Resources
+On The House
+Resy's industry blog
+In the news
+Announcements, updates, & press releases
+Help desk: Resy
+Resources for Platform & Platform 360 plans
+Help desk: Resy powered by Tock
+Resources for Essential & Premium plans
+Pricing
+Book a demo
+Menu
+Back to resources
+What Restaurant Operators Wish You Knew About Reservation Fraud
+By
+Coralie Kwok
+•
+4 min read
+Demand & Discovery
+Quick Answers
+Reservations made by bots or third-party sellers may lead to no-shows and cancellations, which can result in lost revenue for restaurants.
+Resy
+’
+s
+Platform Security can help combat reservation fraud with tools that actively
+monitor
+and flag platform misuse and
+cancel
+reservations that violate its guidelines.
+Resy
+’
+s
+platform also works to
+identify
+profiles that have been flagged by other restaurant
+s
+and
+deactivates
+accounts that violate the Terms of Service.
+To address reservation fraud, some businesses have started to implement a booking
+fee, or
+limit the
+amount
+of reservations an account can make in a week.
+In
+2024
+, reservation fraud
+became
+a
+buzzy topic of discussion for the industry
+. Reservations made by bots and unauthorized third-party resellers can often turn into no-shows and late cancellations, resulting in lost revenue for restaurants. Resy data has found that no-show rates for bots and brokers are four times that of the general population of Resy users. Late cancellations, defined as cancellations that occur within 24 hours of the reservation date and time, are two times higher amongst the bot and broker population than regular users
+1
+.
+Restaurants’ profit margins are razor thin. This means every empty table created by reservation fraud can have a huge impact on these small businesses, many of whom are already struggling to stay afloat in their communities amongst an increasingly challenging landscape for restaurant operators.
+The unauthorized resale of reservations has not only affected businesses but has also caused frustration among diners competing with automated bots.
+In
+2024
+, New York became the first state in the nation to pass legislation intending to combat this problem with the
+Restaurant Reservation Anti-Piracy Act
+. Resy publicly supported
+the
+bill in collaboration with more than a dozen of their New York City restaurant partners by
+sending a letter to the bill’s sponsors
+.
+In addition to advocacy efforts,
+Resy’s Platform Security
+combats reservation fraud through tools that actively identify platform misuse and fraudulent behaviors that violate the
+Terms of Service
+. When misuse is detected, Resytakes measures including deactivating accounts and canceling reservations of users that violate these guidelines. You can learn more at the newly launched
+Resy Security Center
+.
+To shed light on this issue, two prominent restaurateurs from New York City—Faye Chen of Double Chicken Please and Sean Feeney of
+Lilia
+,
+Misi
+,
+Misipasta
+,
+Fini Pizza
+, Red Hook Tavern
+—shared their thoughts on reservation fraud, how their businesses have been affected, the steps they’re taking to mitigate negative impacts, and what they wish diners knew about the challenges restaurants face regarding reservation resale and fraud.
+(Quotes have been edited for length and clarity.)
+How Have Bots and Reservation Resale Platforms Impacted Your Business?
+Faye Chen (Co-Founder of  Double Chicken Please
+): Reservation fraud causes unfair stress on our staff
+, especially our host who has to deal with fake reservations booked by bots.
+Sean Feeney (Co-Founder of Lilia, Misi, Misipasta, Fini Pizza, & Red Hook Tavern)
+: We try to learn about every diner who comes to our restaurants, but with third-party resale platforms, names and phones aren’t correct. It prevents us from delivering the best hospitality possible.
+Courtesy of Misipasta.
+What Actions Have You Taken to Help Mitigate Reservation Fraud?
+Chen:
+We work with Resy to monitor, identify, and cancel reservations made by bots. Recently, we’ve updated our booking policy. We’ve introduced a $2.50 booking fee per person to ensure real people are making the reservations, as bots typically do not have real contact details or valid credit card information. We also check IDs at the door to verify the person who made the reservation matches the name. With bots, we had instances where one account would have multiple reservations in the same week. Now, we don’t allow multiple reservations to be held by a single guest within a specific time period. This has enabled us to see a drop in fraudulent reservations.
+Feeney:
+We are in a fortunate position where our restaurants are in high demand, and we’ve relied on Resy’s partnership to mitigate third-party resale. The Resy Team has been pros since day one with open lines of communication. We have definitely noticed a decrease in reservations made by bots.
+Our goal is to create a booking environment that works for everyone—our business and our customers.
+— Faye Chen, Co-Founder, Double Chicken Please
+What Else Do You Wish Diners Knew About Third-Party Resale Platforms?
+Chen:
+I hope guests will not go through the bots and understand why we don’t honor reservations from these platforms.
+Our goal is to create a booking environment that works for everyone—our business and our customers.
+With the introduction of the booking fee, we’re trying to level the playing field.
+Feeney:
+With Resy’s support, we try to understand which reservations are potentially booked through bots so that we can give it away to someone on our Notify list. I believe that’s the fairest way for people to dine at our restaurant. Third-party reservation resale platforms take fees that don’t benefit the restaurant.
+With regards to those who want to come visit our locations, we don’t play favorites. Everybody should be welcomed and feel like they’re one of us when they walk into our restaurants.
+Resy offers a variety of restaurant-approved options for diners to snag a reservation and visit buzzy spots:
+Face-to-face interactions can go a long way. Guests who stop by early in the night can add their name to a digital waitlist, where hosts can send them a text directly from
+Resy
+when their table is ready.
+Resy’s Notify feature
+allows potential diners to add themselves to a waitlist for a future date, and they can receive an automated notification from the Resy app when a spot becomes available.
+Resy’s ongoing editorial series The
+One Who Keeps the Book
+aims to demystify the booking process for in-demand tables. By interviewing hosts, maître d’s, and general managers, The One Who Keeps the Book gets the secret tips, tricks and shortcuts for obtaining reservations directly from the source.
+Restaurant enthusiasts can use these methods to successfully book in-demand tables without hurting the small businesses that they value.
+Based on Resy’s reservation data from April 1, 2024 – October 23, 2024.
+More resources
+Get the most out of the Resy and Toast integration
+Read more
+Get the most out of the Resy and Toast integration – Webinar Recording
+Read more
+8 Operator Tips on Holiday Events That Drive Business
+Read more
+On The House in your inbox
+Industry stories, insights, resources, and more.
+Stay in the know with On the House.
+Loading form…
+Opinions and views in articles shared on Resy are presented for the purpose of discussion and commentary on topics of interest in the restaurant industry; they should not be viewed as substitutes for advice given by professionally engaged business consultants and advisors.
+Log in to Resy OS
+Log in to Tock Dashboard
+Platform
+Run your business
+Go beyond reservations
+Drive demand
+Personalize hospitality
+Make data-driven decisions
+Get discovered
+Protect your business
+Unlock partner discounts
+Build a stronger industry
+Business types
+Restaurants & bars
+Wineries
+Hotels
+Hospitality groups
+Resources
+On The House
+In the news
+Help desk: Resy
+Help desk: Resy powered by Tock
+Integrations
+Pricing
+© 2020 -
+2026
+Resy Network, Inc.
+Resy Privacy Policy
+Tock Privacy Policy
+Resy Merchant Terms of Service
+Tock Merchant Terms of Service
+Accessibility Statement
+Cookie Policy
+Visit Resy.com
+Made with ❤️ in NYC + CHI

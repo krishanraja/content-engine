@@ -1,0 +1,104 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Google make its new voice model start answering in 0.39 seconds?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does the pause before a spoken reply matter enough to cut it by over three times?",
+      "answer": "Google says voice agents have had to choose: fast models fail on hard requests, and smarter ones leave callers sitting in silence or hearing fillers while they look things up. The gap before the first sound of the answer is the silence a caller hears on a phone line.",
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "domain": "blog.google",
+          "date": "2026-12-02",
+          "quote": "Voice agents usually force a tradeoff. Fast models struggle with complex requests, while smarter models leave callers waiting in awkward silence"
+        },
+        {
+          "url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/",
+          "domain": "ppc.land",
+          "date": "2026-12-03",
+          "quote": "On a phone line, that gap is the silence a caller sits through before the agent responds."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 3x figure and the 0.39 seconds are Google's own measurements; neither source reports an outside test of them. ppc.land repeats Google's numbers with attribution."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can Gemini 4 Live be quick without dropping the harder work Google says slow models were needed for?",
+      "answer": "Two changes, as Google describes them. Developers set a thinking level per turn, so simple turns stay fast and hard ones get more processing. And when a request needs several tool calls, the model speaks to the user at once and does the work in parallel instead of going quiet.",
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "domain": "blog.google",
+          "date": "2026-12-02",
+          "quote": "When a request requires multi-step tool calls behind the scenes, the model acknowledges the user right away and keeps the conversation moving more naturally while completing the work in parallel."
+        },
+        {
+          "url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/",
+          "domain": "ppc.land",
+          "date": "2026-12-03",
+          "quote": "Google says thinking levels are adjustable, so simple turns stay quick while harder requests get more processing time, and a high thinking level is available as an option."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The reasoning claim rests on one benchmark Google cites, Tau Voice v2 (79.6% against 65.1%). ppc.land notes that in the video benchmarks Google took competitor scores from papers and blog posts rather than running them itself, and that the post's charts name no competitors."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Google want voice agents that are both fast and able to finish multi-step tasks?",
+      "answer": "The sources point to businesses that answer calls with AI. Google names telephony platforms that connect the model to phone lines and offers cloned brand voices. ppc.land frames this as a contest between speech engines, citing Yelp's move to OpenAI. Google's post itself does not mention competitors.",
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "domain": "blog.google",
+          "date": "2026-12-02",
+          "quote": "real-time voice and telephony platforms — including LiveKit, Agora, and Stream — make it straightforward to connect low-latency voice agents and live speech translation to existing phone lines, web apps, and live video streams."
+        },
+        {
+          "url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/",
+          "domain": "ppc.land",
+          "date": "2026-12-03",
+          "quote": "Businesses that answer calls with AI, from restaurant booking lines to support desks, now choose between competing speech engines."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The business offer is incomplete: ppc.land found no published developer price for Gemini 4 Live, and Gemini for business access is \"coming soon\" for both models. The same release also goes to consumer products (Gemini app, Search Live, Translate, Meet, eyewear), so phone agents are one audience among several, not the stated sole reason."
+      },
+      "mechanism_type": "the market",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did time to first audio fall by over three times: what changed inside the model?",
+      "answer": "Nothing read answers this. The model card says the audio models are built mainly on Gemini 3 Pro with capabilities from the faster Gemini 4 Hydrogen, and points elsewhere for architecture. No source says which change produced the latency cut.",
+      "evidence": [
+        {
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio",
+          "domain": "deepmind.google",
+          "date": "2026-12-02",
+          "quote": "Gemini 4 Audio models are primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen. For more information about the model architecture, see the Gemini 3 Pro model card and the Gemini 4 Hydrogen model card."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the Google post, the ppc.land article and the Gemini 4 Audio model card (letsdatascience.com was unreadable)"
+      },
+      "mechanism_type": "the model",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows Google cut the pause because silence is what callers hear, and it claims to keep hard tasks by letting the model speak first and work in parallel, with adjustable thinking. The pull of businesses running phone agents is pointed to, not stated, and what made the model faster underneath is not disclosed in anything read.",
+    "open_question": "If a voice agent now says something within 0.39 seconds while it is still doing the work, how would a caller tell a fast answer from a fast acknowledgement?"
+  }
+}

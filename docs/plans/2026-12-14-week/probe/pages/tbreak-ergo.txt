@@ -1,0 +1,115 @@
+Amazon Ergo: open-weight AI model and Trainium3SR chip
+Skip to content
+tbreak.
+Search tbreak
+Enter to search — Esc to close
+TechAIPhonesAppsComputersAudioWearablesLaptopsSecurityComponentsPC
+GamingPlayStationPCXboxIndustryNintendoMobile GamingAIEsportsEventsAccessories
+EntertainmentCinemaNetflixDisney+Prime VideoApple TVOSN+EventsComics & BooksAIBollywood
+BusinessAIIndustryFintechTelecomFundingGovernmentSecurityAppsEventsPhones
+LifestyleEventsFoodPlacesTravelStyleCinemaHomeMusicSocial MediaWearables
+MobilityCarsEVsAIAutonomousEventsGovernmentAppsPhones
+Instagram
+YouTube
+TikTok
+X
+Facebook
+LinkedIn
+Tech/AI/Events
+Amazon launches Ergo, an open-weight AI model for coding, and a new chip to run it faster
+Amazon Ergo is an open-weight AI model for coding and agents. Bedrock pricing starts at US$1 (about AED 3.67) per million input tokens.
+Abbas Jaffar Ali
+Dec 1, 2026
+Updated Dec 2, 2026, 1:02 am
+Key Takeaways
+Amazon’s Ergo is an open-weight model for software engineering and AI agents, with weights offered under a free licence that permits commercial use.
+Bedrock pricing is US$1 per million input tokens and US$3 per million output tokens (about AED 3.67 and AED 11). AWS does not list UAE or Saudi regions for sending Ergo requests.
+Amazon's tests put it ahead of other open-weight models on its internal benchmark, but behind the newest closed models from Anthropic and OpenAI.
+Amazon says Ergo’s Turbo mode reaches up to 2,200 output tokens per second on Trainium3SR in limited preview. Trainium4 is due in the second half of 2027.
+Change language to
+English
+Español
+Русский
+中文
+العربية
+0:00
+Amazon launched Ergo, an open-weight AI model built for software engineering and AI agents, at AWS re:Invent in Las Vegas on Tuesday. It also unveiled Trainium3SR, a new chip that helps Ergo generate responses faster in a limited-preview Turbo mode.
+Ergo is available on Amazon Bedrock through supported cross-region configurations. The UAE and Saudi Arabia are not listed as supported regions for sending Ergo requests. Amazon says the weights are also available to download from Hugging Face. The free licence permits self-hosting, fine-tuning, modification, redistribution and commercial use, subject to Amazon’s acceptable use policy.
+Subscribe to our Newsletters for more Tech Stories
+Website
+Subscribe
+Found us on Google? Add tbreak as a preferred source to see more of our stories in Top Stories.
+A large model priced below closed rivals
+Ergo is a mixture-of-experts model with 1.1 trillion parameters, of which 55 billion are used for each token it processes. That design lets a very large model respond quickly, because only a fraction of it does the work each time. It accepts up to one million tokens of context and can produce up to 128,000 in a single response. Amazon says it built the infrastructure behind the model in 11 months, pretraining it on GPU clusters on AWS before further training on a mix of chips that included its own Trainium.
+Live coverageAWS re:Invent 2026
+All AWS re:Invent 2026 coverage →
+1 day agoAWS is fine with you running your data on a laptop instead of its cloud2 days agoInsta360’s Moments Pro turns hours of footage into a finished video in under a minute, AWS says2 days agoA startup is using dishes of 100,000 rat neurons to make AI video run faster
+On Bedrock, Ergo costs US$1 per million input tokens and US$3 per million output tokens, equivalent to about AED 3.67 and AED 11 respectively. Peter DeSantis, the AWS senior vice president who leads its AI model and chip teams, said on stage that this is not introductory or promotional pricing. Amazon says Ergo generates more than 400 output tokens a second, more than twice the speed of comparable models. Prompts and outputs are not stored or used for training. The model also works inside coding tools including Claude Code, Codex, OpenCode and Amazon’s own Kiro.
+How it compares with other models
+Amazon’s published results place Ergo first among American open-weight models on all seven coding benchmarks it reports, and first or second among every open-weight model it tested. Its closest rival is Kimi K3.1 Pro from China’s Moonshot AI, which leads on several public tests, including DeepSWE, where it scores 77.9 to Ergo’s 74.2. On Amazon’s internal software engineering benchmark, Ergo scores 65.4 against Kimi’s 58.6 and completes each task about 50% faster at roughly 10% lower cost.
+The same internal benchmark shows the distance to the newest closed models. Anthropic’s Claude Opus 5.5 scores 85.3 and OpenAI’s GPT-6 Astra 80.8, while Ergo is ahead of the previous generation, GPT-5.5 and Opus 4.8. DeSantis acknowledged the gap in the keynote, saying Ergo is “not quite as good as the latest generation closed-weight models, but it’s close”. Amazon ran the internal benchmark and most of the public tests itself, though some figures, including Ergo’s AutomationBench-AA score, come from independent leaderboards. On the per-task results from those internal tests, DeSantis said Ergo finishes work 3.5 times faster than Opus 5.5 at a tenth of the cost, a figure AWS repeats in its own summary.
+Trainium3SR splits the work between two chips
+A model answers in two phases. It first reads the whole prompt, which demands raw computing power, and then generates its response one token at a time, which depends on how quickly the chip can read the model’s weights from memory. Trainium3SR is a system that gives each phase its own chip. Amazon’s existing Trainium3 handles the reading, and a new chip built around SRAM, a type of memory located on the chip itself, handles part of the work of generating the response.
+Running across both, Ergo reaches up to 2,200 tokens a second in a Turbo mode, nearly five times its standard speed. Trainium3SR and Turbo mode are in limited preview, and Turbo pricing has not been announced. Amazon says it will optimise more Bedrock models for the system over time, including those from partners.
+Amazon also updated its targets for Trainium4, due in the second half of 2027. The chip is now on track for 10 times the compute of Trainium3, up from a goal of at least six times when it was announced a year ago, with five times the memory bandwidth and twice the memory capacity. The company’s custom chip business, which also includes Graviton processors and Nitro networking cards, passed an annual revenue run rate of AED 92 billion ($25 billion) in the second quarter of 2026.
+An American open-weight option
+The timing is tied to policy as well as competition. CNBC reports that businesses face a possible requirement for a US licence to use Chinese open models, which would leave many of them looking for an alternative. Ron Diamant, a vice president in Amazon’s chips division, said the company wanted to fill the gap for a major American open-weight model.
+Companies that download and host Ergo themselves are responsible for securing their own deployments, Amazon notes. It describes the model as a first step and says it is training larger ones.
+tbreak is attending AWS re:Invent in Las Vegas as a guest of AWS.
+Written by
+Abbas Jaffar Ali
+Abbas has been covering tech for more than two decades- before phones became smart or clouds stored data. He brought publications like CNET, TechRadar and IGN to the Middle East.
+From computers to mobile phones and watches, Abbas is always interested in tech that is smarter and smaller because he believes that tech shouldn’t be something that gets added to your life- rather, it should add to your life.
+You may also like
+The Witcher 4 looks set to return to The Game Awards
+Dec 4, 2026
+AMD is putting servers first as the RAM shortage hits PCs
+Dec 4, 2026
+AWS is fine with you running your data on a laptop instead of its cloud
+Dec 4, 2026
+ChatGPT’s Dots agents are now in its $20 Plus plan
+Dec 4, 2026
+Insta360’s Moments Pro turns hours of footage into a finished video in under a minute, AWS says
+Dec 4, 2026
+Dubai’s Christmas markets 2026: three to visit, from free entry
+Dec 3, 2026
+A startup is using dishes of 100,000 rat neurons to make AI video run faster
+Dec 3, 2026
+Odyssey says its AI model learned to drive on Indian roads with one researcher and 25 hours of examples
+Dec 3, 2026
+AWS says it adds more than 20 data centres in a typical week. Here’s how it builds them
+Dec 3, 2026
+More in Tech
+PC prices are set to jump 34.8% this quarter as memory runs short
+Dec 5, 2026
+Grand Theft Auto VI music gets a live show at The Game Awards
+Dec 5, 2026
+You can now try Android 18 on a Pixel 7 or newer
+Dec 5, 2026
+ASUS brings two dual-screen laptops and the ROG Xbox Ally to GITEX
+Dec 5, 2026
+AMD is working on its own DLSS5 tech, reports say
+Dec 5, 2026
+OpenAI’s revenue reportedly stalls nearly 20% below target
+Dec 4, 2026
+Citi, Standard Chartered and DBS chiefs will speak in Abu Dhabi
+Dec 4, 2026
+Justin Bieber’s Skylrk is launching $25 wired earbuds
+Dec 4, 2026
+WhatsApp groups can now include Balsio users in Europe
+Dec 4, 2026
+UAE tech, gaming and entertainment — trusted for 25 years. Independent reviews, buying guides built for the region, and the news that actually matters.
+© Tbreak Internet Content Provider. All Rights Reserved.
+Sections
+News
+Reviews
+Features
+Deals
+Guides
+Company
+About
+Contact
+Editorial Policy
+Advertise
+Privacy
+Terms

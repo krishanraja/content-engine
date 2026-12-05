@@ -1,0 +1,11 @@
+URL: https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell
+Fetched: 2026-12-05 via WebFetch (extracts)
+Date: November 28, 2026. Author: Dwayne Cubbins
+
+Exact quotes:
+"days after Meta rolled out its Muse AI agent in the UK."
+"venues are getting calls, emails and app bookings from bots, days after Meta rolled out its Muse AI agent in the UK."
+Dave Strauss, co-owner of Bouchon Racine, "recently answered a call from a voice that sounded human but felt slightly off."
+"Strauss argued with it, told it never to call again, and said he would ditch online booking if he could."
+"Restaurant owners in the UK are running out of patience with AI agents, and some are going back to the telephone to keep AI booking bots at bay."
+"According to a report from The Guardian."

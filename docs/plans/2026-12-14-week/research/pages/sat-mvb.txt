@@ -1,0 +1,12 @@
+Source: https://claude.com/customers/mvb-bank (Anthropic customer story; page shows no date, footer (c) 2026)
+First report dating it: Superpower Daily, 3 Dec 2026, https://superpowerdaily.com/posts/mvb-bank-says-its-digital-workers-save-87-000-hours-a-year
+Fetched 2026-12-05 via WebFetch (extract; the tool would not return the page verbatim).
+Headline: "MVB Bank gives its teams 87,000 hours back with Claude"
+Financial services; small company; Claude Platform; North America. Founded 1999.
+87,000 annualised hours saved across 37 digital workers, 30 built on Claude.
+A loan operations task cut from 6 hours to 30 minutes, with human review and 99% accuracy.
+Process improvement reviews cut from 40 hours to 2. More than 130 identified use cases.
+Joel Hawks, SVP of AI, Automation and Data: "Claude handles natural language remarkably well, far better than the other models we tested"
+Mike Giorgio, COO and CIO: "We think like a technology company that happens to be a bank"
+Image: https://assets.claude.com/503f258b3e2e47c6b75955bde8c57aa6894bba9e.png (MVB Bank logo)
+Caveat: figures are bank-reported and published by its AI supplier; 87,000 is an annualised projection.

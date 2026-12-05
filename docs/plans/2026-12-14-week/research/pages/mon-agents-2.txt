@@ -1,0 +1,9 @@
+URL: https://www.a16z.news/p/charts-of-the-week-situation-monitoring
+Outlet: a16z (Andreessen Horowitz) on Substack. Date: Dec 04, 2026. Author: Moses Sternstein
+Headline: Charts of the Week: Situation Monitoring Is So Back
+Verbatim excerpts:
+"It's holiday gift season, so ecomm, but especially agentic ecomm, continues to be all the rage."
+"According to Stripe's Link payment data, Black Friday experienced a surge in agentic shopping activity:"
+"To quote Stripe Chief Economist, Ernie Tedeschi, on Black Friday, relative to the week prior:"
+"Agentic spend nearly doubled (+95%)"
+"These are relative changes, of course, and not absolute numbers,"

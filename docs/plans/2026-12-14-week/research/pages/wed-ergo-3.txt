@@ -1,0 +1,6 @@
+URL: https://thenextweb.com/news/amazon-ergo-open-weight-model-trainium
+Title: Amazon releases Ergo, a free 1.1 trillion-parameter open-weight model
+Author: Ana Maria Constantin. Date: December 2, 2026
+(Extraction returned by WebFetch; quoted line verbatim, the rest as returned.)
+Ergo has 1.1 trillion parameters in total, but only about 55 billion are active per token. Reads up to 1M tokens at once. On Amazon Bedrock, $1 per million input tokens and $3 per million output tokens. More than 400 output tokens per second on Trainium3; turbo mode up to 2,200 tokens per second on Trainium3SR, which pairs Trainium3 with SRAM-based chips.
+Matt Wood: "Co-developing the model with the chips turned out to be the key to drive down cost and to drive up speed."

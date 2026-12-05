@@ -1,0 +1,10 @@
+URL: https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html
+Outlet: CNBC. Date: Tuesday, December 1, 2026, 12:45 PM EST. Author: Jordan Novet
+Headline: Amazon releases open-weight AI model as potential China crackdown looms
+Verbatim excerpts:
+"Amazon is releasing an open-weight model called Ergo that can run in its cloud or in other computing environments."
+"On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens"
+"undercutting many other models, according to a blog post and Amazon's price list."
+"Amazon will provide Ergo through Bedrock on its Trainium3 AI chips"
+"Amazon is also testing a high-speed option for Ergo that pairs Trainium3 with a new second chip"
+"Customers worry that new rules could block the use of models from China or require disclosure"

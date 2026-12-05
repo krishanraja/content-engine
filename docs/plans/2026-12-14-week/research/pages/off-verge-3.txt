@@ -1,0 +1,6 @@
+URL: https://aichief.com/news/my-ai-shopping-agent-failed-me-on-black-friday/ (second read; The Verge text as reposted)
+Fetched: 2026-12-05 via WebFetch (extracts)
+"orders from agents using Link, a digital wallet developed by Stripe, spent just $20 million between Friday and Monday" (sentence credits The New York Times)
+"Adobeestimatesthat consumers spent $48.6 billion online between Thanksgiving and Cyber Monday," (spacing as returned)
+"We don't know how many people purchased via an agent over Black Friday and Cyber Monday,"
+"Muse asked me for a verification code multiple times, then a delivery phone number"

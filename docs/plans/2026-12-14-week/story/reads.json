@@ -1,0 +1,395 @@
+{
+ "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#5750b50178cd": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#10c598a56268": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#04a30f3460f1": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#ba5de471ae2c": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#d5c1c2c05968": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#3f2c3d01503a": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#809eeec3398d": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#dd5212a5b869": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#a47aeacec6d5": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#a51316e8279a": null,
+   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#1d87b7236dff": null
+  }
+ },
+ "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#84ba818184d6": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#16581ce24e13": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#157aed2e489e": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#e9873d87a5a1": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#b30c5825266e": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#5178b1a09461": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#066488d714b0": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#0c2e5c8c8693": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#68d5e421dc83": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#6c0f6d13977d": null,
+   "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#870f2f185bb2": null
+  }
+ },
+ "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#0ed0fd922491": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#4776aec08f73": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#f70ae64127db": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#61b26aef0c0b": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#3e7dba2b13d7": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#93383660641f": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#09dc35441a1c": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#c68cb2b69673": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#6fddff8ececb": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#7ddbba40ed5f": null,
+   "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#21b6dc870d83": null
+  }
+ },
+ "tue/aishoppers": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/aishoppers#70846e29660f": null,
+   "tue/aishoppers#0e9d06ea7f7e": null,
+   "tue/aishoppers#eb9fa97a7f36": null,
+   "tue/aishoppers#5554c51018b3": null,
+   "tue/aishoppers#13ac0c7b2162": null
+  }
+ },
+ "tue/dotsplus": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/dotsplus#243e7422b2ed": null,
+   "tue/dotsplus#c794d1777c43": null,
+   "tue/dotsplus#9beccd05d4b0": null,
+   "tue/dotsplus#c5c77723fa79": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/dotsplus#62a850a40e7d": null
+  }
+ },
+ "tue/cioroi": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/cioroi#076e4408731f": null,
+   "tue/cioroi#f53c7ff705ab": null,
+   "tue/cioroi#dfcc53388ae9": null,
+   "tue/cioroi#4012c93a35b0": null,
+   "tue/cioroi#e346321515fd": null
+  }
+ },
+ "tue/awsquick": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/awsquick#c04c901efbc9": null,
+   "tue/awsquick#d1566111da2a": null,
+   "tue/awsquick#3c9b59504dff": null,
+   "tue/awsquick#99185f1e4ddf": null,
+   "tue/awsquick#f537b5bf23f1": null
+  }
+ },
+ "tue/c3code": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/c3code#7ba459bb4637": null,
+   "tue/c3code#2a1c5cd22fb4": null,
+   "tue/c3code#f90a9532a71c": null,
+   "tue/c3code#a9a6d264a426": null,
+   "tue/c3code#1062a9630d98": null
+  }
+ },
+ "tue/fiftybillion": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "incongruity",
+    "understatement"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {
+   "tue/fiftybillion#6819837edcce": null,
+   "tue/fiftybillion#3c8ddce63f76": null,
+   "tue/fiftybillion#a8129ca3c665": null,
+   "tue/fiftybillion#6a7277bdc357": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "tue/fiftybillion#bf79ee174720": null
+  }
+ },
+ "tue/tplexpecting": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tplexpecting#68200f3803f4": null,
+   "tue/tplexpecting#928cffb16cb4": null
+  }
+ },
+ "tue/tpllaugh": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tpllaugh#f4989a0c9456": null,
+   "tue/tpllaugh#704451ac23c1": null
+  }
+ },
+ "tue/tpltverror": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "tue/tpltverror#600431ce7020": null,
+   "tue/tpltverror#f23d4b29406b": null
+  }
+ },
+ "thu/aiinbox": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/aiinbox#a1b586f089df": null,
+   "thu/aiinbox#b96c6d618a62": null,
+   "thu/aiinbox#af7e2ea6badc": null,
+   "thu/aiinbox#ebe2999e0df2": null,
+   "thu/aiinbox#5d11bb02d01d": null
+  }
+ },
+ "thu/claudethreads": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {
+   "thu/claudethreads#65b6fbe57f52": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "thu/claudethreads#d5c9f366bca7": null,
+   "thu/claudethreads#442ea366db56": null,
+   "thu/claudethreads#3f12266b6f58": null,
+   "thu/claudethreads#d24a9490f780": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   }
+  }
+ },
+ "thu/gemlive": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/gemlive#a86eb1db5bc4": {
+    "comic_reading": "supported",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "incongruity",
+     "exaggeration"
+    ],
+    "target": [
+     "situation"
+    ]
+   },
+   "thu/gemlive#ba40971b19e3": null,
+   "thu/gemlive#d6dafd358eaa": null,
+   "thu/gemlive#29582fef64eb": null,
+   "thu/gemlive#11a8ddf27924": null
+  }
+ },
+ "thu/qwenfree": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/qwenfree#645677b4df2c": null,
+   "thu/qwenfree#24867c3e96f2": null,
+   "thu/qwenfree#924db3e945a4": null,
+   "thu/qwenfree#f501a22d99af": null,
+   "thu/qwenfree#b418e32c5e62": null
+  }
+ },
+ "thu/workunits": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/workunits#707e8ebf4f24": null,
+   "thu/workunits#2cc20daa7d06": {
+    "comic_reading": "supported",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "irony"
+    ],
+    "target": [
+     "institution"
+    ]
+   },
+   "thu/workunits#72f0031f766d": {
+    "comic_reading": "supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [
+     "irony",
+     "self_defeating_logic"
+    ],
+    "target": [
+     "institution"
+    ]
+   },
+   "thu/workunits#3dfdb8e546c8": null,
+   "thu/workunits#561457e2c933": null
+  }
+ },
+ "thu/talkcosts": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "thu/talkcosts#33da560b2916": null,
+   "thu/talkcosts#1492608bc6e0": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [
+     "personification"
+    ],
+    "target": [
+     "situation"
+    ]
+   },
+   "thu/talkcosts#54de2ac0a051": null,
+   "thu/talkcosts#690d88d2ecff": null,
+   "thu/talkcosts#00eda349302a": null
+  }
+ },
+ "thu/tpldogzen": {
+  "fact": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "personification",
+    "incongruity"
+   ],
+   "target": [
+    "behaviour"
+   ]
+  },
+  "line": null,
+  "angles": {
+   "thu/tpldogzen#1988cc7c344e": null,
+   "thu/tpldogzen#0c590682136f": null
+  }
+ },
+ "thu/tplwaiting": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {
+   "thu/tplwaiting#03aa8f1732f1": null,
+   "thu/tplwaiting#5c2c4d45670d": null
+  }
+ },
+ "sat/goodnews": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/goodnews#a9c7b4f21463": null,
+   "sat/goodnews#32f29ce8fd18": null
+  }
+ },
+ "sat/timeback": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/timeback#27eeccfe8609": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "sat/timeback#d58d4074d15f": null
+  }
+ },
+ "sat/smallteams": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {
+   "sat/smallteams#1ba067956c79": null,
+   "sat/smallteams#c630de34847c": null
+  }
+ },
+ "sat/measured": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/measured#bee0167b3fa1": null,
+   "sat/measured#e28a5e9a436e": null
+  }
+ },
+ "sat/unlikely": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "sat/unlikely#79495d99fc05": null,
+   "sat/unlikely#7945b83e9252": {
+    "comic_reading": "ambiguous",
+    "attempted": true,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   }
+  }
+ }
+}

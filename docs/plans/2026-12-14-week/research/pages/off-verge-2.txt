@@ -1,0 +1,8 @@
+URL: https://aiweekly.co/alerts/meta-muse-burns-16-minutes-on-failed-walmart-black-friday-buy
+Fetched: 2026-12-05 via WebFetch (extracts)
+Date: December 3, 2026. Source credited: The Verge
+
+Exact quotes:
+"Meta's Muse shopping agent spent 16 minutes trying to check out a single gift on Walmart during Black Friday, then failed."
+"Walmart would not accept an order for Apple devices placed through the agent"
+"Sato's own manual Walmart orders were later canceled over quantity limits."

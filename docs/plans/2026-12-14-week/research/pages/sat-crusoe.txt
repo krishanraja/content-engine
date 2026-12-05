@@ -1,0 +1,11 @@
+Source: https://crusoe.ai/resources/newsroom/crusoe-waabi-autonomous-trucking-partnership (Crusoe newsroom, 2 Dec 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "Crusoe and Waabi partner, tapping AI-powered autonomous trucks to accelerate buildout of AI factories"
+"Waabi's autonomous trucks are now delivering cement for Crusoe's AI data center construction in West Texas"
+Routine long-haul shipments between Dallas and Crusoe's West Texas site, carried by Detmar Logistics (200 trucks, 600+ trailers).
+"Every gigawatt of data center capacity built means 100,000 truckloads"
+Lior Ron, COO, Waabi: "Our partnership with Crusoe marks the first use of autonomous trucks to support AI data center construction"
+Matt Detmar, Founder and CEO, Detmar Logistics: "Running autonomous trucks alongside our drivers adds capacity on the long lanes into the Texas Panhandle"
+"Crusoe's project shows what autonomous trucking can do on real commercial routes today"
+Image: https://cdn.prod.website-files.com/6863cc86499b79ce3ab28f8b/6b0635f3b7dd0cafec90609e_Crusoe%20Waabi%20(2).jpg
+Caveat: no operational performance data published; "first" is Waabi's own claim.

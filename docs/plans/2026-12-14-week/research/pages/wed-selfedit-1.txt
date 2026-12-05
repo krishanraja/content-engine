@@ -1,0 +1,7 @@
+URL: https://venturebeat.com/orchestration/researchers-introduce-self-harness-a-framework-that-lets-ai-agents-rewrite-their-own-rules-boosting-performance-up-to-60
+Title: Researchers introduce Self-Harness, a framework that lets AI agents rewrite their own rules, boosting performance up to 60%
+Author: Ben Dickson. Date: June 22, 2026 (OUTSIDE the 21 Nov to 5 Dec window; read only while searching for candidate 7)
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"runs a set of tasks, producing execution traces with verifiable outcomes."
+"an edit is promoted only if it improves performance without causing measurable degradation on held-out tasks."
+"ranging from 33 to 60 percent relative improvements for different models."

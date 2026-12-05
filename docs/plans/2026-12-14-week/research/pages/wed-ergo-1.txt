@@ -1,0 +1,10 @@
+URL: https://www.aboutamazon.com/amazon-ergo
+Title: Introducing Amazon Ergo: A fast, cost-effective open-weights model
+Publisher: Amazon Frontier Model Research (FMR). Date: December 1, 2026
+(Extraction returned by WebFetch over characters 0 to 200,000 of a 654,783-character page; quoted lines verbatim.)
+"A fast, cost-effective frontier open-weights model for software engineering and agentic workflows."
+"Today we are introducing Amazon Ergo, an agentic reasoning model built for real-world work."
+"On AI SWE, it averages 14.3 minutes and $1.41 per task: 50% faster than Kimi K3.1 Pro, at about 10% lower cost."
+"one of the fastest and lowest-cost models available today"
+Benchmarks as returned: DeepSWE 74.2 (Kimi K3.1 Pro 77.9); FMR-Bench AI SWE 65.4 (Kimi K3.1 Pro 58.6; Opus 5.5 85.3; GPT-6 Astra 80.8); Terminal-Bench Science 0.1: 21.3, fourth.
+The portion read did not mention Trainium, parameters or per-token price.

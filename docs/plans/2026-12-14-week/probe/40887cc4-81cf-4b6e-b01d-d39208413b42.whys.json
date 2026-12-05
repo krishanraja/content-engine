@@ -1,0 +1,64 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a throttle that had stopped SkatterBencher's RTX 3050 for three years give way in a few hours of work with Claude Code in 2026?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did the overclocked RTX 3050 run slower than the clock it was set to?",
+     "answer": "A setting in the card's firmware, row 16 of the VBIOS power policy, is a 37.5-watt threshold on one power sense channel (channel 18). When that channel passes it, the card slows its core clock and the driver flags it as a hardware thermal slowdown, even at low temperatures.",
+     "evidence": [
+       {"url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/", "domain": "skatterbencher.com", "date": "2026-12-02", "quote": "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle."},
+       {"url": "https://www.club386.com/?p=165469", "domain": "club386.com", "date": "2026-12-03", "quote": "Note that the 37.5W limit doesn’t measure total GPU power; it monitors one specific, isolated power rail (power channel 18)."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The finding is from one card and one VBIOS: \"Both tools are tested only on this card and VBIOS.\" Club386's headline 23% gain compares 50 W with 4,219 points, which the primary source lists as the 34 W run, not stock; against stock (4,408) the primary gives +17.9 %."},
+     "mechanism_type": "firmware power rule",
+     "stop": null},
+    {"n": 2,
+     "question": "Why could he not find and lift that limit in 2023?",
+     "answer": "In 2023 he concluded only a manufacturer's extreme overclocking (XOC) BIOS could break the limit. He writes that the private driver calls were undocumented, the power tables were not decoded, and there was no known way to run a modified RTX 30 VBIOS.",
+     "evidence": [
+       {"url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/", "domain": "skatterbencher.com", "date": "2026-12-02", "quote": "The private driver calls weren’t documented, and the tools to edit and load a VBIOS didn’t exist."},
+       {"url": "https://www.club386.com/?p=165469", "domain": "club386.com", "date": "2026-12-03", "quote": "Without an XOC vBIOS from EVGA or Nvidia, this was as far as he could go."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "His own table says some of the needed steps were possible in 2023: reading throttle flags and timing the clock with standard NVIDIA tooling and CUDA, and reading the voltage controller with the EVC2. He hedges: \"Never say never\"."},
+     "mechanism_type": "tool availability",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did the limit become reachable in 2026?",
+     "answer": "Hobbyist tools appeared from August 2026: mVolt+ loads a BIOS override with no flashing, and the Vix Editor decodes the power tables and flags rows 16 and 17. None removed the throttle alone, but they gave a way to read and change the row at runtime.",
+     "evidence": [
+       {"url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/", "domain": "skatterbencher.com", "date": "2026-12-02", "quote": "Decodes the VBIOS power tables, and its documentation flags rows 16 and 17 as possible hardware thresholds"},
+       {"url": "https://www.club386.com/?p=165469", "domain": "club386.com", "date": "2026-12-03", "quote": "He also used the overclocking capabilities of mVolt, which unlocks extra voltage controls, while using AI to build a vBIOS that would be active during runtime to bypass any remaining limitations."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "He tried the new tools first and \"none eliminated this specific clock throttle\"; the Vix Editor lists the rows' meaning as unknown and has \"No field to edit those rows\". The tools were necessary groundwork, not the answer on their own."},
+     "mechanism_type": "community tooling",
+     "stop": null},
+    {"n": 4,
+     "question": "Why did Claude Code make the difference once those tools existed?",
+     "answer": "It connected scattered pieces quickly: it read codebases and datasheets, wrote measurement tools such as a clock monitor and a CUDA test kernel, and ran tests on the test machine over SSH. He says its first readings were often wrong, and the measurements plus his challenges kept the search on track.",
+     "evidence": [
+       {"url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/", "domain": "skatterbencher.com", "date": "2026-12-02", "quote": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation."},
+       {"url": "https://www.club386.com/?p=165469", "domain": "club386.com", "date": "2026-12-03", "quote": "To overcome these limitations, he asked Claude AI to build a monitoring tool to find the root cause of this clock throttling."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The \"about 3 hours\" is time to the root cause only. His transcript figures show 5.5 h and 2.0 h of active time over two sessions, 118 prompts and 623 tool calls, spread over 18 hours for the root cause. He also writes: \"Telling it “Break the limits, make no mistakes” doesn’t work.\" Wccftech could not be read (HTTP 403)."},
+     "mechanism_type": "AI agent tying debug tools together",
+     "stop": null},
+    {"n": 5,
+     "question": "Why did NVIDIA put a 37.5-watt hardware threshold on channel 18 of this card?",
+     "answer": "Nothing read answers it. The primary source says plainly that he knows what the row does on this card but not what NVIDIA calls it or why it is there, and the Vix Editor notes list its meaning as unknown. No NVIDIA statement was cited.",
+     "evidence": [
+       {"url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/", "domain": "skatterbencher.com", "date": "2026-12-02", "quote": "We know what it does on this card, but not what NVIDIA calls it or why it’s there."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; scope: the SkatterBencher post and the Club386 article (Wccftech unreadable)"},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder shows the limit was a single firmware row the card treats as a hardware slowdown, and that it fell in 2026 because new hobbyist tools made the row readable and loadable while Claude Code quickly built and ran the measurements around them, with a human correcting its first guesses. The three hours is the active time to the cause, on top of months of community groundwork. Why NVIDIA set the row is not answered anywhere read.",
+    "open_question": "If one hidden firmware row was costing this card about a sixth of its benchmark score, what was it put there to protect?"
+  }
+}

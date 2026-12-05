@@ -1,0 +1,8 @@
+URL: https://vgtimes.com/tech-and-hardware/176674-claude-code-helps-overclocker-boost-rtx-3050-furmark-score-by-17.9.html
+Title: Claude Code Helps Overclocker Boost RTX 3050 FurMark Score by 17.9%
+Author: Arkadiy Andrienko. Date: December 3, 2026
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"Claude Code was the tool he used to dig it up,"
+"didn't require changing the card's firmware."
+"buried in row 16 of the graphics card's VBIOS power policy table."
+"The 50 W setting wasn't stable,"

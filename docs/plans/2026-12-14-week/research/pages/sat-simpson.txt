@@ -1,0 +1,11 @@
+Source: https://www.artificiallawyer.com/2026/12/04/thomson-1-1-llm-simpson-does-ai-netdocuments/ (Artificial Lawyer weekly wrap, 4 Dec 2026; first reported by Bloomberg Law, 3 Dec 2026, paywalled)
+Firm page: https://www.stblaw.com/about-us/ai-at-simpson-thacher/ (undated; press release "Simpson Thacher Advances AI Strategy with Custom Build for Private Funds")
+Fetched 2026-12-05 via WebFetch (extracts).
+"building custom AI tools with Scale AI, a top-tier technology lab, starting with private funds."
+"The first module, now in pilot, puts side letter drafting, review and tracking in one place"
+"Well over one million lawyer hours over the next five years"
+"with lawyers receiving billable credit for time spent building and testing the tools."
+"Further builds are planned for M&A, Banking & Credit and Real Estate."
+Searchable bank of provisions from 40 years of the firm's negotiated agreements.
+Firm page: "AI supports our lawyers' expertise; it does not replace it."
+Image: https://www.artificiallawyer.com/wp-content/uploads/2026/12/Screenshot-2026-12-04-at-07.38.05-1024x244.png

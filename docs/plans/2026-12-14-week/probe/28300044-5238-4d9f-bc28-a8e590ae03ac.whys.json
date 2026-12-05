@@ -1,0 +1,201 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Nvidia's board reinstate Jensen Huang as chief executive eleven days after he resigned?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Jensen Huang resign as Nvidia's chief executive?",
+      "answer": "He resigned after reports of extramarital relationships, one of them with a businesswoman alleged to be tied to Chinese intelligence. Nvidia's own release refers only to reporting that he had been the target of a foreign intelligence effort.",
+      "evidence": [
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "Huang resigned on Nov. 12 following revelations about extramarital relationships, including one involving Alice Huang—a businesswoman alleged to have been tied to Chinese intelligence."
+        },
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "The reinstatement came just eleven days after Huang resigned on November 12 amid revelations about extramarital affairs, including one involving a woman suspected by US intelligence of being a Chinese asset."
+        },
+        {
+          "url": "https://verdict.co.uk/nvidia-brings-back-jensen-huang-ceo",
+          "domain": "verdict.co.uk",
+          "date": "2026-11-24",
+          "quote": "He left the company earlier this month amid controversy over an alleged affair with a Chinese spy, and said on X last week that he was willing to return to the helm."
+        },
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+          "domain": "nvidianews.nvidia.com",
+          "date": "2026-11-23",
+          "quote": "in light of recent reporting that Mr. Huang has been the target of a foreign intelligence effort"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Nvidia's release does not mention an affair or call the departure a resignation; it speaks only of reporting about a foreign intelligence effort. The press accounts of the affairs and the intelligence link are reported, not shown from a primary record."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the board bring him back, when its chair had said on 17 November that it did not intend to?",
+      "answer": "The board says that after meetings with Huang it was satisfied with his candour and ability to lead, and that input from senior US government officials left it confident his return posed no national security risk. The vote was unanimous.",
+      "evidence": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+          "domain": "nvidianews.nvidia.com",
+          "date": "2026-11-23",
+          "quote": "The Board of Directors voted unanimously to reinstate Mr. Huang following a series of discussions and meetings with Mr. Huang, after which the Board was satisfied with respect to Mr. Huang’s candor and ability to lead NVIDIA."
+        },
+        {
+          "url": "https://verdict.co.uk/nvidia-brings-back-jensen-huang-ceo",
+          "domain": "verdict.co.uk",
+          "date": "2026-11-24",
+          "quote": "As part of its review of the situation, the board also sought input from senior US government officials and concluded that his return poses no national security risk."
+        },
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "Chairman Harvey Jones told investors during the company’s Nov. 17 earnings call that the board had unanimously accepted Huang’s resignation and was not intending on reinstating him."
+        },
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "On November 17, newly appointed Chairman Harvey Jones had told investors the board had unanimously accepted Huang's resignation and had no plans to reinstate him."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both statements come from the board itself; Verdict restates the board's release. An analyst quoted by Fortune said the weight of outside intervention 'will be impossible to know', and The Silicon Review asks: 'If the board spent a week insisting Huang would not return, what exactly changed besides the stock price?'"
+      },
+      "mechanism_type": "board vote on stated conditions (candour, ability to lead, national security clearance)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the board's position change in the six days after the 17 November call?",
+      "answer": "The sources record pressure in those days: Trump publicly urged and then said he convinced the board, and Musk backed a petition. None of the board's own words says this pressure moved it, so the link is pointed to, not shown.",
+      "evidence": [
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "Nvidia’s sudden reversal in bringing back Huang followed public pressure from top tech leaders like Elon Musk and from President Donald Trump, who had repeatedly advocated for the ousted CEO’s return."
+        },
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "And on Monday, Trump said he convinced the board to bring back Huang—including claiming that a U.S. government investigation had exonerated him and found that he had done nothing wrong."
+        },
+        {
+          "url": "https://verdict.co.uk/nvidia-brings-back-jensen-huang-ceo",
+          "domain": "verdict.co.uk",
+          "date": "2026-11-24",
+          "quote": "Nvidia directors had also faced pressure last week to reinstate him through an online petition backed by Elon Musk."
+        },
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "President Trump publicly advocated for Huang's return, writing on Truth Social on November 22: \"I hope the Board of Nvidia rehires Jensen Huang. It would be the best thing for the Company, and also, for the U.S.A.\""
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Nvidia's release names only its meetings with Huang and input from senior US government officials, not public pressure. Fortune quotes Steve Sosnick: 'The extent that the administration intervened, the extent that shareholders intervened, it will be impossible to know.' Trump's own Truth Social post was not read; its words come only as quoted by The Silicon Review."
+      },
+      "mechanism_type": "political and public pressure on a board",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would the board count his return as serving stockholders?",
+      "answer": "The board says his return serves stockholders. Two outlets report about $1 trillion lost after he left and a record one-day gain of about $950 billion on his return, while quarterly revenue had doubled. The losses came before the vote; the rise came after it.",
+      "evidence": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+          "domain": "nvidianews.nvidia.com",
+          "date": "2026-11-23",
+          "quote": "“The Board believes Jensen is the right person to lead NVIDIA, and that his reinstatement is in the best interests of our stockholders, employees, partners and customers,” said Harvey C. Jones, Chair of the Board."
+        },
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "In the intervening period, Nvidia lost roughly $1 trillion in market value, falling from over $4 trillion to approximately $3.1 trillion by November 20."
+        },
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "The stock's decline was driven by leadership uncertainty, not operational weakness."
+        },
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "Nvidia shares surged more than 31% on Monday after its board unanimously reinstated Jensen Huang as president and CEO, adding nearly $1 trillion to the chipmaker’s market cap and reversing much of the losses that followed his abrupt departure less than two weeks ago."
+        },
+        {
+          "url": "https://stockanalysis.com/news/nvidia-record-one-day-market-value-gain/",
+          "domain": "stockanalysis.com",
+          "date": "2026-11-23",
+          "quote": "Nvidia (NVDA) added about $950B in market value on Monday after its board brought back Jensen Huang as CEO, the largest one-day gain in market value for any stock in US market history, MarketWatch reports."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The board does not cite the share price. Fortune quotes Infotech's Jeremy Roberts: 'By reinstating him, the board is saying, effectively, that they can tolerate this poor judgment, the risk that the company and the country face, and even an executive leader who misleads them.' The Silicon Review says 'Some of the premarket gains were mechanical, reflecting an oversold bounce', and that the stock stayed 'roughly 11% below its November 6 closing price'."
+      },
+      "mechanism_type": "market value tied to one founder",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why were the government officials and the board satisfied that there was no national security risk before the board's own investigation had finished?",
+      "answer": "The sources point to the government saying it held no evidence of wrongdoing: Trump claimed an investigation exonerated Huang, and the US Attorney General is reported as confirming no evidence of unlawful conduct. No record of what officials told the board was read, and the board's own investigation was still running.",
+      "evidence": [
+        {
+          "url": "https://thesiliconreview.com/2026/11/usa/nvidia-surge-jensen-huang-952-billion-board-reinstatement",
+          "domain": "thesiliconreview.com",
+          "date": "2026-11-24",
+          "quote": "The US Attorney General also confirmed the government did not possess evidence that Huang engaged in unlawful conduct."
+        },
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "And on Monday, Trump said he convinced the board to bring back Huang—including claiming that a U.S. government investigation had exonerated him and found that he had done nothing wrong."
+        },
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+          "domain": "nvidianews.nvidia.com",
+          "date": "2026-11-23",
+          "quote": "The Board reiterated that the committee’s investigation will proceed to conclusion."
+        },
+        {
+          "url": "https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/",
+          "domain": "fortune.com",
+          "date": "2026-11-23",
+          "quote": "The company also faces investigations from the SEC, the FBI, California’s attorney general, and congressional committees."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "'No evidence of unlawful conduct' is not the same claim as 'no national security risk', and neither source shows what officials told the board. The Silicon Review reports a California subpoena on chip exports to China and a reported SEC probe still open. Searched: the five readable pages; Constellation Research (403) and The Register (404) were unreadable."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The board gives three reasons: his candour, his ability to lead, and US government input that his return posed no national security risk. Around those reasons the sources record a public push from Trump and Musk, about $1 trillion lost after he left and a record one-day gain on his return, a reported government finding of no evidence of unlawful conduct, and the board's own investigation still unfinished when he came back.",
+    "open_question": "If the government's word was that it held no evidence of unlawful conduct, what told Nvidia's board there was no national security risk before its own investigation had finished?"
+  }
+}

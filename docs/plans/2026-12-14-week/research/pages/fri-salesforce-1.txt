@@ -1,0 +1,25 @@
+URL: https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Date:** December 2, 2026
+"our ability to successfully expand or introduce new services and product features, including related to AI and Agentforce;"
+"predecessor editions, Agentforce 1 Edition ("A1E") and Einstein 1 Edition ("E1E")."
+"15.2 billion Agentic Work Units ("AWUs") delivered to date across the Salesforce Platform, with 7.2 billion in Q3"
+"The Company defines an Agentic Work Unit ("AWU") as a measure of discrete tasks executed by AI agents"
+ARR: None. The release does not mention ARR. (tool's answer)
+"Revenue of $11.6 billion, up 13% Y/Y and in CC, including $470 million Informatica contribution"
+"Initiates fourth quarter FY27 revenue guidance of $12.14 billion to $12.29 billion, up 8% - 10% Y/Y and 9% - 10% in CC"
+Does the release state any Agentforce ARR or revenue figure? No.
+
+---
+URL: https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/
+**Date:** August 26, 2026
+"Agentforce and Data 360 annual recurring revenue ("ARR") reached nearly $3.9 billion, up over 210% Y/Y"
+"Agentforce ARR exceeded $1.5 billion, up over 240% Y/Y."
+"Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360"
+
+---
+URL: https://www.fool.com/earnings/call-transcripts/2026/12/03/salesforce-crm-q3-2027-earnings-call-transcript/
+Marc R. Benioff: "Bookings for AI products in Q3 were up 180% year-over-year"
+Robin L. Washington: "Our top AI customers have more than doubled their ARR uplift since Agentforce launched."
+(tool: no executive or analyst explained why ARR was not given)

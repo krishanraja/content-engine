@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a Sierra engineer rebuild Pinecone's permissions system in two days with Codex?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Pinecone need a new permissions system at all?",
+      "answer": "Pinecone had spread across Sierra: more than 90% of staff used it within three months, in go-to-market, HR, finance and agent development. Requests for features and reliability followed, and the company came to depend on it, so its access controls had to catch up.",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "domain": "openai.com",
+          "date": "2026-12-04",
+          "quote": "As adoption grew, requests for features and reliability improvements followed. Pinecone was becoming essential to daily operations, and its permissions needed to keep pace."
+        },
+        {
+          "url": "https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform",
+          "domain": "pivotnews.ai",
+          "date": "2026-12-05",
+          "quote": "As more people used it, requests for features and reliability fixes followed, and the platform needed stronger permissions."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; scope: the three saved pages. The adoption figure and the need both come from Sierra and OpenAI, with no outside measure."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was Codex the tool that did the work?",
+      "answer": "Pinecone was already built on Codex. Sierra chose not to build its own agent harness for internal use and plugged Pinecone into Codex's harness through the Codex app server, which runs its tools, connections and threads. Codex was in the platform from the start.",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "domain": "openai.com",
+          "date": "2026-12-04",
+          "quote": "The team connected Pinecone to Codex’s agent harness through the Codex app server."
+        },
+        {
+          "url": "https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform",
+          "domain": "pivotnews.ai",
+          "date": "2026-12-05",
+          "quote": "Instead, the team connected Pinecone to Codex's harness through the Codex app server, which handles tools, MCP connections, skills and thread management."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; scope: the three saved pages. No source says whether any other tool was tried for the permissions work."
+      },
+      "mechanism_type": "architecture: an internal platform built on a vendor's agent harness",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the work take two days rather than a quarter?",
+      "answer": "Chen planned with Codex first, breaking the job into hundreds of steps. Once he approved the plan, Codex handed the steps to sub-agents that wrote pull requests in parallel, then an orchestrator checked each one with browser tools and returned a testing matrix. He reports over 100 pull requests and 50,000 lines.",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "domain": "openai.com",
+          "date": "2026-12-04",
+          "quote": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel."
+        },
+        {
+          "url": "https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform",
+          "domain": "pivotnews.ai",
+          "date": "2026-12-05",
+          "quote": "After he approved the plan, Codex handed the work to sub-agents that wrote pull requests in parallel."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both pages rest on one account: Pivot News lists the OpenAI blog as its only source, and AI Wiki cites OpenAI too, so the two sites repeat one vendor-published story rather than confirm it separately."
+      },
+      "mechanism_type": "workflow: human-approved plan, parallel sub-agents, agent-run verification",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is a quarter the yardstick for what it would otherwise have taken?",
+      "answer": "It is Chen's own estimate. The OpenAI story says refactoring the whole product and checking by hand that nothing was missed could alone have taken weeks. No outside party has checked either the two-day or the quarter figure, and no source describes a baseline measured some other way.",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "domain": "openai.com",
+          "date": "2026-12-04",
+          "quote": "He estimates that this work would have taken at least a quarter without Codex. Refactoring the entire product and manually checking that nothing had been missed could itself have taken weeks, before accounting for the code changes."
+        },
+        {
+          "url": "https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform",
+          "domain": "pivotnews.ai",
+          "date": "2026-12-05",
+          "quote": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Pivot News says outright that the figures are unverified estimates. The reasoning behind the quarter appears only on OpenAI's page, a customer story published by the tool's maker."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Sierra's internal platform outgrew its access controls as nearly the whole company took it up, and it was already built on Codex's harness. The two-day result came from a plan Chen approved, carried out by parallel sub-agents and checked by Codex's own browser tests. The quarter it is measured against is his estimate, reported only in OpenAI's customer story and repeated by others without outside checking.",
+    "open_question": "When Codex writes 50,000 lines across a hundred pull requests and then checks them itself, how much of that checking did a person do before the permissions went live across Sierra?"
+  }
+}

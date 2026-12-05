@@ -1,0 +1,15 @@
+Pages read for leads that could not be confirmed (dropped):
+
+HPE "burned through a quarterly AI budget in a month": not found.
+- https://www.nextplatform.com/compute/2026/12/03/hpe-takes-aim-at-ai-tokenomics/5314137 (Next Platform, 3 Dec 2026, Jeff Burt): no budget-burn anecdote. Verbatim: "With agentic AI, token consumption can grow dramatically." "creates a fixed cost that drops as token use increases"
+- https://www.itpro.com/artificial-intelligence/agentic-ai/hpe-presents-its-answers-to-tokenomics-at-hpe-discover-barcelona-2026 (ITPro, 2 Dec 2026, Jane McCallion): Neri: "you will increasingly need to manage the cost of your AI workforce."
+- https://www.constellationr.com/insights/news/hpe-cfo-myers-private-cloud-cut-our-ai-token-spend (Constellation, 9 Sep 2026): "the company cut token costs 60% with its private cloud"
+- https://cryptobriefing.com/hpe-hybrid-ai-cuts-coding-token-costs/ (2 Nov 2026): "Uber reportedly burned through its entire 2026 AI budget by April after expanding its use of Claude Code." The budget anecdote is Uber's, not HPE's.
+
+Alibaba Qwen "$0.55 per task, 6x cheaper": not found.
+- https://www.infoworld.com/article/4248996/alibaba-touts-62-lower-task-costs-with-qwen4-max-adds-cyber-safeguards.html (InfoWorld, Nov 16, 2026): "puts the average task cost at $1.67 for Qwen4-Max, compared with $4.43 for Qwen3.8-Max"
+- https://venturebeat.com/technology/alibabas-qwen4-max-cuts-ai-task-costs-but-benchmarks-show-an-uneven-challenge-to-frontier-rivals (VentureBeat, Nov 17, 2026): "Qwen4-Max launches as a proprietary model, not an open-source or open-weights release."
+- https://www.theregister.com/a/5282526 (The Register, 3 Aug 2026): Qwen 3.8-Max pricing "QwenCloud for $2 per million input tokens, and $6 per million output tokens"
+
+Amazon buys Decart for $7.5B (24 Nov 2026): only one independent news domain read.
+- https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/ (TechCrunch, Nov 24, 2026, Anna Heim): "for a reported $7.5 billion." "extract more performance out of its Trainium chips." GeekWire page returned 403.

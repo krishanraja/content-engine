@@ -1,0 +1,146 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did C3.ai withdraw its full-year forecast as its revenue fell 29%?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did C3.ai withdraw its full-year forecast on 2 December 2026?",
+      "answer": "C3.ai says its switch to a new business model built on C3 Code makes its near-term results harder to predict, so it pulled the full-year fiscal 2027 guidance and gave only a third-quarter range of $47 million to $57 million.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "Due to the Company’s transition to a new business model based on C3 Code and the resulting reduced near-term predictability of financial results, the Company is withdrawing its previously-issued guidance for full-year fiscal 2027."
+        },
+        {
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/03/c3ai-withdraws-full-year-forecast-as-it-shifts-to-new-c3-code-business-model",
+          "domain": "thestar.com.my",
+          "date": "2026-12-03",
+          "quote": "Dec 2 (Reuters) - C3.ai ⁠withdrew its fiscal 2027 guidance on ⁠Wednesday and said the switch to ‌its new C3 Code business model makes results harder to predict in the near term."
+        },
+        {
+          "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/",
+          "domain": "fool.com",
+          "date": "2026-12-03",
+          "quote": "C3.ai withdrew its full-year revenue forecast of $210 million to $240 million, saying the shift to its C3 Code makes near-term results harder to predict."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; all three sources give the same company-stated reason (scope: the three pages read)."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the switch to C3 Code make results harder to predict?",
+      "answer": "The old platform and apps are no longer sold separately. C3 Code is sold on consumption-based pricing, from $1,000 a month through a click-through agreement, so revenue follows how much customers use it. The company's own risk list says this pricing may affect the predictability and variability of revenue.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "The C3 Agentic AI Platform and C3 AI applications, including enterprise data models, proven machine learning models, agents, security, and governance, are built into C3 Code and are no longer sold separately."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "Customers can sign up today, starting at $1,000 per month through a click-through agreement with unlimited users and sites."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "our new product and pricing strategy for C3 Code and our increased focus on consumption-based pricing, which may impact the sales cycle, predictability and variability of our revenue and cash flows, including bookings and remaining performance obligations (RPO)"
+        },
+        {
+          "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/",
+          "domain": "fool.com",
+          "date": "2026-12-03",
+          "quote": "The company argues the new pay-as-you-go model means shorter sales cycles and will lead to better margins, but the transition means predicting revenue will be harder for the time being."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The filing says C3 Code is offered to existing customers on pricing \"expected to be revenue neutral to C3 AI\", which cuts against the idea that the installed base itself becomes less predictable; scope: the three pages read."
+      },
+      "mechanism_type": "pricing model: fixed subscriptions replaced by consumption-based, pay-as-you-go charges",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did C3.ai move to a single product sold by consumption?",
+      "answer": "The company says consumption pricing is designed for higher volume, shorter sales cycles, faster expansion and higher gross margins. Its own risk list names the length and unpredictability of its sales cycles and a historic dependence on a few large customers, which the new model is aimed at.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "Consumption-based pricing is designed for higher volume, shorter sales cycles, faster expansion, and higher gross margins."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "our historic dependence on a limited number of existing customers that account for a substantial portion of our revenue"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "the length and unpredictability of our sales cycles and the time and expense required for our sales efforts"
+        },
+        {
+          "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/",
+          "domain": "fool.com",
+          "date": "2026-12-03",
+          "quote": "The company argues the new pay-as-you-go model means shorter sales cycles and will lead to better margins"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The stated design aims are documented on two sites, but no source says outright that long sales cycles or customer concentration caused the switch; linking them is inference. Gross margin this quarter was 27% GAAP, so the margin aim is not yet shown in the numbers. Scope: the three pages read."
+      },
+      "mechanism_type": "sales model: self-serve click-through sign-up in place of long enterprise contract sales",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why was revenue already falling 29% before the switch could show in the numbers?",
+      "answer": "The sources give the size of the fall but not its cause. Subscription revenue fell from $70.2 million to $50.7 million and paid engineering work from $3.9 million to $1.4 million. The Motley Fool notes sales have stalled for several quarters; none of the pages says why customers paid less.",
+      "evidence": [
+        {
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/03/c3ai-withdraws-full-year-forecast-as-it-shifts-to-new-c3-code-business-model",
+          "domain": "thestar.com.my",
+          "date": "2026-12-03",
+          "quote": "• Subscription revenue, which forms 95% of total revenue, fell 27.8% to $50.7 million"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-02",
+          "quote": "Prioritized engineering services\n$\n1,367 \n$\n3,941"
+        },
+        {
+          "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/",
+          "domain": "fool.com",
+          "date": "2026-12-03",
+          "quote": "That's a difficult pill to swallow for investors who have watched the company's sales stall for multiple quarters in a row."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the three pages read, which report the decline without explaining it."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for two steps: C3.ai withdrew its full-year guidance because it now sells one product, C3 Code, priced by use rather than by fixed subscription, and the company itself says that makes revenue harder to call in advance. Its stated reason for the switch is shorter sales cycles and wider reach. Why revenue was already shrinking before the switch is not answered by any source read.",
+    "open_question": "If subscription revenue was already down by more than a quarter before C3 Code was the only product, what were customers no longer paying for?"
+  }
+}

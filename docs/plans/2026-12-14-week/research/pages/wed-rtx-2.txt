@@ -1,0 +1,13 @@
+URL: https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/
+Author: SkatterBencher. Date: 3 December 2026 (from URL)
+(Extraction returned by WebFetch; quoted lines verbatim.)
+"Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card."
+"the flag is not reacting to temperature."
+"A small CUDA kernel timed the core clock in 10 µs windows."
+"EffClockMonitor is a Windows app that shows set and effective clock live."
+"Set-Row16 changes the row 16 value, restarts the GPU and checks the result."
+"Raising Row 16 to 50 W removes almost all of it."
+"about 3 hours of active work, spread over 18 hours including a night's sleep"
+"Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation."
+"Break the limits, make no mistakes"
+As returned: Claude Code on the desktop, test system reached over SSH; tools run on top of mVolt+'s BIOS override, no VBIOS flashed. FurMark 1080p: 34 W score -4.3%; 37.5 W stock effective clock 1534 MHz vs 2047 MHz set; 45 W +14.7%, 1895 MHz; 50 W +17.9%, median effective clock +33% (1534 to 2036 MHz).

@@ -1,0 +1,8 @@
+URL: https://lastweekin.ai/p/last-week-in-ai-349-jensens-back
+Outlet: Last Week in AI (newsletter). Read for leads only.
+Excerpted content as returned:
+- Nov 12: Huang stepped down as CEO after reports of a relationship (citing Wired).
+- Nov 23: Nvidia's board unanimously voted to reinstate him; board said it was satisfied with his "candor and ability to lead NVIDIA."
+- Nov 23-27 stock: Nvidia shares rose 31% on Nov 23, then fell 5.9% the next session; on Nov 27 still about 37% below their early-October record (citing NYT).
+- Nov 24: Amazon acquired Decart for $7.5B (citing TechCrunch).
+Wired and NYT pages could not be fetched (tool refused those domains).

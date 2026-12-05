@@ -1,0 +1,7 @@
+URL: https://www.nbcnews.com/video/nbc-news-speaks-to-chatbot-ai-emma-after-viral-glitches-274697285546
+Fetched: 2026-12-05 via WebFetch. Date: "Dec. 5, 2026"
+Title: "NBC News speaks to chatbot ‘AI Emma’ after viral glitches"
+"Nuance Labs' AI avatar "Emma" looks human and holds natural conversations,"
+"but it's going viral after some strange glitches emerged."
+"Now the real person who lent her face and voice to the chatbot is speaking out."
+Not used: no second outlet could be read (Yahoo returned 403).

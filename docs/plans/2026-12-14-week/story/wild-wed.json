@@ -5,34 +5,34 @@
   "sparks": [
     {
       "rank": 1,
-      "title": "Rebuild the dynamic ticket price curve from fan receipts",
-      "mechanism": "Fans forward the order confirmation emails from a dynamically priced tour or a cup final. Each confirmation carries a timestamp, seat, base price and final price. In return each fan gets a personal note showing where their purchase sat on the reconstructed demand curve. A few hundred receipts are enough to show the trigger thresholds, how fast prices moved, and whether queue position changed the price.",
-      "whyNonObvious": "The unit of value is the receipt and the payment is a personal answer, so the people who were overcharged end up funding the audit with data instead of money.",
-      "firstStep": "Open a dedicated inbox and a one-page consent form, and announce in two fan forums for a December 2026 tour that is already on sale that receipts will be traded for personal price reports.",
+      "title": "The pre-mortem with a public scoreboard",
+      "mechanism": "Each week, pick a newly announced AI deal or launch and write how it will break before it does. Each prediction must be falsifiable, with a date and a measurable signal, such as 'credit renewal rates fall below half by June.' A running public scoreboard revisits every prediction at six months and grades it. Over time, readers learn which warning signs actually predict failure and which are noise. The writer is forced to commit instead of explaining after the fact.",
+      "whyNonObvious": "Explaining what broke is always done with hindsight, which makes it feel insightful but untestable and lets bad analysis go unpunished.",
+      "firstStep": "Pick one AI deal announced the week of 14 December 2026, publish three dated predictions with specific thresholds, and set calendar reminders to check each one.",
       "lens": "multi",
-      "score": 0.739
+      "score": 0.659
     },
     {
       "rank": 2,
-      "title": "Pay insiders for corrections, not leaks",
-      "mechanism": "Publish a draft teardown of Valve's VACnet anti-cheat with every claim numbered, and pay a fixed $50 for each verified correction sent through an anonymous form. A correction counts only when two independent submitters agree or when it can be confirmed by public replay data. Engineers who would never leak are often willing to fix a wrong statement, and the money rewards accuracy rather than secrets.",
-      "whyNonObvious": "Teardown budgets usually go to tools or writers, and nobody thinks to buy error reports from the people who built the thing.",
-      "firstStep": "Write a 20-claim draft on VACnet's review pipeline, set up an anonymous form with a payout ledger, and post it in two cheat-detection and Counter-Strike developer communities.",
+      "title": "The one-message exposure test",
+      "mechanism": "Each issue opens with a single yes/no question a leader can paste into Slack to their ops lead, such as 'Do any of our vendor contracts let AI credits expire before we use them?' The reader in a crisis gets that one line plus a three-box diagram showing input, the one decision point that failed, and the dollar cost. The full explanation sits below for anyone who wants it. The test is written first, and the story is cut to support it, so every paragraph earns its place by explaining why that question matters.",
+      "whyNonObvious": "Explainer writers start from the story and bolt on takeaways, while a ten-second reader needs the action first and the story only as proof.",
+      "firstStep": "Take this week's chosen case, write the single Slack-ready question before drafting anything else, and send it to five executives to see how many get a real answer from their team within a day.",
       "lens": "multi",
-      "score": 0.724
+      "score": 0.645
     },
     {
       "rank": 3,
-      "title": "Use cosmetic purchases as the controlled variable in matchmaking",
-      "mechanism": "Recruit 20 players with stable skill records who play fixed sessions. Half buy a cheap cosmetic at a set point and half do not. Then log opponent ratings, win streaks and lobby times over the next 30 matches. If engagement-optimized matchmaking of the kind described in Activision's patent is live, the buyers' match quality will shift, and the budget for skins becomes the probe.",
-      "whyNonObvious": "Spending money is normally seen as a cost of research, not as the independent variable that exposes whether a matchmaker reacts to revenue.",
-      "firstStep": "Budget $200 for skins, recruit volunteers from a ranked-play Discord, and write the session protocol with match-history export instructions.",
+      "title": "Composite cases from a confidential near-miss line",
+      "mechanism": "By 2035, AI incidents get reported the way aviation near-misses go to NASA's ASRS: confidentially, without blame, and pooled across the industry so patterns show up early. The version that can ship today is a submission form for operators to describe incidents, with a promise of anonymization. The writer merges three or four similar reports into one reconstructed case with the identifying details changed. Readers get failures that never reach the press because nobody was sued.",
+      "whyNonObvious": "Journalists depend on public failures, which skews the record toward scandals and leaves out the quiet, common breakages leaders are most likely to face.",
+      "firstStep": "Launch a three-question anonymous form ('what system, what went wrong, what did it cost'), share it in the newsletter footer and two practitioner Slack groups, and count submissions after seven days.",
       "lens": "multi",
-      "score": 0.734
+      "score": 0.628
     }
   ],
   "chain": "this week's chain spend could not be read, and unknown stops nothing",
-  "run_id": "1765962482",
+  "run_id": "138856714",
   "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
   "status": "ok"
 }

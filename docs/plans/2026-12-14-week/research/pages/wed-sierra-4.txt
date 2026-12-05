@@ -1,0 +1,9 @@
+URL: https://pivotnews.ai/five/sierra-rebuilds-access-controls-for-internal-ai-platform
+Title: Sierra rebuilds access controls for internal AI platform in two days with Codex
+Author: James Okafor. Date: December 5, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"all within just two days."
+"at least a quarter."
+"over a hundred pull requests and 50,000 lines of code."
+"Codex handed the work to sub-agents that wrote pull requests in parallel."
+"The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."

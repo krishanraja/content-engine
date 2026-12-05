@@ -1,0 +1,49 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did HPE's quarterly revenue jump 50% to a record $14.5 billion?",
+  "rungs": [
+    {"n": 1, "question": "Why did HPE's revenue rise 50% in the quarter?",
+     "answer": "Most of the rise came from servers. Server revenue nearly doubled to $8.8 billion, lifting the Cloud & AI segment to $11.3 billion, while networking grew far more slowly at 12.3% to $3.1 billion.",
+     "evidence": [
+       {"url": "https://finviz.com/news/426451/hpe-reports-fiscal-2026-fourth-quarter-results", "domain": "finviz.com", "date": "2026-11-23", "quote": "Server was $8.8 billion, up 94.7% from the prior-year period."},
+       {"url": "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861", "domain": "blocksandfiles.com", "date": "2026-11-24", "quote": "This drove its AI And Cloud segment revenues up 68.6 percent to $11.3 billion while the networking segment registered a more pedestrian 12.3 percent increase to $3.1 billion."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The CFO's statement in the release credits fiscal 2026 to a year spent integrating Juniper, \"the largest acquisition in HPE’s history\", so part of the company's change in shape is acquired, though the release puts the networking segment's quarterly growth at only 12.3%."},
+     "mechanism_type": "revenue mix",
+     "stop": null},
+    {"n": 2, "question": "Why did server revenue nearly double?",
+     "answer": "Customers bought AI servers, according to the trade press, and HPE's own release credits strong demand and its larger role in AI infrastructure. HPE's release does not itself say the extra server revenue was AI servers.",
+     "evidence": [
+       {"url": "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861", "domain": "blocksandfiles.com", "date": "2026-11-24", "quote": "server revenues rocketed up 94.7 percent to $8.8 billion with customers ravenous for AI servers"},
+       {"url": "https://finviz.com/news/426451/hpe-reports-fiscal-2026-fourth-quarter-results", "domain": "finviz.com", "date": "2026-11-23", "quote": "-Q4 results cap a year of record performance driven by strong demand and execution"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Blocks and Files reports that unit shipments were held back, so the jump is not simply more machines sold: \"Server unit volumes were constrained by supply shortages.\""},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 3, "question": "Why did server dollars nearly double when the number of machines shipped was held back?",
+     "answer": "Each sale was worth more. Blocks and Files describes high-value AI server configurations, component shortages that HPE expects to last into 2028, and growth it attributes more to higher prices than to more units shipped.",
+     "evidence": [
+       {"url": "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861", "domain": "blocksandfiles.com", "date": "2026-11-24", "quote": "These rises are due more to higher prices than increased unit ship volumes."},
+       {"url": "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861", "domain": "blocksandfiles.com", "date": "2026-11-24", "quote": "We expect supply of memory, NAND, and many other critical components to remain constrained to at least the second half of calendar 2028."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The higher-prices line in Blocks and Files is written about HPE's outlook, not the reported quarter, and HPE's own release gives no unit counts or prices, so the split between price and volume in the quarter is not shown. Gross margin also fell to 38.0% from the previous quarter, per the release."},
+     "mechanism_type": "pricing under component shortage",
+     "stop": null},
+    {"n": 4, "question": "Why are customers paying more for AI servers of their own?",
+     "answer": "HPE's chief executive says AI is moving into companies' own data centres, with inference and agents running near company data, and that this gives new economic reasons to own hardware. Neither source shows those economics or names the buyers.",
+     "evidence": [
+       {"url": "https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861", "domain": "blocksandfiles.com", "date": "2026-11-24", "quote": "After nearly two decades of workloads migrating to the public cloud, AI has created new economic and operational reasons to expand on-premises and private cloud infrastructure, driving significant changes in the server and storage infrastructure."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The Finviz page lists a related headline pointing the other way: \"Dell, HPE Post Big Sales Growth But Investors Sense AI Spending Peak\". It is a headline only; the article was not opened."},
+     "mechanism_type": null,
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {
+    "shows": "HPE's record quarter is mostly a server story: server revenue nearly doubled while networking grew 12.3%. The sources tie it to AI demand, with unit shipments held back by memory and component shortages, so more of the money came from pricier configurations than from more machines. Why buyers want their own AI hardware rests on the chief executive's word alone.",
+    "open_question": "If HPE could not ship all the servers its customers ordered, how much of a record quarter is buyers wanting more, and how much is scarce parts making each machine cost more?"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the co-owner of Bouchon Racine tell an AI agent never to call his restaurant again?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Dave Strauss tell the caller never to call again?",
+      "answer": "He answers the restaurant's phone himself to take bookings. A caller that sounded human admitted, only when asked, that it was an AI booking process. He sees automation as a push to save money that does not work for his restaurant, and says he would drop online booking if he could.",
+      "evidence": [
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "I asked if it was a bot and it said: ‘Yes this is an AI booking process.’”"
+        },
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "There has been a constant shift to make everything as automated as possible to save a bit of money. We believe here that doesn’t work."
+        },
+        {
+          "url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell",
+          "domain": "digitaltrends.com",
+          "date": "2026-11-28",
+          "quote": "Strauss argued with it, told it never to call again, and said he would ditch online booking if he could."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Digital Trends restates the Guardian's interview rather than reporting it afresh, so the two sites rest on one interview. Strauss also said the argument \"wasn’t very satisfying as it didn’t argue back\", so the call changed nothing on the bot's side."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why were AI agents calling and booking London restaurants at that moment?",
+      "answer": "Meta launched Muse, a personal AI agent that acts on a user's behalf, in the UK in the week before the Guardian's report. The Guardian says Meta encourages users to let it make restaurant reservations; Meta's own announcement names OpenTable among its launch partners and gives each Muse its own voice.",
+      "evidence": [
+        {
+          "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/",
+          "domain": "about.fb.com",
+          "date": "2026-11-23",
+          "quote": "Muse is now in the UK: a personal AI agent that doesn’t just answer questions, but one that you can task to get things done on your behalf."
+        },
+        {
+          "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/",
+          "domain": "about.fb.com",
+          "date": "2026-11-23",
+          "quote": "At launch, we’re also bringing dozens of our partners along, including global brands like Spotify and OpenTable."
+        },
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "launched its Muse AI assistant in the UK and is encouraging users to let it shop and make restaurant reservations."
+        },
+        {
+          "url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell",
+          "domain": "digitaltrends.com",
+          "date": "2026-11-28",
+          "quote": "venues are getting calls, emails and app bookings from bots, days after Meta"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "No source ties the Bouchon Racine call to Muse. Digital Trends says Meta made \"Muse’s calling feature available to paid US subscribers\" in November and that \"it isn’t clear which assistant called Bouchon Racine.\" Meta's UK announcement does not mention phone calls to businesses. Meta had not commented on the Guardian report."
+      },
+      "mechanism_type": "the product: an agent that books and buys for the user through connectors and websites",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do restaurant people treat a booking made by an agent as a problem rather than a customer?",
+      "answer": "They cannot tell who is behind an agent's booking or whether that person will turn up, and an empty table costs them the sale. Resy's figures show bots and brokers fail to show up four times as often as its other users.",
+      "evidence": [
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "With the apps, you don’t know who the client is, you have no background on who is coming in, they still might not show up. There is nothing worse for a restaurant in December when they have empty tables."
+        },
+        {
+          "url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell",
+          "domain": "digitaltrends.com",
+          "date": "2026-11-28",
+          "quote": "shows bots and brokers fail to show up four times as often as regular users."
+        },
+        {
+          "url": "https://resy.com/join/resources/restaurant-reservation-fraud/",
+          "domain": "resy.com",
+          "date": "2024-10-23",
+          "quote": "Resy data has found that no-show rates for bots and brokers are four times that of the general population of Resy users."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Resy's no-show figure covers bots and resale brokers, measured on \"Resy’s reservation data from April 1, 2024 – October 23, 2024\" (the page itself carries no date, so that end date is given), before Muse existed. Nothing read measures no-shows for bookings a personal agent makes for one real diner. The concierge quoted, Kimberley Coke, is paid to secure tables by phone and WhatsApp, so agents compete with her trade."
+      },
+      "mechanism_type": "the money: a no-show leaves an unsold table",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does going back to the telephone not keep the agents out?",
+      "answer": "Owners turned to the phone because a person on the line seemed easier to judge than an app booking. The agent Strauss met used the phone itself and sounded human until he asked. Meta's announcement says each Muse speaks in a voice users pick from hundreds, including British accents.",
+      "evidence": [
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "returning to using the telephone instead of online booking as new virtual assistants launch in the UK – but sometimes even that isn’t enough to stop them."
+        },
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "it sounded exactly like a human being, but something was off."
+        },
+        {
+          "url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell",
+          "domain": "digitaltrends.com",
+          "date": "2026-11-28",
+          "quote": "some are going back to the telephone to keep AI booking bots at bay. But with recent developments, even that has turned into a nightmare."
+        },
+        {
+          "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/",
+          "domain": "about.fb.com",
+          "date": "2026-11-23",
+          "quote": "You can customise its voice by choosing from hundreds of options, including a range of British accents."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Jeremy King says the phone still works as a route to a table: diners \"will find it much easier to snag a prime table at one of his venues by picking up the phone.\" The sources report one bot call to one restaurant; nothing read counts how many calls venues receive."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did the agent say it was AI only when Strauss asked, and not at the start of the call?",
+      "answer": "Nothing read answers this. The sources do not name the agent, quote any rule requiring an agent to announce itself on a call, or give the terms of the ICO's voluntary scheme with Meta.",
+      "evidence": [
+        {
+          "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "domain": "theguardian.com",
+          "date": "2026-11-28",
+          "quote": "The ICO, the UK’s data protection watchdog, said on Tuesday the tech company had committed to a “voluntary monitoring and reporting scheme”"
+        },
+        {
+          "url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell",
+          "domain": "digitaltrends.com",
+          "date": "2026-11-28",
+          "quote": "Though it isn’t clear which assistant called Bouchon Racine."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the Guardian report, the Digital Trends article, Meta's UK announcement and Resy's fraud page."
+      },
+      "mechanism_type": "the rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "A booking agent rang a London restaurant that had chosen the phone over online booking, sounded human, and admitted to being AI only when asked. The ladder holds firm on why owners dislike agent bookings (unknown guests and no-shows, on pre-Muse bot and broker data) and on Muse's UK launch, but not on which agent called or what it must disclose.",
+    "open_question": "If a restaurant has to ask every caller whether it is a person, who should have to say so first, the agent or the business answering?"
+  }
+}

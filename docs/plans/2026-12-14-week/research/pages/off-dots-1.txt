@@ -1,0 +1,17 @@
+URL: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: Bringing dots to more people in ChatGPT. Date: December 2, 2026
+
+Exact quotes:
+"Now with ChatGPT Plus, you get a remarkably capable, proactive assistant."
+"…expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland."
+"Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans"
+"Save you money by catching an unexpected increase in your internet bill and look for a better deal."
+"Keep an eye out for apartments across websites that match your budget and preferences."
+"We're also working on letting your dot help you in meetings, to take notes, answer your questions privately…"
+"Tap your dot's profile in the ChatGPT app to see what's in progress across ChatGPT, Slack, and text,"
+"You can also review recent results and delete tasks you no longer want it to handle."
+"Dots are included with ChatGPT Plus, Pro, and Business plans with temporarily extended usage."
+"…that work counts toward your plan's usage allowance as usual."
+"Wallet is available to ChatGPT Plus and Pro users in the U.S."
+"Enterprise teams can try dots at no additional charge through January 13, 2027."

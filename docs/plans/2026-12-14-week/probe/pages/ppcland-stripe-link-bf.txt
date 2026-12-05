@@ -1,0 +1,680 @@
+Black Friday AI agent spending on Stripe's Link beat the old record by 36%
+
+ Skip to Sidebar
+ Skip to Content
+
+Search
+
+ Anonymous
+
+ Sign in
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+Black Friday AI agent spending on Stripe's Link beat the old record by 36%, but no totals were given
+
+ Pulse
+
+Black Friday AI agent spending on Stripe's Link beat the old record by 36%
+
+Spend was 95% above the prior Friday and a third of agent buyers were first-timers. Replies asked how agents compare with human shoppers; no ratio was given.
+
+ by Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ November 30, 2026
+
+•
+
+ 14 min read
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+ Comments
+
+ Share
+
+ Share on X
+
+ Share on Facebook
+
+ Share on LinkedIn
+
+ Share on Pinterest
+
+ Email
+
+ Copy link
+
+Black Friday was the busiest day so far for purchases that AI agents made through Link, the consumer wallet built by Stripe, according to figures Stripe chief economist Ernie Tedeschi published on X on November 28, 2026. Agentic transaction volume on November 27 was 36% higher than on the previous record day, Wednesday, November 25, and 95% higher than on the Friday before, according to the post.
+
+The numbers arrived without a single total. Within two hours, SEO consultant Gagan Ghotra replied that the metrics were too vague and asked for the one figure the post did not contain: the ratio of agentic to human transaction volume on Black Friday. Several other replies asked for the same thing in different words.
+
+In Short
+
+Stripe's chief economist says AI agents paying through Stripe's Link wallet had their busiest day yet on Black Friday, with spending 36% above the previous record and 95% above the Friday before. Retailers have the most at stake, because retail took about double its October share of that agent spending. The post gives growth rates only, so nobody outside Stripe can yet say how big agent shopping is next to ordinary human shopping.
+
+What the post says
+
+Tedeschi published the figures as an X Article titled "Agentic data update: Black Friday was the busiest agentic day so far" at 19:31 UTC on November 28, 2026, the Saturday after Thanksgiving. The account carries the label "Personal account" next to his role as chief economist at Stripe, and the post is not a Stripe press release. Its charts credit "Stripe analysis." By November 30, X showed 247,400 views of the post.
+
+The summary that sits above the article reads: "New @stripe data: Black Friday set a spending record for agents. @link's agentic transaction volume was 36% higher than the previous daily record and 95% higher than the Friday before. Retail's share of spending was twice its October average."
+
+The data has a defined scope. According to the article, Stripe "followed @Link data to track agentic spending (one slice of Stripe's total agentic transactions)." That parenthesis matters. The figures describe purchases made through one Stripe product, not every agent purchase Stripe processed, and not agent purchases handled by other payment companies.
+
+The article makes four points. Black Friday was "the single busiest day for agentic commerce thus far." Thanksgiving looked like an ordinary Thursday. Retail made up the largest share of agentic spending on Black Friday. And the seven-day average of agentic spending reached 99 times its level on September 1.
+
+Black Friday against the days around it
+
+The comparisons run against two different reference days, which is easy to miss on a first read. Against the previous record day, Wednesday, November 25, Black Friday volume rose 36% and the number of transactions rose 32%. Against the previous Friday, November 20, the gains were much larger.
+
+Measure (Link agentic transactions)
+Compared with
+Change on Black Friday, November 27
+
+Transaction volume
+Wednesday, November 25 (previous record day)
++36%
+
+Transaction count
+Wednesday, November 25
++32%
+
+Agentic spend
+Friday, November 20
++95% ("nearly doubled")
+
+Purchases made by agentic shoppers
+Friday, November 20
++71%
+
+Shoppers using agents
+Friday, November 20
++49%
+
+First-time agentic buyers
+Share of Black Friday agentic shoppers
+One-third
+
+Thanksgiving volume (November 26)
+Thursday, November 19
+"In line"
+
+Source: Ernie Tedeschi, X Article, November 28, 2026.
+
+The ratios between those figures say something the post does not spell out. PPC Land divided the published growth rates to see what changed per purchase and per shopper. These are PPC Land calculations, not Stripe figures, and they assume the measures share the same basis within each comparison.
+
+PPC Land calculation
+Inputs
+Result
+
+Spend per agentic purchase, Black Friday vs November 20
+1.95 / 1.71
+About 14% higher
+
+Purchases per agentic shopper, Black Friday vs November 20
+1.71 / 1.49
+About 15% higher
+
+Spend per agentic shopper, Black Friday vs November 20
+1.95 / 1.49
+About 31% higher
+
+Volume per transaction, Black Friday vs November 25
+1.36 / 1.32
+About 3% higher
+
+Implied volume on November 25 vs November 20
+1.95 / 1.36
+About 43% higher
+
+So the rise came from three directions at once. More people used agents, each of them bought more often, and each purchase was a little larger. The last line also shows that the Wednesday before Thanksgiving, the prior record, was itself well above the previous Friday.
+
+Thanksgiving was quiet, then Friday morning was not
+
+"Historically consumer spending tends to cool on Thanksgiving day, but this year the agentic critters were busy," Tedeschi wrote, linking the first word to a data page from Opportunity Insights. Thanksgiving volume, he added, "was in line with the prior Thursday, November 19."
+
+The hourly chart in the post, titled "Hourly Link agentic transaction volume, Eastern Time," sets the average hour of Thursday, November 19 at 100. The Thanksgiving line tracks the previous Thursday closely through the day, peaking a little above 180 around midday in both weeks. The two Fridays split apart after 6 a.m. Eastern Time. By around midday on Black Friday the index stood near 360, against roughly 150 at the same hour on November 20, according to PPC Land's reading of the chart. Overnight hours on Black Friday also ran somewhat higher than a week earlier.
+
+One more line in the list stands out. "One-third of agentic shoppers on Black Friday were making their first ever agentic purchase," according to the post. Black Friday, in other words, recruited new users as well as busier existing ones. The post gives no number of shoppers, so the size of that third is unknown.
+
+Retail overtakes travel
+
+The category shift is the part of the data most relevant to retailers and their advertising teams. "Retail made up the largest share of agentic spend on Black Friday, double its October average," Tedeschi wrote. He added that "the retail agentic share began rising in early November, likely in part due to early holiday deals," a point he had first made in a post on November 24. Retail transactions "ranged from under a dollar all the way to $10k+ purchases."
+
+Before the holiday period, travel led. A bar chart in the post, "Share of Link agentic transaction volume by merchant category," compares October with Black Friday, and a second chart gives shares over the seven days to November 27.
+
+Category
+October share (approx.)
+Black Friday share (approx.)
+Seven days to November 27
+
+Retail
+About 31%
+About 60%
+45%
+
+Airfare, travel and lodging
+About 45%
+About 26%
+36%
+
+Other
+About 12%
+About 7%
+10%
+
+Life admin (rent and utilities, financial services, government)
+About 8%
+About 3%
+6%
+
+Events and performances
+-
+-
+3%
+
+Sources: Stripe analysis, as published by Ernie Tedeschi. October and Black Friday shares are PPC Land readings of the bar chart and are approximate; seven-day shares are labeled in the chart.
+
+The seven-day chart includes an inset that breaks retail down further for November 21 to 27. It splits retail spending into home appliances, specialty, general, clothing, wholesale, vehicles, groceries and other or unclassified purchases. Specialty retail is labeled at 17.6% of retail agentic spending. Home appliances forms the largest band, at roughly 28% by PPC Land's reading.
+
+99 times September 1, from a small start
+
+The fourth point updates a chart Tedeschi had posted on November 20. Over the past seven days, according to the post, "agentic spending levels reached 99x their September 1 levels and retail is now the top agentic category." The chart, "Link agentic commerce by spending category," shows seven-day moving averages through November 27, 2026, indexed to September 1 = 100, and labels the endpoint "9,893% of Sep 1 level."
+
+A multiple that large says as much about the starting point as about the finish. The chart line sits close to zero through August and only begins to climb in September. The base date also predates the US release of Muse, one of the agents Stripe has named as Link users. Meta released Muse in the US on September 8, and Muse can check out with Link, built by Stripe, as PPC Land reported at the time. On September 29, Stripe wrote that Muse, Grok Bot and Instinct used Link's wallet for agents, and that agentic purchases made with Link had grown 38 times over the previous month.
+
+None of this makes the growth less real. It does mean the 99x figure measures how fast a new payment channel filled up after launch, rather than how much of holiday spending it now carries.
+
+What Link is, and how agents use it
+
+Link is a consumer wallet with more than 250 million users worldwide, according to Stripe's announcement at its Sessions conference on April 29, 2026. That same announcement introduced wallets for agents, which let personal AI agents pay on a person's behalf. Stripe said real payment details are never exposed to the agent.
+
+According to Stripe and to TechCrunch's report of April 30, 2026, the process for an agent payment works in four steps:
+
+The user grants an agent access to their Link wallet through a standard OAuth sign-in flow.
+
+When the agent wants to buy something, it creates a spend request and waits.
+
+The user approves the request on mobile or on the web before any payment credential is shared.
+
+The agent receives a credential built on Stripe's Issuing for agents: a one-time-use card through Link, or a Shared Payment Token. Stripe says the real card details stay hidden from the agent.
+
+At launch the wallet worked with traditional payment methods, according to TechCrunch. Stripe's September 29 post added incremental authorization, which lets an agent ask to raise an approved amount, as well as purchase protection, and said Muse was the first agent to offer that protection through Link. In that post, spending controls that let consumers set an agent's budget were described as planned, not live.
+
+That is the plumbing behind Tedeschi's numbers. In the version Stripe described at launch, an agentic Link payment is one a person has approved. The post does not say whether every Black Friday transaction followed that flow.
+
+"Too vague metrics my friend!"
+
+Ghotra's reply went up at 21:07 UTC on November 28, about 95 minutes after the original post. "Too vague metrics my friend! Tell us ratio of agentic transaction volume vs human transaction volume on Black Friday," he wrote. X showed 544 views of the reply by November 30. PPC Land has previously covered his work as an SEO consultant tracking Google ranking volatility.
+
+He was not alone. Tom Goodwin asked: "Ever considered putting value / volume on this ?" Emma Cui wrote: "Possible to indicate value and volume for perspective?" Tedeschi's answer to her, posted at 23:02 UTC, was two words: "Stay tuned!" Bryan MacDonald was blunter: "Can we please get real numbers? I'm tired of these growth multiples and % fantasies with undisclosed baselines." An account named Hunter asked: "Is there anywhere we can get an inkling of absolute numbers?"
+
+The objections share one point. A growth rate without a base cannot be weighed against anything else. Is a 95% jump in agent spending a few thousand dollars or a few hundred million? Is it a rounding error next to Black Friday's human purchases, or a measurable slice? The post does not say. Tedeschi's closing line pointed to more data after Cyber Monday, November 30, and Travel Tuesday, December 1: "We'll be watching how agentic evolves particularly after Cyber Monday and Travel Tuesday. Stay tuned!"
+
+What the figures do not establish
+
+The post gives no dollar totals, transaction counts or shopper counts, so none of the growth rates can be converted into size. It does not state what share of Link's or Stripe's overall volume agents represent, which was Ghotra's question, how Stripe classifies a transaction as agentic, which agents produced the purchases, or which countries the shoppers were in. There is no comparison with Black Friday 2025, and the September 1 base behind the 99x figure is not given in dollars.
+
+Why the marketing community is watching agent payments
+
+Payment data is closer to the till than most of what has been published about agentic commerce this year. Much of the earlier evidence measured traffic. HUMAN's October data showed Meta and OpenAI accounting for 89% of agent requests on the sites it protects, with Muse alone at 59%. An a16z essay argued that agent traffic grew 8x in two months. Visits are not purchases, though, and Stripe sits on the side of the transaction where money actually moves.
+
+Stripe has been building that position for more than a year. OpenAI's Instant Checkout in ChatGPT ran on the Agentic Commerce Protocol co-developed with Stripe when it launched in September 2025. In April 2026, Stripe was among the companies that joined the UCP Tech Council, alongside Amazon, Meta, Microsoft and Salesforce. A month later, Stripe president John Collison described agentic commerce as AI buying something for a person and dismissed keyword search as outdated in a Bloomberg interview. Stripe was also one of the payment companies named when OpenAI gave its agents a wallet in November.
+
+The holiday calendar made Black Friday a natural test. On November 24, Walmart opened its Black Friday deals to Muse, with checkout inside the chat and Walmart choosing which products the agent sees. Shopify had reported in early November that AI-referred orders rose 3.3 times in the third quarter. Retail's jump from roughly 31% to roughly 60% of Link's agent spending fits that picture of agents being pointed at holiday deals.
+
+Shopper attitudes point the other way. A Salesforce survey of more than 2,500 shoppers in the US, the UK, Canada and Australia found that 76% did not want a personal AI agent buying for them. Walmart's experience with checkout inside ChatGPT earlier in the year was that conversion rates were three times lower than on its own site. And in October 2025, analyst Andrew Lipsman argued that the case for agentic commerce rested on more hype than evidence, setting out eight structural obstacles. Stripe's figures do not settle that argument. They show a fast-growing channel of unknown size, because size is the one thing they leave out.
+
+Regulators were watching the same weekend. On Black Friday, Australia's competition regulator and Kenya's data protection regulator said AI shopping agents need human sign-off before paying. The approval step Stripe described when it launched wallets for agents is built around that kind of sign-off, though the post does not say how many Black Friday purchases went through it.
+
+Other Black Friday data published the same day shows how hard comparisons are. Shops tracked by ProfitMetrics recorded 10.8% fewer Black Friday orders than in 2025. That is a year-on-year measure across one firm's client base; Stripe's agent figures are week-on-week and cover one wallet. The two cannot be set against each other. Adobe's September forecast, meanwhile, put US online spending on Black Friday at $12.9 billion, up 9.2%, and also forecast a 95% year-on-year rise in AI-referred traffic to retail sites that day. The matching 95% is a coincidence. Adobe's number measures visits against last year; Stripe's measures agent spending against the previous week.
+
+For advertisers, the gap Ghotra pointed at is the practical one. Budgets follow measurable volume. Until Stripe or another payments company publishes agent purchases as a share of total spending, the shift is visible in direction and invisible in scale, and the planning questions that depend on scale, through the Cyber Week period and beyond, stay open.
+
+Key facts
+
+Source title: "Agentic data update: Black Friday was the busiest agentic day so far" (X Article)
+
+Author: Ernie Tedeschi (@ernietedeschi), chief economist at Stripe; account labeled "Personal account"
+
+Published: November 28, 2026, 19:31 UTC
+
+Source URL: https://x.com/ernietedeschi/status/2126761033972727947
+
+Data scope: Link agentic transactions, described as "one slice of Stripe's total agentic transactions"; charts credited "Stripe analysis"
+
+Record day: Black Friday, November 27, 2026; previous record Wednesday, November 25, 2026
+
+Hourly index base: average hour of Thursday, November 19, 2026 = 100 (Eastern Time)
+
+Category index base: September 1, 2026 = 100; seven-day moving average through November 27, 2026 = 9,893
+
+Earlier posts referenced: November 20, 2026 (chart) and November 24, 2026 (retail share rising)
+
+Reply cited: Gagan Ghotra (@gaganghotra_), November 28, 2026, 21:07 UTC, https://x.com/gaganghotra_/status/2126784962745823388
+
+Link: consumer wallet built by Stripe, more than 250 million users (Stripe, April 29, 2026); wallets for agents launched April 29, 2026
+
+Agents named by Stripe as using Link's wallet for agents (September 29, 2026): Muse, Grok Bot, Instinct
+
+Next data points flagged by Tedeschi: Cyber Monday, November 30, 2026, and Travel Tuesday, December 1, 2026
+
+Timeline
+
+September 29, 2025 - OpenAI launches Instant Checkout in ChatGPT on the Agentic Commerce Protocol co-developed with Stripe
+
+October 6, 2025 - Andrew Lipsman sets out eight structural obstacles to agentic commerce
+
+March 18, 2026 - Walmart's in-ChatGPT checkout is reported to convert three times worse than its own site
+
+April 24, 2026 - Stripe joins the UCP Tech Council with Amazon, Meta, Microsoft and Salesforce
+
+April 29, 2026 - Stripe launches wallets for agents in Link, which has more than 250 million users
+
+May 16, 2026 - Stripe's John Collison says agents will change search and checkout
+
+September 1, 2026 - Base date for Stripe's Link agentic spending index (= 100)
+
+September 8, 2026 - Meta releases Muse in the US, able to check out with Link
+
+September 28, 2026 - Adobe forecasts $12.9bn in US online Black Friday spending and a 95% rise in AI traffic that day
+
+September 29, 2026 - Stripe says Muse, Grok Bot and Instinct use Link's wallet for agents, with agentic Link purchases up 38x in a month
+
+November 3, 2026 - Shopify reports AI-referred orders up 3.3x in the third quarter
+
+November 9, 2026 - HUMAN data shows Meta and OpenAI with 89% of agent requests in October
+
+November 12, 2026 - Salesforce finds 76% of shoppers do not want agents buying for them
+
+November 13, 2026 - OpenAI gives its agents a wallet, with Stripe among the payment companies named
+
+November 19, 2026 - Base day for Stripe's hourly agentic volume index
+
+November 20, 2026 - Tedeschi posts an earlier Link agentic spending chart
+
+November 24, 2026 - Tedeschi notes the retail share rising since early November; Walmart opens its Black Friday deals to Muse
+
+November 25, 2026 - Previous record day for Link agentic volume
+
+November 26, 2026 - Thanksgiving; Link agentic volume in line with November 19
+
+November 27, 2026 - Black Friday sets the record: volume +36% vs November 25, spend +95% vs November 20; regulators in Australia and Kenya say agents need human sign-off before paying; ProfitMetrics shops record 10.8% fewer orders than in 2025
+
+November 28, 2026 - Tedeschi publishes the Black Friday data at 19:31 UTC; Ghotra asks for the agent-to-human ratio at 21:07 UTC; Tedeschi replies "Stay tuned!" to a similar request at 23:02 UTC
+
+November 30, 2026 - Cyber Monday, one of two days Tedeschi said Stripe would watch next
+
+December 1, 2026 - Travel Tuesday
+
+Related PPC Land coverage
+
+Meta puts an AI agent that buys things inside WhatsApp, US only - Muse's US release, including its checkout through Link, built by Stripe.
+
+Meta's Muse AI can now shop at Walmart, but Walmart picks the products - Walmart opened its Black Friday deals to Muse three days before the record day.
+
+OpenAI launches instant checkout for ChatGPT with Stripe partnership - The Agentic Commerce Protocol Stripe co-developed with OpenAI.
+
+Amazon, Meta, Microsoft, Salesforce and Stripe join UCP Tech Council - Stripe's role in the rival open standard for agent shopping.
+
+Stripe's Collison: keyword search is 'ridiculous' as AI agents rise - Stripe's president on what agents mean for search and checkout.
+
+OpenAI hands its AI agents a wallet without the real card number in it - ChatGPT Wallet and the payment companies behind it, Stripe included.
+
+AI agent traffic is now a two-company town: Meta and OpenAI - HUMAN's October data on which agents visit retail sites.
+
+76% of shoppers don't want AI agents buying for them, Salesforce finds - Survey evidence on shopper reluctance before the holidays.
+
+Adobe puts US online holiday spend at $275.1 billion, up 6.7% - Adobe's daily forecasts for Black Friday and Cyber Monday, including AI traffic.
+
+Black Friday orders drop 10.8% at shops ProfitMetrics tracks - A year-on-year Black Friday reading from one analytics firm's client base.
+
+Shopify revenue gains 32% to $3.7bn as AI-referred orders rise 3.3x - Shopify's third-quarter figures on orders arriving from AI tools.
+
+Walmart's ChatGPT checkout flopped. Here's what comes next. - Why Walmart moved away from checkout inside ChatGPT.
+
+Skepticism grows over AI shopping agents as ChatGPT checkout launches - The case against agentic commerce as a near-term market.
+
+Summary
+
+Who: Ernie Tedeschi, chief economist at Stripe, posting from his personal X account, with data credited to Stripe analysis. SEO consultant Gagan Ghotra and several other X users replied asking for absolute figures.
+
+What: Purchases made by AI agents through Stripe's Link wallet hit a daily record on Black Friday: volume 36% above the previous record day and spend 95% above the previous Friday, with retail taking about double its October share. The post gave no dollar totals and no ratio of agent to human spending.
+
+When: The data covers Black Friday, November 27, 2026, and the weeks before it, with an index starting September 1, 2026. Tedeschi published it on November 28, 2026, and Ghotra replied the same day.
+
+Where: On X, covering Link, the consumer wallet built by Stripe. The post does not say which countries the shoppers were in; its hourly chart uses US Eastern Time.
+
+Why: Payment data shows whether AI agents are completing purchases, not just visiting sites. Without totals, however, retailers and advertisers can see the direction of agent shopping but not its size, which is why the replies asked for the agent-to-human ratio.
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ On this page
+
+ Unlock full content
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Read Next
+
+ 12 min read
+
+Google turns Insights Finder into YouTube Insights for advertisers
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 18 min read
+
+Fully AI songs lose their cut of YouTube subscription money
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 19 min read
+
+Turin court orders Stellantis to pay Citroën owners €17.24 a day off the road
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 15 min read
+
+Tech firms drop plans to train AI on private messages, Ireland's DPC says
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 13 min read
+
+Google tag already knows each visitor's country and leaves it on the page
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 13 min read
+
+ProSiebenSat.1 sells Virtual Minds ad tech stack to a group born in June
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 10 min read
+
+Google's off switch for website images no longer covers new PMax campaigns
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 17 min read
+
+Salesforce slides 11% as Reddit drops its appeal and Philadelphia its ad tax
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Landline
+
+ 9 min read
+
+Game: Every new acronym arrives with somebody selling it
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+
+ 23 min read
+
+Kroger's ad revenue grows 27% while like-for-like sales rise 0.1%
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 4, 2026
+ •
+ Pulse
+
+Subscribe to Newsletter
+
+Every morning, get a curated digest of the last 24 hours in advertising
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Discussion
+
+info@ppc.land
+
+ About
+
+ Privacy
+
+ RSS
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+Continue Reading. It's free.
+
+Every morning, receive our newsletter with marketing news. Landline is our free daily digest of the latest 24 hours. Confirm your address through the link we send, and unsubscribe anytime.
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Already a member? Sign in

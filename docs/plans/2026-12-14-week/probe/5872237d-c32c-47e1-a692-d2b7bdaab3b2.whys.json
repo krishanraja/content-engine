@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Anthropic rewrite its Messages API from Python to Rust, with Claude writing the first version?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Anthropic rewrite its Messages API from Python to Rust?",
+      "answer": "Traffic on the API grew roughly 1,800 times from early 2024 to autumn 2026, and Python added overhead to every step of every request. Anthropic wanted a service that used far less computing power per request; it reports the Rust version uses about 70% less CPU per request.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "From early 2024 to fall 2026, API traffic grew roughly 1,800 times. Rust would allow us to use far less CPU per request."
+        },
+        {
+          "url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html",
+          "domain": "infoworld.com",
+          "date": "2026-11-25",
+          "quote": "“Traffic eventually grew far beyond what the initial Python service was built for, and we quickly needed to find a way to make the service much more efficient,” the engineers explained."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figures come only from Anthropic; InfoWorld repeats them and adds a claim of 80% less memory that the Anthropic text gives only in a figure caption, not as a number. InfoWorld also says traffic grew 'by more than 1,800 times' where Anthropic says 'roughly'. No independent measurement was found in the two readable sources."
+      },
+      "mechanism_type": "compute cost per request",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why rewrite the whole API rather than only the slow parts?",
+      "answer": "Anthropic tried the partial route first: it rewrote the code that parses model output in Rust and called it from Python. That cut CPU use by about 8% to 10%, but each token then crossed between the two languages three times, and the team judged the gain did not justify the added complexity.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "In our case, the gains didn’t justify the added complexity. Each token now crossed between Python and Rust three times (Figure 2), creating new sources of overhead."
+        },
+        {
+          "url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html",
+          "domain": "infoworld.com",
+          "date": "2026-11-25",
+          "quote": "so the team started by rewriting the parts slowing the system down, but incremental improvements in CPU usage didn’t justify the added complexity of rewriting code."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic itself notes the standard advice is to rewrite only the slow parts, and in 2024 an engineer ruled out a full rewrite: 'We are not rewriting the API in go or rust!' Neither source gives the cost of the full rewrite to set against the 8% to 10% partial gain."
+      },
+      "mechanism_type": "software architecture",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why was a full rewrite attempted in 2026 when it had been ruled out in 2024?",
+      "answer": "The effort of writing code had fallen. Anthropic says that by May 2026 Claude was writing more than 80% of the code the company merged, so the usual reason to avoid a full rewrite, the sheer amount of work, no longer held in the same way.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "The effort required to undertake the project was dropping fast: by May 2026, Claude was writing more than 80% of the code Anthropic merged ."
+        },
+        {
+          "url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html",
+          "domain": "infoworld.com",
+          "date": "2026-11-25",
+          "quote": "However, by May 2026, Claude was essentially building itself, writing more than 80% of the code that Anthropic merged , lowering the barrier to undertaking a full migration."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 'about a week' covers only Claude's first version of the core request path. Anthropic's own account describes work running from April until public traffic moved in September 2026, and one missing service call that 'took our team weeks' to build. InfoWorld's wording, 'Claude wrote the code in about a week', is broader than Anthropic's."
+      },
+      "mechanism_type": "labour cost of writing code",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did checking the new code, rather than writing it, become the hard part?",
+      "answer": "The existing 700 tests were tied to the Python code and incomplete; an audit found over 100 weakened assertions. The Python API kept changing, Claude's replies vary for the same input, and engineers could not read customer requests. The Rust version passed about 98% of tests but matched only about a quarter of real inputs.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic (Figure 6)."
+        },
+        {
+          "url": "https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html",
+          "domain": "infoworld.com",
+          "date": "2026-11-25",
+          "quote": "The team had about 700 existing integration tests, but ultimately found them to be inadequate; they were incomplete and coupled with Python implementations, meaning some tests were incorrectly passed."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found in the two readable sources; both rest on Anthropic's own account. The letsdatascience.com page could not be read."
+      },
+      "mechanism_type": "software verification",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "By Anthropic's own account, the rewrite was driven by traffic growth and computing cost, and made possible because Claude now writes most of the company's code. The same account says writing was the cheap part: the Rust version passed 98% of its tests while matching only a quarter of real requests, and closing that gap took months of agents and engineers checking against live traffic. Neither readable source states the match rate at cutover or gives figures from anyone outside Anthropic.",
+    "open_question": "If a machine can write the new system in a week but proving it behaves like the old one takes months, whose work is the migration now?"
+  }
+}

@@ -1,0 +1,11 @@
+URL: https://support.claude.com/en/articles/18672918
+Fetched: 2026-12-05 via WebFetch (extracts). Page says "Updated this week"
+Title: "Turn on the new version of projects for your Team or Enterprise organization"
+
+Exact quotes:
+"users say what needs to be done in one conversation, and Claude starts a thread for each piece."
+"On Team plans, Owners and Primary Owners can turn on the new version of projects."
+"starts turning on by default December 17, 2026" (for eligible Team organisations unless an Owner keeps it off)
+"Keep disabled" (Organization settings > Projects, before December 17, 2026)
+"Shared projects and some projects with scheduled tasks or local folders can't be upgraded."
+Conflict: Claude release notes entry of 30 November (per search summary and hellogrowth.ai timeline) gives 9 December as the default switch-on date. The help article read here says 17 December.

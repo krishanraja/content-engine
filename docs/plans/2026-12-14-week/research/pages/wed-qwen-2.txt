@@ -1,0 +1,10 @@
+URL: https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B
+Title: Alibaba's Qwen releases Qwen4-35B-A3B
+Author: not stated. Date: 04-12-2026 21:41 HKT
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"uses a sparse MoE architecture with 35 billion total parameters, approximately 3 billion activated per step."
+"activating only 3 billion parameters per inference."
+"matching the hundred-billion-parameter Qwen3.8-Flash in certain capabilities."
+"outperforms popular small-to-medium-sized models across most benchmarks,"
+"is now available on the Qwen AI platform," with inference services "powered by T-Head's Zhenwu chips."
+No mention of laptop, phone or on-device use.

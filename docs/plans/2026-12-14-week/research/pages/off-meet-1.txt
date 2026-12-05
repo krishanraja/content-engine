@@ -1,0 +1,11 @@
+URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: "Introducing Gemini 4 Live and Gemini 4 Live Translate". Date: Dec 02, 2026
+
+Exact quotes:
+"lower-latency, more accurate speech translation directly inside multilingual calls."
+"Gemini 4 Live Translate cuts initial translation latency nearly in half."
+"hear live speech translated across more than 70 languages."
+"speech translation for eligible Google AI subscribers."
+"Coming soon" ... "speech translation for eligible Workspace subscribers."
+"Globally in the Google Translate app on Android and iOS (works with any headphones)."

@@ -1,0 +1,9 @@
+Source: https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games (sponsored press release via Chainwire, 1 Dec 2026, Hong Kong)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "The Sandbox Studio Launches, Enabling Creators to Turn Prototypes Into Published Monetizable Multiplayer Games"
+The Sandbox (Animoca Brands subsidiary) released The Sandbox Studio, a free, AI-assisted multiplayer game creation platform.
+"more than 230 community-built games" "played more than 670,000 times" by "over 100 curated creators" over five months of closed alpha and beta.
+Creators "earn commission on 100% of what players spend on their content until 28 February 2027" (first US$1 million total), then "keep 70% of in-game purchases and 50% of cosmetic item sales on the sandbox.game player marketplace."
+Sell in 200+ territories with over 1,000 payment methods via Xsolla.
+Image: https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/12/TSBS_Launch_Key_Art_16x9_Blue_1795774006TLcC3w36Jc-gID_7.jpg@webp
+Note: PocketGamer.biz and Cryptonomist report 120 games at launch; the release says 230.

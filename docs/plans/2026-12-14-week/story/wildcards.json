@@ -1,0 +1,29 @@
+{
+  "status": "flagged",
+  "days": {
+    "fri": [
+      {
+        "ref": "fri-2",
+        "status": "rejected_gravity",
+        "divergent": false,
+        "text_hash": "8a58c2bdb25fb9b1",
+        "at": "2026-12-05T22:35:05Z"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "day": "mon",
+      "why": "mon has no wildcard option: write one (references/divergent.md)"
+    },
+    {
+      "day": "wed",
+      "why": "wed has no wildcard option: write one (references/divergent.md)"
+    },
+    {
+      "day": "fri",
+      "ref": "fri-2",
+      "why": "fri-2 is not far from the obvious takes (rejected_gravity: pulled to what went out: it sits close to a recent post or an earlier option); find a stranger story"
+    }
+  ]
+}

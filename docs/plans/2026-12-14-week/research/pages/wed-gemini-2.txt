@@ -1,0 +1,14 @@
+URL: https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/
+Title: Google's Gemini 4 Live cuts spoken reply delay to 0.39 seconds
+Author: Luís Rijo. Date: December 3, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"Cuts time to first audio by over 3x compared to Gemini 3.8 Live."
+"cutting initial latency down to 0.39 seconds (from over a second in our previous generation)."
+"By reducing wait times from over three seconds to under two seconds,"
+Pricing as returned: Gemini 4 Live Translate listed at $3.50 per million input tokens and $21.00 per million output tokens on the paid tier; article calculates about $0.0368 per minute; no price published for Gemini 4 Live.
+"Audio is billed at 25 tokens per second, according to the model page."
+"The application streams raw 16-bit PCM audio at 16kHz, mono, little-endian, in chunks of 100 milliseconds."
+"Gemini 4 Live acknowledges the speaker straight away, keeps the conversation going and runs the work in parallel,"
+"It reaches a 79.6% Tau Voice v2 score (up from 65.1% on Gemini 3.8 Live)."
+"direct competition with OpenAI's real-time voice model for business phone lines."
+Does not mention ElevenLabs.

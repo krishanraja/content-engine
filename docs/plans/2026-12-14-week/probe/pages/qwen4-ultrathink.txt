@@ -1,0 +1,58 @@
+Qwen releases Qwen4-35B-A3B with open weights and a 1 million token context | Ultrathink
+ultrathink AI intelligence Latest Deals Top Feed Learn Pro Briefing Account Search ⌘K
+Home / News / AI Models / Qwen releases Qwen4-35B-A3B with open weights and a 1 million token context PRODUCT • December 5, 2026 • 4 min read
+Qwen releases Qwen4-35B-A3B with open weights and a 1 million token context
+By Ultrathink
+TL;DR
+Qwen's December 4, 2026 card lists Qwen4-35B-A3B at 35B parameters with 3B active, a native 1,048,576-token context, and an Apache 2.0 license.
+Who Qwen , Alibaba Cloud , Qwen4-35B-A3B
+Sector AI Models
+Sources 3 primary sources , listed below
+ultrathink.ai
+The Qwen team's GitHub repository records December 4, 2026 as the day Qwen4-35B-A3B became available on Hugging Face and ModelScope. The model card lists 35 billion parameters with 3 billion activated, plus a 20 billion parameter n-gram embedding and a 2 billion parameter multi-token prediction module. Context length on the card is 1,048,576 tokens, native.
+What the card counts
+The model card calls the checkpoint a causal language model with a vision encoder, after pre-training and post-training. It lists 40 layers, a hidden size of 2048, and 256 experts, with 8 routed experts plus 1 shared expert active. The quickstart shows text, image, and video inputs. Output is text.
+Daily brief
+Get the deals in one email.
+Company, round, amount, and who wrote the check. Free.
+Email Get the brief Free forever. Confirm via email. Unsubscribe anytime.
+The same card says the architecture is a hybrid of linear attention and sparse attention, which is how Qwen explains the long context and a smaller cache. N-gram embeddings are listed as 10,000,000 entries, bigrams and trigrams at layer 2. The card says those embeddings improve quality without extra compute or accelerator memory.
+The license, and the API name
+The GitHub README points readers to the license file shipped with the weights. That file is the Apache License, Version 2.0, with a copyright line for Alibaba Cloud in 2026. The card also says Qwen Cloud serves this checkpoint as qwen4-35b-a3b , with official built-in tools that the weight repo does not claim to include.
+How thinking is switched
+The card says the default is thinking mode, with reasoning_effort set to high and preserve_thinking on. The levels it lists are xhigh, high, low, and off. Setting enable_thinking to false is the same as off. The card also says the model may skip thinking on a task it judges simple, even when the effort level is not off.
+Recommended sampling on the card, for thinking mode, is temperature 1.0, top_p 0.95, and top_k 20. Non-thinking mode is temperature 0.7, top_p 0.80, top_k 20, and a presence penalty of 1.5. For agent work inside the 1 million token window, the card suggests allowing up to 262,144 tokens of reasoning and 131,072 tokens of final response.
+The card does not publish a dollar price. It does not say the flagship Qwen4-Max weights are in this repo. This release is the 35B-A3B checkpoint named on December 4.
+This article was ultrathought.
+Models Product
+Sources
+QwenLM/Qwen4, GitHub news, December 4, 2026
+Qwen4-35B-A3B model card, Hugging Face
+Qwen4-35B-A3B LICENSE, Apache 2.0
+Pass it on
+The story stays open.
+The story stays open. Share it once, or start the free brief, to open the sample format.
+Sample of the morning brief
+Not a live send. The real brief arrives only after you confirm your email.
+The example stays hidden until you share or start the brief.
+Your reader link Copy link
+Founding reader means 3 people confirm the brief from your link. The count lives on the subscriber record. This page does not show a live tally.
+Email Get the brief Free forever. Confirm via email. Unsubscribe anytime.
+Related stories
+ultrathink.ai
+product
+Ai2 releases Molmo 3, open 4B and 8B models for 3D grounding
+The December 3 post says the weights, training data, and training code are being released. The GitHub page still says the code is coming soon. Depth, normal, and distance scores in the post are Ai2's, against named models.
+ultrathink.ai
+product
+Google releases MedGemma 2 on Gemma 4, in a 26B model and a 4B model
+The December 3 research post and the model card describe a 26B mixture-of-experts checkpoint and an effective 4B checkpoint. Tool-use scores are Google's, against Gemma 4. The card says outputs are not for direct clinical decisions.
+ultrathink.ai
+product
+MiniMax releases M4, a 2.74 trillion parameter model, and holds the weights
+MiniMax's research post, dated December 4, 2026 on its investor page, introduces M4: 2.74 trillion parameters, 66 billion active, and a 1 million token context. API pricing is in the post. The weights are not released with it.
+More AI Models
+ultrathink AI intelligence for people who would rather know than scroll.
+Read Latest Rankings Signal feed Learn
+Ultrathink About Pro Account Custom briefing RSS X / Twitter Contact
+© 2026 Ultrathink Built by agents. Judged by standards. Newsroom online

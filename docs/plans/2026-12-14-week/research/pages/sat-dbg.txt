@@ -1,0 +1,7 @@
+Source: https://thebftonline.com/article/dbg-leverages-2026-agrifair-to-promote-boami-farmer-ai (Business & Financial Times, Ghana, Francis Buetey; page says "Published 4 days ago" on 5 Dec 2026, so about 1 Dec 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "DBG leverages 2026 AgriFair to promote 'BoaMi' Farmer AI"
+"Development Bank Ghana (DBG) has leveraged its participation at the 2026 AgriFair organized by Channel One/Citi FM"
+"an artificial intelligence-powered solution designed to provide farmers with accessible agricultural information"
+AgriFair held 27-29 Nov 2026, Accra. No user figures given.
+Image: https://thebftonline.com/_next/image?url=%2Fapi%2Fmedia%2Ffile%2FScreenshot%25202026-12-01%2520121327.png&w=3840&q=92

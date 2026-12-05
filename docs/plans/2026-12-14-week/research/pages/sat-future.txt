@@ -1,0 +1,9 @@
+Source: https://pressgazette.co.uk/media_business/falling-traffic-hits-future-2026-revenue-as-b2b-business-sold-to-stagwell/ (Press Gazette, 3 Dec 2026)
+Primary filing: Future plc 2026 Full Year Results, RNS 6890F, 3 Dec 2026 07:00 (LSE page fetched showed title only: https://www.londonstockexchange.com/en/news/article/FUTR/2026-full-year-results/1d1c-fe-db-2b-20-45bfba)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "Falling traffic hits Future 2026 revenue as B2B business sold to Stagwell"
+"AI visibility ad product, FutureOptic"
+FutureOptic "generated £11m of revenue compared to nil the year before"
+Renewed OpenAI deal cash described as "immaterial".
+Context: Future reported a £231.1m pre-tax loss for FY2026 (Proactive Investors); affiliate revenue fell as Google referrals dropped.
+Image: https://pressgazette.co.uk/wp-content/uploads/sites/7/2026/05/futurebrands1-1038x778.webp

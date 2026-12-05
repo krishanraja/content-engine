@@ -1,0 +1,10 @@
+URL: https://letsdatascience.com/news/google-launches-gemini-4-live-and-live-translate-voice-model-f61cde65
+Title: Google launches Gemini 4 Live and Live Translate voice models
+Author: LDS Team. Date: December 2, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"Gemini 4 Live cuts time to first audio by over 3x compared with Gemini 3.8 Live, according to Google."
+"Initial latency falls to 0.39 seconds, from over a second in the previous generation."
+"cuts the initial translation wait from over three seconds to under two seconds"
+"Gemini 4 Live leads among reported scores of streaming-capable systems."
+"Competitor scores come from other published reports, so the comparison is not a single head-to-head run."
+No pricing; no mention of ElevenLabs or OpenAI.
