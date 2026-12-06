@@ -1000,7 +1000,6 @@
     "repos": "%USERPROFILE%\\dev\\{repo}",
     "worktrees": "%USERPROFILE%\\dev\\{repo}\\.wt\\{branch}",
     "runtime": "%LOCALAPPDATA%\\makeyourmindup",
-    "toolchain": "%USERPROFILE%\\dev\\_vendor",
     "engine_runtime": [
       "cache",
       "jobs",
