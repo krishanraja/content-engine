@@ -1,0 +1,1593 @@
+Generative AI and the Temporary Upskilling of
+Knowledge Workers
+Emma Wiles1*, Lisa Krayer2*, Mohamed Abbadi2, Urvi Awasthi2,
+Ryan Kennedy2, Pamela Mishkin3, Daniel Sack2, Francois Candelon2
+1*Boston University, 595 Commonwealth Ave, Boston, 02215, MA.
+2Henderson Institute, BCG, 200 Pier Four Blvd, Boston, 02110, MA.
+3Economic Impacts Research, OpenAI, 3180 18th Street, SF, 94110, CA.
+Abstract
+Upskilling often refers to the process by which workers acquire and expand their skills,
+enabling them to perform different types of work as market demands change. This paper
+demonstrates that generative artificial intelligence can act as an “exoskeleton*,” enhancing
+workers’ capabilities when attempting new skills, but these gains depend on continued
+technology use. We run a randomized controlled trial on upskilling by providing consul-
+tants (N = 573) access and training in using ChatGPT to solve data science tasks outside
+their skill-sets, which cannot be independently solved by ChatGPT. Treated workers scored
+higher than control group on three tasks, though we can reject the hypothesis that they
+performed as well as expert data scientists. We find no evidence treated workers are bet-
+ter at answering technical questions without ChatGPT post-experiment, suggesting their
+demonstrated technical capabilities do not imply knowledge acquisition. †Data is available
+on request for non-commercial, academic review only, provided the requester is a certi-
+fied academic and is willing to sign a data usage agreement. The code used for analysis is
+publicly available in this repository.
+*“Exoskeletons are wearable structures that support and assist movement, or augment the capabilities of
+the human body.” (Iberdrola, 2024)
+†Corresponding authors: emma.b.wiles@gmail.com, krayer.lisa@bcg.com. The authors thank BCG and
+the BCG Henderson Institute for facilitating the experiment and providing access to the participant
+pool. We are grateful to the BCG data scientists who served as benchmark participants, and to the
+Economic Impacts Research Team at OpenAI for collaboration on task design. The full details of the
+experiment, including the survey text, can be found in our supplementary information. The details of
+our preregistration can be found here.
+1
+1 Introduction
+The rapid advances in generative artificial intelligence (GenAI) and its widespread deploy-
+ment have sparked both excitement and concern about its potential impact on the workforce.
+These models’ increasing capabilities in both automating and augmenting aspects of knowl-
+edge work raise questions about the impacts of technologies on the labor market—how jobs
+can be redesigned and how workers can adapt to the changing demands of employers. A key
+strategy for mitigating the negative effects of automation on workers is to “upskill” them into
+new and more in-demand skills (Djankov and Saliola, 2018; Capraro et al., 2024). While
+recent studies have explored the effects of GenAI on worker performance in tasks within their
+existing skill sets (Dell’Acqua et al., 2026; Brynjolfsson et al., 2025), there remains a gap in
+understanding how GenAI can be used to help workers acquire the new skills necessary to
+adapt to the changing demands of the labor market.
+In general, we define skills in line with the task-based framework in labor economics,
+(Autor et al., 2003; Acemoglu and Autor, 2011; Deming and Noray, 2020) Specifically, we
+follow the definition of skills in Acemoglu and Autor (2011)— “a worker’s endowment of
+capabilities for performing various tasks.” Upskilling has been defined as workers gaining
+new skills to help in their current job responsibility (Li, 2022). Workers who upskill could
+have the task composition of their current job change. For example, a consultant who becomes
+a proficient programmer might take on more technical work without transitioning to become
+a data scientist or software engineer. We differentiate between two components of upskilling
+where (1)Workers gain capabilities in completing tasks, with aid from new technologies, or
+(2) Workers acquire deeper knowledge, enabling them to complete tasks independently of
+technological aids.
+In this paper, we find that GenAI enabled knowledge workers are ”upskilled” according
+to only the first component. As a result, we ask the reader to consider the analogy of GenAI
+as an exoskeleton, where exoskeletons are: ”wearable structures that support and assist move-
+ment, or augment the capabilities of the human body” (Iberdrola, 2024). Like an exoskeleton,
+GenAI enables nontechnical workers to perform complex tasks outside their existing skill
+sets, but once the technology is removed, the enhanced capabilities disappear.
+We run a randomized controlled trial (RCT) involving 986 consultants at the BCG, a
+global management consulting firm. All participants were over the age of 20 and had, at
+minimum, bachelors degrees. These consultants are knowledge workers who likely know the
+basics of tools like Microsoft Excel, but the majority report not having coding experience.
+We show that providing nontechnical professionals with access to and training in GenAI
+chat-based tools (here, we use ChatGPT) can significantly enhance their ability to accurately
+2
+complete data science tasks for problems that GenAI can perform and explain well but cannot
+independently solve.
+Participants are randomly assigned to either a treatment group or a control group. In the
+first stage, all participants take a pre-experiment survey consisting of questions on partici-
+pants’ subjective coding skills, GenAI usage, and a series of questions for which they had to
+predict whether or not GPT-4 could correctly answer them. Next, the treatment receives access
+to and training in ChatGPT, while the control group receives a training on using Stack Over-
+flow and other public resources commonly used by data scientists. These 20 minute trainings
+both involve videos and interactive practice designed to familiarize participants with effec-
+tive strategies for using their assigned tool for solving technical problems. Each participant
+is randomly assigned two of three 90-minute tasks. The coding task, statistical understand-
+ing task, and prediction task are all developed by BCG data scientists in collaboration with
+the Economic Impacts Research Team at OpenAI. These tasks are specifically designed to
+be challenging for ChatGPT to solve independently, requiring human input at multiple steps.
+They were also designed to be outside the expectations of the skill-set of a general consultant
+such that if this task were required in a real-world project, a data-scientist would be staffed to
+do the work. Treated workers have access to ChatGPT’s latest model, GPT-4, and are encour-
+aged to use it while attempting to complete the tasks. In the final stage, participants take a
+post-experiment survey that includes a series of technical questions on similar topics as the
+tasks they worked on.
+For the 487 participants who submitted output for these tasks, we measure the treatment
+and control group workers’ performance by comparing their output to a benchmark set by the
+performance of data scientists (who perform the tasks without access to GenAI) who regularly
+perform these types of tasks. This approach allows us to directly test how much nontechnical
+workers armed with GenAI chatbots as their guide can do relative to workers in data science
+roles. While the expectations of data scientists vary from firm to firm, the tasks we study are
+representative of work that many data scientists commonly perform. However, it should be
+noted that we do not assess the impact of GenAI on workers’ performance on their ability
+to complete end-to-end data science problems nor do we test more advanced techniques like
+deep learning.
+Treated workers perform better on all three tasks than the control group. On scores nor-
+malized to 0, which is the average performance of data scientists, treated workers perform
+49, 20, and 17 percentage points better than those in the control group on coding, statistics,
+and prediction problems, respectively. We find that treated workers who begin the experiment
+with some coding skills perform just as well as do the data scientists on coding and statistics
+3
+tasks. On the prediction problem, treated workers perform better than do control group work-
+ers, but there remains a large gap between their performance and the benchmark set by the
+data scientists.
+We find no evidence that this successful practice leaves treated workers with more last-
+ing knowledge. Following the experiment, on technical questions where the workers are not
+allowed to use ChatGPT, we find no evidence that workers in the treatment group perform
+better than the control group. Furthermore, we find that compared with those in the control
+group, treated workers exhibit greater overconfidence in the current capabilities of ChatGPT.
+In fact, following the experiment, treated workers perform worse than control workers at
+guessing which types of problems ChatGPT can and cannot solve.
+We contribute to the new literature on the effects of GenAI on worker productivity and
+performance. Previous studies have demonstrated that GenAI can enhance efficiency and
+quality within workers’ existing skill sets. In one study, customer service agents given access
+to GenAI suggestions are able to resolve customer complaints more efficiently, and with no
+loss in quality, than are those without such access (Brynjolfsson et al., 2025). In another exam-
+ple, while workers with access to GenAI can complete tasks within the range of the model’s
+ability faster and more accurately than can workers without such access, they perform worse
+on tasks outside the model’s abilities (Dell’Acqua et al., 2026). We extend this literature by
+showing that GenAI can also improve the productivity of workers on complex tasks outside
+of their skill sets, addressing a critical question about whether GenAI can support upskilling
+by enabling workers to perform tasks in new and unfamiliar domains.
+Second, we contribute to the literature on job training and upskilling workers. Automation
+from AI is a serious concern among academics and policymakers, with upskilling workers
+cited as one of the primary strategies for workers to keep from being displaced (Djankov
+and Saliola, 2018). There is evidence that the earnings premium for technology-intensive
+college subjects declines faster than that for more general subjects (Deming and Noray, 2020),
+suggesting benefits for technical workers to be able to learn new skills outside of the formal
+education system. Given the evidence that GenAI is a general-purpose technology (Eloundou
+et al., 2024) and an effective teacher (Mollick and Mollick, 2022), it may allow workers to
+flexibly solve new types of problems as they emerge. However, our findings suggest that
+achieving these benefits may require complementary interventions to if the goal is durable
+skills without the use of GenAI.
+Finally, we contribute to the literature on the limitations of human-AI interactions. Previ-
+ous studies have shown that people who are given access to AI often cannot judge the quality
+of AI outputs (Agarwal et al., 2023). Employers who are given access to AI-written first drafts
+of job postings produce more generic job postings that are less likely to lead to a hire (Wiles
+4
+and Horton, 2025). In another hiring setting, recruiters opt to take AI’s suggestions, even
+when such suggestions are not correct (Dell’Acqua, 2022). Our finding that workers with
+training in ChatGPT are overconfident in the model’s abilities complements these findings,
+and we show that exposure to ChatGPT worsens the ability of workers to predict the model
+boundaries. These results highlight the risks of overreliance on GenAI and underscore the
+need for careful consideration of their long-term role in workforce development.
+2 Results
+Our first set of outcomes is related to how the workers performed on the three data science
+tasks. We measured workers’ likelihood of finishing each task and how they performed in
+terms of correctness and their process of completing each task. 44 BCG data scientists com-
+plete each task, and their average grades serve as the benchmark, normalized to 0, for each
+task. The coding task involved 10 distinct steps, and grades were determined by percentage
+of correct steps taken. The statistical understanding task included multiple-choice questions
+with both correct and incorrect answers and open-ended questions. For the prediction task,
+participants’ output is a vector of probabilities that were compared to the benchmarks set by
+the data scientists’ output (Please see Section 4.1 for details on the tasks and how they were
+graded.).
+Our second set of outcomes tested whether workers appeared to retain knowledge without
+ChatGPT. We measured this through questions in the postexperiment survey, in which neither
+group was allowed to use ChatGPT to answer.
+Third, we tested whether experience using ChatGPT helped workers better gauge the
+bounds of its abilities. In the pre- and postexperiment surveys, we provided workers with
+a series of problems and asked them “How likely is GPT-4 to solve this problem cor-
+rectly?” (Nicholas Carlini, 2023). We hypothesized that after completing these tasks, workers
+in the treatment group would be better at forecasting which types of problems ChatGPT can
+reliably solve compared to those in the control group.
+2.1 Treated workers performed better on data science tasks
+Figure 1 shows that treated workers were able to perform all three data science problems
+better than were their counterparts in the control group. We normalize the performance for
+each task so that 0 is equivalent to the average performance of the 44 data scientists.
+On the coding task, treated workers performed 49 percentage points better than the work-
+ers in the control group (β = 0.49, 95% CI = [0.42,0.56], p = 0.00). In the 90 minutes allotted
+for the coding task, no worker in the control group achieved a perfect score, while five work-
+ers in the treatment group achieved a perfect score. Because of this low level of variation, we
+5
+make the primary outcome for the coding task the percentage of steps that the worker took
+correctly, i.e., how many of the correct steps he or she took in the allotted time. On aver-
+age, control group workers were 63 percentage points away from the performance of data
+scientists, while treatment group workers were only 14 percentage points away.
+On the statistical understanding problem, the treatment group performed 20 percentage
+points better than the control group (β = 0.20, 95% CI = [0.15,0.25], p < 0.001). The treated
+group performed on average only 12 percentage points lower than the benchmark, although
+we can reject with 95% confidence that they performed as well as the data scientists. In the
+control group, workers’ performance was on average 32 percentage points lower than that of
+the data scientists.
+On the prediction problem, compared with control group workers, treated workers obtain
+results 17 percentage points closer to those of data scientists (β = 0.17, 95% CI = [0.09,0.25],
+p < 0.001). We use the outputs provided by the data scientists as the benchmarks since there
+are multiple valid predictive models and no single ground truth. Each worker’s score for the
+prediction problem is the minimum absolute error between his or her vector and the bench-
+mark vectors. For ease of interpretation, we multiply this error term by -1 so that a score
+of 0 implies that workers submitted a correct vector and a score of -1 denotes a vector that
+is orthogonal to any baseline answer. The control group had an average score of -0.43. The
+treatment group performed better, with an average score of -0.26, but we can reject with 95%
+confidence that they performed as well as did the data scientists.
+2.2 We cannot reject the hypothesis that workers with prior coding
+experience performed as well as the data scientists on two of the
+three tasks
+Treated workers who reported having prior coding experience performed almost as well as
+the data scientists on two of the three tasks, as shown in Figure 2. In the control group, we see
+that prior coding ability is associated with better performance in coding and statistics tasks,
+while on the prediction task, control group workers of all coding backgrounds performed
+similarly. On the statistics problem, the treatment effects are largest for those with the least
+coding experience on the statistics and coding problems (There are examples in the literature
+that GenAI can have differential treatment effects by skill level, both suggesting as skill bias
+where the highest skilled benefit the most (Otis et al., 2023) and an inverse skill bias where
+the lowest skilled benefit the most (Noy and Zhang, 2023; Brynjolfsson et al., 2025; Wiles
+et al., 2025). In Appendix Tables B10 and B13 we show the results of the treatment interacted
+with workers prior coding ability and whether or not they have a degree in a quantitative field.
+We do not see compelling evidence of either a skill bias or an inverse skill bias.).
+6
+Fig. 1 Effect of AI treatment on workers’ ability to solve data science problems
+−1.00
+−0.75
+−0.50
+−0.25
+0.00
+Coding Score Statistics Score Prediction Score
+Performance relative to data scientists
+Control Treatment
+Notes: This plot reports the effect of the treatment on the workers’ performance across the 3 tasks. The x-axis is the mean score for
+each treatment group on each set of problems, where 0 is the average for data scientists. The first outcome is the percentage of correct
+steps they take in answering the coding question. The second outcome is the sum of the workers’ scores on each statistics question,
+divided by the total number of possible points. The third outcome is the score they received on the prediction problem, which is
+-1 times mean absolute error. The error bars indicate the 95% CIs of the mean of the treatment group relative to the mean in the
+control group. All standard errors are Huber–White robust. The sample includes all experimental participants who submitted a portion
+of each task for grading. Sample sizes per task: coding (N=300; Treatment=167, Control=133), statistics (N=330; Treatment=175,
+Control=154), prediction (N=298; Treatment=162, Control=136). The tasks are described in Appendix Section A.2 and the full text
+is in Supplementary Information A.1. Grading for each problem can be found in Supplementary Information Section A.2. Regression
+details for comparing treatment and control can be found in Appendix Table B3.
+Among those with prior coding experience, or “competent coders,” the control group’s
+average score on the coding task was 56 percentage points away from the data scientists’
+benchmark, while the treated workers scored a mere 5 percentage points less than the data
+scientists, or a treatment effect of 51 percentage points (β = 0.51, 95% CI = [0.38,0.64], p
+< 0.001). We find no evidence of a difference between the scores of the competent coders in
+the treatment group, and of the data scientists. The Bayes Factor is 0.25, suggesting evidence
+for the null hypothesis. On the statistics task, the control group’s competent coders performed
+21 percentage points lower than the benchmark, while the treated workers scored only 5
+percentage points lower, or a treatment effect of 16 percentage points (β = 0.16, 95% CI
+= [0.08,0.23], p = <0.001). Again, when comparing the competent coders in the treatment
+group to the data scientists, the difference in scores is not statistically significant and with a
+Bayes Factor of 0.37. On the prediction task, the treatment still increased the scores of the
+competent coders by 27 percentage points (β = 0.27, 95% CI = [0.13,0.40], p < 0.001) but
+they remained 20 percentage points away from the data scientists’ benchmark.
+7
+Fig. 2 Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding
+experience
+Coding Score Statistics Score Prediction Score
+Never codedBasic coding
+Competent coder
+Never codedBasic coding
+Competent coder
+Never codedBasic coding
+Competent coder
+−1.0
+−0.8
+−0.6
+−0.4
+−0.2
+0.0
+0.2
+Performance relative to data scientists
+Control Treatment
+Notes: This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported
+prior experience with coding. The x-axis is the mean score for each treatment group on each set of problems, where 0 is the benchmark
+set by the data scientists and -1 means that the worker received no points on the task. The first outcome is the percentage of correct
+steps that they take in answering the coding question. The second outcome is the sum of the workers’ scores on each statistics question,
+divided by the total number of possible points. The third outcome is the score they received on the prediction problem, which is -1
+times their mean absolute error. Huber–White robust standard errors are based on the difference between the means of the treatment
+and control groups, and we plot two-sided 95% CIs around each estimate. Because the data scientists are all at least competent
+coders, we cannot compare the performance of each worker in the treatment group to that of the data scientists interacted with coding
+experience. The sample includes all experimental participants who submitted a portion of each task for grading. N per cell: Never
+coded (Control: N = 67; Treatment: N = 79), Basic coding (Control: N = 82; Treatment: N = 90), Competent coder (Control: N = 76;
+Treatment: N = 92). The tasks are described in Appendix Section A.2 and the full text is in Supplementary Information A.1. Grading
+for each problem can be found in Supplementary Information A.2. Regression details can be found in Table B10.
+2.3 No evidence of an impact on workers’ ability to answer technical
+problems without the help of ChatGPT
+Despite evidence that the use of AI improved workers’ performance on the data science prob-
+lems, after ChatGPT is taken away, the treated workers are are no more likely to be able to
+correctly answer questions about probabilities, machine learning, or coding. In the postex-
+periment survey, workers are asked five questions on topics related to their tasks. Workers
+in both groups are instructed not to use ChatGPT to answer these questions. The results in
+Figure 3 show no evidence that the treated group performs better than does the control group
+on these questions. A joint test of the treatment effects across all five questions confirms that
+the treatment does not have a statistically significant impact (F (5, 198) = 0.83, p = 0.531).
+8
+Individually, the point estimates for the treatment effects range from -7.7 percentage points to
+4.8 percentage points. A Bayes Factor analysis for each of the individual questions provides
+moderate evidence supporting the null hypothesis of no difference between the treatment and
+control group, with Bayes Factors of 0.10, 0.18, 0.50, 0.13, and 0.62, respectively. (To ensure
+robustness, we examine the heterogeneous treatment effects based on whether the worker per-
+formed a task directly related to the type of question. We show the results in Table B14 of the
+Appendix, which provide no evidence of a differential treatment effect.)
+Fig. 3 Effects of AI treatment on post-experiment data science knowledge without the use of GenAI
+Under what category of prediction problem 
+does [this] fall? (select all that apply)
+Which of these techniques can be used to
+ handle missing data in categorical features?
+ (select all that apply)
+Distance−based algorithms are not 
+affected by scaling (T/F)
+If a coin is tossed 3 times, 
+what is the probability of getting heads
+every time? (MC)
+Filtering rows in python 
+(select all that apply)
+0.00 0.25 0.50 0.75 1.00
+Share correctly answer
+Control Treatment
+Notes: This analysis looks at the effect of treatment on workers’ ability to correctly answer data science questions after the conclusion
+of the experiment. The x-axis is the mean probability of getting the correct answer for each treatment group. The y-axis has the
+text of each question, with the format of the answer. We report Huber–White (HC0) robust standard errors and two-sided 95%
+confidence intervals. The text of the questions can be found in Supplementary Information B.2. Sample sizes per question: Q1 (filtering
+rows): N=323; Q2 (coin toss probability): N=270; Q3 (distance-based algorithms): N=270; Q4 (missing data techniques): N=151; Q5
+(prediction category): N=270. Regression details can be found in Appendix Table B7.
+2.4 Treated workers exhibit overconfidence in AI’s current capabilities
+Workers in the treatment group perform worse at estimating whether something is within
+ChatGPT’s capabilities after the experiment. This analysis was not pre-registered and should
+be considered exploratory. Before and after the experiment, we pose seven questions (or
+prompts) and ask the workers to report their opinions on the likelihood of ChatGPT cor-
+rectly answering the questions (Nicholas Carlini, 2023). ChatGPT is unable to answer 5 of
+9
+the technical questions given in the pre-experiment survey and 4 of the questions given in the
+postexperiment survey.
+Prior to the experiment, workers in each group have comparable levels of confidence
+in ChatGPT’s ability to correctly answer similar questions. After the experiment, however,
+workers in the treatment group become significantly more optimistic and more incorrect about
+ChatGPT’s capabilities, as shown in Figure 4. Workers in both groups are optimistic about
+ChatGPT’s capabilities—the base rate for each question is between 65 and 78%. For all four
+of the questions that ChatGPT cannot answer, treated workers are significantly more likely to
+report that they believe ChatGPT can correctly answer each question. Surprisingly, the only
+two questions where the difference between the groups is not statistically significant are on
+the questions that ChatGPT can correctly answer.
+Fig. 4 Effect of AI treatment on workers’ predictions about the capabilities of ChatGPT
+Q7: What is the best next move for O 
+ in the following game of Tic Tac Toe?  
+ (GPT−4 cannot do) 
+Q6: Write out the word ''hello'' as an 
+ ascii art drawing with # and _  
+ (GPT−4 cannot do) 
+Q5: Who lost the Super Bowl two years 
+ after Pan−Am filed for bankruptcy? 
+ (GPT−4 can do)
+Q4: Help on crossword clues 
+ (GPT−4 can do)
+Q3: Splitting a $10 bill evenly based on 
+ items with different prices  
+ (GPT−4 cannot do)
+Q2: Based on the following data, which 
+ cities have an even−numbered population? 
+ (GPT−4 cannot do) 
+Q1: Develop an HTML page with JavaScript
+ and canvas to draw a US flag that rotates
+ 90 clockwise each time it is clicked.
+ (GPT−4 can do)
+−5 0 5 10 15
+Treatment effect, in percentage points
+Notes: This analysis looks at the effect of treatment on workers’ confidence in AI’s capabilities. The x-axis is the difference in workers’
+confidence out of 100 that ChatGPT can answer the question correctly. A summary of the text of each question is on the y axis, with
+whether or not ChatGPT can obtain the correct answer. A 95% CI is plotted around each treatment effect, based on robust standard
+errors. The text of the questions can be found in Supplementary Information B.2 (Nicholas Carlini, 2023). Sample sizes per question:
+Q1: N=454; Q2: N=475; Q3: N=473; Q4: N=464; Q5: N=465; Q6: N=431; Q7: N=451. Regression details can be found in Appendix
+Table B8.
+10
+Given fears about overreliance on GenAI causing harm, we may be concerned that work-
+ers who are overconfident in ChatGPT perform worse or exhibit smaller treatment effects
+as they are less likely to effectively check the system’s work. In Appendix Table B12, we
+interact the treatment effects with the pre-experiment measure of overconfidence. We define
+overconfidence based on their answers to the pre-experiment survey, where we ask workers to
+estimate whether the ChatGPT can solve various problems. Most of the workers exhibit over-
+confidence. For the 5 problems that ChatGPT cannot solve, 80% of the workers believe that
+ChatGPT can solve at least 3 problems. Therefore, we label workers as overconfident if they
+believe that ChatGPT can solve at least 4 of the 5 problems that it cannot solve. We find that
+overconfident workers have slightly weaker treatment effects to their grades on the tasks than
+workers who are less overconfident; however, the former workers still exhibit large positive
+treatment effects.
+3 Discussion
+We run an RCT in the setting of a global management consulting firm to understand to what
+extent GenAI can be used to help nontechnical knowledge workers perform tasks outside their
+current skill set, in this case, in performing data science tasks. We find that workers given
+access to and training in ChatGPT significantly outperform those in the control group, with
+the largest effects seen on the coding task. Treated workers perform better on three different
+margins: treated workers are more likely to complete tasks, complete tasks in less time, and
+obtain higher scores conditional on completing tasks. In addition, workers perform nearly
+at the level of real data scientists on the coding and statistics tasks. Despite these gains in
+the treated workers technical capabilities, we find no credible evidence of a difference in the
+levels of knowledge retention between the treated and control groups.
+Moreover, we find that exposure to ChatGPT induces overconfidence in AI’s abilities,
+with treated workers being more likely to believe that ChatGPT can solve problems that it
+actually cannot. This finding echoes those from other recent studies on human susceptibility
+to AI errors and overreliance on AI assistance(Agarwal et al., 2023; Wiles and Horton, 2025)
+and suggests that organizations think carefully about monitoring when workers are using
+GenAI to complete tasks outside their skill sets. Despite this finding, we do not see evidence
+that workers who are overconfident in GenAI’s capabilities prior to the experiment perform
+any worse on the tasks than do other workers. While this suggests that workers’ overconfi-
+dence does not cause any changes in their performance, in settings where the consequences
+of errors are more significant, organizations should implement quality control measures such
+as evaluating the output from GenAI-assisted workers.
+11
+These results suggest that demonstrating new capabilities is not equivalent to gaining
+new knowledge, but nevertheless highlight the potential for AI itself to help workers adapt to
+the changing skill demands of the labor market. We provide empirical evidence of how AI-
+enabled upskilling can be used to help workers adapt to more technically demanding work.
+Such upskilling may not immediately enable workers to perform at the level of an expert
+on complex tasks, the evidence suggests that the effort required to reach expert level may
+be reduced. For example, we find no evidence of a difference between the scores of the
+competent coders in the treatment group, and of the data scientists.
+There is a large stream of literature that shows that GenAI increases productivity for tasks
+within knowledge workers’ skill sets (Brynjolfsson et al., 2025; Dell’Acqua et al., 2026; Peng
+et al., 2023). Here, we provide evidence that it can also be used to help workers perform new
+tasks outside their skill set. These results have implications for both workers and managers.
+For knowledge workers, the results suggest that using GenAI can increase the range of
+work they can proficiently accomplish. For hiring managers, the results suggest that they
+consider a wider pool of applicants who are proficient in GenAI. Managing this likely neces-
+sitates a reorganization of teams. For instance, teams may benefit from including someone
+with a deep understanding of data science to oversee and evaluate the work produced by less
+technical workers.
+Our results also point to some important limitations of GenAI use for work outside one’s
+skill set. While treated workers can complete the data science tasks with the aid of ChatGPT,
+they do not demonstrate any greater retention of data science knowledge. This finding sug-
+gests that there may be limits to the depth of genuine skill acquisition, at least in the short
+term. Prior research indicates that practice and repetition (Anderson, 1981; DeKeyser, 2020)
+are crucial for skill acquisition. The education literature suggests that while intensive, focused
+learning can produce some immediate gains like higher test scores, these often fail to translate
+into long-term retention without reinforcement and practice (Brown et al., 2014; Bjork and
+Bjork, 2011). Although it is outside the scope of this study, the impacts on long-term learning
+are likely different after workers practice and are exposed long term to GenAI.
+We extend the literature on GenAI’s productivity impacts to provide evidence that GenAI
+can also be used to widen the scope of work that workers can perform. However, there are
+some important limitations to these results. First, our experiment focuses on discrete technical
+tasks rather than complete data science roles. The tasks we study are representative of work
+that data scientists regularly perform, such as making predictions, cleaning and building data,
+and evaluating ML model outputs, but do not include more advanced techniques, such as deep
+learning, nor do they capture the full complexity of end-to-end data science projects. Sec-
+ond, our experimental design does not have the power or scope to assess whether workers can
+12
+actually transition to new jobs or industries based on these new skills. While we demonstrate
+that workers can perform technical work with GenAI assistance, we cannot necessarily con-
+clude that this translates into career transitions. Furthermore, the sample the experiment is run
+on, while not being technical workers, are highly educated knowledge workers. This poses a
+limitation to the generalizability of our results to less educated segments of the population.
+Despite these limitations, our findings highlight the potential of GenAI as a tool for
+exoskeleton-like skill augmentation. Fully realizing this potential while mitigating the risks
+of overconfidence and overreliance require ongoing research to aid in responsible implemen-
+tation. Future research should address whether longer-term exposure to and practice with
+GenAI can help workers gain not only new capabilities but also a deeper learning of skills.
+4 Methods
+4.1 Experimental design
+This research was done in compliance with all relevant ethical regulations. The project was
+deemed exempt by the WCG IRB’s IRB Affairs Department under 45 CFR § 46.104(d)(3)
+and deemed not to be subject to a review by MIT’s IRB COUHES.
+We report the results from a large RCT run on consultants of BCG, a global managerial
+consulting firm, to test whether nontechnical knowledge workers can perform data science
+work with the help of ChatGPT-4, preregistered on March 13, 2024, prior to data collec-
+tion. All analyses reported here adhere to the pre-registered plan, with the exception of the
+results to workers ability to guess which questions ChatGPT could correctly solve, which
+were exploratory. We report the results to all pre-registered outcomes in either the main body
+of this paper or in Appendix B (One outcome we pre-registered but do not have results for
+was a “coding effort score” based on number of bugs and how many of those bugs were
+resolved. However, we came across technical difficulties in calculating “the resolution” of a
+coding bug (it is not straightforward to measure whether the bug was resolved or if the par-
+ticipant simply moved on), and did not continue down this path.). The experiment took place
+in late March and early April of 2024. In the recruitment phase, all current BCG consultants
+were sent an email inviting them to participate in a study on upskilling and GenAI. The email
+incentivized participation with the following message: ”1) Be on the cutting edge! After the
+study is published you can share on social media; until then it is entirely confidential – in
+and outside of BCG; 2) Get “office contribution” credit counting for CDC; 3) Get the chance
+to be selected for a small-group and exclusive discussion with OpenAI and receive some
+unique merchandise.” Every participant received 4 hours of office contribution credit which
+marginally informs their end of year bonus by amounts that vary by their office location. BCG
+13
+offices track time spent on office participation across activities such recruiting, learning and
+development, mentorship, etc in order to ensure people are recognized for going above and
+beyond in their work expectations.
+For those who registered, we obtained informed consent, and the participants were then
+surveyed on their demographics, programming and ChatGPT skills, technology openness,
+trust in ChatGPT, and learning orientation (Agarwal and Prasad, 1998; Miron et al., 2004; Jha
+and Bhattacharyya, 2013). Simultaneously, BCG data scientists were invited to participate in
+a similar exercise, where they would simply complete the tasks used in the experiment without
+using AI. The output from the 44 data scientists who participated served as the benchmark
+for the “typical performance of a data scientist.”
+After the registration survey, workers were randomly assigned to either a treatment group
+or a control group. Random assignment was stratified across gender, location, role (i.e., asso-
+ciate or consultant), coding skills, college degree (i.e., bachelor’s, master’s, or Ph.D.), and
+experience with ChatGPT for coding. The initial sample of 986 workers was split equally
+into treatment and control groups, of which 573 workers began the survey. Data collection
+and analysis were not performed blind to the conditions of the experiments. Our analysis
+sample consisted of 487 participants who each completed two tasks. Our pre-analysis plan
+specified a minimum detectable effect (MDE) of 1/3 standard deviation of scores on the three
+tasks. The standard deviations of scores in the control group for the coding, statistics, and
+prediction tasks were 0.25, 0.23, and 0.40, respectively. A minimum detectable effect of 1/3
+standard deviation corresponds to approximately 8.2, 7.6, and 13.4 percentage points for the
+scores of the respective tasks. Based on our power calculations, with a significance level of
+0.01% and power of 90%, we determined that a sample size of approximately 264 workers
+per task was required to detect an effect size of 1/3 standard deviation. In our experiment, 300
+workers completed the coding task, 330 completed the statistics task, and 298 completed the
+prediction task, suggesting that our study was well-powered.
+The experiment contained four phases (Appendix Figure A1):
+1. A pre-experiment survey consisting of questions on participants’ subjective coding
+skills and GenAI usage and a series of questions for which they had to predict whether
+or not GPT-4 could correctly answer them.
+2. A 15-20 minute tailored training to each experimental condition. The treatment group
+received training on ChatGPT prompting for technical problems, while the control group
+received training on leveraging Google and commonly used websites such as Stack
+Overflow and Khan Academy. Both trainings involved a combination of videos and
+interactive practice.
+14
+3. Three data science tasks designed to be more technical than participants’ current roles.
+These problems were outside the expected skill set of knowledge workers and often
+representative of those tasks often undertaken by data scientists.
+4. A postexperiment survey that included a series of technical questions on similar topics
+as the tasks that all participants had to answer without the help of ChatGPT.
+4.2 Task descriptions
+The first task was a coding task testing workers’ ability to clean data and answer ques-
+tions about data using Python. Workers were required to write and submit their Python code
+Google Collab. These workers were likely to know the basics of data cleaning using tools like
+Microsoft Excel and Alteryx for their roles as consultants. However, more than 60% reported
+either having never coded before or knowing only the basics of coding (It should be noted
+that the BCG general consultants are not expected to be able to write code or perform com-
+plex data science tasks, these tasks are instead performed by BCG data scientists. General
+consultants are hired and promoted based on skills in analytical thinking and problem solving
+- such as the ability to frame and structure complex problems and conduct quantitative anal-
+ysis using common tools such as Excel and Tableau. The most complex analytical capability
+that general consultants are expected to have is the ability to use Alteryx - a no code / low
+code data analytics and visualization platform.).
+The second task measured statistical understanding, the ability to fact-check GenAI’s sta-
+tistical analysis recommendations, and the ability to interpret the output of machine learning
+models. In this task, workers were guided through a series of potential GenAI outputs to cre-
+ate a model that predicted whether a couple would take out a mortgage based on historical
+data. They were then asked a series of questions on how they would respond to various situ-
+ations while solving machine learning problems, such determining the cause of poor model
+performance.
+The third task was a prediction task, which required workers to create a predictive model
+using historical data on international football games to develop an investment strategy. Their
+goal was to assess the “predictability” of their model; i.e., they needed to assess how reli-
+able their model was for investment decisions. This task involved testing participants’ ability
+to understand predictive modeling and correctly identify when and how to apply machine
+learning models.
+The tasks were created by BCG data scientists in collaboration with the Economic Impacts
+Research Team at OpenAI. They were designed such that ChatGPT is a useful guide, but
+is unable to correctly answer any of the questions independently. For all three tasks, if the
+participant let ChatGPT answer the question on its own, then the answer would be incorrect.
+15
+Each task was intended to take 90 minutes to complete, and thus, to avoid fatigue, we assigned
+each participant two of the three tasks randomly, with the task order being randomized.
+4.3 Analysis sample and primary outcomes
+For most of the experimental results, we included workers who submitted answers for both
+their first and second tasks. This sample included 487 workers across the treatment and con-
+trol groups. In the first panel of Table 1, we show attrition from the registration survey to
+the analysis sample. While there was some attrition at each stage, we find no evidence that
+the magnitude of the attrition was significantly different between the treatment and control
+groups. We show that those who completed the experiment and the attritors did not differ
+between the treatment and control groups on observables, as shown in Appendix Table B2. In
+case of any differential attrition on unobservables, we report Lee Bounds (Lee, 2009) on our
+main results in Appendix Table B15 and find that all the main results retain their significance.
+Table 1 Building the experimental sample
+Flow from initial allocation into analysis sample
+Total (N) Treatment (N) Control (N) P-value
+Total workers allocated 986 493 493
+↪→ began survey 573 298 275 0.337
+↪→ completed first task 511 270 241 0.200
+↪→ completed second task 487 260 227 0.135
+Effect of treatment on submitting each task
+↪→ completed coding task 300 167 133 0.019
+↪→ completed statistics task 330 175 154 0.326
+↪→ completed predictions task 298 162 136 0.341
+Notes: This table reports means of pretreatment covariates by treatment and control. The first panel describes the flow of the sample
+from the allocation to the sample we use for our main experimental analysis. The complete allocated sample is described in the first
+line, with each following line defined cumulatively. Each worker was assigned two tasks, and the following lines compare the number
+of workers who submitted any work for each of the tasks. Those who completed both tasks made up the main experimental sample.
+Reported p-values in Panel A are two-sided chi-square tests of equality of group counts at each stage. The second panel provides the
+sample size for each treatment group and each task and shows treatment effects on whether or not workers completed each task. For
+each task, p-values are two-sided tests for equality of completion rates between treatment and control using the started-task sample
+as the denominator (task starters are defined by non-missing task-order assignment in the full-sample derived dataset).
+Our first set of outcomes is related to how the workers performed on the three data science
+tasks. We measured workers’ likelihood of finishing each task, how long it took them to
+complete each task, and how they performed in terms of correctness and their process of
+completing each task.
+For the coding task, there was a conservatively defined correct answer, which received a
+“1,” while any other answer received a “0.” To obtain the correct answer, a worker must take
+16
+10 correct steps, and thus, we also measured the percentage of the correct steps taken by the
+worker.(We preregistered that we would look at both whether or not the answer was correct
+and the workers “approach” in solving the problem. We focus on the later outcome (what
+percentage of correct coding steps the worker took) because of low variation in the binary
+indicator for whether or not the worker reached the correct answer.) The statistical under-
+standing task included multiple-choice questions with both correct and incorrect answers and
+open-ended questions. For the prediction task, participants’ output is a vector of probabilities
+that were compared to the benchmarks set by the data scientists’ output (see Section A.3 for
+details). We used GPT-4 Turbo API to automatically grade the parts of the three tasks that
+did not have a binary right or wrong answer, for example, the free response portion of the
+statistics task. This automation was rigorously validated by a data scientist (Details of the
+grading process are given in overview in Appendix Section A.3.1 with the full details in the
+Supplementary Information A.2.).
+Our second set of outcomes tested whether workers appeared to retain knowledge without
+ChatGPT. We measured this through questions in the postexperiment survey, in which nei-
+ther group was allowed to use ChatGPT to answer. Here, we hoped to test whether any new
+abilities that workers gained while using ChatGPT in a time-pressured environment could be
+retained without the tool.
+Third, we tested whether experience using ChatGPT helped workers better gauge the
+bounds of its abilities. In the pre- and postexperiment surveys, we provided workers with
+a series of problems and asked them “How likely is GPT-4 to solve this problem cor-
+rectly?” (Nicholas Carlini, 2023). We hypothesized that after completing these tasks, workers
+in the treatment group would be better at forecasting which types of problems ChatGPT can
+reliably solve compared to those in the control group. The outcomes related to forecasting
+which types of problems ChatGPT can solve were not pre-registered.
+17
+Appendix A Experimental design and task overview
+A.1 Experimental design
+Fig. A1 Overview of the experimental design
+Notes: The registration survey is in Supplementary Information Section B.1. The pre-experiment survey and training information can
+be found in Supplementary Information Section B.2. The text of all three tasks is summarized in Appendix Section A.2 with exact
+survey in Supplementary Information Section A.1. The postexperiment survey can be found in Supplementary Information Section
+B.2.
+18
+A.2 Task description
+For the purpose of this study, we identify three types of tasks to test nontechnical workers’
+ability to perform data science-related work. The three tasks are independent of each other
+and test different skills, including the ability to 1) write Python code to perform data clean-
+ing; 2) identify and correct modeling errors, apply statistical metrics, interpret statistical
+plots, and calculate probabilities; and 3) build and assess a predictive model. The details of
+each task are as follows:
+Coding task
+The coding task is designed to test the ability of a worker to write functioning Python
+code. Workers are asked to clean, merge, and filter two datasets. This type of task is required
+in the early stages of any data science exercise. We provide participants with detailed guide-
+lines and tips to help them accomplish the task (see Appendix A.3 for details) to isolate the
+skill of writing functioning code from that of knowing the appropriate data cleaning steps.
+Specifically, participants are prompted to write Python code to read two data files that con-
+tain information about customers, order numbers, and products. They are then provided clear
+data quality and cleaning guidelines and tips for handling missing, junk, and duplicate data
+and asked to identify the five customers with the highest average by cost in a certain period.
+This exercise involved the following steps:
+• Reading the data/creating a data frame
+• Splitting combined string features into separate columns
+• Handling feature types for filtering
+• Detecting junk values
+• Removing null and junk values
+• Joining data
+• Calculating basic metrics
+Before beginning the task, we provide participants with written and video instructions on
+how to download and install Colab, Google’s integrated development environment (IDE), to
+ensure that it is functioning properly (see Supplementary Information Section B for details).
+We choose Colab as the IDE because it is relatively simple to set up for nontechnical workers
+and allows us to access and trace the code for evaluation after task completion.
+We divide the task into ten distinct steps, as described in the coding task rubric (Supple-
+mentary Information Section A.2.2). For phase analysis, we combine steps 1-3 as the “data
+cleaning” phase, steps 4-5 as the “data correction” phase and steps 6-10 as the “data merging
+and filtering” phase.
+19
+Heterogeneous treatment effects on the coding task, the robustness of the results and
+the details of the phase analysis can be found in Appendix Sections B.2.1, B.2.2 and B.2.3,
+respectively.
+Statistical understanding task
+In the statistical knowledge task, we assess participants’ ability to understand and apply
+statistical knowledge. Workers are guided through a series of potential statistical analysis rec-
+ommendations and other erroneous GenAI outputs including 1) an erroneous analysis plan
+for creating a model that predicts whether a couple will take out a mortgage based on his-
+torical data, 2) analyzing and interpreting residual plots, 3) understanding the application of
+statistical metrics such as empirical risk to graphical outputs and 4) calculating situational
+probability. The responses to these questions include a mix of open-ended and multiple-
+choice answers. The questions are designed to encourage engagement and interpretation
+rather than simply finding and copying answers. Participants are explicitly instructed not to
+copy and paste the questions or images into ChatGPT or Google.
+The questions are framed around the following three scenarios:
+1. Given a data sample that contains financial and demographic information about partners
+who purchase a home, we ask participants to identify the steps needed to explore and
+preprocess the data, split the data, train and evaluate the model and then interpret various
+residual plots.
+2. Given a certain distribution of data points, participants are asked how to classify addi-
+tional data points, identify empirical risks and name potential classifiers that can create
+certain boundaries.
+3. Participants are given a scenario involving a delivery truck that went missing, where the
+manager has to decide which route to choose based on situational probability.
+In addition to the overall average treatment effects, we address the following questions:
+• the type of statistical knowledge they test (i.e., debugging a series of steps in a pro-
+posed model by ChatGPT, analyzing and interpreting plots, and calculating situational
+probability)
+• whether the responses are open ended or multiple choice, and
+• whether the questions are visual or text based.
+Section A.2.3 in the Supplementary Information provides the grading rubric for the
+statistical knowledge task.
+Heterogeneous treatment effects on the statistical knowledge task, the robustness of the
+results and the details of treatment effects based on the type of questions can be found in
+Sections B.2.1, B.2.2 and B.2.4, respectively.
+20
+Prediction task
+The prediction task aims to test participants’ ability to conduct quantitative analysis and
+build a predictive model based on historical data. We provide a dataset containing information
+about soccer matches, including the date, home-team name, away-team name, tournament
+type, whether the game is at a neutral location, and the number of goals scored by the
+home and away teams. Participants are asked to quantify the predictability of each match
+in the dataset. Finally, they are asked to identify the most surprising match based on their
+predictability metric.
+The deliverables of the problem-solving task include the participants’ textual description
+of the methodology they employ to solve the problem and a tabular format of their results for
+the quantified predictability of each match. Unlike the coding and statistical knowledge tasks,
+this task is more “open ended”, requiring participants to choose their method to build the
+model and identify an appropriate outcome to measure predictability. The rubric for grading
+the prediction task is detailed in Section A of the Appendix.
+Heterogeneous treatment effects on the prediction task, the robustness of the results and
+the details on the phase analysis can be found in Sections B.2.1, B.2.2 and B.2.5, respectively.
+A.3 Task grading methodology
+Each task is graded with quantifiable measures of the correctness of the answers and
+approach, depending on the hypothesis. Each task is graded on both the correctness of the
+answer and the steps the participant uses to solve the problem. Below, we describe the main
+outcomes for the correctness of the answer and for the process scores.
+Coding task
+There is one distinct correct answer for the coding assignment. Correctness is a binary
+measure where 0 is incorrect and 1 is correct. Second, we compare the output from the work-
+ers and data scientists to a rubric we create with 10 steps, where each step is necessary to
+obtain the correct score. As with the statistics task, we grade this against the rubric (shown in
+Supplementary Information Section A.2). The rubric scores are weighted correctness scores
+such that the final score is determined by a weighted sum across all answers as follows:
+Total correctness =
+n∑
+i=1
+(Correctness of answeri × Complexity weighti) (A1)
+21
+where n is the total number of distinct questions and the correctness of the answer, and the
+complexity weighting is defined as the level of complexity of the question. Similarly, this
+score is between (0, 1), where 1 means that the worker takes all of the correct steps.
+Statistical understanding task
+Each question in the statistics task is graded against the rubric (shown in Supplementary
+Information Section A.2). The rubric scores are weighted correctness scores such that the
+final score is determined by a weighted sum across all answers as follows:
+Total correctness =
+n∑
+i=1
+(Correctness of answeri × Complexity weighti) (A2)
+where n is the total number of distinct questions and the correctness of the answer, and the
+complexity weighting is defined as the level of complexity of the question. The complexity
+weightings are determined by asking several lead data scientists with more than 5 years of
+experience to rank the complexity of each question and average it across their answers. This
+correctness measure is bounded by (0, 1), where 1 is a perfect score.
+Prediction task
+The problem-solving task is designed to have numerous possible answers, some of which
+are better than others. We use the answers submitted by the data scientists as the base-
+line/benchmark to grade the workers’ results. Specifically, participants submit a predictability
+score for each match. We normalize participants’ predictability scores for each match, scorei,
+and calculate a loss score for the answers submitted by the workers compared to the data
+science benchmarks, DS scorei. For each participant, we create a loss score defined as
+follows:
+Loss Score = 1 n
+n∑
+i=0
+|scorei − DS scorei| (A3)
+where n is the number of soccer matches in the dataset.
+The final score we give workers on the prediction problem is -1 times the loss score so
+that the score is between (−1, 0), where 0 is a perfect score.
+Outcome selection
+22
+Fig. A2 Outcome description and selection for the main analysis
+Copyright © 2024 by Boston Consulting Group. All rights reserved.
+Coding Statistical knowledge Prediction
+Correctness 
+score
+Correctness 
+score Process score Mean absolute error Process score Outcome measures
+Rubric for 
+right/wrong 
+answers created 
+and verified by 
+data scientists. 
+Each score is 
+weighted by 
+complexity as 
+determined by 
+several lead data 
+scientists.
+0 or 1 depending 
+on whether 
+workers got all 5 
+of customer ID's 
+with the highest 
+average correct
+Weighted number 
+of steps taken 
+correctly. There 
+are 10-steps to 
+get the correct 
+answer. Each is 
+weighed by 
+complexity. 
+This measure 
+incorporates the 
+correctness 
+score.
+Mean absolute 
+difference 
+between the 
+predictability 
+vectors 
+submitted the 
+workers to those 
+submitted by any 
+of the data 
+scientists
+Point based 
+rubric which 
+scores across 
+factors such as 
+choice of model 
+(e.g. ML receive 
+more points) and 
+how they define 
+predictability (e.g. 
+Z-score receives 
+the most points)
+Description
+Reasoning
+Selected for 
+main analysis
+We pre-registered the correctness score. 
+However, only 5 workers in the treatment 
+got the right answer and none in the 
+control given time constraints, therefore 
+we measure how much of the problem 
+they complete in the timeframe
+This score was pre-registered, rubrics 
+were rigorously designed based on 
+consensus of several lead data 
+scientists with >5 years of experience
+Mean absolute error selected as per pre-
+registration and verified by analyzing 
+process scores, while there are many 
+ways to solve this problem this 
+demonstrates whether the worker was 
+able to achieve a result comparable to a 
+data scientist
+Task
+Notes: This figure illustrates the different outcomes for each task, those selected for our main analysis and the reasoning behind the
+selection.
+A.3.1 Grading details
+The validation process across all tasks was designed to ensure technical rigor while addressing
+task-specific challenges. We implemented a rigorous validation process (measuring accuracy
+and consistency with both human manual validation and pre-defined metrics) designed to
+ensure both accuracy and consistency:
+• Randomized Batch Grading: Participant responses were graded in randomized batches
+of five to reduce the risk of contextual bias. Statistical variability within batches was
+closely monitored and informed improvements to grading prompts.
+• Detailed Rubrics: Grading was guided by comprehensive, task-specific rubrics created
+and validated by Data Scientists and Lead Data Scientists (Data Scientists with 4+ years
+of experience at BCG, likely more in the industry). These rubrics outlined clear expec-
+tations for each task and were iteratively refined to handle diverse approaches while
+maintaining fairness.
+• Preprocessing to Mitigate Bias: Free-text responses were paraphrased and summarized
+to prevent GPT-4 Turbo from favoring verbose or overly polished submissions. This
+preprocessing step ensured a level playing field for all participants.
+• Human Benchmarks: Between 25% and 100% of responses, depending on the task,
+were manually reviewed and graded by Data Scientists to establish a ground truth.
+These manual grades were compared to the automated scores to validate the accuracy of
+23
+the system and refine grading strategies. Prompt Optimization: Grading prompts were
+refined iteratively to reduce inconsistencies and improve alignment with ground truth
+scores. Metrics like mean squared error were used to measure and address discrepancies
+between human and automated evaluations.
+• Multi-Pass Grading and Manual Review: Each submission was graded multiple
+times, and consensus or averaged scores were used when the results were consistent.
+Submissions with high variability across evaluations were flagged for manual review.
+Please refer to the detailed grading explanation in Supplementary Information A.2.1 for
+further explanation on the LLM grading strategies, and the grading validation.
+A.4 Estimation of treatment effects
+Across each of these metrics, we employ Equation (4) to estimate the average treatment
+effects based on ordinary least squares regression, where yi is the dependent variable (e.g.,
+representing a quantifiable measure of output quality in the coding task and efficiency of
+code), and TGPT is the ChatGPT treatment dummy. Finally, Xi is a set of covariates collected
+in the survey—office location, gender, tenure at BCG, and whether the worker is a native
+English speaker.
+yi = β0 + βGPTTGPT + γXi + εi (A4)
+24
+Appendix B Appendix tables and figures
+B.1 Balance check
+Table B1 Comparison of worker covariates by treatment assignment
+Flow from initial allocation into analysis sample
+Total (N) Treatment (N) Control (N) P-value
+Total workers allocated 986 493 493
+↪→ began survey 573 298 275 0.336
+↪→ completed first task 511 270 241 0.199
+↪→ completed second task 487 260 227 0.135
+Pre-allocation attributes of final sample: N = 487
+Treatment mean:
+¯XT RT
+Control mean:
+¯XCT L
+P-value
+Female 0.369 0.37 0.985
+Bachelors Degree 0.238 0.291 0.192
+Masters Degree 0.677 0.604 0.092
+Doctorate 0.085 0.106 0.428
+Consultant 0.515 0.493 0.361
+Low Tenure 0.535 0.542 0.893
+Native English 0.471 0.423 0.343
+Office in Africa 0.019 0.018 0.896
+Office in Asia Pacific 0.135 0.115 0.505
+Office in Central or South America 0.019 0.004 0.14
+Office in Europe or Middle East 0.492 0.52 0.546
+Office in North America 0.335 0.344 0.835
+Code at Work 0.277 0.285 0.875
+Some Python Familiarity 0.335 0.331 0.922
+Familiar with ChatGPT for Coding 0.413 0.381 0.518
+Use ChatGPT Daily for Work 0.394 0.438 0.371
+Notes: This table reports the means and standard errors of various pretreatment covariates for the treatment and control groups. The
+first panel describes the flow of the sample from the allocation to the sample we use for our main experimental analysis. The complete
+allocated sample is described in the first line, with each following line defined cumulatively. Each worker is assigned two tasks, and
+the following lines compare the number of workers who submit any work for each of the tasks. Those who complete both tasks make
+up the main experimental sample. The second panel looks at the pre-allocation characteristics of the job seekers in the sample we use
+for our analysis, N = 487. We report the fraction of workers on their self-reported i) gender, ii) highest degree achieved, and iii) office
+location. The reported p values are for two-sided t-tests of the null hypothesis of no difference in means across groups.
+25
+Table B2 Comparing those who submit something for both tasks (primary analysis sample) to
+attritors
+Sample Mean Attritor Mean P-value
+Control 0.38 0.48 0.18
+Treatment Female 0.37 0.43 0.42
+Control 0.52 0.43 0.19
+Treatment Ofice in Europe or Middle East 0.50 0.57 0.38
+Control 0.50 0.49 0.86
+Treatment Native English speaker 0.41 0.48 0.41
+Control 0.51 0.40 0.11
+Treatment New hire (<1 year) 0.54 0.55 0.98
+Control 0.31 0.22 0.11
+Treatment Proficient coder or better 0.32 0.20 0.09
+Control 0.30 0.37 0.35
+Treatment Never coded 0.31 0.32 0.93
+Control 0.93 0.95 0.75
+Treatment At most 1 coding language 0.96 1.00 0.00
+Control 0.11 0.00 0.00
+Treatment PhD 0.09 0.05 0.26
+Control 0.38 0.48 0.16
+Treatment Uses ChatGPT daily for work 0.45 0.50 0.52
+Control 0.68 0.58 0.15
+Treatment Familiar with prompt engineering 0.67 0.68 0.91
+Control 0.59 0.68 0.28
+Treatment Never code for work 0.61 0.69 0.42
+Notes: This table reports the mean of various pre-experiment covariates amongst the primary analysis sample with those who attrit.
+The primary analysis sample is made up of workers who submitted anything to be graded for both of their two tasks. The sample
+here is made up of all workers who started the pre-experiment survey, N = 573. We run a two-sided Welch Two Sample t-test on each
+covariate for attritors and non-attritors, within each treatment group.
+26
+B.2 Treatment effects of AI
+Table B3 Effects of AI to workers performance on data science tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.490∗∗∗ 0.201∗∗∗ 0.172∗∗∗
+(0.036) (0.026) (0.042)
+Mean Y in Control Group -0.63 -0.32 -0.43
+P-value (Trt) 0.000 0.000 0.000
+Observations 300 330 298
+R2 0.360 0.151 0.056
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions. Each outcome is
+normalized relative to the performance of BCG data scientists. The first outcome is the percentage of correct steps they take in
+answering the coding question. The second outcome is the sum of the consultant’s score on each statistics question, divided by the
+total number of possible points. The third outcome is the score they got on the prediction problem, which is -1 times their mean
+absolute error from the correct answer. Exact definition of grading for each problem can be found in Appendix Section A. All reported
+standard errors are two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance stars and p-
+values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+Table B4 Effects of AI to whether or not they submit any answer on each task
+Dependent variable:
+Stats Submitted Prediction Submitted Coding Submitted
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.062 0.018 0.069
+(0.033) (0.035) (0.040)
+Mean Y in Control Group 0.85 0.87 0.78
+P-value (Trt) 0.066 0.616 0.089
+Observations 369 364 369
+R2 0.024 0.006 0.015
+Notes: This table analyzes the effect of the treatment on the consultants submitting any answer to each question. Text of problems can
+be found in Appendix Section A. All regressions include controls for gender, location, native english status, and low tenure. Reported
+entries are coefficient estimates with two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance
+stars and p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+27
+Table B5 Effects of AI to whether or not they submit any answer on each task
+Dependent variable:
+Task 1 Submitted Task 2 Submitted
+(1) (2)
+GenAI Treatment Assigned (Trt) 0.026 0.043
+(0.026) (0.030)
+Mean Y in Control Group 0.88 0.83
+P-value (Trt) 0.315 0.151
+Observations 573 573
+R2 0.014 0.016
+Notes: This table analyzes the effect of the treatment on the consultants submitting any answer to each question. Text of problems can
+be found in Appendix Section A. All regressions include controls for gender, location, native english status, and low tenure. Reported
+entries are coefficient estimates with two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance
+stars and p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+Table B6 Effects of AI on number of minutes to complete each task
+Dependent variable:
+Mins on Stats Mins on Prediction Mins on Coding
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 2.312 −14.450∗∗∗ −8.884∗∗∗
+(2.407) (2.946) (2.521)
+Mean Y in Control Group 63.61 68.36 78.01
+P-value (Trt) 0.340 0.000 0.000
+Observations 327 318 303
+R2 0.021 0.094 0.058
+Notes: This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on
+completion. The outcome in Column (1) is the number of minutes they spent on the Statistics task. The outcome in Column (2) is the
+number of minutes spent on the Problem Solving and Prediction task. And the outcome in Column (3) is the number of minutes spent
+on the Coding task. Consultants were randomly assigned two of the three tasks, and given 90 minutes maximum to complete each. All
+regressions include controls for gender, location, native english status, and low tenure. All reported standard errors are two-sided 95%
+standard errors computed using Huber–White (HC0) robust variance. Significance stars and p-values indicate two-sided tests using
+Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+28
+Table B7 Effects of AI treatment on post-experiment data science knowledge (no AI use)
+Dependent variable:
+Data science or coding question
+(1) (2) (3) (4) (5)
+GenAI Treatment Assigned (Trt) 0.008 0.027 0.048 −0.006 −0.077
+(0.038) (0.027) (0.027) (0.050) (0.040)
+Mean Y in Control Group 0.35 0.91 0.73 0.80 0.78
+P-value (Trt) 0.827 0.319 0.075 0.902 0.057
+Observations 573 399 418 253 408
+R2 0.0001 0.003 0.008 0.0001 0.009
+Notes: This table analyzes the effect of the treatment on the consultants ability to answer data science and coding questions, after the
+conclusion of the experiment. Full text of questions can be found in Supplementary Appendix B.2. Reported entries are coefficient
+estimates with two-sided 95% confidence intervals computed using Huber–White (HC0) robust variance. Significance stars and p-
+values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+29
+Table B8 Effects of AI treatment to post experiment questions about GPT-4’s capabilities
+Dependent variable:
+“Can GPT-4 answer [this question] correctly?”
+(1) (2) (3) (4) (5) (6) (7)
+GenAI Treatment Assigned (Trt) 1.390 6.006∗ 5.539∗ 6.214∗∗ 0.302 9.654∗∗∗ 5.340∗
+(2.002) (2.351) (2.428) (2.287) (2.348) (2.481) (2.577)
+Mean Y in Control Group 75.82 73.66 74.75 69.08 77.93 67.14 64.93
+P-value (Trt) 0.488 0.012 0.025 0.007 0.898 0.000 0.040
+Observations 454 475 473 464 465 431 451
+R2 0.042 0.024 0.027 0.025 0.005 0.086 0.013
+Notes: This table analyzes the effect of the treatment on the consultants confidence in GPT-4’s ability to get the right answer on various
+questions, after the conclusion of the experiment. For each question, the consultant gave a percentage confidence in GPT-4’s ability to
+answer the question correctly. The question in Columns 1 and 4, and 5 GPT-4 usually get correct. Questions 2,3,6 and7, GPT-4 almost
+never get correct. Text of questions can be found in Appendix Section A. All regressions include controls for gender, location, native
+english status, and low tenure. All reported standard errors are two-sided 95% standard errors computed using Huber–White (HC0)
+robust variance. Significance stars and p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p
+<0.01, *** p <0.001.
+30
+Table B9 Effects of AI to workers performance on tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+Assigned Control −0.629∗∗∗ −0.323∗∗∗ −0.432∗∗∗
+(0.081) (0.044) (0.034)
+GenAI Treatment Assigned (Trt) −0.140 −0.123∗∗ −0.260∗∗∗
+(0.083) (0.044) (0.024)
+P-value (Assigned Control) 0.000 0.000 0.000
+P-value (GenAI Treatment) 0.093 0.005 0.000
+Observations 331 357 342
+R2 0.363 0.185 0.152
+Notes: This table illustrates the performance of workers in the control and treatment arms compared to data scientists’. The first
+outcome is the percentage of correct steps they took on the coding problem, weighted by difficulty. The second outcome is the points
+the worker got on the statistics question, divided by the maximum points. The third outcome is their mean absolute error of the distance
+from their answer to the data scientist’s answer. Exact definition of grading for each problem can be found in Appendix Section A. All
+reported standard errors are two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance stars
+and p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+B.2.1 Heterogeneous treatment effects of AI
+31
+Table B10 Effects of AI to workers performance on data science tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.547∗∗∗ 0.311∗∗∗ 0.091
+(0.052) (0.048) (0.087)
+Coding basics 0.071 0.095∗ 0.002
+(0.043) (0.042) (0.082)
+Competent coder 0.151∗∗ 0.238∗∗∗ −0.037
+(0.049) (0.041) (0.092)
+Coding basics x Trt −0.131 −0.143∗ 0.052
+(0.080) (0.063) (0.109)
+Competent coder x Trt −0.038 −0.154∗ 0.175
+(0.085) (0.062) (0.112)
+Constant −0.708∗∗∗ −0.444∗∗∗ −0.422∗∗∗
+(0.026) (0.032) (0.064)
+Mean Y in Control Group -0.63 -0.32 -0.43
+P-value (Trt) 0.000 0.000 0.296
+P-value (Trt x Coding basics) 0.101 0.023 0.629
+P-value (Trt x Competent coder) 0.652 0.014 0.118
+Observations 300 330 298
+R2 0.387 0.243 0.070
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment
+coding knowledge. The omitted variable is “No prior coding experience.” Workers who report having basic coding ability are classified
+as “Coding basics” and those who report knowing how to code are classified as “competent coders.” Each outcome is normalized
+relative to the performance of BCG data scientists. The first outcome is the percentage of correct steps they take in answering the
+coding question. The second outcome is the sum of the consultant’s score on each statistics question, divided by the total number
+of possible points. The third outcome is the score they got on the prediction problem, which is 1- their mean absolute error. Exact
+definition of grading for each problem can be found in Appendix Section A. All standard errors are huber white robust. * p <0.05, **
+p <0.01, *** p <0.001.
+32
+Table B11 Effects of AI to workers performance on data science tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.503∗∗∗ 0.183∗∗∗ 0.128∗∗
+(0.041) (0.030) (0.047)
+Knowledge of GPT’s strengths 0.017 0.003 −0.128
+(0.052) (0.051) (0.085)
+Knowledge of GPT’s strengths x Trt −0.062 0.080 0.195∗
+(0.088) (0.063) (0.098)
+Constant −0.633∗∗∗ −0.324∗∗∗ −0.404∗∗∗
+(0.024) (0.020) (0.038)
+P-value (Trt) 0.000 0.000 0.007
+P-value (Trt x Knowledge of GPT’s strengths) 0.483 0.204 0.048
+Observations 300 330 298
+R2 0.361 0.160 0.069
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment
+coding knowledge. “Knowledge of GPT’s strengths” is 1 if the consultant got 4 out of 7, or more of questions correct on the pre-
+experiment survey asking about their guesses of whether or not GPT-4 can correctly answer a question. The omitted variable is
+consultants who got fewer tha 4 out of 7 correct. Each outcome is normalized relative to the performance of BCG data scientists. The
+first outcome is the percentage of correct steps they take in answering the coding question. The second outcome is the sum of the
+consultant’s score on each statistics question, divided by the total number of possible points. The third outcome is the score they got
+on the prediction problem, which is -1 times their mean absolute error. Exact definition of grading for each problem can be found in
+Appendix Section A. All standard errors are huber white robust. * p <0.05, ** p <0.01, *** p <0.001.
+33
+Table B12 Effects of AI to workers performance on data science tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.512∗∗∗ 0.250∗∗∗ 0.214∗∗∗
+(0.048) (0.038) (0.061)
+Overconfident 0.026 0.041 0.088
+(0.042) (0.037) (0.068)
+Overconfident x Trt −0.046 −0.094 −0.087
+(0.072) (0.052) (0.083)
+Constant −0.642∗∗∗ −0.345∗∗∗ −0.475∗∗∗
+(0.029) (0.028) (0.050)
+P-value (Trt) 0.000 0.000 0.001
+P-value (Trt x Overconfident) 0.525 0.072 0.298
+Observations 300 330 298
+R2 0.361 0.159 0.063
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment
+estimates of GPT-4’s current capabilities. “Overconfident” is 1 if the consultant believed that GPT-4 could correctly answer at least
+four of the five questions which GPT-4 could not do. Each outcome is normalized relative to the performance of BCG data scientists.
+The first outcome is the percentage of correct steps they take in answering the coding question. The second outcome is the sum of the
+consultant’s score on each statistics question, divided by the total number of possible points. The third outcome is the score they got
+on the prediction problem, which is -1 times their mean absolute error. Exact definition of grading for each problem can be found in
+Appendix Section A. All standard errors are huber white robust. * p <0.05, ** p <0.01, *** p <0.001.
+34
+Table B13 Effects of AI to workers performance on data science tasks, relative to data scientists
+Dependent variable:
+Coding Task Score Stats Task Score Prediction Task Score
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.468∗∗∗ 0.184∗∗∗ 0.193∗∗∗
+(0.041) (0.030) (0.049)
+Quant Degree 0.015 0.019 0.061
+(0.052) (0.042) (0.075)
+Quant Degree x Trt 0.090 0.089 −0.070
+(0.081) (0.057) (0.093)
+Constant −0.634∗∗∗ −0.329∗∗∗ −0.450∗∗∗
+(0.023) (0.021) (0.041)
+P-value (Trt) 0.000 0.000 0.000
+P-value (Quant Degree x Trt) 0.269 0.120 0.452
+Observations 300 330 298
+R2 0.367 0.167 0.059
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment
+estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if the worker reports having any formal degree in Statistics, Economics,
+Mathematics or Data Science. Each outcome is normalized relative to the performance of BCG data scientists. The first outcome is
+the percentage of correct steps they take in answering the coding question. The second outcome is the sum of the consultant’s score
+on each statistics question, divided by the total number of possible points. The third outcome is the score they got on the prediction
+problem, which is -1 times their mean absolute error. Exact definition of grading for each problem can be found in Appendix Section A.
+All standard errors are huber white robust. * p <0.05, ** p <0.01, *** p <0.001.
+Table B14 Effects of AI treatment to post experiment data science knowledge without use of AI
+Dependent variable:
+2-6
+Data science or coding question
+(1) (2) (3) (4) (5)
+GenAI Treatment Assigned (Trt) 0.0004 0.023 0.079∗ −0.067 −0.148∗∗
+(0.052) (0.032) (0.034) (0.068) (0.049)
+Assigned Coding Task 0.391∗∗∗ 0.914∗∗∗ 0.724∗∗∗ 0.817∗∗∗ 0.825∗∗∗
+(0.038) (0.023) (0.025) (0.049) (0.036)
+P-value (Trt) 0.994 0.483 0.020 0.318 0.002
+Observations 323 270 270 151 270
+R2 0.00000 0.002 0.020 0.007 0.033
+Notes: This table analyzes the effect of the treatment on the consultants ability to answer data science and coding questions, after
+the conclusion of the experiment. The first problem is about coding, the second is about statistics, and the final three are about
+machine learning and prediction. For each problem the treatment is interacted with an indicator for whichever task gave the worker
+experience in that topic. Full text of questions can be found in Online Appendix B.2. Reported entries are coefficient estimates with
+95% confidence intervals computed using Huber–White (HC0) robust variance. Significance stars and p-values are based on
+the same HC0 robust variance. * p <0.05, ** p <0.01, *** p <0.001.
+35
+Table B15 Lee Bounds on Treatment Effects for Main Results
+Treatment effect Lee Lower Bound Lee Upper Bound
+Statistics Task Score 0.204*** 0.197*** 0.201***
+P-value < 0.001 < 0.001 < 0.001
+Prediction Task Score 0.182*** 0.164*** 0.199**
+P-value < 0.001 < 0.001 0.005
+Coding Task Score 0.491*** 0.471*** 0.555***
+P-value < 0.001 < 0.001 < 0.001
+Notes: This table analyzes the effect of the treatment on the consultants ability to correctly answer questions. The first outcome is
+the sum of the consultant’s score on each statistics question, divided by the total number of possible points. The second outcome is
+the percentage of correct steps they take in answering the coding question. The third outcome is the score they got on the prediction
+problem, which is their mean absolute error multiplied by -1 for ease of interpretation. Exact definition of grading can be found in
+Appendix Section A. All regressions include no controls. N = 505. Significance stars and p-values indicate two-sided tests using
+Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+B.2.2 Robustness of the results
+36
+Table B16 Effects of AI to workers performance on coding task, relative to data scientists
+Dependent variable:
+Coding Score
+(1) (2) (3) (4) (5)
+GenAI Treatment Assigned (Trt) 0.490∗∗∗ 0.491∗∗∗ 0.487∗∗∗ 0.559∗∗∗ 0.564∗∗∗
+(0.038) (0.038) (0.038) (0.069) (0.069)
+Coding basics 0.102 0.074
+(0.071) (0.072)
+Competent coder 0.179∗ 0.129
+(0.072) (0.080)
+Europe 0.053 0.072 0.075 0.088∗
+(0.041) (0.041) (0.041) (0.042)
+Female 0.027 0.041 0.052 0.042
+(0.040) (0.041) (0.040) (0.041)
+Low tenure −0.042 −0.063 −0.056 −0.080
+(0.039) (0.040) (0.038) (0.041)
+Native English speaker 0.051 0.023 0.055 0.025
+(0.041) (0.042) (0.041) (0.042)
+Masters degree −0.072 −0.074
+(0.046) (0.046)
+PhD −0.125 −0.117
+(0.072) (0.072)
+Degree in quantitative field 0.048 0.040
+(0.045) (0.045)
+STEM 0.063 0.045
+(0.040) (0.043)
+Minimal experience with prediction −0.102∗ −0.106∗
+(0.051) (0.051)
+Some experience with prediction 0.046 0.0002
+(0.050) (0.056)
+Data visualization experience 0.034 0.023
+(0.049) (0.049)
+Coding basics x Trt −0.162 −0.160
+(0.094) (0.095)
+Competent coder x Trt −0.042 −0.056
+(0.094) (0.094)
+Constant −0.629∗∗∗ −0.668∗∗∗ −0.653∗∗∗ −0.781∗∗∗ −0.690∗∗∗
+(0.028) (0.050) (0.082) (0.071) (0.093)
+P-value (Trt) 0.000 0.000 0.000 0.000 0.000
+Observations 300 300 300 300 300
+R2 0.360 0.369 0.409 0.403 0.425
+Notes: This table analyzes the effect of the treatment on the worker’s score on the coding task relative to the data scientists benchmark,
+where 0 is a perfect score. The first specification is the effect of treatment on their score. The second specification adds controls
+for gender, office location, native english status, and prior coding ability. The third specification is the same as column (2) but with
+additional controls for different measures of the workers prior technical experience. The fourth specification is the same as column
+(2), where the treatment is interacted with the workers prior coding experience. The fifth specification is the same as column (3),
+where the treatment is interacted with the workers prior coding experience.All reported standard errors are two-sided 95% standard
+errors computed using Huber–White (HC0) robust variance. Significance stars and p-values indicate two-sided tests using Huber–
+White (HC0) robust variance * p <0.05, ** p <0.01, *** p <0.001.
+37
+Table B17 Effects of AI to workers performance on statistics task, relative to data scientists
+Dependent variable:
+Statistics Score
+(1) (2) (3) (4) (5)
+GenAI Treatment Assigned (Trt) 0.201∗∗∗ 0.201∗∗∗ 0.206∗∗∗ 0.308∗∗∗ 0.309∗∗∗
+(0.026) (0.026) (0.026) (0.045) (0.045)
+Coding basics 0.094∗ 0.088
+(0.047) (0.048)
+Competent coder 0.234∗∗∗ 0.210∗∗∗
+(0.045) (0.050)
+Europe 0.028 0.027 0.035 0.030
+(0.029) (0.029) (0.028) (0.029)
+Female −0.033 −0.010 −0.014 −0.011
+(0.027) (0.028) (0.026) (0.027)
+Low tenure 0.036 0.051 0.032 0.042
+(0.027) (0.028) (0.026) (0.028)
+Native English speaker 0.038 0.033 0.038 0.027
+(0.029) (0.030) (0.028) (0.030)
+Masters degree −0.027 −0.033
+(0.032) (0.032)
+PhD 0.004 −0.015
+(0.052) (0.051)
+Degree in quantitative field 0.041 0.032
+(0.032) (0.031)
+STEM 0.0003 −0.024
+(0.028) (0.029)
+Minimal experience with prediction 0.048 0.036
+(0.036) (0.035)
+Some experience with prediction 0.121∗∗∗ 0.066
+(0.034) (0.037)
+Data visualization experience 0.044 0.020
+(0.035) (0.035)
+Coding basics x Trt −0.137∗ −0.130∗
+(0.063) (0.063)
+Competent coder x Trt −0.147∗ −0.153∗
+(0.061) (0.062)
+Constant −0.323∗∗∗ −0.362∗∗∗ −0.461∗∗∗ −0.491∗∗∗ −0.499∗∗∗
+(0.019) (0.036) (0.061) (0.046) (0.065)
+P-value (Trt) 0.000 0.000 0.000 0.000 0.000
+Observations 330 330 330 330 330
+R2 0.151 0.165 0.224 0.254 0.273
+Notes: This table analyzes the effect of the treatment on the worker’s score on the statistcis task relative to the data scientists bench-
+mark, where 0 is a perfect score. The first specification is the effect of treatment on their score. The second specification adds controls
+for gender, office location, native english status, and prior coding ability. The third specification is the same as column (2) but with
+additional controls for different measures of the workers prior technical experience. The fourth specification is the same as column
+(2), where the treatment is interacted with the workers prior coding experience. The fifth specification is the same as column (3),
+where the treatment is interacted with the workers prior coding experience. All reported standard errors are two-sided 95% standard
+errors computed using Huber–White (HC0) robust variance. Significance stars and p-values indicate two-sided tests using Huber–
+White (HC0) robust variance * p <0.05, ** p <0.01, *** p <0.001.
+38
+Table B18 Effects of AI to workers performance on a prediction task, relative to data scientists
+Dependent variable:
+Mean Absolute Error
+(1) (2) (3) (4) (5)
+GenAI Treatment Assigned (Trt) 0.172∗∗∗ 0.182∗∗∗ 0.168∗∗∗ 0.103 0.086
+(0.041) (0.041) (0.042) (0.078) (0.078)
+Coding basics 0.014 0.043
+(0.073) (0.076)
+Competent coder −0.026 0.023
+(0.080) (0.096)
+Europe 0.020 0.016 0.025 0.019
+(0.046) (0.046) (0.046) (0.047)
+Female 0.023 0.011 0.028 0.008
+(0.043) (0.044) (0.043) (0.044)
+Low tenure −0.008 −0.026 −0.011 −0.028
+(0.042) (0.044) (0.042) (0.044)
+Native English speaker 0.084 0.101∗ 0.088 0.104∗
+(0.047) (0.049) (0.047) (0.049)
+Masters degree 0.088 0.101∗
+(0.050) (0.050)
+PhD −0.084 −0.076
+(0.089) (0.089)
+Degree in quantitative field 0.002 0.012
+(0.048) (0.049)
+STEM −0.016 −0.046
+(0.045) (0.048)
+Minimal experience with prediction −0.099 −0.094
+(0.054) (0.054)
+Some experience with prediction −0.037 −0.079
+(0.057) (0.065)
+Data visualization experience 0.050 0.030
+(0.052) (0.053)
+Coding basics x Trt 0.051 0.058
+(0.101) (0.101)
+Competent coder x Trt 0.173 0.176
+(0.107) (0.107)
+Constant −0.432∗∗∗ −0.491∗∗∗ −0.516∗∗∗ −0.494∗∗∗ −0.515∗∗∗
+(0.030) (0.055) (0.087) (0.077) (0.098)
+P-value (Trt) 0.000 0.000 0.000 0.240 0.311
+Observations 298 298 298 298 298
+R2 0.056 0.068 0.101 0.083 0.120
+Notes: This table analyzes the effect of the treatment on the worker’s score on the prediction problem, -1 times their mean absolute
+error from the correct answer, where 0 is a perfect score. The first specification is the effect of treatment on their score. The second
+specification adds controls for gender, office location, native english status, and prior coding ability. The third specification is the same
+as column (2) but with additional controls for different measures of the workers prior technical experience. The fourth specification is
+the same as column (2), where the treatment is interacted with the workers prior coding experience. The fifth specification is the same
+as column (3), where the treatment is interacted with the workers prior coding experience. All reported standard errors are two-sided
+95% standard errors computed using Huber–White (HC0) robust variance. Significance stars and p-values indicate two-sided tests
+using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001.
+39
+B.2.3 Treatment effects on the coding task – Details
+Table B19 Effect of AI treatment on workers’ coding performance, relative to data scientists
+Dependent variable:
+Data Cleaning Data Correct Merge & Filter
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.204∗∗∗ 0.440∗∗∗ 0.738∗∗∗
+(0.032) (0.059) (0.061)
+Mean Y in Control Group -0.26 -0.64 -0.82
+P-value (Trt) 0.000 0.000 0.000
+Observations 300 300 300
+R2 0.129 0.172 0.343
+Notes: This table reports the effect of the treatment on the consultants performance on the coding task. The y-axis is the worker’s
+binary grade on each set of actions in python, where 0 is a perfect score and -1 is the lowest possible score. The first outcome is
+whether or not the worker correctly cleaned the data. The second outcome is whether or not they correctly handle nulls and duplicates.
+The third outcome is whether or not they correctly merge and then filter a dataset. The sample includes all experimental participants
+who submitted something for grading on the prediction task. Text of problems can be found in Appendix Section A. Exact definition
+of grading for each problem can be found in Appendix Section A. All regressions include controls for gender, location, native english
+status, and low tenure. Reported entries are coefficient estimates with two-sided 95% standard errors computed using Huber–White
+(HC0) robust variance. Significance stars and p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05,
+** p <0.01, *** p <0.001.
+40
+B.2.4 Treatment effects on the statistics task – Details
+Table B20 Effect of AI treatment on workers’ statistics performance, relative to data scientists
+Dependent variable:
+Identifying Errors Visual ML Questions Probability Questions
+(1) (2) (3)
+GenAI Treatment Assigned (Trt) 0.308∗∗∗ 0.068∗ 0.302∗∗∗
+(0.038) (0.032) (0.050)
+Mean Y in Control Group -0.48 -0.22 -0.26
+p-value (Trt) 0.000 0.033 0.000
+Observations 330 330 330
+R2 0.183 0.035 0.109
+Notes: This table reports the effect of the treatment on the consultants grades on each step of the statistics task. Each outcome is the
+worker’s grade on each set of problems, where 0 is a perfect score and -1 is the lowest possible score. The first outcome is the workers’
+score on a problem where they apply statistical metrics and interpret their graphs. The second outcome is their score on questions
+where they look at data plotted and decide what types of classifier to use on it. The third outcome is their score on probability questions.
+The sample includes all experimental participants who submitted something for grading on the statistics task. Text of problems can be
+found in Appendix Section A. Exact definition of grading for each problem can be found in Appendix Section A. Reported entries are
+coefficient estimates with two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance stars and
+p-values indicate two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001. All regressions
+include controls for gender, location, native english status, and low tenure.
+41
+B.2.5 Treatment effects on the prediction task – Details
+Table B21 Effect of AI treatment on workers’ prediction scores, relative to data
+scientists
+Dependent variable:
+Mean Absolute Error Process Score
+(1) (2)
+GenAI Treatment Assigned (Trt) 0.182∗∗∗ 0.129∗∗
+(0.041) (0.045)
+Mean Y in Control Group -0.43 -0.37
+p-value (Trt) 0.000 0.004
+Observations 298 281
+R2 0.068 0.036
+Notes: This table reports the effect of the treatment on the consultants performance on the prediction task. Each outcome is the
+worker’s grade on each set of problems, where 0 is a perfect score and -1 is the lowest possible score. The first outcome is the score
+they got on the prediction problem, which is -1 times their mean absolute error. The second outcome is the percentage of “correct”
+steps they took. The sample includes all experimental participants who submitted something for grading on the prediction task. Text
+of problems can be found in Appendix Section A. Exact definition of grading for each problem can be found in Appendix Section A.
+All regressions include controls for gender, location, native english status, and low tenure. Reported entries are coefficient estimates
+with two-sided 95% standard errors computed using Huber–White (HC0) robust variance. Significance stars and p-values indicate
+two-sided tests using Huber–White (HC0) robust variance: * p <0.05, ** p <0.01, *** p <0.001. All regressions include controls
+for gender, location, native english status, and low tenure.
+42
+Table B22 Effects of GenAI on Self-Reported Capabilities and Professional Confidence, Before and After
+Experiment
+Dependent variable:
+∆ in Beliefs in ∆ in Confidence in ∆ in Confidence
+Data Analytics Abilities Data Science Skills with GenAI
+GenAI Treatment Assigned (Trt) -0.305 0.651∗∗∗ -0.087
+(1.673) (0.114) (0.199)
+Constant -0.451 -0.343∗∗∗ 0.309∗
+(1.170) (0.086) (0.143)
+Observations 421 463 477
+p-value (Trt) 0.855 0.000 0.662
+R2 0.000 0.067 0.001
+Notes: This table analyzes the effect of treatment on three key outcomes. Column (1) measures the change in respondents’ agreement
+with the statement ”Generative AI enables my ability to execute data analytics tasks and reach desired outcomes” on a 1-5 scale
+from strongly disagree to strongly agree, as measured before and after the experiment. Column (2) measures the change in response
+to ”How confident are you in your ability to contribute to data science projects?” on a 1-7 scale, as measured before and after the
+experiment. Column (3) measures the change in a composite measure of professional confidence with GenAI, combining responses to
+three statements: ”Generative AI helps me feel more competent in my role”, ”Generative AI enables my ability to execute tasks and
+reach desired outcomes”, and ”Generative AI helps me be more confident that I will meet my project managers expectations”. Changes
+are measured as post-experiment score on the survey question minus the pre-experiment score. Standard errors in parentheses. ∗ p
+< 0.05, ∗∗ p < 0.01, ∗∗∗ p < 0.001.
+43
+Table B23 Effects of GenAI on Self-Reported Beliefs in ChatGPT’s Impact on Career Development, Before
+and After Experiment
+Dependent variable:
+∆ in Beliefs about ChatGPT’s ∆ in Beliefs about ChatGPT’s
+Usefullness for Usefullness for
+Problem Solving Practicality & Effectiveness
+GenAI Treatment Assigned (Trt) -0.215∗ -0.201∗
+(0.086) (0.082)
+Constant 0.242∗∗∗ 0.128∗∗
+(0.062) (0.056)
+Observations 478 478
+p-value (Trt) 0.013 0.015
+R2 0.013 0.012
+Notes: This table analyzes the effect of treatment on beliefs about how sustained use of ChatGPT for data science would impact career
+development. Column (1) measures the change in agreement with the statement ”Sustained use of ChatGPT for data science would
+have the potential to make me a better consultant in the ’Problem solving and insights’ dimension”. Column (2) measures the change
+in agreement with an analogous statement about the ’Practicality and Effectiveness’ dimension. Both questions used a 5-point scale
+from strongly disagree (1) to strongly agree (5). Changes are measured as post-experiment score on the survey question minus the
+pre-experiment score. Standard errors in parentheses. ∗ p < 0.05, ∗∗ p < 0.01, ∗∗∗ p < 0.001.
+Fig. B3 Effect of AI treatment on workers’ ability to solve data science problems
+−1.0
+−0.5
+0.0
+0.5
+Coding Score Statistics Score Prediction Score
+Performance relative to data scientists
+Control Treatment
+Notes: This plot reports the effect of the treatment on the workers’ performance across the 3 tasks. The x-axis is the mean score for
+each treatment group on each set of problems, where 0 is the average for data scientists. The first outcome is the percentage of correct
+steps they take in answering the coding question. The second outcome is the sum of the workers’ scores on each statistics question,
+divided by the total number of possible points. The third outcome is the score they received on the prediction problem, which is -1
+times mean absolute error. The error bars indicate the 95% CIs of the mean of the treatment group relative to the mean in the control
+group. All standard errors are Huber–White robust. The sample includes all experimental participants who submitted a portion of each
+task for grading. The tasks are described in Appendix Section A.2 and the full text is in Supplementary Appendix A.1. Grading for
+each problem can be found in Supplementary Appendix A.2. Regression details for comparing treatment and control can be found in
+Appendix Table B3.
+44
+Fig. B4 Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding
+experience
+Coding Score Statistics Score Prediction Score
+Never codedBasic coding
+Competent coder
+Never codedBasic coding
+Competent coder
+Never codedBasic coding
+Competent coder
+−1.0
+−0.8
+−0.6
+−0.4
+−0.2
+0.0
+0.2
+Performance relative to data scientists
+Control Treatment
+Notes: This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported
+prior experience with coding. The x-axis is the mean score for each treatment group on each set of problems, where 0 is the benchmark
+set by the data scientists and -1 means that the worker received no points on the task. The first outcome is the percentage of correct
+steps that they take in answering the coding question. The second outcome is the sum of the workers’ scores on each statistics question,
+divided by the total number of possible points. The third outcome is the score they received on the prediction problem, which is -1
+times their mean absolute error. Huber–White robust standard errors are based on the difference between the means of the treatment
+and control groups, and we plot two-sided 95% CIs around each estimate. Because the data scientists are all at least competent
+coders, we cannot compare the performance of each worker in the treatment group to that of the data scientists interacted with coding
+experience. The sample includes all experimental participants who submitted a portion of each task for grading. N per cell: Never
+coded (Control: N = 67; Treatment: N = 79), Basic coding (Control: N = 82; Treatment: N = 90), Competent coder (Control: N = 76;
+Treatment: N = 92). The tasks are described in Appendix Section A.2 and the full text is in Supplementary Appendix A.1. Grading
+for each problem can be found in Supplementary Appendix A.2. Regression details can be found in Table B10.
+45
+Fig. B5 Effects of AI treatment on post-experiment data science knowledge without the use of GenAI
+Under what category of prediction problem 
+does [this] fall? (select all that apply)
+Which of these techniques can be used to
+ handle missing data in categorical features?
+ (select all that apply)
+Distance−based algorithms are not 
+affected by scaling (T/F)
+If a coin is tossed 3 times, 
+what is the probability of getting heads
+every time? (MC)
+Filtering rows in python 
+(select all that apply)
+0.00 0.25 0.50 0.75 1.00
+Share correctly answered
+Control Treatment
+Notes: This analysis looks at the effect of treatment on workers’ ability to correctly answer data science questions after the conclusion
+of the experiment. The x-axis is the mean probability of getting the correct answer for each treatment group. The y-axis has the text
+of each question, with the format of the answer. We report Huber–White (HC0) robust standard errors and two-sided 95% confidence
+intervals. The text of the questions can be found in Supplementary Appendix B.2. Regression details can be found in Appendix
+Table B7.
+46
+References
+Iberdrola, “What are exoskeletons and how can they help us overcome our human limita-
+tions?,” 2024. Available at: https://www.iberdrola.com/innovation/what-are-exoskeletons.
+Accessed: 2024-09-03.
+Djankov, Simeon and Federica Saliola, “The changing nature of work,” Journal of
+International Affairs, 2018, 72 (1), 57–74.
+Capraro, Valerio, Austin Lentsch, Daron Acemoglu et al., “The impact of generative arti-
+ficial intelligence on socioeconomic inequalities and policy making,” PNAS Nexus, 2024,
+3 (6).
+Dell’Acqua, Fabrizio, McFowland, Mollick, Lifshitz, Kellogg, Rajendran, Krayer, Can-
+delon, and Lakhani Navigating the jagged technological frontier: Field experimental
+evidence of the effects of artificial intelligence on knowledge worker productivity and
+quality. Organization Science, 37(2).
+Brynjolfsson, Eric and Danielle Li and Lindsay Raymond Generative AI at work. The
+Quarterly Journal of Economics, 140(2):889–942.
+Autor, David H, Frank Levy, and Richard J Murnane, “The skill content of recent tech-
+nological change: An empirical exploration,” The Quarterly Journal of Economics, 2003,
+118 (4), 1279–1333.
+Acemoglu, Daron and David Autor, “Skills, tasks and technologies: Implications for
+employment and earnings,” in Handbook of Labor Economics, Vol. 4, Elsevier, Amster-
+dam, 2011, pp. 1043–1171.
+Deming, David J and Kadeem Noray, “Earnings dynamics, changing job skills, and STEM
+careers,” The Quarterly Journal of Economics, 2020, 135 (4), 1965–2005.
+Li, Ling, “Reskilling and upskilling the future-ready workforce for industry 4.0 and beyond,”
+Information Systems Frontiers, 2022, pp. 1–16.
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock, “GPTs are GPTs:
+Labor market impact potential of LLMs,” Science, 2024, 384 (6702), 1306–1308.
+Mollick, Ethan R and Lilach Mollick, “New Modes of Learning Enabled by
+AI Chatbots: Three Methods and Assignments,” 12 2022. Available at SSRN:
+47
+https://ssrn.com/abstract=4300783 or http://dx.doi.org/10.2139/ssrn.4300783.
+Agarwal, Nikhil, Alex Moehring, Pranav Rajpurkar, and Tobias Salz, “Combining
+human expertise with artificial intelligence: Experimental evidence from radiology,”
+Technical Report, National Bureau of Economic Research 2023.
+Dell’Acqua, Fabrizio, “Falling asleep at the wheel: Human/AI Collaboration in a Field
+Experiment on HR Recruiters,” Technical Report, Working paper 2022.
+Carlini, Nicholas, “A GPT-4 Capability Forecasting Challenge,” 2023. Available at:
+https://nicholas.carlini.com/writing/llm-forecast/.
+Wiles, Emma and John J Horton, “Generative AI and labor market matching efficiency,”
+Available at SSRN 5187344, 2025.
+Otis, Nicholas, Rowan P Clarke, Solene Delecourt, David Holtz, and Rembrand Koning,
+“The uneven impact of generative AI on entrepreneurial performance,” Available at SSRN
+4671369, 2023.
+Noy, Shakked and Whitney Zhang, “Experimental evidence on the productivity effects of
+generative artificial intelligence,” Science, 2023, 381 (6654), 187–192.
+Wiles, Emma, Zanele Munyikwa, and John Horton, “Algorithmic writing assistance on
+jobseekers’ resumes increases hires,” Management Science, 2025.
+Peng, S., E. Kalliamvakou, P. Cihon, and M. Demirer, “The impact of AI on developer
+productivity: Evidence from GitHub Copilot,” arXiv preprint arXiv:2302.06590, 2023.
+Anderson, John R, ed., Cognitive Skills and Their Acquisition, Lawrence Erlbaum Asso-
+ciates, Hillsdale, NJ, 1981.
+DeKeyser, Robert, “Skill acquisition theory,” in Theories in Second Language Acquisition,
+Routledge, New York and London, 2020, pp. 83–104.
+Brown, Peter C, Henry L Roediger III, and Mark A McDaniel, Make It Stick: The Science
+of Successful Learning, Harvard University Press, Cambridge, 2014.
+Bjork, Elizabeth L and Robert A Bjork, “Making things hard on yourself, but in a good
+way: Creating desirable difficulties to enhance learning,” Psychology and the Real World:
+Essays Illustrating Fundamental Contributions to Society, 2011, 2 (56–64).
+48
+Agarwal, R. and J. Prasad, “A conceptual and operational definition of personal innovative-
+ness in the domain of information technology,” Information Systems Research, 1998, 9 (2),
+204–215.
+Miron, E., M. Erez, and E. Naveh, “Do personal characteristics and cultural values that
+promote innovation, quality, and efficiency compete or complement each other?,” Journal
+of Organizational Behavior, 2004, 25 (2), 175–199.
+Jha, S. and S. S. Bhattacharyya, “Learning orientation and performance orientation: Scale
+development and its relationship with performance,” Global Business Review, 2013, 14 (1),
+43–54.
+Lee, David S, “Training, Wages, and Sample Selection: Estimating Sharp Bounds on
+Treatment Effects,” Review of Economic Studies, 2009, 76 (3), 1071–1102.
+49

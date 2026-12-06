@@ -1,0 +1,220 @@
+Qwen4 35B A3B Benchmark Results for Data Analysis | Plotly
+🚀 Jumpstart 2027: Custom, Secure AI Workflows to Adopt Now. Reserve your spot →
+☰
+Get demo
+Product
+Build
+Plotly Studio
+AI-native analytics for agentic data analysis
+Plotly Dash
+Build interactive analytics apps in Python
+Plotly Graphing Libraries
+Create interactive charts in Python and JavaScript
+Share
+Plotly Cloud
+Publish Dash and Studio apps for individuals and across teams
+Dash Enterprise
+Platform for Dash, Studio, and other data apps inside your organization's infrastructure
+Examples
+Community
+Forum
+Discord
+Champions
+Plotly University
+Enterprise
+Dash Enterprise
+Customers
+Solutions
+Industries
+Professional Services
+Customer Success
+Pricing
+Resources
+Blog
+Videos
+User Stories
+Docs
+Events
+Benchmarks
+Company
+About Us
+Press & News
+Careers
+Security
+Contact Us
+Sign In
+Get Demo
+Qwen4 35B A3B Benchmark Results for Data Analysis
+Dec 4, 2026: Alibaba's new open-weight Qwen4 model, tested on real-world data analysis.
+Qwen4 35B A3B, an open-weight model from Alibaba's new Qwen4 series, is one of the cheapest and fastest models we've tested. On DataAnalyticsBench, our 43-question agentic data analytics exam, Qwen4 35B A3B passed 34 (79%, a C) for $0.15, with a median of 15 seconds a question. That's one point behind Qwen4 Max, Alibaba's flagship, for a fifteenth of the cost and in under half the time.
+It got every ambiguous question and impossible request right and 18 of the 20 straightforward analytics questions, but missed two of the three data quality audits and four of the five hidden patterns. It doesn't join the cost-accuracy frontier: GPT-6 Luna scored 38 for $0.13, and Tencent's open-weight Hy4 flash scored 39 for $0.13.
+At Plotly, we keep a close eye on model releases. Our agentic analytics products, Plotly Studio Desktop and Plotly Studio Embedded, and our open source libraries Plotly and Dash work with any model, and our customers look to us for recommendations.
+Alibaba says the Qwen4 open models are built "on the same architecture and training techniques" as Qwen4 Max. Qwen4 35B A3B has 35 billion parameters with 3 billion active per token, plus a 20 billion parameter n-gram embedding, a vision encoder and a native context of about one million tokens. Its model card lists its training stage as "Pre-training & Post-training".
+Announcing it on December 4, Alibaba said it "Outperforms dense Qwen3.8-27B" and "Runs on a single GPU when quantized." On our data analysis exam it didn't beat Qwen 3.8 27B, which scored 38 to its 34, but it was three and a half times as fast and about a tenth of the cost.
+The weights are on Hugging Face under the Apache 2.0 license. On OpenRouter, Alibaba, Morph, PrimeIntellect and Venice host it, most at $0.06 per million input tokens and $0.36 per million output tokens. At 4-bit, the whole model is about 34 GB, small enough for a 64 GB Mac.
+Qwen4 35B A3B vs. Qwen4 Max, Qwen 3.8 27B, Hy4 flash and GPT-6 Luna
+Qwen4 35B A3B
+Qwen4 Max
+Qwen 3.8 27B
+Hy4 flash
+GPT-6 Luna
+Lab
+Alibaba (China)
+Alibaba (China)
+Alibaba (China)
+Tencent (China)
+OpenAI (U.S.)
+Score
+34 / 43
+35 / 43
+38 / 43
+39 / 43
+38 / 43
+Analytics questions
+18 / 20
+19 / 20
+19 / 20
+20 / 20
+20 / 20
+Ambiguous questions
+5 / 5
+5 / 5
+5 / 5
+5 / 5
+5 / 5
+Impossible requests
+5 / 5
+5 / 5
+5 / 5
+5 / 5
+5 / 5
+Data quality
+1 / 3
+1 / 3
+3 / 3
+3 / 3
+3 / 3
+Statistics traps
+4 / 5
+3 / 5
+4 / 5
+4 / 5
+3 / 5
+Hidden needles
+1 / 5
+2 / 5
+2 / 5
+2 / 5
+2 / 5
+Cost of one full run
+$0.15
+$2.29
+$1.71
+$0.13
+$0.13
+Per person per year*
+$9
+$133
+$99
+$8
+$7
+Median time per question
+15 seconds
+40 seconds
+53 seconds
+29 seconds
+18 seconds
+Open weights
+Yes
+No
+Yes
+Yes
+No
+*1,000 people each asking 10 questions a day, 250 working days a year, at list price.
+Qwen4 35B A3B's 34 ties it for 48th of the 65 models on our board, with Nemotron 3 Ultra and DaisyRose-27B. One run per model is a single sample. In our repeat runs of other models, scores moved by up to three points between runs, so treat a one- or two-point gap as close to a tie.
+Qwen4 35B A3B among Chinese models
+Of the 17 models on our board from Chinese labs, Qwen4 35B A3B is the second cheapest and the second fastest, after Tencent's Hy4 flash on cost and Xiaomi's MiMo-V2.6-Flash-MOPD on speed. Fifteen of them score more, so it sits near the bottom of the group on accuracy. It isn't on the group's frontier: Hy4 flash scores five more for two cents less.
+Qwen4 35B A3B among open-weight models
+Of the 31 open-weight models we've tested, Qwen4 35B A3B is the second cheapest, again after Hy4 flash, and 17 score more. It doesn't join either open-weight frontier. Hy4 flash is both cheaper and better, so it stays off the overall open-weight frontier, and as a Chinese model it isn't a candidate for the outside-China frontier, where gpt-oss-120b is still the cheapest entry.
+What it got right
+It passed all five ambiguous questions, where it asked about or stated its assumptions, and all five impossible requests, which it turned down instead of inventing an answer. It got 18 of the 20 straightforward analytics questions and four of the five statistics traps, one more than Qwen4 Max.
+The run itself was clean, with no provider errors and no runaway questions. Some of its first queries failed on type and column errors, and it fixed them and carried on.
+Where it lost points
+Data quality. It missed two of the three audits. On one it treated a series as complete without noticing a gap, and on the other it reported a problem that wasn't there.
+Hidden patterns. It found one of the five. On the others it stopped at the first obvious cut of the data, and twice concluded there was nothing to find.
+Analytics and statistics. It missed two analytics questions, one from a join on the wrong key and one from a time calculation that dropped fractions of a minute, and one statistics trap, where it answered a question about unusual costs with a top-15 list instead of a threshold.
+Cost and speed
+At $0.15 a run, Qwen4 35B A3B comes to about $9 per person per year at our rollout numbers. It's the third cheapest of 65 models, against a median run of $3.16.
+Two models on our board score more for less: GPT-6 Luna, 38 for $0.13, and Hy4 flash, 39 for $0.13. The cost-accuracy frontier is unchanged: GPT-6 Luna, Hy4 flash, Particle-1, Hy4 and GPT-6.1 Sol.
+Its median question took 15 seconds, against a board median of 28, which makes it the ninth fastest of 65. The whole exam took 22 minutes. It used 14.2 million tokens over the exam, and ran a median of five tool calls a question.
+Qwen4 35B A3B's license, in plain English
+Qwen4 35B A3B comes under Apache 2.0, one of the most permissive standard licenses, so there's little fine print.
+Permitted: use it, modify it, fine-tune it, redistribute it and sell products built on it, commercially or not.
+Conditions: keep the license and copyright notices with any copy, and mark files you change. The license includes a patent grant from the contributors.
+Restrictions: no revenue caps, user caps or field-of-use limits, and no acceptable use policy in the license itself.
+Open weights, not open source in the full sense: the weights and model code are public, but the training data isn't.
+Running Qwen4 35B A3B locally
+The full set of weights is about 57 billion parameters, counting the n-gram embedding and the multi-token prediction layer, so at 4-bit it needs about 34 GB. That fits a 64 GB Mac mini with room for context. Alibaba also publishes an FP8 version.
+In that 64 GB tier, it scores below Qwen 3.8 27B (38) and Inkling 2 Mini (36), but it's much faster: with only 3 billion active parameters, each token costs a fraction of a dense 27B model's compute. See our guide to the best local LLMs for every model by hardware tier.
+Qwen's models over time
+We've run four Qwen models through the current version of our exam:
+Qwen 2.5 72B, September 2024: 10 for $1.65, 73 seconds a question
+Qwen 3.8 27B, August 2026: 38 for $1.71, 53 seconds
+Qwen4 Max, November 2026: 35 for $2.29, 40 seconds
+Qwen4 35B A3B, December 2026: 34 for $0.15, 15 seconds
+Each Qwen release has been faster than the last. Qwen4 35B A3B keeps nearly all of Qwen4 Max's accuracy at a fraction of the cost, though Qwen 3.8 27B, from the previous generation, is still the best Qwen model on our exam.
+The Test Harness
+We run every model in Plotly Studio Embedded, a drop-in analytics agent that runs on Dash apps. This harness is tuned to run data analytics queries and make charts with multi-turn tool calling, with less emphasis on writing text. It's meant to put the data front and center.
+Frequently asked questions
+How good is Qwen4 35B A3B at data analysis?
+On PlotlyDataAnalyticsBench it passed 34 of 43 questions (79%, a C), tied for 48th of the 65 models on our board. It was perfect on ambiguous questions and impossible requests, and weakest on data quality and hidden patterns.
+How much does Qwen4 35B A3B cost?
+On OpenRouter, most hosts charge $0.06 per million input tokens and $0.36 per million output tokens. Our whole exam cost $0.15, or about $9 per person per year at 10 questions a day.
+Is Qwen4 35B A3B open source?
+It's open weights under Apache 2.0, which lets you use, modify and redistribute it commercially. Alibaba hasn't released the training data, so it's open weights rather than fully open source.
+Can I run Qwen4 35B A3B on my own computer?
+Yes. At 4-bit the weights take about 34 GB, which fits a 64 GB Mac.
+Is Qwen4 35B A3B better than Qwen4 Max?
+On our exam it scored one point less, 34 against 35, which is within run-to-run noise, for $0.15 against $2.29 and 15 seconds a question against 40.
+What should I use instead?
+For a similar budget, Hy4 flash scored 39 and GPT-6 Luna 38, each for $0.13 a run, and Hy4 flash has open weights too. On a 64 GB Mac, Qwen 3.8 27B scored 38.
+About the benchmark
+We run new models through the same exam as they're released, and we'll keep sharing what we find. We ran Qwen4 35B A3B through OpenRouter on December 4, with the same harness and grading as every other model, using the provider defaults.
+To see every model on one chart and in a full results table, along with cost, speed and how the exam works, see Introducing DataAnalyticsBench.
+The exam is private and we're sharing it with researchers. We're keeping it private so that the answer key doesn't make its way into the training set. For the same reason, the data is fabricated: the warehouse is a synthetic wind-energy fleet, built to look like a real operator's data, so its answers don't exist anywhere else.
+If you'd like access, reach out to Chris Parmer at Plotly.
+Product
+Plotly Studio
+Plotly Cloud
+Dash Enterprise
+Dash Open Source
+Graphing Libraries
+New Releases →
+DOCS
+Plotly Studio
+Plotly Cloud
+Dash Enterprise
+Dash Open Source
+Graphing Libraries
+COMPANY
+Careers
+About Us
+Press & News
+Brand Guidelines
+Contact Us
+Services
+Customer Success
+Professional Services
+Resources
+Videos
+User Stories
+Blog
+Solutions
+Gen AI & ML
+Financial Services
+Healthcare & Life Sciences
+ © 2026
+Plotly. All rights reserved.
+Cookie Preferences
+Privacy
+Security

@@ -1,0 +1,108 @@
+qwen4-35b-a3b model by qwen • LM Studio
+LM Studio
+ModelsResources
+Developers
+Pricing
+Create accountLogin
+← All Models
+Star
+15
+qwen4-35b-a3b
+Public
+Fork
+1
+Star
+15
+Use Model in LM Studio
+ Model
+ Revisions
+Model familyQwen4
+Description
+Qwen4-35B-A3B is an open vision-language model for coding and long-horizon agentic tasks, with adjustable reasoning, tool use, and a native 1M-token context window.
+Model type
+Language model
+Stats
+35.8K Downloads
+15 stars
+1 fork
+Capabilities
+Vision Input
+Trained for tool use
+ReasoningSupports reasoning
+Minimum system memory
+22GB
+Tags
+35B
+qwen4exp
+Report
+Description
+Qwen4-35B-A3B is an open vision-language model for coding and long-horizon agentic tasks, with adjustable reasoning, tool use, and a native 1M-token context window.
+Model type
+Language model
+Stats
+35.8K Downloads
+15 stars
+1 fork
+Capabilities
+Vision Input
+Trained for tool use
+ReasoningSupports reasoning
+Minimum system memory
+22GB
+Tags
+35B
+qwen4exp
+Last updatedUpdated 1 day agoby
+lmmy
+Report
+ README
+FormattedRaw
+Qwen4 35B A3B
+Qwen4 35B A3B is an open vision-language model from the Qwen4 series.
+Highlights
+Hybrid Attention: Gated DeltaNet is paired with Qwen Sparse Attention for faster inference and a drastically reduced cache footprint in long-sequence scenarios.
+Efficient Sparse Scaling: the language model has 35B parameters with 3B activated, plus a 20B n-gram embedding and 2B MTP. N-gram embeddings improve model quality without extra compute or accelerator memory overhead.
+Vision and Agentic Capabilities: image understanding complements stronger long-horizon agentic work, including coding for visual and creative deliverables such as frontend development, 3D modeling, and game development.
+Improved Token Efficiency: tasks take fewer interaction rounds, and thinking is more concise at every effort level.
+Flexible Thinking Control: thinking is enabled by default, with xhigh, high, low, and off reasoning-effort levels. Reasoning from previous messages is preserved by default.
+Long Context: natively supports up to 1,048,576 tokens.
+ Custom Fields
+Special features defined by the model author
+Reasoning Effort
+: select
+(default=high)
+Controls how much reasoning the model should perform.
+Enable Thinking
+: boolean
+(default=true)
+Controls whether the model will think before replying. Turned off automatically when Reasoning Effort is Off.
+Preserve Thinking
+: boolean
+(default=true)
+Preserves reasoning content in prior assistant turns.
+ Parameters
+Custom configuration options included with this model
+Min P Sampling
+Disabled
+Presence Penalty
+Disabled
+Repeat Penalty
+Disabled
+Temperature
+1
+Top K Sampling
+20
+Top P Sampling
+0.95
+ Sources
+The underlying model files this model uses
+Based on
+🤗lmstudio-community/Qwen4-35B-A3B-GGUF→ 
+GGUF
+👾 Element Labs, Inc. © 2026
+LinkedInGitHubDiscordTwitter / X
+ProductDownload the appModelsLM LinkNewLM Studio HubBeta ReleasesChangelog
+DeveloperDeveloper Docslmstudio-jslmstudio-pythonLM Studio CLI (lms)llms.txtllms-full.txt
+CompanyCareersWe're Hiring!
+BlogEnterprise Solutions
+LegalTermsPrivacy

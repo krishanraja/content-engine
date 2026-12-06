@@ -1,0 +1,134 @@
+URL: https://beinsure.com/news/openai-falls-20-short-of-revenue-target/
+Published: 2026-12-04T16:17:27+00:00
+
+OpenAI falls 20% short of revenue target as GPT-6.2 demand disappoints
+
+ BEINSURE
+
+ NEWS
+
+ Artificial Intelligence
+
+OpenAI falls 20% short of revenue target as GPT-6.2 demand disappoints
+
+Peter Sonner
+
+ Dec 04, 2026
+
+ 4 min
+
+ Follow Beinsure on
+
+Agentic AI News
+InsurTech News
+Stock Market & Investing News 
+
+OpenAI’s operating losses widen to $10.9 bn
+GPT-6.2 struggles to accelerate revenue growth
+OpenAI faces mounting pressure ahead of potential IPO
+ChatGPT advertising reaches $3 bn in annualized revenue
+OpenAI revenue slowdown hits AI infrastructure stocks 
+
+OpenAI is falling behind its internal fourth-quarter revenue targets as weaker-than-expected demand for GPT-6.2 and intensifying competition in enterprise artificial intelligence complicate the company’s financial plans ahead of a potential initial public offering.
+
+The ChatGPT developer ended November 2026 with approximately $50 bn in annualized revenue, nearly 20% below its internal projections for the quarter.
+
+OpenAI’s annualized revenue remained broadly unchanged between September and November 2026, falling behind internal growth projections.
+
+Third-quarter revenue increased approximately 50% to $10 bn, but the ChatGPT developer continued to record substantial operating losses.
+
+Slower revenue growth puts additional pressure on OpenAI ahead of a potential IPO, given its estimated $750 bn in computing commitments through 2030.
+
+The figure was broadly unchanged from September, indicating that revenue growth has stalled over the past two months. OpenAI did not immediately respond to a request for comment.
+
+OpenAI’s operating losses widen to $10.9 bn
+
+OpenAI’s latest financial disclosures indicate that rapid sales growth has yet to translate into profitability. According to financial documents reviewed by The Wall Street Journal and reported by Reuters on November 10, OpenAI’s third-quarter operating losses widened to $10.9 bn from $10.1 bn in the preceding quarter.
+
+Its adjusted operating margin improved from -150% to -109%, an increase of 41 percentage points, as revenue grew faster than operating expenses. Nevertheless, operating losses continued to exceed quarterly revenue. Investing.com
+
+OpenAI calculates annualized revenue using income from active subscriptions and a 12-month projection of recent product usage. The metric measures the company’s current revenue generation rate rather than actual annual sales or guaranteed recurring revenue.
+
+In October, Reuters reported that OpenAI was targeting annualized revenue of $70 bn by year-end, based on information provided to prospective investors. 
+
+GPT-6.2 struggles to accelerate revenue growth
+
+OpenAI introduced GPT-6.2 Astra and Sol on November 17, 2026, targeting professional applications, software development and enterprise productivity.
+
+The models became available through ChatGPT Work, Codex and the OpenAI API, with improvements in computational efficiency and support for faster inference. Consumer and enterprise spending following the launch has reportedly fallen short of management expectations.
+
+OpenAI faces particularly strong competition from Anthropic in software engineering, AI coding assistants and enterprise automation, where commercial adoption increasingly depends on model reliability, inference costs and integration with existing business applications.
+
+Anthropic reached approximately $81 bn in run-rate revenue at the end of October, with analysts tracked by FactSet projecting annual recurring revenue of nearly $90 bn by the end of the December quarter. Differences in revenue measurement methodologies limit direct comparisons between the two companies. 
+
+OpenAI faces mounting pressure ahead of potential IPO
+
+The revenue slowdown comes as OpenAI prepares for a potential stock market listing in 2027 and seeks additional capital to finance its infrastructure expansion.
+
+In October, Reuters reported that the company was pursuing a funding round of approximately $30 bn at a valuation exceeding $1.4 tn. Existing investors, including SoftBank Group and Abu Dhabi-based MGX, were reportedly involved in discussions.
+
+The fundraising was intended to strengthen OpenAI’s balance sheet, finance infrastructure obligations and provide additional financial flexibility should market conditions delay its IPO. Meanwhile, Anthropic raised $81 bn through its November public offering, establishing a valuation benchmark for privately held AI developers considering public listings.
+
+OpenAI’s ability to sustain its proposed valuation depends partly on whether subscription income, enterprise contracts and API consumption can grow sufficiently to support its long-term infrastructure expenditure.
+
+ChatGPT advertising reaches $3 bn in annualized revenue
+
+OpenAI is expanding its advertising business as it seeks to diversify revenue beyond paid ChatGPT subscriptions, enterprise licensing and API usage.
+
+According to the company, advertising in ChatGPT recently reached $3 bn in annualized revenue following its introduction earlier in 2026. OpenAI plans to extend advertising distribution further across its platform. 
+
+Advertising provides a mechanism for monetizing users who access ChatGPT without paying for premium subscriptions. Unlike subscription revenue, advertising income depends on advertiser demand, user engagement and the volume of commercially relevant interactions. The expansion gives OpenAI an additional revenue source at a time when spending on its latest AI models has fallen below expectations.
+
+OpenAI revenue slowdown hits AI infrastructure stocks
+
+The report triggered selling across AI-related equities on December, with investors reassessing the financial exposure of semiconductor manufacturers, cloud computing providers and data center operators to OpenAI’s expansion plans.
+
+Oracle shares fell nearly 7% in early US trading, reflecting concerns about the financial capacity of major AI customers to support contracted cloud infrastructure expenditure. Nvidia and other AI-related technology stocks also declined.
+
+OpenAI has entered into approximately $750 bn in computing commitments through the end of the decade, covering infrastructure required for AI model training and commercial inference. These commitments create substantial financing requirements even if customer demand develops more slowly than anticipated. The fourth-quarter revenue shortfall increases uncertainty over the timing of future infrastructure investments and OpenAI’s dependence on external capital to finance its operations.
+
+ Peter Sonner
+
+ Lead Tech Editor 
+
+Peter Sonner is Lead Tech Editor at Beinsure, with more than 10 years of experience in digital media and financial technology reporting. He covers InsurTech and FinTech, startup funding, artificial intelligence, blockchain, cryptoassets, and digital transformation in insurance. Previously involved in the international team at SQL Stunts, USA Wire, Whisp Money, ISUR, Tresor Finance, and Forinsurer, he examines how emerging technologies and AI affect insurers.
+
+BEINSURE NEWS WATCH
+
+ Jensen Huang testimony: Senate grills Nvidia CEO over AI chip exports
+
+ Rubrik (NYSE: RBRK) Q3 revenue rises 32% to $461.5 mn, outlook raised
+
+ Employers revise medical insurance coverage as healthcare costs rise, WTW finds
+
+ OpenAI and Anthropic uncover flaws, accelerate post-quantum migration
+
+OpenAI and Anthropic discovered mathematical weaknesses in widely used cryptography, prompting US authorities to accelerate the transition to post-quantum security
+
+ Intel to acquire Classiq to expand its quantum computing business
+
+Intel has agreed to acquire Classiq, combining quantum software, silicon spin-qubit technology and semiconductor manufacturing to develop a full-stack platform
+
+ Esker launches Synergy Agent Studio to customize finance AI agents
+
+Esker introduces Synergy Agent Studio, enabling finance teams to customize AI agents without coding, integrate business policies and maintain human oversight
+
+ Amazon, Google, Microsoft issue joint statement on AI encryption risks
+
+Amazon, Google, Microsoft and other tech giants urge faster adoption of post-quantum cryptography as AI advances threaten existing encryption standards
+
+ Portugal could attract €26 bn in AI data center investment by 2032
+
+Portugal's data center capacity could expand 26-fold by 2032, driven by €26 bn in investment, AI computing demand and renewable energy infrastructure
+
+ Alphabet's Google invests $17 bn in Georgia data center and workforce development
+
+Google announces a $17 bn data center investment in Georgia, creating 450 permanent jobs and funding electrical apprenticeships and energy efficiency programs
+
+ Insurtech Vertafore expands AI underwriting capabilities for MGAs
+
+Vertafore introduces Velocity Configuration Agent in Surefyre, reducing program configuration time by 65% in internal testing and accelerating MGA workflows
+
+ Jensen Huang testimony: Senate grills Nvidia CEO over AI chip exports
+
+Jensen Huang's Senate testimony draws bipartisan criticism over Nvidia's AI chip exports to China, national security risks and corporate governance

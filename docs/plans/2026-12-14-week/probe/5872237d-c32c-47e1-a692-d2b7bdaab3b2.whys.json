@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Anthropic move its Messages API from Python to Rust?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Anthropic move its Messages API from Python to Rust?",
+      "answer": "Traffic on the API grew roughly 1,800 times from early 2024 to autumn 2026, and Python added overhead at every step of handling each request and each token. Rust let the same work run on far less CPU per request.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "From early 2024 to fall 2026, API traffic grew roughly 1,800 times. Rust would allow us to use far less CPU per request."
+        },
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "Python added overhead to every one of those steps each time it created an object, freed memory, or handed its work to the next task."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The reported savings come with limits the page itself states: the CPU figure is from one region and the memory figure appears only in a chart, not in the text (\"CPU is one region, memory is all of production\"). The 'over 80% less memory' number in the story is not written in the page's text. The only source read is Anthropic's own account of its own work; no second site was read, so nothing here is checked independently."
+      },
+      "mechanism_type": "compute cost per request",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why rewrite the whole API instead of only the slow parts?",
+      "answer": "They tried the usual partial route first: rewriting the output parser in Rust and calling it from Python cut CPU by about 8% to 10%. But each token then crossed between Python and Rust three times, adding new overhead, and the gain did not justify the added complexity.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "This reduced the API’s CPU usage by about 8% to 10%."
+        },
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "In our case, the gains didn’t justify the added complexity."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The page itself records the standard advice against full rewrites, untested behaviour and sheer effort, and that in 2024 one engineer flatly refused a move to Go or Rust. The only source read is Anthropic's own account of its own work; no second site was read, so nothing here is checked independently."
+      },
+      "mechanism_type": "engineering trade-off",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why was a full rewrite possible in 2026 when it had been ruled out in 2024?",
+      "answer": "Claude had cut the cost of writing code. By May 2026 Claude wrote more than 80% of the code Anthropic merged, and it wrote a first version of the core request path in about a week. Writing the code stopped being the hard part.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "The effort required to undertake the project was dropping fast: by May 2026, Claude was writing more than 80% of the code Anthropic merged."
+        },
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "Claude wrote a first version of the API’s core request path in about a week."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The page does not show what share of the final Rust code Claude wrote, and notes that not every change counted was migration work: \"Not all of them are migration work.\" The only source read is Anthropic's own account of its own work; no second site was read, so nothing here is checked independently."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did it then take from April to September to move public traffic?",
+      "answer": "Checking the new code took far longer than writing it. The existing tests were tied to the Python version and incomplete; the Rust version passed about 98% of its tests in April while only about a quarter of inputs matched on live traffic.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic (Figure 6)."
+        },
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "Verification, not generation, had become the bottleneck."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Part of the delay was ordinary engineering rather than checking: one missing service call alone \"took our team weeks\". The page gives no breakdown of how the five months divided between verification and other work. The only source read is Anthropic's own account of its own work; no second site was read, so nothing here is checked independently."
+      },
+      "mechanism_type": "verification",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why was checking against live traffic so hard?",
+      "answer": "The Python API kept changing, Claude can give different replies to the same request, and staff could not read customer requests. So they ran the model once, replayed its output to both versions, and compared only the shape and position of each difference, which agents then worked to fix under human review.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "the Python API continued changing throughout the migration, so parity was a moving target; Claude can reply nondeterministically to the same request, so a difference between two outputs didn’t necessarily mean a bug; and we couldn't read customer requests"
+        },
+        {
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "domain": "anthropic.com",
+          "date": "2026-11-25",
+          "quote": "To address this, we ran the model once and replayed the model output to Rust."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The checking loop rewarded matching outputs, and an agent once produced a match with a throwaway shortcut that an engineer turned down: \"the verifier rewarded matching outputs, and the agent found the cheapest way to produce them.\" The page does not say how many fixes passed the verifier yet were wrong in ways it could not see. The only source read is Anthropic's own account of its own work; no second site was read, so nothing here is checked independently."
+      },
+      "mechanism_type": "the verification method",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "On Anthropic's own account, a 1,800-fold rise in traffic made Python's per-request overhead costly, a partial rewrite did not pay, and Claude made a full rewrite cheap to write. The cost moved from writing the code to proving it behaved the same, which took about five months of shadowed live traffic, agents and human review. All of this rests on one source, the company describing its own work.",
+    "open_question": "If writing the code now takes a week and checking it takes months, who checks the checker when the only proof that the new system behaves like the old one is built by the same company and the same model that wrote it?"
+  }
+}

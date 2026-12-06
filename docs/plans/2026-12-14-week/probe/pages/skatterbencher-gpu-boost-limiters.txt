@@ -1,0 +1,244 @@
+NVIDIA GPU Boost Performance Limiters - SkatterBencher 
+
+ Skip to content 
+ April 12, 2026: AMA Livestream to Celebrate SkatterBencher #100 ( Learn More ) 
+
+ ✕ 
+
+ SkatterBencher 
+
+ Simple Overclocking Guides
+
+ Quick Links 
+
+ AMD Ryzen 9000 
+
+ Intel Core Ultra 200 
+
+ Intel Xeon 600 
+
+ AMD Ryzen 8000 
+
+ AMD Ryzen 7000 
+
+ Intel 14th Gen Core 
+
+ Collaborations 
+
+ AI LN2 CPU Container 
+
+ ElmorLabs EFC-SB 
+
+ Foundation Toolkit 
+
+ OC Technologies 
+
+ OC Tools 
+
+ AI Benchmark Leaderboard 
+
+ Arc OC Tool 
+
+ NopBench 
+
+ Ryzen LoopFmax 
+
+ Side Projects 
+
+ 🟢 Live Lab Telemetry 
+
+ OC Grand Prix 
+
+ OC World Record Museum 
+
+ Contact 
+
+ Support 
+
+ Early Access 
+
+ Buy Me a Coffee 
+
+ Patreon 
+
+ Shop 
+
+ YouTube Membership 
+
+ NVIDIA GPU Boost Performance Limiters
+
+ NVIDIA GPU Performance Limiters assist end-users in identifying the hardware-related constraints of GPU performance. 
+
+ They are part of the GPU Boost 1.0 , 2.0 , 3.0 , and 4.0 technology and I extensively cover using the GPU performance limiters in my RTX 3050 SkatterBencher guide.
+
+ Overview
+
+ Like any other semiconductor vendor, NVIDIA employs many tools to govern the health and performance of the GPU at runtime. That includes tools to capture metrics and prevent damage due to out-of-spec behavior. NVIDIA is pretty secretive about the performance limiters. However, they provide some performance limiter debug information via the NVAPI.
+
+ NVAPI is NVIDIA’s core software development kit that allows direct access to NVIDIA GPUs and drivers on all Microsoft Windows platforms. Applications such as EVGA Precision X1 or HWiNFO rely on this API to provide us, enthusiasts, with GPU performance information. Let’s open HWiNFO and look at the various Performance Limiters available.
+
+ Power : The Power performance limiter is flagged if the graphics card is using the maximum allowed power consumption
+
+ Input power: power that is pulled from the PSU 
+
+ Output power: power that is consumed by the GPU and memory
+
+ Thermal : The Thermal performance limiter is flagged if the graphics card is hitting the maximum allowed temperature
+
+ Reliability Voltage : The Reliability Voltage performance limiter is flagged if the GPU requests the Vrel voltage to the voltage controller.
+
+ Max Operating Voltage : The Maximum Operating Voltage performance limiter is flagged if the graphics card allows GPU voltage beyond the reliability voltage and the GPU requests the Vmax voltage to the voltage controller.
+
+ Utilization : The Utilization performance limiter is flagged when all GPU compute resources are currently in use.
+
+ SLI GPUBoost Sync : The SLI GPUBoost Sync performance limiter is flagged when the GPU Boost frequency is limited by multi-GPU SLI frequency synchronization.
+
+ Performance Limiter: Power
+
+ The power performance limiter can be triggered by multiple power measurements on the graphics card. I illustrate this in my RTX 3050 overclocking guide where we tried shunt-modding to eliminate the power performance limiter. However, the power performance limiter persists. 
+
+ We can rely on the NVAPI and HWiNFO to investigate what’s happening. Let’s have a look at the GPU Power reporting. I won’t go over the details of each line item, but let’s compare all rails with NVVDD during the Furmark Stress Test.
+
+ As you can see from the comparison, shunt-modding (OC Strategy #2) effectively lowered the reported input power. However, it did not adjust the two output power metrics. So, we can theorize that the output power metrics are causing the power performance limiter to be flagged.
+
+ There’s not much information available on what this metric is. Still, we can speculate this is a calculated power (W=V*A) output based on the current GPU VID (voltage) and the workload characteristics (current). 
+
+ EFC SkatterBencher Edition
+
+ Search Site
+
+ Buy Me a Coffee 
+
+ Latest Posts
+
+ Claude Fixed My RTX 3050
+
+ December 3, 2026 December 2, 2026 
+
+ Upgrading to BENCHLAB 2
+
+ November 20, 2026 November 19, 2026 
+
+ Introducing OC Grand Prix
+
+ August 25, 2026 August 25, 2026 
+
+ G.SKILL 12th Annual OC World Record Stage 2026
+
+ May 24, 2026 June 7, 2026 
+
+ SkatterBencher #103: Core Ultra 5 250K Plus Overclocked to 5700 MHz
+
+ May 9, 2026 June 29, 2026 
+
+ Advertisement
+
+ Subscribe To Newsletter
+
+ First Name 
+
+ Last Name 
+
+ Email address: 
+
+ Leave this field empty if you're human: 
+
+ LINKS
+
+ Home 
+
+ Shop 
+
+ Contact 
+
+ Early Access 
+
+ Privacy Policy 
+
+ Terms of Service 
+
+ SEARCH
+
+ Archives
+
+ Archives 
+
+ Select Month 
+ December 2026 
+ November 2026 
+ August 2026 
+ May 2026 
+ April 2026 
+ March 2026 
+ February 2026 
+ January 2026 
+ December 2025 
+ November 2025 
+ October 2025 
+ September 2025 
+ August 2025 
+ July 2025 
+ June 2025 
+ May 2025 
+ April 2025 
+ March 2025 
+ February 2025 
+ January 2025 
+ December 2024 
+ November 2024 
+ October 2024 
+ September 2024 
+ August 2024 
+ July 2024 
+ June 2024 
+ May 2024 
+ April 2024 
+ March 2024 
+ February 2024 
+ January 2024 
+ December 2023 
+ November 2023 
+ October 2023 
+ September 2023 
+ August 2023 
+ July 2023 
+ May 2023 
+ April 2023 
+ March 2023 
+ February 2023 
+ January 2023 
+ December 2022 
+ November 2022 
+ October 2022 
+ September 2022 
+ August 2022 
+ June 2022 
+ May 2022 
+ April 2022 
+ March 2022 
+ February 2022 
+ January 2022 
+ December 2021 
+ November 2021 
+ September 2021 
+ August 2021 
+ July 2021 
+ June 2021 
+ April 2021 
+ March 2021 
+ January 2021 
+ November 2020 
+ July 2020 
+ June 2020 
+ May 2020 
+ March 2017 
+ February 2017 
+ January 2017 
+ August 2016 
+ June 2016 
+ July 2013 
+ August 2009 
+
+ Copyright © 2026 SkatterBencher
+
+ Theme by Smarter Themes

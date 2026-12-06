@@ -1,0 +1,2767 @@
+{
+ "options": {
+  "mon/ef40b9c6-da95-4b0f-987c-194ab139b799": [
+   {
+    "lens": "series",
+    "text": "The money: a quarter's AI token budget at one HPE division lasted about a month, so the cost of AI at work is now being set by how much people use it, not by the licence.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month"
+   },
+   {
+    "lens": "series",
+    "text": "The money: the leader running the budget says the only sure brake is to cut people off, and that is the one lever she says she does not want to pull.",
+    "rests_on": "\"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A quarter's worth of AI tokens lasted one month at HPE's Hybrid Cloud division, so the budget turned out to be a monthly plan with a three-month label.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The one fix on the table for runaway AI spending is the one nobody wants: switching the people off.",
+    "rests_on": "\"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "HPE's Hybrid Cloud division spent a whole quarter's AI token budget in the quarter's first month.",
+    "rests_on": "used up its Q1 AI token budget within the first month"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The one sure fix named for an AI bill running far over budget is to cut people off, and the division says that is not what it wants to do.",
+    "rests_on": "unless we cut people off, which is not the intent of what we want to do"
+   },
+   {
+    "lens": "funny",
+    "text": "The company that sells the AI computers could not afford to keep its own staff talking to them past week four.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month"
+   }
+  ],
+  "mon/3d6edc33-8605-41a2-b7c5-01db205a846f": [
+   {
+    "lens": "series",
+    "text": "The money: F5 is borrowing to buy a company that secures AI agents, which shows what a networking firm thinks keeping agents in line is worth.",
+    "rests_on": "F5 plans to acquire Zenity for approximately $700 million in purchase consideration, funded with cash on hand and a new senior unsecured term loan of up to $500 million"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Securing AI agents is now worth borrowing for: F5 is taking out a loan of up to $500 million to help buy a company that keeps agents in line.",
+    "rests_on": "funded with cash on hand and a new senior unsecured term loan of up to $500 million"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "F5's deal for Zenity costs about $700 million, and up to $500 million of that can come from a new loan.",
+    "rests_on": "a new senior unsecured term loan of up to $500 million"
+   },
+   {
+    "lens": "funny",
+    "text": "We built software that does the work by itself, and the first thing it needed was a $700 million babysitter.",
+    "rests_on": "F5 plans to acquire Zenity for approximately $700 million in purchase consideration"
+   }
+  ],
+  "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7": [
+   {
+    "lens": "series",
+    "text": "The money: one report about one company's revenue knocked more than a tenth off the firms that rent it computing power, so the whole AI supply chain is priced on a few customers' sales.",
+    "rests_on": "\"The report hit stocks hard, with neocloud and chip stocks declining sharply.\" CoreWeave -12.23%, Nebius -11.49%"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an internal target is a claim, and a total almost a fifth short of it is the evidence.",
+    "rests_on": "\"The total is almost 20% lower than OpenAI's internal target, the WSJ said.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI missed its own internal target, and the companies that rent it the computers took the drop: CoreWeave fell 12.23% on someone else's sales number.",
+    "rests_on": "CoreWeave -12.23%, Nebius -11.49%"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A revenue figure most people never saw came in about a fifth below a target nobody outside was meant to see, and the chip stocks still fell sharply.",
+    "rests_on": "\"The total is almost 20% lower than OpenAI's internal target, the WSJ said.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A report that OpenAI's total was almost 20% under its own internal target knocked 12.23% off CoreWeave, a different company.",
+    "rests_on": "CoreWeave -12.23%"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The number that moved the market was a miss against a target OpenAI set for itself in private.",
+    "rests_on": "The total is almost 20% lower than OpenAI's internal target"
+   },
+   {
+    "lens": "funny",
+    "text": "OpenAI made $50 billion a year and the market treated it like a missed rent payment.",
+    "rests_on": "The total is almost 20% lower than OpenAI's internal target"
+   }
+  ],
+  "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e": [
+   {
+    "lens": "series",
+    "text": "The money: when AI makes a kind of content cheap to produce, the pay for it falls too, here by almost nine tenths per 10,000 views.",
+    "rests_on": "\"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10\""
+   },
+   {
+    "lens": "series",
+    "text": "The money: fewer than one in a thousand AI comic dramas hits, so cheap production has turned it into a lottery rather than a business.",
+    "rests_on": "\"The hit rate for AI comic dramas was below 0.1 percent.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI made comic dramas cheap to produce and then the pay followed the cost down: 10,000 views of an AI comic drama now earn about USD0.75.",
+    "rests_on": "\"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Fewer than one in a thousand AI comic dramas becomes a hit, which is roughly the odds of the old-fashioned kind, only with more of them.",
+    "rests_on": "\"The hit rate for AI comic dramas was below 0.1 percent.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Fewer than one in a thousand AI comic dramas became a hit.",
+    "rests_on": "The hit rate for AI comic dramas was below 0.1 percent."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ten thousand views of an AI comic drama now earn between CNY5 and CNY10, roughly the price of a coffee.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10"
+   },
+   {
+    "lens": "funny",
+    "text": "China automated the soap opera and the soap opera's pay cheque fell to 75 cents per 10,000 views.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10"
+   }
+  ],
+  "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2": [
+   {
+    "lens": "series",
+    "text": "How it works: once the model writes the code fast, the slow part becomes checking it, so the work that matters moves from typing to proving it is right.",
+    "rests_on": "\"Verification, not generation, had become the bottleneck.\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a week to write the first version of the core of a major API is a measure of drafting speed, not of finished, checked software.",
+    "rests_on": "\"Claude wrote a first version of the API's core request path in about a week.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The machine wrote the core code in about a week, and the slow part became the humans checking it.",
+    "rests_on": "\"Verification, not generation, had become the bottleneck.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Writing the code is now the quick bit; reading it is the job.",
+    "rests_on": "\"Claude wrote a first version of the API's core request path in about a week.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Writing the core of the API took about a week; checking it became the slow part.",
+    "rests_on": "Verification, not generation, had become the bottleneck."
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did the homework in a week and then the whole company spent five months marking it.",
+    "rests_on": "Claude wrote a first version of the API's core request path in about a week."
+   }
+  ],
+  "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8": [
+   {
+    "lens": "series",
+    "text": "How it works: open weights means any company can run Amazon's model on its own machines, so the price is set by your own hardware as much as by Amazon.",
+    "rests_on": "\"We're also excited to be releasing Ergo as a fully open-weights model.\""
+   },
+   {
+    "lens": "series",
+    "text": "The money: Amazon prices its model by the task, which is the unit a business actually pays for, rather than by the word.",
+    "rests_on": "\"Ergo is also faster and cheaper per task.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The company that made its name selling things cheaper has released an AI model whose headline feature is that it is cheaper per task.",
+    "rests_on": "\"Ergo is also faster and cheaper per task.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon is giving its new reasoning model away as open weights, a rare product of theirs you cannot add to a basket.",
+    "rests_on": "\"We're also excited to be releasing Ergo as a fully open-weights model.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon built an agentic reasoning model for real-world work and then released the weights for anyone to take.",
+    "rests_on": "We're also excited to be releasing Ergo as a fully open-weights model."
+   },
+   {
+    "lens": "funny",
+    "text": "Amazon gave away the recipe and kept the only oven big enough to cook it.",
+    "rests_on": "We're also excited to be releasing Ergo as a fully open-weights model."
+   }
+  ],
+  "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2": [
+   {
+    "lens": "series",
+    "text": "How it works: a mixture-of-experts model wakes only a small part of itself for each request, which is how a 35-billion-parameter model can run like a much smaller one.",
+    "rests_on": "\"Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window.\""
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: \"punches way above its size\" is the maker's own line, and benchmarks are the evidence offered for it.",
+    "rests_on": "\"Qwen4-35B-A3B punches way above its size and class across various benchmarks.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Hugging Face's own write-up reaches for boxing slang: this one 'punches way above its size and class'.",
+    "rests_on": "\"Qwen4-35B-A3B punches way above its size and class across various benchmarks.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A model named like a car park space, Qwen4-35B-A3B, holds a 1M-token context window.",
+    "rests_on": "Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window."
+   },
+   {
+    "lens": "funny",
+    "text": "Alibaba built a 35-billion-part brain and taught 31 billion of them to sit quietly.",
+    "rests_on": "Qwen4-35B-A3B is a multimodal mixture-of-experts model"
+   }
+  ],
+  "wed/40887cc4-81cf-4b6e-b01d-d39208413b42": [
+   {
+    "lens": "series",
+    "text": "How it works: an AI helped a hobbyist find a limit the maker had hidden in a graphics card, and lifting it bought almost a fifth more speed in one test.",
+    "rests_on": "raising the hidden limit \"yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An overclocker asked an AI about a graphics card and found nearly 18% more speed that had been sitting behind a limit nobody was told about.",
+    "rests_on": "raising the hidden limit \"yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A graphics card had 17.9% more performance sitting behind a hidden limit, waiting for someone to raise it.",
+    "rests_on": "yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark."
+   },
+   {
+    "lens": "funny",
+    "text": "His graphics card had been quietly holding back for three years, and it took an AI to read its diary.",
+    "rests_on": "raising the hidden limit"
+   }
+  ],
+  "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an analyst says the talk will turn to measurable value, which is a claim that itself comes with no measure attached.",
+    "rests_on": "\"In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The forecast for the next phase of AI is a list of words that usually come before the experiment, not after it: control, accountability and measurable value.",
+    "rests_on": "\"In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In the analyst's sequence, measurable value comes after adoption, which means the adoption happened first.",
+    "rests_on": "In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value."
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone bought the gym membership; the research firm is now checking who actually lost weight.",
+    "rests_on": "from experimentation and adoption to control, accountability, and measurable value"
+   }
+  ],
+  "fri/55089fbd-c330-4771-8cea-959d15bd79b1": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: in August Salesforce gave its agent revenue in dollars; this quarter it gave a count of work units instead, and the dollar figure is missing.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure, which the August release had given as exceeding $1.5 billion"
+   },
+   {
+    "lens": "series",
+    "text": "The money: 7.2 billion units of agent work is a big number with no price on it, so a reader cannot tell what it earned.",
+    "rests_on": "7.2 billion Agentic Work Units reported"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Salesforce swapped a dollar figure for a new unit of its own invention: 7.2 billion Agentic Work Units, and no Agentforce ARR this time.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In August the agent business came with a number in dollars; by December it came with a number in Agentic Work Units.",
+    "rests_on": "no Agentforce ARR figure, which the August release had given as exceeding $1.5 billion"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Salesforce reported 7.2 billion Agentic Work Units this quarter and no Agentforce revenue figure, after giving one in August.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure"
+   },
+   {
+    "lens": "funny",
+    "text": "Salesforce stopped counting the money and started counting how busy the robots look.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure"
+   }
+  ],
+  "fri/73de974b-305f-46df-bc4d-815493173529": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the model found the lead in 22 minutes, but it was a historian with a travel diary who proved it.",
+    "rests_on": "\"Humphries then confirmed the hypothesis using a travel diary.\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the model's gift here was joining up clues already in public sources, quickly.",
+    "rests_on": "\"The model connected scattered clues from publicly available historical sources in just 22 minutes.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The model cracked the puzzle in 22 minutes, and the proof still had to come from an old travel diary.",
+    "rests_on": "\"Humphries then confirmed the hypothesis using a travel diary.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An archive mystery got a working answer in less time than a lunch break.",
+    "rests_on": "\"The model connected scattered clues from publicly available historical sources in just 22 minutes.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI joined up the clues in 22 minutes, and the proof came from a travel diary.",
+    "rests_on": "Humphries then confirmed the hypothesis using a travel diary."
+   },
+   {
+    "lens": "funny",
+    "text": "A French aristocrat hid his hobby for 218 years and an AI found him before lunch.",
+    "rests_on": "The model connected scattered clues from publicly available historical sources in just 22 minutes."
+   }
+  ],
+  "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a poster made to look like AI slop carries a tag saying people drew it, and the studio named the illustrators to prove it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\"; Neon credited illustrator Mike Thompson and Gravillis."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A film called Artificial made a poster that looks like AI slop on purpose, then signed it with a tag saying humans drew it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Human illustrators are now credited for convincingly faking a machine's mistakes.",
+    "rests_on": "Neon credited illustrator Mike Thompson and Gravillis"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The poster for a film called Artificial carries a small tag to say a person drew it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\""
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive AI slop of the year was painted by a human with a brush.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\""
+   }
+  ],
+  "tue/pangram": [
+   {
+    "lens": "series",
+    "text": "The money: investors are paying for tools that tell human work from machine work, and the company is widening that from text to images and video.",
+    "rests_on": "\"We intend to use this funding to push the frontier of AI detection for text, images, and now video.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The money raised on the back of AI is going into catching AI, now in text, images and video.",
+    "rests_on": "\"We intend to use this funding to push the frontier of AI detection for text, images, and now video.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The list of things that need checking for AI keeps growing: text, images, and now video.",
+    "rests_on": "We intend to use this funding to push the frontier of AI detection for text, images, and now video."
+   },
+   {
+    "lens": "funny",
+    "text": "AI wrote the report, AI checked the report, and the only human in the loop signed the cheque.",
+    "rests_on": "We intend to use this funding to push the frontier of AI detection"
+   }
+  ],
+  "tue/aiclicks": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: websites have argued about whether Google's AI answers send them traffic, and now Google shows them the clicks.",
+    "rests_on": "\"Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Websites can finally see how many people clicked through from the AI answer that was written so they would not need to.",
+    "rests_on": "\"Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Sites are only now able to see the clicks Google's AI answers send them.",
+    "rests_on": "Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console"
+   },
+   {
+    "lens": "funny",
+    "text": "Google's AI read your website, answered the question, and now sends you a polite report on how few people it sent along.",
+    "rests_on": "Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console"
+   }
+  ],
+  "tue/tokencaps": [
+   {
+    "lens": "series",
+    "text": "The money: a firm that sells AI advice now caps each employee's AI spend at $29 a month, which puts a plain price on what a worker's AI help is worth to it.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At Accenture, a month of Claude now costs about the same as a month of a streaming service.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The pocket-money era of enterprise AI has arrived: a monthly allowance of $29 per employee.",
+    "rests_on": "they can now spend only $29 on Claude per month"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Accenture has given each employee a Claude allowance of $29 a month.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month."
+   },
+   {
+    "lens": "funny",
+    "text": "The future of work arrived, and it came with a pocket-money allowance of $29 a month.",
+    "rests_on": "they can now spend only $29 on Claude per month"
+   }
+  ],
+  "tue/superstars": [
+   {
+    "lens": "series",
+    "text": "How it works: if a big firm is mainly a costly machine for moving information, then cheaper ways to move information change what being big is worth.",
+    "rests_on": "\"A large superstar firm is, among other things, an expensive machine for moving information.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Harvard's description of a giant corporation, stripped of the logo: an expensive machine for moving information, which is roughly what AI does cheaply.",
+    "rests_on": "\"A large superstar firm is, among other things, an expensive machine for moving information.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Strip away the brand and the headquarters, and a large superstar firm is described as an expensive machine for moving information.",
+    "rests_on": "A large superstar firm is, among other things, an expensive machine for moving information."
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone said AI would help the little guy, and then it went and sat next to Visa.",
+    "rests_on": "A large superstar firm is, among other things, an expensive machine for moving information."
+   }
+  ],
+  "tue/agentdebate": [
+   {
+    "lens": "series",
+    "text": "How it works: AI agents talking in a group drifted towards the same view more than agents working alone, in nearly every run.",
+    "rests_on": "groups lost more stance variance than solo agents in \"98 of 108 runs"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the solo agents were hardly free thinkers either, already losing almost half their range of views on their own.",
+    "rests_on": "solo agents already lost 44% of their variance on average."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Put AI agents in a group and they converge even faster than they do alone, which already erased 44% of their differences on average: the committee effect, automated.",
+    "rests_on": "groups lost more stance variance than solo agents in \"98 of 108 runs, although solo agents already lost 44% of their variance on average.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI agents put in groups lost more of their range of views than agents left alone in 98 of 108 runs, and the loners had already lost 44% on their own.",
+    "rests_on": "98 of 108 runs, although solo agents already lost 44% of their variance on average."
+   },
+   {
+    "lens": "funny",
+    "text": "Companies built a panel of 25 AI experts and invented groupthink with extra steps.",
+    "rests_on": "groups lost more stance variance than solo agents"
+   }
+  ],
+  "thu/trustcalibrate": [
+   {
+    "lens": "series",
+    "text": "How it works: teaching people when to trust the AI, rather than to trust it more, is what lifted team results.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline finding is one every consultant has billed for: one size does not fit all, now with a 2.6 percentage point receipt.",
+    "rests_on": "\"Where you deploy matters and with AI, one size does not fit all.\" Calibrating trust boosted team performance by 2.6 percentage points."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Trusting AI the right amount, no more and no less, was worth 2.6 percentage points of team performance.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points."
+   },
+   {
+    "lens": "funny",
+    "text": "You asked for a second opinion and got your own, read back in a nicer font.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points."
+   }
+  ],
+  "thu/modelrouting": [
+   {
+    "lens": "series",
+    "text": "How it works: instead of one model for everything, a router picks a model for each job by the customer's own rules on quality, speed and cost.",
+    "rests_on": "HPE's routing \"selects models according to customer policies on quality, performance, and cost\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Picking an AI model now works like a sat nav: choose quality, performance or cost and the router finds the way.",
+    "rests_on": "HPE's routing \"selects models according to customer policies on quality, performance, and cost\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "HPE's software now decides which AI model answers by weighing the customer's own rules on quality, performance and cost.",
+    "rests_on": "selects models according to customer policies on quality, performance, and cost"
+   },
+   {
+    "lens": "funny",
+    "text": "Companies are paying top-model prices to ask AI to fix a typo.",
+    "rests_on": "selects models according to customer policies on quality, performance, and cost"
+   }
+  ],
+  "thu/openmodels": [
+   {
+    "lens": "series",
+    "text": "The money: with more than three million public models free to download, the model itself is rarely the scarce thing a business pays for.",
+    "rests_on": "3M+ public models, 1M+ datasets, 1.5M+ Spaces"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "There are now more than three public models on Hugging Face for every dataset to train them on.",
+    "rests_on": "3M+ public models, 1M+ datasets, 1.5M+ Spaces"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Hugging Face counts more than three million public models against more than one million datasets to train them on.",
+    "rests_on": "3M+ public models, 1M+ datasets"
+   },
+   {
+    "lens": "funny",
+    "text": "Three million free AI models, and most companies still pay for the one their cousin recommended.",
+    "rests_on": "3M+ public models"
+   }
+  ],
+  "thu/borrowedskill": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: consultants scored higher with ChatGPT, but take it away and they were barely better than people who never had it, so the skill sat in the tool.",
+    "rests_on": "consultants using ChatGPT scored higher on unfamiliar data-science tasks; without the tool they showed little evidence of outperforming the control group"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The consultants got better at data science exactly as long as they were holding ChatGPT, and not a moment longer.",
+    "rests_on": "consultants using ChatGPT scored higher on unfamiliar data-science tasks; without the tool they showed little evidence of outperforming the control group"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Consultants scored higher with ChatGPT, and once it was taken away they showed little sign of beating people who never had it.",
+    "rests_on": "without the tool they showed little evidence of outperforming the control group"
+   },
+   {
+    "lens": "funny",
+    "text": "BCG's consultants became data scientists for exactly one afternoon.",
+    "rests_on": "without the tool they showed little evidence of outperforming the control group"
+   }
+  ],
+  "thu/kreamotion": [
+   {
+    "lens": "series",
+    "text": "The money: motion graphics, long a paid specialist job, now has a free AI editor that runs in a browser.",
+    "rests_on": "\"Krea launched Krea Motion, a free browser-based AI motion graphics editor.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Motion graphics, once a specialist's expensive software, now come free in a browser tab.",
+    "rests_on": "\"Krea launched Krea Motion, a free browser-based AI motion graphics editor.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A motion graphics editor driven by AI now costs nothing and opens in a browser tab.",
+    "rests_on": "Krea launched Krea Motion, a free browser-based AI motion graphics editor."
+   },
+   {
+    "lens": "funny",
+    "text": "The AI finally learned to animate a chart without making the numbers melt.",
+    "rests_on": "Krea launched Krea Motion, a free browser-based AI motion graphics editor."
+   }
+  ]
+ },
+ "obvious": [
+  "HPE's hybrid cloud unit spent its quarterly AI budget in a month.",
+  "F5 buys AI agent security firm Zenity for about $700 million.",
+  "OpenAI misses its internal revenue target and AI stocks fall.",
+  "AI comic drama payouts fall in China.",
+  "Anthropic rewrote its API in Rust with Claude's help.",
+  "Amazon releases Ergo, an open-weights coding model.",
+  "Alibaba releases Qwen4-35B-A3B, a small open model.",
+  "An overclocker used Claude to unlock a hidden GPU power limit.",
+  "Forrester says more than half of CIOs will miss AI ROI targets.",
+  "Salesforce stops reporting Agentforce ARR.",
+  "An AI identified the artist of an 1808 sketchbook.",
+  "Neon's Artificial poster looks like AI but was drawn by hand.",
+  "Pangram raises money for AI detection.",
+  "Google Search Console now shows AI Overview clicks.",
+  "Companies cap employee AI spending.",
+  "AI helps big companies more than small ones.",
+  "Groups of AI agents converge on the same opinion.",
+  "MIT study on calibrating trust in AI.",
+  "HPE routes AI requests to cheaper models.",
+  "Hugging Face counts 3 million open models.",
+  "Consultants did not keep the skills ChatGPT gave them.",
+  "Krea launches a free AI motion graphics editor."
+ ],
+ "pooled": {
+  "mon/ef40b9c6-da95-4b0f-987c-194ab139b799": [
+   {
+    "lens": "own",
+    "text": "HPE, which sells the computers AI runs on, told a conference in Barcelona that one of its own divisions burned through its quarterly AI budget in the first month. For any business, that turns the AI line in the budget from a fixed licence into a meter that runs while staff work.",
+    "rests_on": "The Register, 4 Dec 2026: HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month; Cheri Williams: \"We are so far out of scope of that budget right now\" and \"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do\".",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#9d1a8e32370d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: a quarter's AI token budget at one HPE division lasted about a month, so the cost of AI at work is now being set by how much people use it, not by the licence.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#5cb138b1c977",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: the leader running the budget says the only sure brake is to cut people off, and that is the one lever she says she does not want to pull.",
+    "rests_on": "\"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do\"",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#49df9ccdce7a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A quarter's worth of AI tokens lasted one month at HPE's Hybrid Cloud division, so the budget turned out to be a monthly plan with a three-month label.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#9d0d7d7c2df6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The one fix on the table for runaway AI spending is the one nobody wants: switching the people off.",
+    "rests_on": "\"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do\"",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#fb8b32ff7c10",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "HPE's Hybrid Cloud division spent a whole quarter's AI token budget in the quarter's first month.",
+    "rests_on": "used up its Q1 AI token budget within the first month",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#3020aa0b127e",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The one sure fix named for an AI bill running far over budget is to cut people off, and the division says that is not what it wants to do.",
+    "rests_on": "unless we cut people off, which is not the intent of what we want to do",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#1293ec0c7fb3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The company that sells the AI computers could not afford to keep its own staff talking to them past week four.",
+    "rests_on": "HPE's Hybrid Cloud division used up its Q1 AI token budget within the first month",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#77f8a77c5624",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Sew the quarter in weekly patches A quilt is built from small, separately finished squares, so a flaw stays inside one square. Split a quarterly AI budget into thirteen weekly squares per team. Each week is closed and checked before the next is sewn on. HPE's division learned in month one that the whole quarter was gone. Weekly squares would have shown the problem in week one, while two-thirds of the money and every option were still available.",
+    "rests_on": null,
+    "run_id": "845141893",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#073c64e0c4dc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Brownout, not blackout When a city runs short of power or water, it does not switch every house off. It lowers the pressure for everyone. Williams said the only sure fix was to cut people off, and that this is not what HPE wants. The city version is to keep everyone connected but move them to a cheaper, smaller AI model once spending passes a set point, and keep the expensive model for tasks that are flagged as needing it. Staff keep working and the meter slows.",
+    "rests_on": null,
+    "run_id": "845141893",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#fb86201d084d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "You pay for the reading, not the question From first principles, a token is a unit of text the machine processes, and it processes everything it is handed, not just the question. A one-line question attached to a 200-page document costs far more than the same question on its own. So the main driver of a token bill like HPE's may be how much material staff paste in, not how many questions they ask. Teaching people to send only the relevant pages cuts the cost without cutting the use.",
+    "rests_on": null,
+    "run_id": "845141893",
+    "id": "mon/ef40b9c6-da95-4b0f-987c-194ab139b799#8a98e39f4196",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/3d6edc33-8605-41a2-b7c5-01db205a846f": [
+   {
+    "lens": "own",
+    "text": "F5, the company that guards the front door of thousands of business websites, agreed to pay about $700 million for Zenity, a startup that watches what AI agents do once they are inside. For a business letting agents send emails, move files or change records, that is the going price of a supervisor.",
+    "rests_on": "F5, 3 Dec 2026: F5 plans to acquire Zenity for approximately $700 million in purchase consideration, funded with cash on hand and a new senior unsecured term loan of up to $500 million.",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#4a7eae990505",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: F5 is borrowing to buy a company that secures AI agents, which shows what a networking firm thinks keeping agents in line is worth.",
+    "rests_on": "F5 plans to acquire Zenity for approximately $700 million in purchase consideration, funded with cash on hand and a new senior unsecured term loan of up to $500 million",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#6c2aeffc9e8a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Securing AI agents is now worth borrowing for: F5 is taking out a loan of up to $500 million to help buy a company that keeps agents in line.",
+    "rests_on": "funded with cash on hand and a new senior unsecured term loan of up to $500 million",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#1a4f88ac6567",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "F5's deal for Zenity costs about $700 million, and up to $500 million of that can come from a new loan.",
+    "rests_on": "a new senior unsecured term loan of up to $500 million",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#24159a78b896",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "We built software that does the work by itself, and the first thing it needed was a $700 million babysitter.",
+    "rests_on": "F5 plans to acquire Zenity for approximately $700 million in purchase consideration",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#964cef540dec",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "From 2035: the receipt that ended the babysitter era Future-back: picture a 2035 in which every agent action produces a plain-language receipt showing what it did, on whose instruction, and what it was trying to achieve, and in which separate watching software seems as dated as a night watchman. The piece looks back at the 3 Dec 2026 deal as the moment supervision was still a bolt-on bought separately. The version that could ship today is a contract clause: any agent vendor must give a readable log of each email sent, file moved and record changed.",
+    "rests_on": null,
+    "run_id": "1192235855",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#b8ee6d6787c6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "What job do your customers need done after you finish yours Subtraction of AI: take AI out of the story and what remains is a company known for one job, guarding the front door of business websites, paying to take on a different job. The piece turns this into a strategy question for any sector. Once your product works, what job does your customer need done next, and who is doing it for them now? Readers map their own product and the job that follows it, using F5 as the worked example.",
+    "rests_on": null,
+    "run_id": "1192235855",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#a21ccaab28d8",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Read a deal announcement in sixty seconds First principles on information: the one sentence F5 published contains four hedges and terms of art: 'plans to', 'approximately', 'purchase consideration', and 'up to $500 million'. The piece takes these words apart one at a time. It explains what each tells a reader and what each leaves open, using only that sentence. Leaders come away able to decode their own industry's deal news and to see that headline numbers are approximate and conditional.",
+    "rests_on": null,
+    "run_id": "1192235855",
+    "id": "mon/3d6edc33-8605-41a2-b7c5-01db205a846f#c0ff5e52ec2c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7": [
+   {
+    "lens": "own",
+    "text": "OpenAI ended November earning at a rate of about $50 billion a year, nearly 20% below its own target, the Wall Street Journal reported, and by the close CoreWeave, which rents it data centres full of chips, was down 12%. For a business buying AI, the whole boom behind your tools is leaning on one company's sales.",
+    "rests_on": "CNBC, 4 Dec 2026: \"The total is almost 20% lower than OpenAI's internal target, the WSJ said.\" \"The report hit stocks hard, with neocloud and chip stocks declining sharply.\" CoreWeave -12.23%, Nebius -11.49%.",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#103d508ae888",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: one report about one company's revenue knocked more than a tenth off the firms that rent it computing power, so the whole AI supply chain is priced on a few customers' sales.",
+    "rests_on": "\"The report hit stocks hard, with neocloud and chip stocks declining sharply.\" CoreWeave -12.23%, Nebius -11.49%",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#0c8e8ead1ada",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an internal target is a claim, and a total almost a fifth short of it is the evidence.",
+    "rests_on": "\"The total is almost 20% lower than OpenAI's internal target, the WSJ said.\"",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#b4aca97bd101",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI missed its own internal target, and the companies that rent it the computers took the drop: CoreWeave fell 12.23% on someone else's sales number.",
+    "rests_on": "CoreWeave -12.23%, Nebius -11.49%",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#aaa988a0a629",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A revenue figure most people never saw came in about a fifth below a target nobody outside was meant to see, and the chip stocks still fell sharply.",
+    "rests_on": "\"The total is almost 20% lower than OpenAI's internal target, the WSJ said.\"",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#09d034f3ebd9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A report that OpenAI's total was almost 20% under its own internal target knocked 12.23% off CoreWeave, a different company.",
+    "rests_on": "CoreWeave -12.23%",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#98ad582584de",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The number that moved the market was a miss against a target OpenAI set for itself in private.",
+    "rests_on": "The total is almost 20% lower than OpenAI's internal target",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#94558759b611",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "OpenAI made $50 billion a year and the market treated it like a missed rent payment.",
+    "rests_on": "The total is almost 20% lower than OpenAI's internal target",
+    "id": "mon/ee30a1dd-8774-428d-aa7a-dc2cad7400f7#565305379e8b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e": [
+   {
+    "lens": "own",
+    "text": "In the economic boom of AI-made comic dramas, Chinese video platforms now pay creators of AI-made comic dramas between CNY5 and CNY10 per 10,000 views, almost 90% less than last year, Yicai reported, after hundreds of thousands of them flooded the apps. For any business whose product AI can now make cheaply, this is what the price curve looked like first.",
+    "rests_on": "Yicai Global, 16 Nov 2026: \"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10\"; \"The hit rate for AI comic dramas was below 0.1 percent.\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#0ad8ed67e670",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: when AI makes a kind of content cheap to produce, the pay for it falls too, here by almost nine tenths per 10,000 views.",
+    "rests_on": "\"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#19ef5b387f43",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: fewer than one in a thousand AI comic dramas hits, so cheap production has turned it into a lottery rather than a business.",
+    "rests_on": "\"The hit rate for AI comic dramas was below 0.1 percent.\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#a8f68aabf3a4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI made comic dramas cheap to produce and then the pay followed the cost down: 10,000 views of an AI comic drama now earn about USD0.75.",
+    "rests_on": "\"Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#79d8533d6398",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Fewer than one in a thousand AI comic dramas becomes a hit, which is roughly the odds of the old-fashioned kind, only with more of them.",
+    "rests_on": "\"The hit rate for AI comic dramas was below 0.1 percent.\"",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#9d6000fa0951",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Fewer than one in a thousand AI comic dramas became a hit.",
+    "rests_on": "The hit rate for AI comic dramas was below 0.1 percent.",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#8f1dbc413c83",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ten thousand views of an AI comic drama now earn between CNY5 and CNY10, roughly the price of a coffee.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#7130a4c23747",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "China automated the soap opera and the soap opera's pay cheque fell to 75 cents per 10,000 views.",
+    "rests_on": "Revenue per 10,000 views has plunged almost 90 percent to between CNY5 (USD0.75) and CNY10",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#28c2e8136570",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Flood clauses in per-unit contracts Future-back: by 2100, any contract paying per unit of easily generated output is indexed to supply volume by default, so a rate cannot fall 90 percent without a renegotiation trigger. People find fixed per-unit rates set without any trigger as quaint as fixed-price whale oil. The version that ships today is a clause in any per-unit deal, in either direction, that reopens the rate when a named market price moves more than a set percentage.",
+    "rests_on": null,
+    "run_id": "1093899161",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#bc9e3bec2d82",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Count the failures or the hit rate does not exist Again from a regulator's seat: the hit-rate figure below 0.1 percent can only exist because someone counted all the misses as well as the hits. Most companies running AI pilots, campaigns or generated variants record only what shipped or worked, so they cannot state their own hit rate. Logging every attempt and its outcome gives a denominator, and that makes AI budgets defensible to boards and auditors.",
+    "rests_on": null,
+    "run_id": "1093899161",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#1c83a0bb6bbf",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The unit that needs four zeros The story has to quote pay per 10,000 views because the price of one view, CNY0.0005 to CNY0.001, is too small to read. The angle asks leaders to restate their own dashboards per single unit (per click, per lead, per page drafted) and flag any metric that only looks meaningful in batches of thousands. A unit price that has to be grossed up to be legible is a sign the unit has stopped carrying value on its own.",
+    "rests_on": null,
+    "run_id": "1093899161",
+    "id": "mon/56f2be2b-1baa-46af-a4e7-3808c2bf110e#4ab340522129",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2": [
+   {
+    "lens": "own",
+    "text": "Anthropic let its own AI, Claude, rewrite the core of the software every Claude customer talks to, and the first version took about a week. For any business planning to let AI rebuild its systems, the bill moves from writing code to proving it works.",
+    "rests_on": "Anthropic, 25 Nov 2026: \"Claude wrote a first version of the API's core request path in about a week.\" \"Verification, not generation, had become the bottleneck.\"",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#d464fff58b73",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: once the model writes the code fast, the slow part becomes checking it, so the work that matters moves from typing to proving it is right.",
+    "rests_on": "\"Verification, not generation, had become the bottleneck.\"",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#124587c5589e",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a week to write the first version of the core of a major API is a measure of drafting speed, not of finished, checked software.",
+    "rests_on": "\"Claude wrote a first version of the API's core request path in about a week.\"",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#89bc7c31c949",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The machine wrote the core code in about a week, and the slow part became the humans checking it.",
+    "rests_on": "\"Verification, not generation, had become the bottleneck.\"",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#50e510527335",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Writing the code is now the quick bit; reading it is the job.",
+    "rests_on": "\"Claude wrote a first version of the API's core request path in about a week.\"",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#35ce73706c9f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Writing the core of the API took about a week; checking it became the slow part.",
+    "rests_on": "Verification, not generation, had become the bottleneck.",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#01e653c563b9",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did the homework in a week and then the whole company spent five months marking it.",
+    "rests_on": "Claude wrote a first version of the API's core request path in about a week.",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#08b203b4cc74",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Near-misses pay nothing: report progress in matched requests Conceptual-blend with a lottery, using the property that a ticket matching most numbers still pays nothing. A request either matches the old system or it does not, so 98% of tests passed is a near-miss figure. The angle is about board reporting: a project status in 'percent complete' or 'tests passed' can read nearly done while only a quarter of real requests match. Boards should ask for the share of real requests matched as the single progress line.",
+    "rests_on": null,
+    "run_id": "2133253370",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#f54aea871cfa",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Your quirks are contracts customers signed without telling you Enemy-as-resource. Odd old behavior usually gets blamed for killing migrations. Anthropic used the live system itself as the answer key, so whatever the old software did, quirks included, became the definition of correct. The angle reframes quirks as the most precise specification a company owns, because they record what customers actually relied on.",
+    "rests_on": null,
+    "run_id": "2133253370",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#38c6d1e5cbcf",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Publish the odds before the draw Conceptual-blend with a lottery, using the property that the winning rule is fixed and public before anyone plays. A one-week first version invites moving the goalposts once a draft exists. The angle: fix the acceptance test, matching the live system on real requests, before the AI writes anything, the way a lottery publishes its rules before tickets are sold. Anthropic's answer key existed before the rewrite because the live system was already running.",
+    "rests_on": null,
+    "run_id": "2133253370",
+    "id": "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2#7b8bd9b0101d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8": [
+   {
+    "lens": "own",
+    "text": "Amazon released Ergo, an AI model built for software work that anyone can download, and on Amazon's own tests it beat Opus 5.5 and GPT-6 Astra on one coding benchmark at about $1.41 a task. For a business, the model becomes the cheap part and the computer you run it on becomes the bill.",
+    "rests_on": "Amazon, 1 Dec 2026: \"Today we are introducing Amazon Ergo, an agentic reasoning model built for real-world work.\" \"We're also excited to be releasing Ergo as a fully open-weights model.\" \"Ergo is also faster and cheaper per task.\"",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#2f2f2a17f1db",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: open weights means any company can run Amazon's model on its own machines, so the price is set by your own hardware as much as by Amazon.",
+    "rests_on": "\"We're also excited to be releasing Ergo as a fully open-weights model.\"",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#26676ae24b74",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: Amazon prices its model by the task, which is the unit a business actually pays for, rather than by the word.",
+    "rests_on": "\"Ergo is also faster and cheaper per task.\"",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#565ea914f82a",
+    "judge": {
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The company that made its name selling things cheaper has released an AI model whose headline feature is that it is cheaper per task.",
+    "rests_on": "\"Ergo is also faster and cheaper per task.\"",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#98f9c4fed358",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon is giving its new reasoning model away as open weights, a rare product of theirs you cannot add to a basket.",
+    "rests_on": "\"We're also excited to be releasing Ergo as a fully open-weights model.\"",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#63f9b4878a15",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon built an agentic reasoning model for real-world work and then released the weights for anyone to take.",
+    "rests_on": "We're also excited to be releasing Ergo as a fully open-weights model.",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#bc4036204f2d",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Amazon gave away the recipe and kept the only oven big enough to cook it.",
+    "rests_on": "We're also excited to be releasing Ergo as a fully open-weights model.",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#39b80b5432f1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The receiving team stamps the work, not the sender Passport stamp blend, using the property that the country you enter issues the stamp, not the traveller. When an agentic model built for real-world work hands output from IT to operations or finance, the team that receives it should record its acceptance. That puts responsibility where the consequences land, not with whoever happened to run the model.",
+    "rests_on": null,
+    "run_id": "700451111",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#349fc34024f6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Choose tasks by how easily they can be undone Abductive. Imagine that every change the agent makes could be reversed at no cost, so cheap agentic work would carry almost no risk. You can make that partly true by letting the model work only where an undo button already exists, such as drafts, test copies and changes that can be rolled back. The angle tells leaders to rank tasks by how reversible they are, not by how hard they are.",
+    "rests_on": null,
+    "run_id": "700451111",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#fa79d2997b5a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The model you downloaded cannot change under you Passport stamp blend, using the property that a stamp is fixed at the moment it is made and stays the same afterwards. A model you download is a file you hold, so the version that did last month's work is the version you still have. The angle shows readers they can point an auditor or a court to exactly which model produced a piece of work and rerun it.",
+    "rests_on": null,
+    "run_id": "700451111",
+    "id": "wed/17b98360-fe3f-40b7-9b6e-2f9800f67fb8#4af5b3fd8298",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2": [
+   {
+    "lens": "own",
+    "text": "Alibaba's on-device-sized Qwen4 has about 35 billion parameters but wakes only about 3.8 billion for each word, which is how it runs on a single graphics card and still matches a bigger Qwen model on some tests. For a business, that is capable AI that can sit on its own machine instead of on a rented one.",
+    "rests_on": "Hugging Face, 4 Dec 2026: \"Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window.\" \"Qwen4-35B-A3B punches way above its size and class across various benchmarks.\"",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#140c32639c1b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a mixture-of-experts model wakes only a small part of itself for each request, which is how a 35-billion-parameter model can run like a much smaller one.",
+    "rests_on": "\"Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window.\"",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#e270eaa7cf08",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: \"punches way above its size\" is the maker's own line, and benchmarks are the evidence offered for it.",
+    "rests_on": "\"Qwen4-35B-A3B punches way above its size and class across various benchmarks.\"",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#6205c82a48f9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Hugging Face's own write-up reaches for boxing slang: this one 'punches way above its size and class'.",
+    "rests_on": "\"Qwen4-35B-A3B punches way above its size and class across various benchmarks.\"",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#e63f2873f36f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A model named like a car park space, Qwen4-35B-A3B, holds a 1M-token context window.",
+    "rests_on": "Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window.",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#79f6993af4b5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Alibaba built a 35-billion-part brain and taught 31 billion of them to sit quietly.",
+    "rests_on": "Qwen4-35B-A3B is a multimodal mixture-of-experts model",
+    "id": "wed/914f6956-bd1b-49e9-bb81-8f3d7f0fbae2#9b5a90f62ca7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/40887cc4-81cf-4b6e-b01d-d39208413b42": [
+   {
+    "lens": "own",
+    "text": "The overclocker SkatterBencher spent three years unable to push his RTX 3050 graphics card past a limit he could not find, then used Claude Code to read the card's firmware and found a hidden 37.5-watt cap. For a business, it is a small example of AI reading the code inside equipment that no manual explains.",
+    "rests_on": "Wccftech, 3 Dec 2026: raising the hidden limit \"yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#6b393a7e608f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: an AI helped a hobbyist find a limit the maker had hidden in a graphics card, and lifting it bought almost a fifth more speed in one test.",
+    "rests_on": "raising the hidden limit \"yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#317c4d7dd8e8",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An overclocker asked an AI about a graphics card and found nearly 18% more speed that had been sitting behind a limit nobody was told about.",
+    "rests_on": "raising the hidden limit \"yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#a210d028c358",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A graphics card had 17.9% more performance sitting behind a hidden limit, waiting for someone to raise it.",
+    "rests_on": "yielded a 17.9% performance uplift in FurMark 2's 1080p benchmark.",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#2e05852d433e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "His graphics card had been quietly holding back for three years, and it took an AI to read its diary.",
+    "rests_on": "raising the hidden limit",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#908e372c2fb3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Write every hardcoded number as if a billion people will read it A 37.5-watt figure sat in firmware with no public explanation. At billion-user scale, assume every number in shipped code will eventually be read and quoted. Keep a short internal register of each fixed limit in your products, with one plain sentence on why it exists and who chose it, so the reason is ready when the number goes public.",
+    "rests_on": null,
+    "run_id": "1390788944",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#215b005a5959",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Price your headroom before someone publishes it free Apply the constraint that the business must earn money from the people who currently get the gain free. The extra performance was locked behind a number, and an owner unlocked it at no charge. A seller who knows its headroom can offer it openly as a supported tier with stated trade-offs, instead of letting it leak as a free hack. With the constraint removed, the core still holds: know exactly how much unused capacity your product carries.",
+    "rests_on": null,
+    "run_id": "1390788944",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#985df2a6f540",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The word 'fixed' is the real warning The source post is titled 'Claude fixed my RTX 3050'. The card was not broken. It ran under a deliberate cap. Once a limit is discovered, the owner describes the design choice as a defect and the AI as the repair. Leaders should test which of their own deliberate limits would be described the same way by a customer who found them.",
+    "rests_on": null,
+    "run_id": "1390788944",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#6271e9205c67",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37": [
+   {
+    "lens": "own",
+    "text": "Forrester, the research firm many technology chiefs buy their forecasts from, says more than half of CIOs will miss their AI return targets in 2027 even as AI takes about a fifth of tech spending. For a leader, the question at the next budget meeting changes from how many staff use AI to what it paid back.",
+    "rests_on": "Forrester analyst Ashutosh Sharma: \"In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.\"",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#e7bfc93b292c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an analyst says the talk will turn to measurable value, which is a claim that itself comes with no measure attached.",
+    "rests_on": "\"In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.\"",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#b274c475d4fd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The forecast for the next phase of AI is a list of words that usually come before the experiment, not after it: control, accountability and measurable value.",
+    "rests_on": "\"In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.\"",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#942a0c4cae9b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In the analyst's sequence, measurable value comes after adoption, which means the adoption happened first.",
+    "rests_on": "In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value.",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#7a592ffd4ffd",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone bought the gym membership; the research firm is now checking who actually lost weight.",
+    "rests_on": "from experimentation and adoption to control, accountability, and measurable value",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#92cf6272a839",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Trade fours instead of yearly verdicts Jazz players trade fours: each takes a short, fixed-length turn, the band hears it immediately, and the next player responds, so weak ideas end in seconds. Return targets judged once a year let a bad bet run twelve months before anyone hears it. The angle transplants the short fixed turn: every AI use gets a few weeks to show movement on its number, then is renewed, changed or dropped. Missing a 2027 target becomes many small, early corrections instead of one large surprise.",
+    "rests_on": null,
+    "run_id": "739996173",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#acdbe19204d0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Charge AI by the crossing, not the lane A tollbooth charges each vehicle that passes, at a fixed point, at a known rate, so the road pays for itself only through real traffic. The angle asks leaders to treat the 'about a fifth of tech spending' as road-building and to ask where the booth is: which team pays, per use, out of its own budget. Once a sales or finance unit is billed for every AI job it runs, it starts asking whether each job was worth the fee. That is Sharma's 'measurable value' enforced by the people spending the money, not audited later by IT.",
+    "rests_on": null,
+    "run_id": "739996173",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#acdfae1eb3dd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Keep playing over the chord changes In jazz, the chord progression is fixed and everyone is accountable to it, while the soloist improvises freely inside it; structure and experiment run at the same time. Sharma's 'shift from experimentation to control' reads like one phase replacing another, and the angle disputes that. Leaders set a fixed frame (the return each area must deliver) and keep a protected slice where teams try new AI uses without targets, as long as they stay inside the frame. Cutting all experiments to hit returns starves next year's returns.",
+    "rests_on": null,
+    "run_id": "739996173",
+    "id": "fri/71ed580c-afb5-46db-aca1-4ac83dad6f37#9c5b75d1e6a5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/55089fbd-c330-4771-8cea-959d15bd79b1": [
+   {
+    "lens": "own",
+    "text": "Here is a tip for any buyer: Salesforce reported 7.2 billion units of AI agent work in its December results and left out the Agentforce revenue figure it gave in August. For a business buying agent software, the number a vendor chooses to show is the first clue to what it would rather not.",
+    "rests_on": "Salesforce Q3 FY27 results, 2 Dec 2026: 7.2 billion Agentic Work Units reported; no Agentforce ARR figure, which the August release had given as exceeding $1.5 billion.",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#0a66e7344ac9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: in August Salesforce gave its agent revenue in dollars; this quarter it gave a count of work units instead, and the dollar figure is missing.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure, which the August release had given as exceeding $1.5 billion",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#edc2c0d88c77",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: 7.2 billion units of agent work is a big number with no price on it, so a reader cannot tell what it earned.",
+    "rests_on": "7.2 billion Agentic Work Units reported",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#89ca4d079477",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Salesforce swapped a dollar figure for a new unit of its own invention: 7.2 billion Agentic Work Units, and no Agentforce ARR this time.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#aa3c0d3ae259",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In August the agent business came with a number in dollars; by December it came with a number in Agentic Work Units.",
+    "rests_on": "no Agentforce ARR figure, which the August release had given as exceeding $1.5 billion",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#04121a9a6f67",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Salesforce reported 7.2 billion Agentic Work Units this quarter and no Agentforce revenue figure, after giving one in August.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#67641543ee4a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Salesforce stopped counting the money and started counting how busy the robots look.",
+    "rests_on": "7.2 billion Agentic Work Units reported; no Agentforce ARR figure",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#e6874bb38c84",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "If they can count the total, they can show you your share A regulator auditing a published total wants it broken down to the underlying records. Any company that reports 7.2 billion units must have a system that counts them. A buyer can use that fact. Ask for a statement of your own slice of the total, itemized by month and by use, which turns a marketing figure into an invoice-grade record of what your company actually consumed.",
+    "rests_on": null,
+    "run_id": "1262042539",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#d37b4d8fc0e2",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A metric continuity clause in the contract In 2050 a figure a vendor publishes cannot quietly stop. Dropping it requires notice and a reason, the way accounting changes do. The first version that ships today is a contract clause. When a buyer signs, the vendor agrees to keep reporting to that buyer the figures it used in the sales pitch for the full term, or to give written notice if it stops. The August revenue figure that did not appear in December shows why a buyer would want that promise in writing.",
+    "rests_on": null,
+    "run_id": "1262042539",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#abbfb2e0173c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The AI line disappears when AI stops being a separate thing Assume the opposite of the usual reading: the Agentforce revenue figure was dropped because a standalone AI number stopped being a useful way to describe the business. The lesson for leaders then concerns their own budgets. A separate AI budget line props up the idea that AI is an add-on, and it makes AI spending easy to cut or easy to inflate. The angle argues for folding AI costs into the budgets of the functions that use them, so each function owns the result.",
+    "rests_on": null,
+    "run_id": "1262042539",
+    "id": "fri/55089fbd-c330-4771-8cea-959d15bd79b1#a043312e1cda",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "fri/73de974b-305f-46df-bc4d-815493173529": [
+   {
+    "lens": "own",
+    "text": "Historian Mark Humphries gave GPT-6.2 Astra an anonymous 1808 sketchbook from Yale, and in 22 minutes it named a French aristocrat as the likely artist by matching his travels to a fur trader's diary. For any business that pays experts to dig through records, the digging just got very fast and the checking still needs a person.",
+    "rests_on": "The Decoder, 29 Nov 2026: \"The model connected scattered clues from publicly available historical sources in just 22 minutes.\" \"Humphries then confirmed the hypothesis using a travel diary.\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#77ecf5253150",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the model found the lead in 22 minutes, but it was a historian with a travel diary who proved it.",
+    "rests_on": "\"Humphries then confirmed the hypothesis using a travel diary.\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#f70174e134f4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the model's gift here was joining up clues already in public sources, quickly.",
+    "rests_on": "\"The model connected scattered clues from publicly available historical sources in just 22 minutes.\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#8fbe963a2516",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The model cracked the puzzle in 22 minutes, and the proof still had to come from an old travel diary.",
+    "rests_on": "\"Humphries then confirmed the hypothesis using a travel diary.\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#db98bba7733c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An archive mystery got a working answer in less time than a lunch break.",
+    "rests_on": "\"The model connected scattered clues from publicly available historical sources in just 22 minutes.\"",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#543aa9a606aa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI joined up the clues in 22 minutes, and the proof came from a travel diary.",
+    "rests_on": "Humphries then confirmed the hypothesis using a travel diary.",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#6007f6a38abc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A French aristocrat hid his hobby for 218 years and an AI found him before lunch.",
+    "rests_on": "The model connected scattered clues from publicly available historical sources in just 22 minutes.",
+    "id": "fri/73de974b-305f-46df-bc4d-815493173529#59e170df4106",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec": [
+   {
+    "lens": "own",
+    "text": "The studio Neon released a poster for its OpenAI film Artificial that people took for sloppy AI art, then showed illustrator Mike Thompson painting every glitch by hand. For any brand, it shows that looking AI-made is now a style the public reads at a glance.",
+    "rests_on": "Creative Bloq, 21 Nov 2026, on the Artificial poster: \"But it has a surprising secret.\" The poster carries a small tag reading \"Artwork made by Humans\"; Neon credited illustrator Mike Thompson and Gravillis.",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#7c9ad1def11f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a poster made to look like AI slop carries a tag saying people drew it, and the studio named the illustrators to prove it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\"; Neon credited illustrator Mike Thompson and Gravillis.",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#df409de6335c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A film called Artificial made a poster that looks like AI slop on purpose, then signed it with a tag saying humans drew it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\"",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#0f18bb01e1a6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Human illustrators are now credited for convincingly faking a machine's mistakes.",
+    "rests_on": "Neon credited illustrator Mike Thompson and Gravillis",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#d1bbd5b3218f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The poster for a film called Artificial carries a small tag to say a person drew it.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\"",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#d038f52533f1",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive AI slop of the year was painted by a human with a brush.",
+    "rests_on": "The poster carries a small tag reading \"Artwork made by Humans\"",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#1884824ae576",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Opening novelties get refuted Far analogy: in chess opening theory a prepared novelty wins once. After it is published, every opponent studies the refutation and the move becomes ordinary book. Neon's hand-painted fake slop is a published novelty. A second brand making the same move is playing known theory. Keep a log of creative moves that have already been played in public and assume each one is worth less every time it is repeated.",
+    "rests_on": null,
+    "run_id": "1719387023",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#85fb6816a734",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Loan slips for borrowed styles Conceptual blend with a library card, which records what you borrowed, from whom, and when it is due back. Neon borrowed the visual language of AI output to sell a film about OpenAI. Any brand that borrows another category's look should log the source, the reason, and an expiry date, because a borrowed style loses its meaning once the original changes or everyone copies it. A review at the due date decides whether to return the style or renew it.",
+    "rests_on": null,
+    "run_id": "1719387023",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#7d464dd88370",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Keep the prepared variation on file Far analogy: chess players prepare their answers to likely replies before the game starts. Neon could answer people who took the poster for AI art with a video of Thompson painting it. A brand with no process footage has no reply ready. Make filming the making of any asset that could be misread a default line in production.",
+    "rests_on": null,
+    "run_id": "1719387023",
+    "id": "fri/6714c7ee-915b-42e3-82cb-5cf72519f7ec#525f1ff0959c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "tue/pangram": [
+   {
+    "lens": "own",
+    "text": "AI wrote the report, AI checked the report, and the only human in the loop signed the cheque.",
+    "rests_on": "Pangram, 3 Dec 2026: \"We intend to use this funding to push the frontier of AI detection for text, images, and now video.\"",
+    "id": "tue/pangram#41adc6226dd5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: investors are paying for tools that tell human work from machine work, and the company is widening that from text to images and video.",
+    "rests_on": "\"We intend to use this funding to push the frontier of AI detection for text, images, and now video.\"",
+    "id": "tue/pangram#ddc7df0fe83e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The money raised on the back of AI is going into catching AI, now in text, images and video.",
+    "rests_on": "\"We intend to use this funding to push the frontier of AI detection for text, images, and now video.\"",
+    "id": "tue/pangram#766db2f407a8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The list of things that need checking for AI keeps growing: text, images, and now video.",
+    "rests_on": "We intend to use this funding to push the frontier of AI detection for text, images, and now video.",
+    "id": "tue/pangram#2631a5de4138",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI wrote the report, AI checked the report, and the only human in the loop signed the cheque.",
+    "rests_on": "We intend to use this funding to push the frontier of AI detection",
+    "id": "tue/pangram#fbf23bb970d9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/aiclicks": [
+   {
+    "lens": "own",
+    "text": "Google's AI read your website, answered the question, and now sends you a polite report on how few people it sent along.",
+    "rests_on": "Search Engine Journal, 1 Dec 2026: \"Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console\".",
+    "id": "tue/aiclicks#fc21ad03da2e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: websites have argued about whether Google's AI answers send them traffic, and now Google shows them the clicks.",
+    "rests_on": "\"Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console\"",
+    "id": "tue/aiclicks#7b7a2bfb55b6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Websites can finally see how many people clicked through from the AI answer that was written so they would not need to.",
+    "rests_on": "\"Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console\"",
+    "id": "tue/aiclicks#0cc2ff795bad",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Sites are only now able to see the clicks Google's AI answers send them.",
+    "rests_on": "Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console",
+    "id": "tue/aiclicks#a01b6db54b6c",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Google's AI read your website, answered the question, and now sends you a polite report on how few people it sent along.",
+    "rests_on": "Sites worldwide can now see their clicks and click-through rate from AI Overviews and AI Mode in Search Console",
+    "id": "tue/aiclicks#30c384ec1d7a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tokencaps": [
+   {
+    "lens": "own",
+    "text": "The future of work arrived, and it came with a pocket-money allowance of $29 a month.",
+    "rests_on": "404 Media: Accenture tells employees they can now spend only $29 on Claude per month.",
+    "id": "tue/tokencaps#2fa799fd46ca",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: a firm that sells AI advice now caps each employee's AI spend at $29 a month, which puts a plain price on what a worker's AI help is worth to it.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month.",
+    "id": "tue/tokencaps#51fa4ad26723",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At Accenture, a month of Claude now costs about the same as a month of a streaming service.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month",
+    "id": "tue/tokencaps#943cb3662a79",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The pocket-money era of enterprise AI has arrived: a monthly allowance of $29 per employee.",
+    "rests_on": "they can now spend only $29 on Claude per month",
+    "id": "tue/tokencaps#b4df8ca5d461",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Accenture has given each employee a Claude allowance of $29 a month.",
+    "rests_on": "Accenture tells employees they can now spend only $29 on Claude per month.",
+    "id": "tue/tokencaps#feca7e01c1d6",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The future of work arrived, and it came with a pocket-money allowance of $29 a month.",
+    "rests_on": "they can now spend only $29 on Claude per month",
+    "id": "tue/tokencaps#f1ae8a35cd0f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/superstars": [
+   {
+    "lens": "own",
+    "text": "Everyone said AI would help the little guy, and then it went and sat next to Visa.",
+    "rests_on": "HBS Working Knowledge, 18 Nov 2026: \"A large superstar firm is, among other things, an expensive machine for moving information.\"",
+    "id": "tue/superstars#4d694b840a67",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if a big firm is mainly a costly machine for moving information, then cheaper ways to move information change what being big is worth.",
+    "rests_on": "\"A large superstar firm is, among other things, an expensive machine for moving information.\"",
+    "id": "tue/superstars#ba7eca51fdd8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Harvard's description of a giant corporation, stripped of the logo: an expensive machine for moving information, which is roughly what AI does cheaply.",
+    "rests_on": "\"A large superstar firm is, among other things, an expensive machine for moving information.\"",
+    "id": "tue/superstars#d4ca768cdd9d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Strip away the brand and the headquarters, and a large superstar firm is described as an expensive machine for moving information.",
+    "rests_on": "A large superstar firm is, among other things, an expensive machine for moving information.",
+    "id": "tue/superstars#9447735c5e94",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone said AI would help the little guy, and then it went and sat next to Visa.",
+    "rests_on": "A large superstar firm is, among other things, an expensive machine for moving information.",
+    "id": "tue/superstars#19917848822f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/agentdebate": [
+   {
+    "lens": "own",
+    "text": "Companies built a panel of 25 AI experts and invented groupthink with extra steps.",
+    "rests_on": "arXiv 2611.37216, 27 Nov 2026: groups lost more stance variance than solo agents in \"98 of 108 runs, although solo agents already lost 44% of their variance on average.\"",
+    "id": "tue/agentdebate#1d166eb8b014",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: AI agents talking in a group drifted towards the same view more than agents working alone, in nearly every run.",
+    "rests_on": "groups lost more stance variance than solo agents in \"98 of 108 runs",
+    "id": "tue/agentdebate#efcd01fe2740",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the solo agents were hardly free thinkers either, already losing almost half their range of views on their own.",
+    "rests_on": "solo agents already lost 44% of their variance on average.",
+    "id": "tue/agentdebate#942cdbcd4962",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Put AI agents in a group and they converge even faster than they do alone, which already erased 44% of their differences on average: the committee effect, automated.",
+    "rests_on": "groups lost more stance variance than solo agents in \"98 of 108 runs, although solo agents already lost 44% of their variance on average.\"",
+    "id": "tue/agentdebate#4ca906491c69",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI agents put in groups lost more of their range of views than agents left alone in 98 of 108 runs, and the loners had already lost 44% on their own.",
+    "rests_on": "98 of 108 runs, although solo agents already lost 44% of their variance on average.",
+    "id": "tue/agentdebate#76846c10e5cd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Companies built a panel of 25 AI experts and invented groupthink with extra steps.",
+    "rests_on": "groups lost more stance variance than solo agents",
+    "id": "tue/agentdebate#14926218e507",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplmichael": [
+   {
+    "lens": "own",
+    "text": "The only person at the firm happy when the AI tools went down.",
+    "rests_on": null,
+    "id": "tue/tplmichael#95ab75474598",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplhuang": [
+   {
+    "lens": "own",
+    "text": "Nvidia's boss reading the OpenAI revenue headline on 4 December.",
+    "rests_on": null,
+    "id": "tue/tplhuang#e954e7e1ca8c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplrobot": [
+   {
+    "lens": "own",
+    "text": "The AI agent when finance tells it about the $29 monthly cap.",
+    "rests_on": null,
+    "id": "tue/tplrobot#684e1a7052a4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/tplmoney": [
+   {
+    "lens": "own",
+    "text": "Security vendors arriving the week after companies let AI agents run on their own.",
+    "rests_on": null,
+    "id": "tue/tplmoney#e36e35e18d27",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/trustcalibrate": [
+   {
+    "lens": "own",
+    "text": "You asked for a second opinion and got your own, read back in a nicer font.",
+    "rests_on": "MIT News, 30 Nov 2026: \"Where you deploy matters and with AI, one size does not fit all.\" Calibrating trust boosted team performance by 2.6 percentage points.",
+    "id": "thu/trustcalibrate#cfed43e7041d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: teaching people when to trust the AI, rather than to trust it more, is what lifted team results.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points.",
+    "id": "thu/trustcalibrate#580fed21e2ef",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline finding is one every consultant has billed for: one size does not fit all, now with a 2.6 percentage point receipt.",
+    "rests_on": "\"Where you deploy matters and with AI, one size does not fit all.\" Calibrating trust boosted team performance by 2.6 percentage points.",
+    "id": "thu/trustcalibrate#6bd65047a850",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Trusting AI the right amount, no more and no less, was worth 2.6 percentage points of team performance.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points.",
+    "id": "thu/trustcalibrate#30710487cfaf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "You asked for a second opinion and got your own, read back in a nicer font.",
+    "rests_on": "Calibrating trust boosted team performance by 2.6 percentage points.",
+    "id": "thu/trustcalibrate#32155bb1b2cc",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/modelrouting": [
+   {
+    "lens": "own",
+    "text": "Companies are paying top-model prices to ask AI to fix a typo.",
+    "rests_on": "The Register, 1 Dec 2026: HPE's routing \"selects models according to customer policies on quality, performance, and cost\".",
+    "id": "thu/modelrouting#c95d751d456b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: instead of one model for everything, a router picks a model for each job by the customer's own rules on quality, speed and cost.",
+    "rests_on": "HPE's routing \"selects models according to customer policies on quality, performance, and cost\"",
+    "id": "thu/modelrouting#1dc9364ed3c5",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Picking an AI model now works like a sat nav: choose quality, performance or cost and the router finds the way.",
+    "rests_on": "HPE's routing \"selects models according to customer policies on quality, performance, and cost\"",
+    "id": "thu/modelrouting#76d259a59477",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "HPE's software now decides which AI model answers by weighing the customer's own rules on quality, performance and cost.",
+    "rests_on": "selects models according to customer policies on quality, performance, and cost",
+    "id": "thu/modelrouting#711f96d61aa9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Companies are paying top-model prices to ask AI to fix a typo.",
+    "rests_on": "selects models according to customer policies on quality, performance, and cost",
+    "id": "thu/modelrouting#6a31730f4b6c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/openmodels": [
+   {
+    "lens": "own",
+    "text": "Three million free AI models, and most companies still pay for the one their cousin recommended.",
+    "rests_on": "TechBytes, Dec 2026, summarising Hugging Face's Fall 2026 report: 3M+ public models, 1M+ datasets, 1.5M+ Spaces.",
+    "id": "thu/openmodels#a4719fa814fe",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: with more than three million public models free to download, the model itself is rarely the scarce thing a business pays for.",
+    "rests_on": "3M+ public models, 1M+ datasets, 1.5M+ Spaces",
+    "id": "thu/openmodels#f92f9a31e483",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "There are now more than three public models on Hugging Face for every dataset to train them on.",
+    "rests_on": "3M+ public models, 1M+ datasets, 1.5M+ Spaces",
+    "id": "thu/openmodels#2c5b55d64e6b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Hugging Face counts more than three million public models against more than one million datasets to train them on.",
+    "rests_on": "3M+ public models, 1M+ datasets",
+    "id": "thu/openmodels#e5eabbe3a72e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Three million free AI models, and most companies still pay for the one their cousin recommended.",
+    "rests_on": "3M+ public models",
+    "id": "thu/openmodels#adaf0348a4cd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/borrowedskill": [
+   {
+    "lens": "own",
+    "text": "BCG's consultants became data scientists for exactly one afternoon.",
+    "rests_on": "Nature Human Behaviour, 26 Oct 2026 (Wiles et al.): consultants using ChatGPT scored higher on unfamiliar data-science tasks; without the tool they showed little evidence of outperforming the control group.",
+    "id": "thu/borrowedskill#0a3d229df8d6",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: consultants scored higher with ChatGPT, but take it away and they were barely better than people who never had it, so the skill sat in the tool.",
+    "rests_on": "consultants using ChatGPT scored higher on unfamiliar data-science tasks; without the tool they showed little evidence of outperforming the control group",
+    "id": "thu/borrowedskill#d5800f071abb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The consultants got better at data science exactly as long as they were holding ChatGPT, and not a moment longer.",
+    "rests_on": "consultants using ChatGPT scored higher on unfamiliar data-science tasks; without the tool they showed little evidence of outperforming the control group",
+    "id": "thu/borrowedskill#8ff218b48b8b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Consultants scored higher with ChatGPT, and once it was taken away they showed little sign of beating people who never had it.",
+    "rests_on": "without the tool they showed little evidence of outperforming the control group",
+    "id": "thu/borrowedskill#aae5ca559f21",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "BCG's consultants became data scientists for exactly one afternoon.",
+    "rests_on": "without the tool they showed little evidence of outperforming the control group",
+    "id": "thu/borrowedskill#c56c6a70d9f1",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/kreamotion": [
+   {
+    "lens": "own",
+    "text": "The AI finally learned to animate a chart without making the numbers melt.",
+    "rests_on": "Alpha Signal, 26 Nov 2026: \"Krea launched Krea Motion, a free browser-based AI motion graphics editor.\"",
+    "id": "thu/kreamotion#b6cbb6653f88",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: motion graphics, long a paid specialist job, now has a free AI editor that runs in a browser.",
+    "rests_on": "\"Krea launched Krea Motion, a free browser-based AI motion graphics editor.\"",
+    "id": "thu/kreamotion#cd6f40c43845",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Motion graphics, once a specialist's expensive software, now come free in a browser tab.",
+    "rests_on": "\"Krea launched Krea Motion, a free browser-based AI motion graphics editor.\"",
+    "id": "thu/kreamotion#f283f3e2e0f4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A motion graphics editor driven by AI now costs nothing and opens in a browser tab.",
+    "rests_on": "Krea launched Krea Motion, a free browser-based AI motion graphics editor.",
+    "id": "thu/kreamotion#bd39baf68b8c",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI finally learned to animate a chart without making the numbers melt.",
+    "rests_on": "Krea launched Krea Motion, a free browser-based AI motion graphics editor.",
+    "id": "thu/kreamotion#0f7d0915f7a0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplkurt": [
+   {
+    "lens": "own",
+    "text": "The finance team opening the AI usage invoice in week four of the quarter.",
+    "rests_on": null,
+    "id": "thu/tplkurt#f022dc4599ad",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/tpldicaprio": [
+   {
+    "lens": "own",
+    "text": "The AI vendor's keynote, right before the slide about pricing per agent.",
+    "rests_on": null,
+    "id": "thu/tpldicaprio#123df5cec217",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/tplklopp": [
+   {
+    "lens": "own",
+    "text": "When the AI finally matches the old system on one request out of four.",
+    "rests_on": null,
+    "id": "thu/tplklopp#6ac265bb7665",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/tplmourinho": [
+   {
+    "lens": "own",
+    "text": "The one person in the budget meeting who asked how AI was billed.",
+    "rests_on": null,
+    "id": "thu/tplmourinho#02061039f9a2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "The office calendar finally got the week off.",
+    "rests_on": null,
+    "id": "sat/goodnews#4f37f1715c62",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/makers": [
+   {
+    "lens": "own",
+    "text": "A voice actor now earns money while she sleeps, which is technically talking in her sleep.",
+    "rests_on": null,
+    "id": "sat/makers#71af8562f9d9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/services": [
+   {
+    "lens": "own",
+    "text": "A robot learned to take blood, so at last something in healthcare is happy to see a needle.",
+    "rests_on": null,
+    "id": "sat/services#35a5be88b34b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/money": [
+   {
+    "lens": "own",
+    "text": "For once the money in AI went somewhere other than a data centre.",
+    "rests_on": null,
+    "id": "sat/money#21628a7e7a73",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "sat/science": [
+   {
+    "lens": "own",
+    "text": "An 18-year-old maths problem met an AI and lasted three days.",
+    "rests_on": null,
+    "id": "sat/science#333ce445e3a5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ "unread": [],
+ "at": "2026-12-06T03:05:57+00:00"
+}

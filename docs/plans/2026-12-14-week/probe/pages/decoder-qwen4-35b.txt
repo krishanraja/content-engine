@@ -1,0 +1,133 @@
+Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor
+Ad
+ Skip to content
+ Log In 
+ Subscribe 
+ See plans
+ DESwitch to German
+ Open menu
+ Log In 
+ Subscribe 
+ DESwitch to German
+ Open menu
+ See plans 
+ Sign In 
+ Subscribe Now 
+The Decoder
+ Discord
+ LinkedIn
+ Matthias Bastian
+ View the LinkedIn Profile of Matthias Bastian
+ Dec 4, 2026
+ Short News 
+Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor
+Qwen has released Qwen4-35B-A3B, an open AI model for longer agent tasks. The language model with image processing shares its architecture with the flagship Qwen4-Max but activates only 3 billion of its 35 billion parameters. According to Qwen, it handles inputs of up to 1 million tokens with lower memory requirements and solves tasks in fewer intermediate steps—for example, in frontend, 3D, and game development. Users can control reasoning effort in stages or turn it off entirely.
+Qwen4-35B-A3B outperforms Qwen3.8-Flash-Next, Qwen3.8-27B, and Inkling2 Mini on benchmarks such as DeepSWE v1.1, AutomationBench-AA, and HealthBench Professional. On tests such as Terminal Bench 4.1, FrontierCode-AA 2.0, and GPQA, however, Qwen3.8-Flash-Next leads. | Image: Artificial Analysis
+According to Artificial Analysis, Qwen4-35B-A3B scores 25 points on the Intelligence Index, making it the most powerful model among those with 150 billion parameters. Models of comparable size, such as Inkling 2 Mini, Nanbeige4.3-33B, and Qwen3.8-27B, each score 20 points.
+Qwen4-35B-A3B scores 25 points on the Artificial Analysis Intelligence Index, making it the most powerful model with fewer than 150 billion parameters, according to Artificial Analysis. | Image: Artificial Analysis
+At $0.55 per task, it's roughly 6x cheaper than Qwen3.8-27B ($3.53). The weights are released under the Apache 2.0 license and run locally via Ollama, vLLM, and SGLang; an API is available through Qwen Cloud.
+Ad
+Ad
+ THE DECODER+
+AI News Without the Hype – Curated by Humans
+Every Plus article and the full archive
+No ad banners
+Frontier Radar: 6 deep dives a year
+ What is included →
+ First month −50%
+ Monthly
+ $4.99 for the first month
+ Then $9.99 a month. Cancel any time.
+ Subscribe monthly
+ Best value
+ Yearly
+ $8.25 a month
+ $99 once a year.
+ Subscribe yearly
+ Already a subscriber? Sign in
+ Source: Hugging Face | Artificial Analysis
+ Comment
+ Copy link
+ Share
+ Earlier coverage
+ Nov 16, 2026
+ Alibaba's Qwen4-Max takes on Opus 5.5, GPT-6, and Kimi K3.1 Pro at much lower prices
+ Aug 14, 2026
+ Alibaba's Qwen team releases Qwen 3.8 models with open weights under the Apache 2.0 license
+The Decoder newsletter
+The AI week in five minutes
+Every week, our editors pick the AI news that matters. No hype, no spam.
+ Enter your email
+ Sign up free
+ Free and weekly. Unsubscribe any time.
+Ad
+ Top
+Stories 
+ Cloudflare accelerates its quantum-safe rollout to 2027 as Germany's cyber agency joins a transatlantic AI warning 
+ Philosopher Thomas Nagel calls the idea of AI consciousness "just ridiculous" 
+ Leading AI models are becoming increasingly difficult to monitor 
+ Bill Gates warns an unprecedented wave of AI cyberattacks will hit banks and hospitals before AI code secures them 
+ Famed hacker George Hotz admits AI is now smarter than he is, six months after calling coding agents a costly mistake 
+The AI week
+in five minutes
+Every week, our editors pick the AI news that matters. No hype, no spam.
+ Your email address
+ Subscribe to our Newsletter
+ Most
+Popular 
+ Frontier Radar #5: If AGI is so close, why is everyone leaving? The neolabs and their bets 
+ OpenAI’s data suggests that frontier models are hiding their thoughts because developers optimize for capability and compute 
+ Anthropic says one AI agent beats many subagents now that models can handle complexity alone 
+ Anthropic wants you to know Claude leads a quarter of its research, but "lead" doesn't mean what you think 
+ Meta's new frontier model Muse Wonder Full breaks into the AI top tier 
+ Anthropic's Claude Fable 5.2 doesn't generate images, it paints them 
+ AI Community 
+& Insights 
+The Decoder
+ Follow The Decoder for AI news, background stories and expert analyses. 
+ Opens LinkedIn in a new tab 
+ Opens Discord in a new tab 
+Ad
+ AI-generated from this article
+ Own question
+"Ask AI" with your Decoder subscription
+AI perspectives on the topic
+More context from the archive
+Get technical terms explained
+Ask your own questions
+ Subscribe now
+ Already subscribed? Sign in
+ wpDiscuz
+Insert
+ Ask AI
+ Beta
+ New
+Ask a question about the article or an AI topic. You can ask follow-up questions.
+ Your question
+AI answers can contain errors. The sources are linked.
+ Newsletter - THE DECODER
+Every week, our editors pick the AI news that matters. No hype, no spam.
+ Your email address
+ Subscribe to our Newsletter
+ Discord
+ LinkedIn
+ Information 
+ About 
+ Advertise 
+ Publish with us 
+ Login 
+ Topics 
+AI and society
+AI in practice
+AI research
+Frontier Radar
+Short News
+ Legal 
+Privacy Policy
+Privacy Manager
+Imprint
+Terms and Conditions
+Cancellation & Refund
+ THE DECODER by DEEP CONTENT by heise | All rights reserved 2026 
+ wpDiscuz
+Insert

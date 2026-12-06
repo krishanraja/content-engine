@@ -1,0 +1,103 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did BCG consultants who scored higher on data-science tasks with ChatGPT show no advantage once it was taken away?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the consultants with ChatGPT score higher on data-science tasks outside their skill sets?",
+      "answer": "In a randomised trial, consultants given GPT-4 and a short prompting lesson worked alongside the tool on tasks built so it could help but could not solve them alone. They finished more tasks, faster, and scored higher than colleagues using Google and Stack Overflow, though still below BCG's data scientists on average.",
+      "evidence": [
+        {
+          "url": "https://emmawiles.github.io/storage/reskill.pdf",
+          "domain": "emmawiles.github.io",
+          "date": "2026-10-26",
+          "quote": "We find that workers given access to and training in ChatGPT significantly outperform those in the control group, with the largest effects seen on the coding task."
+        },
+        {
+          "url": "https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/",
+          "domain": "cornfordandcross.com",
+          "date": "2026-11-13",
+          "quote": "Compared with the control group, ChatGPT users scored 49 percentage points higher on coding, 20 points higher on statistics and 17 points higher on prediction, according to the study."
+        },
+        {
+          "url": "https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/",
+          "domain": "cornfordandcross.com",
+          "date": "2026-11-13",
+          "quote": "The tasks were deliberately constructed so ChatGPT could help but could not correctly answer every question independently."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The treated group stayed below the expert benchmark: the paper says \"we can reject the hypothesis that they performed as well as expert data scientists\", though competent coders in the treated group showed no evidence of a difference from the experts on coding and statistics."
+      },
+      "mechanism_type": "the tool: GPT-4 doing part of the work while the worker steers it",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did that higher score not show up once ChatGPT was removed?",
+      "answer": "The higher score measured what worker and tool did together. On five technical questions answered without the tool, the ChatGPT group did no better than the control group. The authors read this as new capability without new knowledge, and call it temporary upskilling, like an exoskeleton taken off.",
+      "evidence": [
+        {
+          "url": "https://emmawiles.github.io/storage/reskill.pdf",
+          "domain": "emmawiles.github.io",
+          "date": "2026-10-26",
+          "quote": "These results suggest that demonstrating new capabilities is not equivalent to gaining new knowledge"
+        },
+        {
+          "url": "https://emmawiles.github.io/storage/reskill.pdf",
+          "domain": "emmawiles.github.io",
+          "date": "2026-10-26",
+          "quote": "Like an exoskeleton, GenAI enables nontechnical workers to perform complex tasks outside their existing skill sets, but once the technology is removed, the enhanced capabilities disappear."
+        },
+        {
+          "url": "https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/",
+          "domain": "cornfordandcross.com",
+          "date": "2026-11-13",
+          "quote": "The authors reported no evidence that the ChatGPT group did better than the control group on this test."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The unaided test was narrow: Cornford and Cross notes \"The follow-up consisted of five technical questions, so it is a limited measure of what participants retained or could apply later.\" The paper's Bayes Factors give only moderate support for no difference, and 487 of 986 allocated consultants formed the main sample."
+      },
+      "mechanism_type": "the measure: assisted task scores against an unaided knowledge test",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did working with ChatGPT not leave knowledge behind?",
+      "answer": "The study did not test why. The authors point to earlier research that skill comes from practice and repetition, and the trial gave 15 to 20 minutes of prompting training and two 90-minute timed tasks. They say long-term exposure is outside their scope and may give a different result.",
+      "evidence": [
+        {
+          "url": "https://emmawiles.github.io/storage/reskill.pdf",
+          "domain": "emmawiles.github.io",
+          "date": "2026-10-26",
+          "quote": "Prior research indicates that practice and repetition (Anderson, 1981; DeKeyser, 2020) are crucial for skill acquisition."
+        },
+        {
+          "url": "https://emmawiles.github.io/storage/reskill.pdf",
+          "domain": "emmawiles.github.io",
+          "date": "2026-10-26",
+          "quote": "Although it is outside the scope of this study, the impacts on long-term learning are likely different after workers practice and are exposed long term to GenAI."
+        },
+        {
+          "url": "https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/",
+          "domain": "cornfordandcross.com",
+          "date": "2026-11-13",
+          "quote": "It does not establish whether different training, longer practice, other AI systems or repeated use would produce lasting skills."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The paper also argues the tool may cut the effort needed to reach expert level: \"the evidence suggests that the effort required to reach expert level may be reduced\". Searched only the paper and the Cornford and Cross summary; VentureBeat, Towards Data Science and BCG's 2024 page would not load."
+      },
+      "mechanism_type": "the learning model: practice and repetition as the route to skill",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The trial shows ChatGPT raised what consultants could deliver on unfamiliar data-science tasks while they held it, and no measured gain in what they knew once it was gone. Why the work left no knowledge behind is the authors' reading of older learning research, not something this trial tested; a short session and a five-question test are where the evidence ends.",
+    "open_question": "If a consultant's best work on a task now depends on the tool being in the room, what exactly is a firm buying when it calls that upskilling?"
+  }
+}

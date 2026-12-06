@@ -1,0 +1,282 @@
+Claude Code Helps Overclocker Boost RTX 3050 FurMark Score by 17.9% 
+
+-->
+
+ Go up
+
+ Sign in
+
+ Site theme
+
+ Theme: Classic 
+
+ Games 
+
+ Game lists 
+
+ Popular this week 
+
+ Calendar and release dates 
+
+ Most anticipated games 
+
+ Files 
+
+ Mods and Skins 
+
+ Cheats, trainers, saves 
+
+ Free games 
+
+ News 
+
+ Free giveaways 
+
+ Games 
+
+ AI, hardware and technology 
+
+ Movies and series 
+
+ Sales, promotions, discounts 
+
+ Guides 
+
+ Easter Eggs and Secrets  
+
+ Articles 
+
+ Game Reviews 
+
+ Movies and TV Series Reviews 
+
+ Tech and Hardware Reviews 
+
+ Top And The Best 
+
+ Market 
+
+ Shops and reviews 
+
+ More 
+
+ Cosplay 
+
+ Quizzes 
+
+ Roulette 
+
+ Forum 
+
+ Become an author 
+
+ Recent comments 
+
+ Win a Steam key 
+
+ 3 free spins 
+
+ Win a Steam key 
+ 3 free spins 
+
+ × 
+
+ Create
+
+ Create 
+
+ Become an author How it works 
+
+ Post or guide News, article or guide under your name 
+ Mod or file Mod, save file or trainer 
+ Quiz Quiz about a game, movie or TV show 
+ Forum topic Question or discussion 
+
+ New comments 
+
+ Games of the week
+ GTA 6 
+ Cyberpunk 2077 
+ Red Dead Redemption 2 
+ Roblox 
+ Baldur's Gate 3 
+ S.T.A.L.K.E.R. 2: Heart of Chornobyl 
+ Kingdom Come: Deliverance 2 
+
+ 🔥 GTA 6 Players Discover an Easy Trick to Instantly Lose Their Wanted Level 
+
+ News Hardware and Technologies Claude Code Helps Overclocker Boost RTX 3050 FurMark Score by 17.9% 
+
+ Claude Code Helps Overclocker Boost RTX 3050 FurMark Score by 17.9%
+
+ Arkadiy Andrienko
+
+ December 3, 2026, 07:10 PM 
+
+ A hidden 37.5 W power limit on an EVGA GeForce RTX 3050 XC Gaming helped SkatterBencher explain why the card was underperforming in FurMark 2, and Claude Code was the tool he used to dig it up . The limit was buried in row 16 of the graphics card's VBIOS power policy table, and the experiment didn't require changing the card's firmware.
+
+ At the default 37.5 W limit, the RTX 3050 scored 4,408 points in FurMark 2 at 1080p. Raising the threshold to 50 W brought the score to 5,197. The card's configured core frequency stayed at 2,047 MHz, but its effective clock rose from 1,534 MHz to 2,036 MHz. The 50 W setting wasn't stable: the GPU failed in two of four FurMark runs. SkatterBencher found 45 W to be the highest stable value tested, delivering a 14.7% score increase. The results came from a heavily modified card under a synthetic workload, so they don't establish that games would see similar gains.
+
+ SkatterBencher warned that raising the threshold removes a hardware limit that may protect the voltage regulator and could damage components. The published tools and research are specific to the EVGA RTX 3050 XC Gaming and its VBIOS configuration.
+
+ The experiment involved Claude Code, developed by Anthropic, but SkatterBencher cautioned that AI wasn't enough on its own:
+
+ AI changes that, though not by itself. Telling it "Break the limits, make no mistakes" doesn't work. — SkatterBencher, overclocker and researcher 
+ By the way, NVIDIA's latest GeForce driver 621.47 is causing crashes with ray tracing enabled and black screens .
+
+ SkatterBencher is considering a similar experiment with an NVIDIA GeForce RTX 5050. Would you risk damaging your graphics card for a benchmark gain? 
+
+ 0
+
+ Share: 
+
+ News Hardware and Technologies video NVIDIA Claude 
+
+ About the author
+
+ Arkadiy Andrienko
+
+ Author of articles and news
+
+ As a technical journalist for VGTimes, I equally enjoy discussing the latest graphics cards and the insides of consoles and other gadgets. Since 2018, I have been writing about games and hardware; my experience in sound engineering has allowed me to understand the nuances of audio technologies well, and my love for electronics has driven me to study the insides of PCs, so I am always on the lookout for something new and interesting in the field of gaming equipment.
+
+ ... Expand 
+
+ GIGABYTE's RGB lighting blamed for microstutters on NVIDIA graphics cards, and the software's developers have allegedly been fired 
+
+ NVIDIA Driver 621.47 Triggers Black Screens, Game Crashes, and Sharing Glitches 
+
+ NVIDIA Driver Bug Writes 27 TB to an SSD in Just Five Months 
+
+ Overseas Cloud Providers Must Now Prove Where Their NVIDIA GPUs Are as the Company Tightens Export Controls 
+
+ Comments 0 
+
+ Oldest first 
+ New first 
+ Interesting first 
+
+-->
+
+ Everything about games and the game industry since 2011
+
+ News push notifications: enabled 
+ News push notifications: disabled 
+
+ News 
+
+ All news 
+
+ Games 
+
+ AI, hardware and technology 
+
+ Movies and series 
+
+ Free giveaways 
+
+ Sales, promotions, discounts 
+
+ Articles 
+
+ All articles 
+
+ Game Reviews 
+
+ Game Previews 
+
+ Interviews 
+
+ Top And The Best 
+
+ Guides 
+
+ All guides 
+
+ Easter Eggs and Secrets  
+
+ Games 
+
+ Calendar and release dates 
+
+ Popular this week 
+
+ Most anticipated games 
+
+ Game lists 
+
+ New screenshots 
+
+ Files 
+
+ All game files 
+
+ Mods and Skins 
+
+ Cheats, trainers, saves 
+
+ Free games 
+
+ Market 
+
+ Aggregator 
+
+ Shops and reviews 
+
+ More 
+
+ Forum 
+
+ Quizzes 
+
+ Cosplay 
+
+ Roulette 
+
+ Become an author 
+
+ Become a modmaker 
+
+ VGTimes 
+
+ About us 
+
+ Team 
+
+ Careers 
+
+ Advertising 
+
+ Contacts 
+
+ Help 
+
+ © 2011–2026 VGTimes 
+
+ Privacy Policy 
+ RSS feed 
+ Advertising 
+ For AI agents 
+ Mobile version 
+ Desktop version 
+
+ Theme: Classic 
+
+ EN 
+
+ Republishing is allowed only with an active link to VGTimes 
+
+ Translated with 
+
+ Advertise on this site. 
+
+ Recently viewed My games → 
+
+ Games 
+ News 
+ Articles 
+ Guides 
+ Quizzes 
+ Cheats 
+ Users 
+ Aggregator

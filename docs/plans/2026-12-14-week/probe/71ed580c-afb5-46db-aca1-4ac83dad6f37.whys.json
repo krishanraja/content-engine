@@ -1,0 +1,165 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Forrester say more than half of CIOs will miss their AI ROI targets in 2027?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Forrester say more than half of CIOs will miss their AI ROI targets in 2027?",
+      "answer": "Because the return leaders expect arrives faster than the return they report. In Forrester's own survey, 45% of AI decision-makers expect a positive return within a year, while only 22% report an earnings (EBITDA) lift from AI over the past 12 months.",
+      "evidence": [
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "Forty-five percent of AI decision-makers expect a positive return within a year."
+        },
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "With only 22% of AI decision-makers reporting an EBITDA lift from AI in the past 12 months"
+        },
+        {
+          "url": "https://techradar.com/pro/ai-isnt-having-much-of-an-effect-on-company-profits-which-is-putting-more-scrutiny-on-why-bosses-should-pay-for-it",
+          "domain": "techradar.com",
+          "date": "2026-10-22",
+          "quote": "Over the last year, just one in five (22%) AI decision makers have reported a positive impact on their earnings."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Magica says the two survey figures measure different things and \"cannot be subtracted to calculate a failure rate\", and that the account gives no sample size or geography. TechRadar describes the headline as what surveyed CIOs \"expect\", not as Forrester's own call. Every source traces back to Forrester's survey."
+      },
+      "mechanism_type": "expectation gap: one-year payback hurdle against reported earnings effect",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why are reported returns trailing what leaders expect?",
+      "answer": "Forrester says the spending buys models and platforms, while the organisational work around them, such as training, change management, process redesign and governance, is put off. Fewer than 30% offer AI architecture training or plan to focus on AI change management.",
+      "evidence": [
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "The hard part is doing the organizational work around the technology (not the tech itself), including governance and scenario planning."
+        },
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "Yet fewer than 30% offer AI architecture training, and fewer than 30% of data and analytics leaders plan to focus on AI-related change management in the next 12 months."
+        },
+        {
+          "url": "https://magica.com/news/forrester-ai-business-technology-spending-2027",
+          "domain": "magica.com",
+          "date": "2026-10-21",
+          "quote": "Forrester argues that companies must change organizational structures, processes and working practices alongside adopting technology."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Forrester's Brian Hopkins (AI Business) puts weight on cost instead: budget growth \"comes from infrastructure and computing capacity\" and agents carry a \"trust tax\" of testing, guardrails and monitoring. Both readings come from Forrester analysts; no independent study among the eight sources tests either."
+      },
+      "mechanism_type": "spend allocation: technology funded, organisational change deferred",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the technology on its own not show up as a firm-wide return?",
+      "answer": "Its first and best-measured gain is productivity: time saved on tasks such as emails or case handling. Forrester says that is the most reported benefit but ranks much lower for bottom-line impact, and that gains stay inside single use cases while the firm-wide target is missed.",
+      "evidence": [
+        {
+          "url": "https://aibusiness.com/generative-ai/what-ai-s-growing-share-tech-spending-means-enterprises-2027",
+          "domain": "aibusiness.com",
+          "date": "2026-11-04",
+          "quote": "Productivity is the most commonly reported AI benefit, yet its bottom-line impact ranks much lower."
+        },
+        {
+          "url": "https://magica.com/news/forrester-ai-business-technology-spending-2027",
+          "domain": "magica.com",
+          "date": "2026-10-21",
+          "quote": "predicts that gains concentrated in individual use cases will leave broader targets unmet"
+        },
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "The pilots will keep crushing it in the demo, because that’s what pilots tend to do."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that contradicts it in the eight listed sources. Magica adds that the 22% figure does not mean everyone else lost money."
+      },
+      "mechanism_type": "measurement: task-level time saved against company-level earnings",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does time saved not turn into money by itself?",
+      "answer": "The sources imply that saved hours only count once they are moved to other work or taken out as cost. That is why Forrester expects CIOs to ask for capacity-redeployment plans and financial validation before approving more AI spending. No source states the step outright.",
+      "evidence": [
+        {
+          "url": "https://cxotoday.com/ai/forrester-2027-predictions-more-than-half-of-cios-will-miss-ai-roi-targets-as-adoption-scales/",
+          "domain": "cxotoday.com",
+          "date": "2026-11-30",
+          "quote": "Forrester expects CIOs to move beyond adoption metrics and require clearer business outcomes, capacity-redeployment plans, and financial validation before scaling AI investments."
+        },
+        {
+          "url": "https://www.deccanherald.com/business/more-than-half-of-cios-will-miss-their-ai-roi-targets-as-adoption-reaches-mass-scale-4236830",
+          "domain": "deccanherald.com",
+          "date": "2026-11-30",
+          "quote": "technology leaders will face greater scrutiny over whether productivity improvements translate into measurable enterprise value"
+        },
+        {
+          "url": "https://cxotoday.com/ai/forrester-2027-predictions-more-than-half-of-cios-will-miss-ai-roi-targets-as-adoption-scales/",
+          "domain": "cxotoday.com",
+          "date": "2026-11-30",
+          "quote": "Leaders have been facing great pressure to prove that AI investments are creating real business outcomes, not simply saving time or increasing usage."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found in the eight listed sources. Hopkins (AI Business) names engagement and transformation as other routes to value that do not depend on redeploying saved time."
+      },
+      "mechanism_type": "approval rule: redeployment plan and financial validation required before further spend",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why are organisations not redeploying the capacity or doing the organisational work?",
+      "answer": "Only Forrester's own analyst answers this: CIOs were handed accountability for AI outcomes before they had authority over the decisions that drive them. Separately, only 53% of technology leaders expect budgets to beat inflation, while AI costs move to less predictable usage pricing. No source links these to the deferral directly.",
+      "evidence": [
+        {
+          "url": "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/",
+          "domain": "forrester.com",
+          "date": "2026-10-27",
+          "quote": "In many organizations, the accountability arrived before the authority, leaving technology leaders responsible for outcomes without always having a clear path to influence the decisions that drive them."
+        },
+        {
+          "url": "https://techradar.com/pro/ai-isnt-having-much-of-an-effect-on-company-profits-which-is-putting-more-scrutiny-on-why-bosses-should-pay-for-it",
+          "domain": "techradar.com",
+          "date": "2026-10-22",
+          "quote": "just one in two (53%) expect this to be above inflation"
+        },
+        {
+          "url": "https://aibusiness.com/generative-ai/what-ai-s-growing-share-tech-spending-means-enterprises-2027",
+          "domain": "aibusiness.com",
+          "date": "2026-11-04",
+          "quote": "With generative AI, costs are harder to predict. Vendors are introducing token-based consumption, usage charges and credits."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Magica notes Forrester sells advice to these buyers, that research is about 75% of its revenue and that the predictions promote its client reports, so the diagnosis comes from a party with a commercial interest in it. No independent source among the eight addresses the cause."
+      },
+      "mechanism_type": "decision rights: accountability without authority",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Every rung rests on Forrester: its survey, its analysts and coverage of its report. Within that, the ladder runs from a gap between a one-year payback hurdle and reported earnings, to spending that buys technology while organisational change waits, to time saved at task level that does not reach company earnings unless someone redeploys it, which is now becoming a condition for more spend.",
+    "open_question": "If the time AI saves only becomes money once someone moves people to other work, who in your organisation has the authority to make that move?"
+  }
+}

@@ -1,0 +1,210 @@
+qwen4:35b-a3b
+ GitHub
+ 189.3K
+ Download
+ Models
+ Docs
+ Pricing
+ Sign in
+ Download
+ Models
+ Docs
+ Pricing
+ Sign in
+ qwen4:35b-a3b
+ 338.6K
+  Downloads
+ Updated 
+ 2 days ago
+ Qwen 4 is Alibaba's newest open model, is fast and efficient, built for long, multi-step work like coding, agents and everyday knowledge tasks.
+ Qwen 4 is Alibaba's newest open model, is fast and efficient, built for long, multi-step work like coding, agents and everyday knowledge tasks.
+ Cancel
+ vision
+ tools
+ thinking
+ CLI
+ cURL
+ Python
+ JavaScript
+ Documentation 
+ Documentation 
+ollama run qwen4:35b-a3b
+curl http://localhost:11434/api/chat \
+ -d '{
+ "model": "qwen4:35b-a3b",
+ "messages": [{"role": "user", "content": "Hello!"}]
+ }'
+from ollama import chat
+response = chat(
+ model='qwen4:35b-a3b',
+ messages=[{'role': 'user', 'content': 'Hello!'}],
+)
+print(response.message.content)
+import ollama from 'ollama'
+const response = await ollama.chat({
+ model: 'qwen4:35b-a3b',
+ messages: [{role: 'user', content: 'Hello!'}],
+})
+console.log(response.message.content)
+Details
+ mlx
+ llamacpp
+Updated 2 days ago
+ 2 days ago
+8669a5d169d3 · 36GB
+ json
+ {"task":"image-text-to-text"}
+ 29B
+ json
+ {
+"bos_token_id": 248044,
+"do_sample": true,
+"eos_token_id": [
+248046,
+248044
+],
+"pad_token_id": 248
+ 201B
+ json
+ {
+"producer": {
+"name": "modelopt",
+"version": "0.49.0rc1.dev69+gd6b941ee9"
+},
+"quantization": {
+"qu
+ 103kB
+ params
+ {
+ "min_p": 0,
+ "presence_penalty": 0,
+ "repeat_penalty": 1,
+ "temperature": 1,
+ "top
+ 92B
+ json
+ {
+"size": {
+"longest_edge": 16777216,
+"shortest_edge": 65536
+},
+"patch_size": 16,
+"temporal_patch_si
+ 476B
+ json
+ {
+"processor_class": "Qwen4VLProcessor",
+"auto_map": {
+"AutoProcessor": "processing_qwen4.Qwen4VLPro
+ 132B
+ json
+ {
+"size": {
+"longest_edge": 25165824,
+"shortest_edge": 4096
+},
+"patch_size": 16,
+"temporal_patch_siz
+ 471B
+ json
+ {
+"add_prefix_space": false,
+"added_tokens_decoder": {
+"248044": {
+"content": "<|endoftext|>",
+"lstr
+ 7.3kB
+ json
+ {
+"version": "1.0",
+"truncation": null,
+"padding": null,
+"added_tokens": [
+{
+"id": 248044,
+"content"
+ 13MB
+ license
+ Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+TERMS AND CONDITIONS FOR US
+ 11kB
+ json
+ {
+"architectures": [
+"Qwen4MoeForConditionalGeneration"
+],
+"image_token_id": 248056,
+"language_model
+ 157kB
+ 1466 tensors
+ 36GB
+Updated 2 days ago
+ 2 days ago
+2590105c1e3f · 37GB
+ model
+archqwen4exp
+·
+parameters56.4B
+·
+quantizationQ4_K_M
+ 36GB
+ projector
+archclip
+·
+parameters447M
+·
+quantizationBF16
+ 903MB
+ license
+ Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+TERMS AND CONDITIONS FOR US
+ 11kB
+ params
+ {
+ "draft_num_predict": 4,
+ "min_p": 0,
+ "presence_penalty": 0,
+ "repeat_penalty": 1,
+ 114B
+Readme
+Qwen4-35B-A3B is a fast, efficient open model from Alibaba, built for long, multi-step work like coding, agents and everyday knowledge tasks.
+Highlights
+Efficient architecture: a hybrid of linear and sparse attention gives faster inference and a much smaller cache on long inputs, with a native 1M-token context window.
+Long, multi-step work: stronger at sustained tasks across knowledge work, and at coding visual and creative work such as frontend development, 3D modeling and games.
+Token efficiency: fewer rounds per task and more concise thinking at every effort level.
+Adjustable thinking: four reasoning effort levels: xhigh, high (default), low and off.
+Benchmarks
+Qwen compares Qwen4-35B-A3B with its Qwen 3.8 models and Inkling2 Mini on coding, agent, professional-work and reasoning benchmarks.
+Reference
+Hugging Face: Qwen4-35B-A3B · Qwen4-35B-A3B-FP8
+License: Apache 2.0
+ Write
+ Preview
+Qwen4-35B-A3B is a fast, efficient open model from Alibaba, built for long, multi-step work like coding, agents and everyday knowledge tasks. 
+### Highlights
+- **Efficient architecture:** a hybrid of linear and sparse attention gives faster inference and a much smaller cache on long inputs, with a native 1M-token context window.
+- **Long, multi-step work:** stronger at sustained tasks across knowledge work, and at coding visual and creative work such as frontend development, 3D modeling and games.
+- **Token efficiency:** fewer rounds per task and more concise thinking at every effort level.
+- **Adjustable thinking:** four reasoning effort levels: xhigh, high (default), low and off.
+### Benchmarks
+Qwen compares Qwen4-35B-A3B with its Qwen 3.8 models and Inkling2 Mini on coding, agent, professional-work and reasoning benchmarks.
+![Qwen4-35B-A3B benchmarks](/assets/library/qwen4/6dba0007-231e-4166-94e0-95f544b36f79)
+### Reference
+- **Hugging Face:** [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)
+- **License:** Apache 2.0
+ Paste, drop or click to upload images (.png, .jpeg, .jpg, .svg, .gif)
+© 2026 Ollama
+ Blog
+ Docs
+ GitHub
+ Discord
+ X (Twitter)
+ Support
+ Meetups
+ Careers
+ Privacy
+ Terms

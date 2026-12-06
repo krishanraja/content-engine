@@ -1,0 +1,245 @@
+F5 to acquire AI agent security leader Zenity | F5 
+ AI infrastructure 
+ AI security 
+ Web application and API protection 
+ Post-quantum cryptography 
+ Zero trust architecture 
+ Network security 
+ Application delivery and traffic management 
+ Edge distribution 
+ Cloud-native and Kubernetes 
+ AI inference inflection 
+ Digital sovereignty 
+ Frontier AI defense 
+ Threat landscape 
+ Banking and financial services 
+ E-commerce 
+ Healthcare 
+ Public sector 
+ Service provider 
+ Technology 
+ View all industries 
+ Explore all solutions 
+ Crowdstrike 
+ Dell 
+ Equinix 
+ MinIO 
+ NetApp 
+ Nutanix 
+ NVIDIA 
+ Red Hat 
+ See all ADSP partners 
+ Web application firewall 
+ API security 
+ Bot management 
+ DDoS protection 
+ Zero trust access 
+ Network firewall 
+ SSL / TLS orchestration 
+ Client-side protection 
+ Web application scanning 
+ Load balancing 
+ DNS 
+ Unified intelligence and operations 
+ Telecom networking 
+ API gateway 
+ Hybrid multicloud networking 
+ CDN 
+ AI Security Platform 
+ AI Guardrails 
+ AI Red Team 
+ Workforce AI Security 
+ AI Gateway 
+ BIG-IP 
+ Distributed Cloud 
+ NGINX 
+ Cloud-native 
+ Air gapped 
+ Hardware 
+ SaaS 
+ Software 
+ View all products 
+ Compare F5 
+ Product demos 
+ Customer case studies 
+ Professional Services 
+ Software downloads 
+ F5 Insight for ADSP 
+ Explore F5 partners 
+ Find a reseller partner 
+ Technology alliances 
+ Partner resources 
+ F5 partner programs 
+ Partner Central 
+ NGINX consulting partners 
+ Explore F5 partners 
+ F5 on Amazon Web Services 
+ F5 on Google Cloud Platform 
+ F5 on Microsoft Azure 
+ F5 and Red Hat 
+ Professional certification 
+ Professional services 
+ Analyst reports 
+ API documentation 
+ Deployment guides 
+ Integration guides 
+ KB articles 
+ Product certifications 
+ Product datasheets 
+ Product documentation 
+ Reference architectures 
+ Solution profiles 
+ Third-party testing 
+ White papers 
+ Articles 
+ Case studies 
+ Demo center 
+ Glossary 
+ Infographics 
+ Learning center 
+ Professional certifications 
+ Reports 
+ Training 
+ Webinars 
+ Downloads 
+ F5 DevCentral Community 
+ F5 Labs 
+ Global support 
+ Support portal 
+ Visio stencils 
+ AI tools and calculators 
+ Access all resources 
+ Application delivery learning resources 
+ Digital sovereignty 
+ Distributed Cloud services 
+ Enterprise AI learning resources 
+ Flex consumption program 
+ Free trials 
+ NGINX One 
+ Perpetual licensing (GBB) 
+ Subscriptions 
+ About F5 
+ Careers 
+ Company 
+ Contact information 
+ Inclusion 
+ F5 Global Good 
+ F5 trust center 
+ Investor relations 
+ Leadership 
+ F5 news 
+ Awards 
+ Blog 
+ Events 
+ Office of the CTO 
+ Press kit 
+ Press releases 
+ Learn about F5 
+ F5 DevCentral Community 
+ F5 Labs 
+ Partners 
+ Services 
+ F5 DevCentral Community 
+ F5 Labs 
+ MyF5 
+ Partner Central 
+ Education Services Portal (ESP) 
+ Contact F5 Sales 
+ Contact F5 Support 
+ Contact Professional Services 
+ Contact F5 Distributed Cloud Services 
+ Solution finder 
+ Free trials 
+ Demo center 
+ Subscriptions 
+ Flex Consumption Program 
+ English
+ F5 Sites
+ Contact F5
+ Support 
+ Try F5
+ Under Attack? 
+ Platform
+ Solutions
+ Products
+ Partners
+ Resources
+ Company
+ Press Release 
+ F5 to acquire AI agent security leader Zenity 
+ Combination will create the most comprehensive AI security platform, protecting users, models, and agents with one set of controls
+ Published December 3, 2026
+ Contacts
+ Dan Sorensen F5 (650) 228-4842 d.sorensen@f5.com 
+ Suzanne DuLong VP, Investor Relations F5 (206) 272-7049 s.dulong@f5.com 
+ Dana Yochelman Media Zenity (646) 781-0112 danay@zenity.io 
+ SEATTLE, WASHINGTON AND NEW YORK, NEW YORK – F5 (NASDAQ: FFIV), the global leader in delivering and securing every app and API, today announced its intent to acquire Zenity, the leader in AI agent security and governance. Zenity and F5 will fully integrate into a single AI security platform, extending F5’s protection from users and models to the AI agents enterprises use and build.
+ Agents are the next generation of applications
+ For more than 30 years, F5 has delivered and secured critical applications and APIs across data centers, clouds, and the edge, staying ahead of major shifts in how applications are built and run. AI agents are the biggest shift yet: applications that autonomously reason and act for themselves.
+ Enterprises are adopting agents at a rapid pace across every part of their business. They are using third-party agents and building their own, from autonomous coding agents that speed up software development to agentic swarms collaborating on scientific discoveries, each one calls APIs, tools, models, and other agents. Like any application, agents need to be delivered and secured, but protecting them requires a fundamentally different approach. Agents can change course and cross internal and external boundaries as they work, so an action can look legitimate but deviate from the agent’s original intent. That risk is already real: in an April 2026 Cloud Security Alliance survey, 47% of organizations reported an AI agent security incident in the past year. To protect agents, organizations need to understand their intent, not just inspect their traffic.
+ “AI only delivers on its promise when enterprises stay in control,” said François Locoh-Donou, Chairman, President and CEO of F5. “Agents now act with an employee’s authority, but having permission is not the same as having the right intent. As enterprises put more agents to work, the risk grows that agents will take allowed actions for the wrong reasons. Zenity knows what every agent is meant to do, and F5 already secures the apps, APIs, and models that agent workflows depend on. Together, we can stop the wrong actions without slowing the right ones.”
+ Securing agents with context and control
+ Protecting agents requires two capabilities working together: context about what each agent is meant to do, and control at the point where it acts. Context on its own can only raise an alert, while control without context can block legitimate work. Zenity’s behavioral approach learns what each agent is, what it can reach, and its intent at any point in time, and sets boundaries so only the right actions are allowed. Zenity dynamically enforces those boundaries at the agent level across SaaS, endpoint, and cloud. F5 can extend that control inline in front of the apps, APIs, and models that agents use. With Zenity, the F5 AI Security Platform will enforce each agent’s boundaries both where it reasons and where it acts, so enterprises can confidently rely on agents in their critical business workflows.
+ “Zenity enables organizations to say yes to AI adoption, responsibly and with control,” said Ben Kliger, Co-Founder and CEO of Zenity. “Agents represent where the AI revolution is meeting every enterprise, so we built our platform around agents to secure them wherever they live. With agents, understanding intent and deciding when to react is critical, because we don’t want to lose the huge productivity gains that they can bring. Together with F5, we are combining forces to protect agent actions from the user’s request, through the model, to the result.”
+ Zenity pioneered a new way to protect AI agents. Instead of relying on fixed rules, its purpose-built platform takes a behavioral, intent-based approach, learning how each agent behaves and what it is meant to do, and steering it to stay on a safe course. It understands which agents an organization has, where they run, what they can do, and how they communicate. Its research team, Zenity Labs, is widely respected across the industry. It regularly publishes original AI security threat research and co-leads the OWASP Agentic Top 10. Combined with F5 Labs’ application and model security research, that work will help keep protections ahead of new threats.
+ The most comprehensive AI security platform
+ Industry analysts have recognized both F5 and Zenity for their strength in AI application security and AI governance. This acquisition will bring the two companies together in one AI security platform that will secure and govern enterprise AI end to end, protecting the users who direct the work, the models that power it, the agents that take actions, and the apps and APIs they all depend on. AI runs across hybrid, multicloud, and multimodel environments, and F5 will protect AI wherever it runs, from SaaS, public cloud, and endpoints to on-premises data centers.
+ The F5 AI Security Platform will connect observability, security testing, remediation, and runtime threat protection, and it will grow stronger as it works. Telemetry from the traffic F5 secures will feed Zenity’s behavioral models, and Zenity’s understanding of each agent will sharpen F5’s controls, so protection adapts as agents and threats evolve.
+ Transaction details
+ F5 will acquire Zenity for approximately $700 million in purchase consideration subject to customary adjustments on a cash-free debt-free basis, plus additional equity for the retention of employees. F5 expects to fund the transaction with cash on its balance sheet and proceeds from a new senior unsecured term loan facility of up to $500 million. The acquisition is subject to regulatory approvals and other customary closing conditions and is expected to close in F5’s second quarter of fiscal year 2027.
+ F5 is raising its fiscal year 2027 revenue growth guidance to 9% to 10%, up from its prior guidance of 8% to 9%. The updated guidance accounts for approximately $20 million in contribution from Zenity, as well as increased visibility across F5’s business two months into the fiscal year. F5 expects Zenity to contribute at least one percentage point of incremental revenue growth in each of fiscal years 2028 and 2029.
+ F5 will invest to scale its combined AI security solutions. F5 expects the near-term impact on non-GAAP operating margin is approximately 100 basis points in fiscal year 2027, putting us at the low end of its previously guided range of 33% to 35%. F5 expects fiscal year 2028 non-GAAP operating margin to be in line with fiscal year 2027, with operating margin expansion resuming in fiscal year 2029. Reflecting these updates, F5 is revising its fiscal year 2027 non-GAAP EPS guidance to a range of $17.25 to $17.55.
+ All forward-looking non-GAAP measures included in this press release exclude estimates for amortization of intangible assets, share-based compensation expenses, significant effects of tax legislation and judicial or administrative interpretation of tax regulations (including the impact of income tax reform), non-recurring income tax adjustments, valuation allowance on deferred tax assets, and the income tax effect of non-GAAP exclusions, and do not include the impact of any future acquisitions or divestitures (other than the proposed acquisition of Zenity), acquisition-related charges and write-downs, cyber incident costs, insurance recoveries from cyber incident, restructuring charges, facility exit costs, or other non-recurring charges that may occur in the period. F5 is unable to provide a reconciliation of non-GAAP guidance measures, including non-GAAP operating margin and non-GAAP earnings per share, to corresponding U.S. generally accepted accounting principles or GAAP measures on a forward-looking basis without unreasonable effort due to the overall high variability and low visibility of most of the foregoing items that have been excluded. Material changes to any one of these items could have a significant effect on our guidance and future GAAP results. Certain exclusions, such as amortization of intangible assets and share-based compensation expenses, are generally incurred each quarter, but the amounts have historically varied and may continue to vary significantly from quarter to quarter.
+ Investor conference call and webcast
+ F5 will host a live webcast to discuss this announcement today, Dec 3, at 7:00 PM ET. Open to the public, the live webcast, including supplemental slides will be accessible from the investor relations page of F5.com. Please access the webcast at least five minutes prior to the call start time. The webcast replay will be archived on the investor relations portion of F5’s website.
+ Supporting resources
+ F5 blog: F5 to acquire Zenity to enable context and control for every agent 
+ F5.com: F5 and Zenity 
+Transaction advisors
+ Foros acted as lead financial advisor to F5. BofA Securities, Inc. also served as financial advisor to F5 and, together with Bank of America, N.A., acted as sole providers of committed financing for the transaction. J.P. Morgan Securities LLC acted as exclusive financial advisor to Zenity.
+About F5
+ F5, Inc. (NASDAQ: FFIV) is the global leader that delivers and secures every app. Backed by three decades of expertise, F5 has built the industry’s premier platform—F5 Application Delivery and Security Platform (ADSP)—to deliver and secure every app, every API, anywhere: on-premises, in the cloud, at the edge, and across hybrid, multicloud environments. F5 is committed to innovating and partnering with the world’s largest and most advanced organizations to deliver fast, available, and secure digital experiences. Together, we help each other thrive and bring a better digital world to life.
+ About Zenity
+ Zenity is an AI security and governance platform purpose-built to secure AI agents across SaaS, homegrown platforms and endpoints. Trusted by Fortune 500 enterprises, Zenity provides full lifecycle security, from agent discovery and posture management to real-time detection, inline prevention and response. With an agent-centric approach that focuses on how agents behave, what they access and which tools they invoke, Zenity helps organizations securely adopt AI across environments. Learn more at zenity.io.
+ F5 Forward-Looking Statements
+ This press release contains forward-looking statements including, among other things, statements regarding the continuing strength and momentum of F5's business, past and future financial performance, the planned acquisition of Zenity and the expected financing and timing thereof, the integration of Zenity's capabilities into the F5 AI Security Platform to extend protection to AI agents, F5's ability to deliver, secure, and govern applications, APIs, AI models, and AI agents in various environments, customers' acceptance of new products and services, and the effects of the transaction on F5's financial results and condition, including revenues, operating margin, and earnings per share. These, and other statements, including those using words or phrases like "will" or "expect," and similar or other words or phrases indicating future-looking information, that are not historical facts, are forward-looking statements. These forward-looking statements are subject to the safe harbor provisions created by the Private Securities Litigation Reform Act of 1995 and involve risks and uncertainties, as well as assumptions and other factors that, if they do not fully materialize or prove correct, could cause the actual results, performance, actions, or achievements of the Company, or industry results, to be materially different from any future results, performance, actions, or achievements expressed or implied by such forward-looking statements. Such factors include, but are not limited to: the inability to successfully complete the acquisition, including on the expected terms; customer acceptance of offerings, including new offerings from the acquisition; overall information technology spending; F5's ability to successfully integrate acquired businesses' products (including those of Zenity) with F5 technologies; risks relating to unanticipated costs of integration; the ability of F5's sales professionals and distribution partners to sell new solutions and service offerings; the timely development, introduction and acceptance of additional new products and features by F5 or its competitors; competitive factors, including but not limited to pricing pressures, industry consolidation, entry of new competitors into F5's markets, and new product and marketing initiatives by our competitors; increased sales discounts; the business impact of the Zenity acquisition and potential adverse reactions or changes to business or employee relationships, including those resulting from the announcement of completion of acquisitions; uncertain global economic conditions that may result in reduced customer demand for our products and services and changes in customer payment patterns; global economic conditions and uncertainties in the geopolitical environment; litigation involving patents, intellectual property, shareholder and other matters, and governmental investigations; potential security flaws or cyber incidents affecting our networks, products or services; F5's ability to sustain, develop and effectively utilize distribution relationships; F5's ability to attract, train and retain qualified product development, marketing, sales, professional services and customer support personnel; F5's ability to expand in international markets; the unpredictability of F5's sales cycle; the ability of F5 to execute on its share repurchase program including the timing of any repurchases; future prices of F5's common stock; the timing of, and ability to obtain, required regulatory approvals and satisfy other closing conditions; F5’s ability to obtain the planned financing on expected terms; F5’s ability to retain key Zenity employees; and other risks and uncertainties described more fully in our documents filed with or furnished to the U.S. Securities and Exchange Commission, including our most recent reports on Form 10-K and Form 10-Q and current reports on Form 8-K and other documents that we may file or furnish from time to time, which could cause actual results to vary from expectations. The financial information contained in this press release should be read in conjunction with the consolidated financial statements and notes thereto included in F5's most recent reports on Form 10-Q and Form 10-K as each may be amended from time to time. All forward-looking statements in this press release are based on information available as of the date hereof and qualified in their entirety by this cautionary statement. F5 assumes no obligation to revise or update these forward-looking statements.
+ Deliver and secure every app and API wherever they run
+ F5 keeps applications and APIs fast, available, and secure across the complex environments where modern digital business operates. Learn more about the F5 Application Delivery and Security Platform.
+ WHAT WE OFFER
+ WHAT WE OFFER Free Trials 
+ Products 
+ Solutions 
+ RESOURCES
+ RESOURCES Product Documentation 
+ White Papers 
+ Glossary 
+ Customer Stories 
+ Webinars 
+ Training & Certification 
+ SUPPORT
+ SUPPORT Manage Subscriptions 
+ Support Portal 
+ Professional Services 
+ Create a Service Request 
+ Software Downloads 
+ PARTNERS
+ PARTNERS Find a Reseller Partner 
+ Technology Alliances 
+ Become an F5 Partner 
+ Login to Partner Central 
+ COMPANY
+ COMPANY Contact Information 
+ F5 Trust Center 
+ Careers 
+ Inclusion 
+ Investor Relations 
+ Blog 
+ Events 
+ Newsroom 
+ Connect With Us
+ ©2026 F5, Inc. All Rights Reserved
+ Trademarks 
+ Policies 
+ Privacy 
+ California Privacy 
+ Do Not Sell My Personal Information

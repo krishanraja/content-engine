@@ -1,0 +1,13 @@
+Qwen on X: "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉
+
+⚡ Qwen4-35B-A3B:
+- A native multimodal MoE model (35B total, 3B activated), 1M-token native context.
+- Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size.
+- Enhanced age… / X
+
+Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉
+
+⚡ Qwen4-35B-A3B:
+- A native multimodal MoE model (35B total, 3B activated), 1M-token native context.
+- Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size.
+- Enhanced agentic capabil…

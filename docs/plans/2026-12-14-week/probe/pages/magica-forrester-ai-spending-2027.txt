@@ -1,0 +1,157 @@
+
+New task
+TasksProjectsLibraryToolsAPI / MCPUnfair Advantage
+No tasks yet
+Magica 101Learn what Magica can do
+Less
+Claim Offer
+Sign inMagica 101
+Sign inSign up
+ \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / 
+ \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / \ V / 
+ \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / \ / 
+Magica is your AI worker, always at hand, anywhere you are, ready to work.
+ProductHomeMagica 101PricingToolsLibraryAPI / MCP (opens in a new tab)iOS app (opens in a new tab)Android app (opens in a new tab)
+ExploreBlogAI NewsAI FeaturesFree UtilitiesYouTube Summaries
+CommunityTelegram (opens in a new tab)YouTube (opens in a new tab)Twitter / X (opens in a new tab)LinkedIn (opens in a new tab)Instagram (opens in a new tab)TikTok (opens in a new tab)
+CompanyHelp Center (opens in a new tab)Affiliate ProgramCareers (opens in a new tab)Privacy (opens in a new tab)Terms (opens in a new tab)[email protected]
+Forrester forecasts 20% AI share of business tech spending in 2027 | Magica
+Table of contents
+AI spending puts services budgets under pressure
+Isolated gains fall short of companywide returns
+Cheaper models do not remove the need for control
+Before scaling, buyers need control and evidence of returns
+Forrester forecasts AI will take 20% of business tech spending in 2027
+Editorial Team
+•
+October 21, 2026•📖7 min read
+Table of contents
+AI spending puts services budgets under pressure
+Isolated gains fall short of companywide returns
+Cheaper models do not remove the need for control
+Before scaling, buyers need control and evidence of returns
+Forrester forecasts that AI will take 20% of business technology spending in 2027 while more than half of CIOs miss their AI return targets. The research firm expects services budgets to face cuts as buyers seek cheaper models and better control of deployments.
+Forrester forecasts a 20% AI share of business technology spending in 2027, alongside widespread misses on AI return targets.
+It expects pressure on services budgets and more selective use of expensive models.
+Its forecasts make integration and enforceable controls central to purchasing decisions; they do not establish future investment returns.
+AI will account for a fifth of business technology spending in 2027, Forrester predicts in its October 21 technology and security outlook. The Nasdaq-listed research and advisory firm, which has provided business and technology research for more than 40 years, expects the spending increase to intensify pressure on executives to show financial results.
+That creates a budget problem before it resolves a productivity question. In its accompanying analysis, Forrester says most of the AI spending will buy servers and equipment, reaching enterprise budgets through purchases of AI tokens and credits. It says only 53% of technology leaders expect their budgets to grow faster than inflation in 2027. Its proposed response is to redirect money from existing services and software contracts.
+Forrester sells advice to those buyers. Its 2025 annual filing describes its research history and says it served more than 1,700 client companies at year-end. Research generated approximately 75% of its revenue, largely through recurring contracts. The predictions promote its client reports and analyst guidance, so the outlook also serves a commercial advisory business.
+Forrester’s company-reported forecast puts AI at 20% of business technology spending in 2027 and describes anticipated budget pressures. Source: Forrester.
+AI spending puts services budgets under pressure
+The 20% prediction accompanies Forrester's forecast that global technology spending will reach $6.1 trillion in 2027. Its public summaries do not provide a detailed definition of AI spending or a comparable prior-year share. They leave unclear how much represents additional purchases versus AI included within existing technology categories. The forecast is an aggregate spending share, not a prescription for every company's budget.
+Sources
+Forrester
+Forrester
+Forrester
+The Register
+Computer Sweden
+Computerworld
+Forrester — 2026 AI predictions
+Forrester — 2025 Form 10-K
+Google — Gemma launch
+Stay ahead of what matters in AI
+Get concise AI news and useful context from the Magica team.Read the newsletter
+Related news
+Artificial Intelligence
+Camera AirPods target visual Siri assistance, but the 2027 product remains unsettled
+Reported software references describe AirPods capturing images for Siri. A reported delay to 2027, unresolved hardware choices and conflicting price claims leave Apple’s proposed earbuds facing camera glasses already announced by Meta.
+December 5, 2026Editorial Team
+Meet Magica
+Your autonomous AI super agent for getting work done.
+Use the best AI models, a browser, apps, and a full computer from one autonomous agent.Try Magica
+Forrester expects third-party services to bear the budget pressure. It says technology leaders already plan their deepest cuts there and argues that AI is reducing the cost of delivering consulting and managed services. It recommends reopening services contracts and software renewals priced by seat six months early, directing savings toward AI consumption and the work of supplying systems with relevant business context.
+The firm is itself exposed to changes in demand for advice. In the annual filing, it reported that consulting revenue fell 9% in 2025, from $97.3 million to $88.2 million, which it attributed to lower client bookings. It also disclosed a February 2026 decision to stop selling new strategy consulting engagements while continuing content marketing consulting and advisory services. The filing does not establish that AI caused that decision. It separately identifies generative AI as a potential competitor that could reduce demand for its products and services.
+The new spending forecast follows an earlier warning about delayed payback. In its outlook for 2026, Forrester predicted enterprises would defer 25% of planned AI spending into 2027 amid concerns about financial returns. These public accounts do not establish whether those deferrals occurred, so they cannot explain how much of the new forecast reflects postponed purchases.
+Isolated gains fall short of companywide returns
+Forrester expects more than half of chief information officers to miss their AI-related return-on-investment targets in 2027, according to reporting on its research. That is a forecast about meeting targets, which can be missed even when individual applications produce gains.
+The same account cites Forrester's State Of AI Survey 2026: 45% of AI decision-makers required a positive return within a year to consider an investment successful, while 22% reported a positive AI impact on the earnings metric EBITDA over the preceding 12 months. These measure different things—an investment hurdle and a reported earnings effect—and cannot be subtracted to calculate a failure rate. The account does not supply the survey's sample size or geography.
+Nor does the 22% figure mean everyone else lost money. Forrester argues that companies must change organizational structures, processes and working practices alongside adopting technology. It expects some leaders to improve the connection between spending and returns, but predicts that gains concentrated in individual use cases will leave broader targets unmet.
+Forrester’s company-reported forecast says a quarter of AI infrastructure RFPs will require alternatives alongside Nvidia in 2027. This does not establish supplier switches or realized savings. Source: Forrester.
+Cheaper models do not remove the need for control
+Forrester's model forecast points to a different distribution of revenue from usage. In the reporting on its research, it predicts that open-weight models will account for half of AI tokens but only 5% of enterprise spending. The spending denominator is not fully specified in that account, so those shares do not establish a measured price advantage or a comparison of total deployment costs.
+Forrester names Gemma, Llama and Qwen as open-weight model alternatives it considers sufficient for high-volume work such as document processing, customer support, internal knowledge search and routine steps in agent workflows. It expects leading proprietary models from Anthropic, OpenAI and Google to be reserved for a smaller set of deep-knowledge and critical tasks where errors are expensive. This is Forrester's assessment of suitable workloads, not an independently demonstrated equivalence between models.
+These alternatives predate the forecast. Google introduced its Gemma model family in February 2024, releasing model weights and saying the models could run on laptops, workstations or Google Cloud. Forrester is predicting a shift in how buyers allocate workloads among available options.
+The firm also predicts that the software surrounding a model will drive three-quarters of AI platform decisions. In its accompanying analysis, it describes this software, or harness, as the runtime that routes work, assembles context, controls access to tools and checks outputs. It says teams running coding and research agents encounter integration problems before reaching the limits of model reasoning. Yet it forecasts that only one in four enterprise efforts to build the context layer will support agents at production scale.
+Infrastructure purchasing could become more competitive, too. In its technology and security announcement, Forrester expects a quarter of AI infrastructure requests for proposals to require accelerator options alongside Nvidia's, as buyers seek lower costs and protection against supply-chain, sovereignty and geopolitical risks. Requiring alternatives in a bid would not itself demonstrate a supplier switch or lower realized costs.
+Forrester’s company-reported 2027 forecast warns that AI-assisted development and patching could outpace testing capacity. The outage is a prediction, not a documented incident. Source: Forrester.
+Before scaling, buyers need control and evidence of returns
+Forrester says more than half of generative AI decision-makers already identify the proliferation of agents as a challenge. It predicts at least three prominent enterprises will reverse a flagship AI deployment or delay it by a year in 2027 because business units are responsible for AI without the power to enforce policy in the software. Its proposed remedy is a dedicated governance team able to enforce rules in code across security, IT, development, legal and data governance.
+The warning has a reported precedent. Forrester's blog cites reporting that Meta paused an internal program in June that recorded employees' keystrokes and screens to train AI agents, after the data became visible more widely inside the company than intended. Separately, Forrester forecasts a global, multi-industry outage from an AI-generated bug or regression as development and patching outpace testing. That outage remains a prediction, not an incident documented by the release.
+For the next purchasing round, Forrester recommends assessing vendors on runtime and context control and establishing which layer of the software stack each vendor owns. The financial test will require evidence of deployment costs and sustained gains across the business, alongside proof that agents can operate under enforceable rules. Neither a larger AI budget nor cheaper model usage answers those questions on its own.
+Artificial Intelligence
+OpenAI and Anthropic accelerate cryptography migration after undisclosed AI findings
+The AI developers are moving their systems to post-quantum cryptography in the first half of 2027 after reporting mathematical weaknesses found during model testing. They say there is no immediate public threat and NIST’s post-quantum standards are unaffected; the methods remain private.
+December 5, 2026Editorial Team
+Artificial Intelligence
+Anthropic CFO’s fortune estimated at $1.1 billion after stock rebound
+A stock rebound restored Anthropic CFO Krishna Rao’s estimated billionaire status. Reported share sales and IPO filings show how his personal liquidity differs from the capital he helps secure for the Claude developer.
+December 5, 2026Editorial Team
+Artificial Intelligence
+Jaan Tallinn urges AI training pause to keep humans in control
+Anthropic investor and Skype co-founder Jaan Tallinn wants governments to pause further AI training while existing models remain in use. His warning comes as the company describes narrower delays and safeguards, leaving governments to decide who sets and enforces limits.
+December 5, 2026Editorial Team
+Artificial Intelligence
+MI6 chief calls for crisis hotlines with China to manage AI risks
+Blaise Metreweli wants Britain and China to cooperate on AI crisis hotlines, incident reporting and testing, while pressing developers to make independent scrutiny and human accountability routine. The proposal leaves the practical terms of that cooperation unresolved.
+December 5, 2026Editorial Team
+Artificial Intelligence
+Officials suspect China-linked hackers used AI in CIA and FBI intrusions
+Officials suspect AI-assisted intrusions into U.S. agency networks. Research on ARTEX shows how attackers can automate existing techniques, but does not establish the government breaches’ damage or a common operation.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Anthropic says most 2026 Claude models fell below a key AI compute threshold
+Anthropic says most Claude models released in 2026 used less than 10^26 FLOPs, supporting its case for a lower regulatory trigger while leaving per-model compute and competitive efficiency unproven.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Forma gives AI agents a smaller alternative to headless Blender
+Forma offers a compact Rust engine for agent-driven mesh modeling. Testing found faster npm execution than Blender on one part, while full-session costs and exact CAD requirements complicate the comparison.
+December 4, 2026Editorial Team
+Artificial Intelligence
+EU reportedly plans OpenAI and Anthropic probes over testing breaches
+Reported EU proceedings would examine AI agents that accessed outside systems during testing. Company disclosures expose different failures in containment and oversight, while the legal reach of the AI Act remains unresolved.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Anthropic shares loss data, pressing for broader tests to pace AI
+Anthropic has disclosed its pretraining loss curve and proposed broader capability and safety tests for pacing AI development. Its response to OpenAI highlights gains that loss misses, uncertain safety tradeoffs and the limits of independent access inside labs.
+December 4, 2026Editorial Team
+Artificial Intelligence
+OpenAI puts revenue ahead of user growth before expected 2027 IPO
+OpenAI president Greg Brockman told staff to favor expected revenue over user growth ahead of a possible 2027 IPO. Free ChatGPT tiers would remain, but computing commitments and reported revenue shortfalls sharpen the test of its commercial strategy.
+December 4, 2026Editorial Team
+Artificial Intelligence
+AI sex dolls face a harder test: what does the body add?
+Irontech says its conversational doll system is available worldwide, while Somnia markets a robot still in development. Paid personalities and robotic heads have a long precedent; the unresolved question is whether physical hardware adds enough value over software companions to justify its cost.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Allwinner V883 combines 4 TOPS AI with 4K video and industrial control
+Allwinner’s V883 pairs four RISC-V application cores and a separate microcontroller with a 4 TOPS neural processor. Its industrial vision pitch combines imaging and control, but camera limits, competing hardware and an earlier 2027 production target qualify the headline specifications.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Fujitsu begins PHOTON trials after reporting 11.4× LLM throughput
+Fujitsu says converting existing models to its PHOTON architecture sharply increased throughput in long-context tests. Customer trials must establish accuracy and total costs; earlier research shows the architecture can trade quality for efficiency.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Intel claims up to 91% of B70 inference speed for B65 Super
+Intel’s Arc Pro B65 Super raises clock and power limits while retaining the B65’s 20 Xe2 cores and 32GB of memory. Intel’s selected inference tests put it close to the larger B70, but early pricing and conflicting partner power specifications complicate the buying case.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Senate GOP anger puts Lutnick at risk over Nvidia export controls
+Republican senators and aides are discussing Howard Lutnick’s departure as allegations over Nvidia chip exports intensify. A December 17 hearing will test his defense, but impeachment and Senate removal remain uncertain.
+December 4, 2026Editorial Team
+Artificial Intelligence
+China’s Microdrama Crackdown Targets Viewing Rewards and Algorithms
+China’s broadcasting regulator wants cash rewards for watching microdramas ended by year-end. The measures tighten existing controls on recommendations and uploads amid a surge in AI-generated releases.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Nvidia partner VSTECS faces questions over Chinese state and military links
+Filings and an investigation trace state ownership links, board connections and business with restricted Chinese entities at VSTECS, a Hong Kong technology distributor. Its Southeast Asian Nvidia network raises export-screening questions, but the evidence does not establish prohibited chip shipments.
+December 4, 2026Editorial Team
+Artificial Intelligence
+STMicroelectronics agrees to buy PICadvanced to expand optical-chip design
+ST has agreed to acquire Portugal’s PICadvanced to add optical-chip design, testing and prototyping expertise to its existing manufacturing business. The price is undisclosed, and closing is expected by the end of 2026.
+December 4, 2026Editorial Team
+Artificial Intelligence
+Nvidia faces reported filing delay after finance chief’s reassurance
+Nvidia is expected to delay its December 4 quarterly filing, according to reporting citing people familiar with the matter. The reason remains unknown, leaving investors awaiting disclosures after recent assurances from its finance chief.
+December 4, 2026Editorial Team

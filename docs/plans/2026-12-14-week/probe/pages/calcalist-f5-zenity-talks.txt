@@ -1,0 +1,92 @@
+F5 in talks to acquire Israeli AI security startup Zenity in deal valued at $1 billio | Ctech
+24/7
+Buzz
+Startups
+VC
+AI
+DefenseTech
+Opinions
+Events
+ScaleUp House
+Promising Startups 2026
+2026 VC Survey
+Boarding Pass
+CTalk
+BiblioTech
+Appointments
+Tech Gateways
+HR - The Next Leap
+Ctech Testimonials
+Projects
+Corporate
+AboutNewsletterContact usFacebookTwitter
+ACCESSIBILITY
+by
+Homepage
+Startups
+Startups
+HOME
+24/7
+buzz
+STARTUPS
+VC
+AI
+DefenseTech
+OPINIONS
+ScaleUp House
+EVENTS
+Projects
+ABOUT
+teram of use
+Privacy Policy
+Corporate
+NEWSLETTERSEARCHCONTACT US
+ACCESSIBILITY
+Headlines
+Ynet Global
+More news
+Recently Read
+A quantum computer can work and still be a dead end
+Cybersecurity spending is going up. The question is, on what?
+Has the playbook that built Israeli cyber stopped working?
+Recommended videos
+Kape Technologies CEO: “People are now much more aware that they need to be better protected”
+Generative AI for Good: How deepfake technology is amplifying silenced voices
+Photo: Eyal Toueg
+F5 in talks to acquire Israeli AI security startup Zenity in deal valued at $1 billion
+The American software company is looking to expand its presence in the fast-growing market for securing autonomous AI agents. Zenity has raised approximately $185 million to date.
+Meir Orbach
+23:37, 30.11.26
+American software company F5 is in talks to acquire Israeli cybersecurity startup Zenity, Calcalist has learned. The deal could be valued at approximately $1 billion and is expected to involve a combination of cash and stock.
+Zenity operates in the rapidly growing field of AI security, focusing on a challenge that has emerged as companies move beyond basic AI tools and begin deploying autonomous agents. These agents can perform tasks on behalf of employees, connect to enterprise systems and access sensitive information, creating new security risks.
+Zenity's platform allows organizations to discover AI agents operating across their environments, monitor their activity and permissions, and detect suspicious behavior or attempts to manipulate them. The company focuses on securing the actions of AI agents while they are running, rather than concentrating solely on the underlying models or the data they process.
+1 View gallery
+Zenity founders.
+(Photo: Eyal Toueg)
+Founded in 2021 by CEO Ben Kliger and CTO Michael Bargury, both veterans of Unit 8200, Zenity initially developed security and management tools for low-code and no-code platforms, which allow employees to build applications without extensive programming. As the use of AI tools spread through enterprises, the company shifted its focus toward securing enterprise AI systems, including Microsoft Copilot and autonomous agents.
+Zenity has raised approximately $185 million to date. Its latest round, a $125 million Series C announced in August 2026, was led by Norwest Venture Partners, with participation from Qumra Capital, SoftBank Vision Fund 2, Hitachi Ventures and LG Technology Ventures, alongside existing investors Vertex Ventures, Third Point Ventures, DTCP and Intel Capital. The round included a small secondary component of approximately $10 million, allowing some employees and founders to sell shares. Before that, Zenity raised $38 million in a Series B in 2024, $16.5 million in a Series A in 2023 and $5 million in seed funding in 2021.
+The company employs more than 230 people worldwide, including approximately 150 in Israel, according to its previous reporting. Its research and development center is based in Tel Aviv, while sales, marketing and operations are managed from New York.
+Related articles:
+"The AI feels regret": How models decide not to break the rules
+Zenity: “The disruption is real, but so is the potential”
+The top 10 Israeli startups to watch out for in 2025
+The potential acquisition would strengthen F5's push into securing enterprise AI systems and autonomous agents. The American company develops technology for delivering and securing applications and APIs across cloud and enterprise environments, and is expanding its offerings as businesses increasingly deploy AI-powered applications.
+F5 has already made several acquisitions in the AI security market. In September 2025, it acquired CalypsoAI for $145.2 million in cash, adding technology for real-time threat defense, AI red-teaming and data security. In June 2026, it completed the $50.1 million acquisition of SurePath AI, whose technology focuses on discovering AI systems operating across corporate networks and detecting unauthorized or unapproved AI use. F5 said SurePath's technology would be integrated into its AI Security Platform.
+F5 also has a long history of acquisitions in Israel, through which it has expanded its local research and development operations. Its previous purchases include MagniFire Websystems in 2004, technology assets from Crescendo Networks in 2011, Traffix Systems in 2012 for $130 million, and Versafe in 2013, for which the purchase price was not disclosed. In February 2024, F5 acquired Israeli API security startup Wib in a deal estimated at tens of millions of dollars, although the companies did not disclose the price.
+The acquisitions have helped F5 build capabilities in application security, networking and API protection, while expanding its Israeli development operations. A purchase of Zenity would add another layer to that strategy as the company seeks to address the security challenges created by the growing use of AI agents inside businesses.
+TAGS:
+Zenity
+Acquisition
+Cybersecurity
+F5
+TAGS
+Zenity
+Acquisition
+Cybersecurity
+F5
+Contact Us
+Newsletter
+Facebook
+Twitter
+About CTechTerms of UsePrivacy PolicyDubai Flights
+Developed by UI & UX by Basch_Interactive

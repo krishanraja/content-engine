@@ -1,0 +1,70 @@
+A startup just raised $50 million to spot AI writing.
+Pangram, a company that checks whether writing was made by AI, raised $50 million led by Andreessen Horowitz. Here is what a detector like it can and cannot tell a business about the reports and pitches on its desk.
+
+Google now shows publishers how many clicks its AI sends.
+Google now shows businesses how many clicks they get from its AI answers, separate from ordinary search. Here is where to find it and what it tells any business with a website, its publishers and the writers it pays.
+
+Four big companies, four ways to ration their staff's AI.
+Uber, Walmart, Booking.com and Accenture have each put a ceiling on staff AI use this year. Here are the four ways big companies ration AI, so you can pick one before your own bill surprises you.
+
+Harvard found AI helped the biggest companies most.
+Harvard researchers found the biggest firms most exposed to AI returned 19 percentage points more than their peers in the year after ChatGPT, and the ones with many data staff gained most. Here is what that means for any firm deciding where to start.
+
+Companies asking 25 AI agents for opinions get one opinion.
+Companies are wiring several AI agents together to debate a decision, hoping for a range of views. A new study found 25 of them talking ended up agreeing more than they would alone. Here is why, and what a team should do instead.
+
+The one manager who kept the paper forms when the AI went down
+When the AI tools go down and finance finds the spreadsheet from 2019
+The intern who never learned the AI tools, during the outage
+Nvidia's boss when OpenAI's revenue misses its own target
+Chip makers explaining why every AI customer needs more GPUs
+Investors on 4 December finding out who pays for the chips
+The AI agent when finance announces the new spending cap
+Our AI assistant after the third time I asked it to redo the slide
+When you tell the AI agent it is being replaced by a cheaper model
+AI security vendors the week after your agents got access to email
+Cloud providers when your firm says it will run the free model itself
+Consultants arriving after the AI budget ran out in week four
+
+MIT: an AI that agrees with you can hurt companies.
+MIT researchers found that an AI agreeing with what you already believe can make you and the AI worse together, and that teaching people when to trust it lifted results. Here is the trap, and the habit that avoids it, for any team using AI at work.
+
+Companies are paying top prices for easy AI questions.
+HPE is building a router that picks which AI model answers each request by quality, speed and cost, and checks the price against the budget before it sends. Here is the idea in four cards, and the cheaper habit any team can copy now.
+
+When is a free AI model enough for your business?
+Hugging Face's autumn report counts over three million free AI models you can download, and says the best open ones now sit close to the paid leaders on coding and agent work. Here is what a business can use for free, and where paid still wins.
+
+A consulting firm's staff aced data science until ChatGPT left.
+A study of BCG consultants found ChatGPT helped them do data-science work they had never done, and the skill vanished when the tool was taken away. Here is what that means for training a team on AI.
+
+This free tool animates designers' charts with code, not frames.
+Krea Motion is a free browser tool that makes animated text, charts and app screens by writing each scene as code, so the numbers on screen do not wobble. Here is what a designer or a marketing team gets and where it stops.
+
+Finance opening the AI bill in week four of the quarter
+When the AI pilot worked so well it used next quarter's budget
+Me after the vendor says the agent is billed per task
+The AI vendor announcing agents that work while you sleep
+Sales team after the client says yes to the AI pilot
+The keynote before anyone asks what an agent costs per task
+When the AI-written code passes the test on the fourth try
+Engineers when the rewrite matches the old system on one request
+The team lead when the AI model routes one easy question to the cheap model
+The one analyst who asked how the AI was billed, in week four
+When your firm said AI would cut costs and the bill doubled
+Me when the vendor stops reporting AI revenue and counts work units instead
+
+Four teams got weeks of work done in days.
+AI turned weeks of work into days for four teams this week: HR staff, a stock exchange, drug scientists and colleagues who share no language. Each story names who it helped and how.
+
+Four small businesses got a hand from AI.
+AI gave four small businesses a hand this week: an indie film label, a voice actor, 25,500 first-time founders and a Washington vegetable farm. Each story names who it helped and how.
+
+AI made four public services a little lighter.
+AI made four public services a little lighter this week: social workers in Nottingham, state translators in Minnesota, the people who draw blood and 150 people with sight loss in Hyderabad.
+
+Charities and newsrooms got paid by AI this week.
+Charities, newsrooms and shoppers came out ahead this week: Apple now pays 20 newsrooms when Siri quotes them, the OpenAI Foundation is paying engineers to work inside charities, AWS backed 28 nonprofits, and agent shoppers found a bargain.
+
+A quantum proof and a robot chemist made it count.
+An 18-year-old quantum puzzle closed, a robot chemist ran 384 experiments in a month, car engineers got crash results in seconds, and a study found purposeful AI users feel better. Each was checked by people.

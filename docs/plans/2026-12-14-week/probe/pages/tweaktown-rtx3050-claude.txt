@@ -1,0 +1,257 @@
+Overclocker discovers and bypasses hidden RTX 3050 power limit using Claude AI 
+
+ Skip to main content 
+ Menu 
+
+ Search TweakTown 
+ Sign in My Account Sign out 
+
+ Theme 
+
+ Theme 
+ Sign in or join free My Account Sign out 
+
+ Latest News Latest Reviews 
+ Browse by topic Topic category News Reviews & Articles 
+ AI Business Cases, Cooling & PSU Displays Gaming Graphics Cards Internet & Websites Motherboards Processors Science & Space Software & Apps Storage 
+ Latest Articles Audio Cases, Cooling & PSU Displays Graphics Cards Guides Laptops Motherboards Peripherals Processors RAM Storage 
+ Trending
+ GTA 6 NVIDIA Jensen Huang Cyberleek 
+
+ Follow TweakTown Newsletter Push notifications 
+
+ Find us on Google Search Add to favorites on Google About Contact How We Test RSS Feeds 
+
+ News Latest News AI Business Cases, Cooling & PSU Displays Gaming Graphics Cards Motherboards Processors Science & Space Software & Apps Storage 
+
+ Reviews & Articles Latest Reviews Latest Articles Audio Cases, Cooling & PSU Displays Graphics Cards Laptops Motherboards Peripherals Processors RAM Storage 
+
+ Guides Gaming GPU SSD Newsletter About Contact Join 
+
+ GTA 6 NVIDIA Jensen Huang Cyberleek NVIDIA GeForce RTX 5090 Recomp Launcher Nintendo Switch 2 
+
+ Go ad-free with Supporter See plans and prices 
+
+ TweakTown Black Friday sale extended: 50% off Supporter and Premium memberships for 3 months! 
+ TweakTown 
+ News 
+ Graphics Cards 
+ Overclocker discovers and bypasses hidden RTX 3050 power limit using Claude AI
+ Overclocker SkatterBencher used Claude AI to lift a VBIOS power limit on an RTX 3050 to prevent clock throttling while using a shunt mod on the card.
+
+VIEW GALLERY - 2
+
+ A liquid-cooled graphics card sits on an open test bench, with thick coolant hoses connected to its clear, RGB-lit water block. 
+
+ Aaron Klotz 
+ Tech Reporter
+
+ Published Dec 2, 2026 6:10 PM CST 
+ 1 minute & 15 seconds read time
+
+ What you need to know
+ SkatterBencher used Claude AI to locate and modify an RTX 3050 VBIOS power cap that throttled clocks despite a shunt mod. Raising the limit from 37.5 to 50 watts restored stock clocks in FurMark and increased benchmark scores from 4,408 to 5,197, a benefit mainly for extreme overclockers.
+ As an Amazon Associate, we earn from qualifying purchases. TweakTown may also earn commissions from Newegg and Best Buy and other affiliate partners at no extra cost to you.
+ Listen to this story 2 min and 12 sec audio version Voice: Default Speed 0.75x 1x 1.25x 1.5x 2x 
+
+ 0:00 / 2:12 
+ Use left and right arrow keys to seek audio. 
+ Overclockers are starting to use AI to find ways of overclocking graphics cards beyond what traditional applications are capable of achieving. Famous overclocker SkatterBencher used Claude AI to find a hidden VBIOS power limit on RTX 30 series GPUs that throttles clock speeds even when a shunt mod is being used, and remove the limitation.
+
+ Go ad-free with Supporter See plans and prices 
+ The YouTuber initially saw signs of this power throttler on his RTX 3050 years ago, when the card would throttle clock speeds in FurMark despite having a shunt mod attached to the card. With the help of Claud AI, the YouTuber was able to figure out the problem and discovered a hidden hardware power throttler in the VBIOS capped at 37.5 watts.
+
+ Using Claude, the overclocker built a custom application to find the code related to this hidden power limit in the VBIOS and modify the code so the power limit could be raised. Raising the power limit from 37.5 watts to 50 watts immediately fixed the throttling issue and allowed the RTX 3050 to reach its stock clock speeds without power throttling in FurMark with a shunt mod attached to the card.
+
+ The performance gains were massive with this AI-generated VBIOS mod, boosting clock speeds from almost 1,500MHz to nearly 2GHz. Benchmarking FurMark with the VBIOS mod saw benchmark scores jump from 4,408 points to 5,197 points.
+ Story Q&A
+ Powered by TweakBot
+ From TweakTown's coverage of this story.
+
+ How can an RTX 3050 shunt mod leave the card throttling against a hidden VBIOS power limit?
+ The shunt mod did not change a separate 37.5 W limit in the RTX 3050's VBIOS, so that limit could still throttle clock speeds in FurMark. SkatterBencher raised the VBIOS limit to 50 W and, with the shunt mod still in place, the card reached stock clocks without power throttling in that test.
+ Can the hidden VBIOS power limit be modified on other RTX 30-series GPUs?
+ SkatterBencher raised the hidden VBIOS power limit from 37.5 W to 50 W on a shunt-modded RTX 3050, but the same modification wasn't demonstrated on any other RTX 30-series model. The separate story "NVIDIA RTX 50, 40 and 30 GPUs gain custom VBIOS support without flashing" reports that supported RTX 30-series cards can load custom VBIOS settings through driver overrides, but it doesn't confirm that those overrides can change this specific hidden limit.
+ What precautions should overclockers take before changing an RTX 3050 VBIOS?
+ Verify that the modified VBIOS is compatible with your exact RTX 3050 before flashing it, since incompatible firmware or an installation failure can cause problems. The separate story "NVIDIA RTX 50, 40 and 30 GPUs gain custom VBIOS support without flashing" explains that supported cards can load modified firmware through a driver override without overwriting the firmware chip, but it does not confirm support for your specific RTX 3050 or for SkatterBencher's modification. SkatterBencher tested the change on a shunt-modded card, so his results aren't a reason to change the VBIOS on a stock RTX 3050.
+ Does raising the RTX 3050 limit to 50 watts affect temperatures or stability during sustained loads?
+ Raising the hidden VBIOS limit from 37.5 to 50 watts stopped power throttling on SkatterBencher's shunt-modded RTX 3050 in FurMark, but no temperature measurements or sustained-load stability results were reported. The separate story "NVIDIA RTX 50, 40 and 30 GPUs gain custom VBIOS support without flashing" notes that higher power limits can increase heat output and electrical stress, potentially affecting stability, but it does not establish what happened on this RTX 3050.
+ Got another question? Ask TweakBot.
+ Your question Ask 
+
+ Answering your question × 
+
+ TweakBot is analyzing your question…
+
+ Couldn't get an answer
+
+ TweakBot is generating an answer
+
+ Related coverage
+
+ Was TweakBot helpful? Thanks for the feedback! 
+
+ This mod is only beneficial to extreme overclockers looking to shunt mod their graphics cards, but it shows the power AI has to unlock artificial limits GPU manufacturers put in place. It will be interesting to see if this same mod will work with more modern graphics cards; SkatterBencher teased he might pick up an RTX 5050 to see if there's more tuning potential with NVIDIA GPUs through AI tools.
+
+ If you count on TweakTown to keep up with tech and gaming, become a TweakTown Supporter and help keep our independent reporting free for everyone. You’ll get ad-free browsing, a place to talk tech with other readers in our private Discord, and much more. 
+ Share this Story
+
+ Best Deals: MSI Gaming RTX 3050 Ventus 2X 6G OC Graphics Card
+ Price Trend: 
+ We don’t have earlier prices to compare for this product yet.
+
+ Today 7 days 30 days Buy 
+
+ $239.97 USD 7 days ago: $239.97 USD 30 days ago: $259.97 USD 
+
+ $239.97 USD 
+ $259.97 USD 
+ Buy 
+
+ $239.99 USD 7 days ago: $239.99 USD 
+
+ $239.99 USD 
+ - 
+ Buy 
+
+ $239.99 USD 7 days ago: $259.99 USD 
+
+ $259.99 USD 
+ - 
+ Buy 
+
+ $259.99 USD 
+ - 
+ - 
+ Buy 
+
+ $374.99 CAD 7 days ago: $360.99 CAD 30 days ago: $379.99 CAD 
+
+ $360.99 CAD 
+ $379.99 CAD 
+ Buy 
+
+ $374.99 CAD 7 days ago: $374.99 CAD 
+
+ $374.99 CAD 
+ - 
+ Buy 
+
+ £253.84 7 days ago: £248 30 days ago: £240.85 
+
+ £248 
+ £240.85 
+ Buy 
+
+ Check Price 
+ - 
+ - 
+ Buy 
+
+ Check Price 
+ - 
+ - 
+ Buy 
+
+ Check Price 
+ - 
+ - 
+ Buy 
+ Also check
+ Amazon Walmart PC Case Gear MSI MSI MSI MSI 
+
+ Prices last scanned 2 hours and 44 minutes ago. As an Amazon Associate, we earn from qualifying purchases. We earn affiliate commissions from Newegg, Best Buy, and Walmart sales. 
+ Join Our Newsletter
+ Join the TweakTown Newsletter for daily tech updates delivered to your inbox.
+ See previous giveaways . 
+ Email address Subscribe Now By subscribing, you agree to our Terms and Privacy Policy . You can unsubscribe anytime, and your data will not be shared without your consent.
+
+ Comments
+
+ News Source: youtube.com 
+ About the author
+
+ Aaron Klotz 
+ Tech Reporter
+
+ Covers technology news · 208 news posts on TweakTown since March 2026
+ Aaron is a tech journalist and computer enthusiast with over five years of experience writing computer hardware news. His passion for hardware began at an early age, building computers and later helping people on computer forums. He specializes in CPUs, GPUs, and gaming, enlightening readers on the latest tech and gaming news geared towards the enthusiast community. In his off time, you can find him reading up on the latest overclocking methods for new CPUs or playing video games. 
+
+ Stay Updated
+ Follow TweakTown for breaking tech news, reviews, and daily updates.
+ Search Profile Add to favorites Follow on Apple News 
+ Similar News Stories
+ ASUS ROG Astral GeForce RTX 5090 with shunt mod unleashes higher 800W power limit 
+ This shunt-modded air-cooled RTX 5090 smashes 3DMark records, unlocks huge 1200W TDP 
+ ASUS ROG Astral RTX 5090 OC with LN2 cooling breaks 3DMark Port Royal world record 
+
+ Related Reviews, Articles, and Guides
+ ASUS ROG Strix GeForce RTX 3050 OC Edition Review 
+ COLORFUL iGame GeForce RTX 3050 Ultra W DUO OC 8G Review 
+ Inno3D GeForce RTX 3050 TWIN X2 OC 8GB Review 
+
+ Push notifications Subscribe to push notifications Unsubscribe from push notifications Get push alerts on iPhone or iPad 
+
+ For iOS or iPadOS 16.4+ in Safari, Chrome, or any browser with Add to Home Screen. Save TweakTown. Tap Share, then Add to Home Screen. Leave Open as Web App on if shown. Tap Add. Open the new TweakTown icon on your Home Screen. Tap Enable push alerts, then Allow. To change this later, use Push notifications in the site menu. Get TweakTown Push Updates
+ Get alerts for major news and articles. Deleting this Home Screen app stops its alerts.
+ Enable push alerts Not now 
+ Search TweakTown SEARCH 
+
+ Newsletter Subscription
+ Email address GO! 
+
+ Push notifications Subscribe to push notifications Unsubscribe from push notifications Get push alerts on iPhone or iPad 
+
+ Latest News
+ Giveaway: Win XPG Gaming Cases and CPU Coolers - Five Lucky Winners! 
+ Fortnite's new Drake concert reaches 19 million people with record-breaking Out of Time finale 
+ AMD's Steam Deck-like Ryzen 5 7525U shows up in a $405 Firebat laptop in China 
+ Nova Lake 6-core to 28-core CPU models reportedly debuting after CES 2027 
+
+ Parents, watch out! AI toys on Amazon are telling kids to harm themselves and sharing sexual content 
+ Someone made Counter-Strike 1.6 playable in AutoCAD, but you can't challenge your engineering mates online just yet 
+
+ EA's Marvel's Iron Man finally takes flight, heading to consoles and PC in 2027 
+ ASUS launches a faster 32GB Intel Arc Pro B65 Super, delivering up to 91% of the B70's AI performance 
+ Customer accuses Best Buy of stealing $1,100 4TB SSD during laptop repair 
+ NVIDIA RTX 20 and 30 series GPUs get up to 15% more FPS with INT8 DLSS mod, developer claims 
+ This Acer 27-in OLED 1440p monitor can still be bought at its low Cyber Monday price of $269 
+ View More News 
+ Latest Reviews
+ HP EliteBook X Flip G2i (Panther Lake) 14" Business Laptop Review 
+ XTU S7 Pro Review: A $159 4K Action Camera That Punches Above Its Price 
+ Trak Racer TR5 Hybrid Racing Simulator Cockpit Review 
+ Bose QuietComfort Headphones 2nd Gen Review - Immersive Audio and Impressive ANC 
+
+ MSI MPG 341CQR QD-OLED X36 Gaming Monitor Review: A 360Hz Ultrawide Built for Speed and Power 
+ ACEMAGIC F5A (HX 470) Mini PC Review - A high-quality desktop replacement 
+ MOZA AB6 Flight Simulator Force Feedback Flight Stick Review 
+ NZXT H5 RGB+ Mid-Tower Chassis Review 
+ TRYX Vestra Vision Magnetic Review - A Gaming Keyboard with a Built-in 1080p OLED?! 
+ UGREEN NASync DXP6800 Ultra NAS Review - Powerful Potential 
+ View More Reviews 
+ Latest Articles & Guides
+ File Explorer kept ignoring my folder view choices until this free tool overruled it 
+ Where to buy an NVIDIA GeForce RTX 5090 in the US and what you'll actually pay 
+ Windows Security hides 5 protections behind one link, and one of mine needed a BIOS change 
+ Windows 11 hid 5 useful switches on a page meant for developers, and I use them 
+ I didn't notice Windows clipboard history was dropping my copies until I tried this free app 
+ A browser tab can now run console and PC games, and these are the best ones to play in 2026 
+ The state of GTA 6 on PC: Everything you need to know 
+ I keep 4 Windhawk mods running because Windows 11 still won't do these jobs itself 
+ I check these things before installing any browser extension, and my audit showed why 
+ Windows 11 has Sysmon built in now, and its default log told me more than I expected 
+ View More Articles 
+ Independent tech journalism since 1999
+ About 
+ Advertising 
+ Awards 
+ Contact 
+ How We Test 
+ AI & Agent Access 
+ RSS Feeds 
+ Sitemap 
+ Membership 
+
+ Sign up My account · Terms & Privacy · Community Guidelines 
+ © 1999-2026 Tweak Town Pty Ltd. All rights reserved. TweakTown® and its logo are registered trademarks.

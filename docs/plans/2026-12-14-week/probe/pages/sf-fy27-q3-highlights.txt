@@ -1,0 +1,123 @@
+
+FY27 Q3 Product Releases and Corporate Announcements - Salesforce
+Skip to Content
+Skip to Footer
+0%
+Agentic Enterprise
+Salesforce Quarterly Highlights: FY27 Q3 Product Releases and Corporate Announcements
+December 2, 2026
+6 min read
+AI is being adopted widely by individuals, but businesses still struggle with full agentic transformation. Models can’t run an enterprise on their own, and businesses require deterministic systems like data, rules, workflows, permissions, and governance.
+Salesforce brings the two together, pairing AI reasoning with trusted systems so agents can understand how a company works and take reliable action. As the #1 AI CRM, it’s powering the complete transformation of the front office, and its applications are now all agentic, giving customers autonomous capabilities across their entire business.
+This infrastructure lets any agent, built anywhere, do real work in the enterprise, in the tools customers already use and with trust built in, including Slack as a home for agents and humans to work together. And with specialized models like Koa, customers get access to greater accuracy, reliability, and performance at lower cost.
+Job-ready agents, simplified editions, and six acquisitions round out a quarter focused on one goal: empowering customers to deploy agents with confidence.
+Product updates:
+Claudeforce: Salesforce and Anthropic’s expanded strategic partnership brings Claude’s intelligence and reasoning together with Salesforce’s trusted enterprise harness. It launches with Salesforce in Claude, a Plugin with 37 prebuilt sales skills that enable sellers and agents to reason over live revenue context, automate pipeline updates, and take governed action right from Claude.
+AIforce : Salesforce’s new live interface layer brings the data, workflows, business logic, semantics, permissions, security, and governance that already run the business to wherever people and agents work. Employees can now ask questions, update records, and trigger workflows in Claude, Slack, and Agentforce Coworker, all grounded in real Salesforce data and business logic. Learn more.
+Slack Code: Code channels bring software development out of private tabs, so cross-functional teams and agents can write, review, and ship code together, in the open. With Slack Code, anyone can tag in a coding agent — like Claude Tag or ChatGPT — to spin up a code channel and tackle a task. Everyone in the channel, whether they’re engineers, designers, or marketers, can follow the conversation, check live previews, and steer the agent in real time, while engineers stay in control of code reviews and what gets pushed to production. While originally launching with founding partners like Anthropic, Cognition, GitHub, OpenAI, and Vercel, the Slack Code API is now generally available , allowing any company to plug its own custom agents into Slack Code.
+Trusted Enterprise AI Harness: Salesforce introduced its Trusted Enterprise AI Harness to give agents what they need to do complex work reliably, securely, and at scale. It brings together six capabilities spanning context, agency, action, governance, security, and models, delivered through a common, composable architecture and built on the customer relationships, processes, and controls already running the business. A new AI Control Plane gives businesses one place to see, manage, and control agents and AI as they spread across the enterprise, across Salesforce and third-party AI. Customers can use the six together as one system or take only what they need.
+A New Portfolio of Job-Ready Agents : Salesforce introduced a new portfolio of job-ready agents built to take on high-value work across sales, service, commerce, employee experience, and the back office. Connected to Customer 360, they work with the customer context and business processes companies already have in Salesforce and are powered by new AIforce technology that lets them pursue goals over time, learn new skills, work with other agents, and continuously improve.
+Koa: Salesforce and NVIDIA announced Koa, Salesforce’s first CRM reasoning model for AIforce, built on NVIDIA Nemotron. Trained with 27 years of Salesforce CRM intelligence, Koa is purpose-built to help agents reason through complex, multistep workflows and use the right tools to get work done. Salesforce controls the model weights and runs Koa entirely within its own trust boundary, giving customers a specialized, Salesforce-hosted option to power their AIforce use cases.
+Missionforce Capabilities: Salesforce launched new Missionforce capabilities that streamline policy execution, government operations, and citizen support. Salesforce also announced new Missionforce partnerships with OpenAI and NVIDIA to bring frontier models and accelerated computing to secure government environments and provide agencies greater control over how they develop, customize, and deploy automated intelligence for specialized government workloads.
+New Salesforce Editions: Salesforce launched new Core, Advanced, and Max editions for AIforce Sales, AIforce Service, and AIforce Industries to help businesses start and scale their agentic transformation. Every edition bundles native AI, Slack, embedded agentic analytics, data security, and a Premier Success Plan, consolidating what previously required piecing together multiple SKUs. The new Max edition delivers nearly 60% more value than the Agentforce 1 Edition at the same price, and existing Agentforce 1 customers can upgrade at no additional cost.
+Customer Zero and talent management:
+Missionforce Military Fellowship: Salesforce launched the Missionforce Military Fellowship, a 12-week Department of War (DOW) SkillBridge program that helps transitioning service members translate their military experience into careers in AI and technology. Fellows work alongside Missionforce Customer Success teams, building AI and consulting skills with Salesforce certification support, and can pursue full-time opportunities with Missionforce after completing the program.
+Regional investments:
+Spain: Salesforce unveiled plans to invest $1 billion in Spain over the next five years, cementing the country’s role as one of the growth engines for its EMEA South operations. The investment includes a new Madrid headquarters that hosts a dedicated AI Implementation Team of Forward Deployed Engineers working directly with Spanish customers, plus a regional center for recruiting and training top graduates.
+Washington, D.C.: Salesforce also unveiled plans for the Salesforce Innovation Center D.C. , a hub for public sector customers, partners, and the D.C. community to meet, collaborate, and explore the next generation of government services, with an official opening planned for early 2028.
+Mergers and acquisitions:
+Braze: Salesforce signed a definitive agreement to acquire Braze, a leading customer engagement platform that helps marketers build deeper customer relationships by responding to customer behavior in real time, and more. The acquisition will advance Salesforce’s vision for a more complete Customer 360 and expand how brands connect with customers across high-volume B2C experiences. The transaction is expected to close in Salesforce’s fiscal year 2028, subject to customary closing conditions, including approval by Braze’s shareholders and receipt of required regulatory approvals.
+Loops: Salesforce signed a definitive agreement to acquire Loops, an AI-powered analytics platform that continuously monitors business performance, explains why key metrics change, and surfaces opportunities to improve by leveraging machine learning models. The acquisition will advance Salesforce’s agentic analytics strategy, helping customers identify what drives business performance, prioritize actions, and move from insight to action in the flow of work. The transaction is expected to close in early November of Salesforce’s fiscal year 2027, subject to customary closing conditions.
+Cresta: Salesforce signed a definitive agreement to acquire Cresta, the voice-first operating system for customer experience that resolves complex customer calls end to end by guiding human representatives in real time. The acquisition together with Service Cloud will enable businesses to connect every conversation to the customer and to the outcome it drives: resolution, retention, and revenue. The transaction is expected to close in the first quarter of fiscal year 2028, subject to customary closing conditions, including receipt of required regulatory approvals.
+Listen Labs: Salesforce signed a definitive agreement to acquire Listen Labs, an AI-powered customer research and human simulation platform. The acquisition will expand Salesforce’s customer and user understanding capabilities, complementing Marketing Cloud, Service Cloud, and our broader AI portfolio. The transaction is expected to close in the fourth quarter of Salesforce’s fiscal year 2027, subject to satisfaction of customary closing conditions, including the receipt of required regulatory clearance.
+Rune Technologies: Salesforce completed its acquisition of Rune Technologies, a leading edge-native technology provider building solutions to enable critical logistics and sustainment operations for the U.S. military and allied nations. The acquisition will broaden Salesforce’s Missionforce portfolio with purpose-built super intelligence (SI) capabilities for logistics at the tactical edge. The transaction is expected to close in the fourth quarter of Salesforce’s fiscal year 2027, subject to the satisfaction of customary closing conditions.
+Fin: Salesforce completed its acquisition of Fin, a customer agent platform providing autonomous, end-to-end AI service agents trusted by more than 30,000 companies globally to resolve customer queries at scale. The acquisition will complement AIforce, providing powerful service agent capabilities across all customer channels, enabling companies to become agentic enterprises and accelerating time to value with trusted agents.
+Pricing and packaging are subject to change. Availability may vary by region and is governed by customer agreements. Customers should base purchasing decisions on products and services currently available.
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Don’t vibe code your CRM — vibe code with it
+8 min read
+The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week
+5 min read
+Build and customize autonomous AI agents to support your employees and customers 24/7.
+Discover Agentforce
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Don’t vibe code your CRM — vibe code with it
+8 min read
+The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week
+5 min read
+Build and customize autonomous AI agents to support your employees and customers 24/7.
+Discover Agentforce
+Explore related content by topic
+Agentic Enterprise
+Agents
+AI
+Related Articles
+Salesforce Expands AIforce to Power a New Generation of AI Applications
+5 min read
+Salesforce Gives AI Agents Their Own Identity and a Shared Understanding of the Business
+6 min read
+Salesforce and OpenAI Introduce ChatGPTforce, Bringing the Power of the #1 AI CRM into ChatGPT
+6 min read
+Informatica from Salesforce Expands Collaboration with AWS to Accelerate Enterprise AI Workflows
+5 min read
+Get the latest Salesforce News
+Subscribe
+Close
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Footer Logo
+News
+Stories
+Press Releases
+Follow us
+Share article
+Add to Preferred Sources
+Worldwide
+Americas
+América Latina (Español)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+United States (English)
+Europe, Middle East, and Africa
+España (Español)
+Deutschland (Deutsch)
+France (Français)
+Italia (Italiano)
+Nederland (Nederlands)
+Sverige (Svenska)
+United Kingdom (English)
+All other countries (English)
+Asia Pacific
+Australia (English)
+India (English)
+日本 (日本語)
+中国 (简体中文)
+香港 (繁體中文)
+台灣 (繁體中文)
+한국 (한국어)
+Malaysia (English)
+ประเทศไทย (ไทย)
+All other countries (English)
+© Copyright 2026 Salesforce, inc. All rights reserved. Various trademarks held by their respective owners. Salesforce, inc. Salesforce Tower, 415 Mission Street, 3rd Floor, San Francisco, CA 94105, United States
+Legal
+Terms of Service
+Privacy Information
+Responsible Disclosure
+Trust
+Contact
+Cookie Preferences
+Your Privacy Choices
+Skip to Content
+Skip to Header
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Copied

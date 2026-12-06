@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did an overclocker's RTX 3050 score 17.9% higher in FurMark 2 without any change to its core clock?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the score rise when the set core clock stayed the same?",
+      "answer": "Because the card had been running slower than its set clock. A 37.5W threshold in row 16 of the firmware's power table kept tripping a slowdown the driver labels \"HW thermal\". Raising it to 50W lifted the effective clock from 1534 MHz to 2036 MHz while the set clock stayed at 2047 MHz.",
+      "evidence": [
+        {
+          "url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/",
+          "domain": "skatterbencher.com",
+          "date": "2026-12-03",
+          "quote": "At the stock 37.5 W the card spends almost 80 % of the run in\n“HW thermal” slowdown at no more than 53 °C, and the effective clock sits 500 MHz below the set clock."
+        },
+        {
+          "url": "https://vgtimes.com/tech-and-hardware/176674-claude-code-helps-overclocker-boost-rtx-3050-furmark-score-by-17.9.html",
+          "domain": "vgtimes.com",
+          "date": "2026-12-03",
+          "quote": "The card's configured core frequency stayed at 2,047 MHz, but its effective clock rose from 1,534 MHz to 2,036 MHz."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The gain was measured on a shunt-modded, water-cooled card in a synthetic test, one run per value, and 50W was not stable: it completed 2 of 4 FurMark runs. Club386 reports 23% by treating the 34W run as stock. VGTimes: the results \"don't establish that games would see similar gains\"."
+      },
+      "mechanism_type": "firmware power threshold (VBIOS power policy row 16, class 5, sense channel 18)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why had he not removed that throttle when he first met it in 2023?",
+      "answer": "In 2023 he could not see or change it. NVIDIA's firmware is digitally signed, so owners cannot edit it, and only a vendor-issued XOC BIOS lifts such limits. None existed for the RTX 3050. His 2023 guide ended with the cause unknown.",
+      "evidence": [
+        {
+          "url": "https://skatterbencher.com/2023/10/22/skatterbencher-62-nvidia-geforce-rtx-3050-overclocked-to-2220-mhz/",
+          "domain": "skatterbencher.com",
+          "date": "2023-10-22",
+          "quote": "Not only is it challenging to find a software tool that allows the flashing of a VBIOS, but even if you can flash the BIOS, it’s impossible to modify the BIOS yourself as the VBIOS is digitally signed. You can only have a higher power limit if an “XOC” VBIOS is available from an AIB vendor."
+        },
+        {
+          "url": "https://www.club386.com/?p=165469",
+          "domain": "www.club386.com",
+          "date": "2026-12-03",
+          "quote": "Without an XOC vBIOS from EVGA or Nvidia, this was as far as he could go."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "He writes that some of what was needed (comparing set and effective clock, reading throttle flags, reading the voltage controller) was already available in 2023; the missing pieces were decoded power tables and a way to run a modified VBIOS."
+      },
+      "mechanism_type": "vendor control of signed firmware",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why could it be found and changed in 2026?",
+      "answer": "Community tools arrived in between: mVolt+ loads a BIOS override with no flashing, and the Vix Editor decoded the power tables and flagged rows 16 and 17. Claude Code tied these together, wrote the measurement tools, about 3 active hours to the cause. He says the AI was often wrong at first and a human challenged it.",
+      "evidence": [
+        {
+          "url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/",
+          "domain": "skatterbencher.com",
+          "date": "2026-12-03",
+          "quote": "The private driver calls weren’t documented, and the tools to edit and load a VBIOS didn’t exist."
+        },
+        {
+          "url": "https://wccftech.com/overclocker-uses-claude-ai-to-unlock-hidden-nvidia-rtx-3050-power-limit-boosting-performance-by-nearly-18/",
+          "domain": "wccftech.com",
+          "date": "2026-12-03",
+          "quote": "Fast-forward to 2026 , and advanced NVIDIA GPU tuning utilities such as mVolt+ and the NVIDIA VBIOS Vix Editor have opened up new avenues for hardware enthusiasts."
+        },
+        {
+          "url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/",
+          "domain": "skatterbencher.com",
+          "date": "2026-12-03",
+          "quote": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation. The measurements, and a human who challenged them, helped move the research forward."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "He credits the tools and his own testing as much as the AI: \"AI changes that, though not by itself.\" The fix runs on top of mVolt+'s override, so without that third-party tool the change could not be loaded. Headlines saying Claude \"fixed\" the card compress this."
+      },
+      "mechanism_type": "runtime firmware override plus AI-built instrumentation",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does the card carry a 37.5W threshold on that power channel at all?",
+      "answer": "Nothing read answers this. He says he does not know NVIDIA's name for the row or why it is there. His findings say it may protect the voltage regulator, and the 50W failures fit that but do not prove it. The 2023 guide guessed at a protective mechanism; only NVIDIA could say.",
+      "evidence": [
+        {
+          "url": "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/",
+          "domain": "skatterbencher.com",
+          "date": "2026-12-03",
+          "quote": "We know what it does on this card, but not what NVIDIA calls it or why it’s there."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SkatterBencher/rtx3050-tool/main/docs/findings.md",
+          "domain": "raw.githubusercontent.com",
+          "date": "2026-12-02",
+          "quote": "The purpose of row 16. It may protect the voltage regulator; the 50 W failures fit that, but do not prove it."
+        },
+        {
+          "url": "https://vgtimes.com/tech-and-hardware/176674-claude-code-helps-overclocker-boost-rtx-3050-furmark-score-by-17.9.html",
+          "domain": "vgtimes.com",
+          "date": "2026-12-03",
+          "quote": "SkatterBencher warned that raising the threshold removes a hardware limit that may protect the voltage regulator and could damage components."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "TweakTown calls it one of the \"artificial limits GPU manufacturers put in place\", implying a ceiling rather than a safeguard; no source quotes NVIDIA or EVGA either way. Searched all nine readable pages; itc.ua was unreadable."
+      },
+      "mechanism_type": "undocumented hardware protection threshold",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The 17.9% came from lifting a firmware threshold that slowed the clock, not from a faster clock. It stayed out of reach in 2023 because the firmware was signed and undecoded; new community tools and an AI that built instruments fast made it reachable, with a human checking its wrong guesses. Why the threshold exists is not on record, and at 50W the card failed half its runs.",
+    "open_question": "When a maker leaves a limit unexplained and a tool makes it easy to lift, how does an owner tell a safeguard from a ceiling?"
+  }
+}

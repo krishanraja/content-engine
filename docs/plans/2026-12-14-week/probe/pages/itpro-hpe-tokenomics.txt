@@ -1,0 +1,148 @@
+HPE presents its answers to tokenomics at HPE Discover Barcelona 2026 | IT Pro
+IT Pro
+US Edition
+US
+Australia
+UK
+×
+Search
+NEWSLETTER
+Business
+Cloud
+Hardware
+Infrastructure
+Security
+Content hubs
+Advertise
+More
+More
+About
+About
+View all More
+About us
+Advertise with us
+Contact us
+Newsletters
+Policies
+Policies
+View all More
+Terms of Service
+Privacy policy
+Cookie policy
+Copyright Preferences
+Additional Resources
+Additional Resources
+View all More
+AI
+Zero Trust
+Software
+Technology
+Resources
+Webinars
+Brand Highlights
+Product Offerings
+Case Studies
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+svg]:max-h-[var(--modal-logo-height,40px)] h-[var(--modal-logo-height,40px)] [&>svg]:w-auto [&>svg]:h-full my-4">
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+a]:underline font-article-copy">
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+An account already exists for this email address, please log in.
+TrendingSubscribe to the ITPro newsletter
+AI in business
+Reviews and how tos
+The ITPro Podcast
+Laying the foundations for tomorrow's AI today
+Home
+Artificial Intelligence
+Agentic AI
+HPE presents its answers to tokenomics at HPE Discover Barcelona 2026
+The company pitches tokens as the “de facto currency for AI” and explored how businesses should think about costs
+By
+Jane McCallion
+Published
+2 December 2026
+In
+News
+a]:text-inherit [&>a]:underline">
+When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works.
+(Image credit: ITPro/Jane McCallion)
+Share
+{alert('Link copied')}).catch(err => {console.error('Failed to copy: ', err)})" data-platform="copy_link" data-action="" class="font-ui-heading py-2 text-sm text-neutral-700 hover:bg-neutral-100 transition-colors no-underline block cursor-pointer border-0 bg-transparent hover:[&_svg]:filter-none w-full text-left normal-case" aria-label="Copy link" role="menuitem" data-analytics-id="article-social" analytics-label="utility-bar-social-share-copy-link" analytics-name="utility-bar-secondary" data-mrf-recirculation="article-social">
+Copy link
+Facebook
+X
+Linkedin
+Bluesky
+Newsletter
+Share this article
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Token economics – or its portmanteau, tokenomics – has been the hot topic of conversation for the past year. As agents have taken off, spending has skyrocketed in parallel and that’s causing a problem for businesses’ bottom line.
+In June, HPE’s CEO Antonio Neri told ITPro that agents should be considered a personnel cost, rather than an IT one. It’s an idea he reiterated in his opening keynote at HPE Discover Barcelona 2026, saying: “Just as you manage the cost of your human workforce today, you will increasingly need to manage the cost of your AI workforce.”
+The issue of cost is a pressing one, though, as illustrated by the name of one of the press panels hosted ahead of the event: Where AI Runs Can Make or Break a Business.
+During the session, Sadeepa Wijesekara told assembled journalists that how the value of token use is measured is a question “everybody is trying to figure out, especially CFOs”.
+Latest Videos FromIT Pro
+Watch full video here:
+“It’s not cost per token that’s really relevant when you think about it, it’s really the cost for successful outcome,” he said. “It’s not even outcome, it’s successful outcome because, you know, you can run a model, you can produce something, but it may be incorrect and when it’s incorrect you have to have humans go and check that. Now the cost for the outcome is a lot more.”
+The way to measure cost of outcome isn’t the token cost alone, but the “total value chain of producing that outcome”.
+“It’s not an easy problem to solve and it’s very much an enterprise dependent problem because everyone will be saying ‘This is my outcome, how do I measure it today?’ and then ‘how am I going to measure it tomorrow’. That’s the equation that we think about,” he said.
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+There’s still no real answer to this, but HPE – like many of its competitors – has pitched hybrid cloud as an answer to this.
+“As an enterprise, you have a choice of sending all the traffic to public cloud or frontier models, or you can do it on-prem, or you can have a hybrid option,” said Wijesekara. “I think that is the right space, at least at the moment.”
+Wijesekara pointed out that while on premises models might be six months or so behind frontier models, most businesses don’t need to use frontier models for everything.
+“At a certain point, it won’t matter how good the frontier model is, unless you’re doing R&D at NASA scale,” he said. “If you’re doing regular R&D, the open weight models are pretty good.”
+Wijesekara added that the newly announced HPE Private Cloud AI XL, with Nvidia B300 GPUs, are part of the company’s answer to that.
+FOLLOW US ON SOCIAL MEDIA
+Follow ITPro on Google News and add us as a preferred source to keep tabs on all our latest news, analysis, views, and reviews.
+You can also follow ITPro on LinkedIn, X, Facebook, and BlueSky
+CATEGORIES
+Business
+AIOps
+Jane McCallion
+Social Links Navigation
+Managing Editor
+Jane McCallion is Managing Editor of ITPro and ChannelPro, specializing in data centers, enterprise IT infrastructure, and cybersecurity. Before becoming Managing Editor, she held the role of Deputy Editor and, prior to that, Features Editor, managing a pool of freelance and internal writers, while continuing to specialize in enterprise IT infrastructure, and business strategy.
+Prior to joining ITPro, Jane was a freelance business journalist writing as both Jane McCallion and Jane Bordenave for titles such as European CEO, World Finance, and Business Excellence Magazine.
+Latest
+Motorola names Shashank Sharma as new Europe and META chief
+The smartphone manufacturer is looking to strengthen its presence across the region and drive further growth in the premium market
+Government IT leaders adopting hybrid communications to modernize legacy systems
+News
+Decisions are motivated by data sovereignty, operational resilience, and business continuity
+svg]:max-h-10" href="https://www.itpro.com" id="site-footer-logo" data-before-rewrite-localise="/">
+IT Pro is part of Future US Inc, an international media group and leading digital publisher. Visit our corporate site.
+Add as a preferred source on Google
+.no-icon]:text-[25px] [&>.no-icon]:mt-[8px] [&>.icon]:margin-0 [&>.icon]:h-fit [&>.icon]:w-fit [&_svg]:h-[35px] [&_svg]:w-fit [&_svg]:h-[35px]">
+Connect With Us
+RSS
+Contact Future's experts
+About us
+Contact us
+Terms and conditions
+Privacy policy
+Web notifications
+Cookies policy
+Newsletters
+Careers
+Contact Future's B2B experts
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.
+US edition for content related to your region.","homepageLink":"https:\/\/www.itpro.com"},{"locale":"GB","translatedText":"Looks like you're in the UK! Visit IT Pro's  UK edition for content related to your region.","homepageLink":"https:\/\/www.itpro.com\/uk"}]">

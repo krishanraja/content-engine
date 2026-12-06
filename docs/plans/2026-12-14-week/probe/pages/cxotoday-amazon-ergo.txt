@@ -1,0 +1,262 @@
+Amazon Releases First Open Weight Model Ergo to Help Enterprises Protect Their IP
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom
+Subscribe Newsletter
+Get all latest content delivered straight to your inbox.
+Join us on socials
+News Corner
+Shweta Taneja Becomes First Indian to Win UNCA Global Prize for AI and Digital Innovation in New York
+17 hours ago
+Viasat Pushes for Predictable and Coordinated Spectrum Framework to Safeguard Long-Term Investments in Satellite Connectivity
+17 hours ago
+TwinCafe partners with Aspire For Her to bring AI-powered mentorship to over one million women across India
+2 days ago
+Sandisk’s Tokenomics 2030 Outlook: Global AI Token Generation Could Reach ~317 Billion per Second by 2030
+2 days ago
+3M expands its collaboration with AWS to scale enterprise AI
+2 days ago
+Indian Startups Must Capitalise on India’s Advantage in Physical AI and Develop Indigenous Robotics Technologies, Says S. Krishnan at TiEcon Delhi-NCR 2026
+2 days ago
+latest posts
+Shweta Taneja Becomes First Indian to Win UNCA Global Prize for AI and Digital Innovation in New York
+17 hours ago
+Viasat Pushes for Predictable and Coordinated Spectrum Framework to Safeguard Long-Term Investments in Satellite Connectivity
+17 hours ago
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+22 hours ago
+December 5, 2026
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+22 hours ago
+December 5, 2026
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+22 hours ago
+December 5, 2026
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom
+HomeAIAmazon Releases First Open Weight Model Ergo to Help Enterprises Protect Their IP
+Dec. 02, 2026 at 9:28 am
+AIBig TechCloudTop Stories
+Amazon Releases First Open Weight Model Ergo to Help Enterprises Protect Their IP
+Amazon isn't the only one in the US with such models, we have Nvidia, Meta, Google and Microsoft coming with models that claim to protect the customer's prompts
+Raj N Chandra Shekhar
+4 days ago
+Source: Grok AI
+When Anthropic and OpenAI joined hands to wax eloquent about pacing the frontier in their respective blog posts yesterday, we wondered what made them push this narrative back on? Turns out Amazon has developed an open-weight model called Ergo that could be particularly suited for AI agents.
+Guess when competition is snapping at your heels, the best way is to take on thought leadership with a helping of altruism thrown in. Anyways, coming to Ergo, Amazon says it is a 1.1 trillion-parameter model that has been specifically designed for long-horizon tasks.
+“We’re also excited to be releasing Ergo as a fully open-weights model. Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data. With Ergo, users get a highly capable model along with the control and flexibility of open-weights,” Amazon said in a statement.
+Users can download Ergo and run it on their enterprise’s own infrastructure or served via SGLang and vLLM – two popular tools for running open-weight models, the company said. The model has been optimised to run on Amazon’s homegrown chips and AI systems, which seems to be very much the norm instead of the exception in the global AI ecosystem now.
+In fact, the company is pitching the tight coupling with Amazon’s hardware as a reason why Ergo gets its performance boost. It generates more than 400 output tokens per second when served via AWS’s AI service Amazon Bedrock and run on their Trainium3 chip. But there’s also a turbo mode available that can deliver five times these numbers.
+The company stated that Ergo performs strongly on common agentic benchmarks, such as DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1. It ranks first among U.S. open-weights models (our bold) on all seven coding benchmarks we report, and first or second among all the open-weights models we compare against.
+It is worth noting here that Amazon Ergo joins the likes of Nvidia Nemotron, Meta Llama, Thinking Machines Lab’s Inkling, and open releases from Google, OpenAI, and AI2 as open-weight models that were made in the United States. Good reason for OpenAI and Anthropic to be a tad worried, right? Till date, they dissed open-weight due to its Chinese origins.
+The company notes that Ergo offers a faster option for agentic tasks which essentially also means a lower cost-per-task delivery based on the chosen model. Amazon also has proprietary reasoning models served on its cloud that includes Claude and GPT. This modus operandi seems to suggest that Amazon wants to push all sorts of models based on costs.
+Ergo can carry out long, multi-step tasks autonomously: it explores the problem, verifies its work, and stops once the task is complete. Engineers can hand it a design document and get a working feature, researchers and educators can turn an idea into an interactive demo in minutes, and analysts and legal teams can have it check documents against a policy or uncover errors hidden in their data, the company notes.
+The company also noted that Ergo is quite popular among the company’s in-house engineering teams, given that it is already set for coding tasks but is open to being trained by enterprises for other long-horizon tasks that they may want to opt for.
+It is rather obvious that Amazon’s first open-weight model makes a song-and-dance about how it is a US-made model and how it would allow enterprise customers to protect their prompts and data. In recent times, several leading lights of the American tech world have voiced concerns over “context exhaust” where closed AI models train on enterprise data.
+Among the first to speak out against proprietary AI models claiming that you pay for them twice – once with the actual price and again by sharing proprietary data – was Microsoft CEO Satya Nadella. And the irony is that his company is an arch rival of Amazon in the cloud business, taking second place in terms of market share to AWS with its Azure.
+Microsoft too has launched a series of its own models on its hardware and like AWS has advocated the separation of their models from their choice of harnesses, authentication and security systems. Both companies were early investors in OpenAI and Anthropic respectively but have since accused these model makers of not being trustworthy on context exhaust.
+By the look of things, the cloud providers seem to be making merry around this argument with Google already pushing the frontiers with its AI model running on its TPUs. Industry observers are getting convinced that enterprise customers want to ensure privacy for their prompts and to control what they spend on long-term tasks. And this is exactly the customer segment both Amazon and Microsoft are targeting with Google already present in the ecosystem.
+The company also noted that Ergo was in development for about six months post the appointment of Senior VP Peter DeSantis as the head to run a group that combined, chips, agentic AI, and quantum computing. These teams worked closely to develop and deliver Ergo as a homegrown solution running on homegrown hardware.
+In their statement, Amazon also spoke about the safety issues in detail, noting that Ergo works as a coding agent that can run commands, delete files or expose credentials. “We evaluated Ergo before release in three areas: harmful content, agentic behaviour, and privacy. In each area we tested both sides: that Ergo declines what it should, and that it still helps with legitimate requests,” the company notes.
+The statement says Ergo consistently declined requests for harmful content, including requests disguised as role-play, fiction, or claimed authority, while still answering legitimate questions on sensitive topics.
+“In sandboxed agentic scenarios, we checked that it stops and asks before a dangerous action and simply does the work when a request is safe. Ergo is trained to be resistant to malicious instructions planted in the content it reads. We also checked that it avoids outputting private information about people,” the statement noted.
+Of course, it remains to be seen how Ergo connects with enterprise customers early on, given that it has been optimised to run on Amazon’s home grown microchips and AWS’ AI systems.
+Tags :AIAmazonAWSenterprise AIopen weight model
+add a comment
+Raj N Chandra Shekhar
+December 2, 2026
+December 2, 2026
+Raj N Chandra Shekhar
+view all posts
+SUSE Announces Enterprise Virtualization Modernization Initiative in Collaboration with AWS and Kyndryl
+Jensen Huang Insists that Selling Chips to China will Ensure US Hegemony on AI Infra
+Top Reviews
+Video Widget
+gallery
+View stream on flickr
+subscribe to my newsletter!
+"Get all latest content delivered straight to your inbox."
+[mc4wp_form id="36"]
+You Might Also Like
+AIDaily NewsHardware
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+Staff Reporter
+22 hours ago
+December 5, 2026
+The battle between the Big Tech giants to corner a share in the ever-growing AI pie has been obvious for...
+AICybersecurityDaily News
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+Staff Reporter
+22 hours ago
+December 5, 2026
+OpenAI claimed that its most recent frontier model GPT-6 Astra had generated new results on a long standing open math...
+AIEditor’s PicksTop Stories
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+Raj N Chandra Shekhar
+22 hours ago
+December 5, 2026
+For someone that sells top-notch AI chips to the world and boasts about compute and inference, last week’s testimonies by...
+Daily NewsHardware
+Power, Renewables, and Storage Scale Behind India’s 2032 Datacentre Expansion
+CXOtoday News Desk
+2 days ago
+December 5, 2026
+India’s data-centre capacity could expand from about 2 gigawatts (GW) in 2025 to 14–16 GW by 2032, roughly seven to...
+Analysis
+Huang’s Hammering on The Hill Continues, So Does the Blame Game
+2 days ago
+It Takes Two to Tango! Anthropic, OpenAI Bring Back AI Safety After a Short Break
+5 days ago
+December 1, 2026
+Does Anyone Really Bother About Rating Agencies Anymore?
+1 week ago
+November 26, 2026
+Daily News
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+22 hours ago
+December 5, 2026
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+22 hours ago
+December 5, 2026
+Power, Renewables, and Storage Scale Behind India’s 2032 Datacentre Expansion
+2 days ago
+December 5, 2026
+Editor’s Picks
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+22 hours ago
+December 5, 2026
+Funny Side Up: Trump’s Life Lessons, Musk’s AI Fetish and Their Collective MAGA Moment
+1 week ago
+November 29, 2026
+Funny Side Up: Elon Musk’s Roasts, Signals from Outer Space and Swearing Toy Cats
+2 weeks ago
+November 21, 2026
+About CXOToday
+CXOtoday is a premier resource on the world of IT, relevant to key business decision makers. We offer IT perspective & news to the C-suite audience. We also provide business and technology news to those who evaluate, invest, and manage the IT infrastructure of organizations. CXOtoday has a well-networked and strong community that encourages discussions on what’s happening in the world of IT and its impact on businesses.
+find us on socials
+Useful Links
+About Trivone
+Contact
+Advertisement
+Privacy Policy
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech!
+Subscribe and get the best of CXOtoday every week, straight to your inbox.
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech!
+Thank you for Signing Up
+Subscribe and get the best of CXOtoday every week, straight to your inbox.
+Please correct the marked field(s) below.
+1,true,6,Contact Email,2
+1,false,1,First Name,2
+1,false,1,Last Name,2
+1,false,1,Company Name,2
+*
+I agree to the Privacy Policy
+Note: It is our responsibility to protect your privacy and we guarantee that your data will be
+completely confidential.
+Copyright © 2025 Trivone. All Rights Reserved.
+Cookie Consent
+We use cookies to improve your experience on our site. By using our site, you consent to cookies.
+PreferencesRejectAccept All
+Powered by (opens in a new window)
+This website uses cookies
+×
+Websites store cookies to enhance functionality and personalise your experience. You can manage your preferences, but blocking some cookies may impact site performance and services.
+Toggle EssentialEssential
+Essential cookies enable basic functions and are necessary for the proper function of the website.
+Name
+Description
+Duration
+Cookie Preferences
+This cookie is used to store the user's cookie consent preferences.
+30 days
+Toggle Google reCAPTCHAGoogle reCAPTCHA
+Google reCAPTCHA helps protect websites from spam and abuse by verifying user interactions through challenges.
+Name
+Description
+Duration
+_GRECAPTCHA
+Google reCAPTCHA sets a necessary cookie (_GRECAPTCHA) when executed for the purpose of providing its risk analysis.
+179 days
+Toggle StatisticsStatistics
+Statistics cookies collect information anonymously. This information helps us understand how visitors use our website.
+Toggle Google AnalyticsGoogle Analytics
+Google Analytics is a powerful tool that tracks and analyzes website traffic for informed marketing decisions.
+Service URL: policies.google.com (opens in a new window)
+Name
+Description
+Duration
+__utmx
+Used to determine whether a user is included in an A / B or Multivariate test.
+18 months
+_ga
+ID used to identify users
+2 years
+_gali
+Used by Google Analytics to determine which links on a page are being clicked
+30 seconds
+_ga_
+ID used to identify users
+2 years
+_gid
+ID used to identify users for 24 hours after last activity
+24 hours
+_gat
+Used to monitor number of Google Analytics server requests when using Google Tag Manager
+1 minute
+_gac_
+Contains information related to marketing campaigns of the user. These are shared with Google AdWords / Google Ads when the Google Ads and Google Analytics accounts are linked together.
+90 days
+__utma
+ID used to identify users and sessions
+2 years after last activity
+__utmt
+Used to monitor number of Google Analytics server requests
+10 minutes
+__utmb
+Used to distinguish new sessions and visits. This cookie is set when the GA.js javascript library is loaded and there is no existing __utmb cookie. The cookie is updated every time data is sent to the Google Analytics server.
+30 minutes after last activity
+__utmc
+Used only with old Urchin versions of Google Analytics and not with GA.js. Was used to distinguish between new sessions and visits at the end of a session.
+End of session (browser)
+__utmz
+Contains information about the traffic source or campaign that directed user to the website. The cookie is set when the GA.js javascript is loaded and updated when data is sent to the Google Anaytics server
+6 months after last activity
+__utmv
+Contains custom information set by the web developer via the _setCustomVar method in Google Analytics. This cookie is updated every time new data is sent to the Google Analytics server.
+2 years after last activity
+Toggle MarketingMarketing
+Marketing cookies are used to follow visitors to websites. The intention is to show ads that are relevant and engaging to the individual user.
+Toggle X (formerly Twitter) PixelX (formerly Twitter) Pixel
+X Pixel enables businesses to track user interactions and optimize ad performance on the X platform effectively.
+Service URL: x.com (opens in a new window)
+Name
+Description
+Duration
+guest_id
+This cookie is set by X to identify and track the website visitor. Registers if a users is signed in the X platform and collects information about ad preferences.
+2 years
+personalization_id
+Unique value with which users can be identified by X. Collected information is used to be personalize X services, including X trends, stories, ads and suggestions.
+2 years
+external_referer
+Our Website uses X buttons to allow our visitors to follow our promotional X feeds, and sometimes embed feeds on our Website.
+2 years
+Toggle Cookie PolicyCookie Policy
+You can find more information in our Privacy Policy and Privacy Policy.
+Accept AllCloseSave and Close
+Powered by (opens in a new window)

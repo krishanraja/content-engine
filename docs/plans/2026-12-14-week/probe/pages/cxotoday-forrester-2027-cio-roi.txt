@@ -1,0 +1,234 @@
+Over Half of All CIOs Will Miss AI ROI Targets as Adoption Scales: Forrester Report
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom
+Subscribe Newsletter
+Get all latest content delivered straight to your inbox.
+Join us on socials 
+News Corner
+Shweta Taneja Becomes First Indian to Win UNCA Global Prize for AI and Digital Innovation in New York
+17 hours ago
+Viasat Pushes for Predictable and Coordinated Spectrum Framework to Safeguard Long-Term Investments in Satellite Connectivity
+17 hours ago
+TwinCafe partners with Aspire For Her to bring AI-powered mentorship to over one million women across India
+2 days ago
+Sandisk’s Tokenomics 2030 Outlook: Global AI Token Generation Could Reach ~317 Billion per Second by 2030
+2 days ago
+3M expands its collaboration with AWS to scale enterprise AI
+2 days ago
+Indian Startups Must Capitalise on India’s Advantage in Physical AI and Develop Indigenous Robotics Technologies, Says S. Krishnan at TiEcon Delhi-NCR 2026
+2 days ago
+latest posts
+Shweta Taneja Becomes First Indian to Win UNCA Global Prize for AI and Digital Innovation in New York
+17 hours ago
+Viasat Pushes for Predictable and Coordinated Spectrum Framework to Safeguard Long-Term Investments in Satellite Connectivity
+17 hours ago
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+21 hours agoDecember 5, 2026
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+22 hours agoDecember 5, 2026
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+22 hours agoDecember 5, 2026 
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom 
+HomeAIOver Half of All CIOs Will Miss AI ROI Targets as Adoption Scales: Forrester Report
+ Nov. 30, 2026 at 4:32 pm
+AIDaily NewsResearch
+Over Half of All CIOs Will Miss AI ROI Targets as Adoption Scales: Forrester Report
+One in three large Indian enterprises will deploy AI-led migration factories as AI agents reshape digital services, financial decisions, and payments
+CXOtoday News Desk6 days agoNovember 30, 2026
+CIOs
+More than half of CIOs will fail to reach their AI-related ROI targets in 2027, even as organizations accelerate investment in AI infrastructure, agents, and modernization, according to Forrester’s predictions for India and beyond unveiled today. As AI adoption reaches mass scale, business and technology leaders will face increasing pressure to prove its value while controlling its cost, complexity, and autonomy.
+Under the theme “The pursuit and peril of control,” Forrester predicts a shift from AI experimentation to enterprise-wide execution in 2027. Leaders will need to prioritize measurable business outcomes, modern technology foundations, and governance as AI becomes embedded in operations and customer journeys and gains autonomy.
+Drawing on Forrester research into enterprise AI and evolving customer behavior, the predictions cover four interconnected areas: investment and ROI; modernization and technical debt; agentic AI and infrastructure; and the data, context, and governance required to scale AI safely.
+More than half of CIOs will not reach their AI-related ROI targets in 2027. As expectations for AI rise, technology leaders will face greater scrutiny over whether productivity improvements translate into measurable enterprise value. Forrester expects CIOs to move beyond adoption metrics and require clearer business outcomes, capacity-redeployment plans, and financial validation before scaling AI investments.
+Frontier models will handle less than a quarter of the tokens businesses buy. As organizations look to manage the economics of agentic AI, enterprises will increasingly reserve expensive frontier models for complex tasks while directing routine work toward cheaper models and more deterministic processes. This will make model routing and AI cost management increasingly important enterprise capabilities, the report said.
+It also noted that GPU rental prices will start trading on a regulated futures exchange, making access to AI compute a financial as well as a technical consideration. As AI compute becomes a larger and more volatile technology expense, enterprises will need greater visibility into changing compute costs, provider financial health, and capacity commitments.
+One in three large Indian enterprises will deploy AI-led migration factories by 2027, shifting the modernization constraint from code to architecture. These factories will use AI to accelerate application discovery, documentation, code conversion, testing, and other modernization tasks. However, there is a catch: Faster migration can carry outdated processes, integrations, and technology constraints into a new environment unless enterprises address the architectural decisions behind the code.
+One in four large Indian enterprises will expose customer and employee services to third-party AI agents by 2027, allowing those agents to interact directly with enterprise services on behalf of customers and employees. Technology investment will shift from fixed interfaces toward agent-ready APIs. The central question will be how much control those agents should have, requiring enterprises to rethink identity, consent, authority, integration, and security, the report noted.
+One in four CIOs will create an agent operating model office. As AI agents spread across business units and technology platforms, existing governance structures will struggle to own the entire human-agent operating model. Dedicated agent operating model functions will emerge to establish clearer ownership, decision rights, autonomy levels, escalation mechanisms, oversight, and accountability.
+Governance limits will derail flagship AI initiatives in at least three large enterprises. The failure will not necessarily stem from a lack of responsible AI policies, but from organizations’ inability to enforce those policies as AI shifts from generating outputs to taking actions. Technology leaders will need to translate governance principles into runtime controls governing what agents can access, decide, and execute.
+AI will mediate half of financial discovery and guidance journeys. AI will increasingly influence how customers research, compare, and evaluate financial products before they reach a financial institution’s own channels. Financial-services firms will need to ensure their offerings remain discoverable, understandable, and trustworthy when AI increasingly sits between the customer and the provider.
+AI agents will move from recommending purchases to executing payments under bounded customer mandates. Instead of customers initiating and confirming every transaction, AI agents will increasingly operate within customer-defined objectives and limits. Banks and payment providers will need mechanisms to verify the agent, its authority, and whether an individual transaction complies with the customer’s mandate.
+Five large insurers will generate at least 10% of new business through third-party AI assistants. AI assistants will increasingly influence how consumers discover, understand, compare, and ultimately buy insurance. Insurers will need to make their product information understandable to AI systems while ensuring that AI-originated business remains accurate, compliant, attributable, and valuable, the report said.
+“In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value,” said Ashutosh Sharma, VP and principal analyst at Forrester. “Leaders have been facing great pressure to prove that AI investments are creating real business outcomes, not simply saving time or increasing usage. In 2027 they will execute plans to achieve those business outcomes by making organizational changes across people, processes and technology.
+For Indian enterprises, this means putting stronger operating models around AI, modernizing the architecture and data foundations that agents depend on, and ensuring that governance can be enforced as AI systems gain greater autonomy. The organizations that succeed will be those that can balance AI’s speed and potential with clear accountability, financial discipline, and customer trust,” Sharma said.
+Tags :AICIOs
+add a comment
+CXOtoday News DeskNovember 30, 2026November 30, 2026
+CEOs Pivot From AI Adoption to ROI Amid Cyber Risks and Skills Gaps: KPMG
+GoTo Announces Plans for LogMeIn Rescue’s India Data Residency at 2026 Partner Roundtable Event 
+Top Reviews
+Video Widget 
+gallery 
+ View stream on flickr
+subscribe to my newsletter!
+"Get all latest content delivered straight to your inbox."
+ [mc4wp_form id="36"] 
+You Might Also Like
+AIDaily NewsHardware
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+Staff Reporter21 hours agoDecember 5, 2026
+The battle between the Big Tech giants to corner a share in the ever-growing AI pie has been obvious for...
+AICybersecurityDaily News
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+Staff Reporter22 hours agoDecember 5, 2026
+OpenAI claimed that its most recent frontier model GPT-6 Astra had generated new results on a long standing open math...
+AIEditor’s PicksTop Stories
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+Raj N Chandra Shekhar22 hours agoDecember 5, 2026
+For someone that sells top-notch AI chips to the world and boasts about compute and inference, last week’s testimonies by...
+Daily NewsHardware
+Power, Renewables, and Storage Scale Behind India’s 2032 Datacentre Expansion
+CXOtoday News Desk2 days agoDecember 5, 2026
+India’s data-centre capacity could expand from about 2 gigawatts (GW) in 2025 to 14–16 GW by 2032, roughly seven to...
+Analysis
+Huang’s Hammering on The Hill Continues, So Does the Blame Game
+2 days ago
+It Takes Two to Tango! Anthropic, OpenAI Bring Back AI Safety After a Short Break
+5 days agoDecember 1, 2026
+Does Anyone Really Bother About Rating Agencies Anymore?
+1 week agoNovember 26, 2026
+Daily News
+Amazon’s New Inference Chip Trainium3SR Takes Aim at Google’s Growing TPU Influence
+21 hours agoDecember 5, 2026
+AI Could be Changing the Math Behind Encryption before Quantum Computing Arrives
+22 hours agoDecember 5, 2026
+Power, Renewables, and Storage Scale Behind India’s 2032 Datacentre Expansion
+2 days agoDecember 5, 2026
+Editor’s Picks
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+22 hours agoDecember 5, 2026
+Funny Side Up: Trump’s Life Lessons, Musk’s AI Fetish and Their Collective MAGA Moment
+1 week agoNovember 29, 2026
+Funny Side Up: Elon Musk’s Roasts, Signals from Outer Space and Swearing Toy Cats
+2 weeks agoNovember 21, 2026
+About CXOToday
+CXOtoday is a premier resource on the world of IT, relevant to key business decision makers. We offer IT perspective & news to the C-suite audience. We also provide business and technology news to those who evaluate, invest, and manage the IT infrastructure of organizations. CXOtoday has a well-networked and strong community that encourages discussions on what’s happening in the world of IT and its impact on businesses.
+find us on socials 
+Useful Links
+About Trivone
+Contact
+Advertisement
+Privacy Policy
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech! 
+Subscribe and get the best of CXOtoday every week, straight to your inbox.
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech!
+   Thank you for Signing Up
+ Subscribe and get the best of CXOtoday every week, straight to your inbox.
+   Please correct the marked field(s) below.
+ 1,true,6,Contact Email,2
+ 1,false,1,First Name,2
+ 1,false,1,Last Name,2
+ 1,false,1,Company Name,2
+ *
+ I agree to the Privacy Policy   
+ Note: It is our responsibility to protect your privacy and we guarantee that your data will be
+ completely confidential.
+Copyright © 2025 Trivone. All Rights Reserved.
+Cookie Consent
+We use cookies to improve your experience on our site. By using our site, you consent to cookies.
+PreferencesRejectAccept All
+Powered by (opens in a new window)
+This website uses cookies
+×
+Websites store cookies to enhance functionality and personalise your experience. You can manage your preferences, but blocking some cookies may impact site performance and services.
+Toggle EssentialEssential
+Essential cookies enable basic functions and are necessary for the proper function of the website.
+Name
+Description
+Duration
+Cookie Preferences
+This cookie is used to store the user's cookie consent preferences.
+30 days
+Toggle Google reCAPTCHAGoogle reCAPTCHA
+Google reCAPTCHA helps protect websites from spam and abuse by verifying user interactions through challenges.
+Name
+Description
+Duration
+_GRECAPTCHA
+Google reCAPTCHA sets a necessary cookie (_GRECAPTCHA) when executed for the purpose of providing its risk analysis.
+179 days
+Toggle StatisticsStatistics
+Statistics cookies collect information anonymously. This information helps us understand how visitors use our website.
+Toggle Google AnalyticsGoogle Analytics
+Google Analytics is a powerful tool that tracks and analyzes website traffic for informed marketing decisions.
+Service URL: policies.google.com (opens in a new window)
+Name
+Description
+Duration
+__utmx
+Used to determine whether a user is included in an A / B or Multivariate test.
+18 months
+_ga
+ID used to identify users
+2 years
+_gali
+Used by Google Analytics to determine which links on a page are being clicked
+30 seconds
+_ga_
+ID used to identify users
+2 years
+_gid
+ID used to identify users for 24 hours after last activity
+24 hours
+_gat
+Used to monitor number of Google Analytics server requests when using Google Tag Manager
+1 minute
+_gac_
+Contains information related to marketing campaigns of the user. These are shared with Google AdWords / Google Ads when the Google Ads and Google Analytics accounts are linked together.
+90 days
+__utma
+ID used to identify users and sessions
+2 years after last activity
+__utmt
+Used to monitor number of Google Analytics server requests
+10 minutes
+__utmb
+Used to distinguish new sessions and visits. This cookie is set when the GA.js javascript library is loaded and there is no existing __utmb cookie. The cookie is updated every time data is sent to the Google Analytics server.
+30 minutes after last activity
+__utmc
+Used only with old Urchin versions of Google Analytics and not with GA.js. Was used to distinguish between new sessions and visits at the end of a session.
+End of session (browser)
+__utmz
+Contains information about the traffic source or campaign that directed user to the website. The cookie is set when the GA.js javascript is loaded and updated when data is sent to the Google Anaytics server
+6 months after last activity
+__utmv
+Contains custom information set by the web developer via the _setCustomVar method in Google Analytics. This cookie is updated every time new data is sent to the Google Analytics server.
+2 years after last activity
+Toggle MarketingMarketing
+Marketing cookies are used to follow visitors to websites. The intention is to show ads that are relevant and engaging to the individual user.
+Toggle X (formerly Twitter) PixelX (formerly Twitter) Pixel
+X Pixel enables businesses to track user interactions and optimize ad performance on the X platform effectively.
+Service URL: x.com (opens in a new window)
+Name
+Description
+Duration
+guest_id
+This cookie is set by X to identify and track the website visitor. Registers if a users is signed in the X platform and collects information about ad preferences.
+2 years
+personalization_id
+Unique value with which users can be identified by X. Collected information is used to be personalize X services, including X trends, stories, ads and suggestions.
+2 years
+external_referer
+Our Website uses X buttons to allow our visitors to follow our promotional X feeds, and sometimes embed feeds on our Website.
+2 years
+Toggle Cookie PolicyCookie Policy
+You can find more information in our Privacy Policy and Privacy Policy.
+Accept AllCloseSave and Close
+Powered by (opens in a new window)

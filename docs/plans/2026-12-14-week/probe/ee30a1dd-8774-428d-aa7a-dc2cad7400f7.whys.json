@@ -1,0 +1,64 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did CoreWeave, Nebius and Nvidia shares fall on 4 December 2026 after a report that OpenAI's revenue had stalled about 20% below its own target?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did a report about a private company's revenue move the shares of the companies that sell it chips and computing?",
+      "answer": "The chip and data-centre build-out rests on the expectation that labs like OpenAI will pay for it from revenue. OpenAI has signed up for about $750 billion of computing through the end of the decade, so slower OpenAI growth reads as less demand for the hardware behind those data centres.",
+      "evidence": [
+        {"url": "https://qz.com/how-openai-revenue-targets-spending-and-doubts-built-up-in-a-timeline", "domain": "qz.com", "date": "2026-12-04", "quote": "According to Bloomberg, AI spending depends on the expectation that frontier labs will turn their technology into lasting revenue, and slower growth would cut demand for the hardware behind data centers."},
+        {"url": "https://www.trendingtopics.eu/openai-misses-revenue-target-ai-stocks/", "domain": "trendingtopics.eu", "date": "2026-12-04", "quote": "The boom in chips and data centers assumes that A.I. developers like OpenAI will eventually cover those investments with revenue."},
+        {"url": "https://beinsure.com/news/openai-falls-20-short-of-revenue-target/", "domain": "beinsure.com", "date": "2026-12-04", "quote": "OpenAI has entered into approximately $750 bn in computing commitments through the end of the decade, covering infrastructure required for AI model training and commercial inference."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Not every fall that day traces to OpenAI. CNBC ties Nvidia's 7.81% drop to its planned filing delay: \"Nvidia fell 7.81%, after reports that the embattled chip giant planned to delay its 10-Q filing.\" The Boston Report also notes a crypto sell-off and a pending jobs report the same morning. Searched all seven readable sources."},
+      "mechanism_type": "the money: supplier revenue depends on a customer's compute commitments",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would two flat months of OpenAI revenue put those computing commitments in doubt?",
+      "answer": "OpenAI does not yet earn enough to pay its own way. Its third-quarter operating loss, about $10.9 billion, was larger than its quarterly revenue of about $10 billion, so paying for contracted computing leans on revenue growing and on outside money.",
+      "evidence": [
+        {"url": "https://beinsure.com/news/openai-falls-20-short-of-revenue-target/", "domain": "beinsure.com", "date": "2026-12-04", "quote": "Nevertheless, operating losses continued to exceed quarterly revenue."},
+        {"url": "https://www.trendingtopics.eu/openai-misses-revenue-target-ai-stocks/", "domain": "trendingtopics.eu", "date": "2026-12-04", "quote": "OpenAI reported an adjusted operating loss of $10.9 billion (about €9.3 billion) for the third quarter, Anthropic $567 million (about €485 million)."},
+        {"url": "https://www.trendingtopics.eu/openai-misses-revenue-target-ai-stocks/", "domain": "trendingtopics.eu", "date": "2026-12-04", "quote": "Sarah Friar, the chief financial officer, has reportedly warned colleagues that OpenAI might not be able to honor future computing contracts if revenue does not grow fast enough."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "OpenAI disputes the reading of the trend. CNBC: \"But the company believes broader trend lines remain strong amid growing consumer monetization, a source familiar with the situation told CNBC, who cautioned that internal targets may be volatile.\" Trending Topics notes the quarter does not close until the end of December. The loss figure also differs: OODA Loop gives \"approximately $13.5 billion in Q3 operating losses\". And the revenue figure is OpenAI's own run-rate measure, active subscriptions plus a year's extrapolation of recent usage, not booked sales. Searched all seven readable sources."},
+      "mechanism_type": "the money: operating losses larger than revenue, funded from outside",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is outside money not simply covering the gap?",
+      "answer": "Investors are putting in less than OpenAI asked for. In the same week, OpenAI cut its fundraising target from $30 billion at a valuation of at least $1.4 trillion to up to $20 billion at $1.25 trillion.",
+      "evidence": [
+        {"url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html", "domain": "cnbc.com", "date": "2026-12-04", "quote": "OpenAI cut its latest fundraising target to up to $20 billion at a $1.25 trillion valuation, down from $30 billion of at least $1.4 trillion, the Financial Times reported on Tuesday, amid investor anxiety about AI spending and returns."},
+        {"url": "https://qz.com/openai-year-end-revenue-target-gpt-6-2-120426", "domain": "qz.com", "date": "2026-12-04", "quote": "OpenAI also scaled down its newest fundraising effort and trimmed the valuation it was seeking."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "OpenAI is not short of cash today. Quartz: \"The company said its balance sheet held more than $130 billion at the close of the third quarter.\" OODA Loop says it had already secured \"an $11 billion first tranche\" of the smaller round. Searched all seven readable sources."},
+      "mechanism_type": "the money: private funding round size and valuation",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did investors offer less?",
+      "answer": "The sources offer reasons but none quotes an investor giving one. Trending Topics links the hold-back to the stalled revenue; OODA Loop to Anthropic's November listing drawing institutional money; CNBC, citing the Financial Times, to anxiety about AI spending and returns.",
+      "evidence": [
+        {"url": "https://www.trendingtopics.eu/openai-misses-revenue-target-ai-stocks/", "domain": "trendingtopics.eu", "date": "2026-12-04", "quote": "The stalled revenue now helps explain why investors are holding back."},
+        {"url": "https://oodaloop.com/briefs/technology/openai-falls-short-of-q4-revenue-targets/", "domain": "oodaloop.com", "date": "2026-12-04", "quote": "Investors have grown increasingly cautious over OpenAI’s heavy cash burn projected at roughly $45 billion across 2026, including approximately $13.5 billion in Q3 operating losses compared with Anthropic’s $567 million operating loss in the same period alongside mixed reception to recent model releases such as GPT-6.2."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The timing cuts against the revenue explanation alone: the round was reported cut on Tuesday, before the Journal's revenue report late Thursday, although OpenAI had told investors in October of a $50 billion run rate below the widely reported $68 to $70 billion. Searched all seven readable sources; the WSJ original is paywalled."},
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The fall in supplier shares follows a chain the sources lay out: suppliers sell into about $750 billion of OpenAI computing commitments, OpenAI's operating losses exceed its revenue, and its latest round was cut from $30 billion to $20 billion. Why investors pulled back is reported but not said by any investor, and why spending stalled after GPT-6.2 rests on single-site accounts (harsh early reviews, a billing fix, rivals). The flat stretch also began at the end of September, seven weeks before GPT-6.2 launched on 17 November.",
+    "open_question": "If OpenAI's revenue was already flat from the end of September, well before GPT-6.2 launched, what held it there?"
+  }
+}

@@ -1,0 +1,181 @@
+{
+ "week": "2026-12-14",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-pangram",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-aiclicks",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tokencaps",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-superstars",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-agentdebate",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplmichael",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplhuang",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplrobot",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplmoney",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-trustcalibrate",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-modelrouting",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-openmodels",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-borrowedskill",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-kreamotion",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplkurt",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpldicaprio",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplklopp",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplmourinho",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-makers",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-services",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-money",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-science",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

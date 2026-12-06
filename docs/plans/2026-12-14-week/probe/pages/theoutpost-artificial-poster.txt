@@ -1,0 +1,286 @@
+Neon's 'Artificial' poster fakes AI slop on purpose
+menu
+search
+Search Stories & Topic
+search
+Technology
+Business
+Startups
+Science
+Analysis
+More
+Tools
+search
+Search Stories & Topic
+Neon's 'Artificial' poster looks like AI slop. That was the point
+21 Nov 2026, 12:09 PM UTC
+2
+Sources
+2
+Sources
+[
+1
+]
+Fast Company
+The movie poster for the Sam Altman movie looks like AI slop. It's actually brilliant marketing
+'Artificial,' Luca Guadagnino's forthcoming film, features Andrew Garfield as the OpenAI CEO. For the poster, humans took a job away from AI for a change.
+
+The official movie poster for Artificial, Luca Guadagnino's upcoming film about OpenAI, looks like AI slop, only it was drawn by human
+[
+2
+]
+Creative Bloq
+This movie poster is one big AI slop Easter egg hunt
+Nowadays, AI slop posters are no rarity in the movie world, so when I saw the design for Luca Guadagnino's latest film, Artificial, I rolled my eyes and continued scrolling. Little did I know that was the exact reaction the director wanted.
+
+Had I been a little more observant, I'd have spotted the
+Share
+Share
+Linkedin
+Twitter
+Facebook
+Whatsapp
+Copy Link
+Neon this week released the official poster for "Artificial," Luca Guadagnino's upcoming film about OpenAI, in which Andrew Garfield plays Sam Altman
+1
+1
+. It looks exactly like bad AI art, and that is the design
+1
+1
+2
+2
+.
+Source:
+Fast Company
+The flaws are the point
+The oddities observers spotted: Garfield's face looks uncanny, the Golden Gate Bridge appears underwater, a Pinocchio-like face surfaces from a distorted tree, and branches morph into snakes
+1
+1
+. There is also a plane flying upside-down
+2
+2
+. As one commenter put it, "The longer you look at this the more insane it gets"
+2
+2
+.
+Source:
+Creative Bloq
+Every flaw is a deliberate imitation of how AI-generated images fail, which is the core of the whole campaign
+1
+1
+2
+2
+.
+The reveal
+The gambit worked too well at first. Some users suspected the poster was AI-generated within hours of its release
+1
+1
+. Neon's answer was not a statement but evidence. Hours after the rollout, the studio posted a behind-the-scenes video on X showing illustrator Mike Thompson drawing the scene by hand, credited alongside creative studio Gravillis
+1
+1
+. The caption read "Art made by humans"
+1
+1
+. Filming the process, rather than just claiming it, is what made the move land
+1
+1
+.
+The disclosure was also on the poster itself. Small text in the bottom right corner reads "Artwork made by Humans", though the Creative Bloq writer says he initially missed it
+2
+2
+.
+After the reveal, reaction on X flipped. Commenters called the campaign a masterpiece and praised Neon for filming the artists at work, with one calling it simply "Poster of the year"
+1
+1
+2
+2
+.
+Related Stories
+Amazon's MGM Studios Fast-Tracks Movie on OpenAI's 2023 Boardroom Drama
+The Devil Wears Prada 2 meme mistaken for AI was actually painted by a human artist
+AI-Generated Film 'Gods Don't Give Gifts' Gets MPA Rating, Eyes Oscar Nomination
+Amazon drops OpenAI movie after $50 billion investment raises conflict of interest concerns
+A growing playbook, with a catch
+Neon is not the first brand to film proof of human authorship, per Fast Company's examples
+1
+1
+. In August, Apple released a behind-the-scenes video for its claymation Mac Mini ad, and Prada included artist sketches in its animated holiday campaign
+1
+1
+. One writer there says AI-slop-style posters are no longer rare in movie marketing, pointing to The Devil Wears Prada 2's similarly slop-styled poster and a wider fan-made poster trend
+2
+2
+.
+There are limits. Fast Company's take is that the tactic only works for craft-forward ads built on labor-intensive handwork, where the visible effort is the signal
+1
+1
+. And the irony runs deep in this case, since a film about the AI boom is being marketed through art that pretends to be fake
+1
+1
+.
+Not everyone is cheering the norm the campaign feeds. One commenter argued the trend now forces human artists to prove their work is genuinely theirs
+1
+1
+. One commenter put the unease plainly: "Thank you for filming their processes and including the views of the artists in a world where what we see can be compromised or untrue"
+1
+1
+.
+References
+Summarized by
+Navi
+[
+1
+]
+Fast Company
+|
+The movie poster for the Sam Altman movie looks like AI slop. It's actually brilliant marketing
+[
+2
+]
+Creative Bloq
+|
+This movie poster is one big AI slop Easter egg hunt
+Related Stories
+Amazon's MGM Studios Fast-Tracks Movie on OpenAI's 2023 Boardroom Drama
+04 Jun 2025
+•
+Entertainment and Society
+The Devil Wears Prada 2 meme mistaken for AI was actually painted by a human artist
+04 May 2026
+•
+Entertainment and Society
+AI-Generated Film 'Gods Don't Give Gifts' Gets MPA Rating, Eyes Oscar Nomination
+08 Oct 2026
+•
+Entertainment and Society
+Recent Highlights
+1
+Under oath, Huang says computers with Nvidia chips are being smuggled
+Policy and Regulation
+2
+Reviewers say Anthropic's encryption finding is real but unusable
+Technology
+3
+Britain's hardest AI hacking test fell in five hours, on its very first use
+Technology
+Recent Highlights
+1
+Under oath, Huang says computers with Nvidia chips are being smuggled
+2
+Reviewers say Anthropic's encryption finding is real but unusable
+3
+Britain's hardest AI hacking test fell in five hours, on its very first use
+Today's Top Stories
+Nvidia CEO said 'I do not recall' 138 times. Congress just released the transcript.
+House lawmakers released Jensen Huang's closed-door testimony. The tally of non-answers is driving an export-control push and a split with Trump.
+21 Sources
+Policy and Regulation
+22 hrs ago
+OpenAI and Anthropic say their AI found weaknesses in internet encryption
+OpenAI and Anthropic confirmed their AI models found weaknesses in internet cryptography. Both labs are accelerating their move to post-quantum encryption, but neither will name the affected algorithms.
+18 Sources
+Technology
+6 hrs ago
+Alibaba's Qwen ships a small open model that mostly backs up its big claims
+Alibaba's Qwen team has released its first open-weight fourth-generation model, under the permissive Apache 2.0 license. Independent scores back the efficiency claim.
+3 Sources
+Technology
+22 hrs ago
+MI6 chief warns AI's peril is real and calls for global controls
+Britain's spy chief Blaise Metreweli warned of AI-driven cyber disruption at the Doha Forum, as the UK prepares to push a global AI agreement next year.
+18 Sources
+Policy and Regulation
+14 hrs ago
+Organisation
+arrow_forward
+OpenAI
+Google
+Anthropic
+Microsoft
+Meta
+Nvidia
+Apple
+People
+arrow_forward
+Sam Altman
+Jensen Huang
+Elon Musk
+Sundar Pichai
+Satya Nadella
+Mark zuckerberg
+Dario Amodei
+Product
+arrow_forward
+ChatGPT
+Gemini
+Claude
+Copilot
+Grok
+DeepSeek
+Android
+LLM Model
+arrow_forward
+GPT
+Claude
+Gemini
+Llama
+Grok
+DeepSeek
+NanoBanana
+Event
+arrow_forward
+Google I/O
+WWDC
+Microsoft Build
+NVIDIA GTC
+MWC
+NeurIPS
+CES
+Concept
+arrow_forward
+Agentic AI
+LLMs
+AGI
+AI safety
+RAG
+Vibe Coding
+AI regulation
+Industry
+arrow_forward
+FinTech
+Robotics
+Cybersecurity
+Gaming
+Legal
+Media
+AI learning
+Geo
+arrow_forward
+United States
+China
+Europe
+India
+United Kingdom
+Japan
+Middle East
+Don’t drown in AI news. We cut through the noise - filtering, ranking and summarizing the most important AI news, breakthroughs and research daily. Follow topics that matter to you and stay ahead.
+Explore
+Top Stories
+Podcasts
+Newsletter
+Blog
+Archives
+About us
+News Categories
+Technology
+Business
+Policy
+Startups
+Health
+Science
+Entertainment
+© 2026 TheOutpost.AI All rights reserved
+Terms
+Privacy
+Content
+Contact Us

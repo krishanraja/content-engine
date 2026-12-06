@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are large companies capping how much their staff can spend on AI tools?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did these companies put limits on staff AI spending?",
+      "answer": "Because staff were using AI tools so heavily that spending on tokens ran past what the companies had budgeted. Uber used up its year's AI budget by the end of April, and HPE's Hybrid Cloud division passed its quarterly budget in the first month.",
+      "evidence": [
+        {
+          "url": "https://www.404media.co/accenture-tells-employees-they-can-now-spend-only-29-on-claude-per-month/",
+          "domain": "404media.co",
+          "date": "2026-10-15",
+          "quote": "companies have spent heavily on AI tools, and are now discovering that many users are burning or “chewing” through AI tokens at a rapid clip. In response, many companies have curbed their employees’ AI use."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "Uber, for example, exhausted its 2026 AI budget by the end of April."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "in the first month of Q1, we have already exceeded the budget for Q1"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Not every response is a flat cap. The Register says Accenture \"now requires extra consumption to be tied to project budgets\", and HPE's Cheri Williams said cutting people off \"is not the intent of what we want to do\". The Forbes and Bloomberg pages on Uber and Walmart could not be read (403), so their own accounts were not checked."
+      },
+      "mechanism_type": "money: a fixed AI budget against variable spending",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did spending run past the budgets?",
+      "answer": "Cost rises with every prompt, and usage per person turned out far higher than planned. Some Accenture staff were spending up to $1,000 a month on Claude, against the new $29 limit; at HPE, many users keep asking more questions and putting in more prompts.",
+      "evidence": [
+        {
+          "url": "https://www.404media.co/accenture-tells-employees-they-can-now-spend-only-29-on-claude-per-month/",
+          "domain": "404media.co",
+          "date": "2026-10-15",
+          "quote": "Employees subject to the cap, some of whom had been spending as much as $1,000 monthly, are scrambling to find ways to make sure they can keep spending as much as they already are."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "there's that many users – people like myself – out there asking more questions, putting more prompts in, trying to get a better email or a better deck or whatever."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found, within the two readable pages; neither page gives a company's budget figure (Williams declined to disclose HPE's), so the size of the overrun in money is not shown."
+      },
+      "mechanism_type": "pricing model: usage billed per token",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why was usage so much higher than the budget assumed?",
+      "answer": "The one readable insider account points to use that was spread out, unco-ordinated and still largely experimental, while the company was pushing work towards AI agents. HPE's Williams says the spending was not aligned and much experimentation used many tokens without much value.",
+      "evidence": [
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "\"So we're spending a lot of tokens, but none of it is all coordinated and aligned,\" she added."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "We still have a lot of experimentation going on, resulting in perhaps spending a lot of tokens but not getting a lot of value."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "This rests on one HPE executive at one company. 404 Media's readable text gives no cause beyond heavy use, and the rest of its article is behind a paywall. HPE also says it measures value \"through shorter development and testing cycles and faster defect resolution\"."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does more token spending not turn into matching value?",
+      "answer": "Williams says the token price is not the real cost: when a model's output is wrong, people have to check it and run it again, so the cost of the finished outcome is much higher than the tokens alone. Nothing read says how these budgets were first sized.",
+      "evidence": [
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "when it's incorrect, you have to have humans go and check that, and now the cost for the outcome is a lot more, multiple humans are involved in checking that and rerunning it and rerunning it."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source on one site says this, and it is an opinion from a vendor that sells a cost-routing tool (\"Intelligent Model Routing\"). No other readable page addresses value against spend."
+      },
+      "mechanism_type": "cost model: cost per outcome, including human checking",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Two readable sources agree that staff use of AI tools ran faster than the budgets set for it, because the cost grows with every prompt and some people spend many times the planned amount. Below that, only one HPE executive explains why: unco-ordinated, experimental use, and wrong output that people must check and rerun.",
+    "open_question": "If a company cannot yet say what a month of one employee's AI use is worth, what number should its limit be set against?"
+  }
+}

@@ -1,0 +1,42 @@
+URL: https://qz.com/openai-year-end-revenue-target-gpt-6-2-120426
+Published: 2026-12-04T12:15:37.414Z
+
+OpenAI is missing its year-end revenue target after GPT-6.2 debut
+
+New from Quartz: AI needs more power, faster than America has ever built it.Listen
+
+A.I.
+OpenAI is missing its year-end revenue target as its latest AI model disappoints
+OpenAI ended November with $50 billion in annualized revenue, close to 20% below its internal outlook for the fourth quarter
+
+By Cris Tolomia·2 min read·Updated December 4, 2026
+Add QZ to Google
+
+NurPhoto / Getty Images
+
+OpenAI is running short of its own revenue goals for the last three months of the year after GPT-6.2, its newest model, got a tepid reception at launch, according to The Wall Street Journal.
+
+The ChatGPT maker closed November with $50 billion in annualized revenue, nearly 20% short of what it had projected internally for the quarter and roughly flat from two months before, according to The Wall Street Journal, citing unnamed sources. OpenAI's annualized figure adds up revenue from subscriptions that are currently active and a full-year extrapolation of how customers have recently been using its products.
+
+Sales growth picked up pace during the third quarter. In the two months after, consumer and enterprise users boosted their outlays by less than OpenAI had anticipated, according to The Wall Street Journal.
+
+Chip stocks and neocloud stocks fell in premarket trading on Friday. CoreWeave stock was down 7.5%, Nebius stock was down 7% and Iren stock was down 6%. Arm stock fell 7.3%, AMD $AMD stock fell 5.7% and Nvidia $NVDA stock fell 4%. Nasdaq $NDAQ futures were down 2.6%, and S&P 500 futures were down 1.3%.
+
+An OpenAI spokesman said in a statement that the company has only just begun to tap what the technology can deliver commercially, according to The Wall Street Journal. The spokesman pointed to the company's advertising business and to cybersecurity opportunities.
+
+ChatGPT advertising recently reached $3 billion in annualized revenue, the company said. Ads in ChatGPT launched in February and reached $1 billion on an annualized basis in 200 days or fewer, according to CNBC. OpenAI also plans to release models tailored for fields like cybersecurity and to extend advertising to a broader audience.
+
+Chief Financial Officer Sarah Friar said in a November interview that OpenAI wrapped up the third quarter with annualized revenue of nearly $50 billion, according to The Wall Street Journal.
+
+OpenAI has lined up computing agreements totaling about $750 billion that extend to the close of the decade, according to The Wall Street Journal. The company said its balance sheet held more than $130 billion at the close of the third quarter. OpenAI also scaled down its newest fundraising effort and trimmed the valuation it was seeking. The financing valued the company at $1.25 trillion.
+
+OpenAI had told investors in October that it expected annualized revenue of $70 billion or more by the end of 2026, up from about $50 billion at the end of September. At the time, the company was discussing a roughly $30 billion round at a valuation above $1.4 trillion.
+
+OpenAI filed its IPO prospectus confidentially in June and is targeting a 2027 listing.
+
+Daily Brief
+The essential business news, delivered fresh every morning.
+Join 500,000+ readers who start their day with Quartz.Sign me up
+By subscribing, you agree to our Terms of Service and Privacy Policy.
+
+RelatedA.I.Jensen Huang said 'I do not recall' 138 times in closed House hearingA.I.Nvidia is delaying its quarterly SEC filing over internal control failuresCybersecurityTexas environmental watchdog's cyber outage threatens to stall AI data center permitsMarketsNasdaq and NYSE Arca are adding overnight trading sessions starting SundayMarketsSEC charges Freedom Holding and its CEO with fraud over fake U.S. IPO claims

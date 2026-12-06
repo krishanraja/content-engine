@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Salesforce report no Agentforce annual recurring revenue in its third-quarter results, after saying in August it exceeded $1.5 billion?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do the third-quarter results speak about AI in Agentic Work Units rather than annual recurring revenue?",
+      "answer": "The release swaps a revenue measure for usage measures. It gives no ARR line at all, and reports 7.2 billion Agentic Work Units on a definition widened to take in the acquired Fin and Qualified agents, with earlier quarters recast, which Salesforce says reflects its evolving product strategy.",
+      "evidence": [
+        {
+          "url": "https://www.salesforce.com/news/?p=97278",
+          "domain": "salesforce.com",
+          "date": "2026-12-02",
+          "quote": "15.2 billion Agentic Work Units (“AWUs”) delivered to date across the Salesforce Platform, with 7.2 billion in Q3, which now includes our latest Agents, Fin and Qualified"
+        },
+        {
+          "url": "https://investingnews.com/salesforce-delivers-record-third-quarter-fiscal-2027-results/",
+          "domain": "investingnews.com",
+          "date": "2026-12-02",
+          "quote": "Effective in the third quarter of fiscal 2027, to reflect its evolving product strategy, the Company has included the AWU activity associated with certain fiscal 2027 acquisitions in its reported AWU metrics."
+        },
+        {
+          "url": "https://beinsure.com/news/salesforce-q3-fy2027-revenue-rises/",
+          "domain": "beinsure.com",
+          "date": "2026-12-02",
+          "quote": "The reported metric now incorporates activity from the company’s latest AI agents, Fin and Qualified."
+        },
+        {
+          "url": "https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/",
+          "domain": "fourweekmba.com",
+          "date": "2026-12-02",
+          "quote": "A search of the third-quarter release text for “ARR” and “annual recurring” returns no results, by our check. The release does not say why."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "ARR did not vanish from the conversation: on the 2 December call Robin Washington said \"Our top AI customers have more than doubled their ARR uplift since Agentforce launched\", per FourWeekMBA's reading of Investing.com's transcript (fourweekmba.com). The transcript itself was not read."
+      },
+      "mechanism_type": "disclosure: which metric the company chooses to publish and how it is defined",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a separate Agentforce revenue line be harder to draw now?",
+      "answer": "AI is being folded into the seat. The new editions bundle native AI, Max gives more than Agentforce 1 at the same price with free upgrades, personal agents act inside seat allowances at no extra charge, and Agentforce ARR had already been widened in August to count Slackbot and Headless 360. No source says this is why ARR was dropped.",
+      "evidence": [
+        {
+          "url": "https://www.salesforce.com/news/stories/fy27-q3-highlights/",
+          "domain": "salesforce.com",
+          "date": "2026-12-02",
+          "quote": "Every edition bundles native AI, Slack, embedded agentic analytics, data security, and a Premier Success Plan, consolidating what previously required piecing together multiple SKUs."
+        },
+        {
+          "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
+          "domain": "salesforce.com",
+          "date": "2026-12-02",
+          "quote": "When one of your people uses Claude, Microsoft Copilot, ChatGPT or an agent to do their own work in Salesforce, acting as themselves, that’s part of what you already bought."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm",
+          "domain": "sec.gov",
+          "date": "2026-08-26",
+          "quote": "Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The August definition already counted bundled \"generative AI products and features\" and Headless 360 inside ARR, and Salesforce still published the figure then (sec.gov, Q2 release), so bundling alone did not stop it reporting ARR before."
+      },
+      "mechanism_type": "pricing and packaging: AI bundled into higher-priced seat editions",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does that leave the AI money harder to see in the results?",
+      "answer": "With a flat headcount, Salesforce earns more from AI two ways: customers move to pricier editions, and enterprise agents will pay per action in Flex Credits, at $0.01 or $0.10. Premium editions rose from 4.4% to 5.7% of licences; Flex Credit use rose nearly 150%, but Salesforce did not say what revenue those credits brought.",
+      "evidence": [
+        {
+          "url": "https://futurumgroup.com/?p=99566",
+          "domain": "futurumgroup.com",
+          "date": "2026-12-03",
+          "quote": "Employees can move to a higher-priced edition, and businesses can buy credits for work that agents perform across teams. Flex Credit consumption rose nearly 150% from the prior quarter, but Salesforce did not disclose how much revenue those credits generated."
+        },
+        {
+          "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
+          "domain": "salesforce.com",
+          "date": "2026-12-02",
+          "quote": "So we’ll meter them on the work they do, from their first action, using the Flex Credits many of you already buy."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The per-action meter has not started: \"We don’t meter or charge for agent usage today\", and metering needs 30 days' written notice, while Agentforce, Slackbot, Fin and Qualified \"sit outside this meter\" under their own pricing (salesforce.com, pricing post). So the Flex Credit route is announced rather than yet earning from external agents."
+      },
+      "mechanism_type": "the money: edition upgrades plus metered Flex Credits",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did Salesforce choose to stop publishing the Agentforce ARR figure this quarter?",
+      "answer": "Nothing read answers this. The release gives no reason, and no source quotes Salesforce explaining the change. The pieces above describe how AI is now sold and counted, which is mechanism, not the company's motive.",
+      "evidence": [
+        {
+          "url": "https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/",
+          "domain": "fourweekmba.com",
+          "date": "2026-12-02",
+          "quote": "The release does not say whether Salesforce will report Agentforce ARR again, or why it was left out this quarter. The earnings call was not part of this piece."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the two Salesforce Q3 releases, the Q3 highlights and pricing posts, the Q2 release exhibit on sec.gov, and the FourWeekMBA, Futurum, Beinsure and Investing News pages. The earnings call transcript, the Semafor column and the 7 December monetisation webinar were not read."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The figure is gone and the release gives no reason. In its place sit usage counts on a widened definition, while AI itself is being sold inside seat editions and an announced per-action meter, so the money from AI now arrives through licence upgrades and Flex Credits that the results do not break out.",
+    "open_question": "If AI is now sold inside the seat and through credits Salesforce does not report in dollars, what number would show a buyer or an investor how much of the growth the agents are earning?"
+  }
+}

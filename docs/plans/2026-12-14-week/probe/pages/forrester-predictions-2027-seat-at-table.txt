@@ -1,0 +1,740 @@
+Predictions 2027: The Seat At The Table Comes With Surprises
+Skip to content
+Who We Serve
+Blank
+TECHNOLOGY
+Data, AI & Analytics
+Security & Risk
+Technology Architecture And Delivery
+Technology
+B2B
+B2B Marketing
+Demand & ABM
+Portfolio & Product
+Revenue Operations & Enablement
+B2C
+B2C Marketing
+Customer Experience
+Digital Business
+Blank
+INDUSTRIES
+Financial Services
+Government
+Healthcare
+High Tech
+Retail & CPG
+What We Offer
+Blank
+Forrester Decisions
+The Forrester Wave™
+Forrester AI
+Forrester Market Insights
+Consulting
+Demand Generation
+AI Access
+Signature Research
+Blank
+Events
+B2B Events
+B2C Events
+Technology Events
+Event Sponsorship
+Awards
+Analyst Relations Council
+Certification
+Reprints
+How We Think
+Blank
+RESOURCES
+AI Into Action
+Blog Posts
+Client Success Stories
+Podcasts
+Predictions
+Webinars
+Blank
+FEATURED TOPICS
+Agentic AI Security
+B2B GTM Strategy
+B2B Marketing Strategy
+B2C Marketing Transformation
+Cross-Functional Alignment
+Customer Obsession
+Emerging Technology
+Generative AI
+Risk Management
+Technology Strategy
+Zero Trust Security
+Who We Are
+About Us
+Leadership
+Board
+Newsroom
+Careers
+Investor Relations
+Events
+Events
+B2B Events
+B2C Events
+Technology Events
+Event Sponsorship
+Webinars
+Awards
+Return to Forrester Platform
+ Search
+ Forrester Cart
+ Log In
+ Talk To Sales
+My Account
+ Forrester Cart
+ Show Menu
+ Log In
+ Search
+Return to Forrester Platform
+Who We Serve
+Blank
+TECHNOLOGY
+Data, AI & Analytics
+Security & Risk
+Technology Architecture And Delivery
+Technology
+B2B
+B2B Marketing
+Demand & ABM
+Portfolio & Product
+Revenue Operations & Enablement
+B2C
+B2C Marketing
+Customer Experience
+Digital Business
+Blank
+INDUSTRIES
+Financial Services
+Government
+Healthcare
+High Tech
+Retail & CPG
+What We Offer
+Blank
+Forrester Decisions
+The Forrester Wave™
+Forrester AI
+Forrester Market Insights
+Consulting
+Demand Generation
+AI Access
+Signature Research
+Blank
+Events
+B2B Events
+B2C Events
+Technology Events
+Event Sponsorship
+Awards
+Analyst Relations Council
+Certification
+Reprints
+How We Think
+Blank
+RESOURCES
+AI Into Action
+Blog Posts
+Client Success Stories
+Podcasts
+Predictions
+Webinars
+Blank
+FEATURED TOPICS
+Agentic AI Security
+B2B GTM Strategy
+B2B Marketing Strategy
+B2C Marketing Transformation
+Cross-Functional Alignment
+Customer Obsession
+Emerging Technology
+Generative AI
+Risk Management
+Technology Strategy
+Zero Trust Security
+Who We Are
+About Us
+Leadership
+Board
+Newsroom
+Careers
+Investor Relations
+Events
+Events
+B2B Events
+B2C Events
+Technology Events
+Event Sponsorship
+Webinars
+Awards
+My Account
+ Talk To Sales 
+ < Featured Blogs 
+ Home
+ >
+ Featured Blogs 
+ >
+ Predictions 2027: The Seat At The Table Comes With A Few Surprises 
+Predictions 2027: The Seat At The Table Comes With A Few Surprises 
+ Joseph Schiavone, Principal Analyst 
+ Oct 27 2026 
+ Share
+For about a decade, CIOs have been asking for a seat at the table. In 2027, many will finally get one, along with a stack of AI promises somebody else made and a few hundred agents nobody remembers hiring. The next phase of AI comes with a less glamorous problem: figuring out who owns what when something goes right and, especially, when it doesn’t. Who owns the data? Who owns the agent? Who owns the return? Most organizations assume those questions have already been answered. Then a deal stalls, an agent makes a decision nobody expected, or a CFO asks where the value went, and everyone discovers that the ownership conversation was still waiting to happen. Our Predictions 2027: Tech Leadership report explores where those conversations are headed. Here are three of the five predictions that stood out for me.
+A major enterprise will publicly walk away from an acquisition because of data debt. Bad data used to be a post-close problem. The deal closed, the integration team opened the hood, and somebody spent 18 months reconciling customer records that couldn’t agree on what a customer was. AI politely insists that you discover the problem before wiring the money. If the growth story depends on AI, buyers need to understand who owns the data, whether it can legally train models, and what it will cost to make it useful. Then, somebody prices the cleanup (usually after the board has picked a font for the press release), and the math falls over. With only 22% of AI decision-makers reporting an EBITDA lift from AI in the past 12 months, paying a premium for an AI story with a cleanup bill stapled to it gets hard to defend.
+One in four CIOs will create an agent operating model office. Agents are multiplying faster than most organizations can update the org chart. Ask how many agents are running, and you’ll often get three different numbers and one person asking what you mean by “running.” Governance boards, enterprise architecture, and AI centers of excellence each own part of the problem. None was designed to supervise a workforce built on agentic systems that never take PTO and occasionally approve a purchase order at 3 a.m. Eventually somebody has to own decision rights, autonomy levels, and escalation paths, because “the committee” has never once appeared on an incident report. Start with a plain inventory of every agent, its owner, and what it can touch. If producing that list turns into a workshop, you already have your answer.
+More than half of CIOs will miss their AI-related ROI targets in 2027. Forty-five percent of AI decision-makers expect a positive return within a year. Yet fewer than 30% offer AI architecture training, and fewer than 30% of data and analytics leaders plan to focus on AI-related change management in the next 12 months. The hard part is doing the organizational work around the technology (not the tech itself), including governance and scenario planning. The money buys the models and platforms, but say that process redesign and skills development are only getting penciled in for “phase two” (which is corporate speak for never). The pilots will keep crushing it in the demo, because that’s what pilots tend to do. The conversation will change, however, when the CFO asks for the firmwide number, and everyone in the room suddenly gets very interested in their coffee.
+The Seat Came With Fine Print
+CIOs are getting pulled into decisions that used to happen somewhere else: whether a deal closes, how much autonomy an agent receives, and whether AI investments continue to earn funding. In many organizations, the accountability arrived before the authority, leaving technology leaders responsible for outcomes without always having a clear path to influence the decisions that drive them.
+When ownership questions remain unresolved, organizations eventually answer them the same way they answer most operational problems: Whoever is standing closest gets handed the issue. A failed acquisition, an agent incident, or an uncomfortable ROI review tends to settle governance debates quickly, even if nobody likes the answer.
+Data ownership, agent ownership, and value ownership all sound straightforward until the organization has to prove that it knows the answer. That’s when the discussion moves from planning documents and steering committee updates to real decisions about accountability, risk, and investment. By that point, somebody usually discovers that they owned the problem all along.
+Forrester clients can read the full Predictions 2027: Tech Leadership report and schedule a guidance session with me to discuss what these predictions could mean for their technology strategy. If you’re not yet a client, visit the Predictions 2027 hub for complimentary guides, blogs, and webinars. And if your current AI governance plan still includes the phrase “we’ll sort that out later,” there’s a good chance you’re already living one of next year’s predictions.
+ Share
+ Related Links
+Predictions 2027 hub
+ Related Forrester Content
+Predictions 2027: Tech Leadership
+ Categories
+Age of the Customer
+CIO insights
+predictions
+Get The Insights At Work Newsletter
+ Business Email Address*
+ Country*
+ Country 
+ United States
+ Åland Islands
+ Algeria
+ American Samoa
+ Andorra
+ Angola
+ Anguilla
+ Antarctica
+ Antigua and Barbuda
+ Argentina
+ Armenia
+ Aruba
+ Australia
+ Austria
+ Azerbaijan
+ Bahamas
+ Bahrain
+ Bangladesh
+ Barbados
+ Belgium
+ Belize
+ Benin
+ Bermuda
+ Bhutan
+ Bolivia, Plurinational State of
+ Bonaire, Sint Eustatius and Saba
+ Botswana
+ Bouvet Island
+ Brazil
+ British Indian Ocean Territory
+ Brunei Darussalam
+ Bulgaria
+ Burkina Faso
+ Cambodia
+ Cameroon
+ Canada
+ Cape Verde
+ Cayman Islands
+ Chad
+ Chile
+ China
+ Christmas Island
+ Cocos (Keeling) Islands
+ Colombia
+ Comoros
+ Cook Islands
+ Costa Rica
+ Côte d'Ivoire
+ Croatia
+ Cuba
+ Curaçao
+ Cyprus
+ Czech Republic
+ Denmark
+ Djibouti
+ Dominica
+ Dominican Republic
+ Ecuador
+ Egypt
+ El Salvador
+ Equatorial Guinea
+ Eritrea
+ Estonia
+ Falkland Islands
+ Faroe Islands
+ Fiji
+ Finland
+ France
+ French Guiana
+ French Polynesia
+ French Southern Territories
+ Gabon
+ Gambia
+ Georgia
+ Germany
+ Ghana
+ Gibraltar
+ Greece
+ Greenland
+ Grenada
+ Guadeloupe
+ Guam
+ Guatemala
+ Guernsey
+ Guinea
+ Guyana
+ Haiti
+ Heard Island and McDonald Islands
+ Honduras
+ Hong Kong
+ Hungary
+ Iceland
+ India
+ Indonesia
+ Iraq
+ Ireland
+ Isle of Man
+ Israel
+ Italy
+ Jamaica
+ Japan
+ Jersey
+ Jordan
+ Kazakhstan
+ Kenya
+ Kiribati
+ Korea, Republic of
+ Kuwait
+ Kyrgyzstan
+ Lao People's Democratic Republic
+ Latvia
+ Lesotho
+ Liberia
+ Liechtenstein
+ Lithuania
+ Luxembourg
+ Macao
+ Madagascar
+ Malawi
+ Malaysia
+ Maldives
+ Malta
+ Marshall Islands
+ Martinique
+ Mauritania
+ Mauritius
+ Mayotte
+ Mexico
+ Micronesia, Federated States of
+ Moldova, Republic of
+ Monaco
+ Mongolia
+ Montserrat
+ Morocco
+ Mozambique
+ Myanmar
+ Namibia
+ Nauru
+ Nepal
+ Netherlands
+ New Caledonia
+ New Zealand
+ Niger
+ Nigeria
+ Niue
+ Norfolk Island
+ Northern Mariana Islands
+ Norway
+ Oman
+ Pakistan
+ Palau
+ Palestinian Territory, Occupied
+ Panama
+ Papua New Guinea
+ Paraguay
+ Peru
+ Philippines
+ Pitcairn
+ Poland
+ Portugal
+ Puerto Rico
+ Qatar
+ Réunion
+ Romania
+ Rwanda
+ Saint Barthélemy
+ Saint Helena, Ascension and Tristan da Cunha
+ Saint Kitts and Nevis
+ Saint Lucia
+ Saint Martin
+ Saint Pierre and Miquelon
+ Saint Vincent and the Grenadines
+ Samoa
+ San Marino
+ Sao Tome and Principe
+ Saudi Arabia
+ Senegal
+ Seychelles
+ Sierra Leone
+ Singapore
+ Sint Maarten (Dutch part)
+ Slovakia
+ Slovenia
+ Solomon Islands
+ South Africa
+ South Georgia and the South Sandwich Islands
+ Spain
+ Sri Lanka
+ Sudan
+ Suriname
+ Svalbard and Jan Mayen
+ Swaziland
+ Sweden
+ Switzerland
+ Syria
+ Taiwan
+ Tajikistan
+ Tanzania, United Republic of
+ Thailand
+ Timor-Leste
+ Togo
+ Tokelau
+ Tonga
+ Trinidad and Tobago
+ Tunisia
+ Turkey
+ Turkmenistan
+ Turks and Caicos Islands
+ Tuvalu
+ Uganda
+ Ukraine
+ United Arab Emirates
+ United Kingdom
+ United States
+ United States Minor Outlying Islands
+ Uruguay
+ Uzbekistan
+ Vanuatu
+ Vatican City
+ Vietnam
+ Virgin Islands, British
+ Virgin Islands, U.S.
+ Wallis and Futuna
+ Western Sahara
+ Zambia
+ Zimbabwe
+ Yes, I’d like to receive Forrester’s Insights At Work newsletter and receive occasional survey invitations and marketing communications.
+Thanks for signing up.
+Stay tuned for updates from the Forrester blogs. 
+AI Wants 20% Of Your Budget. Now What?
+ Get Forrester’s 2027 Predictions guide for technology and security leaders to explore five shifts shaping investment, risk, and innovation.
+ Get The Guide
+Blog
+ Commvault SHIFT 2026: You Can’t Reboot A Business Without Its Identities 
+ Naveen Chhabra 
+ 4 days ago 
+ For years, disaster recovery focused on restoring data and applications. But applications no longer operate as self-contained systems. They depend on cloud infrastructure and configuration, networks, security controls, identities, data, APIs, and increasingly, AI agents acting across multiple systems. That complexity was at the center of Commvault SHIFT 2026 in Nashville. Commvault’s answer is to […] 
+ Read More 
+Blog
+ Nobody Wants To Be Tomorrow’s Headline 
+ Joseph Schiavone 
+ November 19, 2026 
+ I’m Joe Schiavone. Last week was a rough one for anybody whose title starts with a C and ends in IO, and I suspect more than a few CIOs got a text from a CEO or board member who had just read the news: “Could this happen to us?” It’s a fair question, and most […] 
+ Read More 
+Get The Insights At Work Newsletter 
+ Business Email Address*
+ Country*
+ Country 
+ United States
+ Åland Islands
+ Algeria
+ American Samoa
+ Andorra
+ Angola
+ Anguilla
+ Antarctica
+ Antigua and Barbuda
+ Argentina
+ Armenia
+ Aruba
+ Australia
+ Austria
+ Azerbaijan
+ Bahamas
+ Bahrain
+ Bangladesh
+ Barbados
+ Belgium
+ Belize
+ Benin
+ Bermuda
+ Bhutan
+ Bolivia, Plurinational State of
+ Bonaire, Sint Eustatius and Saba
+ Botswana
+ Bouvet Island
+ Brazil
+ British Indian Ocean Territory
+ Brunei Darussalam
+ Bulgaria
+ Burkina Faso
+ Cambodia
+ Cameroon
+ Canada
+ Cape Verde
+ Cayman Islands
+ Chad
+ Chile
+ China
+ Christmas Island
+ Cocos (Keeling) Islands
+ Colombia
+ Comoros
+ Cook Islands
+ Costa Rica
+ Côte d'Ivoire
+ Croatia
+ Cuba
+ Curaçao
+ Cyprus
+ Czech Republic
+ Denmark
+ Djibouti
+ Dominica
+ Dominican Republic
+ Ecuador
+ Egypt
+ El Salvador
+ Equatorial Guinea
+ Eritrea
+ Estonia
+ Falkland Islands
+ Faroe Islands
+ Fiji
+ Finland
+ France
+ French Guiana
+ French Polynesia
+ French Southern Territories
+ Gabon
+ Gambia
+ Georgia
+ Germany
+ Ghana
+ Gibraltar
+ Greece
+ Greenland
+ Grenada
+ Guadeloupe
+ Guam
+ Guatemala
+ Guernsey
+ Guinea
+ Guyana
+ Haiti
+ Heard Island and McDonald Islands
+ Honduras
+ Hong Kong
+ Hungary
+ Iceland
+ India
+ Indonesia
+ Iraq
+ Ireland
+ Isle of Man
+ Israel
+ Italy
+ Jamaica
+ Japan
+ Jersey
+ Jordan
+ Kazakhstan
+ Kenya
+ Kiribati
+ Korea, Republic of
+ Kuwait
+ Kyrgyzstan
+ Lao People's Democratic Republic
+ Latvia
+ Lesotho
+ Liberia
+ Liechtenstein
+ Lithuania
+ Luxembourg
+ Macao
+ Madagascar
+ Malawi
+ Malaysia
+ Maldives
+ Malta
+ Marshall Islands
+ Martinique
+ Mauritania
+ Mauritius
+ Mayotte
+ Mexico
+ Micronesia, Federated States of
+ Moldova, Republic of
+ Monaco
+ Mongolia
+ Montserrat
+ Morocco
+ Mozambique
+ Myanmar
+ Namibia
+ Nauru
+ Nepal
+ Netherlands
+ New Caledonia
+ New Zealand
+ Niger
+ Nigeria
+ Niue
+ Norfolk Island
+ Northern Mariana Islands
+ Norway
+ Oman
+ Pakistan
+ Palau
+ Palestinian Territory, Occupied
+ Panama
+ Papua New Guinea
+ Paraguay
+ Peru
+ Philippines
+ Pitcairn
+ Poland
+ Portugal
+ Puerto Rico
+ Qatar
+ Réunion
+ Romania
+ Rwanda
+ Saint Barthélemy
+ Saint Helena, Ascension and Tristan da Cunha
+ Saint Kitts and Nevis
+ Saint Lucia
+ Saint Martin
+ Saint Pierre and Miquelon
+ Saint Vincent and the Grenadines
+ Samoa
+ San Marino
+ Sao Tome and Principe
+ Saudi Arabia
+ Senegal
+ Seychelles
+ Sierra Leone
+ Singapore
+ Sint Maarten (Dutch part)
+ Slovakia
+ Slovenia
+ Solomon Islands
+ South Africa
+ South Georgia and the South Sandwich Islands
+ Spain
+ Sri Lanka
+ Sudan
+ Suriname
+ Svalbard and Jan Mayen
+ Swaziland
+ Sweden
+ Switzerland
+ Syria
+ Taiwan
+ Tajikistan
+ Tanzania, United Republic of
+ Thailand
+ Timor-Leste
+ Togo
+ Tokelau
+ Tonga
+ Trinidad and Tobago
+ Tunisia
+ Turkey
+ Turkmenistan
+ Turks and Caicos Islands
+ Tuvalu
+ Uganda
+ Ukraine
+ United Arab Emirates
+ United Kingdom
+ United States
+ United States Minor Outlying Islands
+ Uruguay
+ Uzbekistan
+ Vanuatu
+ Vatican City
+ Vietnam
+ Virgin Islands, British
+ Virgin Islands, U.S.
+ Wallis and Futuna
+ Western Sahara
+ Zambia
+ Zimbabwe
+ Yes, I’d like to receive Forrester’s Insights At Work newsletter and receive occasional survey invitations and marketing communications.
+Thanks for signing up.
+Stay tuned for updates from the Forrester blogs.
+Who We Are
+What We Believe
+Executive Leadership
+Our Board
+Environmental, Social, And Governance
+Our Objectivity
+Brand
+Newsroom
+Careers
+Investor Information
+Analysts & Coverage Areas
+What We Offer
+Research
+Certification
+Consulting
+Events
+Analyst Briefings
+Planned Research
+Complimentary Webinars
+Getting The Most From Forrester
+About
+Contact Us
+ Cookie Settings
+Fraud Alerts
+Glossary
+Net Promoter Score
+Policies
+UK Slavery Statement
+Terms Of Use
+Privacy Policy
+ LinkedIn
+ YouTube
+ © 2026 Forrester Research, Inc. and/or its subsidiaries. All rights reserved.
+ Ask AI About Working With Forrester 
+ ChatGPT
+ Perplexity
+Analyst Briefings
+Newsroom
+Complimentary Webinars
+Contact Us
+Investor Information
+Careers
+Policies
+Podcasts
+Fraud Alerts
+Brand
+UK Slavery Statement
+ Talk To Sales 
+ © 2026 Forrester Research, Inc. and/or its subsidiaries. All rights reserved.
+ Terms of use
+ Privacy Policy
+ Cookie Settings
+ LinkedIn
+ YouTube
+ ×
+ ×
