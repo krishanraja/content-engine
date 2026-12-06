@@ -1,0 +1,849 @@
+Salesforce Skips Agentforce ARR; Work Units Hit 7.2B in Q3 - FourWeekMBA 
+ Skip to content 
+ FourWeekMBA
+ The Leading Source of Insights On Business Model Strategy & Tech Business Models, and a Top AI Business News Publication
+ News 
+ Research Menu Toggle 
+ Map of AI 
+ AI Supercycle Tracker 
+ AI People Graph 
+ AI Data 
+ Jobs 
+ Shop Menu Toggle 
+ The Work Loop Canvas 
+ The Business Engineer Skill 
+ The Business Engineer Pack 
+ For teams 
+ Work with us Menu Toggle 
+ Speaking 
+ Sponsor 
+ 100 Strategy Tools Book By FourWeekMBA 
+ 100+ Business Models Book By FourWeekMBA [Get For Free] 
+ 30+ Rising AI Startups to Watch in 2026 
+ 50 Business Model Pivots That Changed Everything — Interactive Explorer 
+ 50 Business Model Pivots That Changed Everything — The Definitive Analysis 
+ Adobe Revenue Breakdown Q4 FY2025 — Interactive Sankey Chart 
+ Advertising in the Age of Agents — Interactive Market Shift Map 
+ Advertising in the Agentic Economy — Interactive Value Chain Map 
+ Agentic Marketing Readiness Assessment — Interactive Tool 
+ Agentic Web Marketing — Interactive Strategy Framework 
+ AI & The Collapse of SaaS-Era Organizations 2026 
+ AI & The Great SaaS Bifurcation 2026 
+ AI Agent Business Model 
+ AI Bubble: Is AI a Bubble? The Numbers on Capex, Debt and Valuations, Tracked 
+ AI Business Intelligence Analyses 
+ AI Business News: The AI Supercycle, Ranked by Readers 
+ AI Capex Arms Race — Animated Bar Chart Race 
+ AI Consulting Revenue Model Calculator — Interactive Tool 
+ AI Copilot Business Model 
+ AI Data: Every Tracker on the AI Economy 
+ AI Deals: What They Paid vs What It’s Worth Now 
+ AI Economics — free book 
+ AI Engineering — free book 
+ AI Expert Amplifier Self-Assessment — Interactive Career Tool 
+ AI Founder Decision Tree — Interactive Positioning Tool 
+ AI Growth Engineering — free book 
+ AI Infrastructure Business Model 
+ AI Jobs: Who Is Hiring in AI Today 
+ AI Model As A Service Business Model 
+ AI Model Benchmarks, Prices and Speed, Tracked 
+ AI News, Ranked by Readers 
+ AI Platform Dynamics — Interactive Ecosystem Playbook 
+ AI Pricing & Policy Tracker 
+ AI Product Engineering — free book 
+ AI Revenue Tracker — Who’s Making Money from AI? 
+ AI Startup Positioning OS — Interactive Strategic Map 
+ AI Strategy Visual Library — Frameworks, Maps & Diagrams 
+ AI Strategy Visuals: AI Agents & Orchestration 
+ AI Strategy Visuals: AI Business Models & Economics 
+ AI Strategy Visuals: AI Competitive Strategy & Maps 
+ AI Strategy Visuals: AI Infrastructure & Compute 
+ AI Strategy Visuals: Big Tech AI Strategy 
+ AI Supercycle Dashboard: the numbers behind the loop 
+ AI Supercycle Tracker: The Events That Move AI Across Geo, Macro and Tech 
+ AI Supply Chain Chokepoints 2026 
+ AI’s Geopolitical Chokepoint 2026 
+ AI-Native Organizations — Interactive Blueprint Comparison 
+ Airbnb Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Alphabet Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Alphabet’s AI Empire — Interactive Full-Stack Architecture 
+ Amazon Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Amazon Stock (AMZN): AWS, Earnings, Capex, Anthropic Stake and News, Tracked 
+ Amazon’s AI Triad 2026 
+ AMD Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ AMD Stock (AMD): Earnings, Revenue, Data Center and News, Tracked 
+ America’s Super App Moment — Interactive Convergence Map 
+ An Entire MBA In Four Weeks By FourWeekMBA 
+ Annuity Depreciation Calculator 
+ Anthropic Stock (ANT): Price, $83 IPO, Revenue, Losses and News, Tracked 
+ API Economy Business Model 
+ Apple Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Apple Stock (AAPL): Earnings, iPhone, Services, China, AI Spending and News, Tracked 
+ Apple’s AI Three-Front War — Interactive Strategic Battle Map 
+ Attention Economy Business Model 
+ Become A Sponsor 
+ Beyond SaaS — Interactive Software Evolution Timeline 
+ Big Tech in the Age of AI: Strategic Comparison 2026 
+ BizTrends 
+ Breakeven Analysis Calculator 
+ Broadcom Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Broadcom Stock (AVGO): Earnings, AI Revenue, Backlog and News, Tracked 
+ Building the AI-Native Team — Interactive Organizational Blueprint 
+ Bundling Business Model 
+ Burn Rate & Runway Calculator 
+ Business Engineering Book 
+ Business Infographics 
+ Business Model Innovation Course 
+ Business Model Visualizer 
+ Business Models Database 
+ Business Plan Templates 
+ Business Quiz 
+ Business Strategy Book Bundle By FourWeekMBA 
+ Business Tech News 
+ Calculators 
+ Calculators For Business 
+ Cancel Membership 
+ Cap Rate Calculator 
+ Cap Table & Dilution Simulator 
+ CAPM Calculator 
+ Car Depreciation Calculator 
+ Checkout 
+ Chinese AI Market Map 2026 
+ Cisco Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Claude OS — The AI Strategy Skill by The Business Engineer 
+ Code Red Assessment: Is AI Coming for Your Business? — Interactive Tool 
+ Company Intelligence: Profiles of the AI Economy’s Private Companies Menu Toggle Baseten Company Profile: Funding, Investors and Rivals 
+ Cohere Company Profile: Funding, Investors and Rivals 
+ Crusoe Company Profile: Funding, Investors and Rivals 
+ Databricks Company Profile: Funding, Investors and Rivals 
+ ElevenLabs Company Profile: Funding, Investors and Rivals 
+ Fireworks AI Company Profile: Funding, Investors and Rivals 
+ Fluidstack Company Profile: Funding, Investors and Rivals 
+ Goodfire Company Profile: Funding, Investors and Rivals 
+ Harvey Company Profile: Funding, Investors and Rivals 
+ Hugging Face Company Profile: Funding, Investors and Rivals 
+ LangChain Company Profile: Funding, Investors and Rivals 
+ Legora Company Profile: Funding, Investors and Rivals 
+ Mistral AI Company Profile: Funding, Investors and Rivals 
+ Nscale Company Profile: Funding, Investors and Rivals 
+ OpenAI Company Profile: Funding, Investors and Rivals 
+ Perplexity Company Profile: Funding, Investors and Rivals 
+ Pigment Company Profile: Funding, Investors and Rivals 
+ Ramp Company Profile: Funding, Investors and Rivals 
+ Sierra Company Profile: Funding, Investors and Rivals 
+ Stripe Company Profile: Funding, Investors and Rivals 
+ Tenstorrent Company Profile: Funding, Investors and Rivals 
+ World Labs Company Profile: Funding, Investors and Rivals 
+ Competitors Explorers 
+ Consulting 
+ Context Engineering — free book 
+ CoreWeave Stock (CRWV): Earnings, Backlog, Debt and News, Tracked 
+ Corporate Structures Explorer 
+ Corrections Policy: How FourWeekMBA Fixes Errors 
+ Data Flywheel Business Model 
+ Debt to Asset Ratio Calculator 
+ Defending Google’s Kingdom — Interactive Fortress Diagram 
+ Depreciation Comparison Calculator 
+ Developer Ecosystem Business Model 
+ Digi International (DGII) Q4 2026 Earnings Call Transcript 
+ Digi International (DGII) Q4 2026 Earnings Call Transcript (locked layer) 
+ Digital Business Models Podcast by FourWeekMBA 
+ Donation Page 
+ Dual-Engine Enterprise AI Diagnostic — Interactive Assessment 
+ Duos Technologies (DUOT) Q3 2026 Earnings Call Transcript 
+ Duos Technologies (DUOT) Q3 2026 Earnings Call Transcript (locked layer) 
+ Earnings Calendar 
+ Earnings Call Transcripts: Key Quotes, Term Clouds and Full Text 
+ EBIT Calculator 
+ Editorial Standards: How FourWeekMBA Analysis Is Made 
+ email-collector-2026 
+ Enterprise Sales — free book 
+ Enterprise Value Calculator 
+ EPS Calculator 
+ Error 
+ Executive Plan — The Business Engineer 
+ Exit Scenario Modeler 
+ FIFO vs. LIFO: FIFO & LIFO Calculator 
+ Financial Calculators 
+ Forgot Password 
+ Forward-Deployed Engineering — Interactive Model Explorer 
+ FourWeekMBA – Full Access 
+ FourWeekMBA Unlimited: unlock this browser 
+ FourWeekMBA | Research and Reporting on Business and AI 
+ fourweekmba-school 
+ FRED Test: AI Transformation Reality Check — Interactive Calculator 
+ Free Business Images 
+ Free SEO Audit Checklist (2026): 6 Layers From Crawl to AI Citation 
+ Freemium Business Model 
+ Fundraising Round Modeler 
+ FWMBA AI jobs data 
+ FWMBA AI jobs summary 
+ FWMBA Premium Selection 
+ fwmba trending data 
+ GDPR 
+ Google Stock (GOOGL): Gemini 4, Google Cloud, Earnings and News, Tracked 
+ Google’s Great AI Reversal — Interactive Strategic Timeline 
+ Google’s Three-Layer AI Monopoly 2026 
+ How To Submit A Guest Post 
+ How We Source: FourWeekMBA Methodology 
+ IBM Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Impact-Reversibility Decision Matrix — Interactive Tool 
+ Incumbent Response Predictor — Interactive Startup Tool 
+ Inference Engineering — free book 
+ Intel Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ IP Licensing Business Model 
+ Land And Expand Business Model 
+ Liquidity Services (LQDT) Fiscal Q4 2026 Earnings Call Transcript 
+ Liquidity Services (LQDT) Fiscal Q4 2026 Earnings Call Transcript (locked layer) 
+ Log In 
+ Logout 
+ LTV Calculator 
+ MACRS Depreciation Calculator 
+ Margin Calculator 
+ Margin Waterfall Charts — From Revenue to Profit 
+ Market Cap vs Revenue — Bubble Universe 
+ Market Capitalization Calculator 
+ Marketing Mix Explorers 
+ Marketplace Business Model 
+ Membership Account Menu Toggle Membership Billing 
+ Membership Cancel 
+ Membership Confirmation 
+ Membership Invoice 
+ Membership Levels 
+ Your Profile 
+ Meta Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Meta’s Superintelligence Gambit 2026 
+ Michael Burry: Latest Picks, Portfolio, 13F, AI Bubble Calls and News, Tracked 
+ Micron Stock (MU): Revenue, HBM, Memory Prices and News, Tracked 
+ Microsoft and the Geopolitics of Compute — Interactive Global Map 
+ Microsoft Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Microsoft Stock (MSFT): Earnings, Azure, Copilot, OpenAI, AI Capex and News, Tracked 
+ Microsoft’s Three-Horizon AI Architecture 2026 
+ Microsoft-OpenAI Trillion Dollar Deal — Interactive Anatomy 
+ My Account 
+ Negotiation Leverage Matrix — Interactive Strategy Tool 
+ Netflix Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Network Effects Business Model 
+ Network Effects to Memory Networks — Interactive Evolution Map 
+ NVIDIA & The State of AI 2026 
+ NVIDIA Revenue Breakdown Q3 FY2026 — Interactive Sankey Chart 
+ Nvidia Stock (NVDA): Earnings, Revenue, Margins and News, Tracked 
+ Open Core Business Model 
+ OpenAI vs Anthropic: The AI Platform Battle 2026 
+ OpenAI’s $200B Agentic Economy — Interactive Ecosystem Map 
+ Oracle Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Oracle Stock (ORCL): Earnings, Cloud Backlog, Capex and News, Tracked 
+ Percentage Depreciation Calculator 
+ Permanent Beta Organization Assessment — Interactive Diagnostic 
+ Picks And Shovels Business Model 
+ Pitch Deck Templates 
+ Platform Flywheel Visualizer — How Network Effects Compound 
+ Platform Tax Business Model 
+ Pre and Post Valuation Calculator 
+ Price Elasticity Of Demand Calculator 
+ Privacy Policy 
+ Qualcomm Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Quarterly Financials 
+ Razor And Blade Business Model 
+ Receivable Turnover Calculator 
+ Red Violet (RDVT) Q3 2026 Earnings Call Transcript 
+ Red Violet (RDVT) Q3 2026 Earnings Call Transcript (locked layer) 
+ Redeem Gift 
+ Research 
+ Reset Password 
+ Resources — Top Business Strategy & AI Analysis 
+ Return On Assets Calculator 
+ Revenue Per Employee — Interactive Scatter Plot 
+ ROCE Calculator 
+ SaaS Battlefield Map: Where 30+ Software Companies Sit On The Value Migration Map 
+ SaaS Disruption Leaderboard: 30+ Companies Ranked By AI Risk 
+ SaaS Head-to-Head: Compare Any Two Software Companies On The Disruption Map 
+ SaaS Metrics Dashboard 
+ SaaS Subscription Business Model 
+ SaaS to AI Agents Tracker (2026): Which Software Companies Are Winning and Which Are Being Disrupted 
+ SaaS to AI-Native Monetization — Interactive Evolution Map 
+ SaaS to AI-Native Pricing Simulator — Interactive Calculator 
+ SaaS Value Migration Map Tool 
+ Saia (SAIA) Q3 2026 Earnings Call Transcript 
+ Saia (SAIA) Q3 2026 Earnings Call Transcript (locked layer) 
+ Salesforce Revenue Breakdown Q4 FY2026 — Interactive Sankey Chart 
+ Samsung Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ SAP Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Search All Resources 
+ Security Engineering — free book 
+ Shopify Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Situational Awareness: Leopold Aschenbrenner’s Essay, Fund and Portfolio Tracker 
+ SpaceX Stock (SPCX): Price, Revenue, Starlink, AI and News, Tracked 
+ Speak 
+ Spotify Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Startup Defensibility in the AI Era — Interactive Moat Analysis 
+ Startup Defensibility Scorer — Interactive AI Era Assessment 
+ Startup Escape Velocity Calculator — Interactive Runway Tool 
+ Startup Positioning Matrix — Interactive Strategic Canvas 
+ Startup Valuation Estimator 
+ Stock Options Calculator 
+ Straight Line Depreciation Calculator 
+ Strategic Map of AI 2026 
+ Submit A Business Model 
+ Switching Cost Business Model 
+ System of Action Readiness Scorecard: Rate Your Organization Across 5 Functions 
+ TAM SAM SOM Calculator 
+ Team plans | The Business Engineer 
+ Tech Business Model DNA Mapper — Interactive Radar Chart 
+ Tech Business Models 
+ Tech Business Models Watchlist 
+ Tech Giants Revenue Breakdown — Interactive Sankey Charts 
+ Tesla Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Thank You 
+ Thank You for Joining! 
+ The Agentic AI Competitive Map 2026 
+ The Agentic Organization — free book 
+ The AI Consulting Business Model — Interactive Transformation Map 
+ The AI Expert Amplifier — Interactive Framework Explorer 
+ The AI Interface Wars 2026 
+ The AI Memory Chokepoint 2026 
+ The AI Memory Wars 2026 
+ The AI People Graph: 468 People, 345 Companies and the Money Between Them 
+ The AI Priming-Proving Flywheel — Interactive Strategy Diagram 
+ The AI Quality Plateau 2026 
+ The AI Search Paradigm Shift — Interactive Architecture Comparison 
+ The AI Talent Wars Visual Map 2026 
+ The AI Unicorn Market Map 2026 
+ The AI Value Chain 2026 
+ The AI World Models Competitive Map 2026 
+ The Architecture of Digital Power — Interactive Layer Analysis 
+ The Business Architect — free book 
+ The Business Engineer 
+ The Business Engineer Concept Map: The Context Layer of AI Business 
+ The Business Engineer Skill for Claude: $99, One Time 
+ The Business Engineer Thinking OS — Free Book 
+ The Business Engineer: new-reader price 
+ The Business Engineer: Request Access 
+ The Business Model Periodic Table of AI & Software 
+ The Business Orchestrator — free book 
+ The Code Red Playbook 2026 
+ The Complete AI Market Ecosystem 2026 
+ The Dual-Engine Enterprise AI — Interactive Innovation Framework 
+ The Enterprise AI Coordinate System 
+ The Expertise Divide Mapper — Interactive Career Assessment 
+ The Five Defensible Moats in AI 2026 
+ The Five Levels of Agentic Commerce: Assess Your Level 
+ The Forward-Deployed Engineer — free book 
+ The Four AI Scaling Phases — Interactive Phase Progression 
+ The FRED Test — Interactive Industry-by-Industry AI Disruption Scorecard 
+ The Growth Playbook for the AI Age — Interactive Strategy Guide 
+ The Human Stack — Interactive AI Transformation Framework 
+ The I-Shaped Consultant — Interactive Evolution Framework 
+ The Moonshot Architecture — Interactive Innovation Framework 
+ The Permanent Beta Organization — Interactive Organizational Model 
+ The Rare Earth Bottleneck 2026 
+ The Rise of AI Data Centers 2026 
+ The Robotics Competitive Map 2026 
+ The SaaS Hourglass: Where Does Your Product Sit On The New Software Stack? 
+ The SaaS Value Migration Map — Complete Resource Hub 
+ The State of AI VC 2026 
+ The Strategic Bet Matrix: Map Your AI Initiatives By Cost and Reversibility 
+ The Updated Map of AI 2026 
+ The Work Loop Canvas 
+ Three Layers of Machine Aesthetics — Interactive Design Framework 
+ Tools We Recommend 
+ Top AI Charts Today and This Week 
+ Transaction Tax Business Model 
+ TSMC Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ U.S. Physical Therapy (USPH) Q3 2026 Earnings Call Transcript 
+ U.S. Physical Therapy (USPH) Q3 2026 Earnings Call Transcript (locked layer) 
+ Uber Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Unit Economics Calculator 
+ United States Antimony (UAMY) Q3 2026 Earnings Call Transcript 
+ United States Antimony (UAMY) Q3 2026 Earnings Call Transcript (locked layer) 
+ Upcoming IPOs: IPO Calendar 
+ Usage Based Pricing Business Model 
+ Vertical Integration Business Model 
+ WACC Calculator 
+ Walled Garden Business Model 
+ Who Eats Whose Lunch? — Competitive Overlap Matrix 
+ WishList Member 
+ Your download: The Business Engineer Skill 
+ Your download: The Embedding Series 
+ Your download: The Work Loop Canvas 
+ Your downloads: The Business Engineer Pack 
+ [MM_Member_Data name=”membershipName”] Home Page 
+ FourWeekMBA
+ The Leading Source of Insights On Business Model Strategy & Tech Business Models, and a Top AI Business News Publication
+ Main Menu 
+ 100 Strategy Tools Book By FourWeekMBA 
+ 100+ Business Models Book By FourWeekMBA [Get For Free] 
+ 30+ Rising AI Startups to Watch in 2026 
+ 50 Business Model Pivots That Changed Everything — Interactive Explorer 
+ 50 Business Model Pivots That Changed Everything — The Definitive Analysis 
+ Adobe Revenue Breakdown Q4 FY2025 — Interactive Sankey Chart 
+ Advertising in the Age of Agents — Interactive Market Shift Map 
+ Advertising in the Agentic Economy — Interactive Value Chain Map 
+ Agentic Marketing Readiness Assessment — Interactive Tool 
+ Agentic Web Marketing — Interactive Strategy Framework 
+ AI & The Collapse of SaaS-Era Organizations 2026 
+ AI & The Great SaaS Bifurcation 2026 
+ AI Agent Business Model 
+ AI Bubble: Is AI a Bubble? The Numbers on Capex, Debt and Valuations, Tracked 
+ AI Business Intelligence Analyses 
+ AI Business News: The AI Supercycle, Ranked by Readers 
+ AI Capex Arms Race — Animated Bar Chart Race 
+ AI Consulting Revenue Model Calculator — Interactive Tool 
+ AI Copilot Business Model 
+ AI Data: Every Tracker on the AI Economy 
+ AI Deals: What They Paid vs What It’s Worth Now 
+ AI Economics — free book 
+ AI Engineering — free book 
+ AI Expert Amplifier Self-Assessment — Interactive Career Tool 
+ AI Founder Decision Tree — Interactive Positioning Tool 
+ AI Growth Engineering — free book 
+ AI Infrastructure Business Model 
+ AI Jobs: Who Is Hiring in AI Today 
+ AI Model As A Service Business Model 
+ AI Model Benchmarks, Prices and Speed, Tracked 
+ AI News, Ranked by Readers 
+ AI Platform Dynamics — Interactive Ecosystem Playbook 
+ AI Pricing & Policy Tracker 
+ AI Product Engineering — free book 
+ AI Revenue Tracker — Who’s Making Money from AI? 
+ AI Startup Positioning OS — Interactive Strategic Map 
+ AI Strategy Visual Library — Frameworks, Maps & Diagrams 
+ AI Strategy Visuals: AI Agents & Orchestration 
+ AI Strategy Visuals: AI Business Models & Economics 
+ AI Strategy Visuals: AI Competitive Strategy & Maps 
+ AI Strategy Visuals: AI Infrastructure & Compute 
+ AI Strategy Visuals: Big Tech AI Strategy 
+ AI Supercycle Dashboard: the numbers behind the loop 
+ AI Supercycle Tracker: The Events That Move AI Across Geo, Macro and Tech 
+ AI Supply Chain Chokepoints 2026 
+ AI’s Geopolitical Chokepoint 2026 
+ AI-Native Organizations — Interactive Blueprint Comparison 
+ Airbnb Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Alphabet Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Alphabet’s AI Empire — Interactive Full-Stack Architecture 
+ Amazon Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Amazon Stock (AMZN): AWS, Earnings, Capex, Anthropic Stake and News, Tracked 
+ Amazon’s AI Triad 2026 
+ AMD Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ AMD Stock (AMD): Earnings, Revenue, Data Center and News, Tracked 
+ America’s Super App Moment — Interactive Convergence Map 
+ An Entire MBA In Four Weeks By FourWeekMBA 
+ Annuity Depreciation Calculator 
+ Anthropic Stock (ANT): Price, $83 IPO, Revenue, Losses and News, Tracked 
+ API Economy Business Model 
+ Apple Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Apple Stock (AAPL): Earnings, iPhone, Services, China, AI Spending and News, Tracked 
+ Apple’s AI Three-Front War — Interactive Strategic Battle Map 
+ Attention Economy Business Model 
+ Become A Sponsor 
+ Beyond SaaS — Interactive Software Evolution Timeline 
+ Big Tech in the Age of AI: Strategic Comparison 2026 
+ BizTrends 
+ Breakeven Analysis Calculator 
+ Broadcom Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Broadcom Stock (AVGO): Earnings, AI Revenue, Backlog and News, Tracked 
+ Building the AI-Native Team — Interactive Organizational Blueprint 
+ Bundling Business Model 
+ Burn Rate & Runway Calculator 
+ Business Engineering Book 
+ Business Infographics 
+ Business Model Innovation Course 
+ Business Model Visualizer 
+ Business Models Database 
+ Business Plan Templates 
+ Business Quiz 
+ Business Strategy Book Bundle By FourWeekMBA 
+ Business Tech News 
+ Calculators 
+ Calculators For Business 
+ Cancel Membership 
+ Cap Rate Calculator 
+ Cap Table & Dilution Simulator 
+ CAPM Calculator 
+ Car Depreciation Calculator 
+ Checkout 
+ Chinese AI Market Map 2026 
+ Cisco Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Claude OS — The AI Strategy Skill by The Business Engineer 
+ Code Red Assessment: Is AI Coming for Your Business? — Interactive Tool 
+ Company Intelligence: Profiles of the AI Economy’s Private Companies Menu Toggle Baseten Company Profile: Funding, Investors and Rivals 
+ Cohere Company Profile: Funding, Investors and Rivals 
+ Crusoe Company Profile: Funding, Investors and Rivals 
+ Databricks Company Profile: Funding, Investors and Rivals 
+ ElevenLabs Company Profile: Funding, Investors and Rivals 
+ Fireworks AI Company Profile: Funding, Investors and Rivals 
+ Fluidstack Company Profile: Funding, Investors and Rivals 
+ Goodfire Company Profile: Funding, Investors and Rivals 
+ Harvey Company Profile: Funding, Investors and Rivals 
+ Hugging Face Company Profile: Funding, Investors and Rivals 
+ LangChain Company Profile: Funding, Investors and Rivals 
+ Legora Company Profile: Funding, Investors and Rivals 
+ Mistral AI Company Profile: Funding, Investors and Rivals 
+ Nscale Company Profile: Funding, Investors and Rivals 
+ OpenAI Company Profile: Funding, Investors and Rivals 
+ Perplexity Company Profile: Funding, Investors and Rivals 
+ Pigment Company Profile: Funding, Investors and Rivals 
+ Ramp Company Profile: Funding, Investors and Rivals 
+ Sierra Company Profile: Funding, Investors and Rivals 
+ Stripe Company Profile: Funding, Investors and Rivals 
+ Tenstorrent Company Profile: Funding, Investors and Rivals 
+ World Labs Company Profile: Funding, Investors and Rivals 
+ Competitors Explorers 
+ Consulting 
+ Context Engineering — free book 
+ CoreWeave Stock (CRWV): Earnings, Backlog, Debt and News, Tracked 
+ Corporate Structures Explorer 
+ Corrections Policy: How FourWeekMBA Fixes Errors 
+ Data Flywheel Business Model 
+ Debt to Asset Ratio Calculator 
+ Defending Google’s Kingdom — Interactive Fortress Diagram 
+ Depreciation Comparison Calculator 
+ Developer Ecosystem Business Model 
+ Digi International (DGII) Q4 2026 Earnings Call Transcript 
+ Digi International (DGII) Q4 2026 Earnings Call Transcript (locked layer) 
+ Digital Business Models Podcast by FourWeekMBA 
+ Donation Page 
+ Dual-Engine Enterprise AI Diagnostic — Interactive Assessment 
+ Duos Technologies (DUOT) Q3 2026 Earnings Call Transcript 
+ Duos Technologies (DUOT) Q3 2026 Earnings Call Transcript (locked layer) 
+ Earnings Calendar 
+ Earnings Call Transcripts: Key Quotes, Term Clouds and Full Text 
+ EBIT Calculator 
+ Editorial Standards: How FourWeekMBA Analysis Is Made 
+ email-collector-2026 
+ Enterprise Sales — free book 
+ Enterprise Value Calculator 
+ EPS Calculator 
+ Error 
+ Executive Plan — The Business Engineer 
+ Exit Scenario Modeler 
+ FIFO vs. LIFO: FIFO & LIFO Calculator 
+ Financial Calculators 
+ Forgot Password 
+ Forward-Deployed Engineering — Interactive Model Explorer 
+ FourWeekMBA – Full Access 
+ FourWeekMBA Unlimited: unlock this browser 
+ FourWeekMBA | Research and Reporting on Business and AI 
+ fourweekmba-school 
+ FRED Test: AI Transformation Reality Check — Interactive Calculator 
+ Free Business Images 
+ Free SEO Audit Checklist (2026): 6 Layers From Crawl to AI Citation 
+ Freemium Business Model 
+ Fundraising Round Modeler 
+ FWMBA AI jobs data 
+ FWMBA AI jobs summary 
+ FWMBA Premium Selection 
+ fwmba trending data 
+ GDPR 
+ Google Stock (GOOGL): Gemini 4, Google Cloud, Earnings and News, Tracked 
+ Google’s Great AI Reversal — Interactive Strategic Timeline 
+ Google’s Three-Layer AI Monopoly 2026 
+ How To Submit A Guest Post 
+ How We Source: FourWeekMBA Methodology 
+ IBM Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Impact-Reversibility Decision Matrix — Interactive Tool 
+ Incumbent Response Predictor — Interactive Startup Tool 
+ Inference Engineering — free book 
+ Intel Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ IP Licensing Business Model 
+ Land And Expand Business Model 
+ Liquidity Services (LQDT) Fiscal Q4 2026 Earnings Call Transcript 
+ Liquidity Services (LQDT) Fiscal Q4 2026 Earnings Call Transcript (locked layer) 
+ Log In 
+ Logout 
+ LTV Calculator 
+ MACRS Depreciation Calculator 
+ Margin Calculator 
+ Margin Waterfall Charts — From Revenue to Profit 
+ Market Cap vs Revenue — Bubble Universe 
+ Market Capitalization Calculator 
+ Marketing Mix Explorers 
+ Marketplace Business Model 
+ Membership Account Menu Toggle Membership Billing 
+ Membership Cancel 
+ Membership Confirmation 
+ Membership Invoice 
+ Membership Levels 
+ Your Profile 
+ Meta Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Meta’s Superintelligence Gambit 2026 
+ Michael Burry: Latest Picks, Portfolio, 13F, AI Bubble Calls and News, Tracked 
+ Micron Stock (MU): Revenue, HBM, Memory Prices and News, Tracked 
+ Microsoft and the Geopolitics of Compute — Interactive Global Map 
+ Microsoft Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Microsoft Stock (MSFT): Earnings, Azure, Copilot, OpenAI, AI Capex and News, Tracked 
+ Microsoft’s Three-Horizon AI Architecture 2026 
+ Microsoft-OpenAI Trillion Dollar Deal — Interactive Anatomy 
+ My Account 
+ Negotiation Leverage Matrix — Interactive Strategy Tool 
+ Netflix Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Network Effects Business Model 
+ Network Effects to Memory Networks — Interactive Evolution Map 
+ NVIDIA & The State of AI 2026 
+ NVIDIA Revenue Breakdown Q3 FY2026 — Interactive Sankey Chart 
+ Nvidia Stock (NVDA): Earnings, Revenue, Margins and News, Tracked 
+ Open Core Business Model 
+ OpenAI vs Anthropic: The AI Platform Battle 2026 
+ OpenAI’s $200B Agentic Economy — Interactive Ecosystem Map 
+ Oracle Revenue Breakdown Q2 FY2026 — Interactive Sankey Chart 
+ Oracle Stock (ORCL): Earnings, Cloud Backlog, Capex and News, Tracked 
+ Percentage Depreciation Calculator 
+ Permanent Beta Organization Assessment — Interactive Diagnostic 
+ Picks And Shovels Business Model 
+ Pitch Deck Templates 
+ Platform Flywheel Visualizer — How Network Effects Compound 
+ Platform Tax Business Model 
+ Pre and Post Valuation Calculator 
+ Price Elasticity Of Demand Calculator 
+ Privacy Policy 
+ Qualcomm Revenue Breakdown Q1 FY2026 — Interactive Sankey Chart 
+ Quarterly Financials 
+ Razor And Blade Business Model 
+ Receivable Turnover Calculator 
+ Red Violet (RDVT) Q3 2026 Earnings Call Transcript 
+ Red Violet (RDVT) Q3 2026 Earnings Call Transcript (locked layer) 
+ Redeem Gift 
+ Research 
+ Reset Password 
+ Resources — Top Business Strategy & AI Analysis 
+ Return On Assets Calculator 
+ Revenue Per Employee — Interactive Scatter Plot 
+ ROCE Calculator 
+ SaaS Battlefield Map: Where 30+ Software Companies Sit On The Value Migration Map 
+ SaaS Disruption Leaderboard: 30+ Companies Ranked By AI Risk 
+ SaaS Head-to-Head: Compare Any Two Software Companies On The Disruption Map 
+ SaaS Metrics Dashboard 
+ SaaS Subscription Business Model 
+ SaaS to AI Agents Tracker (2026): Which Software Companies Are Winning and Which Are Being Disrupted 
+ SaaS to AI-Native Monetization — Interactive Evolution Map 
+ SaaS to AI-Native Pricing Simulator — Interactive Calculator 
+ SaaS Value Migration Map Tool 
+ Saia (SAIA) Q3 2026 Earnings Call Transcript 
+ Saia (SAIA) Q3 2026 Earnings Call Transcript (locked layer) 
+ Salesforce Revenue Breakdown Q4 FY2026 — Interactive Sankey Chart 
+ Samsung Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ SAP Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Search All Resources 
+ Security Engineering — free book 
+ Shopify Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Situational Awareness: Leopold Aschenbrenner’s Essay, Fund and Portfolio Tracker 
+ SpaceX Stock (SPCX): Price, Revenue, Starlink, AI and News, Tracked 
+ Speak 
+ Spotify Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Startup Defensibility in the AI Era — Interactive Moat Analysis 
+ Startup Defensibility Scorer — Interactive AI Era Assessment 
+ Startup Escape Velocity Calculator — Interactive Runway Tool 
+ Startup Positioning Matrix — Interactive Strategic Canvas 
+ Startup Valuation Estimator 
+ Stock Options Calculator 
+ Straight Line Depreciation Calculator 
+ Strategic Map of AI 2026 
+ Submit A Business Model 
+ Switching Cost Business Model 
+ System of Action Readiness Scorecard: Rate Your Organization Across 5 Functions 
+ TAM SAM SOM Calculator 
+ Team plans | The Business Engineer 
+ Tech Business Model DNA Mapper — Interactive Radar Chart 
+ Tech Business Models 
+ Tech Business Models Watchlist 
+ Tech Giants Revenue Breakdown — Interactive Sankey Charts 
+ Tesla Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Thank You 
+ Thank You for Joining! 
+ The Agentic AI Competitive Map 2026 
+ The Agentic Organization — free book 
+ The AI Consulting Business Model — Interactive Transformation Map 
+ The AI Expert Amplifier — Interactive Framework Explorer 
+ The AI Interface Wars 2026 
+ The AI Memory Chokepoint 2026 
+ The AI Memory Wars 2026 
+ The AI People Graph: 468 People, 345 Companies and the Money Between Them 
+ The AI Priming-Proving Flywheel — Interactive Strategy Diagram 
+ The AI Quality Plateau 2026 
+ The AI Search Paradigm Shift — Interactive Architecture Comparison 
+ The AI Talent Wars Visual Map 2026 
+ The AI Unicorn Market Map 2026 
+ The AI Value Chain 2026 
+ The AI World Models Competitive Map 2026 
+ The Architecture of Digital Power — Interactive Layer Analysis 
+ The Business Architect — free book 
+ The Business Engineer 
+ The Business Engineer Concept Map: The Context Layer of AI Business 
+ The Business Engineer Skill for Claude: $99, One Time 
+ The Business Engineer Thinking OS — Free Book 
+ The Business Engineer: new-reader price 
+ The Business Engineer: Request Access 
+ The Business Model Periodic Table of AI & Software 
+ The Business Orchestrator — free book 
+ The Code Red Playbook 2026 
+ The Complete AI Market Ecosystem 2026 
+ The Dual-Engine Enterprise AI — Interactive Innovation Framework 
+ The Enterprise AI Coordinate System 
+ The Expertise Divide Mapper — Interactive Career Assessment 
+ The Five Defensible Moats in AI 2026 
+ The Five Levels of Agentic Commerce: Assess Your Level 
+ The Forward-Deployed Engineer — free book 
+ The Four AI Scaling Phases — Interactive Phase Progression 
+ The FRED Test — Interactive Industry-by-Industry AI Disruption Scorecard 
+ The Growth Playbook for the AI Age — Interactive Strategy Guide 
+ The Human Stack — Interactive AI Transformation Framework 
+ The I-Shaped Consultant — Interactive Evolution Framework 
+ The Moonshot Architecture — Interactive Innovation Framework 
+ The Permanent Beta Organization — Interactive Organizational Model 
+ The Rare Earth Bottleneck 2026 
+ The Rise of AI Data Centers 2026 
+ The Robotics Competitive Map 2026 
+ The SaaS Hourglass: Where Does Your Product Sit On The New Software Stack? 
+ The SaaS Value Migration Map — Complete Resource Hub 
+ The State of AI VC 2026 
+ The Strategic Bet Matrix: Map Your AI Initiatives By Cost and Reversibility 
+ The Updated Map of AI 2026 
+ The Work Loop Canvas 
+ Three Layers of Machine Aesthetics — Interactive Design Framework 
+ Tools We Recommend 
+ Top AI Charts Today and This Week 
+ Transaction Tax Business Model 
+ TSMC Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ U.S. Physical Therapy (USPH) Q3 2026 Earnings Call Transcript 
+ U.S. Physical Therapy (USPH) Q3 2026 Earnings Call Transcript (locked layer) 
+ Uber Revenue Breakdown Q4 2025 — Interactive Sankey Chart 
+ Unit Economics Calculator 
+ United States Antimony (UAMY) Q3 2026 Earnings Call Transcript 
+ United States Antimony (UAMY) Q3 2026 Earnings Call Transcript (locked layer) 
+ Upcoming IPOs: IPO Calendar 
+ Usage Based Pricing Business Model 
+ Vertical Integration Business Model 
+ WACC Calculator 
+ Walled Garden Business Model 
+ Who Eats Whose Lunch? — Competitive Overlap Matrix 
+ WishList Member 
+ Your download: The Business Engineer Skill 
+ Your download: The Embedding Series 
+ Your download: The Work Loop Canvas 
+ Your downloads: The Business Engineer Pack 
+ [MM_Member_Data name=”membershipName”] Home Page 
+ Salesforce Skips Agentforce ARR; Work Units Hit 7.2B in Q3
+ AI Business Brief / By 
+ Gennaro Cuofano 
+ / December 2, 2026 
+ Update, 3 December 2026, 13:24 UTC: six quarters of AI ARR, then none. The third-quarter release also recasts Agentic Work Units on the wider definition: 1.8 billion in the quarter to 30 April 2026, 4.0 billion to 31 July and 7.2 billion to 31 October. On those recast figures the third quarter is 1.8 times the second, by our arithmetic. The release that dropped ARR followed six results releases in a row that gave an AI ARR figure: Data Cloud and AI ARR of over $1 billion ( 28 May 2025 ) and over $1.2 billion ( 3 September 2025 ), then Agentforce and Data 360 ARR of nearly $1.4 billion ( 3 December 2025 ), over $2.9 billion including $1.1 billion of Informatica Cloud ARR ( 25 February 2026 ), nearly $3.4 billion ( 27 May 2026 ) and nearly $3.9 billion ( 26 August 2026 ). Agentforce ARR alone went from over half a billion to over $1.5 billion in three quarters; from the second quarter it also counts Slackbot and Headless 360. On the 26 August call , Marc Benioff said: “Our ARR for AI and data is about to cross four billion.” On the 2 December call, Robin Washington said: “Our top AI customers have more than doubled their ARR uplift since Agentforce launched,” per Investing.com’s transcript . In a Semafor column , Liz Hoffman wrote: “The only reason companies stop disclosing a number is because they don’t want people to focus on it,” pointing to Apple ’s 2018 decision to stop reporting iPhone sales and Twitter ’s 2019 move on monthly active users. The release does not say why the figure was dropped. Our full analysis of the shift: The Claudification of SaaS .
+ Salesforce’s third-quarter fiscal 2027 results release on Wednesday gives no annual recurring revenue figure for Agentforce.
+ Its second-quarter release in August said Agentforce ARR exceeded $1.5 billion, up over 240%, and Agentforce plus Data 360 ARR was nearly $3.9 billion.
+ 📊 Full report: The Claudification of SaaS — who won and lost in 2026, the 2027 transition, and the exposure map, by Gennaro Cuofano on The Business Engineer.
+ The new release instead reports 7.2 billion Agentic Work Units in the quarter, which now include Agents, Fin and Qualified, against 3.2 billion in the second quarter.
+ Business Pill: When agents shop
+ An evergreen Business Engineer explainer. It teaches the general idea only and does not discuss the companies in this story .
+ The key insight: Salesforce’s Q3 FY27 release gives no Agentforce ARR, after reporting over $1.5 billion in August; it reports 7.2 billion Agentic Work Units on a widened definition.
+ Table of Contents
+ Toggle 
+ What Changed in the Disclosure 
+ The AI Metrics It Did Report 
+ What Management Said 
+ The Structural Read 
+ Three Implications 
+ What Is Not Established 
+ The Bottom Line Related 
+ What Changed in the Disclosure 
+ A search of the third-quarter release text for “ARR” and “annual recurring” returns no results, by our check. The release does not say why.
+ What Salesforce’s Q2 and Q3 FY27 releases disclosed. 
+ 7.2 billion is 2.25 times 3.2 billion, by our arithmetic, but the third-quarter count now includes newer agents, so the two quarters are not like for like.
+ Business Engineer the Map of AI — 200+ companies across 9 layers
+ Read → 
+ Agentic Work Units delivered in each quarter, per Salesforce; the Q3 count now includes Agents, Fin and Qualified. 
+ The AI Metrics It Did Report 
+ Slackbot reached over 2 million monthly active users, up 75% quarter on quarter. Weekly calls to Salesforce MCP servers grew more than 6 times.
+ Data 360 ingested 177 trillion records, up 461% year on year. Premium license mix grew nearly 30% quarter on quarter to about 6% of Sales and Service Cloud licenses.
+ What Management Said 
+ “Adoption and consumption of our AI products are accelerating,” Marc Benioff said in the release.
+ The Structural Read 
+ As we read it, dropping a headline AI revenue metric invites the question on the call.
+ As we read it, usage metrics on a widened definition are harder to compare quarter to quarter.
+ Marc Benioff, Chair and CEO, Salesforce Q3 FY27 release
+ “Adoption and consumption of our AI products are accelerating”
+ Three Implications 
+ FOR INVESTORS The Q3 release has no ARR figure for Agentforce, after over $1.5 billion in Q2.
+ FOR ANALYSTS Work units rose to 7.2 billion on a definition that now includes Agents, Fin and Qualified.
+ FOR READERS The release does not explain the change.
+ What Is Not Established 
+ The release does not say whether Salesforce will report Agentforce ARR again, or why it was left out this quarter. The earnings call was not part of this piece.
+ The full report
+ The Claudification of SaaS 
+ Read it on The Business Engineer → 
+ Business Engineer Framework
+ The AI Supercycle
+ The Business Engineer map of who builds, finances and captures value in AI.
+ Read the Map of AI → 
+ The Bottom Line 
+ Salesforce reported more agent activity but no Agentforce revenue figure this quarter, after giving one in August. See our Salesforce revenue breakdown . This is not investment advice.
+ 97,000+ executives read Business Engineer for the AI strategy frameworks cited by ChatGPT , Claude, and Perplexity.
+ A note on sourcing. Figures are from Salesforce’s Q3 FY27 release (Form 8-K, Exhibit 99.1, 2 Dec 2026) and Q2 FY27 release (26 Aug 2026). Our check: the Q3 release text contains no ‘ARR’ or ‘annual recurring’ (0 results). Our arithmetic: 7.2 billion / 3.2 billion = 2.25; the Q3 count includes Agents, Fin and Qualified.
+ Sources: Salesforce Q3 FY27 results, Form 8-K Exhibit 99.1, 2 Dec 2026 · Salesforce Q2 FY27 results, Form 8-K Exhibit 99.1, 26 Aug 2026 
+ Related 
+ More Resources
+ Salesforce Cuts Agentforce Staff the Same Month It… 
+ Salesforce “bets the farm” on Agentforce, will it… 
+ Platform Wars 2026: Agentforce vs Agent 365 vs the Rest 
+ Apple's $299 HomeView Goes on Sale in 8 Countries, Skips EU 
+ Huawei's First '100% Domestic' Desktop Skips Intel, Qualcomm 
+ Aisin's Arm-Based AI Chip Skips DRAM and Boots 39x Faster 
+ Apple's $299 HomeView Brings Siri AI Home, Skips the EU 
+ Apple's Lawsuit Against OpenAI Names the Hardware… 
+ About The Author
+ Gennaro Cuofano
+ Gennaro Cuofano is a CRO and tech executive who has worked in AI since late 2015, starting with bringing NLP, natural-language generation, voice and chatbot products to the marketing industry. His background is in law and finance: he holds a Master's degree in Law and an International MBA with an emphasis on corporate finance (LUISS Business School and the University of San Diego, 2012), and worked as a financial analyst at a real-estate investment firm in San Diego and as an assistant controller. His work focuses on business model strategy, business engineering and, more broadly, structural analysis: how companies make money, read from their own filings. He created FourWeekMBA and leads research there and at The Business Engineer, his newsletter on AI and business strategy, with over 95,000 subscribers and more than 1,000 published analyses. His writing has also appeared on Entrepreneur (for example, How to Digitize a Family Business in Europe ) and HackerNoon . Find him on LinkedIn and Substack . See how we source .
+ Post navigation 
+ ← Previous Post 
+ Next Post → 
+ FourWeek MBA 
+ by Gennaro Cuofano
+ The library for how businesses work, and where AI is taking them. 
+ Get The Business Engineer
+ The structural read on AI business, in your inbox. Free to start.
+ Subscribe → 
+ You are in. Check your inbox.
+ 95,000+ readers. Unsubscribe any time.
+ Read
+ AI News AI Business Briefs Business Model Guide The Map of AI 
+ Learn
+ Twelve free books The AI Supercycle Business Engineering About Gennaro 
+ Business Engineer
+ The newsletter Go premium (60% off) Research 
+ Work with us
+ Book a talk → Sponsor the newsletter → Contact → Follow
+ X LinkedIn 
+ The Business Engineer · FourWeekMBA · The AI Supercycle
+ © 2026 FourWeekMBA. Business analysis, not investment advice. Privacy Cookies Advertise 
+ Copyright © 2026 FourWeekMBA
+ Scroll to Top 
+ FourWeekMBA 
+ News 
+ Research 
+ Map of AI 
+ AI Supercycle Tracker 
+ AI People Graph 
+ AI Data 
+ Jobs 
+ Shop 
+ The Work Loop Canvas 
+ The Business Engineer Skill 
+ The Business Engineer Pack 
+ For teams 
+ Work with us 
+ Speaking 
+ Sponsor 
+ Search for: Search Button 
+ _view/_open, top_card_seen(_offer), top_card_click(_offer), top_anycap_ . Registry top_card_test_1113 (auto-revert
+ -> draft if wall capture / wall_seen drops >10%). Readout tools/top_card_test.py. Rollback: this hook -> draft. -->
+ $199.60/yr): the coupon both blog buyers used on 1-2 Nov. Copy matches the 60% wall card (hook 271859 arm H).
+ The fake 60-minute resetting countdown is gone: a daily occasion line rotates by date (OCC list, 3-30 Nov 2026), then a weekday rotation (ROLL) with no end date.
+ "ends Mon 30 Nov" shows only up to END. Events offer_bar_view / offer_bar_click / offer_bar_dismiss carry occasion as event_label.
+ Previous version: hooks_src/242871_offer_bar.LIVE_1103_pre60.html. Kill switch: ON=false or window.__fwbarOff=1
+ 13 Nov GA-OPS (Gennaro: boost the Business Engineer Skill without affecting capture): skill arm for ~30% of browsers before sign-up
+ (localStorage fwmba_obsk = skill|bev, sticky; preview ?fwbar_arm=skill). After sign-up every arm shows the 60% reserved message.
+ Events ob_arm_skill_view / ob_arm_bev_view; offer_bar_view/click carry ob_arm. Registry offer_bar_skill_arm_1113.
+ 13 Nov later (Gennaro "1 perfect" + pack): 3 arms pre-sign-up 70% bev / 20% skill / 10% pack ($199 Pack -> sales page #bes3-pack-hero,
+ utm_content=pack). Old skill browsers: 2/3 stay skill, 1/3 -> pack (hash of the GA client id, marker fwmba_obsk3). Event ob_arm_pack_view.
+ Tool tools/top_card_sidebar_1113.py. Previous version hooks_src/242871_offer_bar.LIVE_1113_skillarm.html.
+ 13 Nov ~16:3x (Gennaro: "move it entirely on the 29 offer which is the hook"): before sign-up EVERY browser sees the Work Loop
+ Canvas $29 (-> /work-loop-canvas/ page since ~17:0x, utm_medium offer_bar, event ob_arm_canvas_view); after sign-up unchanged (60% reserved).
+ Tool tools/offer_bar_canvas_1113.py. Previous version hooks_src/242871_offer_bar.LIVE_1113_3way.html. -->

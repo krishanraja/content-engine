@@ -1,0 +1,95 @@
+OpenAI Misses Revenue Target by 20%, A.I. Stocks Slide | Trending Topics
+ Skip to content
+AI 
+OpenAI Misses Its Own Revenue Target by 20% 
+ Georg Haas, co-produced by AI
+04. December 2026, 09:12 
+ OpenAI. © Levart_Photographer auf Unsplash
+Set Trending Topics as a preferred source on Google.
+OpenAI’s revenue growth has stalled, and the company is falling well short of its own fourth-quarter targets, according to a report in The Wall Street Journal. The maker of ChatGPT ended November with about $50 billion (about €42.7 billion) in annualized revenue, roughly where it stood two months earlier and nearly 20 percent below its internal outlook for the quarter. That puts the target at about $62 billion (about €53 billion).
+Markets reacted overnight into Friday. Nasdaq 100 futures fell about 2.5 percent, and Asian indexes reversed early gains. According to Bloomberg, the report set off a global sell-off in A.I. stocks.
+Why OpenAI’s Revenue Has Stalled
+The third quarter went well for OpenAI: Growth accelerated, and quarterly revenue topped $10 billion (about €8.5 billion) for the first time. In the two months that followed, however, neither consumers nor businesses raised their spending as much as the company had expected.
+The Journal points mainly to the rocky debut of GPT-6.2. The Astra and Sol models launched in mid-November and ranked near the top of industry leaderboards, but early testers gave them harsh reviews, as we reported at the launch of GPT-6.2 Astra. OpenAI also corrected a billing mistake, and since then ChatGPT users hit their usage limits up to 40 percent faster. Meanwhile, Google caught up with Gemini 4 Neon and overtook OpenAI in spending on OpenRouter during the week GPT-6.2 launched.
+OpenAI is striking a calm tone. A spokesman told The Journal that the company is “still in the very early stages” of realizing the technology’s economic potential. The quarter does not close until the end of December, so the picture could still change.
+SoftBank Reverses Course
+SoftBank, one of OpenAI’s biggest backers, took the hardest hit. Its shares were up as much as 15 percent in Tokyo before closing about 7 percent lower. South Korea’s Kospi lost 5 percent and Japan’s Nikkei 225 about 2.7 percent. Nvidia, Oracle, CoreWeave and AMD also fell in after-hours trading, as did Anthropic’s stock.
+The report hits a sore spot: The boom in chips and data centers assumes that A.I. developers like OpenAI will eventually cover those investments with revenue. Our analysis of 65 A.I. stocks shows how fragile the sector already was: The A.I. Bubble Hasn’t Burst Yet, but Parts of It Have.
+Anthropic Pulls Ahead
+The comparison with its biggest rival is becoming increasingly awkward for OpenAI. According to The Journal, Anthropic booked about $17 billion (about €14.5 billion) in revenue in the third quarter, compared with about $10 billion for OpenAI. Anthropic’s annualized revenue overtook OpenAI’s for the first time earlier this year. The gap in losses is even wider: OpenAI reported an adjusted operating loss of $10.9 billion (about €9.3 billion) for the third quarter, Anthropic $567 million (about €485 million).
+In November, Anthropic pulled off the largest I.P.O. on record, raising about $81.3 billion (about €69.5 billion), and it will soon join the Nasdaq 100. OpenAI is planning to go public next year.
+Investors Were Already Hesitant
+The new figures fit the pattern of recent days. On Tuesday, we reported that OpenAI is struggling to close a new $20 billion funding round. The company originally wanted to raise $30 billion and has already lowered its $1.25 trillion (about €1.07 trillion) valuation. The stalled revenue now helps explain why investors are holding back.
+OpenAI also faces enormous commitments: It has signed up for about $750 billion (about €641 billion) in computing capacity through the end of the decade, including about $300 billion with Oracle. Sarah Friar, the chief financial officer, has reportedly warned colleagues that OpenAI might not be able to honor future computing contracts if revenue does not grow fast enough.
+Trending Topics Newsletter
+Twice a week for free – never miss a story!
+Subscribe
+Advertisement
+Advertisement
+Aus Datenschutz-Gründen ist dieser Inhalt ausgeblendet. Die Einbettung von externen Inhalten kann in den Datenschutz-Einstellungen aktiviert werden:
+Datenschutz-Einstellungen 
+Specials from our Partners
+Sponsored 
+Careers in Austria: What Draws Skilled Workers From Eastern and Southeastern Europe 
+Sponsored 
+Gateway West: How Austria Helps CEE Companies Expand Across Europe 
+Sponsored 
+Austria: A Deep Tech Hub With World-Class Research and a Strong Talent Pool 
+Sponsored 
+Lab-Grown Skin and AI for Teeth: Why Life Science Startups Move to Austria 
+Sponsored 
+“Austria Is The Perfect Test Market for International Start-Ups and Scale-Ups” 
+Sponsored 
+aws First Incubator 2026: Get up to €55,000 to Launch Your First Startup! 
+Sponsored 
+eustella: European AI Agent Now Generates Slides and Works With Documents 
+Sponsored 
+The Recursive CEE Forum: “Region can form a critical mass of innovative companies” 
+Sponsored 
+The Recursive CEE Forum returns to Vienna and gathers Europe’s tech leaders 
+Top Posts from our Network
+KI 
+OpenAI verfehlt eigenes Umsatzziel um 20 Prozent 
+Börse 
+Anthropic kommt in den Nasdaq 100, der S&P 500 muss warten 
+Open-Weight 
+Qwen4-35B: Alibabas offenes Mini-Modell führt seine Klasse an 
+Finanzierung 
+Cognition knackt 78 Mrd. Dollar Bewertung und überholt Cursor 
+China 
+MiniMax M4 läuft auf Huawei-Chips, Aktie springt um 19% 
+Physik-KI 
+Crashtral: Mistral lässt das Linzer Emmi-Team Autos crashen 
+Cybersecurity 
+NSA-Warnung beschert Cyber-Aktien Kursfeuerwerk 
+Payments 
+Raiffeisen NÖ-Wien steigt auf Visa Debit um 
+Börse 
+NSA-Warnung schickt Krypto-Aktien auf Talfahrt 
+Deep Dives
+IPO Spotlight
+powered by Wiener Börse 
+Europe's Top Unicorn Investments 2023
+The full list of companies that reached a valuation of € 1B+ this year 
+Crypto Investment Tracker 2022
+The biggest deals in the industry, ranked by Trending Topics 
+Technology explained
+Powered by PwC 
+Inside the Blockchain
+Die revolutionäre Technologie von Experten erklärt 
+Trending Topics Tech Talk
+Der Podcast mit smarten Köpfen für smarte Köpfe 
+We ❤️ Founders
+Die spannendsten Persönlichkeiten der Startup-Szene 
+🤖Big in Japan🤖
+Startups - Robots - Entrepreneurs - Tech - Trends 
+Continue Reading
+Newsletter
+Founders Dispatch
+Zwei Mal pro Woche kostenlos in die Inbox: die wichtigsten Startups, Deals und Tech-Entwicklungen aus Europa, handgeschrieben von der Redaktion.
+ E-Mail-Adresse
+ Anmelden
+Fast geschafft.
+Eine Bestätigungsmail ist unterwegs an 
+Ein Klick darin genügt. Nichts angekommen? Wirf einen Blick in den Spam-Ordner.
+Jederzeit abbestellbar. Mehr über den Newsletter

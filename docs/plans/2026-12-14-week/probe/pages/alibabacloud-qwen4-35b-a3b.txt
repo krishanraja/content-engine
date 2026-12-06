@@ -1,0 +1,243 @@
+qwen4-35b-a3b Model Info - Alibaba Cloud Model Studio - Alibaba Cloud Documentation Center
+Document Center
+All Products
+Search
+Document Center
+Alibaba Cloud Model Studio
+Models
+Get Started
+Model List
+Text Generation
+qwen4-35b-a3b
+all-products-head 
+This Product
+This Product
+All Products
+Alibaba Cloud Model Studio:qwen4-35b-a3b
+Document Center
+Alibaba Cloud Model Studio:qwen4-35b-a3b
+Last Updated:Dec 04, 2026
+Qwen4-35B-A3B is the open-source version of the flagship Tongyi Qianwen series, released in December 2026. It uses a sparse MoE architecture with 35 billion total parameters, approximately 3 billion activated per step, and supports a 1-million-token context window.
+Inference Service Provider
+The inference service provider for qwen4-35b-a3b is Alibaba Cloud Model Studio.
+Model Capabilities
+Capability
+Support status
+Capability
+Support status
+Input Modality
+Text, Image, Video
+Output Modality
+Text
+Streaming output
+Supported
+Function Calling
+Supported
+Structured output
+Supported
+Web search
+Supported
+Deep thinking
+Supported
+Explicit cache, implicit cache
+Supported
+Batch inference
+Batch inference and Batch Chat are available only in Beijing
+Model fine-tuning
+Supported
+Context Limits
+Parameter
+Token
+Parameter
+Token
+Context window
+1,000,000
+Max input length (non-thinking mode)
+991K
+Max output length (non-thinking mode)
+128K
+Max input length (thinking mode)
+983K
+Max output length (thinking mode)
+256K
+Max chain-of-thought length
+256K
+The input and output cannot both reach their maximum lengths in the same request.
+Model Price
+This page only shows the original pricing for model API calls, excluding any limited-time promotions. Visit Model Studio Console for promotional offers.
+Singapore
+Deployment scope: International
+Billing Item
+Price (USD)
+Unit
+Input
+0.06
+Per 1M tokens
+Output
+0.36
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.075
+Per 1M tokens
+Explicit cache creation (1h)
+0.12
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+China (Beijing)
+Billing Item
+Price (USD)
+Unit
+Input
+0.057
+Per 1M tokens
+Output
+0.339
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.071
+Per 1M tokens
+Explicit cache creation (1h)
+0.113
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+Batch calls are billed at half price.
+Germany (Frankfurt)
+Deployment scope: Global
+Billing Item
+Price (USD)
+Unit
+Input
+0.057
+Per 1M tokens
+Output
+0.339
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.071
+Per 1M tokens
+Explicit cache creation (1h)
+0.113
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+United States (Virginia)
+Deployment scope: Global
+Billing Item
+Price (USD)
+Unit
+Input
+0.057
+Per 1M tokens
+Output
+0.339
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.071
+Per 1M tokens
+Explicit cache creation (1h)
+0.113
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+Japan (Tokyo)
+Deployment scope: Global
+Billing Item
+Price (USD)
+Unit
+Input
+0.057
+Per 1M tokens
+Output
+0.339
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.071
+Per 1M tokens
+Explicit cache creation (1h)
+0.113
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+Hong Kong (China)
+Deployment scope: Global
+Billing Item
+Price (USD)
+Unit
+Input
+0.057
+Per 1M tokens
+Output
+0.339
+Per 1M tokens
+Input (cache hit)
+0.003
+Per 1M tokens
+Explicit cache creation (5m)
+0.071
+Per 1M tokens
+Explicit cache creation (1h)
+0.113
+Per 1M tokens
+Explicit cache hit
+0.003
+Per 1M tokens
+Rate limits
+Singapore
+Your monthly Model Studio spend determines your TPM rate limit tier.
+China (Beijing)
+Your monthly Model Studio spend determines your TPM rate limit tier.
+Germany (Frankfurt)
+Item
+Value
+TPM
+5,000,000
+RPM
+30,000
+AutoTPM is not enabled, and no elastic quota is available.
+United States (Virginia)
+Item
+Value
+TPM
+5,000,000
+RPM
+30,000
+AutoTPM is not enabled, and no elastic quota is available.
+Japan (Tokyo)
+Item
+Value
+TPM
+5,000,000
+RPM
+30,000
+AutoTPM is not enabled, and no elastic quota is available.
+Hong Kong (China)
+Item
+Value
+TPM
+5,000,000
+RPM
+30,000
+AutoTPM is not enabled, and no elastic quota is available.
+Thank you! We've received your feedback.

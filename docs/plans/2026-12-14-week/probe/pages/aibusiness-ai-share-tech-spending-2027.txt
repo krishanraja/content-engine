@@ -1,0 +1,237 @@
+ What AI's growing spend means for enterprises in 2027 
+Informa TechTarget|
+SearchEnterpriseAICIO DiveDark ReadingInformationWeek
+Explore our brandsAn Informa TechTarget Publication
+AI Business Resource LibraryEventsOmdiaPartner with us
+Newsletter Sign-Up
+Newsletter Sign-Up
+ML
+Related Topics
+Deep learning
+Neural networks
+Predictive analytics
+Recent in ML
+See All
+AI Policy
+Western open-weight campaign could give enterprises more control over AIWestern open-weight campaign could give enterprises more control over AI
+byKinza Yasar
+Oct 9, 2026
+5 Min Read
+Foundation Models
+Reflection’s Beam model signals deepening split in global AI marketReflection’s Beam model signals deepening split in global AI market
+byEsther Shittu
+Oct 7, 2026
+3 Min Read
+NLP
+Related Topics
+Language models
+Speech recognition
+Chatbots
+Recent in NLP
+See All
+Generative AI
+OpenAI’s Businesses in ChatGPT targets enterprise trustOpenAI’s Businesses in ChatGPT targets enterprise trust
+byEsther Shittu
+Nov 11, 2026
+3 Min Read
+Agentic AI
+Anthropic rolls out Claude Duet, but enterprises aren’t readyAnthropic rolls out Claude Duet, but enterprises aren’t ready
+byEsther Shittu
+Oct 22, 2026
+3 Min Read
+Data
+Related Topics
+Data science
+Data centers
+Data analytics
+Data management
+Synthetic data
+Recent in Data
+See All
+Data Centers
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AIJensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+byEsther Shittu
+Nov 13, 2026
+6 Min Read
+Generative AI
+Meta’s Conductor deal puts enterprise AI coding workflows on deadlineMeta’s Conductor deal puts enterprise AI coding workflows on deadline
+byKinza Yasar
+Nov 9, 2026
+4 Min Read
+Automation
+Related Topics
+Robotic process automation
+Intelligent automation
+Recent in Automation
+See All
+Automation
+China’s block of SoftBank’s ABB purchase raises supply-chain questionsChina’s block of SoftBank’s ABB purchase raises supply-chain questions
+byScarlett Evans
+Nov 10, 2026
+3 Min Read
+Automation
+Baidu’s new world model highlights value, challenge of physical AIBaidu’s new world model highlights value, challenge of physical AI
+byEsther Shittu
+Nov 4, 2026
+2 Min Read
+Verticals
+Related Topics
+IT
+Robotics
+Cloud Computing
+Cybersecurity
+Edge Computing
+Metaverse
+IoT
+Quantum Computing
+Industrials / Manufacturing
+Consumer Tech
+Health Care
+Finance
+Energy
+Recent in Verticals
+See All
+Robotics
+Agility Robotics goes public as first U.S. specialist humanoid makerAgility Robotics goes public as first U.S. specialist humanoid maker
+byScarlett Evans
+Nov 12, 2026
+3 Min Read
+Generative AI
+OpenAI’s Businesses in ChatGPT targets enterprise trustOpenAI’s Businesses in ChatGPT targets enterprise trust
+byEsther Shittu
+Nov 11, 2026
+3 Min Read
+Responsible AI
+Related Topics
+AI Policy
+Data Governance
+Explainable AI
+AI Ethics
+Recent in Responsible AI
+See All
+Data Centers
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AIJensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+byEsther Shittu
+Nov 13, 2026
+6 Min Read
+Generative AI
+Meta’s Conductor deal puts enterprise AI coding workflows on deadlineMeta’s Conductor deal puts enterprise AI coding workflows on deadline
+byKinza Yasar
+Nov 9, 2026
+4 Min Read
+Generative AI
+Related Topics
+Foundation Models
+Agentic AI
+Recent in Generative AI
+See All
+Data Centers
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AIJensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+byEsther Shittu
+Nov 13, 2026
+6 Min Read
+Foundation Models
+Anthropic IPO tests Wall Street's appetite for standalone frontier AIAnthropic IPO tests Wall Street's appetite for standalone frontier AI
+byKinza Yasar
+Nov 13, 2026
+5 Min Read
+More
+Related Topics
+Podcasts
+Webinars
+Videos
+Events
+Ebooks
+White Papers & Reports
+Omdia
+Meet the Editors
+About Us
+AI Business Resource Library
+Generative AI
+Agentic AI
+What AI's growing share of tech spending means for enterprises in 2027
+AI spending is reshaping enterprise IT budgets. How CIOs can manage rising costs, prioritize investments and measure returns beyond productivity gains.
+Kinza Yasar,News Writer
+November 4, 2026
+4 Min Read
+Getty Images
+Growing investment in AI is challenging enterprises to rethink IT budgets. Forrester forecasts that AI will account for about 20% of business technology spending in 2027. The estimate, included in an Oct. 21 report, includes infrastructure spending by technology vendors; it doesn't mean the average enterprise will devote that share of its own IT budget to AI.
+In this Q&A, Brian Hopkins, an analyst at Forrester, discusses the pressures this is putting on enterprise budgets, how CIOs can prioritize spending, and how to judge whether AI investments deliver lasting value.
+What's driving the increase in AI spending?
+Brian Hopkins: Almost all of the growth comes from infrastructure and computing capacity — servers, chips, cloud services, AI model access and software subscriptions.
+AI is also changing how companies pay for software. Traditionally, organizations could estimate an application's annual cost and budget accordingly. With generative AI, costs are harder to predict. Vendors are introducing token-based consumption, usage charges and credits. And agent costs vary with task complexity and the computing power required.
+Related:OpenAI’s Businesses in ChatGPT targets enterprise trust
+Where can CIOs find money for AI investments?
+Hopkins: Enterprise software spending is rising more slowly than inflation, eroding purchasing power.
+To compensate, companies are pushing for lower prices on IT services contracts, arguing providers should pass on AI-driven efficiency gains, and are bringing software development, support, and customer service in-house to cut external costs.
+Where should enterprises avoid cutting technology spending?
+Hopkins: Security is the obvious one. Organizations have delayed security investments because they view security as a cost center. But risks are becoming more urgent as attackers use AI agents to find and exploit vulnerabilities at a scale we haven't seen before.
+Companies also haven't modernized longstanding, expensive ERP infrastructure and platforms such as Salesforce. CIOs have been asking for investment in these areas for years, but businesses have often delayed those decisions.
+These longstanding issues are converging just as rising AI costs put additional pressure on IT budgets.
+What are companies getting wrong about the ROI of AI?
+Hopkins: We see three financial outcomes — revenue growth, efficiency/cost reduction, and better risk management — organized into three time horizons: productivity (short term), engagement (medium term), and transformation (long term).
+Productivity is easiest to measure. Companies can track whether AI reduces the time employees spend writing customer emails or speeds up customer service case resolution. Productivity is the most commonly reported AI benefit, yet its bottom-line impact ranks much lower.
+Related:With IPO looming, Anthropic launches new AI models, workplace tools
+Engagement involves improving how customers and employees interact with a business. For example, helping customers get answers and complete transactions more easily can increase transaction frequency and improve satisfaction.
+Transformation involves rethinking business processes, accelerating product delivery, creating new products or entering markets ahead of competitors. These investments carry more risk but can create a lasting competitive advantage.
+Companies that focus only on productivity risk missing the larger opportunities in engagement and transformation. Capturing those benefits also requires coordination across departments, with shared priorities and agreed-upon outcomes.
+How are companies accounting for AI's less visible costs?
+Hopkins: We call those costs the "trust tax," and agentic AI is bringing them to the forefront.
+Companies might expect an agent to simply automate a process but often need to also test and red-team it, add guardrails and monitoring, maintain a centralized registry with governance review, and verify its identity if it interacts with customers or partners.
+Related:Meta’s Conductor deal puts enterprise AI coding workflows on deadline
+These requirements create additional overhead, and the industry is still trying to determine how much organizations should expect to spend.
+Where should CIOs prioritize AI investments?
+Hopkins: There are three main investment priorities: security, data and the AI platform. But CIOs can't delay AI adoption until all three areas are fully addressed, especially in industries undergoing rapid disruption.
+Companies should start with an AI strategy that identifies their major business challenges, competitive advantages and desired outcomes. They should translate that strategy into measurable targets and create an investment portfolio, with a business executive accountable for results and a portfolio manager responsible for funding.
+For example, an oil company might measure performance through cost per barrel, production and safety. AI investments should be tied to improving those metrics. Once a company understands how an investment will affect a business metric, it can identify the foundational work required to achieve that outcome.
+Will companies continue to increase AI budgets without clear returns?
+Hopkins: Organizations need to invest in security, responsible AI, governance, FinOps and controls over agent access and consumption in what is likely to be a challenging 2027.
+Some companies will recognize the value AI can deliver through engagement and transformation. They'll be able to build business cases and secure funding. Companies that remain focused on AI as just another productivity tool are more likely to struggle.
+Many companies may pull back, while a smaller group pushes forward with the right strategy — a divide whose full financial impact likely won't be visible until 2028–2029.
+Editor’s note: This interview has been edited for clarity and conciseness.
+About the Author
+Kinza Yasar
+News Writer
+Kinza Yasar covers AI and emerging technology for TechTarget, with a focus on ethics, enterprise adoption, governance and business strategy. Before moving into journalism, she worked in IT and network support roles, giving her a systems-level perspective on how enterprise technologies are built, deployed and managed.
+See more from Kinza Yasar
+Latest NewsMore Latest News
+Data Centers
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AIJensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+byEsther Shittu
+Nov 13, 2026
+6 Min Read
+Trending articlesSee more
+Data Centers
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+Jensen Huang’s scandal-fueled ouster exposes enterprise doubts about AI
+Nov 13, 2026
+Foundation Models
+Anthropic IPO tests Wall Street's appetite for standalone frontier AI
+Anthropic IPO tests Wall Street's appetite for standalone frontier AI
+Nov 13, 2026
+Latest podcasts
+The rise of agentic AI in networkingNov 3, 2026
+Anthropic IPO filing offers clues for enterprise AI, model price warsOct 30, 2026
+Smartsheet takes a people approach with AI adoptionOct 20, 2026
+Musing about Muse’s new AI models, unruly DeepSeekOct 14, 2026
+Reflection Beam aims U.S. open-weight AI model at Chinese rivalsOct 7, 2026
+See all
+Sponsored Content
+Sponsored by Google Cloud
+Choosing Your First Generative AI Use Cases
+To get started with generative AI, first focus on areas that can improve human experiences with information.
+Read More
+The AI Summit New York 2026
+Connecting enterprise leaders, technology innovators, and AI decision-makers to explore the latest developments in commercial AI.Register Now
+Discover more
+AI Research and ConsultingThe AI Summit SeriesApplied Intelligence Live!Our Solutions
+Working with us
+Advertise
+Communicate
+Contact usMeet the EditorsAbout us
+Join Us
+Newsletter Sign-Up
+Follow Us
+Copyright © 2026 TechTarget, Inc. d/b/a Informa TechTarget. This website is owned and operated by Informa TechTarget, part of a global network that informs, influences and connects the world’s technology buyers and sellers. All copyright resides with them. Informa PLC’s registered office is 5 Howick Place, London SW1P 1WG. Registered in England and Wales. TechTarget, Inc.’s registered office is 275 Grove St. Newton, MA 02466.
+Home|About us|Contact|Cookie Policy|Terms of Use
+Your Privacy Choices

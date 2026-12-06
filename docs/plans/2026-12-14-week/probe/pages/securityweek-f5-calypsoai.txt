@@ -1,0 +1,216 @@
+F5 to Acquire CalypsoAI for $180 Million - SecurityWeek 
+ SECURITYWEEK NETWORK:
+ Cybersecurity News 
+ Webcasts 
+ Virtual Events 
+ Podcast 
+ ICS:
+ ICS Cybersecurity Conference 
+ Malware & Threats 
+ Cyberwarfare 
+ Cybercrime 
+ Data Breaches 
+ Fraud & Identity Theft 
+ Nation-State 
+ Ransomware 
+ Vulnerabilities 
+ Security Operations 
+ Threat Intelligence 
+ Incident Response 
+ Tracking & Law Enforcement 
+ Security Architecture 
+ Application Security 
+ Cloud Security 
+ Endpoint Security 
+ Identity & Access 
+ IoT Security 
+ Mobile & Wireless 
+ Network Security 
+ Risk Management 
+ Cyber Insurance 
+ Data Protection 
+ Privacy & Compliance 
+ Supply Chain Security 
+ CISO Strategy 
+ Cyber Insurance 
+ CISO Conversations 
+ CISO Forum 
+ ICS/OT 
+ Industrial Cybersecurity 
+ ICS Cybersecurity Conference 
+ Funding/M&A 
+ Cybersecurity Funding 
+ M&A Tracker 
+ Securing AI 
+ Cybersecurity News 
+ Webcasts 
+ Virtual Events 
+ Podcast 
+ ICS Cybersecurity Conference 
+ Connect with us 
+ Hi, what are you looking for?
+ SecurityWeek
+ Malware & Threats 
+ Cyberwarfare 
+ Cybercrime 
+ Data Breaches 
+ Fraud & Identity Theft 
+ Nation-State 
+ Ransomware 
+ Vulnerabilities 
+ Security Operations 
+ Threat Intelligence 
+ Incident Response 
+ Tracking & Law Enforcement 
+ Security Architecture 
+ Application Security 
+ Cloud Security 
+ Endpoint Security 
+ Identity & Access 
+ IoT Security 
+ Mobile & Wireless 
+ Network Security 
+ Risk Management 
+ Cyber Insurance 
+ Data Protection 
+ Privacy & Compliance 
+ Supply Chain Security 
+ CISO Strategy 
+ Cyber Insurance 
+ CISO Conversations 
+ CISO Forum 
+ ICS/OT 
+ Industrial Cybersecurity 
+ ICS Cybersecurity Conference 
+ Funding/M&A 
+ Cybersecurity Funding 
+ M&A Tracker 
+ Securing AI 
+ M&A Tracker 
+ F5 to Acquire CalypsoAI for $180 Million
+ F5 is buying CalypsoAI for its adaptive AI inference security solutions, which will be integrated into its Application Delivery and Security Platform.
+ By
+ Eduard Kovacs 
+ | 
+ September 12, 2025 (7:22 AM ET)
+ Flipboard
+ Reddit
+ Whatsapp
+ Whatsapp
+ Email
+ Security and application delivery solutions provider F5 on Thursday announced plans to acquire AI security firm CalypsoAI for $180 million. 
+ CalypsoAI has developed a platform designed to use agentic red teaming, real-time defenses, and automated security enforcement to secure AI at inference (ie, while the AI is in a live, operational state).
+ Specifically, CalypsoAI’s platform can provide adaptive protection against prompt injection and jailbreaks, while also detecting and preventing sensitive data leakage from AI systems. 
+ F5 plans on integrating these capabilities into its Application Delivery and Security Platform (ADSP).
+ All shares of CalypsoAI, a company based in Ireland and the United States, will be acquired by F5 for $180 million, mainly in cash. The deal is expected to close later this month. CalypsoAI has raised over $40 million prior to its acquisition.
+ “Enterprises want to move fast with AI while reducing the risk of data leaks, unsafe outputs, or compliance failures,” said Donnchadh Casey, CEO of CalypsoAI. Advertisement. Scroll to continue reading. 
+ “Our customers rely on us to pressure test AI systems at scale, set inference layer guardrails that adapt as models change, and to gain visibility and auditability across their AI estate. F5 and CalypsoAI are more than the sum of their parts: high performance application delivery and AI security that enable businesses to deliver innovation faster without increasing risk,” Casey added.
+ F5 announced several other acquisitions this year, including MantisNet , Fletch , and LeakSignal .
+ SecurityWeek’s cybersecurity M&A tracker , which includes monthly summaries and detailed annual analysis, lists additional deals.
+ Related : Mitsubishi Electric to Acquire Nozomi Networks for Nearly $1 Billion 
+ Related : SentinelOne to Acquire Observo AI in $225 Million Deal 
+ Related : Cybersecurity M&A Roundup: 27 Deals Announced in August 2025 
+ Written By 
+ Eduard Kovacs 
+ Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor’s degree in industrial informatics and a master’s degree in computer techniques applied in electrical engineering.
+ Daily Briefing Newsletter
+ Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert
+ insights.
+ More from Eduard Kovacs 
+ Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt 
+ Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography 
+ Accenture Responds to INC Ransomware Group’s Data Theft Claims 
+ Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million 
+ UK’s Hardest AI Hacking Test Doesn’t Survive Its First Round 
+ Osaic Wealth Data Breach Affects 3.3 Million Individuals 
+ Amid Encryption Rumors, Anthropic Reveals AI-Found Attack on PQC 
+ Hackers Exfiltrate Data From Japanese Power Giant JERA 
+ Latest News
+ British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead 
+ In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities 
+ Industry Reactions to AI-Driven Encryption Warnings: Feedback Friday 
+ DoorDash User Information Compromised in AI-Assisted Attack 
+ Acquia Data Breach Puts Customer Credentials at Risk 
+ JetBrains TeamCity Vulnerability Exploited One Day After Disclosure 
+ UK Advances Targeted Ransomware Payment Ban 
+ F5 Bets $700 Million on AI Agent Security With Zenity Deal 
+ Trending 
+ Accenture Responds to INC Ransomware Group’s Data Theft Claims 
+ GitHub History Exposes Two Years of Chinese Espionage Orders 
+ Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt 
+ JetBrains TeamCity Vulnerability Exploited One Day After Disclosure 
+ DoorDash User Information Compromised in AI-Assisted Attack 
+ In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities 
+ Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography 
+ Another Acronis Backup Plugin Zero-Day Exploited in Attacks 
+ Daily Briefing Newsletter
+ Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.
+ Virtual Event: Cyber AI & Automation Summit
+ December 8 & 9, 2026
+ SecurityWeek’s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs.
+ Register 
+ Webinar: The Agentic SDLC Security Playbook
+ December 3, 2026
+ Join to learn the four levels of architecting security into the agentic SDLC – from securing the code your developers' agents write to running a coordinated system of security agents you've built yourself.
+ Register 
+ People on the Move 
+ Availity has appointed Tim Tompkins as CISO.
+ Andy Langsam has joined CyberFOX as CEO.
+ Intel 471 has promoted Michael DeBolt to CEO.
+ More People On The Move 
+ Expert Insights 
+ Ground Truth: CISO Matt Martin on Building a Real Security Program Without an Enterprise Budget
+ Matthew Martin is Chief Information Security and Privacy Officer at Western Carolina University. 
+ (Sravish Sridhar) 
+ The Governance Gap in Open-Weight AI and What to Do About It
+ Lower costs, data privacy, and greater control are driving open-weight AI adoption, but many organizations are not addressing the risks that come with it. 
+ (Etay Maor) 
+ Is AI Making Us Worse at Cybersecurity?
+ Overreliance on AI could erode the creativity, clear communication, and critical thinking security teams need when there’s no playbook. 
+ (Joshua Goldfarb) 
+ The Agent Smith Dilemma: Governing Agentic Identities
+ Every autonomous AI agent deployed across your enterprise today is a new proxy identity operating inside your perimeter. 
+ (Danelle Au) 
+ Passkeys Are Better Than Passwords. But They Are Not Enough.
+ As organizations eliminate passwords, attackers will adapt. Instead of attacking the authenticator directly, they will look for opportunities around it. 
+ (Torsten George) 
+ Flipboard
+ Reddit
+ Whatsapp
+ Whatsapp
+ Email
+ Popular Topics
+ Cybersecurity News 
+ Industrial Cybersecurity 
+ Security Community
+ Virtual Cybersecurity Events 
+ Webcast Library 
+ CISO Forum 
+ AI Risk Summit 
+ ICS Cybersecurity Conference 
+ Cybersecurity Newsletters 
+ Stay Intouch
+ Cyber Weapon Discussion Group 
+ RSS Feed 
+ Security Intelligence Group 
+ Follow SecurityWeek on LinkedIn 
+ About SecurityWeek
+ Advertising 
+ Event Sponsorships 
+ Writing Opportunities 
+ Feedback/Contact Us 
+ Privacy Policy 
+ News Tips
+ Got a confidential news tip? We want to hear from you.
+ Submit Tip 
+ Advertising
+ Reach a large audience of enterprise cybersecurity professionals 
+ Contact Us 
+ Daily Briefing Newsletter
+ Subscribe to the SecurityWeek Daily Briefing and get the latest content delivered to your inbox.
+ Privacy Policy 
+ Copyright © 2026 SecurityWeek ®, a Wired Business Media Publication. All Rights Reserved. 
+ Daily Briefing Newsletter
+ Subscribe to the SecurityWeek Email Briefing to stay informed on the latest cybersecurity
+ news, threats, and expert insights. Unsubscribe at any time.
+ Close

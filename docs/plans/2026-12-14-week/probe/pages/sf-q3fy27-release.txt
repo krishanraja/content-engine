@@ -1,0 +1,165 @@
+
+Salesforce Delivers Record Third Quarter Fiscal 2027 Results - Salesforce
+Skip to Content
+Skip to Footer
+0%
+Earnings
+Salesforce Delivers Record Third Quarter Fiscal 2027 Results
+December 2, 2026
+7 min read
+Subscription & support revenue growth accelerates Y/Y, excluding Informatica;
+Raises midpoint of FY27 revenue guidance by $75M, $175M in CC
+Media Library
+SAN FRANCISCO, Calif. – December 2, 2026 – Salesforce (NYSE: CRM), the world’s #1 AI CRM, today announced results for its third quarter fiscal 2027 ended October 31, 2026.
+Third Quarter Financial Highlights
+Current remaining performance obligation (“cRPO”) of $33.6 billion, up 14% year-over-year (“Y/Y”) and 15% in constant currency (“CC”)
+Remaining performance obligation of $65.3 billion, up 10% Y/Y
+Subscription and support revenue of $11.1 billion, up 14% Y/Y and in CC, including $454 million Informatica contribution
+Revenue of $11.6 billion, up 13% Y/Y and in CC, including $470 million Informatica contribution
+GAAP operating margin of 22.8% and non-GAAP operating margin of 36.4%
+GAAP diluted net income per share of $2.47, up 13% Y/Y and non-GAAP diluted net income per share of $4.14, up 27% Y/Y
+Operating cash flow of $1.6 billion, down (29%) Y/Y, and free cash flow of $1.5 billion, down (33%) Y/Y
+Returned $366 million in dividends to shareholders
+Completed the final settlement of $25 billion accelerated share repurchase (“ASR”), bringing the total shares repurchased under the ASR to 133 million shares, representing a 14% reduction in shares outstanding
+“We delivered another exceptional quarter. Revenue was the highest in our history. We achieved record margin and cRPO, and record cash flow over the last 12 months. Adoption and consumption of our AI products are accelerating, and smart, targeted acquisitions are bringing frontier AI products to our customers and generational talent to Salesforce,” said Marc Benioff, Chair and CEO, Salesforce. “Our momentum is built around three powerful pillars. First, our agentic applications are unlocking trapped value and empowering humans and agents to achieve business outcomes never before possible. Second, our trusted agentic infrastructure lets any agent, built anywhere, do real work in the enterprise. Third, Salesforce Intelligence delivers sovereign intelligence that learns from every agent interaction to improve accuracy, performance, and results. Each pillar is a catalyst for customer success. We’ve never been better positioned to help our customers become agentic enterprises, and our opportunity has never been greater.”
+“We delivered a record third quarter and the reacceleration in organic growth we committed to last year,” said Robin Washington, President and Chief Operating and Financial Officer, Salesforce. “Reflecting our strong execution, we’re raising the midpoint of our full-year revenue guidance by $75 million in nominal currency and $175 million in constant currency. Salesforce is delivering business outcomes with AI, and you can see it in our results: Slack new logos grew 41% year-over-year and customers with new bookings over $10 million were up 167% year-over-year, while premium license mix rose nearly 30% quarter-over-quarter.”
+Salesforce Company Highlights
+Slackbot reached over 2 million monthly active users, up 75% quarter-over-quarter (“Q/Q”)
+Led by the new Max edition, premium license mix grew nearly 30% Q/Q to approximately 6% of Sales and Service Cloud licenses
+Over 220 customers spent $1 million plus on new bookings in the quarter, up 27% Y/Y, including 8 customers that spent over $10 million, up 167% Y/Y
+Weekly calls to Salesforce Model Context Protocol (“MCP”) servers grew more than 6x Q/Q, as AIforce helps customers expand usage on new interfaces
+In Q3, Data 360 ingested 177 trillion records, up 461% Y/Y, including 146 trillion via Zero Copy, up 873% Y/Y, and processed 26 terabytes of unstructured data
+15.2 billion Agentic Work Units (“AWUs”) delivered to date across the Salesforce Platform, with 7.2 billion in Q3, which now includes our latest Agents, Fin and Qualified
+Guidance
+With the U.S. dollar strengthening in Q3, Salesforce now expects a reduced currency tailwind for the business relative to prior guidance. This currency movement has been incorporated into the Company’s updated guidance.
+Initiates fourth quarter FY27 revenue guidance of $12.14 billion to $12.29 billion, up 8% – 10% Y/Y and 9% – 10% in CC
+Raises midpoint of full year FY27 revenue guidance by $75M, $175M in CC, now expects full year FY27 revenue of $46.25 billion to $46.40 billion, up 11% – 12% Y/Y and approximately 11% in CC, including slightly above 3 points (“pts”) Informatica contribution.
+Maintains full year FY27 subscription and support revenue growth guidance of slightly above 12% Y/Y and raises to slightly above 12% in CC, including slightly above 3pts Informatica contribution
+Updates full year FY27 GAAP operating margin guidance to 20.0%, and maintains non-GAAP operating margin guidance of 34.3%
+Maintains full year FY27 operating cash flow growth guidance and free cash flow growth guidance of approximately 4% – 5% Y/Y
+Salesforce’s guidance includes GAAP and non-GAAP financial measures. The following tables summarize Salesforce’s guidance for the fourth quarter fiscal 2027 and full-year fiscal 2027:
+Open Image Modal (1) Non-GAAP CC revenue growth, non-GAAP CC remaining performance obligation growth, non-GAAP CC subscription & support revenue growth, non-GAAP operating margin, non-GAAP diluted net income per share, and free cash flow growth are non-GAAP financial measures. See below for an explanation of non-GAAP financial measures. The Company’s shares used in computing GAAP diluted net income per share guidance and non-GAAP diluted net income per share guidance excludes any impact to share count from potential Q4 FY27 repurchase activity under our share repurchase program.
+(2) Revenue FX impact is calculated by taking the current period rates compared to the prior period average rates.
+(3) Current remaining performance obligation FX impact is calculated by taking the current period rates compared to the prior period ending rates.
+(4) Subscription and support revenue excludes professional services revenue.
+Image Modal
+(1) Non-GAAP CC revenue growth, non-GAAP CC remaining performance obligation growth, non-GAAP CC subscription & support revenue growth, non-GAAP operating margin, non-GAAP diluted net income per share, and free cash flow growth are non-GAAP financial measures. See below for an explanation of non-GAAP financial measures. The Company’s shares used in computing GAAP diluted net income per share guidance and non-GAAP diluted net income per share guidance excludes any impact to share count from potential Q4 FY27 repurchase activity under our share repurchase program.
+(2) Revenue FX impact is calculated by taking the current period rates compared to the prior period average rates.
+(3) Current remaining performance obligation FX impact is calculated by taking the current period rates compared to the prior period ending rates.
+(4) Subscription and support revenue excludes professional services revenue.
+The following is a reconciliation of GAAP operating margin guidance to non-GAAP operating margin guidance for the full year:
+Open Image Modal (1) GAAP operating margin is the proportion of GAAP income from operations as a percentage of GAAP revenue. Non-GAAP operating margin is the proportion of non-GAAP income from operations as a percentage of GAAP revenue.
+(2) The percentages shown above have been calculated based on the midpoint of the low and high ends of the revenue guidance for full year FY27.
+(3) The percentages shown in the restructuring and acquisition-related costs line have been calculated based on charges associated with the Company’s restructuring initiatives and acquisition-related costs. Stock-based compensation expense excludes stock-based compensation expense related to the Company’s restructuring initiatives, which is included in the restructuring and acquisition-related costs line.
+Image Modal
+(1) GAAP operating margin is the proportion of GAAP income from operations as a percentage of GAAP revenue. Non-GAAP operating margin is the proportion of non-GAAP income from operations as a percentage of GAAP revenue.
+(2) The percentages shown above have been calculated based on the midpoint of the low and high ends of the revenue guidance for full year FY27.
+(3) The percentages shown in the restructuring and acquisition-related costs line have been calculated based on charges associated with the Company’s restructuring initiatives and acquisition-related costs. Stock-based compensation expense excludes stock-based compensation expense related to the Company’s restructuring initiatives, which is included in the restructuring and acquisition-related costs line.
+The following is a per share reconciliation of GAAP diluted net income per share to non-GAAP diluted net income per share guidance for the next quarter and the full year:
+Open Image Modal (1) The Company’s GAAP tax provision is expected to be approximately 21.3% for the three months ended January 31, 2027 and 23.0% for the year ended January 31, 2027. The GAAP tax rates may fluctuate due to discrete tax items, changes in valuation allowance assessment, future acquisitions, or other transactions.
+(2) The Company’s projected GAAP and non-GAAP diluted net income per share assumes no change to the value of our strategic investment portfolio as it is not possible to forecast future gains and losses. The impact of future gains or losses from the Company’s strategic investment portfolio could be material.
+(3) The estimated impact to GAAP diluted net income per share is in connection with the Company’s restructuring initiatives and acquisition-related costs.
+(4) The Company’s non-GAAP tax provision uses a long-term projected tax rate of 20.5%, which reflects currently available information and could be subject to change.
+(5) The Company’s shares used in computing GAAP net income per share guidance and non-GAAP net income per share guidance excludes any impact to share count from potential Q4 FY27 repurchase activity under our share repurchase program.
+Image Modal
+(1) The Company’s GAAP tax provision is expected to be approximately 21.3% for the three months ended January 31, 2027 and 23.0% for the year ended January 31, 2027. The GAAP tax rates may fluctuate due to discrete tax items, changes in valuation allowance assessment, future acquisitions, or other transactions.
+(2) The Company’s projected GAAP and non-GAAP diluted net income per share assumes no change to the value of our strategic investment portfolio as it is not possible to forecast future gains and losses. The impact of future gains or losses from the Company’s strategic investment portfolio could be material.
+(3) The estimated impact to GAAP diluted net income per share is in connection with the Company’s restructuring initiatives and acquisition-related costs.
+(4) The Company’s non-GAAP tax provision uses a long-term projected tax rate of 20.5%, which reflects currently available information and could be subject to change.
+(5) The Company’s shares used in computing GAAP net income per share guidance and non-GAAP net income per share guidance excludes any impact to share count from potential Q4 FY27 repurchase activity under our share repurchase program.
+For additional information regarding non-GAAP financial measures see the reconciliation of results and related explanations below.
+Management will provide further commentary around these guidance assumptions on its earnings call.
+Product Releases and Enhancements
+Salesforce releases major updates for our core platform and apps three times a year, with additional updates happening regularly across our portfolio. These releases are a result of significant research and development investments made over multiple years, and are designed to help customers drive cost savings, boost efficiency, and build trust.
+Salesforce leaders will participate in a Q3 FY27 Monetization & Customer Success webinar on Monday, December 7, 2026, at 11:30 AM PT / 2:30 PM ET. A live webcast and replay details of the event will be available on the Salesforce Investor Relations website at www.salesforce.com/investor .
+Salesforce published headless platform access pricing today, detailing how customers can connect AI agents including Claude, Copilot, and ChatGPT to Salesforce. Details are available at https://www.salesforce.com/news/stories/agents-pricing-packaging-update/ .
+To learn more about our newest innovations and product release highlights, including our latest Winter 2027 Product Release, see FY27 Q3 Product Releases and Announcements at https://www.salesforce.com/news/stories/fy27-q3-highlights/ and see our latest major release at www.salesforce.com/releases .
+Environmental, Social, and Governance (ESG) Strategy
+To learn more about our latest initiatives and priorities, review our Stakeholder Impact Report at https://salesforce.com/stakeholder-impact-report .
+Quarterly Earnings Webcast
+Salesforce plans to host a live earnings webcast broadcast at 2:00 PM (PT) / 5:00 PM (ET) to discuss its financial results with the investment community. A live webcast and replay details of the event will be available on the Salesforce Investor Relations website at www.salesforce.com/investor . The event will also be livestreamed on X, LinkedIn, and YouTube.
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Salesforce Delivers Record Second Quarter Fiscal 2027 Results
+7 min read
+Salesforce Delivers Record First Quarter Fiscal 2027 Results
+4 min read
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Salesforce Delivers Record Second Quarter Fiscal 2027 Results
+7 min read
+Salesforce Delivers Record First Quarter Fiscal 2027 Results
+4 min read
+Explore related content by topic
+Earnings
+About Salesforce
+Salesforce helps organizations of any size become agentic enterprises - integrating humans, agents, apps, and data on a trusted, unified platform to unlock unprecedented growth and innovation.
+Visit www.salesforce.com for more information.
+Related Articles
+Salesforce Delivers Record Fourth Quarter Fiscal 2026 Results
+7 min read
+Salesforce Chair and CEO Marc Benioff to Discuss Q4 and Full Year Results on TBPN; Company to Debut Evolved “Earnings Show” Format
+1 min read
+Salesforce Delivers Record Third Quarter Fiscal 2026 Results Driven by Agentforce & Data 360
+3 min read
+Salesforce Reports Record Second Quarter Fiscal 2026 Results
+3 min read
+Get the latest Salesforce News
+Subscribe
+Close
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Footer Logo
+News
+Stories
+Press Releases
+Follow us
+Share article
+Add to Preferred Sources
+Worldwide
+Americas
+América Latina (Español)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+United States (English)
+Europe, Middle East, and Africa
+España (Español)
+Deutschland (Deutsch)
+France (Français)
+Italia (Italiano)
+Nederland (Nederlands)
+Sverige (Svenska)
+United Kingdom (English)
+All other countries (English)
+Asia Pacific
+Australia (English)
+India (English)
+日本 (日本語)
+中国 (简体中文)
+香港 (繁體中文)
+台灣 (繁體中文)
+한국 (한국어)
+Malaysia (English)
+ประเทศไทย (ไทย)
+All other countries (English)
+© Copyright 2026 Salesforce, inc. All rights reserved. Various trademarks held by their respective owners. Salesforce, inc. Salesforce Tower, 415 Mission Street, 3rd Floor, San Francisco, CA 94105, United States
+Legal
+Terms of Service
+Privacy Information
+Responsible Disclosure
+Trust
+Contact
+Cookie Preferences
+Your Privacy Choices
+Skip to Content
+Skip to Header
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Copied

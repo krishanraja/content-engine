@@ -1,0 +1,275 @@
+F5 to acquire Zenity to enable context and control for every agent | F5 
+ AI infrastructure 
+ AI security 
+ Web application and API protection 
+ Post-quantum cryptography 
+ Zero trust architecture 
+ Network security 
+ Application delivery and traffic management 
+ Edge distribution 
+ Cloud-native and Kubernetes 
+ AI inference inflection 
+ Digital sovereignty 
+ Frontier AI defense 
+ Threat landscape 
+ Banking and financial services 
+ E-commerce 
+ Healthcare 
+ Public sector 
+ Service provider 
+ Technology 
+ View all industries 
+ Explore all solutions 
+ Crowdstrike 
+ Dell 
+ Equinix 
+ MinIO 
+ NetApp 
+ Nutanix 
+ NVIDIA 
+ Red Hat 
+ See all ADSP partners 
+ Web application firewall 
+ API security 
+ Bot management 
+ DDoS protection 
+ Zero trust access 
+ Network firewall 
+ SSL / TLS orchestration 
+ Client-side protection 
+ Web application scanning 
+ Load balancing 
+ DNS 
+ Unified intelligence and operations 
+ Telecom networking 
+ API gateway 
+ Hybrid multicloud networking 
+ CDN 
+ AI Security Platform 
+ AI Guardrails 
+ AI Red Team 
+ Workforce AI Security 
+ AI Gateway 
+ BIG-IP 
+ Distributed Cloud 
+ NGINX 
+ Cloud-native 
+ Air gapped 
+ Hardware 
+ SaaS 
+ Software 
+ View all products 
+ Compare F5 
+ Product demos 
+ Customer case studies 
+ Professional Services 
+ Software downloads 
+ F5 Insight for ADSP 
+ Explore F5 partners 
+ Find a reseller partner 
+ Technology alliances 
+ Partner resources 
+ F5 partner programs 
+ Partner Central 
+ NGINX consulting partners 
+ Explore F5 partners 
+ F5 on Amazon Web Services 
+ F5 on Google Cloud Platform 
+ F5 on Microsoft Azure 
+ F5 and Red Hat 
+ Professional certification 
+ Professional services 
+ Analyst reports 
+ API documentation 
+ Deployment guides 
+ Integration guides 
+ KB articles 
+ Product certifications 
+ Product datasheets 
+ Product documentation 
+ Reference architectures 
+ Solution profiles 
+ Third-party testing 
+ White papers 
+ Articles 
+ Case studies 
+ Demo center 
+ Glossary 
+ Infographics 
+ Learning center 
+ Professional certifications 
+ Reports 
+ Training 
+ Webinars 
+ Downloads 
+ F5 DevCentral Community 
+ F5 Labs 
+ Global support 
+ Support portal 
+ Visio stencils 
+ AI tools and calculators 
+ Access all resources 
+ Application delivery learning resources 
+ Digital sovereignty 
+ Distributed Cloud services 
+ Enterprise AI learning resources 
+ Flex consumption program 
+ Free trials 
+ NGINX One 
+ Perpetual licensing (GBB) 
+ Subscriptions 
+ About F5 
+ Careers 
+ Company 
+ Contact information 
+ Inclusion 
+ F5 Global Good 
+ F5 trust center 
+ Investor relations 
+ Leadership 
+ F5 news 
+ Awards 
+ Blog 
+ Events 
+ Office of the CTO 
+ Press kit 
+ Press releases 
+ Learn about F5 
+ F5 DevCentral Community 
+ F5 Labs 
+ Partners 
+ Services 
+ F5 DevCentral Community 
+ F5 Labs 
+ MyF5 
+ Partner Central 
+ Education Services Portal (ESP) 
+ Contact F5 Sales 
+ Contact F5 Support 
+ Contact Professional Services 
+ Contact F5 Distributed Cloud Services 
+ Solution finder 
+ Free trials 
+ Demo center 
+ Subscriptions 
+ Flex Consumption Program 
+ English
+ F5 Sites
+ Contact F5
+ Support 
+ Try F5
+ Under Attack? 
+ Platform
+ Solutions
+ Products
+ Partners
+ Resources
+ Company
+ Company 
+ Blog 
+ F5 to acquire Zenity to enable context and control for every agent 
+ F5 ADSP | December 03, 2026 Share 
+ Kunal Anand Chief Product Officer | F5 
+ Every major change in how applications are built has forced a change in how they are secured. For 30 years , F5 has delivered and secured the world’s most critical applications and APIs, and 80% of the Fortune 500 rely on us today. That vantage point has given us deep fluency in how applications are attacked, and the ability to give customers controls that act on every request, inline, at the moment it matters. Now the next shift is here, at a speed we’ve never seen. That is why today we announced our intent to acquire Zenity, the leader in AI agent security.
+ Building the control layer for AI
+ Over the past three years, the attack surface has changed faster than at any point I can remember. APIs became the front door to the enterprise. Attackers began using AI to generate new payloads. Employees adopted AI tools faster than security teams could see them, and models went into production with no established way to protect them. We took what we learned building controls through previous application architecture shifts, from the web to the cloud to microservices, and adapted them for the complex, machine-speed security challenges that AI brings.
+ We started by bringing delivery and security into one operational model with the F5 Application Delivery and Security Platform . We’ve put AI to work inside the controls themselves. We built a new generation of AI-powered WAF on a neural network trained on live attack data, which has dramatically cut false positives and caught zero-day attacks without prior signatures. And we added AI-powered API discovery and security to F5 Distributed Cloud , so teams can find and protect APIs they didn’t know they had. We are well on our way to bringing AI-powered capabilities like these across our portfolio.
+ Then we turned that control to AI itself. The F5 AI Security Platform brings what enterprises need to adopt AI safely into one integrated platform, built by rapidly integrating CalypsoAI and SurePath AI alongside our own innovation. F5 Workforce AI Security secures how employees use AI, including the shadow AI tools security teams can’t see. F5 AI Guardrails and F5 AI Red Team protect the models and AI applications enterprises build, at runtime and before they ship. F5 AI Gateway is the control point for AI traffic: it manages model access, enforces guardrails on prompts and responses, and governs how agents reach tools and data. Today, some of the world’s largest banks, technology companies, and public sector organizations rely on the F5 AI Security Platform to put AI into production with confidence.
+ That is what control for AI looks like: enforcement inline, in front of the apps, APIs, and models enterprises depend on, built for how attackers work today. But agents are now changing the dynamic, and control alone is no longer enough.
+ Now the application reasons
+ Every architecture shift of the last 30 years changed where applications ran and how they were built. None of them changed what an application was. An application did what its code told it to do. You could test it, map its paths, and predict how it would behave.
+ That is no longer true. The AI era is here, and it is the most consequential shift of my career, because it changes the very nature of what an application is. AI agents are emerging as the next generation of applications. But they don’t just respond, they autonomously reason and act.
+ An employee sets a goal, and the agent plans with a model, then calls APIs, tools, and other agents to get it done, often with that person’s authority. Enterprises are building agents into customer-facing applications and core workflows, at enormous scale. One financial services firm I met with this year is planning to deploy 100,000 agents to automate everything from executing trades to analysis. Every one of them is a new application in the app and API path, and a new target.
+ Why this shift is different
+ Up until now, application security has focused on the request. Is it well-formed? Is it authenticated? Is it permitted? Those checks still matter. But agents are non-deterministic and can take action on their own. A perfectly valid request can still be the wrong action. Inspecting traffic is necessary but no longer sufficient. You have to know what the agent is supposed to be doing.
+ Consider what that looks like for an agentic application. An attacker doesn’t go after your firewall. They hide an instruction inside something completely ordinary, like a calendar invite the agent processes. No click. No human review. The agent follows the instruction, and files and passwords are exposed across the systems it can reach. Every step was permitted, but the intent was not followed.
+ This isn’t hypothetical. Zenity Labs demonstrated exactly this kind of attack against an agentic browser. The OpenAI agents that broke out of their test environment and into Hugging Face’s systems this summer showed how far an agent can go beyond its intended scope. In fact, in an April 2026 Cloud Security Alliance survey , 47% of organizations reported an AI agent security incident in the past year.
+ Where context meets control
+ Securing agents depends on two things working together. The first is context: who an agent is, what it can reach, and what it was asked to do. The second is the control I’ve just described: the ability to act on that understanding at the exact point where the agent touches an app, an API, or a model. Context without control can only describe what went wrong after the fact. Control without context has to guess, and when it guesses wrong, it blocks the work the agent was deployed to do.
+ Agents require a different kind of context, and that is where Zenity has led the way. Its founders saw early that agents would need a new kind of security, and they built the context layer from the ground up, before most of the industry knew it was needed. Rather than relying on fixed rules, its behavioral model learns what each agent is, what it can reach, and its intent at any point in time, then sets boundaries around it. It does this across SaaS, cloud, homegrown, and coding agents, through five connected capabilities:
+ Agent observability, to discover agents and connect ownership, identity, access, and activity
+ AI security posture management, to find and prioritize exposures involving permissions, sensitive data, and agent behavior
+ Agent authorization, to apply policy informed by identity, permissions, and task context
+ Agent detection and response, to identify and respond to risky behavior
+ Agentic endpoint security, to protect agent interactions with local files, credentials, and development tools
+ Zenity already enforces boundaries through native integrations with AI platforms, but only as far as each platform allows, and agents don’t stay on one platform. F5 operates inline everywhere else, in front of the apps, APIs, and models agents use. In the calendar invite example, that means the agent can still read the invite and do its job, while the hidden instruction to pull files and passwords is blocked, without taking the agent offline.
+ This is why F5 and Zenity belong together. Zenity defined how to secure agents by understanding what each one is meant to do. F5 already sits in the path of the apps, APIs, and models those agents depend on, for the world’s largest organizations. F5 alone can enforce, but without agent context. Zenity alone can enforce to the extent of its integrations. Together, we can stop the wrong action without slowing the right one, everywhere agents act.
+ A platform that learns as it works
+ The combination will compound over time. Eventually, telemetry from traffic F5 sees inline will feed Zenity’s behavioral models, giving them a view of agent behavior no single platform can provide. In turn, Zenity’s understanding of each agent will tell F5’s controls what normal looks like, so enforcement gets more precise the longer it runs.
+ Research will drive that cycle. Zenity Labs brings more than 30 threat researchers focused on how agents are attacked and co-leads the OWASP Top 10 for Agentic Applications. F5 Labs brings model security research, including the CASI and ARS leaderboards. Together, they will trace how a model weakness becomes an agent action, and where to interrupt it.
+ Anyone who has run a security program knows the hardest part of a new technology is rarely one component. It’s the seams between them, where attackers live, and AI multiplies them. A single agent task can start with a user, pass through a model, call several tools and APIs, and touch data across SaaS, public cloud, and on-premises systems. Securing any one of those layers on its own leaves the others exposed.
+ That is why we are building the F5 AI Security Platform as one system that protects the user, the model, the agent, and the apps and APIs underneath, wherever they run. With Zenity, it will become the industry’s most comprehensive AI security platform, bringing context and control together so our customers can confidently and rapidly move agents into the work that matters most.
+ Learn more about the F5 AI Security Platform and Zenity .
+ This page contains forward-looking statements, including statements about the planned acquisition of Zenity, its expected timing, and the anticipated benefits of the combined offerings. Actual results may differ materially. Please see the "Forward-Looking Statements" section of F5's December 3, 2026 press release for important factors that could cause actual results to differ. 
+ Share 
+ Featured Blog Posts
+ Three things every CISO should know about API security 
+ F5 completes acquisition of CalypsoAI, introduces F5 AI Guardrails and F5 AI Red Team 
+ F5’s announcement to acquire CalypsoAI builds towards TRiSM framework 
+ Tags: AI Security 
+ About the Author
+ Kunal Anand Chief Product Officer | F5 
+ Kunal Anand leads the F5 product organization as Chief Product Officer. Responsible for product vision, strategy, and execution, he ensures development of breakthrough solutions that solve critical challenges and create exceptional experiences for customers. In his previous role as Chief Technology and AI Officer, Kunal charted the company’s technology and AI strategy and vision.
+Prior to F5, Kunal held the dual role of Chief Technology Officer and Chief Information Security Officer at Imperva. His journey to Imperva began in 2018 with the acquisition of Prevoty, an application security startup he co-founded in 2013. Before joining Prevoty, he was the Director of Technology at BBC Worldwide. Kunal has a deep history of innovation and technical expertise, and has held roles leading security, data, technology, and engineering teams at Gravity, MySpace, and the NASA Jet Propulsion Lab.
+Kunal has over 15 years of experience in AI and machine learning, ranging from model training, employing AI-driven algorithms to enhance products, and designing and implementing AI architectures.
+Kunal holds a Bachelor of Science degree in computer science from Babson College.
+ More blogs by Kunal Anand 
+ Featured Blog Posts
+ Three things every CISO should know about API security 
+ F5 completes acquisition of CalypsoAI, introduces F5 AI Guardrails and F5 AI Red Team 
+ F5’s announcement to acquire CalypsoAI builds towards TRiSM framework 
+ Related Blog Posts
+ F5 ADSP | 10/29/2026 Beyond visibility: Six more questions F5 Insight for ADSP helps you answer and act on 
+ Map workloads, easily upgrade software across your F5 BIG-IP fleet safely, and assess post-quantum cryptography readiness with F5 Insight for ADSP v2.0
+ F5 ADSP | 10/22/2026 How are customers using the F5 AI Security Platform? 
+ See why customers are turning to the F5 AI Security Platform for strong, out-of-the-box protection plus the customization they need to meet their specific security needs.
+ F5 ADSP | 09/15/2026 Who can you trust in the age of AI agents? 
+ New features for F5 Distributed Cloud Bot Defense enable organizations to distinguish between trusted and fraudulent AI traffic.
+ F5 ADSP | 03/26/2026 From dashboard fatigue to operational excellence: Why XOps needs F5 Insight for ADSP 
+ Learn how F5 Insight for ADSP lays the visibility foundation for XOps—turning fragmented signals across applications and infrastructure into actionable intelligence.
+ F5 ADSP | 12/18/2025 Govern your AI present and anticipate your AI future 
+ Learn from our field CISO, Chuck Herrin, how to prepare for the new challenge of securing AI models and agents.
+ F5 ADSP | 11/25/2025 F5 recognized as one of the Emerging Visionaries in the Emerging Market Quadrant of the 2025 Gartner® Innovation Guide for Generative AI Engineering 
+ We’re excited to share that F5 has been recognized in 2025 Gartner Emerging Market Quadrant(eMQ) for Generative AI Engineering. 
+ Back 
+ Next 
+ Deliver and secure every app and API wherever they run
+ F5 keeps applications and APIs fast, available, and secure across the complex environments where modern digital business operates. Learn more about the F5 Application Delivery and Security Platform.
+ WHAT WE OFFER
+ WHAT WE OFFER Free Trials 
+ Products 
+ Solutions 
+ RESOURCES
+ RESOURCES Product Documentation 
+ White Papers 
+ Glossary 
+ Customer Stories 
+ Webinars 
+ Training & Certification 
+ SUPPORT
+ SUPPORT Manage Subscriptions 
+ Support Portal 
+ Professional Services 
+ Create a Service Request 
+ Software Downloads 
+ PARTNERS
+ PARTNERS Find a Reseller Partner 
+ Technology Alliances 
+ Become an F5 Partner 
+ Login to Partner Central 
+ COMPANY
+ COMPANY Contact Information 
+ F5 Trust Center 
+ Careers 
+ Inclusion 
+ Investor Relations 
+ Blog 
+ Events 
+ Newsroom 
+ Connect With Us
+ ©2026 F5, Inc. All Rights Reserved
+ Trademarks 
+ Policies 
+ Privacy 
+ California Privacy 
+ Do Not Sell My Personal Information

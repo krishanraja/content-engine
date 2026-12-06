@@ -1,0 +1,261 @@
+Salesforce Q3 FY2027 revenue rises 13% to $11.6 bn, raises annual guidance 
+ Skip to content 
+ NEWS 
+ Insurance News 
+ InsurTech News 
+ Natural Catastrophe News 
+ Reinsurance News 
+ Cyber Insurance News 
+ Insurance M&A News 
+ 🇺🇸 US Insurance News 
+ 🇬🇧 UK Insurance News 
+ 🇨🇦 Canadian Insurance News 
+ 🇪🇺 Europe Insurance News 
+ 🇦🇺 Australia & New Zealand Insurance News 
+ INSURANCE 
+ Aviation Insurance 
+ Auto Insurance 
+ D&O Insurance 
+ Health Insurance 
+ Home Insurance 
+ Insurance Law 
+ Life Insurance 
+ Marine Insurance 
+ P&C Insurance 
+ Pet Insurance 
+ Space Insurance 
+ INSURTECH 
+ REINSURANCE 
+ NATCAT 
+ CYBER 
+ TECH 
+ Artificial Intelligence 
+ Big Data 
+ Blockchain 
+ Cloud computing 
+ Internet of Things 
+ Machine learning 
+ Telematics 
+ INVEST 
+ Investment Insights 
+ Crypto 
+ Mergers and Acquisitions 
+ RANKINGS 
+ Infographics 
+ Search for... 
+ Navigation Menu 
+ Search for... 
+ Navigation Menu 
+ NEWS 
+ Insurance News 
+ InsurTech News 
+ Natural Catastrophe News 
+ Reinsurance News 
+ Cyber Insurance News 
+ Insurance M&A News 
+ 🇺🇸 US Insurance News 
+ 🇬🇧 UK Insurance News 
+ 🇨🇦 Canadian Insurance News 
+ 🇪🇺 Europe Insurance News 
+ 🇦🇺 Australia & New Zealand Insurance News 
+ INSURANCE 
+ Aviation Insurance 
+ Auto Insurance 
+ D&O Insurance 
+ Health Insurance 
+ Home Insurance 
+ Insurance Law 
+ Life Insurance 
+ Marine Insurance 
+ P&C Insurance 
+ Pet Insurance 
+ Space Insurance 
+ INSURTECH 
+ REINSURANCE 
+ NATCAT 
+ CYBER 
+ TECH 
+ Artificial Intelligence 
+ Big Data 
+ Blockchain 
+ Cloud computing 
+ Internet of Things 
+ Machine learning 
+ Telematics 
+ INVEST 
+ Investment Insights 
+ Crypto 
+ Mergers and Acquisitions 
+ RANKINGS 
+ Infographics 
+ BEINSURE 
+ NEWS 
+ Technology -->
+ Technology 
+ Salesforce Q3 FY2027 revenue rises 13% to $11.6 bn, raises annual guidance
+ Peter Sonner 
+ Dec 02, 2026 
+ 7 min 
+ Follow Beinsure on 
+ InsurTech News 
+ 🇺🇸 US Insurance News 
+ Salesforce Q3 FY2027 financial results 
+ Salesforce Q4 FY2027 financial outlook 
+ Salesforce raises full-year FY2027 revenue guidance 
+ Salesforce earnings per share forecast and reconciliation 
+ Salesforce (NYSE: CRM) reported record revenue of $11.6 bn for the third quarter of fiscal 2027 ended October 31 an increase of 13% year-over-year in both reported and constant currency terms. The enterprise software and AI CRM provider raised its full-year revenue guidance as organic growth accelerated and adoption of its agentic AI products expanded.
+ Subscription and support revenue reached $11.1 bn, up 14% in both reported and constant currency terms. Informatica contributed $454 mn to subscription and support revenue and $470 mn to total quarterly revenue.
+ Salesforce’s third-quarter revenue increased 13% to $11.6 bn, while current remaining performance obligations rose 14% to $33.6 bn. Informatica contributed $470 mn to quarterly revenue.
+ Non-GAAP diluted earnings per share increased 27% to $4.14, with an adjusted operating margin of 36.4%. Operating cash flow and free cash flow declined 29% and 33%, respectively.
+ Salesforce (NYSE: CRM) shares plunged in extended trading on December 2, 2026, after the enterprise software company issued fourth-quarter guidance below Wall Street expectations
+ Salesforce raised its FY2027 revenue forecast to $46.25-46.40 bn, reflecting accelerating organic growth, increased adoption of AI products and stronger demand from large enterprise customers.
+ Current remaining performance obligations (cRPO) increased 14% to $33.6 bn, or 15% in constant currency. Total remaining performance obligations (RPO) reached $65.3 bn, representing annual growth of 10%.
+ Salesforce Q3 FY2027 financial results 
+ Salesforce recorded a GAAP operating margin of 22.8% and a non-GAAP operating margin of 36.4%. GAAP diluted net income per share increased 13% year-over-year to $2.47, compared with non-GAAP diluted earnings of $4.14, up 27%.
+ Quarterly operating cash flow declined 29% to $1.6 bn, and free cash flow fell 33% to $1.5 bn. Despite the quarterly declines, Salesforce reported record cash flow over the preceding 12 months.
+ Financial metric Q3 FY2027 YoY change 
+ Total revenue $11.6 bn +13% 
+ Subscription and support revenue $11.1 bn +14% 
+ Current remaining performance obligations $33.6 bn +14% 
+ Remaining performance obligations $65.3 bn +10% 
+ GAAP operating margin 22.8% 
+ Non-GAAP operating margin 36.4% 
+ GAAP diluted EPS $2.47 +13% 
+ Non-GAAP diluted EPS $4.14 +27% 
+ Operating cash flow $1.6 bn -29% 
+ Free cash flow $1.5 bn -33% 
+ Dividends paid $366 mn 
+ Salesforce returned $366 mn to shareholders through dividends during the quarter and completed the final settlement of its $25 bn accelerated share repurchase (ASR) program. The transaction brought total repurchases under the ASR to 133 mn shares, equivalent to a 14% reduction in shares outstanding.
+ We delivered another exceptional quarter. Revenue was the highest in our history. We achieved record margin and cRPO, and record cash flow over the last 12 months. Adoption and consumption of our AI products are accelerating, and smart, targeted acquisitions are bringing frontier AI products to our customers and generational talent to Salesforce.
+ Marc Benioff, Chair and CEO of Salesforce 
+ Benioff identified three components of the company’s enterprise AI strategy: agentic applications, infrastructure that allows AI agents developed on different platforms to operate within enterprise environments, and Salesforce Intelligence.
+ The latter provides sovereign intelligence designed to learn from individual agent interactions, improving the accuracy and performance of subsequent operations.
+ “Our momentum is built around three powerful pillars. First, our agentic applications are unlocking trapped value and empowering humans and agents to achieve business outcomes never before possible. Second, our trusted agentic infrastructure lets any agent, built anywhere, do real work in the enterprise. Third, Salesforce Intelligence delivers sovereign intelligence that learns from every agent interaction to improve accuracy, performance, and results. Each pillar is a catalyst for customer success. We’ve never been better positioned to help our customers become agentic enterprises, and our opportunity has never been greater,” Benioff said.
+ Enterprise AI adoption and customer bookings 
+ Salesforce reported increased demand for premium software licenses, larger enterprise contracts and higher consumption of its AI infrastructure during the third quarter.
+ More than 220 customers spent at least $1 mn on new bookings, an increase of 27% year-over-year. That group included eight customers with new bookings exceeding $10 mn, up 167% from the corresponding period a year earlier.
+ Slack recorded a 41% annual increase in new customer accounts. Slackbot surpassed 2 mn monthly active users, representing sequential growth of 75%.
+ Demand for the new Max edition contributed to a nearly 30% quarter-over-quarter increase in the premium license mix, which accounted for approximately 6% of Sales Cloud and Service Cloud licenses.
+ We delivered a record third quarter and the reacceleration in organic growth we committed to last year.
+ Robin Washington, President and Chief Operating and Financial Officer of Salesforce 
+ “Reflecting our strong execution, we’re raising the midpoint of our full-year revenue guidance by $75 million in nominal currency and $175 million in constant currency. Salesforce is delivering business outcomes with AI, and you can see it in our results: Slack new logos grew 41% year-over-year and customers with new bookings over $10 million were up 167% year-over-year, while premium license mix rose nearly 30% quarter-over-quarter.”
+ Salesforce AI infrastructure and Data 360 performance 
+ Weekly calls to Salesforce’s Model Context Protocol (MCP) servers increased more than sixfold from the previous quarter as AIforce helped customers extend their use of Salesforce capabilities across new interfaces.
+ Data 360 ingested 177 tn records during the third quarter, an increase of 461% year-over-year. Of that total, 146 tn records were ingested through Zero Copy, up 873%. The platform processed 26 terabytes of unstructured data during the reporting period.
+ Salesforce has delivered 15.2 bn Agentic Work Units (AWUs) across its platform to date, including 7.2 bn during the third quarter alone. The reported metric now incorporates activity from the company’s latest AI agents, Fin and Qualified.
+ Salesforce Q4 FY2027 financial outlook 
+ Salesforce expects fourth-quarter revenue of $12.14-12.29 bn, representing annual growth of 8-10%, or 9-10% in constant currency. 
+ The strengthening of the US dollar during the third quarter reduced the anticipated benefit from foreign exchange movements compared with the company’s previous expectations. Salesforce incorporated the revised currency assumptions into its updated financial guidance.
+ Fourth-quarter GAAP diluted earnings per share are forecast at $1.42-1.44, with non-GAAP diluted earnings projected at $3.39-3.41. Current remaining performance obligations are expected to increase approximately 9% year-over-year, or 10% in constant currency.
+ Q4 FY2027 guidance GAAP Non-GAAP 
+ Revenue $12.14-12.29 bn N/A 
+ Revenue growth 8-10% 9-10% CC 
+ Diluted earnings per share $1.42-1.44 $3.39-3.41 
+ cRPO growth Approximately 9% Approximately 10% CC 
+ The fourth-quarter forecast incorporates a negative year-over-year foreign exchange impact of $50 mn on revenue and $300 mn on current remaining performance obligations.
+ Salesforce calculates the currency impact on revenue by comparing current-period exchange rates with average rates in the preceding corresponding period. For cRPO, the calculation uses current-period rates against exchange rates at the end of the prior period.
+ Salesforce raises full-year FY2027 revenue guidance 
+ Salesforce increased the midpoint of its full-year fiscal 2027 revenue guidance by $75 mn in reported currency and $175 mn in constant currency.
+ Management now expects annual revenue of $46.25-46.40 bn, equivalent to reported growth of 11-12% and constant currency growth of approximately 11%. Informatica is expected to contribute slightly more than three percentage points to annual revenue growth.
+ The company maintained its reported subscription and support revenue growth forecast at slightly above 12% and raised its constant currency growth projection to the same level. Informatica’s anticipated contribution to subscription and support revenue growth remains slightly above three percentage points.
+ Salesforce updated its full-year GAAP operating margin forecast to 20.0% and retained its non-GAAP operating margin target of 34.3%.
+ Annual operating cash flow and free cash flow growth forecasts remained unchanged at approximately 4-5%, with capital expenditures expected to account for approximately 1.5% of revenue.
+ Full-year FY2027 guidance GAAP Non-GAAP 
+ Revenue $46.25-46.40 bn N/A 
+ Revenue growth 11-12% Approximately 11% CC 
+ Subscription and support revenue growth Slightly above 12% Slightly above 12% CC 
+ Operating margin 20.0% 34.3% 
+ Diluted earnings per share $10.63-10.65 $17.31-17.33 
+ Operating cash flow growth Approximately 4-5% N/A 
+ Free cash flow growth N/A Approximately 4-5% 
+ Capital expenditures N/A Approximately 1.5% of revenue 
+ The full-year revenue forecast includes a positive year-over-year foreign exchange contribution of $100 mn. Subscription and support revenue excludes professional services revenue.
+ Constant currency growth in revenue, cRPO and subscription and support revenue, alongside adjusted operating margin, adjusted diluted earnings per share and free cash flow growth, are classified as non-GAAP financial measures.
+ GAAP and non-GAAP operating margin reconciliation 
+ Salesforce’s full-year adjusted operating margin forecast excludes amortization of purchased intangible assets, stock-based compensation expenses, and restructuring and acquisition-related costs.
+ Stock-based compensation represents the largest adjustment, equivalent to 9.0% of projected annual revenue. Amortization of purchased intangibles accounts for 4.4%, with restructuring and acquisition-related costs contributing a further 0.9%.
+ FY2027 operating margin reconciliation Guidance 
+ GAAP operating margin 20.0% 
+ Amortization of purchased intangibles 4.4% 
+ Stock-based compensation expense 9.0% 
+ Restructuring and acquisition-related costs 0.9% 
+ Non-GAAP operating margin 34.3% 
+ Both GAAP and non-GAAP operating margins are calculated using GAAP revenue as the denominator, with the respective measures of operating income determining the numerator. The percentages attributable to individual adjustments are based on the midpoint of Salesforce’s full-year revenue guidance.
+ Stock-based compensation associated with restructuring initiatives is excluded from the standalone stock-based compensation expense adjustment and incorporated into restructuring and acquisition-related costs.
+ Salesforce earnings per share forecast and reconciliation 
+ Salesforce’s full-year non-GAAP diluted earnings forecast of $17.31-17.33 per share incorporates adjustments for purchased intangible asset amortization, stock-based compensation, restructuring and acquisition-related expenses, and associated income tax effects.
+ For the fourth quarter, stock-based compensation accounts for $1.74 per share of the difference between projected GAAP and non-GAAP diluted earnings. The corresponding full-year adjustment is $5.02 per share.
+ Diluted EPS reconciliation Q4 FY2027 Full-year FY2027 
+ GAAP diluted EPS $1.42-1.44 $10.63-10.65 
+ Amortization of purchased intangibles $0.63 $2.47 
+ Stock-based compensation expense $1.74 $5.02 
+ Restructuring and acquisition-related costs $0.09 $0.48 
+ Income tax effects and adjustments -$0.49 -$1.29 
+ Non-GAAP diluted EPS $3.39-3.41 $17.31-17.33 
+ Basic shares used in EPS calculations 797 mn 825 mn 
+ Diluted shares used in EPS calculations 807 mn 830 mn 
+ Salesforce’s projected GAAP tax provision is based on an estimated tax rate of 21.3% for the three months ending January 31, 2027, and 23.0% for the full fiscal year.
+ Actual GAAP tax rates may fluctuate because of discrete tax items, changes in valuation allowance assessments, future acquisitions or other transactions.
+ The company’s non-GAAP tax provision uses a long-term projected tax rate of 20.5%, based on currently available information and subject to revision.
+ Both GAAP and non-GAAP diluted earnings forecasts assume no change in the value of Salesforce’s strategic investment portfolio, as management cannot reliably forecast future investment gains or losses. Changes in portfolio valuations could have a material impact on reported earnings.
+ The earnings per share calculations exclude any potential reduction in outstanding shares resulting from additional repurchases under Salesforce’s share repurchase program during the fourth quarter of fiscal 2027.
+ Management is scheduled to provide further details on its financial outlook and underlying guidance assumptions during the company’s earnings call.
+ Peter Sonner 
+ Lead Tech Editor 
+ Peter Sonner is Lead Tech Editor at Beinsure, with more than 10 years of experience in digital media and financial technology reporting. He covers InsurTech and FinTech, startup funding, artificial intelligence, blockchain, cryptoassets, and digital transformation in insurance. Previously involved in the international team at SQL Stunts, USA Wire, Whisp Money, ISUR, Tresor Finance, and Forinsurer, he examines how emerging technologies and AI affect insurers.
+ BEINSURE NEWS WATCH
+ Hong Kong Northern Metropolis investment targets housing and technology growth 
+ 22% of US drivers financing or leasing cars carry gap insurance 
+ Recession and economic volatility concern 82% of US board members 
+ OpenAI and Anthropic uncover flaws, accelerate post-quantum migration 
+ OpenAI and Anthropic discovered mathematical weaknesses in widely used cryptography, prompting US authorities to accelerate the transition to post-quantum security
+ Intel to acquire Classiq to expand its quantum computing business 
+ Intel has agreed to acquire Classiq, combining quantum software, silicon spin-qubit technology and semiconductor manufacturing to develop a full-stack platform
+ OpenAI falls 20% short of revenue target as GPT-6.2 demand disappoints 
+ OpenAI's annualized revenue stalled at $50 bn in November, nearly 20% below its fourth-quarter target, amid weaker GPT-6.2 demand and mounting AI competition
+ Esker launches Synergy Agent Studio to customize finance AI agents 
+ Esker introduces Synergy Agent Studio, enabling finance teams to customize AI agents without coding, integrate business policies and maintain human oversight
+ Amazon, Google, Microsoft issue joint statement on AI encryption risks 
+ Amazon, Google, Microsoft and other tech giants urge faster adoption of post-quantum cryptography as AI advances threaten existing encryption standards
+ Portugal could attract €26 bn in AI data center investment by 2032 
+ Portugal's data center capacity could expand 26-fold by 2032, driven by €26 bn in investment, AI computing demand and renewable energy infrastructure
+ Alphabet's Google invests $17 bn in Georgia data center and workforce development 
+ Google announces a $17 bn data center investment in Georgia, creating 450 permanent jobs and funding electrical apprenticeships and energy efficiency programs
+ Insurtech Vertafore expands AI underwriting capabilities for MGAs 
+ Vertafore introduces Velocity Configuration Agent in Surefyre, reducing program configuration time by 65% in internal testing and accelerating MGA workflows
+ About 
+ Funding 
+ Team 
+ App 
+ Beinsure Talks 
+ Awards 
+ Advertise 
+ Contact 
+ Experts 
+ Editorial Policy 
+ Privacy Policy 
+ FAQ 
+ Sitemap 
+© 2006-2026 Beinsure B2B Insurance & InsurTech media and market intelligence platform. Email: [email protected] ❉ Forinsurer , Fitch Ratings, Finance Media , and AM Best’s Media Partner. 
+© BEINSURE™ is a trademark of Beinsure. The BEINSURE™ name, brand identity, and related materials are protected and may not be used, reproduced, or distributed without prior written permission. U.S. Trademark Application Serial No. 99908992. All Rights Reserved. If you would like to use the Beinsure's rankings, analytics or news, you must hyperlink for beinsure.com. Our content is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. 
+ Disclaimer: Content on Beinsure.com is provided for general informational purposes and reflects reporting and analysis at the time of publication. It is not investment advice, does not constitute an offer or solicitation, and should not be relied upon as a substitute for professional advice tailored to your situation.
+Our reviews and rankings are editorially independent and based on disclosed methodology. They are not individualized advice or a recommendation for any reader. Professional advice should be obtained for decisions.
+ -->
+ About 
+ Funding 
+ Team 
+ App 
+ Beinsure Talks 
+ Awards 
+ Advertise 
+ Contact 
+ Experts 
+ Editorial Policy 
+ Privacy Policy 
+ FAQ 
+ Sitemap 
+© 2006-2026 Beinsure B2B Insurance & InsurTech media and market intelligence platform. Email: [email protected] ❉ Forinsurer , Fitch Ratings, Finance Media , and AM Best’s Media Partner. 
+© BEINSURE™ is a trademark of Beinsure. The BEINSURE™ name, brand identity, and related materials are protected and may not be used, reproduced, or distributed without prior written permission. U.S. Trademark Application Serial No. 99908992. All Rights Reserved. If you would like to use the Beinsure's rankings, analytics or news, you must hyperlink for beinsure.com. Our content is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. 
+ Disclaimer: Content on Beinsure.com is provided for general informational purposes and reflects reporting and analysis at the time of publication. It is not investment advice, does not constitute an offer or solicitation, and should not be relied upon as a substitute for professional advice tailored to your situation.
+Our reviews and rankings are editorially independent and based on disclosed methodology. They are not individualized advice or a recommendation for any reader. Professional advice should be obtained for decisions.
+ -->

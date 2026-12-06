@@ -1,0 +1,165 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Neon put out a hand-drawn poster for Artificial that is packed with the errors of AI images?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why would people draw a poster by hand to look like a bad AI image?",
+      "answer": "The flaws are the joke. A human illustrator painted the slips that usually give an AI image away (a sunken Golden Gate Bridge, an upside-down plane, a face in a tree) on purpose, and hid a tiny tag reading \"Artwork made by Humans\" in the corner.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "The thing was actually painted by a human artist, on purpose, to look like bad AI art."
+        },
+        {
+          "url": "https://www.famouscampaigns.com/?p=47800",
+          "domain": "famouscampaigns.com",
+          "date": "2026-11-20",
+          "quote": "Neon enlisted illustrator Mike Thompson and creative agency Gravillis Inc. to painstakingly recreate, by hand, the weird mistakes that usually give an AI image away."
+        },
+        {
+          "url": "https://www.creativebloq.com/news/this-movie-poster-is-one-big-ai-slop-easter-egg-hunt",
+          "domain": "creativebloq.com",
+          "date": "2026-11-21",
+          "quote": "Had I been a little more observant, I'd have spotted the little text in the bottom right corner reading \"Artwork made by Humans\"."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found in the ten listed sources and Neon's two posts on X; no source disputes that the poster was drawn by people."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Neon also post a video of the poster being drawn?",
+      "answer": "Many viewers took the poster for real AI slop. The video shows the illustration being built from scratch, so it proves human authorship in a way a small caption could not.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Of course, when the poster dropped earlier today, a lot of people online went right after it for being AI slop."
+        },
+        {
+          "url": "https://theoutpost.ai/news-story/neon-s-artificial-poster-looks-like-ai-slop-that-was-the-point-33957/",
+          "domain": "theoutpost.ai",
+          "date": "2026-11-21",
+          "quote": "Filming the process, rather than just claiming it, is what made the move land"
+        },
+        {
+          "url": "https://www.puromarketing.com/126/217830/equivoca-pero-esta-proposito-ingenioso-cartel-artificial-convierte-errores-arte",
+          "domain": "puromarketing.com",
+          "date": "2026-11-23",
+          "quote": "quienes han documentado el proceso de bocetado, composición y acabado digital en un vídeo tras las cámaras difundido a través de los perfiles oficiales de la distribuidora en Instagram"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neon's own posts give no reason for the video, and both its poster post and its \"Art made by humans (Gravillis Inc. and Mike Thompson)\" post are dated 19 November 2026, so the sources do not show whether the video answered the AI accusations or was planned as part of the launch."
+      },
+      "mechanism_type": "proof of process",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would a film distributor want to be seen as \"made by humans\"?",
+      "answer": "Two marketing outlets read it as a trust signal: human talent prevailed in an age of technological excess. They tie it to a wider run of late-2026 brands showing handmade or traditionally shot work to stand apart from the flood of synthetic content.",
+      "evidence": [
+        {
+          "url": "https://www.reasonwhy.es/actualidad/cartel-pelicula-artificial-creado-humanos-errores-inteligencia-artificial",
+          "domain": "reasonwhy.es",
+          "date": "2026-11-23",
+          "quote": "También pretende trasladar un mensaje de confianza dando a entender que, en la era del exceso tecnológico, el talento humano ha prevalecido en la creación de la película."
+        },
+        {
+          "url": "https://www.puromarketing.com/126/217830/equivoca-pero-esta-proposito-ingenioso-cartel-artificial-convierte-errores-arte",
+          "domain": "puromarketing.com",
+          "date": "2026-11-23",
+          "quote": "numerosas marcas han optado por destacar procesos de rodaje tradicionales, técnicas artesanales como el stop motion o la animación con marionetas y plastilina para diferenciarse de la saturación de contenidos sintéticos en las plataformas digitales"
+        },
+        {
+          "url": "https://theoutpost.ai/news-story/neon-s-artificial-poster-looks-like-ai-slop-that-was-the-point-33957/",
+          "domain": "theoutpost.ai",
+          "date": "2026-11-21",
+          "quote": "Neon is not the first brand to film proof of human authorship, per Fast Company's examples"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "These are the outlets' readings, not Neon's stated reasons. The Outpost reports Fast Company's view that the tactic \"only works for craft-forward ads built on labor-intensive handwork, where the visible effort is the signal\", and a commenter who argued the trend now forces human artists to prove their work is theirs. The Fast Company article itself was not among the sources read."
+      },
+      "mechanism_type": "differentiation signal",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does the film's own marketing take aim at AI?",
+      "answer": "The film is an unflattering, satirical look at Sam Altman and OpenAI's 2023 boardroom crisis, and its director openly calls AI a flawed gadget. Writers read the poster as a jab at Altman and the AI industry that matches the film's tone.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "This poster is a not-so-subtle jab at Altman and the whole AI industry."
+        },
+        {
+          "url": "https://www.puromarketing.com/126/217830/equivoca-pero-esta-proposito-ingenioso-cartel-artificial-convierte-errores-arte",
+          "domain": "puromarketing.com",
+          "date": "2026-11-23",
+          "quote": "la campaña establece un puente directo con el tono satírico con el que Guadagnino retrata las ambiciones y contradicciones de los pioneros de la computación avanzada"
+        },
+        {
+          "url": "https://www.avclub.com/luca-guadagnino-artificial-amazon-trash-talk-ai",
+          "domain": "avclub.com",
+          "date": "2026-06-26",
+          "quote": "calling it “a technological gadget—and not a particularly sophisticated one, at that,”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The festival summary quoted by Bleeding Cool calls the film \"thrilling, funny, and very human\" and \"a drama of immense moral urgency\", a framing of serious drama rather than mockery; no source quotes Neon on what the poster is meant to say."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is Neon, rather than Amazon MGM, the one releasing a film that mocks Amazon's AI partner?",
+      "answer": "Amazon MGM was set to distribute the film and dropped it in June 2026, months after Amazon put $50 billion into OpenAI; Neon then picked it up. Why Amazon dropped it is not on the record in any source read: the director would not comment and outlets list only theories.",
+      "evidence": [
+        {
+          "url": "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans",
+          "domain": "worldofreel.com",
+          "date": "2026-11-19",
+          "quote": "Let's not forget that Amazon/MGM dropped this movie back in June, a few months after Amazon put $50 billion into OpenAI. Neon picked it up and is clearly having fun with it."
+        },
+        {
+          "url": "https://bleedingcool.com/movies/artificial-official-poster-for-luca-guadagninos-new-film-released/",
+          "domain": "bleedingcool.com",
+          "date": "2026-10-06",
+          "quote": "It was set to be distributed by Amazon MGM Studios before it got dropped, and the theories for why ranged from the normal (the movie is bad) to conspiracy theories (what the movie is about). We might not ever get the real story"
+        },
+        {
+          "url": "https://www.avclub.com/luca-guadagnino-artificial-amazon-trash-talk-ai",
+          "domain": "avclub.com",
+          "date": "2026-06-26",
+          "quote": "Guadagnino, who’s still racing to find his nearly-completed film a new home, can’t comment on any of that, of course;"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "The A.V. Club calls the link to Amazon's OpenAI partnership \"(and, surely, coincidentally!)\", an ironic aside, not a reported reason; Bleeding Cool offers \"the movie is bad\" as an equally live theory. No statement from Amazon or Neon on the switch was among the sources."
+      },
+      "mechanism_type": "distribution deal",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for the first steps: people drew the AI flaws on purpose, filmed the drawing as proof, and marketing writers read it as a trust signal in a season of brands flaunting handmade work, aimed at an AI industry the film satirises. It stops at the money: the film reached Neon after Amazon, OpenAI's $50 billion backer, dropped it, and nobody on the record says why.",
+    "open_question": "When a studio has to film its artists at work to prove a poster is human, who is the label \"made by humans\" really for?"
+  }
+}

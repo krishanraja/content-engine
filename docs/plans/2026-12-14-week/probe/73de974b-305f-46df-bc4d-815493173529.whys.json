@@ -1,0 +1,97 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did GPT-6.2 Astra name Louis-Guy-Charles-Guillaume de Rohan-Chabot as the artist of an anonymous 1808 sketchbook?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the model settle on Rohan-Chabot?",
+      "answer": "It checked the few dated drawings against written records. It ruled out Humphries's own two candidates by showing they were elsewhere on those dates, then found a fur trader's diary putting Chabot on the route five days before one dated drawing, and a letter placing him at a fort the sketchbook shows.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "The model analyzed the dated drawings and ruled out both of his candidates by showing they were somewhere else on the dates in question."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "In the diary of former fur trader Joseph Frobisher, the model found a note that Chabot left for Fort William on June 6, 1808. One of the drawings, made along the Ottawa River, is dated five days later."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source could be read (the Humphries blog post returned 403), so no point here is said by two sites. The model's path was retraced by Humphries from summaries of its reasoning, not seen directly: \"Using summaries of its reasoning and tool calls, Humphries retraced how the model likely got there.\" After he gave it the diary, \"The model kept doubting the attribution, partly because the diary was unsigned.\""
+      },
+      "mechanism_type": "the model: matching dated evidence across records",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why had Humphries not found the artist himself in years of trying?",
+      "answer": "Thousands of people travelled that route in 1808, only a few drawings carry dates, and many surviving records were never transcribed or indexed. Humphries already knew the Frobisher diary but had never linked it to the sketchbook; a reader would also have had to pick Chabot out of dozens of names.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "The route was heavily traveled at the time, so several thousand people could have been the artist. Only a few drawings are dated, and many surviving historical sources have never been transcribed or indexed."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "Humphries already knew the diary from his own research but had never connected it to the sketchbook."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source could be read (the Humphries blog post returned 403), so no point here is said by two sites. Other experts were equally unaware, which supports rather than counters it: \"Other fur trade experts he consulted were just as surprised by the discovery.\" No counter-evidence found within the one readable article."
+      },
+      "mechanism_type": "the search cost: unindexed records and a large pool of candidates",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why could the model make the link when people had not?",
+      "answer": "Humphries says it worked from both ends at once: forward from the sketchbook's few clues and backward from the mass of surviving records about the region in 1808. He says a person could in theory do the same, but checking hundreds of named people one by one would take an enormous amount of time.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "It worked forward from the few clues in the sketchbook and backward from the wealth of surviving records about British North America in 1808."
+        },
+        {
+          "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
+          "domain": "the-decoder.com",
+          "date": "2026-11-29",
+          "quote": "Humphries told Business Insider that a human could in theory have done the same research. But checking hundreds of people mentioned in the sources one by one would have taken an enormous amount of time."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one source could be read (the Humphries blog post returned 403), so no point here is said by two sites. This is Humphries's own account of one case. Timothy Burke disputes how much it means: \"Determining the origin and authorship of historical documents matters, Burke argues, but it's only a prerequisite for the actual work of historical analysis.\" Humphries also reports Claude Fable 5.2 reached the same name in about 35 minutes but \"didn't find Chabot's travel diary, though.\""
+      },
+      "mechanism_type": "the model: searching many records against many candidates at once",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why were so many of the records that held the answer never transcribed or indexed?",
+      "answer": "Nothing read answers this. The article states that many sources were never transcribed or indexed, but gives no reason, and the Humphries post and the Yale catalogue record could not be loaded.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the Decoder article, the Reboul thesis record page; the Humphries post (403) and the Yale record (empty) were unreadable"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "On the one readable account, the find came from cross-checking dated drawings against scattered, mostly unindexed records that a single historian already partly knew but had never joined up; the confirmation came from a human reading a travel diary the model pointed to.",
+    "open_question": "When the answer was sitting in a diary a historian had already read, was the missing piece knowledge or the time to check every name in it?"
+  }
+}

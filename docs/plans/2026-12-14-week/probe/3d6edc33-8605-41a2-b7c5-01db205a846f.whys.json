@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did F5 agree to pay about $700 million for Zenity?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did F5 want Zenity in particular?",
+      "answer": "F5 says it already controls the traffic to the apps, APIs and models that agents use, but cannot tell what each agent is meant to be doing. Zenity's software learns what each agent is, what it can reach and what it is meant to do. F5 wants that knowledge joined to its own blocking controls.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm",
+          "domain": "www.sec.gov",
+          "date": "2026-12-03",
+          "quote": "Zenity knows what every agent is meant to do, and F5 already secures the apps, APIs, and models that agent workflows depend on."
+        },
+        {
+          "url": "https://www.f5.com/company/blog/f5-to-acquire-zenity-to-enable-context-and-control-for-every-agent",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "F5 alone can enforce, but without agent context. Zenity alone can enforce to the extent of its integrations."
+        },
+        {
+          "url": "https://calcalistech.com/ctechnews/article/p8fg4zedh",
+          "domain": "calcalistech.com",
+          "date": "2026-11-30",
+          "quote": "Zenity's platform allows organizations to discover AI agents operating across their environments, monitor their activity and permissions, and detect suspicious behavior or attempts to manipulate them."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The reasons given come from F5 itself (its release, the same text filed with the SEC, and its blog). Calcalist and DigitalToday describe what Zenity does but give no independent account of why F5 chose it."
+      },
+      "mechanism_type": "product: agent context from Zenity joined to inline control from F5",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is F5's own traffic control not enough for AI agents?",
+      "answer": "F5's controls check whether each request is well formed and allowed. An agent acts with a person's authority and can be steered by a hidden instruction, so every step can be allowed and still be the wrong action. F5 says checking traffic alone cannot see that; you need to know the agent's intent.",
+      "evidence": [
+        {
+          "url": "https://www.f5.com/company/blog/f5-to-acquire-zenity-to-enable-context-and-control-for-every-agent",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "A perfectly valid request can still be the wrong action. Inspecting traffic is necessary but no longer sufficient."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm",
+          "domain": "www.sec.gov",
+          "date": "2026-12-03",
+          "quote": "Agents can change course and cross internal and external boundaries as they work, so an action can look legitimate but deviate from the agent’s original intent."
+        },
+        {
+          "url": "https://calcalistech.com/ctechnews/article/p8fg4zedh",
+          "domain": "calcalistech.com",
+          "date": "2026-11-30",
+          "quote": "The company focuses on securing the actions of AI agents while they are running, rather than concentrating solely on the underlying models or the data they process."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found in the six readable pages. The calendar invite attack F5 describes is cited to Zenity Labs research, which was not among the sources and was not read."
+      },
+      "mechanism_type": "security model: request checks versus intent checks",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does that gap matter enough to act on now?",
+      "answer": "F5 says companies are putting agents to work fast, both bought and home-built, and points to a survey in which 47% of organisations reported an AI agent security incident in the past year. Calcalist describes the same shift from basic AI tools to agents that reach company systems and sensitive data.",
+      "evidence": [
+        {
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "That risk is already real: in an April 2026 Cloud Security Alliance survey, 47% of organizations reported an AI agent security incident in the past year."
+        },
+        {
+          "url": "https://calcalistech.com/ctechnews/article/p8fg4zedh",
+          "domain": "calcalistech.com",
+          "date": "2026-11-30",
+          "quote": "These agents can perform tasks on behalf of employees, connect to enterprise systems and access sensitive information, creating new security risks."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 47% figure is F5 quoting a Cloud Security Alliance survey that was not among the sources and was not read, so its method and sample are unchecked. The 100,000-agent bank in F5's blog is one unnamed firm's plan, not a deployment."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why buy a company rather than build it, after two earlier AI security buys?",
+      "answer": "The sources show F5 assembling its AI security platform by purchase: CalypsoAI for models, SurePath AI for spotting employees' unapproved AI use, now Zenity for agents. F5 frames Zenity as extending protection from users and models to agents. None of the sources says why F5 bought rather than built.",
+      "evidence": [
+        {
+          "url": "https://www.f5.com/company/blog/f5-to-acquire-zenity-to-enable-context-and-control-for-every-agent",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "The F5 AI Security Platform brings what enterprises need to adopt AI safely into one integrated platform, built by rapidly integrating CalypsoAI and SurePath AI alongside our own innovation."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm",
+          "domain": "www.sec.gov",
+          "date": "2026-12-03",
+          "quote": "Zenity and F5 will fully integrate into a single AI security platform, extending F5’s protection from users and models to the AI agents enterprises use and build."
+        },
+        {
+          "url": "https://calcalistech.com/ctechnews/article/p8fg4zedh",
+          "domain": "calcalistech.com",
+          "date": "2026-11-30",
+          "quote": "In June 2026, it completed the $50.1 million acquisition of SurePath AI, whose technology focuses on discovering AI systems operating across corporate networks and detecting unauthorized or unapproved AI use."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The prices do not agree across sources. SecurityWeek reported CalypsoAI at $180 million, while Calcalist and DigitalToday give $145.2 million in cash. Calcalist and DigitalToday reported Zenity talks at about $1 billion in cash and stock; F5 announced about $700 million, funded by cash and loans, plus extra equity to keep staff."
+      },
+      "mechanism_type": "the deal: a platform assembled by acquisition, one layer per purchase",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is F5 willing to borrow and take a hit to its margin for it?",
+      "answer": "F5 says it will fund the deal from cash and a new term loan of up to $500 million, and accepts about one point off its non-GAAP operating margin in fiscal 2027. In return it has raised its fiscal 2027 revenue growth guidance, counting about $20 million from Zenity. Why F5 wants that growth is not in the sources.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm",
+          "domain": "www.sec.gov",
+          "date": "2026-12-03",
+          "quote": "F5 expects to fund the transaction with cash on its balance sheet and proceeds from a new senior unsecured term loan facility of up to $500 million."
+        },
+        {
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "The updated guidance accounts for approximately $20 million in contribution from Zenity, as well as increased visibility across F5’s business two months into the fiscal year."
+        },
+        {
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "domain": "www.f5.com",
+          "date": "2026-12-03",
+          "quote": "F5 expects the near-term impact on non-GAAP operating margin is approximately 100 basis points in fiscal year 2027, putting us at the low end of its previously guided range of 33% to 35%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The raised guidance is not all Zenity: F5 credits part of it to better visibility across its existing business. No source read describes the state of F5's core business, so the pressure behind the trade, if any, is not shown."
+      },
+      "mechanism_type": "the money: cash and term loan exchanged for added revenue and a lower margin",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "F5's own documents say it bought Zenity because its controls can block a request but cannot tell whether an agent's allowed action matches what the agent was meant to do, and Zenity supplies that knowledge. It is F5's third AI security purchase in about fifteen months, paid partly with new debt and a lower margin in exchange for added revenue. Nearly every reason comes from F5 itself, and the reported prices for this deal and the CalypsoAI deal differ between sources.",
+    "open_question": "If the case for the deal is that a permitted action can still be the wrong one, who outside F5 and Zenity has measured how often that happens?"
+  }
+}

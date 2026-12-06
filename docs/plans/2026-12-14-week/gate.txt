@@ -1,0 +1,44 @@
+gate: REFUSED:
+  repeat: off-sat-makers is the option "makers" the board of 2026-12-07 offered on sat, and he did not send it back (File for later, Save as a trend, Improve): a new idea needs a new story
+  story: mon-1 (ef40b9c6) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: mon-2 (3d6edc33) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: mon-3 (ee30a1dd) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: mon-4 (56f2be2b) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: wed-1 (5872237d) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: wed-1 (5872237d) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: wed-2 (17b98360) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: wed-3 (914f6956) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: wed-4 (40887cc4) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: fri-1 (71ed580c) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: fri-2 (55089fbd) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: fri-2 (55089fbd) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: fri-3 (73de974b) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: fri-3 (73de974b) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: fri-4 (6714c7ee) has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-pangram has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-aiclicks has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-tokencaps has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-superstars has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-agentdebate has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-tplmichael has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-tplhuang has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-tplrobot has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-tue-tplmoney has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-trustcalibrate has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-modelrouting has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-openmodels has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-borrowedskill has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-kreamotion has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-tplkurt has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-tpldicaprio has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-tplklopp has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-thu-tplmourinho has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-sat-makers has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-sat-services has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-sat-money has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  story: off-sat-science has no story score; run story_score.py score and order (.agents/skills/plan-week/references/story-score.md) before the board
+  touch s2-divergent-angles: stage 2 divergence-engine (read) has no line in touches.jsonl; run python3 scripts/post-pack/touch.py run 2 --week 2026-12-14
+  touch s2-divergent-wildcard: stage 2 divergence-engine (read) has no line in touches.jsonl; run python3 scripts/post-pack/touch.py run 2 --week 2026-12-14
+  touch s2-humour-reads: stage 2 humour-engine (read) has no line in touches.jsonl; run python3 scripts/post-pack/touch.py run 2 --week 2026-12-14
+  touch s2-story-score: stage 2 content-engine (read) has no line in touches.jsonl; run python3 scripts/post-pack/touch.py run 2 --week 2026-12-14
+  touch s2-killlist-lines: stage 2 makeyourmindup (read) has no line in touches.jsonl; run python3 scripts/post-pack/touch.py run 2 --week 2026-12-14

@@ -1,0 +1,97 @@
+F5 in talks to buy AI agent security startup Zenity for $1 billion
+Updated 11:35 AM KST, Sun December 6, 2026
+| Mobile Web
+Header Search Form
+Search articles
+Search
+ENGLISH
+JAPANESE
+CHINESE
+VIETNAMESE
+KOREAN
+AI & Enterprise
+F5 in talks to buy AI agent security startup Zenity for $1 billion
+Israeli media say F5 is negotiating a $1 billion deal for Zenity, which monitors enterprise AI agents for suspicious activity.
+Generating...
+AI Summary
+U.S. software company F5 is in talks to acquire Israeli AI agent security startup Zenity for about $1 billion, Israeli media outlet Calcalist reported on Nov. 30 local time. Zenity’s platform identifies AI agents used inside companies and monitors their activity and permissions, including attempts to manipulate agents. Founded in 2021, Zenity has raised $185 million, including a $125 million Series C round in August.
+Writer Chi-gyu Hwang
+published 2026-12-01 23:08:08
+More sharing options
+Print
+Copy Link
+Copy Link
+Share this article on Twitter
+Twitter
+Share this article on Facebook
+Facebook
+Link copied to clipboard.
+[Photo: F5]
+U.S. software company F5 is in talks to acquire Israeli AI agent security startup Zenity for about $1 billion, Israeli local media outlet Calcalist reported on Nov. 30 local time.
+Zenity’s platform helps identify AI agents used within companies and monitor their activity and permissions. It can also detect suspicious behavior or attempts to manipulate agents. It focuses on protecting the behavior of agents in operation rather than AI models or data.
+Founded in 2021, Zenity initially offered security and management tools for low-code and no-code platforms before shifting toward security for enterprise AI systems such as Microsoft Copilot and autonomous agents.
+Zenity has raised $185 million in funding to date. In August, it raised $125 million in a Series C round.
+F5 has provided global network infrastructure and security solutions to help companies run applications and APIs quickly and reliably. Recently, it has been accelerating the expansion of its security business. As part of that, it has carried out several mergers and acquisitions.
+ㆍ[Dtopeople] "AI hacking response keywords are reinforcement and cooperation... Also take care of API security"
+In September 2025, it acquired CalypsoAI for $145.2 million in cash, and in June this year it completed the acquisition of SurePassAI for $50.1 million. SurePassAI has technology to identify AI systems operating on internal networks and detect unauthorized AI use. In February 2024, it also acquired API security startup Weave.
+About the Author
+Chi-gyu Hwang
+delight@d-today.co.kr
+Keyword
+#F5
+#Zenity
+#Calcalist
+#Microsoft Copilot
+#Weave
+This content was produced with the assistance of AI and reviewed by our editorial team. You can read the original version in Korean here.
+Copyright © DigitalToday. All rights reserved. Unauthorized reproduction and redistribution are prohibited.
+Article search
+Search
+AI Editor’s Pick
+Trending
+1
+NSA and big tech urge switch to post-quantum cryptography despite saying no immediate threat
+2
+Big Tech 8, NSA urge immediate crypto upgrade as AI threatens RSA, elliptic-curve cryptography
+3
+U.S. NSA warns hostile actors are collecting encrypted data, urges fast crypto transition
+4
+Nvidia AI chips found in China; Jensen Huang ultimately acknowledges
+5
+Uber, Hyundai's Motional begin driverless robotaxi operations in Las Vegas
+6
+Warren Buffett dies at 96, investing giant known as 'Omaha's Sage'
+7
+Trump says U.S. testing weapons in space and ahead of China, Russia
+8
+Global average temperature rises 2.05 degrees in November, climate crisis warning lights flash
+9
+U.S. overhauls electricity tariff rules, making bitcoin miners and AI data centres bear full grid costs
+10
+YouTube TV raises base plan by $7 to $89.99 a month
+1
+iPhone 18 Pro seen getting major camera upgrade, with design largely unchanged
+2
+GPT-5.6 rumours stir community as users spot ChatGPT and Codex performance gains
+3
+Toss Bank pursues global remittance PoC with Solana
+4
+Cardano considered SpaceX spaceflight project; Hoskinson says talks halted over pricing
+5
+Japan to invest 100 trillion won in physical AI through 2040, make humanoid robots national strategy
+6
+SakanaAI launches multi-model AI system Fugu
+7
+Science ministry says K-AI models expand into specialised fields from cancer treatment to defence and chip design
+8
+MrBeast becomes first YouTube creator to top 500 million subscribers
+9
+OpenAI updates GPT-5.5-Cyber, expands collaboration with security firms
+10
+AI cost concerns surge as OpenAI, Anthropic step up South Korea push
+Digital Today Media Information
+3F, 223, Teheran-ro, Gangnam-gu, Seoul, Republic of Korea
+Tel : +82-2-786-1104
+Copyright © 2025 DigitalToday.
+All rights reserved. Contact:
+d-today@d-today.co.kr

@@ -1,0 +1,585 @@
+Qwen4 35B A3B - API Pricing & Benchmarks | OpenRouter
+Skip to content
+Alpha
+Search⌘K
+Models 
+Rankings 
+Ori DocsChatChatPricingDashboard
+Talk to salesSign inSign up
+Sign Up
+Qwen: Qwen4 35B A3B
+qwen/qwen4-35b-a3b
+Model weights
+CompareAPITry this model
+Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and it reads images and video as well as text. As a sparse mixture-of-experts model with 3B active / 35B total parameters, it is positioned as the efficient, self-hostable member of the Qwen4 family.
+Reasoning is on by default and can be set to low, high, or xhigh, or turned off.Show more 
+Modalities
+In / out price
+$0.04 / $0.30per 1M
+Context
+1.0M
+Released
+Dec 4, 2026
+Qwen: Qwen4 35B A3B
+CompareAPITry this model
+ProvidersPricingPerformanceUptimeBenchmarksAppsActivityFAQExplore
+Providers
+Providers
+Different companies host the same model. OpenRouter routes your request to one of them based on the routing mode you pick: Balanced (price + speed), Nitro (fastest), or Floor (cheapest).
+Standard
+Reasoning effortQuantization
+Latency / throughput
+P50P75P90P95P99
+Standard routing
+OpenRouter routes your requests to these providers.
+Provider
+Input /M
+Output /M
+Cache read /M
+Cache create 5m /M
+Cache read 5m /M
+Latency
+Throughput
+Uptime
+Makora
+$0.060
+$0.360
+$0.0030
+--
+--
+0.33s
+245 tok/s
+98.55%
+Venice
+$0.040
+$0.300
+--
+--
+--
+0.53s
+250 tok/s
+99.95%
+Prime Intellect
+$0.060
+$0.360
+$0.0030
+--
+--
+0.41s
+163 tok/s
+99.54%
+AkashML
+$0.060
+$0.360
+$0.0030
+--
+--
+0.51s
+183 tok/s
+99.65%
+Morph
+$0.060
+$0.360
+$0.0030
+--
+--
+0.37s
+133 tok/s
+100.00%
+Alibaba Cloud Int.
+$0.060
+$0.360
+$0.0030
+$0.075
+$0.003
+1.08s
+140 tok/s
+99.22%
+Prime Intellect
+Fast
+$0.120
+$0.720
+$0.0060
+--
+--
+1.06s
+71 tok/s
+98.92%
+Featherless
+10% off
+$0.06$0.054
+$0.36$0.324
+$0.003$0.0027
+--
+--
+0.96s
+180 tok/s
+97.59%
+Service tiers
+Flex for lower cost. Request it with service_tier. Learn more
+Provider
+Input /M
+Output /M
+Cache read /M
+Cache create 5m /M
+Cache read 5m /M
+Latency
+Throughput
+Uptime
+Prime Intellect
+Flex
+$0.030
+$0.180
+$0.0015
+--
+--
+0.72s
+136 tok/s
+99.90%
+SortStandardFilters
+Standard routing
+OpenRouter routes your requests to these providers.
+Provider
+Makora
+Input /M$0.06
+Output /M$0.36
+Cache read /M$0.003
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.33s
+Throughput245 tok/s
+Uptime98.55%
+Venice
+Input /M$0.04
+Output /M$0.30
+Cache read /M--
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.53s
+Throughput250 tok/s
+Uptime99.95%
+Prime Intellect
+Input /M$0.06
+Output /M$0.36
+Cache read /M$0.003
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.41s
+Throughput163 tok/s
+Uptime99.54%
+AkashML
+Input /M$0.06
+Output /M$0.36
+Cache read /M$0.003
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.51s
+Throughput183 tok/s
+Uptime99.65%
+Morph
+Input /M$0.06
+Output /M$0.36
+Cache read /M$0.003
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.37s
+Throughput133 tok/s
+Uptime100.00%
+Alibaba Cloud Int.
+Input /M$0.06
+Output /M$0.36
+Cache read /M$0.003
+Cache create 5m /M$0.075
+Cache read 5m /M$0.003
+Latency1.08s
+Throughput140 tok/s
+Uptime99.22%
+Prime Intellect
+Fast
+Input /M$0.12
+Output /M$0.72
+Cache read /M$0.006
+Cache create 5m /M--
+Cache read 5m /M--
+Latency1.06s
+Throughput71 tok/s
+Uptime98.92%
+Featherless
+10% off
+Input /M$0.054
+Output /M$0.324
+Cache read /M$0.0027
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.96s
+Throughput180 tok/s
+Uptime97.59%
+Show 3 more providers
+Service tiers
+Flex for lower cost. Request it with service_tier. Learn more
+Provider
+Prime Intellect
+Flex
+Input /M$0.03
+Output /M$0.18
+Cache read /M$0.0015
+Cache create 5m /M--
+Cache read 5m /M--
+Latency0.72s
+Throughput136 tok/s
+Uptime99.90%
+Pricing
+The average price customers actually pay for this model, next to the prices providers post. Caching and discounts mean the price actually paid is often well below the listed one.
+Weighted average
+Input
+$0.007814/M tokens
+Output
+$0.3583/M tokens
+Qwen4 35B A3B — Price history
+EffectiveInput3M
+EffectiveListed
+InputOutput
+Reset
+3D1W1M3M1YAll
+Price history
+No effective price data for this selection
+Chart visibility
+Provider
+Effective in /M
+Effective out /M
+Cache hit rate
+Token share 1d
+Morph
+$0.00466
+$0.360
+97.1%
+12.8%
+Alibaba Cloud Int.
+$0.00626
+$0.360
+94.4%
+31.3%
+Makora
+$0.00759
+$0.359
+91.9%
+35.5%
+Featherless
+$0.01008
+$0.323
+85.5%
+1.5%
+Prime Intellect
+Fast
+$0.01182
+$0.719
+94.9%
+4.3%
+Prime Intellect
+$0.01234
+$0.359
+83.6%
+10.7%
+AkashML
+$0.03235
+$0.359
+48.3%
+0.5%
+Venice
+$0.03992
+$0.300
+0.0%
+1.0%
+Service tiersFlex for lower cost. Request it with service_tier. Learn more
+Prime Intellect
+Flex
+$0.00369
+$0.179
+92.3%
+2.4%
+Effective in
+ProviderInput / Output /M
+Token share
+Morph
+Effective in $0.00466 / Effective out $0.360
+Token share 
+12.8%
+Alibaba Cloud Int.
+Effective in $0.00626 / Effective out $0.360
+Token share 
+31.3%
+Makora
+Effective in $0.00759 / Effective out $0.359
+Token share 
+35.5%
+Featherless
+Effective in $0.01008 / Effective out $0.323
+Token share 
+1.5%
+Prime Intellect
+Effective in $0.01182 / Effective out $0.719
+FastToken share 
+4.3%
+Prime Intellect
+Effective in $0.01234 / Effective out $0.359
+Token share 
+10.7%
+AkashML
+Effective in $0.03235 / Effective out $0.359
+Token share 
+0.5%
+Venice
+Effective in $0.03992 / Effective out $0.300
+Token share 
+1.0%
+Service tiersFlex for lower cost. Request it with service_tier. Learn more
+Prime Intellect
+Effective in $0.00369 / Effective out $0.179
+FlexToken share 
+2.4%
+Show 4 more providers
+Performance
+Throughput is how fast the model writes (tokens per second — higher is better). Latency is total round-trip time (lower is better). TTFT is time-to-first-token — how long before you see anything appear (lower is better).
+Throughput
+250tok/s
+P50, best across providers
+Latency
+0.33s
+P50, best provider
+3DLocationFilters
+All locationsAll locations
+Reasoning effortAllLatency / throughputP503 days
+AutoExacto benchmarks
+GPQA UnsatTCFPrime Intellect81.1%96.4%Featherless78.7%94.5%Makora79.4%92.8%auto-routing80.1%85.7%Morph82.6%82.7%+3 more providers
+Uptime
+Uptime is the percentage of the past 3 days that at least one provider was responding to requests. Availability is the percentage of time that inference was successfully served. OpenRouter continuously monitors and uses the next-best provider when one returns an error.
+Uptime (3d)The model was reachable. Request routed to a provider.
+99.99%
+Availability (3d)The model returned inference from any provider. Errors and empty responses count against it.
+99.81%
+Availability over the last 3 daysLast 72 hoursAvailability 99.81%
+3 Days Ago2 Days AgoYesterdayNow
+Availability over the last 24 hours
+OpenRouter Availability
+99.87%
+Without Routing
+97.92%
+When an error occurs in an upstream provider, we can recover by routing to another healthy provider, if your request filters allow it. You can access per-provider uptime data programmatically through the Endpoints API. Learn more about our load balancing and provider routing options.
+Benchmarks
+Scores on standardized evaluations and this model’s own outputs on shared benchmark prompts. Higher percentages are better — and each rank shows where this model lands among the models evaluated on that source.
+Benchmark score summary for Qwen: Qwen4 35B A3B (Artificial Analysis)
+Source
+Benchmark
+Score
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Intelligence Index
+25.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Finance & Accounting Index
+40.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Strategy & Ops Index
+44.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Legal Index
+35.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Healthcare & Medical Index
+34.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Engineering Index
+32.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Economics Index
+35.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Openness Index
+39.0
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) AutomationBench-AA
+57.9%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) GDP.pdf
+15.6%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) HLE-Diamond
+11.1%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) FrontierCode-AA 2.0
+16.1%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) Terminal-Bench-Science
+5.2%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) CritPt v2 (Hard Subset)
+13.5%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) CritPt v2
+32.0%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) AA-Omniscience Accuracy
+18.9%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) AA-Omniscience Non-Hallucination Rate
+79.6%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) MLCR-AA
+5.6%
+Artificial Analysis
+Qwen4 35B A3B (Xhigh) MMMU-Pro
+76.0%
+Apps
+Public apps that send the most traffic to this model. Good signal for what real production workloads look like — and a hint at which use cases this model is best suited for.
+1.
+DXAP - Agentic Trading Protocol 
+new
+15.1Btokens
+2.
+Claude Code 
+Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.
+13.1Btokens
+3.
+pi 
+There are many coding agents, but this one is yours.
+8.15Btokens
+4.
+Hermes Agent 
+Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.
+6.94Btokens
+5.
+Portkey AI 
+Control panel for AI apps
+4.52Btokens
+Activity
+Token volume and request traffic to this model over time.
+API
+Drop-in code to call this model. OpenRouter's API is OpenAI-compatible — most SDKs work by just swapping the base URL. The only thing that changes between models is the model slug below.
+Not currently available through EU in-region routing. In-region routing docs
+Frequently asked questions
+What is Qwen4 35B A3B?
+Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and it reads images and video as well as text. As a sparse mixture-of-experts model with 3B active / 35B total parameters, it is positioned as the efficient, self-hostable member of the Qwen4 family.
+How much does Qwen4 35B A3B cost?
+Qwen4 35B A3B costs $0.04/M input tokens and $0.30/M output tokens.
+What is the context length of Qwen4 35B A3B?
+Qwen4 35B A3B has a 1,048,576 token context window. It supports up to 65,536 completion tokens.
+Does Qwen4 35B A3B support tool calling and structured outputs?
+Yes. Qwen4 35B A3B accepts tools and tool_choice for function calling. It also supports structured outputs via a JSON schema in response_format.
+What inputs and outputs does Qwen4 35B A3B support?
+Qwen4 35B A3B accepts text, images, and video as input and returns text.
+Which providers serve Qwen4 35B A3B?
+Qwen4 35B A3B is served by 7 providers on OpenRouter: Prime Intellect, Venice, Featherless, Makora, Morph, AkashML, and Alibaba Cloud Int.. Requests are routed to the best available provider, with automatic failover to the others, and you can pin or exclude providers with provider routing.
+When was Qwen4 35B A3B released?
+Qwen4 35B A3B was released on December 4, 2026.
+Explore more models
+AI Models with Vision: Multimodal LLMs for Image UnderstandingCollectionAI Model RankingsRanking
+Footer
+© 2026 OpenRouter, Inc
+Product
+Chat
+Ori
+Labs
+Pricing
+Business
+Enterprise
+Explore
+Rankings
+Models
+Apps
+Providers
+Benchmarks
+Tools
+Discover
+Collections
+Compare
+Works With OR
+AI for Progress
+Company
+About
+Blog
+Customers
+Careers
+Hiring
+Privacy
+Terms of Service
+Trust Center
+Support
+Data
+Brand
+Developer
+Documentation
+API Reference
+Developer Platform
+Status
+AI Site Map
+Connect
+Discord
+GitHub
+LinkedIn
+X
+YouTube
+Sign up
+Sign Up
+More models from Qwen
+Qwen-Audio-3.1-TTS Plus
+Qwen-Audio-3.1-TTS Plus is a higher-quality text-to-speech model from Alibaba's Qwen team. It supports natural-language style instructions, SSML, and emotion tags for expressive voice broadcasting, audiobook narration, and virtual human applications.
+Speech$30/M characters
+Qwen-Audio-3.1-TTS Flash
+Qwen-Audio-3.1-TTS Flash is a fast, cost-efficient text-to-speech model from Alibaba's Qwen team. It supports natural-language style instructions, emotion and nonverbal tags, and a broad multilingual and dialect system voice catalog for voice broadcasting, audiobooks, and virtual assistants.
+Speech$0.23 / $1.87
+Qwen3 TTS 1.7B
+Qwen3 TTS is a multilingual text-to-speech model from Alibaba's Qwen team. It converts text to speech across 10 languages — English, Chinese, Japanese, Korean, German, French, Russian, Spanish, Italian, and Portuguese — with 9 preset voices. It is suited for multilingual content production, localization pipelines, and global-facing voice applications.
+Speech$20/M characters
+Qwen4 Max
+Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default.
+Reasoning effort can be set to low, high, or xhigh (default high), or reasoning can be turned off. Tool calling and structured outputs are supported.
+Text1M context$1.425 / $4.275
+Qwen Image 2.1 Turbo
+Qwen Image 2.1 Turbo is the fast, lower-cost tier of the Qwen Image 2.1 series from Qwen, for image generation and editing where throughput and price matter more than peak fidelity. See Qwen Image 2.1 Pro for the higher-quality tier.
+Imagefrom $0.0184/image
+Qwen Image 2.1 Pro
+Qwen Image 2.1 Pro is an image generation and editing model from Qwen, the higher-quality tier of the Qwen Image 2.1 series. Choose it over Qwen Image 2.1 Turbo when output fidelity matters more than cost or speed.
+Imagefrom $0.046/image
+Qwen3.8 Max Prime
+Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default. Tool calling, structured outputs, and configurable reasoning effort are supported, matching Qwen3.8 Max.
+Text1M context$4 / $12
+Qwen3.8 Omni Flash
+Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding. It is suited for audio-video analysis and summarization, video editing and production workflows, audio-video dialogue, coding, knowledge work, and GUI interaction, and it is particularly strong at long-form multimedia tasks that combine speech, sound, and visual context. It also supports two-channel and four-channel spatial audio understanding.
+Text1M context$0.15 / $0.47
+Qwen3.8 Max
+Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default.
+This snapshot is post-trained for coding and agentic work, including multi-step software projects, multi-tool orchestration, and long-horizon task execution. It also targets chart reasoning, document parsing, and multimodal understanding over long documents and extended video. Tool calling, structured outputs, and configurable reasoning effort are supported.
+Text1M context$2 / $6
+Qwen3.8 Max (batch)
+Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default.
+This snapshot is post-trained for coding and agentic work, including multi-step software projects, multi-tool orchestration, and long-horizon task execution. It also targets chart reasoning, document parsing, and multimodal understanding over long documents and extended video. Tool calling, structured outputs, and configurable reasoning effort are supported.
+Text262K context$1.15 / $3.45
+Qwen3.8 Flash
+Qwen3.8 Flash is a multimodal reasoning model from Alibaba. It is suited for coding assistance, agentic workflows, visual understanding, document and codebase analysis, desktop interaction, chart analysis, and long-video analysis.
+Text1M context$0.15 / $0.47
+Qwen3 Reranker 0.6B
+Qwen3 Reranker 0.6B is the smallest text reranking model from Alibaba Cloud in the Qwen3 Reranker series. Built on the Qwen3 architecture, it evaluates query-document pairs to produce relevance scores for retrieval and RAG pipelines. Supports 100+ languages with instruction-aware reranking. Designed for low-latency, resource-constrained deployments.
+Rerank$0.20/M tokens
+Qwen3 Reranker 4B
+Qwen3 Reranker 4B is a text reranking model from Alibaba Cloud built on the Qwen3 architecture. It evaluates query-document pairs to produce relevance scores for use in retrieval and RAG pipelines. Supports 100+ languages and programming languages, with instruction-aware reranking that allows customizing scoring criteria per task. A compact 4B alternative balancing performance and inference cost.
+Rerank
+Qwen3.8 27B
+Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be enabled or disabled.
+Text1.0M context$0.0234 / $0.75
+Qwen3.8 27B (batch)
+Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be enabled or disabled.
+Text262K context$0.16 / $2
+Qwen3 Reranker 8B
+Qwen3 Reranker 8B is a text reranking model from Alibaba Cloud built on the Qwen3 architecture. It evaluates query-document pairs to produce relevance scores for use in retrieval and RAG pipelines. Supports 100+ languages and programming languages, with instruction-aware reranking that allows customizing scoring criteria per task. Offers strong performance on multilingual benchmarks including MTEB, CMTEB, and MMTEB.
+Rerank$0.20/M tokens
+Qwen3 ASR 1.7B
+Qwen3 ASR 1.7B is an automatic speech recognition model from Qwen. It supports multilingual language identification and transcription across 30 languages and 22 Chinese dialects, with streaming and offline inference plus segment-level and word-level timestamps.
+Transcription$0.000008/second
+Qwen3 ASR 0.6B
+Qwen3 ASR 0.6B is a compact automatic speech recognition model from Qwen. It supports multilingual language identification and transcription across 30 languages and 22 Chinese dialects, with streaming and offline inference plus segment-level and word-level timestamps.
+Transcription$0.000003/second
+Qwen3.8 2.4T A95B
+Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of Qwen3.8 Max, with 95 billion active parameters out of 2.4 trillion total. It is suited for coding, research, complex reasoning, and agentic workflows.
+Text1M context$2 / $6
+Qwen Image 3 Pro
+Qwen Image 3 Pro is an image generation and editing model from Qwen. It supports precise rendering of text and details as small as 10px, along with richer world knowledge compared to previous generations.
+Imagefrom $0.04/imagePrevious slideNext slide

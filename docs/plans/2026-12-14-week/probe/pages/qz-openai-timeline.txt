@@ -1,0 +1,75 @@
+URL: https://qz.com/how-openai-revenue-targets-spending-and-doubts-built-up-in-a-timeline
+Published: 2026-12-04T15:18:10.126Z
+
+OpenAI's revenue goals and spending deals face new doubts
+
+New from Quartz: AI needs more power, faster than America has ever built it.Listen
+
+A.I.
+How OpenAI's revenue targets, spending and doubts built up, in a timeline
+OpenAI's path from a $20-a-month subscription to chip and data-center pledges, large losses and a missed fourth-quarter revenue goal
+
+ByCris Tolomia·Updated December 4, 2026
+Add QZ to Google
+
+OpenAI's annualized revenue doubles
+
+OpenAI doubled its annualized revenue over the six months before June 2024, according to The Information, which published its findings on Wednesday, June 12, 2024, as Engadget reported. The Information calculated annualized revenue as the previous month's revenue multiplied by 12.
+Most of that revenue came from ChatGPT subscriptions and from developers paying to use OpenAI's language models.
+An OpenAI spokesperson called the financials inaccurate but did not say which details the company disputed.
+
+Nvidia's $100 billion pledge
+
+In the week of Sept. 22, 2025, Nvidia 
+
+CoreWeave expands its OpenAI deal again
+
+CoreWeave announced an expanded agreement with OpenAI worth up to $6.5 billion on Sept. 25, 2025. The company said the added capacity would power training of OpenAI's most advanced next-generation models.
+The deal built on two earlier ones. In March 2025, CoreWeave announced an agreement worth up to $11.9 billion to provide OpenAI with AI data centers and technology over five years. In May 2025, CoreWeave expanded that agreement by up to $4 billion.
+OpenAI CEO Sam Altman said in an interview with CNBC that the compute constraints facing OpenAI and the industry "have been terrible." He told CNBC, "We're so limited right now in the services we can offer."
+
+OpenAI's custom chip deal with Broadcom
+
+Leaked financials show deep losses
+
+On June 16, 2026, Ars Technica reported on leaked audited financial statements for OpenAI, obtained by independent journalist Ed Zitron. By then, OpenAI had filed paperwork with the SEC ahead of an expected initial public offering.
+The statements showed OpenAI's revenue rising to $13.07 billion in 2025 from $3.7 billion in 2024. OpenAI's expenses grew faster. Its loss from operations widened to $20.92 billion in 2025 from $8.78 billion the year before.
+OpenAI's net loss reached nearly $39 billion in 2025, up from just over $5 billion in 2024. The 2025 figure included a significant accounting charge tied to investor valuations that shifted during the company's for-profit conversion that year.
+Research and development spending alone exceeded total revenue in both years. It reached $19.18 billion in 2025, including $10.59 billion OpenAI paid to Microsoft $MSFT. Cost of revenue rose to $7.5 billion from $2.65 billion.
+
+OpenAI's run rate comes in $20 billion lower
+
+OpenAI falls short of its fourth-quarter revenue goal
+
+According to Bloomberg, OpenAI ended November with $50 billion in a measure of annualized revenue, about 20% below the internal target it had set for the fourth quarter. Its growth had also stalled since the end of the third quarter, largely because GPT-6.2 got off to a sluggish start.
+OpenAI pointed to other areas of growth. A company spokesperson said its enterprise revenue run rate doubled in the third quarter, its advertising business was scaling quickly, and it was opening new commercial opportunities in fields such as cybersecurity.
+Investors sold neocloud and chip stocks in early trading on Friday. CoreWeave fell nearly 8%, Nebius dropped more than 7% and Iren lost 5%. ARM fell almost 9%, and AMD $AMD declined 5%. An exchange-traded fund that tracks the semiconductor sector fell 4.7% before the market opened.
+
+SOPA Images / Getty Images
+
+Shares of neocloud and chip companies fell in early trading on Friday after a report that OpenAI is behind on its own revenue goals, according to CNBC.
+The drop reflects how much rides on OpenAI's sales. According to Bloomberg, AI spending depends on the expectation that frontier labs will turn their technology into lasting revenue, and slower growth would cut demand for the hardware behind data centers.
+Here are eight moments in how OpenAI's revenue, its spending commitments and the doubts about both built up, from its first paid subscription to this week's report.
+
+OpenAI starts charging for ChatGPT
+
+On Feb. 1, 2023, OpenAI announced it was piloting ChatGPT Plus, a subscription costing $20 a month. Subscribers got priority access to the chatbot, including at peak times when free users might have to wait. OpenAI said paying users would also get faster responses and priority access to new features and improvements.
+The company said Plus would launch first in the U.S., with other countries following soon after. OpenAI said ChatGPT would stay free for the general public. It said the paid plan would help it support free access for as many people as possible.
+The subscription arrived about two months after ChatGPT's public release in late November 2022, and the tool had quickly gone viral, according to CNN. Just over a week before the announcement, it had looked as though OpenAI would introduce a premium version at $42 a month, according to The Verge.
+
+$NVDA
+ announced plans to invest up to $100 billion in OpenAI. The money was meant to support OpenAI's data-center buildout, which would run on 
+Nvidia
+'s AI processors.
+
+OpenAI said the arrangement also called for Nvidia to provide data-center systems with at least 10 gigawatts of capacity.
+
+OpenAI and Broadcom $AVGO announced a partnership on Oct. 13, 2025, to produce OpenAI's first in-house AI processors. The companies said OpenAI would design the chips and Broadcom would develop and deploy them, with the rollout totaling 10 gigawatts of custom chips. For scale, a typical nuclear reactor produces around one gigawatt, according to The Verge.
+
+The companies said deployment would begin in the second half of 2026 and be completed by the end of 2029. They said the deal built on their existing co-development and supply agreements. "Partnering with Broadcom is a critical step in building the infrastructure needed to unlock AI's potential," Altman said in a statement.
+
+The announcement came a week after OpenAI unveiled a 6-gigawatt AI chip supply deal with AMD $AMD, which included an option to buy a stake in the chipmaker. The Broadcom deal was one of a series of partnerships meant to reduce OpenAI's reliance on Nvidia $NVDA and secure enough computing power for apps such as ChatGPT and Sora, according to The Verge.
+
+OpenAI told investors that its annualized revenue was nearing $50 billion, TechCrunch reported on Oct. 8, 2026. That was about $20 billion below the nearly $70 billion that news outlets had reported roughly a week earlier. TechCrunch said the shortfall troubled the company as it tried to justify the large investments made on its behalf, and that OpenAI's IPO, once rumored for 2026, had been pushed to early 2027.
+
+The higher figure would have put OpenAI's run rate in line with Anthropic's reported run rate at the time. The two companies count annualized revenue differently. Anthropic includes sales made by its cloud partners, and OpenAI does not.

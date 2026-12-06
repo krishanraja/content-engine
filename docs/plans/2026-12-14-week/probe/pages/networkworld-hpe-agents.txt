@@ -1,0 +1,214 @@
+HPE targets the messy reality of scaling enterprise AI agents | Network World
+Topics
+News
+Opinion
+Features
+Buyer’s Guides
+Newsletters
+Resources
+Search
+Menu
+Topics
+Close
+5G
+Analytics
+Artificial Intelligence
+Careers
+Cloud Computing
+Commercial Content
+CPUs and Processors
+Data Center
+Edge Computing
+Enterprise Buyer’s Guides
+Enterprise Storage
+Generative AI
+Industry
+Internet of Things
+IT Leadership
+Linux
+Network Management Software
+Network Security
+Networking
+Security
+Virtualization
+Back
+Close
+Search
+TopicsNews
+Opinion
+Features
+Buyer’s Guides
+Newsletters
+Resources
+MoreNews
+Features
+Blogs/Opinion
+BrandPosts
+Events
+Videos
+Buyer’s Guides
+Topics
+Topics5G
+Analytics
+Artificial Intelligence
+Careers
+Cloud Computing
+Commercial Content
+CPUs and Processors
+Data Center
+Edge Computing
+Enterprise Buyer’s Guides
+Enterprise Storage
+Generative AI
+Industry
+Internet of Things
+IT Leadership
+Linux
+Network Management Software
+Network Security
+Networking
+Security
+Virtualization
+Home
+Artificial Intelligence
+by									Taryn Plumb
+HPE targets the messy reality of scaling enterprise AI agents
+News
+Dec 1, 20267 mins
+New HPE Private Cloud AI capabilities combine model routing, policy enforcement, and token metering to help enterprises scale agents without losing control of access, infrastructure or spending.
+Credit: 															Sundry Photography / Shutterstock
+Enterprises are adopting AI agents at a rapid clip, but they continue to struggle with several factors: Controlling where inference happens, governing what agents can do, routing requests across models, and wrangling token usage and associated spend.
+HPE is trying to solve the operational problems enterprises face post-deployment with a significant expansion of its HPE Private Cloud AI platform, co-engineered with Nvidia. Notably, the company is announcing new hybrid model routing, a dedicated CPU execution tier, an AIOps interface, and tools for metering, budgeting, and observability.
+“HPE is going after the enterprise that has a few agent pilots working, and now has to figure out how to run them at scale, securely, and without blowing up the budget,” said Matt Kimball, VP and principal analyst at Moor Insights & Strategy. “That’s a lot of enterprises right now.”
+Giving enterprises visibility and control over their agents
+HPE Private Cloud AI will soon feature hybrid model routing, giving admins the ability to define their own quality, performance, and cost criteria. Before invoking a model, routing tools built on Nvidia NeMo Switchyard will estimate token costs and apply access policies, credential requirements, rate limits, and budgets, the company said.
+Switchyard will then direct requests across local and frontier models through a single interface, and report consumption by agent, workload, team, or app. Operators will see sources of demand and spend.
+HPE says Private Cloud AI can lower token costs by up to 14x and reduce inference costs by 92% compared to a leading public cloud using the same open model and agentic workloads. The company also claims that, in the case of one financial services workload, the platform paid for itself in less than four months.
+HPE Private Cloud AI  is also introducing a dedicated CPU execution tier built on Nvidia Vera. This tier will handle agent orchestration, tool and code execution, and data processing within the HPE Private Cloud AI environment to help preserve GPU capacity for token generation.
+Enterprises can apply identity and access policies and track agent action across the platform.  They can also access OpenShell extensions to adapt secure agent runtimes and run agents in isolated, policy-controlled environments.
+Meanwhile, a new XL configuration within HPE Private Cloud AI will cater to enterprises with much larger inference requirements. This feature is intended for private inference with models exceeding one trillion parameters, supporting much longer context windows and “hundreds of concurrent users,” AI agents included, HPE says. It integrates compute, networking, storage, AI software, and lifecycle management.
+Hybrid model routing will be available in Q1 2027, and updates to HPE Private Cloud AI will be available in Q2 2027.
+AIOps surfacing usage and spend
+HPE is also expanding its AI factory at-scale and sovereign offerings.
+New capabilities include chat-based AIOps interfaces that show infrastructure health, usage, and workload status. Token-based metering and billing tools help operators measure input and output token consumption across tenants. They can view usage by model, user group, or workload. Metered usage supports internal chargeback and external billing, while quotas and thresholds can support fair use.
+HPE Services is also introducing new capabilities around cost planning, alongside a multi-agent systems (MAS) capability. The latter gives admins the ability to define specialized agents and orchestrate their interactions with isolated execution, observability,  monitoring, and controlled access.
+Meanwhile, a new HPE Zerto Software integration with Nvidia NemoClaw tags AI agent actions to help restore AI workloads and data to a point “before a disruptive action,” with “data loss measured in seconds,” HPE says.
+Chat-based agentic AIOps for HPE AI Factory, factory token-based metering and billing capabilities, and HPE Zerto Software integration with Nvidia NemoClaw are all available now.
+What HPE brings to the table, and what buyers should consider now
+Plenty of vendors can count tokens, Kimball noted, but HPE is connecting metering to policy, routing, and chargeback. This allows IT to deliver AI as a governed service with costs assigned to the teams consuming it. “This is the big distinction,” he said, and is “exactly what a CIO wants before agents start spreading across the business.”
+The factors that he thinks will make this a more durable advantage: How well it holds up in day-to-day operations, and how much of the environment it can see beyond HPE’s own gear. This real-world performance will be key, Kimball said.
+Enterprises should particularly keep an eye on the Vera CPU tier for agent orchestration and sandboxed tool execution, he noted. As agents scale, a growing share of the work is coordination, tool calls, and policy enforcement, and “none of that needs a GPU.”
+Moving those workloads to CPUs frees up expensive accelerator capacity for generating tokens, and more of the industry will likely architect this way, Kimball predicted. For instance, AMD has positioned its 6th Gen EPYC for AI agent workloads and CPU-offloaded inference, and CPU startup NUVACORE speaks to this trend directly.
+Dell, Cisco, and Lenovo are building on the same Nvidia building blocks, so buyers would be well served spending less time on the GPUs and more time on the operations, data services, and governance that each vendor wraps around them, Kimball advised.
+Building internally with open-source tooling provides the most flexibility, he noted, but this means enterprises would own every integration, patch, and upgrade, and most IT shops simply don’t have the people for that. “And this is a big, hairy, complex solution to assemble.”
+Arguably, using the hyperscalers is the fastest way to get started with agents, and they offer the broadest set of services for enterprises, Kimball said. But HPE is making the case for control, predictable costs, and keeping data where it already lives.
+However, he emphasized, nearly every enterprise will end up running AI in more than one place, so the layer that manages and governs all of it matters more than any single platform.
+Buyers should start by weighing integration options, because agents don’t deliver much until they’re connected to identity systems, enterprise data, and the workflows people already use. “That’s where most of the time and money goes,” Kimball said. Skills are the next gap, since running private AI infrastructure and governing agents takes expertise that a lot of IT teams are still building.
+IT buyers should also be honest with themselves about Nvidia dependencies, or any other dependencies for that matter, and understand how portable their models, policies, and data pipelines really are.
+And, importantly, as with any vendor-backed total cost of ownership (TCO) claim, “treat the numbers as a starting point and test them against your own workloads,” Kimball advised.
+Artificial IntelligencePrivate CloudCloud ComputingEnterpriseBusinessIndustry
+by Taryn Plumb
+Taryn Plumb is a freelance writer specializing in AI and cybersecurity. She has also written about data infrastructure, quantum computing, networking hardware and software, and the metaverse. In a pre... Read full bio
+More from this author
+news
+PHP2Shell aftershock: 18 more PHP flaws put enterprise web admins on alert
+Nov 20, 2026 7 mins
+news
+Microsoft brings AI inference closer to enterprise data with Windows Server 2028
+Nov 18, 2026 7 mins
+news
+IBM’s quantum bet: Run on classical what you can, on quantum what you must
+Nov 16, 2026 6 mins
+news
+The firewall becomes the foothold: Attackers turn Check Point gateways against customers
+Nov 13, 2026 7 mins
+news
+Nvidia’s leadership crisis puts enterprise AI’s dependence on one company under scrutiny
+Nov 12, 2026 6 mins
+news
+Google targets AI’s next infrastructure bottlenecks with two new TPUs
+Nov 9, 2026 7 mins
+news
+Attackers turned OpsShield’s trusted update channel into a supply-chain attack
+Nov 4, 2026 7 mins
+Show me more
+PopularArticlesPodcastsVideos
+news
+Wireshark 5.0 connects packets to the processes behind them
+By Sean Michael Kerner
+Dec 4, 20268 mins
+Network Management SoftwareNetworking
+news
+AWS re:invents networking for age of agentic AI
+By Sean Michael Kerner
+Dec 4, 20269 mins
+Cloud ComputingNetwork SecurityNetworking
+opinion
+Agents just made object storage a transactional system, and the data path isn't ready
+By Hitesh Patel
+Dec 4, 20268 mins
+Enterprise ArchitectureEnterprise StorageObject Storage
+podcast
+Has the hype around ‘Internet of Things’ paid off? | Ep. 145
+Apr 18, 202436 mins
+IoT PlatformsIoT Security
+podcast
+Episode 1: Understanding Cisco’s Converged SDN Transport
+Sep 24, 202120 mins
+Cisco SystemsInternetNetworking
+podcast
+Episode 2: Pluggable Optics and the Internet for the Future
+Sep 23, 202117 mins
+Cisco SystemsComputers and PeripheralsInternet
+video
+Master Linux Math with the bc Command | Easy CLI Calculations Explained!
+Jun 23, 20251 mins
+Operating Systems
+video
+Master Linux Math in Seconds: How to Use the expr Command Like a Pro
+Jun 17, 20251 mins
+Operating Systems
+video
+How to Do Math in the Command Line Using Double Parentheses
+Jun 6, 20251 mins
+Operating Systems
+Sponsored Links
+Enterprise Business Tools | Spectrum Business
+About
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Contribute to Network World
+Add Network World as a Preferred Source in Google Search
+Policies
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Privacy Settings
+More
+News
+Features
+Blogs/Opinion
+BrandPosts
+Events
+Videos
+Buyer’s Guides
+Our Network
+CIO
+Computerworld
+CSO
+InfoWorld
+Facebook
+X
+YouTube
+Google News
+LinkedIn
+© 2026  FoundryCo, Inc. All Rights Reserved.

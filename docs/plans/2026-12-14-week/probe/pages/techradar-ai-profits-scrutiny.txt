@@ -1,0 +1,270 @@
+
+AI isn't having much of an effect on company profits — which is putting more scrutiny on why bosses should pay for it | TechRadar
+Skip to main content
+Become a TechRadar Insider now
+Sign up with your email below to instantly access member features, newsletters and exclusive Insider perks
+Contact me with news and offers from
+techradar
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Welcome
+to
+TechRadar Insider
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first badge
+Start reading to unlock your first badge
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest in phones
+News, deals, reviews, guides and more…
+Start reading
+Latest in computing
+News, deals, reviews, guides and more on the newest computing gadgets
+Start reading
+Your membership perks
+Start exploring exclusive deals, expert advice and more
+Explore now
+Member Rewards
+Unlock and manage exclusive Techradar member rewards.
+See rewards
+Sign Out
+Black Friday
+The most sought-after deals right now
+See top deals
+Hide top deals
+Most popular
+The Black Friday deals everyone wants
+Our readers' most-wanted products, with the price and the saving at a glance.
+Previous
+Next
+Sponsored: this deal is a paid placement
+Prices were correct when checked but can change. We may earn a commission when you buy through these links.
+See all Black Friday deals
+Main navigation menu
+Open menu
+Close main menu
+TechRadar
+the business technology experts
+US Edition
+Asia
+Singapore
+Europe
+Danmark
+Suomi
+Norge
+Sverige
+UK
+Italia
+Nederland
+België (Nederlands)
+France
+Deutschland
+España
+North America
+US (English)
+Canada
+México
+Australasia
+Australia
+New Zealand
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search TechRadar
+News
+Reviews
+Features
+Perspectives
+Website builders
+Web hosting
+Security
+Sign up to the TechRadar Pro newsletter to get all the top news, opinion, features and guidance your business needs to succeed!
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+Are you a pro? Subscribe to our newsletter
+Sign up to the TechRadar Pro newsletter to get all the top news, opinion, features and guidance your business needs to succeed!
+Become a Member in Seconds
+ Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+ An account already exists for this email address, please log in.
+Trending
+Best office chairs
+Best 3D printers
+Best antivirus
+Best web hosting
+Best website builder
+Pro
+AI isn't having much of an effect on company profits — which is putting more scrutiny on why bosses should pay for it
+News
+By
+Craig Hale 
+Published
+22 October 2026
+AI budgets are under pressure
+When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works.
+ (Image credit: Getty Images / Surasak Suwanmake)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Threads
+Email
+Instagram
+Share this article
+ 0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+One in two CIOs expect to miss their AI ROI targets in 2027
+AI budgets are rising, but not enough to keep up with inflation
+A quantum computing breakthrough could put further strain on budgets
+New research has claimed AI is set to account for a fifth of all business technology spend in 2027 as companies invest more in thought-out deployments.
+However, despite the fact that experimentation is evolving into meaningful adoption, more than half of the CIOs surveyed in Forrester's latest State Of AI Survey 2026 expect to miss their AI ROI targets next year.
+The report also details what it means for AI to be considered a success – around half (45%) of CIOs prefer to see an ROI within one year to consider their rollouts a success.
+Latest Videos FromTechRadar
+Watch full video here: 
+AI still isn't delivering promised ROI
+Over the last year, just one in five (22%) AI decision makers have reported a positive impact on their earnings.
+Looking ahead, Forrester predicts that businesses will finally become better at linking their AI investments to actual financial outcomes.
+ You may like
+ New report claims that while insufficient budget is the biggest barrier to scaling AI, most bosses say simply getting more money isn't the answer
+ 'The progress is real': Deloitte report claims some firms are finally seeing return on AI investment — but still lack insight into what actually works
+ Over half of businesses admit they're facing significantly higher AI costs than they expected
+All of this, of course, comes amid ongoing financial pressures. Although most tech leaders expect to increase their budgets next year, just one in two (53%) expect this to be above inflation, meaning many are just struggling to keep up with rising costs.
+Forrester also touches on rising AI consumption costs, such as per-token costs, with many AI providers shifting from seat-based subscriptions to consumption-based models.
+Are you a pro? Subscribe to our newsletter
+Sign up to the TechRadar Pro newsletter to get all the top news, opinion, features and guidance your business needs to succeed!
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+To this tune, the research firm expects cheaper, open-weight models to become more popular across many use cases as companies look to keep a lid on costs.
+"Open-weight models such as Gemma, Llama, or Qwen are good enough for the enterprise workloads that generate the most token volume, such as document processing, customer support conversations, internal knowledge search, and the routine substeps inside agentic workflows," the report explains.
+And just to rub salt in the wound, Forrester also believes we could see a meaningful breakthrough in quantum computing as soon as next year, accounting for even more budget consumption. Nine in 10 (87%) businesses familiar with quantum computing currently have no resources at all allocated to the matter.
+All in all, then, it looks like the next year could see budgets strained even further as enterprises continue to struggle with meaningful AI ROI.
+Via The Register
+Follow TechRadar on Google News and add us as a preferred source to get our expert news, reviews, and opinion in your feeds.
+CATEGORIES
+AI Platforms & Assistants
+Craig Hale
+With several years’ experience freelancing in tech and automotive circles, Craig’s specific interests lie in technology that is designed to better our lives, including AI and ML, productivity aids, and smart fitness. He is also passionate about cars and the decarbonisation of personal transportation. As an avid bargain-hunter, you can be sure that any deal Craig finds is top value!
+View More
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+Logout
+Read more
+ Pro
+ New report claims that while insufficient budget is the biggest barrier to scaling AI, most bosses say simply getting more money isn't the answer
+ Pro
+ 'The progress is real': Deloitte report claims some firms are finally seeing return on AI investment — but still lack insight into what actually works
+ Pro
+ Over half of businesses admit they're facing significantly higher AI costs than they expected
+ Pro
+ AI usage doesn't equal value, Oracle warns, as businesses struggle with unpredictable costs
+ Pro
+ UK firms are spending more on AI than ever before, but still think data is holding them back
+ Pro
+ Gartner report finds just 3% of organizations say they've hit productivity and savings goals from using AI
+Latest in Pro
+ Pro
+ AWS on how it wants to give companies all the tools they need to succeed with AI
+ Security
+ Nvidia reportedly hit by another data breach — but its bosses apparently aren't that bothered
+ Pro
+ How enterprise brands turn MDF and co-op budgets into quality leads
+ Security
+ Hackers build zero-click attacks in Microsoft Copilot — new ReLeak campaign looks to steal data from victims
+ Pro
+ LG's 32-inch UltraFine Evo 32U990A-S 6K studio monitor with Thunderbolt 5 drops $700 to $1,300 at B&H Photo
+ Pro
+ Samsung P9 portable SSD review: Fast transfer speeds make it tailor-made for creative professionals
+Latest in News
+ Climate change
+ The world's largest floating offshore wind farm just got official approval
+ VPN Privacy & Security
+ Surfshark strikes back against LaLiga's blocking order, says league never reached out directly
+ Tech
+ China proposes limits on 'excessive emotional companionship' for robots 
+ Gaming
+ Saros composer says he was inspired by ‘old drone metal records and strange stuff’ for the score as it created ‘a sense of heaviness and tension’ without leaning too much on ‘classic sci-fi tropes’
+ Gaming
+ Official GTA 6 map is on sale, but Rockstar's shipping cost is ridiculous
+ Tech Events
+ TechRadar's CES 2027 'Best of Show' Awards are coming — here's how to enter your product!
+LATEST ARTICLES
+1
+'Reliable connectivity isn’t just an IT consideration; it’s fundamental': Is poor Wi-Fi putting your SMB sales at risk this Christmas?
+2
+European data center builders could be waiting six years to get connected to the power
+3
+China proposes limits on 'excessive emotional companionship' for robots
+4
+Hetzner Cloud hosting review
+5
+What to watch on TV this weekend: Netflix, Disney+, Peacock
+Useful links
+Best VPN
+Best Free VPN
+Best Web Hosting Service
+Best Website Builder
+Best Laptops
+Best Gaming Laptops
+Best Gaming PC
+Best PC Gaming Chair
+Best Phone
+Best TV
+Best Oled TVs
+Best Smartwatch
+Best Turntables
+Best Noise Cancelling Headphones
+Best Wireless Earbuds
+Best Office Chairs
+Best Camera
+Best Dash Cam
+Best Drones
+Best Robot Vacuums
+TechRadar is part of Future US Inc, an international media group and leading digital publisher. Visit our corporate site.
+Add as a preferred source on Google
+About Us
+Contact Future's experts
+Contact Us
+Terms and conditions
+Privacy policy
+Cookies policy
+Advertise with us
+Web notifications
+Accessibility Statement
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036. 
+Close
+Please login or signup to comment
+Please wait...
+Login
+Sign Up

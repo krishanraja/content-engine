@@ -1,0 +1,409 @@
+
+
+                HPE Hybrid Cloud biz burns through quarterly AI budget in a month
+
+        Jump to main content
+
+        Search
+
+TOPICS
+
+					Security
+
+							All Security
+
+							Cyber-crime
+
+							Patches
+
+							Research
+
+							CSO
+
+					Off-Prem
+
+							All Off-Prem
+
+							Edge and IoT
+
+							Channel
+
+							PaaS and IaaS
+
+							SaaS
+
+					On-Prem
+
+							All On-Prem
+
+							Systems
+
+							Storage
+
+							Networks
+
+							HPC
+
+							Personal Tech
+
+							Cx0
+
+							Public Sector
+
+					Software
+
+							All Software
+
+							AI and ML
+
+							Applications
+
+							Databases
+
+							DevOps
+
+							OS Platforms
+
+							Virtualization
+
+					Offbeat
+
+							All Offbeat
+
+							Columnists
+
+							BOFH
+
+							Legal
+
+							Site News
+
+							About Us
+
+					Special Features
+
+							All Special Features
+
+							SC 26
+
+							Supercomputing Month 2026
+
+							Nvidia GTC Berlin 2026
+
+							Cybersecurity Month 2026
+
+							VMware Explore 2026
+
+							Cloud Infrastructure Month 2026
+
+							HPE: AI Explainers
+
+							Agentic AI
+
+							The Future of the Datacenter
+
+							Nvidia GTC
+
+							Computex 2026
+
+							AI Infrastructure Month 2026
+
+							The State of Storage 2026
+
+							RSA Conference
+
+					Vendor Voice
+
+							All Vendor Voice
+
+							Modernizing Financial Services with FIS and AWS
+
+							Barco
+
+							Infinidat
+
+							Everpure
+
+							Rubrik
+
+							Make it real with Capgemini and AWS
+
+							Money Movement Hub
+
+							ZTE
+
+							Nutanix: Scale Kubernetes. Not Chaos.
+
+							AWS New Horizon
+
+							Digicert
+
+							Netscout
+
+					Resources
+
+							Intelligence
+
+							Webinars & Events
+
+							Newsletters
+
+        Search
+
+					Sign in
+
+					AI
+
+					Security
+
+					Software
+
+					Microsoft
+
+					DevOps
+
+					Open Source
+
+					BOFH
+
+					Who, Me?
+
+					On Call
+
+					Post-quantum panic
+
+        REG AD
+
+                    ai and ml
+
+    HPE Hybrid Cloud biz burns through quarterly AI budget in a month
+
+        HPE DISCOVER
+
+        Joins growing list of megacorps including Uber, Walmart, and others learning about tokenomics
+
+        Paul Kunert
+
+                Paul
+                Kunert
+
+                EMEA EDITOR
+
+            Published
+            fri 4 Dec 2026 // 09:30 UTC
+
+            Make us preferred on Google
+
+READ MORE
+
+                                    MPs probe the price of Britain's AI infrastructure ambitions
+                                    16 hours ago
+
+                                    CPU collab releases sovereign server for European AI
+                                    2 days ago
+
+                                    Europe's bit barn builders face six-year wait for grid connections
+                                    2 days ago
+
+                                    Ayar and MediaTek say TSMC is all ready to start cranking out next-gen optical engines
+                                    3 days ago
+
+                                    HPE breathes new life into DDR4 memory in servers built for DDR5
+                                    3 days ago
+
+HPE's Hybrid Cloud division burned through its quarterly AI budget in weeks and is on course to spend at least twice its annual allocation.
+"We set a budget for x number of dollars for tokens spent in the next fiscal year," said Cheri Williams, senior veep and general manager of HPE's Private Cloud and Flex Solutions, who was speaking to us at the HPE Discover conference in Barcelona.
+"We are so far out of scope of that budget right now that in the first month of Q1, we have already exceeded the budget for Q1, and we're on a trajectory right now to spend at least two times the budget… or token spend by the end of our fiscal '27."
+
+        REG AD
+
+"So we're spending a lot of tokens, but none of it is all coordinated and aligned," she added. "There's a need to actually decide where the models should run most effectively."
+
+        REG AD
+
+HPE's Q1 of fiscal 2027 began in November. 
+Williams declined to disclose the budget for the 5,000-person Hybrid Cloud division, citing confidentiality. She said all its employees use AI, with HPE planning to move more work onto its private cloud using open models. The company did not identify the model providers.
+HPE told us it wants the R&D department to become "agentic-first, redesigning the product and software development lifecycle so AI agents increasingly orchestrate work across product, engineering and QA, with humans setting goals, guardrails and accountability." This work includes development, testing, finding and fixing defects and prepping releases. 
+Williams said experimenting with AI was often cheaper in the public cloud, but moving into production exposed customers to what she called "the tokenomics challenge" – managing the cost of model usage.
+Other companies have reported similar spending pressures. Uber, for example, exhausted its 2026 AI budget by the end of April. Walmart moved to token allowances, replacing unlimited AI agent use. Booking.com implemented tiered spending controls and Accenture now requires extra consumption to be tied to project budgets.
+Internally, HPE is now using Intelligent Model Routing in its Private Cloud AI platform to get greater control of spending on agents. "We were able to work with HPE IT to leverage that to build this router to basically route the models to where we just deem them to be the optimal place to run them from an economics point of view," said Williams.
+This tool also lets the admins attribute cost to a user or a group or organization. 
+Williams said HPE needs to track agents' actions, control their access to data, and decide when human approval is required. It is also identifying heavy users and examining which tasks consume the most tokens.
+
+        REG AD
+
+"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do," she said.
+Operationalizing AI is going to be "critical" over the next 12 to 18 months, said Williams: "We're moving things into production. We still have a lot of experimentation going on, resulting in perhaps spending a lot of tokens but not getting a lot of value."
+She added that at HPE "there's that many users – people like myself – out there asking more questions, putting more prompts in, trying to get a better email or a better deck or whatever. And as we do more and more engineering with AI, it's a real significant problem that everybody's facing."
+HPE says it measures value through shorter development and testing cycles and faster defect resolution. Williams argued that the calculation must also include the human work needed to check and correct AI output.
+She said: "You can run a model, you can produce something, but it's maybe incorrect, and when it's incorrect, you have to have humans go and check that, and now the cost for the outcome is a lot more, multiple humans are involved in checking that and rerunning it and rerunning it. So I think the real measure is the cost of the outcome, and the way to measure that is not just the token, but you look at the total value chain of producing that outcome. It is not an easy problem to solve."
+These are the early days of AI, and so everyone from customers to hardware vendors like HPE – which was refreshingly open about its experiences – are still finding their feet. ®
+
+                    hpe discover
+                    datacenter
+                    ai and ml
+                    development
+                    hpe
+
+                                    Make us preferred on Google
+
+        REG AD
+
+BORK!BORK!BORK!
+
+In-flight entertainment chickens out halfway to Doha
+
+    Seatback game has merely 'stopped,' which sounds much better than crashing at 38,000 feet
+
+MPs probe the price of Britain's AI infrastructure ambitions
+
+    Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities
+
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+
+    PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+
+Attackers batter open source medical record system a day after bugs disclosed
+
+    If you use OpenEMR, update to the latest fixed version ASAP
+
+AI won't kill open source. It'll just work the maintainers into the ground
+
+    What do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help
+
+Researchers try and pin down exactly how fickle AI is with its changing answers
+
+    Embedding benchmark suggests self-hosting alone is no guarantee of reproducibility
+
+                    TOP STORIES
+
+                            Starlink raises the safety bar, sending 1,000 satellites back to Earth
+
+                            Tiny Hat puts old PCs back in the game
+
+                            Microsoft updates Teams with unexpected meeting avoidance feature
+
+                            Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms
+
+                            Bill for Birmingham's Oracle debacle reaches £128M
+
+                            US tells network operator RETN to pack its bags
+
+AI
+
+                                    MPs probe the price of Britain's AI infrastructure ambitions
+
+Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities
+                                    12 hours ago
+
+                                    AI-wielding crooks help themselves to DoorDash user data
+
+Delivery giant turns the same technology against intruders, but won't say how many people were affected
+                                    1 day ago
+
+                                    CPU collab releases sovereign server for European AI
+
+Systems powered by French CPUs and Dutch AI accelerators
+                                    2 days ago
+
+                                    Socket polishes RubyGems to make packages nearly flawless
+
+Not every flaw can be fixed, and not every fix is free
+                                    2 days ago
+
+                                    Waymo promises extra Zen ride with AMD tie-up
+
+Google-backed robotaxi service to deploy embedded x86 processors in its vehicles
+                                    2 days ago
+
+Infosec
+
+                                    Attackers batter open source medical record system a day after bugs disclosed
+
+If you use OpenEMR, update to the latest fixed version ASAP
+                                    1 day ago
+
+                                    Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness 
+
+Three-month deadline set to raise resilience of web infrastructure
+                                    1 day ago
+
+                                    AI-wielding crooks help themselves to DoorDash user data
+
+Delivery giant turns the same technology against intruders, but won't say how many people were affected
+                                    1 day ago
+
+                                    Microsoft 365 phishers make themselves at home in hundreds of corporate networks
+
+Password resets alone won't evict crooks who've registered their own devices in victims' Entra ID environments
+                                    1 day ago
+
+                                    Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4
+
+Russia-speaking SEVA service allegedly laundered billions of dollars worth of criminal transactions
+                                    1 day ago
+
+FOSS
+
+                                    Good news, everyone! Fortnite on Linux is in beta
+
+Commercial reality pushes for signed, sealed kernels and more
+                                    1 day ago
+
+                                    Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+                                    1 day ago
+
+                                    Tiny Hat puts old PCs back in the game
+
+Lightweight Arch-based distro bundles retro emulators alongside tools for making your own diversions
+                                    2 days ago
+
+                                    XNU Linux: macOS running under Arm64 Linux
+
+Another day, another bot-assisted project breaking boundaries
+                                    2 days ago
+
+                                    Fancy a taste of Mint 27? It's just gone into testing – and its Wayland session has graduated
+
+A seasonal gift for the bold, but we suggest waiting for the release – or a month or two after
+                                    4 days ago
+
+                                    AI won't kill open source. It'll just work the maintainers into the ground
+
+What do we need? Fewer bad bug reports, lots more money, lots more fixes, and lots more help
+                                    4 days ago
+
+                        ✕
+
+Biting the hand that feeds IT
+
+About Us
+
+    Contact us
+Advertise with us
+Who we are
+Newsletter
+
+Our Websites
+
+    The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+
+Your Privacy
+
+    Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+
+Archives
+
+27 years of articles
+
+        Copyright. All rights reserved © 1998-2026.
+

@@ -1,0 +1,65 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon release Ergo as a free open-weights coding model and set its scores beside Opus 5.5 and GPT-6 Astra?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did Amazon release Ergo with open weights instead of keeping it closed?",
+     "answer": "Amazon says customers want control of their AI: to run a model on their own hardware or tune it on their own data. Reporting adds that it was built so firms can keep their prompts and data to themselves, which the industry calls context exhaust.",
+     "evidence": [
+       {"url": "https://www.aboutamazon.com/amazon-ergo", "domain": "aboutamazon.com", "date": "2026-12-01", "quote": "Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data."},
+       {"url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/", "domain": "techcrunch.com", "date": "2026-12-01", "quote": "More importantly, Amazon designed its first open-weight model to address the need for a U.S.-made model that allows enterprises to protect their prompts and data, otherwise known as “context exhaust.”"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "techbuzz.ai reads the openness as a route back into AWS: \"Ergo running efficiently on AWS's Trainium or Inferentia chips would lock customers into Amazon's ecosystem while claiming openness at the model layer.\" Searched: all four readable sources."},
+     "mechanism_type": "product positioning",
+     "stop": null},
+    {"n": 2,
+     "question": "Why would a company worry about sending its prompts and data to a closed model maker?",
+     "answer": "The charge is that closed model makers could take what customers type and use it for their own ends, from building rival products onward, and that firms have no way yet to check what happens to it. Microsoft's chief executive raised the warning first.",
+     "evidence": [
+       {"url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/", "domain": "techcrunch.com", "date": "2026-12-01", "quote": "The accusation is that model makers can’t be fully trusted not to take context exhaust and use it for their own gain, with potential uses ranging from building competing products to sharing a company’s ideas with other model users."},
+       {"url": "https://cxotoday.com/big-tech/amazon-releases-first-open-weight-model-ergo-to-help-enterprises-protect-their-ip/", "domain": "cxotoday.com", "date": "2026-12-02", "quote": "In recent times, several leading lights of the American tech world have voiced concerns over “context exhaust” where closed AI models train on enterprise data."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "TechCrunch itself calls the argument self-serving: \"This is good marketing for the cloud providers that want to sell their own AI services\". No source shows a closed model maker actually using a customer's prompts this way; the claim stays an accusation. Searched: all four readable sources."},
+     "mechanism_type": "data use and trust",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does a model Amazon gives away for free still pay Amazon?",
+     "answer": "Ergo's headline speed and price are on Amazon's own service, Bedrock, running on Amazon's own Trainium3 chips, at $1 per million input tokens and $3 per million output. Amazon's engineer says customers want private prompts and lower costs, and AWS sells the answer to both.",
+     "evidence": [
+       {"url": "https://www.aboutamazon.com/amazon-ergo", "domain": "aboutamazon.com", "date": "2026-12-01", "quote": "Ergo runs at over 400 output tokens per second on Amazon Bedrock, where it is served on AWS Trainium3."},
+       {"url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/", "domain": "techcrunch.com", "date": "2026-12-01", "quote": "Still, that tight coupling with Amazon’s hardware is where Ergo’s biggest performance claims live"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The weights run elsewhere too: Amazon's product page says a company can \"run that version on another cloud provider\", and a separate agreement is needed only for a model-as-a-service business above US$20 million in revenue (https://aws.amazon.com/fr/products/ergo/). No source states Amazon's revenue aim outright, so the money motive is inferred."},
+     "mechanism_type": "the money: free weights, paid hosting on own chips",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is Ergo faster and cheaper on Amazon's chips?",
+     "answer": "Amazon put its chip teams and model teams together, found that existing model shapes did not suit its hardware, and designed the model and the chip around each other. Amazon credits Ergo's speed to that co-design and says the aim is lower costs passed to customers.",
+     "evidence": [
+       {"url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/", "domain": "techcrunch.com", "date": "2026-12-01", "quote": "“As part of this, we discovered a bunch of things. We discovered that model shapes are not ideal for the hardware,” he described."},
+       {"url": "https://www.aboutamazon.com/amazon-ergo", "domain": "aboutamazon.com", "date": "2026-12-01", "quote": "Ergo’s speed comes from co-designing the model, hardware, and software."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Every speed and cost figure (400 tokens a second, 14.3 minutes and $1.41 per task) is Amazon's own measurement; no source reran them. TechCrunch notes running it off AWS may be harder: \"it’s a little unclear how easy that will be to do at first.\" The sources also disagree on build time: Amazon says it built the infrastructure \"from scratch in 11 months\", TechCrunch says Ergo \"has been in development for about half a year\"."},
+     "mechanism_type": "the model and the hardware: chip and model co-design",
+     "stop": null},
+    {"n": 5,
+     "question": "Why does 'ahead of Opus 5.5 on DeepSWE' tell only part of the scoreboard?",
+     "answer": "On Amazon's own DeepSWE table Ergo ranks second, behind the open model Kimi K3.1 Pro (77.9), and the full table also shows Fable 5.2 at 75.2. Amazon ranks it first among U.S. open-weights models. On Amazon's internal software test, Opus 5.5 scores 85.3 to Ergo's 65.4.",
+     "evidence": [
+       {"url": "https://www.aboutamazon.com/amazon-ergo", "domain": "aboutamazon.com", "date": "2026-12-01", "quote": "It ranks first among U.S. open-weights models on all seven coding benchmarks we report, and first or second among all the open-weights models we compare against."},
+       {"url": "https://cxotoday.com/big-tech/amazon-releases-first-open-weight-model-ergo-to-help-enterprises-protect-their-ip/", "domain": "cxotoday.com", "date": "2026-12-02", "quote": "It ranks first among U.S. open-weights models (our bold) on all seven coding benchmarks we report, and first or second among all the open-weights models we compare against."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The DeepSWE scores are Amazon's own runs; its table marks only some cells as independent (\"Unmarked: our runs.\"). techbuzz.ai, published the same day, says Amazon \"hasn't released detailed benchmarks yet\", which the Amazon page contradicts. The one source whose headline addresses this, letsdatascience.com (\"Amazon Ergo wins own coding tests, Kimi wins public ones\"), and neowin.net would not load (403), so no independent rerun was read."},
+     "mechanism_type": "the benchmark: self-run scores and chosen comparisons",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Amazon gave Ergo away as open weights, pitched on control and private prompts, while its fastest and cheapest setting runs on Amazon's own cloud and chips, built together for that purpose. The scores beside Opus 5.5 come from Amazon's own runs, and on those same tables Ergo sits second on DeepSWE and well behind Opus 5.5 on Amazon's internal test.",
+    "open_question": "If the model is free but its best speed and price live on Amazon's chips, what is a company really choosing when it picks Ergo?"
+  }
+}

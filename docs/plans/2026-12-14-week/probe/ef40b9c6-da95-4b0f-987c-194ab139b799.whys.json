@@ -1,0 +1,164 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did HPE's Hybrid Cloud division spend its first-quarter AI token budget in the first month of the quarter?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did HPE's Hybrid Cloud division use up its first-quarter token budget in the first month?",
+      "answer": "Because use ran far ahead of the plan. All of the division's 5,000 staff use AI, many keep adding prompts for everyday work, and the spending is not coordinated. Other big companies hit the same wall: Uber ran through its 2026 AI budget by April, and Accenture staff spent up to $1,000 a month.",
+      "evidence": [
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "She said all its employees use AI, with HPE planning to move more work onto its private cloud using open models."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "\"So we're spending a lot of tokens, but none of it is all coordinated and aligned,\" she added."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "Uber, for example, exhausted its 2026 AI budget by the end of April."
+        },
+        {
+          "url": "https://www.404media.co/accenture-tells-employees-they-can-now-spend-only-29-on-claude-per-month/",
+          "domain": "404media.co",
+          "date": "2026-10-15",
+          "quote": "companies have spent heavily on AI tools, and are now discovering that many users are burning or “chewing” through AI tokens at a rapid clip."
+        },
+        {
+          "url": "https://www.techtarget.com/it-infrastructure/opinion/HPE-Discover-2026-Lessons-in-optimizing-AI-economics",
+          "domain": "techtarget.com",
+          "date": "2026-06-24",
+          "quote": "With some organizations strongly encouraging AI usage by internal teams, AI bills can rapidly cripple budgets."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "HPE would not give the size of the budget, so how far over it is cannot be checked: \"Williams declined to disclose the budget for the 5,000-person Hybrid Cloud division, citing confidentiality.\" (The Register). The Williams account comes from one interview with one outlet; no other source read reports the overspend."
+      },
+      "mechanism_type": "money: a fixed token budget against usage that is not capped",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does usage outrun a budget that was set in advance?",
+      "answer": "Because the bill is paid per token, and agents and reasoning models multiply tokens per request in ways that change from run to run. HPE's CTO showed agentic work using vastly more tokens than prompting. A fixed budget is set against a cost nobody can forecast well.",
+      "evidence": [
+        {
+          "url": "https://twimlai.com/articles/hpe-discover-2026-ai-production-era-infrastructure-story",
+          "domain": "twimlai.com",
+          "date": "2026-07-01",
+          "quote": "Agentic systems create a cost-forecasting problem that a single model call never did."
+        },
+        {
+          "url": "https://twimlai.com/articles/hpe-discover-2026-ai-production-era-infrastructure-story",
+          "domain": "twimlai.com",
+          "date": "2026-07-01",
+          "quote": "One user request can trigger a long chain of model interactions, and that chain varies from run to run."
+        },
+        {
+          "url": "https://www.techtarget.com/it-infrastructure/opinion/HPE-Discover-2026-Lessons-in-optimizing-AI-economics",
+          "domain": "techtarget.com",
+          "date": "2026-06-24",
+          "quote": "HPE CTO Fidelma Russo demonstrated how the shift from prompt-based AI to an agentic, orchestrated AI environment can increase token usage by 250,000 times."
+        },
+        {
+          "url": "https://www.nextplatform.com/compute/2026/12/03/hpe-takes-aim-at-ai-tokenomics/5314137",
+          "domain": "nextplatform.com",
+          "date": "2026-12-03",
+          "quote": "With agentic AI, token consumption can grow dramatically."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "And as we do more and more engineering with AI, it's a real significant problem that everybody's facing."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 250,000 times figure is HPE's own stage demonstration, reported by TechTarget from the June Discover event, not an independent measure. The Register quotes Williams naming everyday prompting (\"trying to get a better email or a better deck\") as well as agents, so how much of HPE's overspend came from agents is not separated in any source read."
+      },
+      "mechanism_type": "pricing model: pay per token, with usage per request that varies",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is HPE answering with routing and its own private cloud rather than a cap?",
+      "answer": "Because HPE argues that owned capacity is a fixed cost that falls per token as use grows, while pay-per-token bills rise with use. It is routing models to wherever it judges cheapest and attributing cost to users and teams. Williams said cutting people off is not the intent.",
+      "evidence": [
+        {
+          "url": "https://www.nextplatform.com/compute/2026/12/03/hpe-takes-aim-at-ai-tokenomics/5314137",
+          "domain": "nextplatform.com",
+          "date": "2026-12-03",
+          "quote": "Tokenomics is an issue HPE outlined in a report, arguing that the pricing model based on owned capacity – as with its Private Cloud AI – creates a fixed cost that drops as token use increases, compared with rising costs that come with the pay-per-token model."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "This tool also lets the admins attribute cost to a user or a group or organization."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "\"There's no silver bullet... unless we cut people off, which is not the intent of what we want to do,\" she said."
+        },
+        {
+          "url": "https://www.networkworld.com/article/4255507/hpe-targets-the-messy-reality-of-scaling-enterprise-ai-agents.html",
+          "domain": "networkworld.com",
+          "date": "2026-12-01",
+          "quote": "Before invoking a model, routing tools built on Nvidia NeMo Switchyard will estimate token costs and apply access policies, credential requirements, rate limits, and budgets, the company said."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "HPE sells the private cloud and the router it is describing, and the savings figures are its own. Network World quotes analyst Matt Kimball: \"treat the numbers as a starting point and test them against your own workloads\". TWIML says \"the push-back is convincing as well\" and that public cloud became the default because it \"was faster to provision, easier to scale, and less operationally burdensome\"."
+      },
+      "mechanism_type": "money: fixed-cost owned capacity versus variable pay-per-token pricing",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is the extra spending not simply accepted as worth it?",
+      "answer": "Because HPE's own people say much of it buys little yet. Williams said experimentation means spending many tokens without much value, and that the real measure is the cost of a correct outcome, including the people who check and rerun wrong AI output. How that value compares with the spend was not disclosed.",
+      "evidence": [
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "We still have a lot of experimentation going on, resulting in perhaps spending a lot of tokens but not getting a lot of value."
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+          "domain": "theregister.com",
+          "date": "2026-12-04",
+          "quote": "So I think the real measure is the cost of the outcome, and the way to measure that is not just the token, but you look at the total value chain of producing that outcome."
+        },
+        {
+          "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/hpe-presents-its-answers-to-tokenomics-at-hpe-discover-barcelona-2026",
+          "domain": "itpro.com",
+          "date": "2026-12-02",
+          "quote": "“It’s not cost per token that’s really relevant when you think about it, it’s really the cost for successful outcome,” he said."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "ITPro gives near-identical words to a different HPE speaker, Sadeepa Wijesekara, at a press panel, while The Register gives them to Williams, so who said them is not settled across the sources read. HPE also says it does measure value: \"HPE says it measures value through shorter development and testing cycles and faster defect resolution\" (The Register), but no figures for that value appear in any source read."
+      },
+      "mechanism_type": "measurement: cost per successful outcome rather than cost per token",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The sources show usage outrunning a fixed budget: every one of 5,000 staff using AI, uncoordinated prompting, and agents that multiply tokens unpredictably under pay-per-token pricing. HPE's response is routing work to its own private cloud and charging cost back to users, which it sells. Its own people say much of the spend has not yet bought much value, and no source gives the budget or the value in numbers.",
+    "open_question": "If a company cannot say what its AI tokens bought, how does it decide whether going twice over budget was a cost or an investment?"
+  }
+}

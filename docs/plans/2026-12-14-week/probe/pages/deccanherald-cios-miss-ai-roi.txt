@@ -1,0 +1,113 @@
+AI adoption: More than half of CIOs to miss ROI targets in 2027 
+Subscribe
+India
+Karnataka
+Premium
+Opinion
+World
+Business
+Sports
+Video
+Entertainment
+Politics
+Bengaluru
+News Shots
+Features
+Health
+Education
+Technology
+DH Brandspot
+Subscribe
+Home
+News Shots
+Epaper
+Menu
+Go Ad Lite
+Advertisement. 
+Story continues below. Go Ad Lite
+Homebusiness
+More than half of CIOs will miss their AI ROI targets as adoption reaches mass scale
+Research and advisory firm Forrester said, expectations for AI rise, technology leaders will face greater scrutiny over whether productivity improvements translate into measurable enterprise value.
+Uma Kannan
+Last Updated : 30 November 2026, 20:48 IST
+Story continues below. Go Ad Lite
+Join Us
+Prefer
+Comments
+Representative image. 
+Credit: iStock Photo 
+Bengaluru: More than half of CIOs will miss their AI ROI (return on investment) targets in 2027, even as organisations accelerate investment in AI infrastructure, agents, and modernisation, according to research and advisory firm Forrester. It said as expectations for AI rise, technology leaders will face greater scrutiny over whether productivity improvements translate into measurable enterprise value. Forrester expects CIOs to move beyond adoption metrics and require clearer business outcomes, capacity-redeployment plans, and financial validation before scaling AI investments.
+As AI adoption reaches mass scale, business and technology leaders will face increasing pressure to prove its value while controlling its cost, complexity, and autonomy, Forrester said in its predictions for India and beyond unveiled on Monday.
+The predictions cover four interconnected areas: investment and ROI; modernisation and technical debt; agentic AI and infrastructure; and the data, context, and governance required to scale AI safely.
+ANYTIME, ANYWHERE.
+Experience a more refined e-paper todayRead E-Paper
+Story continues below. Go Ad Lite
+Story continues below. Go Ad Lite
+According to its top 10 predictions, frontier models will handle less than a quarter of the tokens businesses buy. As organisations look to manage the economics of agentic AI, enterprises will increasingly reserve expensive frontier models for complex tasks while directing routine work toward cheaper models and more deterministic processes. This will make model routing and AI cost management increasingly important enterprise capabilities.
+It said that GPU (Graphics Processing Unit) rental prices will start trading on a regulated futures exchange, making access to AI compute a financial as well as a technical consideration. As AI compute becomes a larger and more volatile technology expense, enterprises will need greater visibility into changing compute costs, provider financial health, and capacity commitments.
+One in three large Indian enterprises will deploy AI-led migration factories by 2027, shifting the modernisation constraint from code to architecture. These factories will use AI to accelerate application discovery, documentation, code conversion, testing, and other modernisation tasks.
+The report also sait that governance limits will derail flagship AI initiatives in at least three large enterprises. The failure will not necessarily stem from a lack of responsible AI policies, but from organisations' inability to enforce those policies as AI shifts from generating outputs to taking actions. It said that technology leaders will need to translate governance principles into runtime controls governing what agents can access, decide, and execute.
+The report highlighted that five large insurers will generate at least 10% of new business through third-party AI assistants. AI assistants will increasingly influence how consumers discover, understand, compare, and ultimately buy insurance. Insurers will need to make their product information understandable to AI systems while ensuring that AI-originated business remains accurate, compliant, attributable, and valuable.
+“In 2027, the AI conversation will shift from experimentation and adoption to control, accountability, and measurable value,” said Ashutosh Sharma, VP and principal analyst at Forrester. 
+“Leaders have been facing great pressure to prove that AI investments are creating real business outcomes, not simply saving time or increasing usage. In 2027 they will execute plans to achieve those business outcomes by making organisational changes across people, processes and technology. For Indian enterprises, this means putting stronger operating models around AI, modernising the architecture and data foundations that agents depend on, and ensuring that governance can be enforced as AI systems gain greater autonomy. The organisations that succeed will be those that can balance AI’s speed and potential with clear accountability, financial discipline, and customer trust," he added.
+Advertisement. Go Ad Lite
+Published 30 November 2026, 20:48 IST
+Business NewsArtificial IntelligenceAI
+Follow us on :
+ Follow Us
+Read More 
+India
+South
+North
+West
+East & North East
+Opinion
+Editorial
+Speak Out
+Cartoon
+Karnataka
+Bengaluru
+India Politics
+Sports
+Cricket
+Football
+Entertainment
+Movie Reviews
+Photos
+Technology
+World
+Specials
+DH on Sunday
+DH on Saturday
+Sign up for Newsletters
+All Newsletters
+Top News of the Day
+DH Sportsletter
+Explainers
+Explained | How J&K’s delimitation shows the political power of redrawing electoral boundaries
+Explained | What happens now after Spain's general election?
+IMEC corridor: Why the India-West Asia-Europe trade route faces hurdles
+DH Deciphers | What the new delimitation bill proposes and how it will change Lok Sabha seats
+What's Brewing
+Eight seats, two regions, one political fault line: Fresh delimitation reopens the battle for political power in J&K
+India vs New Zealand | Seasoned K L Rahul and young Yashasvi Jaiswal are rubbing off on each other’s success
+India vs New Zealand | K L Rahul 2.0 loading, the man with a mission 
+'Bitten by mad dogs'| Revanth Reddy's jibe at dissident party MLAs triggers fresh revolt in Telangana Congress
+Latest News
+The trouble with togetherness: When family gatherings become a source of anxiety
+Lord Murugan as a poll plank: Why Prime Minister Narendra Modi’s Thiruparankundram visit carries fresh political weight
+Britain has its work cut out to deal with Russian misinformation, UK spy chief says
+Book review | A Home for Mrs M, a memoir through the lens of culture, identity and belongingness 
+The Printers Mysore Ltd
+Careers
+Prajavani
+Sudha
+Mayura
+Epaper
+Classifieds
+Contact
+About
+Privacy Policy
+Terms
+Disclaimer
+Grievance Redressal

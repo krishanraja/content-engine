@@ -1,0 +1,326 @@
+{
+  "https://towardsdatascience.com/chatgpt-boosted-consultants-scores-not-their-knowledge/": {
+    "unreadable": "403, Cloudflare bot challenge page"
+  },
+  "https://www.aboutamazon.com/amazon-ergo": {
+    "file": "amazon-ergo.txt"
+  },
+  "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model-chip": {
+    "unreadable": "403 bot challenge, page text not served"
+  },
+  "https://www.anthropic.com/research/migrating-api-to-rust": {
+    "file": "anthropic-rust-migration.txt"
+  },
+  "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity": {
+    "file": "f5-zenity-release.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm": {
+    "file": "sec-f5-ex991-dec2026.txt"
+  },
+  "https://www.securityweek.com/f5-to-acquire-calypsoai-for-180-million/": {
+    "file": "securityweek-f5-calypsoai.txt"
+  },
+  "https://www.f5.com/company/blog/f5-to-acquire-zenity-to-enable-context-and-control-for-every-agent": {
+    "file": "f5-blog-zenity.txt"
+  },
+  "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206": {
+    "file": "register-hpe.txt"
+  },
+  "https://www.theregister.com/on-prem/2026/12/01/hpe-gives-private-ai-agents-tighter-reins-and-a-spending-limit/5313652": {
+    "file": "register-hpe-private-ai-spending-limit.txt"
+  },
+  "https://www.404media.co/accenture-tells-employees-they-can-now-spend-only-29-on-claude-per-month/": {
+    "file": "404media-accenture.txt"
+  },
+  "https://www.forbes.com/sites/janakirammsv/2026/05/17/uber-burns-its-2026-ai-budget-in-four-months-on-claude-code/": {
+    "unreadable": "HTTP 403, blocked"
+  },
+  "https://www.salesforce.com/news/?p=97278": {
+    "file": "sf-q3fy27-release.txt"
+  },
+  "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284": {
+    "unreadable": "HTTP 403, access refused"
+  },
+  "https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar": {
+    "unreadable": "HTTP 403, access refused"
+  },
+  "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/": {
+    "file": "sf-agents-pricing.txt"
+  },
+  "https://www.salesforce.com/news/stories/fy27-q3-highlights/": {
+    "file": "sf-fy27-q3-highlights.txt"
+  },
+  "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html": {
+    "file": "cnbc-openai-q4-target.txt"
+  },
+  "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56": {
+    "unreadable": "HTTP 401, paywall"
+  },
+  "https://www.yicaiglobal.com/news/making-money-from-ai-comic-dramas-gets-harder-as-platform-payouts-shrink": {
+    "file": "yicai-ai-comic-payouts.txt"
+  },
+  "https://en.jiemian.com/article/14417967.html": {
+    "file": "jiemian-hongguo-live-action.txt"
+  },
+  "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/": {
+    "file": "skatterbencher-claude-rtx3050.txt"
+  },
+  "https://wccftech.com/overclocker-uses-claude-ai-to-unlock-hidden-nvidia-rtx-3050-power-limit-boosting-performance-by-nearly-18/": {
+    "file": "wccftech-rtx3050-claude.txt"
+  },
+  "https://www.tweaktown.com/news/115071/overclocker-discovers-and-bypasses-hidden-rtx-3050-power-limit-using-claude-ai/index.html": {
+    "file": "tweaktown-rtx3050-claude.txt"
+  },
+  "https://skatterbencher.com/2023/10/22/skatterbencher-62-nvidia-geforce-rtx-3050-overclocked-to-2220-mhz/": {
+    "file": "skatterbencher-62-rtx3050-2023.txt"
+  },
+  "https://github.com/SkatterBencher/rtx3050-tool": {
+    "file": "github-skatterbencher-rtx3050-tool.txt"
+  },
+  "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/": {
+    "file": "decoder-humphries-sketchbook.txt"
+  },
+  "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical": {
+    "unreadable": "HTTP 403 Forbidden to curl and WebFetch"
+  },
+  "https://collections.library.yale.edu/catalog/32369099": {
+    "unreadable": "HTTP 202 with an empty body, twice"
+  },
+  "https://etheses.whiterose.ac.uk/id/eprint/8254/": {
+    "file": "whiterose-reboul-thesis-8254.txt"
+  },
+  "https://www.bloomberg.com/news/articles/2026-06-01/walmart-caps-usage-of-an-ai-tool-for-employees-after-high-demand": {
+    "unreadable": "HTTP 403, blocked"
+  },
+  "https://huggingface.co/blog/qwen4": {
+    "file": "hf-blog-qwen4.txt"
+  },
+  "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/": {
+    "file": "decoder-qwen4-35b.txt"
+  },
+  "https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+    "file": "hf-qwen4-35b-a3b-card.txt"
+  },
+  "https://cxotoday.com/ai/forrester-2027-predictions-more-than-half-of-cios-will-miss-ai-roi-targets-as-adoption-scales/": {
+    "file": "cxotoday-forrester-2027-cio-roi.txt"
+  },
+  "https://www.forrester.com/blogs/predictions-2027-the-seat-at-the-table-comes-with-a-few-surprises/": {
+    "file": "forrester-predictions-2027-seat-at-table.txt"
+  },
+  "https://www.deccanherald.com/business/more-than-half-of-cios-will-miss-their-ai-roi-targets-as-adoption-reaches-mass-scale-4236830": {
+    "file": "deccanherald-cios-miss-ai-roi.txt"
+  },
+  "https://www.creativebloq.com/news/this-movie-poster-is-one-big-ai-slop-easter-egg-hunt": {
+    "file": "creativebloq-artificial-poster.txt"
+  },
+  "https://www.worldofreel.com/blog/2026/11/19/luca-guadagninos-artificial-gets-a-fake-ai-poster-made-by-humans": {
+    "file": "worldofreel-artificial-poster.txt"
+  },
+  "https://bleedingcool.com/movies/artificial-official-poster-for-luca-guadagninos-new-film-released/": {
+    "file": "bleedingcool-artificial-poster.txt"
+  },
+  "https://x.com/neonrated/status/2123461392690815050": {
+    "file": "neon-x-poster.txt"
+  },
+  "https://x.com/neonrated/status/2123506690327024033": {
+    "file": "neon-x-made-by-humans.txt"
+  },
+  "https://www.nextplatform.com/compute/2026/12/03/hpe-takes-aim-at-ai-tokenomics/5314137": {
+    "file": "nextplatform-hpe-tokenomics.txt"
+  },
+  "https://www.itpro.com/artificial-intelligence/agentic-ai/hpe-presents-its-answers-to-tokenomics-at-hpe-discover-barcelona-2026": {
+    "file": "itpro-hpe-tokenomics.txt"
+  },
+  "https://www.techtarget.com/it-infrastructure/opinion/HPE-Discover-2026-Lessons-in-optimizing-AI-economics": {
+    "file": "techtarget-hpe-ai-economics.txt"
+  },
+  "https://www.constellationr.com/insights/news/hpe-cfo-myers-private-cloud-cut-our-ai-token-spend": {
+    "unreadable": "HTTP 403, Cloudflare bot challenge"
+  },
+  "https://www.networkworld.com/article/4255507/hpe-targets-the-messy-reality-of-scaling-enterprise-ai-agents.html": {
+    "file": "networkworld-hpe-agents.txt"
+  },
+  "https://analyticsindiamag.com/ai-news/embargo-mon-9am-more-than-half-of-cios-to-miss-ai-roi-targets-in-2027-forrester": {
+    "unreadable": "HTTP 403, access refused"
+  },
+  "https://techradar.com/pro/ai-isnt-having-much-of-an-effect-on-company-profits-which-is-putting-more-scrutiny-on-why-bosses-should-pay-for-it": {
+    "file": "techradar-ai-profits-scrutiny.txt"
+  },
+  "https://aibusiness.com/generative-ai/what-ai-s-growing-share-tech-spending-means-enterprises-2027": {
+    "file": "aibusiness-ai-share-tech-spending-2027.txt"
+  },
+  "https://www.forrester.com/press-newsroom/cio-rushing-for-ai-roi-chances-are-it-will-cost-you": {
+    "file": "forrester-press-cio-rushing-ai-roi.txt"
+  },
+  "https://magica.com/news/forrester-ai-business-technology-spending-2027": {
+    "file": "magica-forrester-ai-spending-2027.txt"
+  },
+  "https://qz.com/openai-year-end-revenue-target-gpt-6-2-120426": {
+    "file": "qz-openai-yearend-target.txt"
+  },
+  "https://qz.com/how-openai-revenue-targets-spending-and-doubts-built-up-in-a-timeline": {
+    "file": "qz-openai-revenue-timeline.txt"
+  },
+  "https://www.trendingtopics.eu/openai-misses-revenue-target-ai-stocks/": {
+    "file": "trendingtopics-openai-miss.txt"
+  },
+  "https://beinsure.com/news/openai-falls-20-short-of-revenue-target/": {
+    "file": "beinsure-openai-20-short.txt"
+  },
+  "https://seekingalpha.com/news/4679421-openai-falls-short-of-internal-revenue-targets-as-year-end-push-intensifies-wsj-reports": {
+    "unreadable": "HTTP 403, access refused"
+  },
+  "https://thebostonreport.com/2026/12/04/openai-q4-revenue-target-ai-stocks": {
+    "file": "bostonreport-openai-q4.txt"
+  },
+  "https://oodaloop.com/briefs/technology/openai-falls-short-of-q4-revenue-targets/": {
+    "file": "oodaloop-openai-q4.txt"
+  },
+  "https://www.club386.com/?p=165469": {
+    "file": "club386-rtx3050-claude.txt"
+  },
+  "https://vgtimes.com/tech-and-hardware/176674-claude-code-helps-overclocker-boost-rtx-3050-furmark-score-by-17.9.html": {
+    "file": "vgtimes-rtx3050-claude.txt"
+  },
+  "https://itc.ua/news/entuzyast-s-pomoshhyu-claude-povysyl-proyzvodytelnost-rtx-3050-na-18/": {
+    "unreadable": "403, bot block page served"
+  },
+  "https://skatterbencher.com/nvidia-gpu-boost-performance-limiters/": {
+    "file": "skatterbencher-gpu-boost-limiters.txt"
+  },
+  "https://www.businessinsider.jp/article/2611-artificial-movie-poster-mimics-ai-slop-hand-drawn-sam-altman/": {
+    "file": "businessinsiderjp-artificial-poster.txt"
+  },
+  "https://www.famouscampaigns.com/?p=47800": {
+    "file": "famouscampaigns-artificial-poster.txt"
+  },
+  "https://theoutpost.ai/news-story/neon-s-artificial-poster-looks-like-ai-slop-that-was-the-point-33957/": {
+    "file": "theoutpost-artificial-poster.txt"
+  },
+  "https://www.fastcompany.com/91646772/c_fit": {
+    "unreadable": "403, bot challenge asking for JavaScript"
+  },
+  "https://www.avclub.com/luca-guadagnino-artificial-amazon-trash-talk-ai": {
+    "file": "avclub-artificial-amazon.txt"
+  },
+  "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/": {
+    "file": "techcrunch-amazon-ergo.txt"
+  },
+  "https://letsdatascience.com/blog/amazon-ergo-wins-own-coding-tests-kimi-wins-public-ones": {
+    "unreadable": "HTTP 403, Cloudflare bot challenge"
+  },
+  "https://cxotoday.com/big-tech/amazon-releases-first-open-weight-model-ergo-to-help-enterprises-protect-their-ip/": {
+    "file": "cxotoday-amazon-ergo.txt"
+  },
+  "https://neowin.net/news/amazon-releases-ergo-its-first-open-weight-ai-model-with-over-1t-parameters": {
+    "unreadable": "HTTP 403, Cloudflare bot challenge"
+  },
+  "https://techbuzz.ai/articles/amazon-launches-ergo-claims-most-capable-open-weight-ai": {
+    "file": "techbuzz-amazon-ergo.txt"
+  },
+  "https://aws.amazon.com/fr/products/ergo/": {
+    "file": "aws-fr-ergo-product.txt"
+  },
+  "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b": {
+    "file": "alibabacloud-qwen4-35b-a3b.txt"
+  },
+  "https://openrouter.ai/qwen/qwen4-35b-a3b": {
+    "file": "openrouter-qwen4-35b-a3b.txt"
+  },
+  "https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/": {
+    "file": "plotly-qwen4-35b-a3b.txt"
+  },
+  "https://ollama.com/library/qwen4:35b-a3b": {
+    "file": "ollama-qwen4-35b-a3b.txt"
+  },
+  "https://lmstudio.ai/models/qwen/qwen4-35b-a3b": {
+    "file": "lmstudio-qwen4-35b-a3b.txt"
+  },
+  "https://x.com/alibaba_qwen/status/2128672205282435077": {
+    "file": "x-alibaba-qwen-qwen4-35b.txt"
+  },
+  "https://eu.36kr.com/en/p/4072436842419328": {
+    "file": "36kr-aimanhua-paying-users.txt"
+  },
+  "https://eu.36kr.com/en/p/4037718047560839": {
+    "file": "36kr-aimanhua-costs-coefficients.txt"
+  },
+  "https://eu.36kr.com/en/p/4050494220571782": {
+    "file": "36kr-aimanhua-6bn-views.txt"
+  },
+  "https://thenextweb.com/news/china-micro-drama-ai-state-funding": {
+    "file": "tnw-china-microdrama-ai.txt"
+  },
+  "https://pandashorts.cri.cn/20260123/6b1336ed-fb55-405f-acc2-d971e7dee216.html": {
+    "file": "pandashorts-aicomic-100k.txt"
+  },
+  "https://en.jiemian.com/article/13650653.html": {
+    "file": "jiemian-aimanhua-race-2025.txt"
+  },
+  "https://calcalistech.com/ctechnews/article/p8fg4zedh": {
+    "file": "calcalist-f5-zenity-talks.txt"
+  },
+  "https://www.digitaltoday.co.kr/en/view/133422/f5-in-talks-to-buy-ai-agent-security-startup-zenity-for-1-billion-dollars": {
+    "file": "digitaltoday-f5-zenity-talks.txt"
+  },
+  "https://www.unite.ai/?p=548653": {
+    "unreadable": "HTTP 520 server error page, no article text"
+  },
+  "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx": {
+    "file": "sf-investor-q3fy27-release.txt"
+  },
+  "https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/": {
+    "file": "fourweekmba-sf-skips-arr.txt"
+  },
+  "https://futurumgroup.com/?p=99566": {
+    "file": "futurum-sf-q3fy27.txt"
+  },
+  "https://beinsure.com/news/salesforce-q3-fy2027-revenue-rises/": {
+    "file": "beinsure-sf-q3fy27.txt"
+  },
+  "https://investingnews.com/salesforce-delivers-record-third-quarter-fiscal-2027-results/": {
+    "file": "investingnews-sf-q3fy27.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm": {
+    "file": "sec-sf-q2fy27-ex991.txt"
+  },
+  "https://www.investing.com/news/transcripts/earnings-call-transcript-salesforce-beats-q3-2026-estimates-shares-tumble-after-hours-93CH-5062889": {
+    "unreadable": "HTTP 403, bot challenge page"
+  },
+  "https://emmawiles.github.io/storage/reskill.pdf": {
+    "file": "wiles-reskill-pdf.txt"
+  },
+  "https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/": {
+    "file": "cornfordandcross-chatgpt-ds-skills.txt"
+  },
+  "https://venturebeat.com/ai/ai-assistants-boost-productivity-but-paradoxically-risk-human-deskilling": {
+    "unreadable": "HTTP 429, Vercel security checkpoint"
+  },
+  "https://bcg.com/ja-jp/publications/2024/ai-instant-skill-boost-what-ceos-need-to-know": {
+    "unreadable": "HTTP 403, access denied"
+  },
+  "https://twimlai.com/articles/hpe-discover-2026-ai-production-era-infrastructure-story": {
+    "file": "twimlai-hpe-discover-2026.txt"
+  },
+  "https://www.konbini.com/popculture/quoi-laffiche-dartificial-est-100-faite-par-lhumain/": {
+    "file": "konbini-artificial-poster.txt"
+  },
+  "https://www.reasonwhy.es/actualidad/cartel-pelicula-artificial-creado-humanos-errores-inteligencia-artificial": {
+    "file": "reasonwhy-artificial-poster.txt"
+  },
+  "https://www.puromarketing.com/126/217830/equivoca-pero-esta-proposito-ingenioso-cartel-artificial-convierte-errores-arte": {
+    "file": "puromarketing-artificial-poster.txt"
+  },
+  "https://pasqualepillitteri.it/en/news/39714/openai-revenue-stalls-50-billion-misses-target": {
+    "unreadable": "HTTP 520 origin error, empty body"
+  },
+  "https://raw.githubusercontent.com/SkatterBencher/rtx3050-tool/main/docs/findings.md": {
+    "file": "github-rtx3050-findings.txt"
+  },
+  "https://eu.36kr.com/en/p/3999716337422212": {
+    "file": "36kr-aishortdrama-3000yuan.txt"
+  },
+  "https://yage.ai/share/ai-micro-drama-cost-revisited-en-20261013.md": {
+    "file": "yage-microdrama-cost-revisited.txt"
+  }
+}
