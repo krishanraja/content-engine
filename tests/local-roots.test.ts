@@ -10,8 +10,8 @@ const env = { USERPROFILE: 'C:\\Users\\someone', LOCALAPPDATA: 'C:\\Users\\someo
 describe('local roots (W2.11)', () => {
   it('resolves a repository, a branch worktree and the runtime from config', () => {
     const roots = localRoots()
-    expect(repoPath('content-engine', roots, env)).toBe('C:\\Users\\someone\\dev\\makeyourmindup\\content-engine')
-    expect(worktreePath('content-engine', 'claude/w2-11', roots, env)).toBe('C:\\Users\\someone\\dev\\makeyourmindup\\.worktrees\\content-engine\\claude-w2-11')
+    expect(repoPath('content-engine', roots, env)).toBe('C:\\Users\\someone\\dev\\content-engine')
+    expect(worktreePath('content-engine', 'claude/w2-11', roots, env)).toBe('C:\\Users\\someone\\dev\\content-engine\\.wt\\claude-w2-11')
     expect(engineRuntimeRoot(roots, env)).toBe('C:\\Users\\someone\\AppData\\Local\\makeyourmindup')
   })
   it('refuses a folder name that climbs out, and a variable the computer does not set', () => {
