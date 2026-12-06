@@ -1,0 +1,10 @@
+URL: https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm
+Outlet: C3.ai, Exhibit 99.1 to Form 8-K (primary). Date: December 2, 2026
+Headline: C3 AI Announces Fiscal Second Quarter 2027 Results
+Verbatim excerpts:
+"Revenue of $53.2 million, within guidance"
+"the Company is withdrawing its previously-issued guidance for full-year fiscal 2027."
+"C3 Code, the Enterprise AI application builder, is the product."
+"we have completed the most important change to our business model since I founded this company." (Thomas Siebel)
+"We are not getting ready to go to market."
+"$47.0 - $57.0" (third-quarter FY27 total revenue guidance, millions)

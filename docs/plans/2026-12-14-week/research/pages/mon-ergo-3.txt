@@ -1,0 +1,9 @@
+URL: https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips
+Outlet: VentureBeat. Date: December 1, 2026, 11:48 a.m. PT. Author: Carl Franzen
+Headline: Amazon debuts open weights AI model Ergo running at up to 2,200 tokens per second on its Trainium chips
+Verbatim excerpts:
+"Ergo runs on Amazon Bedrock's application programming interface (API) at $1 per million input tokens"
+"its $4 combined global token price coming in 67% below GPT-6.2 Sol and Claude Sonnet 5.5"
+"Even on its standard Trainium3 tier, Ergo emits tokens more than three times faster than Opus 5.5"
+"Trainium3SR solves the physics by letting Trainium3 handle prefill"
+"Opus 5.5 and GPT-6 Astra still hold a decisive edge in single-shot reasoning"

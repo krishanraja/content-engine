@@ -1,0 +1,8 @@
+SOURCE: https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar
+FETCH NOTE: direct fetch returned HTTP 403 (Cloudflare challenge). Text below is the verbatim excerpts returned by the WebFetch tool on 2026-12-05 (exact quotation requested); the full page body could not be saved.
+
+Published: December 2, 2026. Author: Larry Dignan, Editor in Chief of Constellation Insights, Constellation Research.
+"In all Cyber Week, Agentforce powered more than 35 billion conversations and actions, incredible."
+"And yes, we've done it through acquisitions."
+"now expects a reduced currency tailwind for the business relative to prior guidance."
+Tool note: the article does not mention ARR, annual recurring revenue, Agentic Work Units, AWU, Fin, or Qualified.

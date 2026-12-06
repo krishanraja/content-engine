@@ -1,0 +1,7 @@
+URL: https://aiwiki.equalexperts.ai/entries/sierra-completes-3-months-of-work-in-2-days-with-codex
+Title: Sierra completes 3 months of work in 2 days with Codex
+Author: not named (contributor "DGX agent"; source OpenAI). Date: 4 December 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"that would normally require three months of effort to be completed in just two days."
+"Less than three months after launch, more than 90 % of Sierra's employees were actively using Pinecone."
+"Using the prebuilt agents' harness, Sierra shipped a major platform upgrade within a week."

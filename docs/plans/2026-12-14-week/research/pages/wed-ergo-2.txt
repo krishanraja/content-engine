@@ -1,0 +1,10 @@
+URL: https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip
+Title: Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements
+Date: December 1, 2026
+(Extraction returned by WebFetch; quoted lines verbatim.)
+"Trainium3 handles prefill, and the new chip takes over the decode step, speeding up token generation significantly."
+"a specialized SRAM-based chip that works alongside Trainium3."
+"On-chip memory, called static random-access memory ( SRAM), largely removes that bottleneck."
+Ergo "runs at more than 400 output tokens per second."
+"Ergo reaches up to 2,200 output tokens per second."
+"meaningful reductions in cost and energy per token." (Trainium4)

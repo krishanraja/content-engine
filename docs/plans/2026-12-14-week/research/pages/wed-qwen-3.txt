@@ -1,0 +1,9 @@
+URL: https://ultrathink.ai/news/qwen4-35b-a3b-open-weights
+Title: Qwen releases Qwen4-35B-A3B with open weights and a 1 million token context
+Author: Ultrathink. Date: December 5, 2026 (model card dated December 4, 2026)
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"The model card lists 35 billion parameters with 3 billion activated"
+"Context length on the card is 1,048,576 tokens, native."
+"a copyright line for Alibaba Cloud in 2026."
+"Setting enable_thinking to false is the same as off."
+No mention of a 125B model or local hardware requirements.

@@ -1,0 +1,167 @@
+
+ HPE customers ravenous for AI servers in its latest quarter
+ Jump to main content
+ Search
+Topics
+ AI/ML
+ Architecture
+ Block
+ Composable
+ Containers
+ Container storage
+ Data Management
+ Data Protection
+ Disk
+ File
+ Flash
+ Glossary
+ HCI
+ Media
+ Multicloud
+ NVME
+ Object
+ Public Cloud
+ SCM
+ Security
+ Storage Management
+ Storage Networking
+ Tape
+ Search
+ Block
+ File
+ Object
+ Disk
+ Flash
+ HCI
+ Media
+ Multicloud
+ Storage Networking
+ Tape
+ AI/ML
+ Glossary
+ BANDF AD
+ AI/ML
+ HPE customers ravenous for AI servers in its latest quarter
+ Chris Mellor
+ Chris
+ Mellor
+ STORAGE EDITOR
+ Blocks & Files editor
+ Published
+ tue 24 Nov 2026 // 15:08 UTC
+HPE recorded record revenues as customers bought high-value AI servers with HPE seeing a continuing  acceleration in AI demand.
+Record fourth fiscal 2026 quarter revenues of $14.5 billion were up 50 percent Y/Y and within its guidance range, with GAAP net income up 938 percent to $1.8 billion, as server revenues rocketed up 94.7 percent to $8.8 billion with customers ravenous for AI servers. This drove its AI And Cloud segment revenues up 68.6 percent to $11.3 billion while the networking segment registered a more pedestrian 12.3 percent increase to $3.1 billion. Full year revenues were a record $46.7 billion,  up 36 percent, beating its $40.2 billion outlook, with $44 billion in net income, up 7,677 percent.
+ Antonio Neri - Sep 2026.
+With that, President and CEO Antonio Neri said: “Fiscal 2026 was a defining year for HPE as we built a new networking industry leader and expanded our role in the AI infrastructure market. We are now a fundamentally different company, with greater earnings power, a stronger competitive position, and a portfolio built to capitalize on the next phase of AI. Our record performance reflects the portfolio we have built to drive durable, profitable growth for our shareholders.”
+ BANDF AD
+ HPE’s revenue increase rate has accelerated throughout the year as the chart shows. A look at the revenue contributors in its two main segments; AI and Cloud and Networking, shows Networking revenues rising at a relaxed rate compared to AI and Cloud. (See charts below.)
+Within AI and Cloud, storage revenues increased for the fourth consecutive quarter to $1.5 billion, up 33.8 percent Y/Y, as the Alletra MP product line registered yet more sales. 
+ HPE revenues by Q by FY to Q4fy2026.
+Network segment revenues were boosted by increases in campus and branch networking (+16.7 percent) on the one hand, and rising data center networking (+12.1 percent) on the other, aided by increased routing revenues (+10.1 percent) as well. Security revenues declined 1.8 percent.
+ BANDF AD
+Quarterly financial summary:
+Gross margin: 38%, down from 40.1% last quarter and up from 33.5 percent last year,
+Operating Cash flow: $2.3 billion vs $1.6 billion last quarter and $2.5 billion a year ago,
+Free cash flow: $1.9 billion vs $1.0 billion in the prior quarter and $1.92 billion a year ago,
+Diluted EPS: a record $1.26 vs $1.06 last quarter and $0.11 a year ago,
+Cash & cash equivalents: $5.8 billion vs $6.2 billion last quarter and the year-ago $5.8 billion,
+Total net debt: $12.9 billion vs $14.0 billion last quarter.
+HPE emphasized its order growth in the quarter, up more than 80 percent Y/Y with “broad-based portfolio strength.” Was revenue growth held back by an inability to ship product?
+It was. Neri said: ”We continue to operate in a significantly supply-constrained environment. We expect supply of memory, NAND, and many other critical components to remain constrained to at least the second half of calendar 2028.” CFO Marie Myers said demand remains well ahead of revenue. Server unit volumes were constrained by supply shortages.
+ BANDF AD
+Storage
+She noted: “Storage revenue increased 34 percent, driven by several large deals in public and enterprise sectors. … Alletra MP revenue also increased by strong double digits year over year and now exceeds an annual run rate of $1 billion, reflecting continued healthy enterprise demand.”
+The growth is shown in a chart;
+ Assorted HPE Q4 fy2026 revenue charts.
+Neri talked about storage growth in the earnings call: “Our portfolio now is incredibly differentiated. The unstructured data of the portfolio is rapidly growing. It shows up in our Alletra MP offering, and it shows up in the Private Cloud AI offering because obviously it is integrated as a block of the stack. Our product is the X10000, which has a very, very healthy pipeline. That product is already certified by NVIDIA for both file and object. Stay tuned because we are going to talk about what we are going to do with our products in AMD Helios.”
+AMD Helios is HPE’s commercial rack-scale AI system based on AMD’s Helios reference design. 
+Overall, we think HPE’s nearest competitor is Dell and it is growing faster in these AI-fueled times, with net server and networking revenue up 29 percent Y/Y to 26.9 billion in its latest quarter, outpacing HPE’s 94.7 percent server revenue growth and its 12.3 percent network revenue increase.AI market expansion
+Neri said the AI market was expanding: “AI is no longer a single workload hosted in centralized cloud environments. AI training established the foundation, but the market is now rapidly expanding into agentic AI, inference, and, over time, physical AI. Each of these AI workloads have distinct requirements. They will operate within and across distributed cloud environments, drawing on different combinations of silicon, software, and infrastructure architectures. Our strategy is to focus on three key technology pillars.”
+These are AI training, agentic AI and inference, and, third, networking for AI “which is becoming the critical foundation for AI and cloud infrastructure, as AI is generating more data traffic and far greater demands on the network infrastructure. With Juniper Networks now fully integrated into HPE, we have the portfolio of networking infrastructure, software, and services capabilities to win in each of these distinct markets.”
+He sees a return to on-prem computing: “After nearly two decades of workloads migrating to the public cloud, AI has created new economic and operational reasons to expand on-premises and private cloud infrastructure, driving significant changes in the server and storage infrastructure.”
+“As agentic AI and inference move closer to where enterprise data resides, customers will need more accelerated compute, memory, intelligent storage, and hybrid AIOps management capabilities.”
+That means higher-value server configs and more cross-selling, with greater storage attach and services. More edge AI computing requires networking: “As agentic AI and inferencing scale, growing data traffic requirements will place far greater demands on the network…. The combination of Juniper Networks and Aruba has fundamentally changed our position in the market. Our networking portfolio now spans the full spectrum of the networking infrastructure across both enterprise and service providers.”
+Hopefully HPE’s networking segment revenue growth will reflect this prediction. Outlook
+HPE said it was exiting the quarter with a record backlog and strong momentum. Neri said: “In a market that continues to grow across all aspects of our portfolio, we will accelerate shareholder value through revenue growth, further margin expansion, strong free cash flow generation, and larger capital returns.”
+Its next quarter revenue outlook is $14.3 billion +/- $300 million, a 54 percent YY rise at the mid-point.  Cloud and AI segment revenues should grow between 30 and 40 percent, with storage continuing to grow. Networking should be up high teens to low 20s percent. Its full fy2027 outlook is $61.25 billion +/-$1.85 billion, a 31 percent mid-point increase. These rises are due more to higher prices than increased unit ship volumes.
+Neri said:’We see a pipeline that is super strong, and we are only factoring traditional historical win rates in that pipeline. That is why we will see this number growing from $47.6 billion that we just posted to $61 billion.”
+Myers added: “The biggest growth driver has frankly been ASPs, but we do see being more shifted towards unit growth in 2027. … Revenue units, of course, will continue to be gated by supply, but we expect to see more sequential growth in units in 2027.”
+HPE is raising its quarterly dividend by 19 percent to $0.17 per share in Q1 fy2027 and is targeting $3 billion of share buybacks in the year. It wants to return at least 7 percent of its free cash flow to shareholders.
+It sees no sign of the AI boom falling off. In fact, Neri said: “What we see is an acceleration of AI in the enterprise. …it’s true everywhere I go to, and [customers] want to understand how to accelerate time to value using AI. This is where they need to really establish the right AI factory with the right controls. Controls is not just sovereign controls, but controls of what models they use, what number of tokens they use, what is the cost per token they use. The acceleration is real.”
+ dell
+ juniper
+ hpe
+ ai-ml
+ BANDF AD
+public cloud
+Wasabi adds edge cache to its cloud
+December 4, 2026
+VAST Data's GPU-powered storage controllers
+December 4, 2026
+Rubrik identity-based Blast Radius Investigation for AWS
+December 4, 2026
+New Survey Data Confirms It: VMs Are More Essential Than Ever in the Age of Agentic AI
+ PARTNER CONTENT: It turns out boundaries still matter
+December 3, 2026
+FLASH
+VAST Data and Supermicro's super-dense storage box
+December 3, 2026
+partner content
+HPE’s X10000 context graph gives AI agents a place to look
+December 3, 2026
+FLASH
+Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads
+December 2, 2026
+flash
+Rising AI tide lifting NetApp's flash and hybrid boats
+December 2, 2026
+public cloud
+Qumulo replicates Azure-Native Qumulo trifecta to AWS
+December 1, 2026
+flash
+Kioxia's high-speed direct-access GPU server drive
+December 1, 2026
+FLASH
+Samsung 500-layer 3D-NAND coming next year
+November 30, 2026
+FLASh
+High-band memory capacity bottleneck avoidance by Kioxia and Nvidia
+FILE
+Nasuni's scale-out reinvention - part 1
+FLASH
+VAST Data going to space
+TAPE
+Quantum's Chief Revenue Officer walks
+AI/ML
+Rocketing revenue records as Dell does it again
+HCI
+Nutanix announces good Q3 results as CEO announces he plans to depart
+AI/ML
+Hammerspace outpaces Dell, DDN, IBM and WEKA on IO500 10-node Research List
+AI/ML
+HPE customers ravenous for AI servers in its latest quarter
+AI/ML
+Dell Azure Local gets Nvidia Blackwell support
+BLOCK
+Dell accelerates, secures PowerMax and enables conversational management
+AI/ML
+Memory supercycle boom could become supercycle bust
+ ✕
+The home of computer storage news
+About Us
+ Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+ The Next Platform
+DevClass
+The Register
+Your Privacy
+ Cookies Policy
+Privacy Policy
+Ts & Cs
+Your Consent Options
+Archives 
+B&F news dating back to 2019
+ Copyright. All rights reserved © 1998-2026.

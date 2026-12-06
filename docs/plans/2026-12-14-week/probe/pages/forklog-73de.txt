@@ -1,0 +1,140 @@
+GPT-6.2 Astra Solves Two-Century-Old Historical Mystery | ForkLog
+
+News
+
+Longreads
+
+101
+
+ Search
+
+Ру
+
+Artificial Intelligence
+
+Cryptocurrency Prices
+
+#Bitcoin
+
+#Ethereum
+
+#Opinions
+
+#Forecasts
+
+#Technical Analysis
+
+ Telegram (AI)
+ YouTube
+ Facebook
+ X
+
+Ру
+
+News
+
+Longreads
+
+101
+
+Artificial Intelligence
+
+Cryptocurrency Prices
+
+#Bitcoin
+
+#Ethereum
+
+#Opinions
+
+#Forecasts
+
+#Technical Analysis
+
+ The iconic magazine about Bitcoin, blockchain technology and the digital economy.
+
+AI translated#Artificial Intelligence#OpenAI#Science
+
+GPT-6.2 Astra Solves Two-Century-Old Historical Mystery
+
+AI model GPT-6.2 Astra solved a historical mystery in 22 minutes.
+
+ 25.11.2026
+
+ ForkLog
+
+Historian Mark Humphries tested the GPT-6.2 Astra AI model from OpenAI. In just 22 minutes, the neural network identified the author of an anonymous 1808 sketchbook from Yale University’s library.
+“Fort at St. Joseph,” from the anonymous 1808 sketchbook. Source: Beinecke Rare Book and Manuscript Library, Yale University, Washington.
+
+The manuscript in question is an 84-page document featuring sketches from an expedition from Montreal to Fort William. It remained anonymous for over 200 years due to the lack of direct attribution.
+
+GPT-6.2 Astra analyzed the digitized pages, cross-referenced dates with open archival databases, and identified the artist as French aristocrat and British army officer Louis de Rohan-Chabot.
+
+The AI also discovered an unknown travel diary by Chabot on microfilm in the Cleveland University archive. The model traced the primary source through a footnote in a 2014 doctoral dissertation.
+
+Humphries requested a copy of the diary from the archive. The handwriting matched the captions under the sketches. In an entry dated June 18, 1808, Chabot explicitly noted sketching Fort St. Joseph, the same view depicted in the Yale album.
+
+Later, the researcher repeated the experiment with the Fable 5.2 model. It identified the author in 35 minutes but failed to locate the diary. Humphries emphasized that modern language models have moved beyond mathematical tasks and can autonomously conduct historical research.
+
+Previously, in November, the team at Brilliant launched a public experiment where AI agents are attempting to solve the P vs NP problem, one of the most significant open questions in computer science.
+
+Follow ForkLog on social media
+
+ Telegram (main channel)
+ Facebook
+ X
+
+Found a mistake in the text? Select it and press CTRL+ENTER
+
+Related articles
+
+OpenAI says its AI refuted the Exponential Time Hypothesis
+
+Mathematicians criticize OpenAI’s approach to publishing proofs
+
+Fields Medalists Oppose AI Race for Mathematical Achievements
+
+Biology to Spec: How AI and Medicine Are Learning to Design Proteins and Edit Genes
+
+US Startup Claims First AI-Designed Bacteriophages Administered to Patient
+
+Hugging Face launches Carbon-X, an open AI model for natural-language DNA analysis
+
+AstraZeneca to Invest Up to $1.5 Billion in AI-Driven Drug Discovery
+
+Open male fruit fly brain map enables simulations, from games to crypto trading
+
+Claude AI Helps Uncover New Enzyme System in Bacteriophage DNA
+
+ ForkLog is a cult magazine about Bitcoin, blockchain technology and the digital economy. We have been providing daily news and analysis on the cryptocurrency market since 2014.
+ All published materials belong to ForkLog. You may reprint our materials only after obtaining permission from the editorial office and providing an active link to ForkLog.
+
+News and Analysis
+
+Opinion
+
+Investigations
+
+Guides
+
+Rates
+
+Occupy the Internet
+
+ Telegram (AI)
+ YouTube
+ Facebook
+ X
+
+ Privacy policy
+ Terms of service
+ About
+ Advertise
+
+ForkLog ©2014 — 2026
+
+We use cookies to improve the quality of our service.
+
+By using this website, you agree to the Privacy policy.
+
+ OK

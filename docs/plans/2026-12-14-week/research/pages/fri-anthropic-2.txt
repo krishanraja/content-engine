@@ -1,0 +1,20 @@
+URL: https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** Anthropic says study shows its users are as happy as non-AI users
+**Date:** 3 Dec 2026
+**Byline:** John Power
+
+"Researchers surveyed about 2,000 Claude users in March and followed up with about 620 of the participants in September."
+"users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing"
+"Because our study is observational, we can't say whether wellbeing shapes AI use"
+"The sample of participants was not generalisable to any population of interest," (Jon-Patrick Allem, Rutgers)
+
+---
+URL: https://letsdatascience.com/news/anthropic-study-links-claude-users-wellbeing-to-how-they-use-b1cfa8a8
+**Headline:** Anthropic Study Links Claude Users' Wellbeing to How They Use AI
+**Date:** December 2, 2026
+**Byline:** By LDS Team
+"Anthropic published a study of about 2,000 Claude users on how their wellbeing relates to their AI use."
+"Higher intentionality went with higher capabilities, relationships, self-knowledge and life satisfaction."
+"Anthropic says the study is observational. It cannot tell whether wellbeing shapes AI use, AI use shapes wellbeing, or something else shapes both."

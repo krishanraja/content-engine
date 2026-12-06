@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why can advice from an AI make a person and the AI together decide worse than either would alone?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why would a human and an AI working together do worse than either one alone?",
+      "answer": "In the researchers' model, when the AI tells a person something they already know and the person does not notice the overlap, they treat the agreement as fresh evidence and count the same evidence twice. That extra, unearned confidence can pull the team's decision below what either side would reach on its own.",
+      "evidence": [
+        {
+          "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+          "domain": "news.mit.edu",
+          "date": "2026-11-30",
+          "quote": "The framework shows that when correlation neglect is high and there is a lot of overlap between information the human and AI possess, the team will perform worse than either would on their own."
+        },
+        {
+          "url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions",
+          "domain": "pulse2.com",
+          "date": "2026-12-03",
+          "quote": "Its central finding is that agreement between a person and an AI model does not necessarily provide independent confirmation. If both rely on similar information, the person may count the same evidence twice."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.05870",
+          "domain": "arxiv.org",
+          "date": "2026-11-04",
+          "quote": "A worker who neglects the overlap (correlation neglect) can be made less accurate by a more capable AI, double-counting the shared evidence."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The harm is a region of a mathematical model; in the one real case study the sources describe, AI help raised accuracy overall. MIT News: \"While AI assistance improved the participants’ accuracy overall, the researchers found that study participants generally underutilized AI models in situations where they could improve team performance.\" The arXiv abstract: \"On ChatBench, AI assistance raises accuracy by 21 points\". None of the pages read reports a measured case of a team doing worse than both members alone."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the person count the same evidence twice?",
+      "answer": "Because they do not know how much of what the AI says comes from the same knowledge they already hold. The researchers call this correlation neglect: the AI's agreement feels like independent confirmation when it is closer to an echo of the person's own view.",
+      "evidence": [
+        {
+          "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+          "domain": "news.mit.edu",
+          "date": "2026-11-30",
+          "quote": "The first, correlation neglect, occurs when the human is unaware of how much overlap exists between the information the AI is providing and their own knowledge. This can cause the human to double-count this shared evidence."
+        },
+        {
+          "url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions",
+          "domain": "pulse2.com",
+          "date": "2026-12-03",
+          "quote": "A person may become more confident when an AI agrees with an incorrect judgment, even if the model supplies no genuinely new evidence."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The case study found overlap is often low, so the double-counting has less to work with in practice. MIT News: \"They found that the level of information overlap between the model and human varies widely, and that more capable models had less overlapping knowledge with humans.\""
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does a more capable AI make this worse rather than better?",
+      "answer": "A stronger model gives stronger-looking evidence. If that evidence overlaps with what the person already believes and they do not discount it, it reinforces their belief harder, including a wrong one, so the loss grows with the AI's capability.",
+      "evidence": [
+        {
+          "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+          "domain": "news.mit.edu",
+          "date": "2026-11-30",
+          "quote": "Performance suffers more if the AI is more capable, since it provides stronger evidence to reinforce the human’s beliefs."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.05870",
+          "domain": "arxiv.org",
+          "date": "2026-11-04",
+          "quote": "A worker who neglects the overlap (correlation neglect) can be made less accurate by a more capable AI, double-counting the shared evidence."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In the case study the more capable model was not placed in the impairment region, and trust calibration helped most with it. The arXiv abstract: \"GPT-4o falls in the automation region and Llama-3.1-8b stays at the complementarity boundary; and calibrating trust recovers about 2.6 points for GPT-4o but almost nothing for Llama-3.1-8b.\""
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would trusting the AI less sometimes help the team?",
+      "answer": "Giving the AI less weight partly cancels the double-counting: the person discounts the echo they would otherwise over-count. So the trust level that gives the best accuracy depends on how much the two overlap and how capable the AI is, not on trusting it as much as its accuracy deserves.",
+      "evidence": [
+        {
+          "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+          "domain": "news.mit.edu",
+          "date": "2026-11-30",
+          "quote": "Interestingly, the researchers found that some undertrust in the AI can counteract correlation neglect and improve the team’s performance."
+        },
+        {
+          "url": "https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions",
+          "domain": "pulse2.com",
+          "date": "2026-12-03",
+          "quote": "It suggests that some undertrust can offset correlation neglect, while unnecessary skepticism can reduce the value of useful AI information."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.05870",
+          "domain": "arxiv.org",
+          "date": "2026-11-04",
+          "quote": "undertrust may compensate for correlation neglect, so that the trust level maximizing accuracy depends on the deployment parameters."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The real participants already trusted the AI too little, and the measured gain came from raising trust, not lowering it. The arXiv abstract: \"workers apply only about a quarter of the Bayes-rational weight to AI information\". MIT News: \"Calibrating the humans’ level of trust boosted team performance by 2.6 percentage points, with higher gains when a model is more capable.\""
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why do people fail to notice how much the AI already shares their knowledge?",
+      "answer": "Nothing read answers this. The sources name and model the bias as a starting assumption about human behaviour; they do not say what causes it, and the full paper could not be read here.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the MIT News release, the Pulse 2.0 report and the arXiv abstract page. The Let's Data Science page and the paper's full PDF text could not be read."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The sources show a mathematical model in which a person who does not notice that an AI is repeating what they already know counts that agreement twice, and in that state a stronger AI can make the pair worse than either alone, with some distrust partly offsetting it. The one real test the sources describe went the other way: AI help raised accuracy and people trusted the AI too little.",
+    "open_question": "When an AI agrees with you, how would you tell whether it found something new or just echoed what you already knew?"
+  }
+}

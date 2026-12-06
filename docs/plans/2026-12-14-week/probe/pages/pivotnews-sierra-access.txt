@@ -1,0 +1,77 @@
+Sierra rebuilds access controls for internal AI platform… | Pivot News
+
+BuildInvestTalentMarketingAdvertisingRetailCryptoFinanceMore
+
+AutomotiveCommunicationsDesignEducationEnergyHealthcareIndiaInsuranceLegalManufacturingNewsPublic SectorReal EstateSecurity
+Subscribe
+Subscribe
+
+Sierra rebuilds access controls for internal AI platform in two days with Codex
+In an OpenAI customer story, a Sierra engineer says Codex produced more than 100 pull requests and 50,000 lines of code for a permissions overhaul that he estimates would otherwise have taken at least a quarter.James OkaforDecember 5, 2026
+
+Share
+
+Sierra, the startup that builds customer service AI agents for companies such as DIRECTV and Rocket Mortgage, used OpenAI's Codex to add role-based access control to Pinecone, its internal AI platform, in two days. OpenAI published the account as a customer story on December 4. Allen Chen, an engineer on Sierra's AI Acceleration team, estimates the work would have taken at least a quarter without the tool.[1]
+Sierra uses Pinecone for its own staff. According to the company, more than 90% of employees were using it three months after its internal launch. Go-to-market, HR, finance and agent development teams use it to answer product and data questions, support open enrollment, draft meeting notes and agendas, and keep up with code reviews and Slack messages. “Our whole company now depends on it,” Chen says. As more people used it, requests for features and reliability fixes followed, and the platform needed stronger permissions.[1]
+
+Evidence
+Chen describes a plan-then-delegate workflow. He says Pinecone and Codex helped him draw architecture diagrams and break the job into hundreds of steps. After he approved the plan, Codex handed the work to sub-agents that wrote pull requests in parallel. Chen then had the Codex orchestrator check each pull request with browser tools in Sierra's development environment, and it returned a testing matrix listing the scenarios it had covered. According to Sierra, the two-day overhaul included 80 permissions, access-request and administration tools, testing, and rollout across the company. “I was able to output over a hundred pull requests and 50,000 lines of code and have it agentically verified with browser use all within just two days,” Chen says. The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them.[1]
+
+Why it matters
+Sierra also used Codex to build Pinecone in the first place. Chen says the company had spent its early years building an agent harness for customers, meaning the software around a model that manages its tools and tasks. He says that kind of work can take whole teams months, so Sierra chose not to build another one for internal use. Instead, the team connected Pinecone to Codex's harness through the Codex app server, which handles tools, MCP connections, skills and thread management. That left engineers free to work on Sierra-specific features, such as keeping internal data separate from customer data and building tools for evaluating agents. Sierra says it had an end-to-end cloud agent running within one week.[1]
+
+Sources
+OpenAI Blog
+
+Share
+
+More from Pivot News
+AI data centers pay up to 20 times what homebuilders pay for powered landData center buyers are active in only about 10% of homebuilder markets, Acres.com CEO Carter Malloy says, but they pay about four times as much for comparable land on average and push up what nearby sellers expect to get.21h agoHeyOpen says AI agents can now pay per model call through x402The developer API covers more than 100 models, but HeyOpen has not said which paid services, settlement networks or assets it will support, and access is limited to an early-access waitlist.21h agoGoogle Labs launches Pillowfort, a Gemini 4 tool for building browser gamesThe experimental tool is open to adults in the US, India, Japan, Mexico, Nigeria, Pakistan and the Philippines, with a waitlist elsewhere, and Google says games will be publishable to its Playground platform in the coming months.21h agoOpenAI tells staff to put near-term revenue ahead of user growth before IPOThe shift comes as OpenAI reportedly ended November at $50 billion in annualized revenue, about 20% below an internal target, while it burns cash and tries to close a smaller funding round ahead of a listing pushed to next year.21h ago
+
+More in Pivot NewsSee all →
+
+AI data centers pay up to 20 times what homebuilders pay for powered land
+Data center buyers are active in only about 10% of homebuilder markets, Acres.com CEO Carter Malloy says, but they pay about four times as much for comparable land on average and push...
+Dec 5
+
+HeyOpen says AI agents can now pay per model call through x402
+The developer API covers more than 100 models, but HeyOpen has not said which paid services, settlement networks or assets it will support, and access is limited to an early-access...
+Dec 5
+
+Google Labs launches Pillowfort, a Gemini 4 tool for building browser games
+The experimental tool is open to adults in the US, India, Japan, Mexico, Nigeria, Pakistan and the Philippines, with a waitlist elsewhere, and Google says games will be publishable to...
+Dec 5
+
+OpenAI tells staff to put near-term revenue ahead of user growth before IPO
+The shift comes as OpenAI reportedly ended November at $50 billion in annualized revenue, about 20% below an internal target, while it burns cash and tries to close a smaller funding...
+Dec 5
+
+More from PivotSee all →
+
+Crypto
+Justin Drake urges crypto custodians into ‘bunker mode’ over AI risk
+The Ethereum Foundation researcher says superintelligent AI has forced a “Lindy reset” on the elliptic curve cryptography crypto relies on, and links the threat to the withdrawal of...
+Dec 5
+
+Crypto
+HeyOpen says its AI agent API now handles x402 payments across 100+ models
+The OpenLedger product has not said which paid services, settlement networks or payment assets it will support, and developers can only get access through an early-access waitlist.
+Dec 5
+
+Security
+OpenAI, Anthropic and the White House move to calm AI encryption fears
+The two labs say weaknesses their unreleased models found in some internet cryptography don't touch NIST's post-quantum standards, and they are moving their own systems' migration up...
+Dec 5
+
+Legal
+Manifest buys immigration law firm, calling it the first U.S. AI-native roll-up
+The 14-year-old New York firm reportedly sold for about $5 million, mostly in equity, after its founders turned down a larger private equity offer, according to Manifest.
+Dec 5
+
+Free briefing
+Get Pivot 5 daily
+Pivot 5 is the must-read daily AI email briefing for over 1 million busy professionals who need signal, not noise.
+Subscribe
+
+AdvertisingAutomotiveBuildCommunicationsCryptoDesignEducationEnergyFinanceHealthcareIndiaInsuranceInvestLegalManufacturingMarketingNewsPublic SectorReal EstateRetailSecurityTalent
+PrivacyTermsAPI© 2026 Pivot Media

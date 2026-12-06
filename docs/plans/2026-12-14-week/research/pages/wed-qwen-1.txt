@@ -1,0 +1,12 @@
+URL: https://huggingface.co/Qwen/Qwen4-35B-A3B
+Title: Qwen/Qwen4-35B-A3B · Hugging Face
+Date: no date on page; citation entry gives month = {December}, year = {2026}
+(Extraction returned by WebFetch; quoted lines verbatim.)
+"This repository contains model weights and configuration files for the post-trained model"
+"Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP"
+"Context Length: 1,048,576 natively."
+"culminating in Qwen4-Max, the flagship of the Qwen4 series."
+"the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios"
+"especially in local, self-hosted deployment."
+"For local deployment, model repositories in compatible formats can be found in the model tree on the right."
+Benchmarks shown only as an image; no text comparison with a 125B model.

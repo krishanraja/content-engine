@@ -1,0 +1,11 @@
+URL: https://sierra.ai/blog/pinecone-harnessing-the-wisdom-of-the-workforce
+Title: Pinecone: Harnessing the wisdom of the workforce
+Authors: Allen Chen and Tess Rosania (Sierra). Date: July 15, 2026 (background only; predates the story window)
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"We installed Codex and Claude Code in every sandbox, wrapped in an adapter that speaks a common protocol based on AG-UI."
+"The app server is the product surface: the frontend, API, persistence, integrations, and the stream that sends agent output to every open tab."
+"In the last month, 600 people have created more than 75,000 sessions, with usage accelerating week-over-week."
+"96% of engineering now uses Pinecone."
+"In the last month, 70% of our PRs were opened through Pinecone."
+"Usage has tripled every month since April, yet costs have fallen."
+Not mentioned on this page: role-based access control, the two-day figure.

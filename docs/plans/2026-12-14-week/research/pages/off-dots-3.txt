@@ -1,0 +1,11 @@
+URL: https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/
+Fetched: 2026-12-05 via WebFetch (extracts). Author: Ivan Mehta. Date: December 2, 2026
+"Dots has its own virtual computer through which it can fetch and execute tasks."
+"For instance, Dots can book a table for you, order groceries, or draft an email on your behalf on a specific topic."
+"subscribers to ChatGPT Plus will be able to use its Dots agent"
+"OpenAI is still keeping the ability to text Dots limited to some Pro users in the U.S., Canada, and Mexico."
+"users can now monitor ongoing tasks through a new activity view and stop any of them if they need to."
+
+URL: https://letsdatascience.com/news/openai-brings-dots-agents-to-20-chatgpt-plus-plan-fbbc2406 (December 2, 2026)
+"OpenAI announced on December 2 that its Dots AI agents are rolling out on the $20-per-month ChatGPT Plus plan."
+"The Plus rollout is gradual."

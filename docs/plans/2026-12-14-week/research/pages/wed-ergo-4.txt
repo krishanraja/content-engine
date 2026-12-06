@@ -1,0 +1,8 @@
+URL: https://tbreak.com/amazon-ergo-open-weight-ai-model-trainium3sr/
+Title: Amazon launches Ergo, an open-weight AI model for coding, and a new chip to run it faster
+Author: Abbas Jaffar Ali. Date: December 1, 2026 (updated December 2, 2026)
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"a mixture-of-experts model with 1.1 trillion parameters," about 55 billion used per token; up to one million tokens of context; up to 128,000 output tokens.
+"US$1 per million input tokens and US$3 per million output tokens." Peter DeSantis said this is not introductory pricing.
+"Trainium3SR is a system that gives each phase its own chip."
+"reaches up to 2,200 tokens a second," nearly five times standard speed; Trainium3SR and Turbo in limited preview, Turbo pricing not announced.

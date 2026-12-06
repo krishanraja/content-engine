@@ -1,0 +1,22 @@
+URL: https://www.nature.com/articles/s41562-026-02566-6
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Title:** Generative AI and the temporary upskilling of knowledge workers
+**Authors:** Emma Wiles, Lisa Krayer, Mohamed Abbadi, Urvi Awasthi, Ryan Kennedy, Pamela Mishkin, Daniel Sack & Francois Candelon
+**Journal:** Nature Human Behaviour
+**Published:** 26 October 2026
+"The treated workers scored higher than the control group on three tasks"
+"we can reject the hypothesis that they performed as well as expert data scientists"
+"We find no evidence that treated workers are better at answering technical questions without ChatGPT post-experiment"
+"suggesting that their demonstrated technical capabilities do not imply knowledge acquisition"
+
+---
+URL: https://cornfordandcross.com/art/professional-development/how-to-think-about-chatgpt-and-lasting-data-science-skills/
+**Headline:** How To Think About ChatGPT And Lasting Data Science Skills
+**Date:** not shown on page
+**Byline:** Cornford and Cross Team
+"The trial allocated 986 BCG consultants to ChatGPT or a control group."
+"Of those, 573 began the survey and 487 submitted work on both assigned tasks; that group formed the main analysis sample."
+"The authors reported no evidence that the ChatGPT group did better than the control group on this test."
+
+Not readable (HTTP 403): towardsdatascience.com.

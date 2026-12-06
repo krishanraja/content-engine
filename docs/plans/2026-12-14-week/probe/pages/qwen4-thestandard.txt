@@ -1,0 +1,129 @@
+Alibaba's Qwen releases Qwen4-35B-A3B
+Global Voices
+City Vibe
+Trending
+Hong Kong
+Business
+International
+Racing
+Lifestyle
+Showbiz
+Sport
+Opinion
+Games
+ePaper
+Global Voices
+HK+GBA Mega Events & Fairs
+Investments & Properties
+Study in HK & Tech
+Canadian Voices
+City Vibe
+People
+ArtCan
+Trending
+Social Buzz
+Must Read
+Hong Kong
+News
+Explorer
+Politics
+Health
+Education
+Business
+Finance
+Property
+Innovation
+ESG
+International
+China
+World
+Racing
+Hong Kong Racing
+World Racing
+Analysis
+Racecourse Entertainment
+Lifestyle
+Arts & Culture
+Wellness
+Food & Wine
+Leisure
+Showbiz
+Entertainment
+Gossip
+Screen & Music
+Sport
+Sports Updates
+Football
+Basketball
+Tennis
+Opinion
+Editorial
+Insights
+Games
+Crossword
+BUSINESS
+INNOVATION
+Alibaba's Qwen releases Qwen4-35B-A3B
+INNOVATION
+04-12-2026 21:41 HKT
+Alibaba (9988)'s Qwen announced on Friday that it has released its Qwen4-35B-A3B, the open-source version of the flagship Tongyi Qianwen series, which uses a sparse MoE architecture with 35 billion total parameters, approximately 3 billion activated per step, and supports a 1-million-token context window.
+ADVERTISEMENT
+SCROLL TO CONTINUE WITH CONTENT
+According to the official announcement, the new model offers enhanced performance and faster inference, activating only 3 billion parameters per inference while matching the hundred-billion-parameter Qwen3.8-Flash in certain capabilities.
+It also outperforms popular small-to-medium-sized models across most benchmarks, including overseas peer Inkling2 Mini of a similar parameter scale and the dense model Qwen3.8-27B.
+Qwen4-35B-A3B is now available on the Qwen AI platform, providing stable, high-speed, large-scale inference services powered by T-Head’s Zhenwu chips. SuperNodes built on Zhenwu chips have already been adapted for leading domestic models including Qwen, Kimi, GLM, and MiniMax (0100), making it the first SuperNode compute architecture in China to successfully run models with over 2 trillion parameters.
+Alibaba Qwen Qwen4-35B-A3B
+𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝗧𝗵𝗲 𝗦𝘁𝗮𝗻𝗱𝗮𝗿𝗱 𝗔𝗽𝗽 ↓
+Top News
+Read More
+Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say
+INNOVATION
+02-12-2026 14:28 HKT
+Megaspeed records reveal US$13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier
+FINANCE
+01-12-2026 16:21 HKT
+Jack Ma visits Alibaba chip unit T-Head ahead of HK IPO
+FINANCE
+26-11-2026 17:02 HKT
+Alibaba weighs offshore bond sale next year, Bloomberg reports
+FINANCE
+25-11-2026 15:19 HKT
+Alibaba says US blacklisting of its Singapore subsidiary 'erroneous'
+FINANCE
+24-11-2026 10:49 HKT
+Alibaba defrauded shareholders by concealing ties to suspected spy in Nvidia scandal, lawsuit says
+INNOVATION
+20-11-2026 10:46 HKT
+Alibaba’s second-quarter net profit surges 207% to 64.54 billion yuan
+FINANCE
+19-11-2026 20:08 HKT
+Alibaba unveils new flagship AI model with safety upgrades
+FINANCE
+16-11-2026 14:33 HKT
+Alibaba plans to spin off chip unit T-Head for separate Hong Kong listing
+FINANCE
+10-11-2026 20:55 HKT
+Chinese cloud giants seek long-term server memory supply from Samsung, SK Hynix, South Korean media reports
+INNOVATION
+28-10-2026 16:18 HKT
+New footage reveals brutal New York subway beating that left Chinese chef brain dead
+WORLD
+05-12-2026 04:19 HKT
+HK temperatures to hit 28 degrees before cold front brings 8-degree drop next week
+NEWS
+04-12-2026 16:00 HKT
+Lead investigator recounts race against time in golden 48 hours to solve Abby Choi dismemberment murder
+NEWS
+17 hours ago
+Contact Us
+About Us
+Terms of Use
+Privacy Policy Statement
+Copyright Policy & License
+Ethics Statement
+|
+Subscriptions
+Print Advertising
+Digital Advertising
+Street Points
+Copyright © 2026 The Standard - A division of Sing Tao News Corporation Limited. All rights reserved.

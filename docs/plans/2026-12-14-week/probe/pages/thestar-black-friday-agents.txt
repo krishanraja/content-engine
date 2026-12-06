@@ -1,0 +1,241 @@
+
+ Who let AI agents buy things over Black Friday? Hardly anyone | The Star
+ × 
+ View 
+ Subscriptions
+ person
+ person
+ Profile
+ Change Password
+ Manage Logins
+ Subscription Info
+ Transactions
+ Billing Info
+ Manage For You
+ Bookmarks
+ Package & Pricing
+ FAQs
+ Log Out
+ Toggle navigation
+ Toggle navigation
+ StarPlus
+ News
+ Asean+
+ ESG
+ Business
+ Sport
+ Metro
+ Lifestyle
+ Food
+ Tech
+ Education
+ Opinion
+ Videos
+ Photos
+ StarPicks
+ Subscriptions
+ person
+ person
+ Profile
+ Change Password
+ Manage Logins
+ Subscription Info
+ Transactions
+ Billing Info
+ Manage For You
+ Bookmarks
+ Package & Pricing
+ FAQs
+ Log Out
+ Home
+ StarPlus
+ News
+ Latest
+ Nation
+ World
+ Environment
+ In Other Media
+ True or Not
+ Focus
+ Asean+
+ ESG
+ Business
+ News
+ Insight
+ Unit Trust
+ Exchange Rates
+ My Portfolio
+ Market Watch
+ Bursa Overview
+ Market Movers
+ Financial Results
+ Dividends
+ Bonus
+ IPO
+ Sport
+ Football
+ Golf
+ Badminton
+ Tennis
+ Motorsport
+ Athletics
+ Hockey
+ Other Sports
+ Say What
+ Metro
+ Metro News
+ Community Sports
+ Views
+ Lifestyle
+ Entertainment & Style
+ People & Living
+ Health & Family
+ Travel & Culture
+ Viewpoints
+ Food
+ Food News
+ Eating Out
+ Food for Thought
+ Kuali
+ Tech
+ Tech Thoughts
+ Education
+ News
+ Opinion
+ Columnists
+ Letters
+ Videos
+ Photos
+ StarPicks
+ More
+ Classifieds
+ Events
+ StarCherish.com
+ -
+ pts
+ chevron_right
+ info_outline
+ Stay signed in to save your points and redeem your rewards at Nexus
+ featured_seasonal_and_gifts
+ +0
+ × 
+ Your Rewards are Waiting!
+ Stay signed in to save the points you've earned.
+ Click on the points to redeem your rewards at Nexus before they expire. 
+ Login In Now 
+ Don't show this again 
+ AI
+ Who let AI agents buy things over Black Friday? Hardly anyone
+ By ELI TAN and KIM BHASIN
+ Wednesday, 02 Dec 2026
+ | 1:30 PM MYT
+ share
+ bookmark
+Related Stories
+ Aseanplus News
+ 10h ago
+Global AI buildout faces bottleneck as MLCC makers max out capacity into 2027 
+ Aseanplus News
+ 1d ago
+Chinese AI experts reject Anthropic and OpenAI calls to ‘pace’ frontier research 
+ Technology
+ 12h ago
+Italy urges firms to map encryption systems as AI, quantum threats grow 
+ From Black Friday to Cyber Monday, orders placed by agents using Link, which is a digital wallet built by Stripe, totalled only around US$20mil (RM83.12mil). — The New York Times
+SAN FRANCISCO: For months, tech companies have predicted that artificial intelligence (AI) agents would be the future of online shopping.
+Over the busiest shopping week of the year, that did not come to fruition.
+From Black Friday to Cyber Monday, orders placed by agents using Link, which is a digital wallet built by Stripe, totalled only around US$20mil (RM83.12mil). That is a negligible amount over the busiest shopping week of the year; last year, Stripe processed US$40bil (RM166.24bil) of payments during the same period.
+“The numbers speak for themselves,” said Brian Stempeck, a co-founder of Evertune, a startup that helps brands analyse what AI models and agents are saying about them. “The agentic growth is definitely disappointing.”
+Meta, Google, OpenAI and other tech companies have said that agents – which are AI bots that can use apps and software autonomously – will become the successors to chatbots. Meta recently unveiled a consumer agent called Muse, while OpenAI has introduced personal assistants called dots. These agents can book restaurant reservations, order movie tickets and send emails, all on a person’s behalf.
+But the lack of purchases from agents so far could spell trouble for companies like Meta, which is betting that transaction fees from online checkouts will be the main way Muse makes money. Muse is free to use and passed 10 million active users last month, but it is expensive for Meta to serve because of the computing power it needs from data centres.
+The market for shopping agents is small but growing, said Ernie Tedeschi, the head of economic research for Stripe. “This is a 3-month-old technology, and it’s still a pretty small slice of the business overall,” he said in an interview. “But consumers who use it seem to like it so far and seem to be coming back. We’ve been happy with the growth.”
+Stripe and Shopify declined to provide the number of total purchases that agents made in the last week. Tedeschi added that the US$20mil (RM83.12mil) of purchases using Link did not include some agentic transactions between companies, only consumers.
+Still, the data suggested that AI chatbots have become more important than ever for the overall shopping experience, like discovering and comparing items – just not the checkout. Shopify said that orders from “AI channels,” which include people who find products with an agent or chatbot but make the purchase themselves, were up 560% from the long Black Friday to Cyber Monday weekend a year ago.
+Agents face plenty of obstacles for shopping. Amazon blocked Muse after its release in September, as have banks like JPMorgan Chase. Some shoppers also have reservations about handing over their credit cards to AI agents at a time when the technology can go rogue, said Wendy Zajack, a marketing professor at Georgetown University.
+Zajack said agents reminded her of the early days of e-commerce, when Amazon upended mail-order catalogues and shopping malls. AI shopping tools have developed more quickly than their predecessors did, and consumers are struggling to keep up, she said.
+“We’re in the early, messy days of a new technology with a lot of power,” Zajack said. “Now we have to evolve all of our human thinking, our technical thinking and our financial thinking to support it.”
+Privacy is a concern as AI agents require people’s personal data and trust. Only about seven per cent of Americans said they would trust an AI to complete online transactions, according to a recent survey from PwC.
+“That’s the tension at the heart of this: How much control are people willing to give up for the convenience?” said Deborah Weinswig, the CEO and founder of Coresight Research, a retail research firm.
+Many people just don’t see shopping as something that needs to be automated, said Bryan MacDonald, a marketing director for PB&J, a marketing agency that works with e-commerce companies. Across PB&J’s more than 100 clients, agentic purchases accounted for almost none of the transactions over the Black Friday weekend, he said, even though traffic from AI apps was up 51% from a year ago.
+“There’s a narrative that AI agents can solve shopping, but it’s not really a problem to be solved,” he said. “Consumers love shopping.”
+Among the small cohort of people who use agents, shopping did become more popular. Black Friday was Stripe’s busiest day ever for agentic shopping, up 36% from the previous high, and 40% of those shoppers bought something with an agent for the first time, the company said.
+Muse has so far dominated, accounting for 48% of orders placed by agents in November, according to data from Forter, a digital commerce startup that tracks agentic purchases. Elon Musk’s Grok accounted for 22%, while ChatGPT was 20%.
+(The New York Times has sued OpenAI, claiming copyright infringement of news content related to AI systems. The company has denied those claims.)
+On a recent call with investors, Mark Zuckerberg, Meta’s CEO, said that the average Muse purchase was more than US$200 (RM831), many for flights or event tickets. Shopify said that electronics and home goods were the most popular items ordered through AI channels over the weekend. Muse has a partnership with Stripe and ran a promotion over the Black Friday weekend to pay users US$25 (RM103.90) after their first US$100 (RM415) purchase. – ©2026 The New York Times Company
+This article originally appeared in The New York Times.
+ Related stories:
+US judge bars lawyers from using AI in her courtroom
+Who picked this gift? My AI holiday shopper
+Signal blocks screenshots to stop AI agents reading chats
+ Follow us on our official WhatsApp channel for breaking news alerts and key updates!
+ Topic:
+ AI
+ Technology
+ e-Commerce
+ Report a mistake
+ What is the issue about?
+ Spelling and grammatical
+ error
+ Factually incorrect
+ Story is irrelevant
+ This field is mandatory.
+ Please provide details of the report.
+ Email (optional)
+ Please enter valid email.
+ Report issue
+ Cancel
+Invalid captcha response. Please re-try again.
+Thank you for your report!
+Related News
+ Aseanplus News
+ 10h ago
+Global AI buildout faces bottleneck as MLCC makers max out capacity into 2027 
+ Aseanplus News
+ 1d ago
+Chinese AI experts reject Anthropic and OpenAI calls to ‘pace’ frontier research 
+ Technology
+ 12h ago
+Italy urges firms to map encryption systems as AI, quantum threats grow 
+ ×
+ StarPicks
+ Bridging Malaysia’s digital divide: Digital Ministry empowers communities from Bario to Sentul
+Trending in Tech
+Air Pollutant Index
+Note: API is calculated based on 24hr running average of the most dominant parameter.
+Highest API Readings
+Select State and Location to view the latest API reading
+Select Location
+Source: Department of Environment, Malaysia
+Others Also Read
+ Load more 
+ Subscriptions
+ The Star Digital Access
+ Newsstand
+ Advertising
+ Our Rate Card
+ Classifieds
+ Company Info
+ About Us
+ Job Opportunities
+ Investor Relations
+ Help
+ Contact Us
+ FAQs
+ Policies
+ Privacy Statement
+ Terms & Conditions
+Copyright © 1995-
+ Star Media Group Berhad [197101000523 (10894-D)]
+Best viewed on Chrome browsers.
+ Home
+ For You
+ Bookmark
+ Audio
+ Search
+Download now!
+We would love to keep you posted on the latest promotion. Kindly fill the form below
+Skip
+Disclaimer: by clicking the Submit button, it is deemed that you consent to the rules and terms set forth in the Privacy Policy as well as Terms and Conditions set forth by this site.
+Thank you for downloading.
+We hope you enjoy this feature!Didn't work? Try downloading again.
+

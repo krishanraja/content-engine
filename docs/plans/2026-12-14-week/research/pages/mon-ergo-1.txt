@@ -1,0 +1,12 @@
+URL: https://www.aboutamazon.com/amazon-ergo
+Outlet: Amazon (primary). Date: December 01, 2026
+Headline: Introducing Amazon Ergo: A fast, cost-effective open-weights model
+Verbatim excerpts:
+"Today we are introducing Amazon Ergo, an agentic reasoning model built for real-world work."
+"We're also excited to be releasing Ergo as a fully open-weights model."
+"Customers have told us that open-weights put them in control of their AI"
+"It ranks first among U.S. open-weights models on all seven coding benchmarks we report"
+"Ergo is also faster and cheaper per task."
+"On AI SWE, it averages 14.3 minutes and $1.41 per task: 50% faster than Kimi K3.1 Pro, at about 10% lower cost."
+"Ergo can carry out long, multi-step tasks autonomously"
+Note: the page gives no per-token price. Axios lead (https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model) returned HTTP 403.

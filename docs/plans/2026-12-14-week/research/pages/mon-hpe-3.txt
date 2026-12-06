@@ -1,0 +1,9 @@
+URL: https://www.constellationr.com/insights/news/hpe-q4-shines-ai-infrastructure-spurs-upgrade-cycle
+Outlet: Constellation Research. Date: November 23, 2026. Author: Larry Dignan
+Headline: HPE Q4 shines as AI infrastructure spurs upgrade cycle
+Verbatim excerpts:
+"on revenue of $15.5 billion, up 50% from a year ago" (note: conflicts with the $14.5 billion in HPE's release; treat as a typo)
+"Server revenue in the fourth quarter was $8.8 billion, up 94.7% from a year ago."
+"Cloud and AI revenue in the fourth quarter was $11.3 billion, up 68.6% from a year ago."
+"AI is no longer a single workload hosted in centralized cloud environments."
+"For fiscal 2027, HPE projected revenue growth of 27% to 35%"

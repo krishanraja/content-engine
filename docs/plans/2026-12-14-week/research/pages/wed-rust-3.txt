@@ -1,0 +1,10 @@
+URL: https://letsdatascience.com/news/anthropic-migrates-messages-api-to-rust-using-claude-agents-17458b62
+Title: Anthropic Migrates Messages API to Rust Using Claude Agents
+Author: LDS Team. Date: November 25, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"the Rust version uses about 70% less CPU per request and cuts median time to first token by about 20%."
+"API traffic grew roughly 1,800 times from early 2024 to fall 2026, according to Anthropic."
+"cut CPU use by about 8% to 10%."
+"By May 2026, Claude was writing more than 80% of the code Anthropic merged."
+"The Rust API passed about 98% of its tests in April" yet "only about a quarter of inputs matched Python on production traffic."
+"Anthropic notes that 20 binary options produce over a million combinations."

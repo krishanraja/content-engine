@@ -1,0 +1,13 @@
+URL: https://www.anthropic.com/research/wellbeing-ai-use
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Title:** Wellbeing and AI use: a study of 2,000 Claude users
+**Date:** Dec 2, 2026
+
+"we ran a paid observational study of around 2,000 Claude users"
+"How much people used Claude.ai had no discernible link with their wellbeing"
+"we created a self-reported measure of intentionality, or how deliberate someone's AI use is"
+"Seventy-three percent of people scored 3.5 or higher out of 5 on our AI intentionality measure."
+"This is an observational study, so we can't say whether AI use affects wellbeing"
+
+Note: no Economic Index report from late November 2026 was found; this is the Anthropic page using "intentional" use. The lead (rakeshgohel.substack.com) returned HTTP 403.

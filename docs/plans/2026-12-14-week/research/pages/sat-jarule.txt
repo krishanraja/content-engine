@@ -1,0 +1,7 @@
+Source: https://finance.yahoo.com/video/ja-rules-ai-plan-squeeze-120000161.html (Yahoo Finance video, Brian Sozzi, 26 Nov 2026)
+Found via: https://www.complex.com/music/a/will-lavin/ja-rule-ai-music-support-remake-old-album (Complex, 28 Nov 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "Ja Rule's AI plan: Squeeze new revenue from old albums"
+"I'm thinking about repurposing like one of my whole albums like that and just put it out as a '70s vibe."
+"To me, it's no different as me giving it to a singer to sing it."
+DROPPED: the primary is dated 26 Nov, before the 28 Nov window; the plan is an intention, not a result.

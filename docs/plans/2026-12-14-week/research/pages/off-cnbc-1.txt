@@ -1,0 +1,13 @@
+URL: https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: "AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth"
+Author: Annie Palmer. Published Fri, Nov 27 2026 10:27 AM EST
+
+Exact quotes:
+"About 17 hours later, she got a notification from her Muse agent," "saying AutoZone canceled her order due to an unspecified error."
+"Honestly, the most reliable path now is you ordering on Amazon yourself," (Muse)
+"It suggested a product marked 75% off from" "Crazy Hobby Supply," "a retailer she'd never heard of and that didn't appear to have any reviews, she said."
+"Roughly a quarter of Muse's 10 million users are shopping online via an AI agent with an average spend of $200 per order,"
+"AI agents booked only 504 rides and Uber Eats orders during its busiest week in October."
+"agentic purchases making up just 0.4% of global e-commerce transactions and 0.2% of value"
+DoorDash "has recorded only "several hundred" agent orders so far."

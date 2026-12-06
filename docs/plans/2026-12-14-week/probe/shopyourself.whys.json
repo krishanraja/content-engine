@@ -1,0 +1,52 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Meta's Muse agent tell its user to order her wipers on Amazon herself?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why could Muse not place the Amazon order for her?",
+     "answer": "Amazon blocked Muse from shopping on its site in September, soon after Muse was released. So when the AutoZone order failed, the shop Muse called most reliable was one it could not buy from itself.",
+     "evidence": [
+       {"url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html", "domain": "cnbc.com", "date": "2026-11-27", "quote": "In September, the company also blocked Meta's Muse from shopping on its platform, saying it never agreed to participate in the program."},
+       {"url": "https://thestar.com.my/tech/tech-news/2026/12/02/who-let-ai-agents-buy-things-over-black-friday-hardly-anyone", "domain": "thestar.com.my", "date": "2026-12-02", "quote": "Amazon blocked Muse after its release in September, as have banks like JPMorgan Chase."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Neither source says Muse gave the Amazon advice because of the block; that link is read from the two facts side by side. Why the AutoZone order failed is not explained: CNBC records only that AutoZone canceled it \"due to an unspecified error\". The screenshot itself on X did not load."},
+     "mechanism_type": "access rule",
+     "stop": null},
+    {"n": 2,
+     "question": "Why did Amazon block Muse?",
+     "answer": "Amazon said it never agreed to take part. Its chief executive, Andy Jassy, has said Amazon expects to work with outside agents over time, but only with the right value exchange between agent and retailer. The block is about a missing deal, as Amazon tells it.",
+     "evidence": [
+       {"url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html", "domain": "cnbc.com", "date": "2026-11-27", "quote": "Amazon CEO Andy Jassy has said the company expects \"over time, to partner with third-party agents,\" but that any partnerships will require the right \"value exchange\" between agents and retailers."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Only CNBC gives a reason; The Star reports the block with no reason, and no Amazon statement is linked. Skyfire's chief executive offers another reason, user experience, but as his own guess: \"At the scale [Amazon] operates in, I would think they need it to be much more aligned with their existing processes\". Searched: the two story sources and the primary records they link."},
+     "mechanism_type": "contract",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does an agreement change whether an agent can buy?",
+     "answer": "Where a retailer has agreed, it runs the checkout. Walmart's deal with Muse sends the shopping list into Walmart's own gateway, Walmart does the shopping, and the customer signs in, sets limits and pays with a card saved in a Walmart account. Retailers without a deal say they cannot tell who is behind an agent.",
+     "evidence": [
+       {"url": "https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse", "domain": "corporate.walmart.com", "date": "2026-11-24", "quote": "Instead of searching for each item yourself, Muse connects to the Walmart Agent Gateway, where it passes your shopping list to Walmart. Walmart then does the shopping, finding products that match your request."},
+       {"url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html", "domain": "cnbc.com", "date": "2026-11-27", "quote": "We want to know who the end user is, and we want to know it's a real human,"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Walmart's page describes its own route and says nothing about Amazon; the verification quote is Skyfire relaying what merchants told it, not Amazon. No source says Amazon would let Muse in through a gateway like Walmart's."},
+     "mechanism_type": "the checkout and the customer account",
+     "stop": null},
+    {"n": 4,
+     "question": "Why would Amazon want a value exchange before letting agents check out, and what would it be?",
+     "answer": "Nothing read says what Amazon would ask for. The Star reports Meta's side: it expects checkout transaction fees to be how Muse makes money. What Amazon wants in return is not on the record.",
+     "evidence": [
+       {"url": "https://thestar.com.my/tech/tech-news/2026/12/02/who-let-ai-agents-buy-things-over-black-friday-hardly-anyone", "domain": "thestar.com.my", "date": "2026-12-02", "quote": "Meta, which is betting that transaction fees from online checkouts will be the main way Muse makes money."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; searched the two story sources and the Walmart announcement"},
+     "mechanism_type": "the money",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The agent sent its user back to shop by hand because the biggest shop it named had shut it out, and Amazon's stated reason is that it never agreed. Where a retailer has agreed, as Walmart did, the retailer keeps the checkout, the account and the card. What Amazon would want in exchange is not on the record.",
+    "open_question": "If an agent can only buy where the shop has agreed to it, who is the agent really working for?"
+  }
+}

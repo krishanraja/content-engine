@@ -1,11 +1,11 @@
 {
  "week_start": "2026-12-14",
- "gathered_at": "2026-12-02T07:58:53Z",
+ "gathered_at": "2026-12-05T22:39:41Z",
  "how": "Read-only gather (board_feed.py). Write ideas.json from series[].pool and inspiration (routed, liked, fresh, corpora, creators) and his feedback cues (cues), his ideas first, each with source_kind, why_here, beats and style (config/styles.json); every must_cover id is in some idea's covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; build with --ideas --queue --combine.",
  "counts": {
   "his": 0,
-  "inspo": 2,
-  "engine": 14
+  "inspo": 20,
+  "engine": 73
  },
  "empty": [
   {
@@ -17,6 +17,36 @@
   {
    "slug": "follow_the_money",
    "pool": [
+    {
+     "id": "ef40b9c6-da95-4b0f-987c-194ab139b799",
+     "idea": "HPE Hybrid Cloud biz burns through quarterly AI budget in a month",
+     "thesis": "Joins growing list of megacorps including Uber, Walmart, and others learning about tokenomics",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+     "created_at": "2026-12-04T11:30:30.932425+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "3248ff5c-21f9-4e3f-b748-507ca0eb1f9e",
+     "idea": "The AI-content economy just split into two markets with opposite prices, one paying out per word learned and the other paying out per view watched, and the view-based one is already crashing",
+     "thesis": "Bartz v. Anthropic set a court-tested floor of roughly 2,203 dollars per book for AI training consent, paid the week of 23 November 2026, and Sonilo is paying Symphonic's opted-in artists a licence fee plus revenue share on the same consent logic. In the other market, where AI content is generated to be watched rather than trained on, Chinese AI comic drama payouts fell almost 90 percent to 5 to 10 yuan per 10,000 views in the same window, and iQIYI's AI short dramas topped the market while total revenue fell 10 percent. Training consent is pricing up because supply of trainable human work is fixed and finite; viewing attention is pricing down because AI content supply is infinite and platforms cannot monetise attention as fast as output floods in. This is falsifiable: if any AI-training licence deal signed in Q1 2027 prices below the Bartz per-work floor, or if any AI-content view-payout rate rises rather than falls over the next 90 days, the split collapses.",
+     "lane_slot": "follow_the_money",
+     "source_type": "synthesis_hypothesis",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://controlcenter.krishraja.com/?tab=intel",
+     "created_at": "2026-12-02T17:00:35.788524+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "38f3f800-10bf-4240-9bc9-3aaf973945ce",
      "idea": "Authors are now being paid a specific, disclosed number for what an AI learned from their book, and that number is about to become the opening bid in every other creative-training negotiation happening right now",
@@ -46,13 +76,118 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "914f6956-bd1b-49e9-bb81-8f3d7f0fbae2",
+     "idea": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor",
+     "thesis": "Qwen has released Qwen4-35B-A3B, an open language model with image processing that uses the flagship Qwen4-Max architecture with only 3 billion of its 35 billion param...",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/",
+     "created_at": "2026-12-04T11:30:30.932425+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "e40c3b9f-60b7-46af-b28c-a58b51b5748e",
+     "idea": "Nvidia says more than 200k GPUs to be deployed at AI sites in Israel by 2030",
+     "thesis": null,
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.reuters.com/world/middle-east/nvidia-says-more-than-200000-gpus-be-deployed-ai-sites-israel-by-2030-2026-11-30/",
+     "created_at": "2026-12-03T11:30:29.197933+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "56f2be2b-1baa-46af-a4e7-3808c2bf110e",
+     "idea": "Payouts for Chinese AI-made comic dramas fell almost 90% to CNY5 to CNY10 per 10,000 views as platforms flooded with cheap AI series switched to paying for watch time (Yicai Global, 16 Nov 2026)",
+     "thesis": "A near 90% collapse in per-view payouts for AI-made comic dramas shows what happens when generative AI slashes content production costs faster than platforms can monetize attention: oversupply crashes creator economics even as output volume surges, a preview of margin compression coming to other AI-flooded content markets.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:36:51.537195+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "33973411-6c8f-4d2f-b2e6-e03f4b567501",
+     "idea": "MEOMURU's Suno-made song won SBS Inkigayo but is not registered with KOMCA, so no lyricist or composer royalties flow through KOMCA (TopStarNews 27 Nov; AFP 1 Dec 2026)",
+     "thesis": "An AI-generated song (made with Suno) won a major South Korean music show, but because it isn't registered with KOMCA, no lyricist or composer royalties are being paid out, exposing a real gap in how copyright and royalty systems are built for human authorship and are unprepared for AI-generated hits.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T08:29:05.559111+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "8c612e68-001a-43c0-9a16-59ef038a1aac",
+     "idea": "The Sandbox Studio, Animoca's AI-native multiplayer game creation platform, lets creators keep all revenue until 31 Dec 2026, then 70% of in-game purchases (PocketGamer.biz, 1 Dec 2026)",
+     "thesis": "Animoca's Sandbox Studio is using a temporary 100%-revenue incentive to bootstrap creator adoption of its AI-native multiplayer game platform before shifting to a standard 70% creator-share model in 2027, signaling how Web3 gaming platforms are competing for creators amid AI-assisted content creation tools.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T08:29:00.035471+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "66ccefa3-6734-4930-8918-397820ff5c53",
+     "idea": "Apple's Siri news programme starts with about 25 publishers paid from a shared revenue pool (TechCrunch, 30 Nov 2026)",
+     "thesis": "Apple's move to pay roughly 25 publishers from a shared pool for a Siri news feature signals how AI assistants are starting to formalize content licensing deals, offering a glimpse into the economics big tech will use to compensate publishers as AI-mediated news consumption grows.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T08:28:51.28612+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
-   "mandate": "Work out where the money moves and who ends up better or worse off, one Why at a time. That is the standing question and it leads every piece. THE LADDER: Why 1 asks who pays, and why the price moved. Each Why is answered from evidence on two domains, a filing, a contract, a pricing page, a royalty split, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. The channel covers the whole money system, from any side of the invoice: what a business can charge for AI-powered work, what AI actually costs to run and whether it pays back, how the labs themselves make money, and when it is worth owning the thing rather than renting it. A piece that traces one chain end to end is the best version of this channel. THE READER is anyone standing at the invoice, on either side of it: the leader of a five to fifty million pound business who has just seen the renewal quote, the operator setting a price for work a model now does, and the founder deciding whether to build the thing or keep renting it. SUBJECTS are giants, and after that whoever leaves the best paper trail. Product surfaces are evidence for the money question and are never a follow.the.money subject in their own right. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would go and change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. NAMING: name whoever the number came from. A public decision by a named executive is fair game; their character is not. THE LANDING: what the ladder shows about who ends up better or worse off, and the strongest version names something already fixed that has not yet shown up in the price (a lease, a depreciation schedule, a liability cap), then hands the reader one open question. Never a forecast, a date to check, odds or a confidence number. Diagram language: the money map, where the dollars enter and where they leave, one rung at a time. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own accounts, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. THE BEAT: who gets paid when AI helps make creative work, in music, film and TV, games, art and design, theatre, media and creator tech: the money behind the hit, the royalty, the licence and the tool. Not governance, regulation, security or data breaches."
+   "mandate": "Work out where the money moves and who ends up better or worse off, one Why at a time. That is the standing question and it leads every piece. THE LADDER: Why 1 asks who pays, and why the price moved. Each Why is answered from evidence on two domains, a filing, a contract, a pricing page, a royalty split, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. The channel covers the whole money system, from any side of the invoice: what a business can charge for AI-powered work, what AI actually costs to run and whether it pays back, how the labs themselves make money, and when it is worth owning the thing rather than renting it. A piece that traces one chain end to end is the best version of this channel. THE READER is anyone standing at the invoice, on either side of it: the leader of a five to fifty million pound business who has just seen the renewal quote, the operator setting a price for work a model now does, and the founder deciding whether to build the thing or keep renting it. SUBJECTS are giants, and after that whoever leaves the best paper trail. Product surfaces are evidence for the money question and are never a follow.the.money subject in their own right. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would go and change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. NAMING: name whoever the number came from. A public decision by a named executive is fair game; their character is not. THE LANDING: what the ladder shows about who ends up better or worse off, and the strongest version names something already fixed that has not yet shown up in the price (a lease, a depreciation schedule, a liability cap), then hands the reader one open question. Never a forecast, a date to check, odds or a confidence number. Diagram language: the money map, where the dollars enter and where they leave, one rung at a time. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own accounts, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. THE BEAT: who pays, who gets paid and what it costs as AI moves through the economy and through any business, written for business leaders broadly: the money behind the move, the price, the margin and the deal."
   },
   {
    "slug": "under_the_hood",
    "pool": [
+    {
+     "id": "7ded9b72-c46f-4de7-a573-164e572652a1",
+     "idea": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+     "thesis": null,
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://huggingface.co/blog/qwen4",
+     "created_at": "2026-12-04T11:30:30.932425+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "bb6c83ee-e0dd-41cd-8b29-6ecb2f261db1",
      "idea": "Clay helps sales teams win with Codex and ChatGPT",
@@ -82,9 +217,129 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "f8d451d2-ba29-4a96-9942-2eedfe90e8ba",
+     "idea": "Qwen4-35B-A3B",
+     "thesis": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "created_at": "2026-12-04T11:30:30.932425+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "620f6180-8933-46c0-8638-dd34a50c74e3",
+     "idea": "Gemini 4 Live and Gemini 4 Live Translate",
+     "thesis": null,
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+     "created_at": "2026-12-03T11:30:29.197933+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "5872237d-c32c-47e1-a692-d2b7bdaab3b2",
+     "idea": "Anthropic rewrote its own API from Python to Rust with Claude in a week, then spent longer checking it than writing it",
+     "thesis": "The core claim behind every 'AI writes code 10x faster' pitch quietly falls apart in Anthropic's own case study: Claude wrote the new Rust version of the Messages API in about a week and passed 98% of tests, but only about a quarter of live-traffic inputs matched the old system's output, and verifying the rewrite became the harder, slower problem. This is named, dated, first-party evidence against the shipping-speed narrative, from the company with the most reason to want it to be true.",
+     "lane_slot": "under_the_hood",
+     "source_type": "inspiration_sweep",
+     "source_kind": "inspo",
+     "his_via": null,
+     "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
+     "created_at": "2026-12-05T11:01:48.381063+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "6714c7ee-915b-42e3-82cb-5cf72519f7ec",
+     "idea": "Neon's poster for Luca Guadagnino's OpenAI film Artificial looks like AI slop but was hand-painted by artist Mike Thompson with Gravillis Inc, deliberate AI-style errors included (World of Reel, 19 Nov 2026)",
+     "thesis": "A hand-painted poster deliberately mimicking AI-generated 'slop' aesthetics for a film about OpenAI is a sharp commentary on how AI visual tropes have become a recognizable style to parody, even by traditional craftspeople.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:09.257426+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "e0728d88-d0a3-411d-a5af-f8ee13de7e45",
+     "idea": "Krea launched Krea Motion, a motion graphics editor that writes each scene as code instead of generating video frames, so type and numbers do not drift (VP Land, 28 Nov 2026)",
+     "thesis": "Krea Motion's code-based approach to motion graphics solves a core reliability problem with AI video generation, text and numbers drifting across frames, by treating scenes as editable code rather than pixel outputs, which could make AI tools viable for precision-dependent design work like data visualization and branded graphics.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:04.974311+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "b6260355-e345-4b5c-901f-d4db53ad2b1b",
+     "idea": "Daily News, a SOAR AI Studio platform, runs an AI-written local paper for Champaign-Urbana drafted from public records with no dedicated editor; editors can take over a town from 299 dollars a month (The Daily Illini, 26 Nov 2026)",
+     "thesis": "AI-generated local news at $299/month shows how automation is lowering the cost floor for 'news deserts,' raising real questions about whether unedited, public-records-based journalism can be trusted or sustained without human oversight.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:00.455358+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "637a942d-9f44-47f9-8c77-89a42fcf760e",
+     "idea": "Intelliflicks Studios rebuilt every still of its generative AI feature Maharaja in Denims three times as the models improved, pushing the budget past 500,000 dollars, for an April 2027 release (Variety, 25 Nov 2026)",
+     "thesis": "The making of 'Maharaja in Denims' shows the real cost curve of generative AI filmmaking isn't the initial generation but the repeated rework as models rapidly improve, undercutting the narrative that AI production is cheap or fast.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:36:56.131201+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "5ac3a857-22e5-40d3-8337-c76dd22c7aa0",
+     "idea": "Press Gazette becomes the first verified human-made news outlet through Made By Humans, a joint venture that scans articles and photos before publication (Press Gazette, 24 Nov 2026)",
+     "thesis": "As AI-generated content floods the media landscape, a verification standard that certifies articles and photos as human-made could become a trust signal for publishers and a differentiator for readers and advertisers seeking authenticity.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T08:29:18.624552+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
-   "mandate": "Work out what actually goes together, and why this one worked, one Why at a time. Take a shipped thing apart to show what is really in it. THE LADDER: Why 1 asks how it is built, and what broke. Each Why is answered from evidence on two domains, a changelog, the docs, a pricing page, a release note, an error state, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. THE STANDING QUESTION, and the one the opening artifact asks the reader: what would you build differently having seen inside this? Second question, and it decides the harder cases: does this make its user sharper, or dependent? SUBJECTS: the stack and the surface together. Which pieces go together and which quietly do not; the architectures behind builds that are working and the reason they are; what actually ships against what was demoed; and the gap between what a keynote claimed and what a normal account can reach on day one. Big-company launches first, because the distribution makes the stakes legible; after that, whoever leaves the best paper trail. THE READER is choosing what to build or buy: someone with a team, a budget and a decision in front of them about which pieces to put together. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change what they build or buy, it is under.the.hood. If they would change a price, a budget or a contract, it is follow.the.money. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. Diagram language: the mechanism diagram, with Real or Theatre as the annotation on the evidence it judges. THE LANDING: what is really inside, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number. CADENCE: standing subchannel with no fixed day. It publishes when a subject earns it. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own builds, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. A product that must be bought, installed and run to be inspected fails this gate; a product whose changelog, docs and pricing page are public passes it. TIMESTAMP EVERYTHING: pricing pages and changelogs change, so archive the surface before recording or the piece rots in a week. NO PREACHING: no closing moral, no lesson for leaders, no sentence telling the reader what to conclude. The conclusion is the reader's to reach. THE BEAT: one creative tool or one finished work taken apart, a song, a film, a game, a design or a creator's channel, to show how AI was used to make it and what that changed. Not governance, regulation, security or data breaches."
+   "mandate": "Work out what actually goes together, and why this one worked, one Why at a time. Take a shipped thing apart to show what is really in it. THE LADDER: Why 1 asks how it is built, and what broke. Each Why is answered from evidence on two domains, a changelog, the docs, a pricing page, a release note, an error state, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. THE STANDING QUESTION, and the one the opening artifact asks the reader: what would you build differently having seen inside this? Second question, and it decides the harder cases: does this make its user sharper, or dependent? SUBJECTS: the stack and the surface together. Which pieces go together and which quietly do not; the architectures behind builds that are working and the reason they are; what actually ships against what was demoed; and the gap between what a keynote claimed and what a normal account can reach on day one. Big-company launches first, because the distribution makes the stakes legible; after that, whoever leaves the best paper trail. THE READER is choosing what to build or buy: someone with a team, a budget and a decision in front of them about which pieces to put together. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change what they build or buy, it is under.the.hood. If they would change a price, a budget or a contract, it is follow.the.money. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. Diagram language: the mechanism diagram, with Real or Theatre as the annotation on the evidence it judges. THE LANDING: what is really inside, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number. CADENCE: standing subchannel with no fixed day. It publishes when a subject earns it. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own builds, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. A product that must be bought, installed and run to be inspected fails this gate; a product whose changelog, docs and pricing page are public passes it. TIMESTAMP EVERYTHING: pricing pages and changelogs change, so archive the surface before recording or the piece rots in a week. NO PREACHING: no closing moral, no lesson for leaders, no sentence telling the reader what to conclude. The conclusion is the reader's to reach. THE BEAT: one AI tool, model or finished piece of work taken apart, in any business or creative field, to show business leaders broadly how AI was used to make it and what that changed."
   },
   {
    "slug": "mind_the_gap",
@@ -118,12 +373,117 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "087ad04d-aad1-4560-b51f-c1f21ccfedf1",
+     "idea": "Anthropic's study of about 2,000 Claude users, published 2 December 2026, found how much people used Claude had no discernible link with their wellbeing, while deliberate use did.",
+     "thesis": "A study of Claude users found that wellbeing isn't tied to how much AI people use, but to how deliberately they use it, challenging the assumption that reducing AI usage is the key to protecting mental health.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-05T20:58:49.317708+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "3e7709a3-5a88-4419-93de-27c2d5861bee",
+     "idea": "Beatline Sports runs AI-hosted podcasts for every team in eight leagues, more than 300 episodes a day, for about 5 cents a day, with no ads and little audience (Awful Announcing, 16 Nov 2026)",
+     "thesis": "Beatline Sports shows how cheap generative AI makes near-infinite content production (300+ daily episodes across every team in eight leagues for pennies) economically trivial, raising the question of whether audience and value creation can still scale alongside output when nobody is listening.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:23.041011+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "9df89d58-facc-4a0c-b22e-ea92131144fd",
+     "idea": "Bona Film Group's Sanxingdui: Future Past, billed as China's first fully AI-generated feature, grossed RMB1.88m in five weeks against a stated cost of more than RMB10m (Filmbunch, 28 Nov 2026)",
+     "thesis": "China's first fully AI-generated feature film grossing less than 20% of its production cost in five weeks is an early, concrete data point on whether AI-generated films can find a paying audience, challenging hype around generative AI replacing traditional filmmaking economics.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:18.819431+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "4f5bead2-0776-4012-9599-987d1ac2669b",
+     "idea": "A Media Partners Asia report finds 75% of new microdrama listings outside China are AI-made, while in China nine in ten 2026 titles are AI-made but bring in 20% of revenue (Vertical Charts, 27 Nov 2026)",
+     "thesis": "AI is rapidly taking over microdrama production volume both in and outside China, but the revenue data shows a gap between output and audience payoff, especially in China where 90% of titles are AI-made yet generate only 20% of revenue, suggesting quality or engagement limits to AI content at scale.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T10:37:14.222241+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "bf3f60f0-dd37-4558-8352-ead945899989",
+     "idea": "GTA VI made an estimated 3.79 billion dollars on day one while Take-Two says generative AI had zero part in it, as half of new Steam games disclose AI (PocketGamer.biz 23 Nov; RNZ 27 Nov 2026)",
+     "thesis": "GTA VI's blockbuster day-one haul with Take-Two explicitly denying any generative AI involvement stands in sharp contrast to the gaming industry's broader trend, where roughly half of new Steam releases now disclose AI use, highlighting a growing divide between AAA studios distancing themselves from AI hype and indie developers embracing it.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-02T08:29:26.871301+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7",
+     "idea": "A new model helps AI and humans team up effectively",
+     "thesis": "MIT researchers developed a system that determines when AI assistance is likely to help or hurt human performance, and offers guidance to improve collaboration.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+     "created_at": "2026-11-30T11:30:30.296602+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
-   "mandate": "Notice the pattern, and trace why it is there, one Why at a time. Take a shift that is visible across several threads and resolve it into one observation the reader has half-noticed and never named. THE LADDER: Why 1 asks where the claim and the reality part. Each Why is answered from evidence on two domains, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. When the evidence splits, follow the better-evidenced branch and park the other; when a Why lands on a person, ask how it made sense to them, never who is to blame; when a Why leaves the subject, stop and name who owns that question. The gap is any of three, and the piece says which one it is working: between what is claimed and what is actually happening; between what people believe and what the evidence shows; or no gap at all, just a pattern worth naming and what it shows. SEVERAL THREADS, ONE SPINE. A piece may and should draw on several subjects, shifts or themes. What it may not do is survey them: they resolve into one ladder with one spine, or it is a roundup. Covers thinking, usage, habit, technology and application; public decisions and what they say about the wider picture; historical shifts; and the human stories underneath the technology. The question the opening artifact asks the reader: what is the pattern here, and why is it there? THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change how they think or what they expect, it is mind.the.gap. If they would change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. The question decides, never the surface. Diagram language: two columns, belief against evidence, and the pattern timeline. Register is human, observant and connected to the real world. Strongest subjects invert a well-covered story rather than restating it. THE LANDING: the pattern, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number, and never what is coming next. HARD RULE, and the one that overrides every other instruction in this mandate: no preaching. No closing moral, no lesson for leaders, no sentence telling the reader what to conclude or become. The not-us gate applies here too: the subject is never Krish, mind/make, CTRL or his own operating loop, however available the material. THE BEAT: the gap between what makers, performers and creators are promised about AI and what the record shows, in their earnings, their audiences and their work. Not governance, regulation, security or data breaches."
+   "mandate": "Notice the pattern, and trace why it is there, one Why at a time. Take a shift that is visible across several threads and resolve it into one observation the reader has half-noticed and never named. THE LADDER: Why 1 asks where the claim and the reality part. Each Why is answered from evidence on two domains, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. When the evidence splits, follow the better-evidenced branch and park the other; when a Why lands on a person, ask how it made sense to them, never who is to blame; when a Why leaves the subject, stop and name who owns that question. The gap is any of three, and the piece says which one it is working: between what is claimed and what is actually happening; between what people believe and what the evidence shows; or no gap at all, just a pattern worth naming and what it shows. SEVERAL THREADS, ONE SPINE. A piece may and should draw on several subjects, shifts or themes. What it may not do is survey them: they resolve into one ladder with one spine, or it is a roundup. Covers thinking, usage, habit, technology and application; public decisions and what they say about the wider picture; historical shifts; and the human stories underneath the technology. The question the opening artifact asks the reader: what is the pattern here, and why is it there? THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change how they think or what they expect, it is mind.the.gap. If they would change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. The question decides, never the surface. Diagram language: two columns, belief against evidence, and the pattern timeline. Register is human, observant and connected to the real world. Strongest subjects invert a well-covered story rather than restating it. THE LANDING: the pattern, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number, and never what is coming next. HARD RULE, and the one that overrides every other instruction in this mandate: no preaching. No closing moral, no lesson for leaders, no sentence telling the reader what to conclude or become. The not-us gate applies here too: the subject is never Krish, mind/make, CTRL or his own operating loop, however available the material. THE BEAT: the gap between what business leaders, the people who work for them and the makers they buy from are promised about AI and what the record shows, in their costs, their earnings, their customers and their work."
   }
  ],
  "unassigned": [
+  {
+   "id": "94677870-ec6b-45cf-b142-51b1bd261fe3",
+   "idea": "Every AI-music platform enforcement action this month claims it is about consent, but none of them can actually tell a licensed AI track from an unlicensed one, which means the real toll gate is volume, not permission",
+   "thesis": "Tidal's 9 December policy deletes AI tracks outright based on a 43 percent AI-submission rate, BumaStemra is suing YourNeuroTune for marketing AI music as a licensing substitute, and Tencent's chairman credits falling AI-stream share partly to its own catalogue controls and enforcement, not listener taste. None of these three actions is shown to distinguish a Sonilo-style opted-in, licensed AI track from a fully unlicensed one; the filters are content-based (is this AI-made) not consent-based (was this AI trained with permission). That means an opted-in artist under a deal like Sonilo's gets caught in the same net as an uncompensated scrape, because no platform has shipped a mechanism to verify licence status at the point of enforcement. This is falsifiable: if Tidal, Tencent, or any DSP publishes a differentiated rejection rate for licensed versus unlicensed AI content within 90 days, the claim is wrong.",
+   "lane_slot": null,
+   "source_type": "synthesis_hypothesis",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://controlcenter.krishraja.com/?tab=intel",
+   "created_at": "2026-12-02T17:00:37.006471+00:00",
+   "score": 7,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
   {
    "id": "105b5b93-4eb3-40a8-9249-a5eca5b666ff",
    "idea": "NVIDIA's board had to name an interim CEO and start a successor search the moment Jensen Huang left, which is the real price tag on 33 years and 60 direct reports with no named No. 2",
@@ -135,6 +495,21 @@
    "source_url": "https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-people-up-to-the-fragility-of-the-ai-industry/5312215",
    "created_at": "2026-11-30T11:30:30.296602+00:00",
    "score": 7,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b9be5ef5-8a17-45fc-8307-a1b8f5160076",
+   "idea": "Amazon joins AI price wars with cheaper open-weight model and chip",
+   "thesis": "Amazon is entering the AI price-war with an open-weight model and a new inference-focused chip system, aiming to offer cheaper, faster AI for businesses. Key points: -...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model",
+   "created_at": "2026-12-02T11:30:29.233351+00:00",
+   "score": 6,
    "why_here": null,
    "near": null,
    "near_drop": null
@@ -165,6 +540,801 @@
    "source_url": "https://deccanherald.com/business/more-than-half-of-cios-will-miss-their-ai-roi-targets-as-adoption-reaches-mass-scale-4236830",
    "created_at": "2026-12-01T11:30:30.096422+00:00",
    "score": 4,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "3386b318-bfcc-4da9-9e82-a5dab083a2e0",
+   "idea": "C3.ai withdraws full-year forecast as it shifts to new C3 Code business model",
+   "thesis": "C3.ai is shifting to a new business model centered on C3 Code, its AI tool that builds, tests, and deploys business applications from plain descriptions. Key implicati...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.reuters.com/5f374b32b07b/technology/c3ai-withdraws-full-year-forecast-it-shifts-new-c3-code-business-model-2026-12-02/",
+   "created_at": "2026-12-03T11:30:29.197933+00:00",
+   "score": 3,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b8efe84f-aa01-455b-b145-d3630dee68e8",
+   "idea": "Code-driven AI illustrations are more useful than images from image models",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "created_at": "2026-12-02T11:30:29.233351+00:00",
+   "score": 3,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "55089fbd-c330-4771-8cea-959d15bd79b1",
+   "idea": "Salesforce's third-quarter fiscal 2027 results on 2 December 2026 dropped the Agentforce annual recurring revenue figure it gave in August and reported 7.2 billion agentic work units instead.",
+   "thesis": "Salesforce's shift from an Agentforce ARR figure to a 'work units' metric in its Q3 FY2027 results is a telling change in how it frames AI product traction, and worth scrutinizing as a possible signal about underlying revenue momentum or metric comparability.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-05T20:58:44.482978+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1fe46637-aed2-4beb-9534-c48fce4464fa",
+   "idea": "HPE reported record quarterly revenue of 14.5 billion dollars on 23 November 2026, up 50 percent, as companies bought AI servers; server revenue rose 94.7 percent to 8.8 billion dollars.",
+   "thesis": "HPE's record quarterly revenue, driven by a 94.7 percent surge in server sales, is concrete evidence that enterprise AI infrastructure spending is translating into real financial results, not just hype.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-05T20:58:39.691016+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "eebc70b6-1a47-4643-96c0-535d31c03aa9",
+   "idea": "Sierra completes 3 months of work in 2 days with Codex",
+   "thesis": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "77941256-2914-4ba4-b722-b14df2e2afac",
+   "idea": "Expanding AI access for California’s public servants",
+   "thesis": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/expanding-ai-access-california-government",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1f0593c4-444b-4d10-b394-d40f711c2d58",
+   "idea": "MPs probe the price of Britain's AI infrastructure ambitions",
+   "thesis": "Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theregister.com/on-prem/2026/12/05/mps-probe-the-price-of-britains-ai-infrastructure-ambitions/5314647",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "875ac662-3feb-4aa7-b5ee-d96c9a1e4a94",
+   "idea": "Ash: a leading Physical AI model built for the edge",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "371da4ff-8704-4587-92df-abe5a919de72",
+   "idea": "C3.ai, Inc. Form 8-K filed December 2, 2026: Exhibit 99.1",
+   "thesis": "C3.ai reports Q2 fiscal 2027 results aligned with guidance, and highlights a major business model shift to C3 Code, its enterprise AI application builder. Key points: ...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "187f23a2-21a6-4197-867c-25752e758129",
+   "idea": "How we measure alignment",
+   "thesis": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it f...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/how-we-measure-alignment",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "31502a0d-470c-4c77-a1ca-18408bcd4294",
+   "idea": "OpenAI's latest AI models can now break into a complex simulated network without any human help",
+   "thesis": "The UK AI Security Institute spent five months building its toughest simulated network yet. OpenAI’s GPT-6 Astra and GPT-6.2 Astra each breached it on the first try wi...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "479f7af4-9e54-40f4-8cbd-6ab511123ef4",
+   "idea": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
+   "thesis": "For CTOs and VPs of Engineering, the lesson cuts deeper than picking a single model vendor. Gemini 4 Neon shows genuine tenacity on multi-bug debugging—if you can tame...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "40887cc4-81cf-4b6e-b01d-d39208413b42",
+   "idea": "Overclocker uses Claude to crack a three-year-old RTX 3050 bottleneck",
+   "thesis": "Modder finally overclock his RTX 3050 after three years with Claude's help — automating testing and data collection proved invaluable in locating hidden power li...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://slashdot.org/firehose.pl?op=view&id=186959595",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "2f441070-743a-48be-943a-45d1350a744b",
+   "idea": "GPT-6 Astra sabotages AI safety efforts",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b1b3588b-f23a-45df-9806-117b50260acc",
+   "idea": "LTM scales trusted AI agents to unlock business value with Microsoft Copilot Studio",
+   "thesis": "LTM uses Microsoft Copilot Studio and Microsoft Power Platform to create trusted AI agents that connect to enterprise data and apps (Teams, SharePoint, enterprise syst...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.microsoft.com/en/customers/story/27781-ltm-microsoft-copilot-studio",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8c4dafa1-2042-4235-8dac-4fc77b4f36f2",
+   "idea": "SIX rolls out Microsoft 365 Copilot to 4,500 users, with 93% active in 30 days",
+   "thesis": "Summary: - SIX, a regulated financial infrastructure operator in Switzerland, deployed Microsoft 365 Copilot across 4,500 licensed users after a 120-user pilot, priori...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.microsoft.com/en/customers/story/27770-six-microsoft-365-copilot",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "24c31d1c-05dc-46c4-b30a-b5957e578bc1",
+   "idea": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
+   "thesis": "An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government ‌guid...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ce0299db-721b-42ef-ad77-ecbb88924844",
+   "idea": "Sanders Declares a National Emergency on AI",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "e1ba9005-ade3-47b2-a32a-fdf6453512eb",
+   "idea": "Introducing mid-conversation instructions in the Gemini API",
+   "thesis": "Update system instructions and ...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "e66d42a6-1a93-435b-87d5-c70fca4d56ee",
+   "idea": "Former employee accuses Anthropic of needing OpenAI as a boogeyman",
+   "thesis": "Shaya Zarkesh, who led Anthropic’s research infrastructure team, says the company casts OpenAI as a boogeyman to justify moving faster, even as competition weakens its...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/former-employee-accuses-anthropic-of-needing-openai-as-a-boogeyman/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "903f1947-4a0f-4950-acd8-5b67045d281d",
+   "idea": "Rethinking governance for AI at scale",
+   "thesis": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without aski...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "09992a54-527a-4519-bed8-7193b88bda72",
+   "idea": "Anthropic refuses to give the UK Parliament an unredacted METR safety report",
+   "thesis": "Anthropic refuses to give the UK Parliament an unredacted version of the METR safety report on AI acceleration, citing trade secrets that could benefit competitors. Co...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "251a2a72-0516-4281-b109-08fed17fd1f6",
+   "idea": "DoorDash systems were hacked using ‘automated AI tools’",
+   "thesis": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0673dc3e-e305-4c48-8012-8b1017aa10ac",
+   "idea": "Here’s how AI is hijacking the drug industry from the inside",
+   "thesis": "In the film Captain Phillips with Tom Hanks, a hungry-looking pirate boards a cargo ship and delivers the memorable, and menacing, line: “I am the captain now.” Lately...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ee30a1dd-8774-428d-aa7a-dc2cad7400f7",
+   "idea": "Neocloud stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+   "thesis": "ChatGPT-maker OpenAI is falling behind internal revenue targets for its fourth quarter, according to the WSJ, which could weigh on a potential 2027 IPO.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "3d6edc33-8605-41a2-b7c5-01db205a846f",
+   "idea": "F5 just paid $700 million for a company that only exists to watch what your AI agents are doing",
+   "thesis": "Zenity's entire product is monitoring and governing AI agents inside a company, and F5 paid $700 million for it the same week six major AI labs agreed to stand up safety teams under a White House accord. That price tag is the clearest dollar figure yet on how much enterprises are willing to spend just to know what their own agents are doing, a category that didn't exist two years ago.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+   "created_at": "2026-12-05T11:02:23.78381+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "beef6e3a-50c4-4703-8a29-d9af80bbfe46",
+   "idea": "Agentic shopping nearly doubled on Black Friday and a third of those buyers had never let an agent check out before",
+   "thesis": "Stripe's own Black Friday data gives the first real, named numbers on agentic commerce adoption rather than vibes: agentic spend up 95% week over week, agentic shoppers making 71% more purchases, and a third of them making their first-ever agent purchase that day. Retail took over half of agent spend, travel a distant second. For a leader deciding whether to open checkout to agents, this is the actual adoption curve, not a prediction.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring",
+   "created_at": "2026-12-05T11:02:15.061311+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "6be877f5-1cdd-43a4-a3d7-75cfaa610672",
+   "idea": "A BCG trial found consultants using ChatGPT beat colleagues on an unfamiliar task but scored no better on a test afterward without it",
+   "thesis": "This is one of the clearest controlled tests yet of 'never-skilling': the gap between performing well with AI and actually learning anything from the experience. Consultants using ChatGPT significantly outperformed colleagues using Google and Stack Overwflow on the live task, but a five-question test immediately after, taken without AI, showed no evidence they had gained more technical knowledge than the control group. Any leader betting that AI use builds junior staff capability should know this is measured, not assumed.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.nature.com/articles/s41562-026-02566-6",
+   "created_at": "2026-12-05T11:02:05.763116+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "d337d6cd-a025-4fe7-88b0-8ef172cd027d",
+   "idea": "MIT found that when people don't realize how much knowledge they already share with an AI, its agreement can make the pair perform worse than either alone",
+   "thesis": "This names the actual mechanism behind a mistake leaders make constantly: treating an AI's agreement as independent confirmation when it was reasoning from the same inputs you gave it. The MIT model shows AI assistance raised accuracy by 21 points overall, but a more capable AI can make the overlap trap worse, not better, because its agreement carries more apparent weight. In plain English: if your AI already knows what you know, it agreeing with you proves nothing new.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+   "created_at": "2026-12-05T11:02:01.310117+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "6146704e-9a2d-4d09-88dc-50be66fe1269",
+   "idea": "An AI debate study put 25 agents on 4 topics and 98 of 108 runs ended narrower than when the agents reasoned alone",
+   "thesis": "This is hard evidence against the pitch that more AI agents in a room produces better group reasoning. Researchers found that in about half the runs, every single agent landed on the same side of a contentious question, meaning the appearance of consensus from a multi-agent panel is often the agents converging on each other rather than the evidence. Any leader using multi-agent review as a decision check should read this before trusting agreement as a signal.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://arxiv.org/abs/2611.37216",
+   "created_at": "2026-12-05T11:01:56.658268+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "3d19236b-ffd7-4531-a448-3012911275e3",
+   "idea": "DoorDash got breached by an AI-powered attack while Perplexity's own defenses held against 48,000 requests in 13 minutes",
+   "thesis": "Two named companies, same week, opposite outcomes against AI-assisted attacks: DoorDash disclosed a breach that let attackers reach user addresses across four countries, while Perplexity published its account of fending off an autonomous AI attacker that hammered it with 48,000 requests in 13 minutes. Put side by side, this is the first real before-and-after case study of what AI-accelerated attack and defense actually looks like in production, not in a vendor slide.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+   "created_at": "2026-12-05T11:01:52.867026+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "550b3c66-65aa-458e-872b-8d0f12f3e46c",
+   "idea": "Anthropic is asking its own employees to wait 14 days before letting a new model help build the next one",
+   "thesis": "Dario Amodei's self-imposed 'speed limit' is the first time a frontier lab has put a cooling-off period on recursive self-improvement rather than on model capability itself. It also delayed its next pretraining run six weeks for security work. For any leader thinking about how fast to let internal AI tools touch production systems, this is the closest thing to a named precedent for deliberately slowing down a process that keeps accelerating.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "created_at": "2026-12-05T11:01:43.562987+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "587a6a64-a97f-429a-80f5-1d605ee29f01",
+   "idea": "A Harvard study found the companies already strong on data, not the underdogs, got 19 points more stock return from generative AI",
+   "thesis": "AI was supposed to let small, scrappy companies leapfrog incumbents. The Harvard Business School study of 2,600 public companies says the opposite happened: firms like Visa and ServiceNow, which had one data-management employee for every 11 workers (versus 1 in 40 at a typical company), saw their shares outperform by 19 percentage points in the year after ChatGPT launched. The moat was always the data operation, AI just made it visible.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.library.hbs.edu/working-knowledge/why-gen-ai-gives-superstar-companies-an-even-bigger-edge",
+   "created_at": "2026-12-05T11:01:38.88106+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "421256c0-cdfe-447c-8470-4716de2b2de0",
+   "idea": "Virgin Atlantic's AI pods shipped faster, then understanding between teams collapsed from 67% to 25% in two weeks",
+   "thesis": "This is the cost line nobody puts in the AI productivity case study. Breaking engineering teams into 3-4 person AI-powered pods sped up delivery, but a survey measuring whether people understood what other pods were doing crashed before Virgin changed how pods shared context and it recovered to 86%. The lesson for any leader restructuring around agents: speed without a new coordination layer is borrowed time.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://hbr.org/2026/12/research-how-companies-are-organizing-work-around-agents",
+   "created_at": "2026-12-05T11:01:34.729293+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "105871ee-77e1-496e-9ff2-6c50ea949835",
+   "idea": "Netflix's AI gave two correct answers to the same question and employees stopped trusting it, not because the AI was wrong",
+   "thesis": "A Netflix engineering leader explained that 12.4 million and nearly 17 million were both the right answer to 'how many people watched', depending on which internal system answered. In plain English: this is what happens when a company never decided what its own numbers mean before handing them to AI. Any leader connecting AI to multiple internal data sources will hit this wall, and Netflix's fix (testing against 20-50 known-wrong answers, re-run on every new connection) is a concrete playbook.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.youtube.com/watch?v=CPFzXqnxIfk&t=308s",
+   "created_at": "2026-12-05T11:01:29.701431+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1c6b71b3-d382-4f38-94d9-d1076c20081d",
+   "idea": "The NSA told OpenAI and Anthropic to stop publishing cryptography research and hand it to a classified team instead",
+   "thesis": "Eight AI rivals signed a joint statement on post-quantum encryption, but the real story is buried in the NYT report: the US government is now directing what frontier labs are allowed to discover and publish. That is a new kind of regulatory lever, built around the idea that an AI lab's math results are now a national security asset.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thedeepview.com/articles/ai-s-encryption-crisis-is-forcing-rivals-to-unite",
+   "created_at": "2026-12-05T11:01:25.221666+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "5c6d528e-d836-4448-94d6-85ae3472ab0a",
+   "idea": "the Mindmake site: the week's build, week ending 2026-12-04",
+   "thesis": "One door, ways cards on the homepage, /ai-brain rebuilt with a 3D brain; One journey to /ai-brain; what AI is doing to your judgement; Elastic touch on every card; the brain splash on every page load",
+   "lane_slot": null,
+   "source_type": "build_signal",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://github.com/krishanraja/mindmake/compare/acc79bbfd554...43223c8222cb",
+   "created_at": "2026-12-05T05:00:50.854674+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "d529ce7b-1ae9-4254-864e-f30b22ce47d8",
+   "idea": "Control Center: the week's build, week ending 2026-12-04",
+   "thesis": "Session moves PR 1: the registry, the one brief builder and the ledger; The voice orb: a third widget, predict then file, and a private idea bank; The orb steps away once he has spoken, and the rest lives in its light",
+   "lane_slot": null,
+   "source_type": "build_signal",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://github.com/krishanraja/control-center/compare/994fdb7eb4cd...06df50ef99db",
+   "created_at": "2026-12-05T05:00:48.519041+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "732c7706-dadc-47b8-9824-38cc606dfc61",
+   "idea": "Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x",
+   "thesis": "Google unveils Gemini 4 Live and Gemini 4 Live Translate, a major real-time voice and translation advance. Key points: - Real-time, multimodal voice agents with signif...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+   "created_at": "2026-12-04T11:30:30.932425+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "6aa472f6-ea2b-4aa6-beba-059b355f4a6b",
+   "idea": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+   "thesis": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/business/customer-stories/intuit",
+   "created_at": "2026-12-04T11:30:30.932425+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "4ddc541f-33b4-49fa-b544-dd5afcf7b4cb",
+   "idea": "Anthropic just put a dollar figure on what 'intentional AI use' means, and most companies are optimizing for the wrong number",
+   "thesis": "Anthropic's own wellbeing study of 2,000 Claude.ai users found hours-of-use had almost no correlation with wellbeing, but how deliberately people used it did, and a quarter of 18-24 year olds self-reported a skill getting worse. Every enterprise AI rollout today tracks seat counts and usage hours as its adoption metric; this is primary evidence that the metric itself is wrong.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://rakeshgohel.substack.com/p/voice-open-models-and-cyber-defense",
+   "created_at": "2026-12-04T11:01:13.503454+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0a842fa7-dc87-4986-8002-675322c3262d",
+   "idea": "A single surgeon can now supervise three robots doing blood draws, and that number is the whole healthcare-robotics thesis in one sentence",
+   "thesis": "a16z's framing of 'infinite hands' lands because the FDA just cleared the first autonomous blood-drawing robot at a 1:3 human-to-robot ratio, and a16z names the actual economics: unlike warehouse robots capped by labor cost, clinical robots are uncapped because they extend scarce, highly paid specialist time. The regulatory and data moats (you need real surgical video annotated by outcome, not just footage) are the part most robotics takes skip.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+   "created_at": "2026-12-04T11:01:08.479631+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "87989175-b9c6-41db-af45-d0dd32458d6b",
+   "idea": "Anthropic's AWS on-prem deal has a catch nobody is naming: you still don't own the box",
+   "thesis": "Anthropic now lets enterprises run Claude on-premises, but only on AWS AI Factories hardware managed by AWS. It is being sold as sovereignty while the actual infrastructure, patching and access control stay with the cloud vendor. That is the same lock-in dressed as independence, and it is worth naming out loud before procurement teams buy the sovereignty pitch at face value.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thedeepview.com/articles/claude-goes-on-prem-but-with-a-catch",
+   "created_at": "2026-12-04T11:00:58.671151+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "c5b41249-ea30-480b-a202-5f7e3a031611",
+   "idea": "Alibaba just shipped a 35B model that beats its own 125B one, and that is the moat question every AI vendor is avoiding",
+   "thesis": "Qwen4-35B-A3B needs a quarter of the parameters of its predecessor to match or beat it on 6 of 12 benchmarks, under Apache 2.0, runnable on a single GPU. If a model that size and that open keeps closing the gap every few months, the defensible asset was never the model, it was whoever owns the customer relationship and the proprietary data feeding it.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "created_at": "2026-12-04T11:00:53.588651+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "e2b646e1-9b99-4a4c-99ad-2e313d466d11",
+   "idea": "Jensen Huang just told Congress China can get Nvidia's chip performance without the chip",
+   "thesis": "Huang admitted under oath that remote access to overseas Nvidia chips gets Chinese firms the same capability as owning the hardware. That is not a smuggling story, it is an admission that export controls built around physical silicon are already obsolete, and Nvidia is now building location-verification as damage control rather than strategy.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/",
+   "created_at": "2026-12-04T11:00:48.588665+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "19a2fdf9-3ced-44bb-9387-ad6a83c0f727",
+   "idea": "The demand for frontier intelligence",
+   "thesis": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+   "created_at": "2026-12-03T11:30:29.197933+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "f1603822-a27a-4a7d-8ea0-6a8929ea980f",
+   "idea": "OpenAI investor doubts grow over valuation and cash needs",
+   "thesis": "OpenAI is facing investor concerns over its funding needs, valuation, and go-to-market strategy. Key points: - Funding struggles: OpenAI is trying to close up to $20bn...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?syn-25a6b1a6=1",
+   "created_at": "2026-12-02T11:30:29.233351+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0f16ede7-b735-4b36-b8a6-2f5e9df35c33",
+   "idea": "Week Progress",
+   "thesis": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription l...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+   "created_at": "2026-12-02T11:30:29.233351+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "779afa9b-116b-45cb-bea1-7dea1f006e51",
+   "idea": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+   "thesis": "Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+   "created_at": "2026-12-02T11:30:29.233351+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "17b98360-fe3f-40b7-9b6e-2f9800f67fb8",
+   "idea": "Amazon priced its new AI model so cheap it's basically daring OpenAI to match it",
+   "thesis": "Amazon's Ergo model undercuts on price per token while still topping coding benchmarks, which is a different competitive move than 'better model': it's margin war entering agentic infra. Worth tracking as a developing storyline on where agent compute costs actually land for operators building fleets.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.aboutamazon.com/amazon-ergo",
+   "created_at": "2026-12-02T11:00:31.609198+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1a2ebf50-4bbc-4fe2-8afd-6be75b5c69d6",
+   "idea": "Higgsfield, the AI video company valued at $5.4 billion, paid out a $1,000,000 talent contest for AI films (20 awards, entries 12 to 26 November 2026, winners 3 December), on condition that every frame is generated inside Higgsfield and that it gets a perpetual, royalty-free licence to use the films to promote itself. Follow the money: who pays whom, and what the prize really buys. Sources: https://higgsfield.ai/contests/talent-contest?tab=rules ; https://www.contentgrip.com/higgsfield-film-fest",
+   "thesis": "Higgsfield's $1M AI film contest looks like a creator payout but functions as a cheap marketing and content-acquisition engine: entrants supply free promotional material and a perpetual royalty-free license in exchange for a shot at prize money, revealing how AI platforms are monetizing 'talent discovery' narratives to buy user-generated content and legitimacy at scale.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-02T09:33:53.918941+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ac2ae8cb-5212-46ca-aad8-acf37d49f99b",
+   "idea": "Planet Classroom launches DREAM//MADE, an AI-assisted film label, with THE CREATOR by Kekoa Keliiaukai made with Veo and Flow (PR Newswire, 1 Dec 2026)",
+   "thesis": "Planet Classroom's launch of DREAM//MADE signals that AI filmmaking tools like Veo and Flow are maturing enough to anchor a dedicated creative label, marking a notable step in mainstream adoption of AI-assisted film production.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-02T08:29:14.266096+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0f05173b-0c08-437a-8290-3ab7c8b07a12",
+   "idea": "Google Search Console now shows clicks from AI search as publisher traffic falls (TechCrunch, 1 Dec 2026)",
+   "thesis": "As AI-powered search features reduce direct clicks to publisher sites, Google Search Console's new visibility into AI search traffic signals a shift in how publishers must measure and adapt to discovery channels increasingly mediated by AI summaries and answers.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-02T08:29:09.704523+00:00",
+   "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
@@ -215,21 +1385,6 @@
    "near_drop": null
   },
   {
-   "id": "9ebdeef1-0a2b-4aee-8801-2b8851a5b1ee",
-   "idea": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
-   "thesis": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending near...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
-   "created_at": "2026-11-30T11:30:30.296602+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
    "id": "cc2efde4-c16e-4edc-8ab1-4b5ff39a0f21",
    "idea": "Half of CIOs to Miss AI ROI Targets in 2027: Forrester",
    "thesis": "Forrester predicts over 50% of CIOs will fail to meet AI ROI goals in 2027. Rising costs, integration challenges, and unrealistic expectations fuel the gap.",
@@ -245,21 +1400,6 @@
    "near_drop": null
   },
   {
-   "id": "fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7",
-   "idea": "A new model helps AI and humans team up effectively",
-   "thesis": "MIT researchers developed a system that determines when AI assistance is likely to help or hurt human performance, and offers guidance to improve collaboration.",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
-   "created_at": "2026-11-30T11:30:30.296602+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
    "id": "9c9be50c-452c-4e53-ae2f-8ae47ef2815c",
    "idea": "An Actual End-to-End Encrypted AI Chatbot Has Arrived—Sort Of",
    "thesis": "Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities. It also may represent a new way ...",
@@ -268,6 +1408,21 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
+   "created_at": "2026-11-30T11:30:30.296602+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "9ebdeef1-0a2b-4aee-8801-2b8851a5b1ee",
+   "idea": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
+   "thesis": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending near...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
    "created_at": "2026-11-30T11:30:30.296602+00:00",
    "score": null,
    "why_here": null,
@@ -1091,11 +2246,83 @@
     "support": 5
    },
    {
-    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
+    "id": "2e164cc9-7212-4e0f-8a77-7c3537d7054c",
+    "layer": "opening",
+    "status": "candidate",
+    "statement": "He wants the episode's title woven naturally into the spoken script near the opening, with the title card timed to land exactly as he speaks those words.",
+    "his_words": "it looked very much like the intro of an episode",
+    "support": 7
+   },
+   {
+    "id": "57c2fb34-639c-4159-920b-4f1c46f30a3c",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants chosen imagery to directly and recognizably represent the specific subject being discussed, rejecting generic, overused, or mismatched visual metaphors even when technically well-made.",
+    "his_words": "much more alluring to look at, relevant, and something that everyone will relate to and recognise",
+    "support": 10
+   },
+   {
+    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
     "layer": "tone",
     "status": "candidate",
-    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
-    "his_words": "Bit of dry wit and hannah fry sarcasm too",
+    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
+    "his_words": "makeyourmindup should always have good humour",
+    "support": 7
+   },
+   {
+    "id": "6205a20e-9cb1-4606-a66a-21833029c6ca",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants scripted and written copy to use vocabulary he would actually say and words any ordinary viewer would recognize, rejecting overly formal, obscure, or sanitized phrasing even when it sounds polished.",
+    "his_words": "not common knowledge, not even to me, let alone my audience",
+    "support": 5
+   },
+   {
+    "id": "8df979f4-9ac6-4c95-b271-a34925b84171",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants a carousel's cover card to be visually sensational and distinct from the rest of the set, announcing itself as the cover, rather than plain, screenshot-only, or blending in with other cards.",
+    "his_words": "For both covers the image needs to be more absurd, hilarious, and creative.",
+    "support": 8
+   },
+   {
+    "id": "3549faf5-f012-4f02-bc16-7da51bc1ac04",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants his cloned voice to sound authentically like his real speaking voice, matching his natural accent, pace and articulation, correcting any version that sounds crisper, posher, differently accented or mismatched in speed.",
+    "his_words": "sound like completely different humans entirely",
+    "support": 8
+   },
+   {
+    "id": "86383f00-51e2-407c-a8d0-9e7367e7af34",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He insists any generated likeness of a real person, his own or others, stay accurate and clearly recognizable, rejecting caricatures or renders that distort proportions or fail to resemble the actual person.",
+    "his_words": "We can't generate caricatures that people won't recognize clearly.",
+    "support": 5
+   },
+   {
+    "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
+    "layer": "opening",
+    "status": "candidate",
+    "statement": "He wants scripts and written pieces to open by naming one concrete, specific thing, a product, number, deal, or person, rather than an abstract or generic blanket statement.",
+    "his_words": "one of the worst AI email patterns on earth",
+    "support": 7
+   },
+   {
+    "id": "2180638c-ba6b-4b40-ba14-97b0131d53fd",
+    "layer": "close",
+    "status": "candidate",
+    "statement": "He rejects mandatory formats like predictions being forced into every piece, wanting such devices used only when he specifically calls for them on that particular piece.",
+    "his_words": "it's baseless, lame and has no value",
+    "support": 5
+   },
+   {
+    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
+    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
     "support": 3
    },
    {
@@ -1105,6 +2332,14 @@
     "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
     "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
     "support": 5
+   },
+   {
+    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
+    "his_words": "Bit of dry wit and hannah fry sarcasm too",
+    "support": 3
    },
    {
     "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
@@ -1123,35 +2358,11 @@
     "support": 4
    },
    {
-    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
-    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
-    "support": 3
-   },
-   {
-    "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
-    "layer": "opening",
-    "status": "candidate",
-    "statement": "He wants scripts and written pieces to open by naming one concrete, specific thing, a product, number, deal, or person, rather than an abstract or generic blanket statement.",
-    "his_words": "They open with a blanket statement which is one of the worst AI email patterns on earth.",
-    "support": 3
-   },
-   {
     "id": "de44e894-00ca-4916-8474-9fa86f91ce0d",
     "layer": "opening",
     "status": "candidate",
     "statement": "He wants the opening moments of a piece to hook viewers immediately through intrigue or a strong visual, rejecting flat factual statements, static cards, or premature previews of the piece's own structure.",
     "his_words": "it keeps things cryptic and the user hooked rather than being such an Aspergy narrative",
-    "support": 4
-   },
-   {
-    "id": "57c2fb34-639c-4159-920b-4f1c46f30a3c",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He wants chosen imagery to directly and recognizably represent the specific subject being discussed, rejecting generic, overused, or mismatched visual metaphors even when technically well-made.",
-    "his_words": null,
     "support": 4
    },
    {
@@ -1163,36 +2374,12 @@
     "support": 4
    },
    {
-    "id": "6205a20e-9cb1-4606-a66a-21833029c6ca",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants scripted and written copy to use vocabulary he would actually say and words any ordinary viewer would recognize, rejecting overly formal, obscure, or sanitized phrasing even when it sounds polished.",
-    "his_words": null,
-    "support": 3
-   },
-   {
     "id": "c1d1d2ac-db4d-4784-8361-385c95477105",
     "layer": "camerawork",
     "status": "candidate",
     "statement": "He rejects any frame that crops off the top of his head or his shoulders, even when adjusting a different visual element in the shot.",
     "his_words": "the fact that my shoulders cut off is unacceptable",
     "support": 4
-   },
-   {
-    "id": "86383f00-51e2-407c-a8d0-9e7367e7af34",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He insists any generated likeness of a real person, his own or others, stay accurate and clearly recognizable, rejecting caricatures or renders that distort proportions or fail to resemble the actual person.",
-    "his_words": "We can't generate caricatures that people won't recognize clearly.",
-    "support": 5
-   },
-   {
-    "id": "8df979f4-9ac6-4c95-b271-a34925b84171",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He wants a carousel's cover card to be visually sensational and distinct from the rest of the set, announcing itself as the cover, rather than plain, screenshot-only, or blending in with other cards.",
-    "his_words": "For both covers the image needs to be more absurd, hilarious, and creative.",
-    "support": 5
    },
    {
     "id": "198391fc-4fe8-4233-bc28-123a9e824797",
@@ -1233,30 +2420,6 @@
     "statement": "He insists punchy titles and quoted lines stay strictly accurate to the real underlying facts and reporting, correcting or rejecting phrasing that oversells or misstates what actually happened even when it reads better.",
     "his_words": "wording corrected for truth by the session",
     "support": 2
-   },
-   {
-    "id": "3549faf5-f012-4f02-bc16-7da51bc1ac04",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants his cloned voice to sound authentically like his real speaking voice, matching his natural accent, pace and articulation, correcting any version that sounds crisper, posher, differently accented or mismatched in speed.",
-    "his_words": "Fuck me, I am now northern, gay and posh",
-    "support": 5
-   },
-   {
-    "id": "2180638c-ba6b-4b40-ba14-97b0131d53fd",
-    "layer": "close",
-    "status": "candidate",
-    "statement": "He rejects mandatory formats like predictions being forced into every piece, wanting such devices used only when he specifically calls for them on that particular piece.",
-    "his_words": "it's baseless, lame and has no value",
-    "support": 3
-   },
-   {
-    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
-    "his_words": "makeyourmindup should always have good humour",
-    "support": 6
    },
    {
     "id": "8cad2e3a-d044-49ce-ade0-1f49de8e8581",
@@ -2011,50 +3174,6 @@
     "scheduled_for": "2026-12-04",
     "series": "mind_the_gap",
     "covers": []
-   },
-   {
-    "id": "8c6c717d-00b4-4d26-b837-06b89709220a",
-    "idea": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright claim; YouTube rejected her two appeals before a journalist stepped in (Digital Music News, 18 Nov 2026).",
-    "state": "drafting",
-    "scheduled_for": "2026-12-02",
-    "series": "under_the_hood",
-    "covers": []
-   },
-   {
-    "id": "08442c41-534a-4523-9818-0884e2fc985a",
-    "idea": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in enforcement, so enrollment without a named reviewer just creates a pile of unactioned alerts.",
-    "state": "drafting",
-    "scheduled_for": "2026-12-02",
-    "series": "under_the_hood",
-    "covers": []
-   },
-   {
-    "id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
-    "idea": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary questions with a working calculator or chart instead of a paragraph, and nobody checks the maths behind those tools. Story: Since 8 Oct 2026, ChatGPT's Intelligent UI can answer a free user's question with a bill splitter, a calculator, a form or a map built on the spot, and Claude's custom visuals have been on for every user on web and desktop since spring with ",
-    "state": "drafting",
-    "scheduled_for": "2026-12-01",
-    "series": "mind_the_gap",
-    "covers": [
-     "626b338c-c064-4743-bf1c-22981f54d3e1"
-    ]
-   },
-   {
-    "id": "bf0fddae-2fcf-4687-9079-190729234ed3",
-    "idea": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator, Premiere and InDesign, and opened its desktop apps to other companies' agents. Claude Design lists both Canva and Adobe as connectors, and Anthropic says over a million people used it in its first week. The fight is over who the other AIs send work to. So what: The design tools your team pays for are turning into agents that work for each other: before ren",
-    "state": "drafting",
-    "scheduled_for": "2026-11-30",
-    "series": "under_the_hood",
-    "covers": [
-     "50368dee-0a10-4452-a79a-0607d4f2e278"
-    ]
-   },
-   {
-    "id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
-    "idea": "Oracle files to sell $20B in new stock, bonds to finance AI buildout",
-    "state": "drafting",
-    "scheduled_for": "2026-11-23",
-    "series": "follow_the_money",
-    "covers": []
    }
   ],
   "counts": {
@@ -2068,12 +3187,12 @@
    "positive": 1,
    "corpora": 24,
    "creators": 9,
-   "claims": 52,
+   "claims": 53,
    "asks": 22,
-   "recent": 7,
+   "recent": 2,
    "feed": 0,
    "lookalike_feed": 100,
-   "corrections": 94,
+   "corrections": 118,
    "hindsight": 3
   },
   "feed": [],
@@ -2681,6 +3800,174 @@
   ],
   "corrections": [
    {
+    "said": "There also seems to be not a daily refresh of the news, and half the industry chips dont work due to such a sparse amount of news feeding in, and non english language news feeding in",
+    "about": null,
+    "where": "Claude Code cloud session (makeyourmindup daily edition hub)",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-04T13:45:00+00:00"
+   },
+   {
+    "said": "business leaders broadly, sliders replace the bans, go. I dont want a smallest step first, I want this built out fully",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-04T13:25:00+00:00"
+   },
+   {
+    "said": "I don't like the fact that we're using our main font for this nor do I like the fact that it's not in quotation marks. I find it a bit annoying that on desktop the quotes are just another section with nothing to the left of it. It makes what used to be a neat and tidy set of components all of a sudden look a bit messy and sprawly. I'm also noticing that the new Substack cover art that has been uploaded now does not fit the page and gets cut off at the sides. Given all of this I would like you to find a holistically clever approach which doesn't just add stuff like sellotape onto the end of other stuff but really thinks from the ground up, like a UI/an experience designer.",
+    "about": null,
+    "where": "Claude Code cloud session, reviewing the room mock on the makeyourmindup.ai Edition story card",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-03T18:55:00+00:00"
+   },
+   {
+    "said": "so the mobile experience is just a headline, with an abstract question and some youtube comments?",
+    "about": null,
+    "where": "Claude Code cloud session, about the phone mock of the room on the makeyourmindup.ai Edition story sheet",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-03T18:20:00+00:00"
+   },
+   {
+    "said": "classy and minimalist, not intrusive and stressful to look at",
+    "about": null,
+    "where": "Claude Code cloud session, about the live social comments shown on a story at makeyourmindup.ai",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-03T18:10:00+00:00"
+   },
+   {
+    "said": "In the ghostwriter build interview Krish picked these options (option labels, not his typed words): a genuinely funny book, with Adams/Pratchett, Bryson, Harari/Fry and Tim Urban as touchstones; secular wonder as the spiritual register; multimodal learning for every reader; its own visual identity for the book; \"Not X, Y\" banned everywhere; selective humour (deadpan, self-deprecation, analogy) in Mindmake keynotes and webinars, with sales tracks and slides staying humour-free.",
+    "about": null,
+    "where": "claude-code-web",
+    "repository": "krishanraja/ghostwriter",
+    "at": "2026-12-03T08:15:18.018+00:00"
+   },
+   {
+    "said": "Just name Microsoft and Nine and Optus (the data set I worked with at Amobee which was owned by Singtel). Career break is a huge part of the story of developing the hacker mentality and escaping the employee mindset to become a self motivating worker surrounded by AI agents to develop like I'd been developing human teams before. This book should be a journey about what's going to be required in the new age of thought, skills, employment and personal value propositions. Music and football are my two creative passions - I have learnt a lot of transferable skill from both (football teaches me team work and leadership and org structure skills and data analysis skills, music teaches me expression and interpretation which I apply to building with AI). A lot of why I am the way I am is because I…",
+    "about": null,
+    "where": "Claude Code cloud session building krishanraja/ghostwriter (book interview, personal material question)",
+    "repository": "krishanraja/ghostwriter",
+    "at": "2026-12-03T07:20:00+00:00"
+   },
+   {
+    "said": "Book may conclude, but more in an observational humourous way. This should be able to be read by 12 year olds and be full of my wit, analogies, reassurance that humans are on the same path we have always been on, and that AI is just the next scary new technology - but it does threaten to steal our IP and feed us back the median average of thought, which is why expression, taste and divergence is critical. I am a very philosophical and spiritual person so this should follow that idea too.",
+    "about": null,
+    "where": "Claude Code cloud session building krishanraja/ghostwriter (book interview, preaching question)",
+    "repository": "krishanraja/ghostwriter",
+    "at": "2026-12-03T07:20:00+00:00"
+   },
+   {
+    "said": "Both layered - it should feel like a book about the future of thinking, that type of vision",
+    "about": null,
+    "where": "Claude Code cloud session building krishanraja/ghostwriter (book interview, reader question)",
+    "repository": "krishanraja/ghostwriter",
+    "at": "2026-12-03T06:45:00+00:00"
+   },
+   {
+    "said": "There are ux glitches where sweeping down a card makes the page scroll randomly, the \"creative shares\" makes it sound like what's being shared, and its not every insightful. Nobody cares about share prices, they care about what that means for them. Each content card is also cutting stuff off at the bottom.",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup, about the phone story cards and the share-price surfaces",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-03T05:45:00+00:00"
+   },
+   {
+    "said": "change \"Today, in three\" to \"Today's three stories\" on phone. in fact i hate arrogant quips like Today in three entirely",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup, about the phone feed heading \"Today, in three\"",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T15:05:00+00:00"
+   },
+   {
+    "said": "use Fraunces on the phone layout headings too",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup, about the phone layout's headings",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T15:00:00+00:00"
+   },
+   {
+    "said": "yes switch that heading to Fraunces too, merge when green",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup, about the front page's \"Today's three stories\" heading",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T14:50:00+00:00"
+   },
+   {
+    "said": "B, merge when green",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup, picking from six mocked headline fonts (B: Fraunces Display bold, sentence case)",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T14:10:00+00:00"
+   },
+   {
+    "said": "The top card is not spaced correctly, and can you mock up different fonts for this headline? I dont want to overuse that font.The heading and alignment here do not work either on the manifesto page",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T13:50:00+00:00"
+   },
+   {
+    "said": "go, build it and merge when green - no need to distinguish with a big \"Our piece\" badge. Also note that the secondary reflection commentary on the Substack pieces are not the same in tone as the rest of the external pieces",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T13:45:00+00:00"
+   },
+   {
+    "said": "How can we ensure a substack piece ALWAYS features within the top 3, but the substack pieces and external pieces feel like they are interwoven in to the same experience? Right now they sit totally separately and my exclusive content is demoted",
+    "about": null,
+    "where": "Claude Code cloud session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T13:30:00+00:00"
+   },
+   {
+    "said": "D, with a better headline, with A in place once the user has scrolled past it? Would that work?",
+    "about": null,
+    "where": "Claude Code session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T12:10:00+00:00"
+   },
+   {
+    "said": "\"The verdict is yours\" and \"thats the whole point of the name\" is classic AI slop diahhrea that is not how humans on earth speak",
+    "about": null,
+    "where": "Claude Code session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T12:10:00+00:00"
+   },
+   {
+    "said": "I still find this incredibly dull on desktop, its the most premium space on the entire page and it feels like it's the worst of everything. can you give me a few mocks of ideas for how we use this space 100X better? We should also have a manifesto accessible in my voice, that makes it really clear why this is different, who its for and what you'll get out of it",
+    "about": null,
+    "where": "Claude Code session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T11:45:00+00:00"
+   },
+   {
+    "said": "buttons should never have 3 words, they sprawl to two lines on mobile. Nothing should be cryptic and tough to understand at a glance for a layperson (the creative index is). On mobile the word mark and logo need to go in the top, with the date and filter being the first card. Also all card experiences need to be more stretchy and elastic and easier to use clumsily. Some elements miss screenshots. Everything must always have imagery even fallbacks",
+    "about": null,
+    "where": "Claude Code session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T10:25:00+00:00"
+   },
+   {
+    "said": "done - all these also approved. Approved the golden frames but I hope you dont go over the top and use them in absolutely everything or with old branding",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine, after approving the sounds and golden frames review cards",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-02T09:10:00+00:00"
+   },
+   {
+    "said": "I want light mode and dark mode, and ensure at least one of my Substack pieces makes the page at all times, even if its an older one. Is 24 creative companies actually a good read? Doesn't seem it. The archives still don't work, and it would be good to have some form of minimalist stunning panel at the top which slides out a useful set of at-a-glance utilities that someone can dive deeper if they want. are there any components in the ui-inspo folder that could help here?",
+    "about": null,
+    "where": "Claude Code session in krishanraja/makeyourmindup",
+    "repository": "krishanraja/makeyourmindup",
+    "at": "2026-12-02T09:10:00+00:00"
+   },
+   {
+    "said": "Go. Think about criteria not as an ever set of tightening gates one after the other but a parallel set of scored criteria that all add up to an overall acceptance score?",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-02T07:29:00+00:00"
+   },
+   {
     "said": "The top right play button is tacky and the pull down shouldn't include another word mark. The brain food should be called Brain Food: Weekly Digest and have the icon restyled as an animated pacman for fun",
     "about": null,
     "where": "Claude Code cloud session in krishanraja/makeyourmindup, on the live phone edition",
@@ -2807,13 +4094,6 @@
     "at": "2026-12-01T12:00:00+00:00"
    },
    {
-    "said": "I absolutely hate this visual treatment and I'm not overly keen on this font in a caption setting either. But it might be worth making it look not so awful and retrying.",
-    "about": null,
-    "where": "Claude Code session in krishanraja/content-engine, about a screenshot of the house caption (Fraunces serif on a dark smudged gradient bar)",
-    "repository": "krishanraja/content-engine",
-    "at": "2026-11-30T00:00:00+00:00"
-   },
-   {
     "said": "Can you show me what these look like with larger word treatments in Italic in lower and uppercase too? Like these the most but I'm unsure if they'll look good in every condition.",
     "about": null,
     "where": "Claude Code session in krishanraja/content-engine, on the caption font sheet; his shortlist screenshot shows Bricolage Grotesque, Familjen Grotesk, Outfit, IBM Plex Sans, Space Grotesk, Plus Jakarta Sans and Oswald",
@@ -2845,6 +4125,13 @@
     "said": "There are too many different things to look at and my eyes have to go all over the place and consume lots of different font styles in this image.",
     "about": null,
     "where": "Claude Code session in krishanraja/content-engine, about a frame of the depth-chip look on the wider take (Fraunces italic hero, Archivo chip, Anton type wall behind)",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-11-30T00:00:00+00:00"
+   },
+   {
+    "said": "I absolutely hate this visual treatment and I'm not overly keen on this font in a caption setting either. But it might be worth making it look not so awful and retrying.",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine, about a screenshot of the house caption (Fraunces serif on a dark smudged gradient bar)",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-30T00:00:00+00:00"
    },
@@ -2940,16 +4227,16 @@
     "at": "2026-11-26T05:29:00+00:00"
    },
    {
-    "said": "And on the photos you are more than welcome to take pictures of famous CEOs or common headline images that pop up as this adds a layer of trustworthiness. Figure out what you can use reliably in the small doses that are allowed, that will create a brittle fragile data pipeline that isn't hard to maintain and perhaps doesn't even require any maintenance. But it's as insightful and unique as possible.",
+    "said": "about stock prices for now, or if you can find anything in my Compound Finance repository that you can use, feel free. Use Codex for the daily image instead of Higgsfield and make sure it looks and feels 100% photoreal. I'm not sure we should implement this decisions piece yet. I think that's a step too far. Maybe just keep it focused on the subsectors.",
     "about": null,
-    "where": "Claude Code session (makeyourmindup v5 rebrand) in krishanraja/content-engine, on the news-hub images and data pipeline",
+    "where": "Claude Code session (makeyourmindup v5 rebrand) in krishanraja/content-engine, on the news-hub data inputs",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-26T05:10:00+00:00"
    },
    {
-    "said": "about stock prices for now, or if you can find anything in my Compound Finance repository that you can use, feel free. Use Codex for the daily image instead of Higgsfield and make sure it looks and feels 100% photoreal. I'm not sure we should implement this decisions piece yet. I think that's a step too far. Maybe just keep it focused on the subsectors.",
+    "said": "And on the photos you are more than welcome to take pictures of famous CEOs or common headline images that pop up as this adds a layer of trustworthiness. Figure out what you can use reliably in the small doses that are allowed, that will create a brittle fragile data pipeline that isn't hard to maintain and perhaps doesn't even require any maintenance. But it's as insightful and unique as possible.",
     "about": null,
-    "where": "Claude Code session (makeyourmindup v5 rebrand) in krishanraja/content-engine, on the news-hub data inputs",
+    "where": "Claude Code session (makeyourmindup v5 rebrand) in krishanraja/content-engine, on the news-hub images and data pipeline",
     "repository": "krishanraja/content-engine",
     "at": "2026-11-26T05:10:00+00:00"
    },
@@ -3632,13 +4919,6 @@
     "at": "2026-11-11"
    },
    {
-    "id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
-    "idea": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary questions with a working calculator or chart instead of a paragraph, and nobody checks the maths behind those tools. Story: Since 8 Oct 2026, ChatGPT's Intelligent UI can answer a free user's question with a bill splitter, a calculator, a form or a map built on the spot, and Claude's custom visuals have been on for every user on web and desktop since spring with ",
-    "angle": null,
-    "reason": null,
-    "at": "2026-12-01"
-   },
-   {
     "id": "b358e788-209f-427b-a84d-1f79a8ebb430",
     "idea": "When an AI app millions of people loved goes bust, who walks away with the money? Google paid billions for the people; Disney is bidding millions for what is left; the users get nothing.",
     "angle": null,
@@ -3658,13 +4938,6 @@
     "angle": null,
     "reason": null,
     "at": "2026-10-14"
-   },
-   {
-    "id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
-    "idea": "Oracle files to sell $20B in new stock, bonds to finance AI buildout",
-    "angle": null,
-    "reason": null,
-    "at": "2026-11-23"
    },
    {
     "id": "701a2c55-7400-4dc8-99cb-d6001147ae16",
@@ -3716,13 +4989,6 @@
     "at": "2026-11-18"
    },
    {
-    "id": "f328382d-71b3-41a7-a221-d8615826f12e",
-    "idea": "Suno Built Its New Models With the Labels That Sued It. The Fan Remix Revenue Split Is the Actual Bet.",
-    "angle": null,
-    "reason": null,
-    "at": "2026-10-12"
-   },
-   {
     "id": "5d55e729-43fd-433b-b4e5-056f5329cb05",
     "idea": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported 25 Nov 2026).",
     "angle": null,
@@ -3730,11 +4996,11 @@
     "at": "2026-12-04"
    },
    {
-    "id": "8c6c717d-00b4-4d26-b837-06b89709220a",
-    "idea": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright claim; YouTube rejected her two appeals before a journalist stepped in (Digital Music News, 18 Nov 2026).",
+    "id": "f328382d-71b3-41a7-a221-d8615826f12e",
+    "idea": "Suno Built Its New Models With the Labels That Sued It. The Fan Remix Revenue Split Is the Actual Bet.",
     "angle": null,
     "reason": null,
-    "at": "2026-12-02"
+    "at": "2026-10-12"
    },
    {
     "id": "a4b34048-ab39-49da-a251-eaa58ebe2eaf",
@@ -3742,13 +5008,6 @@
     "angle": null,
     "reason": null,
     "at": "2026-12-04"
-   },
-   {
-    "id": "08442c41-534a-4523-9818-0884e2fc985a",
-    "idea": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in enforcement, so enrollment without a named reviewer just creates a pile of unactioned alerts.",
-    "angle": null,
-    "reason": null,
-    "at": "2026-12-02"
    },
    {
     "id": "5b5bfadc-a60c-4d0a-be8e-b2e9bf43d092",
@@ -3770,13 +5029,6 @@
     "angle": null,
     "reason": null,
     "at": "2026-11-04"
-   },
-   {
-    "id": "bf0fddae-2fcf-4687-9079-190729234ed3",
-    "idea": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator, Premiere and InDesign, and opened its desktop apps to other companies' agents. Claude Design lists both Canva and Adobe as connectors, and Anthropic says over a million people used it in its first week. The fight is over who the other AIs send work to. So what: The design tools your team pays for are turning into agents that work for each other: before ren",
-    "angle": null,
-    "reason": null,
-    "at": "2026-11-30"
    }
   ],
   "ab_wins": [],
@@ -4326,11 +5578,33 @@
     "option": "off-thu-videoplugin",
     "day": "thu",
     "format": "Explainer carousel, 6 cards, 4:5",
-    "hook": "Your chatbot just invited a video studio to the table.",
+    "hook": null,
     "side": "idea",
-    "verdict": "approve",
+    "verdict": "next_week",
     "words": null,
-    "at": "2026-11-27T15:06:15.440Z"
+    "at": "2026-12-02T09:58:38.663Z"
+   },
+   {
+    "week": "2026-11-23",
+    "option": "off-tue-alphacard",
+    "day": "tue",
+    "format": "Carousel, 5 cards, 4:5",
+    "hook": null,
+    "side": "idea",
+    "verdict": "next_week",
+    "words": null,
+    "at": "2026-12-02T09:15:48.282Z"
+   },
+   {
+    "week": "2026-11-23",
+    "option": "off-mon-fortytoone",
+    "day": "mon",
+    "format": "Explainer carousel, infographic, 4 cards, 4:5",
+    "hook": null,
+    "side": "idea",
+    "verdict": "next_week",
+    "words": null,
+    "at": "2026-12-02T09:15:39.629Z"
    },
    {
     "week": "2026-11-30",
@@ -4355,17 +5629,6 @@
     "at": "2026-11-19T10:03:59.985Z"
    },
    {
-    "week": "2026-11-23",
-    "option": "off-tue-alphacard",
-    "day": "tue",
-    "format": "Carousel, 5 cards, 4:5",
-    "hook": "$75,000 for an AI school day. Here is the receipt.",
-    "side": "idea",
-    "verdict": "approve",
-    "words": null,
-    "at": "2026-11-19T10:03:06.962Z"
-   },
-   {
     "week": "2026-11-16",
     "option": "off-fri-tpl-pigeon",
     "day": "fri",
@@ -4386,17 +5649,6 @@
     "verdict": "approve",
     "words": null,
     "at": "2026-11-18T21:53:46.122Z"
-   },
-   {
-    "week": "2026-11-23",
-    "option": "off-mon-fortytoone",
-    "day": "mon",
-    "format": "Explainer carousel, infographic, 4 cards, 4:5",
-    "hook": "After the midterms, AI has to find somewhere else to live.",
-    "side": "idea",
-    "verdict": "approve",
-    "words": null,
-    "at": "2026-11-18T21:26:02.870Z"
    },
    {
     "week": "2026-11-16",
@@ -4829,10 +6081,10 @@
    }
   ],
   "counts": {
-   "approve": 20,
+   "approve": 17,
    "improve": 9,
    "reject": 5,
-   "next_week": 4,
+   "next_week": 7,
    "trend": 0,
    "note": 8
   }
@@ -5609,50 +6861,6 @@
    "scheduled_for": "2026-12-04",
    "series": "mind_the_gap",
    "covers": []
-  },
-  {
-   "id": "8c6c717d-00b4-4d26-b837-06b89709220a",
-   "idea": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright claim; YouTube rejected her two appeals before a journalist stepped in (Digital Music News, 18 Nov 2026).",
-   "state": "drafting",
-   "scheduled_for": "2026-12-02",
-   "series": "under_the_hood",
-   "covers": []
-  },
-  {
-   "id": "08442c41-534a-4523-9818-0884e2fc985a",
-   "idea": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in enforcement, so enrollment without a named reviewer just creates a pile of unactioned alerts.",
-   "state": "drafting",
-   "scheduled_for": "2026-12-02",
-   "series": "under_the_hood",
-   "covers": []
-  },
-  {
-   "id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
-   "idea": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary questions with a working calculator or chart instead of a paragraph, and nobody checks the maths behind those tools. Story: Since 8 Oct 2026, ChatGPT's Intelligent UI can answer a free user's question with a bill splitter, a calculator, a form or a map built on the spot, and Claude's custom visuals have been on for every user on web and desktop since spring with ",
-   "state": "drafting",
-   "scheduled_for": "2026-12-01",
-   "series": "mind_the_gap",
-   "covers": [
-    "626b338c-c064-4743-bf1c-22981f54d3e1"
-   ]
-  },
-  {
-   "id": "bf0fddae-2fcf-4687-9079-190729234ed3",
-   "idea": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator, Premiere and InDesign, and opened its desktop apps to other companies' agents. Claude Design lists both Canva and Adobe as connectors, and Anthropic says over a million people used it in its first week. The fight is over who the other AIs send work to. So what: The design tools your team pays for are turning into agents that work for each other: before ren",
-   "state": "drafting",
-   "scheduled_for": "2026-11-30",
-   "series": "under_the_hood",
-   "covers": [
-    "50368dee-0a10-4452-a79a-0607d4f2e278"
-   ]
-  },
-  {
-   "id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
-   "idea": "Oracle files to sell $20B in new stock, bonds to finance AI buildout",
-   "state": "drafting",
-   "scheduled_for": "2026-11-23",
-   "series": "follow_the_money",
-   "covers": []
   }
  ],
  "recent_offdays": [
@@ -5990,7 +7198,7 @@
    "week": "2026-11-30",
    "day": "thu",
    "id": "videoplugin",
-   "verdict": "approve"
+   "verdict": "next_week"
   },
   {
    "text": "Spotify's AI DJ can finally stop talking. A radio presenter's microphone with a mute switch, then nine name badges. Spotify's AI DJ now has nine new voices and a setting that cuts most of the talking between songs. For an artist, that means the DJ that introduces your track can now talk less and play more.",
@@ -6065,14 +7273,6 @@
    "day": "tue",
    "id": "tplwoke",
    "verdict": null
-  },
-  {
-   "text": "After the midterms, AI has to find somewhere else to live. Four cards. One: in the 3 November midterms, Ballotpedia counted 41 local votes in 10 states on data centres, and 40 went against building. Two: people fear a giant data centre pushes up their power bill. Three: the ways round, AI making its own power, small sites beside spare power, and AI small enough to run on your own devices. Four: AI gets smaller and closer to you, so ask your AI supplier where its new computing is being built. In the US midterms, voters limited or turned down new data centres in 40 of 41 local votes, by Ballotpedia's count. Four cards on what that means for the future of AI: where it gets built now, and how that changes what AI becomes.",
-   "covers": [],
-   "week": "2026-11-23",
-   "day": "mon",
-   "id": "fortytoone",
-   "verdict": "approve"
   },
   {
    "text": "Football fans in 200 nations, and four more good AI sport stories. A cover of a Bundesliga stadium with a phone in a fan's hand answering in another language, then one card per story: Sky's captions, NASCAR's archive, a runner with his watch, the BBC's tennis data, and a close with all five photos. Five real stories from sport: the Bundesliga answers fans in 200 nations, Sky Sports added AI live subtitles to the Premier League, NASCAR finds its best moments across three million clips, a runner built his own free AI coach and finished third, and the BBC kept Wimbledon viewers watching with AI. Each is checked at its source, with its own photo.",
@@ -6220,7 +7420,7 @@
    "week": "2026-11-23",
    "day": "tue",
    "id": "alphacard",
-   "verdict": "approve"
+   "verdict": "next_week"
   },
   {
    "text": "What is MCP, actually? A grand boardroom painting: people in suits with the Slack, Google Drive, GitHub and Claude logos for heads, sitting round one table under the words 'What is MCP, actually?' An explainer carousel on what an MCP connector is, in plain words. The pictures play your software as people working together through history, company logos for heads: a board meeting, a carrier pigeon, a handshake, a log lifted by two.",
@@ -6258,103 +7458,25 @@
  "recent_posts": [
   {
    "week": "2026-11-30",
-   "day": "mon",
-   "date": "2026-11-30",
-   "key": "piece:bf0fddae-2fcf-4687-9079-190729234ed3",
-   "type": "piece",
-   "kind": "piece",
-   "kind_label": "follow.the.money",
-   "title": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator",
-   "words": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator The design tools your team pays for are turning into agents that work for each other: before renewing Canva or Adobe seats, ask which one your other AI tools can drive. At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator, Premiere and InDesign, and opened its desktop apps to other companies' agents. Claude Design lists both Canva and Adobe as connectors, and Anthropic's own blog (17 June) says over a million people used it in its first week. The fight is over who the other AIs send work to. Claude Code, 2026-11-26 22:47 UTC (quiet): Sunday ideas run: researching this day's options",
-   "stage": "approved",
-   "piece_id": "bf0fddae-2fcf-4687-9079-190729234ed3",
-   "item": null,
-   "primary": "https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity",
-   "urls": [
-    "https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity"
-   ],
-   "labels": [
-    "Adobe newsroom, Adobe powers a new era of creativity (10 Nov 2026)"
-   ]
-  },
-  {
-   "week": "2026-11-30",
-   "day": "tue",
-   "date": "2026-12-01",
-   "key": "piece:4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+   "day": "fri",
+   "date": "2026-12-04",
+   "key": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
    "type": "piece",
    "kind": "piece",
    "kind_label": "mind.the.gap",
-   "title": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary quest",
-   "words": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary quest AI chat tools are quietly turning every user into an unwitting app builder, ChatGPT and Claude now generate calculators, charts and forms on the fly, but a UC Davis study shows people almost never verify the logic behind these tools and are often wrong when they try to fix errors, creating a hidden trust gap just as this capability goes mainstream. So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary questions with a working calculator or chart instead of a paragraph, and nobody checks the maths behind those tools. Story: Since 8 Oct 2026, ChatGPT's Intelligent UI can answer a free user's question with a bill splitter, a calculator, a form or a map built on the spot, and Claude's custom visuals have been on for every user on web and desktop since spring with",
+   "title": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported",
+   "words": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported Nine in ten designers now use AI every week, up from about half a year ago, while the designers themselves describe careful, methodical work: anyone hiring or briefing a designer knows the gap between \"AI does design\" and what the job now is. A 2026 survey by Designer Fund and Foundation Capital of more than 900 designers found 91% use AI at least weekly, up from 54% a year earlier (reported 25 Nov 2026). The designers quoted describe using it for first drafts, storyboards and file preparation, then editing by hand: \"To get good results, I have to be methodical, very clear about the task, and thorough with my changes.\" Claude Code, 2026-11-26 22:47 UTC (quiet): Sunday ideas run: researching this day's options",
    "stage": "approved",
-   "piece_id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+   "piece_id": "5d55e729-43fd-433b-b4e5-056f5329cb05",
    "item": null,
-   "primary": null,
-   "urls": [],
-   "labels": []
-  },
-  {
-   "week": "2026-11-30",
-   "day": "wed",
-   "date": "2026-12-02",
-   "key": "piece:8c6c717d-00b4-4d26-b837-06b89709220a",
-   "type": "piece",
-   "kind": "piece",
-   "kind_label": "under.the.hood",
-   "title": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright clai",
-   "words": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright clai A recording of a song with no known writer was taken off YouTube by Media Nov Records, which runs about 500 channels, and the appeals failed twice: anyone who records traditional or public-domain music now knows how the claim system can be turned on them. Samantha Shokin's 50-second a cappella recording of \"Bre Petrunko\", a 19th-century Bulgarian folk song with no known writer, had about 125,000 views over four years. In October Media Nov Records, which runs about 500 YouTube channels mostly of repetitive electronic music with AI imagery, filed a copyright complaint; YouTube removed the video and rejected both of her counterclaims. It came back about 24 hours after 404 Media contacted Media Nov, which withdrew the claim and says it may still sue over the arrangement. Claude Code, 2026-11-26 22:47 UTC (quiet): Sunday ideas run: researching this day's options",
-   "stage": "approved",
-   "piece_id": "8c6c717d-00b4-4d26-b837-06b89709220a",
-   "item": null,
-   "primary": "https://www.digitalmusicnews.com/2026/11/18/musician-copyright-claim-loop-ai-company/",
+   "primary": "https://designerfund.com/blog/ai-in-design-2026",
    "urls": [
-    "https://www.digitalmusicnews.com/2026/11/18/musician-copyright-claim-loop-ai-company/",
-    "https://www.ibtimes.co.uk/youtube-restores-bre-petrunko-recording-1832778",
-    "https://www.gadgetreview.com/?p=430528"
+    "https://designerfund.com/blog/ai-in-design-2026",
+    "https://kesq.com/stacker-ai/2026/11/25/web-designers-share-how-theyve-adapted-to-ai-in-2026/"
    ],
    "labels": [
-    "Digital Music News, Musician Caught In a YouTube Copyright Claim Loop Initiated by an AI Company (18 Nov 2026)",
-    "IBTimes UK, 17 Nov 2026",
-    "Gadget Review, 17 Nov 2026"
-   ]
-  },
-  {
-   "week": "2026-11-30",
-   "day": "wed",
-   "date": "2026-12-02",
-   "key": "piece:08442c41-534a-4523-9818-0884e2fc985a",
-   "type": "piece",
-   "kind": "piece",
-   "kind_label": "under.the.hood",
-   "title": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in",
-   "words": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in TikTok's rollout is platform-assisted detection with creator-triggered enforcement, not automatic consent enforcement: TikTok supplies matching and alerting infrastructure, but the enrolled party must verify ID, review each match, and manually flag or report it, and TikTok's own announcement does not say a flag guarantees removal or specify a review standard or response time (TikTok Newsroom; Digital Music News, 23 Nov 2026). This is provable wrong the moment TikTok documents an automatic-removal standard or a committed response SLA for confirmed matches, until then, a brand manager's Monday decision is to enroll every spokesperson whose face carries commercial or reputational value only if someone owns weekly review and escalation, because enrollment without a named reviewer is detection with no response. What I don't know: TikTok's actual moderation capacity or intent behind the design, the sources establish the mechanism, not the motive. TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers",
-   "stage": "approved",
-   "piece_id": "08442c41-534a-4523-9818-0884e2fc985a",
-   "item": null,
-   "primary": null,
-   "urls": [],
-   "labels": []
-  },
-  {
-   "week": "2026-11-30",
-   "day": "thu",
-   "date": "2026-12-03",
-   "key": "off-thu-videoplugin",
-   "type": "post",
-   "kind": "explainer",
-   "kind_label": "Explainer",
-   "title": "Your chatbot just invited a video studio to the table.",
-   "words": "Your chatbot just invited a video studio to the table. A board table of apps as people, one passing a note by pigeon to the video studio. It explains connectors the way you asked, with a tool a video maker can use today. Claude Code, 2026-11-26 22:47 UTC (quiet): Sunday ideas run: researching this day's options",
-   "stage": "approved",
-   "piece_id": null,
-   "item": "engine:2026-11-30:videoplugin",
-   "primary": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
-   "urls": [
-    "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
-   ],
-   "labels": [
-    "evolving.ai on Instagram, Higgsfield inside ChatGPT and Claude (Nov 2026)"
+    "Designer Fund, AI in design 2026",
+    "KESQ (Stacker), Web designers share how they've adapted to AI in 2026 (25 Nov 2026)"
    ]
   },
   {
@@ -6366,34 +7488,9 @@
    "kind": "piece",
    "kind_label": "mind.the.gap",
    "title": "Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from pen drawings to diffu",
-   "words": "Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from pen drawings to diffu The film billed as the first AI-animated feature in cinemas opens on 4 December, and its own director lists the human co-writer, editors, colourists, Foley artist and voice cast behind it: anyone pricing film work can see how much of an \"AI film\" is still people. Gods Don't Give Gifts, directed by Zack London (Gossip Goblin), opens in cinemas on 4 December 2026 as the first AI-animated feature in theatres. Film Threat describes a hybrid pipeline: London's own micron pen drawings, diffusion video models, then a co-writer, traditional editors and colourists, a Foley artist, a sound team that spent four days in a Stockholm studio on the theatrical mix, and a cast of professional voice actors. London calls the budget \"absurdly small\" against the $150 million a conventional version would have needed. Claude Code, 2026-11-26 22:47 UTC (quiet): Sunday ideas run: researching this day's options",
+   "words": "Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from pen drawings to diffu The theatrical release of the first AI-animated feature marks a concrete test of whether hybrid human-AI film pipelines can achieve mainstream distribution and audience acceptance, not just viral demos. Gods Don't Give Gifts, billed as the first AI-animated feature in cinemas, opens on 4 December: a hybrid pipeline from pen drawings to diffusion video, with human voice actors, Foley and editors (Film Threat, 5 Nov 2026).",
    "stage": "approved",
    "piece_id": "a4b34048-ab39-49da-a251-eaa58ebe2eaf",
-   "item": null,
-   "primary": "https://filmthreat.com/features/the-first-ai-animated-feature-film-in-theaters-gods-dont-give-gifts-director-zack-london-talks-about-the-future-of-cinema/",
-   "urls": [
-    "https://filmthreat.com/features/the-first-ai-animated-feature-film-in-theaters-gods-dont-give-gifts-director-zack-london-talks-about-the-future-of-cinema/",
-    "https://www.thewrap.com/industry-news/tech/ai-film-gods-dont-give-gifts-youtube-grimes-gossip-goblin/",
-    "https://www.screendaily.com/news/agc-to-launch-sales-on-ai-rendered-sci-fi-from-youtuber-gossip-goblin/5221672.article"
-   ],
-   "labels": [
-    "Film Threat, The First AI-Animated Feature Film In Theaters: Gods Don't Give Gifts director Zack London talks about the future of cinema (5 Nov 2026)",
-    "TheWrap, 5 Nov 2026",
-    "Screen Daily, 22 Oct 2026"
-   ]
-  },
-  {
-   "week": "2026-11-30",
-   "day": "fri",
-   "date": "2026-12-04",
-   "key": "piece:5d55e729-43fd-433b-b4e5-056f5329cb05",
-   "type": "piece",
-   "kind": "piece",
-   "kind_label": "mind.the.gap",
-   "title": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported",
-   "words": "91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported Weekly AI usage among designers jumped from 54% to 91% in a year, signaling that AI has moved from experimental tool to default workflow component in design practice almost overnight. 91% of designers now use AI at least weekly, up from 54% a year ago (Designer Fund and Foundation Capital survey of 900+ designers, reported 25 Nov 2026).",
-   "stage": "approved",
-   "piece_id": "5d55e729-43fd-433b-b4e5-056f5329cb05",
    "item": null,
    "primary": null,
    "urls": [],
@@ -6418,69 +7515,6 @@
    ],
    "labels": [
     "Your Instagram inspo sheet, with each story's own source"
-   ]
-  },
-  {
-   "week": "2026-11-23",
-   "day": "mon",
-   "date": "2026-11-23",
-   "key": "piece:8287846b-6618-4a19-9fb8-23ad4eca2718",
-   "type": "piece",
-   "kind": "piece",
-   "kind_label": "follow.the.money",
-   "title": "Oracle files to sell $20B in new stock, bonds to finance AI buildout",
-   "words": "Oracle files to sell $20B in new stock, bonds to finance AI buildout Oracle is raising $20 billion more to build for AI on top of $125 billion of debt, and says customer prepayments are part of how it gets to positive cash flow in 2028: a cloud supplier asking you to pay up front may be asking you to fund its build. Headline: Oracle is borrowing to build AI, and its customers' prepayments are part of the plan. Hook: \"One of the world's biggest software companies is selling $10 billion of shares and $10 billion of bonds in a single day.\" The chain: AI demand needs data centres, data centres need cash before revenue, Oracle already owes about $125 billion and sits one notch above junk, so it raises more and leans on vendor financing, customer hardware and customer prepayments, and expects positive free cash flow only in the second half of 2028. What's actually going on: the AI build is being funded by lenders, shareholders and, quietly, customers. Where we land: this money is real only if the demand arrives on time, and the 2028 date is the constraint that decides it. Claude Code, 2026-11-16 13:14 UTC (done, ideas): Ideas re-run done: open options made again with shape, aim, humour a",
-   "stage": "approved",
-   "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
-   "item": null,
-   "primary": "https://www.cnbc.com/2026/11/02/oracle-files-to-sell-20-billion-in-new-stock-bonds-to-finance-ai-buildout.html",
-   "urls": [
-    "https://www.cnbc.com/2026/11/02/oracle-files-to-sell-20-billion-in-new-stock-bonds-to-finance-ai-buildout.html"
-   ],
-   "labels": [
-    "CNBC, 2 Nov 2026"
-   ]
-  },
-  {
-   "week": "2026-11-23",
-   "day": "mon",
-   "date": "2026-11-23",
-   "key": "off-mon-fortytoone",
-   "type": "post",
-   "kind": "explainer",
-   "kind_label": "Explainer",
-   "title": "After the midterms, AI has to find somewhere else to live.",
-   "words": "After the midterms, AI has to find somewhere else to live. Four cards. One: in the 3 November midterms, Ballotpedia counted 41 local votes in 10 states on data centres, and 40 went against building. Two: people fear a giant data centre pushes up their power bill. Three: the ways round, AI making its own power, small sites beside spare power, and AI small enough to run on your own devices. Four: AI gets smaller and closer to you, so ask your AI supplier where its new computing is being built. It answers what the midterms mean for AI by following where the building goes, with no guess about politics. Revised from your words: Needs to be about the future of AI under the new U.S. system after the midterms.",
-   "stage": "approved",
-   "piece_id": null,
-   "item": "engine:2026-11-16:fortytoone",
-   "primary": "https://www.cnbc.com/2026/11/05/openai-to-pay-for-data-center-power-after-election-shows-ai-concern.html",
-   "urls": [
-    "https://www.cnbc.com/2026/11/05/openai-to-pay-for-data-center-power-after-election-shows-ai-concern.html"
-   ],
-   "labels": [
-    "CNBC, 5 Nov 2026"
-   ]
-  },
-  {
-   "week": "2026-11-23",
-   "day": "tue",
-   "date": "2026-11-24",
-   "key": "off-tue-alphacard",
-   "type": "post",
-   "kind": "supporting",
-   "kind_label": "Carousel for Monday's piece",
-   "title": "$75,000 for an AI school day. Here is the receipt.",
-   "words": "$75,000 for an AI school day. Here is the receipt. A cover of a school report card printed like a till receipt, then one card each for the fee, the promise, the result and the public schools buying in, and a last card of four questions. Everyone has paid for something that promised a miracle; this one has the numbers. Claude Code, 2026-11-18 06:59 UTC (done, ideas): MCP explainer carousel idea (b33fcaf7) placed on Tuesday's ideas from your Inspiration tick; two sources filed; waits for your Approve",
-   "stage": "approved",
-   "piece_id": null,
-   "item": "engine:2026-11-23:alphacard",
-   "primary": "https://fortune.com/2026/11/14/alpha-school-ai-students-tuition-learning-goals",
-   "urls": [
-    "https://fortune.com/2026/11/14/alpha-school-ai-students-tuition-learning-goals"
-   ],
-   "labels": [
-    "Fortune, 14 Nov 2026"
    ]
   }
  ],
@@ -7033,12 +8067,6 @@
   },
   {
    "week": "2026-11-23",
-   "day": "mon",
-   "id": "fortytoone",
-   "main": false
-  },
-  {
-   "week": "2026-11-23",
    "day": "sat",
    "id": "goodnews",
    "main": false
@@ -7057,6 +8085,94 @@
  },
  "outcomes": {
   "filed": [
+   {
+    "week": "2026-11-30",
+    "day": "thu",
+    "idea_id": "off-thu-videoplugin",
+    "option": "off-thu-videoplugin",
+    "said": null,
+    "at": "2026-12-02T09:58:39.257336+00:00",
+    "doc": "queue/off-thu-videoplugin",
+    "shown": null,
+    "idea": null
+   },
+   {
+    "week": "2026-11-30",
+    "day": "mon",
+    "idea_id": "bf0fddae-2fcf-4687-9079-190729234ed3",
+    "option": "place-mon-bf0fddae-2fcf-4687-9079-190729234ed3",
+    "said": null,
+    "at": "2026-12-02T09:58:19.519257+00:00",
+    "doc": "picks/place-mon-bf0fddae-2fcf-4687-9079-190729234ed3",
+    "shown": null,
+    "idea": "Canva, Adobe or Claude: who owns design in 2028? At Adobe MAX on 10 Nov, Adobe made Firefly an AI creative studio, put agents in Illustrator, Premiere and InDesign, and opened its desktop apps to other companies' agents. Claude Design lists both Canva and Adobe as connectors, and Anthropic says over a million people used it in its first week. The fight is over who the other AIs send work to. So what: The design tools your team pays for are turning into agents that work for each other: before ren"
+   },
+   {
+    "week": "2026-11-30",
+    "day": "tue",
+    "idea_id": "4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "option": "place-tue-4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "said": null,
+    "at": "2026-12-02T09:58:07.065635+00:00",
+    "doc": "picks/place-tue-4f8f23b2-8cb2-4498-b07c-243840f8a1ba",
+    "shown": null,
+    "idea": "So what: Your staff and customers will soon be building small tools without knowing it, because ChatGPT and Claude now answer ordinary questions with a working calculator or chart instead of a paragraph, and nobody checks the maths behind those tools. Story: Since 8 Oct 2026, ChatGPT's Intelligent UI can answer a free user's question with a bill splitter, a calculator, a form or a map built on the spot, and Claude's custom visuals have been on for every user on web and desktop since spring with "
+   },
+   {
+    "week": "2026-11-30",
+    "day": "wed",
+    "idea_id": "08442c41-534a-4523-9818-0884e2fc985a",
+    "option": "place-wed-08442c41-534a-4523-9818-0884e2fc985a",
+    "said": null,
+    "at": "2026-12-02T09:35:12.048813+00:00",
+    "doc": "picks/place-wed-08442c41-534a-4523-9818-0884e2fc985a",
+    "shown": null,
+    "idea": "TikTok's Likeness Detection doesn't shift liability to creators the way it looks, it hands brand managers a detection feed with no built-in enforcement, so enrollment without a named reviewer just creates a pile of unactioned alerts."
+   },
+   {
+    "week": "2026-11-30",
+    "day": "wed",
+    "idea_id": "8c6c717d-00b4-4d26-b837-06b89709220a",
+    "option": "place-wed-8c6c717d-00b4-4d26-b837-06b89709220a",
+    "said": null,
+    "at": "2026-12-02T09:35:04.72734+00:00",
+    "doc": "picks/place-wed-8c6c717d-00b4-4d26-b837-06b89709220a",
+    "shown": null,
+    "idea": "A company running about 500 YouTube channels got a singer's recording of a 19th-century Bulgarian folk song taken down with a copyright claim; YouTube rejected her two appeals before a journalist stepped in (Digital Music News, 18 Nov 2026)."
+   },
+   {
+    "week": "2026-11-23",
+    "day": "tue",
+    "idea_id": "off-tue-alphacard",
+    "option": "off-tue-alphacard",
+    "said": null,
+    "at": "2026-12-02T09:15:49.021823+00:00",
+    "doc": "queue/off-tue-alphacard",
+    "shown": null,
+    "idea": null
+   },
+   {
+    "week": "2026-11-23",
+    "day": "mon",
+    "idea_id": "off-mon-fortytoone",
+    "option": "off-mon-fortytoone",
+    "said": null,
+    "at": "2026-12-02T09:15:40.448701+00:00",
+    "doc": "queue/off-mon-fortytoone",
+    "shown": null,
+    "idea": null
+   },
+   {
+    "week": "2026-11-23",
+    "day": "mon",
+    "idea_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
+    "option": "place-mon-8287846b-6618-4a19-9fb8-23ad4eca2718",
+    "said": null,
+    "at": "2026-12-02T09:15:31.911984+00:00",
+    "doc": "picks/place-mon-8287846b-6618-4a19-9fb8-23ad4eca2718",
+    "shown": null,
+    "idea": "Oracle files to sell $20B in new stock, bonds to finance AI buildout"
+   },
    {
     "week": "2026-11-23",
     "day": "fri",
@@ -7415,7 +8531,7 @@
   "since": "2026-10-19",
   "per_post_rows": {
    "first": "2026-10-24",
-   "last": "2026-11-26"
+   "last": "2026-12-03"
   },
   "pieces": [
    {
@@ -7521,6 +8637,201 @@
   ],
   "items": [],
   "trends": [],
-  "skipped": "the hub answered with no stories dated 2026-11-26 to 2026-12-03"
+  "skipped": "the hub answered with no stories dated 2026-11-29 to 2026-12-06"
+ },
+ "ai_trends": {
+  "status": "ok",
+  "as_of": "2026-11-30",
+  "run_id": "ai-observatory-weekly-2026-11-30-47218305899-1",
+  "reported_at": "2026-12-03T22:31:58.671668+00:00",
+  "domains": [
+   {
+    "domain": "business_sentiment",
+    "observations": 0,
+    "momentum": null
+   },
+   {
+    "domain": "ai_startups",
+    "observations": 0,
+    "momentum": null
+   },
+   {
+    "domain": "leader_adoption",
+    "observations": 0,
+    "momentum": null
+   },
+   {
+    "domain": "capability_models",
+    "observations": 35,
+    "momentum": -25.53
+   },
+   {
+    "domain": "work_jobs",
+    "observations": 0,
+    "momentum": null
+   },
+   {
+    "domain": "money_power",
+    "observations": 0,
+    "momentum": null
+   }
+  ],
+  "movers": [
+   {
+    "key": "microsoft",
+    "domain": "money_power",
+    "direction": "down",
+    "momentum": -66.67
+   },
+   {
+    "key": "anthropic",
+    "domain": "capability_models",
+    "direction": "down",
+    "momentum": -60
+   },
+   {
+    "key": "gemini",
+    "domain": "capability_models",
+    "direction": "down",
+    "momentum": -75
+   },
+   {
+    "key": "google-deepmind",
+    "domain": "capability_models",
+    "direction": "down",
+    "momentum": -75
+   },
+   {
+    "key": "openai",
+    "domain": "capability_models",
+    "direction": "down",
+    "momentum": -50
+   },
+   {
+    "key": "nvidia",
+    "domain": "money_power",
+    "direction": "down",
+    "momentum": -37.5
+   },
+   {
+    "key": "gpt",
+    "domain": "capability_models",
+    "direction": "up",
+    "momentum": 66.67
+   },
+   {
+    "key": "amazon",
+    "domain": "money_power",
+    "direction": "up",
+    "momentum": 33.33
+   }
+  ],
+  "series": [
+   {
+    "series_key": "fred.usinfo",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": -1.05
+   },
+   {
+    "series_key": "fred.ces5051800001",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": -1.13
+   },
+   {
+    "series_key": "fred.ces6054150001",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": -0.6
+   },
+   {
+    "series_key": "fred.ces6054000001",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": 0.44
+   },
+   {
+    "series_key": "fred.b985rc1q027sbea",
+    "points": 60,
+    "last_observed_on": "2026-07-01",
+    "momentum": 9.57
+   },
+   {
+    "series_key": "fred.y006rc1q027sbea",
+    "points": 60,
+    "last_observed_on": "2026-07-01",
+    "momentum": 11.85
+   },
+   {
+    "series_key": "fred.pcu511210511210",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": -2.57
+   },
+   {
+    "series_key": "fred.pcu518210518210",
+    "points": 60,
+    "last_observed_on": "2026-10-01",
+    "momentum": 2.32
+   },
+   {
+    "series_key": "fleet.meter.usd_daily",
+    "points": 94,
+    "last_observed_on": "2026-12-02",
+    "momentum": 181.95
+   },
+   {
+    "series_key": "fleet.meter.tokens_daily",
+    "points": 94,
+    "last_observed_on": "2026-12-02",
+    "momentum": 145.65
+   },
+   {
+    "series_key": "obs.aa.median_input_price_top10",
+    "points": 7,
+    "last_observed_on": "2026-12-03",
+    "momentum": 100
+   },
+   {
+    "series_key": "obs.aa.median_output_price_top10",
+    "points": 7,
+    "last_observed_on": "2026-12-03",
+    "momentum": 100
+   },
+   {
+    "series_key": "obs.aa.top_intelligence_index",
+    "points": 7,
+    "last_observed_on": "2026-12-03",
+    "momentum": 9.43
+   }
+  ],
+  "calls_count": {
+   "open": 0,
+   "due": 0,
+   "resolved": 0,
+   "not_checkable": 0
+  }
+ },
+ "curation_mix": {
+  "id": null,
+  "venture": "publication",
+  "version": 0,
+  "shares": {
+   "economics": 20,
+   "investors": 15,
+   "leaders": 20,
+   "practical": 15,
+   "capabilities": 10,
+   "trends": 10,
+   "creativity": 10,
+   "policy": 0
+  },
+  "sectors": [],
+  "note": "The starting mix before Krish saves one: business leaders broadly, policy at 0 as the old ban was.",
+  "rev": "curation-mix/1",
+  "decided_by": "default",
+  "decided_at": null,
+  "source": "engine"
  }
 }

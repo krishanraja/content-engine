@@ -1,0 +1,11 @@
+Source: https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html (CNBC, 29 Nov 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "AI is tackling one of healthcare's least glamorous problems: The staff rota"
+"Almost 60% of NHS organizations now use one or more of Patchwork Health's products"
+"with potential savings for hospitals of around £250,000 ($335,000) in temporary staffing costs per specialty per year"
+Beam, NHS Hampshire and Isle of Wight pilot: six clinicians, 96 Continuing Healthcare assessments, eight weeks.
+"They completed assessments 55% faster, saving an average of 112 minutes per assessment, according to the company."
+Beam, Your Healthcare pilot, 28 clinicians: share saying admin harmed wellbeing "fell from 65% before the pilot to 19% afterwards, according to Beam."
+Tandem Health, Katie Baker: "We can reduce the two hours spent typing from someone's evening"
+Image (Beam case study hero): https://cdn.prod.website-files.com/698c73400ac4d7d99718e903/69d65749c2bb7ef63be9c664_20260401-NaraBeam-0920.jpg
+Beam case study page: https://beam.org/case-studies/nhs-hampshire-and-isle-of-wight-and-beam-case-study ("55% Faster completion of DST assessments"; "saving an average of 112 minutes per assessment"; undated)

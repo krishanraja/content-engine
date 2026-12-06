@@ -1,0 +1,10 @@
+Source: https://healthcaredive.com/news/duke-cancer-institute-to-roll-out-ai-agent-to-nurse-triage-line/876281 (Healthcare Dive, Jill Hughes, 3 Dec 2026)
+Fetched 2026-12-05 via WebFetch (extract).
+Headline: "Duke Cancer Institute to roll out AI agent to nurse triage line"
+DCI will expand Ellipsis Health's Sage voice agent to the nurse triage line at all eight North Carolina locations.
+Pilot cut the share of calls routed directly to triage nurses from 75% to 26%.
+DCI estimates about 7,200 triage staff hours saved a year. DCI treats about 80,000 patients a year; triage line about 45,000 calls a year, about half need no licensed nurse.
+Agent runs only in business hours; tested for bias with varied tones and trigger words. Full rollout targeted February.
+Emily Norboge, chief research informatics officer: "It really helps the nurse to get to the patient for the things that they can help with."
+"We very intentionally design pilots that are fast and low cost and have predefined metrics of success."
+Image: https://imgproxy.divecdn.com/SZpJC6mMaHJNgY4auN8DWzrYGWvOI9-d-8nj5FxP8R4/g:nowe:0:323/c:3200:1807/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Ec2tlX0NhbmNlcl9DZW50ZXJfTm9ydGhfRHVyaGFtLmpwZw==.webp

@@ -1,0 +1,10 @@
+URL: https://www.theregister.com/a/5304466
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** AI will eat a fifth of tech budgets in 2027, but don't expect it to pay for itself
+**Date:** Published wed 21 Oct 2026 // 18:30 UTC
+**Byline:** Lindsay Clark
+
+- "More than half of CIOs are likely to miss their AI-related ROI targets next year, according to Forrester."
+- "45 percent of AI decision-makers need positive ROI within a year to consider their investments successful."
+- "However, Forrester expects success to be confined to isolated use cases rather than whole programs, which won't be enough."

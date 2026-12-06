@@ -1,0 +1,10 @@
+URL: https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
+Outlet: Adobe (primary). Date: December 1, 2026
+Headline: Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY
+Verbatim excerpts:
+"Consumers spent a total of $15.6 billion online on Cyber Monday, up 9.5% YoY"
+"Black Friday ($13.1 billion online, up 11.1% YoY)"
+"AI traffic to U.S. retail sites (measured by consumers clicking on a link) increased by 91% YoY"
+"On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic."
+"Cyber Week (the 5-day period from Thanksgiving to Cyber Monday) brought in a total of $48.6 billion online"
+"AI traffic generating 103% more revenue per visit than non-AI traffic"

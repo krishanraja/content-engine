@@ -1,0 +1,11 @@
+URL: https://letsdatascience.com/news/ai-booking-bots-push-uk-restaurants-back-to-phones-guardian-bdf8c3ed
+Fetched: 2026-12-05 via WebFetch (extracts)
+Date: November 28, 2026
+
+Exact quotes:
+"The report comes in the week Meta launched its Muse AI assistant in the UK."
+"Dave Strauss, co-owner of Bouchon Racine, said he answered a call from a voice that "sounded exactly like a human being, but something was off.""
+"Jeremy King, who owns Simpson's in the Strand, said the depersonalizing push of AI is steering his restaurants toward a more analogue approach."
+"According to The Guardian, venues are receiving calls, emails and reservation-app bookings from bots."
+
+Note: the primary report is The Guardian (28 Nov 2026); theguardian.com is not reachable by this tool, so it was not read. Search summaries (not verified on page) give Muse UK launch as 24 November.

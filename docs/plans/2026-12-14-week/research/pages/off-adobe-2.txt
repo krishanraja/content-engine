@@ -1,0 +1,5 @@
+URL: https://www.foxbusiness.com/economy/cyber-monday-online-shopping-hits-record-ai-tools-reshape-how-consumers-find-deals
+Fetched: 2026-12-05 via WebFetch (extracts). Author: Eric Revell. Date: December 1, 2026
+"Cyber Monday spending totaled $15.6 billion in online sales, which represented an increase of 9.5% year-over-year."
+"On Cyber Monday, AI traffic converted 72% better than non-AI traffic in terms of visits that resulted in purchases."
+"AI traffic generated 103% more revenue per visit than non-AI traffic..."

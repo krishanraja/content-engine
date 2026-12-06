@@ -1,0 +1,62 @@
+MIT Framework Shows When AI Assistance Helps Or Hurts Human Decisions
+M&A
+Private Equity
+Venture Capital
+Asset Management
+Law Firms
+Profiles
+Research
+Contact
+×
+Search Pulse 2.0
+MIT Framework Shows When AI Assistance Helps Or Hurts Human Decisions
+By Amit Chowdhry
+Dec 3, 2026
+MIT Framework Shows When AI Assistance Helps Or Hurts Human Decisions
+MIT researchers have developed a modeling framework that examines when AI assistance improves human decision-making—and when it can make a team less accurate than either participant alone.
+The research focuses on how overlapping knowledge and misplaced trust affect collaboration.
+Its central finding is that agreement between a person and an AI model does not necessarily provide independent confirmation. If both rely on similar information, the person may count the same evidence twice.
+Overlapping Information Can Reinforce Mistakes
+The researchers describe this problem as correlation neglect.
+A person may become more confident when an AI agrees with an incorrect judgment, even if the model supplies no genuinely new evidence.
+The framework also examines overtrust and undertrust: situations in which people give AI recommendations too much or too little weight.
+It suggests that some undertrust can offset correlation neglect, while unnecessary skepticism can reduce the value of useful AI information.
+Trust Calibration Improved Case Study Performance
+The team applied the framework to a case study involving multiple-choice questions about physics, mathematics and moral dilemmas.
+AI assistance improved accuracy overall, but participants often underused models when their contributions could help.
+Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.
+The framework could inform interface design, including when to display uncertainty or prompt users to consult another source.
+It could also guide the training of models that complement a user’s knowledge rather than duplicate it.
+The researchers plan to test the approach in additional domains, including radiology. The current findings do not establish clinical performance in that setting.
+The work will be presented at the Conference on Neural Information Processing Systems.
+KEY QUOTES
+“We are interested in situations where humans and machines, together, can be better than either one alone, and that is inherently about effective collaboration. Our framework can be used to understand when your human-AI team is going to benefit from the assistance or when it is going to impair performance, but it can also be used to feed back into the way people design these systems.”
+Dan Huttenlocher, Dean Of The MIT Schwarzman College Of Computing
+“There was no clean modeling framework that allows us to accurately understand and map the conditions under which AI might hurt the collaboration, or when it could increase the accuracy of the team.”
+Saurabh Amin, Professor Of Civil And Environmental Engineering At MIT
+“To collaborate effectively, the human needs to combine these two information sources to make a final decision.”
+Dingwen Kong, MIT Graduate Student And Lead Author
+“If the AI is just repeating to you exactly what you are thinking, it will reinforce your belief without any true, new evidence. It is just an echo chamber, and you become more convinced it is telling you the right thing when it might not be.”
+Amine Bennouna, Assistant Professor At Northwestern University
+“We can calibrate the trust level in an optimal way to account for these misspecifications and make the system work more effectively.”
+“This is a very first step in understanding how AI should be designed and deployed in a way that helps humans flourish and make better decisions. We want AI to be a general-purpose technology, but there are some interventions that are needed based on the task at hand and the domain we are working in. Where you deploy matters and with AI, one size does not fit all.”
+Asu Ozdaglar, Deputy Dean Of Academics At The MIT Schwarzman College Of Computing
+“Conceptually, they both have low overlap values, but for very different reasons.”
+Liang Lyu, MIT Graduate Student And Co-Author
+Thank you for visiting Pulse 2.0. We work hard every day to bring leaders and decision makers like you the latest intelligence on business, finance, capital markets, deal flow, law, tech, and AI. Click here to subscribe to the Pulse 2.0 Newsletter.
+Pulse 2.0 focuses on business news, profiles, and deal flow coverage.
+© 2026 Pulse 2.0 LLC. All rights reserved.
+About
+Contact
+TOS
+Privacy
+Ethics
+Mission
+Pulse 2.0 Newsletter
+Daily business and finance intelligence.
+Subscribe
+×
+×
+Subscribe to the Pulse 2.0 Newsletter
+Stay informed with the day's intelligence on business, finance, capital markets, deal flow, law, tech, and AI delivered to your inbox each evening at 6pm ET.
+Subscribe

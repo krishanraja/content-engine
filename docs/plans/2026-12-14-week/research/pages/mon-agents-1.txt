@@ -1,0 +1,12 @@
+URL: https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/
+Outlet: PPC Land. Date: November 30, 2026. Author: Luis Rijo
+Headline: Black Friday AI agent spending on Stripe's Link beat the old record by 36%
+Verbatim excerpts:
+"Agentic transaction volume on November 27 was 36% higher than on the previous record day"
+"and 95% higher than on the Friday before, according to the post."
+"ranged from under a dollar all the way to $10k+ purchases."
+"One-third of agentic shoppers on Black Friday were making their first ever agentic purchase,"
+"figures Stripe chief economist Ernie Tedeschi published on X"
+"at 19:31 UTC on November 28, 2026, the Saturday after Thanksgiving."
+"The post gives no dollar totals, transaction counts or shopper counts,"
+Note: the original Tedeschi X post was not fetched. The Decoder lead URL (https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-bla) was truncated and resolved to an unrelated article.

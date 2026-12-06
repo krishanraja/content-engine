@@ -1,0 +1,16 @@
+Source: https://retailtimes.co.uk/?p=192190 (Retail Times, Fiona Briggs, 3 December 2026)
+Fetched 2026-12-05 via WebFetch (extracted text; the tool returns extracts, not raw HTML).
+Headline: "THG Commerce: AI Shopping Assistant drives 3.3x uplift in peak Cyber Week orders"
+Period: Black Friday and Cyber Week, 23-30 November 2026 (eight days)
+"shoppers who used the AI Shopping Assistant were 3.3 times more likely to purchase than those who didn't."
+"Shoppers who initiated a chat contributed to just 2.2% of site visits but generated 11.1% of overall site revenue"
+Over 10.5 million product recommendations.
+"21.2% of visits where a shopper messaged the assistant resulted in an order" versus 6.5% without engagement.
+Chatting shoppers spent 7.3% more per order on average, upwards of 30% on higher-consideration specialist purchases.
+1.9 million messages; peak 511 per minute at 8:12pm on Black Friday. Over 383,000 messages in languages other than English.
+"Which shade suits my skin tone" nearly 24,000 conversations; Cult Beauty: over 27,000 shoppers used the Complexion Shade Finder.
+Jo Drake, CTO, THG Ingenuity: "We built the AI Shopping Assistant so customers can get answers without leaving"
+"At 8:12pm on Black Friday it was handling 511 messages a minute, in 30 languages"
+"That's what happens when advice is available at the point of intent"
+Image (THG Ingenuity press page, 17 June 2026): https://fcdn.thg-corporate.com/thg-ingenuity/AI_Shopping_Assistant_Myprotein_Results_ed8eb1c4c2.jpg
+Corroboration: Wisevoter 3 Dec 2026 (company-reported; covers one retailer, one holiday period).

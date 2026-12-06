@@ -1,0 +1,10 @@
+URL: https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: "AWS Quick’s new AI-native productivity tools transform how work gets done". Date: November 30, 2026
+
+Exact quotes:
+"AI-native documents, spreadsheets, and presentations built for people and agents to work together."
+"Companies like 3M, Allianz, BMW Group, EchoStar, GoDaddy, Hyundai, Mondelez, and New York Life, already use Quick."
+"Quick Docs will be available in preview for customers starting in December."
+"Quick Sheets and Quick Slides will be available in preview in January 2027."
+No price on the page.

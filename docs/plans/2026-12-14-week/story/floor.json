@@ -1,0 +1,131 @@
+{
+ "week": "2026-12-14",
+ "candidates": [
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-dotsplus",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-aishoppers",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-cioroi",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-c3code",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-awsquick",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-fiftybillion",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpllaugh",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpltverror",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplexpecting",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-workunits",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-aiinbox",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-gemlive",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-claudethreads",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-qwenfree",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-talkcosts",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplwaiting",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpldogzen",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-smallteams",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-timeback",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-unlikely",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-measured",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

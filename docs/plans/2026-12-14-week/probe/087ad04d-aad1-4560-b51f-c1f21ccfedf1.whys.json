@@ -1,0 +1,177 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Claude users who used it deliberately report higher wellbeing when the amount they used it showed no link?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did how much people used Claude show no link with their wellbeing?",
+      "answer": "In Anthropic's own usage logs, active minutes, active days, conversations and tenure on Claude.ai showed almost no link to any wellbeing score. Anthropic suggests the effect may differ between people, so that gains for some and losses for others cancel out in the average. It did find a slight positive link for Claude Code use.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "For Claude.ai, active minutes, active days, number of conversations, and tenure showed almost no link to any wellbeing score (though there was a slight positive association between Claude Code use and both life satisfaction and capabilities)."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "Such associations may also be small or undetectable because they differ among people: if some do better with more use and others do worse, averaging everyone together can hide these effects."
+        },
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "Generally speaking, simply spending time on AI does not appear to be related to poor mental health."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Al Jazeera cites a Harvard Medical School-led study published in January that found daily AI users were 30 percent more likely to experience moderate depression. Anthropic also says its sample leaned towards heavier and paying users. Scope: the two readable sources only."
+      },
+      "mechanism_type": "measurement",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did people who used Claude deliberately report higher wellbeing: is it only that they were older?",
+      "answer": "Partly, but not only. Deliberate users tended to be older, and older people scored higher on wellbeing. Yet the links between deliberate use and wellbeing shrank only slightly when Anthropic held age and gender fixed. The link was strongest for self-knowledge and weakest for life satisfaction.",
+      "evidence": [
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "Anthropic, which launched its Claude series in 2023, said that users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing and also tended to be older."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "These correlations shrank only slightly when we held age and gender fixed (Table A5.1)."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "The link was strongest for self-knowledge (r = 0.36), then relationships (r = 0.29), capabilities (r = 0.21), and life satisfaction (r = 0.17)."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic's own response-style checks, for people who rate themselves favourably on everything, left the links with capabilities and life satisfaction less robust: \"Under both, intentionality’s correlations with self-knowledge and relationships held up, whereas its correlations with capabilities and life satisfaction were less robust.\""
+      },
+      "mechanism_type": "measurement",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does deliberate use go with higher wellbeing?",
+      "answer": "The study does not say. It is observational, so its authors write that wellbeing could shape AI use, AI use could shape wellbeing, or something else could shape both. They offer guesses only, such as people who know their own minds finding it easier to decide when to use AI.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "Because our study is observational, we can’t say whether wellbeing shapes AI use, AI use shapes wellbeing, or something else shapes both. Likely the answer is a combination of all three."
+        },
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "“Because our study is observational, we can’t say whether wellbeing shapes AI use, AI use shapes wellbeing, or something else shapes both,” the study’s authors said."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "This study can’t tell us why these links exist, but we can make some guesses."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic notes the pattern roughly matches outside research linking more intentional use of other digital technologies to higher wellbeing, which points one way without settling the direction. Scope: the two readable sources only."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why can the study not settle which way it runs?",
+      "answer": "Because of how it was built. It paid Claude.ai users who opted in, had no group of people who do not use Claude, used questions Anthropic wrote itself rather than validated scales, and only 28% of March participants completed the September follow-up. An outside researcher quoted by Al Jazeera raises the same points.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "We only studied active Claude.ai users who opted in to be paid for this study, and they leaned toward heavier and paying users."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "We also didn’t reach non-Claude users, so we lacked a comparison group."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "We wrote our own questions, loosely based on self-determination theory, rather than using validated or clinical scales."
+        },
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "The sample of participants was not generalisable to any population of interest,” he said."
+        },
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "“The attrition rate was high, which spoke to the concern of generalisability.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic reports that age, gender and March scores did not predict who dropped out, though people whose Claude use fell were more likely to drop out. Christopher Ferguson told Al Jazeera the findings broadly aligned with his own observations."
+      },
+      "mechanism_type": "study design",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did Anthropic study its own users with its own questions?",
+      "answer": "Anthropic says it chose its measures because it expected AI's effects to show up first in capabilities, self-knowledge and relationships, and that it could not wait for perfect measures. Only Anthropic's page says this. An outside researcher says validated measures would have been fairly easy to use, and another notes Anthropic's conflict of interest.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "We also chose these three metrics because we expect that these are areas where AI’s impacts might show up first"
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "domain": "anthropic.com",
+          "date": "2026-12-02",
+          "quote": "However, as AI use grows, these questions become more important, and we can’t wait for perfect measures."
+        },
+        {
+          "url": "https://aljazeera.com/economy/2026/12/3/ai-users-as-satisfied-with-life-as-general-public-anthropic-study-says",
+          "domain": "aljazeera.com",
+          "date": "2026-12-03",
+          "quote": "“It would have been fairly easy to employ psychometrically validated measures,”"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Al Jazeera reports Christopher Ferguson saying Anthropic had an obvious conflict of interest. Anthropic says it is piloting a researcher access programme to give outside researchers privacy-protective access to Claude usage data. Scope: the two readable sources only."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "Both findings are correlations from Anthropic's own paid, opt-in sample of Claude.ai users, measured with questions it wrote itself and with no comparison group of non-users. The link between deliberate use and wellbeing survived holding age and gender fixed, but the study says outright it cannot tell which way it runs, and the ladder stops there.",
+    "open_question": "What would a study need that this one lacked to tell whether deliberate use lifts wellbeing or simply follows from it?"
+  }
+}

@@ -1,0 +1,13 @@
+Source 1: https://www.klaviyo.com/newsroom/bfcm-2026 (Klaviyo press release, Boston, 1 Dec 2026)
+Headline: "Consumer Brands Put AI Agents to Work over Black Friday Cyber Monday, and the Revenue Began to Show, Klaviyo Data Finds"
+"More than $50 million in attributed revenue came from Composer throughout the week" (23-30 Nov)
+More than 131,000 brands, roughly 40% of active brands on Klaviyo, used Composer for BFCM.
+"those built with Composer earned 17% more per recipient than those built by hand"
+"one in nine Customer Agent conversations led to an order within 24 hours"
+About 39,000 objects created with Composer, which Klaviyo estimates saved more than nine years of full-time work (30 minutes each).
+Source 2: https://www.klaviyo.com/blog/ai-agents-black-friday-2026 (Klaviyo blog, Elias Torres, 30 Nov 2026)
+Composer $45M+ attributed revenue 23-28 Nov.
+"Tools like Composer have made my life so much easier," said Shannon Jorgenfelt, senior manager of email and retention at Tatcha.
+"We're a lean team of two, and AI has become almost an extra person on our team"
+Image (chart in blog): https://cdn.sanity.io/images/6ct6b26e/marketing-prod/aa0e5fcd379c2f7a3c2982b7237a81e79712365a-800x476.png?w=1600&auto=format
+Fetched 2026-12-05 via WebFetch (extracts). Klaviyo Attributed Value is Klaviyo's own estimate.

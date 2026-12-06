@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why was AI agent spending through Stripe's Link wallet 95% higher on Black Friday 2026 than on the Friday before?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why was agent spending through Link 95% higher on Black Friday than on the Friday before?",
+      "answer": "Three things rose together. More people used agents (49% more shoppers), they made more purchases (71% more), and one in three Black Friday agent shoppers was buying through an agent for the first time. Black Friday also beat the previous record day, the Wednesday before, by 36% in volume.",
+      "evidence": [
+        {
+          "url": "https://x.com/ernietedeschi/status/2126761033972727947",
+          "domain": "x.com",
+          "date": "2026-11-28",
+          "quote": "The total number of shoppers using agents grew 49% from last week."
+        },
+        {
+          "url": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring",
+          "domain": "a16z.news",
+          "date": "2026-12-04",
+          "quote": "One-third of agentic shoppers on Black Friday were making their first ever agentic purchase"
+        },
+        {
+          "url": "https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/",
+          "domain": "ppc.land",
+          "date": "2026-11-30",
+          "quote": "So the rise came from three directions at once. More people used agents, each of them bought more often, and each purchase was a little larger."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figures cover only Link, which Stripe itself calls one slice of its agent transactions, and Thanksgiving volume was flat against the Thursday before, so the holiday weekend did not lift every day."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why were more of those purchases retail ones on Black Friday?",
+      "answer": "Retail's share of agent spending was about double its October average on Black Friday and had been rising since early November. Stripe's chief economist puts that down 'likely in part' to early holiday deals; the sources do not show it directly. Walmart opened its Black Friday deals to Meta's Muse agent three days before.",
+      "evidence": [
+        {
+          "url": "https://x.com/ernietedeschi/status/2126761033972727947",
+          "domain": "x.com",
+          "date": "2026-11-28",
+          "quote": "As we discussed last week, the retail agentic share began rising in early November, likely in part due to early holiday deals."
+        },
+        {
+          "url": "https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/",
+          "domain": "ppc.land",
+          "date": "2026-11-30",
+          "quote": "On November 24, Walmart opened its Black Friday deals to Muse, with checkout inside the chat and Walmart choosing which products the agent sees."
+        },
+        {
+          "url": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring",
+          "domain": "a16z.news",
+          "date": "2026-12-04",
+          "quote": "Retail spending accounted for slightly more than half of all agentic commerce through November 30"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "PPC Land cites a Salesforce survey in which 76% of shoppers did not want a personal AI agent buying for them, and Walmart's earlier checkout inside ChatGPT converting three times worse than its own site."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why are the growth figures so large?",
+      "answer": "The channel is new and started from almost nothing. Agents could only pay through Link from April 2026, Muse launched in the US in September, and the September 1 base sits close to zero. Stripe's economist called it a small slice of the business. Futurism, citing the New York Times, put agent orders at $20 million over the long weekend.",
+      "evidence": [
+        {
+          "url": "https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/",
+          "domain": "ppc.land",
+          "date": "2026-11-30",
+          "quote": "It does mean the 99x figure measures how fast a new payment channel filled up after launch, rather than how much of holiday spending it now carries."
+        },
+        {
+          "url": "https://futurism.com/artificial-intelligence/ai-agents-black-friday",
+          "domain": "futurism.com",
+          "date": "2026-12-03",
+          "quote": "“This is a three-month-old technology, and it’s still a pretty small slice of the business overall,” Ernie Tedeschi, the head of economic research for Stripe, said in an intervew with the newspaper."
+        },
+        {
+          "url": "https://futurism.com/artificial-intelligence/ai-agents-black-friday",
+          "domain": "futurism.com",
+          "date": "2026-12-03",
+          "quote": "Between Black Friday and Cyber Monday, the payment processor Stripe, whose digital wallet Link is used to connect AI assistants to bank accounts, recorded just $20 million in orders placed by AI agents, according to the New York Times."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Tedeschi told the New York Times, as Futurism reports it, that consumers who use it \"seem to be coming back\", and a third of Black Friday agent shoppers were new, so the small base was still adding users. The $20 million figure is second-hand: the New York Times page would not load."
+      },
+      "mechanism_type": "base effect: percentage growth measured from a near-zero starting level",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did Stripe publish growth rates and no totals?",
+      "answer": "Nothing read answers this. Readers on X asked for totals and the agent-to-human ratio; Tedeschi replied only that more was coming. a16z says Stripe has \"perfectly sensible reasons\" but does not name them.",
+      "evidence": [
+        {
+          "url": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring",
+          "domain": "a16z.news",
+          "date": "2026-12-04",
+          "quote": "without hard numbers (which for perfectly sensible reasons, Stripe is not (yet) disclosing)"
+        },
+        {
+          "url": "https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/",
+          "domain": "ppc.land",
+          "date": "2026-11-30",
+          "quote": "Tedeschi's answer to her, posted at 23:02 UTC, was two words: \"Stay tuned!\""
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the four saved pages (the X article and its visible replies, PPC Land, a16z, Futurism)."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The jump came from more agent shoppers, more purchases each and many first-timers, on a payment channel only months old whose base was close to zero. Retail's share doubled, which Stripe's economist links in part to holiday deals. Stripe published growth rates, not sizes; the one total reported, $20 million over the long weekend, comes second-hand from the New York Times.",
+    "open_question": "If agent spending nearly doubled in a week but its size was never published, how would anyone outside Stripe know whether it matters yet?"
+  }
+}

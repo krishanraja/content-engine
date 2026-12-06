@@ -1,0 +1,24 @@
+URL: https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** ChatGPT took 22 minutes to find a likely artist behind a 218-year-old sketchbook
+**Date:** Nov. 30, 2026 at 11:40 pm GMT
+**Byline:** Liam 'Akiba' Wright
+
+"it returned Chabot's name after about 22 minutes."
+"GPT-6.2 Astra suggested Louis-Guy-Charles-Guillaume de Rohan-Chabot."
+June 18, 1808 diary entry: "I took a sketch"
+Yale's digital catalog "still lists the artist as unidentified."
+"the published comparison is Humphries' own."
+
+---
+URL: https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery
+**Headline:** GPT-6.2 Astra Solves Two-Century-Old Historical Mystery
+**Date:** 25.11.2026
+**Byline:** ForkLog
+"In just 22 minutes, the neural network identified the author of an anonymous 1808 sketchbook from Yale University's library."
+"The manuscript in question is an 84-page document featuring sketches from an expedition from Montreal to Fort William."
+"identified the artist as French aristocrat and British army officer Louis de Rohan-Chabot."
+"modern language models have moved beyond mathematical tasks and can autonomously conduct historical research."
+
+Not readable (HTTP 403): theneuron.ai, mezha.ua, generativehistory.substack.com.

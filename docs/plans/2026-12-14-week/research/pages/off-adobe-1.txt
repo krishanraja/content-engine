@@ -1,0 +1,11 @@
+URL: https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
+Fetched: 2026-12-05 via WebFetch (tool returns extracts, not full page; quotes below are word for word as returned)
+Headline: Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY
+Release date line: "Tuesday, December 01, 2026 10:00AM"
+
+Exact quotes:
+"AI traffic to U.S. retail sites (measured by consumers clicking on a link) increased by 91% YoY" (sentence continues: 1,373% on a two-year basis)
+"On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic."
+"Consumers spent a total of $15.6 billion online on Cyber Monday, up 9.5% YoY, and above Adobe's initial projection" (projection was $15.1 billion)
+
+Tool summary of the rest: Cyber Week (Thanksgiving to Cyber Monday) $48.6 billion, up 9.9%; electronics discounts peaked at 32%; AI traffic generated 103% more revenue per visit; BNPL record $1.10 billion; mobile 59.0% of online sales.

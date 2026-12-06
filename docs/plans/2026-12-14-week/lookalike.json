@@ -1,5 +1,5 @@
 {
-  "_about": "Lookalike patterns for the week of 14 December 2026, read from his Instagram inspo sheet (lookalike-input.json, source sheet): the newest 100 posts plus the sheet's newest 30 carousels. The sheet has had no new row since 16 November, so these are the same posts the 7 December patterns were read from; the patterns stand, and only their search briefs are new, aimed at 25 November to 2 December 2026. The sheet captured no slide text for these carousels, so each card_flow is read from each post's caption, summary and page count, never from its slides. Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-12-02; the patterns lean on older posts.",
+  "_about": "Lookalike patterns for the week of 14 December 2026, read from his Instagram inspo sheet (lookalike-input.json, source sheet, read 5 December 2026): the newest 100 posts plus the sheet's newest 30 carousels. The sheet has had no new row since 16 November, so these are the same posts the 7 December patterns were read from; the patterns stand, re-aimed at the reader of 4 December (business leaders broadly, in any sector), and their search briefs are new, aimed at 21 November to 5 December 2026. The sheet captured no slide text for these carousels, so each card_flow is read from each post's caption, summary and page count, never from its slides. Stale sheet: the Instagram inspo sheet's newest row is 2026-11-16, more than 3 days before 2026-12-05; the patterns lean on older posts.",
   "week_start": "2026-12-14",
   "patterns": [
     {
@@ -20,14 +20,14 @@
         "What it adds up to, and the question it leaves"
       ],
       "search_briefs": [
-        "AI licensing deals with labels, publishers, studios or sports leagues announced 25 November to 2 December 2026, with a number",
-        "a creative business that paid, or was paid by, an AI firm in an unexpected direction this week"
+        "AI deals, prices, revenue misses or market moves by named companies, 21 November to 5 December 2026, with the number on the company's own page or filing",
+        "a company that paid, or was paid by, an AI firm in an unexpected direction this fortnight"
       ]
     },
     {
       "id": "new-rule-for-ai-art",
-      "pattern": "A chart, a platform or an awards body just drew a line for AI-made work, and the post explains the old case that forced the rule.",
-      "why_it_travels": "Everyone who makes or consumes music, film or art has an opinion on where the line should be, and the trigger story is the hook.",
+      "pattern": "A chart, a platform or an industry body just drew a line for AI-made work, and the post explains the old case that forced the rule.",
+      "why_it_travels": "Everyone who makes, buys or sells the work has an opinion on where the line should be, and the trigger story is the hook.",
       "aim": "interest",
       "examples": [
         "https://www.instagram.com/evolving.ai/p/Dcno5uwADrV/"
@@ -40,28 +40,28 @@
         "What it means for the people who make the work"
       ],
       "search_briefs": [
-        "a label, chart, award, festival, publisher or platform rule on AI-made work announced 25 November to 2 December 2026",
-        "a game store, film festival or streaming service changing how it labels AI work this week"
+        "a platform, marketplace, publisher or trade body changing how it treats or labels AI-made work, 21 November to 5 December 2026",
+        "a company policy on AI use by staff or suppliers announced this fortnight"
       ]
     },
     {
       "id": "creator-hands-over",
-      "pattern": "A known creator hands part of their channel, voice or face to an AI copy, and the post counts who is watching.",
-      "why_it_travels": "It is half joke, half future: a real creator doing the thing people argue about, with a live viewer count as proof.",
+      "pattern": "A known person or company hands part of their work, voice or face to an AI copy, and the post counts who is watching.",
+      "why_it_travels": "It is half joke, half future: a real name doing the thing people argue about, with a live count as proof.",
       "aim": "humour",
       "examples": [
         "https://www.instagram.com/evolving.ai/p/Dc_4Sy7gGi5/"
       ],
       "card_flow": [
-        "The creator and what they handed to the AI",
+        "The person or firm and what they handed to the AI",
         "How the AI copy works",
-        "How many people are watching",
+        "How many people are watching or using it",
         "The history behind it",
-        "The question it raises for every other creator"
+        "The question it raises for everyone else"
       ],
       "search_briefs": [
-        "a commentator, actor, streamer, athlete or musician whose licensed AI voice or likeness went live this week",
-        "an AI version of a famous voice added to a game, broadcast or app in late November 2026"
+        "a chief executive, brand, presenter or performer whose licensed AI voice, likeness or agent went live this fortnight",
+        "a company that put an AI version of itself in front of customers in late November 2026"
       ]
     },
     {
@@ -85,13 +85,13 @@
         "The close: what joins them"
       ],
       "search_briefs": [
-        "people in music, film, games, sport, art or media who made, earned or reached more with AI, 25 November to 2 December 2026",
-        "a creative business success built on AI this week, named, with a number"
+        "businesses, teams and people in any sector who made, earned, saved or reached more with AI, 28 November to 5 December 2026",
+        "a named company success built on AI this week, with a number from its own page"
       ]
     },
     {
       "id": "tool-unlock",
-      "pattern": "A new tool or a limited offer does something creators used to pay for, and the post lists exactly what you get and what it costs.",
+      "pattern": "A new tool or a limited offer does something people used to pay for, and the post lists exactly what you get and what it costs.",
       "why_it_travels": "It is useful the same day: the reader saves it to try the offer before it ends.",
       "aim": "utility",
       "examples": [
@@ -108,13 +108,13 @@
         "How to try it this week"
       ],
       "search_briefs": [
-        "new AI tools for musicians, video makers, photographers or designers launched 18 November to 2 December 2026, with the price on the company's own page",
-        "a free tier or holiday offer on a creative AI tool this month"
+        "new AI tools and features for office work (meetings, email, spreadsheets, slides, translation) launched 21 November to 5 December 2026, with the price on the company's own page",
+        "a cheaper AI model or plan a small business can switch to this month"
       ]
     },
     {
       "id": "made-in-hours",
-      "pattern": "People are using a new model to make games, worlds or art in hours, and the post shows the best three things they made.",
+      "pattern": "People are using a new model to make things in hours that used to take weeks, and the post shows the best three things they made.",
       "why_it_travels": "The examples are visual and slightly unbelievable, and each one invites a 'could I do that'.",
       "aim": "interest",
       "examples": [
@@ -131,8 +131,8 @@
         "What the tool is, and what it costs to try"
       ],
       "search_briefs": [
-        "games, short films, ads or artworks made with AI by small teams or solo makers in the last week, with the time and team size",
-        "an AI-made film, game or album reaching cinemas, stores or charts in December 2026"
+        "a company that finished months of work in days with an AI agent, named in its own case study, 21 November to 5 December 2026",
+        "software, reports or products built by small teams with AI this fortnight, with the time and team size"
       ]
     },
     {
@@ -152,13 +152,13 @@
         "The lesson, in one dry line"
       ],
       "search_briefs": [
-        "a brand, club, label, studio or creator whose AI ad, image, voice or post went wrong in public in late November 2026",
-        "a holiday advert or campaign made with AI that drew a backlash this season"
+        "a company whose AI agent, chatbot or advert went wrong in public in late November or early December 2026",
+        "a holiday campaign or customer service bot made with AI that drew a backlash this season"
       ]
     },
     {
       "id": "small-win",
-      "pattern": "One ordinary person used AI to fix a small, very human problem, and the post walks through what they did, step by step, to a happy ending.",
+      "pattern": "One ordinary person or small business used AI to fix a small, very human problem, and the post walks through what they did, step by step, to a happy ending.",
       "why_it_travels": "It is warm, it is relatable, and the reader pictures doing the same thing tomorrow.",
       "aim": "interest",
       "examples": [
@@ -175,9 +175,8 @@
         "The close: what joins them, and the question it leaves"
       ],
       "search_briefs": [
-        "a musician, artist, writer or performer who used AI to finish, find or restore their work, 25 November to 2 December 2026",
-        "a small studio, club or label whose AI move paid off for real people this week",
-        "fans or audiences who got something back from AI in sport, music or film this week"
+        "a small business, shop, farm, school or charity that used AI to save time or money, 28 November to 5 December 2026",
+        "a company whose AI move paid off for its customers or staff this week, with a number"
       ]
     }
   ]

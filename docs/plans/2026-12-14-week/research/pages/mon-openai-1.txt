@@ -1,0 +1,14 @@
+URL: https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html
+Outlet: CNBC. Date: Friday, December 4, 2026 (published 4:13 AM EST, updated 5:04 PM EST). Author: Shikhar Gupta
+Headline: Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness
+Verbatim excerpts:
+"OpenAI ended the month of November with $50 billion in its measure of annualized revenue"
+"The total is almost 20% lower than OpenAI's internal target, the WSJ said."
+"The company told investors that it hit roughly $50 billion in annualized revenue at the end of September"
+"OpenAI cut its latest fundraising target to up to $20 billion at a $1.25 trillion valuation"
+"down from $30 billion of at least $1.4 trillion"
+"Among neoclouds, CoreWeave declined 12.23%, Nebius fell 11.49% and Iren dopped 11.17% Friday."
+"Our enterprise revenue run rate doubled in Q3"
+"our advertising business is scaling rapidly"
+Other figures returned from the page: Nasdaq down 2.37%; ARM down 10.15%; Nvidia down 7.81% (after reports it planned to delay its 10-Q filing); AMD down 8.01%; Broadcom down 7.82%; Intel down 7.22%; Anthropic up 4.1%. Figure roughly unchanged from two months earlier as spending growth slowed after the debut of GPT-6.2. OpenAI's targeted ads reached $1 billion run rate within 200 days and recently hit $3 billion.
+Note: the WSJ original was not fetched. The FT piece (https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26) could not be fetched (tool refused ft.com); search results date the FT fundraising-cut report to about 30 October 2026, outside this window.

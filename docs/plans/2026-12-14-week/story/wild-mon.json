@@ -5,34 +5,34 @@
   "sparks": [
     {
       "rank": 1,
-      "title": "Tool-border stamps written into the asset file",
-      "mechanism": "A passport stamp is applied by the authority at the crossing, is dated, and lives on the holder's document rather than in a central database. Apply that to game and film assets: each tool an asset passes through appends a signed, dated entry to the file's own metadata, the way Suno already leaves 'made with Suno' in music files. Insurers who write errors and omissions cover for indie games price policies off these stamps, so studios with complete stamp trails pay less. Money moves from undisclosed-AI risk into insurance premiums, and honest small studios get cheaper cover.",
-      "whyNonObvious": "It treats the leak that exposed an unlabeled game as the design itself, and routes the payoff through insurers rather than platforms.",
-      "firstStep": "Ask two media E&O brokers what discount they would give a Steam release that ships a full per-asset tool log.",
+      "title": "States collecting sales tax on every prompt",
+      "mechanism": "Extreme-user (tax regulator): a state revenue department needs to know where an AI service is used, because states such as Texas tax data processing services and many others tax SaaS. Each API call or seat can therefore send a slice of money to a state treasury based on the user's location, not the vendor's. Drawing one invoice line to three different state treasuries shows a tax flow that vendors often fail to collect. That exposes buyers to use-tax audits. Clear per-location usage records would help everyone, because companies could forecast this liability before an audit forces them to.",
+      "whyNonObvious": "Coverage of AI money ignores sales and use tax because it looks boring, yet it is a real and growing government cut of every token.",
+      "firstStep": "Pull 2025 to 2026 private letter rulings or guidance from Texas, Washington, and New York on whether generative AI services are taxable, and price the tax on a $100,000 annual API contract in each state.",
       "lens": "multi",
-      "score": 0.682
+      "score": 0.662
     },
     {
       "rank": 2,
-      "title": "Seasonal likeness visas with exit dates",
-      "mechanism": "A visa allows entry for a fixed period and then expires. Athletes and commentators, including estates of dead broadcasters whose voices fans are now hearing again, license their likeness for AI highlights and fan content for one season at a time. When the term ends, generated assets must come down unless renewed. Estates and retired players get a recurring renewal fee instead of a single buyout, and the licensee carries the cost of taking things down, which keeps prices honest.",
-      "whyNonObvious": "Likeness deals are usually perpetual, and the expiry date is what turns a one-time sale into an annuity for families of retired talent.",
-      "firstStep": "Draft a one-season likeness term sheet and offer it to the estate of one retired regional commentator whose voice has already been recreated without a deal.",
+      "title": "One chargeback on an AI-generated product listing",
+      "mechanism": "Scale-shift: follow a single $40 purchase from a marketplace listing with an AI-made photo and description that did not match the product. The buyer disputes the charge. The merchant pays a $15 to $25 dispute fee to its processor, loses the $40, and moves toward Visa and Mastercard dispute-monitoring thresholds that carry monthly fines. At the level of one transaction you can see who actually pays for cheap AI content. It is the card networks' fee schedule, and every honest merchant on the same platform pays through higher processing rates.",
+      "whyNonObvious": "AI content costs are normally discussed as generation costs, and nobody frames card dispute fees as a downstream tax on synthetic listings.",
+      "firstStep": "Interview two payment processors or chargeback-management firms such as Chargeflow or Justt and ask whether 'item not as described' disputes tied to generated listings rose in Q4 2026.",
       "lens": "multi",
-      "score": 0.649
+      "score": 0.627
     },
     {
       "rank": 3,
-      "title": "Bonded copyright claims against claim farms",
-      "mechanism": "Design for the hostile actor: a company running 500 YouTube channels that files claims to take down a singer's public-domain folk recording. That actor needs claims to be free and unpunished. The fix is that each claim requires a small posted bond, forfeited to the claimed creator if the claim is overturned. Claim farms stop being profitable, and small performers receive cash when wrongly targeted. Large legitimate rights holders lose almost nothing because their claims mostly stand.",
-      "whyNonObvious": "Starting from the attacker shows the problem is the zero cost of a claim, not weak detection.",
-      "firstStep": "Collect 100 disputed claims from folk and classical performers and calculate what share would have been overturned and what a 5 dollar bond would have paid them.",
+      "title": "One tenant's rent increase traced to a pricing algorithm",
+      "mechanism": "Extreme-user (antitrust regulator): an enforcer needs to see how a shared pricing model turns a landlord's subscription fee into higher rent across many competitors. Following the RealPage settlements and the city and state bans on algorithmic rent setting, the story traces one tenant's monthly increase back to the software vendor's recommendation and fee. It then shows what changed after regulators intervened. The design a regulator would want is a disclosed recommendation trail. It would also help landlords prove their pricing was independent, which is a defense they now need.",
+      "whyNonObvious": "AI money stories focus on who sells AI, not on the price AI sets for a third party who never bought it.",
+      "firstStep": "Obtain public court filings from the DOJ RealPage case and one city ordinance, such as San Francisco's, and extract any per-unit rent impact estimates.",
       "lens": "multi",
-      "score": 0.6
+      "score": 0.637
     }
   ],
   "chain": "this week's chain spend could not be read, and unknown stops nothing",
-  "run_id": "2121197725",
+  "run_id": "564159667",
   "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
   "status": "ok"
 }

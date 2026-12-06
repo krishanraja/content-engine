@@ -1,0 +1,10 @@
+URL: https://www.club386.com/?p=165469
+Title: Overclocker removes Nvidia GeForce RTX 3050 power limit with AI, and boosts performance by 23%
+Author: Fahd Temsamani. Date: Dec 3, 2026
+(Extraction returned by WebFetch; quoted fragments verbatim.)
+"Thanks to some help from Claude AI, this modder found a hidden power limit of just 37.5W in the card's BIOS."
+"build a monitoring tool to find the root cause of this clock throttling."
+"Nvidia had set a threshold that limited power in the vBIOS, set to 37.5W by default."
+"monitors one specific, isolated power rail"
+"boosted performance by 17.8% compared to the throttling overclock."
+"by 23% compared to stock condition."

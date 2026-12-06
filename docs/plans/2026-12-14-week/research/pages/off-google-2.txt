@@ -1,0 +1,10 @@
+URL: https://workspace.google.com/pricing
+Fetched: 2026-12-05 via WebFetch (extracts)
+Business Starter: "$7.00" (list, "Mar 19, 2027 - Onwards"), "$3.50" with "50% off for 3 months" "Dec 19, 2026 – Mar 19, 2027"
+Business Standard: "$14.00"; "$7.00" with "50% off for 3 months"
+Business Plus: "$22.00"; "$11.00" with "50% off for 3 months"
+"Price is per user/month and does not include tax"
+"Annual (Save 16% with 1 year commitment)"
+"All plans billed monthly, all prices $USD"
+"Try Google Workspace for 14 days"
+"No cost for 14 days"

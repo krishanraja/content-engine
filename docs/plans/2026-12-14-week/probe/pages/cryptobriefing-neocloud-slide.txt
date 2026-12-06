@@ -1,0 +1,111 @@
+Neocloud stocks slide after WSJ reports OpenAI is missing fourth-quarter revenue targets
+Skip to content
+ Crypto
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ Newsletter
+SystemLightDark
+ Log in
+ Create account
+Fear & Greed9 Extreme FearCrypto market$1.65T−10.1%24h breadth13 up233 downBitcoin$43,153−12.3%Ethereum$1,316−15.2%Solana$56−10.8%XRP$0.730−6.5%BNB$422−12.9%Top gainersSTRK$0.050+56.9%ALGO$0.126+35.2%EUL$0.792+8.9%Top losersXPL$0.025−46.1%SYN$0.063−28.7%FARTCOIN$0.053−26.2%StocksNVDA$139−7.8%TSLA$411−3.3%AAPL$346−0.3%MSFT$450−3.7%COIN$91−6.2%
+Fear & Greed9 Extreme FearCrypto market$1.65T−10.1%24h breadth13 up233 downBitcoin$43,153−12.3%Ethereum$1,316−15.2%Solana$56−10.8%XRP$0.730−6.5%BNB$422−12.9%Top gainersSTRK$0.050+56.9%ALGO$0.126+35.2%EUL$0.792+8.9%Top losersXPL$0.025−46.1%SYN$0.063−28.7%FARTCOIN$0.053−26.2%StocksNVDA$139−7.8%TSLA$411−3.3%AAPL$346−0.3%MSFT$450−3.7%COIN$91−6.2%
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Menu
+ Search Crypto Briefing
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ Newsletter
+Crypto sections
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+ Create account
+ Log in
+AppearanceSystem
+SystemLightDark Español
+Neocloud stocks slide after WSJ reports OpenAI is missing fourth-quarter revenue targets
+OpenAI official logo (public domain, Wikimedia Commons) — CryptoBriefing brand treatment
+CoreWeave, Nebius and IREN fell in premarket trading after a report that OpenAI's revenue run rate stalled near $50 billion
+ by 
+ Vivian Nguyen
+Fri 4 Dec 2026 · 05:02 EST
+ ·
+ 3 min read 
+In Stocks 
+Share
+ Follow on Google
+The companies that rent out the computing power behind artificial intelligence had a rough Friday morning. Neocloud stocks dropped sharply in premarket trading after The Wall Street Journal reported that OpenAI is running behind its own internal revenue targets for the fourth quarter.
+CoreWeave fell by about 7.5%, Nebius slid 7%, and IREN gave up 6% before the opening bell.
+What the report said
+According to the Journal, OpenAI finished November with an annualized revenue run rate of approximately $50 billion. That number has barely moved since the end of September.
+The bigger problem is the gap with expectations. The reported figure is about 20% below what OpenAI had internally forecast for the fourth quarter.
+The Journal tied much of the shortfall to a lukewarm reception for GPT-6.2, the company’s newest model. Consumer and enterprise uptake reportedly came in weaker than hoped, which slowed spending on OpenAI products.
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Why neocloud stocks took the hit
+Neoclouds are specialized cloud providers built around one job: renting out graphics processors and data center capacity for AI workloads. The exposure here is concrete. CoreWeave and other neocloud providers are expected to deliver a combined $22.4 billion in committed contracts from OpenAI.
+The selling spread beyond the neocloud names. Nasdaq futures dropped by roughly 2.6%, and other AI-linked equities also weakened following the report.
+The news moving money, markets, and the world, before your day starts.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email address
+ Subscribe free
+We respect your privacy. Unsubscribe anytime.
+The fundraising and IPO backdrop
+The timing is bad for OpenAI. The company is reportedly preparing for potential new funding rounds and a possible public listing in 2027.
+Its chief rival has already gone public. Anthropic recently completed its IPO at a valuation estimated at about $1.5 trillion.
+What this means for investors
+The core issue is concentration risk. Neocloud providers have built their growth stories around demand from a small number of very large AI customers, and OpenAI is one of the biggest.
+For holders of CoreWeave, Nebius and IREN, the question is whether this is a one-quarter wobble or the start of a slower phase. The $22.4 billion in committed contracts offers some visibility into future revenue.
+OpenAI’s revenue reportedly stalled near $50 billion, and a stall is different from a decline. A $50 billion run rate is still enormous, and the miss is measured against the company’s own aggressive forecasts.
+With Anthropic now public at an estimated $1.5 trillion valuation, investors have a direct comparison point.
+The roughly 2.6% drop in Nasdaq futures suggests AI revenue headlines now move whole indexes as well as individual stocks.
+Several signals are worth watching. These include any official response from OpenAI on its revenue trajectory, updates on GPT-6.2 adoption, and details on the company’s reported funding plans. For the neoclouds, upcoming earnings commentary on customer concentration and contract backlog will show whether management sees the same slowdown the Journal described.
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+Disclosure: This article was edited by Vivian Nguyen. For more information on how we create and review content, see our Editorial Policy.
+ Next in Stocks
+ South Korea’s Kospi nears bull market after 20% rebound from November low
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+Crypto and stocks news, every morning.
+Sections
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+Company
+ About usTeamContactAdvertising 
+Follow
+ XFacebookTelegramLinkedIn 
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+© Decentral Media and Crypto Briefing® 2026.
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+SystemLightDark 
+ The news moving money, markets, and the world, before your day starts.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email addressSubscribe free
+ ×
+ Free daily briefing
+ Email addressJoin
+ ×
+ Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+Privacy policy

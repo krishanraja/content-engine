@@ -1,0 +1,702 @@
+Google's Gemini 4 Live cuts spoken reply delay to 0.39 seconds
+
+ Skip to Sidebar
+ Skip to Content
+
+Search
+
+ Anonymous
+
+ Sign in
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+ Google's Gemini 4 Live answers speech in 0.39 seconds, but its developer price is unpublished
+
+ Pulse
+
+Google's Gemini 4 Live cuts spoken reply delay to 0.39 seconds
+
+Translate app users get live speech translation that starts in under two seconds, across 70-plus languages. What Gemini 4 Live costs developers is unpublished.
+
+ by Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ December 3, 2026
+
+•
+
+ 19 min read
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+ Comments
+
+ Share
+
+ Share on X
+
+ Share on Facebook
+
+ Share on LinkedIn
+
+ Share on Pinterest
+
+ Email
+
+ Copy link
+
+On December 2, 2026, Google released Gemini 4 Live and Gemini 4 Live Translate, two real-time audio models that cut the pause before a spoken reply to 0.39 seconds and start live speech translation in under two seconds, according to a post on the Google blog by Bo Li, Principal Research Scientist, and Evan Crew, Member of Technical Staff, written on behalf of the Gemini Audio Team. The pair succeed Gemini 3.8 Live and Gemini 3.5 Live Translate and arrive in a long list of Google products at once: the Gemini app, Search Live, the Google Translate app, Google Meet, the Antigravity coding tool and a line of intelligent eyewear that goes on sale on December 10.
+The rollout is broad but uneven. According to Google, "Gemini 4 Live is already available in Antigravity and the Gemini app, and is rolling out in Search." Developers get Gemini 4 Live in preview, while Gemini 4 Live Translate carries a stable label in Google's developer documentation. Business customers wait: access through Gemini for business is "coming soon" for both models. And only one of the two has a public price. Google lists the translation model at $3.50 per million input tokens and $21.00 per million output tokens on its paid tier, but had published no price for Gemini 4 Live on its Gemini API pricing page at the time of writing.
+In Short
+Google released two voice models on December 2: Gemini 4 Live, which holds spoken conversations and starts answering in 0.39 seconds, and Gemini 4 Live Translate, which translates live speech across more than 70 languages and starts talking in under two seconds. The models reach a very large audience on day one through the Gemini app, Search Live, the Google Translate app and Google Meet, and they give companies building phone and customer service agents a faster engine plus an option to clone a brand voice. Spoken questions to Google now get faster answers and, in Search Live, more visuals on screen, while developers still have no published price for the conversation model.
+Two models, two different jobs
+Google positions the models for separate real-time tasks. Gemini 4 Live is the conversational one. It listens, reasons, calls outside tools, talks back and, with a new feature called proactive video, watches a live camera or screen feed. Gemini 4 Live Translate does a single job: it turns live speech in one language into speech in another.
+The model card, published by Google DeepMind on December 2, 2026 under the name Gemini 4 Audio, sets out the technical boundaries. Gemini 4 Live accepts audio, images, video and text, with a context window of up to 128,000 tokens, and returns audio and text with up to 64,000 output tokens. Live Translate takes audio in and returns audio and text. According to the card, both models are built primarily on Gemini 3 Pro, with extended capabilities drawn from Gemini 4 Hydrogen, the fast model that reached Google Search for all users on November 12. The card lists a knowledge cutoff of January 2025.
+That lineage matters for anyone tracking Google's model calendar. The Gemini 4 family began with Gemini 4 Argon on October 13, at an introductory $2 per million input tokens for paid users, followed by Gemini 4 Carbon in AI Mode for Ultra subscribers on November 10 and Hydrogen two days later. The two audio models extend that family from text into live speech.
+Speed and reasoning, by Google's numbers
+Speed is the headline. Time to first audio is the latency a caller actually hears: the gap between finishing a sentence and hearing the first sound of the answer. According to the post, the new model "Cuts time to first audio by over 3x compared to Gemini 3.8 Live," with Google "cutting initial latency down to 0.39 seconds (from over a second in our previous generation)." On a phone line, that gap is the silence a caller sits through before the agent responds.
+Developers can trade some of that speed for reasoning. Google says thinking levels are adjustable, so simple turns stay quick while harder requests get more processing time, and a high thinking level is available as an option. At that high setting, Google places the model on the Pareto frontier of speed and reasoning quality, a position on a chart where no other system it tested is both faster and better. On Tau Voice v2, a benchmark the post cites for voice agents, "It reaches a 79.6% Tau Voice v2 score (up from 65.1% on Gemini 3.8 Live)." That is a gain of 14.5 percentage points, by PPC Land's calculation.
+A third change concerns what happens while the model works. When a spoken request needs several tool calls, Gemini 4 Live acknowledges the speaker straight away, keeps the conversation going and runs the work in parallel, according to Google.
+
+Measure
+Gemini 4 model
+Previous model
+Change
+
+Time to first audio (Gemini 4 Live)
+0.39 seconds
+Over 1 second (Gemini 3.8 Live)
+More than 3x faster, according to Google
+
+Tau Voice v2 score (Gemini 4 Live)
+79.6%
+65.1% (Gemini 3.8 Live)
++14.5 points (PPC Land calculation)
+
+Translation start time (Gemini 4 Live Translate)
+Under 2 seconds
+Over 3 seconds (Gemini 3.5 Live Translate)
+Nearly halved, according to Google
+
+Languages (Gemini 4 Live Translate)
+More than 70
+Not stated
+4,900+ language pairs, according to the model page
+
+Preset voices for developers (both models)
+More than 2,000
+Not stated
+Not stated
+
+Context window (Gemini 4 Live)
+Up to 128,000 tokens
+Not stated
+Not stated
+
+Translation that keeps pace with the speaker
+Live translation has a different bottleneck. A listener cannot hear a translation until the model has heard enough of the original sentence to render it, and that wait determines whether a conversation feels live or relayed. According to the post, Gemini 4 Live Translate "Cuts initial live translation start time nearly in half across more than 70 languages." Google adds that "By reducing wait times from over three seconds to under two seconds," listeners can keep up with the person speaking.
+The comparison point is recent. Google released Gemini 3.5 Live Translate on June 9, 2026, also covering more than 70 languages, as a public preview for developers and with a private preview in Google Meet for select Workspace business customers. At the time, Google said translated audio stayed "just a few seconds behind" the speaker and gave no exact figure. The December 2 post puts a number on that older delay, more than three seconds, at the moment it announces the replacement.
+Accuracy also improves, according to Google, including for language pairs whose sentence structures differ sharply. The post names English and Hindi as an example. Echo handling was reworked too: the model is less likely to pick up its own translated audio from a phone speaker and translate it a second time, a problem that matters most in hands-free use on phones and glasses.
+Google's developer page for the model adds detail the blog post leaves out. It puts the coverage at "more than 70 languages (4,900+ language pairs)." By default, the model uses instant voice replication, meaning the translated speech is delivered in a reproduction of the original speaker's voice. Developers can instead choose one of the preset voices. Voices created through Google's separate Voices API are not supported. The same page lists what the model does not do: thinking, function calling, grounding with Google Search or Maps, context caching, and batch, flex or priority processing are all marked as unsupported.
+Two thousand voices, and a cloned one for bigger spenders
+Both models come with a larger voice library. Developers using Google AI Studio and the Gemini Live API get more than 2,000 production-ready preset voices, which can be picked in AI Studio or set in an API call, according to the post.
+The more consequential feature is custom voice replication, which lets a company build a voice of its own, such as a brand voice for a customer service line. According to Google, "custom voice replication is also available to Tier 3 projects in the Gemini API," and it is "backed by verbal consent verification and safety guardrails." The post does not describe how the consent check works.
+Tier 3 is a spending threshold. Google's rate limits page defines it as "Paid $1,000 + 30 days from first successful payment," measured on cumulative spending on Google Cloud services for the linked billing account. Projects move between tiers automatically, according to the page. The threshold keeps cloned voices out of reach for new accounts and for any account that has spent less than $1,000.
+Voice cloning carries legal weight in some markets. A Berlin court ruled in August 2025 that an AI clone of a voice actor's voice used without permission violated personality rights. Google itself has pushed synthetic speech into advertising: in March 2026 it began adding AI voice-over to existing Performance Max videos, with an opt-out deadline of March 20.
+Consumers get a smaller change. In the Gemini app, Gemini 4 Live adds voices with local accents from the U.S., the U.K., India, Indonesia, South Korea and Brazil, selectable in the Gemini voice picker.
+Proactive video, tested with Aira
+The newest capability is proactive video. According to Google, Gemini 4 Live can analyze a live camera or screen feed and speak up on its own when the scene changes, without waiting to be asked. Developers switch it on with a toggle in Google AI Studio, and it is in preview in the Gemini Live API.
+The post's main example comes from Aira, which runs Aira Explorer, a service that connects blind and low-vision people with trained human visual interpreters over live video. Aira is testing a proactive video prototype with trusted testers. According to Google, the prototype follows a camera feed and calls out new details as they enter the frame, with no need for repeated prompts. The examples given are describing surroundings, spotting a dropped cloth and identifying clothing. Accessibility has become a recurring argument for camera-equipped AI devices: Meta pledged 15,000 Ray-Ban Meta glasses to Vision Ireland in August 2026.
+Google backs the feature with two public benchmarks. OmniInteract tests question-and-answer interaction about streaming video. ProactiveVideoQA tests whether a system can find the right moment to respond to an instruction. Google says Gemini 4 Live leads among reported scores for streaming-capable systems on both. The method notes are worth reading closely. Google ran its own tests on the production API but took competitor scores from the original OmniInteract paper and, for ProactiveVideoQA, from competitors' own blog posts. On ProactiveVideoQA, Google used only the WEB and EGO subsets, which make up 82.7% of the turns in the full dataset, and left out the remaining subsets, citing compliance reasons. It also synthesized audio for text prompts. The post shows the results in charts and states no scores in its text.
+Where the models appear
+The consumer rollout touches five Google surfaces and one hardware line. The table records each one as Google describes it.
+
+Product
+Model
+Audience
+Status as of December 2, 2026
+
+Gemini app (Gemini Live)
+Gemini 4 Live
+Everyone
+Rolling out from December 2; new local-accent voices (U.S., U.K., India, Indonesia, South Korea, Brazil)
+
+Search Live
+Gemini 4 Live
+Everyone
+Rolling out; glanceable visual responses roll out globally over the coming weeks
+
+Intelligent eyewear
+Gemini 4 Live
+Everyone
+Pre-order now; on shelves December 10
+
+Intelligent eyewear
+Gemini 4 Live Translate
+Everyone
+Launching initially in the U.S. and Korea
+
+Google Translate app
+Gemini 4 Live Translate
+Everyone
+Worldwide on Android and iOS; works with any headphones
+
+Google Meet speech translation
+Gemini 4 Live Translate
+Eligible Google AI subscribers
+Rolling out; eligible Workspace subscribers "coming soon"
+
+Antigravity desktop app and CLI
+Gemini 4 Live
+Developers
+Preview; native voice mode
+
+Google AI Studio
+Both
+Developers
+Gemini 4 Live in preview; proactive video toggle
+
+Gemini Live API
+Both
+Developers
+Gemini 4 Live and proactive video in preview; Live Translate listed as stable
+
+Gemini for business (API)
+Both
+Enterprises
+Coming soon
+
+In Search Live, the camera-and-voice mode inside Google Search, Gemini 4 Live adds glanceable visual responses next to the spoken answer. In the Translate app, listeners hear speech translated across more than 70 languages in nearly half the previous wait. On the glasses, Gemini 4 Live handles on-demand help using the camera and voice, while Live Translate covers face-to-face conversations; Google's examples are a market vendor in Seoul and a tour guide speaking another language.
+Antigravity, Google's agent-based coding tool, gets a native voice mode in both its desktop app and its command-line interface. According to Google, developers can give instructions hands-free, hear progress updates, interrupt to change direction and approve routine steps out loud. High-impact actions still require a click. Antigravity received its 2.0 version, with a standalone desktop app and CLI, at Google I/O on May 19, 2026.
+Three real-time communications platforms, LiveKit, Agora and Stream, are named as partners. According to the post, they use the Gemini Live API and Gemini for business to connect low-latency voice agents and live speech translation to phone lines, web apps and live video. No partner is quoted, and no partner figures are given. The list has shifted since June: Gemini 3.5 Live Translate launched with Agora, Fishjam, LiveKit, Pipecat and Vision Agents named as integration partners, and with Grab testing the model for calls between drivers and travelers.
+Developer access, limits and prices
+Google's developer documentation fills in details the announcement does not carry. The model codes appear on the rate limits page as gemini-4-live and gemini-4-live-translate.
+
+Item
+Gemini 4 Live
+Gemini 4 Live Translate
+
+Model code
+gemini-4-live
+gemini-4-live-translate
+
+Release status
+Preview
+Stable, per the model page
+
+Inputs
+Audio, images, video, text
+Audio
+
+Outputs
+Audio, text
+Audio, text
+
+Input limit
+Up to 128,000 tokens (model card)
+128,000 tokens (model card); 16,384 tokens (model page)
+
+Output limit
+64,000 tokens (model card)
+64,000 tokens (model card); 32,768 tokens (model page)
+
+Thinking
+Adjustable levels
+Not supported
+
+Tool use
+Supported
+Not supported
+
+Paid price
+Not published
+$3.50 per 1M input tokens; $21.00 per 1M output tokens
+
+The two Google documents disagree on the translation model's token limits, as the table shows. Neither explains the gap.
+For Live Translate, pricing is set out in both tokens and minutes. Audio is billed at 25 tokens per second, according to the model page.
+
+Live Translate pricing (Standard)
+Free tier
+Paid tier
+
+Input (audio)
+Free of charge
+$3.50 per 1M tokens, or $0.0053 per minute
+
+Output (audio)
+Free of charge
+$21.00 per 1M tokens, or $0.0315 per minute
+
+Effective combined rate
+Not applicable
+About $0.0368 per minute
+
+Data used to improve Google products
+Yes
+No
+
+At that combined rate, an hour of translated conversation costs about $2.21 on the paid tier, by PPC Land's calculation, assuming equal minutes of input and output audio. The model page describes gemini-4-live-translate as a "drop-in upgrade" from gemini-3.5-live-translate-preview and states that "Token pricing is unchanged, and Tier 2 and Tier 3 TPM limits increase." Audio tokens sit well above the text rates of the other Gemini 4 models; Hydrogen, for comparison, is priced at $1.50 per million input tokens and $7.50 per million output tokens.
+Rate limits are expressed only in tokens per minute. Requests per minute and per day are listed as "Not set."
+
+Usage tier
+Qualification, per Google
+Gemini 4 Live (tokens per minute)
+Gemini 4 Live Translate (tokens per minute)
+
+Free
+Active project or free trial
+65,000
+20,000
+
+Tier 1
+Linked active billing account
+250,000
+100,000
+
+Tier 2
+"Paid $100 + 3 days from first successful payment"
+600,000
+1,000,000
+
+Tier 3
+"Paid $1,000 + 30 days from first successful payment"
+15,000,000
+5,000,000
+
+The gap at the top is large. A Tier 3 project gets about 230 times the free allowance for Gemini 4 Live, by PPC Land's calculation. Spending controls arrived earlier in the year: Google added spend caps to the Gemini API in AI Studio on March 16, 2026.
+How a Live Translate session works
+Google's Live API documentation describes the translation flow in a fixed sequence. According to the documentation, a session runs as follows:
+The application opens a stateful WebSocket connection to the Gemini Live API and names the model, gemini-4-live-translate. The live translation guide, last updated on September 16, 2026, still shows the older gemini-3.5-live-translate-preview code in its examples.
+The session sets a translationConfig object. Its targetLanguageCode field takes a BCP-47 language code and defaults to "en". A second field, echoTargetLanguage, defaults to false.
+The session can set a preset voice through speechConfig. Without one, the model uses instant voice replication of the speaker.
+The application streams raw 16-bit PCM audio at 16kHz, mono, little-endian, in chunks of 100 milliseconds. Text input is not supported, and the model takes no tools or system instructions.
+The model returns translated speech as raw 16-bit PCM audio at 24kHz, mono, along with text.
+For Gemini 4 Live, the general Live API page lists the same input and output audio formats, plus JPEG images at up to one frame per second and text. It names proactive audio, affective dialog, barge-in (interrupting the model mid-reply), tool use, audio transcription and live translation as features.
+How Google measured translation
+Google's translation claims rest on automated tests across 1,500 speech segments spanning 12 language pairs, drawn from three research datasets: FLORAS, ACL 60/60 and MCIF. The 12 pairs are not listed. Google scored the outputs on six measures.
+
+Metric
+What it measures, according to Google
+
+S2S AutoMQM
+Translation accuracy and fluency
+
+UTMOSv2
+Naturalness of the voice
+
+WavLM Similarity
+How closely the output matches the original speaker
+
+WavLM Consistency
+Whether the voice drifts during a session
+
+Start Offset
+The initial wait before translation begins
+
+S2S YAAL
+Ongoing word-level lag during speech
+
+On those measures, Google says the model sits on the Pareto frontier of translation quality and latency among the models evaluated, with the fastest start, natural voice quality, the highest speaker similarity and consistent voice output. Google also says it starts fastest while delivering near-top translation quality. Those comparison models are not named, and the post gives no numeric scores in its text.
+Watermarks and the model card
+Every audio stream from both models carries an imperceptible SynthID watermark, according to Google, so that AI-generated speech stays detectable. The post points to the model card for evaluations, safeguards around custom voices and safety testing.
+The card lists training and development evaluations, human evaluations, child safety evaluations and red teaming. For frontier safety, it relies on results from Gemini 3.7 Flash and Gemini 4 Hydrogen, says neither reached any tracked or critical capability level in Google's framework, and concludes that Gemini 4 Audio is not likely to reach one either. The stated limitations are hallucinations, jailbreak resistance that is still being improved, occasional slowness or timeouts, and a tendency to use more tokens to maximize performance.
+Why this matters for marketers
+Search is the first reason. Search Live reached all US users in English on September 24, 2025 and expanded to more than 200 countries on March 26, 2026. The December 2 change adds visual responses on screen alongside a faster spoken answer, in a mode where a query starts as speech or as a camera image rather than as typed words. The post does not say whether ads, product listings or links appear in those visual responses. For search marketers, that is the open question.
+The Gemini app is the second. Alphabet said on October 28, 2026 that the Gemini app had passed one billion monthly users. Gemini Live is the voice front end of that app. Google's Dan Taylor has said the company has no plans for ads in the Gemini app, which leaves brands with whatever organic presence they have in Gemini's answers rather than a paid slot, as long as that position holds.
+The Translate app adds reach of its own. Google said in April 2026 that Translate had more than 1 billion monthly users, and in September it added iPhone earpiece playback for live translation, noting that more than a third of live translation sessions run longer than five minutes. For hotels, shops and other businesses that serve foreign customers face to face, the translation delay in that app is the pause both sides wait through.
+Third, the voice agent market. Businesses that answer calls with AI, from restaurant booking lines to support desks, now choose between competing speech engines. Yelp moved its Yelp Host and Hatch voice agents to OpenAI's GPT-Live-1 in September 2026, and Meta's Muse assistant gained voice and avatars in the US on November 5. Google's answer combines a published speed figure, a large preset voice library, cloned brand voices for Tier 3 accounts, and telephony partners that connect the model to phone lines. What it lacks, for Gemini 4 Live, is a public price.
+Fourth, glasses. A camera-equipped assistant that speaks up unprompted raises the questions European regulators have already asked of Meta. Hamburg's data protection authority found in September 2026 that Ray-Ban Meta glasses expose bystanders without their consent, and the European Data Protection Board said on October 13 that smart glasses makers cannot rely on wearers to meet GDPR duties. The eyewear in question is Samsung's first pair of smart glasses: Samsung set December 10 as the release date on November 12, with US prices from $395 for Warby Parker frames and $449 to $489 for Gentle Monster, and said camera images collected by Gemini are not used for AI model training or ad targeting. Translation on the glasses launches first in the U.S. and Korea, not in Europe.
+Finally, capacity. Sundar Pichai said in October that Google remained short of compute after Gemini 4 Argon processed almost 25 trillion tokens in its first 72 hours. Google has not said how much compute the audio models need, or when the enterprise versions marked "coming soon" will arrive.
+What the announcement does not say
+The post gives no price for Gemini 4 Live, no date for enterprise access, no list of the 12 language pairs in the translation test and no numeric benchmark scores in its text. Competitors in the charts are not named. It does not say how verbal consent for cloned voices is checked, or whether Search Live's visual responses carry ads or links. Google's own documents disagree on the translation model's token limits.
+Key facts
+Announcement: "Introducing Gemini 4 Live and Gemini 4 Live Translate," Google blog, December 2, 2026, by Bo Li (Principal Research Scientist) and Evan Crew (Member of Technical Staff), on behalf of the Gemini Audio Team. URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+Models: Gemini 4 Live (model code gemini-4-live, preview) and Gemini 4 Live Translate (model code gemini-4-live-translate, stable). Predecessors: Gemini 3.8 Live and Gemini 3.5 Live Translate (gemini-3.5-live-translate-preview, released June 9, 2026).
+Model card: Gemini 4 Audio (Live, Live Translate), published December 2, 2026. URL: https://deepmind.google/models/model-cards/gemini-4-audio
+Speed: 0.39 seconds to first audio (Gemini 4 Live); translation start under 2 seconds, from over 3 seconds (Live Translate).
+Benchmark: Tau Voice v2 score 79.6%, up from 65.1%.
+Languages: more than 70; 4,900+ language pairs (model page).
+Voices: more than 2,000 preset voices; custom voice replication for Tier 3 Gemini API projects; local-accent voices in the Gemini app for the U.S., U.K., India, Indonesia, South Korea and Brazil.
+Live Translate paid price: $3.50 per 1M input tokens ($0.0053 per minute); $21.00 per 1M output tokens ($0.0315 per minute); about $0.0368 per minute combined.
+Eyewear: pre-order open; on shelves December 10, 2026; Live Translate on glasses initially in the U.S. and Korea.
+Watermark: SynthID on every audio stream from both models.
+Developer surfaces: Google AI Studio (https://aistudio.google.com/live), Gemini Live API (https://ai.google.dev/gemini-api/docs/live-api), Antigravity desktop app and CLI.
+Timeline
+August 20, 2025 - A Berlin court rules that an AI voice clone used without permission violates personality rights
+September 24, 2025 - Search Live reaches all US users in English
+January 2026 - Google's Dan Taylor says there are no plans for ads in the Gemini app
+March 16, 2026 - Google adds spend caps to the Gemini API in AI Studio
+March 20, 2026 - AI voice-over switches on for Performance Max videos unless advertisers opted out
+March 26, 2026 - Search Live expands to more than 200 countries
+April 28, 2026 - Google says Translate has more than 1 billion monthly users as the service turns 20
+May 19, 2026 - Google unveils Antigravity 2.0 with a desktop app and CLI at I/O
+June 9, 2026 - Google releases Gemini 3.5 Live Translate in preview, covering more than 70 languages
+August 2026 - Meta pledges 15,000 Ray-Ban Meta glasses to Vision Ireland
+September 4, 2026 - Google Translate adds iPhone earpiece playback for live translation
+September 10, 2026 - Yelp moves Yelp Host and Hatch to OpenAI's GPT-Live-1; Hamburg's regulator reports on Ray-Ban Meta glasses and bystanders
+September 16, 2026 - Google's live translation guide for the Gemini Live API is last updated, still using gemini-3.5-live-translate-preview
+October 13, 2026 - Google releases Gemini 4 Argon at an introductory $2 per million input tokens; the EDPB says smart glasses makers cannot rely on wearers to meet GDPR duties
+October 21, 2026 - Pichai says Gemini 4 Argon processed almost 25 trillion tokens in 72 hours and Google remains short of compute
+October 28, 2026 - Alphabet says the Gemini app has passed one billion monthly users
+November 5, 2026 - Meta's Muse gains voice and avatars in the US
+November 10, 2026 - Gemini 4 Carbon reaches AI Mode for Ultra subscribers only
+November 12, 2026 - Gemini 4 Hydrogen reaches Google Search for all users, priced at $1.50 per million input tokens; Samsung sets December 10 for its Gemini glasses and opens pre-orders
+December 2, 2026 - Google releases Gemini 4 Live and Gemini 4 Live Translate; Google DeepMind publishes the Gemini 4 Audio model card
+December 10, 2026 - Intelligent eyewear with Gemini 4 Live is scheduled to go on sale
+Related PPC Land coverage
+Google prices Gemini 4 Argon at $2 per million tokens, paid users only - The first model in the Gemini 4 family, released on October 13, 2026, and its developer pricing.
+Gemini 4 Carbon reaches AI Mode for $99.99 Ultra subscribers only - The second Gemini 4 model and its restricted consumer rollout.
+Google Search gains Gemini 4 Hydrogen for all users, not just subscribers - The fast Gemini 4 model that the audio models draw on, and its $1.50 and $7.50 per million token prices.
+Gemini 4 Argon's 25 trillion tokens in 72 hours leave Google short of compute - Sundar Pichai on demand for Gemini 4 and Google's capacity limits.
+Google's Gemini 3.5 Live Translate lands with 70-language real-time speech - The June 2026 predecessor model, its preview status and its launch partners.
+Google Translate gains iPhone earpiece playback for live translation - The September 2026 changes to the Translate app's live translation mode.
+Google Translate turns 20: 1 billion users, 250 languages, and new AI features - Usage figures for the app that now carries Gemini 4 Live Translate.
+Samsung's Gemini glasses go on sale December 10, from $395 in the US - Prices, markets and specifications for the intelligent eyewear.
+Google launches Search Live for voice and camera queries - The US English launch of the Search mode that now runs on Gemini 4 Live.
+Google Search Live goes global: 200 countries now get voice and camera AI search - The March 2026 expansion of Search Live beyond the US.
+Gemini app gains 350m users in a year to pass 1bn, Alphabet says - Alphabet's third-quarter figures for the app where Gemini Live runs.
+Yelp and Hatch put OpenAI's GPT-Live-1 into voice AI after 1 million calls - A rival real-time voice model in production for business phone lines.
+Meta's Muse gains voice and avatars in the US, not yet in Canada - Meta's voice push for its consumer assistant.
+German court rules AI voice cloning violates personality rights - The Berlin ruling on an unauthorized AI voice clone.
+Google's AI voice-over is coming to Performance Max videos - Synthetic speech added to advertisers' videos by default from March 2026.
+Hamburg regulator finds Ray-Ban Meta glasses expose bystanders without consent - A data protection authority's teardown of camera glasses.
+EDPB says smart glasses makers can't rely on wearers to meet GDPR duties - The European Data Protection Board's statement on smart glasses.
+Gemini 3.5 and Antigravity 2.0 headline Google I/O 2026 - The I/O release of the coding tool that now has a voice mode.
+Summary
+Who: Google, through its Gemini Audio Team (post by Bo Li and Evan Crew), with partners LiveKit, Agora, Stream and Aira. The models reach Gemini app, Search Live, Google Translate and Google Meet users, buyers of the intelligent eyewear, and developers using Google AI Studio, the Gemini Live API and Antigravity.
+What: Two real-time audio models. Gemini 4 Live answers in 0.39 seconds, more than three times faster than Gemini 3.8 Live, scores 79.6% on Tau Voice v2 and adds proactive video in preview. Gemini 4 Live Translate starts translating in under two seconds across more than 70 languages. Developers get more than 2,000 preset voices, and Tier 3 projects can clone a custom voice. Live Translate costs $3.50 and $21.00 per million input and output tokens on the paid tier; Gemini 4 Live has no published price.
+When: Announced and rolling out from December 2, 2026. Search Live's visual responses roll out over the coming weeks; the eyewear goes on sale on December 10; enterprise access is "coming soon."
+Where: The Translate app worldwide on Android and iOS; Search Live globally; translation on the glasses first in the U.S. and Korea; Google Meet for eligible subscribers; developer access through Google AI Studio, the Gemini Live API and Antigravity.
+Why: Google is moving its newest model family into speech, where response delay decides whether an assistant or a phone agent feels usable. For marketers, faster spoken answers and visual panels in Search Live change how voice and camera queries are answered, while cloned brand voices and telephony partners put Google in direct competition with OpenAI's real-time voice model for business phone lines.
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ On this page
+
+ Unlock full content
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Read Next
+
+ 12 min read
+
+Google turns Insights Finder into YouTube Insights for advertisers
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 18 min read
+
+Fully AI songs lose their cut of YouTube subscription money
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 19 min read
+
+Turin court orders Stellantis to pay Citroën owners €17.24 a day off the road
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 15 min read
+
+Tech firms drop plans to train AI on private messages, Ireland's DPC says
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 13 min read
+
+Google tag already knows each visitor's country and leaves it on the page
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 13 min read
+
+ProSiebenSat.1 sells Virtual Minds ad tech stack to a group born in June
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 10 min read
+
+Google's off switch for website images no longer covers new PMax campaigns
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Pulse
+
+ 17 min read
+
+Salesforce slides 11% as Reddit drops its appeal and Philadelphia its ad tax
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+ •
+ Landline
+
+ 9 min read
+
+Game: Every new acronym arrives with somebody selling it
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 5, 2026
+
+ 23 min read
+
+Kroger's ad revenue grows 27% while like-for-like sales rise 0.1%
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 4, 2026
+ •
+ Pulse
+
+Subscribe to Newsletter
+
+Every morning, get a curated digest of the last 24 hours in advertising
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Discussion
+
+info@ppc.land
+
+ About
+
+ Privacy
+
+ RSS
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+Continue Reading. It's free.
+
+Every morning, receive our newsletter with marketing news. Landline is our free daily digest of the latest 24 hours. Confirm your address through the link we send, and unsubscribe anytime.
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Already a member? Sign in

@@ -1,0 +1,220 @@
+AWS releases open-weight Ergo AI model after China crackdown reports
+
+Skip Navigation
+
+Markets
+
+Pre-Markets
+U.S. Markets
+Currencies
+Prediction Markets
+Cryptocurrency
+Futures & Commodities
+Bonds
+Funds & ETFs
+Business
+
+Economy
+Finance
+Health & Science
+Media
+Real Estate
+Energy
+Climate
+Transportation
+Investigations
+Industrials
+Retail
+Wealth
+Sports
+Life
+Small Business
+Investing
+
+Personal Finance
+Fintech
+Financial Advisors
+Options Action
+ETF Street
+Buffett Archive
+Earnings
+Trader Talk
+Tech
+
+Cybersecurity
+AI
+Enterprise
+Internet
+Media
+Mobile
+Social Media
+CNBC Disruptor 50
+Tech Guide
+Politics & Policy
+
+White House
+Policy
+Defense
+Congress
+Expanding Opportunity
+Video
+
+Latest Video
+Full Episodes
+Livestream
+Live Audio
+Live TV Schedule
+CNBC Podcasts
+CEO Interviews
+CNBC Documentaries
+Digital Originals
+Watchlist
+Investing Club
+
+Trust Portfolio
+Analysis
+Trade Alerts
+Meeting Videos
+Homestretch
+Jim's Columns
+Education
+Subscribe
+PRO
+
+Pro News
+Josh Brown
+Mike Santoli
+Calls of the Day
+My Portfolio
+Livestream
+Full Episodes
+Stock Screener
+Market Forecast
+Options Investing
+Chart Investing
+Subscribe
+
+Livestream
+
+Menu
+
+Make It
+
+select
+USA
+INTL
+
+Livestream
+Search quotes, news & videos
+
+Livestream
+Watchlist
+
+SIGN IN
+
+Create free account
+
+Markets
+Business
+Investing
+Tech
+Politics & Policy
+Video
+Watchlist
+Investing Club
+PRO
+
+Livestream
+
+Menu
+
+Tech
+
+Amazon releases open-weight AI model as potential China crackdown looms
+Published Tue, Dec 1 202612:45 PM EST
+
+Jordan Novet@in/jordannovet/WATCH LIVE
+
+Key Points
+
+Amazon is releasing an open-weight model called Ergo that can run in its cloud or in other computing environments.
+The model can achieve high speed through a new Amazon chip called Trainium3SR. 
+Customers worry that new rules could block the use of models from China or require disclosure, Amazon executive Peter DeSantis said.
+
+In this article
+AMZN
+Follow your favorite stocksCREATE FREE ACCOUNT
+
+Attendees walk through an expo hall during Amazon Web Services' re:Invent conference in Las Vegas on Dec. 2, 2025.
+Noah Berger | Amazon Web Services | Getty Images
+
+Amazon will release a new open-weight artificial intelligence model that software developers can run anywhere, as businesses face a possible U.S. crackdown on the use of Chinese alternatives.
+The launch gives Amazon Web Services customers a U.S.-made open-weight option as the cloud giant battles Microsoft, Google and CoreWeave to provide computing power and services to companies building and running AI.
+
+AWS announced the new model — named Ergo — at the company's re:Invent conference in Las Vegas. 
+Amazon already has long-term cloud commitments from top labs Anthropic and OpenAI. But it wants to offer a wide variety of models to its millions of clients through the Bedrock service for weaving AI into applications. Proprietary models from Anthropic, OpenAI and SpaceX are available from Bedrock, as are open-source options from Chinese companies DeepSeek, MiniMax and Z.ai.
+Models from China have grown popular thanks to their lower prices, even though they might not deliver the performance of the latest models from the U.S. frontier labs. 
+But in July, Axios reported that the Commerce Department had looked at adding Chinese labs to its entity list, which would mean that U.S. companies would require a license to use the open models. On Nov. 18, Reuters said the administration considered requiring U.S. companies to disclose the use of Chinese models on their websites.
+
+Read more CNBC tech news
+
+How cryptography guards what matters most: Visualization
+The cyber industry’s ‘open secret’: AI attacks are overwhelming the firms meant to stop them
+Tesla Chair Robyn Denholm says company hasn’t reached merger agreement with SpaceX
+Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies
+Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness
+
+AWS customers are eager for open-weight models from the U.S., "given all the uncertainty around security and regulation and supply chain access," said Peter DeSantis, a senior vice president leading the company's artificial general intelligence unit. "'Will I even have access if I use a non-U.S. open-weight model in three months, six months?' And so, certainly a bunch of angst with our customers."
+
+Nvidia, Meta, Google, and startups Thinking Machines Lab and Reflection AI have all released open-weight models. Earlier on Tuesday, Nvidia announced Nemotron 4 open-weight models. Nvidia CEO Jensen Huang's return to the company has calmed the nerves of open-model advocates who feared they had lost one of their biggest supporters.
+Amazon will provide Ergo through Bedrock on its Trainium3 AI chips, which rival Nvidia's popular graphics processing units. Amazon is also testing a high-speed option for Ergo that pairs Trainium3 with a new second chip called Trainium3SR that contains static random-access memory, or SRAM.
+Google has incorporated SRAM into its tensor processing units. Chips from Cerebras Systems, which has a partnership with Amazon, also use SRAM. Cerebras is not involved with Trainium3SR, DeSantis said.
+AWS will enable other models to use Trainium3SR over Bedrock in the future.
+People can download and modify Ergo's weights from startup Hugging Face under a free license and incorporate the model into commercial products.
+Amazon has promoted models under the Nova brand, but they're not at the top of public leaderboards. The company has high hopes for Ergo.
+"The price point that we're offering it at, we think that it is a frontier-leading model for most of the work that enterprises do today with models," DeSantis said. On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens, undercutting many other models, according to a blog post and Amazon's price list.
+WATCH: Amazon CEO Andy Jassy: 'We expect to be holders of Anthropic stock for a long time'
+
+watch now
+
+VIDEO3:2103:21
+Amazon CEO Andy Jassy: 'I don’t foresee a day where we are not partners with Nvidia'
+Halftime Report
+
+Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.
+
+Subscribe to CNBC PRO
+Subscribe to Investing Club
+Licensing & Reprints
+CNBC Councils
+Select Personal Finance
+Join the CNBC Panel
+Closed Captioning
+Digital Products
+News Releases
+Internships
+Corrections
+About CNBC
+Site Map
+Podcasts
+Careers
+Help
+Contact
+News Tips
+Got a confidential news tip? We want to hear from you.Get In Touch
+CNBC Newsletters
+Sign up for free newsletters and get more CNBC delivered to your inboxSign Up Now
+Get this delivered to your inbox, and more info about our products and services.
+Advertise With UsPlease Contact Us
+Ad Choices
+Privacy Policy
+Your Privacy Choices
+CA Notice
+Terms of Service
+© 2026 Versant Media, LLC. All Rights Reserved. A Versant Media Company.
+
+ Data is a real-time snapshot *Data is delayed at least 15 minutes.
+ Global Business and Financial News, Stock Quotes, and Market Data
+ and Analysis.
+ Market Data Terms of Use and Disclaimers
+Data also provided by

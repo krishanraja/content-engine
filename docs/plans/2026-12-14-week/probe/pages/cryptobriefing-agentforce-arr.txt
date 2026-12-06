@@ -1,0 +1,11 @@
+SOURCE: https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/
+FETCH NOTE: direct fetch returned HTTP 403. Text below is the verbatim excerpts returned by the WebFetch tool on 2026-12-05 (exact quotation requested); the full page body could not be saved.
+
+Headline: "Salesforce stops reporting annual recurring revenue from AI products"
+Published: Thursday, 3 December 2026, 08:04 EST. Author: Vivian Nguyen.
+"The software giant dropped standalone Agentforce ARR from its Q3 fiscal 2027 release and leaned on usage metrics instead"
+"Salesforce highlighted a usage metric: 7.2 billion Agentic Work Units completed during the quarter."
+"The 7.2 billion AWUs reported for Q3 compare with a recalibrated 4 billion AWUs disclosed previously."
+"Agentforce ARR had previously crossed $1 billion in August 2026 and topped $1.5 billion in Q2 FY27."
+"Salesforce appears to be folding AI into its core products instead of selling it as a separate subscription."
+Tool note: the article does not quote Salesforce giving a reason.

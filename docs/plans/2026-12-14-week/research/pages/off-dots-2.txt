@@ -1,0 +1,6 @@
+URL: https://chatgpt.com/pricing
+Fetched: 2026-12-05 via WebFetch (extracts; price figures not rendered in fetched text)
+"Dots, your proactive assistant" (Plus)
+"Dots include extended usage for a limited time." (Plus and Pro)
+Feature table: Dots "No" for Free and Go, "Yes" for Plus and Pro.
+"We offer monthly plans for Go, Plus and Business and annual plans for Business and Enterprise."

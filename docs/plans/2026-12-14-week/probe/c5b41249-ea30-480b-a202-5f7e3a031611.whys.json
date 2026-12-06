@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Alibaba's Qwen team release Qwen4-35B-A3B as free open weights?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Alibaba's Qwen team put Qwen4-35B-A3B out as free open weights?",
+      "answer": "Qwen presents it as the first of an open Qwen4 series that carries the architecture and training methods of its flagship, Qwen4-Max, to a wider community. The weights ship under the Apache 2.0 licence, which lets anyone reproduce and build on them.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "domain": "huggingface.co",
+          "date": "2026-12-03",
+          "quote": "Building on the same architecture and training techniques, the Qwen4 open model series is now on its way, making the latest advances in Qwen's frontier AI available to an ever-wider community."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/QwenLM/Qwen4/main/README.md",
+          "domain": "raw.githubusercontent.com",
+          "date": "2026-12-04",
+          "quote": "The Qwen4 open model series shares the architecture and training techniques of Qwen4-Max"
+        },
+        {
+          "url": "https://ultrathink.ai/news/qwen4-35b-a3b-open-weights",
+          "domain": "ultrathink.ai",
+          "date": "2026-12-05",
+          "quote": "That file is the Apache License, Version 2.0, with a copyright line for Alibaba Cloud in 2026."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The flagship itself is not given away: Ultrathink notes the card \"does not say the flagship Qwen4-Max weights are in this repo\". The 'wider community' reason is Qwen's own wording; no source outside Qwen gives a reason."
+      },
+      "mechanism_type": "the licence",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is a 35-billion-parameter model worth having in people's hands?",
+      "answer": "It is a mixture of experts: of 256 small expert networks, 8 plus 1 shared switch on for each token, so about 3 billion of its 35 billion parameters do the work at each step. Qwen says this, with a mix of linear and sparse attention, gives faster inference, a smaller cache and a 1-million-token context.",
+      "evidence": [
+        {
+          "url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B",
+          "domain": "www.thestandard.com.hk",
+          "date": "2026-12-04",
+          "quote": "uses a sparse MoE architecture with 35 billion total parameters, approximately 3 billion activated per step, and supports a 1-million-token context window."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "domain": "huggingface.co",
+          "date": "2026-12-03",
+          "quote": "Number of Activated Experts: 8 Routed + 1 Shared"
+        },
+        {
+          "url": "https://ultrathink.ai/news/qwen4-35b-a3b-open-weights",
+          "domain": "ultrathink.ai",
+          "date": "2026-12-05",
+          "quote": "It lists 40 layers, a hidden size of 2048, and 256 experts, with 8 routed experts plus 1 shared expert active."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The card also lists \"20B n-gram embedding and 2B MTP\" on top of the 35B, so the full download is larger than the headline figure. The speed and quality claims (\"matching the hundred-billion-parameter Qwen3.8-Flash in certain capabilities\", per The Standard) trace to Qwen's own announcement, and one benchmark on the card is \"Our built-in benchmark\". No independent test was among the pages read."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would Alibaba give away a model it could charge for?",
+      "answer": "The same model is also offered as a hosted service: Qwen Cloud serves it under the name qwen4-35b-a3b with extra production features such as built-in tools, and the Qwen AI platform runs it on chips from Alibaba's own T-Head unit. The sources show the free weights and the hosted route side by side; none says one pays for the other.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "domain": "huggingface.co",
+          "date": "2026-12-03",
+          "quote": "In particular, Qwen4-35B-A3B is served under the model name qwen4-35b-a3b , with more production features, e.g., official built-in tools."
+        },
+        {
+          "url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B",
+          "domain": "www.thestandard.com.hk",
+          "date": "2026-12-04",
+          "quote": "Qwen4-35B-A3B is now available on the Qwen AI platform, providing stable, high-speed, large-scale inference services powered by T-Head’s Zhenwu chips."
+        },
+        {
+          "url": "https://ultrathink.ai/news/qwen4-35b-a3b-open-weights",
+          "domain": "ultrathink.ai",
+          "date": "2026-12-05",
+          "quote": "The card also says Qwen Cloud serves this checkpoint as qwen4-35b-a3b , with official built-in tools that the weight repo does not claim to include."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "No price is shown: Ultrathink says \"The card does not publish a dollar price.\" The card also names llama.cpp, Ollama and other free tools for running the weights locally, so nothing read shows that users of the weights move to the paid service."
+      },
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Alibaba serve the hosted version on its own T-Head Zhenwu chips?",
+      "answer": "Nothing read answers this. The Standard reports that Zhenwu SuperNodes run Qwen and other Chinese models, and its page lists an unrelated headline about Chinese firms moving Nvidia budgets to domestic chips after US curbs, but no source links that to this release.",
+      "evidence": [
+        {
+          "url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B",
+          "domain": "www.thestandard.com.hk",
+          "date": "2026-12-04",
+          "quote": "SuperNodes built on Zhenwu chips have already been adapted for leading domestic models including Qwen, Kimi, GLM, and MiniMax (0100), making it the first SuperNode compute architecture in China to successfully run models with over 2 trillion parameters."
+        },
+        {
+          "url": "https://www.thestandard.com.hk/innovation/article/350498/Alibabas-Qwen-releasesQwen4-35B-A3B",
+          "domain": "www.thestandard.com.hk",
+          "date": "2026-12-04",
+          "quote": "Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the five saved pages (The Standard, the Hugging Face card and licence, the QwenLM/Qwen4 README, Ultrathink)"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Qwen gave away a smaller member of its Qwen4 family under Apache 2.0, built on its flagship's architecture, that switches on about 3 billion of 35 billion parameters per step. The flagship's weights stay closed, and the same model is sold as a hosted service with extra tools on Alibaba's own chips. Why it chose those chips is not in the sources.",
+    "open_question": "If the same model is free to download and run on your own machine, what is the hosted version with built-in tools actually selling?"
+  }
+}

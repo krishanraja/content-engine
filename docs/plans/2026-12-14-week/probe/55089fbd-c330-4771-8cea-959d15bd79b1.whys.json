@@ -1,0 +1,48 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Salesforce report agentic work units in its third quarter and no Agentforce annual recurring revenue?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why is the 7.2 billion figure not a like-for-like jump on what Salesforce said in August?",
+     "answer": "In August the second quarter was 3.2 billion work units across Agentforce and Slack. From the third quarter the count also takes in agents from companies Salesforce bought this year, Fin and Qualified, and earlier quarters were recast on that basis, so the second quarter is now 4.0 billion.",
+     "evidence": [
+       {"url": "https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/", "domain": "salesforce.com", "date": "2026-08-26", "quote": "7.0 billion Agentic Work Units (“AWUs”) delivered to date across Agentforce and Slack, with 3.2 billion in Q2, growing 97% quarter-over-quarter (“Q/Q”)"},
+       {"url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx", "domain": "investor.salesforce.com", "date": "2026-12-02", "quote": "the Company has included the AWU activity associated with certain fiscal 2027 acquisitions in its reported AWU metrics"},
+       {"url": "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284", "domain": "letsdatascience.com", "date": "2026-12-03", "quote": "Because the definition widened, the Q3 total is not like for like with earlier quarters."},
+       {"url": "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/", "domain": "cryptobriefing.com", "date": "2026-12-03", "quote": "The 7.2 billion AWUs reported for Q3 compare with a recalibrated 4 billion AWUs disclosed previously."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Salesforce recast the first and second quarters to the new basis (\"Prior period amounts for the first quarter and second quarter of fiscal 2027 have been recast\"), so the quarter-on-quarter figures inside the December release are on one basis; only comparisons with the August numbers are broken. No source splits how much of the 7.2 billion came from the bought agents."},
+     "mechanism_type": "the metric's definition",
+     "stop": null},
+    {"n": 2,
+     "question": "Why can the work-unit count not stand in for the revenue figure it replaced?",
+     "answer": "A work unit is a task done by an AI agent or AI feature. It counts activity, not money: it says how much the agents did and nothing about what customers paid. In August Salesforce gave both, a revenue figure above $1.5 billion and a work-unit count; in December it gave only the count.",
+     "evidence": [
+       {"url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx", "domain": "investor.salesforce.com", "date": "2026-12-02", "quote": "a measure of discrete tasks executed by AI agents and AI-powered features in production across the Salesforce platform"},
+       {"url": "https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/", "domain": "salesforce.com", "date": "2026-08-26", "quote": "Agentforce ARR exceeded $1.5 billion, up over 240% Y/Y."},
+       {"url": "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284", "domain": "letsdatascience.com", "date": "2026-12-03", "quote": "An AWU counts activity rather than revenue, so it cannot stand in for ARR when judging how much Agentforce earns."},
+       {"url": "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/", "domain": "cryptobriefing.com", "date": "2026-12-03", "quote": "The software giant dropped standalone Agentforce ARR from its Q3 fiscal 2027 release and leaned on usage metrics instead"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The chief executive presents usage as the signal: \"Adoption and consumption of our AI products are accelerating\". Constellation Research, covering the results call, quotes him on another usage figure (\"Agentforce powered more than 35 billion conversations and actions\") and does not mention ARR at all. None of the sources links work units to revenue either way."},
+     "mechanism_type": "the metric: activity versus revenue",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did Salesforce stop giving the Agentforce revenue figure this quarter?",
+     "answer": "Salesforce gave no reason in anything read. One report reads it as AI being folded into core products rather than sold as a separate subscription. The August release had already widened the revenue figure to take in Slackbot and Headless 360, which fits that reading, but no source quotes Salesforce saying so.",
+     "evidence": [
+       {"url": "https://letsdatascience.com/news/salesforce-drops-agentforce-arr-from-q3-results-reports-72b-bf781284", "domain": "letsdatascience.com", "date": "2026-12-03", "quote": "The release does not explain the omission."},
+       {"url": "https://cryptobriefing.com/salesforce-stops-reporting-agentforce-ai-arr/", "domain": "cryptobriefing.com", "date": "2026-12-03", "quote": "Salesforce appears to be folding AI into its core products instead of selling it as a separate subscription."},
+       {"url": "https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/", "domain": "salesforce.com", "date": "2026-08-26", "quote": "Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The August release also reported that bookings of bundled premium editions \"more than doubled Q/Q\", which shows AI being sold inside bundles but does not say that is why the figure was dropped. The bundling reading rests on one site's \"appears to\". Searched: the five given sources only; the earnings call transcript was not read."},
+     "mechanism_type": "the pricing and packaging",
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {
+    "shows": "In August Salesforce reported Agentforce revenue above $1.5 billion beside a work-unit count. In December it reported only the work-unit count, after widening it to include agents it had bought and recasting the August quarter from 3.2 billion to 4.0 billion. The count says how many tasks the agents did, not what anyone paid, and no source gives the company's reason for the change.",
+    "open_question": "If a company can tell you how many tasks its AI agents did but not what customers paid for them, what does the activity count prove about the business?"
+  }
+}

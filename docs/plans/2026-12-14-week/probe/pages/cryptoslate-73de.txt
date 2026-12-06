@@ -1,0 +1,462 @@
+ChatGPT took 22 minutes to find a likely artist behind a 218-year-old sketchbook 
+ Skip to main content
+ CryptoSlate Search CryptoSlate Type / 
+ Install App Light Mode Search Open menu 
+ NewsCoinsPredictionsLearnReviewsDirectory More 
+
+ News 
+ Coins 
+ Predictions 
+ Learn 
+ Reviews 
+ All Reviews 
+ Bitcoin IRAs 
+ Crypto Casinos 
+ Crypto Exchanges 
+ Decentralized Exchanges 
+ Prop Trading 
+ Crypto Cards 
+ Crypto Wallets 
+ Crypto Launchpads 
+ Prediction Markets 
+ Crypto Betting Sites 
+ Sweepstakes Casinos 
+ Bitcoin ETFs 
+ Brokers 
+ Crypto Loans 
+ Crypto Tax Software 
+ Ethereum ETFs 
+ Directory 
+
+Browse
+ Companies 
+ Products 
+ People 
+Reference
+ Crypto Laws 
+ Glossary 
+Directory
+ Browse Directory 
+ More 
+
+Company
+ About Us 
+ Media Kit 
+ Updates 
+ Transparency 
+ Verified Profiles 
+ Careers 
+Help & Legal
+ Support 
+ FAQ 
+ Disclaimers 
+ Privacy Policy 
+ Terms & Conditions 
+ Cookie Settings 
+
+Follow
+ X 
+ Google News 
+ Telegram 
+ LinkedIn 
+ Instagram 
+Subscribe
+ Newsletters 
+ Feeds 
+
+ News AI ChatGPT took 22 minutes to find a likely artist behind a 218-year-old sketchbook
+ Top Share 
+Copy page link
+Automatic copying is unavailable. Select and copy the link below. Page link Done 
+
+ Image by CryptoSlate
+
+ AI 
+ChatGPT took 22 minutes to find a likely artist behind a 218-year-old sketchbook
+ChatGPT traced an unsigned 1808 Yale sketchbook to a likely artist in 22 minutes, uncovering archival evidence for its attribution.
+
+ By Liam 'Akiba' Wright
+ Editor-in-Chief • CryptoSlate
+
+ Nov. 30, 2026 at 11:40 pm GMT 
+
+ 2 min read 
+
+ Quick Take
+ 01 GPT-6.2 Astra proposed a likely artist for Yale’s unsigned 1808 sketchbook and pointed historian Mark Humphries to a microfilmed diary.
+ 02 Humphries says the diary’s handwriting, itinerary and description of sketching Fort St. Joseph supported the proposed attribution.
+ 03 Yale’s digital catalog still lists the artist as unidentified, and the published comparison is Humphries’ own.
+
+ Make CryptoSlate preferred on 
+
+ Share
+ Share 
+
+On Nov. 24, historian Mark Humphries reported that ChatGPT had proposed a likely artist for an unsigned sketchbook from around 1808 at Yale.
+OpenAI’s GPT-6.2 Astra suggested Louis-Guy-Charles-Guillaume de Rohan-Chabot and pointed Humphries to a travel diary on microfilm. When he obtained the scans, Humphries says an entry about sketching Fort St. Joseph matched a view in the album.
+Humphries had spent years trying to work out who drew the scenes in the Beinecke Library’s sketchbook, which records a trip from Montreal to Fort William on Lake Superior and back. Humphries wrote that the route was well traveled, and the few dated views gave him little to go on.
+Two of those views, at Chaudière Falls and at the entrance to the Rivière Creuse, were dated just days apart in June 1808. Their captions gave the search dates and places that could be checked against records of who was traveling the same route.
+He gave Astra the sketchbook images, an article he had written on Alexander Henry and two names he had wondered about. Humphries said the model put both candidates elsewhere when some of the drawings were made, and it returned Chabot’s name after about 22 minutes.
+From the model’s summaries and tool calls, Humphries pieced together part of its search. In his account, Astra found a diary entry by fur trader Joseph Frobisher placing Chabot on a westbound trip from Lachine.
+A letter by John Askin Jr. placed Chabot at Fort St. Joseph later that month, and Chabot’s own travel diary could show what he did there.
+What the ChatGPT finding on the diary added
+Humphries obtained scans from the Lafayette microfilm collection at Cleveland State University. He says the handwriting shared distinctive letterforms with the sketchbook captions, and the itinerary lined up with dated drawings.
+The most direct clue came in the June 18, 1808 entry. The diarist wrote “I took a sketch” after reaching Fort St. Joseph, then described what Humphries says is the same view shown in the Yale drawing.
+
+The Catalyst
+Know what’s moving crypto. 
+I’m interested in…
+ Crypto NewsThe Catalyst · Daily Prediction MarketsThe Oracle · 2x weekly Products & ServicesThe Shortlist · Weekly 
+ Email address Subscribe free
+
+Leave this field blank
+
+Thanks for signing up.
+ If confirmation is required, we’ll email you a link for each newsletter you choose. Free newsletters. Unsubscribe anytime. 
+
+Where the sketchbook and diary meet
+GPT-6.2 Astra suggested Chabot as a likely artist and pointed Mark Humphries to a microfilmed diary.
+
+The diary gave Humphries a way to test a name against a dated account of the trip.
+Yale’s catalog still lists the sketchbook’s artist as unidentified.
+Sources and evidence
+
+Sources
+Mark Humphries, Generative History
+Yale Beinecke Library
+Supporting facts
+Reported statement In a Nov. 24, 2026 account, historian Mark Humphries reported that GPT-6.2 Astra in ChatGPT proposed Louis-Guy-Charles-Guillaume de Rohan-Chabot as the likely artist of an unsigned 1808 Yale sketchbook and pointed to a microfilmed travel diary that could test the hypothesis. [1]
+Reported statement Humphries says the sketchbook records a journey from Montreal to Fort William on Lake Superior and back, with short captions and just a few dated views. [1] [2]
+Humphries says he ordered the travel diary scans, then found the diary handwriting resembled the sketchbook captions and the itinerary matched dated views. [1]
+Reported statement Humphries reproduced pages 36 and 37 of the Upper Country journal and the Yale drawing of Fort St. Joseph. He says the June 18, 1808 journal entry describes taking a sketch of the fort and matches the view in the Yale drawing. [1] [2]
+Method
+The paths represent the sketchbook and the travel diary that Humphries compared. The date belongs to the entry in the microfilmed diary.
+Scope
+Yale’s catalog still lists the sketchbook’s artist as unidentified.
+Infographic by CryptoSlate
+Humphries said the model traced the diary reference to a footnote in Juliette Reboul’s 2014 dissertation, and the text around the footnote used the given name Louis-Ferdinand.
+
+ Related Reading
+OpenAI’s Codex helps amateur astronomer uncover two possible planets NASA’s data had missed 
+The Library of Congress finding aid for the collection describes Canadian service journals among the papers of Louis Charles Guillaume de Rohan-Chabot.
+Humphries’ report reproduced the two diary pages and the drawing he compared them to, but Yale’s catalog still lists the artist as unidentified.
+He said the journal he obtained runs to about 162 notebook pages and included excerpts from North West Company records that he describes as long destroyed.
+
+ Article context
+Mentioned in this article
+ Related Company OpenAI AI research and deployment company 
+Posted in
+ Featured 
+ Culture 
+ AI 
+ Research 
+Editorial credits
+
+ Liam 'Akiba' Wright 
+ Editor-in-Chief • CryptoSlate
+Also known as "Akiba," Liam Wright is a reporter, podcast producer, and Editor-in-Chief at CryptoSlate. He believes that decentralized technology has the potential to make…
+
+ X LinkedIn More from Liam 
+
+ Gino Matos 
+ Reporter • CryptoSlate
+Gino Matos is a law school graduate and a seasoned journalist with six years of experience in the crypto industry. His expertise primarily focuses on the Brazilian blockchain…
+
+ X LinkedIn More from Gino Context
+Related coverage
+
+ AI
+ AI data centers are reserving electricity years in advance, and households could end up paying for forecasting mistakes
+ 8 min read 
+5 hours ago
+
+More coverage
+
+AI spending boom breaks dot-com bubble record with a familiar risk hiding in corporate balance sheets 
+Dec 5, 2026 
+
+AI helps doctors detect stage 1 lung cancer missed in a routine chest X-ray report 
+Dec 5, 2026 
+
+Uber now offers two driverless robotaxi fleets in Las Vegas without charging riders extra 
+Dec 4, 2026 
+
+ AI Usage
+CryptoSlate may use AI for research, editing and production. Our journalism remains human-led, and our editorial team is responsible for every article. Read our AI usage disclaimer.
+ Editorial Independence
+Writers’ opinions are their own and do not represent CryptoSlate. Coverage does not imply endorsement of any project or asset mentioned or linked. Read our editorial policy.
+ Financial Risk
+Content is not investment advice. Crypto trading carries a high risk of loss. Do your own research; CryptoSlate is not responsible for trading losses. Read our company disclaimers.
+
+Cookie Consent
+
+We use cookies to run the site and, with your permission, to measure and improve it.
+Cookie preferences
+RejectAccept AllPreferences
+
+Cookie Preferences
+×
+
+Manage your cookie preferences below:
+
+Toggle EssentialEssential
+
+Essential cookies enable basic functions and are necessary for the proper function of the website.
+
+Name
+Description
+Duration
+
+Cookie Preferences
+This cookie is used to store the user's cookie consent preferences.
+30 days
+
+Geolocation Config
+This cookie is used to store the consent settings based on the visitor's location.
+30 days
+
+Toggle CloudFlareCloudFlare
+
+CloudFlare provides web performance and security solutions, enhancing site speed and protecting against threats.
+Service URL: developers.cloudflare.com (opens in a new window)
+
+Name
+Description
+Duration
+
+cf_ob_info
+The cf_ob_info cookie provides information on: The HTTP Status Code returned by the origin web server. The Ray ID of the original failed request. The data center serving the traffic
+session
+
+__cfseq
+Sequence rules uses cookies to track the order of requests a user has made and the time between requests and makes them available via Cloudflare Rules. This allows you to write rules that match valid or invalid sequences. The specific cookies used to validate sequences are called sequence cookies.
+session
+
+cf_clearance
+Whether a CAPTCHA or Javascript challenge has been solved.
+session
+
+_cfuvid
+The _cfuvid cookie is only set when a site uses this option in a Rate Limiting Rule, and is only used to allow the Cloudflare WAF to distinguish individual users who share the same IP address.
+session
+
+__cflb
+When enabling session affinity with Cloudflare Load Balancer, Cloudflare sets a __cflb cookie with a unique value on the first response to the requesting client. Cloudflare routes future requests to the same origin, optimizing network resource usage. In the event of a failover, Cloudflare sets a new __cflb cookie to direct future requests to the failover pool.
+session
+
+__cf_bm
+Cloudflare's bot products identify and mitigate automated traffic to protect your site from bad bots. Cloudflare places the __cf_bm cookie on End User devices that access Customer sites that are protected by Bot Management or Bot Fight Mode. The __cf_bm cookie is necessary for the proper functioning of these bot solutions.
+session
+
+__cfruid
+Used by the content network, Cloudflare, to identify trusted web traffic.
+session
+
+cf_chl_rc_m
+These cookies are for internal use which allows Cloudflare to identify production issues on clients.
+session
+
+cf_chl_rc_ni
+These cookies are for internal use which allows Cloudflare to identify production issues on clients.
+session
+
+cf_chl_rc_i
+These cookies are for internal use which allows Cloudflare to identify production issues on clients.
+session
+
+__cfwaitingroom
+The __cfwaitingroom cookie is only used to track visitors that access a waiting room enabled host and path combination for a zone. Visitors using a browser that does not accept cookies cannot visit the host and path combination while the waiting room is active.
+session
+
+cf_use_ob
+The cf_use_ob cookie informs Cloudflare to fetch the requested resource from the Always Online cache on the designated port. Applicable values are: 0, 80, and 443. The cf_ob_info and cf_use_ob cookies are persistent cookies that expire after 30 seconds.
+session
+
+Toggle Google AnalyticsGoogle Analytics
+
+Google Analytics is a powerful tool that tracks and analyzes website traffic for informed marketing decisions.
+Service URL: policies.google.com (opens in a new window)
+
+Name
+Description
+Duration
+
+_gat
+Used to monitor number of Google Analytics server requests when using Google Tag Manager
+1 minute
+
+_gid
+ID used to identify users for 24 hours after last activity
+24 hours
+
+_ga_
+ID used to identify users
+2 years
+
+_gali
+Used by Google Analytics to determine which links on a page are being clicked
+30 seconds
+
+_ga
+ID used to identify users
+2 years
+
+__utmx
+Used to determine whether a user is included in an A / B or Multivariate test.
+18 months
+
+__utmv
+Contains custom information set by the web developer via the _setCustomVar method in Google Analytics. This cookie is updated every time new data is sent to the Google Analytics server.
+2 years after last activity
+
+__utmz
+Contains information about the traffic source or campaign that directed user to the website. The cookie is set when the GA.js javascript is loaded and updated when data is sent to the Google Anaytics server
+6 months after last activity
+
+__utmc
+Used only with old Urchin versions of Google Analytics and not with GA.js. Was used to distinguish between new sessions and visits at the end of a session.
+End of session (browser)
+
+__utmb
+Used to distinguish new sessions and visits. This cookie is set when the GA.js javascript library is loaded and there is no existing __utmb cookie. The cookie is updated every time data is sent to the Google Analytics server.
+30 minutes after last activity
+
+__utmt
+Used to monitor number of Google Analytics server requests
+10 minutes
+
+__utma
+ID used to identify users and sessions
+2 years after last activity
+
+_gac_
+Contains information related to marketing campaigns of the user. These are shared with Google AdWords / Google Ads when the Google Ads and Google Analytics accounts are linked together.
+90 days
+
+Toggle StatisticsStatistics
+
+Statistics cookies collect information anonymously. This information helps us understand how visitors use our website.
+
+Toggle Microsoft ClarityMicrosoft Clarity
+
+Clarity is a web analytics service that tracks and reports website traffic.
+Service URL: clarity.microsoft.com (opens in a new window)
+
+Name
+Description
+Duration
+
+ANONCHK
+Indicates whether MUID is transferred to ANID, a cookie used for advertising. Clarity doesn't use ANID and so this is always set to 0.
+Session
+
+CLID
+Identifies the first-time Clarity saw this user on any site using Clarity.
+12 months
+
+_clsk
+Connects multiple page views by a user into a single Clarity session recording.
+12 months
+
+_clck
+Persists the Clarity User ID and preferences, unique to that site is attributed to the same user ID.
+12 months
+
+Toggle Cookie PolicyCookie Policy
+
+You can find more information in our Privacy Policy and Terms and Conditions.
+
+Accept AllCloseSave and Close 
+
+Loading image…
+This image could not be loaded.
+
+The Catalyst
+Daily Newsletter 
+
+Know what’s moving crypto.
+Start with the stories that matter. Get the context behind the headlines and a clear view of what to watch next. 
+Choose your newsletters. Select any.
+ Crypto NewsThe Catalyst · Daily Prediction MarketsThe Oracle · 2x weekly Products & ServicesThe Shortlist · Weekly 
+ Email address Subscribe free
+
+Leave this field blank
+
+Thanks for signing up.
+
+ If confirmation is required, we’ll email you a link for each newsletter you choose. Free newsletters. Unsubscribe anytime.
+
+Terms|Privacy Back to the article 
+
+The Catalyst
+Know what’s moving crypto. 
+I’m interested in…
+ Crypto NewsThe Catalyst · Daily Prediction MarketsThe Oracle · 2x weekly Products & ServicesThe Shortlist · Weekly 
+ Email address Subscribe free
+
+Leave this field blank
+
+Thanks for signing up.
+ If confirmation is required, we’ll email you a link for each newsletter you choose. Free newsletters. Unsubscribe anytime. 
+
+CryptoSlate footer
+ CryptoSlate 
+Intelligence for the crypto economy
+
+Follow us 
+
+Subscribe 
+
+Market Views
+Coin Rankings
+Biggest Gainers
+Biggest Losers
+New Cryptos
+Sectors
+Prices
+Bitcoin price
+Ethereum price
+XRP price
+Solana price
+
+Crypto News
+Bitcoin news
+Ethereum news
+XRP news
+Solana news
+Stablecoins
+Explore
+Predictions
+Guides
+Laws
+Glossary
+
+Reviews
+Crypto Exchanges
+Crypto Wallets
+Prediction Markets
+Crypto Casinos
+Brokers
+Directory
+Companies
+Products
+People
+Laws
+
+Company
+About Us
+Media Kit
+Updates
+Transparency
+Verified Profiles
+Help & Legal
+Support
+FAQ
+Careers
+Disclaimers
+
+Website information
+ By using this website, you agree to our Terms and Conditions and Privacy Policy. CryptoSlate has no affiliation or relationship with any company or project unless explicitly stated otherwise. CryptoSlate is an informational website that provides news about coins, companies and products. None of the information you read on CryptoSlate should be taken as investment advice.
+Investment risk
+ Buying and trading cryptocurrencies should be considered a high-risk activity. Please do your own diligence before making any investment decisions. CryptoSlate is not accountable, directly or indirectly, for any damage or loss incurred, alleged or otherwise, in connection to the use of or reliance on any content you read on the site. Read all disclaimers 
+ © 2026 CryptoSlate. All rights reserved. Terms & Conditions Privacy Policy Cookie Settings

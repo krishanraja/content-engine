@@ -1,0 +1,13 @@
+URL: https://openai.com/business/customer-stories/sierra-internal-ai-codex
+Title: Sierra completes 3 months of work in 2 days with Codex
+Outlet: OpenAI customer story. Date: December 4, 2026
+(Extraction returned by WebFetch; quoted sentences verbatim.)
+"He estimates that this work would have taken at least a quarter without Codex."
+"Allen says he completed the role-based access-control overhaul in two days."
+"The two-day overhaul covered 80 permissions"
+"output over a hundred pull requests"
+"Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel."
+"The team connected Pinecone to Codex’s agent harness through the Codex app server."
+"Three months after Pinecone’s internal launch, more than 90% of Sierra was using it."
+"Codex has been there the whole way for us."
+Summary as returned: Pinecone is Sierra's internal AI platform that helps employees find answers, prepare for meetings and handle code reviews; end-to-end cloud agent running in about a week; Codex used to plan, delegate work to parallel sub-agents, and verify changes in a browser.

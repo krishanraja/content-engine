@@ -1,0 +1,12 @@
+URL: https://www.salesforce.com/news/?p=97369 (share links point to https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/)
+Fetched: 2026-12-05 via WebFetch (extracts)
+Headline: "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week"
+Date: December 3, 2026
+
+Exact quotes:
+"Cyber Week shoppers spent a record $352.4 billion in global online sales"
+"...influencing nearly $1 in every $4 spent online during Cyber Week, or $77.5 billion in global online sales."
+"Those brands grew sales 69% faster than competitors without agents"
+"shoppers who interacted with a brand’s agent spent 54% more during Cyber Week."
+
+Note (from search summary, not verified on page): same page also says brands using agents grew sales "nearly twice as fast"; figures blend first-party and third-party data and market assumptions. Forecast story (19 Nov 2026, outside window): $357B forecast, $75.8B AI-influenced.

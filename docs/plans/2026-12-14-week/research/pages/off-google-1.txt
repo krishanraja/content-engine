@@ -1,0 +1,12 @@
+URL: https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more
+Fetched: 2026-12-05 via WebFetch (extracts)
+Date: December 2, 2026. Author: The Google Workspace Team
+Title: December Workspace Drops: AI Inbox, skills, Vids and Slides
+
+Exact quotes:
+"AI Inbox in Gmail highlights Suggested to-dos and Topics to catch up on in a dedicated left-panel view." (caption)
+"AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans..." (full sentence adds: U.S.-only, English-only, web and mobile)
+"Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality."
+"Google Workspace customers, as well as anyone with a Google account, can create up to three clips a month..." (higher limits need the AI Expanded Access add-on)
+"With Gemini in Slides, you can now update specific slides or reshape an entire deck all at once."
+"Gemini now automatically posts a recap card into the associated discussion in Chat."

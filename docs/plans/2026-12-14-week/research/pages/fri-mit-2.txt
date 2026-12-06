@@ -1,0 +1,28 @@
+URL: https://letsdatascience.com/news/mit-model-predicts-when-ai-assistance-helps-or-hurts-human-d-2ccf732d
+Fetched: 2026-12-05 via WebFetch (extracts as returned)
+
+**Headline:** MIT Model Predicts When AI Assistance Helps or Hurts Human Decisions
+**Date:** November 30, 2026
+**Byline:** By LDS Team
+
+"the team performs worse than either human or AI alone when correlation neglect is high."
+"where the human is unaware of how much the AI's information overlaps with their own knowledge."
+"2.6 percentage points"
+
+---
+URL: https://pulse2.com/mit-framework-shows-when-ai-assistance-helps-or-hurts-human-decisions
+**Headline:** MIT Framework Shows When AI Assistance Helps Or Hurts Human Decisions
+**Date:** Dec 3, 2026
+**Byline:** Amit Chowdhry
+"make a team less accurate than either participant alone."
+"The researchers describe this problem as correlation neglect."
+"Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models."
+
+---
+URL: https://www.sciencetimes.com/articles/62974/20261130/mit-researchers-develop-model-help-humans-ai-work-together-more-effectively.htm
+**Headline:** MIT Researchers Develop a Model to Help Humans and AI Work Together More Effectively
+**Date:** Nov 30 2026, 11:05 AM EST
+**Byline:** By Glanze Patrick
+"The MIT model shows that performance can decline when users fail to recognize that AI is reinforcing their existing beliefs."
+"Correlation neglect happens when users fail to recognize the overlap between their existing knowledge"
+"They may mistakenly treat both sources as independent evidence, even when they rely on similar facts."

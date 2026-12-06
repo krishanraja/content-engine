@@ -1,0 +1,146 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon release Ergo as a free open-weights model at $1 and $3 per million tokens, served on its own Trainium chips?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Amazon release Ergo with open weights rather than only as a hosted model?",
+      "answer": "Amazon says customers asked for open weights because they give control: running a model on their own hardware or tuning it on their own data. AWS's Matt Wood also said no competitive US open-weights model existed and that one should.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "AWS customers are eager for open-weight models from the U.S., \"given all the uncertainty around security and regulation and supply chain access,\""
+        },
+        {
+          "url": "https://thenextweb.com/news/amazon-ergo-open-weight-model-trainium",
+          "domain": "thenextweb.com",
+          "date": "2026-12-02",
+          "quote": "“Today there really isn’t a competitive, viable U.S. based open weights model, and we think that there should be,”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "CNBC also places the launch inside Amazon's cloud contest: The launch gives Amazon Web Services customers a U.S.-made open-weight option as the cloud giant battles Microsoft, Google and CoreWeave to provide computing power and services to companies building and running AI. It adds that Amazon's earlier Nova models are not at the top of public leaderboards, so filling a gap in its own range is a second reading of the same move."
+      },
+      "mechanism_type": "customer demand for control over the model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would customers want a US-made open-weights model in particular, when Chinese open models already exist on Bedrock?",
+      "answer": "Chinese open models are popular because they are cheap, but reports say the US government looked at putting Chinese labs on the entity list, which would require a licence to use their models, and at making companies disclose that use. Amazon's DeSantis said customers worry about keeping access.",
+      "evidence": [
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "Models from China have grown popular thanks to their lower prices, even though they might not deliver the performance of the latest models from the U.S. frontier labs."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "But in July, Axios reported that the Commerce Department had looked at adding Chinese labs to its entity list, which would mean that U.S. companies would require a license to use the open models."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "\"'Will I even have access if I use a non-U.S. open-weight model in three months, six months?'"
+        },
+        {
+          "url": "https://tbreak.com/amazon-ergo-open-weight-ai-model-trainium3sr/",
+          "domain": "tbreak.com",
+          "date": "2026-12-01",
+          "quote": "CNBC reports that businesses face a possible requirement for a US licence to use Chinese open models, which would leave many of them looking for an alternative."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The second site, tbreak, credits CNBC for this point, so the two accounts are not independent, and both rest on reports by Axios and Reuters, not on any rule that has been made. The Next Web does not mention it, and Amazon's own announcement gives control and cost, not regulation, as the reasons. The Next Web also reports a Chinese model still ahead on some tests: Moonshot’s Kimi K3.1 Pro beats it on DeepSWE, 77.9 to 74.2, and on Terminal-Bench 4.0, 63.3 to 46.2."
+      },
+      "mechanism_type": "the rule: a possible US entity-list licence requirement or disclosure duty for Chinese models",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why can Amazon price Ergo at $1 per million input tokens and $3 per million output tokens?",
+      "answer": "Amazon says the speed and low cost come from designing the model, the Trainium chips and the serving software together. Ergo is a mixture-of-experts model: of its 1.1 trillion parameters, only 55 billion work on each token, which cuts the compute each answer needs.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Ergo’s speed comes from co-designing the model, hardware, and software."
+        },
+        {
+          "url": "https://thenextweb.com/news/amazon-ergo-open-weight-model-trainium",
+          "domain": "thenextweb.com",
+          "date": "2026-12-02",
+          "quote": "“Co-developing the model with the chips turned out to be the key to drive down cost and to drive up speed,”"
+        },
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Each token passes through only a small part of the network, so the model has 1.1 trillion parameters in total but uses only 55 billion of them for each token."
+        },
+        {
+          "url": "https://tbreak.com/amazon-ergo-open-weight-ai-model-trainium3sr/",
+          "domain": "tbreak.com",
+          "date": "2026-12-01",
+          "quote": "Peter DeSantis, the AWS senior vice president who leads its AI model and chip teams, said on stage that this is not introductory or promotional pricing."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The independent tester quoted by The Next Web did not find it cheap or as fast as claimed: The firm measured 277 output tokens per second and called Ergo somewhat expensive next to open models of a similar size. The faster turbo mode has no price yet. No page read gives Amazon's cost to serve a token, so the margin behind the price is not shown."
+      },
+      "mechanism_type": "the model: co-design of model, chips and software, and a mixture-of-experts design",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Amazon serve Ergo on its own Trainium chips rather than on standard GPUs?",
+      "answer": "Amazon presents Ergo as the showcase for Trainium3SR, its new inference system, and Trainium is part of a custom chip business Amazon puts above a $25 billion annual run rate. Wood said Ergo runs on other hardware, but not that fast on standard GPUs.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Amazon’s new Ergo model, also announced today, shows what Trainium3SR makes possible."
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Its custom-silicon portfolio, spanning Trainium for AI, Graviton for general-purpose computing, and Nitro for security and networking, exceeded a $25 billion annual revenue run rate in the second quarter of 2026"
+        },
+        {
+          "url": "https://thenextweb.com/news/amazon-ergo-open-weight-model-trainium",
+          "domain": "thenextweb.com",
+          "date": "2026-12-02",
+          "quote": "Ergo runs on other hardware, but not that fast on standard GPUs, Wood told Todd Bishop for GeekWire."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Ergo was not built on Trainium alone: Ergo was pretrained on large GPU clusters on AWS and post-trained on a mix of accelerators, including Trainium. Amazon also says Ergo can run on customers' own hardware with SGLang or vLLM. None of the pages says outright that Ergo exists to sell chips; that link is drawn from the chip page placing them side by side."
+      },
+      "mechanism_type": "the money: a chip business that earns from inference traffic on Bedrock",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The sources document two reasons Amazon gives: customers want the control open weights bring, and pairing the model with its own chips made it fast and cheap to serve. The link to a possible US crackdown on Chinese models rests on one outlet. The licence is free to download and modify, yet a model-as-a-service business with more than $20m in revenue needs a separate written agreement with Amazon, and Amazon's fastest figures need Amazon's own chips. An independent test measured 277 tokens per second against Amazon's 400.",
+    "open_question": "If anyone may download Ergo but its quoted speed and price live on Amazon's chips, and a large rival host needs Amazon's signature to sell it, how much of the control customers asked for does open weights give them in practice?"
+  }
+}

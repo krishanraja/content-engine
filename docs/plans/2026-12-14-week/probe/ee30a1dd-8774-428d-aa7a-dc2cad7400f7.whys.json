@@ -1,0 +1,40 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did OpenAI end November almost 20% below its internal fourth-quarter revenue target?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why was OpenAI's annualised revenue almost 20% below its internal target at the end of November?",
+     "answer": "Because the figure stopped growing. OpenAI's annualised revenue sat at about $50 billion at the end of November, roughly where it was at the end of September, while the internal target for the quarter assumed it would climb.",
+     "evidence": [
+       {"url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html", "domain": "cnbc.com", "date": "2026-12-04", "quote": "OpenAI ended the month of November with $50 billion in its measure of annualized revenue — about the same as where it was two months ago -- according to people familiar with the matter cited by the Journal."},
+       {"url": "https://cryptobriefing.com/neocloud-stocks-slide-openai-revenue-miss/", "domain": "cryptobriefing.com", "date": "2026-12-04", "quote": "According to the Journal, OpenAI finished November with an annualized revenue run rate of approximately $50 billion. That number has barely moved since the end of September."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "An OpenAI spokesperson told CNBC: \"Our enterprise revenue run rate doubled in Q3, our advertising business is scaling rapidly\", and a source told CNBC that internal targets may be volatile. The sources also disagree on the baseline: Morningbeat calls $50 billion \"significantly lower than the $68 billion previously reported\", while CNBC says OpenAI told investors it was already at about $50 billion at the end of September. All three pages relay one Wall Street Journal report, which was behind a paywall and could not be read."},
+     "mechanism_type": "the money: OpenAI's annualised measure combines active subscriptions with an estimate of a year's spending at customers' recent usage rate (CNBC), so slower usage shows up in it directly",
+     "stop": null},
+    {"n": 2,
+     "question": "Why did the annualised revenue stop growing after September?",
+     "answer": "Customers' spending grew more slowly after GPT-6.2, OpenAI's newest model, had a muted debut. The Journal, as relayed, tied much of the shortfall to weaker than hoped uptake by both consumers and businesses.",
+     "evidence": [
+       {"url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html", "domain": "cnbc.com", "date": "2026-12-04", "quote": "The reported annualized figure was roughly unchanged from the end of September, as spending growth slowed after the debut of GPT-6.2."},
+       {"url": "https://cryptobriefing.com/neocloud-stocks-slide-openai-revenue-miss/", "domain": "cryptobriefing.com", "date": "2026-12-04", "quote": "The Journal tied much of the shortfall to a lukewarm reception for GPT-6.2, the company’s newest model. Consumer and enterprise uptake reportedly came in weaker than hoped, which slowed spending on OpenAI products."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both pages attribute this to the same Wall Street Journal report, so the two sites are not independent witnesses. OpenAI's spokesperson pointed to enterprise run rate doubling in Q3 and ads reaching a $3 billion run rate (CNBC), which does not square easily with weak enterprise uptake; no source reconciles the two."},
+     "mechanism_type": "the product: revenue depends on new model releases lifting usage and subscriptions",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did GPT-6.2 get a muted reception from consumers and businesses?",
+     "answer": "Nothing read answers this. The three pages call the debut muted or lukewarm but give no reason: no feature, price, benchmark or rival release is named as the cause, and the Journal's own report could not be read.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; searched the CNBC, Crypto Briefing and Morningbeat pages, and the Wall Street Journal link CNBC cites, which returned a paywall"},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The miss traces to a stall, not a fall: OpenAI's annualised revenue held at about $50 billion from September to November while its target assumed growth, and the reports tie the stall to slower spending after GPT-6.2's lukewarm debut. Every page read relays one paywalled Journal report, OpenAI disputes the picture with its enterprise and advertising figures, and nothing read says why the model landed softly.",
+    "open_question": "What did people and businesses expect from GPT-6.2 that they did not find in it?"
+  }
+}
