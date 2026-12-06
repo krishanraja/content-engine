@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon put its Ergo model on Bedrock at $1 per million input tokens and $3 per million output tokens?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Amazon set Ergo's Bedrock price at $1 in and $3 out per million tokens?",
+      "answer": "Amazon pitches Ergo on price and speed: it calls it one of the lowest-cost models available, and its AGI chief told CNBC the price makes it frontier-leading for most enterprise work. CNBC, citing Amazon's price list, says the price undercuts many other models.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "We’ve designed Ergo to excel at enterprise agent and software development work while being one of the fastest and lowest-cost models available today."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens, undercutting many other models, according to a blog post and Amazon's price list."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Amazon's own per-task comparison puts the gap with the nearest open model at about 10 per cent: \"On AI SWE, it averages 14.3 minutes and $1.41 per task: 50% faster than Kimi K3.1 Pro, at about 10% lower cost.\" (aboutamazon.com, 2026-12-01)"
+      },
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Amazon want a cheap open-weight model of its own on Bedrock?",
+      "answer": "Customers asked for open weights they can control. CNBC adds that cheap Chinese open models are popular on Bedrock, and US officials have weighed limiting or disclosing their use, so customers want a US-made option. Amazon's own page names customer control, not China.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "Models from China have grown popular thanks to their lower prices, even though they might not deliver the performance of the latest models from the U.S. frontier labs."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "AWS customers are eager for open-weight models from the U.S., \"given all the uncertainty around security and regulation and supply chain access,\" said Peter DeSantis, a senior vice president leading the company's artificial general intelligence unit."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The China link rests on CNBC alone and on rules only reported as considered, none passed: \"On Nov. 18, Reuters said the administration considered requiring U.S. companies to disclose the use of Chinese models on their websites.\" (cnbc.com). Amazon's launch page and the Hugging Face model card do not mention China."
+      },
+      "mechanism_type": "the market",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why can Amazon serve a 1.1 trillion parameter model at that price?",
+      "answer": "Ergo is a mixture-of-experts model: each token uses 55 billion of its 1.1 trillion parameters, and the standard service runs on Amazon's own Trainium3 chips. Amazon credits its speed to designing model, hardware and software together. Neither source says outright that these choices set the price.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Each token passes through only a small part of the network, so the model has 1.1 trillion parameters in total but uses only 55 billion of them for each token."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "domain": "huggingface.co",
+          "date": "2026-12-01",
+          "quote": "Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window."
+        },
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Ergo’s speed comes from co-designing the model, hardware, and software."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "A low price per token is not the same as a low bill per task. The model card says: \"Amazon Ergo always reasons, which helps on hard tasks but uses more output tokens on simple ones.\" (huggingface.co, 2026-12-01)"
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is the chip that splits reading the question from writing the answer tied to this price?",
+      "answer": "It is not, on what Amazon published. The $1 and $3 price is for Ergo on Trainium3 alone at over 400 tokens a second. The split setup, Trainium3SR, is a separate turbo mode in limited preview, and its price has not been announced.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Turbo mode is available in limited preview, and its pricing will be announced later."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "domain": "huggingface.co",
+          "date": "2026-12-01",
+          "quote": "Over 400 output tokens per second on Amazon Bedrock. Turbo mode reaches 2,200 and is available in limited preview, with pricing to be announced later."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "Amazon is also testing a high-speed option for Ergo that pairs Trainium3 with a new second chip called Trainium3SR that contains static random-access memory, or SRAM."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; searched the three sources and Amazon's linked Ergo launch page for any price attached to Trainium3SR."
+      },
+      "mechanism_type": "the chip",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Amazon split reading the question from writing the answer across two chips?",
+      "answer": "Amazon says reading the prompt (prefill) needs raw compute, which Trainium3 has, while writing each word (decode) means re-reading all the model's weights from memory, so memory speed is the limit. On-chip SRAM largely removes that limit, so a second SRAM chip takes over decode.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Decode is different: for every new token that’s generated, the chip has to read all of the model’s weights from memory, so its speed depends on how fast you can move data."
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Trainium3 handles prefill, and the new chip takes over the decode step, speeding up token generation significantly."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-01",
+          "quote": "Google has incorporated SRAM into its tensor processing units. Chips from Cerebras Systems, which has a partnership with Amazon, also use SRAM."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The reasoning comes only from Amazon's own chip announcement; CNBC confirms the SRAM pairing and that rivals use SRAM, but gives no reason for the split. Amazon frames the gain as speed and power, not price: \"a new system that pairs Trainium3 with a new SRAM-based chip to make AI inference faster and more power efficient\" (aboutamazon.com)."
+      },
+      "mechanism_type": "the chip",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Amazon priced Ergo low to sell it as a cheap, fast, US-made open model that customers can control, at a time when cheap Chinese open models are popular and US officials have weighed limits on them. The listed $1 and $3 price belongs to the standard Trainium3 service; the chip pair that splits reading from writing is a turbo mode in preview with no published price, and Amazon describes it as a speed gain.",
+    "open_question": "The split-chip turbo mode writes answers nearly five times faster, so what does it cost a customer per task, a figure Amazon has not published?"
+  }
+}

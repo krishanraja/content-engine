@@ -1,0 +1,106 @@
+
+Smirks and Pangs, owned by Octave Fund I, wins Character.AI platform for $24.7M cash in bankruptcy auction | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo Demo
+News › Smirks and Pangs, owned by Octave Fund I, wins Character.AI …
+News Dec 4, 2026, 15:31 UTC
+Smirks and Pangs, owned by Octave Fund I, wins Character.AI platform for $24.7M cash in bankruptcy auction
+What's the deal? Character Technologies, the company behind Character.AI , said Smirks and Pangs Acquisition LLC won its Section 363 auction for the consumer platform: the Character.AI brand, website, mobile apps, AI models and other assets. The winning bid is $24.7 million in cash plus non-cash consideration, valued by the company at about $32.65 million in total (announced as "over $32 million").
+Who is the buyer? Smirks and Pangs Acquisition LLC is a Delaware acquisition vehicle formed in November 2026 and wholly owned by Octave Fund I, which is managed by Octave Advisors, the New York investment firm of Jeremy Giffon ( Octave ). Dealroom books the acquisition to Octave as the real buyer behind the vehicle.
+Why now? The auction follows Character.AI's October Chapter 11 filing, which sought a value-maximising sale under Section 363 of the US Bankruptcy Code amid legal and operational pressures. A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.
+What changes for users? Accounts, characters, and chat histories transfer with the platform so existing users keep access without interruption. Accounts and data of users under 18 will not transfer to Smirks and Pangs.
+What could go wrong? The sale still needs approval from the US Bankruptcy Court for the District of Delaware. The hearing is set for December 7 and 8 but may slip to the week of December 14, after state attorneys general and the consumer privacy ombudsman asked for a delay; closing is expected around December 31. A coalition of 42 state attorneys general has objected, warning the deal could place private conversations from more than 21 million US accounts, including over 2.1 million held by minors, in the buyer's hands. Immersive Holdings LLC is the backup bidder at $22.5 million plus non-cash consideration, should the Smirks and Pangs transaction fail to close.
+Character.AI pushed back, calling the deal "not a sale of user data to a data buyer."
+What they said: "This thorough and competitive sale process has delivered a successful outcome for all of our stakeholders," said Colin Adams, chief executive officer of Character.AI, adding that safety "has remained a priority."
+The signal: Founded in 2021 and once a buzzy AI entertainment platform, Character.AI now exits via a distressed sale that splits brand and IP between two buyers. The fight over whether user chat data can change hands shows how privacy obligations are becoming central to AI dealmaking.
+Read more: businesswire.com , The Verge , OpenSky News , AI Policy Desk
+Image credit: Character.AI
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Character.AI $150M raised · Signal 92 → Octave Signal 22 → The Walt Disney Company Company →
+Go deeper
+The Alphabet | Google Mafia
+5,301 VC-backed startups founded by Alphabet | Google alumni. $5.0T combined value, 259 unicorns. The chart shows 31 of them.
+State of Consumer AI 2026
+Menlo Ventures' 2026 map of the consumer AI landscape, spanning general AI assistants, routine tasks, creativ…
+Personal AI agents are back: nine big tech launches and 21 startups raising money in 2026
+Personal AI agents in three waves, opening with 29 dated milestones from ChatGPT (November 2022) to OpenAI Do…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies Export CSV ↓
+just founded · AI agents
+Founded Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week Set alert ⚡
+climate tech · Series B+
+Stage B+ Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies Export CSV ↓
+More top stories
+6h ago
+Chart of the day: Defence is now 7.6% of European venture funding
+Yesterday
+Covenant raises $500M Series C to mass-produce Anthem missile
+Yesterday
+Anthropic to join Nasdaq-100, triggering up to $12B in buying
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy .
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

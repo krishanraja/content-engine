@@ -1,0 +1,33 @@
+Source: https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator
+Fetched 2026-12-06 with WebFetch. Asked three times for the full text verbatim; the tool refused to return more than short exact quotes (125-character limit). What follows is everything it returned, as fetched: its summaries, then its exact quotes.
+
+Title: "The agentic AI paradox: control isn't a brake, it's an accelerator"
+Published 03 Dec 2026 (25-minute read). Authors: Joe Depa (EY Global Chief Innovation Officer), Dr. Harvey Lewis (EY Global Technology Lead Analyst), Raj Sharma (EY Global Managing Partner, Growth & Innovation), Susan Etlinger (EY Global Lead, AI Thought Leadership). Contributors: Gaurav Batra, Cathy Cobey, Yvonne Zhu.
+
+--- Tool summary as returned ---
+The core argument: Organizations that can monitor, detect, and recover from AI agent errors delegate more work to agents and report more value. The article frames this as control enabling adoption rather than slowing it.
+- Adoption is outpacing trust. 41% let agents make or approve material business decisions, while 55% cite reliability or judgment as barriers to deployment.
+- Errors are common. 99% reported at least one agent issue or near-miss in the past 12 months.
+- Few have full controls. 65% can halt an agent or revoke its access, but only 6% have an "agentic chain of control" spanning monitoring, detection, and recovery.
+- Controlled organizations report better outcomes. They more often trust agents with financial transactions (54% vs. 33%) and report fewer errors taking effect (23% vs. 38%). They also more often report time or cost savings (64% vs. 39%).
+- Caveat: These are correlations from a single self-reported survey, and causation may run in both directions.
+Recommended actions: set agent authority according to the consequences of error, reversibility and data sensitivity; give oversight staff independent, real-time visibility; test recovery and stop mechanisms through live drills, including vendors; measure net value against a baseline, including the cost of controls.
+Human oversight: human reviewers must stay attentive, exercise independent judgment and keep their skills; otherwise automation bias and approval fatigue can make review ineffective.
+The article's summary calls the goal "bounded, observable autonomy."
+
+--- Exact quotes as returned ---
+"Organizations have already begun delegating meaningful authority to AI agents."
+"Almost all (99%) of organizations report at least one issue or a near-miss in the past 12 months."
+"only 6% say they have an agentic chain of control."
+"65% say they can immediately halt an agent or revoke its access"
+"55% cite their reliability or judgment as barriers to deployment"
+"Traditional oversight processes were designed for slower, more predictable technology,"
+"It exposes the gap between accelerating AI capabilities and existing organizational norms and controls."
+"the causation may run both ways"
+"less likely to have agent errors take effect (23% vs. 38%)"
+"Human-in-the-loop processes also remain vulnerable to automation bias"
+"I think approval fatigue is real."
+Yvonne Zhu (EY Canada Responsible AI Assurance Leader): "Trust is built not through individual controls,"
+"but through the ability of oversight, intervention and recovery mechanisms to work together"
+"AI agent adoption is outpacing confidence."
+"Willingness to let agents act alone is far lower, though, and falls as the stakes rise."

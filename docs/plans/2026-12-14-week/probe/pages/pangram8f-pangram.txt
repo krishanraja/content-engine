@@ -1,0 +1,129 @@
+Series A Announcement | Pangram
+
+Skip to main content
+
+Products 
+Use Cases 
+Company 
+Resources 
+PricingContact Sales
+
+LoginTry It for Free
+
+Try It for Free
+
+Blog
+
+News
+
+Series A Announcement
+
+News
+Series A Announcement
+
+Max Spero▪Dec 3, 2026
+
+We're proud to announce we've raised $50 million in Series A led by Andreessen Horowitz (a16z), with participation from FirstMark, Menlo Ventures, ScOp Venture Capital, and Haystack.
+
+We built Pangram because we believe in the inherent value of human creativity. We intend to use this funding to push the frontier of AI detection for text, images, and now video.
+
+We're looking forward to a bright future.
+
+Max SperoCEO, Co-founder
+
+Max is a seasoned machine learning engineer. He most recently worked on autonomous vehicles at Nuro, leading their active learning effort. He has a long history of deploying successful machine learning products at Google, Two Sigma, and Yelp.
+Max holds a B.S. in theoretical computer science and an M.S. in artificial intelligence from Stanford University. In addition to his passion for building, he is also an active member of the Magic: the Gathering cube community.More from Max Spero →
+
+Right click & Check for AI anywhere on Chrome.Firefox.Add Pangram to ChromeAdd Pangram to Firefox
+
+Related reading
+
+News
+AI detection just got a lot better: Announcing Checkfor.ai
+Today, we are launching Checkfor. ai, a tool to detect AI-generated content with a simple copy and paste.
+Max Spero and Bradley Emi▪Oct 12, 2023
+
+News
+Can Pangram Detect Claude Sonnet 5?
+Anthropic released Claude Sonnet 5 today, and we're excited to let you know that Pangram can detect its outputs!
+Katherine Thai▪Jun 30, 2026
+
+News
+Meta will start identifying AI generated content
+In response to new AI regulations passed in Europe, we published our analysis where we predicted that leading companies would start to take action on AI transparency.
+Ashan Marla▪May 14, 2024
+
+News
+Employee Spotlight: Meet Elyas, Pangram's Founding Engineer!
+Meet Elyas Masrour, founding AI engineer at Pangram!
+Bradley Emi▪Oct 1, 2025
+
+News
+Employee Spotlight: Meet Katherine, AI Research Scientist
+Meet Katherine Thai, Ph. D. , Pangram's Founding AI Research Scientist!
+Bradley Emi▪Dec 8, 2025
+
+News
+Marketers are Wasting Advertising Spend on AI-generated Content
+As LLMs become more sophisticated, fraudsters and spammers will realize the opportunity to use generative AI to scale inauthentic content across the web with the intention of stealing advertising dollars.
+Ashan Marla▪Jun 24, 2024
+
+Subscribe to our updates
+Subscribe
+By subscribing, you agree to our Privacy Policy.
+
+Products
+AI Detector
+AI Image Detector
+AI Video Detector
+Browser Extension
+Gmail
+Google Docs
+MCP Server
+API
+Integrations
+Similarity Checker
+Multilingual AI Detection
+
+For organizations
+For Teachers
+For Publishing & Media
+For Content Moderation
+For Developers
+For Law Firms
+For Universities
+For Recruiters
+For ML Engineers
+For Compliance
+
+Research
+How AI Detection Works
+Pangram Research Papers
+Research Collaborations
+Published Research
+Models
+Standards and Values
+
+Resources
+Knowledge Hub
+AI Education
+Product Updates
+News
+Case Studies
+Blog
+Pricing
+
+Company
+About Us
+Contact Us
+Careers
+Partner With Us
+Press
+Events
+Reviews
+
+info@pangram.com
+ Join our community SOC 2 Type II · Verified by Sensiba
+
+© 2026 Pangram. All rights reserved.
+Terms of ServicePrivacy PolicyData Privacy FAQTrust CenterStatus

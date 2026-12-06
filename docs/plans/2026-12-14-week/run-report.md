@@ -1,49 +1,38 @@
-The gate still refuses after the fixes, so the run stops here. Three hero days need three options each that pass every floor: Monday has none, Wednesday none and Friday one. Below is what I fixed and what is still refused.
+The gate still refuses, with 11 refusals left after I fixed everything it named that I could fix this run. Friday has no option that passes its floors, and 10 off-day memes and shorts are missing the humour reads they need. Nothing is committed or pushed, and `docs/plans/2026-12-14-week/` (ideas.json, combine.json) is on disk.
 
-**Fixed this turn**
-- **Judge:** the blind judge ran as a separate reader on `story/judge-brief.md`. Its reply is in `story/judge.md` and was recorded with no problems.
-- **tplwaiting:** the judge said the meme's caption did not match its joke. I changed the caption to "The finance director when the AI supplier finally shows a revenue number instead of work units", and two fresh readers read it back correctly.
-- **sat/smallteams:**
-  - The cover was 11 words; it is now 10.
-  - Only a third of its stories sat in a mix bucket. Two headlines were reworded honestly ("…in an AI notes pilot", "…pushes farmers' adoption of its AI adviser"), so now all three do.
-  - The gate said it was led by medicine. The Ghana bank story now leads and the hook is new; two fresh readers read it back correctly.
-- **aiinbox:** sat in no mix bucket. Its hook now says "AI Inbox feature".
-- **Kill list:** "tool-unlock" in eight carousel look lines was a banned word. It is now "new-tool"; the copy lint and kill list pass with 0 vetoes. 49 "unattributed number" warnings remain for the fact checker.
-- **Scoring:** the floor, score, `order --fresh --write`, `divergent.py distance` and `touch.py run 2` all ran.
-- **Options written** through `/api/week/options`:
-  - Wednesday: one option, the Anthropic Rust rewrite.
-  - Friday: two options, the Anthropic wellbeing study and the MIT wildcard.
-  - Monday: none.
-  - Writing these cleared 11 stale options from a 2 December run that still sat on this week.
-- **Board reports:** progress and done reported for all six days, and the six research documents filed to the research library.
+**Fixed this pass**
+- **Monday and Wednesday pass.** Monday: Character.AI's auction (the wildcard) first, then Gilead and Genesis. Wednesday: the hidden RTX 3050 power limit (the wildcard) first, then Anthropic's Rust rewrite. Both are 2-option thin weeks after a regather, and Wednesday's thin-week mark cleared its refusal. All four are written through `/api/week/options` and read back with the right ranks.
+- **The reviewers' corrections are in:**
+  - Genesis: about $60M paid up front ($35M in 2024 plus $25M now), and Gilead "will nominate" the two new targets.
+  - Character.AI: the Bloomberg Law date is 2 Dec, and the winning bid is still subject to court approval, with 42 state attorneys general objecting.
+  - SkatterBencher: board power rose from 100 W to 119 W, and he had concluded in 2023 the limit could not be lifted.
+  - Landline: the undated Resy figure is gone, and the take rests on the Guardian's own line.
+- **Wellbeing study removed.** The reviewer killed it twice for having no sourced claim to test.
+- **Saturday:** five good-news carousels. Every story is dated 29 Nov to 5 Dec, and the 25 candidates came from news, the sheet and a saved card. The gate raises nothing on Saturday.
 
-**Still refused, one by one**
-1. **Meme templates:** the week offers 5; the floor is 6. All 5 came from TikTok. Sheet clips failed the rights check, Reddit returned 403 twice and the cards gave none.
-2. **wed-1, Anthropic Rust rewrite:** it has 4 documented whys and needs 5 including inferred ones. Adding a fifth would mean a new probe, and the web search budget is used up.
-3. **fri-2, the MIT wildcard:** the angle judge found no angle that rests only on its sourced fact. Running angles again would cost about $1.65 against the $1.27 left in the $3 budget.
-4. **Two short memes, fiftybillion and talkcosts:** their humour readings say the joke needs explaining, and their documented whys were never read.
-5. **Five meme templates (tplexpecting, tpllaugh, tpltverror, tpldogzen, tplwaiting):**
-   - The humour engine refused every read ("interpretation_rejected" on all 167 calls), so three of them were never read.
-   - Where readings exist, tpldogzen and tplwaiting are said to need explaining; tplwaiting also reads as "ambiguous".
-6. **Hero days are short:** Monday 0, Wednesday 0, Friday 1 option that passes every floor; each needs 3. The causes are the used-up search budget, the whys floor, and the reviewer cutting 13 options in round one (and 2 off-day templates in round two). No `thin_week` is written, because the one re-gather that allows it has not happened.
-7. **Wildcards:** Monday and Wednesday have none. Friday's wildcard (fri-2) reads as too close to recent posts and earlier options ("rejected_gravity").
+**What the gate still refuses**
+1. **Friday has no option that passes every floor.** The landline wildcard is the only Friday option, and it fails the wildcard angle floor: the judge scored every angle's specificity at 5 or below, and the floor is 6. Two replacements fell short:
+   - Deloitte's State of AI report is from January 2026, so it is too old.
+   - EY's 3 Dec survey of AI agents got 1 documented and 2 inferred whys. A hero needs at least 3 documented and 5 in all. Its full report PDF couldn't be read.
 
-**Also for the record**
-- **Sources:** none of his own, 20 from his inspiration folders, 70 found by the engine.
-- **Template places:** the sheet gave 7 (rights-gated), the cards 0, Reddit refused twice, and Apify's TikTok search 30.
-- **Curation mix:** version 0, the defaults.
-- **Unreadable pages:** constellationr (403), The Register (404), TechCrunch, Humphries' Substack, the Yale catalogue.
-- **Reviewer cuts I kept but fixed instead:** fiftybillion, qwenfree and talkcosts still stand against the reviewer's kill. I corrected the wording it objected to.
-- **Saturday:**
-  - Five good-news carousels, with the stories due 5 December.
-  - Two of them, measured and smallteams, are a story short.
-  - smallteams (73.5) and timeback (71.2) are a close call for his pick.
-- **Off-day picks:** the order recommends dotsplus on Tuesday and workunits on Thursday.
-- **Lookalike warning:** the sheet is stale; its newest row is 16 November.
-- **Touches:**
-  - Stage 1: three done. Research-find was skipped because Control Center does not offer it.
-  - Stage 2: four done. Two were skipped: the kill-list lines are done in the story floor, and the strategist close-call has no council file this week.
-- **Spend:** $1.735 of the $3 budget, over 167 calls.
-- **Live board:** https://controlcenter.krishraja.com/#/content?week=2026-12-14. Board item `week-publish-board-2026-12-14` carries the link.
+   The workflow's automatic regather should take Friday.
+2. **Ten off-day memes and shorts have no humour pass.** The humour run hit Control Center's daily humour cap (`controlcenter_daily_humour_cap_reached`), then got rate-limited. I didn't try to get around the cap.
+   - tplexpecting, tplwaiting, tpldogzen, tplmichael and the two shorts (fiftybillion, talkcosts) were never read.
+   - tpllaugh, tplreplyall and tpltverror were read as "ambiguous, needs explaining" and need rewriting and a fresh read, which the cap rules out until tomorrow.
 
-`docs/plans/2026-12-14-week/` (`ideas.json`, `combine.json` and the `story/` files) is on disk and not committed or pushed.
+**Source counts**
+- The gather: 0 of his, 21 inspiration, 86 found by the engine. Hero pools: Monday 12, Wednesday 13, Friday 10.
+- His past answers on earlier boards: 17 filed, 7 rejected, 10 saved as trends, 4 improve requests. Nothing from him since 29 Nov.
+- The Instagram inspo sheet is stale (its newest row is 16 Nov); that warning is copied into ideas.json word for word.
+
+**Touches**
+- Stage 1, run once per candidate topic: finding research was skipped each time, because Control Center doesn't offer it to this key. The taste floor, the kill-list drift check (no drift) and the divergent record all ran.
+- Stage 2: divergent angles, the wildcard distance read, humour reads and the story score ran. The kill-list line check was skipped as already done in the floor step, and the strategist close-calls were skipped because no council file exists this week.
+
+**Spend:** about $2.49 today: angles $1.20 and humour $1.29, each under its $3 cap.
+
+**Everything else**
+- Copy lint is clean. The kill list has 0 vetoes and 15 warnings about figures with no named source nearby; each of those figures is sourced on its own option.
+- Each day's progress is reported, and the six new whys probes are filed on their days.
+- The board item `week-publish-board-2026-12-14` is written with the link https://controlcenter.krishraja.com/#/content?week=2026-12-14 and the line "Researched with web search only."
+- Two close calls are marked "your pick" on the board: Wednesday (67.8 against 65.7) and Saturday (timeback against unlikely).

@@ -1,0 +1,78 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Dave Strauss tell an AI booking agent never to call Bouchon Racine again?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why was an AI agent ringing a London restaurant to book a table at all?",
+      "answer": "Consumer agents are now sold to do bookings for their users. Meta launched Muse in the UK that week and encourages people to let it make restaurant reservations, and Muse's phone calling was opened to paid US subscribers earlier in November. Which assistant actually rang Bouchon Racine is not known.",
+      "evidence": [
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "is encouraging users to let it shop and make restaurant reservations"},
+        {"url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell", "domain": "digitaltrends.com", "date": "2026-11-28", "quote": "let muse take care of all those calls you don’t want to make. insurance? cable? DMV? dinner res? not your problem anymore."},
+        {"url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/", "domain": "about.fb.com", "date": "2026-11-24", "quote": "At launch, we’re also bringing dozens of our partners along, including global brands like Spotify and OpenTable."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Digital Trends says outright: \"Though it isn’t clear which assistant called Bouchon Racine.\" Meta's UK launch post mentions OpenTable and a real-time voice but says nothing about Muse placing phone calls in the UK; the calling feature it reports was for paid US subscribers. So no source ties this call to Muse."},
+      "mechanism_type": "product",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Strauss refuse the agent rather than simply take the booking?",
+      "answer": "He runs the reservations himself by phone and sees AI booking as part of a push to automate to save money, which he says does not work for his restaurant. He said he would drop online booking altogether if he could.",
+      "evidence": [
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "There has been a constant shift to make everything as automated as possible to save a bit of money. We believe here that doesn’t work."},
+        {"url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell", "domain": "digitaltrends.com", "date": "2026-11-28", "quote": "Strauss argued with it, told it never to call again, and said he would ditch online booking if he could."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Jeremy King of Simpson's in the Strand frames it as conditional, not a blanket refusal: \"I am very happy to embrace new technology but ultimately if it conspires against us we will have to return to managing without.\" (Guardian). Strauss's own account is a stated preference; neither source gives a measured cost to his restaurant from agent calls."},
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do restaurants treat automated bookings as a cost rather than extra custom?",
+      "answer": "Resy's own data shows bookings by bots and brokers end in no-shows four times as often, and late cancellations twice as often, as ordinary users. On thin margins an empty table is lost money, worst in December.",
+      "evidence": [
+        {"url": "https://resy.com/join/resources/restaurant-reservation-fraud/", "domain": "resy.com", "date": "2026-06-08", "quote": "Resy data has found that no-show rates for bots and brokers are four times that of the general population of Resy users."},
+        {"url": "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell", "domain": "digitaltrends.com", "date": "2026-11-28", "quote": "shows bots and brokers fail to show up four times as often as regular users."},
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "There is nothing worse for a restaurant in December when they have empty tables."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The Resy figure is from US data for April to October 2024 (\"Based on Resy’s reservation data from April 1, 2024 – October 23, 2024.\") and covers bots and resale brokers, not a personal agent booking a table for a diner who intends to come. None of the sources read measures no-shows for agent-made bookings like the call to Bouchon Racine."},
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do automated bookings fail to turn up more often?",
+      "answer": "The person booking is not the person a restaurant can see or hold to account. Resale bookings carry wrong names and phone numbers, bots often lack real contact details or a valid card, and a concierge says that with app bookings the restaurant does not know who is coming.",
+      "evidence": [
+        {"url": "https://resy.com/join/resources/restaurant-reservation-fraud/", "domain": "resy.com", "date": "2026-06-08", "quote": "bots typically do not have real contact details or valid credit card information"},
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "With the apps, you don’t know who the client is, you have no background on who is coming in, they still might not show up."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Neither source states the causal link outright; it is read from operators' and a concierge's accounts. Meta's post describes the opposite set-up for Muse: it acts for a named user who approves important actions (\"Muse asks for your go-ahead before important actions\") and pays with the user's own card, so its bookings may not share the bots' missing identity."},
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why can restaurants not simply keep agents out of their booking systems?",
+      "answer": "Booking platforms can ban accounts, and Resy has, but an agent without an approved route uses the restaurant's ordinary website instead, and a voice agent can ring the phone sounding human. The channels restaurants fall back on are the ones agents can also use.",
+      "evidence": [
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "If a company does not offer a “connector” app that Muse can visit, the agent will access its website instead."},
+        {"url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/", "domain": "about.fb.com", "date": "2026-11-24", "quote": "With others, Muse can find its way around their websites from day one, so it can help you find what you need and get it done."},
+        {"url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse", "domain": "theguardian.com", "date": "2026-11-28", "quote": "it sounded exactly like a human being, but something was off"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Resy reports operators cutting bot bookings with a per-person booking fee, limits on bookings per account and ID checks at the door (\"This has enabled us to see a drop in fraudulent reservations.\"), so some filters do work on platforms. No source read says whether any filter works on a voice call, or what restaurants can do about a phone agent beyond hanging up."},
+      "mechanism_type": "access",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The sources show agents being sold to book tables on users' behalf, restaurants that already lose money to bot and broker no-shows, and an agent that reaches a restaurant through its website or its phone when a platform shuts it out. They do not show which agent rang Bouchon Racine, nor any measured no-show rate for bookings made by a personal agent for a real diner.",
+    "open_question": "When an agent books a table for a real person who approved it, does that booking behave like a diner's or like a bot's?"
+  }
+}

@@ -1,0 +1,26 @@
+Source: https://senalnews.com/en/data/microdrama-market-to-reach-us20-billion-in-2026-mpa-reports
+Fetched 2026-12-06 via WebFetch. The tool would not return the full article verbatim; below are its verbatim excerpts (quoted) and its summary (unquoted).
+
+Headline: Microdrama Market to Reach US$20 Billion in 2026
+Date: 26 NOV 2026
+Byline: Señal News
+
+Verbatim excerpts:
+"However, profitability remains a challenge outside China, where the format first gained traction."
+"China accounts for 76% of global revenues, with US$15.2 billion projected for 2026."
+"Customer acquisition costs remain a major constraint."
+"According to MPA, 56 cents of every dollar generated outside China go to marketing,"
+"another 18 cents are absorbed by app stores and payment providers."
+"AI is rapidly expanding content supply: 440,000 new titles were listed on apps outside China in 2026"
+"440,000 new titles were listed on apps outside China in 2026, 75% of them AI-generated."
+"MPA estimates AI-produced titles cost around a tenth as much as a series filmed in Los Angeles."
+"Demand for micro drama is established in every major market,"
+"it has yet to show that it can earn a durable profit."
+
+Tool notes: no 15% or 2025 figure for AI titles; no China AI share given.
+
+Summary (tool rendering, not verbatim):
+- Market US$20bn in 2026, up 24%; US$32bn by 2031.
+- Outside China about US$4.87bn, led by the US at US$1.71bn, declining about 2%.
+- DramaBox and GoodShort announced a merger in October; four largest groups hold 65% of revenue outside China.
+- TikTok positioned to grow via advertising, distribution and its free PineDrama app.

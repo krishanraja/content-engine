@@ -1,0 +1,52 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why is Playtika cutting about 15% of its workforce?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is Playtika cutting about 15% of its workforce?",
+      "answer": "The chief executive's memo gives two reasons: AI tools and agents are changing how the company works, pushing it towards smaller teams, and revenue is weak across much of its own older games, so costs are being brought into line with how the business performs.",
+      "evidence": [
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/ceomemo.htm", "domain": "sec.gov", "date": "2026-12-02", "quote": "AI tools and agents have matured and are reshaping how we operate. Almost every employee is using AI daily."},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/ceomemo.htm", "domain": "sec.gov", "date": "2026-12-02", "quote": "For both of these reasons, we are making the di icult decision to reduce our workforce by approximately 15% across Playtika."},
+        {"url": "https://thenextweb.com/news/playtika-layoffs-15-percent-ai-agents-antokol", "domain": "thenextweb.com", "date": "2026-12-02", "quote": "Chief executive Robert Antokol told staff that AI is one of two reasons for the cuts."},
+        {"url": "https://www.covers.com/industry/playtika-to-cut-15-percent-of-workforce-in-latest-restructuring-dec-2-2026", "domain": "covers.com", "date": "2026-12-02", "quote": "as the company restructures its operations in response to the growing use of artificial intelligence and ongoing revenue challenges."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The filing itself does not mention AI. The 8-K gives only cost and portfolio reasons: \"as part of an effort to further optimize the Company’s organizational and cost structure and the allocation of resources within its portfolio of games.\" The AI reason appears only in the memo attached to it. Sources also differ on the head count: Covers says about 375 jobs, TNW cites Globes estimating more than 400."},
+      "mechanism_type": "cost structure",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does revenue call for cuts when total revenue was almost flat on the year?",
+      "answer": "The total hides a split. Growth sits in the SuperPlay studio, whose Disney Solitaire revenue rose 88.4%, while older titles such as Bingo Blitz fell. Quarterly revenue dropped 7.8% from the previous quarter, and daily and monthly players fell year on year.",
+      "evidence": [
+        {"url": "https://thenextweb.com/news/playtika-layoffs-15-percent-ai-agents-antokol", "domain": "thenextweb.com", "date": "2026-12-02", "quote": "Revenue from Bingo Blitz, one of Playtika’s main titles, fell 18.2% to $133m. Total revenue was $673.8m, almost flat on the year, with net profit of $40.4m."},
+        {"url": "https://www.covers.com/industry/playtika-to-cut-15-percent-of-workforce-in-latest-restructuring-dec-2-2026", "domain": "covers.com", "date": "2026-12-02", "quote": "Playtika reported that its Q3 2026 revenue reached $673.8 million, virtually unchanged from the same period last year but down 7.8% from this year’s previous quarter."},
+        {"url": "https://www.covers.com/industry/playtika-to-cut-15-percent-of-workforce-in-latest-restructuring-dec-2-2026", "domain": "covers.com", "date": "2026-12-02", "quote": "The company’s player numbers also declined, with average daily active users dropping from 8.2 million to 7.1 million year-over-year."},
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/ceomemo.htm", "domain": "sec.gov", "date": "2026-12-02", "quote": "However, revenue is challenging across much of our organic portfolio, weighing on overall performance."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Profit rose rather than fell. Covers: \"Playtika’s net income rose from $39.1 million to $40.4 million year-over-year, while adjusted EBITDA also increased 15.9% to $252.1 million.\" The title-level revenue figures in TNW come second hand from Globes, not from a Playtika filing I read."},
+      "mechanism_type": "the money: portfolio revenue mix",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does AI mean fewer staff here, and how much of the 15% does it account for?",
+      "answer": "Nothing I read answers this. The memo says daily AI use is moving the company towards smaller teams, but no source names which jobs AI replaces, measures any output gain, or splits the 15% between the AI reason and the revenue reason. The memo itself says the cut is for both reasons together.",
+      "evidence": [
+        {"url": "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/ceomemo.htm", "domain": "sec.gov", "date": "2026-12-02", "quote": "By integrating advanced capabilities into our work ows, we are evolving toward smaller, more agile, and autonomous teams."}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found; scope: the 8-K, the CEO memo filed with it, TNW and Covers. The 8-K's own stated purpose names no AI, which leaves the AI share unmeasured in the primary record."},
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The filing and the memo tell two different stories of the same cut. The regulatory text speaks only of cost and portfolio, while the memo puts AI first beside falling revenue in older games, at a company whose total revenue held flat and whose profit rose. No source separates how much of the 15% is AI and how much is the shrinking older games.",
+    "open_question": "When a company names AI and falling revenue together as the reasons for one cut, how would anyone outside it tell which one did the cutting?"
+  }
+}

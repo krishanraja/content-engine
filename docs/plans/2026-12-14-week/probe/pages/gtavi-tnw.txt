@@ -1,0 +1,20 @@
+Source: https://thenextweb.com/news/take-two-gta6-no-generative-ai-handcrafted
+Note: WebFetch would not return the full text verbatim; these are the exact excerpts it returned, as fetched.
+Headline: GTA 6 is entirely handcrafted with zero generative AI, Take-Two CEO confirms
+Byline: Darius Popa
+
+This article was published on May 19, 2026 GMT
+
+who confirmed that generative AI has "zero part" in what Rockstar Games is building for Grand Theft Auto VI.
+
+Their worlds are handcrafted. That's what differentiates them.
+
+Take-Two uses AI for testing and productivity across some 200 internal projects
+
+Zelnick drew a firm line against using it for creative content.
+
+GTA V, released in 2013, has generated billions in revenue through its online ecosystem
+
+That cushion has allowed it to absorb a delay of roughly 18 months
+
+the proposition that human craft still commands a premium.

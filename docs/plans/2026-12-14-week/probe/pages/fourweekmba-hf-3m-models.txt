@@ -1,0 +1,107 @@
+Hugging Face Hub Tops 3 Million Models, Up 50% Since 2025
+AI Business Brief / By 
+
+ Gennaro Cuofano 
+
+ / December 1, 2026 
+
+The Hugging Face Hub now hosts over three million public models, one million datasets and one and a half million spaces, the company said in its State of Open Source report published on 30 November.
+
+That is about 50% more models than the more than two million Hugging Face counted for 2025 in its spring report, and about double the datasets, by our arithmetic.
+
+Open models now trail the proprietary frontier by only a few months at roughly a tenth of the cost, the report says. Our AI model benchmarks page tracks how the leading models compare.
+
+Business Pill: A few take most
+
+An evergreen Business Engineer explainer. It teaches the general idea only and does not discuss the companies in this story.
+
+The key insight: The Hugging Face Hub passed three million public models, about 50% more than in 2025 by our arithmetic, and the report says open models trail the frontier by only a few months at roughly a tenth of the cost.
+
+Table of Contents
+Toggle
+
+What the Report Counts
+Most-Liked Models Now Come From China
+Nearly as Good for a Fraction of the Price
+Agents Are Now Hub Users
+The Structural Read
+Three Implications
+What Is Not Established
+The Bottom Line
+Related
+
+What the Report Counts
+
+The Hub’s estimated repository growth this year is approximately two million repositories in ten months, Hugging Face said. That works out to about 200,000 a month, or roughly 6,600 a day, by our arithmetic.
+
+Organizations upload only 19% of datasets but account for half of the Hub’s 3.8 billion all-time dataset downloads, which nearly tripled between February 2025 and September 2026, the report says.
+
+Robotics went from ranking 40th of about 50 model tasks in 2022 to 2nd in 2026, and both robotics and evaluation datasets grew fifteen-fold in a year, according to the report.
+
+Business Engineer
+the Map of AI — 200+ companies across 9 layersRead →
+
+Public models on the Hugging Face Hub rose from more than 2 million in 2025 to over 3 million, about 50%, and datasets doubled to 1 million, by our arithmetic on Hugging Face’s reports.
+
+Most-Liked Models Now Come From China
+
+The majority of the most-liked open models now come from labs based in China, among them Qwen, Kimi and DeepSeek, Hugging Face said. Qwen’s Qwen3.8-27B earned more than 13,000 likes in its first month, the fastest uptake of any release, and passed 18,000 within three months.
+
+Qwen remains the most popular base for builders, with over 170,000 derivatives, the report says. In the West, Nvidia’s Nemotron 3.5 Lightning leads all-time downloads with 2.44 million, ahead of Meta’s Muse-Glimmer-30B at 1.25 million. Nvidia named its next open family on Tuesday, as our Nemotron report showed.
+
+Nearly as Good for a Fraction of the Price
+
+On DeepSWE’s September leaderboard, GLM-5.3 and Kimi K3 each resolve 69% of tasks against Claude Fable 5’s 70%, the report says. GLM-5.3 averages $3.99 per task against Fable 5’s $13.41, roughly 70% less.
+
+GLM-5.3 resolved 69% of DeepSWE tasks against Claude Fable 5’s 70% at about 70% lower cost per task, Hugging Face’s report shows.
+
+GLM-5.2 lists output tokens at $4.40 per million against $50 for Claude Fable 5, the report notes, about 11 times cheaper by our arithmetic.
+
+The gap is wider in science. On Artificial Analysis’s Intelligence Index v5, the best models with released weights scored 32 against Claude Opus 5.5’s 58 at launch, the report says, a 26-point gap by our arithmetic.
+
+Agents Are Now Hub Users
+
+Agent-tagged clients accounted for approximately one in seven new repositories in September, and Spaces created through them more than doubled, from about 3,000 in April to 6,500 in September, Hugging Face found.
+
+Agents, tools and Model Context Protocol infrastructure made up about 20% of classifiable new Spaces in January to September 2026, up from 3% in 2024, the report says.
+
+Demand for open models runs beyond developers. Nvidia CFO Colette Kress said at the UBS conference on Tuesday that enterprises are “probably 80% on the open models,” according to an X account relaying the session, as our Kress report noted. On hardware, DeepSeek published new data on Huawei’s chips the same day, as our DeepSeek report showed.
+
+The Structural Read
+
+As we read it, the price gap is the story: a one-point difference in task completion for about 70% less per task.
+
+As we read it, the lead in most-liked models has moved to Chinese labs, while Nvidia leads Western open-model downloads.
+
+Hugging Face, State of Open Source, Fall 2026
+
+“Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost”
+
+Three Implications
+
+FOR BUILDERS GLM-5.3 averages $3.99 per DeepSWE task against $13.41 for Claude Fable 5, the report says.
+
+FOR MODEL LABS Qwen has over 170,000 derivatives on the Hub, the most of any base, per Hugging Face.
+
+FOR NVIDIA Nemotron 3.5 Lightning leads Western open-model downloads at 2.44 million, the report says.
+
+What Is Not Established
+
+The counts are Hugging Face’s own measures of its platform; we have not audited them. Benchmark and price comparisons come from third-party leaderboards the report cites, which use different harnesses and dates, so they are snapshots, not settled rankings.
+
+Business Engineer Framework
+
+The AI Supercycle
+
+The Business Engineer map of who builds, finances and captures value in AI.
+Read the Map of AI →
+
+The Bottom Line
+
+The Hugging Face Hub passed three million public models, about 50% more than in 2025, and the report says open models now trail the frontier by months at about a tenth of the cost.
+
+97,000+ executives read Business Engineer for the AI strategy frameworks cited by ChatGPT, Claude, and Perplexity.
+
+A note on sourcing. Platform counts, benchmark results and prices are from Hugging Face’s Fall 2026 State of Open Source report (30 Nov 2026), which cites DeepSWE, Design Arena and Artificial Analysis; the 2025 baseline is from its Spring 2026 report. The Kress line is as relayed on X from the UBS conference. Our arithmetic: 3M/2M = +50%; 1M/0.5M = 2x datasets; 2M repos / 10 months = 200,000 a month, about 6,600 a day; $4.40/$50 = 8.8%, 11.4x; ($13.41-$3.99)/$13.41 = 70%; 58-32 = 26 points.
+
+Sources: Hugging Face, State of Open Source on Hugging Face: Fall 2026, 30 Nov 2026 · Hugging Face, State of Open Source on Hugging Face: Spring 2026, 17 Mar 2026

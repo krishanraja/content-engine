@@ -1,135 +1,128 @@
 {
-  "schema": "why-ladder/1",
-  "question": "Why did GPT-6.2 Astra name a likely artist for an anonymous 1808 sketchbook that a historian had not been able to attribute?",
-  "rungs": [
+ "schema": "why-ladder/1",
+ "question": "Why did GPT-6.2 Astra name a likely artist for Yale's unsigned 1808 sketchbook in 22 minutes when Mark Humphries had found none in years?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why had the sketchbook's artist stayed unknown for so long?",
+   "answer": "The route it records, Montreal to Fort William and back, was travelled by thousands each year, only three views are dated, and the surviving records are handwritten, mostly unindexed and scattered across archives, so without a name there was nowhere obvious to start looking.",
+   "evidence": [
     {
-      "n": 1,
-      "question": "Why was the sketchbook still anonymous after two centuries?",
-      "answer": "Nobody signed it, and its captions are short. The trip it records, Montreal to Fort William and back, was a busy route, and only a few views carry dates, so there was little to tie the drawings to one traveller.",
-      "evidence": [
-        {
-          "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
-          "domain": "forklog.com",
-          "date": "2026-11-25",
-          "quote": "It remained anonymous for over 200 years due to the lack of direct attribution."
-        },
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "Humphries wrote that the route was well traveled, and the few dated views gave him little to go on."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "none found, within the two readable reports; Humphries' own post and Yale's catalogue page would not load."
-      },
-      "mechanism_type": null,
-      "stop": null
+     "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+     "domain": "generativehistory.substack.com",
+     "date": "2026-11-24",
+     "quote": "The chief problem is that while the book is unique, the route of travel it records was common."
     },
     {
-      "n": 2,
-      "question": "Why did the model land on Chabot rather than the names Humphries already had?",
-      "answer": "It matched dates and places. The few dated drawings were checked against records of who travelled that route in June 1808. The model placed Humphries' two candidates elsewhere, and a fur trader's diary put Chabot on a westbound trip at the right time.",
-      "evidence": [
-        {
-          "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
-          "domain": "forklog.com",
-          "date": "2026-11-25",
-          "quote": "GPT-6.2 Astra analyzed the digitized pages, cross-referenced dates with open archival databases, and identified the artist as French aristocrat and British army officer Louis de Rohan-Chabot."
-        },
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "Humphries said the model put both candidates elsewhere when some of the drawings were made, and it returned Chabot’s name after about 22 minutes."
-        },
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "In his account, Astra found a diary entry by fur trader Joseph Frobisher placing Chabot on a westbound trip from Lachine."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The reports name him differently: ForkLog says Louis de Rohan-Chabot, CryptoSlate says Louis-Guy-Charles-Guillaume de Rohan-Chabot, and CryptoSlate adds that the text around the dissertation footnote \"used the given name Louis-Ferdinand.\""
-      },
-      "mechanism_type": "the method: cross-checking dated drawings against travel records",
-      "stop": null
-    },
-    {
-      "n": 3,
-      "question": "Why does the attribution hold up beyond the model's say-so?",
-      "answer": "Humphries got Chabot's travel diary on microfilm and compared it himself. He says the handwriting matches the sketchbook captions, the itinerary fits the dated drawings, and a June 18, 1808 entry describes sketching Fort St. Joseph, the view in the Yale album.",
-      "evidence": [
-        {
-          "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
-          "domain": "forklog.com",
-          "date": "2026-11-25",
-          "quote": "The handwriting matched the captions under the sketches. In an entry dated June 18, 1808, Chabot explicitly noted sketching Fort St. Joseph, the same view depicted in the Yale album."
-        },
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "He says the handwriting shared distinctive letterforms with the sketchbook captions, and the itinerary lined up with dated drawings."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "CryptoSlate: \"Yale’s digital catalog still lists the artist as unidentified, and the published comparison is Humphries’ own.\" No independent check of the handwriting is reported in either readable source."
-      },
-      "mechanism_type": "the test: a name checked against a dated first-hand record",
-      "stop": null
-    },
-    {
-      "n": 4,
-      "question": "Why could the model find a diary that settled the question when years of searching had not?",
-      "answer": "The diary was signposted in an out-of-the-way place: a footnote in a 2014 doctoral dissertation, by Juliette Reboul. The model followed that footnote to a microfilm held in Cleveland.",
-      "evidence": [
-        {
-          "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
-          "domain": "forklog.com",
-          "date": "2026-11-25",
-          "quote": "The model traced the primary source through a footnote in a 2014 doctoral dissertation."
-        },
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "Humphries said the model traced the diary reference to a footnote in Juliette Reboul’s 2014 dissertation, and the text around the footnote used the given name Louis-Ferdinand."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The papers were not hidden from catalogues: CryptoSlate notes \"The Library of Congress finding aid for the collection describes Canadian service journals among the papers of Louis Charles Guillaume de Rohan-Chabot.\" ForkLog calls the diary \"unknown\", which that finding aid qualifies."
-      },
-      "mechanism_type": "the search: following citations across unrelated scholarship",
-      "stop": null
-    },
-    {
-      "n": 5,
-      "question": "Why did the model reach that particular footnote, and what path did it take?",
-      "answer": "The readable sources do not say. Humphries rebuilt only part of the search from the model's summaries and tool calls; the full route from sketchbook to footnote is not published in anything I could read.",
-      "evidence": [
-        {
-          "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
-          "domain": "cryptoslate.com",
-          "date": "2026-11-30",
-          "quote": "From the model’s summaries and tool calls, Humphries pieced together part of its search."
-        }
-      ],
-      "strength": "open",
-      "counter": {
-        "text": "none found; Humphries' own post, the likely fuller account, would not load."
-      },
-      "mechanism_type": "the model: how it searched",
-      "stop": "evidence_exhausted"
+     "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
+     "domain": "cryptoslate.com",
+     "date": "2026-11-30",
+     "quote": "Humphries wrote that the route was well traveled, and the few dated views gave him little to go on."
     }
-  ],
-  "landing": {
-    "shows": "The ladder shows a chain of ordinary scholarly moves done fast: dated drawings checked against travel records, a citation followed out of a 2014 dissertation, and a microfilmed diary that a historian then read himself. The hard evidence is the diary, checked by Humphries alone, and Yale's catalogue still lists the artist as unidentified.",
-    "open_question": "If the clue sat in a footnote and a library finding aid all along, was the gap in what was known, or in who had time to connect it?"
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "none found; scope: the four saved pages. ForkLog gives a thinner reason, \"due to the lack of direct attribution\", which does not contradict it."
+   },
+   "mechanism_type": "archival search problem",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why could the model narrow thousands of travellers down to Chabot?",
+   "answer": "By Humphries' reading of its reasoning summaries and tool calls, it used the dated drawings as tests, ruled out his two suggested names by placing them elsewhere, then found a Frobisher diary entry putting Chabot on a westbound canoe from Lachine and a published Askin letter placing him at Fort St. Joseph.",
+   "evidence": [
+    {
+     "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+     "domain": "generativehistory.substack.com",
+     "date": "2026-11-24",
+     "quote": "It noted the dated images specifically, indicating they could be used to test potential candidates against other documents."
+    },
+    {
+     "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
+     "domain": "cryptoslate.com",
+     "date": "2026-11-30",
+     "quote": "In his account, Astra found a diary entry by fur trader Joseph Frobisher placing Chabot on a westbound trip from Lachine."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Humphries himself says the path is reconstructed, not observed: \"We can’t know for sure because the models are black boxes\". Both sites rest on his single account."
+   },
+   "mechanism_type": "the model's research method",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does Humphries treat Chabot as the artist rather than one candidate among many?",
+   "answer": "A microfilmed travel diary the model pointed to matched the sketchbook's handwriting and its dated itinerary, and its 18 June 1808 entry records taking a sketch at Fort St. Joseph, describing the same view as the Yale drawing.",
+   "evidence": [
+    {
+     "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+     "domain": "generativehistory.substack.com",
+     "date": "2026-11-24",
+     "quote": "on 18 June 1808, after Chabot’s canoe reached Fort St. Joseph, he wrote “I took a sketch” before describing the exact view of the fort depicted in the matching drawing."
+    },
+    {
+     "url": "https://cryptoslate.com/chatgpt-took-22-minutes-to-find-a-likely-artist-behind-a-218-year-old-sketchbook/",
+     "domain": "cryptoslate.com",
+     "date": "2026-11-30",
+     "quote": "The diarist wrote “I took a sketch” after reaching Fort St. Joseph, then described what Humphries says is the same view shown in the Yale drawing."
+    },
+    {
+     "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
+     "domain": "forklog.com",
+     "date": "2026-11-25",
+     "quote": "In an entry dated June 18, 1808, Chabot explicitly noted sketching Fort St. Joseph, the same view depicted in the Yale album."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "CryptoSlate notes \"Yale’s digital catalog still lists the artist as unidentified, and the published comparison is Humphries’ own.\" Humphries also reports the model hedged: \"it worried that because the diary was not signed, it might not be Chabot’s\"."
+   },
+   "mechanism_type": "documentary evidence match",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why did the model find a diary that fur trade specialists had not known about?",
+   "answer": "It traced the diary to a single footnote in Juliette Reboul's 2014 doctoral thesis on French Revolution refugee families, a field fur trade historians would rarely read; the diary sits in the Lafayette papers microfilm at Cleveland State University.",
+   "evidence": [
+    {
+     "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+     "domain": "generativehistory.substack.com",
+     "date": "2026-11-24",
+     "quote": "it traced its finding to a single footnote in a 2014 PhD thesis on aristocratic refugee families fleeing the French Revolution, written by historian Juliette Reboul."
+    },
+    {
+     "url": "https://forklog.com/en/news/gpt-6-2-astra-solves-two-century-old-historical-mystery",
+     "domain": "forklog.com",
+     "date": "2026-11-25",
+     "quote": "The model traced the primary source through a footnote in a 2014 doctoral dissertation."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Humphries writes \"How GPT-6.2 Astra actually learned about it remains a bit unclear\", and CryptoSlate notes \"the text around the footnote used the given name Louis-Ferdinand\", a different given name from the one the model gave."
+   },
+   "mechanism_type": "source discovery across fields",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does Yale's catalogue still list the artist as unidentified?",
+   "answer": "Nothing read says. The sources report the catalogue entry but give no reason, and Yale's catalogue page did not load.",
+   "evidence": [],
+   "strength": "open",
+   "counter": {
+    "text": "none found; scope: the four saved pages and the primary post. Runtimewire states only that \"Yale still lists the artist as unidentified\"; the Yale catalogue page returned an empty response."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
   }
+ ],
+ "landing": {
+  "shows": "By Humphries' account, the speed came from method: the model used the few dated drawings as tests and read across fields, reaching a fur trader's dinner diary, a century-old letter collection and a footnote in a thesis on French émigrés. The attribution rests on one historian's own comparison of a diary he obtained, and the holding library has not changed its record.",
+  "open_question": "When an attribution is found by a machine and checked by the one historian who asked for it, what would it take for the library holding the sketchbook to write a name in its catalogue?"
+ }
 }

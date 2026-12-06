@@ -1,0 +1,155 @@
+Mistral unveils new AI model for car crash simulation
+
+Search
+
+Sunday’s Paper
+
+Latest Edition
+
+Sections
+
+Close
+Search
+Search
+
+NewsShow News sub sections
+South Africa
+Africa
+World
+Business
+Sci-Tech
+
+Politics
+Elections
+OpinionShow Opinion sub sections
+Ideas
+
+Investigations
+TshisaLIVE
+LifestyleShow Lifestyle sub sections
+Fashion
+Food
+Travel
+Books
+Spotlight
+
+SportShow Sport sub sections
+Soccer
+Rugby
+Cricket
+Arena Sports Show
+
+Motoring
+Sunday TimesOpens in new window
+Podcasts
+PartnersShow Partners sub sections
+Capitec Bank on itOpens in new window
+Capitec BizTalkOpens in new window
+
+News
+Politics
+Elections
+Opinion
+Investigations
+TshisaLIVE
+Lifestyle
+Sport
+Motoring
+Sunday TimesOpens in new window
+Podcasts
+Partners
+
+Motoring
+Mistral unveils new AI model for car crash simulation
+Crashtral simulates how a car’s structure deforms in a frontal collision
+December 03, 2026 at 5:02 pm
+
+Share current article via EmailShare current article via FacebookShare current article via TwitterShare current article via LinkedIn
+
+Reuters
+News Agency
+
+Enter fullscreen mode displaying this image.Expand
+
+Mistral says the model is meant to work alongside conventional simulation and physical testing. Picture: Reuters/Dado Ruvic 
+
+Mistral AI on Thursday unveiled an AI model that simulates how a car’s structure deforms in a frontal collision, a calculation that conventional simulation software can take hours to run.
+The French company said the model, named Crashtral, was trained on 40,000 crash simulations using eight vehicle types. It is available as an early preview to partners and customers, with open weights due on the Hugging Face online platform in January.
+
+The French company said Crashtral was used in 40,000 crash simulations using eight car models. Stellantis is testing the model against its own crash data, while Tata said it was exploring a collaboration with Mistral.
+The model is meant to work alongside conventional simulation and physical testing, which remain the basis for safety certification, Mistral said.
+
+The model covers frontal impacts only; tests on side and rear collisions are planned.
+Reuters
+Would you like to comment on this article?
+Sign up (it's quick and free) or sign in now.
+
+Sign UpLog In
+Please read our Comment Policy before commenting.
+
+Editor’s Choice
+1
+Lottery bombshell claim: ‘Mashatile coerced Tau’ to award licence
+
+2
+‘I’m not a DA mayor’
+
+3
+Mampara of the week: Turning a tin ear to need
+
+4
+Judge Motha resigns in row over transformation 
+
+5
+Ramokgopa calls for early ANC national conference 
+
+Related Articles
+Audi, VW to hold board meetings on US plant next week, source confirms
+BYD to increase investment in Hungary
+Hyundai opens $2bn EV factory in South Korea
+Honda turns to India for EV growth after scrapping US plans
+General Motors CEO Barra says she is not retiring now, Axios reports
+How Toyota and Hyundai risk getting squeezed by ‘Made in Europe’ rules aimed at China
+
+Facebook pageTwitter feedYoutube ChannelInstagram pageRSS feed
+
+Sections
+News
+South Africa
+World
+Business
+Politics
+Opinion
+Investigations
+TshisaLIVE
+Lifestyle
+Sport
+Motoring
+Podcasts
+
+Read More
+About TimesLIVE
+Contact us
+Advertise
+Terms & conditions
+Terms of service
+Privacy policy
+Cookie policy
+Comments policy
+Newsletters
+Subscriptions
+FAQs
+RSS feeds
+
+Our Network
+Sunday TimesOpens in new window
+Business DayOpens in new window
+SowetanOpens in new window
+Wanted OnlineOpens in new window
+SA Home OwnerOpens in new window
+The Home ChannelOpens in new window
+Arena EventsOpens in new window
+Careers and TendersOpens in new window
+Empire EntertainmentOpens in new window
+
+2026 © Arena Holdings

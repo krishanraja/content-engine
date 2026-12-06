@@ -1,0 +1,159 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did Mistral build an AI model that predicts how a car crumples in a frontal crash?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would carmakers want a crash prediction in seconds?",
+   "answer": "Each virtual crash of a full vehicle takes hours on a computing cluster, and a physical test destroys a prototype, so engineers can only check as many design variants as their compute budget allows.",
+   "evidence": [
+    {
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+     "domain": "mistral.ai",
+     "date": "2026-12-03",
+     "quote": "Each full-vehicle run takes hours on hundreds or thousands of CPU cores of a high-performance computing (HPC) cluster, and up to 24 hours for the most detailed models."
+    },
+    {
+     "url": "https://www.techrepublic.com/article/mistrals-crashtral-ai-aims-to-speed-up-frontal-crash-simulations/",
+     "domain": "techrepublic.com",
+     "date": "2026-12-04",
+     "quote": "A detailed simulation can take hours on a computing cluster, and a physical test means sacrificing a prototype."
+    },
+    {
+     "url": "https://www.timeslive.co.za/motoring/2026-12-03-mistral-unveils-new-ai-model-for-car-crash-simulation/",
+     "domain": "timeslive.co.za",
+     "date": "2026-12-03",
+     "quote": "a calculation that conventional simulation software can take hours to run."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The fast model does not remove the slow steps: Certification and final engineering sign-off still require regulated physical tests and high-fidelity simulations. (alphasignal.ai); Mistral says the same of conventional simulation and physical testing."
+   },
+   "mechanism_type": "the cost of compute and prototypes",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why can a model answer in seconds what a simulator takes hours to compute?",
+   "answer": "It is a surrogate. It learns from the results of thousands of finished simulations and estimates the deformation directly, compressing a mesh of millions of nodes into a few thousand tokens, instead of stepping through every calculation again.",
+   "evidence": [
+    {
+     "url": "https://alphasignal.ai/news/mistral-s-crashtral-simulates-full-vehicle-crashes-in-seconds-not-hours",
+     "domain": "alphasignal.ai",
+     "date": "2026-12-03",
+     "quote": "A surrogate model learns to approximate an established simulator without reproducing every calculation inside it."
+    },
+    {
+     "url": "https://www.theneuron.ai/news/mistral-crashtral-ai-car-crash-simulation/",
+     "domain": "theneuron.ai",
+     "date": "2026-12-04",
+     "quote": "Once trained, the AI can estimate how a vehicle will deform rather than work through every calculation again."
+    },
+    {
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+     "domain": "mistral.ai",
+     "date": "2026-12-03",
+     "quote": "reducing a vehicle mesh of millions of nodes to a few thousand tokens."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "An approximation can be wrong where it matters. alphasignal.ai: \"Average displacement error alone can hide small regions where stress or plastic strain is materially wrong.\" The preview covers frontal impacts only."
+   },
+   "mechanism_type": "the model",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why train one model across eight vehicles instead of one model per car?",
+   "answer": "The training data are themselves expensive simulations. A model pre-trained on many vehicles needed fewer new simulations to learn an unseen one: 44 against 108 for an unseen truck, and 18 times fewer for a finer mesh, by Mistral's own figures.",
+   "evidence": [
+    {
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+     "domain": "mistral.ai",
+     "date": "2026-12-03",
+     "quote": "On an unseen truck, a model pre-trained on eight vehicles needed 44 simulations to reach the target accuracy, compared with 108 for the best model pre-trained on a single vehicle."
+    },
+    {
+     "url": "https://www.techrepublic.com/article/mistrals-crashtral-ai-aims-to-speed-up-frontal-crash-simulations/",
+     "domain": "techrepublic.com",
+     "date": "2026-12-04",
+     "quote": "On an unseen truck, it required 44 simulations to hit target accuracy, versus 108 for the best model pre-trained on a single vehicle."
+    },
+    {
+     "url": "https://www.theneuron.ai/news/mistral-crashtral-ai-car-crash-simulation/",
+     "domain": "theneuron.ai",
+     "date": "2026-12-04",
+     "quote": "Remember, much of the data needed to train these AI models comes from the same expensive computer simulations that engineers want to speed up in the first place."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Every figure is Mistral's own. alphasignal.ai: \"These figures come from Mistral’s preview and paper.\" Mistral also says the general model \"Crashtral starts behind, because one model has to cover eight vehicles.\" and only beats the specialists once large enough."
+   },
+   "mechanism_type": "the model (pre-training and transfer)",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why is Mistral, a language model company, building crash physics models at all?",
+   "answer": "Mistral says its industrial customers ask for AI that understands the physics of their products and keeps their engineering data private. Crashtral is sold as part of its Forged family, which companies adapt to their own data through Mistral Forge.",
+   "evidence": [
+    {
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+     "domain": "mistral.ai",
+     "date": "2026-12-03",
+     "quote": "Increasingly, they ask for AI that understands the physics of their products and protects their IP."
+    },
+    {
+     "url": "https://www.theneuron.ai/news/mistral-crashtral-ai-car-crash-simulation/",
+     "domain": "theneuron.ai",
+     "date": "2026-12-04",
+     "quote": "Companies will also be able to customize the AI with their own engineering data through Mistral Forge."
+    },
+    {
+     "url": "https://alphasignal.ai/news/mistral-s-crashtral-simulates-full-vehicle-crashes-in-seconds-not-hours",
+     "domain": "alphasignal.ai",
+     "date": "2026-12-03",
+     "quote": "Crashtral joins Timestral for time-series data and Clipstral for multimodal embeddings in Mistral’s Forged family of specialized enterprise models."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Mistral is not alone in this. theneuron.ai: \"NVIDIA's PhysicsNeMo already offers tools for building AI models that can tackle physics problems.\" The customer demand is Mistral's own account; no customer other than Stellantis and TCS is named."
+   },
+   "mechanism_type": "the money (enterprise adaptation of open-weight models)",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why would Mistral give the weights away, and what does an automaker pay for?",
+   "answer": "The sources do not say. Weights are due openly in January 2027, Forge fine-tuning follows in a later phase, and no price, licence or contract term is published. Whether Stellantis pays for its evaluation is not stated.",
+   "evidence": [
+    {
+     "url": "https://alphasignal.ai/news/mistral-s-crashtral-simulates-full-vehicle-crashes-in-seconds-not-hours",
+     "domain": "alphasignal.ai",
+     "date": "2026-12-03",
+     "quote": "The preview does not specify a public production API or the license that will govern those weights, leaving deployment terms, integration options, and independent reproduction unresolved until a fuller release."
+    },
+    {
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+     "domain": "mistral.ai",
+     "date": "2026-12-03",
+     "quote": "Crashtral is the newest of our Forged models, and fine-tuning it through Forge will follow in a later phase, building on its open-weights release."
+    }
+   ],
+   "strength": "open",
+   "counter": {
+    "text": "none found; searched the five readable sources and the saved Mistral announcement"
+   },
+   "mechanism_type": "the contract",
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The ladder holds firm on the engineering: crash simulations take hours, a surrogate trained on 40,000 of them answers in seconds, and one model across eight vehicles needs fewer fresh simulations for the next car. Every accuracy figure is Mistral's own, Stellantis is still checking it against its crash data, and the business terms behind the free weights are unpublished.",
+  "open_question": "If the weights are free and the training data are the carmakers' own secret crashes, what exactly is Mistral selling?"
+ }
+}

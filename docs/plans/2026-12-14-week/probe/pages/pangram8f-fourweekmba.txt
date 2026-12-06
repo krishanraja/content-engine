@@ -1,0 +1,98 @@
+Pangram Raises $50M From a16z to Detect AI-Written Text
+AI Business Brief / By 			
+
+				Gennaro Cuofano			
+
+		 /  December 3, 2026 
+
+Pangram has raised a $50 million Series A led by Andreessen Horowitz, the AI-detection company announced on Thursday, with FirstMark, Menlo Ventures, ScOp Venture Capital and Haystack also investing.
+
+The round is about 3.8 times the $13 million the company had raised before, by our arithmetic from earlier reports.
+
+Pangram says it will use the money to push AI detection for text, images and now video.
+
+Business Pill: A few take most
+
+An evergreen Business Engineer explainer. It teaches the general idea only and does not discuss the companies in this story.
+
+The key insight: Pangram’s $50 million Series A is about 3.8 times the $13 million it had raised before, by our arithmetic.
+
+Table of Contents
+
+Toggle
+What Was Announced
+Our Number
+Accuracy Claims
+The Structural Read
+Three Implications
+What Is Not Established
+The Bottom LineRelated
+
+What Was Announced
+
+“We’re proud to announce we’ve raised $50 million in Series A led by Andreessen Horowitz (a16z),” chief executive Max Spero wrote. He added that the company intends “to push the frontier of AI detection for text, images, and now video.”
+
+In a16z’s investment note, Olivia Moore wrote that Pangram “scores content from 100% human to 100% AI, and marks which parts were AI-assisted (edited) versus fully AI-generated.” Moore wrote on X that she is “joining the board.”
+
+The round as announced. Data: Pangram blog (3 Dec 2026); a16z.
+
+Business Engineerthe Map of AI — 200+ companies across 9 layersRead →
+
+Pangram’s funding rounds. Data: Pangram (3 Dec 2026); AlleyWatch (Jul 2026); AI Insider (Jun 2025).
+Our Number
+
+Pangram had raised a total of $13 million in reported equity funding before this round, AlleyWatch reported in July 2026, after a $9 million round whose investors included Menlo Ventures, Haystack and ScOp. Its earlier pre-seed and seed came to about $3.98 million, AI Insider reported in June 2025.
+
+That makes the Series A about 3.8 times everything it raised before, and brings disclosed funding to about $63 million, by our arithmetic.
+
+Accuracy Claims
+
+a16z wrote that, per Pangram’s published research, its false positive rate is about 1 in 10,000, and that on the day GPT-6 Astra was released Pangram was 99.6% accurate on its outputs. These are Pangram’s and a16z’s figures; we have not tested them. We covered an earlier claim in Pangram’s video detection results and its use in an analysis of ICML reviews.
+
+The Structural Read
+
+As we read it, investors are betting that proving content is human becomes a paid layer as AI text spreads.
+
+As we read it, the accuracy claims carry the business: detection only sells if false positives are rare.
+
+Three Implications
+
+FOR PANGRAM It raised $50 million led by a16z, per its announcement.
+
+FOR PUBLISHERS AND SCHOOLS Pangram’s tools score text, images and video, per a16z.
+
+FOR AI DETECTION The round is about 3.8 times all Pangram’s prior funding, by our arithmetic.
+
+What Is Not Established
+
+Neither announcement disclosed a valuation.
+
+Business Engineer Framework
+
+The AI Supercycle
+
+The Business Engineer map of who builds, finances and captures value in AI.
+
+Read the Map of AI →
+
+The Bottom Line
+
+Pangram raised a $50 million Series A led by a16z, about 3.8 times the $13 million it had raised before, by our arithmetic.
+
+97,000+ executives read Business Engineer for the AI strategy frameworks cited by ChatGPT, Claude, and Perplexity.
+
+A note on sourcing. The round, lead and participants are from Pangram’s 3 Dec 2026 announcement; the product description and accuracy figures are from a16z’s investment note. Prior funding is from AlleyWatch (29 Jul 2026) and AI Insider (26 Jun 2025). Our arithmetic: $50M / $13M = about 3.8x; $13M + $50M = about $63M disclosed in total.
+
+Sources: Pangram, Series A Announcement, Max Spero, 3 Dec 2026 · a16z, Investing in Pangram, Olivia Moore · AlleyWatch, startup daily funding report, 29 Jul 2026 · AI Insider, Pangram Closes $4M in Seed Funding, 26 Jun 2025
+
+	Related
+
+More Resources
+Linq Raises $90M From a16z So AI Agents Can Text and Call
+a16z Crypto Becomes a16z Frontier After Raising Nearly $10B
+Pangram Claims 98.7% on AI Video Detection, 29 Points Ahead
+Harmonic Security Raises $50M, Taps Claude Compliance API
+Reach Security Raises $50M+ With Microsoft's M12, In-Q-Tel
+Gallatin AI Raises $50M to Bring AI to Military Logistics
+Scarlet Raises $50M to Certify AI Medical Devices Faster
+Sabi Raises $50M From Khosla, Accel for a Wearable BCI Cap

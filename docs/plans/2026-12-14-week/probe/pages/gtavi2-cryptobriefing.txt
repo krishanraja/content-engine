@@ -1,0 +1,12 @@
+Source: https://cryptobriefing.com/take-two-ceo-gta-vi-zero-generative-ai/
+Note: WebFetch would not return the full text verbatim; these are the exact excerpts it returned, as fetched.
+Headline: Take-Two CEO says generative AI had zero part in building GTA VI
+Byline: Diego Almada Lopez
+Sun 29 Nov 2026, 03:05 EST
+
+Generative AI has zero part in what Rockstar Games is building with GTA 6.
+By his account, every building, every street and every neighborhood was crafted by human hands.
+Zelnick said the publisher has rolled out hundreds of AI pilots and deployments across its studios.
+The game’s development cost is estimated at over $1 billion.
+Shares dropped notably after Google introduced Project Genie, an AI tool aimed at procedural world generation.
+Zelnick made the comments in an interview with GamesIndustry.biz on February 3, 2026

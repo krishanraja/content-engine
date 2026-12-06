@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did Character.AI's consumer platform sell for just over $32 million in a bankruptcy auction while a Disney affiliate paid $20 million for a licence to some of its IP?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why was Character.AI's consumer platform sold at a bankruptcy auction at all?",
+   "answer": "Character.AI filed for Chapter 11 in October 2026 to run a court-supervised sale of its assets under Section 363, in which bidders compete and the court approves the winner.",
+   "evidence": [
+    {
+     "url": "https://www.thewrap.com/industry-news/tech/disney-character-ai-chatbot-bankruptcy-deal",
+     "domain": "thewrap.com",
+     "date": "2026-10-13",
+     "quote": "Character.ai filed for Chapter 11 bankruptcy late Monday in an effort to “facilitate a value-maximizing sale” of its assets"
+    },
+    {
+     "url": "https://dealroom.co/news/178959-smirks-and-pangs-wins-character-ai-platform-for-32m-in-bankruptcy-auctio/",
+     "domain": "dealroom.co",
+     "date": "2026-12-04",
+     "quote": "The auction follows Character.AI's October Chapter 11 filing, which sought a value-maximising sale under Section 363 of the US Bankruptcy Code amid legal and operational pressures."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "none found; searched all four sources and the petition"
+   },
+   "mechanism_type": "the rule: Section 363 court-supervised sale",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did Character.AI file for Chapter 11?",
+   "answer": "Its board set up a restructuring committee to weigh options given its cash flow, liquidity, financial condition and contingent liabilities, and the committee chose a court-supervised sale. The chief executive described legal, regulatory and operational headwinds.",
+   "evidence": [
+    {
+     "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493910122680000000088.pdf",
+     "domain": "cases.stretto.com",
+     "date": "2026-10-12",
+     "quote": "condition, and contingent liabilities (collectively, the “Alternatives”), make any determinations regarding"
+    },
+    {
+     "url": "https://gizmodo.com/character-ai-files-for-bankruptcy-weeks-after-disney-hired-its-former-ceo-2000825281",
+     "domain": "gizmodo.com",
+     "date": "2026-10-13",
+     "quote": "“Over the past year, Character.ai has taken meaningful steps to sustain and improve its business in the face of significant legal, regulatory, and operational headwinds,” said Character.AI CEO Colin Adams"
+    },
+    {
+     "url": "https://www.thewrap.com/industry-news/tech/disney-character-ai-chatbot-bankruptcy-deal",
+     "domain": "thewrap.com",
+     "date": "2026-10-13",
+     "quote": "the board determined that this court-supervised sale process provides the Company with the best opportunity to maximize value for all stakeholders."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The petition gives estimated assets and liabilities in the same band, which Gizmodo reports as $50 million to $100 million each, so the filing does not show liabilities plainly outrunning assets: \"listed between $50 million and $100 million in estimated assets, along with the same range in liabilities.\""
+   },
+   "mechanism_type": "the money: liquidity and contingent liabilities",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why were the legal headwinds and contingent liabilities heavy enough to matter?",
+   "answer": "Families sued alleging its chatbots harmed children, and those suits were settled with Google; Pennsylvania sued over a fake medical licence. The petition lists Pennsylvania, Kentucky and a minor plaintiff among its largest unsecured creditors, each a litigation claim of unknown amount.",
+   "evidence": [
+    {
+     "url": "https://gizmodo.com/character-ai-files-for-bankruptcy-weeks-after-disney-hired-its-former-ceo-2000825281",
+     "domain": "gizmodo.com",
+     "date": "2026-10-13",
+     "quote": "Earlier this year, Character.AI and Google agreed to settle multiple lawsuits brought by families who alleged their children suffered psychological harm after interacting with Character.AI chatbots."
+    },
+    {
+     "url": "https://www.thewrap.com/industry-news/tech/disney-character-ai-chatbot-bankruptcy-deal",
+     "domain": "thewrap.com",
+     "date": "2026-10-13",
+     "quote": "following multiple settled lawsuits initially accusing the company’s AI agents of leading teens to self-harm, while Pennsylvania sued over the generation of a fake medical professional license."
+    },
+    {
+     "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493910122680000000088.pdf",
+     "domain": "cases.stretto.com",
+     "date": "2026-10-12",
+     "quote": "Attn: Legal Department Litigation C / U / D   Unknown"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The petition's largest listed claims with a figure are ordinary trade debts, not litigation: \"1 Google LLC\" with \"Trade Payable    $4,148,944.00\". The litigation claims carry no amount, so the sources do not show how much of the pressure they made."
+   },
+   "mechanism_type": "the contract: contingent litigation claims",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why did the sale split into a $20 million Disney licence and a separate platform sale near $32 million?",
+   "answer": "Disney's affiliate agreed up front, as stalking horse bidder, to pay $20 million for a non-exclusive, perpetual licence to some IP and claims. The platform itself then went to auction, where an Octave-backed vehicle raised its bid from $10 million to $24.7 million cash plus non-cash consideration.",
+   "evidence": [
+    {
+     "url": "https://gizmodo.com/character-ai-files-for-bankruptcy-weeks-after-disney-hired-its-former-ceo-2000825281",
+     "domain": "gizmodo.com",
+     "date": "2026-10-13",
+     "quote": "Disney has agreed to serve as the initial bidder, offering $20 million for a non-exclusive, perpetual license to certain Character.AI intellectual property and other claims."
+    },
+    {
+     "url": "https://dealroom.co/news/178959-smirks-and-pangs-wins-character-ai-platform-for-32m-in-bankruptcy-auctio/",
+     "domain": "dealroom.co",
+     "date": "2026-12-04",
+     "quote": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+    },
+    {
+     "url": "https://news.bgov.com/us-law-week/character-ai-auction-winner-boosts-cash-bid-to-24-7-million",
+     "domain": "news.bgov.com",
+     "date": "2026-12-02",
+     "quote": "The newly formed entity, Smirks and Pangs Acquisition LLC, raised its offer from the initial $10 million, according to a notice filed Wednesday in the US Bankruptcy Court for the District of Delaware."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The platform sale is not final: \"The sale still needs approval from the US Bankruptcy Court for the District of Delaware.\" (Dealroom), with 42 state attorneys general objecting."
+   },
+   "mechanism_type": "the rule: stalking horse bid and Section 363 auction",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why did the platform, with its brand, apps, models and users, fetch only $24.7 million in cash?",
+   "answer": "Nothing read says why the price landed there. The sources record that under-18 accounts and data do not transfer, that 42 state attorneys general object to the user chats changing hands, and that the backup bid was $22.5 million plus non-cash consideration, but none ties these to the price.",
+   "evidence": [
+    {
+     "url": "https://dealroom.co/news/178959-smirks-and-pangs-wins-character-ai-platform-for-32m-in-bankruptcy-auctio/",
+     "domain": "dealroom.co",
+     "date": "2026-12-04",
+     "quote": "Accounts and data of users under 18 will not transfer to Smirks and Pangs."
+    },
+    {
+     "url": "https://dealroom.co/news/178959-smirks-and-pangs-wins-character-ai-platform-for-32m-in-bankruptcy-auctio/",
+     "domain": "dealroom.co",
+     "date": "2026-12-04",
+     "quote": "Immersive Holdings LLC is the backup bidder at $22.5 million plus non-cash consideration, should the Smirks and Pangs transaction fail to close."
+    }
+   ],
+   "strength": "open",
+   "counter": {
+    "text": "none found; searched the four sources and the petition. The Bloomberg Law page is cut off after its first paragraphs and the Business Wire release did not load."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The ladder shows a company that chose a court-supervised Section 363 sale after its board weighed cash flow, liquidity and contingent liabilities, with child-harm lawsuits and state litigation among its listed claims. Disney's $20 million licence was the agreed opening bid; the platform went separately to an Octave-backed vehicle that raised its cash offer from $10 million to $24.7 million.",
+  "open_question": "If the brand, apps, models and millions of users' chats changed hands for $24.7 million in cash, what share of that price was the chat histories themselves?"
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are three in four new microdrama titles on apps outside China now made with AI?",
+  "rungs": [
+    {"n": 1, "question": "Why are three in four new microdrama titles on apps outside China made with AI?",
+     "answer": "Media Partners Asia counts about 440,000 new titles listed outside China in 2026, 75% of them AI-generated, and puts the cost of an AI-made title at about a tenth of a series filmed in Los Angeles. The 15% figure for 2025 does not appear in either readable source.",
+     "evidence": [
+       {"url": "https://senalnews.com/en/data/microdrama-market-to-reach-us20-billion-in-2026-mpa-reports", "domain": "senalnews.com", "date": "2026-11-26", "quote": "MPA estimates AI-produced titles cost around a tenth as much as a series filmed in Los Angeles."},
+       {"url": "https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article", "domain": "screendaily.com", "date": "2026-11-26", "quote": "with research showing that an AI-made title costs “about a tenth of a series filmed in Los Angeles”"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "In China, where AI is most of the output, AI titles earn far less than their share of releases: \"In China, AI accounts for about nine out of 10 titles released in 2026, but only 20% of the year's revenue.\" (Screen Daily). The cost figure also leaves some spend out: \"MPA's estimates exclude producer outlays on AI models and platform investment in China.\""},
+     "mechanism_type": "the money: production cost per title",
+     "stop": null},
+    {"n": 2, "question": "Why does cutting production cost matter so much to these apps?",
+     "answer": "Outside China most of each dollar never reaches the maker. MPA says 56 cents goes to marketing and another 18 cents to app stores and payment providers, and only about one user in 12 pays in a month, so margins are thin and profit has not been shown.",
+     "evidence": [
+       {"url": "https://senalnews.com/en/data/microdrama-market-to-reach-us20-billion-in-2026-mpa-reports", "domain": "senalnews.com", "date": "2026-11-26", "quote": "According to MPA, 56 cents of every dollar generated outside China go to marketing,"},
+       {"url": "https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article", "domain": "screendaily.com", "date": "2026-11-26", "quote": "a further 18% goes to app stores and payment providers"},
+       {"url": "https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article", "domain": "screendaily.com", "date": "2026-11-26", "quote": "About one user in 12 pays in a given month, so profit margins remain thin."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Neither source says outright that the cost squeeze is why studios switched to AI; the link between thin margins and the AI share is drawn from the two facts sitting side by side. Searched: Screen Daily and Señal News excerpts; Advanced Television unreadable, Campaign Asia behind a sign-in wall."},
+     "mechanism_type": "the money: revenue split between marketing, platform fees and the maker",
+     "stop": null},
+    {"n": 3, "question": "Why do apps outside China spend more than half their revenue on marketing?",
+     "answer": "The sources name customer acquisition as a major constraint but do not say why acquiring viewers costs so much outside China, or how that compares with China.",
+     "evidence": [
+       {"url": "https://senalnews.com/en/data/microdrama-market-to-reach-us20-billion-in-2026-mpa-reports", "domain": "senalnews.com", "date": "2026-11-26", "quote": "Customer acquisition costs remain a major constraint."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found within the Screen Daily and Señal News excerpts; Advanced Television returned 403 and Campaign Asia showed only its standfirst."},
+     "mechanism_type": "the money: customer acquisition",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The readable sources tie the AI share to cost: an AI-made title costs about a tenth of a Los Angeles shoot, in a business outside China where marketing and platform fees take about 74 cents of each dollar and one viewer in 12 pays. In China, AI titles are nine in ten releases yet 20% of revenue. Why marketing costs so much is not explained.",
+    "open_question": "If AI titles are nine in ten of China's releases but earn a fifth of its revenue, what are the cheap titles outside China actually earning per title?"
+  }
+}

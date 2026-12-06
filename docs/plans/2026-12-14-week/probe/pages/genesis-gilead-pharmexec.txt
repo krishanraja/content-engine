@@ -1,0 +1,238 @@
+Genesis Molecular AI Expands AI-Driven Drug Discovery Collaboration with Gilead Sciences | PharmExec
+
+News
+News
+Academy
+
+Multimedia
+Editorial PodcastsEditorial VideosPeer ExchangeProfiles in MedicineShorts
+Conferences
+Conference CoverageConference Listing
+
+More
+
+Publications
+Pharmaceutical Executive
+Partner Perspectives
+
+Resources
+Content Engagement HubsEventsSponsored PodcastsSponsored VideosWebcastsWhitepaperseBooks
+Event Calendar
+
+Subscribe
+My Account
+
+News
+Academy
+
+Multimedia
+
+Conferences
+
+Publications
+Partner Perspectives
+
+Resources
+Event Calendar
+Subscribe
+
+Corporate Communications
+Press Releases
+Executive Roundtable
+Executive Profiles
+Leadership
+Direct-to-Consumer
+Patient Education
+Healthcare Access
+Telehealth
+Emerging Biopharma
+Partnerships
+Funding
+IR Licensing and Partnerships
+Finance
+Industry Trends
+Market Access
+Patient Access
+Pricing
+Strategy
+Medical Affairs
+Patient Advocacy
+Clinical Data
+Pharmacovigilance
+Operations
+Sustainability
+Technology
+R&D/Clinical Trials
+Supply Chain
+Patient Engagement
+DE&I
+Regulatory
+FDA
+Legal
+Global
+Sales & Marketing
+Sales Effectiveness
+Campaigns
+DTC Marketing
+Medical Education
+Choose Topic
+
+Spotlight - 
+Emerging Pharma Leaders Awards|
+Latest Executive Roundtables|
+Asembia 2026|
+Sales Effectiveness 
+
+Advertisement
+
+News|Articles|December 3, 2026 
+
+Genesis Molecular AI Expands AI-Driven Drug Discovery Collaboration with Gilead Sciences 
+
+Author(s)Nicholas Jacobus 
+
+Listen
+
+0:00 / 0:00
+
+Key Takeaways
+ Deal economics include $25 million upfront and up to $1.3 billion in milestones across five targets, with tiered net-sales royalties for any commercialized products.
+
+ Program scope expands by two targets, bringing the total to five and further embedding the GEMS platform in Gilead’s small-molecule drug discovery workflows.
+
+ Execution model keeps Gilead leading preclinical studies, clinical development, and worldwide commercialization, while Genesis contributes AI-driven molecule generation and optimization.
+
+ Rationale centers on improved multi-parameter optimization performance and applicability to difficult targets with limited training data versus conventional machine-learning approaches.SHOW MORE 
+
+Genesis Molecular AI expands its AI-driven drug discovery collaboration with Gilead Sciences to five total targets. 
+
+Advertisement
+
+Genesis Molecular AI, Inc. and Gilead Sciences have agreed to expand their previously announced strategic collaboration to discover and develop novel molecular therapeutics using Genesis’s AI platform.
+Building on two years of collaboration, the expansion adds two additional targets, bringing the total number of targets under the partnership to five and further extending and deepening the application of Genesis’s GEMS AI platform across Gilead’s drug discovery portfolio.1
+What are the terms of the expanded deal?
+Under the terms of the expanded collaboration, Genesis is set to receive an upfront payment of $25 million and is also eligible to receive up to $1.3 billion in potential preclinical, development, regulatory, and commercial milestone payments across all five collaboration targets, including those under the initial agreement, as well as tiered royalties on net sales of any resulting commercialized products.1 Gilead will continue to lead preclinical testing, clinical development, and global commercialization activities for compounds directed against the nominated collaboration targets. 
+
+How did the partnership begin?
+Gilead Sciences, Inc. and Genesis Therapeutics, Inc. first announced their strategic collaboration to discover and develop novel small molecule therapies across multiple targets in 2024.2 As part of the deal, Genesis focuses on generative and predictive artificial intelligence technologies aiming to challenge drug targets, deploying its field-leading AI platform, GEMS (Genesis Exploration of Molecular Space), to assist in generating and optimizing molecules for targets selected by Gilead.2
+
+Related Articles
+
+EVERSANA, Apnimed Partner on Launch Prep for Sleep Apnea Drug AD109
+
+Roundup: Shionogi Acquires F2G, Eli Lilly Enters Multi-Target Collaboration with Biolojic Design, METiS Enters AI-Research Collaboration with Biogen
+
+Roundup: Boehringer Ingelheim Licenses Six Oncology Programs From Sino Biopharmaceutical, Nxera Licenses EP4 Agonist to AbbVie
+
+Under that original agreement, the companies collaborated closely on preclinical research activities, with Gilead holding exclusive rights for potential clinical development and commercialization of any resulting collaboration compounds.2 At the time, Genesis received an upfront cash payment of $35 million across three targets, with Gilead holding an option to nominate additional targets for a predetermined per-target fee.
+“Many promising protein targets have a paucity of relevant training data, which makes it difficult to apply off-the-shelf machine learning methods,” Evan Feinberg, Ph.D., founder and chief executive officer of Genesis, said of the original agreement. “We have designed our physical AI platform to address this issue and enable drug discovery campaigns for difficult targets. Genesis is thrilled to combine our expertise in generative AI and drug discovery with Gilead’s deeply experienced research and development teams, with the shared goal of creating breakthrough therapies for patients.”
+Why is Gilead deepening its use of the GEMS platform?
+“Our work with Genesis is uniquely advancing how we apply AI to small molecule drug discovery, particularly against challenging targets where traditional approaches often fall short,” says James Taylor, senior vice president and head of small molecule drug discovery at Gilead Sciences. “We have been impressed by the performance of Genesis’s models in multi-parameter optimizations across our collaboration targets. We look forward to partnering on additional programs to accelerate the discovery of novel medicines.”
+How does Genesis describe the collaboration?
+Of the expanded collaboration, Feinberg adds that “We believe the future of drug discovery will be shaped by the combination of advanced AI platforms and world-class scientific teams with the experimental scale to translate AI-generated insights into breakthrough medicines. Our collaboration with Gilead is a powerful example of this vision in action. By integrating the Genesis foundation models and agentic orchestration layer with Gilead’s deep drug discovery expertise and extensive experimental capabilities, we are pushing the boundaries of what is possible in drug discovery.”
+Sources
+Genesis Molecular AI Expands Strategic Collaboration with Gilead Sciences to Advance AI-Driven Drug Discovery Genesis Molecular AI December 2, 2026, https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html
+Gilead and Genesis Therapeutics Announce Strategic Collaboration to Discover and Develop Novel Therapies Gilead Sciences September 10, 2024, https://www.gilead.com/news/news-details/2024/gilead-and-genesis-therapeutics-announce-strategic-collaboration-to-discover-and-develop-novel-therapies 
+
+Advertisement
+
+Technology
+
+|R&D/Clinical Trials
+
+|Operations
+
+|IR Licensing and Partnerships 
+
+Related to this article
+View more
+
+November 25th, 2026
+Leading Takeda’s Plasma-Derived Therapies Business: Q&A with Ramy Riad
+Ramy Riad, president of Takeda’s Plasma-Derived Therapies unit, discusses strengthening global plasma supply resilience, emerging therapeutic applications, and innovations in treatment delivery and manufacturing.
+Read more
+
+December 4th, 2026
+Insilico Medicine and Hansa Biopharma Launch AI Enzyme Discovery Collaboration
+Insilico Medicine and Hansa Biopharma launch an AI-driven collaboration to design novel therapeutic enzymes for autoimmune diseases. 
+Read more
+
+December 4th, 2026
+The Ron Lanton Report: Using AI to Target Parkinson’s Disease 
+Dr. Aarash Bordbar joins Ron Lanton to explain where artificial intelligence is, and isn’t, changing the odds in drug discovery.
+Read more
+
+December 3rd, 2026
+SK Biopharmaceuticals Enters Global Licensing Agreement for Kv7 Ion Channel Platform 
+SK Biopharmaceuticals closes a global licensing deal, gaining exclusive worldwide rights to epilepsy candidate opakalim. 
+Read more
+
+December 2nd, 2026
+AbbVie Reports Positive Phase II Data for Bretisilocin in Major Depressive Disorder
+AbbVie reports positive Phase II results for its psychedelic-derived drug bretisilocin in major depressive disorder. 
+Read more
+
+December 1st, 2026
+Roundup: Shionogi Acquires F2G, Eli Lilly Enters Multi-Target Collaboration with Biolojic Design, METiS Enters AI-Research Collaboration with Biogen 
+Shionogi acquires F2G for up to $1.55 billion, while Eli Lilly and Biogen sign separate collaborations with Biolojic Design and METiS TechBio to advance antibody and lipid nanoparticle delivery technologies.
+Read more
+
+November 30th, 2026
+Bayer Planning $559 Million Investment in Beijing Production Site 
+The investment adds manufacturing capacity for cardiovascular medicines and, eventually, oncology products.
+Read more
+
+November 24th, 2026
+Restoring the American Biotech Edge, Part 2: The Machine
+Michelle Longmire, MD, argues that China’s edge in drug development stems not from superior science but from faster trial startup, larger patient pools, and leaner operations. 
+Read more
+Previous slideNext slide 
+
+Advertisement
+
+Advertisement
+
+Trending on PharmExec
+
+1
+
+FDA Approves Jyelei As Interchangeable Biosimilar to Eylea
+
+2
+
+Genesis Molecular AI Expands AI-Driven Drug Discovery Collaboration with Gilead Sciences 
+
+3
+
+EVERSANA, Apnimed Partner on Launch Prep for Sleep Apnea Drug AD109
+
+4
+
+The Timeline for Launching a Peptide Product
+
+5
+
+Dr. Sara Brenner Appointed as Acting Commissioner of FDA 
+
+About
+Advertise
+Contact Us
+Editorial Board
+Editorial Submission Guidelines
+Do Not Sell My Personal Information
+Privacy Policy
+Terms and Conditions
+Your Privacy Choices
+
+Contact Info
+
+259 Prospect Plains Rd, Bldg H
+ Cranbury, NJ 08512
+
+© 2026 MJH Life Sciences®
+All rights reserved.
+
+Home
+About Us
+News
+Contact Us

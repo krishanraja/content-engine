@@ -1,0 +1,17 @@
+Source: https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever
+Note: WebFetch would not return the full text verbatim; these are the exact excerpts it returned, as fetched.
+Headline: Grand Theft Auto VI is now the biggest video game launch in history
+Byline: Bryant Francis
+
+November 20, 2026
+
+day-one retail sales of GTA VI crossed a record-breaking $3.79 billion
+
+rocketing past the mile market set by Grand Theft Auto V in 2013.
+
+Take-Two also shared that the company sold over 32.5 million copies of GTA VI during the pre-order window.
+
+It expects to earn over $8 billion in revenue in full-year 2027 on the back of Rockstar's return to Vice City.
+
+[Fetcher's rendering, not verbatim: the article body does not mention AI; a sidebar headline for another story reads:]
+European Game Worker unions publish manifesto warning against unchecked AI usage

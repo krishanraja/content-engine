@@ -1,0 +1,28 @@
+Source: https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article
+Fetched 2026-12-06 via WebFetch. The tool would not return the full article verbatim; below are its verbatim excerpts (quoted) and its summary (unquoted).
+
+Headline: Microdrama revenues hit $20bn in 2026, but profits remain elusive outside China
+Date: 26 November 2026
+Byline: David Opie
+
+Verbatim excerpts:
+"Profit in China will likely slow to 6.7% in 2031 as viewing levels off, taking revenue there to $21bn."
+"It will account for 69% of revenue there this year and it is projected this figure will increase to 79% by 2031."
+"MPA figures calculate revenue as what consumers and advertisers pay before dedicated app-store and payment fees."
+"MPA's estimates exclude producer outlays on AI models and platform investment in China."
+"About one user in 12 pays in a given month, so profit margins remain thin."
+"In China, AI accounts for about nine out of 10 titles released in 2026, but only 20% of the year's revenue."
+"Some 75% were made using AI"
+"with research showing that an AI-made title costs “about a tenth of a series filmed in Los Angeles”"
+"because 56% is spent on marketing"
+"a further 18% goes to app stores and payment providers"
+"the business struggles to make profit outside of China"
+
+Tool note: the article gives no 15% figure for AI titles outside China.
+
+Summary (tool rendering, not verbatim):
+- Global microdrama revenue about $20bn in 2026, up 24% year on year (MPA); projected $32bn by 2031.
+- China about 76% of revenue, about $15.2bn; apps outside China about $4.87bn.
+- US largest market outside China at $1.71bn, down 2% year on year.
+- In China, ad-funded free services overtook paid viewing in 2025.
+- India revenue roughly tripled; MPA expects TikTok to drive growth outside China.

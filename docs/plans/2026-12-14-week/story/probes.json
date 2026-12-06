@@ -1,4 +1,22 @@
 {
+  "9df89d58-facc-4a0c-b22e-ea92131144fd": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 6,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {"n": 1, "claimed": "documented", "counted": "documented", "verified_sites": ["cryptobriefing.com", "fourweekmba.com", "magica.com", "xenospectrum.com"], "mechanism": true, "counter": true},
+      {"n": 2, "claimed": "inferred", "counted": "inferred", "verified_sites": ["cryptobriefing.com", "sixthtone.com"], "mechanism": false, "counter": true},
+      {"n": 3, "claimed": "documented", "counted": "documented", "verified_sites": ["magica.com", "sixthtone.com", "xenospectrum.com"], "mechanism": true, "counter": true},
+      {"n": 4, "claimed": "documented", "counted": "documented", "verified_sites": ["fourweekmba.com", "futurism.com", "magica.com"], "mechanism": true, "counter": true},
+      {"n": 5, "claimed": "inferred", "counted": "inferred", "verified_sites": ["fourweekmba.com", "magica.com"], "mechanism": true, "counter": true}
+    ]
+  },
   "087ad04d-aad1-4560-b51f-c1f21ccfedf1": {
     "schema": "whys-probe/1",
     "documented": 3,
@@ -128,8 +146,8 @@
   "28300044-5238-4d9f-bc28-a8e590ae03ac": {
     "schema": "whys-probe/1",
     "documented": 2,
-    "inferred": 2,
-    "sites": 3,
+    "inferred": 3,
+    "sites": 5,
     "mechanism_rungs": 1,
     "counter_rungs": 2,
     "landing_ok": true,
@@ -143,6 +161,7 @@
         "verified_sites": [
           "fortune.com",
           "nvidia.com",
+          "thesiliconreview.com",
           "verdict.co.uk"
         ],
         "mechanism": false,
@@ -155,6 +174,7 @@
         "verified_sites": [
           "fortune.com",
           "nvidia.com",
+          "thesiliconreview.com",
           "verdict.co.uk"
         ],
         "mechanism": true,
@@ -166,6 +186,7 @@
         "counted": "inferred",
         "verified_sites": [
           "fortune.com",
+          "thesiliconreview.com",
           "verdict.co.uk"
         ],
         "mechanism": true,
@@ -177,16 +198,22 @@
         "counted": "inferred",
         "verified_sites": [
           "fortune.com",
-          "nvidia.com"
+          "nvidia.com",
+          "stockanalysis.com",
+          "thesiliconreview.com"
         ],
         "mechanism": true,
         "counter": true
       },
       {
         "n": 5,
-        "claimed": "open",
-        "counted": "open",
-        "verified_sites": [],
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "fortune.com",
+          "nvidia.com",
+          "thesiliconreview.com"
+        ],
         "mechanism": false,
         "counter": true
       }
@@ -247,11 +274,54 @@
       }
     ]
   },
+  "36b1b05d-06dc-4d45-88f5-ee85e174b76c": {
+    "schema": "whys-probe/1",
+    "documented": 1,
+    "inferred": 1,
+    "sites": 2,
+    "mechanism_rungs": 1,
+    "counter_rungs": 1,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "fourweekmba.com",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "fourweekmba.com",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
   "40887cc4-81cf-4b6e-b01d-d39208413b42": {
     "schema": "whys-probe/1",
     "documented": 4,
     "inferred": 0,
-    "sites": 2,
+    "sites": 4,
     "mechanism_rungs": 4,
     "counter_rungs": 4,
     "landing_ok": true,
@@ -264,7 +334,8 @@
         "counted": "documented",
         "verified_sites": [
           "club386.com",
-          "skatterbencher.com"
+          "skatterbencher.com",
+          "vgtimes.com"
         ],
         "mechanism": true,
         "counter": true
@@ -275,7 +346,8 @@
         "counted": "documented",
         "verified_sites": [
           "club386.com",
-          "skatterbencher.com"
+          "skatterbencher.com",
+          "vgtimes.com"
         ],
         "mechanism": true,
         "counter": true
@@ -297,7 +369,8 @@
         "counted": "documented",
         "verified_sites": [
           "club386.com",
-          "skatterbencher.com"
+          "skatterbencher.com",
+          "technetbooks.com"
         ],
         "mechanism": true,
         "counter": true
@@ -308,6 +381,56 @@
         "counted": "open",
         "verified_sites": [],
         "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "534a63bb-6fe0-47ec-96e5-3f8e242ae3d1": {
+    "schema": "whys-probe/1",
+    "documented": 1,
+    "inferred": 2,
+    "sites": 4,
+    "mechanism_rungs": 1,
+    "counter_rungs": 1,
+    "landing_ok": false,
+    "unreadable": [],
+    "problems": [
+      "The landing reads as a forecast (\"predict\"): land on what this shows and an open question for the viewer, never a verdict, forecast, odds or a lesson"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "econotimes.com",
+          "ey.com",
+          "ibtimes.com",
+          "prnewswire.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "ey.com",
+          "ibtimes.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "ey.com",
+          "prnewswire.com"
+        ],
+        "mechanism": true,
         "counter": true
       }
     ]
@@ -328,6 +451,7 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
+          "cryptobriefing.com",
           "letsdatascience.com",
           "salesforce.com"
         ],
@@ -352,7 +476,8 @@
         "counted": "inferred",
         "verified_sites": [
           "cryptobriefing.com",
-          "letsdatascience.com"
+          "letsdatascience.com",
+          "salesforce.com"
         ],
         "mechanism": true,
         "counter": true
@@ -362,8 +487,8 @@
   "5872237d-c32c-47e1-a692-d2b7bdaab3b2": {
     "schema": "whys-probe/1",
     "documented": 4,
-    "inferred": 0,
-    "sites": 2,
+    "inferred": 1,
+    "sites": 3,
     "mechanism_rungs": 4,
     "counter_rungs": 4,
     "landing_ok": true,
@@ -376,7 +501,8 @@
         "counted": "documented",
         "verified_sites": [
           "anthropic.com",
-          "infoworld.com"
+          "infoworld.com",
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
@@ -398,7 +524,7 @@
         "counted": "documented",
         "verified_sites": [
           "anthropic.com",
-          "infoworld.com"
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
@@ -409,7 +535,18 @@
         "counted": "documented",
         "verified_sites": [
           "anthropic.com",
-          "infoworld.com"
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "anthropic.com",
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
@@ -474,8 +611,8 @@
     "schema": "whys-probe/1",
     "documented": 4,
     "inferred": 0,
-    "sites": 2,
-    "mechanism_rungs": 3,
+    "sites": 3,
+    "mechanism_rungs": 4,
     "counter_rungs": 4,
     "landing_ok": true,
     "unreadable": [],
@@ -487,9 +624,9 @@
         "counted": "documented",
         "verified_sites": [
           "cryptoslate.com",
-          "forklog.com"
+          "substack.com"
         ],
-        "mechanism": false,
+        "mechanism": true,
         "counter": true
       },
       {
@@ -498,7 +635,7 @@
         "counted": "documented",
         "verified_sites": [
           "cryptoslate.com",
-          "forklog.com"
+          "substack.com"
         ],
         "mechanism": true,
         "counter": true
@@ -509,7 +646,8 @@
         "counted": "documented",
         "verified_sites": [
           "cryptoslate.com",
-          "forklog.com"
+          "forklog.com",
+          "substack.com"
         ],
         "mechanism": true,
         "counter": true
@@ -519,8 +657,8 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "cryptoslate.com",
-          "forklog.com"
+          "forklog.com",
+          "substack.com"
         ],
         "mechanism": true,
         "counter": true
@@ -530,7 +668,121 @@
         "claimed": "open",
         "counted": "open",
         "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "77e20a8d-d28a-48b3-92cb-4ff542abc04d": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 0,
+    "sites": 3,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "covers.com",
+          "sec.gov",
+          "thenextweb.com"
+        ],
         "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "covers.com",
+          "sec.gov",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "8f8474dd-eee6-46be-9293-097740bf73bf": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "a16z.com",
+          "thenextweb.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "a16z.com",
+          "thenextweb.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "a16z.com",
+          "thenextweb.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "fourweekmba.com",
+          "thenextweb.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
         "counter": true
       }
     ]
@@ -591,18 +843,155 @@
       }
     ]
   },
-  "b9be5ef5-8a17-45fc-8307-a1b8f5160076": {
+  "a04e99a9-f0b3-4358-a9a9-25f91f35777d": {
     "schema": "whys-probe/1",
-    "documented": 2,
-    "inferred": 2,
-    "sites": 3,
-    "mechanism_rungs": 2,
-    "counter_rungs": 2,
+    "documented": 4,
+    "inferred": 0,
+    "sites": 5,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
     "landing_ok": true,
     "unreadable": [],
-    "problems": [
-      "Why 2 needs a second source on a different domain"
-    ],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "dealroom.co",
+          "thewrap.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "gizmodo.com",
+          "stretto.com",
+          "thewrap.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "gizmodo.com",
+          "stretto.com",
+          "thewrap.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bgov.com",
+          "dealroom.co",
+          "gizmodo.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "b957cb54-6ccf-45b0-8dc6-c96015b461d4": {
+    "schema": "whys-probe/1",
+    "documented": 5,
+    "inferred": 0,
+    "sites": 6,
+    "mechanism_rungs": 4,
+    "counter_rungs": 5,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "gilead.com",
+          "globenewswire.com",
+          "hlth.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bioxconomy.com",
+          "globenewswire.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bioxconomy.com",
+          "gilead.com",
+          "pharmexec.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "fourweekmba.com",
+          "globenewswire.com",
+          "hlth.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bioxconomy.com",
+          "hlth.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "b9be5ef5-8a17-45fc-8307-a1b8f5160076": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
     "rungs": [
       {
         "n": 1,
@@ -618,10 +1007,11 @@
       },
       {
         "n": 2,
-        "claimed": "inferred",
-        "counted": "inferred",
+        "claimed": "documented",
+        "counted": "documented",
         "verified_sites": [
-          "cnbc.com"
+          "cnbc.com",
+          "tbreak.com"
         ],
         "mechanism": true,
         "counter": true
@@ -632,6 +1022,7 @@
         "counted": "documented",
         "verified_sites": [
           "aboutamazon.com",
+          "tbreak.com",
           "thenextweb.com"
         ],
         "mechanism": true,
@@ -707,11 +1098,150 @@
       }
     ]
   },
+  "cd4876db-14a2-4a92-a19d-a5b8b18fa449": {
+    "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 0,
+    "sites": 5,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "mistral.ai",
+          "techrepublic.com",
+          "timeslive.co.za"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "alphasignal.ai",
+          "mistral.ai",
+          "theneuron.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "mistral.ai",
+          "techrepublic.com",
+          "theneuron.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "alphasignal.ai",
+          "mistral.ai",
+          "theneuron.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "d04e3eaa-5644-47b8-8829-5230b4b7fa0f": {
+    "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 1,
+    "sites": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "digitaltrends.com",
+          "fb.com",
+          "theguardian.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "digitaltrends.com",
+          "theguardian.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "digitaltrends.com",
+          "resy.com",
+          "theguardian.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "resy.com",
+          "theguardian.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "fb.com",
+          "theguardian.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
   "ee30a1dd-8774-428d-aa7a-dc2cad7400f7": {
     "schema": "whys-probe/1",
     "documented": 2,
-    "inferred": 0,
-    "sites": 2,
+    "inferred": 1,
+    "sites": 4,
     "mechanism_rungs": 2,
     "counter_rungs": 2,
     "landing_ok": true,
@@ -724,7 +1254,8 @@
         "counted": "documented",
         "verified_sites": [
           "cnbc.com",
-          "cryptobriefing.com"
+          "fortune.com",
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
@@ -734,27 +1265,100 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "cnbc.com",
-          "cryptobriefing.com"
+          "bgov.com",
+          "fortune.com",
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
       },
       {
         "n": 3,
-        "claimed": "open",
-        "counted": "open",
-        "verified_sites": [],
-        "mechanism": false,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "fortune.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
         "counter": true
       }
     ]
   },
   "eebc70b6-1a47-4643-96c0-535d31c03aa9": {
     "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 1,
+    "sites": 3,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "pivotnews.ai",
+          "sierra.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "pivotnews.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "sierra.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "sierra.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "openai.com",
+          "sierra.ai"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "f8fe765b-1e72-4922-9ef6-f3f6e6853ad9": {
+    "schema": "whys-probe/1",
     "documented": 3,
     "inferred": 1,
-    "sites": 2,
+    "sites": 3,
     "mechanism_rungs": 2,
     "counter_rungs": 3,
     "landing_ok": true,
@@ -766,10 +1370,11 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "openai.com",
-          "pivotnews.ai"
+          "fool.com",
+          "investingnews.com",
+          "itbrief.com.au"
         ],
-        "mechanism": false,
+        "mechanism": true,
         "counter": true
       },
       {
@@ -777,8 +1382,9 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "openai.com",
-          "pivotnews.ai"
+          "fool.com",
+          "investingnews.com",
+          "itbrief.com.au"
         ],
         "mechanism": true,
         "counter": true
@@ -788,10 +1394,10 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "openai.com",
-          "pivotnews.ai"
+          "investingnews.com",
+          "itbrief.com.au"
         ],
-        "mechanism": true,
+        "mechanism": false,
         "counter": true
       },
       {
@@ -799,9 +1405,17 @@
         "claimed": "inferred",
         "counted": "inferred",
         "verified_sites": [
-          "openai.com",
-          "pivotnews.ai"
+          "fool.com",
+          "investingnews.com"
         ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
         "mechanism": false,
         "counter": true
       }
@@ -809,11 +1423,11 @@
   },
   "fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7": {
     "schema": "whys-probe/1",
-    "documented": 4,
+    "documented": 3,
     "inferred": 0,
     "sites": 3,
-    "mechanism_rungs": 4,
-    "counter_rungs": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
     "landing_ok": true,
     "unreadable": [],
     "problems": [],
@@ -835,8 +1449,8 @@
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "mit.edu",
-          "pulse2.com"
+          "arxiv.org",
+          "mit.edu"
         ],
         "mechanism": true,
         "counter": true
@@ -854,21 +1468,69 @@
       },
       {
         "n": 4,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "fiftybillion": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 2,
+    "sites": 3,
+    "mechanism_rungs": 0,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [
+      "Why 4 needs a second source on a different domain"
+    ],
+    "rungs": [
+      {
+        "n": 1,
         "claimed": "documented",
         "counted": "documented",
         "verified_sites": [
-          "arxiv.org",
-          "mit.edu",
-          "pulse2.com"
+          "cnbc.com",
+          "fortune.com",
+          "thenextweb.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "cnbc.com",
+          "fortune.com",
+          "thenextweb.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "cnbc.com",
+          "thenextweb.com"
         ],
         "mechanism": true,
         "counter": true
       },
       {
-        "n": 5,
-        "claimed": "open",
-        "counted": "open",
-        "verified_sites": [],
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "fortune.com"
+        ],
         "mechanism": false,
         "counter": true
       }
@@ -992,6 +1654,75 @@
         "claimed": "open",
         "counted": "open",
         "verified_sites": [],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "talkcosts": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 3,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aboutamazon.com",
+          "cnbc.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aboutamazon.com",
+          "cnbc.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "aboutamazon.com",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aboutamazon.com",
+          "cnbc.com",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "aboutamazon.com",
+          "cnbc.com"
+        ],
         "mechanism": true,
         "counter": true
       }

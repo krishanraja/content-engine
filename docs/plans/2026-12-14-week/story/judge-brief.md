@@ -750,6 +750,54 @@ fun_produce (Fun to make): 10: A format in the catalogue fits it, with an on-scr
 uplift (Uplift): 10: Clearly makes named people smarter, better, happier or more successful, at scale (config/good-news.json bar.helps).; 7: Clearly helps a named group, at a modest scale.; 4: Helps, but the people helped are vague.; 1: Not good news for anyone in particular.
 utility (Useful today): 10: A business leader can do the thing today, with steps checked on the vendor's own documents.; 7: Usable this week with one sign-up or setting.; 4: Interesting but needs tools the reader does not have.; 1: Nothing to do with it.
 
+## mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d
+
+Headline: Character.AI's platform sold for $24.7 million cash; Disney paid $20 million for a licence.
+Hook: At Character.AI's bankruptcy auction, reported on 2 December, the winning bid for the whole consumer platform was $24.7 million in cash, announced as over $32 million and still subject to court approval, while a Disney affiliate's $20 million bought a licence to some of its IP and legal claims.
+What happened: Dealroom, 4 Dec 2026: "The winning bid is $24.7 million in cash plus non-cash consideration" and "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+So what: Character.AI's whole consumer platform sold at a bankruptcy auction for $24.7 million in cash, while a Disney affiliate paid $20 million for a non-exclusive licence to some of its IP and legal claims: when an AI company fails, a licence can fetch close to the cash price of the whole running business.
+Aim: interest
+Funny line: The whole company went for not much more than permission to borrow a bit of it.
+- An AI company with millions of users goes to auction.
+- The app, the models and the users won a $24.7 million cash bid, pending the court.
+- A licence to some of its rights fetched $20 million.
+- Where the money moved when the business failed.
+Source: Bloomberg Law, Character.ai auction winner boosts cash bid to $24.7 million (2 Dec 2026) https://news.bgov.com/us-law-week/character-ai-auction-winner-boosts-cash-bid-to-24-7-million
+
+Score: scale, fun_consume, fun_produce
+
+## mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4
+
+Headline: Gilead's $1.3 billion AI drug deal has paid about $60 million up front.
+Hook: On 2 December the drug company Gilead expanded its AI deal with Genesis Molecular AI to five targets, with $25 million more up front, $60 million in all since 2024, and the rest paid only if drugs advance.
+What happened: Genesis Molecular AI, 2 Dec 2026: "Genesis will receive an upfront payment of $25 million" and "is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets".
+So what: Gilead's AI drug deal with Genesis now covers five targets and up to $1.3 billion in milestones, yet the up-front cheques total about $60 million ($35 million in 2024, $25 million now): most of a billion-dollar AI deal is money that arrives only if the work does.
+Aim: interest
+Funny line: A $1.3 billion deal where the $1.3 billion is mostly a very confident maybe.
+- The headline says $1.3 billion.
+- The cheques so far say about $60 million.
+- The rest is paid only if the drugs move through tests, approval and sales.
+- Why a drug company buys AI this way.
+Source: Genesis Molecular AI, expanded collaboration with Gilead (2 Dec 2026) https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html
+
+Score: scale, fun_consume, fun_produce
+
+## wed/40887cc4-81cf-4b6e-b01d-d39208413b42
+
+Headline: Claude Code helped find a hidden power limit in an NVIDIA card, one its owner concluded in 2023 could not be lifted.
+Hook: An overclocker wrote on 3 December that Claude Code helped him find a hidden 37.5 W limit in the firmware of his NVIDIA graphics card, one the manufacturer does not document, and raising it lifted his score by 17.9%.
+What happened: SkatterBencher, 3 Dec 2026: "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle." and "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation."
+So what: An overclocker used new community firmware tools plus an AI agent, Claude Code, to find a hidden power limit in his NVIDIA graphics card's firmware, one he had concluded in 2023 could not be lifted: products ship with settings their own buyers cannot see, and the tools to read them just got much faster.
+Aim: interest
+Funny line: Three years of tuning a graphics card, and the problem was one number nobody was allowed to see.
+- A graphics card ran slower than it should for three years.
+- Not heat, not power: one hidden number in its firmware.
+- An AI agent built the tools to read it in hours.
+- It was often wrong at first, and a human checked every reading.
+Source: SkatterBencher, Claude fixed my RTX 3050 (3 Dec 2026) https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/
+
+Score: scale, fun_consume, fun_produce
+
 ## wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2
 
 Headline: Anthropic's AI rebuilt the firm's own front door in about a week.
@@ -767,49 +815,53 @@ Source: Anthropic, migrating our API to Rust (25 Nov 2026) https://www.anthropic
 
 Score: scale, fun_consume, fun_produce
 
-## fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1
+## fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f
 
-Headline: A study by the AI company Anthropic found how much people use its AI has no link with how they feel.
-Hook: New research, a study of about 2,000 people published on 2 December, found the amount they used Anthropic's AI had no discernible link with their wellbeing, and deliberate use did.
-What happened: Anthropic, 2 Dec 2026: "How much people used Claude.ai had no discernible link with their wellbeing"; Al Jazeera, 3 Dec 2026: "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing".
-So what: Anthropic found that how much people used Claude had no link with how they felt, while using it on purpose did: a business dashboard that counts hours of AI use is measuring the wrong thing.
-Aim: interest
-Funny line: Using it more turned out not to be the same as it doing you good, which is also true of meetings.
-- More AI use had no link with how people felt.
-- Using it on purpose did.
-- Why hours of use is the number companies count.
-- Where the claim behind those dashboards and the reality part.
-Source: Anthropic, wellbeing and AI use (2 Dec 2026) https://www.anthropic.com/research/wellbeing-ai-use
-
-Score: scale, fun_consume, fun_produce
-
-## fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7
-
-Headline: MIT: an AI that agrees with you can make your decision worse.
-Hook: MIT researchers found on 30 November that when people miss how much an AI already knows what they know, a business's human and AI team can do worse than either would alone.
-What happened: MIT News, 30 Nov 2026: "the team will perform worse than either would on their own."; Pulse 2.0, 3 Dec 2026: "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models."
-So what: MIT found that when people miss how much an AI already knows what they know, they count its agreement as proof and the pair can do worse than either alone: in a business, an AI's second opinion is often your own opinion back.
-Aim: interest
-Funny line: Asking an AI to check your thinking can be like asking your reflection whether you look good.
-- Asking an AI to check your thinking can make the answer worse.
-- Why: it often knows what you know, so its agreement is an echo.
-- People count that echo as a second opinion.
-- Calibrating trust added 2.6 points in MIT's quiz test.
-- Where the claim that people plus AI beat either and the reality part.
-Source: MIT News, a new model helps AI and humans team up effectively (30 Nov 2026) https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130
+Headline: A London restaurant owner told an AI booking agent never to call again.
+Hook: The co-owner of Bouchon Racine, a London restaurant business, answered a booking call from an AI bot in the week Meta launched its Muse agent in the UK, argued with it and told it never to call him again.
+What happened: The Guardian, 28 Nov 2026: Strauss added: "I had an argument with the AI bot and told it to never call me again." and "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants".
+So what: The co-owner of a London restaurant told an AI booking bot never to call again: agents are sold as making customers' lives easier, and the business on the other end of the call is the one that pays for it.
+Aim: humour
+Funny line: The future of booking a table is one robot and one tired man arguing on the phone.
+- A restaurant owner picks up the phone to an AI.
+- He tells it never to call again.
+- Agents are sold to book your table for you.
+- The agent saves the diner time; the restaurant pays for the call.
+Source: The Guardian, AI bots wreak havoc on UK restaurant bookings (28 Nov 2026) https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse
 
 Score: scale, fun_consume, fun_produce
 
-## tue/aishoppers
+## fri/9df89d58-facc-4a0c-b22e-ea92131144fd
 
-Hook: Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.
-What happened: Adobe, 1 Dec 2026: "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic."
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: The chatbot does the browsing, and you get the customer who has already made up their mind.
-Source: Adobe, US Cyber Monday hits record (1 Dec 2026) https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
+Headline: China's first AI feature film cost over RMB10 million and took about RMB1.88 million.
+Hook: Bona Film Group spent more than RMB10 million and two years with nearly 100 people making Sanxingdui: Future Past, China's first fully AI-generated feature, and five weeks after it opened on more than 10,000 screenings it had taken about RMB1.88 million.
+What happened: Magica, 26 Oct 2026: Bona reported "a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years"; "more than 10,000 screenings were scheduled for opening day"; Bona's AI business "generated just 0.42% of group revenue in the first half". Cumulative box office was about RMB1.88 million by 24 November 2026.
+So what: China's first fully AI-generated feature film cost Bona Film Group more than RMB10 million to make and took about RMB1.88 million in its first five weeks in cinemas.
+Aim: interest
+Funny line: More than 10,000 screenings, about two people at each.
+- China's first fully AI-made film opens on more than 10,000 screenings.
+- It cost more than RMB10 million and two years.
+- Five weeks later it has taken about RMB1.88 million.
+- Cheaper to make did not mean anyone came.
+Source: Magica, Bona's Sanxingdui AI film opens weakly at China's box office (26 Oct 2026) https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office
 
-Score: fun_consume, fun_produce, utility
+Score: scale, fun_consume, fun_produce
+
+## fri/eebc70b6-1a47-4643-96c0-535d31c03aa9
+
+Headline: OpenAI says Sierra did three months of work in two days; Sierra says the problem is not solved.
+Hook: OpenAI's customer story says one Sierra engineer used Codex to rebuild the permissions of Sierra's internal AI platform in two days instead of a quarter, while Sierra's own post that week says agent permissions are one of the hardest problems it has hit and it still does not know their final shape.
+What happened: OpenAI, 4 Dec 2026, customer story: "Sierra completes 3 months of work in 2 days with Codex"; "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel." Sierra, 3 Dec 2026: "Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape." Pivot News, 5 Dec 2026: "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."
+So what: OpenAI's customer story says one Sierra engineer used Codex to do a quarter's work on the permissions of Pinecone, Sierra's internal AI platform, in two days; Sierra's own post says agent permissions are one of the hardest problems it has hit and it still does not know their final shape.
+Aim: interest
+Funny line: Three months of work in two days, and the customer's blog says the problem is still open.
+- OpenAI's headline: three months of work in two days.
+- One engineer, Codex and a swarm of sub-agents rebuilt Sierra's permissions.
+- Sierra's own post: agent permissions are one of the hardest problems it has hit.
+- The two-day figure is one engineer's estimate, in the vendor's own marketing.
+Source: OpenAI, Sierra completes 3 months of work in 2 days with Codex (4 Dec 2026) https://openai.com/business/customer-stories/sierra-internal-ai-codex
+
+Score: scale, fun_consume, fun_produce
 
 ## tue/dotsplus
 
@@ -833,14 +885,14 @@ Source: Forrester, Predictions 2027: the seat at the table (27 Oct 2026) https:/
 
 Score: fun_consume, fun_produce, utility
 
-## tue/awsquick
+## tue/aishoppers
 
-Hook: Amazon is building office documents for a firm's staff and AI agents to share.
-What happened: About Amazon, 30 Nov 2026: "Quick Docs will be available in preview for customers starting in December."
+Hook: Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.
+What happened: Adobe, 1 Dec 2026: "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: Your next co-author on the quarterly report may not need a desk.
-Source: About Amazon, AWS Quick's new AI-native productivity tools (30 Nov 2026) https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work
+Funny line: The chatbot does the browsing, and you get the customer who has already made up their mind.
+Source: Adobe, US Cyber Monday hits record (1 Dec 2026) https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
 
 Score: fun_consume, fun_produce, utility
 
@@ -855,27 +907,27 @@ Source: C3.ai 8-K, Exhibit 99.1, second-quarter fiscal 2027 results (2 Dec 2026)
 
 Score: fun_consume, fun_produce, utility
 
+## tue/awsquick
+
+Hook: Amazon is building office documents for a firm's staff and AI agents to share.
+What happened: About Amazon, 30 Nov 2026: "Quick Docs will be available in preview for customers starting in December."
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: Your next co-author on the quarterly report may not need a desk.
+Source: About Amazon, AWS Quick's new AI-native productivity tools (30 Nov 2026) https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work
+
+Score: fun_consume, fun_produce, utility
+
 ## tue/fiftybillion
 
 Hook: OpenAI earns $50 billion a year. The market: disappointing.
-What happened: Crypto Briefing, 4 Dec 2026: "OpenAI finished November with an annualized revenue run rate of approximately $50 billion."; CNBC, 4 Dec 2026: "Among neoclouds, CoreWeave declined 12.23%, Nebius fell 11.49% and Iren dopped 11.17% Friday."; CNBC, 4 Dec 2026, headline: "OpenAI trails Q4 revenue target, WSJ reports"
+What happened: CNBC, 4 Dec 2026, headline: "OpenAI trails Q4 revenue target, WSJ reports"; The Next Web: OpenAI's revenue "stalls 20% below its internal target".
 Format: Static meme, 2 panels, 4:5, held to the card standard
 Aim: humour
-Funny line: Fifty billion dollars a year, delivered with the energy of a school report that says 'could try harder'.
+Funny line: Only in AI does earning $50 billion a year count as a disappointing result.
 Source: CNBC, OpenAI trails Q4 revenue target, WSJ reports (4 Dec 2026) https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html
 
 Score: scale, fun_consume, fun_produce
-
-## tue/tplexpecting
-
-Hook: Finance opening the AI bill after switching to the cheaper model
-What happened: A man stares at a screen and says he was not expecting it to be that good. It becomes the moment a cheaper AI bill or a pilot's results land better than anyone budgeted for.
-Format: Meme template, your caption on the clip, 9:16 and 4:5
-Aim: humour
-Funny line: Finance opens the AI bill after switching to the cheaper model and is quietly moved.
-Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486
-
-Score: fun_consume, fun_produce
 
 ## tue/tpllaugh
 
@@ -885,6 +937,28 @@ Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
 Funny line: The AI was certain the deal was closed. The customer had not replied since March.
 Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7711722831771487510
+
+Score: fun_consume, fun_produce
+
+## tue/tplreplyall
+
+Hook: Watching the AI agent reply all to the entire company
+What happened: Michael Scott throws back his head and screams no in pure horror. It becomes the moment the AI agent replies all to the whole company.
+Format: Meme template, your caption on the clip, 9:16 and 4:5
+Aim: humour
+Funny line: The agent was told to handle the inbox, and it did, all four thousand people of it.
+Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7708713323000335638
+
+Score: fun_consume, fun_produce
+
+## tue/tplexpecting
+
+Hook: Finance opening the AI bill after switching to the cheaper model
+What happened: A man stares at a screen and says he was not expecting it to be that good. It becomes the moment a cheaper AI bill or a pilot's results land better than anyone budgeted for.
+Format: Meme template, your caption on the clip, 9:16 and 4:5
+Aim: humour
+Funny line: Finance opens the AI bill after switching to the cheaper model and is quietly moved.
+Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7646831272802782486
 
 Score: fun_consume, fun_produce
 
@@ -899,14 +973,14 @@ Source: TikTok, #memetemplate https://www.tiktok.com/@funnyvide.o/video/76919877
 
 Score: fun_consume, fun_produce
 
-## thu/aiinbox
+## thu/workunits
 
-Hook: Gmail's AI Inbox has reached Google Workspace's small-business plans.
-What happened: Google Workspace, 2 Dec 2026: "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans"; "Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality."
+Hook: Salesforce, the software company, gave no revenue figure for its AI agents this quarter.
+What happened: Salesforce, 2 Dec 2026: "15.2 billion Agentic Work Units (\"AWUs\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3"; Let's Data Science, 3 Dec 2026: "The release text contains no Agentforce annual recurring revenue figure."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: Your inbox has started writing your to-do list, which is only fair, since it caused most of it.
-Source: Google Workspace blog, December drops: AI Inbox in Gmail and more (2 Dec 2026) https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more
+Funny line: Billions of units of work, and the one number missing is the one with a dollar sign.
+Source: Salesforce, record third quarter fiscal 2027 results (2 Dec 2026) https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx
 
 Score: fun_consume, fun_produce, utility
 
@@ -918,6 +992,17 @@ Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
 Funny line: You ask once, and four of it get to work, which is more than most project kick-off meetings achieve.
 Source: Claude Help Center, projects for Team and Enterprise (30 Nov 2026) https://support.claude.com/en/articles/18672918
+
+Score: fun_consume, fun_produce, utility
+
+## thu/aiinbox
+
+Hook: Gmail's AI Inbox feature has reached Google Workspace's small-business plans.
+What happened: Google Workspace, 2 Dec 2026: "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans"; "Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality."
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: Your inbox has started writing your to-do list, which is only fair, since it caused most of it.
+Source: Google Workspace blog, December drops: AI Inbox in Gmail and more (2 Dec 2026) https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more
 
 Score: fun_consume, fun_produce, utility
 
@@ -943,27 +1028,27 @@ Source: Qwen, Qwen4-35B-A3B model card on Hugging Face (Dec 2026) https://huggin
 
 Score: fun_consume, fun_produce, utility
 
-## thu/workunits
-
-Hook: Salesforce, the software company, gave no revenue figure for its AI agents this quarter.
-What happened: Salesforce, 2 Dec 2026: "15.2 billion Agentic Work Units (\"AWUs\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3"; Let's Data Science, 3 Dec 2026: "The release text contains no Agentforce annual recurring revenue figure."
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: Billions of units of work, and the one number missing is the one with a dollar sign.
-Source: Salesforce, record third quarter fiscal 2027 results (2 Dec 2026) https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx
-
-Score: fun_consume, fun_produce, utility
-
 ## thu/talkcosts
 
 Hook: Amazon's AI charges $1 to listen and $3 to talk.
 What happened: CNBC, 1 Dec 2026: "On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens"; Amazon, 1 Dec 2026: "Trainium3 handles prefill, and the new chip takes over the decode step, speeding up token generation significantly."
 Format: Static meme, 2 panels, 4:5, held to the card standard
 Aim: humour
-Funny line: Amazon's AI has the same pricing model as every consultant: listening is cheap, opinions cost extra.
+Funny line: Amazon's AI charges three times more to talk than to listen, just like every consultant you have ever hired.
 Source: CNBC, AWS Ergo open-weight AI model (1 Dec 2026) https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html
 
 Score: scale, fun_consume, fun_produce
+
+## thu/tplwaiting
+
+Hook: The finance director when the AI supplier finally shows a revenue number instead of work units
+What happened: A man leaps up shouting that he has been waiting for this. It becomes the finance director when the AI supplier finally shows a revenue number.
+Format: Meme template, your caption on the clip, 9:16 and 4:5
+Aim: humour
+Funny line: Seven billion work units later, the finance director just wanted to know what they cost.
+Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502
+
+Score: fun_consume, fun_produce
 
 ## thu/tpldogzen
 
@@ -976,14 +1061,14 @@ Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/
 
 Score: fun_consume, fun_produce
 
-## thu/tplwaiting
+## thu/tplmichael
 
-Hook: Every manager when the AI tool adds a button to switch it off
-What happened: A man leaps up shouting that he has been waiting for this. It becomes the finance director when the AI supplier finally shows a revenue number.
+Hook: The one office still on paper, the morning the AI assistant goes down
+What happened: An AI-made Michael Scott celebrates computers failing as paper's big comeback at Dunder Mifflin. It becomes every office that never moved off paper, the day the AI assistant goes down.
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: Seven billion work units later, the finance director just wanted to know what they cost.
-Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7650275114960948502
+Funny line: Twenty years of being told paper was finished, and its comeback was one outage.
+Source: Your Instagram inspo sheet https://www.instagram.com/evolving.ai/reel/DfsD6JLg_g4/
 
 Score: fun_consume, fun_produce
 
@@ -1017,17 +1102,18 @@ Source: Each story's own source https://claude.com/customers/mvb-bank
 
 Score: scale, fun_produce, uplift
 
-## sat/smallteams
+## sat/unlikely
 
-Hook: AI took the paperwork off NHS clinicians and answered Ghana's farmers this week.
-What happened: NHS clinicians finishing assessments 55% faster with AI notes, a development bank answering farmers' questions with an AI adviser, and a games platform where 230 titles shipped before launch day. Three real stories of AI taking the waiting out of a service, with a fourth to find.
+Hook: AI helped a schoolboy, a village, a dance team and four artists make something real.
+What happened: A 14-year-old hired by GitHub's former boss, a Cretan mountain village teaching voice AI its dialect, a Tokyo dance team writing its own stage music and four artists opening a free show in Los Angeles. Four real, unlikely wins from this week.
 Format: Good-news carousel, 6 cards, 4:5
-Aim: interest
-Funny line: The paperwork took 112 minutes less, which is roughly one NHS car park queue.
-- NHS clinicians finish assessments 55% faster with AI notes.
-- Ghana's development bank brings an AI adviser to farmers.
-- A hundred game makers shipped 230 games with AI.
-Source: Each story's own source https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games
+Aim: humour
+Funny line: The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.
+- GitHub's former boss hired a 14-year-old who builds with AI.
+- A Cretan village taught voice AI its dialect in 100 hours.
+- A Tokyo dance team made its own stage music with AI.
+- Four artists from an AI residency opened a free LA show.
+Source: Each story's own source https://www.businessinsider.com/thomas-dohmke-entire-14-year-old-ai-intern-github-coding-2026-12
 
 Score: scale, fun_produce, uplift
 
@@ -1045,17 +1131,16 @@ Source: Each story's own source https://fortune.com/2026/12/03/nec-div-run-by-ai
 
 Score: scale, fun_produce, uplift
 
-## sat/unlikely
+## sat/smallteams
 
-Hook: AI helped a schoolboy, a village, a dance team and four artists make something real.
-What happened: A 14-year-old hired by GitHub's former boss, a Cretan mountain village teaching voice AI its dialect, a Tokyo dance team writing its own stage music and four artists opening a free show in Los Angeles. Four real, unlikely wins from this week.
+Hook: A development bank, NHS notes and a new online platform where AI took the waiting out this week.
+What happened: A development bank answering farmers' questions with an AI adviser, NHS clinicians finishing assessments 55% faster with AI notes, and a games platform where 230 titles shipped before launch day. Three real stories of AI taking the waiting out of a service, with a fourth to find.
 Format: Good-news carousel, 6 cards, 4:5
-Aim: humour
-Funny line: The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.
-- GitHub's former boss hired a 14-year-old who builds with AI.
-- A Cretan village taught voice AI its dialect in 100 hours.
-- A Tokyo dance team made its own stage music with AI.
-- Four artists from an AI residency opened a free LA show.
-Source: Each story's own source https://www.businessinsider.com/thomas-dohmke-entire-14-year-old-ai-intern-github-coding-2026-12
+Aim: interest
+Funny line: The paperwork took 112 minutes less, which is roughly one NHS car park queue.
+- Ghana's development bank pushes farmers' adoption of its AI adviser.
+- NHS clinicians finish assessments 55% faster in an AI notes pilot.
+- A hundred game makers shipped 230 games with AI.
+Source: Each story's own source https://decrypt.co/384352/the-sandbox-studio-launches-enabling-creators-to-turn-prototypes-into-published-monetizable-multiplayer-games
 
 Score: scale, fun_produce, uplift

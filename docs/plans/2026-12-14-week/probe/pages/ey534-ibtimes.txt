@@ -1,0 +1,21 @@
+Source: https://www.ibtimes.com/ey-survey-ai-agent-incidents-shutdown-capabilities-3810479
+Fetched 2026-12-06 with WebFetch. The tool would not return the full article; what follows is the text it returned, as fetched (summary and verbatim excerpts).
+
+Headline: "AI Agents Can Do Many Things, But Who's In Control? 99% Of Organizations Using Them Report Incidents Or Near Misses."
+Byline: Merin Rebecca Thomas
+Published: 12/04/26, 6:24 AM EST
+
+Verbatim excerpts returned:
+"Practically all organizations that use AI agents experienced at least one incident or near miss over the past 12 months"
+"The survey did not measure the severity of those incidents, and the 99% figure includes mistakes that were intercepted before causing harm."
+"Only 6% of the organizations surveyed had systems that combined real-time monitoring" (sentence continues with early detection and stopping procedures)
+"The adoption is actually moving faster than the confidence," (Joe Depa, EY's global chief innovation officer, to Axios)
+"less than half of CEOs say their organizations can immediately shut down an AI agent if something goes wrong." (subheadline)
+"Yet only 46% of CEOs said their organizations could immediately stop an AI agent" (continues with a comparison to 67% of other senior executives)
+"Some 53% of respondents reported incidents involving potential consequences for their businesses or stakeholders, including data exposure, privacy issues and incorrect actions that were not stopped in time."
+"Another 22% use them to submit regulatory filings, 21% to initiate financial transactions and 19% to sign contracts."
+"The study surveyed 1,754 senior business executives and government officials across 25 countries and 17 sectors."
+"Among organizations with those safeguards, 64% reported time or cost savings from AI agents," (continues: versus 39% without)
+"EY cautioned, however, that the findings establish an association rather than a direct causal relationship."
+
+Tool note: "The article gives no stated cause for the incidents."

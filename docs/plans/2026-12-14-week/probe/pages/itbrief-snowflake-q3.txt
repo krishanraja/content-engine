@@ -1,0 +1,293 @@
+Snowflake raises outlook as AI products drive growth
+
+ IT Brief UK - Technology news for CIOs & IT decision-makers
+
+ United Kingdom
+
+ Powered By
+
+ Guides
+
+ Artificial Intelligence
+ Digital Transformation
+ Disaster Recovery
+ Hybrid & Remote Work
+
+ ERP
+
+ GenAI
+
+ AI
+
+ Snowflake raises outlook as AI products drive growth
+
+ Thu, 3rd Dec 2026
+
+ JOSEPH GABRIEL LAGONSIN
+
+ News Editor
+
+ Snowflake reported third-quarter fiscal 2027 revenue of USD $1.74 billion, including USD $1.68 billion in product revenue.
+
+Total revenue rose 43% year on year, while product revenue increased 45%.
+
+Net revenue retention was 129%, and remaining performance obligations totalled USD $9.57 billion, up 21% from a year earlier. Snowflake also reported 906 customers with trailing 12-month product revenue above USD $1 million, up 32%, and 841 Forbes Global 2000 customers.
+
+On a GAAP basis, Snowflake posted an operating loss of USD $224.5 million, equal to a negative operating margin of 12.9%. On a non-GAAP basis, operating income was USD $288.2 million, or a 16.6% margin.
+
+GAAP product gross profit was USD $1.16 billion, representing a 69.2% margin. Non-GAAP product gross profit was USD $1.22 billion, with a 72.6% margin.
+
+Cash generation lagged profit metrics. Net cash provided by operating activities was USD $170.1 million, free cash flow was USD $165.8 million, and adjusted free cash flow was USD $181.8 million.
+
+Chief Executive Officer Sridhar Ramaswamy highlighted customer expansion and growing uptake of the group's artificial intelligence products.
+
+"Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year-over-year to $1.68 billion, up from 29% a year ago," said Sridhar Ramaswamy, Chief Executive Officer of Snowflake. "Enterprises know their AI is only as good as their data, and they're betting on Snowflake as their foundation. We're landing new customers, ramping them faster, and expanding relationships with our existing customers. Our first-party AI products, CoCo and CoWork, are bringing entirely new users and workloads to the Snowflake platform, with CoWork now in over 8,500 accounts. The AI flywheel for the data platform is strong, and CoWork opens up big new opportunities to directly engage with business users and the applications that they need."
+
+AI and partnerships
+
+CoWork expanded to more than 8,500 accounts, adding more than 2,700 during the quarter based on an average of the final four weeks of the period. Snowflake named AMC Global Media and Chipotle among customers using its AI products across their operations.
+
+Snowflake also highlighted several partnership developments, including an expanded collaboration with Microsoft involving a multi-billion-dollar commitment in Azure spend over about five years, more than USD $3 billion in annual AWS Marketplace transactions with lifetime total contract value above USD $8.6 billion, and an arrangement for Oracle to offer Snowflake as a first-party service on OCI.
+
+Product development remained a focus year to date. Snowflake launched more than 480 products or features to general availability in the first three quarters of fiscal 2027, up 32% year on year, including Postgres Data Mirroring and Snowflake App Runtime.
+
+Outlook raised
+
+For the fourth quarter, Snowflake forecast product revenue of between USD $1.719 billion and USD $1.724 billion, implying year-on-year growth of 40% to 41%. It expects a non-GAAP operating margin of 15.5%.
+
+For the full year, Snowflake raised its product revenue guidance to USD $6.232 billion, representing 39% growth, from earlier guidance of USD $6.07 billion, or 36% growth. It also raised its full-year non-GAAP operating margin forecast to 15.0% from 14.5%.
+
+Debt moves
+
+During the quarter, Snowflake completed a private offering of convertible senior notes due 2029 and 2031 with an aggregate principal of USD $4.3 billion. Net proceeds totalled USD $4.24 billion after USD $55.2 million in debt issuance costs.
+
+It used part of the proceeds to fund USD $439.6 million of capped call transactions tied to the notes and to repurchase USD $261.8 million in aggregate principal of 2027 notes for USD $548.4 million.
+
+Customer figures pointed to continued expansion among large users. A record 78 customers crossed USD $1 million in trailing 12-month product revenue during the quarter, bringing the total to 906.
+
+ Explore with AI
+
+ ChatGPT
+
+ Key takeaways
+
+ Explain why it matters
+
+ Create action plan
+
+ Future watch
+
+ Claude
+
+ Key takeaways
+
+ Explain why it matters
+
+ Create action plan
+
+ Future watch
+
+ Perplexity
+
+ Key takeaways
+
+ Explain why it matters
+
+ Create action plan
+
+ Future watch
+
+ Grok
+
+ Key takeaways
+
+ Explain why it matters
+
+ Create action plan
+
+ Future watch
+
+ Share
+
+ Share
+
+ Add us as a preferred source on Google
+
+ Image: Sridar Ramaswamy
+
+ Related stories
+
+ Disseqt AI raises USD $8 million to expand governance
+
+ AvePoint launches platform for AI governance & cost
+
+ Snowflake deepens Microsoft Azure pact with USD $ billion
+
+ Akamai launches agent security for enterprise AI tools
+
+ AWS adds AI productivity tools to Quick workplace assistant
+
+ Top stories
+
+ You've Invested in Security Technology. What About Human Risk?
+
+ Consolidation Is Coming. Don't Let Your Customer Data Get Locked In
+
+ Five Demand Gen Predictions for 2027, When the Buyer's AI Shows Up First
+
+ NSA urges firms to adopt post-quantum cryptography
+
+ Google Cloud launches deferred Gemini tier for AI tasks
+
+ 61 specialist sites.
+
+ 8 regions. One network.
+
+ 809,346
+
+ Published stories
+
+ 8
+
+ UK sites
+
+ Human
+
+ POWERED
+
+ 21st
+
+ year of business
+
+ Get the latest from
+
+ IT Brief UK
+
+ Subscribe
+
+ Follow us on
+
+ LinkedIn
+
+ Follow us on
+
+ X
+
+ UK
+
+ FinTech
+
+ Technology news for CFOs & financial decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Industry
+
+ Industry insider news for technology resellers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ MarTech
+
+ Technology news for CMOs & marketing decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Infrastructure
+
+ Specialist news for cloud & data centre decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Commerce
+
+ Technology news for digital commerce decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Enterprise
+
+ Technology news for CIOs & IT decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Cybersecurity
+
+ Technology news for CISOs & cybersecurity decision-makers
+
+ Visit
+
+ Media kit
+
+ UK
+
+ Telecomms
+
+ Telecommunications news for ICT decision-makers
+
+ Visit
+
+ Media kit
+
+ Explore other regions
+
+ Asia
+
+ Australia
+
+ Canada
+
+ India
+
+ Ireland
+
+ New Zealand
+
+ United States
+
+ Brand guidelines
+
+ Contact us
+
+ Editorial calendar
+
+ Editorial standards
+
+ FAQs
+
+ Media kit
+
+ Our team
+
+ Our terms
+
+ YouTube
+
+ RSS
+
+ © 2026 TechDay, All rights reserved.
+ Hosted on Plan B's Cloud Services. DMARC protection by PowerDMARC.

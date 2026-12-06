@@ -1,0 +1,326 @@
+Pangram raises $50 million from Andreessen Horowitz
+menu
+search
+Search Stories & Topic
+search
+Technology
+Business
+Startups
+Science
+Analysis
+More
+Tools
+search
+Search Stories & Topic
+Pangram raises $50 million from Andreessen Horowitz as doubts trail its detector
+3 Dec 2026, 8:18 PM UTC
+6
+Sources
+6
+Sources
+[
+1
+]
+The Next Web
+AI detector Pangram raises $50M from a16z, months after a $9M round
+The New York startup, whose tools Substack uses, wants to spot AI in text, images and video.
+AI-detection startup Pangram has raised a $50M Series A led by Andreessen Horowitz, with FirstMark, Menlo Ventures, ScOp and Haystack. Silicon Republic reports a $250M valuation, up from about $50M in
+[
+2
+]
+VentureBeat
+Pangram Raises $50 Million Series A Led by Andreessen Horowitz
+Pangram is expanding its work with enterprise organizations, helping teams identify AI-generated content across their workflows.
+NEW YORK--(BUSINESS WIRE)--December 3, 2026--
+Pangram, the AI research lab known for its industry-leading text, image, and video AI detectors, announced a $50 million
+[
+3
+]
+Quartz
+Pangram raised $50 million in Series A led by Andreessen Horowitz
+The startup, which detects AI-generated text, images and video, plans to use the money to expand its detection tools
+Pangram Labs raised $50 million in a Series A round led by Andreessen Horowitz, Pangram said on Thursday. Menlo Ventures, Haystack, ScOp, Script Capital and Cadenza also
+[
+4
+]
+Silicon Republic
+AI detection start-up Pangram raises $50m in round led by A16z
+Pangram was founded in New York in 2023 by Max Spero and Bradley Emi, who first met in their freshman year dorm at Stanford University.
+AI detection start-up Pangram Labs has raised $50m at valuation of $250m in a Series A round led by prominent tech VC firm Andreessen Horowitz (A16z).
+The round
+[
+5
+]
+PYMNTS
+Pangram Raises $50 Million to Spot AI-Generated Text, Images and Video
+Pangram's AI detectors are used by businesses, academic institutions, content moderators, journalists, media and consumers to apply their policies on acceptable AI use, bring transparency to user-generated content, detect AI content farms and evaluate submissions for AI use, according to the
+[
+6
+]
+Investing.com
+Andreessen Horowitz leads $50M Series A for AI detection startup Pangram - Bloomberg By Investing.com
+Investing.com - Pangram Labs Inc., a startup specializing in artificial intelligence content detection technology, has raised $50 million in a Series A funding round led by venture capital firm Andreessen Horowitz, according to Bloomberg.
+The company did not disclose its current valuation
+Share
+Share
+Linkedin
+Twitter
+Facebook
+Whatsapp
+Copy Link
+Pangram Labs, a New York startup that builds tools for spotting AI-generated text, images and video, has raised a $50 million Series A with Andreessen Horowitz leading it, announced December 3
+6
+6
+. The round is a reversal for the venture firm, which passed on the company back when it was named Checkfor.ai and now treats that decision as a mistake.
+Source:
+Quartz
+The round
+Silicon Republic reported the round values Pangram at $250 million, up from about $50 million at its July seed round, though the company declined to confirm the figure
+4
+4
+. FirstMark, Menlo Ventures, Haystack and ScOp Venture Capital also participated
+2
+2
+.
+Partner Olivia Moore said the firm's earlier pass, made when the startup was too early, was "a mistake that I got to correct this year"
+6
+6
+. The company said the funding would speed up its research timeline and pay for more advanced detection models across text, images and now video
+2
+2
+. In a blog post, Spero said the company intends to "push the frontier of AI detection for text, images, and now video"
+4
+4
+.
+Spero cofounded Pangram in 2023 with Bradley Emi; the two met as freshmen at Stanford, and Spero previously did machine learning work at Google, Two Sigma, Yelp and Nuro
+4
+4
+.
+The accuracy bet
+The company pitches precision. It claims a false positive rate of roughly 1 in 10,000 for texts over 50 words; per The Next Web, that figure has not been independently checked
+1
+1
+. Spero said the software is deliberately trained to treat false positives as ten times worse than misses, which "goes a long way in teaching the Pangram model to be conservative"
+6
+6
+. The company also claims its analysis can separate fully AI-generated writing from text a human wrote and then polished with AI
+5
+5
+.
+Source:
+PYMNTS
+The misfires are documented too. In August, the tool flagged a Berkeley professor's op-ed as partly AI-generated when she said she had used AI only to edit it
+1
+1
+. In at least two other cases, people ran the tool to claim journalists had used AI, and Pangram acknowledged the error was on its end
+3
+3
+. Anyone with an email address gets 20 free checks a day, and Quartz calls it one of the most popular detectors of its type
+3
+3
+; critics have questioned what happens when AI detectors are deployed at enormous scale.
+Related Stories
+Pangram Raises $9M to Combat AI-Generated Content Flooding the Internet with Advanced Detection
+Former Tesla and Google Engineers Secure $4 Million for AI Text Detection Startup Pangram
+Pangram Launches AI Detection Tools for Images and Videos With 99% Accuracy Claims
+AegisAI raises $36M to fight AI-driven spear phishing with autonomous agents
+The market it sells into
+Per Bloomberg's reporting, educators and employers are adopting AI detection in growing numbers even as doubts about the tools' reliability have risen
+3
+3
+. Pangram positions itself against competitors on precision
+3
+3
+. Per The Next Web's reporting, Substack added the detector in July to flag possible AI involvement in newsletters, and NewsGuard uses it to spot AI content farms in real time
+1
+1
+. In July, Pangram's own analysis put more than 40% of long LinkedIn posts (those over 250 words) down as fully AI-generated
+5
+5
+. LinkedIn's chief product officer Hari Srinivasan wrote that month that "AI slop is a top priority for all of us"
+5
+5
+.
+Source:
+Silicon Republic
+Pew Research Center ran an open version of Pangram's detector in an estimate that put signs of AI authorship on 10% of the web
+1
+1
+.
+References
+Summarized by
+Navi
+[
+1
+]
+The Next Web
+|
+AI detector Pangram raises $50M from a16z, months after a $9M round
+[
+2
+]
+VentureBeat
+|
+Pangram Raises $50 Million Series A Led by Andreessen Horowitz
+[
+3
+]
+Quartz
+|
+Pangram raised $50 million in Series A led by Andreessen Horowitz
+[
+4
+]
+Silicon Republic
+|
+AI detection start-up Pangram raises $50m in round led by A16z
+[
+5
+]
+PYMNTS
+|
+Pangram Raises $50 Million to Spot AI-Generated Text, Images and Video
+Related Stories
+Pangram Raises $9M to Combat AI-Generated Content Flooding the Internet with Advanced Detection
+29 Jul 2026
+•
+Technology
+Former Tesla and Google Engineers Secure $4 Million for AI Text Detection Startup Pangram
+25 Jun 2025
+•
+Startups
+Pangram Launches AI Detection Tools for Images and Videos With 99% Accuracy Claims
+05 Nov 2026
+•
+Technology
+Recent Highlights
+1
+Under oath, Huang says computers with Nvidia chips are being smuggled
+Policy and Regulation
+2
+Nvidia CEO said 'I do not recall' 138 times. Congress just released the transcript.
+Policy and Regulation
+3
+Reviewers say Anthropic's encryption finding is real but unusable
+Technology
+Recent Highlights
+1
+Under oath, Huang says computers with Nvidia chips are being smuggled
+2
+Nvidia CEO said 'I do not recall' 138 times. Congress just released the transcript.
+3
+Reviewers say Anthropic's encryption finding is real but unusable
+Today's Top Stories
+OpenAI and Anthropic say their AI found weaknesses in internet encryption
+OpenAI and Anthropic confirmed their AI models found weaknesses in internet cryptography. Both labs are accelerating their move to post-quantum encryption, but neither will name the affected algorithms.
+22 Sources
+Technology
+15 hrs ago
+MI6 chief warns the AI peril is real and calls for testing models before release
+Britain's spy chief warned AI's peril is real in a rare Doha speech. Metreweli demanded pre-release testing, China hotlines and a Group of 20 AI agreement.
+20 Sources
+Policy and Regulation
+23 hrs ago
+Jensen Huang said "it never crossed my mind" she was a spy. Congress saw it differently.
+The House has released Jensen Huang's closed-door testimony about his affair with a woman US officials link to Chinese intelligence. The transcript shows a CEO defending the relationship as strictly personal, and committee chairs who do not believe him.
+3 Sources
+Policy and Regulation
+23 hrs ago
+Bill Gates warns AI breaks every analogy, and even he is pumping the brakes
+Bill Gates says AI is unlike PCs, the internet or railroads and warns US and Chinese companies are crossing dangerous thresholds. He wants models hosted on monitored platforms instead.
+2 Sources
+Policy and Regulation
+23 hrs ago
+Organisation
+arrow_forward
+OpenAI
+Google
+Anthropic
+Microsoft
+Meta
+Nvidia
+Apple
+People
+arrow_forward
+Sam Altman
+Jensen Huang
+Elon Musk
+Sundar Pichai
+Satya Nadella
+Mark zuckerberg
+Dario Amodei
+Product
+arrow_forward
+ChatGPT
+Gemini
+Claude
+Copilot
+Grok
+DeepSeek
+Android
+LLM Model
+arrow_forward
+GPT
+Claude
+Gemini
+Llama
+Grok
+DeepSeek
+NanoBanana
+Event
+arrow_forward
+Google I/O
+WWDC
+Microsoft Build
+NVIDIA GTC
+MWC
+NeurIPS
+CES
+Concept
+arrow_forward
+Agentic AI
+LLMs
+AGI
+AI safety
+RAG
+Vibe Coding
+AI regulation
+Industry
+arrow_forward
+FinTech
+Robotics
+Cybersecurity
+Gaming
+Legal
+Media
+AI learning
+Geo
+arrow_forward
+United States
+China
+Europe
+India
+United Kingdom
+Japan
+Middle East
+Don’t drown in AI news. We cut through the noise - filtering, ranking and summarizing the most important AI news, breakthroughs and research daily. Follow topics that matter to you and stay ahead.
+Explore
+Top Stories
+Podcasts
+Newsletter
+Blog
+Archives
+About us
+News Categories
+Technology
+Business
+Policy
+Startups
+Health
+Science
+Entertainment
+© 2026 TheOutpost.AI All rights reserved
+Terms
+Privacy
+Content
+Contact Us

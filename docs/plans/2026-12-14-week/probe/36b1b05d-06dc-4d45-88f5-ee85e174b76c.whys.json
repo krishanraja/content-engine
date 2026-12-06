@@ -1,0 +1,84 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why do most of the most-liked open models on Hugging Face now come from Chinese labs?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does the report say most of the most-liked open models are now Chinese?",
+   "answer": "Because, counted by Hugging Face likes, releases from Qwen, Kimi and DeepSeek gathered likes faster than anything before them. Qwen3.8-27B passed 13,000 likes in its first month and is now the most-liked model on the Hub, while US models moved in and out of the top.",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+     "domain": "huggingface.co",
+     "date": "2026-11-30",
+     "quote": "Geographically, in 2026 the most liked models quickly became majority models developed in China. U.S. models fluctuated in and out of top popularity."
+    },
+    {
+     "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+     "domain": "huggingface.co",
+     "date": "2026-11-30",
+     "quote": "the now-most-liked model on Hugging Face, Qwen 3.8 27B, released in August 2026, reached almost 19k likes in less than three months."
+    },
+    {
+     "url": "https://fourweekmba.com/ai-hugging-face-hub-tops-3-million-models-up-50-since-2025/",
+     "domain": "fourweekmba.com",
+     "date": "2026-12-01",
+     "quote": "The majority of the most-liked open models now come from labs based in China, among them Qwen, Kimi and DeepSeek, Hugging Face said. Qwen’s Qwen3.8-27B earned more than 13,000 likes in its first month, the fastest uptake of any release, and passed 18,000 within three months."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Likes are Hugging Face's own platform measure, and FourWeekMBA notes it has not audited them: \"The counts are Hugging Face’s own measures of its platform; we have not audited them.\" On all-time downloads, the report names Western models (NVIDIA's Nemotron 3.5 Lightning at 2.44M) as leaders among Western releases, and Thinking Machines' Inkling-2-Mini reached 17th most liked. The derivative count also differs: the report now says over 180k Qwen derivatives, FourWeekMBA says over 170,000."
+   },
+   "mechanism_type": "platform metric (likes as the popularity measure)",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did builders take up these open models so quickly?",
+   "answer": "The report places the rise beside two facts: leading open models score close to proprietary ones on coding and agent tasks, and they cost far less to run. On DeepSWE, GLM-5.3 and Kimi K3 solve 69% of tasks against Claude Fable 5's 70%, with GLM-5.3 at $3.99 a task against $13.41. The report never states this caused the likes.",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+     "domain": "huggingface.co",
+     "date": "2026-11-30",
+     "quote": "Independent software engineering evaluations show similar competitiveness: on DeepSWE’s September leaderboard, which uses the same mini-swe-agent harness across models, GLM-5.3 and Kimi K3 both resolve 69% of tasks, compared with Fable 5’s 70% and the leaders’ 74%."
+    },
+    {
+     "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+     "domain": "huggingface.co",
+     "date": "2026-11-30",
+     "quote": "Here, the cost advantage also holds at the task level: GLM-5.3 averages $3.99 per task against Fable 5’s $13.41, roughly 70% less for a one-percentage-point difference in completion rate."
+    },
+    {
+     "url": "https://fourweekmba.com/ai-hugging-face-hub-tops-3-million-models-up-50-since-2025/",
+     "domain": "fourweekmba.com",
+     "date": "2026-12-01",
+     "quote": "GLM-5.3 averages $3.99 per task against Fable 5’s $13.41, roughly 70% less."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The gap is wide in scientific work: \"At launch, the strongest models with released weights, DeepSeek V4.1 Flash 1017 and GLM-5.3, scored 32 overall against Claude Opus 5.5’s 58.\" FourWeekMBA adds that the benchmark and price comparisons \"use different harnesses and dates, so they are snapshots, not settled rankings.\" The report also credits the speed of likes to \"increasing numbers of builders\", not to price alone."
+   },
+   "mechanism_type": "price and capability (cost per task at near-equal benchmark scores)",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why are these open models so much cheaper to run than the proprietary frontier?",
+   "answer": "Nothing read answers this. Both sources give the listed prices and per-task costs but say nothing about the labs' training spend, hardware, subsidies or pricing choices behind them.",
+   "evidence": [],
+   "strength": "open",
+   "counter": {
+    "text": "none found; scope: the Hugging Face report body and the FourWeekMBA article. The report's hardware section says roughly half of top models do not disclose training hardware, so it does not cover cost."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The headline rests on Hugging Face's own like counts, which two sites report the same way. Beside it the report sets near-equal coding scores at roughly a third of the cost per task, but never says that is why Chinese models drew the likes, and neither source explains where the lower price comes from.",
+  "open_question": "If open models from Chinese labs now do most coding tasks for about a third of the price, what is a business paying the extra for when it chooses the proprietary model?"
+ }
+}

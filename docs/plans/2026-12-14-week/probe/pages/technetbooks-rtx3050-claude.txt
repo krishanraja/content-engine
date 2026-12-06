@@ -1,0 +1,241 @@
+Overclocker Unlocks Hidden RTX 3050 Power Limit Using Claude AI | Technetbook
+
+Navigation menu
+
+Technetbook | The Tech Experts
+
+Search
+
+Mode
+
+Home
+
+Categories
+
+News & Events
+
+News
+
+Tech
+
+CES
+
+Computex
+
+MWC
+
+GDC
+
+Leaks-Rumors
+
+Reviews
+
+Tech Reviews
+
+Games Reviews
+
+Gaming
+
+Gaming News
+
+Games Reviews
+
+Game Guide
+
+Gaming Showcase
+
+Hardware & PCs
+
+Hardware News
+
+Desktop-Pc
+
+Laptops
+
+MiniPc
+
+CPUs
+
+Monitors
+
+Consoles
+
+Handhelds
+
+Benchmarks
+
+Mobile & Gadgets
+
+Smartphone
+
+Smartwatch
+
+Tablets
+
+Gadgets
+
+Software & Security
+
+Software
+
+Security
+
+Fix-issues
+
+Tech Specs
+
+Tech Specs - GPUs
+
+Tech Specs - Laptops
+
+Tech Specs - Smartphone
+
+Tech Specs - Smartwatch
+
+Tech Specs - Tablets
+
+Entertainment & More
+
+Charts
+
+Deals
+
+Magazine
+
+Entertainment
+
+Cars
+
+Contact
+
+Privacy Policy
+
+More...
+
+RSS
+
+Subscribe to Newsletter
+
+Navigation menu
+
+ Advertise
+
+Terms
+
+News
+
+Reviews
+
+Smartphone
+
+Gadgets
+
+MiniPc
+
+Laptops
+
+Handhelds
+
+Gaming
+
+Games Reviews
+
+Cars
+
+Deals
+
+Home
+
+Benchmarks
+
+Hardware
+
+Overclocker Unlocks Hidden RTX 3050 Power Limit Using Claude AI
+
+mgtid
+
+Share
+
+Using Claude AI, overclocker SkatterBencher has recently discovered and managed to circumvent a concealed VBIOS power limit on the NVIDIA RTX 3050. The custom code modification prevents clock speed down throttling during intensive stress tests and leads to significantly higher FurMark scores. However, this extreme mod is exclusive for shunt modified cards, but he intends to try something similar on a RTX 5050 in the near future.
+
+Years ago SkatterBencher spotted odd behaviour on his RTX 3050, as the card throttled down during FurMark tests despite being shunt modded. He shares in a recent video how he used Claude AI to identify the problem. Embedded in the VBIOS for the 30 series is a hidden hardware power limit set at 37.5W.
+
+SkatterBencher tasked Claude AI with creating a bespoke utility that could locate and modify the power limit embedded within the VBIOS. Simply raising the power ceiling from 37.5W up to 50W immediately eliminated the throttling issue. In the shunt modified RTX 3050, core clock speeds maintained their default, higher thresholds throughout a sustained load. Average clocks increased from nearly 1500MHz to almost 2000MHz, while FurMark scores went up from 4408pts to 5197pts.
+
+We wouldn't recommend that your average gamer attempt this VBIOS hack without also having the necessary shunt hardware modifications and extreme cooling in place. Nevertheless, the test proves how AI can be used to unlock the restrictions hardware producers implement deep within their firmwares. SkatterBencher added that he might buy an RTX 5050 next and try to unlock it using AI code parsing.
+
+About the author
+
+mgtid
+
+Owner of Technetbook | 10+ Years of Expertise in Technology | Seasoned Writer, Designer, and Programmer | Specialist in In-Depth Tech Reviews and Industry Insights | Passionate about Driving Innovation and Educating the Tech Community
+Technetbook
+
+Explore all posts in Benchmarks
+
+Explore all posts in Hardware
+
+Share to other apps
+
+Join the conversation
+
+Close
+
+Newsletter Subscription
+
+ Add as a preferred source on Google
+
+Most Popular
+
+GTA VI Claims Over 40% of Console Playtime and Boosts GTA V on Steam
+
+Windows 11 December Update Introduces New Security Settings and Taskbar Improvements
+
+The Game Awards Opens Public Voting for Players' Voice Category
+
+Fujifilm Launches X T6 Camera and Lighter XF 50 to 140mm F2.8 II Lens
+
+CapivaOS Turns Android 17 into a Desktop System with Linux App Support
+
+Gigabyte Addresses Reports of Banned NVIDIA GB300 Servers in China
+
+TSMC Move Toward Square CoPoS Panels Sparks Material and Equipment Overhaul
+
+HMD Rise Launches in India with Indus AI Assistan
+
+Technetbook
+
+Welcome to Technetbook, your premier destination for Tech
+
+Company
+
+Linkedin
+
+Website & Rules
+
+ Contact Us
+
+Terms & Conditions
+
+Privacy Policy & Cookies
+
+Editorial Guidelines
+
+Scoring Policy
+
+How Technetbook Tests Products & Games
+
+Advertise
+
+Advertise With US
+
+Unbiased Reporting
+
+Critic Profiles
+
+Steam Curator
+
+©
+ ‧ Technetbook | The Tech Experts
+
+ ‧ All rights reserved.

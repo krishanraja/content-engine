@@ -1,0 +1,152 @@
+Andreessen Horowitz leads $50M Series A for AI detector Pangram | Dealroom News
+
+ Product
+ Reports
+ Resources
+ Pricing
+
+ Login
+ Book a demoDemo
+
+News › Andreessen Horowitz leads $50M Series A for AI detector Pang…
+
+Fundraise
+Dec 3, 2026, 12:34 UTC
+
+Andreessen Horowitz leads $50M Series A for AI detector Pangram
+
+What's the deal? Pangram Labs, a Brooklyn startup that builds AI content detection tools, has raised $50 million in a Series A led by Andreessen Horowitz. The company did not disclose its valuation.
+Why now? The round arrives just months after a $9 million seed led by Menlo Ventures' Anthology Fund in July — an unusually rapid step-up for a company Bloomberg reported was valued at $50 million at that time.
+Andreessen Horowitz had previously passed on the company, then called Checkfor.ai, because it was so early. That was "a mistake that I got to correct this year," partner Olivia Moore said.
+What's the endgame? Founded in 2023, Pangram detects human writing, AI-generated text, and hybrid work, and marks specific passages rather than returning a single verdict. It has secured integrations with Substack, Quora, and Google Classroom, and in July expanded beyond text into AI-generated images.
+By the numbers: The raise ranks near the top for its category — above roughly 97% of all-time Series A security rounds in the US, across a sample of 1,666 deals.
+What could go wrong? The technology remains contentious. Recent research and institutional decisions have flagged concerns about inconsistent results and false positives, especially when detectors inform high-stakes academic judgments — a risk sharpest when a score becomes the basis for punishment or a public accusation.
+The signal: As AI-generated content floods the internet, publishers, schools, and platforms want tools to assess it — and investors are betting heavily on that demand. The financing is a wager on the market, not proof that the reliability problem is solved.
+Read more: news.bloomberglaw.com
+Image credit: Pangram Labs
+
+Knowledge graph
+
+Companies and investors this story names, and Dealroom research on the same subject.
+
+In this story
+Pangram Labs$63M raised·Signal 85→Andreessen HorowitzPower Law #5→BloombergSignal 50→Substack$200M raised·Signal 96→Quora$361M raised·Signal 55→
+
+Go deeper
+
+AI Trust & Safety Map (AI Circle)
+AI Circle's Trust & Safety Map charts 88 companies across five categories: content moderation and review, red…
+
+Trustworthy AI Market Map
+A living map of companies building trust into the AI stack, organized by layer: identity & authentication, da…
+
+ Deal multiples →
+ EV/revenue on comparable rounds, by sector, region and year.
+
+Intelligence for tech ecosystems
+
+Want direct live access?
+
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+
+Explore Platform
+
+ Premium Access
+ Source deals, spot trends, measure an ecosystem.
+
+ API
+ The same graph, inside your own systems.
+
+ MCP server
+ Dealroom in Claude, Cursor and VS Code.
+
+Live
+
+defence tech · Europe
+
+HQ EuropeSeries A+
+
+ H
+ Helsing
+ Munich
+ 95
+
+ Q
+ Quantum Systems
+ Munich
+ 91
+
+ T
+ Tekever
+ Lisbon
+ 88
+
+2,431 companiesExport CSV ↓
+
+just founded · AI agents
+
+Founded <30dHas team
+
+ S
+ Stealth
+ ex-DeepMind
+ Day 6
+
+ S
+ Stealth
+ ex-Stripe
+ Day 11
+
+ S
+ Stealth
+ ex-Revolut
+ Day 19
+
+184 this weekSet alert ⚡
+
+climate tech · Series B+
+
+Stage B+Europe
+
+ 1
+ 1KOMMA5°
+ Hamburg
+ 93
+
+ E
+ Enpal
+ Berlin
+ 90
+
+ A
+ Aira
+ Stockholm
+ 87
+
+1,908 companiesExport CSV ↓
+
+More top stories
+
+6h ago
+Chart of the day: Defence is now 7.6% of European venture funding
+
+Yesterday
+Covenant raises $500M Series C to mass-produce Anthem missile
+
+Yesterday
+Anthropic to join Nasdaq-100, triggering up to $12B in buying
+
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy.
+
+ Strictly necessary
+Security and remembering your choice. Always on.
+ Analytics
+Google Analytics, to see how the site is used.
+ Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+
+Save choices
+
+ Reject all
+ Choose
+ Accept all

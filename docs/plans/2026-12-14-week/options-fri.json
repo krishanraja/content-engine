@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-14",
+ "series": "mind_the_gap",
+ "options": [
+  {
+   "id": "9df89d58-facc-4a0c-b22e-ea92131144fd",
+   "rank": 1,
+   "pitch": "Wildcard: Why did Bona Film Group's fully AI-made film cost more than RMB10 million and earn back less than a fifth of it? Bona Film Group spent more than RMB10 million and two years with nearly 100 people making Sanxingdui: Future Past, China's first fully AI-generated feature, and five weeks after it opened on more than 10,000 screenings it had taken about RMB1.88 million.",
+   "why_now": "Box office to 24 Nov 2026 (Xenospectrum, 28 Nov 2026); Magica, 26 Oct 2026; Digital Trends, 27 Oct 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "eebc70b6-1a47-4643-96c0-535d31c03aa9",
+   "rank": 2,
+   "pitch": "When a vendor says its AI did three months of work in two days, what did the customer say? OpenAI's customer story says one Sierra engineer used Codex to rebuild the permissions of Sierra's internal AI platform in two days instead of a quarter, while Sierra's own post that week says agent permissions are one of the hardest problems it has hit and it still does not know their final shape.",
+   "why_now": "OpenAI customer story, 4 Dec 2026; Sierra blog, 3 Dec 2026; Pivot News, 5 Dec 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}
