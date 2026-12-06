@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
 - The standards check-in of 2026-12-05 grouped the new floor standards; config/floor-groups.json holds 119 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-05)
 - `read_ai_trends` (scripts/post-pack/trend_tie.py) now calls Control Center's read-only `GET /api/trends/content-engine` on ENGINE_OPERATOR_TOKEN and keeps momentum and counts only through `ai_trends_counts`. No key, a refusal or an unreachable route answers not_read with the reason; a growth engine's directive is never fetched. The route ships in control-center #1084. (2026-12-04)
 - The mandate migration 20270101090200_mandate_beat_reader is applied (Krish's yes, 4 Dec): the THE BEAT clause of follow_the_money, under_the_hood and mind_the_gap names business leaders broadly and no longer bans governance, regulation, security or data breaches; each row still holds one THE BEAT clause and nothing else in the mandates changed. Every migration of the curation mix is now live. docs/NORTH_STAR.md now states the business-leaders reader on his word ("Do both", 4 Dec), with the 26 Nov line kept as history. config/beat.json reader.lines_note still says the North Star quotes the old line; it is left for the next change to an engine file, so the blind proof's freeze does not move for a note. (2026-12-04)
@@ -54,11 +55,11 @@ Older lines: `docs/history/2026-12-04-NOW-moved-3.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-05): Krish answers the new items on the standards check-in page.
+- Next (2026-12-06): none for this repo; KrishRepoHygiene (every 2h) keeps the clone current and registered in Codex and Claude.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-11-30): 21 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-11-30.md.
-- North Star check (2026-12-05): holds.
+- North Star check (2026-12-06): holds.
 
 ## Read next
 
