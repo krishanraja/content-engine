@@ -183,7 +183,7 @@ def delivery_problems(video, receipt, target=None):
         if target is not None and report.get('library_path') != target:
             return ['video validation receipt names a different library destination']
         if report.get('kind') == 'social_clip':
-            return social_clip_problems(report, target)
+            return social_clip_problems(report, target) + meme_repeat_problems(report, Path(receipt).parent, target)
         # The bed-shape receipt (config/music-bed.json): a cut whose bed ve or quick-edit did not make and check for
         # these bytes is never delivered (Krish, 2026-11-04: "Just make sure it never happens again.").
         import sys
@@ -245,6 +245,26 @@ def social_clip_problems(report, target=None):
     if not str(words.get('krish_words', '')).strip() or not words.get('where'):
         problems.append('approval carries no words of Krish and where he said them')
     return problems + meme_template_problems(report)
+
+
+def meme_repeat_problems(report, folder, target=None):
+    """The repeat gate's receipt for the meme (python3 scripts/repeat_gate.py --format meme --files <the clip>
+    --receipt <the folder of its validation receipt>/repeat-gate.json): a blocked one always holds it; for a post dated
+    from the gate's start date a missing one, a failed one or one for other bytes holds it too; a flag is printed, never
+    held. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
+    correction traced to his own words; everything else is flagged, never stopped."""
+    import re
+    import sys
+    scripts = str(Path(__file__).resolve().parents[1])
+    if scripts not in sys.path:
+        sys.path.append(scripts)  # after quick-edit's own modules, never ahead of them
+    import repeat_gate
+    day = re.search(r'(\d{4}-\d{2}-\d{2})', str(target or report.get('library_path') or ''))
+    problems, flags = repeat_gate.handoff_problems(Path(folder) / 'repeat-gate.json', [report.get('video_sha256')],
+                                                   need=repeat_gate.binds(day.group(1) if day else None))
+    for flag in flags:
+        print(f'repeat gate flag on the meme (show it on the hand-off): {flag}', file=sys.stderr)
+    return [f'repeat gate: {p}' for p in problems]
 
 
 # A meme template reskin (docs/MEME-STANDARD.md; Krish, 2026-11-17: "lets bring up the production value of the meme to

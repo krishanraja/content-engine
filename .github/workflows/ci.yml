@@ -74,6 +74,10 @@ jobs:
         # Krish, 2026-11-13: "There is no approve button." His replacing Approve and Move to… on a series piece land
         # whole or not at all; a moved piece's old pick no longer holds it; no other writer places anything.
         run: node tests/series-moves-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
+      - name: The repeat gate's tables, on the real migration (service role only, nothing deleted)
+        # Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
+        # correction traced to his own words; everything else is flagged, never stopped.
+        run: node tests/repeat-checks-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
 
   control-plane-sql:
     # The Video Studio control plane's projection CAS, ancestry and race

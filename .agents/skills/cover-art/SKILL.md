@@ -74,7 +74,10 @@ has approved that still in his own words, and generated scenes with no people, t
 4. **Check it yourself:** look at every file at full size, rerun `channel_safe.py`, and confirm no photo edge shows.
    Codex's own report is never proof. Then the antislop PASS/FAIL report (`.agents/skills/antislop/ADAPTER.md` first, then the skills it names) on each file: fix each FAIL no house rule
    overrules.
-5. **Separate critic:** the `thumbnail-critic` agent, given each file's full sha256.
+5. **Repeat gate, then a separate critic:** `python3 scripts/repeat_gate.py --format cover --venture publication
+   --piece <piece> --files <every cover file> --receipt DIR/repeat-gate.json` (beside `covers.json`; post-pack refuses
+   a stopped set, and from 8 Dec 2026 one with no passing receipt). Then the `thumbnail-critic` agent, given each
+   file's full sha256 and `repeat-judge.md` when there is one. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.
 6. **His pick:** send him the options (`SendUserFile`) and record his choice in his own words. Report his words on the
    design to `report_to_taste_engine`.
 

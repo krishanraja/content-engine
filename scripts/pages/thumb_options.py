@@ -527,12 +527,27 @@ def set_problems(out: Path, record: dict) -> list[str]:
     return found
 
 
+REPEAT_FILE = 'repeat-gate.json'
+
+
+def repeat_problems(out: Path, record: dict) -> tuple[list[str], list[str]]:
+    """(problems, flags) of the repeat gate's receipt beside the set (python3 scripts/repeat_gate.py --format thumbnail
+    --files <every option's files> --receipt OUT/repeat-gate.json): a verdict is refused unless it passed on these bytes.
+    Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction
+    traced to his own words; everything else is flagged, never stopped."""
+    if str(ROOT / 'scripts') not in sys.path:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+    import repeat_gate
+    shas = [f['sha256'] for o in record.get('options') or [] for f in o.get('files') or []]
+    return repeat_gate.handoff_problems(Path(out) / REPEAT_FILE, shas, need=True)
+
+
 def verdict_problems(critic: dict, record: dict, out: Path, reviewer: str) -> list[str]:
     """Why the critic's answer cannot be the verdict on this set, or []. It must judge every option on the set exactly
     once, name each option's two files with the sha256 they have now and the set records (a verdict on other bytes is
     refused), answer all seven checks, back every failed check with a block or fix finding, and come from a reader that
-    did not draw the options."""
-    found = set_problems(out, record)
+    did not draw the options. The repeat gate must have passed on the set's files first (repeat_problems)."""
+    found = set_problems(out, record) + repeat_problems(out, record)[0]
     if not isinstance(critic, dict) or not isinstance(critic.get('options'), list):
         return found + ['the critic\'s answer is {"options": [{"id", "files": [{"file", "sha256"}], "checks": {...}, "findings": [...], "blocking"}], "best"}']
     if not line(reviewer, 60) or reviewer.strip().lower() in ('', 'drawer', str(record.get('drawn_by') or '').strip().lower()):
@@ -690,6 +705,18 @@ def show(out: Path) -> str:
 
 # ---------------------------------------------------------------- the self-test (no browser, no network)
 
+def write_repeat_receipt(out: Path, record: dict, rows: list | None = None) -> dict:
+    """The repeat gate on every option's files, with the rows given (none: nothing repeated), its receipt beside the set.
+    For tests and the self-test; a session runs python3 scripts/repeat_gate.py, which reads the live rows."""
+    if str(ROOT / 'scripts') not in sys.path:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+    import repeat_gate
+    files = [Path(out) / f['file'] for o in record['options'] for f in o['files']]
+    receipt = repeat_gate.run_gate('thumbnail', 'publication', record.get('piece_id'), files, rows or [])
+    repeat_gate.write_receipt(receipt, Path(out) / REPEAT_FILE)
+    return receipt
+
+
 def self_test() -> int:
     import tempfile
     from PIL import Image
@@ -764,6 +791,10 @@ def self_test() -> int:
                   'set_sha256': set_digest(options), 'drawn_by': 'Claude Code', 'refused': []}
         (out / OPTIONS_FILE).write_text(json.dumps(record))
         check('a set read back whole has no problems', set_problems(out, record), [])
+        good0 = {'checks': {k: 'pass' for k in CHECKS}, 'findings': [], 'blocking': False}
+        critic0 = {'options': [dict(good0, id=o['id'], files=[{'file': f['file'], 'sha256': f['sha256']} for f in o['files']]) for o in options], 'best': 'a'}
+        check('no repeat gate receipt, no verdict', any('no repeat gate receipt' in p for p in verdict_problems(critic0, record, out, 'thumbnail-critic')), True)
+        write_repeat_receipt(out, record)
         good = {'checks': {k: 'pass' for k in CHECKS}, 'findings': [], 'blocking': False}
         critic = {'options': [dict(good, id=o['id'], files=[{'file': f['file'], 'sha256': f['sha256']} for f in o['files']]) for o in options], 'best': 'a'}
         check('a verdict on the set\'s files passes', verdict_problems(critic, record, out, 'thumbnail-critic'), [])
@@ -851,6 +882,8 @@ def main(argv=None) -> int:
         verdict = write_verdict(out, critic, a.reviewer)
         print(f'{out / VERDICT_FILE}  by {verdict["reviewer"]}: best {verdict["best"] or "none"}'
               + ('; every option blocks: hold the thumbnail with the reason, never ship it below the bar' if verdict['blocking'] else ''))
+        for flag in repeat_problems(out, record)[1]:
+            print(f'repeat gate flag (show it with the options): {flag}')
         return 0
     except (OptionsError, OSError, ValueError) as e:
         print(f'thumb_options: {e}', file=sys.stderr)

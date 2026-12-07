@@ -408,6 +408,27 @@ was read before the work (`docs/learning/README.md`). From 9 Nov 2026 `ve brief`
 and `ve render` refuse a piece whose floor or failures receipt for its maker is
 missing or older than the file now.
 
+**The repeat gate** (Ruling, Krish, 2026-12-07: the repeat gate stops an asset
+only when a deterministic check fails for a correction traced to his own words;
+everything else is flagged, never stopped). Before any asset is handed to him,
+its maker runs `python3 scripts/repeat_gate.py --format <maker> --venture
+publication --piece <id> --files <the files> --receipt <folder>/repeat-gate.json`.
+It reads the latest whole week of taste-engine's `taste_repeat_checks` (the
+corrections he gave twice or more; live from `GET /api/repeat-gate`, else the
+`repeats` section of `config/rejection-floor.json`, else not checked: exit 3 and a flag on the hand-off, never a stop and never a pass of any correction),
+runs each correction's deterministic checks (`config/repeat-checks.json`,
+measures in `scripts/repeat_checks.py`), and writes a receipt bound to each
+file's sha256. A fail for a correction traced to his words (`linked_by`
+`evidence`) stops the asset; a fail linked only by layer is flagged; a
+correction no check settles goes to the format's critic (`repeat-judge.md`) or
+is flagged. It widens the 29 October rule that only his eight nevers may refuse
+on taste, in this one way only. Every hand-off reads the receipt: the carousel
+make route and the manifest draft, the post-pack cover step, the thumbnail
+verdict, `ve status` and `ve file`, the meme delivery check and the edition
+check. A stopped receipt refuses whatever the date; from 8 Dec 2026 a missing
+one refuses too. `npm run check:repeat-gate` lists the repeated corrections
+with no deterministic check.
+
 ## Rules for every agent
 
 - **Krish decides.** Approve, drop, publish, and every choice of taste are

@@ -52,6 +52,10 @@ def main():
         problems.append('floor.py --format short_video shows the test reject with his words')
     if 'Blocking: only his eight nevers' not in text or 'they never block' not in text:
         problems.append('the maker\'s floor says only the eight nevers block, and the standards never do')
+    # Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction
+    # traced to his own words; everything else is flagged, never stopped. The maker's floor names that one widening.
+    if 'the repeat gate' not in text or 'Ruling, Krish, 2026-12-07' not in text:
+        problems.append('the maker\'s floor names the repeat gate, the one widening of what may stop an asset')
     if problems:
         print('floor blocking test FAILED:\n  ' + '\n  '.join(problems))
         return 1

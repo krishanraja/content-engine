@@ -206,6 +206,7 @@ def plan(post, base):
             entries = entries + visual_gate.cover_outputs.pack_entries(base / post['cover_set'], post.get('piece_id'))
         except (ValueError, OSError, KeyError, TypeError) as exc:
             raise PackError(str(exc)) from exc
+        cover_repeat_gate_or_refuse(base / post['cover_set'], folder[:10])
     if not isinstance(entries, list) or not entries:
         raise PackError('"files" must list the files to include')
     planned = []
@@ -349,6 +350,28 @@ SUBSTACK_COVER_FILE = COVER_SET[0][1]
 COVER_ROUTE = ('Make the covers with python scripts/covers/make_covers.py <piece> --out <folder> and name its covers.json '
                'as the post cover_set (config/asset-routes.json); if that script is not on this checkout, the v5 Library '
                'is not on this checkout yet, and no other drawer stands in for it')
+
+
+def cover_repeat_gate_or_refuse(cover_set, day):
+    """The covers' repeat gate receipt (scripts/repeat_gate.py --format cover, written beside covers.json as
+    repeat-gate.json): a blocked one refuses the pack whatever the day; from the gate's start date a missing one, a
+    failed one or one for other bytes refuses too; a flag passes and is said. Ruling (Krish, 2026-12-07): the repeat gate
+    stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is
+    flagged, never stopped."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import repeat_gate
+    from covers import cover_outputs
+    cover_set = Path(cover_set)
+    shas = []
+    for name, _ in cover_outputs.OUTPUTS.values():
+        if (cover_set.parent / name).is_file():
+            shas.append(hashlib.sha256((cover_set.parent / name).read_bytes()).hexdigest())
+    problems, flags = repeat_gate.handoff_problems(cover_set.parent / 'repeat-gate.json', shas, need=repeat_gate.binds(day))
+    if problems:
+        raise PackError('the covers are not handed off: ' + '; '.join(problems) + ' (run python3 scripts/repeat_gate.py '
+                        f'--format cover --files <the cover files> --receipt {cover_set.parent / "repeat-gate.json"})')
+    for flag in flags:
+        warn(f'repeat gate flag on the covers (show it on the hand-off): {flag}')
 
 
 def cover_set_or_refuse(planned):

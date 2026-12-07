@@ -44,13 +44,11 @@ meme rules in `docs/CAROUSEL-STANDARD.md`); it grows as he judges finished memes
     world (`references/reader.md`).
 11. Read `python3 scripts/floor.py --format meme` before the brief; any new rejection he gives goes into the standard
     the same day, so the floor only rises.
+12. Before the hand-off, the repeat gate: `references/repeat-gate.md`.
 
 ## The freedom (expected, not optional)
 
-Meme videos are being upgraded, so experiment on purpose: caption band treatments, timing of the caption against the
-beat, a held final frame for the punchline, a second static from the same joke. Name the experiment in
-one line in the record and the report to Krish; keep the ones he likes by writing them into
-`docs/MEME-STANDARD.md` with his words. Never experiment with a floor line without asking him.
+Read `references/freedom.md` before the brief.
 
 ## Steps
 

@@ -51,6 +51,9 @@ line broken, ask him first; a new device goes to the Library first, never into o
    checks the deck, calls `scripts/library/make_piece.py <piece> --set <set>` and `scripts/covers/make_covers.py`
    by path, checks the drawn slides and writes `carousel-receipt.json`. Absent Library: stop and say "the v5 Library
    is not on this checkout yet"; never another renderer, never a Codex carousel card (`ve card` refuses the kind).
+   It then runs the repeat gate on the slides (`python3 scripts/repeat_gate.py --format carousel`, receipt
+   `repeat-gate.json`): a failed check for a correction he gave twice or more, traced to his words, stops the run; a
+   flag goes on the hand-off; a `repeat-judge.md` beside it goes to the reviewer. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.
 4. Verify: `python3 scripts/carousel_check.py --cards --deck DECK.json <slides>`, the 10/10 judges
    (`scripts/post-pack/judge_assets.py`), a look at every slide at full size and at phone size.
 5. The manifest draft carries the passing receipt (`carousel_receipt`); a carousel that fails is not approvable.

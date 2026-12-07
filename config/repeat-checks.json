@@ -1,0 +1,51 @@
+{
+  "schema": "repeat-checks/1",
+  "about": "The repeat gate's map (scripts/repeat_gate.py, measures in scripts/repeat_checks.py): for each correction Krish gave twice or more (a slug of taste-engine's taste_repeat_checks), the deterministic checks that test an asset for it, the judge route when no check can, and the formats it applies to. Every maker runs the gate before an asset is handed to him, and every hand-off refuses an asset with no passing receipt. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped. A slug with no entry here is still checked on its next run, by the format's critic (judge) or as a flag, with no code change. Thresholds live here, never in code; a bar that already has a home is named by reference (file#path) and read from there.",
+  "ruling": "Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.",
+  "from": "2026-12-08",
+  "from_why": "Hand-offs refuse an asset with no passing receipt for a piece dated from this day; an earlier piece keeps the engine it was made on (F33). A blocked receipt refuses whatever the date.",
+  "venture": "publication",
+  "receipt_file": "repeat-gate.json",
+  "judge_card": "repeat-judge.md",
+  "formats": {
+    "carousel": {"kind": "image", "critic": "reviewer", "export": "carousel"},
+    "cover": {"kind": "image", "critic": "thumbnail-critic", "export": "cover"},
+    "thumbnail": {"kind": "image", "critic": "thumbnail-critic", "export": "thumbnail"},
+    "meme": {"kind": "image_or_video", "critic": null, "export": "meme"},
+    "short_video": {"kind": "video", "critic": "ve-critic"},
+    "long_video": {"kind": "video", "critic": "ve-critic"},
+    "edition": {"kind": "copy", "critic": null, "slug_prefixes": ["tone."]}
+  },
+  "checks": {
+    "sharpness": {"kinds": ["image"], "about": "Laplacian variance of the grey picture at 1080 px wide: a soft or blurred picture scores low", "min_laplacian_var": 60, "width": 1080},
+    "text_height": {"kinds": ["image"], "about": "the smallest line of type, scaled to a 1080 px wide card, against the house mobile floor; from a layout receipt where one gives it, else the carousel layout measure's smallest body line", "bar": "config/carousel-layout.json#body.body_min_ink_px"},
+    "contrast": {"kinds": ["image"], "about": "WCAG contrast of each measured line of type against its own ground: the darker and lighter tenth of the line's box", "min_ratio": 4.5},
+    "palette": {"kinds": ["image"], "about": "every flat fill covering at least min_share of the picture sits within max_distance (RGB) of a brand palette colour (config/brand-palette.json colour), or is a neutral grey when allowed", "min_share": 0.04, "max_distance": 48, "quantum": 8, "allow_neutral": true, "neutral_chroma": 18},
+    "fonts": {"kinds": ["image"], "about": "every face a layout receipt names is a brand face (scripts/velib/fonts.py CSS_FAMILIES, config/ve/fonts.json)"},
+    "dead_space": {"kinds": ["image"], "about": "the carousel layout measure's empty rows and tallest empty band inside the safe box", "empty_rows_bar": "config/carousel-layout.json#body.empty_rows_max_pct", "empty_band_bar": "config/carousel-layout.json#body.empty_band_max_pct"},
+    "export_size": {"kinds": ["image"], "about": "at least the format's export size, and not upscaled: detail lost by halving and doubling the picture again (a picture already upscaled loses almost none)", "min_detail_ratio": 2.0},
+    "captions": {"kinds": ["video"], "about": "the cut's ve qc rows for its burned-in captions, bound to this file's sha256", "rows": ["captions.ocr", "captions.clock", "captions.render"]},
+    "joins": {"kinds": ["video"], "about": "the cut's ve qc rows for its joins", "rows": ["joins.decoder", "joins.in_gaps"]},
+    "audio": {"kinds": ["video"], "about": "the cut's ve qc rows for loudness and the bed", "rows": ["loudness.integrated", "loudness.true_peak", "loudness.long_silence", "audio.bed", "audio.bed_continuity"]},
+    "pace": {"kinds": ["video"], "about": "the pace floor: any ve pace measure below every reference he keeps (scripts/velib/floor.py pace_problems)"},
+    "hype": {"kinds": ["copy"], "about": "makeyourmindup's kill list on the words (scripts/post-pack/idea_checks.py kill_list_vetoes); a kill list that cannot run is not measured, never a pass"}
+  },
+  "export": {
+    "carousel": {"min_size": [1080, 1350]},
+    "cover": {"min_long_edge": 1080},
+    "thumbnail": {"min_long_edge": 1280},
+    "meme": {"min_long_edge": 1080}
+  },
+  "slugs": {
+    "graphics.clarity": {"checks": ["sharpness", "text_height", "contrast"], "judge": "Is every element legible at phone size, sharp and clear at a glance?", "formats": ["carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
+    "graphics.consistent_tokens": {"checks": ["palette", "fonts"], "judge": "Does every colour and face come from the brand tokens?", "formats": ["carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
+    "graphics.clean_subtitles": {"checks": ["captions"], "judge": "Are the burned-in captions clean, legible and in time?", "formats": ["short_video", "long_video", "meme"]},
+    "graphics.motion_design": {"checks": [], "judge": "Does real motion change state to carry the argument?", "formats": ["short_video", "long_video"]},
+    "production.polished_finish": {"checks": ["export_size", "dead_space", "joins"], "judge": "Is it finished to a polished standard: full size, no upscaling, no dead space, no rough joins?", "formats": ["carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
+    "production.clean_sound": {"checks": ["audio"], "judge": "Is the sound clean: right loudness, no noise, the bed well treated?", "formats": ["short_video", "long_video", "meme"]},
+    "editing.invisible_fix": {"checks": ["joins"], "judge": "Is every fix in the edit invisible?", "formats": ["short_video", "long_video"]},
+    "editing.pace": {"checks": ["pace"], "judge": "Does it move at his pace?", "formats": ["short_video", "long_video"]},
+    "tone.no_hype": {"checks": ["hype"], "judge": "Is it free of hype?", "formats": ["edition", "carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
+    "tone.sounds_like_him": {"checks": [], "judge": "Does it sound like Krish?", "formats": ["edition", "carousel", "short_video", "long_video"]}
+  }
+}

@@ -169,6 +169,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/publish/watch`
 - `/api/purge/restore`
 - `/api/purge/run`
+- `/api/repeat-gate`
 - `/api/research-library/export`
 - `/api/research-library/find`
 - `/api/research-library/sweep`
@@ -4269,6 +4270,17 @@ A copy of every row the Monday purge is about to hard-delete.
 ### `apps/control-plane/api/purge/run.ts`
 
 - `export default withContentRun('purge', handler)`
+
+### `apps/control-plane/api/repeat-gate/index.ts`
+
+- `type RepeatRow`
+- `type GateRun`
+- `const MAX_RUNS`
+- `function latestWholeWeek(rows: Pick<RepeatRow, 'week_start'>[], today: string): string | null`
+- `function repeatView(rows: RepeatRow[], today: string)`
+- `function validRuns(body: unknown): { runs: GateRun[] } | { error: string }`
+- `function createRepeatGateHandler(getDb: () => Promise<SupabaseClient>, now: () => Date = () => new Date())`
+- `export default createRepeatGateHandler(async () => (await import('../_supab`
 
 ### `apps/control-plane/api/research-library/export.ts`
 

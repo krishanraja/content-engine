@@ -43,3 +43,12 @@ When the verdict blocks every option, or the best one fails a check, change the 
 new set; a new set needs a new verdict. At most two rounds of repair. Then hold: record the set and its verdict
 (`making.py <piece> thumbnails WORK/thumbs`, no `--ask`), record the reason as a final-review line, and
 carry on with the cuts. Never put options below the bar to him.
+
+## The repeat gate
+
+Read from the skill's step 3.
+
+Run it on every option's files: `python3 scripts/repeat_gate.py --format thumbnail --venture publication
+--piece <piece> --files <every option's files> --receipt WORK/thumbs/repeat-gate.json`. The critic's verdict (step 4) is refused
+unless it passed on these bytes; give the critic `repeat-judge.md` when one is written, and show every flag with the
+options. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.

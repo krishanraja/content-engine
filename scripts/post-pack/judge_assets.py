@@ -17,6 +17,11 @@ to read) and the drawn cards' receipt from `python3 scripts/carousel_check.py --
 
 Exit 0 every judge passes; 1 it failed (the judges' fixes are printed); 2 not asked (no engine key, the route
 unreachable, the day's cap reached or a malformed request): the step holds, never a pass.
+
+repeat_checks (REQUEST "repeat_gate": the receipt scripts/repeat_gate.py wrote, else repeat-gate.json beside REQUEST):
+each repeated correction's pass or fail, printed beside the panel's answer and never sent to it: the judges' score never
+reads it. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
+correction traced to his own words; everything else is flagged, never stopped.
 """
 from __future__ import annotations
 
@@ -76,6 +81,28 @@ def body_of(request, base=Path('.')):
     return body
 
 
+def repeat_checks(request, base=Path('.')):
+    """The repeat gate's findings for these assets, beside the panel and never an input to it: {'receipt', 'bound',
+    'blocked', 'findings': [{'slug', 'mode', 'verdict', 'blocked', 'detail'}]}, or None when there is no receipt."""
+    sys.path.insert(0, str(HERE.parent))
+    import repeat_gate
+    given = (request or {}).get('repeat_gate') if isinstance(request, dict) else None
+    path = Path(base) / (given or 'repeat-gate.json')
+    receipt = repeat_gate.read_receipt(path)
+    if not isinstance(receipt, dict) or receipt.get('schema') != repeat_gate.SCHEMA:
+        return None
+    shas = set()
+    for a in (request or {}).get('assets') or []:
+        try:
+            shas.add(hashlib.sha256((Path(base) / a['file']).read_bytes()).hexdigest())
+        except (OSError, KeyError, TypeError):
+            pass
+    bound = {x.get('sha256') for x in receipt.get('assets') or []}
+    return {'receipt': str(path), 'bound': bool(shas) and shas <= bound, 'blocked': bool(receipt.get('blocked')),
+            'findings': [{'slug': f.get('slug'), 'mode': f.get('mode'), 'verdict': f.get('verdict'),
+                          'blocked': bool(f.get('blocked')), 'detail': f.get('detail')} for f in receipt.get('slugs') or []]}
+
+
 def ask(week, body, call=None):
     """(passed, answer) from the judge route; NotAsked when it could not be asked."""
     if call is None:
@@ -99,7 +126,8 @@ def main(argv=None, call=None, out=print):
     p.add_argument('--week', required=True, help='the Monday of the board week, YYYY-MM-DD')
     a = ap.parse_args(argv)
     try:
-        body = body_of(json.loads(a.request.read_text(encoding='utf-8')), a.request.parent)
+        request = json.loads(a.request.read_text(encoding='utf-8'))
+        body = body_of(request, a.request.parent)
         passed, answer = ask(a.week, body, call)
     except NotAsked as e:
         out('NOT ASKED  ' + str(e))
@@ -107,11 +135,23 @@ def main(argv=None, call=None, out=print):
     again = ' (from the record)' if answer.get('again') else ''
     if passed:
         out(f'PASS  every judge passes{again}: score {answer.get("score")}, artifact {answer.get("artifact_sha256")}')
-        return 0
-    out(f'FAIL  the judges did not pass it{again}: score {answer.get("score")}, band {answer.get("band")}')
-    for r in answer.get('reasons') or []:
-        out(f'  {r.get("judge")}: {r.get("fix")}')
-    return 1
+    else:
+        out(f'FAIL  the judges did not pass it{again}: score {answer.get("score")}, band {answer.get("band")}')
+        for r in answer.get('reasons') or []:
+            out(f'  {r.get("judge")}: {r.get("fix")}')
+    say_repeat_checks(repeat_checks(request, a.request.parent), out)
+    return 0 if passed else 1
+
+
+def say_repeat_checks(found, out=print):
+    """The repeat_checks field, printed beside the panel's answer."""
+    if found is None:
+        out('repeat_checks: no repeat gate receipt beside the request (python3 scripts/repeat_gate.py)')
+        return
+    out(f"repeat_checks: {'BLOCKED' if found['blocked'] else 'not blocked'}"
+        + ('' if found['bound'] else ' (the receipt is not for these files)') + f" ({found['receipt']})")
+    for f in found['findings']:
+        out(f"  {f['slug']}: {f['verdict']} ({f['mode']})" + (' BLOCKED' if f['blocked'] else ''))
 
 
 if __name__ == '__main__':

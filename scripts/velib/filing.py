@@ -52,8 +52,8 @@ def readiness(spec: dict, cut: str, directory: Path) -> tuple[list[str], str | N
     state = packet.readiness(spec, cut, directory)
     # A clone voice krish-clone's gate report marks fail is never filed (off with no clone-gate.json; velib/clone_gate.py).
     gate = clone_gate.cut_problems(spec, cut, directory)
-    return (state['mechanical'] + state['design'] + state.get('codex', []) + state.get('floor', []) + gate, state['video'],
-            state['digest'])
+    return (state['mechanical'] + state['design'] + state.get('codex', []) + state.get('floor', []) + state.get('repeat', [])
+            + gate, state['video'], state['digest'])
 
 
 def library_root(given=None) -> Path:

@@ -1,0 +1,4 @@
+Status: one repeat gate (scripts/repeat_gate.py) now runs before every hand-off of a carousel, cover set, thumbnail set, Video Engine cut, meme and weekly edition; it stops an asset only when a deterministic check fails for a correction traced to Krish's own words, and flags everything else.
+Changed: migration 20270101090400_repeat_checks.sql (taste_repeat_checks, repeat_gate_runs), the operator route apps/control-plane/api/repeat-gate, measures in scripts/repeat_checks.py, config in config/repeat-checks.json, receipts read at each hand-off, judge_assets reports repeat_checks outside the score, guard corrections-repeated-to-krish, verify:quick runs the gate's --check.
+Next: after taste-engine's next harness run writes taste_repeat_checks (migration applied to the live database 2026-12-07), check that a maker's gate reads the rows live; until then an unread list is a flag on the hand-off, never a stop.
+North Star check (2026-12-07): holds.
