@@ -85,3 +85,9 @@ no render route is wired yet, a section's picture is null and the words carry it
 
 Every hold, drop and fallback is named in the done report with its reason. A new kind of failure goes into
 `config/failures.json` and the edition tests, so it is caught next time.
+
+## The repeat gate
+
+Read with the skill's step 6 (Check).
+
+From the edition of 12 Dec 2026 the check also runs the repeat gate on the words for his repeated copy corrections (`tone.*`), writing `repeat-gate.json` beside the draft: a kill-list fail for one traced to his words is a problem, anything else a warning. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.

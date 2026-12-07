@@ -47,6 +47,7 @@ def synthetic_set(out: Path, ids=('a', 'b')) -> dict:
               'options': options, 'refused': [], 'grid_mock': mock, 'set_sha256': thumb_options.set_digest(options),
               'drawn_by': 'Claude Code', 'drawn_at': '2026-11-15T11:00:00+00:00'}
     (out / thumb_options.OPTIONS_FILE).write_text(json.dumps(record))
+    thumb_options.write_repeat_receipt(out, record)   # the repeat gate passed on these files (nothing repeated)
     return record
 
 

@@ -370,7 +370,10 @@ class TheOneMakeRoute(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'out'
             run, calls = fake_run(out)
-            rec = carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run, root=fake_root(tmp))
+            gated = []
+            rec = carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run, root=fake_root(tmp),
+                                     gate=lambda piece, slides, o: (gated.append(len(slides)), (0, o / 'repeat-gate.json'))[1])
+            self.assertEqual(gated, [6], 'the repeat gate runs on every drawn slide')
             self.assertTrue(rec['passed'])
             self.assertEqual(len(rec['slides']), 6)
             self.assertEqual((rec['made_by'], rec['set']), ('carousel_make', 'piece'))
@@ -394,6 +397,24 @@ class TheOneMakeRoute(unittest.TestCase):
             with self.assertRaises(carousel_make.Refused) as r:
                 carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run, root=fake_root(tmp))
             self.assertIn('is not the slide covers.json records', str(r.exception))
+
+    def test_the_repeat_gate_stops_a_blocked_or_unread_carousel(self):
+        # Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
+        # correction traced to his own words; everything else is flagged, never stopped.
+        for code, said in ((1, 'the repeat gate stopped it'), (2, 'could not read the repeat list')):
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / 'out'
+                run, _ = fake_run(out)
+                with self.assertRaises(carousel_make.Refused) as r:
+                    carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
+                                       root=fake_root(tmp), gate=lambda piece, slides, o, c=code: (c, o / 'repeat-gate.json'))
+                self.assertIn(said, str(r.exception))
+
+    def test_the_make_route_runs_the_real_repeat_gate_by_default(self):
+        import inspect
+        self.assertIs(inspect.signature(carousel_make.make).parameters['gate'].default, carousel_make.repeat_gate)
+        src = inspect.getsource(carousel_make.repeat_gate)
+        self.assertIn("'--format', 'carousel'", src)
 
     def test_a_library_refusal_fails_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:

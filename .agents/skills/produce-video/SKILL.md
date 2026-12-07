@@ -728,7 +728,7 @@ make a feature for any other piece). What changes for it:
 
 ## 5. A thumbnail for every size
 
-Make both thumbnails with `python scripts/covers/make_covers.py PIECE --out WORK/thumbs`. Read `.agents/skills/thumbnail-designer/SKILL.md` for the review. Check the wide at 160 px and the tall in its grid crop. Carry the images and their receipt to final review. Record his pick and file each accepted thumbnail beside its cut. Until then, leave the thumbnail fields empty.
+Make both thumbnails with `python scripts/covers/make_covers.py PIECE --out WORK/thumbs`. Read `.agents/skills/thumbnail-designer/SKILL.md` for the review; it runs the repeat gate on them (`python3 scripts/repeat_gate.py --format thumbnail`), as the ve skill runs it on each cut (`--format short_video` or `long_video`, receipt `repeat-gate.<cut>.json`). Check the wide at 160 px and the tall in its grid crop. Carry the images and their receipt to final review. Record his pick and file each accepted thumbnail beside its cut. Until then, leave the thumbnail fields empty.
 
 ## 6. Check it from the report
 

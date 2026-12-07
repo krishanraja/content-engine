@@ -80,6 +80,7 @@ last five posts"); with none, the mock shows the options alone and says so. Neve
 Run the channel, title and options checks on every option and look at every file at full size and in the grid
 mock yourself, as `.agents/skills/thumbnail-designer/references/qa.md` lists ("The checks on each option").
 `channel_safe.py` exit 2 means it did not run: say so; it is never a pass.
+Then qa.md's "The repeat gate".
 
 ## 4. The critic
 

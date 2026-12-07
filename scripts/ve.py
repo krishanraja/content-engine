@@ -977,10 +977,17 @@ def cmd_status(args) -> int:
         codex = state.get('codex', [])
         if codex:
             print('  codex: ' + '; '.join(codex))
+        # The repeat gate (Ruling, Krish, 2026-12-07): stopped only by a deterministic fail traced to his words; a flag is
+        # shown here and never holds the cut.
+        repeat = state.get('repeat', [])
+        if repeat:
+            print('  repeat gate: ' + '; '.join(repeat))
+        for flag in state.get('repeat_flags', []):
+            print(f'  repeat gate flag: {flag}')
         # His final approval gates publishing only, never filing (Ruling, Krish, 2026-11-19): shown, not held.
         print('  publish: ' + ('APPROVED' if not final else
                                'awaits his Approve for publish on the board (' + '; '.join(final) + ')'))
-        reasons = mechanical + design + codex
+        reasons = mechanical + design + codex + repeat
         print(f"{cut}: {'READY' if not reasons else 'NOT READY (' + '; '.join(reasons) + ')'}")
         # Done means in the post's 3 Posts folder, read back from the library, never from the receipt alone
         # (Ruling, Krish, 2026-11-03: "everything ready for post goes in the posts folder, not the growth folder").

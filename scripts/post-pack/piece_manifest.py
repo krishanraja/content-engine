@@ -48,8 +48,16 @@ SPEC.json (written by the session from the piece's record and its library folder
     {"piece_id": "<uuid>", "qa": {"state": "passed", "checked_at": "2026-11-09T07:00:00Z"},
      "assets": [{"name": "short_video", "drive_id": "...", "sha256": "..."}, ...],   # in the order he uses them
      "channels": {"tiktok": {"words": "...", "alt_text": null, "assets": ["short_video"]}, ...},
-     "carousel_receipt": "carousel-receipt.json"}   # when it carries carousel_slide_<n>: scripts/carousel_make.py's
+     "carousel_receipt": "carousel-receipt.json",   # when it carries carousel_slide_<n>: scripts/carousel_make.py's
                                                     # passing receipt, or the draft is refused (not approvable)
+     "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"]}
+                                                    # scripts/repeat_gate.py's receipts, one per format checked: every
+                                                    # asset's sha256 bound by a passing one (from 8 Dec 2026, by
+                                                    # qa.checked_at), and a blocked one refuses whatever the date
+
+The repeat gate (Ruling, Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
+correction traced to his own words; everything else is flagged, never stopped. A flag passes the draft and is printed
+with it, never written into Growth's closed shape.
 """
 import argparse
 import hashlib
@@ -245,14 +253,44 @@ def carousel_problems(spec, base=Path('.')):
     return out
 
 
+def repeat_problems(spec, base=Path('.')):
+    """(problems, flags) from SPEC's repeat gate receipts (scripts/repeat_gate.py): a blocked receipt always refuses; from
+    the gate's start date (qa.checked_at) every asset's sha256 must be bound by a passing receipt; flags pass."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import repeat_gate
+    given = spec.get('repeat_gate')
+    given = given if isinstance(given, list) else ([given] if given else [])
+    receipts = [repeat_gate.read_receipt(Path(base) / g if isinstance(g, str) else g) for g in given]
+    need = repeat_gate.binds(str((spec.get('qa') or {}).get('checked_at') or '') or None)
+    shas = [a.get('sha256') for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')]
+    problems, flags, bound = [], [], set()
+    for r in receipts:
+        found, flagged = repeat_gate.handoff_problems(r, [], need=need)
+        problems += found
+        flags += flagged
+        if isinstance(r, dict) and r.get('passed') is True:
+            bound |= {a.get('sha256') for a in r.get('assets') or []}
+    if need:
+        if not receipts:
+            problems.append(repeat_gate.handoff_problems(None, [])[0][0])
+        elif [s for s in shas if s not in bound]:
+            problems.append(f'{len([s for s in shas if s not in bound])} asset(s) carry no passing repeat gate receipt for '
+                            'their bytes: run python3 scripts/repeat_gate.py on them')
+    return problems, flags
+
+
 def draft(spec, base=Path('.')):
     """The draft manifest from SPEC: the closed shape without approval_sha256. Each asset's order is its place in SPEC.
-    A SPEC with a carousel whose receipt did not pass is refused: it is not approvable (carousel_problems)."""
+    A SPEC with a carousel whose receipt did not pass is refused: it is not approvable (carousel_problems). So is one the
+    repeat gate stopped, or, from its start date, one with an asset no passing repeat gate receipt binds."""
     if not isinstance(spec, dict):
         raise ManifestError('SPEC is {"piece_id", "qa", "assets": [...], "channels": {...}}')
     held = carousel_problems(spec, base)
     if held:
         raise ManifestError('the carousel is not approvable:\n  ' + '\n  '.join(held))
+    stopped, _ = repeat_problems(spec, base)
+    if stopped:
+        raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
     assets = [{'name': a.get('name'), 'drive_id': a.get('drive_id'), 'sha256': a.get('sha256'), 'order': n}
               for n, a in enumerate(spec.get('assets') or [], 1) if isinstance(a, dict)]
     channels = spec.get('channels') or {}
@@ -539,10 +577,13 @@ def main(argv=None):
             if voiced == 2:
                 print('piece_manifest: the voice check could not be asked, so nothing was written; say so on the day\'s tab', file=sys.stderr)
                 return 2
-            data = encode(draft(spec, Path(a.spec).parent if a.spec != '-' else Path('.')))
+            base = Path(a.spec).parent if a.spec != '-' else Path('.')
+            data = encode(draft(spec, base))
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
             Path(a.out).write_bytes(data)
             print(f'wrote {a.out}, sha256 {sha256(data)}; build the board with --publish-manifest DAY={a.out}')
+            for flag in repeat_problems(spec, base)[1]:
+                print(f'repeat gate flag (show it on the hand-off card): {flag}')
             return 0
         if a.cmd == 'seal':
             data = encode(seal(_read(a.draft, '--draft'), json.loads(_read(a.approval, '--approval').decode('utf-8'))))

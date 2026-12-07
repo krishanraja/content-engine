@@ -147,7 +147,7 @@ Read linked detail before domain work; every moved paragraph remains verbatim.
 
 **Every opening, close, icon and wordmark (the sting is retired) comes from `config/brand-palette.json` and nowhere else; `scripts/brand_palette.py` refuses a cut that differs (Ruling, Krish, 2026-11-12).** ([detail](docs/production/BRAND_PALETTE.md))
 
-**Never ship beneath the rejection floor: read `python3 scripts/floor.py --format <maker>` before the brief and check the finished file against it.** ([detail](docs/AGENTS-REFERENCE.md#rule-20))
+**Never ship beneath the rejection floor: read `python3 scripts/floor.py --format <maker>` before the brief and check the finished file against it; run `python3 scripts/repeat_gate.py --format <maker>` on it before the hand-off.** ([detail](docs/AGENTS-REFERENCE.md#rule-20))
 
 ## Rules for every agent
 

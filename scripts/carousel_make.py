@@ -18,6 +18,10 @@ carousel formatting." Every carousel content-engine makes goes through here (con
 4. The drawn slides must number 4 to 7 and match the deck; slide 1 must be the one covers.json records. Then it writes
    <folder>/carousel-receipt.json (carousel_check.receipt), which the manifest draft reads: a carousel whose receipt
    did not pass is not approvable (scripts/post-pack/piece_manifest.py).
+5. The repeat gate (scripts/repeat_gate.py --format carousel) runs on the drawn slides and writes
+   <folder>/repeat-gate.json: a slide that fails a deterministic check for a correction Krish gave twice or more, traced
+   to his own words, stops the run (exit 1); everything else it finds is flagged and printed, never stopped (Ruling,
+   Krish, 2026-12-07). An unread repeat list stops it too (the gate's exit 2): nothing passes unchecked.
 
 Exit 0 made and passed; 1 refused (the reasons are printed); 2 the Library is not on this checkout. Local renders only:
 nothing here posts, sends, publishes or spends.
@@ -75,7 +79,15 @@ def _cover_sha(out: Path, first: str):
     return None
 
 
-def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT):
+def repeat_gate(piece, slides, out):
+    """The repeat gate on the drawn slides: (exit code, receipt path). Its own output is printed as it runs."""
+    import repeat_gate as gate
+    receipt = Path(out) / 'repeat-gate.json'
+    code = gate.main(['--format', 'carousel', '--piece', str(piece), '--files', *map(str, slides), '--receipt', str(receipt)])
+    return code, receipt
+
+
+def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate):
     """Make the carousel, or Refused. Returns the receipt."""
     fmt = carousel_format.rules()
     refusal = carousel_format.absent_refusal(fmt, root)
@@ -112,6 +124,11 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT):
     (out / route['receipt']).write_text(json.dumps(rec, indent=1) + '\n', encoding='utf-8')
     if found:
         raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
+    code, receipt = gate(piece, slides, out)
+    if code == 1:
+        raise Refused(f'the repeat gate stopped it (a correction Krish gave twice or more, traced to his words): {receipt}')
+    if code != 0:
+        raise Refused(f'the repeat gate could not read the repeat list, so nothing passes: {receipt}')
     return rec
 
 

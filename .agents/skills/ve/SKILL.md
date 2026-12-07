@@ -20,10 +20,10 @@ description: "Run a piece through ve, the spec-driven video engine. Use when Kri
 7. No per-piece code. New hero only: `ve card <fields.json>`, `ve dispatch <card.md> --piece <piece>`, `ve verify-card <card.md> --cwd <worktree>`, independent golden-still review. Stop/log clock before dispatch; --piece checks recorded caps. Dispatch and every generation reserve against the credit caps Control Center places on the publication (`ve budget status`, `ve ledger <piece> reserve`); over it is refused, a card needing a tool the Codex profile forbids is held. No ask inside the ceiling. No connector: `references/codex-route.md`. If Codex can't start, report the exact error in one line and stop; never edit MCP or Claude settings to work around it.
    **The Codex minimum** (Ruling, Krish, 2026-11-15): every whole cut published from 16 Nov 2026 needs one Claude-checked Codex receipt of art direction, plates or a device (`ve codex receipt <piece> --card <id> --job art_direction --evidence <sheet> --verified-by Claude --cwd <worktree>`); `ve file` refuses it otherwise. Claude owns strategy, orchestration, verification, learnings, Drive filing and ai-harness; Codex never touches Drive or ai-harness (`docs/ve/ENGINE.md`, "Who does what, and the Codex minimum").
    **Codex route: never ask Krish how to reach Codex. Claude starts Codex only through scripts/codex_thread.mjs** (Ruling, Krish, 2026-11-15). Follow `references/codex-route.md` (`ve dispatch` picks the route: here, or the lane to his PC).
-   Carousels, memes, Notes images and off-day voiceover shorts are made in a Claude session with the Codex plugin (Ruling, Krish, 2026-11-13): `.agents/skills/ve/references/pictures.md`.
+   Carousels, memes, Notes images and off-day voiceover shorts are made in a Claude session with the Codex plugin (Ruling, Krish, 2026-11-13): `references/pictures.md`.
 8. No mid-production asks. Never publish/send/schedule. Recipes and realism/credit rulings follow config/ve/tools.json.
 
-Show gate: nothing goes to Krish until `ve show-check` passes (docs/ve/ENGINE.md).
+Show gate: nothing goes to Krish until `ve show-check` passes (docs/ve/ENGINE.md). Repeat gate: `references/repeat-gate.md`.
 
 ## Allowed asks
 

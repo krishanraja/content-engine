@@ -369,6 +369,28 @@ def kill_list_vetoes(text: str) -> list[str]:
     return vetoes or ['the kill list refused it']
 
 
+# ---------------------------------------------------------------- the repeat gate
+
+def repeat_gate_check(draft_path, draft, gate=None) -> tuple[list[str], list[str]]:
+    """(problems, flags): the repeat gate on the edition's words, for the copy corrections only (tone.*, config/
+    repeat-checks.json formats.edition), from the gate's start date by edition_date. Its receipt is written beside the
+    draft as repeat-gate.json. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check
+    fails for a correction traced to his own words; everything else is flagged, never stopped."""
+    scripts = str(ROOT / 'scripts')
+    if scripts not in sys.path:
+        sys.path.append(scripts)
+    import repeat_gate
+    date = str((draft or {}).get('edition_date') or '')
+    if not date or not repeat_gate.binds(date):
+        return [], []
+    receipt = Path(draft_path).with_name('repeat-gate.json')
+    run = gate or (lambda argv: repeat_gate.main(argv, out=lambda line: print(line, file=sys.stderr)))
+    run(['--format', 'edition', '--piece', f'edition-{date}', '--files', str(draft_path), '--receipt', str(receipt)])
+    digest = hashlib.sha256(Path(draft_path).read_bytes()).hexdigest()
+    problems, flags = repeat_gate.handoff_problems(receipt, [digest], need=True)
+    return [f'repeat gate: {p}' for p in problems], [f'repeat gate flag: {f}' for f in flags]
+
+
 # ---------------------------------------------------------------- check
 
 def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill_list_vetoes) -> dict:
@@ -1077,6 +1099,10 @@ def main(argv=None) -> int:
             if 'checks' in draft and Path(args.draft).read_bytes() != canonical(draft):
                 result['problems'].append('the file is not the contract\'s canonical bytes (UTF-8, keys sorted, two-space indent, '
                                           'a trailing newline): make it with package')
+            if args.draft != '-':
+                stopped, flags = repeat_gate_check(args.draft, draft)
+                result['problems'] += stopped
+                result['warnings'] += flags
             if args.json:
                 print(json.dumps(result, indent=2))
             else:

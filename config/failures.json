@@ -4773,6 +4773,36 @@
           "test": "python3 tests/idea_checks_test.py TemplateTest.test_the_real_kill_list_runs"
         }
       ]
+    },
+    {
+      "id": "corrections-repeated-to-krish",
+      "on": "2026-12-07",
+      "krish": "Not his words: the corrections are counted by taste-engine from his own typed corrections, kept there and never copied here. The ruling is recorded as its one line: Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.",
+      "what": "Corrections Krish had already given twice or more reached him again in the week of 30 Nov 2026 (twelve across the engine, ten of them for Make Your Mind Up: clarity, a polished finish, consistent tokens, clean subtitles, invisible fixes, pace, motion design, clean sound, no hype, sounding like him).",
+      "symptom": "An asset was handed to him that failed a correction he had made twice before; nothing between the maker and the hand-off read his repeated corrections.",
+      "cause": "The makers read the rejection floor before the brief, but no step checked a finished asset against the corrections he kept repeating, and no hand-off asked for proof that one had.",
+      "status": "guarded",
+      "mode": "correction-repeated-after-twice",
+      "guard_level": "gate",
+      "surface": "every maker's hand-off: the carousel make route and the manifest draft, the post-pack cover step, the thumbnail verdict, ve status and ve file, the meme delivery check and the edition check",
+      "guards": [
+        {
+          "file": "scripts/repeat_gate.py",
+          "contains": "def handoff_problems(",
+          "how": "The repeat gate reads the latest whole week of taste_repeat_checks (live, else the floor's copy, else exit 2), runs config/repeat-checks.json's deterministic checks per correction, stops an asset only on a deterministic fail traced to his words, flags or hands to the critic everything else, and writes a receipt bound to each asset's sha256 that every hand-off reads",
+          "test": "python3 tests/repeat_gate_test.py"
+        },
+        {
+          "file": "scripts/post-pack/piece_manifest.py",
+          "contains": "repeat_problems(spec, base)",
+          "how": "The manifest draft refuses an asset the repeat gate stopped, and from 8 Dec 2026 one no passing receipt binds"
+        },
+        {
+          "file": "scripts/velib/packet.py",
+          "contains": "def repeat_state(",
+          "how": "ve status and ve file hold a cut the repeat gate stopped, and from 8 Dec 2026 one with no passing receipt"
+        }
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@ Every setting is a row in `config/weekly-edition.json` (sections, word budgets, 
 folder, the press); the news follows the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans;
 `.agents/skills/plan-week/references/beat.md`), and the hub's subsectors and trend lanes are `config/hub-sources.json`. The tool is
 `python3 scripts/edition/edition.py` (gather, link, check, render, package). Since 2 Dec 2026 the edition is format 2
-(Ruling, Krish, 2026-12-02: "Go but switch over now"): read `.agents/skills/weekly-edition/references/format-2.md`
+(Ruling, Krish, 2026-12-02: "Go but switch over now"): read `references/format-2.md`
 whole before you write; it says
 how each section is written, the pictures and what to do when the week goes wrong.
 
@@ -98,7 +98,7 @@ how each section is written, the pictures and what to do when the week goes wron
    Fix every problem it names (section order, word budgets, the four link tags and their place, every item's source
    fields, the question's shape, the numbers against their quotes, the pictures' alt text, the copy rules, the copy lint
    and the publication's kill list) and run it again until it is clean. Never cut
-   a fact to fit a word budget: cut a sentence. Say each warning in the done report.
+   a fact to fit a word budget: cut a sentence. Say each warning in the done report. It runs the repeat gate too.
 
 7. **Render and read it.** `python3 scripts/edition/edition.py render docs/plans/<Monday>-week/edition/edition.json --out docs/plans/<Monday>-week/edition/edition.preview.html`,
    then read the preview whole, as Krish will, and fix anything that does not read plainly. The preview is structure

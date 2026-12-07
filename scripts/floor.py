@@ -8,7 +8,8 @@ delivery.
     python3 scripts/floor.py --format cover --approved-only
     python3 scripts/floor.py --formats                # the makers, by name
     python3 scripts/floor.py --check                  # the file is whole and well formed (exit 1 if not)
-    python3 scripts/floor.py --blocking               # the only taste standards a check may block on: his eight nevers (JSON)
+    python3 scripts/floor.py --blocking               # the taste standards a check may block on: his eight nevers (JSON);
+                                                      # and the repeat gate, below (scripts/repeat_gate.py)
     python3 scripts/floor.py --self-test              # the reader, on a synthetic floor (CI: tests/engine-gates.test.ts)
     python3 scripts/floor.py --format long_video --piece <plan folder or uuid>   # and record the read (preflight.py)
     python3 scripts/floor.py --format book            # a maker this repository selects from the floor (config/floor-makers.json)
@@ -31,8 +32,8 @@ never what a piece is about (Ruling, Krish, 2026-10-28). Makers follow the draft
 The bar comes first for a video maker, held in the three layers Krish asked for on 2026-10-29 ("I would much rather
 the engine know what kind of thing doesn't fly with me, rather than implement incredibly specific rules
 everywhere"): the floor (the eight nevers he confirmed on 2026-10-29, "Yes, that's the floor", in his order, each with
-his earlier words or the rule it rests on and the gate that already holds it, or held at review; the only things a
-check may refuse), the aims (what great looks like: the cuts he named on 2026-10-28, the brand book, his
+his earlier words or the rule it rests on and the gate that already holds it, or held at review; with the repeat gate,
+the only things a check may refuse on taste), the aims (what great looks like: the cuts he named on 2026-10-28, the brand book, his
 general words, the qualities of docs/production/THE_BAR.md and its reference moments, never a checklist) and what is
 under test (choices he made for now, each the current default, recorded per piece and judged on engagement).
 config/reference-cuts.json holds all three. The aims are the engine's reading of the cuts, a draft until he approves
@@ -125,10 +126,14 @@ def derive_makers(doc, path=MAKERS):
     return doc
 
 
-# Only his eight nevers may block on taste (Krish, 2026-10-29: "I would much rather the engine know what kind of thing
+# His eight nevers may block on taste (Krish, 2026-10-29: "I would much rather the engine know what kind of thing
 # doesn't fly with me, rather than implement incredibly specific rules everywhere"; "Yes, that's the floor"). Every
 # standard in the rejection floor, approved or draft, is an example of the kind of thing that does not fly: it guides
 # a maker and a reviewer, and no check refuses on it (W2.10). The nevers live in config/reference-cuts.json floor.
+# The one widening: Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for
+# a correction traced to his own words; everything else is flagged, never stopped. So a correction he gave twice or more
+# (taste-engine's taste_repeat_checks, linked_by 'evidence') may also stop an asset, and only through a deterministic
+# check of scripts/repeat_checks.py (config/repeat-checks.json; scripts/repeat_gate.py). --blocking stays the nevers.
 NEVERS = 8
 
 
@@ -783,7 +788,10 @@ def show_format(doc, fmt, approved_only, limit, bar=None):
     approved = by_weight(entry.get('approved', []), doc)
     drafts = [] if approved_only else by_weight(entry.get('draft', []), doc)
     print('Blocking: only his eight nevers, above. Every standard below is the kind of thing that does not fly: it guides '
-          'the work and a reviewer, and no check refuses on it (Krish, 2026-10-29).\n')
+          'the work and a reviewer, and no check refuses on it (Krish, 2026-10-29). The one widening, the repeat gate '
+          '(Ruling, Krish, 2026-12-07): a deterministic check that fails for a correction he gave twice or more, traced to '
+          'his own words, stops the asset; everything else it finds is flagged, never stopped (python3 '
+          'scripts/repeat_gate.py --format <maker>).\n')
     touching = group_lines(doc, list(entry.get('approved', [])) + list(entry.get('draft', [])))
     if touching:
         print(f'His decided groups for this maker ({len(touching) // 3}): the words he decided, above the standards they '
@@ -1091,7 +1099,8 @@ def main(argv=None):
     p.add_argument('--approved-only', action='store_true', help='only the standards he approved or reworded')
     p.add_argument('--all', action='store_true', help='every rejection for the maker, not the newest 40')
     p.add_argument('--check', action='store_true', help='check the file is whole; exit 1 if not')
-    p.add_argument('--blocking', action='store_true', help='the only taste standards a check may block on, as JSON: his eight nevers')
+    p.add_argument('--blocking', action='store_true', help='the taste standards a check may block on, as JSON: his eight nevers '
+                   '(the repeat gate, scripts/repeat_gate.py, is the one widening: Ruling, Krish, 2026-12-07)')
     p.add_argument('--piece', help='with --format: record this read as the piece\'s preflight receipt (plan folder or uuid; '
                    'default $PREFLIGHT_PIECE)')
     p.add_argument('--self-test', action='store_true', help=argparse.SUPPRESS)

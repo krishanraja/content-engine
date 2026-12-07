@@ -265,10 +265,28 @@ def readiness(spec, cut, directory) -> dict:
         # below every reference he keeps holds the cut, so ve status never says READY and ve file refuses it.
         from . import floor
         held = floor.held_problems(video, digest, Path(directory), cut) if not reasons else []
+        repeat, repeat_flags = repeat_state(spec, cut, directory, digest)
     except (OSError, ValueError, KeyError, TypeError) as error:
         # Never empty here: an empty `final` reads as his approval, and nothing was checked.
         return {'mechanical': [str(error)], 'design': ['design could not be checked'],
-                'final': ['his approval could not be checked'], 'codex': [], 'floor': [],
-                'video': None, 'digest': None}
-    return {'mechanical': reasons, 'design': design_reasons, 'final': final, 'codex': codex, 'floor': held, 'video': video,
-            'digest': digest}
+                'final': ['his approval could not be checked'], 'codex': [], 'floor': [], 'repeat': [],
+                'repeat_flags': [], 'video': None, 'digest': None}
+    return {'mechanical': reasons, 'design': design_reasons, 'final': final, 'codex': codex, 'floor': held,
+            'repeat': repeat, 'repeat_flags': repeat_flags, 'video': video, 'digest': digest}
+
+
+def repeat_receipt_path(directory, cut) -> Path:
+    return Path(directory) / f'repeat-gate.{cut}.json'
+
+
+def repeat_state(spec, cut, directory, digest) -> tuple[list[str], list[str]]:
+    """(problems, flags) of the cut's repeat gate receipt (python3 scripts/repeat_gate.py --format short_video|long_video
+    --files <the cut> --qc qc.<cut>.json --receipt repeat-gate.<cut>.json): a blocked receipt always holds the cut; for
+    a piece published from the gate's start date a missing one, a failed one or one for other bytes holds it too; a flag
+    is shown, never held. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check
+    fails for a correction traced to his own words; everything else is flagged, never stopped."""
+    import repeat_gate  # noqa: PLC0415  scripts/, on the path ve runs with
+    day = str(spec.get('publish_day') or '')
+    need = bool(day) and repeat_gate.binds(day)   # as the Codex minimum: a spec with no publish day is not bound
+    problems, flags = repeat_gate.handoff_problems(repeat_receipt_path(directory, cut), [digest] if digest else [], need=need)
+    return [f'repeat gate: {p}' for p in problems], flags
