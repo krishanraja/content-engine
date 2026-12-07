@@ -37,80 +37,6 @@
     "rests_on": ""
    }
   ],
-  "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1": [
-   {
-    "lens": "series",
-    "text": "The fear is that more time with AI makes people less happy. Anthropic's study found the amount of use had no discernible link with wellbeing either way.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing"
-   },
-   {
-    "lens": "series",
-    "text": "The study points at how people use AI rather than how much: those who used it for specific tasks reported greater wellbeing than those who used it from habit. It is worth noting the study comes from the company that makes the product.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing"
-   },
-   {
-    "lens": "funniest_true",
-    "text": "An AI company studied its own product and found it neither ruins your life nor saves it, which may be the least hyped finding of the year.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing"
-   },
-   {
-    "lens": "funniest_true",
-    "text": "People who used AI for a job were happier than people who used it out of habit, which is also true of the fridge.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing"
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "How much people used the AI made no discernible difference to how they felt about their lives.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing"
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The people who seemed better off used AI for a job in hand, not out of habit.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing"
-   },
-   {
-    "lens": "funny",
-    "text": "Using it more turned out not to be the same as it doing you good, which is also true of meetings.",
-    "rests_on": ""
-   }
-  ],
-  "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7": [
-   {
-    "lens": "series",
-    "text": "The common claim is that a person plus an AI beats either alone. MIT's work finds cases where the pair does worse than either would on their own.",
-    "rests_on": "the team will perform worse than either would on their own."
-   },
-   {
-    "lens": "series",
-    "text": "Teaching people when to trust the AI and when to overrule it was worth 2.6 percentage points of performance, and more with stronger models. The gain came from judgement about the tool, not the tool itself.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models."
-   },
-   {
-    "lens": "funniest_true",
-    "text": "MIT found a human and an AI can do worse together than either alone, confirming what every school group project already taught us.",
-    "rests_on": "the team will perform worse than either would on their own."
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Getting the trust right gained 2.6 percentage points: the fix for human and machine teamwork is about as dramatic as a good team meeting.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models."
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Pair a person and an AI badly and the team does worse than either would alone.",
-    "rests_on": "the team will perform worse than either would on their own."
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Teaching people how far to trust the AI was worth 2.6 points, and more with the stronger models.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models."
-   },
-   {
-    "lens": "funny",
-    "text": "Asking an AI to check your thinking can be like asking your reflection whether you look good.",
-    "rests_on": ""
-   }
-  ],
   "tue/aishoppers": [
    {
     "lens": "series",
@@ -444,36 +370,803 @@
     "text": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
     "rests_on": ""
    }
+  ],
+  "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4": [
+   {
+    "lens": "series",
+    "text": "The cash on the table today is $25 million; the $1.3 billion headline is money that has to be earned stage by stage. The upfront payment is under 2% of the number in the headline.",
+    "rests_on": "Genesis will receive an upfront payment of $25 million"
+   },
+   {
+    "lens": "series",
+    "text": "Read the small words in the big number: 'eligible', 'up to', 'potential'. The $1.3 billion is a ladder of milestones across five targets, and each step pays only if the science gets there.",
+    "rests_on": "is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline number is $1.3 billion, and the number that actually arrives now is $25 million, a little under 2 per cent of it. The rest sits behind the words \"up to\" and \"potential\".",
+    "rests_on": "Genesis will receive an upfront payment of $25 million"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "To reach the full $1.3 billion, an AI drug discovery deal has to clear preclinical, development, regulatory and commercial milestones on all five targets. That is a lot of finish lines for one headline.",
+    "rests_on": "is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cheque that actually arrives is $25 million; the number in the headline is $1.3 billion, which is more than fifty times larger and attached to the word \"potential\".",
+    "rests_on": "\"Genesis will receive an upfront payment of $25 million\" and \"is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The deal lists four separate kinds of milestone that must be passed before most of the money exists: preclinical, development, regulatory and commercial.",
+    "rests_on": "\"is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets\""
+   },
+   {
+    "lens": "funny",
+    "text": "A $1.3 billion deal where the $1.3 billion is mostly a very confident maybe.",
+    "rests_on": ""
+   }
+  ],
+  "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d": [
+   {
+    "lens": "series",
+    "text": "A whole AI platform sold at auction for $24.7 million in cash, a reminder of what a once-celebrated AI company can be worth when it is sold in bankruptcy.",
+    "rests_on": "The winning bid is $24.7 million in cash plus non-cash consideration"
+   },
+   {
+    "lens": "series",
+    "text": "The losing bidder paid $20 million for a non-exclusive licence, close to the $24.7 million cash the winner paid for the platform itself. Renting some of the rights cost almost as much as buying the platform.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+   },
+   {
+    "lens": "series",
+    "text": "In this sale the intellectual property and legal claims carried a price of their own, separate from the product, so the rights fetched real money in their own right.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The bidder that lost the auction still paid $20 million, and what it got was a non-exclusive licence. So it shares the thing it paid for with the company that beat it.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One of the things for sale in an AI chatbot's bankruptcy was a licence to its legal claims, so even the lawsuits had a price.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The winning bid for the whole platform was $24.7 million in cash, only $4.7 million more than the loser paid to borrow some of it.",
+    "rests_on": "The winning bid is $24.7 million in cash plus non-cash consideration"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The bidder who lost the auction still paid $20 million, for a non-exclusive licence, while the winner got the whole platform for $24.7 million.",
+    "rests_on": "\"The winning bid is $24.7 million in cash plus non-cash consideration\" and \"A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Among the things Disney's affiliate bought a perpetual licence to were legal claims, which is a sentence few people expected to read about a chatbot company.",
+    "rests_on": "\"A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.\""
+   },
+   {
+    "lens": "funny",
+    "text": "The whole company went for not much more than permission to borrow a bit of it.",
+    "rests_on": ""
+   }
+  ],
+  "wed/40887cc4-81cf-4b6e-b01d-d39208413b42": [
+   {
+    "lens": "series",
+    "text": "How a graphics card decides to slow itself down came down to one line in its firmware: a single 37.5 W threshold, and moving it moved the throttle.",
+    "rests_on": "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle."
+   },
+   {
+    "lens": "series",
+    "text": "The AI was good at the measuring and poor at saying what the measurements meant. It built the tools quickly, and a human still had to check what they showed.",
+    "rests_on": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI was quick to build the measuring tools and slow to read what they said, which describes a fair number of human dashboards too.",
+    "rests_on": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The secret to a faster graphics card was one number on row 16 of a table. The hard part was not changing it but knowing which row to look at.",
+    "rests_on": "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The secret to a faster graphics card turned out to be one number, 37.5 W, sitting on row 16 of a power table.",
+    "rests_on": "\"Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI built the measuring tools at speed and then misread what they measured, so the human's job became checking the instruments' interpreter.",
+    "rests_on": "\"Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation.\""
+   },
+   {
+    "lens": "funny",
+    "text": "Three years of tuning a graphics card, and the problem was one number nobody was allowed to see.",
+    "rests_on": ""
+   }
+  ],
+  "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f": [
+   {
+    "lens": "series",
+    "text": "The claim was that the product makes people's lives easier. For the restaurants taking its calls, the evidence went the other way.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants"
+   },
+   {
+    "lens": "series",
+    "text": "An AI agent built to save time ended up in an argument with a restaurant owner, who told it never to call again. When the people on the other end of the call are worse off, the product's claim has not held.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A restaurant owner has used the oldest defence against cold callers, telling them never to ring again, on a piece of software.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A tool sold on making life easier has given restaurants a new chore: arguing with the bot that phones to book a table.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A restaurant owner had a row with a booking bot and ended it the way you end a call with a pushy salesman: never call me again.",
+    "rests_on": "Strauss added: \"I had an argument with the AI bot and told it to never call me again.\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A product sold as making lives easier produced, for one restaurant, an argument with a machine on the phone.",
+    "rests_on": "\"Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants\""
+   },
+   {
+    "lens": "funny",
+    "text": "The future of booking a table is one robot and one tired man arguing on the phone.",
+    "rests_on": ""
+   },
+   {
+    "lens": "series",
+    "text": "Meta says its Muse agent makes people's lives easier, but the restaurants taking its calls say it has done the opposite. When the people on the receiving end tell a different story, it is worth asking who the product was made easier for.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants"
+   },
+   {
+    "lens": "series",
+    "text": "A product sold as convenience ended with a restaurant owner, Strauss, arguing with a bot and telling it never to call again. One side of the call got the convenience, and the other got the argument.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again."
+   },
+   {
+    "lens": "series",
+    "text": "Meta's claim is about the person who books the table. The evidence in the story comes from the restaurant that answers the phone, and the claim never mentions that side of the call.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The agent was sold as a time saver, yet one of its first measurable outputs was a human arguing with it on the phone. The time went somewhere; it just went to the restaurant.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Meta's pitch and the restaurants' experience fit in one sentence from The Guardian: the product can make people's lives easier, \"but that has not been the case for the restaurants\". Easier for the diner who asked, harder for the people who pick up.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants"
+   }
+  ],
+  "fri/9df89d58-facc-4a0c-b22e-ea92131144fd": [
+   {
+    "lens": "series",
+    "text": "More than 10,000 screenings were scheduled for opening day, yet the cumulative box office was about RMB1.88 million. Cinemas giving a film plenty of screens tells you the film was easy to find, not that people went to see it.",
+    "rests_on": "more than 10,000 screenings were scheduled for opening day"
+   },
+   {
+    "lens": "series",
+    "text": "For all the attention on its AI film, Bona's AI business generated just 0.42% of group revenue in the first half. The headlines were about AI, but almost all of the revenue came from the rest of the business.",
+    "rests_on": "generated just 0.42% of group revenue in the first half"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Bona's AI film still needed \"a workforce of nearly 100 people over more than two years\". The AI did not shrink the crew or the schedule.",
+    "rests_on": "a workforce of nearly 100 people over more than two years"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The film cost more than RMB10 million to make and had taken about RMB1.88 million at the box office by 24 November 2026, so it had earned back less than a fifth of its budget.",
+    "rests_on": "Cumulative box office was about RMB1.88 million by 24 November 2026."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Cinemas scheduled \"more than 10,000 screenings\" on opening day, and Bona's whole AI business made \"just 0.42% of group revenue in the first half\". There was plenty of room on the screens, but very little AI in the revenue.",
+    "rests_on": "generated just 0.42% of group revenue in the first half"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Bona spent more than RMB10 million and two years on its AI film, and by 24 November it had taken about RMB1.88 million at the box office.",
+    "rests_on": "a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The film was billed as made by AI, yet it needed nearly 100 people working for more than two years.",
+    "rests_on": "a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years"
+   },
+   {
+    "lens": "funny",
+    "text": "More than 10,000 screenings, about two people at each.",
+    "rests_on": ""
+   }
+  ],
+  "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9": [
+   {
+    "lens": "series",
+    "text": "OpenAI's customer story says Sierra did three months of work in two days with Codex, but Pivot News points out that both numbers are Chen's own estimates and nobody outside has checked them. The headline figure rests on one person's guess about how long the work would have taken.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."
+   },
+   {
+    "lens": "series",
+    "text": "In OpenAI's version, Sierra's sub-agents opened pull requests in parallel after one approval. Sierra's own blog, a day earlier, says that \"Permissions for agents is one of the hardest problems we have hit, and we still don't know its final shape.\" One account sounds finished and the other is still working out who the agents should answer to.",
+    "rests_on": "Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape."
+   },
+   {
+    "lens": "series",
+    "text": "In OpenAI's story, the human's whole job is a single step: \"Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.\" The story gives no figure for the time spent reviewing those parallel pull requests, and the two days may or may not include it.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI's customer story says Sierra completed three months of work in two days with Codex. The day before, Sierra wrote on its own blog that it still does not know the final shape of agent permissions.",
+    "rests_on": "Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In OpenAI's telling, a person approved the plan and Codex then handed the work to its own sub-agents, which produced the pull requests in parallel. The AI ends up with a team of its own to delegate to.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline promises three months of work in two days. Pivot News points out that both numbers are Chen's own estimates and that no outside party has verified them, so even the stopwatch was the customer's.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "OpenAI's headline says Sierra finished three months of work in two days with Codex. A day later, Pivot News pointed out that the only person who measured either figure is the one who made the claim.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In OpenAI's telling, a human approves the plan once and Codex hands the work to its own sub-agents, which write the pull requests in parallel. That is an AI delegating to AI, at a company that says it hasn't yet worked out what agents should be allowed to do.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel."
+   },
+   {
+    "lens": "funny",
+    "text": "Three months of work in two days, and the customer's blog says the problem is still open.",
+    "rests_on": ""
+   }
+  ],
+  "tue/tplreplyall": [
+   {
+    "lens": "series",
+    "text": "An AI agent with access to company email can make a very human mistake, replying all to everyone, much faster than a person could.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every office already knows the scream for a colleague who hits reply all; an AI agent can now earn it at machine speed.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The scream of pure horror is saved for the moment an AI agent does the one thing every office worker already dreads doing by hand: reply all to the whole company.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company."
+   },
+   {
+    "lens": "funny",
+    "text": "The agent was told to handle the inbox, and it did, all four thousand people of it.",
+    "rests_on": ""
+   }
+  ],
+  "thu/tplmichael": [
+   {
+    "lens": "series",
+    "text": "The office that never moved off paper is the one still working when the AI assistant goes down.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The office that never left paper is the only one still working when the AI assistant goes down, and for one day it gets to feel ahead.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A computer made the clip of a man celebrating computers failing, so the machines are now writing their own jokes about going down.",
+    "rests_on": "An AI-made Michael Scott celebrates computers failing as paper's big comeback at Dunder Mifflin."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The Michael Scott cheering paper's comeback over failed computers was himself made by AI.",
+    "rests_on": "An AI-made Michael Scott celebrates computers failing as paper's big comeback at Dunder Mifflin."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The offices that never left paper are the only ones still working on the day the AI assistant goes down.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down."
+   },
+   {
+    "lens": "funny",
+    "text": "Twenty years of being told paper was finished, and its comeback was one outage.",
+    "rests_on": ""
+   }
   ]
  },
  "obvious": [
+  "Gilead's $1.3 billion AI drug deal has paid about $60 million up front.",
+  "Character.AI's platform sold for $24.7 million cash; Disney paid $20 million for a licence.",
   "Anthropic's AI rebuilt the firm's own front door in about a week.",
-  "A study by the AI company Anthropic found how much people use its AI has no link with how they feel.",
-  "MIT: an AI that agrees with you can make your decision worse.",
-  "Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.",
+  "Claude Code helped find a hidden power limit in an NVIDIA card, one its owner concluded in 2023 could not be lifted.",
+  "A London restaurant owner told an AI booking agent never to call again.",
   "OpenAI's ChatGPT Dots now keep working between your chats, for $20 a month, on business plans too.",
+  "Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.",
   "Forrester, the research firm: more than half of CIOs will miss their AI return targets in 2027.",
-  "Amazon is building office documents for a firm's staff and AI agents to share.",
   "C3.ai, the software company, dropped its yearly forecast as it switched to pay-per-use.",
-  "OpenAI earns $50 billion a year. The market: disappointing.",
-  "Finance opening the AI bill after switching to the cheaper model",
+  "Amazon is building office documents for a firm's staff and AI agents to share.",
   "The sales team when the AI agent says the deal is basically closed",
   "The customer service chatbot when a customer asks for a refund instead of a recommendation",
-  "Gmail's AI Inbox has reached Google Workspace's small-business plans.",
-  "Anthropic's Claude now splits one request into threads at once, on its business plans.",
-  "Google's voice AI now answers in 0.39 seconds on its Gemini platform.",
-  "Alibaba gave away an AI a business can run on its own servers.",
+  "Finance opening the AI bill after switching to the cheaper model",
+  "Watching the AI agent reply all to the entire company",
+  "OpenAI earns $50 billion a year. The market: disappointing.",
   "Salesforce, the software company, gave no revenue figure for its AI agents this quarter.",
-  "Amazon's AI charges $1 to listen and $3 to talk.",
+  "Gmail's AI Inbox feature has reached Google Workspace's small-business plans.",
+  "Google's voice AI now answers in 0.39 seconds on its Gemini platform.",
+  "Anthropic's Claude now splits one request into threads at once, on its business plans.",
+  "Alibaba gave away an AI a business can run on its own servers.",
+  "The finance director when the AI supplier finally shows a revenue number instead of work units",
   "The one colleague who never opened the AI training deck and is somehow fine",
-  "Every manager when the AI tool adds a button to switch it off",
+  "The one office still on paper, the morning the AI assistant goes down",
+  "Amazon's AI charges $1 to listen and $3 to talk.",
   "Four businesses AI paid off for in the busiest shopping week of the year.",
   "Four teams AI gave hours back to this week.",
-  "AI took the paperwork off NHS clinicians and answered Ghana's farmers this week.",
+  "A development bank, NHS notes and a new online platform where AI took the waiting out this week.",
+  "AI helped a schoolboy, a village, a dance team and four artists make something real.",
   "NEC, Zendesk and Outset measured what AI took off their hands.",
-  "AI helped a schoolboy, a village, a dance team and four artists make something real."
+  "China's first AI feature film cost over RMB10 million and took about RMB1.88 million.",
+  "OpenAI says Sierra did three months of work in two days with Codex."
  ],
  "pooled": {
+  "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d": [
+   {
+    "lens": "own",
+    "text": "At Character.AI's bankruptcy auction, reported on 2 December, the winning bid for the whole consumer platform was $24.7 million in cash, announced as over $32 million and still subject to court approval, while a Disney affiliate's $20 million bought a licence to some of its IP and legal claims.",
+    "rests_on": "Dealroom, 4 Dec 2026: \"The winning bid is $24.7 million in cash plus non-cash consideration\" and \"A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.\"",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#d2fdfd669baf",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A whole AI platform sold at auction for $24.7 million in cash, a reminder of what a once-celebrated AI company can be worth when it is sold in bankruptcy.",
+    "rests_on": "The winning bid is $24.7 million in cash plus non-cash consideration",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#c7a96bd5b248",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The losing bidder paid $20 million for a non-exclusive licence, close to the $24.7 million cash the winner paid for the platform itself. Renting some of the rights cost almost as much as buying the platform.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#fdbc111ac1f3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "In this sale the intellectual property and legal claims carried a price of their own, separate from the product, so the rights fetched real money in their own right.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#f117a4731951",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The bidder that lost the auction still paid $20 million, and what it got was a non-exclusive licence. So it shares the thing it paid for with the company that beat it.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#4fb857401d1b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One of the things for sale in an AI chatbot's bankruptcy was a licence to its legal claims, so even the lawsuits had a price.",
+    "rests_on": "A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#87b598ddc80b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The winning bid for the whole platform was $24.7 million in cash, only $4.7 million more than the loser paid to borrow some of it.",
+    "rests_on": "The winning bid is $24.7 million in cash plus non-cash consideration",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#99d317df8124",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The bidder who lost the auction still paid $20 million, for a non-exclusive licence, while the winner got the whole platform for $24.7 million.",
+    "rests_on": "\"The winning bid is $24.7 million in cash plus non-cash consideration\" and \"A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.\"",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#04b1a26d771d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Among the things Disney's affiliate bought a perpetual licence to were legal claims, which is a sentence few people expected to read about a chatbot company.",
+    "rests_on": "\"A Walt Disney affiliate, the stalking horse bidder, separately won a non-exclusive, perpetual license to certain intellectual property and legal claims for $20 million.\"",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#fc4222269f40",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The whole company went for not much more than permission to borrow a bit of it.",
+    "rests_on": "",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#f9bea4c42de8",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Price the moment the floor was set Speedrunners save state at key moments so a failed attempt does not send them back to the start. A stalking horse bid works like a saved state for the seller, because once it is placed, the price cannot fall below that floor. Character.AI's process had one in the Disney affiliate. Any company can set saved states in its own negotiations by getting an early committed offer for an asset before formal talks begin. Every later discussion then starts from that floor instead of from zero.",
+    "rests_on": null,
+    "run_id": "970558465",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#0304de874498",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Release a pilot balloon before you negotiate Before launch, balloonists release a small pilot balloon to see which way the wind blows at each altitude, because once a balloon is in the air it can only go where the wind takes it. Distressed sales like this one can serve as pilot balloons. They are rare, public prices for pieces of AI companies: $24.7 million in cash for a platform and $20 million for a licence. A leader negotiating a partnership with an AI startup can collect these figures in a running file and check them before agreeing to terms.",
+    "rests_on": null,
+    "run_id": "970558465",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#97f553dee14d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Bid for yourself as your rival would Give each executive the name of a real competitor or partner and ask them to bid, in that company's shoes, for pieces of your own business in an imagined auction. The Character.AI case shows that a single bankruptcy can produce separate bids for separate pieces from different kinds of buyer. Where the role-played rivals bid hardest shows what outsiders actually want from you. That may differ from what your own strategy says your advantage is.",
+    "rests_on": null,
+    "run_id": "970558465",
+    "id": "mon/a04e99a9-f0b3-4358-a9a9-25f91f35777d#e2c5fbcc84bf",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4": [
+   {
+    "lens": "own",
+    "text": "On 2 December the drug company Gilead expanded its AI deal with Genesis Molecular AI to five targets, with $25 million more up front, $60 million in all since 2024, and the rest paid only if drugs advance.",
+    "rests_on": "Genesis Molecular AI, 2 Dec 2026: \"Genesis will receive an upfront payment of $25 million\" and \"is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets\".",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#580b5327e9b3",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The cash on the table today is $25 million; the $1.3 billion headline is money that has to be earned stage by stage. The upfront payment is under 2% of the number in the headline.",
+    "rests_on": "Genesis will receive an upfront payment of $25 million",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#7cd841b0b362",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Read the small words in the big number: 'eligible', 'up to', 'potential'. The $1.3 billion is a ladder of milestones across five targets, and each step pays only if the science gets there.",
+    "rests_on": "is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#b7e62a2e38c7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline number is $1.3 billion, and the number that actually arrives now is $25 million, a little under 2 per cent of it. The rest sits behind the words \"up to\" and \"potential\".",
+    "rests_on": "Genesis will receive an upfront payment of $25 million",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#3fbc819f7c05",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "To reach the full $1.3 billion, an AI drug discovery deal has to clear preclinical, development, regulatory and commercial milestones on all five targets. That is a lot of finish lines for one headline.",
+    "rests_on": "is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#758579a46d93",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cheque that actually arrives is $25 million; the number in the headline is $1.3 billion, which is more than fifty times larger and attached to the word \"potential\".",
+    "rests_on": "\"Genesis will receive an upfront payment of $25 million\" and \"is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets\"",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#5b017ac3fef9",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The deal lists four separate kinds of milestone that must be passed before most of the money exists: preclinical, development, regulatory and commercial.",
+    "rests_on": "\"is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets\"",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#36a0fcd30d89",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A $1.3 billion deal where the $1.3 billion is mostly a very confident maybe.",
+    "rests_on": "",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#b959407566ea",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Four places the scene can end Improvisers rely on the edit: any player can end a scene at a clean break, so no one is stuck inside a scene that is dying. The four milestone categories in the quote are the edit points of this deal, because each one is a natural moment where payment depends on whether the work carries on. The angle shows leaders the structure as a map of exits rather than a map of payouts. It then asks where their own long projects have no edit point at all.",
+    "rests_on": null,
+    "run_id": "215703067",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#77690f87474b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Try to earn the full $1.3 billion An interactive or printable challenge asks readers to route Genesis to the full amount. To win they must clear all four named gates, preclinical, development, regulatory and commercial, on all five targets, which is twenty passes. Every reader who argues that the big number is reachable has to spell out every one of those passes, so each attempt to break the point makes it clearer. If the interactivity is dropped, the twenty-gate grid still stands on its own as a graphic.",
+    "rests_on": null,
+    "run_id": "215703067",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#bc5253613632",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Rename the four gates for your sector The quote lists four gates: preclinical, development, regulatory and commercial. The piece gives leaders a worksheet that keeps the same four-step logic but swaps in the gate names from their own industry, such as prototype, pilot, compliance sign-off and revenue. Running the exercise shows which of their current partnerships pay out across stages and which pay everything at signature. The drug deal becomes a template they fill in rather than a story they just read.",
+    "rests_on": null,
+    "run_id": "215703067",
+    "id": "mon/b957cb54-6ccf-45b0-8dc6-c96015b461d4#07332ddb4ec5",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/40887cc4-81cf-4b6e-b01d-d39208413b42": [
+   {
+    "lens": "own",
+    "text": "An overclocker wrote on 3 December that Claude Code helped him find a hidden 37.5 W limit in the firmware of his NVIDIA graphics card, one the manufacturer does not document, and raising it lifted his score by 17.9%.",
+    "rests_on": "SkatterBencher, 3 Dec 2026: \"Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle.\" and \"Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#aff556131ad3",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How a graphics card decides to slow itself down came down to one line in its firmware: a single 37.5 W threshold, and moving it moved the throttle.",
+    "rests_on": "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle.",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#c7d0a0df30e8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The AI was good at the measuring and poor at saying what the measurements meant. It built the tools quickly, and a human still had to check what they showed.",
+    "rests_on": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation.",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#8a2d1468379f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI was quick to build the measuring tools and slow to read what they said, which describes a fair number of human dashboards too.",
+    "rests_on": "Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation.",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#699ae7cf724f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The secret to a faster graphics card was one number on row 16 of a table. The hard part was not changing it but knowing which row to look at.",
+    "rests_on": "Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle.",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#3adde5f754d7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The secret to a faster graphics card turned out to be one number, 37.5 W, sitting on row 16 of a power table.",
+    "rests_on": "\"Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#bca7de7c66ba",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI built the measuring tools at speed and then misread what they measured, so the human's job became checking the instruments' interpreter.",
+    "rests_on": "\"Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation.\"",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#c46eff62db05",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Three years of tuning a graphics card, and the problem was one number nobody was allowed to see.",
+    "rests_on": "",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#c3ad181d6aef",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Pawn shop pricing by category Conceptual blend: a pawn shop (1) prices an item by its category, not its history, (2) sets a ceiling on what it will pay before looking closely, and (3) keeps the item's real worth from the owner for the length of the loan. The 37.5 W figure is described as a 'hardware-class threshold' applied 'on this card,' meaning a class-level ceiling was placed on one unit, and lifting it moved the throttle. Leaders can use this to ask where staff, branches or customers are capped by a category rule rather than by what that one unit can actually do.",
+    "rests_on": null,
+    "run_id": "1831085952",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#0dd89d4898d0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Hyphal autolysis for investigations Far-analogy: a fungus pushes out many cheap hyphal tips and breaks down the ones that find nothing, pulling their contents back to feed the tips that found food. The AI built instruments quickly but often read them wrongly, which is the same pattern of cheap tips with frequent misses. Run investigations so each tool that leads to a wrong reading is deliberately taken apart and its useful parts reused in the next probe, rather than left lying around.",
+    "rests_on": null,
+    "run_id": "1831085952",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#cb8d6777e26e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Your product's story gets a co-author The source is titled 'Claude fixed my RTX 3050,' so in public the fix is credited to the AI, even though the assistant was often wrong and the owner checked the readings. Customers who solve problems with your product using AI help will tell the story that way too, so the product appears as the thing that needed fixing. Leaders should plan for customer-written repair stories in which their brand is the broken object and someone else's tool is the hero.",
+    "rests_on": null,
+    "run_id": "1831085952",
+    "id": "wed/40887cc4-81cf-4b6e-b01d-d39208413b42#2485aa633fcd",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
   "wed/5872237d-c32c-47e1-a692-d2b7bdaab3b2": [
    {
     "lens": "own",
@@ -611,151 +1304,98 @@
     }
    }
   ],
-  "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1": [
+  "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f": [
    {
     "lens": "own",
-    "text": "New research, a study of about 2,000 people published on 2 December, found the amount they used Anthropic's AI had no discernible link with their wellbeing, and deliberate use did.",
-    "rests_on": "Anthropic, 2 Dec 2026: \"How much people used Claude.ai had no discernible link with their wellbeing\"; Al Jazeera, 3 Dec 2026: \"users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing\".",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#84ba818184d6",
+    "text": "The co-owner of Bouchon Racine, a London restaurant business, answered a booking call from an AI bot in the week Meta launched its Muse agent in the UK, argued with it and told it never to call him again.",
+    "rests_on": "The Guardian, 28 Nov 2026: Strauss added: \"I had an argument with the AI bot and told it to never call me again.\" and \"Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants\".",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#c31af231ebaa",
     "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
+     "originality": 0.0,
+     "usefulness": 2.5,
      "specificity": 7.5,
      "status": "rejected_gravity"
     }
    },
    {
     "lens": "series",
-    "text": "The fear is that more time with AI makes people less happy. Anthropic's study found the amount of use had no discernible link with wellbeing either way.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#16581ce24e13",
+    "text": "The claim was that the product makes people's lives easier. For the restaurants taking its calls, the evidence went the other way.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#e08005b62ccf",
     "judge": {
      "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "The study points at how people use AI rather than how much: those who used it for specific tasks reported greater wellbeing than those who used it from habit. It is worth noting the study comes from the company that makes the product.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#157aed2e489e",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "An AI company studied its own product and found it neither ruins your life nor saves it, which may be the least hyped finding of the year.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#e9873d87a5a1",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 2.5,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "People who used AI for a job were happier than people who used it out of habit, which is also true of the fridge.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#b30c5825266e",
-    "judge": {
-     "originality": 5.0,
      "usefulness": 5.0,
      "specificity": 2.5,
      "status": "accepted"
     }
    },
    {
-    "lens": "most_absurd_true",
-    "text": "How much people used the AI made no discernible difference to how they felt about their lives.",
-    "rests_on": "How much people used Claude.ai had no discernible link with their wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#5178b1a09461",
+    "lens": "series",
+    "text": "An AI agent built to save time ended up in an argument with a restaurant owner, who told it never to call again. When the people on the other end of the call are worse off, the product's claim has not held.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again.",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#c97e519ae3c6",
     "judge": {
-     "originality": 0.0,
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A restaurant owner has used the oldest defence against cold callers, telling them never to ring again, on a piece of software.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again.",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#652fe96c8240",
+    "judge": {
+     "originality": 2.5,
      "usefulness": 2.5,
-     "specificity": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A tool sold on making life easier has given restaurants a new chore: arguing with the bot that phones to book a table.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#dd875143fd10",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A restaurant owner had a row with a booking bot and ended it the way you end a call with a pushy salesman: never call me again.",
+    "rests_on": "Strauss added: \"I had an argument with the AI bot and told it to never call me again.\"",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#8610041621c6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
      "status": "rejected_gravity"
     }
    },
    {
     "lens": "most_absurd_true",
-    "text": "The people who seemed better off used AI for a job in hand, not out of habit.",
-    "rests_on": "users who turned to AI for specific tasks, rather than out of habit, reported greater wellbeing",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#066488d714b0",
+    "text": "A product sold as making lives easier produced, for one restaurant, an argument with a machine on the phone.",
+    "rests_on": "\"Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants\"",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#2f9dba1ca526",
     "judge": {
      "originality": 2.5,
      "usefulness": 5.0,
-     "specificity": 2.5,
+     "specificity": 5.0,
      "status": "accepted"
     }
    },
    {
     "lens": "funny",
-    "text": "Using it more turned out not to be the same as it doing you good, which is also true of meetings.",
+    "text": "The future of booking a table is one robot and one tired man arguing on the phone.",
     "rests_on": "",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#0c2e5c8c8693",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#8b37a496cac1",
     "judge": {
      "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 2.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "divergent",
-    "text": "The flat dose-response audit for every tool you own Pharmacologists plot dose against effect. A flat curve means more dose buys nothing, and the action depends on which receptor is engaged. The Anthropic study is a flat curve for amount of use and a positive one for reason of use. Leaders can run the same two-axis split on Slack, training hours or intranet logins: sort people by why they opened the tool, not how much, and see which axis moves the outcome.",
-    "rests_on": null,
-    "run_id": "1020764676",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#68d5e421dc83",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_archive"
-    }
-   },
-   {
-    "lens": "divergent",
-    "text": "Pay the vendor per finished job, not per seat Seat and volume pricing pays the vendor more when habit use grows, which is the kind of use the study did not link to wellbeing. A contract that pays per completed, declared task moves vendor revenue onto the pattern the study associated with greater wellbeing. The vendor then has a reason to cut idle sessions instead of growing them.",
-    "rests_on": null,
-    "run_id": "1020764676",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#6c0f6d13977d",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_archive"
-    }
-   },
-   {
-    "lens": "divergent",
-    "text": "Ask when people open it, not how often Habit shows up as timing: opening a tool at the same moment each day, after a cue, whatever the work. Task use shows up when a piece of work arrives. Asked aloud, 'when do you reach for it?' separates the two groups the Al Jazeera report describes, people who turned to AI for specific tasks versus out of habit, without counting anything.",
-    "rests_on": null,
-    "run_id": "1020764676",
-    "id": "fri/087ad04d-aad1-4560-b51f-c1f21ccfedf1#870f2f185bb2",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_archive"
-    }
-   }
-  ],
-  "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7": [
-   {
-    "lens": "own",
-    "text": "MIT researchers found on 30 November that when people miss how much an AI already knows what they know, a business's human and AI team can do worse than either would alone.",
-    "rests_on": "MIT News, 30 Nov 2026: \"the team will perform worse than either would on their own.\"; Pulse 2.0, 3 Dec 2026: \"Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.\"",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#0ed0fd922491",
-    "judge": {
-     "originality": 0.0,
      "usefulness": 5.0,
      "specificity": 5.0,
      "status": "accepted"
@@ -763,45 +1403,45 @@
    },
    {
     "lens": "series",
-    "text": "The common claim is that a person plus an AI beats either alone. MIT's work finds cases where the pair does worse than either would on their own.",
-    "rests_on": "the team will perform worse than either would on their own.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#4776aec08f73",
+    "text": "Meta says its Muse agent makes people's lives easier, but the restaurants taking its calls say it has done the opposite. When the people on the receiving end tell a different story, it is worth asking who the product was made easier for.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#33a46c802df9",
     "judge": {
      "originality": 5.0,
-     "usefulness": 7.5,
+     "usefulness": 5.0,
      "specificity": 5.0,
      "status": "accepted"
     }
    },
    {
     "lens": "series",
-    "text": "Teaching people when to trust the AI and when to overrule it was worth 2.6 percentage points of performance, and more with stronger models. The gain came from judgement about the tool, not the tool itself.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#f70ae64127db",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "MIT found a human and an AI can do worse together than either alone, confirming what every school group project already taught us.",
-    "rests_on": "the team will perform worse than either would on their own.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#61b26aef0c0b",
+    "text": "A product sold as convenience ended with a restaurant owner, Strauss, arguing with a bot and telling it never to call again. One side of the call got the convenience, and the other got the argument.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again.",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#dee168db882c",
     "judge": {
      "originality": 2.5,
      "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "rejected_gravity"
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Meta's claim is about the person who books the table. The evidence in the story comes from the restaurant that answers the phone, and the claim never mentions that side of the call.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#071ec236e212",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
     }
    },
    {
     "lens": "funniest_true",
-    "text": "Getting the trust right gained 2.6 percentage points: the fix for human and machine teamwork is about as dramatic as a good team meeting.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#3e7dba2b13d7",
+    "text": "The agent was sold as a time saver, yet one of its first measurable outputs was a human arguing with it on the phone. The time went somewhere; it just went to the restaurant.",
+    "rests_on": "I had an argument with the AI bot and told it to never call me again.",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#c161e869b6fb",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
@@ -810,60 +1450,172 @@
     }
    },
    {
-    "lens": "most_absurd_true",
-    "text": "Pair a person and an AI badly and the team does worse than either would alone.",
-    "rests_on": "the team will perform worse than either would on their own.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#93383660641f",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Teaching people how far to trust the AI was worth 2.6 points, and more with the stronger models.",
-    "rests_on": "Calibrating trust improved team performance by 2.6 percentage points, with larger gains for more capable models.",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#09dc35441a1c",
+    "lens": "funniest_true",
+    "text": "Meta's pitch and the restaurants' experience fit in one sentence from The Guardian: the product can make people's lives easier, \"but that has not been the case for the restaurants\". Easier for the diner who asked, harder for the people who pick up.",
+    "rests_on": "Meta has claimed that its product can make people's lives easier, but that has not been the case for the restaurants",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#aac10996950b",
     "judge": {
      "originality": 2.5,
      "usefulness": 5.0,
      "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Asking an AI to check your thinking can be like asking your reflection whether you look good.",
-    "rests_on": "",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#c68cb2b69673",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
      "status": "accepted"
     }
    },
    {
     "lens": "divergent",
-    "text": "Run MIT's quiz on your own team The 2.6-point result came from a quiz test, and that format is cheap to copy. A leader sets ten questions with known answers drawn from their own business. Staff answer alone, then with the AI, and the AI answers alone. The scores show directly whether this team is one of the pairs that does worse than either partner.",
+    "text": "Launch week is first contact for strangers Scale shift: the call came in the week Meta launched Muse in the UK. At national scale, a launch week is when a whole population of outside businesses meets the product for the first time with no onboarding at all, while only the buyers got the product briefing. The angle is that any launch that touches third parties is also their launch, and the first impression lands on them that week.",
     "rests_on": null,
-    "run_id": "1298887209",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#6fddff8ececb",
+    "run_id": "1642244955",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#01ef2f2d0d13",
     "judge": {
      "originality": 7.5,
-     "usefulness": 10.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Fail to red Railway signals are fail-safe: if anything is uncertain or breaks, the signal defaults to danger and the train stops. The story says there was an argument, which means the exchange kept going after the human objected. The transplant is a rule that any objection from the called party flips the agent to stop and record, with no attempt to persuade or rebook.",
+    "rests_on": null,
+    "run_id": "1642244955",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#ba1f09bea55c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
      "specificity": 10.0,
      "status": "rejected_archive"
     }
    },
    {
     "lens": "divergent",
-    "text": "A reserve of judgment formed out of the AI's view Under a constraint that the fix must pay off over a hundred years, the only lasting defence is a group of people whose judgments were formed without the AI ever absorbing them, much like a seed vault. Their agreement with the AI would mean something because the overlap is small. Drop the century timeline and the core still holds: keep a few people whose reasoning stays outside the tool so their agreement carries information.",
+    "text": "A lighthouse never negotiates Lighthouse property three: the signal is one-way and fixed, so no ship can argue with it. The story contains an argument, which means the restaurant's boundary was something that could be debated on a live line. The angle is that a business boundary that has to be defended in conversation will be argued with, by people and now by bots, while one that is published and fixed will not.",
     "rests_on": null,
-    "run_id": "1298887209",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#7ddbba40ed5f",
+    "run_id": "1642244955",
+    "id": "fri/d04e3eaa-5644-47b8-8829-5230b4b7fa0f#a8cdde4ece2d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/9df89d58-facc-4a0c-b22e-ea92131144fd": [
+   {
+    "lens": "own",
+    "text": "Bona Film Group spent more than RMB10 million and two years with nearly 100 people making Sanxingdui: Future Past, China's first fully AI-generated feature, and five weeks after it opened on more than 10,000 screenings it had taken about RMB1.88 million.",
+    "rests_on": "Magica, 26 Oct 2026: Bona reported \"a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years\"; \"more than 10,000 screenings were scheduled for opening day\"; Bona's AI business \"generated just 0.42% of group revenue in the first half\". Cumulative box office was about RMB1.88 million by 24 November 2026.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#d5c484764adb",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "More than 10,000 screenings were scheduled for opening day, yet the cumulative box office was about RMB1.88 million. Cinemas giving a film plenty of screens tells you the film was easy to find, not that people went to see it.",
+    "rests_on": "more than 10,000 screenings were scheduled for opening day",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#36ae60e4fc86",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "For all the attention on its AI film, Bona's AI business generated just 0.42% of group revenue in the first half. The headlines were about AI, but almost all of the revenue came from the rest of the business.",
+    "rests_on": "generated just 0.42% of group revenue in the first half",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#5a3211b6894c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Bona's AI film still needed \"a workforce of nearly 100 people over more than two years\". The AI did not shrink the crew or the schedule.",
+    "rests_on": "a workforce of nearly 100 people over more than two years",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#d8016b083656",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The film cost more than RMB10 million to make and had taken about RMB1.88 million at the box office by 24 November 2026, so it had earned back less than a fifth of its budget.",
+    "rests_on": "Cumulative box office was about RMB1.88 million by 24 November 2026.",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#8e25aeee5e16",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Cinemas scheduled \"more than 10,000 screenings\" on opening day, and Bona's whole AI business made \"just 0.42% of group revenue in the first half\". There was plenty of room on the screens, but very little AI in the revenue.",
+    "rests_on": "generated just 0.42% of group revenue in the first half",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#761bc5948127",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Bona spent more than RMB10 million and two years on its AI film, and by 24 November it had taken about RMB1.88 million at the box office.",
+    "rests_on": "a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#336a07442f43",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The film was billed as made by AI, yet it needed nearly 100 people working for more than two years.",
+    "rests_on": "a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#62c51bd216ef",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "More than 10,000 screenings, about two people at each.",
+    "rests_on": "",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#03687416c757",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The chapter of faults as a disclosure habit In many monastic orders, members confessed their failings aloud at a regular chapter meeting, so mistakes became common knowledge on a fixed schedule rather than through scandal. The cost and workforce figures in this story are ones Bona itself reported, and that is why outsiders can learn from them precisely. The angle for leaders is that a scheduled, specific self-report of what an experiment cost lets the organisation, and others, learn from it at a known price. A loss that is disclosed on schedule tells you something. A hidden one only becomes a rumour.",
+    "rests_on": null,
+    "run_id": "748975217",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#3c0d2f57ed3c",
     "judge": {
      "originality": 7.5,
      "usefulness": 5.0,
@@ -873,10 +1625,23 @@
    },
    {
     "lens": "divergent",
-    "text": "The overlap label Design for a user who shares no language with the AI. They see only whether it agreed, so the one thing they need is a marker showing how much of the answer came from what they themselves supplied. Pitched to leaders, the angle asks what an 'overlap label' on every AI reply would change, given MIT's finding that people miss how much the AI already knows what they know. The label helps fluent users too, because none of them can see the overlap either.",
+    "text": "Write the serves-how-many line in people, not money A recipe card states its ingredients in exact units and its yield in people served, with both fixed before anyone cooks. Bona's reported inputs read like ingredients: more than RMB10 million, nearly 100 people, more than two years. The card's other line, how many people this serves, was never written down and was set later by the box office. Leaders can borrow the format and state expected yield as a head count of customers, a figure that a team can argue with in a way it cannot argue with a revenue forecast.",
     "rests_on": null,
-    "run_id": "1298887209",
-    "id": "fri/fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7#21b6dc870d83",
+    "run_id": "748975217",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#cbd6a3db5eea",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The novitiate at 0.42% Monastic orders run a novitiate. Newcomers live inside the house under the full rule for a set period, and they take permanent vows only after that probation. Bona's AI business made 0.42% of group revenue in the first half, which is the size of a novice inside a large house. The angle asks whether opening on more than 10,000 screenings amounted to public vows taken during probation, and argues that new ventures need a defined stage between being housed in the company and being presented to the world.",
+    "rests_on": null,
+    "run_id": "748975217",
+    "id": "fri/9df89d58-facc-4a0c-b22e-ea92131144fd#1ec7f5ce11fa",
     "judge": {
      "originality": 7.5,
      "usefulness": 5.0,
@@ -885,64 +1650,124 @@
     }
    }
   ],
-  "tue/aishoppers": [
+  "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9": [
    {
     "lens": "own",
-    "text": "The chatbot does the browsing, and you get the customer who has already made up their mind.",
-    "rests_on": "Adobe, 1 Dec 2026: \"On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.\"",
-    "id": "tue/aishoppers#70846e29660f",
+    "text": "OpenAI's customer story says one Sierra engineer used Codex to rebuild the permissions of the company's internal AI platform in two days instead of a quarter, while Sierra's own post that week says agent permissions are one of the hardest problems it has hit and it still does not know their final shape.",
+    "rests_on": "OpenAI, 4 Dec 2026, customer story: \"Sierra completes 3 months of work in 2 days with Codex\"; \"Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.\" Sierra, 3 Dec 2026: \"Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape.\" Pivot News, 5 Dec 2026: \"The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them.\"",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#27a821095587",
     "judge": {
-     "originality": 5.0,
+     "originality": 7.5,
      "usefulness": 7.5,
-     "specificity": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "OpenAI's customer story says Sierra did three months of work in two days with Codex, but Pivot News points out that both numbers are Chen's own estimates and nobody outside has checked them. The headline figure rests on one person's guess about how long the work would have taken.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#c30517327afa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "In OpenAI's version, Sierra's sub-agents opened pull requests in parallel after one approval. Sierra's own blog, a day earlier, says that \"Permissions for agents is one of the hardest problems we have hit, and we still don't know its final shape.\" One account sounds finished and the other is still working out who the agents should answer to.",
+    "rests_on": "Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#2953be62948f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
      "status": "accepted"
     }
    },
    {
     "lens": "series",
-    "text": "Shoppers who arrived from an AI tool were far more likely to buy, converting 72% better than everyone else on Cyber Monday. They show up having already done their comparing.",
-    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
-    "id": "tue/aishoppers#0e9d06ea7f7e",
+    "text": "In OpenAI's story, the human's whole job is a single step: \"Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.\" The story gives no figure for the time spent reviewing those parallel pull requests, and the two days may or may not include it.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#ab997eaf226f",
     "judge": {
-     "originality": 0.0,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_gravity"
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
     }
    },
    {
     "lens": "funniest_true",
-    "text": "Shoppers sent by an AI bought far more often, perhaps because the chatbot already did the browsing they used to call shopping.",
-    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
-    "id": "tue/aishoppers#eb9fa97a7f36",
+    "text": "OpenAI's customer story says Sierra completed three months of work in two days with Codex. The day before, Sierra wrote on its own blog that it still does not know the final shape of agent permissions.",
+    "rests_on": "Permissions for agents is one of the hardest problems we have hit, and we still don’t know its final shape.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#945a19a36079",
     "judge": {
      "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "rejected_gravity"
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In OpenAI's telling, a person approved the plan and Codex then handed the work to its own sub-agents, which produced the pull requests in parallel. The AI ends up with a team of its own to delegate to.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#a8249470c8fa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline promises three months of work in two days. Pivot News points out that both numbers are Chen's own estimates and that no outside party has verified them, so even the stopwatch was the customer's.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#45c92f4dd6ff",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
     }
    },
    {
     "lens": "most_absurd_true",
-    "text": "On Cyber Monday, shoppers who arrived from AI tools converted 72% better than everyone else.",
-    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
-    "id": "tue/aishoppers#5554c51018b3",
+    "text": "OpenAI's headline says Sierra finished three months of work in two days with Codex. A day later, Pivot News pointed out that the only person who measured either figure is the one who made the claim.",
+    "rests_on": "The 2-day and 3-month figures are Chen's own estimates, and no outside party has verified them.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#f878151ac863",
     "judge": {
-     "originality": 0.0,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_gravity"
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In OpenAI's telling, a human approves the plan once and Codex hands the work to its own sub-agents, which write the pull requests in parallel. That is an AI delegating to AI, at a company that says it hasn't yet worked out what agents should be allowed to do.",
+    "rests_on": "Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel.",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#0b6166374034",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
     }
    },
    {
     "lens": "funny",
-    "text": "The chatbot does the browsing, and you get the customer who has already made up their mind.",
+    "text": "Three months of work in two days, and the customer's blog says the problem is still open.",
     "rests_on": "",
-    "id": "tue/aishoppers#13ac0c7b2162",
+    "id": "fri/eebc70b6-1a47-4643-96c0-535d31c03aa9#94df8d37eba2",
     "judge": {
-     "originality": 5.0,
+     "originality": 7.5,
      "usefulness": 7.5,
-     "specificity": 5.0,
+     "specificity": 2.5,
      "status": "accepted"
     }
    }
@@ -1071,26 +1896,26 @@
     }
    }
   ],
-  "tue/awsquick": [
+  "tue/aishoppers": [
    {
     "lens": "own",
-    "text": "Your next co-author on the quarterly report may not need a desk.",
-    "rests_on": "About Amazon, 30 Nov 2026: \"Quick Docs will be available in preview for customers starting in December.\"",
-    "id": "tue/awsquick#c04c901efbc9",
+    "text": "The chatbot does the browsing, and you get the customer who has already made up their mind.",
+    "rests_on": "Adobe, 1 Dec 2026: \"On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.\"",
+    "id": "tue/aishoppers#70846e29660f",
     "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 0.0,
-     "status": "rejected_duplicate"
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
     }
    },
    {
     "lens": "series",
-    "text": "Amazon is putting an AI document tool into preview for its business customers this month, another sign that the big cloud companies want to own the office software as well as the servers underneath it.",
-    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
-    "id": "tue/awsquick#d1566111da2a",
+    "text": "Shoppers who arrived from an AI tool were far more likely to buy, converting 72% better than everyone else on Cyber Monday. They show up having already done their comparing.",
+    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
+    "id": "tue/aishoppers#0e9d06ea7f7e",
     "judge": {
-     "originality": 2.5,
+     "originality": 0.0,
      "usefulness": 5.0,
      "specificity": 5.0,
      "status": "rejected_gravity"
@@ -1098,38 +1923,38 @@
    },
    {
     "lens": "funniest_true",
-    "text": "A product named Quick arrives in preview first, which is the corporate way of saying quick, eventually.",
-    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
-    "id": "tue/awsquick#3c9b59504dff",
+    "text": "Shoppers sent by an AI bought far more often, perhaps because the chatbot already did the browsing they used to call shopping.",
+    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
+    "id": "tue/aishoppers#eb9fa97a7f36",
     "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
+     "originality": 5.0,
+     "usefulness": 5.0,
      "specificity": 2.5,
-     "status": "accepted"
+     "status": "rejected_gravity"
     }
    },
    {
     "lens": "most_absurd_true",
-    "text": "Amazon's AI tool for documents is called Quick Docs, and the first customers get it in preview.",
-    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
-    "id": "tue/awsquick#99185f1e4ddf",
+    "text": "On Cyber Monday, shoppers who arrived from AI tools converted 72% better than everyone else.",
+    "rests_on": "On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic.",
+    "id": "tue/aishoppers#5554c51018b3",
     "judge": {
      "originality": 0.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
      "status": "rejected_gravity"
     }
    },
    {
     "lens": "funny",
-    "text": "Your next co-author on the quarterly report may not need a desk.",
+    "text": "The chatbot does the browsing, and you get the customer who has already made up their mind.",
     "rests_on": "",
-    "id": "tue/awsquick#f537b5bf23f1",
+    "id": "tue/aishoppers#13ac0c7b2162",
     "judge": {
      "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "rejected_duplicate"
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
     }
    }
   ],
@@ -1195,17 +2020,79 @@
     }
    }
   ],
-  "tue/fiftybillion": [
+  "tue/awsquick": [
    {
     "lens": "own",
-    "text": "Fifty billion dollars a year, delivered with the energy of a school report that says 'could try harder'.",
-    "rests_on": "Crypto Briefing, 4 Dec 2026: \"OpenAI finished November with an annualized revenue run rate of approximately $50 billion.\"; CNBC, 4 Dec 2026: \"Among neoclouds, CoreWeave declined 12.23%, Nebius fell 11.49% and Iren dopped 11.17% Friday.\"; CNBC, 4 Dec 2026, headline: \"OpenAI trails Q4 revenue target, WSJ reports\"",
-    "id": "tue/fiftybillion#6819837edcce",
+    "text": "Your next co-author on the quarterly report may not need a desk.",
+    "rests_on": "About Amazon, 30 Nov 2026: \"Quick Docs will be available in preview for customers starting in December.\"",
+    "id": "tue/awsquick#c04c901efbc9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Amazon is putting an AI document tool into preview for its business customers this month, another sign that the big cloud companies want to own the office software as well as the servers underneath it.",
+    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
+    "id": "tue/awsquick#d1566111da2a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A product named Quick arrives in preview first, which is the corporate way of saying quick, eventually.",
+    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
+    "id": "tue/awsquick#3c9b59504dff",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon's AI tool for documents is called Quick Docs, and the first customers get it in preview.",
+    "rests_on": "Quick Docs will be available in preview for customers starting in December.",
+    "id": "tue/awsquick#99185f1e4ddf",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Your next co-author on the quarterly report may not need a desk.",
+    "rests_on": "",
+    "id": "tue/awsquick#f537b5bf23f1",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
-     "specificity": 5.0,
+     "specificity": 2.5,
      "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/fiftybillion": [
+   {
+    "lens": "own",
+    "text": "Only in AI does earning $50 billion a year count as a disappointing result.",
+    "rests_on": "CNBC, 4 Dec 2026, headline: \"OpenAI trails Q4 revenue target, WSJ reports\"; The Next Web: OpenAI's revenue \"stalls 20% below its internal target\".",
+    "id": "tue/fiftybillion#2d46a2fc198f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
     }
    },
    {
@@ -1257,32 +2144,6 @@
     }
    }
   ],
-  "tue/tplexpecting": [
-   {
-    "lens": "own",
-    "text": "Finance opens the AI bill after switching to the cheaper model and is quietly moved.",
-    "rests_on": null,
-    "id": "tue/tplexpecting#68200f3803f4",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 2.5,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Finance opens the AI bill after switching to the cheaper model and is quietly moved.",
-    "rests_on": "",
-    "id": "tue/tplexpecting#928cffb16cb4",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 5.0,
-     "status": "rejected_gravity"
-    }
-   }
-  ],
   "tue/tpllaugh": [
    {
     "lens": "own",
@@ -1305,6 +2166,94 @@
      "originality": 5.0,
      "usefulness": 5.0,
      "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/tplreplyall": [
+   {
+    "lens": "own",
+    "text": "The agent was told to handle the inbox, and it did, all four thousand people of it.",
+    "rests_on": null,
+    "id": "tue/tplreplyall#ebd0185608e7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI agent with access to company email can make a very human mistake, replying all to everyone, much faster than a person could.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company.",
+    "id": "tue/tplreplyall#e3829bdea48e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every office already knows the scream for a colleague who hits reply all; an AI agent can now earn it at machine speed.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company.",
+    "id": "tue/tplreplyall#bcbcd684845f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The scream of pure horror is saved for the moment an AI agent does the one thing every office worker already dreads doing by hand: reply all to the whole company.",
+    "rests_on": "It becomes the moment the AI agent replies all to the whole company.",
+    "id": "tue/tplreplyall#9b761c96193b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The agent was told to handle the inbox, and it did, all four thousand people of it.",
+    "rests_on": "",
+    "id": "tue/tplreplyall#c2bf6270c9d6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplexpecting": [
+   {
+    "lens": "own",
+    "text": "Finance opens the AI bill after switching to the cheaper model and is quietly moved.",
+    "rests_on": null,
+    "id": "tue/tplexpecting#68200f3803f4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Finance opens the AI bill after switching to the cheaper model and is quietly moved.",
+    "rests_on": "",
+    "id": "tue/tplexpecting#928cffb16cb4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
      "status": "rejected_gravity"
     }
    }
@@ -1335,24 +2284,48 @@
     }
    }
   ],
-  "thu/aiinbox": [
+  "thu/workunits": [
    {
     "lens": "own",
-    "text": "Your inbox has started writing your to-do list, which is only fair, since it caused most of it.",
-    "rests_on": "Google Workspace, 2 Dec 2026: \"AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans\"; \"Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality.\"",
-    "id": "thu/aiinbox#a1b586f089df",
+    "text": "Billions of units of work, and the one number missing is the one with a dollar sign.",
+    "rests_on": "Salesforce, 2 Dec 2026: \"15.2 billion Agentic Work Units (\\\"AWUs\\\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3\"; Let's Data Science, 3 Dec 2026: \"The release text contains no Agentforce annual recurring revenue figure.\"",
+    "id": "thu/workunits#707e8ebf4f24",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
      "specificity": 2.5,
-     "status": "accepted"
+     "status": "rejected_duplicate"
     }
    },
    {
     "lens": "series",
-    "text": "The AI inbox now reaches the cheaper business plans, down to Starter, so AI sorting of email is becoming part of the basic subscription rather than an upgrade.",
-    "rests_on": "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans",
-    "id": "thu/aiinbox#b96c6d618a62",
+    "text": "Salesforce reported billions of units of AI agent work and no annual revenue figure for the agent product. The claim is counted in a unit the company invented; the evidence investors usually ask for is missing.",
+    "rests_on": "The release text contains no Agentforce annual recurring revenue figure.",
+    "id": "thu/workunits#2cc20daa7d06",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Salesforce reported 15.2 billion of a unit it invented itself, which makes the number impossible to compare with anyone and very easy to make big.",
+    "rests_on": "15.2 billion Agentic Work Units (\"AWUs\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3",
+    "id": "thu/workunits#72f0031f766d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Salesforce reported billions of a new measure called Agentic Work Units and left out the revenue figure for the product.",
+    "rests_on": "The release text contains no Agentforce annual recurring revenue figure.",
+    "id": "thu/workunits#3dfdb8e546c8",
     "judge": {
      "originality": 2.5,
      "usefulness": 5.0,
@@ -1361,39 +2334,15 @@
     }
    },
    {
-    "lens": "funniest_true",
-    "text": "Gmail now has an AI inbox, so the email you have not read can be summarised for you to not read more efficiently.",
-    "rests_on": "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans",
-    "id": "thu/aiinbox#af7e2ea6badc",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "The same release that puts AI in the business inbox lets it make 15-second video clips with greater speaking realism.",
-    "rests_on": "Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality.",
-    "id": "thu/aiinbox#ebe2999e0df2",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "accepted"
-    }
-   },
-   {
     "lens": "funny",
-    "text": "Your inbox has started writing your to-do list, which is only fair, since it caused most of it.",
+    "text": "Billions of units of work, and the one number missing is the one with a dollar sign.",
     "rests_on": "",
-    "id": "thu/aiinbox#5d11bb02d01d",
+    "id": "thu/workunits#561457e2c933",
     "judge": {
      "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "accepted"
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
     }
    }
   ],
@@ -1456,6 +2405,68 @@
      "usefulness": 5.0,
      "specificity": 5.0,
      "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/aiinbox": [
+   {
+    "lens": "own",
+    "text": "Your inbox has started writing your to-do list, which is only fair, since it caused most of it.",
+    "rests_on": "Google Workspace, 2 Dec 2026: \"AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans\"; \"Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality.\"",
+    "id": "thu/aiinbox#a1b586f089df",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The AI inbox now reaches the cheaper business plans, down to Starter, so AI sorting of email is becoming part of the basic subscription rather than an upgrade.",
+    "rests_on": "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans",
+    "id": "thu/aiinbox#b96c6d618a62",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Gmail now has an AI inbox, so the email you have not read can be summarised for you to not read more efficiently.",
+    "rests_on": "AI Inbox in Gmail is now available to Google Workspace Plus, Standard, and Starter business plans",
+    "id": "thu/aiinbox#af7e2ea6badc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The same release that puts AI in the business inbox lets it make 15-second video clips with greater speaking realism.",
+    "rests_on": "Vids now generates AI video clips up to 15 seconds with greater speaking realism and improved image reference quality.",
+    "id": "thu/aiinbox#ebe2999e0df2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Your inbox has started writing your to-do list, which is only fair, since it caused most of it.",
+    "rests_on": "",
+    "id": "thu/aiinbox#5d11bb02d01d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
     }
    }
   ],
@@ -1583,78 +2594,16 @@
     }
    }
   ],
-  "thu/workunits": [
-   {
-    "lens": "own",
-    "text": "Billions of units of work, and the one number missing is the one with a dollar sign.",
-    "rests_on": "Salesforce, 2 Dec 2026: \"15.2 billion Agentic Work Units (\\\"AWUs\\\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3\"; Let's Data Science, 3 Dec 2026: \"The release text contains no Agentforce annual recurring revenue figure.\"",
-    "id": "thu/workunits#707e8ebf4f24",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 2.5,
-     "status": "rejected_duplicate"
-    }
-   },
-   {
-    "lens": "series",
-    "text": "Salesforce reported billions of units of AI agent work and no annual revenue figure for the agent product. The claim is counted in a unit the company invented; the evidence investors usually ask for is missing.",
-    "rests_on": "The release text contains no Agentforce annual recurring revenue figure.",
-    "id": "thu/workunits#2cc20daa7d06",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 7.5,
-     "specificity": 7.5,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "funniest_true",
-    "text": "Salesforce reported 15.2 billion of a unit it invented itself, which makes the number impossible to compare with anyone and very easy to make big.",
-    "rests_on": "15.2 billion Agentic Work Units (\"AWUs\") delivered to date across the Salesforce Platform, with 7.2 billion in Q3",
-    "id": "thu/workunits#72f0031f766d",
-    "judge": {
-     "originality": 7.5,
-     "usefulness": 10.0,
-     "specificity": 7.5,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "most_absurd_true",
-    "text": "Salesforce reported billions of a new measure called Agentic Work Units and left out the revenue figure for the product.",
-    "rests_on": "The release text contains no Agentforce annual recurring revenue figure.",
-    "id": "thu/workunits#3dfdb8e546c8",
-    "judge": {
-     "originality": 2.5,
-     "usefulness": 5.0,
-     "specificity": 7.5,
-     "status": "rejected_gravity"
-    }
-   },
-   {
-    "lens": "funny",
-    "text": "Billions of units of work, and the one number missing is the one with a dollar sign.",
-    "rests_on": "",
-    "id": "thu/workunits#561457e2c933",
-    "judge": {
-     "originality": 5.0,
-     "usefulness": 7.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
-    }
-   }
-  ],
   "thu/talkcosts": [
    {
     "lens": "own",
-    "text": "Amazon's AI has the same pricing model as every consultant: listening is cheap, opinions cost extra.",
+    "text": "Amazon's AI charges three times more to talk than to listen, just like every consultant you have ever hired.",
     "rests_on": "CNBC, 1 Dec 2026: \"On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens\"; Amazon, 1 Dec 2026: \"Trainium3 handles prefill, and the new chip takes over the decode step, speeding up token generation significantly.\"",
-    "id": "thu/talkcosts#33da560b2916",
+    "id": "thu/talkcosts#98391825f712",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
-     "specificity": 5.0,
+     "specificity": 7.5,
      "status": "rejected_gravity"
     }
    },
@@ -1707,6 +2656,32 @@
     }
    }
   ],
+  "thu/tplwaiting": [
+   {
+    "lens": "own",
+    "text": "Seven billion work units later, the finance director just wanted to know what they cost.",
+    "rests_on": null,
+    "id": "thu/tplwaiting#03aa8f1732f1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Seven billion work units later, the finance director just wanted to know what they cost.",
+    "rests_on": "",
+    "id": "thu/tplwaiting#5c2c4d45670d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
   "thu/tpldogzen": [
    {
     "lens": "own",
@@ -1733,24 +2708,84 @@
     }
    }
   ],
-  "thu/tplwaiting": [
+  "thu/tplmichael": [
    {
     "lens": "own",
-    "text": "Seven billion work units later, the finance director just wanted to know what they cost.",
+    "text": "Twenty years of being told paper was finished, and its comeback was one outage.",
     "rests_on": null,
-    "id": "thu/tplwaiting#03aa8f1732f1",
+    "id": "thu/tplmichael#c63702a4b223",
     "judge": {
      "originality": 5.0,
-     "usefulness": 7.5,
+     "usefulness": 5.0,
      "specificity": 5.0,
      "status": "rejected_duplicate"
     }
    },
    {
+    "lens": "series",
+    "text": "The office that never moved off paper is the one still working when the AI assistant goes down.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down.",
+    "id": "thu/tplmichael#0a7e183a2fdd",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The office that never left paper is the only one still working when the AI assistant goes down, and for one day it gets to feel ahead.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down.",
+    "id": "thu/tplmichael#c79fe8906ea4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A computer made the clip of a man celebrating computers failing, so the machines are now writing their own jokes about going down.",
+    "rests_on": "An AI-made Michael Scott celebrates computers failing as paper's big comeback at Dunder Mifflin.",
+    "id": "thu/tplmichael#3bf75b880171",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The Michael Scott cheering paper's comeback over failed computers was himself made by AI.",
+    "rests_on": "An AI-made Michael Scott celebrates computers failing as paper's big comeback at Dunder Mifflin.",
+    "id": "thu/tplmichael#504e34a5ac6e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The offices that never left paper are the only ones still working on the day the AI assistant goes down.",
+    "rests_on": "It becomes every office that never moved off paper, the day the AI assistant goes down.",
+    "id": "thu/tplmichael#ff1486757045",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
     "lens": "funny",
-    "text": "Seven billion work units later, the finance director just wanted to know what they cost.",
+    "text": "Twenty years of being told paper was finished, and its comeback was one outage.",
     "rests_on": "",
-    "id": "thu/tplwaiting#5c2c4d45670d",
+    "id": "thu/tplmichael#ecedfb08d8bb",
     "judge": {
      "originality": 5.0,
      "usefulness": 5.0,
@@ -1811,29 +2846,29 @@
     }
    }
   ],
-  "sat/smallteams": [
+  "sat/unlikely": [
    {
     "lens": "own",
-    "text": "The paperwork took 112 minutes less, which is roughly one NHS car park queue.",
+    "text": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
     "rests_on": null,
-    "id": "sat/smallteams#1ba067956c79",
+    "id": "sat/unlikely#79495d99fc05",
     "judge": {
      "originality": 5.0,
-     "usefulness": 5.0,
+     "usefulness": 2.5,
      "specificity": 5.0,
-     "status": "accepted"
+     "status": "rejected_duplicate"
     }
    },
    {
     "lens": "funny",
-    "text": "The paperwork took 112 minutes less, which is roughly one NHS car park queue.",
+    "text": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
     "rests_on": "",
-    "id": "sat/smallteams#c630de34847c",
+    "id": "sat/unlikely#7945b83e9252",
     "judge": {
      "originality": 5.0,
-     "usefulness": 5.0,
-     "specificity": 7.5,
-     "status": "accepted"
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
     }
    }
   ],
@@ -1863,33 +2898,33 @@
     }
    }
   ],
-  "sat/unlikely": [
+  "sat/smallteams": [
    {
     "lens": "own",
-    "text": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
+    "text": "The paperwork took 112 minutes less, which is roughly one NHS car park queue.",
     "rests_on": null,
-    "id": "sat/unlikely#79495d99fc05",
+    "id": "sat/smallteams#1ba067956c79",
     "judge": {
      "originality": 5.0,
-     "usefulness": 2.5,
+     "usefulness": 5.0,
      "specificity": 5.0,
-     "status": "rejected_duplicate"
+     "status": "accepted"
     }
    },
    {
     "lens": "funny",
-    "text": "The village butcher writes song lyrics on his meat paper, and now the AI speaks his dialect too.",
+    "text": "The paperwork took 112 minutes less, which is roughly one NHS car park queue.",
     "rests_on": "",
-    "id": "sat/unlikely#7945b83e9252",
+    "id": "sat/smallteams#c630de34847c",
     "judge": {
      "originality": 5.0,
-     "usefulness": 2.5,
-     "specificity": 5.0,
-     "status": "rejected_duplicate"
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
     }
    }
   ]
  },
  "unread": [],
- "at": "2026-12-05T21:57:24+00:00"
+ "at": "2026-12-06T12:41:50+00:00"
 }

@@ -1,0 +1,183 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did a film given more than 10,000 opening-day screenings take only about RMB1.88 million against a stated cost above RMB10 million?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did more than 10,000 opening-day screenings bring in so little at the box office?",
+   "answer": "The screenings were scheduled but the seats stayed nearly empty: about two viewers per screening over the opening weekend. Within a week its share of screenings had fallen to 1%, and most of the takings came in the first three days, after which sales almost stopped.",
+   "evidence": [
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "It reported two viewers per screening on both October 24 and 25."
+    },
+    {
+     "url": "https://cryptobriefing.com/bona-film-ai-generated-movie-box-office-flop/",
+     "domain": "cryptobriefing.com",
+     "date": "2026-10-27",
+     "quote": "Reports indicated an average of just two viewers per screening, with occupancy rates falling to 0.1%."
+    },
+    {
+     "url": "https://fourweekmba.com/ai-billed-as-chinas-first-ai-film-it-grossed-253k-in-11-days/",
+     "domain": "fourweekmba.com",
+     "date": "2026-11-02",
+     "quote": "Chinese business outlet Jiemian reported on 31 October that the film had grossed RMB1.47 million in eight days, that its share of screenings had fallen to 1% and its share of admissions to 0.6%"
+    },
+    {
+     "url": "https://xenospectrum.com/en/sanxingdui-ai-film-production-box-office/",
+     "domain": "xenospectrum.com",
+     "date": "2026-11-28",
+     "quote": "Those three days totaled 1.1447 million yuan (about 25.18 million yen), roughly 61% of the cumulative figure"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Magica warns that a slow start is not always the end of a run, citing Niu Lai: \"Early ticket sales need not determine a film’s final run.\" It also notes the gross is not Bona's income: \"ticket-sale gross is not the producer’s revenue.\" Xenospectrum's late-November figures show no recovery for this film: \"In the 17 days from November 12 to the morning of November 29, box office grew by only 76,500 yuan\"."
+   },
+   "mechanism_type": "the money: screening allocation versus paid attendance",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did so few people buy tickets?",
+   "answer": "Those who went complained of low quality and high prices, and one critic says the film could not keep characters and settings consistent and its tangled plot was hard to follow. None of the sources measures why the large majority who never went stayed away.",
+   "evidence": [
+    {
+     "url": "https://cryptobriefing.com/bona-film-ai-generated-movie-box-office-flop/",
+     "domain": "cryptobriefing.com",
+     "date": "2026-10-27",
+     "quote": "Viewers who did show up cited two main complaints: low quality and high ticket prices."
+    },
+    {
+     "url": "https://www.sixthtone.com/news/1019350",
+     "domain": "sixthtone.com",
+     "date": "2026-12-03",
+     "quote": "For one, current AI technology still struggles to keep the appearance of characters and environments consistent across multiple generated shots."
+    },
+    {
+     "url": "https://www.sixthtone.com/news/1019350",
+     "domain": "sixthtone.com",
+     "date": "2026-12-03",
+     "quote": "become so entangled that the storytelling feels rushed, leaving viewers struggling to follow the plot"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Demand was weak before anyone could judge the quality: Crypto Briefing reports \"Presale figures came in under 80,000 to 100,000 yuan, which suggested limited audience appetite before the film even opened.\" On price, Magica reports the filmmakers' \"RMB20 guidance price\" and that \"cinemas set the actual selling price\". Digital Trends: \"The takeaway isn’t that people hate AI films\". Sixth Tone is an opinion column."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why was the film hard to keep consistent and polished?",
+   "answer": "The video models kept changing over about two and a half years, so the team rebuilt the footage five times and still released work a few months behind the newest tools. Models struggled with emotion, so the team chose subject matter to suit them, and the big screen exposed flaws a phone hides.",
+   "evidence": [
+    {
+     "url": "https://xenospectrum.com/en/sanxingdui-ai-film-production-box-office/",
+     "domain": "xenospectrum.com",
+     "date": "2026-11-28",
+     "quote": "AI models kept advancing during the roughly two and a half years of production, and the footage was revised each time"
+    },
+    {
+     "url": "https://www.sixthtone.com/news/1019350",
+     "domain": "sixthtone.com",
+     "date": "2026-12-03",
+     "quote": "The production team struggled to keep pace, repeatedly revising the movie to incorporate the latest AI tools."
+    },
+    {
+     "url": "https://xenospectrum.com/en/sanxingdui-ai-film-production-box-office/",
+     "domain": "xenospectrum.com",
+     "date": "2026-11-28",
+     "quote": "In effect, they were not only applying AI to the story they wanted to make but choosing the subject matter to suit"
+    },
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "cinema-scale projection exposed defects invisible on small screens"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "These are mainly the filmmakers' own accounts; Magica: \"These are the filmmakers’ accounts of their workflow, not independent performance benchmarks.\" Sources also differ on the tools: Caixin names ByteDance's Jimeng, Magica names Shengshu's Vidu as principal support."
+   },
+   "mechanism_type": "the model: unstable, fast-changing video models forcing rework",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why did Bona take it to cinemas on this scale anyway?",
+   "answer": "Bona said box office was not its main aim. Its executive Jiang Defu described the release as a test of a production method and a way to collect audience feedback, and as being first to get a theatrical permit and face paying audiences.",
+   "evidence": [
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "He described the release as a way to test a production method and collect audience feedback."
+    },
+    {
+     "url": "https://fourweekmba.com/ai-billed-as-chinas-first-ai-film-it-grossed-253k-in-11-days/",
+     "domain": "fourweekmba.com",
+     "date": "2026-11-02",
+     "quote": "the filmmakers said box office was not Bona’s first goal and that the film was meant to work out a viable path for AI into film production"
+    },
+    {
+     "url": "https://futurism.com/artificial-intelligence/china-fully-ai-movie-box-office",
+     "domain": "futurism.com",
+     "date": "2026-10-27",
+     "quote": "“We are the first to try it, the first to get a theatrical release permit and the first to be tested by the audience,”"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "This is the company's stated motive, reported after the weak opening. The 'first' claim is qualified by Bona's own filing, per Magica: \"Bona’s own interim report identifies Tuanyuan Ling, released in February, as a film described as China’s first full-process AIGC animated movie.\" Crypto Briefing frames it against the cost pitch: \"undercuts that pitch, at least for theatrical releases.\""
+   },
+   "mechanism_type": "the rule: a public screening permit as the test of the method",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does Bona need to test an AI production method at all?",
+   "answer": "Its AI film and television business is tiny and early, under half a per cent of revenue, while the group is loss-making and investing cautiously in film. The filmmakers put a live-action version at RMB600 million or more. The sources set these facts side by side; none says they are the reason.",
+   "evidence": [
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "Bona’s company-reported first-half AI film and television revenue was RMB1.9323 million, or 0.42% of group revenue, before the theatrical release."
+    },
+    {
+     "url": "https://fourweekmba.com/ai-billed-as-chinas-first-ai-film-it-grossed-253k-in-11-days/",
+     "domain": "fourweekmba.com",
+     "date": "2026-11-02",
+     "quote": "revenue from AI film and TV work was about RMB2.3868 million, or 0.19% of the company’s total revenue, and the report describes that business as still at an early stage"
+    },
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "The filmmakers said an early live-action plan had been internally estimated to require at least RMB600 million to proceed."
+    },
+    {
+     "url": "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office",
+     "domain": "magica.com",
+     "date": "2026-10-26",
+     "quote": "Bona attributed the reduction in film-business losses to more cautious film investment."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Bona says live action stays central, per Xenospectrum: \"Bona Film Group says it will continue to use AI technology in production while keeping live-action film as its main\". Magica on the RMB600 million: \"That is an estimate for an unmade alternative, not an audited comparison between equivalent completed films.\""
+   },
+   "mechanism_type": "the money: a small AI revenue line inside a loss-making film group",
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The ladder shows a film that got the screens but not the seats. Those who went complained of quality and price, and the quality limits trace back to video models that kept changing during production and shaped which story could be told. Bona calls the release a test of method, not a bid to recover cost, made from an AI business that is still under half a per cent of its revenue. Presales were weak before anyone had seen it.",
+  "open_question": "If demand was already thin before a single review, what were audiences turning down: the film, or the label on it?"
+ }
+}

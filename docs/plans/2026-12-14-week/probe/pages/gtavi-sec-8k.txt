@@ -1,0 +1,14 @@
+Source: https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm
+Note: WebFetch would not return the full text verbatim (quote length limit); these are the exact excerpts it returned, as fetched.
+
+NEW YORK, NY, November 20, 2026
+
+Grand Theft Auto VI day one retail sales* reached $3.79 billion,
+
+becoming the biggest entertainment launch in history
+
+based on company estimates through end of day November 19th worldwide
+
+Grand Theft Auto VI sold 32.5 million units pre-release, a new record across all platforms.
+
+[Fetcher's rendering, not verbatim: the page contains no content about AI.]

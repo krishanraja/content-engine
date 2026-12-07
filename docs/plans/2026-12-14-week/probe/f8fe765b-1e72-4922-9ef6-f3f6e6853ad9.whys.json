@@ -1,0 +1,134 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did Snowflake's product revenue rise 45% in its third quarter, and why did it raise its full-year outlook?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did Snowflake raise its full-year product revenue outlook to $6.232 billion?",
+   "answer": "The third quarter came in above what analysts expected, and Snowflake now expects fourth-quarter product revenue to grow 40% to 41%. The full-year figure is the quarters already booked plus the top of that fourth-quarter range, so it moved up from $6.07 billion.",
+   "evidence": [
+    {
+     "url": "https://investingnews.com/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-2027/",
+     "domain": "investingnews.com",
+     "date": "2026-12-02",
+     "quote": "The full-year fiscal 2027 product revenue guidance is based on the higher end of the fourth quarter fiscal 2027 guidance."
+    },
+    {
+     "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth",
+     "domain": "itbrief.com.au",
+     "date": "2026-12-03",
+     "quote": "For the full year, Snowflake raised its product revenue guidance to USD $6.232 billion, representing 39% growth, from earlier guidance of USD $6.07 billion, or 36% growth."
+    },
+    {
+     "url": "https://fool.com/investing/2026/12/02/snowflake-stock-surges-on-soaring-sales",
+     "domain": "fool.com",
+     "date": "2026-12-02",
+     "quote": "For context, analysts' consensus estimates were calling for revenue of $1.65 billion and EPS of $0.60, so Snowflake beat expectations with room to spare."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The release says its forecasts come from models of past usage and that usage in one period does not settle the next: \"While customer use of our platform in any period is not necessarily indicative of future use, we estimate future revenue using predictive models based on customers' historical usage to plan and determine financial forecasts.\""
+   },
+   "mechanism_type": "guidance arithmetic: quarters booked plus the top of the next quarter's range",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did product revenue rise 45%?",
+   "answer": "Product revenue is what customers pay as they use compute, storage and data transfer, not a fixed subscription. Customers used more: the same customers spent 29% more than a year before, total customers grew 21%, and a record 78 crossed $1 million a year.",
+   "evidence": [
+    {
+     "url": "https://investingnews.com/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-2027/",
+     "domain": "investingnews.com",
+     "date": "2026-12-02",
+     "quote": "Product revenue is primarily derived from the consumption of compute, storage, and data transfer resources by customers on our platform."
+    },
+    {
+     "url": "https://fool.com/investing/2026/12/02/snowflake-stock-surges-on-soaring-sales",
+     "domain": "fool.com",
+     "date": "2026-12-02",
+     "quote": "Put another way, existing customers spent 29% more this year compared to last year."
+    },
+    {
+     "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth",
+     "domain": "itbrief.com.au",
+     "date": "2026-12-03",
+     "quote": "A record 78 customers crossed USD $1 million in trailing 12-month product revenue during the quarter, bringing the total to 906."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Contracted future revenue grew more slowly than usage: remaining performance obligations rose 21% to $9.57 billion while product revenue rose 45%, and the release says RPO \"does not account for the timing of customers' consumption or their consumption of more than their contracted capacity.\""
+   },
+   "mechanism_type": "consumption pricing: revenue recognised as customers use the platform",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why are customers using more of the platform?",
+   "answer": "Snowflake credits AI. Its chief executive says companies see their AI as only as good as their data and are building on Snowflake, and that its own AI products, CoCo and CoWork, bring new users and workloads. CoWork reached over 8,500 accounts, adding more than 2,700 in the quarter.",
+   "evidence": [
+    {
+     "url": "https://investingnews.com/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-2027/",
+     "domain": "investingnews.com",
+     "date": "2026-12-02",
+     "quote": "Our first-party AI products, CoCo and CoWork, are bringing entirely new users and workloads to the Snowflake platform, with CoWork now in over 8,500 accounts."
+    },
+    {
+     "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth",
+     "domain": "itbrief.com.au",
+     "date": "2026-12-03",
+     "quote": "CoWork expanded to more than 8,500 accounts, adding more than 2,700 during the quarter based on an average of the final four weeks of the period."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Both sites carry the company's own words; neither gives an independent measure. The account count is a usage tally, not revenue: \"The average of the last 4 weeks of the quarter ended October 31, 2026, counted based on capacity and on-demand accounts using the features on a weekly basis via our internal classification.\" The release also names partnerships (Microsoft, AWS Marketplace, Oracle) and over 480 product launches alongside AI."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why would AI products raise spending on a data platform?",
+   "answer": "AI features run on the same metered platform, so their use is billed like any other workload; the release lists AI credit pricing among the things that move consumption. And AI agents need governed company data to be useful, which pulls more of that data onto the platform.",
+   "evidence": [
+    {
+     "url": "https://investingnews.com/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-2027/",
+     "domain": "investingnews.com",
+     "date": "2026-12-02",
+     "quote": "the impact of new or optimized product features and pricing strategies on consumption, including AI credit pricing, Iceberg tables, tiered storage pricing, and adaptive warehouses"
+    },
+    {
+     "url": "https://fool.com/investing/2026/12/02/snowflake-stock-surges-on-soaring-sales",
+     "domain": "fool.com",
+     "date": "2026-12-02",
+     "quote": "Yet, they are \"only as reliable as the data and context they can access and the governance surrounding them,\" said Snowflake CEO Sridhar Ramaswamy."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The same release lists as a risk \"the extent to which customers continue to optimize consumption, including with respect to AI features\" and \"the extent to which customer adoption of new product capabilities results in durable consumption\", so AI use is not described as a fixed addition to spending."
+   },
+   "mechanism_type": "metered AI credits on a consumption platform",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "How much of the 45% came from AI products rather than ordinary data workloads?",
+   "answer": "None of the pages read says. The release gives no revenue figure for CoCo, CoWork or AI credits, only account counts.",
+   "evidence": [],
+   "strength": "open",
+   "counter": {
+    "text": "none found; searched the full release text on investingnews.com, itbrief.com.au and fool.com"
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The outlook rose because a usage-billed business saw usage climb: existing customers spent 29% more and big spenders hit a record. Snowflake credits AI for the climb and AI is billed on the same meter, but it publishes AI as account counts, not dollars, so the AI share of the 45% is not shown.",
+  "open_question": "If AI is the reason customers are spending more, why does Snowflake report its AI products in accounts rather than in revenue?"
+ }
+}

@@ -1,0 +1,11 @@
+Source: https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/20/sales-of-grand-theft-auto-vi-skyrocket-as-the-series-makes-its-return-after-13-year-absence
+Note: WebFetch would not return the full text verbatim (AP copyright); these are the exact excerpts it returned, as fetched.
+Headline: 'Grand Theft Auto VI' sets record with $3.79B in first-day retail sales, Rockstar Games reports
+Byline: Associated Press (Jonathan Landrum Jr.)
+November 20, 2026, 8:38 PM ET
+
+generated a record with $3.79 billion in first-day retail sales
+The worldwide figure was based on company estimates through the end of the day Thursday, the day the game launched.
+market research firm Sensor Tower estimated ‘GTA VI’ had generated $2.36 billion in revenue
+‘Grand Theft Auto V,’ released in 2013, generated $1 billion in retail sales in its first three days.
+Rockstar also said in a release that it sold 32.5 million units prerelease, setting a record across platforms.

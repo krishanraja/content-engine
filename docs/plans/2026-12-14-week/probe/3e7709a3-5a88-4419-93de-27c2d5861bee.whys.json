@@ -1,0 +1,134 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why does one person publish hundreds of AI-voiced sports podcasts a day?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does Beatline publish so many shows every day?",
+   "answer": "Its creator says the aim is coverage of every team: one short episode per team, per league, every day, across eight professional leagues plus college football and men's college basketball.",
+   "evidence": [
+    {
+     "url": "https://podnews.net/update/ai-sports-slopcaster",
+     "domain": "podnews.net",
+     "date": "2026-11-19",
+     "quote": "“Beatline’s mission is to create a podcast for every sports team in the world”, he claims"
+    },
+    {
+     "url": "https://barrettmedia.com/?p=289344",
+     "domain": "barrettmedia.com",
+     "date": "2026-11-18",
+     "quote": "His mission: Create a podcast for every sports team in the world."
+    },
+    {
+     "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+     "domain": "defector.com",
+     "date": "2026-11-18",
+     "quote": "every day since, it has dumped out one short episode per team, per league."
+    },
+    {
+     "url": "https://thehockeynews.com/nhl/utah/latest-news/the-utah-mammoth-dylan-gooner-and-the-problem-with-ai-sports-coverage",
+     "domain": "thehockeynews.com",
+     "date": "2026-11-17",
+     "quote": "Beatline Sports has podcasts covering teams across major American sports."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The sources disagree on the scale. Farabi's post quoted by the Boston Globe and Defector says \"300+ sports podcasts daily\"; Podnews says \"He produces over 2,000 podcasts\" and Barrett Media says \"Farabi says he’s generating 2,000 podcasts\". Farabi also told Defector \"Beatline is literally my worst product, didn’t even expect it’ll get this attention, it’s just running autonomously.\""
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why can one person make that many shows for almost nothing?",
+   "answer": "He says the whole pipeline is automated with his own models and agents running on ordinary processors, and that the voices come from a free, limited model. He contrasts this with a premium voice service he puts at about $50,000 a month. The cost figures are his own claims; no source checked them.",
+   "evidence": [
+    {
+     "url": "https://www.bostonglobe.com/2026/11/21/sports/ai-generated-sports-podcasts/",
+     "domain": "bostonglobe.com",
+     "date": "2026-11-21",
+     "quote": "If one person doing this 300+ sports podcasts daily, with custom created models and agents on CPU only, then you need to question your profession my guy. Compete or perish. The whole thing costs me like 5 cents daily though, altogether."
+    },
+    {
+     "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+     "domain": "defector.com",
+     "date": "2026-11-18",
+     "quote": "The current weak link is the voice because I’m using free model with super limited capabilities on CPU, thus it sounds super monotone. If I used a premium voice like Eleven Labs, the expenses would be closer to $50,000 a month."
+    },
+    {
+     "url": "https://barrettmedia.com/?p=289344",
+     "domain": "barrettmedia.com",
+     "date": "2026-11-18",
+     "quote": "Farabi says he’s generating 2,000 podcasts using custom-created models and agents, with each publishing one or two episodes per day automatically and at no cost."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Every cost figure traces back to Farabi's own posts and email. The figures do not match: \"like 5 cents daily\" for the whole operation (Boston Globe), \"an apparent cost of 5 cents\" (Podnews) and \"at no cost\" (Barrett Media). None of the four sources reports an independent check of costs or output."
+   },
+   "mechanism_type": "the model: automated generation on CPU with a free text-to-speech voice",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did listeners find the shows at all?",
+   "answer": "The Boston Globe says the shows went unnoticed from August until heavy use of keywords lifted them in Apple and Spotify search in November. Defector puts the wider attention down to a sports reporter mocking its NWSL shows. Podnews reports 158,208 downloads in 30 days, attributed with \"apparently\".",
+   "evidence": [
+    {
+     "url": "https://www.bostonglobe.com/2026/11/21/sports/ai-generated-sports-podcasts/",
+     "domain": "bostonglobe.com",
+     "date": "2026-11-21",
+     "quote": "no one noticed them until their overuse of keywords gave them traction on Apple and Spotify’s search functions this month."
+    },
+    {
+     "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+     "domain": "defector.com",
+     "date": "2026-11-18",
+     "quote": "Beatline gained widespread internet attention this week when sports reporter and podcaster Sarah Spain made fun of its phony NWSL coverage."
+    },
+    {
+     "url": "https://podnews.net/update/ai-sports-slopcaster",
+     "domain": "podnews.net",
+     "date": "2026-11-19",
+     "quote": "his network apparently had 158,208 downloads in the last 30 days."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Only the Boston Globe names search keywords as the route to listeners; Defector names a social media pile-on instead. The download figure appears only in Podnews, without a stated source. The Globe and Podnews also note the graphics resemble the Locked On Podcast Network, but neither says this drew listeners."
+   },
+   "mechanism_type": "distribution: keyword-heavy titles in podcast app search",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why keep the network running when, by one report, it earns no advertising money?",
+   "answer": "Podnews reports he could not join a podcast host that pays advertising money, so he asks for donations and hosts the shows himself. Farabi describes Beatline as an autonomous experiment and one of 10 or 11 projects. What it earns, and what he wants from it, the sources do not show.",
+   "evidence": [
+    {
+     "url": "https://podnews.net/update/ai-sports-slopcaster",
+     "domain": "podnews.net",
+     "date": "2026-11-19",
+     "quote": "since our story in April, he’s been unable to sign up with a podcast host that will earn him any money with advertising. Instead, Farabi is promoting BuyMeACoffee donations, and forced to use his own podcast hosting."
+    },
+    {
+     "url": "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans",
+     "domain": "defector.com",
+     "date": "2026-11-18",
+     "quote": "I’ve 10-11 other projects and I’m doing all these after a f****** 80 hours work week (100 hours if you include the commute)."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Defector asserts a commercial motive (\"to scoop up a share of the industry's dwindling revenue\") but gives no revenue evidence. Barrett Media describes him as founder of AI999x, \"an independent AI lab\", which leaves open whether Beatline serves as a showcase; none of the four sources says so."
+   },
+   "mechanism_type": "the money: no ad-paying host, donations and self-hosting",
+   "stop": "motive_not_mechanism"
+  }
+ ],
+ "landing": {
+  "shows": "The sources show what one person says he built: a daily, automated network aiming at every team, made on ordinary processors with a free voice model at a cost he puts near zero, found through keyword-heavy search titles and a social media pile-on. They show no checked figures for its cost, its output or its income, and the counts of shows differ by a factor of about six between sources.",
+  "open_question": "If a network that earns almost nothing can still reach 158,208 downloads in a month through search, what do podcast apps' search results reward?"
+ }
+}

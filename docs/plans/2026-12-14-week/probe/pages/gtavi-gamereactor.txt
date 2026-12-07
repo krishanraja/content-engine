@@ -1,0 +1,17 @@
+Source: https://www.gamereactor.eu/rockstar-used-ai-for-zero-part-of-grand-theft-auto-vi-says-take-two-ceo-1669703/
+Note: WebFetch would not return the full text verbatim; these are the exact excerpts it returned, as fetched.
+Headline: Rockstar used AI for "zero part" of Grand Theft Auto VI, says Take-Two CEO
+
+Alex Hopley Editor UK 4 February 2026
+
+right now we have hundreds of pilots and implementations across our company, including within our studios.
+
+And we're already seeing instances where generative AI tools are driving costs and time efficiencies.
+
+do I think tools by themselves create great entertainment properties?
+
+No, there's no evidence that that's the case and it won't be the case in the future.
+
+Specifically with regards to GTA 6, Generative AI has zero part in what Rockstar Games is building.
+
+Their worlds are handcrafted.

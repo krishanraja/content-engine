@@ -1,0 +1,1937 @@
+AI-Assisted Classification under Correlation Neglect and Trust
+
+Skip to main content
+
+ Report GitHub Issue
+
+ ×
+
+ Title:
+
+ Content selection saved. Describe the issue below:
+
+ Description:
+
+ Submit without GitHub
+ Submit in GitHub
+
+ Why HTML?
+
+ Report Issue
+
+ Back to Abstract
+
+ Download PDF
+
+ Contents
+
+ Reading mode
+
+ Colour theme
+
+Abstract
+
+1 Introduction
+
+2 Model
+
+2.1 The Worker’s Decision Rule
+
+2.2 Two Benchmarks
+
+3 Analysis
+
+3.1 Performance Objective
+
+3.2 Phase Diagram
+
+3.3 Welfare Decomposition
+
+4 Empirical Evaluation
+
+5 Conclusion
+
+References
+
+A Behavioral modeling of trust miscalibration
+
+B More performance objectives
+
+B.1 Log Loss
+
+B.2 Switching Rate
+
+B.3 Exploitable-to-dangerous ratio
+
+C Proofs for Section 
+
+D Proofs for Section 
+
+E Generalization of the cue-pool construction
+
+F Asymmetric Priors
+
+F.1 Impairment and Automation Transfer Under All Priors
+
+F.2 Full Phase Diagram Under Sufficiently Balanced Priors
+
+F.3 Proof Sketch
+
+G Sample construction
+
+Filtering and merging.
+
+Ground truth.
+
+Has-Rec partition.
+
+Variable definitions.
+
+Confidence calibration.
+
+Per-question .
+
+Sample-size summary.
+
+H Identification of the worker’s parameters and regime tests
+
+H.1 Theoretically principled method
+
+Two-step identification.
+
+H.2 Implementation details
+
+Approach 1: joint inversion using confidence-based .
+
+Approach 2: from cross-question variation.
+
+On the discrepancy in .
+
+On the discrepancy in .
+
+Robustness of .
+
+Test for versus .
+
+I Capability-versus-behavior decomposition
+
+Counterfactual GAP gap.
+
+Direct test of behavioral homogeneity.
+
+J Overlap heterogeneity across AIs and subjects
+
+Across AIs.
+
+Across subjects.
+
+Limitations of these estimates.
+
+K Empirical welfare evaluation
+
+Constructing the simulated policy.
+
+Capability-dependent benefits of trust calibration.
+
+Information and the limits of the benchmark.
+
+L Departures from theory and what they mean
+
+Binary reduction of a four-way task.
+
+ saturation and cross-deployment scale.
+
+Cue-pool generative story.
+
+Between-subjects design.
+
+M Reproducibility
+
+ License: CC BY 4.0
+
+arXiv:2611.05870v1 [cs.GT] 04 Nov 2026
+
+AI-Assisted Classification under Correlation Neglect and Trust
+
+Dingwen Kong
+
+Affiliation: MIT
+
+Email: dingwenk@mit.edu
+
+Liang Lyu
+
+Affiliation: MIT
+
+Email: lianglyu@mit.edu
+
+Saurabh Amin
+
+Affiliation: MIT
+
+Email: amins@mit.edu
+
+Amine Bennouna
+
+Affiliation: Northwestern University
+
+Email: amine.bennouna@northwestern.edu
+
+Daniel Huttenlocher
+
+Affiliation: MIT
+
+Email: huttenlocher@mit.edu
+
+Asuman Ozdaglar
+
+Affiliation: MIT
+
+Email: asuman@mit.edu
+
+Abstract
+
+When does an AI assistant improve human decision-making, and when does it hurt? We argue that the answer depends not just on AI accuracy but also on how much its evidence overlaps with the human’s and how the human combines the two. A worker makes a binary decision by observing her own signal and receiving a recommendation from an AI. We develop a human behavioral model with two primitives: her awareness of the overlap and her trust in the AI. Our analysis gives a closed-form phase diagram over AI capability and overlap, with regions of complementarity, impairment, and automation. A worker who neglects the overlap (correlation neglect) can be made less accurate by a more capable AI, double-counting the shared evidence. Trust reshapes the regions - undertrust may compensate for correlation neglect, so that the trust level maximizing accuracy depends on the deployment parameters. Empirically, we identify the two model parameters by pairing the same workers with different AIs, and break the accuracy loss into a correlation-neglect cost and an undertrust cost, one tied to reducing overlap on the AI side, the other to calibrating trust on the human side. On ChatBench, AI assistance raises accuracy by 21 points, yet workers apply only about a quarter of the Bayes-rational weight to AI information; GPT-4o falls in the automation region and Llama-3.1-8b stays at the complementarity boundary; and calibrating trust recovers about 2.6 points for GPT-4o but almost nothing for Llama-3.1-8b.
+
+1 Introduction
+
+Empirical evaluations of human-AI teams reach very different conclusions. Some studies report large accuracy gains from AI assistance (Tschandl et al., 2020; Steyvers et al., 2022), while many find no improvement over the unaided human, or outright degradation: a more capable AI can hurt team performance (Bansal et al., 2019), AI explanations need not help (Bansal et al., 2021), AI predictions may not improve expert radiologists (Agarwal et al., 2023), and a meta-analysis across tasks and systems finds that human-AI teams on average perform worse (Vaccaro et al., 2024). We argue that whether assistance helps turns not on the AI’s accuracy alone, but also on how much its evidence overlaps the human’s and on how the human combines it with her own. For example, when a worker treats overlapping evidence as if it were independent, she counts the shared part twice, a bias documented as correlation neglect in belief formation (Enke and Zimmermann, 2019; Eyster and Weizsacker, 2010), and the team can end up less accurate than the worker alone. This paper constructs a model built on these factors, uses it to characterize when AI assistance helps and when it hurts, and develops an empirical estimation strategy that exploits variation of outputs obtained by pairing the same workers with different AIs.
+
+We study a binary classification problem in which the human and the AI each hold evidence about the state, summarized by their log-likelihood ratios and , and the worker decides by the sign of a weighted sum . The model has two parts. In the observation model, each agent’s evidence is a collection of cues, and the key primitive is the overlap coefficient , the share of the AI’s cues the human already holds. In the behavioral model, the worker combines the two signals through correlation awareness , representing how well she accounts for that overlap, and trust , how much weight she puts on the AI information. Two benchmarks sit inside this family. The Bayes-rational worker ( ) de-correlates and weights optimally, while the correlation-neglect worker ( ) treats the two signals as independent. Overlap is a property of the information, awareness and trust are properties of the worker, and together they determine the team’s accuracy.
+
+Our first results compare team performance against human and AI alone. Under the Bayes-rational benchmark the team is at least as accurate as either source alone, and strictly more accurate unless the AI’s evidence already contains the human’s. The impairment and automation outcomes seen in the literature, outside that case, must then come from the worker’s behavior rather than from the information structure. Away from that benchmark, we obtain a closed-form phase diagram over AI capability and overlap with three regions, complementarity where the team is most accurate, impairment where the unaided human is, and automation where the AI alone is. Two of its features run against intuition. The first is that a more capable AI can make the team less accurate. When overlap is high ( ), a stronger AI only gives a correlation-neglecting worker more evidence to double-count, and that can lower accuracy. The second is that undertrust is not simply an error to be corrected. Reducing trust shrinks the impairment region but brings automation on at lower capability, so the trust level that maximizes team accuracy is not always but depends on the deployment parameters.
+
+Our second set of results turns the model into a measurement tool. A Bayes-rational worker’s weight on the AI changes with overlap, while a correlation-neglecting worker’s does not, and this difference lets us estimate the parameters by pairing the same workers with two AIs of different overlap. Trust is sharply identified, while awareness is only weakly identified because the overlap coefficient in our experiment is relatively small. We then split the worker’s accuracy loss against the Bayes-rational benchmark into two parts that add up exactly at any level of awareness, a correlation-neglect cost from misperceiving the overlap and an undertrust cost from underweighting the AI. Each is tied to a distinct lever on opposite sides of the information-behavior divide: reducing overlap on the AI side by training it to supply what the human lacks, and calibrating trust on the human side.
+
+We examine the framework in the context of ChatBench (Chang et al., 2025), where 643 workers answer multiple-choice questions paired with either GPT-4o or Llama-3.1-8b. AI assistance raises accuracy by 21 percentage points, yet workers put only about a quarter of the Bayes-rational weight on the AI ( ). GPT-4o is more capable and overlaps the human less, so it lies in the automation regime, where the AI alone beats the team; Llama-3.1-8b is weaker and overlaps more, so it sits at the boundary between complementarity and automation. The worker’s behavior is nearly the same in both, so it is the difference in AI capability between the two deployments that shifts the deployment from one regime to the other, as the framework predicts. The cost of undertrust is therefore uneven. We simulate a trust-calibrated decision rule, which recovers about points accuracy for the strong AI and moves the team toward the boundary, but almost nothing for the weak AI.
+
+The two sides of the information-behavior divide provide two design levers. On the human side, trust should be set to the deployment’s accuracy-maximizing level, not reflexively to , since some undertrust is protective in the impairment region. On the AI side, reducing overlap by training the AI to supply what the human lacks rather than what she already knows can raise team accuracy even without raising the AI’s own accuracy. The phase diagram also says when to show the AI at all: withhold its signal when the AI is too weak, provide it in the complementarity band, and automate once the AI is strong enough.
+
+Our work sits among several literatures but differs in what it treats as endogenous. Studies of optimal human-AI collaboration through sufficient statistics (Agarwal et al., 2025) leave out the conditionally dependent signals that are central here. Work on reducing overreliance (Buçinca et al., 2021) and on testing whether AI adds to human expertise (Alur et al., 2023; Alur et al., 2024) takes the intervention or the test as given, whereas we characterize the best deployment as a function of capability, overlap, and behavior. Closest in spirit, Guo et al. (2024) define over- and under-reliance from the human’s adoption or switch rates against a Bayesian benchmark; our two parameters give a micro-foundation for their two sources of loss, trust for their reliance loss and correlation awareness for their discrimination loss, with a model of a worker who combines a continuous AI signal with her own rather than choosing per instance between the two recommendations. Other work on combining expert information (Donahue et al., 2022; Peng et al., 2025) and learning-to-defer (Madras et al., 2018; Mozannar and Sontag, 2020; Verma et al., 2023; Wilder et al., 2020) takes the human’s decision rule as exogenous, whereas we derive it from behavioral primitives. Section 2 introduces the model, Section 3 develops the phase diagram and welfare decomposition, and Section 4 presents the empirical framework and results.
+
+2 Model
+
+A worker forms a tentative answer to a question, sees an AI assistant’s recommendation, and decides whether to revise. The evidence available about a question is a collection of cues, atomic units of evidence about the underlying answer that an agent might or might not access. For a question on classical mechanics, the cues are the relevant physical principles, the diagnostic features of the answer choices, and the patterns from prior similar problems. If a human and an AI both lean on the standard textbook derivation, there will be substantial overlap in cues whereas if they each approach the question through different reasoning paths there will be little overlap.
+
+Formally, a binary state is drawn from the symmetric prior .11
+ 1
+
+ We assume symmetric prior in the main text for simplicity. Appendix F describes an asymmetric prior extension with the main results and insights. There is a finite collection of cues , conditionally independent given :
+
+where are the state-conditional means and is the common conditional variance; the assumption ensures each cue is informative about . We denote the per-cue capability by , the signal-to-noise ratio of a single cue. 22
+ 2
+
+ Our results generalize to heterogeneous cues; see Appendix E for details.
+
+The human observes the cues in with cardinality ; the AI observes the cues in with cardinality ; their shared cues have cardinality . Each agent forms a log-likelihood ratio summarizing her evidence,
+
+where is the standard Gaussian log-likelihood ratio, evaluating to . Here, denotes the Gaussian density with mean and variance . Since posterior log-odds equal prior log-odds plus the log-likelihood ratio, and the prior is symmetric (log-prior-odds equal ), for either agent , is exactly ’s posterior log-odds for given her cues.
+
+The overlap coefficient
+
+measures redundancy of the AI’s evidence from the human’s standpoint: if , half of the AI’s cues are also possessed by the human, so only half of the AI’s evidence is new to the human. Equivalently, is the population regression coefficient of on given .
+
+Lemma 2.1 (Joint distribution of log-likelihood ratios).
+
+Conditional on ,
+
+where and are the agent capabilities.
+
+The capability measures how informative agent ’s evidence is. By Lemma 2.1, has conditional mean of magnitude and conditional standard deviation , so its signal-to-noise ratio (SNR) given is . An agent who classifies via is correct iff shares the sign of ; by symmetry, this happens with probability , where is the standard normal CDF. Standalone classification accuracy is thus evaluated at the SNR, and is strictly increasing in .
+
+We refer to the cue pool as the domain (a property of the question type), and to as the human’s access within that domain. The following shows that, under uniform sampling, overlap depends on the domain and the human’s access but not on the AI’s capability.
+
+Proposition 2.2 (Overlap as a domain property).
+
+Fix with . Suppose the AI’s cue access is a uniformly random subset of size drawn without replacement from . Then , regardless of .
+
+If an AI scales by uniformly sampling more cues from a fixed pool, its overlap with a given human equals the human’s coverage fraction in expectation (the share of all cues the human accesses), regardless of the AI’s capability. Overlap is therefore not tunable through AI scale alone. The invariance is a statement in expectation under uniform random sampling of , not a claim that all AI systems in a domain share the same realized : two AI systems whose cue access is drawn from different sampling distributions (different training corpora, training objectives, or architectures) can yield different realized even within the same domain.
+
+In the analysis that follows we consider as separate deployment parameters, because different humans paired with different AIs in different domains generate different parameter combinations.
+Two feasibility constraints on deserve note. The model-agnostic constraint, from positive semidefiniteness of the covariance matrix in Lemma 2.1, is . The cue-pool generative model imposes the tighter bound (since ); at this boundary, the AI’s evidence is Blackwell-equivalent to the human-AI team’s. All quantitative results in our analysis live within the cue-pool feasible region (which is contained in the broader PSD region).
+
+2.1 The Worker’s Decision Rule
+
+After processing its cues, the AI communicates a sufficient statistic for to the human, such as a recommended answer, a probability report, or a textual explanation. We assume this communication is informationally equivalent to (the below analysis is agnostic to the format of the information). We refer to the human decision-maker who has communicated with AI and has access to as the worker. The worker forms a posterior probability for and provides a binary decision. We model the worker via two parameters that capture distinct primitives: one a belief about the joint distribution of signals, the other a behavioral discount on the AI’s contribution.
+
+• 
+
+Correlation awareness (a belief). The worker’s perceived overlap is . At she perceives overlap correctly; at she perceives the signals as conditionally independent (correlation neglect); intermediate values represent partial awareness.
+
+• 
+
+AI trust (a behavioral discount). The worker applies a multiplicative weight to the AI signal in her decision statistic. At she applies no behavioral discount; corresponds to AI undertrust; corresponds to overtrust.
+
+These parameters are jointly identified from cross-AI variation in (Appendix H).
+
+Assumption 2.3 (Worker’s behavior).
+
+The worker has parameters and behaves as follows:
+
+(i) 
+
+Bayesian updating under perceived overlap. The worker performs Bayesian updating on under a belief that perceives overlap as and capabilities at their true values. This produces a Bayesian posterior log-odds.
+
+(ii) 
+
+Behavioral trust discount. After Bayesian updating, the worker scales the AI signal by a multiplicative factor in the posterior log-odds. This discount is applied to the AI signal after Bayesian updating, with no underlying belief interpretation.
+
+Under this assumption and the Gaussian signal structure, the worker’s decision rule satisfies the following linear aggregation of the agent log-likelihood ratios. 33
+ 3
+
+ Our linear behavioral rule, characterized by two behavioral parameters, is a substantial simplification adopted for conceptual clarity. Human and LLM reasoning in real-world settings may be considerably more complex, and we leave modeling this complexity to future work.
+
+Lemma 2.4 (Worker’s decision weights).
+
+Under Assumption 2.3, a worker with parameters uses the linear rule with weights
+
+The human evidence weight depends only on . The AI evidence weight equals times the Bayesian weight .
+
+The worker treats as her log-odds for . Under the symmetric prior, this gives the binary decision (for 0-1 loss) and the probability report (for log loss).
+
+Remark 2.5 (Why is a behavioral discount, not a belief).
+
+A natural alternative interprets trust discount as a subjective belief about AI capability, replacing by in the worker’s perceived signal distribution. Because any such subjective-capability model leaves the Bayesian weight on unchanged, rendering trust unidentifiable, we model as a behavioral discount applied after Bayesian updating; see Appendix A.
+
+2.2 Two Benchmarks
+
+The two-parameter family contains a continuum of worker behaviors. We consider two benchmarks at the extremes of correlation awareness.
+
+Bayes-rational (BR). , . The worker perceives overlap correctly and applies no trust discount. Substituting into Lemma 2.4 gives weights and .
+In the symmetric case , both weights equal , with the Bayesian shrinkage correcting for redundant evidence on both sides.
+
+Correlation neglect (CN). , arbitrary.
+The worker treats as conditionally independent given , yielding . The case is the classical CN agent; also discounts the AI signal.
+
+The benchmarks differ in how the AI weight responds to true overlap: depends on , whereas is invariant to — the CN worker treats AI evidence the same regardless of true redundancy. The interior of space combines partial correlation awareness and trust miscalibration.
+
+3 Analysis
+
+This section develops three results that guide the empirical study presented later. The first is a closed-form expression for the worker’s classification accuracy that, under correlation neglect ( ), partitions the deployment space into three regimes: complementarity (human-AI team is most accurate), impairment (human alone is most accurate), and automation (AI alone is most accurate).
+The second is a welfare decomposition: the worker’s loss against the Bayes-rational benchmark splits additively into a correlation-neglect cost and an undertrust cost, which could then be calculated by the identified behavioral parameters and . Our results depend only on the joint-Gaussian structure of Lemma 2.1; the cue-pool model is one interpretable construction yielding it, not a requirement.
+
+3.1 Performance Objective
+
+The worker’s decision rule under Assumption 2.3 can be evaluated using different performance objectives. We focus on binary-decision accuracy in the main text, which is the natural welfare statistic when the worker’s output is a binary label. Formally, the accuracy is the probability that the worker’s binary decision is correct: , where is her hardmax decision. Other objectives like log loss and switching-rate are derived and discussed in Appendix B and are useful for probability reports and revision data.
+
+Accuracy via the signal-to-noise (SNR) ratio. Under Assumption 2.3, the worker’s decision statistic is a linear combination of the jointly Gaussian pair from Lemma 2.1; hence is itself Gaussian. Accuracy under the rule is a function of the SNR ratio of , namely the ratio of the conditional mean’s magnitude to the conditional standard deviation.
+
+Lemma 3.1 (Accuracy of the worker’s decision rule).
+
+Under Assumption 2.3 and the symmetric prior, the worker classifying via attains accuracy ,
+where is the signal-to-noise ratio of :
+
+and the weights are given by Lemma 2.4.
+
+The signal-to-noise ratio has a clear reading. Conditional on , the worker’s decision statistic has mean and variance . The variance decomposes into three terms: the human’s contribution , the AI’s contribution , and a cross-term capturing the double-counting penalty from overlapped evidence.
+
+Bayes-rational rule is welfare-optimal. By Lemma 2.1, is Gaussian with shared covariance across ; the linear direction maximizing from Lemma 3.1 therefore coincides with the Bayes-rational rule from §2.2, giving maximum SNR and optimal accuracy .
+The accuracy gap is the worker’s loss relative to the BR benchmark.
+
+3.2 Phase Diagram
+
+Comparing the three accuracies , from Lemma 3.1, and partitions the deployment space , for each fixed , into three regions: complementarity (HA optimal, i.e., the human-AI team is most accurate), impairment (H optimal), and automation (AI optimal). For clarity, we state the closed-form phase diagram at strict correlation neglect ( ); the same qualitative forces extend continuously to partial correlation awareness, with larger attenuating double-counting.
+
+Theorem 3.2 (Phase diagram under correlation neglect).
+
+Fix , , and the symmetric prior.44
+ 4
+
+ An extension of this theorem to asymmetric priors, under sufficient conditions, is shown in Appendix F. Define
+
+with if and otherwise. Then for :
+
+• 
+
+Low overlap ( , when ): complementarity if ; automation if .
+
+• 
+
+Moderate overlap ( ): impairment if ; complementarity if ; automation if .
+
+• 
+
+High overlap ( ): the two thresholds coincide, , so the complementarity region collapses to the single point .
+
+Here, is strictly increasing in on and is strictly decreasing in on .
+
+Figure 1: Phase diagrams under correlation neglect ( ) for three trust regimes. The deployment space is partitioned into complementarity (HA optimal, red), impairment (H optimal, gray), and automation (AI optimal, blue). The dashed black curve marks the cue-pool feasibility boundary . The augmentation threshold becomes positive at (vertical-axis tick): across panels (a)–(c), so the impairment region becomes active at lower overlap as trust rises. Dotted reference lines mark threshold values at fixed : at (red), the augmentation threshold shifts from to to , and at (blue), the automation threshold shifts from to to .
+
+ Comp.Imp.Auto.
+(a) Undertrust ( )
+
+ Comp.Imp.Auto.
+(b) Calibrated ( )
+
+ Comp.Imp.Auto.
+(c) Overtrust ( )
+
+The theorem yields several substantive insights that we elaborate below.
+
+Insight 1: (Impairment Region) – A weak AI can hurt a worker who neglects correlation. The phase diagram has an impairment region where the worker assisted by the AI does worse than the worker alone ( ). From Theorem 3.2, this region exists whenever overlap satisfies .
+The mechanism is direct. When overlap is high, much of the AI’s evidence is content the worker already has. The correlation-neglect worker, using the rule , treats as if it were a fresh, independent signal. By giving full weight , she effectively double-counts the overlapping content. When the AI is weak (small ), the genuinely new information in is too small to offset the double-counting penalty, and her accuracy falls below the human-alone benchmark.
+
+Insight 2: (Automation Region) – Automation is inevitable as AI capability grows. From Theorem 3.2, the automation threshold is finite for any , so AI alone outperforms the team whenever . The cue-pool interpretation imposes an upper bound ; at this boundary the AI’s evidence is Blackwell-equivalent to the team’s, so automation is welfare-optimal regardless of trust calibration. Since for all , automation is reached at finite AI capability strictly inside the feasible region. This contrasts with the Bayes-rational case, where the team weakly outperforms either modality and strict automation is never optimal; therefore, under correlation neglect, inevitable automation is a signature of behavioral misspecification, not of the underlying information structure.
+
+Insight 3: (Complementarity Region) – The complementarity region narrows as overlap grows. For any fixed , the complementarity region in the plane has the form when both thresholds are positive. As rises: the augmentation threshold is strictly increasing: more overlap requires a more capable AI before the team beats the human alone; meanwhile, the automation threshold is strictly decreasing: more overlap means a less capable AI suffices for AI alone to beat the team. Therefore, the complementarity region shrinks from both ends as grows, and at collapses to the single tie point .
+
+Insight 4: Trust is a double-edged lever under correlation neglect.
+The worker’s trust scales how strongly she weights the AI signal, with opposing effects across the two phase boundaries.
+
+Corollary 3.3 (Comparative statics of phase boundaries in trust).
+
+The phase boundaries are strictly increasing in for : and .
+
+A worker who trusts the AI signal more benefits more from its marginal information but also incurs a larger double-counting penalty. This has opposite effects at the two boundaries. At the lower boundary, higher trust amplifies double-counting when the AI is weak and redundant, so a more capable AI is needed before assistance beats the human-alone benchmark. Similarly, higher trust will also make the lowest level of overlap needed for impairment, , lower. At the upper boundary, higher trust also lets the human-AI team make better use of a strong AI signal, so AI-alone dominance is delayed. Thus undertrust is protective against harmful redundant AI but makes automation arrive sooner, while overtrust expands impairment but can preserve complementarity up to higher AI capability.
+
+Accuracy as a function of AI capability. Figure 2 traces , , vs. at three overlap levels while fixing , . At low overlap, rises monotonically and dominates until overtakes it at . At moderate overlap, is non-monotone: it dips below for small (impairment), crosses at , and is overtaken by at . At , the complementarity interval collapses to the triple tie at . The non-monotonicity is the signature of correlation neglect: weak AI hurts via double-counting, moderate AI helps once its marginal information dominates, strong AI eventually dominates as the worker becomes a noise channel.
+
+The design implications are threefold. First, AI systems serving correlation-neglect workers benefit from reducing effective overlap with human evidence, not just from increasing : at fixed the team SNR is strictly decreasing in ( for any ), giving the principle of training AI to predict what humans miss rather than what they already know. Second, whether to provide at all is a complementary lever: from Theorem 3.2, the team is welfare-optimal only on , so the optimal disclosure rule is to withhold when , provide it when , and automate when . Third, in the impairment region, behavioral interventions encouraging undertrust ( ) can improve welfare for correlation-neglect workers: does not correct the neglect but dampens its double-counting cost (Corollary 3.3), so the conventional calibration target is not welfare-optimal there.
+
+ accuracy 
+(a) Low overlap ( )
+
+ accuracy 
+(b) Moderate overlap ( )
+
+ accuracy 
+(c) High overlap ( )
+
+Figure 2: Accuracy vs. AI capability at three overlap levels under correlation neglect with calibrated trust ( ). Curves: human alone (gray), team (red), AI alone (blue). Shaded background marks the welfare-optimal regime (gray: impairment, red: complementarity, blue: automation). As rises, the team curve flattens, the impairment region appears (panel b), and widens until the AI is fully redundant at (panel c).
+
+3.3 Welfare Decomposition
+
+The phase diagram characterizes which deployment mode yields the highest accuracy. We now consider a complementary question: how much accuracy does the worker lose relative to the Bayes-rational benchmark, and how much of this loss is attributable to correlation neglect versus undertrust?
+
+Write for the worker’s accuracy under behavioral primitives and , and let be the Bayesian rational benchmark. We define
+
+Here, is the worker’s total welfare loss compared to the BR benchmark, which subsequently decomposes into two types of loss, and . The correlation-neglect cost measures the loss from imperfect correlation awareness when trust is calibrated. The undertrust cost measures the gain from calibrating trust while holding the worker’s actual awareness level fixed. We have the following exact decomposition.
+
+Proposition 3.4 (Welfare decomposition).
+
+Within the cue-pool feasible region, for every worker , we have .
+The correlation-neglect component is nonnegative: . If and , the undertrust component is also nonnegative; it vanishes when .
+
+As mentioned before, the two types of loss correspond to two design levers. Calibrating trust first recovers ; correcting the remaining correlation misperception then recovers . We will later link this welfare decomposition to our empirical study.
+Finally, we define the welfare gain relative to the unaided human,
+
+It is used to measure the benefit of AI assistance relative to human-alone performance. It is also used in our empirical study.
+
+4 Empirical Evaluation
+
+We instantiate the framework on ChatBench (Chang et al., 2025), a controlled MTurk study in which workers answer multiple-choice questions from MMLU (Hendrycks et al., 2020) across math, physics, and moral reasoning. Each worker is randomly assigned to one of two AI assistants (GPT-4o or Llama-3.1-8b) under an answer-first protocol: she records an unassisted answer with stated confidence, then sees the AI’s response and records a final answer. After matching the answer-first user-AI rows to their corresponding user-alone rows and restricting to pairs where the AI committed to a definite letter recommendation, we obtain paired observations covering workers and questions. We construct from worker confidence and from AI model ’s empirical accuracy on question across up to generations. The binary outcome is the ground-truth letter. Appendix G details sample construction.
+
+AI assistant produces significant welfare gains; different AI models lead to different optimal deployment modes
+Workers go from alone to with AI assistance, a pooled welfare gain of (95% CI , never negative in bootstrap samples). The two deployments fall in different empirical regimes (Table 1). For GPT-4o, the AI alone outperforms the team ( , ): GPT is firmly in the framework’s automation regime. For Llama-3.1-8b, and are statistically indistinguishable ( ), placing Llama at the boundary between complementarity and automation. The cross-deployment GAP gap of is approximately explained by capability composition (95% CI ); a likelihood-ratio test of cell-by-AI interactions gives , . This validates the framework’s central qualitative claim that AI capability governs deployment-level welfare while behavior is approximately invariant across deployments.
+
+Table 1: Per-deployment summary on the Has-Rec sample. Regimes are classified by paired comparison of and on the same observations; see Appendix H for test details.
+
+Deployment
+
+GAP
+Regime ( )
+
+GPT-4o
+
+Automation ( )
+
+Llama-3.1-8b
+
+Boundary ( )
+
+Pooled
+
+—
+
+—
+
+Workers substantially undertrust the AI; strict correlation neglect is rejected.
+Inverting Lemma 2.4 from per-deployment logistic regression weights identifies (95% CI ): workers apply roughly a quarter of the Bayes-rational weight to the AI signal. A second approach using cross-question variation to estimate directly gives , in close agreement; see Appendix H. Both decisively reject . Strict correlation neglect ( ) is also rejected: the inversion’s residual sum of squares jumps -fold when is forced, and direct is positive in of bootstrap samples for both deployments. The data does not pin down to a narrow range but decisively rejects this corner case.
+
+Overlap varies meaningfully across AIs and across subject domains.
+Direct estimation from cross-question variation gives two empirical patterns that connect back to the framework’s cue-pool picture of overlap (Proposition 2.2). First, differs significantly across the two AIs: exceeds by (95% CI , two-sided ). The smaller model’s evidence overlaps more with what humans access; GPT brings more genuinely novel information. Second, varies dramatically across subjects, pooled across both AIs: math , physics , moral reasoning , with the same pattern holding within each AI separately. Domains where humans and AI rely on shared informational cues exhibit substantial overlap; domains where reasoning paths are more idiosyncratic exhibit essentially none. Proposition 2.2 characterizes overlap as a property of the human-domain pair under uniform cue sampling; the cross-AI heterogeneity indicates that real AIs’ training data is more complicated.
+
+Trust calibration and design implications.
+Section 3.3 splits the worker’s accuracy loss against the Bayes-rational benchmark into a correlation-neglect cost and an undertrust cost , with the accuracy recovered by calibrating trust (Proposition 3.4). Here, we measure the empirical counterpart of . On items where the worker’s unaided answer and the AI’s recommendation disagree, we replace her final choice with a simulated trust-calibrated rule that selects whichever answer is more likely correct given the same two signals used to identify the behavioral parameters, her stated confidence and the AI’s question-level accuracy . Here, the correctness probabilities are estimated by cross-validated logistic regression (Appendix K). Like , the resulting gain isolates the trust channel: it changes how she relies on the AI. For GPT-4o, the simulated rule follows the AI on about of disagreements, versus the real workers’ , and raises team accuracy by percentage points, from to , close to the AI-alone accuracy of . So for GPT-4o, which lies in the automation regime, calibrating trust moves the team nearly to the AI-alone benchmark. For Llama-3.1-8b, which sits at the complementarity-automation boundary, the simulated rule instead does worse than the actual workers ( percentage points). The reason is informational rather than behavioral: the simulated rule sees only two coarse signals, whereas the worker also reads the AI’s specific answer and can judge its reasoning, which for the weaker AI evidently outweighs calibrating trust. Two design implications follow from the result. First, trust calibration pays off more where the AI is strong, so interventions that raise trust should be targeted to AI-strong cases rather than applied uniformly. Meanwhile, besides behavior calibration, the granularity of information the worker receives is equally important.
+
+Extensions to other applications. The contribution of our empirical framework extends beyond ChatBench’s setup with MMLU questions, and can be applied to other domains such as medicine, law, or programming, where human and AI expertise are combined. Estimating the model’s primitives
+requires only the observables present in any binary classification setting: the human-alone report , the AI-alone report , the AI-assisted human’s report , and the ground-truth label . An example is professional radiologists diagnosing from X-ray imagery with and without AI assistance as in Agarwal et al. (2023): ground truth comes from an expert diagnostic panel, the human and AI signals are the prior-corrected logits of the human-alone and AI-alone probability reports, and the same class-conditional moments identify , and .
+
+Broader impacts. Our framework characterizes when sharing an AI recommendation helps or harms a human decision-maker, and identifies two levers for improving deployed human-AI teams: calibrating trust and reducing information overlap. Positively, the phase diagram offers deployment guidance (withhold, assist, or automate) that can prevent the accuracy losses documented when capable AI is naively added to human workflows, and the overlap lever suggests training assistants to supply complementary rather than redundant evidence. Risks include over-reliance on a stylized two-signal model: the behavioral parameters are estimated from a specific crowdsourced setting (ChatBench/MMLU) and need not transfer to high-stakes domains such as medicine or hiring, where miscalibrated ‘automation’ recommendations could cause harm. Our prescriptions should be treated as a modeling-informed starting point for extensive domain-specific validation.
+
+5 Conclusion
+
+We build a model of AI-assisted classification in which a worker combines her own evidence with an AI’s through two behavioral primitives, correlation awareness and trust. We derive a closed-form phase diagram over capability and overlap that separates complementarity, impairment, and automation. We examine the framework on ChatBench, finding substantial undertrust, regimes decided by AI capability and overlap, and heterogeneous gains from trust calibration. The framework potentially applies to any setup of AI-assisted decision making where human-alone, AI-alone, AI-assisted assessment, and ground truth are all observed.
+
+References
+
+Agarwal et al. (2023)
+N. Agarwal, A. Moehring, P. Rajpurkar, and T. Salz
+
+Combining human expertise with artificial intelligence: experimental evidence from radiology.
+
+NBER Working Paper
+
+Technical Report 31422, National Bureau of Economic Research.
+
+Cited by: §1,
+§4.
+
+Agarwal et al. (2025)
+N. Agarwal, A. Moehring, and A. Wolitzky
+
+Designing human-ai collaboration: a sufficient-statistic approach.
+
+Technical report
+
+ National Bureau of Economic Research.
+
+Cited by: §1.
+
+Alur et al. (2023)
+R. Alur, L. Laine, D. K. Li, M. Raghavan, D. Shah, and D. Shung
+
+Auditing for human expertise.
+
+In Advances in Neural Information Processing Systems 37 (NeurIPS),
+
+Cited by: §1.
+
+Alur et al. (2024)
+R. Alur, M. Raghavan, and D. Shah
+
+Human expertise in algorithmic prediction.
+
+In Advances in Neural Information Processing Systems 38 (NeurIPS),
+
+Cited by: §1.
+
+Bansal et al. (2019)
+G. Bansal, B. Nushi, E. Kamar, D. S. Weld, W. S. Lasecki, and E. Horvitz
+
+Updates in human-AI teams: understanding and addressing the performance/compatibility tradeoff.
+
+In Proceedings of the AAAI Conference on Artificial Intelligence,
+
+Vol. 33, pp. 2429–2437.
+
+Cited by: §1.
+
+Bansal et al. (2021)
+G. Bansal, T. Wu, J. Zhou, R. Fok, B. Nushi, E. Kamar, M. T. Ribeiro, and D. S. Weld
+
+Does the whole exceed its parts? the effect of AI explanations on complementary team performance.
+
+In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems (CHI),
+
+External Links: Document
+
+Cited by: §1.
+
+Buçinca et al. (2021)
+Z. Buçinca, M. B. Malaya, and K. Z. Gajos
+
+To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making.
+
+Proceedings of the ACM on Human-Computer Interaction 5 (CSCW1), pp. 1–21.
+
+External Links: Document
+
+Cited by: §1.
+
+Chang et al. (2025)
+S. Chang, A. Anderson, and J. M. Hofman
+
+Chatbench: from static benchmarks to human-ai evaluation.
+
+In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),
+
+pp. 26009–26038.
+
+Cited by: Appendix G,
+NeurIPS Paper Checklist,
+NeurIPS Paper Checklist,
+§1,
+§4.
+
+Donahue et al. (2022)
+K. Donahue, A. Chouldechova, and K. Kenthapadi
+
+Human-algorithm collaboration: achieving complementarity and avoiding unfairness.
+
+In Proceedings of the 2022 ACM Conference on Fairness, Accountability, and Transparency (FAccT),
+
+pp. 1639–1656.
+
+External Links: Document
+
+Cited by: §1.
+
+Enke and Zimmermann (2019)
+B. Enke and F. Zimmermann
+
+Correlation neglect in belief formation.
+
+The review of economic studies 86 (1), pp. 313–332.
+
+Cited by: §1.
+
+Eyster and Weizsacker (2010)
+E. Eyster and G. Weizsacker
+
+Correlation neglect in financial decision-making.
+
+Cited by: §1.
+
+Guo et al. (2024)
+Z. Guo, Y. Wu, J. D. Hartline, and J. Hullman
+
+A decision theoretic framework for measuring ai reliance.
+
+In Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency,
+
+FAccT ’24, New York, NY, USA, pp. 221–236.
+
+External Links: ISBN 9798400704505,
+Link,
+Document
+
+Cited by: §1.
+
+Hendrycks et al. (2020)
+D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, and J. Steinhardt
+
+Measuring massive multitask language understanding.
+
+arXiv preprint arXiv:2009.03300.
+
+Cited by: NeurIPS Paper Checklist,
+§4.
+
+Madras et al. (2018)
+D. Madras, T. Pitassi, and R. Zemel
+
+Predict responsibly: improving fairness and accuracy by learning to defer.
+
+In Advances in Neural Information Processing Systems 32 (NeurIPS),
+
+Cited by: §1.
+
+Mozannar and Sontag (2020)
+H. Mozannar and D. Sontag
+
+Consistent estimators for learning to defer to an expert.
+
+In Proceedings of the 37th International Conference on Machine Learning (ICML),
+
+Proceedings of Machine Learning Research, Vol. 119, pp. 7076–7087.
+
+Cited by: §1.
+
+Peng et al. (2025)
+K. Peng, N. Garg, and J. Kleinberg
+
+A no free lunch theorem for human-ai collaboration.
+
+In Proceedings of the AAAI Conference on Artificial Intelligence,
+
+Vol. 39, pp. 14369–14376.
+
+Cited by: §1.
+
+Steyvers et al. (2022)
+M. Steyvers, H. Tejeda, G. Kerrigan, and P. Smyth
+
+Bayesian modeling of human–ai complementarity.
+
+Proceedings of the National Academy of Sciences 119 (11), pp. e2111547119.
+
+Cited by: §1.
+
+Tschandl et al. (2020)
+P. Tschandl, C. Rinner, Z. Apalla, G. Argenziano, N. Codella, A. Halpern, M. Janda, A. Lallas, C. Longo, J. Malvehy, J. Paoli, S. Puig, C. Rosendahl, H. P. Soyer, I. Zalaudek, and H. Kittler
+
+Human–computer collaboration for skin cancer recognition.
+
+Nature Medicine 26 (8), pp. 1229–1234.
+
+External Links: Document
+
+Cited by: §1.
+
+Vaccaro et al. (2024)
+M. Vaccaro, A. Almaatouq, and T. Malone
+
+When combinations of humans and AI are useful: a systematic review and meta-analysis.
+
+Nature Human Behaviour 8 (12), pp. 2293–2303.
+
+Cited by: §1.
+
+Verma et al. (2023)
+R. Verma, D. Barrejón, and E. Nalisnick
+
+Learning to defer to multiple experts: consistent surrogate losses, confidence calibration, and conformal ensembles.
+
+In Proceedings of the 26th International Conference on Artificial Intelligence and Statistics (AISTATS),
+
+Proceedings of Machine Learning Research, Vol. 206, pp. 11415–11434.
+
+Cited by: §1.
+
+Wilder et al. (2020)
+B. Wilder, E. Horvitz, and E. Kamar
+
+Learning to complement humans.
+
+In Proceedings of the 29th International Joint Conference on Artificial Intelligence (IJCAI),
+
+pp. 1526–1533.
+
+Cited by: §1.
+
+Appendix A Behavioral modeling of trust miscalibration
+
+A natural alternative to model trust miscalibration is to interpret trust as a subjective belief about the AI’s capability, replacing by in the worker’s perceived signal distribution. This interpretation is not appropriate for the present classification model. The AI’s message is assumed to be informationally equivalent to its log-likelihood ratio , or equivalently to a calibrated posterior probability. Once is observed, its Bayesian contribution to posterior log-odds is already encoded in its realized value.
+
+To verify this, suppose first that the worker perceives the AI signal as conditionally independent of her own signal and believes that
+
+Then the log-likelihood ratio implied by this subjective model is
+
+which is independent of the perceived capability . Thus, changing the worker’s perceived AI precision changes the ex ante distribution she assigns to , but it does not change the Bayesian weight placed on as long as the worker still believes is a calibrated forecast. In particular, under perceived independence, any subjective-capability model yields the decision statistic , so trust would be behaviorally unidentifiable.
+
+For this reason, we model as a behavioral weight on the AI’s
+communicated likelihood-ratio contribution, rather than as a subjective precision.
+ should be interpreted as a departure from treating the AI’s probability report as a fully trusted calibrated posterior. If , the worker behaves as though the AI’s log-odds are too extreme and shrinks them toward zero; if , she behaves as though the AI’s log-odds are too conservative and amplifies them.
+
+Appendix B More performance objectives
+
+B.1 Log Loss
+
+The expected log loss is , where is the worker’s reported probability for the realized state. The log loss is the natural statistic when the worker’s output is a probability rather than a binary decision. Unlike the error rate, which only depends on whether the decision is correct, log loss also penalizes the confidence with which the worker reports a wrong answer.
+
+Lemma B.1 (Expected log loss).
+
+Define
+
+Under Assumption 2.3 and the symmetric prior, the worker reporting posterior probability incurs expected log loss
+
+where and are the conditional mean and variance of given , and the weights are given by Lemma 2.4. The function admits no elementary closed form but is computable by numerical integration. The standalone log-losses are recovered as and .
+
+The log loss differs from the error rate in a substantive way. The error rate scores only whether the binary decision is correct; it ignores the magnitude . The log loss scores both the direction of the worker’s belief and her confidence in it. Two workers with the same correctness rate can have different log losses if their probability reports differ in how confidently wrong they are: a worker who reports on an answer that turns out wrong pays more under log loss than a worker who reports on the same wrong answer. The log loss therefore captures calibration of probability reports, while the error rate captures only point-estimate correctness.
+
+Log loss is the relevant welfare objective when the worker’s task involves communicating probabilities rather than binary decisions: medical diagnosis with uncertainty estimates or any setting where downstream users act on the worker’s confidence and not just her hard recommendation. In binary-decision settings, where the worker’s output is a hard label, error rate is the appropriate welfare objective.
+
+Proof of Lemma B.1.
+
+The worker’s posterior report is . The log loss for outcome is
+
+using and . Taking expectations over the joint distribution of from Lemma 2.1,
+
+From the proof of Lemma 3.1, , where and . By symmetry of the conditional distributions under versus and the symmetric prior, the two conditional log-loss expectations are equal, so the unconditional expectation reduces to a one-dimensional Gaussian integral:
+
+B.2 Switching Rate
+
+The switching rate is , the probability that AI assistance changes the worker’s decision relative to her unaided choice . The switching rate is not a welfare objective but a behavioral one: it measures how often AI assistance changes the worker’s decision. When the data record whether workers revised their tentative answers, the switching rate is what the data directly measure.
+
+Lemma B.2 (Switching rate).
+
+Under Assumption 2.3 and the symmetric prior, the probability that AI assistance changes the worker’s decision is
+
+where for with unit variances and correlation , is the team SNR from Lemma 3.1, and the conditional correlation between and given is
+
+The switching rate is a behavioral objective: it measures how often AI assistance changes the worker’s binary decision, holding the worker’s beliefs and deployment parameters fixed. The closed form has a structural reading. The first two terms, and , are the marginal correctness probabilities of the human alone and the team. The third, , is the joint probability that both the human alone and the team are correct, with the conditional correlation measuring how aligned their decisions are. The switching rate equals the sum of marginals minus twice the joint, isolating exactly the disagreement events — the cases where AI assistance changed the worker’s binary decision. When the data record whether the worker’s tentative answer was revised after seeing the AI, the empirical switching rate is what the data measure directly, providing a model-fit check beyond the accuracy comparison.
+
+B.3 Exploitable-to-dangerous ratio
+
+Another useful deployment-level diagnostic is the ratio of probabilities of two events: exploitable cases where the human is wrong but the AI is right, and dangerous cases where the human is right but the AI is wrong. Define the standardized signals and , so that means agent is correct. Under Lemma 2.1,
+
+The two probabilities are
+
+where the negative correlation in reflects the standard form (each event is rewritten as a inequality, flipping one of the two variables and hence the sign of their correlation). The ratio exceeds if and only if : more capable AIs generate more exploitable than dangerous cases, providing a deployment-level handle on whether AI assistance has the potential to help.
+
+Appendix C Proofs for Section 2
+
+Proof of Lemma 2.1.
+
+Marginal moments. Conditional on , , so
+
+and similarly . Since is a linear transform of with slope ,
+
+Thus . By conditional independence of cues given and the additivity ,
+
+Conditional covariance. By conditional independence, . Hence
+
+Joint Gaussianity. Every linear combination with is a sum of independent Gaussians, so is jointly Gaussian given .
+
+Regression interpretation of . The population regression coefficient of on given is .
+∎
+
+Proof of Proposition 2.2.
+
+Fix with , and let be a uniformly random subset of size drawn without replacement from . Write the overlap count as . By symmetry of the uniform draw, for each . Hence
+
+independent of .
+∎
+
+Proof of Lemma 2.4.
+
+We construct the rule in two steps, corresponding to parts (i) and (ii) of Assumption 2.3.
+
+Step 1: Bayesian rule under perceived overlap. The worker’s belief about the joint distribution of replaces the true overlap with the perceived overlap in Lemma 2.1, retaining the true capabilities . Her believed conditional joint distribution is therefore Gaussian with mean and covariance
+
+Under the symmetric prior, the worker’s believed posterior log-odds equals the believed log-likelihood ratio, which by the standard Gaussian formula is
+
+The determinant is , where . The inverse is
+
+The row vector has components
+
+giving the Bayesian-rule weights
+
+Step 2: Trust discount on the AI signal. By part (ii) of Assumption 2.3, the worker applies a multiplicative trust factor to the AI signal contribution, leaving the human-side weight unchanged. Her decision rule is
+
+which is linear in and yields the weights stated in the lemma.
+∎
+
+Appendix D Proofs for Section 3
+
+Proof of Lemma 3.1.
+
+The worker’s decision statistic is , a linear combination of the jointly Gaussian pair from Lemma 2.1. Hence is Gaussian. We compute its conditional mean and standard deviation, then derive the accuracy.
+
+Conditional mean. Using and from Lemma 2.1,
+
+Conditional variance. Using , , and from Lemma 2.1,
+
+Accuracy. Classification is correct when has the same sign as . Standardizing given :
+
+where and . By symmetry of the conditional distributions, as well. Under the symmetric prior, the unconditional accuracy is
+
+Proof of Lemma B.2.
+
+AI assistance changes the worker’s decision when :
+
+The pair is jointly Gaussian conditional on , with conditional means , conditional variances where are as in the proof of Lemma 3.1, and conditional covariance
+
+The conditional correlation between and given is therefore
+
+By symmetry of the conditional distributions under versus and the symmetric prior, equals twice the conditional probability of the disagreement event under . Standardizing and to mean zero and unit variance under :
+
+where is jointly standard normal with correlation and from Lemma 3.1. Using the identity for jointly standard normal with correlation , and similarly for the symmetric event,
+
+Adding and using and the symmetry (from rotation-invariance of the standard bivariate normal),
+
+Proof of Theorem 3.2.
+
+Under and the symmetric prior, the worker’s decision statistic is . The three modality accuracies are determined by their respective signal-to-noise ratios via Lemma 3.1. Since is strictly increasing, comparing accuracies reduces to comparing SNRs. Denote the three modality SNRs by . Direct substitution into Lemma 3.1 gives
+
+where uses from Lemma 2.4 at .
+
+The proof proceeds in five steps: derive the augmentation threshold (Step 1), the automation threshold (Step 2), the human-vs-AI comparison (Step 3), partition the deployment space by overlap regime (Step 4), and verify monotonicity of the thresholds (Step 5).
+
+Step 1: Augmentation threshold. We derive the condition . Since both are positive, this is equivalent to , i.e.,
+
+The denominator for all and . Multiplying through and expanding:
+
+Since , this reduces to , equivalently . The threshold is positive iff , i.e., . When , the threshold is non-positive and holds for every .
+
+Step 2: Automation threshold. We derive the condition . By the same squaring,
+
+and multiplying through gives
+
+For , is a quadratic in with leading coefficient (downward parabola). At , the LHS equals ; as , the LHS tends to . By continuity, the quadratic has a unique positive root , with holding iff . The quadratic formula gives
+
+where the positive sign is selected because the product of the two roots is , forcing one positive and one negative root, and we take the positive one.
+
+For , reduces to , equivalently . If , both terms are non-negative and the condition holds for every , so . If , the condition becomes , giving .
+
+Step 3: Comparing and . Since and , .
+
+Step 4: Region partitioning. For each , the three score relationships partition into the three regimes.
+
+Low overlap, (requires ): Step 1 gives for every , so is never the top modality. We claim in this regime. Evaluate at : the LHS becomes for , so at , giving . The choice between and then follows from Step 2:
+
+• 
+
+ : and . Complementarity ( wins).
+
+• 
+
+ : , and gives (Step 3). Automation ( wins).
+
+Moderate overlap, : Step 1 gives a positive augmentation threshold . We show . The first inequality follows from (since ), so . For the second, evaluate at : the LHS becomes
+
+for . So at , meaning . The three regimes follow:
+
+• 
+
+ : (Step 1) and implies (Step 3). Impairment ( wins).
+
+• 
+
+ : and . Complementarity ( wins).
+
+• 
+
+ : and (since ) gives . Automation ( wins).
+
+High overlap, : substituting into , . Substituting into , the radical equals (since gives ), so . Both thresholds equal at , and the complementarity region collapses to the single point . At this point, direct substitution gives (a triple tie). For : (Step 1, since and ) and (Step 3), so wins. For : (Step 2, since and ) and (Step 3), so wins.
+
+Step 5: Monotonicity of thresholds. For the augmentation threshold,
+
+so is strictly increasing in on its positive domain .
+
+For the automation threshold, write with , , and . Direct differentiation:
+
+and by the quotient rule,
+
+The denominator is positive, so the sign of the derivative equals the sign of . Computing using :
+
+Hence
+
+We show this is strictly negative for in two cases.
+
+Case : all three terms on the RHS are non-positive (since , , ), and at least the last is strictly negative, so the sum is strictly negative.
+
+Case : , so the first term is positive. We must verify that . Both sides are positive; squaring and using , the inequality reduces (with and ) to
+
+which holds for .
+
+In both cases, for , so on . Hence is strictly decreasing in on .
+
+The coincidence is verified in Step 4 (high-overlap case).
+
+∎
+
+Proof of Proposition 3.4.
+
+Step 1: General split. Adding and subtracting inside gives
+
+The first bracket is by definition; the second is .
+
+Step 2: Sign of . The Bayes-rational SNR is defined as the maximum of over all weight choices, so for any deployment, giving .
+
+Step 3: Sign of for and . Fix and write and . Within the cue-pool feasible region, and . The worker’s SNR is
+
+Differentiating with respect to gives a nonnegative multiple of the linear function . Substituting the weights from Lemma 2.4 gives
+
+For , we therefore have . Thus is nondecreasing on , so , hence ; it vanishes when . The degenerate case and follows by continuity, since the two signals coincide.
+∎
+
+Appendix E Generalization of the cue-pool construction
+
+First, the assumption of equal per-cue capability can be relaxed while retaining conditional independence and Gaussian signals. Suppose
+
+where is common across states but may differ across cues. This permits some cues to be highly informative and others nearly uninformative. Define
+
+for , assuming positive agent capabilities. The overlap coefficient now measures the fraction of AI capability contributed by shared cues.
+
+Proposition E.1 (Heterogeneous cues).
+
+For fixed access sets, the joint conditional distribution retains the form of Lemma 2.1:
+
+Proof.
+
+Cue ’s log-likelihood ratio is Gaussian with conditional mean and variance . Conditional independence implies that their sums are jointly Gaussian, with agent variances and covariance .
+∎
+
+Consequently, the decision rule, phase diagram, identification results, and welfare decomposition retain their forms under their existing assumptions, with interpreted as capability-weighted overlap. Heterogeneity concerns informativeness; individual cue realizations can still favor the wrong state.
+
+The uniform-sampling argument in Proposition 2.2 also has a weighted analogue. Fix , let , and sample uniformly among subsets of size , independently of cue realizations. Each cue has inclusion probability , so
+
+This ratio equals the human’s capability-weighted coverage of the domain and is independent of . With heterogeneous capabilities, this is a ratio-of-expectations statement; it does not generally imply .
+
+Second, we note that the accuracy and phase-diagram results depend only on the conditional joint-Gaussian law of in Lemma 2.1, not on the cue-pool construction that produces it. That law arises as a Lyapunov-CLT type limit of aggregating many conditionally independent cues; for finite cue pools or heavy-tailed cues it holds only approximately.
+
+Appendix F Asymmetric Priors
+
+This section extends our model to arbitrary prior probability . We show that the qualitative structure that AI can impair the human or make automation optimal survives at every prior, with one sufficient condition on prior asymmetry (which we can define exactly) for establishing the complementarity region analogously to Theorem 3.2.
+
+Under prior , we retain the definition of primitive cues , each agent’s log-likelihood ratios and , and the definition of overlap , correlation awareness and trust . Note that each agent ’s posterior log-odds equals , where is the prior log-odds. We can show that follows the same joint distribution as Lemma 2.1, and that a worker with behavior given by Assumption 2.3 uses the linear rule , where and follow the same definition as Lemma 2.4, but with the additive term in her decision statistic . The decision that maximizes accuracy (minimizes 0-1 loss) is .
+
+Unlike with symmetric priors (Lemma 3.1), the expected accuracy sums over two Gaussian CDFs:
+
+Lemma F.1 (Accuracy under arbitrary priors).
+
+Under Assumption 2.3 and any prior , the worker classifying via attains accuracy
+
+for any , where
+
+Note that is the same signal-to-noise ratio as Lemma 3.1.
+
+F.1 Impairment and Automation Transfer Under All Priors
+
+Proposition F.2 (Single-agent dominance under symmetric prior transfer to all priors).
+
+Fix and any . For any admissible and any prior , the expected accuracies as functions of prior satisfy
+
+and
+
+This means if the team’s accuracy is weakly dominated by the human alone or by the AI alone at prior , then the same dominance also holds at .
+
+Corollary F.3 (Impairment and automation regions under any prior are supersets of symmetric-prior regions).
+
+Fix and any .
+Let and denote the symmetric-prior thresholds in Theorem 3.2, namely
+
+with if and otherwise.
+Then, for all priors and all admissible :
+
+• 
+
+Low overlap ( , when ): automation if .
+
+• 
+
+Moderate or high overlap ( ): impairment if ; automation if .
+
+These conditions characterize the full impairment and automation regions if and only if .
+
+F.2 Full Phase Diagram Under Sufficiently Balanced Priors
+
+Theorem F.4 (Phase diagram under correlation neglect with sufficiently balanced priors).
+
+Fix , and .
+Assume and
+ for a bound constructed explicitly in the proof.
+Then, there exists
+ ,
+ ,
+and functions , such that
+
+• 
+
+Low overlap ( , when ): complementarity if ; automation if .
+55
+ 5
+
+ When , if , and is finite if .
+
+• 
+
+Moderate overlap ( ): impairment if ; complementarity if ; automation if .
+
+• 
+
+High overlap ( ): impairment if ; automation if .
+
+Moreover, is strictly increasing in ; is strictly decreasing in (where finite); and , both with equality iff .
+Also, if and only if .
+
+This is the same phase diagram as Theorem 3.2, with the additional property that when : the high-overlap regime does not collapse to a single . See Figure 3 for an illustration.
+
+Figure 3: Phase diagram (regions as in Figure 1) under correlation neglect at trust , for three priors. As the prior tilts away from , complementarity pinches off at rather than at (Theorem F.4).
+
+ Comp.Imp.Auto.
+(a) 
+
+ Comp.Imp.Auto.
+(b) (symmetric)
+
+ Comp.Imp.Auto.
+(c) 
+
+F.3 Proof Sketch
+
+The expected accuracy for any agent can be written in terms of a shared function , where and summarize the distribution of or . When the prior is symmetric, , where is the signal-to-noise ratio (SNR) in Lemma 3.1.
+
+Now fix an asymmetric prior . In the plane, 66
+ 6
+
+ Here we use as a short hand for ; note the notational conflict with the used for defining individual primitive cues. we define SNR-rays along which is constant.
+We show that each SNR-ray has a unique calibrated point where , where the statistic is a true log-likelihood ratio and its accuracy equals that of a calibrated single agent with signal-to-noise ratio ; moreover, accuracy along the SNR-ray is maximized at the calibrated point, which is the unique maximum iff . Additionally, accuracy among all calibrated points is strictly increasing in .
+This yields a two-step SNR-ray projection lemma that upper bounds by a selected single agent’s accuracy: if the team is weakly dominated by a single agent at prior , its signal-to-noise ratio is at most that agent’s; thus, under any prior , the team performance is still at most the accuracy at the calibrated point with the same signal-to-noise ratio, which is itself upper bounded by the single agent’s accuracy.
+This projection gives the single-agent dominance transfer property in Proposition F.2, which immediately leads to Corollary F.3.
+
+Corollary F.3 implies that if any single-crossing augmentation and automation thresholds exist, they are lower- and upper-bounded respectively by the symmetric-prior thresholds and .
+It remains to show the existence of such single crossings. For any fixed and under sufficient conditions, we show that for augmentation, is either increasing in , or has a single minimum and then increases and approaches ; and for automation, has at most one single crossing to negative before , after which Corollary F.3 gives AI-alone dominance. The theorem’s upper bound on collects sufficient conditions for the correct signs of such derivatives. These results establish the existence of single-crossing thresholds and under sufficiently balanced priors. Additionally, the implicit function theorem and derivative signs show that both thresholds are monotone in .
+Combining them with the vs. threshold ( ) proves Theorem F.4.
+
+Appendix G Sample construction
+
+The ChatBench public release [Chang et al., 2025] contains conversation logs (conversations.json), user-answer rows (user_answers_filtered.csv) covering workers, and per-question AI-accuracy records (ai_alone_answers.csv) summarizing up to free-text generations per AI-question pair (mean ; pairs have fewer due to sampling failures). We construct the matched answer-first sample as follows.
+
+Filtering and merging.
+
+Restrict conversations.json to rows with condition = answer-first and answer_type = user-AI (the answer-first user-AI rows). Restrict user_answers_filtered.csv to answer_type = user-alone with non-missing confidence (the user-alone rows). Inner-join on (worker_id, question_id, model) to pair each post-AI answer with its unaided counterpart. Merge ai_alone_answers.csv on (model, question_id) to attach the per-question AI accuracy free_text_acc. This produces matched pairs.
+
+Ground truth.
+
+Each MMLU question has a unique correct letter. We recover ground truth from the user-alone sample by taking selected_answer of any worker who got the question right unaided. For two of the questions in the matched sample, no user got the question right alone; we drop the resulting rows ( of ) so that the AI-correctness indicator is well-defined for every observation. The remaining sample size is .
+
+Has-Rec partition.
+
+The conversation logs include a flag conv_has_answer indicating whether the AI committed to a definite letter recommendation in its message. Pairs with conv_has_answer = True form the Has-Rec sample ( rows; unique workers; unique questions); the rest form the No-Rec sample ( rows). All analyses in §4 use the Has-Rec sample, where the AI’s signal is unambiguously a labeled recommendation.
+
+Variable definitions.
+
+For each Has-Rec observation (worker , question , AI model ):
+
+• 
+
+ : whether the worker’s unaided answer is correct.
+
+• 
+
+ : the worker’s stated confidence on the unaided answer.
+
+• 
+
+ : whether the worker’s post-AI answer matches ground truth.
+
+• 
+
+ : whether the AI’s letter recommendation matches ground truth.
+
+• 
+
+ : the AI’s empirical accuracy on question across up to independent free-text generations (the column free_text_acc).
+
+Confidence calibration.
+
+We construct the empirical accuracy-by-confidence map from the matched sample:
+
+The signals used in the analysis are
+
+where with to handle . About of Has-Rec observations have (the AI gets every generation right or every generation wrong); is therefore clipped to for the majority of rows, and should be read as a coarse three-level indicator of AI question-difficulty. Sensitivity to the choice of is examined in §H.
+
+Per-question .
+
+For Approach 2 of §H, we use a finer human-side signal: , the empirical unaided accuracy on question in the user-alone sample, and . This gives unique values of versus only unique values of from confidence.
+
+Sample-size summary.
+
+Quantity
+Value
+
+Workers in raw study
+
+Matched answer-first pairs (post truth-recovery)
+
+Has-Rec pairs (used in §4)
+
+   of which GPT-4o
+
+   of which Llama-3.1-8b
+
+Unique workers in Has-Rec
+
+Unique questions in Has-Rec
+
+Appendix H Identification of the worker’s parameters and regime tests
+
+H.1 Theoretically principled method
+
+To use Theorem 3.2 for empirical analysis, we need to recover from data on the worker’s behavior. The two parameters are separately identified if the same worker population is observed paired with two AI systems that differ in their overlap with the human’s evidence. We refer to a (worker population, AI system, task) configuration with parameters as a deployment, and assume the analyst observes data from two deployments and (e.g., the same workers paired with GPT-4o on and Llama on , on the same task) that share the worker population but differ in overlap: . The distinguishing property of BR vs. CN (§2.2) provides the identification lever: at BR, the worker’s AI weight depends on (she corrects for overlap); at CN, does not (she treats the AI signal as independent). Across two deployments with , the difference in is informative about .
+
+Definition H.1 (Cross-deployment AI-weight ratio).
+
+ , with from Lemma 2.4. The empirical analogue is , where are estimated within each deployment .
+
+Proposition H.2 (Cross-deployment signature).
+
+Under Assumption 2.3,
+
+• 
+
+Correlation neglect ( , any ): .
+
+• 
+
+Best response ( ): When , generically.
+
+• 
+
+Interior ( ): is continuous in , and generically. Moreover, when , is locally invertible near with partial derivative .
+
+The empirical thus separates correlation-neglect workers from best-response workers, and locally identifies an interior near correlation neglect.
+
+Two-step identification.
+
+Step 1 (recover from ).
+Compute the BR-predicted ratio from deployment parameters , ,
+
+and compare to : supports , supports , and intermediate values can pin down by solving
+
+Step 2 (recover from given ).
+Inverting Lemma 2.4,
+
+At , this reduces to : the empirical AI weight estimates trust directly.
+
+Proof of Proposition H.2.
+
+By Lemma 2.4, the worker’s AI weight at deployment is
+
+The structural cross-deployment ratio is
+
+This is a rational function of and deployment parameters.
+In particular, does not depend on , which allows us to potentially identify from and the observed weights and . We thus drop from the notation of .
+
+Note that the denominator after simplification is . On (no over-correlation), the second term is bounded away from zero under the model’s assumed parameter restriction , and the first term is bounded away from zero iff . Hence is continuous in , except at if .
+
+Special case: Correlation neglect. At , for every .
+
+Ratio is generically not equal to outside of correlation neglect.
+ under the following necessary and sufficient condition:
+
+(1)
+
+Observe that (1) describes a specific knife-edge case that depends on all deployment parameters in and , not just . To see this, note that it is equivalent to a unique requirement for , the second deployment’s AI capability:
+
+whenever the denominator is nonzero.
+Also note that the proposition’s claim about best response (BR, ) is a direct consequence of (1).
+
+Derivatives (for solving ): general case. The global log-derivative in is
+
+(2)
+
+Specifically, the local derivative near is
+
+so is locally invertible near iff .
+
+∎
+
+In practice, may vary across topical domains, so identification applies within a domain (math, physics, etc.) rather than pooled.
+
+H.2 Implementation details
+
+§H.1 presents the two-step identification result theoretically. In the empirical work of §4 we implement two complementary procedures, both inversions of Lemma 2.4, differing in how the human-side signal and the overlap are constructed.
+
+Approach 1: joint inversion using confidence-based .
+
+For each deployment , fit a logistic regression of on with intercept (no regularization, BFGS) on the Has-Rec rows for that deployment, recovering empirical weights . Estimate the conditional-mean primitives by their plug-in moments,
+
+treating as deployment-invariant (the empirical per-deployment values and agree to within ). Then solve the four-equation system from Lemma 2.4,
+
+for the four unknowns by trust-region-reflective nonlinear least squares with bounds , , , and random restarts. The global minimizer is
+
+A -replication non-parametric bootstrap gives at the level.
+
+Approach 2: from cross-question variation.
+
+This procedure replaces with the per-question signal from §G and estimates directly as the within- pooled covariance,
+
+mirroring the population identity implied by Lemma 2.1. We obtain
+
+with both bootstrap CIs strictly above zero. We then re-run the per-deployment logistic regressions of on to obtain weights under this finer signal, and solve the analogous system for with now treated as plug-in. The resulting fit gives , in close agreement with Approach 1.
+
+On the discrepancy in .
+
+The two approaches agree on (the headline parameter) but not on : Approach 1 gives an interior , Approach 2 returns at the upper bound. We interpret this as evidence that is weakly identified by these moments — small differences in how is constructed propagate through the nonlinear inversion to large differences in the point estimate. The qualitative claim that (strict correlation neglect rejected) is robust across approaches and across three direct tests:
+
+(i) 
+
+Approach 1’s residual sum of squares jumps -fold when is forced.
+
+(ii) 
+
+A likelihood-ratio test of whether adds information beyond 4-cell fixed effects gives , .
+
+(iii) 
+
+Approach 2’s direct are strictly positive in of bootstrap samples for both deployments.
+
+On the discrepancy in .
+
+Both approaches yield positive estimates of overlap, but differ in their relative ordering across the two AIs. We adopt Approach 2 as our primary measure, as it estimates overlap directly from the conditional covariance structure of human and AI signals, rather than indirectly through a nonlinear inversion of worker behavior.
+
+Robustness of .
+
+Varying the clipping constant (§G) shifts across but leaves it well below at every value, so the rejection of is robust. A worker-cluster bootstrap that resamples the workers (rather than rows i.i.d.) gives at the level, slightly wider than the row-bootstrap CI but with the same qualitative conclusion across all three headline quantities ( , , ).
+
+Test for versus .
+
+Regime classification in Table 1 compares team accuracy to AI accuracy on the same observations. Define the discordant pair counts
+
+Under , the conditional distribution of given is . The reported -values are exact two-sided binomial -values from this conditional distribution (the exact form of the McNemar test). The relevant counts are and . We classify a deployment as automation if the test rejects in favor of , complementarity if it rejects in favor of , and boundary otherwise.
+
+Appendix I Capability-versus-behavior decomposition
+
+The cross-deployment GAP gap of admits two non-exclusive interpretations: (i) AI-capability composition — different fractions of pairs in each cell across deployments — or (ii) workers responding differently to the two AIs at the per-cell level. We separate them by holding worker behavior at the pooled per-cell rate across both deployments and letting only the cell composition vary by AI.
+
+Counterfactual GAP gap.
+
+Let on the pooled Has-Rec sample. For each deployment , define the counterfactual team accuracy
+
+which assigns the pooled per-cell behavior to deployment ’s observed cell composition. The capability share is the ratio of the counterfactual GAP gap (driven by composition alone) to the observed GAP gap:
+
+The point estimate is . A non-parametric row bootstrap with replications gives a median of and a 95% confidence interval of . The wide upper end reflects the fact that the denominator is itself a small estimated quantity ( ); the lower bound stays well above across resamples.
+
+Direct test of behavioral homogeneity.
+
+A complementary test compares two logistic regressions of on cell fixed effects: a reduced model with no AI interaction versus a full model interacting cell with deployment. The likelihood-ratio statistic is ( ); we cannot reject the null that workers respond identically to the two AIs at the per-cell level. The capability-share decomposition and the LR test thus point in the same direction: the cross-deployment welfare difference is driven primarily by the composition of pairs each AI generates, not by deployment-specific worker behavior.
+
+Appendix J Overlap heterogeneity across AIs and subjects
+
+The direct estimator from Approach 2 of §H can be applied at finer-than-deployment granularity, by restricting the within- covariance computation to subsets of the Has-Rec sample. We report two cuts.
+
+Across AIs.
+
+Pooled across all subjects, and , a difference of . A row bootstrap on the difference gives a 95% CI of (two-sided ), with of resamples having . The smaller AI’s evidence overlaps more with what humans access on the same questions; this is consistent with the cue-pool reading of §2, in which a smaller model relies more heavily on cues that humans also access while a larger model contributes more genuinely novel evidence.
+
+Across subjects.
+
+The Has-Rec sample is split as math ( ), physics ( ), and moral reasoning ( ). Direct varies dramatically across subjects, and the same ordering holds within each AI separately:
+
+Subject
+ (Has-Rec)
+GPT-4o 
+Llama 
+Pooled 
+
+Math
+
+Physics
+
+Moral
+
+Pooled
+
+Domains where humans and AI rely on shared procedural cues (math) exhibit substantial overlap; domains where reasoning paths are more idiosyncratic (moral reasoning) exhibit essentially none. This provides empirical content for the cue-pool framing: under the model, is a property of the human-domain pair (Proposition 2.2); the data shows the predicted variation across domains and additionally a cross-AI effect that the uniform-sampling model does not predict.
+
+Limitations of these estimates.
+
+Both findings rely on the per-question proxy, which is a population-level signal rather than an individual worker’s signal. Replacing with the confidence-based (Approach 1) does not give a directly comparable because the latter has only three values per worker. We report the cross-AI and cross-subject patterns as evidence that varies meaningfully and in interpretable directions, not as precise structural estimates.
+
+Appendix K Empirical welfare evaluation
+
+We evaluate the welfare consequences of trust calibration by simulating a trust-calibrated decision rule. For each observation , recall indicate whether the human’s unaided answer is correct, whether the AI’s actual recommendation is correct, and whether the worker’s final answer is correct. We simulate a reliance policy that chooses between the human’s and AI’s answers, and its accuracy is evaluated against the ground truth of the question.
+
+Constructing the simulated policy.
+
+The policy uses , where is constructed from the worker’s stated confidence and from the AI’s question-level accuracy, as described in Appendix G. These predictors summarize human confidence and AI performance on the question; they do not encode the content of the AI’s specific response.
+
+Within the disagreement sample, define
+
+We estimate these conditional correctness probabilities using logistic regression on with five-fold cross-validation. Each observation receives predictions from models fitted on the other four folds.
+
+For each held-out observation, define the reliance score and decision
+
+The simulated policy submits the AI’s answer when and retains the human’s answer otherwise. We fix the threshold at zero rather than selecting it to maximize accuracy on the evaluation observations. With the true conditional probabilities, this rule is optimal among policies choosing between the two answers using . The fitted logistic rule provides an empirical approximation to this benchmark.
+
+Table 2: Accuracy gains from the logistic answer-selection policy. All entries are percentage points. The full-sample contribution weights the disagreement gain by the disagreement share.
+
+Deployment
+Gain on disagreements
+Full-sample contribution
+
+GPT-4o
+
+Llama-3.1-8b
+
+Pooled
+
+Capability-dependent benefits of trust calibration.
+
+For GPT-4o, the simulated policy raises accuracy from approximately to , bringing the team close to the AI-alone accuracy of . It follows the AI on approximately of disagreements, compared with the workers’ observed reliance rate of . The policy’s greater reliance and higher accuracy are consistent with a welfare cost from under-trust on the stronger AI.
+
+For Llama-3.1-8b, the observed workers outperform the fitted policy. Within this comparison, replacing their decisions with the coarse-signal rule offers no improvement. The benefits of greater trust therefore depend on AI capability and cannot be assumed to transfer uniformly across deployments.
+
+Information and the limits of the benchmark.
+
+In reality, the worker observes more than the two predictors available to the fitted rule. In particular, she reads the AI’s actual answer and can assess its reasoning and relevance to the question. The question-level accuracy measure averages across responses and omits these response-specific information. Workers’ superior performance relative to the fitted rule in the Llama deployment is consistent with their using this additional information.
+
+The broader implication is that improving human–AI performance may require attention to information as well as behavior. Better-calibrated trust offers a measurable opportunity in the stronger-AI deployment, but a rule based only on coarse confidence and accuracy measures does not capture the worker’s full decision problem. Richer response-specific information would allow a more informative benchmark and a clearer assessment of the remaining scope for behavioral improvement.
+
+Appendix L Departures from theory and what they mean
+
+The framework of §§2–3 is a binary-classification model with a Gaussian generative process, symmetric prior, and linear-rule decision-maker. The empirical setting departs from each of these in ways the analysis must accommodate.
+
+Binary reduction of a four-way task.
+
+ChatBench is a four-way multiple-choice task; the model is binary. We define the outcome as the indicator that the worker’s chosen letter matches the unique correct letter on item , collapsing the three wrong letters into . Two consequences follow. (i) The model’s closed-form AI accuracy does not match empirical accuracy: at the formula gives versus empirical , and at it gives versus empirical . We do not use the closed-form accuracy formula anywhere in the empirical section; every accuracy reported in §4 and Tables 1 and 2 is the empirical sample mean. (ii) The empirical base rate is not , so the symmetric-prior assumption underlying does not literally hold. We use prior-free conditional-mean estimators for and (Appendix H), which are invariant to the base rate.
+
+ saturation and cross-deployment scale.
+
+About of Has-Rec rows have (Appendix G), saturating at . Saturation is more severe for GPT-4o, where on the majority of items, than for Llama-3.1-8b. As a consequence, per-deployment regression coefficients are not on the same scale across deployments: effectively measures the response to a near-binary "AI is right" indicator, while uses more variation. Approach 1 (§H) absorbs this scale difference through the structural inversion, which divides through when recovering . Approach 2 uses cross-question covariance and is invariant to monotone rescaling of . Direct comparison of across deployments would not be valid; the structural recovery of is.
+
+Cue-pool generative story.
+
+The cue-pool model of §2 motivates as the fraction of the AI’s cues also accessed by the human. Language-model decisions are not literally generated by sampling discrete cues from a finite pool. We do not commit to the cue-pool generative process. The structural objects we estimate — the joint distribution of and its summary statistics — are well-defined regardless of the underlying generative process. The cue-pool story provides intuition for the cross-domain heterogeneity in Appendix J, but it is not required for the identification or welfare results.
+
+Between-subjects design.
+
+ChatBench randomizes each worker to exactly one AI, so the GPT-4o and Llama-3.1-8b samples are disjoint worker pools. Cross-deployment comparisons therefore rely on random assignment rather than within-worker variation. Random assignment makes large population-level imbalances unlikely in expectation but does not rule out them in any specific sample. The behavioral-homogeneity test of Appendix I ( , ) provides a direct check: per-cell response rates are statistically indistinguishable across the two AI populations, supporting the cross-deployment comparability of and other behavioral parameters.
+
+Appendix M Reproducibility
+
+All empirical claims in Section 4 and Appendices G–K are computed by a single self-contained Python script that takes the three raw ChatBench files as input. It reproduces sample construction, signal calibration, the headline findings with bootstrap CIs ( direct, structural, welfare), all regime, correlation-neglect, capability-share, and -heterogeneity tests, the counterfactual, and three robustness checks (worker-cluster bootstrap on all four headline quantities, sensitivity, -fold cross-validated linear ceiling). All seeds are fixed; reference values appear in the script header; total runtime is approximately minutes on a single CPU core. The script will be provided with the camera-ready version.
+
+NeurIPS Paper Checklist
+
+1. 
+
+Claims
+
+Question: Do the main claims made in the abstract and introduction accurately reflect the paper’s contributions and scope?
+
+Answer: [Yes] 
+
+Justification: The abstract and introduction state three contributions: a phase diagram in partitioning impairment, complementarity, and automation regions; identifiability of from cross-deployment variation in overlap; and a welfare decomposition into correlation-neglect and trust-miscalibration costs — which are delivered respectively in Theorem 3.2, Proposition H.2, and Proposition 3.4, and instantiated empirically on ChatBench in §4.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the abstract and introduction do not include the claims made in the paper.
+
+• 
+
+The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A [No] or [N/A] answer to this question will not be perceived well by the reviewers.
+
+• 
+
+The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings.
+
+• 
+
+It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper.
+
+2. 
+
+Limitations
+
+Question: Does the paper discuss the limitations of the work performed by the authors?
+
+Answer: [Yes] 
+
+Justification: Appendix L enumerates the main limitations of the empirical study as departures from the theoretical model.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper has no limitation while the answer [No] means that the paper has limitations, but those are not discussed in the paper.
+
+• 
+
+The authors are encouraged to create a separate “Limitations” section in their paper.
+
+• 
+
+The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
+
+• 
+
+The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
+
+• 
+
+The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
+
+• 
+
+The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
+
+• 
+
+If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
+
+• 
+
+While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren’t acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
+
+3. 
+
+Theory assumptions and proofs
+
+Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+
+Answer: [Yes] 
+
+Justification: All theoretical results are stated with full assumptions. Complete proofs are given in Appendices A and the proof sections referenced from §2 and §3.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not include theoretical results.
+
+• 
+
+All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
+
+• 
+
+All assumptions should be clearly stated or referenced in the statement of any theorems.
+
+• 
+
+The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition.
+
+• 
+
+Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
+
+• 
+
+Theorems and Lemmas that the proof relies upon should be properly referenced.
+
+4. 
+
+Experimental result reproducibility
+
+Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+
+Answer: [Yes] 
+
+Justification: Appendix G fully describes sample construction; Appendix H specifies the estimation procedures; Appendix M describes reproducibility details.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not include experiments.
+
+• 
+
+If the paper includes experiments, a [No] answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
+
+• 
+
+If the contribution is a dataset and/or model, the authors should describe the steps taken to make their results reproducible or verifiable.
+
+• 
+
+Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
+
+• 
+
+While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
+
+(a) 
+
+If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
+
+(b) 
+
+If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
+
+(c) 
+
+If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
+
+(d) 
+
+We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
+
+5. 
+
+Open access to data and code
+
+Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+
+Answer: [Yes] 
+
+Justification: All experiments use the publicly released ChatBench dataset [Chang et al., 2025]. Reproducibility details (sample construction, estimators, bootstrap settings, runtime) are in Appendix M; the code will be released publicly with the camera-ready version.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that paper does not include experiments requiring code.
+
+• 
+
+Please see the NeurIPS code and data submission guidelines (https://neurips.cc/public/guides/CodeSubmissionPolicy) for more details.
+
+• 
+
+While we encourage the release of code and data, we understand that this might not be possible, so [No] is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
+
+• 
+
+The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (https://neurips.cc/public/guides/CodeSubmissionPolicy) for more details.
+
+• 
+
+The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
+
+• 
+
+The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
+
+• 
+
+At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
+
+• 
+
+Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
+
+6. 
+
+Experimental setting/details
+
+Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+
+Answer: [Yes] 
+
+Justification: §4 and Appendices G–H specifies necessary details.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not include experiments.
+
+• 
+
+The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
+
+• 
+
+The full details can be provided either with the code, in appendix, or as supplemental material.
+
+7. 
+
+Experiment statistical significance
+
+Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+
+Answer: [Yes] 
+
+Justification: Headline empirical claims in §4 (e.g., , , ) are reported with non-parametric bootstrap confidence intervals; and a worker-cluster bootstrap is reported in Appendix H as a robustness check.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not include experiments.
+
+• 
+
+The authors should answer [Yes] if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
+
+• 
+
+The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
+
+• 
+
+The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
+
+• 
+
+The assumptions made should be given (e.g., Normally distributed errors).
+
+• 
+
+It should be clear whether the error bar is the standard deviation or the standard error of the mean.
+
+• 
+
+It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96% CI, if the hypothesis of Normality of errors is not verified.
+
+• 
+
+For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g., negative error rates).
+
+• 
+
+If error bars are reported in tables or plots, the authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
+
+8. 
+
+Experiments compute resources
+
+Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+
+Answer: [Yes] 
+
+Justification: Appendix M reports total runtime of approximately minutes on a single CPU core for the entire pipeline.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not include experiments.
+
+• 
+
+The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+
+• 
+
+The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.
+
+• 
+
+The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn’t make it into the paper).
+
+9. 
+
+Code of ethics
+
+Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics https://neurips.cc/public/EthicsGuidelines?
+
+Answer: [Yes] 
+
+Justification:
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the authors have not reviewed the NeurIPS Code of Ethics.
+
+• 
+
+If the authors answer [No] , they should explain the special circumstances that require a deviation from the Code of Ethics.
+
+• 
+
+The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+
+10. 
+
+Broader impacts
+
+Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+
+Answer: [Yes] 
+
+Justification: The framework’s positive design implications are stated in §4 and §3. On the negative side, the analysis quantifies regimes where adding an AI assistant degrades worker accuracy, which cautions against blanket deployment. The paper introduces no new model or dataset with foreseeable misuse pathways.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that there is no societal impact of the work performed.
+
+• 
+
+If the authors answer [N/A] or [No] , they should explain why their work has no societal impact or why the paper does not address societal impact.
+
+• 
+
+Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
+
+• 
+
+The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate Deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
+
+• 
+
+The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
+
+• 
+
+If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).
+
+11. 
+
+Safeguards
+
+Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+
+Answer: [N/A] 
+
+Justification: The paper releases no pretrained model, image generator, or scraped dataset.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper poses no such risks.
+
+• 
+
+Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters.
+
+• 
+
+Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
+
+• 
+
+We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
+
+12. 
+
+Licenses for existing assets
+
+Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+
+Answer: [Yes] 
+
+Justification: All external assets are cited at first use: ChatBench [Chang et al., 2025] for the human-AI interaction data and MMLU [Hendrycks et al., 2020] for the underlying questions.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not use existing assets.
+
+• 
+
+The authors should cite the original paper that produced the code package or dataset.
+
+• 
+
+The authors should state which version of the asset is used and, if possible, include a URL.
+
+• 
+
+The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+
+• 
+
+For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
+
+• 
+
+If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, paperswithcode.com/datasets has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
+
+• 
+
+For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
+
+• 
+
+If this information is not available online, the authors are encouraged to reach out to the asset’s creators.
+
+13. 
+
+New assets
+
+Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+
+Answer: [N/A] 
+
+Justification:
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not release new assets.
+
+• 
+
+Researchers should communicate the details of the dataset/code/model as part of their submissions via structured templates. This includes details about training, license, limitations, etc.
+
+• 
+
+The paper should discuss whether and how consent was obtained from people whose asset is used.
+
+• 
+
+At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
+
+14. 
+
+Crowdsourcing and research with human subjects
+
+Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+
+Answer: [N/A] 
+
+Justification: We did not run any new crowdsourcing or human-subjects experiment.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not involve crowdsourcing nor research with human subjects.
+
+• 
+
+Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper.
+
+• 
+
+According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector.
+
+15. 
+
+Institutional review board (IRB) approvals or equivalent for research with human subjects
+
+Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+
+Answer: [N/A] 
+
+Justification: We did not run any new human-subjects research; all data come from the publicly released ChatBench study, which was conducted by its original authors.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the paper does not involve crowdsourcing nor research with human subjects.
+
+• 
+
+Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper.
+
+• 
+
+We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution.
+
+• 
+
+For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
+
+16. 
+
+Declaration of LLM usage
+
+Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does not impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+
+Answer: [N/A] 
+
+Justification: LLMs are studied as objects in this paper (GPT-4o and Llama-3.1-8b in the ChatBench data) but were not used as components of the methodology.
+
+Guidelines:
+
+• 
+
+The answer [N/A] means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
+
+• 
+
+Please refer to our LLM policy in the NeurIPS handbook for what should or should not be described.
+
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+
+ L
+ A
+ T
+ E
+
+ xml
+
+ .
+
+ Instructions for reporting errors
+
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+
+ Click the "Report Issue" (
+
+ ) button, located in the page header.
+
+ Tip: You can select the relevant text first, to include it in your report.
+
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)

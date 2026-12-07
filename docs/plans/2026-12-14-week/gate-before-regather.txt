@@ -1,17 +1,12 @@
 gate: REFUSED:
-  template: the week offers 5 meme templates; it offers 6 to 10 on Tuesday and Thursday (Krish, 2026-11-17), each with its clip, why it fits and caption ideas
-  story_floor: wed-1 (5872237d) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
-  story_floor: fri-2 (fc5a8826) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give); replace it or fix what the floor names
-  story_floor: off-tue-fiftybillion fails its floor (a short's joke never needs explaining; a short rests on at least one documented why (not read)); replace it or fix what the floor names
-  story_floor: off-tue-tpllaugh fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-tue-tpltverror fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: fri-1 (d04e3eaa) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give); replace it or fix what the floor names
+  story_floor: off-tue-fiftybillion fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tpllaugh fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-tue-tplreplyall fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
   story_floor: off-tue-tplexpecting fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-thu-talkcosts fails its floor (a short's joke never needs explaining; a short rests on at least one documented why (not read)); replace it or fix what the floor names
-  story_floor: off-thu-tplwaiting fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
-  story_floor: off-thu-tpldogzen fails its floor (a meme never needs explaining); replace it or fix what the floor names
-  story: mon carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
-  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
-  story: fri carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
-  wildcard: mon has no wildcard option: every Monday, Wednesday and Friday carries one divergent, strange, obscure or unexpected story he could pick (ruling wildcard); write it from divergent.py wildcard (.agents/skills/plan-week/references/divergent.md)
-  wildcard: wed has no wildcard option: every Monday, Wednesday and Friday carries one divergent, strange, obscure or unexpected story he could pick (ruling wildcard); write it from divergent.py wildcard (.agents/skills/plan-week/references/divergent.md)
-  wildcard: fri-2 is not far from the obvious takes (the engine read 'rejected_gravity' against the day's other options and what went out); find a stranger story
+  story_floor: off-tue-tpltverror fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-thu-talkcosts fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplwaiting fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tpldogzen fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplmichael fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: fri carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

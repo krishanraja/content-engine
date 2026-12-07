@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-14",
+ "series": "under_the_hood",
+ "options": [
+  {
+   "id": "40887cc4-81cf-4b6e-b01d-d39208413b42",
+   "rank": 1,
+   "pitch": "Wildcard: What else is hidden inside the things your business already bought? An overclocker wrote on 3 December that Claude Code helped him find a hidden 37.5 W limit in the firmware of his NVIDIA graphics card, one the manufacturer does not document, and raising it lifted his score by 17.9%.",
+   "why_now": "SkatterBencher, 3 Dec 2026; Club386, 3 Dec 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "5872237d-c32c-47e1-a692-d2b7bdaab3b2",
+   "rank": 2,
+   "pitch": "If AI writes the code in a week, where should leaders budget the rest of the time? Anthropic says its own AI wrote the first version of the service every customer request passes through in about a week, and the new code uses about 70% less CPU per request.",
+   "why_now": "Anthropic, 25 Nov 2026; InfoWorld, 25 Nov 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+URL: https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office
+Published: 2026-10-26T19:19:35.920Z (article:published_time)
+Fetched: 2026-12-06 (curl, paragraph text extracted; promo blocks interleaved in page source kept as they appear)
+
+Bona’s AI film opens weakly despite thousands of screenings
+
+Screening access has not become ticket demand
+
+AI production still requires a film crew
+
+A small business, with precedents and alternatives
+
+The next test is paid demand and repeatable production
+
+Sanxingdui: Future Past earned an estimated RMB1.21 million through October 26. Bona says AI saved some production costs but did not reduce human labor and time, leaving the economics of its filmmaking experiment unproven.
+
+Opening receipts were estimated at RMB1.21 million through October 26; reported weekend attendance averaged two viewers per screening.
+
+Bona says AI saved on actor filming and rendering, but human labor and production time did not fall.
+
+The studio’s AI business generated just 0.42% of group revenue in the first half, before this theatrical release.
+
+Sanxingdui: Future Past opened to sparse audiences despite thousands of scheduled screenings. For Bona Film Group, the Chinese film producer, distributor and cinema operator behind The Battle at Lake Changjin and Operation Red Sea, the release tests whether its AI production experience can attract paying cinema audiences.
+
+The science-fiction film earned an estimated RMB1.21 million through Monday, October 26, after its October 23 debut. The opening box-office account attributes to Bona a production cost exceeding RMB10 million and a workforce of nearly 100 people over more than two years. It says more than 10,000 screenings were scheduled for opening day.
+
+Bona brings substantial film-industry experience to the experiment. Its annual report documents its blockbuster record, while its interim report records 108 company-owned cinemas with 874 screens at June 30. Its ambitions extend beyond selling tickets to this film: the AI business also encompasses series production, subscriptions and services for its own production platform.
+
+Bona Film Group’s company-reported AI-film slate in its 2025 annual report. Source: Bona Film Group 2025 annual report.
+
+Screening access has not become ticket demand
+
+A report citing the Maoyan Professional box-office service put cumulative gross at RMB1.192 million by Monday lunchtime, an earlier checkpoint than the through-Monday estimate. It reported two viewers per screening on both October 24 and 25. Monday had 8,469 scheduled screenings; its lunchtime occupancy figures were an incomplete-day snapshot, not a final attendance result.
+
+Bona Film Group 2025 annual report
+
+Bona Film Group 2026 interim report
+
+Bona Film Group stock-trading disclosure
+
+Dongxi Entertainment production interview
+
+Stay ahead of what matters in AI
+
+Get concise AI news and useful context from the Magica team.
+
+Camera AirPods target visual Siri assistance, but the 2027 product remains unsettled
+
+Reported software references describe AirPods capturing images for Siri. A reported delay to 2027, unresolved hardware choices and conflicting price claims leave Apple’s proposed earbuds facing camera glasses already announced by Meta.
+
+Your autonomous AI super agent for getting work done.
+
+Use the best AI models, a browser, apps, and a full computer from one autonomous agent.
+
+The same report put ticket prices around RMB30. That differs from the RMB20 guidance price described by the filmmakers in an October 25 production interview, in which they explained that cinemas set the actual selling price. The filmmakers said Bona also gave cinema circuits a larger revenue share than on ordinary films to encourage their participation. The interview supplied no exact split.
+
+Those terms matter to the budget comparison: ticket-sale gross is not the producer’s revenue. Even the small opening gross cannot be treated as money returned directly to Bona against production spending.
+
+Bona’s shares fell 10.06% to RMB5.54 intraday on Monday, after hitting their upper daily trading limit on September 28, October 9 and October 12, according to the same market report. Those price moves do not establish how much of Monday’s fall was caused by this film.
+
+AI production still requires a film crew
+
+The 100-minute film combines ancient Shu civilization at Sanxingdui with science fiction. Its characters are original digital creations, without scanned replicas of live actors. But descriptions of it as “fully AI-generated” should not be read as autonomous filmmaking.
+
+Bona’s AIGMS production unit, established in late 2023 and transferred to a wholly owned subsidiary in July 2025, made the film. The team had already worked on short-form stories: in the production interview, Bona said its earlier Sanxingdui: Future Revelation series drew 200 million plays and helped persuade it to pursue a feature. That company-reported viewing count is not a count of paying cinema customers.
+
+Jiang Defu, Bona’s administrative president and a former general manager of Wanda Pictures, said in the production interview that box office was not the primary objective. He described the release as a way to test a production method and collect audience feedback. His explanation also limits the cost-saving claim: AI reduced rendering time for shots and large scenes and avoided actor-filming costs, but human labor and time had not decreased. Color grading and 5.1-channel sound mixing remained part of the conventional finishing process.
+
+The filmmakers said an early live-action plan had been internally estimated to require at least RMB600 million to proceed. That is an estimate for an unmade alternative, not an audited comparison between equivalent completed films. It helps explain their choice of AI without establishing a measured saving of that magnitude.
+
+The team used Bona’s Boka cloud production platform to organize assets, workflow and collaboration, calling outside generative models for different shots. AI technology supplier Shengshu Technology provided principal technical support through its Vidu system; the filmmakers said it also provided a dedicated team to resolve technical problems. They argued that ordinary consumer tools could not handle feature-film production needs.
+
+The interview also describes constraints that promotional descriptions can obscure: reference images were still needed for visual consistency; historical artifacts and costumes were difficult because relevant public training material was scarce; and cinema-scale projection exposed defects invisible on small screens. These are the filmmakers’ accounts of their workflow, not independent performance benchmarks.
+
+Bona’s company-reported first-half AI film and television revenue was RMB1.9323 million, or 0.42% of group revenue, before the theatrical release. Source: Bona Film Group stock-trading disclosure.
+
+Company-reported production scale and AI revenue baseline alongside the reported opening gross. Source: Cartoon Brew.
+
+A small business, with precedents and alternatives
+
+The broad “first AI feature” billing needs qualification. The opening box-office report attributes it to the producers, but Bona’s own interim report identifies Tuanyuan Ling, released in February, as a film described as China’s first full-process AIGC animated movie. “AI-generated” can cover different production methods and visual styles; the sources do not establish an uncontested first for Sanxingdui across all those categories.
+
+Bona also has experience incorporating AI into conventional productions, including scene-design work for the television drama Battle of Shangganling and digital de-aging in A Legend, as its filings describe. In the production interview, its executives said future projects could use live action, a live-action/AI mixture or full AI generation, depending on subject, budget and creative goals. Its strategy is broader than replacing every conventional production step.
+
+The revenue base remains small. In its September stock-trading disclosure, Bona put first-half AI film and television revenue at RMB1.9323 million, or 0.42% of group revenue. That period predates Sanxingdui’s theatrical opening, so it is a baseline for the existing business, not a measure of this release’s earnings. The company warned that technology, business models and audience acceptance still required validation.
+
+The wider business was loss-making but improving on one measure. Its unaudited interim accounts show revenue of RMB458.3 million, down 31.9% from RMB673.0 million a year earlier. The net loss attributable to shareholders narrowed to RMB168.9 million from RMB1.056 billion. Bona attributed the reduction in film-business losses to more cautious film investment. Those figures show both the pressure to find viable production methods and why a weak AI-film opening should not stand in for the group’s entire performance.
+
+The next test is paid demand and repeatable production
+
+Early ticket sales need not determine a film’s final run. The opening report’s counterexample, the low-budget animation Niu Lai, earned roughly RMB7,700 in its first ten days after an August 5 opening before online attention helped it reach RMB64.29 million. Its longer run is not a like-for-like gross comparison with Sanxingdui, nor does its success establish an audience preference for or against AI.
+
+Bona has further opportunities to test demand. The production interview says a Malaysian release is scheduled for November 12 and talks are under way with 14 other countries and regions. Those plans are not booked revenue. The interim report also identifies another AI science-fiction feature, about a crisis at a lunar energy base, as already in production.
+
+The commercial question now has two parts: whether audiences buy enough tickets and rights buyers pay enough to support these films, and whether later productions reuse the tools and experience at lower total cost. Sustained attendance, actual revenue shares, rights income and comparable budgets including labor, revisions and model services will be more informative than either a novelty claim or opening-week gross alone.

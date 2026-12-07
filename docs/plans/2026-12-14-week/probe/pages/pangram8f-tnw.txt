@@ -1,0 +1,205 @@
+AI detector Pangram raises $50M from a16z, months after a $9M round
+
+ Skip to content
+
+ Toggle Navigation
+
+ News
+
+ Events
+
+ TNW Conference
+
+ All Events
+
+ Newsletters
+
+ Advertise with us
+
+Jobs
+
+Contact
+
+ News
+
+ News
+ News
+ News
+
+ Latest
+
+ Deep tech
+
+ Sustainability
+
+ Ecosystems
+
+ Data and security
+
+ Fintech and ecommerce
+
+ Future of work
+
+ More
+
+ Startups and technology
+
+ Investors and funding
+
+ Government and policy
+
+ Corporates and innovation
+
+ Artificial Intelligence
+
+AI detector Pangram raises $50M from a16z, months after a $9M round
+
+The New York startup, whose tools Substack uses, wants to spot AI in text, images and video.
+
+December 3, 2026 - 4:34 pm GMT
+
+ Add as a preferred source
+ Read more TNW news
+
+ Credit: Igor Omilaev on Unsplash
+
+AI-detection startup Pangram has raised a $50M Series A led by Andreessen Horowitz, with FirstMark, Menlo Ventures, ScOp and Haystack. Silicon Republic reports a $250M valuation, up from about $50M in July. The money will fund detection research across text, images and video.
+
+Pangram, a New York startup that detects AI-written text, has raised $50M in a Series A led by Andreessen Horowitz, chief executive Max Spero wrote on Thursday. FirstMark, Menlo Ventures, ScOp and Haystack also invested.
+
+The round values Pangram at $250M, Silicon Republic reported. Bloomberg said its $9M round in July valued it at about $50M. The money will go into detection for text, images and, now, video.
+
+Andreessen Horowitz had passed on Pangram at an earlier stage. Doing so was “a mistake that I got to correct this year”, said partner Olivia Moore.
+
+Pangram’s software marks each part of a document as human, AI-assisted or AI-generated. It says it wrongly flags about one in 10,000 human texts, a figure that has not been independently checked. Spero told Bloomberg the company treats false alarms as ten times worse than misses.
+
+Pew Research Center used an open version of Pangram’s detector to find that 10% of the web shows signs of AI authorship.
+
+Substack added Pangram’s detector in July, and in November the startup launched models for images and video. Its results can still be disputed. In August, it flagged a Berkeley professor’s op-ed as partly AI, and she said she had used AI only for editing.
+
+ Story by
+
+ Ana-Maria Stanciuc
+
+ Editor-in-Chief
+
+ I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion, (show all)
+
+ I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion, and change. I write about startups, venture capital, digital policy, and Europe ecosystem, with an eye on the larger story beneath them: who gets to build the future, who profits from it, and how Europe is learning to speak in a louder voice of its own. Before moving into senior editorial leadership, I've built my career for over +10 years across journalism, storytelling, content strategy, SEO, and digital publishing, with experience in SaaS, hospitality, art, and culture.
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Published 
+December 3, 2026 - 4:34 pm UTC
+ Back to top
+
+Get more TNW on Google
+
+ Add as a preferred source
+ Read more TNW news
+
+ Follow on Google
+ @thenextweb
+
+ Story by
+ Ana-Maria Stanciuc
+
+Popular articles
+
+ 1
+
+Macron says refusing to hire young people because of AI is ‘stupidity’
+
+ 2
+
+NSA encryption warning flags elliptic curves as bitcoin hits a two-year low
+
+ 3
+
+Tech giants back US call for new encryption over AI threat
+
+ 4
+
+Amazon removes AI toys from unapproved brands after safety tests
+
+ 5
+
+Meta nears deals worth tens of billions to rent Google’s AI chips
+
+ Get the TNW newsletter
+
+ ✕ Close
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Related Articles
+
+ artificial-intelligence
+
+ AI detector Pangram raises $50M from a16z, months after a $9M round
+
+ artificial-intelligence
+
+ Macron says refusing to hire young people because of AI is ‘stupidity’
+
+ security
+
+ NSA encryption warning flags elliptic curves as bitcoin hits a two-year low
+
+ artificial-intelligence
+
+ Tech giants back US call for new encryption over AI threat
+
+ amazon
+
+ Amazon removes AI toys from unapproved brands after safety tests
+
+The heart of tech
+
+More TNW
+
+Media
+
+Events
+
+Newsletters
+
+About TNW
+
+Advertise with us
+
+Terms & Conditions
+
+Cookie Statement
+
+Privacy Statement
+
+Consent Preferences
+
+A Tekpon Company
+
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

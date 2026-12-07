@@ -1,0 +1,12 @@
+Source: https://www.espn.com/gaming/story/_/id/47836600/gta-vi-grand-theft-auto-generative-ai
+Note: WebFetch would not return the full text verbatim; these are the exact excerpts it returned, as fetched.
+Headline: Rockstar won't use generative AI for Grand Theft Auto VI
+Byline: Kirk McKeand
+Feb 5, 2026, 09:40 AM ET
+
+Zelnick says Rockstar's games are "handcrafted" and that's what makes them special.
+They're built from the ground up, building by building, street by street, neighborhood by neighborhood," Zelnick said.
+They're not procedurally generated, they shouldn't be.
+he admits Take-Two has "hundreds of pilots and implementations" across the company to drive cost and time efficiencies.
+These comments come after the release of Google's Project Genie, which claims to create "playable worlds" at the touch of a button.
+Despite that, many game companies saw their stock prices crash, including Take-Two, with Google's announcement.

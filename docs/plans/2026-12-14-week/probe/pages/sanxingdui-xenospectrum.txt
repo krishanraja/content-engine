@@ -1,0 +1,30 @@
+URL: https://xenospectrum.com/en/sanxingdui-ai-film-production-box-office/
+Published: 2026-11-28T22:10:00.000Z (page structured data)
+Fetched: 2026-12-06. Direct fetch returned a Cloudflare challenge page; text below is WebFetch's extraction of sentences copied from the page, some cut at the start of a sentence (marked by the tool's truncation). Partial page only.
+
+Title: China's AI-Generated Film 'Sanxingdui: Future Past' Earns Just 1.88 Million Yuan at the Box Office
+Byline: Y Kobayashi
+
+"it had earned a cumulative 1.8785 million yuan (about 4.133 million yen; converted at 1 yuan = 22 yen, same below)"
+"cumulative national box office as of that day was 1.802 million yuan (about 39.64 million yen)"
+"According to a November 24 report by Zonglan News, cumulative box office that day was 1.878 million yuan"
+"Those three days totaled 1.1447 million yuan (about 25.18 million yen), roughly 61% of the cumulative figure"
+"In the 17 days from November 12 to the morning of November 29, box office grew by only 76,500 yuan"
+"Qu Ji Xiaojiang described the production cost as 'ten-million-yuan class' (10 million yuan, about 220 million yen"
+"This does not mean the exact cost was 10 million yuan (about 220 million yen); it indicates the order of magnitude."
+"If the production cost is assumed to be 10 million yuan (about 220 million yen), the cumulative box office of"
+"Recovering production costs through the domestic theatrical release is extremely difficult."
+"However, because the exact total production cost, promotion and distribution costs, subsidies, revenue"
+"The two said the AI models of the time struggled to express characters' emotions consistently, so they avoided stories"
+"In effect, they were not only applying AI to the story they wanted to make but choosing the subject matter to suit"
+"Even so, production reportedly took about two and a half years and involved five complete rebuilds."
+"involved more than 100 small-scale revisions in addition to five complete rebuilds"
+"AI models kept advancing during the roughly two and a half years of production, and the footage was revised each time"
+"As the quality of generated video improved, decisions had to be made about bringing the whole work up to a consistent level"
+"According to Jiang, problems such as dropped frames, black screens, flickering, and color and audio mismatches arose"
+"the footage audiences saw at release reflected the AI models' technical level of about three months earlier."
+"For the feature film, however, they faced challenges that could not be solved by simply making the footage longer."
+"Bona Film Group says it will continue to use AI technology in production while keeping live-action film as its main"
+"The company has also completed the production-plan filing for Chinese Strange Tales"
+"It says it will draw on the technology and know-how gained from making Sanxingdui: Future Past to aim for higher quality"
+"The company itself acknowledges that its AI video production business is still at an early stage"

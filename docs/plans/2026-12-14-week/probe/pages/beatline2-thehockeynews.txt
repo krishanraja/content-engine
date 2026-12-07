@@ -1,0 +1,7 @@
+[Partial: the fetch tool would not return the full article text; these are the sentences it returned word for word. "The Utah Mammoth, Dylan Gooner and the Problem With AI Sports Coverage", Ryan O'Hara, The Hockey News, 17 Nov 2026.]
+If you're a fan of a major American sports team, there's probably a podcast covering your team somewhere.
+Beatline Sports has podcasts covering teams across major American sports.
+Every single one is AI-generated.
+I've never liked the term "generative AI."
+ESPN lead commentator John Buccigross acknowledged on a podcast that AI was being used for commentary this season.
+Now we're getting AI commentary, too.

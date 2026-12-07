@@ -1,0 +1,37 @@
+Source: https://www.prnewswire.com/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957206.html
+Fetched 2026-12-06 with WebFetch. Asked twice for the full text verbatim; the tool refused to return more than short exact quotes (125-character limit). What follows is everything it returned, as fetched: its summary, then its exact quotes.
+
+--- Tool summary as returned ---
+EY survey: organizations with connected AI agent controls report greater savings (PR Newswire, December 3, 2026)
+- Survey: EY released the first Trust in Agentic AI survey, conducted with Oxford Economics. It covers 1,754 senior business and government leaders.
+- Adoption: 41% of organizations let AI agents make or approve material business decisions. 83% use agents for lower-risk internal tasks, and 60% use them for customer-facing tasks.
+- Issues: 99% report at least one AI agent issue or near miss in the past 12 months.
+- Control gap: Only 6% report an "agentic chain of control," meaning monitoring, detection, and recovery capabilities across most or all of their agents.
+- Outcomes: Those organizations are more likely to cite task-level time or cost savings (64% vs. 39%) and to direct efficiency gains toward transformation, growth, and customer experience.
+- Containment: 77% of those organizations stopped each incorrect agent action before it took effect, compared with 62% of others.
+- Caveats: The findings show correlation, not causation. The results are self-reported and unweighted.
+- Recommendations: EY suggests setting agent authority according to potential impact, building observability for oversight staff, testing recovery like cyber resilience, and measuring net value rather than just productivity.
+
+--- Exact quotes as returned ---
+"LONDON, Dec. 3, 2026 /PRNewswire/"
+"Virtually all organizations (99%) reported an AI agent issue or near miss requiring intervention or remediation"
+"Only 6% report having an agentic chain of control."
+"finds that 41% of organizations allow agents to make or approve material business decisions"
+"Among those reporting an incorrect action by an agent, 77% stopped each one before it took effect,"
+"compared with 62% of organizations without an agentic chain of control."
+"The research notes these findings show correlation, not causation."
+"Results are self-reported and unweighted, and comparisons between groups show associations, not evidence of cause."
+"The EY Trust in Agentic AI survey was designed by EY in collaboration with Oxford Economics and conducted between 17 July and 19 August 2026."
+"Respondents came from 17 sectors and 25 countries across Europe, Asia-Pacific, the Americas and the Middle East."
+"Sixty-two percent of respondents say capable human judgment covers most or all their AI agents"
+"but only 23% apply it consistently to every agent."
+Raj Sharma: "As AI agents take on more consequential actions, the stakes for human oversight are growing"
+"and will require governance that is consistently applied and coupled with strong operational capacity."
+"Leaders should work to ensure their organizations are connecting the most critical controls"
+"to maintain and grow confidence and set the pace of agentic AI adoption."
+Joe Depa: "Agentic AI delivers value when speed comes with trust."
+"Our research shows organizations with strong oversight of their AI agents are more likely to report time and cost savings."
+"Put responsible AI guardrails in place."
+"Make sure they can step in when it matters."
+
+Tool note on why controls lag: "The release does not state a direct cause for weak controls."

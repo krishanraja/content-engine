@@ -1,4 +1,61 @@
 {
+ "https://www.espn.com/gaming/story/_/id/47836600/gta-vi-grand-theft-auto-generative-ai": {
+  "file": "gtavi2-espn.txt"
+ },
+ "https://www.tomsguide.com/ai/these-tools-may-help-you-create-assets-but-that-wont-help-you-create-hits-take-two-boss-says-ai-cant-create-games-like-gta-6": {
+  "unreadable": "fetch returned no article body, only page furniture"
+ },
+ "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/20/sales-of-grand-theft-auto-vi-skyrocket-as-the-series-makes-its-return-after-13-year-absence": {
+  "file": "gtavi2-ny1.txt"
+ },
+ "https://cryptobriefing.com/take-two-ceo-gta-vi-zero-generative-ai/": {
+  "file": "gtavi2-cryptobriefing.txt"
+ },
+ "https://thehockeynews.com/nhl/utah/latest-news/the-utah-mammoth-dylan-gooner-and-the-problem-with-ai-sports-coverage": {
+  "file": "beatline2-thehockeynews.txt"
+ },
+ "https://defector.com/tag/beatline-sports": {
+  "file": "beatline2-defector-tag.txt"
+ },
+ "https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article": {
+  "file": "microdrama-screendaily.txt"
+ },
+ "https://senalnews.com/en/data/microdrama-market-to-reach-us20-billion-in-2026-mpa-reports": {
+  "file": "microdrama-senalnews.txt"
+ },
+ "https://www.campaignasia.com/article/chinas-micro-drama-boom-will-overtake-box-office-revenues-this-year-report/504833": {
+  "file": "microdrama-campaignasia.txt"
+ },
+ "https://www.advanced-television.com/2026/11/26/report-micro-drama-revenue-at-20bn-in-2026/": {
+  "unreadable": "HTTP 403 forbidden"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm": {
+  "file": "gtavi-sec-8k.txt"
+ },
+ "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever": {
+  "file": "gtavi-gamedeveloper.txt"
+ },
+ "https://thenextweb.com/news/take-two-gta6-no-generative-ai-handcrafted": {
+  "file": "gtavi-tnw.txt"
+ },
+ "https://www.gamereactor.eu/rockstar-used-ai-for-zero-part-of-grand-theft-auto-vi-says-take-two-ceo-1669703/": {
+  "file": "gtavi-gamereactor.txt"
+ },
+ "https://www.businessinsider.com/take-two-ceo-ai-gta6-original-work-2026-5": {
+  "unreadable": "fetch tool refused the domain"
+ },
+ "https://www.bostonglobe.com/2026/11/21/sports/ai-generated-sports-podcasts/": {
+  "file": "beatline-bostonglobe.txt"
+ },
+ "https://podnews.net/update/ai-sports-slopcaster": {
+  "file": "beatline-podnews.txt"
+ },
+ "https://defector.com/theres-a-new-disruptor-throwing-terrible-ai-slop-at-sports-fans": {
+  "file": "beatline-defector.txt"
+ },
+ "https://barrettmedia.com/?p=289344": {
+  "file": "beatline-barrettmedia.txt"
+ },
  "https://digitaltrends.com/computing/ai-agents-making-calls-on-your-behalf-are-convenient-for-restaurant-owners-theyre-raising-hell": {
   "file": "landline-digitaltrends.txt"
  },
@@ -93,10 +150,10 @@
   "file": "walmart-muse-gateway.txt"
  },
  "https://skatterbencher.com/2026/12/03/claude-fixed-my-rtx-3050/": {
-  "file": "skatterbencher-rtx3050.txt"
+  "file": "skatterbencher-rtx3050-claude.txt"
  },
  "https://www.club386.com/?p=165469": {
-  "file": "club386-rtx3050.txt"
+  "file": "club386-rtx3050-claude.txt"
  },
  "https://x.com/ernietedeschi/status/2126761033972727947": {
   "file": "x-tedeschi-bf-article.txt"
@@ -129,7 +186,7 @@
   "file": "nvidia-reinstates-huang.txt"
  },
  "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html": {
-  "file": "cnbc-openai-q4-target.txt"
+  "file": "cnbc-openai-revenue-target.txt"
  },
  "https://cryptobriefing.com/neocloud-stocks-slide-openai-revenue-miss/": {
   "file": "cryptobriefing-neocloud-slide.txt"
@@ -178,5 +235,263 @@
  },
  "https://www.theregister.com/ai-and-ml/2026/11/30/jensens-11-day-vacation-woke-pe": {
   "unreadable": "HTTP 404, page not found"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/pltk-20261202.htm": {
+  "file": "playtika-8k-20261202.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001828016/000182801626000059/ceomemo.htm": {
+  "file": "playtika-ceomemo-20261202.txt"
+ },
+ "https://thenextweb.com/news/playtika-layoffs-15-percent-ai-agents-antokol": {
+  "file": "tnw-playtika-layoffs.txt"
+ },
+ "https://www.covers.com/industry/playtika-to-cut-15-percent-of-workforce-in-latest-restructuring-dec-2-2026": {
+  "file": "covers-playtika-cut.txt"
+ },
+ "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/": {
+  "file": "fortune-openai-revenue-stagnates.txt"
+ },
+ "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall": {
+  "file": "tnw-openai-revenue-target.txt"
+ },
+ "https://news.bgov.com/esg/openai-revenue-slowdown-report-fuels-global-ai-selloff": {
+  "file": "bgov-openai-revenue-slowdown.txt"
+ },
+ "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026": {
+  "file": "hf-state-of-os-fall-2026.txt"
+ },
+ "https://fourweekmba.com/ai-hugging-face-hub-tops-3-million-models-up-50-since-2025/": {
+  "file": "fourweekmba-hf-3m-models.txt"
+ },
+ "https://letsdatascience.com/news/hugging-face-report-qwen38-27b-is-most-liked-model-open-mode-a8be71f7": {
+  "unreadable": "HTTP 403, Cloudflare challenge page"
+ },
+ "https://ppc.land/snowflake-lifts-full-year-forecast-to-6-23bn-as-product-revenue-grows-45/": {
+  "unreadable": "Cloudflare challenge page, 403"
+ },
+ "https://itbrief.co.uk/story/snowflake-raises-outlook-as-ai-products-drive-growth": {
+  "file": "itbrief-snowflake-q3.txt"
+ },
+ "https://fool.com/investing/2026/12/02/snowflake-stock-surges-on-soaring-sales": {
+  "file": "fool-snowflake-q3.txt"
+ },
+ "https://www.tweaktown.com/news/115071/overclocker-discovers-and-bypasses-hidden-rtx-3050-power-limit-using-claude-ai/index.html": {
+  "unreadable": "HTTP 403, blocked by the site"
+ },
+ "https://wccftech.com/overclocker-uses-claude-ai-to-unlock-hidden-nvidia-rtx-3050-power-limit-boosting-performance-by-nearly-18/": {
+  "unreadable": "HTTP 403, blocked by the site"
+ },
+ "https://thenextweb.com/news/anthropic-claude-messages-api-rust-migration": {
+  "file": "tnw-rust-migration.txt"
+ },
+ "https://letsdatascience.com/news/anthropic-migrates-messages-api-to-rust-using-claude-agents-17458b62": {
+  "unreadable": "403, Cloudflare bot challenge page"
+ },
+ "https://sierra.ai/blog/evolving-pinecone-the-ai-agent-sierra-runs-on": {
+  "file": "sierra-evolving-pinecone.txt"
+ },
+ "https://sierra.ai/blog/pinecone-harnessing-the-wisdom-of-the-workforce": {
+  "file": "sierra-pinecone-wisdom.txt"
+ },
+ "https://thenextweb.com/news/pangram-50m-series-a-a16z-ai-detection": {
+  "file": "pangram-tnw.txt"
+ },
+ "https://dealroom.co/news/178424-andreessen-horowitz-leads-50m-series-a-for-ai-detector-pangram/": {
+  "file": "pangram-dealroom.txt"
+ },
+ "https://aiweekly.co/alerts/ai-text-detector-pangram-raises-50m-series-a-from-a16z-claims-1-in-10000-false": {
+  "file": "pangram-aiweekly.txt"
+ },
+ "https://theoutpost.ai/news-story/pangram-raises-50-million-from-andreessen-horowitz-as-doubts-trail-its-detector-34544": {
+  "file": "pangram-outpost.txt"
+ },
+ "https://www.pangram.com/blog/series-a": {
+  "file": "pangram-blog-seriesa.txt"
+ },
+ "https://venturebeat.com/business/pangram-raises-50-million-series-a-led-by-andreessen-horowitz": {
+  "unreadable": "bot checkpoint, HTTP 429"
+ },
+ "https://mistral.ai/news/mistral-crash-dynamics/": {
+  "file": "mistral-crashtral.txt"
+ },
+ "https://www.techrepublic.com/article/mistrals-crashtral-ai-aims-to-speed-up-frontal-crash-simulations/": {
+  "file": "techrepublic-crashtral.txt"
+ },
+ "https://www.timeslive.co.za/motoring/2026-12-03-mistral-unveils-new-ai-model-for-car-crash-simulation/": {
+  "file": "timeslive-crashtral.txt"
+ },
+ "https://arxiv.org/abs/2612.04257": {
+  "file": "arxiv-2612-04257-abs.txt"
+ },
+ "https://arxiv.org/html/2611.05870v1": {
+  "file": "arxiv-2611-05870v1-html.txt"
+ },
+ "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal": {
+  "unreadable": "403, Cloudflare bot challenge page"
+ },
+ "https://www.pharmexec.com/view/genesis-molecular-ai-drug-discovery-collaboration-gilead-sciences": {
+  "file": "genesis-gilead-pharmexec.txt"
+ },
+ "https://hlth.com/insights/news/gilead-expands-genesis-molecular-ai-pact-with-up-to-1-3b-in-milestones": {
+  "file": "genesis-gilead-hlth.txt"
+ },
+ "https://www.bioxconomy.com/partnering/gilead-goes-back-to-the-start-with-1-3bn-genesis-molecular-ai-partnership": {
+  "file": "genesis-gilead-bioxconomy.txt"
+ },
+ "https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html": {
+  "file": "genesis-gilead-globenewswire.txt"
+ },
+ "https://www.gilead.com/news/news-details/2024/gilead-and-genesis-therapeutics-announce-strategic-collaboration-to-discover-and-develop-novel-therapies": {
+  "file": "genesis-gilead-2024-gilead.txt"
+ },
+ "https://runtimewire.com/article/historian-says-gpt-6-2-astra-named-the-artist-behind-yale-s-anonymous-1808": {
+  "file": "runtimewire-73de.txt"
+ },
+ "https://letsdatascience.com/news/historian-says-gpt-62-astra-identified-anonymous-1808-sketch-d8bb1f94": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical": {
+  "file": "generativehistory-73de.txt"
+ },
+ "https://collections.library.yale.edu/catalog/32369099?child_oid=32369136": {
+  "unreadable": "HTTP 202 with an empty body"
+ },
+ "https://dealroom.co/news/178959-smirks-and-pangs-wins-character-ai-platform-for-32m-in-bankruptcy-auctio/": {
+  "file": "charai-dealroom.txt"
+ },
+ "https://news.bgov.com/us-law-week/character-ai-auction-winner-boosts-cash-bid-to-24-7-million": {
+  "file": "charai-bgov.txt"
+ },
+ "https://www.thewrap.com/industry-news/tech/disney-character-ai-chatbot-bankruptcy-deal": {
+  "file": "charai-thewrap.txt"
+ },
+ "https://gizmodo.com/character-ai-files-for-bankruptcy-weeks-after-disney-hired-its-former-ceo-2000825281": {
+  "file": "charai-gizmodo.txt"
+ },
+ "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493910122680000000088.pdf": {
+  "file": "charai-petition.txt"
+ },
+ "https://www.businesswire.com/news/home/20261012656385/en/Character.ai-Initiates-Voluntary-Chapter-11-Proceeding-to-Facilitate-Value-Maximizing-Sale-Process?ref=blog.character.ai": {
+  "unreadable": "no response, connection refused twice"
+ },
+ "https://letsdatascience.com/news/genesis-molecular-ai-expands-gilead-drug-discovery-deal-to-f-9061e626": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://fourweekmba.com/ai-gilead-widens-genesis-ai-pact-25m-now-up-to-1-3b-later/": {
+  "file": "genesis-gilead-fourweekmba.txt"
+ },
+ "https://www.gilead.com/news-and-press/press-room/press-releases/2024/9/gilead-and-genesis-therapeutics-announce-strategic-collaboration-to-discover-and-develop-novel-therapies": {
+  "file": "genesis-gilead-2024-pr.txt"
+ },
+ "https://thenextweb.com/news/openai-growth-fears-firing-all-cylinders": {
+  "file": "tnw-openai-growth-fears-apr.txt"
+ },
+ "https://officechai.com/ai/openai-has-missed-its-internal-revenue-targets-by-20-because-of-lackluster-response-to-gpt-6-2-wsj-reports/": {
+  "unreadable": "Cloudflare challenge page, HTTP 403"
+ },
+ "https://implicator.ai/openai-trails-its-own-target-dragging-down-chip-stocks": {
+  "unreadable": "Cloudflare challenge page, HTTP 403"
+ },
+ "https://blockspace.media/insight/openai-revenue-misses-q4-target/": {
+  "unreadable": "bot block, HTTP 403"
+ },
+ "https://a16z.com/announcement/investing-in-pangram/": {
+  "file": "pangram-a16z.txt"
+ },
+ "https://letsdatascience.com/news/andreessen-horowitz-leads-50-million-series-a-for-pangram-abed1ada": {
+  "unreadable": "HTTP 403, bot challenge page"
+ },
+ "https://fastcompany.com/91598497/pangram-is-here-to-call-out-your-ai-slop-habit": {
+  "unreadable": "HTTP 403, asks for JavaScript"
+ },
+ "https://investingnews.com/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-2027/": {
+  "file": "sf-investingnews-q3.txt"
+ },
+ "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth": {
+  "file": "sf-itbrief-au-q3.txt"
+ },
+ "https://letsdatascience.com/news/snowflake-raises-fy2027-guidance-after-43-q3-revenue-growth-f85c96e6": {
+  "unreadable": "HTTP 403, blocked"
+ },
+ "https://www.benzinga.com/node/63815590": {
+  "unreadable": "HTTP 403, blocked"
+ },
+ "https://huggingface.co/Amazon-FMR/Ergo": {
+  "file": "hf-ergo-model.txt"
+ },
+ "https://vgtimes.com/tech-and-hardware/176674-claude-code-helps-overclocker-boost-rtx-3050-furmark-score-by-17.9.html": {
+  "file": "vgtimes-rtx3050-claude.txt"
+ },
+ "https://canaltech.com.br/hardware/claude-code-destrava-limite-de-energia-da-rtx-3050-que-ganha-18-mais-desempenho/": {
+  "file": "canaltech-rtx3050-claude.txt"
+ },
+ "https://www.technetbooks.com/2026/12/overclocker-unlocks-hidden-rtx-3050.html": {
+  "file": "technetbooks-rtx3050-claude.txt"
+ },
+ "https://skatterbencher.com/nvidia-gpu-boost-performance-limiters/": {
+  "file": "skatterbencher-gpu-boost-limiters.txt"
+ },
+ "https://www.theneuron.ai/news/mistral-crashtral-ai-car-crash-simulation/": {
+  "file": "neuron-crashtral.txt"
+ },
+ "https://alphasignal.ai/news/mistral-s-crashtral-simulates-full-vehicle-crashes-in-seconds-not-hours": {
+  "file": "alphasignal-crashtral.txt"
+ },
+ "https://letsdatascience.com/news/mistral-unveils-crashtral-physics-model-for-full-vehicle-cra-4572f20f": {
+  "unreadable": "HTTP 403, blocked"
+ },
+ "https://fourweekmba.com/ai-pangram-raises-50m-from-a16z-to-detect-ai-written-text/": {
+  "file": "pangram8f-fourweekmba.txt"
+ },
+ "https://www.01net.it/pangram-raises-50-million-series-a-led-by-andreessen-horowitz/": {
+  "unreadable": "HTTP 403, bot challenge page"
+ },
+ "https://www.citybiz.co/?p=941586": {
+  "unreadable": "HTTP 403, Cloudflare block"
+ },
+ "https://www.ibtimes.com/ey-survey-ai-agent-incidents-shutdown-capabilities-3810479": {
+  "file": "ey534-ibtimes.txt"
+ },
+ "https://econotimes.com/EY-Survey-Links-Connected-AI-Controls-With-Reported-Savings-1783001": {
+  "file": "ey534-econotimes.txt"
+ },
+ "https://axios.com/2026/12/03/ey-ai-agents-governance-failures-survey": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/noindex/documents/ey-gl-trust-in-agentic-ai-12-2026.pdf": {
+  "unreadable": "PDF fetched but no text extractable with available tools"
+ },
+ "https://www.prnewswire.com/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957206.html": {
+  "file": "ey534-prnewswire.txt"
+ },
+ "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator": {
+  "file": "ey534-ey-paradox.txt"
+ },
+ "https://magica.com/news/bona-sanxingdui-future-past-ai-film-opening-box-office": {
+  "file": "sanxingdui-magica.txt"
+ },
+ "https://xenospectrum.com/en/sanxingdui-ai-film-production-box-office/": {
+  "file": "sanxingdui-xenospectrum.txt"
+ },
+ "https://digitaltrends.com/movies/ai-movie-sanxingdui-future-past-flopped-in-china-and-hollywood-must-take-notes/": {
+  "file": "sanxingdui-digitaltrends.txt"
+ },
+ "https://www.caixinglobal.com/2026-04-28/bona-film-wins-approval-for-chinas-first-ai-movie-in-theaters-102438575.html": {
+  "file": "sanxingdui-caixin.txt"
+ },
+ "https://www.sixthtone.com/news/1019350": {
+  "file": "sanxingdui2-sixthtone.txt"
+ },
+ "https://futurism.com/artificial-intelligence/china-fully-ai-movie-box-office": {
+  "file": "sanxingdui2-futurism.txt"
+ },
+ "https://fourweekmba.com/ai-billed-as-chinas-first-ai-film-it-grossed-253k-in-11-days/": {
+  "file": "sanxingdui2-fourweekmba.txt"
+ },
+ "https://cryptobriefing.com/bona-film-ai-generated-movie-box-office-flop/": {
+  "file": "sanxingdui2-cryptobriefing.txt"
+ },
+ "https://www.yicaiglobal.com/news/chinas-film-industry-reaches-new-milepost-with-first-ai-theatrical-release": {
+  "file": "sanxingdui2-yicai.txt"
  }
 }

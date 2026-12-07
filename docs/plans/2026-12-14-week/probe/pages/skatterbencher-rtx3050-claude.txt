@@ -1,0 +1,422 @@
+Claude Fixed My RTX 3050 - SkatterBencher
+
+ Skip to content
+
+April 12, 2026: AMA Livestream to Celebrate SkatterBencher #100 (Learn More)✕
+
+SkatterBencher
+
+Simple Overclocking Guides
+
+Quick Links
+
+AMD Ryzen 9000
+
+Intel Core Ultra 200
+
+Intel Xeon 600
+
+AMD Ryzen 8000
+
+AMD Ryzen 7000
+
+Intel 14th Gen Core
+
+Collaborations
+
+AI LN2 CPU Container
+
+ElmorLabs EFC-SB
+
+Foundation Toolkit
+
+OC Technologies
+
+OC Tools
+
+AI Benchmark Leaderboard
+
+Arc OC Tool
+
+NopBench
+
+Ryzen LoopFmax
+
+Side Projects
+
+🟢 Live Lab Telemetry
+
+OC Grand Prix
+
+OC World Record Museum
+
+Contact
+
+Support
+
+Early Access
+
+Buy Me a Coffee
+
+Patreon
+
+Shop
+
+YouTube Membership
+
+ Posted in Skatterbencher 
+
+Claude Fixed My RTX 3050
+
+ Pieter
+
+ posted on December 3, 2026December 2, 2026
+
+ 1 Comment
+
+With new tools we can change a specific power policy row in the RTX 3050 VBIOS and load it at runtime, which eliminates the clock throttle we faced in SkatterBencher #62.
+
+On April 29, 2026, I wrote on X that “AI coding really is a godsend for niche hobby projects.” The recent explosion of NVIDIA tuning tools like mVolt+ is a great example. It kicked off in August, when Chinese researcher loong0x00 showed how to adjust the XBAR clock frequency on NVIDIA Blackwell GPUs by using private, undocumented registers. Soon thereafter, enthusiasts caught on and multiple advanced tuning utilities popped up.
+
+Long-term followers of my blog and YouTube channel know my past struggles tuning NVIDIA graphics cards. The last guide I made with an NVIDIA GPU was over three years ago and we faced lots of artificial limiters. However, I wanted to see whether any of the new tuning tools could help overcome the RTX 3050 limit from SkatterBencher #62.
+
+Is Mvolt+ still the most advanced tool for NV OC?
+
+Interested to figure out if the recent unlocks can help overcome some of the frequency throttling limits I saw with the RTX 3050 3 years ago pic.twitter.com/tJqvppwofv— SkatterBencher (@skatterbencher) November 22, 2026
+
+Table of Contents
+Toggle
+
+The RTX 3050 Limit, Recap
+Trying the New Tools
+The Hunt
+The Root Cause: VBIOS Power Row 16
+What is Row 16, Exactly?
+Row 16 Performance Testing
+The tools we built
+Could We Have Done This in 2023?
+Bonus: AI Usage in Detail
+
+The RTX 3050 Limit, Recap
+
+In SkatterBencher #62, raising the voltage made my RTX 3050 slower in FurMark because of effective core clock throttling.
+
+ConfigurationFurMark effective core clockFurMark core voltage
+OC Strategy #2:
+Water cooling and shunt mod1967 MHz1.100 V
+OC Strategy #3:
+Add EVC2 external voltage control1727 MHz1.303 V
+
+The throttling started above 1.1 V and was stronger at 1080p than at 720p. My best guess back then was that the maximum allowed voltage drops as the GPU draws more energy, through some kind of clock stretching in an internal power management function. Beyond that, and the assumption that I’d need an “XOC BIOS”, there wasn’t much to say.
+
+Trying the New Tools
+
+I first checked whether any of the new tools could remove the throttle out of the box. Some helped with other limits (Vrel and Vmax, for example), but none eliminated this specific clock throttle.
+
+ToolWhat it gives usWhere it lacked
+mVolt+Voltage, offset and OCP control from the command line, plus a BIOS override that needs no flashingRaising OCP didn’t help, and its command-line status shows no effective clock or live voltage
+NVIDIA VBIOS Vix EditorDecodes the VBIOS power tables, and its documentation flags rows 16 and 17 as possible hardware thresholdsNo field to edit those rows, and their meaning is listed as unknown
+Windows VBIOS loaderA safe call to read back the running VBIOSCan’t load our change, because it would replace mVolt’s override
+LACT (Linux)Definitions of private NVIDIA driver calls for clocks, voltage and registersNot a Windows tool.
+
+I could have given up there but instead I believed in the “Power of Claude” and decided to spend some tokens hunting the clock throttle myself. As it turns out: Claude becomes very powerful when it can tie several debug tools together and has direct access to your system.
+
+The Hunt
+
+Progress came from measuring first and then trying to break each theory:
+
+Log the symptom. A driver call returns both the set and the effective clock. We logged them next to the driver’s throttle flags, voltage, temperatures, and power.
+
+Read the voltage controller. The uP9512R answers over the GPU’s own I2C bus (port 2, address 0x25), so fault flags and output current can be read from Windows without soldering.
+
+Spot an odd clue. The driver reported a hardware thermal slowdown while the GPU sat near 50 °C, with the hotspot around 64 °C.
+
+Reproduce it on demand. A small CUDA kernel timed the core clock in 10 µs windows. One mix of math and memory traffic held the clock at 1505 MHz with 2257 MHz set, which matches our observed clock throttle in FurMark.
+
+Look for the trigger. The driver’s power monitor lists the same sense channels as the VBIOS power table, including channel 18, which rows 16 and 17 watch.
+
+Intervene. We changed row 16 and wrote down our prediction before measuring.
+
+Most theories died along the way:
+
+TheoryWhat killed it
+OverheatingOnset was immediate at low logged temperatures
+Software power or current limits, including OCPThe gap appeared without them
+Voltage regulator current limitA steady gap at 800×600, with the controller’s flag set in only 0.2% of samples
+A ceiling on average core currentCompute loads ran at the same controller reading without throttling
+A hardware pin (GPIO8, over-temperature)No change in about 1.3 million samples per throttling run, and a scan of all 36 pins showed no difference
+The slow state halves the clockThe measured step was two thirds, not one half
+
+Two observations kept the search honest: no voltage dip was ever visible, and the effective clock looked finely graded instead of jumping between steps.
+
+The Root Cause: VBIOS Power Row 16
+
+Row 16 of the VBIOS power policy is a hardware-class threshold of 37.5 W on this card, and changing it moves the throttle. It is separate from the OCP setting, which lives in row 13.
+
+To test it, we lowered row 16 to 34 W, the safer direction, and wrote down predictions first. Settings were identical in both phases, and each started with a GPU restart.
+
+LoadEffClk / SetClk
+37.5WEffClk / SetClk
+34WHW thermal polls
+37.5 W to 34 WPrediction
+Compute, math only100%84.6%0% to 52%Starts throttling: held
+Compute, math, tensor and memory100%100%0% to 0%Stays clean: held
+FurMark 800×60083.9%75.6%31% to 60%Throttles more: held
+Compute, math and memory69.8%69.4%89% to 90%Already fully slowed
+FurMark 400×30099.6%96.5%3% to 6%Not judged
+
+The effective clock still looks finely graded. At 34 W the math-only load ran at about 1880 MHz in every 10 µs window, midway between full clock and two thirds. A rapid alternation between those two states would explain it, but we haven’t observed that directly.
+
+What is Row 16, Exactly?
+
+We know what it does on this card, but not what NVIDIA calls it or why it’s there. A fair name is a hardware-class power threshold on channel 18.
+
+PropertyWhat we know
+LocationEntry 16 of the VBIOS power policy table
+Class and unitClass 5, in milliwatts
+Sense channel18, on the core voltage rail
+Limits as shippedMinimum 1 W; rated and maximum 37.5 W
+Effect when changedLowering it to 34 W increased the slowdown; raising it to 45 W lifted the effective clock
+SymptomThe core clock slows, down to two thirds in our measurements, flagged as HW thermal
+
+The Vix Editor field notes call class 5 the hardware threshold class and list the meaning of these rows as unknown. Their author infers that tripping one would look like a hardware slowdown, and our results support that for row 16.
+
+Row 16 Performance Testing
+
+To show what Row 16 costs in a real load, I ran the FurMark 2 1080P benchmark at six Row 16 values, from 34 W (below
+stock) to 50 W, with the same clocks each time. At the stock 37.5 W the card spends almost 80 % of the run in
+“HW thermal” slowdown at no more than 53 °C, and the effective clock sits 500 MHz below the set clock. Raising Row 16 to
+50 W removes almost all of it.
+
+Row 16FurMark scorevs stockAvg FPSEffective / set clockHW thermal activeChannel 18 (median)
+34 W4219−4.3 %701442 / 2032 MHz86.5 %33.0 W
+37.5 W (stock)4408—731534 / 2047 MHz78.4 %33.9 W
+40 W4534+2.9 %751578 / 2047 MHz67.2 %35.3 W
+42.5 W4787+8.6 %791722 / 2047 MHz49.5 %37.2 W
+45 W5055+14.7 %841895 / 2047 MHz20.8 %38.6 W
+50 W5197+17.9 %862036 / 2047 MHz0.8 %40.5 W
+
+The score climbs with every step. Between 40 W and 45 W it rises the fastest; past 45 W the curve flattens because
+there is little throttling left to remove.
+
+The effective clock shows the mechanism. The set clock stays at 2047 MHz throughout; only the gap between set and
+effective clock changes. From stock to 50 W, the median effective clock rises by 502 MHz (+33 %), from 1534 MHz to
+2036 MHz.
+
+The driver’s “HW thermal” flag follows the same curve, from 78 % of the run at stock to under 1 % at 50 W. The GPU
+never went above 56 °C (73 °C hotspot) in any run, so despite its name, the flag is not reacting to temperature.
+
+The score gains less than the clock (+18 % vs +33 %) and lifting the limit has a power cost too. From stock to 50 W, the board power reported by the driver rises from 100 W to 119 W (so ~200 to 238W real) and the core current (channel 19) from 120 A to 141 A.
+
+The tools we built
+
+To get past the limit, we built two small tools for this card. Both are in the rtx3050-tool repository.
+
+EffClockMonitor is a Windows app that shows set and effective clock live, next to power channel 18 and the row 16 limit.
+
+Set-Row16 changes the row 16 value, restarts the GPU and checks the result. It works on top of mVolt+’s BIOS override, so nothing is flashed. You can run it as a script or from the app.
+
+RTX 3050 effective clock during FurMark 1080P; Row 16 = 37.5W vs 40W
+
+Both tools are tested only on this card and VBIOS. However, I’m confident tools like mVolt+ can easily add this in their tuning toolkit.
+
+Could We Have Done This in 2023?
+
+That leaves us with one final question to answer: could we have done this in 2023 without the help of AI and presented a more thorough overclocking guide?
+
+What We NeededAvailable in 2023?
+Compare set and effective clockYes, the original article did
+Read throttle flags and time the clock inside the GPUYes, with standard NVIDIA tooling and CUDA
+Read the voltage controllerYes, it was already reachable with the EVC2
+Read power channels and registers through private driver callsLikely, though the knowledge was scattered
+Connect channel 18 to a VBIOS power rowHard without today’s decoded power tables and their note on rows 16 and 17
+Change row 16, then test or raise itProbably not, with no practical way known to us to run a modified RTX 30 VBIOS
+
+Never say never, but I don’t think we (or at least, me) could have figured this out in 2023. The private driver calls weren’t documented, and the tools to edit and load a VBIOS didn’t exist. I stand by the conclusion of SkatterBencher #62: without effort from the chip manufacturer and an XOC BIOS, it wasn’t possible to break through the limit back in 2023.
+
+AI changes that, though not by itself. Telling it “Break the limits, make no mistakes” doesn’t work. What it changes is the speed of connecting old and new pieces of information: reading codebases and datasheets, writing the measurement tools, and designing the tests. Our AI assistant was extremely fast at building instruments but often wrong in its initial interpretation. The measurements, and a human who challenged them, helped move the research forward. 
+
+Bonus: AI Usage in Detail
+
+The whole project ran in Claude Code: two working sessions with the agent on my desktop and the test system reached over SSH. These numbers are computed from the session transcripts Claude Code keeps on disk.
+
+Nov 29-30: Research and ToolDec 2: Measurements, video and release prep
+Active time5.5 h2.0 h
+My prompts9919
+ModelClaude Sonnet 5.5
+Haiku 5.5 for 9 sub-agent callsClaude Opus 5.5
+Model calls399190
+Tool calls407216
+Commands over SSH / SCP to the test system14392
+Subagents30
+Context compactions21
+Tokens written by the model667 k159 k
+Tokens read by the model137.5 M (134.4 M from cache)24.7 M (24.3 M from cache)
+
+Time to the root cause: about 3 hours of active work, spread over 18 hours including a night’s sleep, from the first prompt (“Something is affecting the effective gpu clock of my 3050…”) to confirming that row 16 was it.
+
+ « Upgrading to BENCHLAB 2
+
+ Pieter
+
+ 1 Comment 
+
+ Alex
+
+ December 4, 2026 at 11:01 am 
+
+Good to see you use effective clock for Gpc, IMHO should do the same for other clocks as differences can be big at times. Showing requested clocks can be misleading as to what’s really happening.
+
+Reply 
+
+Leave A Comment Cancel reply
+
+ Save my name, email, and website in this browser for the next time I comment.
+
+Post Comment 
+
+Δ
+
+EFC SkatterBencher Edition
+
+Search Site
+
+ Buy Me a Coffee
+
+Latest Posts 
+
+Claude Fixed My RTX 3050
+
+December 3, 2026December 2, 2026
+
+Upgrading to BENCHLAB 2
+
+November 20, 2026November 19, 2026
+
+Introducing OC Grand Prix
+
+August 25, 2026August 25, 2026
+
+G.SKILL 12th Annual OC World Record Stage 2026
+
+May 24, 2026June 7, 2026
+
+SkatterBencher #103: Core Ultra 5 250K Plus Overclocked to 5700 MHz
+
+May 9, 2026June 29, 2026
+
+Advertisement
+
+Subscribe To Newsletter 
+
+ First Name
+
+ Last Name
+
+ Email address: 
+
+Leave this field empty if you're human: 
+
+LINKS
+
+Home
+
+Shop
+
+Contact
+
+Early Access
+
+Privacy Policy
+
+Terms of Service
+
+SEARCH
+
+Archives Archives
+
+ Select Month
+ December 2026 
+ November 2026 
+ August 2026 
+ May 2026 
+ April 2026 
+ March 2026 
+ February 2026 
+ January 2026 
+ December 2025 
+ November 2025 
+ October 2025 
+ September 2025 
+ August 2025 
+ July 2025 
+ June 2025 
+ May 2025 
+ April 2025 
+ March 2025 
+ February 2025 
+ January 2025 
+ December 2024 
+ November 2024 
+ October 2024 
+ September 2024 
+ August 2024 
+ July 2024 
+ June 2024 
+ May 2024 
+ April 2024 
+ March 2024 
+ February 2024 
+ January 2024 
+ December 2023 
+ November 2023 
+ October 2023 
+ September 2023 
+ August 2023 
+ July 2023 
+ May 2023 
+ April 2023 
+ March 2023 
+ February 2023 
+ January 2023 
+ December 2022 
+ November 2022 
+ October 2022 
+ September 2022 
+ August 2022 
+ June 2022 
+ May 2022 
+ April 2022 
+ March 2022 
+ February 2022 
+ January 2022 
+ December 2021 
+ November 2021 
+ September 2021 
+ August 2021 
+ July 2021 
+ June 2021 
+ April 2021 
+ March 2021 
+ January 2021 
+ November 2020 
+ July 2020 
+ June 2020 
+ May 2020 
+ March 2017 
+ February 2017 
+ January 2017 
+ August 2016 
+ June 2016 
+ July 2013 
+ August 2009 
+
+ Copyright © 2026 SkatterBencher
+
+ Theme by Smarter Themes
+
+ Close
+
+ Previous
+
+ Next

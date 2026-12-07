@@ -1,0 +1,122 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did OpenAI end November 2026 nearly 20% below its own fourth-quarter revenue target?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did OpenAI end November nearly 20% below its fourth-quarter target?",
+   "answer": "Its annualised revenue stopped climbing. It stood at about $50 billion at the end of November, roughly where it had been at the end of September, while the internal target assumed growth through the quarter.",
+   "evidence": [
+    {
+     "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-04",
+     "quote": "The reported annualized figure was roughly unchanged from the end of September, as spending growth slowed after the debut of GPT-6.2."
+    },
+    {
+     "url": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+     "domain": "fortune.com",
+     "date": "2026-12-04",
+     "quote": "The ChatGPT maker ended November with its annualized revenue run rate at roughly $50 billion, which is roughly where it was two months ago, and about 20% below internal expectations, according to a Wall Street Journal report, citing anonymous sources."
+    },
+    {
+     "url": "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall",
+     "domain": "thenextweb.com",
+     "date": "2026-12-04",
+     "quote": "That figure is roughly where OpenAI stood two months earlier."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "All three sites rely on the Wall Street Journal's anonymous sources. A source told CNBC that internal targets may be volatile and that broader trend lines remain strong; OpenAI said its enterprise revenue run rate doubled in Q3."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did annualised revenue stay flat for two months?",
+   "answer": "Consumers and businesses spent less than OpenAI expected after GPT-6.2, its newest model, launched in mid-November to a lukewarm reception. The Journal names that reception as the main reason growth stalled.",
+   "evidence": [
+    {
+     "url": "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall",
+     "domain": "thenextweb.com",
+     "date": "2026-12-04",
+     "quote": "The Wall Street Journal said sales growth stalled mainly because of a lukewarm reception for GPT-6.2, the model OpenAI released in mid-November, as consumers and businesses spent less than the company had expected."
+    },
+    {
+     "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-04",
+     "quote": "OpenAI is struggling to increase sales after the muted debut of GPT-6.2, its latest model, ahead of a potential public listing in 2027."
+    },
+    {
+     "url": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+     "domain": "fortune.com",
+     "date": "2026-12-04",
+     "quote": "The poor reception of OpenAI’s latest model, GPT-6.2, is at least partially to blame, the report said."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Fortune says the model is only \"at least partially\" to blame, and OpenAI points to growth elsewhere: advertising \"scaling rapidly\" and ads reaching $3 billion in annualised run rate (CNBC). The figure was also flat from end of September, before GPT-6.2's mid-November release."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why would a model launched in mid-November show up in a revenue figure within weeks?",
+   "answer": "The annualised figure is not booked revenue. It adds active subscriptions to an estimate of a year's spending at customers' recent rate of use, so a dip in recent usage moves it at once. The sources describe the method; none says outright that this is why the miss appeared so fast.",
+   "evidence": [
+    {
+     "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-04",
+     "quote": "The company combines revenue from active subscriptions with an estimate of what customers would spend over a year at their recent rate of product usage."
+    },
+    {
+     "url": "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall",
+     "domain": "thenextweb.com",
+     "date": "2026-12-04",
+     "quote": "The annualised figure is an internal measure that combines income from active paid plans with a yearly estimate of recent product use, so it differs from the revenue a company reports in its accounts."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Fortune reports that OpenAI declined to comment on how it calculates its annualised run rate, so the exact method is not confirmed by the company: \"OpenAI declined to comment on how it calculates its annualized revenue run rate\"."
+   },
+   "mechanism_type": "the metric: annualised run rate extrapolated from subscriptions and recent usage",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why did customers spend less than expected on GPT-6.2?",
+   "answer": "Fortune alone gives reasons: several early testers said publicly they disliked the model, one preferring Anthropic's Opus 5.5 for coding, and rivals were gaining, with Google's Neon taking share and Anthropic strong with business customers. No source ties these to the spending figures directly.",
+   "evidence": [
+    {
+     "url": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+     "domain": "fortune.com",
+     "date": "2026-12-04",
+     "quote": "Several early testers have publicly stated that they did not like the model."
+    },
+    {
+     "url": "https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/",
+     "domain": "fortune.com",
+     "date": "2026-12-04",
+     "quote": "Competition is particularly strong in the enterprise market, where Anthropic has made deep inroads with business customers who pay for access to its AI models."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The same Fortune passage says the critical tester found the model excelled in a few areas and called its computer use feature \"nuts\" in a good way; TNW lists a headline that GPT-6.2 Astra beat the UK's hardest AI hacking test. Scope: the three saved source pages only; the Journal's own report was not read."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "Three sites, all relaying the Journal's anonymous sources, agree that OpenAI's annualised revenue sat flat near $50 billion for two months and that a lukewarm GPT-6.2 launch is the main named cause. The figure itself is an extrapolation of recent usage, not booked revenue, and only one source offers reasons why customers held back.",
+  "open_question": "If a run rate built on recent usage can stall within weeks of one model launch, what is a figure like $50 billion actually measuring?"
+ }
+}

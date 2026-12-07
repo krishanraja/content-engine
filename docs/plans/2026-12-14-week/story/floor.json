@@ -2,7 +2,22 @@
  "week": "2026-12-14",
  "candidates": [
   {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
    "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
    "floored": false,
    "reasons": []
   },
@@ -42,11 +57,6 @@
    "reasons": []
   },
   {
-   "ref": "off-tue-fiftybillion",
-   "floored": false,
-   "reasons": []
-  },
-  {
    "ref": "off-tue-tpllaugh",
    "floored": false,
    "reasons": []
@@ -58,6 +68,16 @@
   },
   {
    "ref": "off-tue-tplexpecting",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplreplyall",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-fiftybillion",
    "floored": false,
    "reasons": []
   },
@@ -87,11 +107,6 @@
    "reasons": []
   },
   {
-   "ref": "off-thu-talkcosts",
-   "floored": false,
-   "reasons": []
-  },
-  {
    "ref": "off-thu-tplwaiting",
    "floored": false,
    "reasons": []
@@ -102,17 +117,27 @@
    "reasons": []
   },
   {
+   "ref": "off-thu-tplmichael",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-talkcosts",
+   "floored": false,
+   "reasons": []
+  },
+  {
    "ref": "off-sat-goodnews",
    "floored": false,
    "reasons": []
   },
   {
-   "ref": "off-sat-smallteams",
+   "ref": "off-sat-timeback",
    "floored": false,
    "reasons": []
   },
   {
-   "ref": "off-sat-timeback",
+   "ref": "off-sat-smallteams",
    "floored": false,
    "reasons": []
   },

@@ -1,0 +1,97 @@
+AI-Text Detector Pangram Raises $50M Series A From a16z, Claims 1-in-10,000 False-Positive Rate | AI Weekly
+
+ AI News
+ Archives
+ Learning AI
+ Newsletters
+ AI Index
+ AI News Today
+ Who's Who
+ Use Cases
+ Advertise
+ Login
+
+Join free with your email
+
+With your email
+
+We send you a confirmation link to click.
+
+ Email
+
+ SUBSCRIBE
+
+ Also get daily AI alerts — breaking stories only
+ Critical ones only, about 2 a week
+
+Free. No spam, ever — we'll never share your email address and you can opt out at any time. Already a subscriber? Log in
+
+ bloomberg.com
+
+ web signal
+
+AI-Text Detector Pangram Raises $50M Series A From a16z, Claims 1-in-10,000 False-Positive Rate
+
+ By Alexis Dufresne
+ ·
+ Published
+
+December 3, 2026 at 12:36 UTC
+
+ AI Detection
+ Funding
+ ai-business
+
+AI Weekly Pro
+
+Want only the AI that hits your stack?
+
+Build an agent that tracks your companies and topics, and skips everything else.
+ Build your agent →
+
+AI Weekly Pro
+
+We scan all of AI. You track a slice of it.
+
+Build an agent that watches only the companies, topics and people you choose. It reads everything our scanners pull and sends you an edition made of just your matches.
+ Build your agent →
+
+ $7/month for the first 2,000 members.
+
+Summary
+
+ AI-text detection startup Pangram raised a $50 million Series A led by Andreessen Horowitz, Bloomberg reported December 3, with Menlo Ventures, Cadenza Capital, Haystack Management and ScOp Venture Capital also participating. The company claims a 1-in-10,000 false-positive rate on texts of 50+ words and did not disclose its new valuation. The round follows a $9 million seed in July that valued Pangram at $50 million.
+
+ Originally reported by
+ bloomberg.com
+
+ Read the original article →
+
+ Original headline:
+ AI-Text Detector Pangram Raises $50M Series A From a16z, Claims 1-in-10,000 False-Positive Rate
+
+AI Weekly Pro
+
+This one found you. The next one might not.
+
+Name the companies, topics and people you follow. Your agent watches them across every source we scan and sends you an edition when something lands.
+ Build your agent →
+
+ $7/month for the first 2,000 members.
+
+ Track only the AI that matters to you
+ Your own agent, watching your companies and topics.
+
+ Build your agent →
+ ×
+
+©2015-2026 AI News Weekly | AI News | Archives | Learning AI
+
+Log in | Unsubscribe
+
+ We use essential cookies to keep the site working (login, form security). With your permission, we also use analytics cookies to understand how you use the site.
+ Privacy policy
+
+ Accept All
+ Essential Only
+ Reject Non-Essential

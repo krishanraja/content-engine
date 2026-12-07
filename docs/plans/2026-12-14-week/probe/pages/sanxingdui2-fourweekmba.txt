@@ -1,0 +1,55 @@
+URL: https://fourweekmba.com/ai-billed-as-chinas-first-ai-film-it-grossed-253k-in-11-days/
+Published: 2026-11-02T14:42:33+00:00 (datePublished)
+Fetched: 2026-12-06 (curl, paragraph text extracted; site navigation trimmed)
+
+Billed as China’s First AI Film, It Grossed $253K in 11 Days
+Bona Film Group’s Sanxingdui: Future Past is billed by its producers as China’s first fully AI-generated theatrical feature. It had earned roughly RMB1.68 million ($253,000) at the Chinese box office through Monday, 2 November, its 11th day in theaters, Cartoon Brew reported, citing the China Movie Box Office dashboard.
+Bona has said the film cost more than RMB10 million ($1.5 million), according to Cartoon Brew. On those figures the gross so far is under 17% of the stated cost, by our arithmetic.
+The key insight: Sanxingdui: Future Past, billed by Bona as China’s first fully AI-generated theatrical feature, grossed about RMB1.68 million ($253,000) in 11 days, Cartoon Brew reported, which is under 17% of the more than RMB10 million Bona says it cost, by our arithmetic.
+Table of Contents
+What the Box Office Shows
+What Bona Says It Was Testing
+Connecting the Coverage
+The Structural Read
+Three Implications
+The Business Engineer Lens
+What Is Not Established
+Related
+What the Box Office Shows
+The film opened on 23 October with more than 10,000 screenings scheduled for its first day and earned RMB1.21 million ($181,000) through Monday, 26 October, Cartoon Brew reported. In the week to 2 November it added about $71,000, according to Cartoon Brew, which estimates the second-weekend decline at 60% or more.
+Chinese business outlet Jiemian reported on 31 October that the film had grossed RMB1.47 million in eight days, that its share of screenings had fallen to 1% and its share of admissions to 0.6%, and that the Dengta tracker forecast a total of RMB3.066 million. Cartoon Brew put the most optimistic tracker estimates at around RMB3.07 million ($460,000).
+The RMB1.68 million gross over 11 days works out to about RMB153,000 a day, by our arithmetic. Box office figures are gross ticket sales, not the share that reaches the studio.
+What Bona Says It Was Testing
+Jiemian reports that the producers told media the film took a team of 70 to 80 people more than two years, with total investment above RMB10 million; Cartoon Brew, citing Bona, put the team at nearly 100 people over more than two years. According to Jiemian, the filmmakers said box office was not Bona’s first goal and that the film was meant to work out a viable path for AI into film production, including a cloud production platform where the whole crew works.
+Jiemian also cites Bona’s 2025 annual report: revenue from AI film and TV work was about RMB2.3868 million, or 0.19% of the company’s total revenue, and the report describes that business as still at an early stage. Cartoon Brew, citing an Investment Times report from 29 October, says Bona has another AI science-fiction animated feature in production and a mythology-themed animated project in development.
+Business Pill · A Cost Test
+Can it, and does it pay: a cost test asks whether something works and whether it pays once every cost is counted.
+Connecting the Coverage
+Cartoon Brew compares the film with Niu Lai, a shoestring animated feature made by director Xin Yumeng and his mother, which earned about RMB7,700 in its first ten days in August and has since grossed RMB64.29 million after clips spread online. Earlier this autumn we covered Grok’s 7-minute AI-made Odyssey episode and OpenAI weighing a Sora revival via a Katzenberg startup; as we read it, Sanxingdui is the first of these with a public theatrical box office to measure.
+The Structural Read
+As we read it, the film tested two different things: whether AI tools can carry a 100-minute feature through to theaters, and whether audiences will pay to see one. Bona says it was aiming at the first.
+As we read the numbers, the box office so far is smaller than Bona’s whole 2025 AI film and TV revenue of about RMB2.39 million, as Jiemian reported it, so the test is still small next to the company’s total business.
+Jamie Lang, Cartoon Brew, 26 October
+“enthusiasm for the technology doesn’t necessarily translate into demand from moviegoers”
+Three Implications
+FOR STUDIOS Bona has another AI science-fiction animated feature in production and a mythology-themed project in development, according to Cartoon Brew.
+FOR TRACKERS Jiemian reported the film’s share of screenings fell to 1% and its share of admissions to 0.6% after a week.
+FOR THE COMPARISON Cartoon Brew contrasts it with Niu Lai, a shoestring animated film that earned about RMB7,700 in its first ten days and has since grossed RMB64.29 million.
+The Business Engineer Lens
+This story maps onto the Business Engineer framework The Product Overhang Doctrine.
+The framework reads: “In any product cycle, there are two curves to follow.”
+As we read it, the first curve here is what AI tools let a studio produce and the second is what moviegoers will pay for. The framework is the owner’s argument and does not discuss Bona, this film or box office.
+Related coverage: Grok’s 7-minute AI-made Odyssey episode · OpenAI weighs a Sora revival
+What Is Not Established
+Final box office is not in yet, and the figures here come from a dashboard as reported by Cartoon Brew and from Jiemian; we did not query the dashboard ourselves. How much of the film was made by AI tools is Bona’s description. The 17% figure uses the stated cost of more than RMB10 million, so the true share could be lower.
+This Week In The AI Supercycle
+Anthropic’s Reality Check, The Capital Squeeze, & The New World Order
+This week’s issue: for two years the AI build-out was priced as a growth story. This week it started being priced as a credit story.
+Business Engineer Framework
+The Product Overhang Doctrine
+A Business Engineer framework on the gap between what AI can do and what products surface.
+The Bottom Line
+Bona’s Sanxingdui: Future Past, billed as China’s first fully AI-generated theatrical feature, grossed about RMB1.68 million ($253,000) in 11 days, Cartoon Brew reported, against a stated cost of more than RMB10 million. Bona says it was testing a production pipeline for AI films; its 2025 AI film and TV revenue was about RMB2.39 million, 0.19% of total revenue, according to Jiemian.
+95,000+ executives read Business Engineer for the AI strategy frameworks cited by ChatGPT, Claude, and Perplexity.
+A note on sourcing. Box office figures are as reported by Cartoon Brew from the China Movie Box Office dashboard and by Jiemian; we did not query the dashboard ourselves. Figures from Jiemian are our translation from Chinese. Box office is gross ticket sales. Percentages and daily averages are our arithmetic. We did not contact Bona Film Group.
+Sources: Cartoon Brew, week-two box office, 2 Nov 2026 · Cartoon Brew, opening weekend, 26 Oct 2026 · Jiemian via Sina Finance, 31 Oct 2026 (Chinese)

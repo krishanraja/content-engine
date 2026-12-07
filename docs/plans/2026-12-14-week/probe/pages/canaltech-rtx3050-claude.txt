@@ -1,0 +1,96 @@
+Claude Code destrava limite de energia da RTX 3050, que ganha 18% mais desempenho - Canaltech
+
+Canaltech - Notícias de Tecnologia, Ciência e Entretenimento
+
+Notícias 
+Últimas Notícias
+Análises
+Apps
+Carros
+Ciência
+Colunas
+CTUP - Hardware e Games
+CT Eletro - Eletrodomésticos
+Entretenimento
+Espaço
+Games
+Quadrinhos
+Smartphone
+Tutoriais
+VÍDEOS
+Últimos Vídeos
+Playlists de Vídeo
+
+YT Canaltech
+YT Maravilhas da Tecnologia
+PODCASTS 
+Últimos Podcasts
+
+Escutar Podcast Canaltech
+Escutar Porta 101
+PRODUTOS
+Tudo sobre Produtos
+Apple
+Reviews
+Samsung
+Huawei
+Xiaomi
+LG
+Motorola
+Realme
+Lenovo
+Sony
+OPPO
+MAIS CANALTECH 
+Sobre o Canaltech
+Política de Privacidade
+Programa de Integridade
+Segurança & Privacidade
+Anuncie
+
+Teste de Velocidade
+
+Facebook
+Instagram
+Twitter
+LinkedIn
+RSS Feed
+CANALTECH OFERTAS
+Canaltech Ofertas
+Categorias de Ofertas
+Cupom de Desconto
+
+Grupos de Oferta
+
+Publicidade
+
+Home
+Notícias
+Tudo sobre Hardware
+Claude Code destrava limite de energia da RTX 3050, que ganha 18% mais desempenho
+Por Raphael Giannotti | 04/12/2026 às 10:06
+
+Compartilhe: 
+
+Prefira o CT no Google
+
+PCMag Middle East/Reprodução
+
+Lançada há quase cinco anos, a GeForce RTX 3050 ainda pode ser encontrada no mercado, principalmente em sua versão de 6 GB (que chegou depois do modelo de 8 GB) e já passa sufoco com os jogos mais pesados de hoje. Mas um entusiasta, com o auxílio da IA, conseguiu destravar uma limitação virtual, liberando o Power Limit em 33% e garantindo quase 20% a mais de desempenho.
+Continua após a publicidade
+
+O feito é do overclocker SkatterBencher, que resolveu um mistério que o intrigava desde 2023 em uma EVGA GeForce RTX 3050 XC Gaming de 8 GB. Mesmo utilizando refrigeração líquida, controle externo de tensão e outras modificações, a placa sofria quedas severas de clock sob cargas pesadas como o FurMark. Em 2026, ele retomou o projeto utilizando a ferramenta Claude Code, da Anthropic, para escrever aplicações de diagnóstico em CUDA e investigar os registros da VBIOS em tempo real.
+
+Após cerca de três horas de investigação, a IA ajudou a isolar o gargalo: uma trava oculta de energia em nível de hardware na linha 16 da tabela de políticas da VBIOS, configurada de fábrica em exatos 37,5 W para o trilho principal da GPU. Sempre que o consumo desse canal ultrapassava esse teto, o hardware derrubava o clock efetivo para cerca de dois terços da frequência configurada, mesmo sem superaquecimento.
+
+Receba as melhores ofertas de tecnologiaCupons e alertas de preço selecionados pela equipe do Canaltech, direto no seu WhatsApp. WhatsApp
+
+Continua após a publicidade
+
+Resultados expressivos, mas com alto risco
+
+Ao elevar esse limite de 37,5 W para 50 W via modificação temporária em tempo de execução (sem alterar permanentemente o firmware) e sem sequer subir o clock base configurado da GPU, os ganhos no benchmark FurMark 2 em 1080p foram imediatos:  a pontuação saltou 17,9%, o clock da GPU subiu de 1.534 MHz para 2.036 MHz (+32,7%) e a taxa média de quadros foi de 73 para 86 FPS.
+
+Apesar de publicar a ferramenta no GitHub, o próprio autor alerta que o ajuste não serve para uso diário nem para qualquer RTX 3050. O código é específico para o controlador de tensão daquele modelo da EVGA modificado fisicamente, e o patamar de 50 W causou instabilidade e travamentos em metade dos testes (sendo 45 W o máximo estável, com ganho de 14,7%), podendo queimar componentes ao remover proteções de fábrica. 
+
+Nós já vimos outras situações em que o destravamento de Power Limit também fez milagre. Um exemplo é uma RTX 5090 de notebook superando uma RTX 5080 de PC de mesa com modificações.

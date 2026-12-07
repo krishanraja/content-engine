@@ -1,0 +1,65 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Take-Two's boss say generative AI played zero part in Grand Theft Auto VI, the game behind the biggest entertainment launch on record?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is the $3.79 billion first-day figure called the biggest entertainment launch on record?",
+      "answer": "It is Take-Two's own estimate of worldwide retail sales through the end of launch day, 19 November 2026. The company itself calls it the biggest entertainment launch in history. An outside firm, Sensor Tower, had put the game's revenue lower, at $2.36 billion.",
+      "evidence": [
+        {"url": "https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm", "domain": "sec.gov", "date": "2026-11-20", "quote": "based on company estimates through end of day November 19th worldwide"},
+        {"url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/20/sales-of-grand-theft-auto-vi-skyrocket-as-the-series-makes-its-return-after-13-year-absence", "domain": "ny1.com", "date": "2026-11-20", "quote": "The worldwide figure was based on company estimates through the end of the day Thursday, the day the game launched."},
+        {"url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever", "domain": "gamedeveloper.com", "date": "2026-11-20", "quote": "day-one retail sales of GTA VI crossed a record-breaking $3.79 billion"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "An independent estimate was lower: \"market research firm Sensor Tower estimated ‘GTA VI’ had generated $2.36 billion in revenue\" (ny1.com, 2026-11-20). The record claim rests on the company's own estimate."},
+      "mechanism_type": "company-reported estimate (retail sales, end of day one)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Zelnick say generative AI had zero part in what Rockstar built?",
+      "answer": "He said Rockstar's worlds are made by hand, building by building and street by street, and that this handcrafting is what sets its games apart. He said tools alone do not make great entertainment properties.",
+      "evidence": [
+        {"url": "https://www.gamereactor.eu/rockstar-used-ai-for-zero-part-of-grand-theft-auto-vi-says-take-two-ceo-1669703/", "domain": "gamereactor.eu", "date": "2026-02-04", "quote": "Specifically with regards to GTA 6, Generative AI has zero part in what Rockstar Games is building."},
+        {"url": "https://thenextweb.com/news/take-two-gta6-no-generative-ai-handcrafted", "domain": "thenextweb.com", "date": "2026-05-19", "quote": "Their worlds are handcrafted. That's what differentiates them."},
+        {"url": "https://www.espn.com/gaming/story/_/id/47836600/gta-vi-grand-theft-auto-generative-ai", "domain": "espn.com", "date": "2026-02-05", "quote": "Zelnick says Rockstar's games are \"handcrafted\" and that's what makes them special."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "None found that disputes the claim within the nine sources given. The claim is Zelnick's own account; no source shows an outside check of how the game was made."},
+      "mechanism_type": "product positioning (handmade as the point of difference)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does zero part in GTA VI not mean Take-Two keeps out of AI altogether?",
+      "answer": "Take-Two runs hundreds of AI pilots and implementations across the company, its studios included, for cost and time savings and testing. Zelnick drew the line at creative content, not at AI as such.",
+      "evidence": [
+        {"url": "https://www.gamereactor.eu/rockstar-used-ai-for-zero-part-of-grand-theft-auto-vi-says-take-two-ceo-1669703/", "domain": "gamereactor.eu", "date": "2026-02-04", "quote": "right now we have hundreds of pilots and implementations across our company, including within our studios."},
+        {"url": "https://www.espn.com/gaming/story/_/id/47836600/gta-vi-grand-theft-auto-generative-ai", "domain": "espn.com", "date": "2026-02-05", "quote": "he admits Take-Two has \"hundreds of pilots and implementations\" across the company to drive cost and time efficiencies."},
+        {"url": "https://thenextweb.com/news/take-two-gta6-no-generative-ai-handcrafted", "domain": "thenextweb.com", "date": "2026-05-19", "quote": "Zelnick drew a firm line against using it for creative content."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "None found within the nine sources given; no source says which pilots, if any, touched GTA VI's production outside creative content."},
+      "mechanism_type": "cost and time efficiency (AI in operations, not in creative work)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did he make the zero part statement when he did, in early February 2026?",
+      "answer": "The remarks followed Google's Project Genie, which claims to make playable worlds from a prompt, after which game company shares, Take-Two's included, fell. The sources place the two side by side; none quotes Zelnick saying he spoke because of it.",
+      "evidence": [
+        {"url": "https://www.espn.com/gaming/story/_/id/47836600/gta-vi-grand-theft-auto-generative-ai", "domain": "espn.com", "date": "2026-02-05", "quote": "Despite that, many game companies saw their stock prices crash, including Take-Two, with Google's announcement."},
+        {"url": "https://cryptobriefing.com/take-two-ceo-gta-vi-zero-generative-ai/", "domain": "cryptobriefing.com", "date": "2026-11-29", "quote": "Shares dropped notably after Google introduced Project Genie, an AI tool aimed at procedural world generation."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The timing is documented but the motive is not: ESPN says only \"These comments come after the release of Google's Project Genie\". Zelnick's own quoted words speak about craft, not about the share price."},
+      "mechanism_type": "investor reassurance after a share fall (timing only)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The record is Take-Two's own day-one estimate, above an outside estimate of $2.36 billion. The zero part claim is Zelnick's account of a handmade game, made while the company uses AI widely for cost and time savings, and made just after an AI world-making tool coincided with a fall in game shares. No source shows the handmade approach caused the sales.",
+    "open_question": "If the biggest launch on record was made by hand while the same company uses AI everywhere else, where does that company draw the line between work it calls craft and work it hands to machines?"
+  }
+}

@@ -1,0 +1,21 @@
+Source: https://econotimes.com/EY-Survey-Links-Connected-AI-Controls-With-Reported-Savings-1783001
+Fetched 2026-12-06 with WebFetch. The tool would not return the full article; what follows is the text it returned, as fetched (summary and verbatim excerpts).
+
+Headline: EY Survey Links Connected AI Controls With Reported Savings
+Byline: Elias Mercer, Dec 3, 2026
+
+Verbatim excerpts returned:
+"During the prior 12 months, 99% reported at least one agent problem or near miss that required intervention or remediation,"
+"EY said the survey did not assess severity."
+"EY calls monitoring, detection and recovery capabilities across most or all agents an "agentic chain of control";" (sentence continues with the 6% figure)
+"Forty-one percent said their organizations let agents make or approve material business decisions."
+"Agents could initiate financial transactions at 21% of organizations and sign and execute contracts at 19%."
+"and 85% reported that some systems worked without real-time human involvement"
+"without prior human approval: 54%, versus 33% among others"
+"These results indicate an association between connected controls and reported outcomes; they do not show that the controls caused the savings or reinvestment."
+"As AI agents take on more consequential actions, the stakes for human oversight are growing," (Raj Sharma, EY Global Managing Partner)
+"EY and Oxford Economics surveyed 1,754 senior business and government leaders."
+"An EY US poll of 202 senior AI decision-makers at publicly traded companies" ... "found that 91% used agentic AI."
+"Of that user group, 49% said their governance framework had not been tailored to agentic AI," (sentence continues with an 85% figure)
+
+Tool note: "The article does not explain this" (why companies give agents authority before controls are in place).

@@ -1,11 +1,11 @@
 {
  "week_start": "2026-12-14",
- "gathered_at": "2026-12-05T22:39:41Z",
+ "gathered_at": "2026-12-06T12:23:43Z",
  "how": "Read-only gather (board_feed.py). Write ideas.json from series[].pool and inspiration (routed, liked, fresh, corpora, creators) and his feedback cues (cues), his ideas first, each with source_kind, why_here, beats and style (config/styles.json); every must_cover id is in some idea's covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; build with --ideas --queue --combine.",
  "counts": {
   "his": 0,
-  "inspo": 20,
-  "engine": 73
+  "inspo": 21,
+  "engine": 86
  },
  "empty": [
   {
@@ -17,6 +17,21 @@
   {
    "slug": "follow_the_money",
    "pool": [
+    {
+     "id": "b957cb54-6ccf-45b0-8dc6-c96015b461d4",
+     "idea": "Genesis Molecular AI and Gilead expanded their AI drug discovery deal on 2 December 2026 to five targets, reported as worth up to $1.3 billion, with $25 million paid up front.",
+     "thesis": "The expanded Genesis Molecular AI-Gilead deal signals growing pharma confidence in AI-driven drug discovery platforms, with deal size scaling as partners commit to more targets under milestone-based structures.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-05T22:43:55.421912+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "ef40b9c6-da95-4b0f-987c-194ab139b799",
      "idea": "HPE Hybrid Cloud biz burns through quarterly AI budget in a month",
@@ -108,6 +123,21 @@
      "near_drop": null
     },
     {
+     "id": "a04e99a9-f0b3-4358-a9a9-25f91f35777d",
+     "idea": "Character.AI, once valued at over $1 billion, announced on 2 December 2026 that its platform sold in a bankruptcy auction for just over $32 million, while a Disney affiliate paid $20 million for a licence to its intellectual property.",
+     "thesis": "Character.AI's collapse from a $1B+ valuation to a $32M fire-sale, with Disney paying $20M just for the IP license, is a stark signal that AI companion/chatbot hype has decoupled from sustainable business models and faces mounting legal and regulatory scrutiny.",
+     "lane_slot": "follow_the_money",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-05T22:43:36.946855+00:00",
+     "score": null,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
      "id": "56f2be2b-1baa-46af-a4e7-3808c2bf110e",
      "idea": "Payouts for Chinese AI-made comic dramas fell almost 90% to CNY5 to CNY10 per 10,000 views as platforms flooded with cheap AI series switched to paying for watch time (Yicai Global, 16 Nov 2026)",
      "thesis": "A near 90% collapse in per-view payouts for AI-made comic dramas shows what happens when generative AI slashes content production costs faster than platforms can monetize attention: oversupply crashes creator economics even as output volume surges, a preview of margin compression coming to other AI-flooded content markets.",
@@ -173,6 +203,21 @@
   {
    "slug": "under_the_hood",
    "pool": [
+    {
+     "id": "cd4876db-14a2-4a92-a19d-a5b8b18fa449",
+     "idea": "Mistral AI released on 3 December 2026 its first physics model, Mistral Crash Dynamics (Crashtral), trained on 40,000 crash simulations to predict how a car's structure deforms in a frontal crash in seconds rather than hours.",
+     "thesis": "Mistral's move into physics-based simulation with Crashtral signals AI's expansion beyond language into high-value engineering domains, turning hours-long crash simulations into seconds and hinting at a broader race to apply foundation models to physical-world modeling.",
+     "lane_slot": "under_the_hood",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-05T22:43:42.033488+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "7ded9b72-c46f-4de7-a573-164e572652a1",
      "idea": "Welcome Qwen 4: Cutting-edge intelligence on-device",
@@ -244,6 +289,21 @@
      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
      "created_at": "2026-12-03T11:30:29.197933+00:00",
      "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "40887cc4-81cf-4b6e-b01d-d39208413b42",
+     "idea": "Overclocker uses Claude to crack a three-year-old RTX 3050 bottleneck",
+     "thesis": "Modder finally overclock his RTX 3050 after three years with Claude's help — automating testing and data collection proved invaluable in locating hidden power li...",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://slashdot.org/firehose.pl?op=view&id=186959595",
+     "created_at": "2026-12-05T11:30:36.821178+00:00",
+     "score": null,
      "why_here": null,
      "near": null,
      "near_drop": null
@@ -345,6 +405,21 @@
    "slug": "mind_the_gap",
    "pool": [
     {
+     "id": "8f8474dd-eee6-46be-9293-097740bf73bf",
+     "idea": "AI-text detector Pangram raised a $50 million Series A led by Andreessen Horowitz on 3 December 2026, months after a $9 million round, while coverage noted the reports do not say how accurate its detection is or who pays for it.",
+     "thesis": "Pangram's rapid jump from a $9M round to a $50M Series A led by a16z shows investor appetite for AI-detection tools is surging even as basic questions about accuracy and who actually funds/uses the product remain unanswered, highlighting a gap between hype and verification in the AI-detection market.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-05T22:43:51.274255+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
      "id": "73de974b-305f-46df-bc4d-815493173529",
      "idea": "AI's 22-minute archive find has historians wondering whether their math moment has arrived",
      "thesis": "GPT-6.2 Astra took 22 minutes to solve a historical puzzle that had stumped a Canadian historian for years. The AI model identified the artist behind an anonymous 1808...",
@@ -370,6 +445,21 @@
      "source_url": "https://biztoc.com/x/61aee34ae97b410a",
      "created_at": "2026-11-30T11:30:30.296602+00:00",
      "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "d04e3eaa-5644-47b8-8829-5230b4b7fa0f",
+     "idea": "Dave Strauss, co-owner of the London restaurant Bouchon Racine, told an AI booking agent that rang him never to call again, The Guardian reported on 28 November 2026, as UK restaurants were swamped by calls and bookings from AI agents in the week Meta launched its Muse agent in the UK.",
+     "thesis": "AI booking agents are already creating friction for small businesses, as seen when a London restaurant owner told an AI caller never to ring again amid a surge in AI-driven bookings following Meta's Muse launch in the UK, a vivid early sign of AI agents colliding with real-world service industries.",
+     "lane_slot": "mind_the_gap",
+     "source_type": "week_research",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": null,
+     "created_at": "2026-12-06T11:10:15.806301+00:00",
+     "score": null,
      "why_here": null,
      "near": null,
      "near_drop": null
@@ -500,6 +590,21 @@
    "near_drop": null
   },
   {
+   "id": "36b1b05d-06dc-4d45-88f5-ee85e174b76c",
+   "idea": "Hugging Face published its Fall 2026 State of Open Source report on 30 November 2026: open models trail the frontier by a few months at about a tenth of the cost, and most of the most-liked open models now come from Chinese labs.",
+   "thesis": "Open-source AI is now only a few months behind the closed-model frontier at roughly one-tenth the cost, and Chinese labs have become the dominant producers of the most popular open models, a shift with major implications for who controls the AI stack going forward.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-05T22:43:46.590362+00:00",
+   "score": 6,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
    "id": "b9be5ef5-8a17-45fc-8307-a1b8f5160076",
    "idea": "Amazon joins AI price wars with cheaper open-weight model and chip",
    "thesis": "Amazon is entering the AI price-war with an open-weight model and a new inference-focused chip system, aiming to offer cheaper, faster AI for businesses. Key points: -...",
@@ -575,6 +680,126 @@
    "near_drop": null
   },
   {
+   "id": "534a63bb-6fe0-47ec-96e5-3f8e242ae3d1",
+   "idea": "EY's Trust in Agentic AI survey (3 Dec 2026, with Oxford Economics, 1,754 senior leaders at organisations that use AI agents): 99% had an agent issue or near miss needing intervention in the past 12 months, 41% let agents make or approve material business decisions, and only 6% have monitoring, detection and recovery across most or all agents. Sources: https://www.ibtimes.com/ey-survey-ai-agent-incidents-shutdown-capabilities-3810479 and https://econotimes.com/EY-Survey-Links-Connected-AI-Contro",
+   "thesis": "EY's survey exposes a dangerous gap between AI agent adoption and governance: 99% of organizations using AI agents had an incident requiring intervention in the past year, yet only 6% have robust monitoring and recovery systems in place, even as 41% let agents make material business decisions unsupervised.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-06T11:35:55.996313+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "75003b9e-98f0-4079-8a80-0e4a3e6a695a",
+   "idea": "A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web",
+   "thesis": "Ai2 trained its DR Tulu 2 research agent in a search environment that cost $17.52 to build instead of paying for a commercial search API. With just 4 billion parameter...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/",
+   "created_at": "2026-12-06T11:30:28.057015+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "673aaf17-64e1-4521-a43e-a74e1608a132",
+   "idea": "The latest AI news we announced in November 2026",
+   "thesis": "Here are Google’s latest AI updates from...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+   "created_at": "2026-12-06T11:30:28.057015+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "25217eab-4c09-4c91-b91c-345fce9e152f",
+   "idea": "Measuring model capabilities for pacing the frontier \\ Anthropic",
+   "thesis": "Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "created_at": "2026-12-06T11:30:28.057015+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0f91300f-1f18-4fe4-ad46-96aa3d8280c5",
+   "idea": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+   "thesis": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+   "created_at": "2026-12-06T11:30:28.057015+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "a96066dc-1dc4-4812-ade7-a7ac8b7b91dc",
+   "idea": "AUDR is the CDR moment for AI agents: Chargebee just open-sourced the metering layer nobody built yet",
+   "thesis": "Chargebee's Vinay Seshadri says most companies cannot answer what margin they made on a customer's agent usage last month. AUDR, launched with adapters for LiteLLM, Mastra, OpenRouter and backed by Lago and Stigg, is an attempt to standardise agent cost attribution the way Call Detail Record standardised telecom billing. The real story for leaders: if you have shipped an agent and cannot trace cost-per-run to cost-per-customer, you are already bleeding margin and do not know it.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://archive.thedeepview.com/p/ai-s-agent-revolution-has-an-accounting-problem",
+   "created_at": "2026-12-06T11:00:21.192859+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "77e20a8d-d28a-48b3-92cb-4ff542abc04d",
+   "idea": "Playtika said in an SEC filing on 2 December 2026 it will cut about 15% of its workforce at a cost of about $15 million; its chief executive's memo named AI tools and agents as one of two reasons.",
+   "thesis": "A publicly traded gaming company citing AI tools and agents as a named driver in an SEC filing for a 15% workforce reduction is a concrete, documented data point in the ongoing debate over AI's impact on jobs, moving the conversation from speculation to disclosed corporate rationale.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-05T22:43:31.982868+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "f8fe765b-1e72-4922-9ef6-f3f6e6853ad9",
+   "idea": "Snowflake reported on 2 December 2026 that product revenue rose 45% to $1.68 billion in its third quarter, and raised its full-year product revenue outlook to $6.232 billion, crediting its AI products.",
+   "thesis": "Snowflake's 45% product revenue growth and raised full-year guidance signal that AI-driven data cloud adoption is translating into real, accelerating revenue rather than just hype, offering a concrete data point for assessing enterprise AI monetization trends.",
+   "lane_slot": null,
+   "source_type": "week_research",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": null,
+   "created_at": "2026-12-05T22:43:26.688467+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
    "id": "55089fbd-c330-4771-8cea-959d15bd79b1",
    "idea": "Salesforce's third-quarter fiscal 2027 results on 2 December 2026 dropped the Agentforce annual recurring revenue figure it gave in August and reported 7.2 billion agentic work units instead.",
    "thesis": "Salesforce's shift from an Agentforce ARR figure to a 'work units' metric in its Q3 FY2027 results is a telling change in how it frames AI product traction, and worth scrutinizing as a possible signal about underlying revenue momentum or metric comparability.",
@@ -605,14 +830,29 @@
    "near_drop": null
   },
   {
-   "id": "eebc70b6-1a47-4643-96c0-535d31c03aa9",
-   "idea": "Sierra completes 3 months of work in 2 days with Codex",
-   "thesis": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+   "id": "479f7af4-9e54-40f4-8cbd-6ab511123ef4",
+   "idea": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
+   "thesis": "For CTOs and VPs of Engineering, the lesson cuts deeper than picking a single model vendor. Gemini 4 Neon shows genuine tenacity on multi-bug debugging—if you can tame...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "source_url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "187f23a2-21a6-4197-867c-25752e758129",
+   "idea": "How we measure alignment",
+   "thesis": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it f...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/how-we-measure-alignment",
    "created_at": "2026-12-05T11:30:36.821178+00:00",
    "score": null,
    "why_here": null,
@@ -665,6 +905,21 @@
    "near_drop": null
   },
   {
+   "id": "eebc70b6-1a47-4643-96c0-535d31c03aa9",
+   "idea": "Sierra completes 3 months of work in 2 days with Codex",
+   "thesis": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "created_at": "2026-12-05T11:30:36.821178+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
    "id": "371da4ff-8704-4587-92df-abe5a919de72",
    "idea": "C3.ai, Inc. Form 8-K filed December 2, 2026: Exhibit 99.1",
    "thesis": "C3.ai reports Q2 fiscal 2027 results aligned with guidance, and highlights a major business model shift to C3 Code, its enterprise AI application builder. Key points: ...",
@@ -673,21 +928,6 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
-   "created_at": "2026-12-05T11:30:36.821178+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "187f23a2-21a6-4197-867c-25752e758129",
-   "idea": "How we measure alignment",
-   "thesis": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it f...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://openai.com/index/how-we-measure-alignment",
    "created_at": "2026-12-05T11:30:36.821178+00:00",
    "score": null,
    "why_here": null,
@@ -710,29 +950,14 @@
    "near_drop": null
   },
   {
-   "id": "479f7af4-9e54-40f4-8cbd-6ab511123ef4",
-   "idea": "We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap",
-   "thesis": "For CTOs and VPs of Engineering, the lesson cuts deeper than picking a single model vendor. Gemini 4 Neon shows genuine tenacity on multi-bug debugging—if you can tame...",
+   "id": "24c31d1c-05dc-46c4-b30a-b5957e578bc1",
+   "idea": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
+   "thesis": "An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government ‌guid...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap",
-   "created_at": "2026-12-05T11:30:36.821178+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "40887cc4-81cf-4b6e-b01d-d39208413b42",
-   "idea": "Overclocker uses Claude to crack a three-year-old RTX 3050 bottleneck",
-   "thesis": "Modder finally overclock his RTX 3050 after three years with Claude's help — automating testing and data collection proved invaluable in locating hidden power li...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://slashdot.org/firehose.pl?op=view&id=186959595",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
    "created_at": "2026-12-05T11:30:36.821178+00:00",
    "score": null,
    "why_here": null,
@@ -778,21 +1003,6 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://www.microsoft.com/en/customers/story/27770-six-microsoft-365-copilot",
-   "created_at": "2026-12-05T11:30:36.821178+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "24c31d1c-05dc-46c4-b30a-b5957e578bc1",
-   "idea": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
-   "thesis": "An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government ‌guid...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
    "created_at": "2026-12-05T11:30:36.821178+00:00",
    "score": null,
    "why_here": null,
@@ -1115,21 +1325,6 @@
    "near_drop": null
   },
   {
-   "id": "732c7706-dadc-47b8-9824-38cc606dfc61",
-   "idea": "Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x",
-   "thesis": "Google unveils Gemini 4 Live and Gemini 4 Live Translate, a major real-time voice and translation advance. Key points: - Real-time, multimodal voice agents with signif...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
-   "created_at": "2026-12-04T11:30:30.932425+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
    "id": "6aa472f6-ea2b-4aa6-beba-059b355f4a6b",
    "idea": "Intuit and OpenAI build NightFalcon to secure complex workflows",
    "thesis": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
@@ -1138,6 +1333,21 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://openai.com/business/customer-stories/intuit",
+   "created_at": "2026-12-04T11:30:30.932425+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "732c7706-dadc-47b8-9824-38cc606dfc61",
+   "idea": "Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x",
+   "thesis": "Google unveils Gemini 4 Live and Gemini 4 Live Translate, a major real-time voice and translation advance. Key points: - Real-time, multimodal voice agents with signif...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
    "created_at": "2026-12-04T11:30:30.932425+00:00",
    "score": null,
    "why_here": null,
@@ -1385,14 +1595,14 @@
    "near_drop": null
   },
   {
-   "id": "cc2efde4-c16e-4edc-8ab1-4b5ff39a0f21",
-   "idea": "Half of CIOs to Miss AI ROI Targets in 2027: Forrester",
-   "thesis": "Forrester predicts over 50% of CIOs will fail to meet AI ROI goals in 2027. Rising costs, integration challenges, and unrealistic expectations fuel the gap.",
+   "id": "9ebdeef1-0a2b-4aee-8801-2b8851a5b1ee",
+   "idea": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
+   "thesis": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending near...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://emergent.sh/news/half-cios-miss-ai-roi-targets-2027-forrester",
+   "source_url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
    "created_at": "2026-11-30T11:30:30.296602+00:00",
    "score": null,
    "why_here": null,
@@ -1415,14 +1625,14 @@
    "near_drop": null
   },
   {
-   "id": "9ebdeef1-0a2b-4aee-8801-2b8851a5b1ee",
-   "idea": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
-   "thesis": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending near...",
+   "id": "cc2efde4-c16e-4edc-8ab1-4b5ff39a0f21",
+   "idea": "Half of CIOs to Miss AI ROI Targets in 2027: Forrester",
+   "thesis": "Forrester predicts over 50% of CIOs will fail to meet AI ROI goals in 2027. Rising costs, integration challenges, and unrealistic expectations fuel the gap.",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
+   "source_url": "https://emergent.sh/news/half-cios-miss-ai-roi-targets-2027-forrester",
    "created_at": "2026-11-30T11:30:30.296602+00:00",
    "score": null,
    "why_here": null,
@@ -2246,6 +2456,54 @@
     "support": 5
    },
    {
+    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
+    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
+    "support": 3
+   },
+   {
+    "id": "8b53c087-3710-41d0-a88f-c4954b67ecb2",
+    "layer": "breakdown",
+    "status": "candidate",
+    "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
+    "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
+    "support": 5
+   },
+   {
+    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
+    "his_words": "Bit of dry wit and hannah fry sarcasm too",
+    "support": 3
+   },
+   {
+    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
+    "his_words": "makeyourmindup should always have good humour",
+    "support": 7
+   },
+   {
+    "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants on-screen visuals to carry most of the explanation, matching every spoken analogy and increasing visual density proportionally when the cut speeds up.",
+    "his_words": "the 90 second video needs to have visuals nearly the entire way through as when things are sped up, we need to 3-5X the visual clarity",
+    "support": 4
+   },
+   {
+    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
+    "his_words": "The captions are very unique and well-designed, like an art director would do them",
+    "support": 4
+   },
+   {
     "id": "2e164cc9-7212-4e0f-8a77-7c3537d7054c",
     "layer": "opening",
     "status": "candidate",
@@ -2260,14 +2518,6 @@
     "statement": "He wants chosen imagery to directly and recognizably represent the specific subject being discussed, rejecting generic, overused, or mismatched visual metaphors even when technically well-made.",
     "his_words": "much more alluring to look at, relevant, and something that everyone will relate to and recognise",
     "support": 10
-   },
-   {
-    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
-    "his_words": "makeyourmindup should always have good humour",
-    "support": 7
    },
    {
     "id": "6205a20e-9cb1-4606-a66a-21833029c6ca",
@@ -2316,46 +2566,6 @@
     "statement": "He rejects mandatory formats like predictions being forced into every piece, wanting such devices used only when he specifically calls for them on that particular piece.",
     "his_words": "it's baseless, lame and has no value",
     "support": 5
-   },
-   {
-    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
-    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
-    "support": 3
-   },
-   {
-    "id": "8b53c087-3710-41d0-a88f-c4954b67ecb2",
-    "layer": "breakdown",
-    "status": "candidate",
-    "statement": "He wants complex technical or economic topics broken down simply enough that an 8-year-old could follow, while still leaving business leaders feeling sharper and more credentialed afterward.",
-    "his_words": "This piece should make people feel super intelligent and like they can enter their next board meeting with serious knowledge within minutes",
-    "support": 5
-   },
-   {
-    "id": "37404281-53e3-4504-985a-566cc58c6fe5",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants scripts to include short, dry, deadpan wit and sarcasm built from true details, not a flat recitation of results.",
-    "his_words": "Bit of dry wit and hannah fry sarcasm too",
-    "support": 3
-   },
-   {
-    "id": "a0269b13-b3e3-4cdc-a7a4-b4c62f84b6f3",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He wants on-screen visuals to carry most of the explanation, matching every spoken analogy and increasing visual density proportionally when the cut speeds up.",
-    "his_words": "the 90 second video needs to have visuals nearly the entire way through as when things are sped up, we need to 3-5X the visual clarity",
-    "support": 4
-   },
-   {
-    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
-    "layer": "graphics",
-    "status": "candidate",
-    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
-    "his_words": "The captions are very unique and well-designed, like an art director would do them",
-    "support": 4
    },
    {
     "id": "de44e894-00ca-4916-8474-9fa86f91ce0d",
@@ -8073,15 +8283,40 @@
   }
  ],
  "option_status": {
+  "off:tue:dotsplus": "open",
+  "off:tue:aishoppers": "open",
+  "off:tue:cioroi": "open",
+  "off:tue:c3code": "open",
+  "off:tue:awsquick": "open",
+  "off:tue:fiftybillion": "open",
+  "off:tue:tpllaugh": "open",
+  "off:tue:tpltverror": "open",
+  "off:tue:tplexpecting": "open",
   "off:tue:tplcommscam": "open",
   "off:tue:tplninedarter": "open",
   "off:tue:tplfistpump": "open",
   "off:tue:tplbuzzer": "open",
+  "idea:5872237d-c32c-47e1-a692-d2b7bdaab3b2": "open",
+  "off:thu:workunits": "open",
+  "off:thu:aiinbox": "open",
+  "off:thu:gemlive": "open",
+  "off:thu:claudethreads": "open",
+  "off:thu:qwenfree": "open",
+  "off:thu:talkcosts": "open",
+  "off:thu:tplwaiting": "open",
+  "off:thu:tpldogzen": "open",
   "off:thu:tplturin": "open",
   "off:thu:tplassemble": "open",
   "off:thu:tpllegends": "open",
   "off:thu:tplskyrim": "open",
-  "off:thu:tplthanksgiving": "open"
+  "off:thu:tplthanksgiving": "open",
+  "idea:087ad04d-aad1-4560-b51f-c1f21ccfedf1": "open",
+  "idea:fc5a8826-c8b3-4b72-bd9a-3b168e17b6a7": "open",
+  "off:sat:goodnews": "open",
+  "off:sat:timeback": "open",
+  "off:sat:smallteams": "open",
+  "off:sat:unlikely": "open",
+  "off:sat:measured": "open"
  },
  "outcomes": {
   "filed": [
@@ -8637,7 +8872,7 @@
   ],
   "items": [],
   "trends": [],
-  "skipped": "the hub answered with no stories dated 2026-11-29 to 2026-12-06"
+  "skipped": "the hub answered with no stories dated 2026-11-30 to 2026-12-07"
  },
  "ai_trends": {
   "status": "ok",

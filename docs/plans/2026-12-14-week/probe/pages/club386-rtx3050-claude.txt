@@ -1,0 +1,151 @@
+Overclocker removes Nvidia GeForce RTX 3050 power limit with AI, and boosts performance by 23% | Club386
+
+Club386By Enthusiasts For Enthusiasts 
+
+Looking for something?
+
+Browse
+
+News
+
+Reviews
+
+Features
+
+Gaming
+
+Shopping
+
+Competitions
+
+The Club
+
+About Us
+
+Contact
+
+Newsletter
+
+Advertise
+
+How We Test
+
+Editorial Policies
+
+Privacy
+
+Facebook
+Instagram
+X
+Threads
+GoogleGoogle
+
+Club386By Enthusiasts For Enthusiasts 
+
+News
+
+Reviews
+
+Features
+
+Gaming
+
+Shopping
+
+Competitions
+
+ Search
+
+NewsNvidia
+
+Overclocker removes Nvidia GeForce RTX 3050 power limit with AI, and boosts performance by 23%
+
+Thanks to some help from Claude AI, this modder found a hidden power limit of just 37.5W in the card's BIOS. 
+
+By Fahd Temsamani
+
+Dec 3, 2026, 16:55 GMT 
+
+ Image: SkatterBencher / YouTube.
+
+Share
+
+Copy URL
+
+Email
+
+Print
+
+WhatsApp
+
+X
+
+Facebook
+
+Linkedin
+
+ReddIt
+
+Overclocker SkatterBencher has circumvented Nvidia’s vBIOS limitations on an RTX 3050 card, allowing him to massively increase its performance. With some help from Claude AI, he was able to identify the limiting factor inside the card’s firmware, enabling him to boost its clock frequency by another 32.7%.
+
+During a previous overclocking session (three years ago), SkatterBencher discovered that his EVGA RTX 3050 graphics card was being held back by an invisible frequency throttling mechanism. Despite accepting a high frequency without crashing the system, the effective GPU clock during heavy loads, such as a FurMark benchmark run, ended up being throttled. 
+
+In his tests, SkatterBencher found that a set 2,040MHz clock would effectively run at around 1,480Mhz, about 25% lower than the target, and the situation got worse with higher loads and voltage. Despite using water cooling to reduce temperatures, and shunt modding to unlock more power headroom, the GPU refused to clock higher. Without an XOC vBIOS from EVGA or Nvidia, this was as far as he could go.
+
+Image: SkatterBencher / YouTube.
+
+Fast forward to today, seeing how AI is helping modders create and fix many issues, SkatterBencher decided to give it a try. To overcome these limitations, he asked Claude AI to build a monitoring tool to find the root cause of this clock throttling. He also used the overclocking capabilities of mVolt, which unlocks extra voltage controls, while using AI to build a vBIOS that would be active during runtime to bypass any remaining limitations.
+
+With the help of these new tools, SkatterBencher discovered that Nvidia had set a threshold that limited power in the vBIOS, set to 37.5W by default. Note that the 37.5W limit doesn’t measure total GPU power; it monitors one specific, isolated power rail (power channel 18). Overwriting this figure to 45W or 50W removes the throttling, allowing the effective clock to reach 1,895MHz and 2,036MHz with each respective setting.
+
+Image: SkatterBencher / YouTube.
+
+With higher clocks, the GPU could do more work, resulting in 5,055 points in FurMark using the 45W limit and 5,197 points at 50W. For comparison, the card netted just 4,219 points st stock speed, while the throttled overclock scored 4,408 points. In other words, setting the threshold to 50W on this hidden vBIOS setting boosted performance by 17.8% compared to the throttling overclock, and by 23% compared to stock condition.
+
+As you can imagine, this level of overclocking isn’t practical to use for daily gaming sessions. The RTX 3050 is still beyond its comfortable range here, so stability is hit or miss. Still, this shows how AI can empower enthusiasts to push beyond official hardware limitations, highlighting huge potential to accelerate reverse engineering for hardware.
+
+Follow on Google News
+
+Set as Preferred Source
+
+Fahd Temsamani
+Senior Writer at Club386, his love for computers began with an IBM running MS-DOS, and he’s been pushing the limits of technology ever since. Known for his overclocking prowess, Fahd once unlocked an extra 1.1GHz from a humble Pentium E5300 - a feat that cemented his reputation as a master tinkerer. Fluent in English, Arabic, and French, his motto when building a new rig is ‘il ne faut rien laisser au hasard.’
+
+Tags
+GPU
+Nvidia
+Overclocking
+
+SourceSkatterBencher on YouTube
+
+ViaWccftech
+
+Deal of the Day
+
+Grab an AMD Ryzen 7 9700X for its lowest price this year, thanks to this CPU deal
+
+Hot Reviews
+
+ PC systems
+
+PCSpecialist Falcon Shade review: a great budget DDR5 gaming PC
+
+ Peripherals
+
+Ducky OK-HE-65 review: a Hall Effect gaming keyboard for a surprisingly low price
+
+ Cooling
+
+MSI MPG CoreFrozr AP15 review: a capable and quiet CPU cooler with a one-trick screen
+
+Preferred Partners
+
+Related Reading
+
+Nvidia GeForce RTX 60 GPUs reportedly now have a release schedule
+
+Nvidia settles for $290 million in lawsuit, which alleges it hid how much GeForce revenue came from crypto miners
+
+You can now play classic Nvidia, ATi, and 3dfx GPU tech demos directly in your browser
+
+Nvidia driver bugs continue, as 621.40 causes new issues despite finally fixing rogue SSD writes

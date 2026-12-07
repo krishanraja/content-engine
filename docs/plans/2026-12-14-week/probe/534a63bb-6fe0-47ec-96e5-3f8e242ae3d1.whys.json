@@ -1,0 +1,47 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did 99% of organisations using AI agents need to step in on an agent problem when only 6% can monitor, detect and recover across most or all of their agents?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did almost every organisation in the survey report an agent issue or near miss?",
+     "answer": "Agents have already been handed real authority. In EY's survey, 41% let agents make or approve material business decisions, and about one in five let them start financial transactions or sign contracts. The 99% counts near misses caught before harm, and severity was not measured.",
+     "evidence": [
+       {"url": "https://www.prnewswire.com/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957206.html", "domain": "prnewswire.com", "date": "2026-12-03", "quote": "finds that 41% of organizations allow agents to make or approve material business decisions"},
+       {"url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator", "domain": "ey.com", "date": "2026-12-03", "quote": "Organizations have already begun delegating meaningful authority to AI agents."},
+       {"url": "https://econotimes.com/EY-Survey-Links-Connected-AI-Controls-With-Reported-Savings-1783001", "domain": "econotimes.com", "date": "2026-12-03", "quote": "Agents could initiate financial transactions at 21% of organizations and sign and execute contracts at 19%."},
+       {"url": "https://www.ibtimes.com/ey-survey-ai-agent-incidents-shutdown-capabilities-3810479", "domain": "ibtimes.com", "date": "2026-12-04", "quote": "Another 22% use them to submit regulatory filings, 21% to initiate financial transactions and 19% to sign contracts."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The authority figures are documented on several sites, but no source says the incidents happened because of that authority; the link is drawn from the figures side by side. The 99% also includes problems caught in time and severity was not measured (ibtimes.com: \"the 99% figure includes mistakes that were intercepted before causing harm.\"; econotimes.com: \"EY said the survey did not assess severity.\")."},
+     "mechanism_type": "the permissions agents hold",
+     "stop": null},
+    {"n": 2,
+     "question": "Why do so few organisations have connected monitoring, detection and recovery across their agents?",
+     "answer": "EY says adoption is running ahead of confidence in agents. Organisations have delegated authority faster than they have built the controls around it. Most have single controls, such as the ability to halt an agent, but very few have those controls connected across most or all agents.",
+     "evidence": [
+       {"url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator", "domain": "ey.com", "date": "2026-12-03", "quote": "AI agent adoption is outpacing confidence."},
+       {"url": "https://www.ibtimes.com/ey-survey-ai-agent-incidents-shutdown-capabilities-3810479", "domain": "ibtimes.com", "date": "2026-12-04", "quote": "The adoption is actually moving faster than the confidence,"},
+       {"url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator", "domain": "ey.com", "date": "2026-12-03", "quote": "65% say they can immediately halt an agent or revoke its access"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both statements of the gap come from EY people (the ey.com article and Joe Depa quoted by ibtimes.com), so the two sites carry one source's view. The figures are self-reported (prnewswire.com: \"Results are self-reported and unweighted, and comparisons between groups show associations, not evidence of cause.\"), and leaders disagree on stopping power: ibtimes.com reports \"Yet only 46% of CEOs said their organizations could immediately stop an AI agent\"."},
+     "mechanism_type": "governance and controls",
+     "stop": null},
+    {"n": 3,
+     "question": "Why have the controls not kept pace with the authority given to agents?",
+     "answer": "EY's own commentary says existing oversight was built for slower, more predictable technology, and that trust comes from controls working together, not one at a time. Its release shows oversight exists but is applied unevenly: 62% say human judgment covers most agents, but only 23% apply it to every agent.",
+     "evidence": [
+       {"url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator", "domain": "ey.com", "date": "2026-12-03", "quote": "Traditional oversight processes were designed for slower, more predictable technology,"},
+       {"url": "https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator", "domain": "ey.com", "date": "2026-12-03", "quote": "It exposes the gap between accelerating AI capabilities and existing organizational norms and controls."},
+       {"url": "https://www.prnewswire.com/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957206.html", "domain": "prnewswire.com", "date": "2026-12-03", "quote": "but only 23% apply it consistently to every agent."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Only the ey.com commentary gives a reason, and it is EY's reading rather than a survey finding. The release does not state a cause, and EY says the link between controls and outcomes \"may run both ways\" (ey.com: \"the causation may run both ways\"). Scope searched: the four readable pages; the Axios article (HTTP 403) and the EY report PDF (no text extracted) were not read."},
+     "mechanism_type": "governance and controls",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "EY's survey shows agents already hold material authority in many organisations, nearly all reported an issue or near miss needing intervention, and only 6% have monitoring, detection and recovery connected across most or all agents. EY's own explanation is that oversight was built for slower, more predictable technology and is applied unevenly, but that is EY's reading, the data are self-reported, and the link between controls and savings is an association only.",
+    "open_question": "If most organisations can already halt an agent but only 6% have their controls working together, what does it take to connect the controls they already have?"
+  }
+}

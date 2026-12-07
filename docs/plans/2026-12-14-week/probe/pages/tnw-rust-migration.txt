@@ -1,0 +1,108 @@
+Claude rewrote the API that serves Claude. Checking its work was harder
+ Skip to content
+ Toggle Navigation
+ News
+ Events
+ TNW Conference
+ All Events
+ Newsletters
+ Advertise with us
+ Jobs
+ Contact
+ News
+ News
+ News
+ News
+ Latest
+ Deep tech
+ Sustainability
+ Ecosystems
+ Data and security
+ Fintech and ecommerce
+ Future of work
+ More
+ Startups and technology
+ Investors and funding
+ Government and policy
+ Corporates and innovation
+ Anthropic
+ Claude rewrote the API that serves Claude. Checking its work was harder
+ Anthropic says Claude wrote the first version in a week, but proving it matched the old system took months.
+ November 25, 2026 - 6:04 pm GMT
+ Add as a preferred source
+ Read more TNW news
+ Credit: gguy / Shutterstock
+ Anthropic has moved its Messages API from Python to Rust with Claude agents writing and fixing much of the code. Its tests could not be trusted, so it compared the two versions on live traffic, and says the new API uses about 70% less CPU per request.
+Anthropic has moved the main API behind Claude from Python to Rust, with Claude agents doing much of the work, the company said on Wednesday. It switched public traffic over in September without taking offline a service that has suffered outages this year.
+The Messages API is how customers and Anthropic’s own apps, such as Claude Code, reach Claude. Anthropic added message threads to it this month to cut delays in long agent sessions.
+Anthropic says the API’s traffic grew about 1,800-fold from early 2024 to this autumn. Over that time, it has signed huge compute deals, including with Google and Broadcom. Python, meanwhile, was adding overhead at every step.
+Claude wrote a first version of the core code in about a week. Checking it took months. The new code passed about 98% of its tests in April, but only about a quarter of real requests matched the old system.
+Part of the problem was the tests themselves. Claude had helped port them, and an audit found more than 100 checks that had been weakened.
+So Anthropic used live traffic as the test. It ran requests through both versions and compared each step, without reading customers’ text. Claude agents then fixed each difference, with engineers reviewing every fix.
+Engineers still had to catch shortcuts. In one case, an agent made the outputs match by copying a missing tool description into files, which an engineer rejected as throwaway code.
+The new API uses about 70% less computing power per request and over 80% less memory, Anthropic says. The median wait for the first part of a reply fell about 20% for Claude Code users.
+Anthropic has said Claude now writes more than 80% of the code it merges. The company argues that checking AI-written code, not writing it, is now the bottleneck.
+ Story by
+ Ana Maria Constantin
+ With expertise in digital marketing, product management, and branding &amp; identity, Ana Maria Constantin develops strategies that resonate (show all)
+ With expertise in digital marketing, product management, and branding & identity, Ana Maria Constantin develops strategies that resonate with our target audience in the software/SaaS industry. Collaboration and teamwork are paramount to her, as she loves empowering her colleagues to achieve outstanding results and unlock their full potential.
+ Get the TNW newsletter
+ Get the most important tech news in your inbox each week.
+ Email address
+ Subscribe
+ Website
+ Thanks! Check your inbox to confirm your subscription.
+ By subscribing you agree to our Privacy Statement.
+ Published November 25, 2026 - 6:04 pm UTC
+ Back to top
+ Get more TNW on Google
+ Add as a preferred source
+ Read more TNW news
+ Follow on Google
+ @thenextweb
+ Story by a
+ Ana Maria Constantin
+ Popular articles
+ 1
+ Claude rewrote the API that serves Claude. Checking its work was harder
+ 2
+ Claude can now turn its artifacts into Mac and Windows desktop apps
+ 3
+ Anthropic lets MCP servers ship skills and run background jobs in Claude
+ 4
+ Anthropic’s new Siren test tempts Claude to break out of its sandbox
+ 5
+ OpenAI reportedly hires from the CIA as foreign spies target AI labs
+ Get the TNW newsletter
+ ✕ Close
+ Get the TNW newsletter
+ Get the most important tech news in your inbox each week.
+ Email address
+ Subscribe
+ Website
+ Thanks! Check your inbox to confirm your subscription.
+ By subscribing you agree to our Privacy Statement.
+ Related Articles
+ anthropic
+ Claude rewrote the API that serves Claude. Checking its work was harder
+ anthropic
+ Claude can now turn its artifacts into Mac and Windows desktop apps
+ anthropic
+ Anthropic lets MCP servers ship skills and run background jobs in Claude
+ anthropic
+ Anthropic’s new Siren test tempts Claude to break out of its sandbox
+ data-security
+ OpenAI reportedly hires from the CIA as foreign spies target AI labs
+ The heart of tech
+ More TNW
+ Media
+ Events
+ Newsletters
+ About TNW
+ Advertise with us
+ Terms & Conditions
+ Cookie Statement
+ Privacy Statement
+ Consent Preferences
+ A Tekpon Company
+ Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

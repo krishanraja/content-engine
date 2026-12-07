@@ -1,0 +1,153 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Gilead expand its AI drug discovery deal with Genesis Molecular AI to five targets, with $25 million up front and up to $1.3 billion in milestones?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Gilead add two more targets to its Genesis collaboration?",
+      "answer": "Both companies say the first two years went well enough to extend it. The 2024 contract already gave Gilead an option to nominate more targets for a set per-target fee, and Gilead has now used that route to take the total from three to five.",
+      "evidence": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html",
+          "domain": "globenewswire.com",
+          "date": "2026-12-02",
+          "quote": "Based on collaboration success to date, Gilead will nominate two additional collaboration targets, bringing total to five"
+        },
+        {
+          "url": "https://hlth.com/insights/news/gilead-expands-genesis-molecular-ai-pact-with-up-to-1-3b-in-milestones",
+          "domain": "hlth.com",
+          "date": "2026-12-03",
+          "quote": "The companies attributed the decision to progress achieved during the first two years of joint work."
+        },
+        {
+          "url": "https://www.gilead.com/news-and-press/press-room/press-releases/2024/9/gilead-and-genesis-therapeutics-announce-strategic-collaboration-to-discover-and-develop-novel-therapies",
+          "domain": "gilead.com",
+          "date": "2024-09-10",
+          "quote": "Gilead will have an option to nominate additional targets for a predetermined per-target fee."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The only account of the 'success to date' comes from the two parties to the deal; no source read gives independent results from the first three targets."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Gilead count the first two years as a success?",
+      "answer": "Gilead's head of small molecule drug discovery says Genesis's models performed well at multi-parameter optimisation, meaning tuning a molecule for several properties at once, on targets where traditional approaches often fall short.",
+      "evidence": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html",
+          "domain": "globenewswire.com",
+          "date": "2026-12-02",
+          "quote": "We have been impressed by the performance of Genesis’s models in multi-parameter optimizations across our collaboration targets."
+        },
+        {
+          "url": "https://www.bioxconomy.com/partnering/gilead-goes-back-to-the-start-with-1-3bn-genesis-molecular-ai-partnership",
+          "domain": "bioxconomy.com",
+          "date": "2026-12-04",
+          "quote": "particularly against challenging targets where traditional approaches often fall short"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both sites carry the same company statement; neither gives a figure, a compound or a benchmark showing that performance."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do traditional approaches fall short on these targets?",
+      "answer": "Genesis's founder said in 2024 that many promising protein targets have too little training data for off-the-shelf machine learning. Genesis says its GEMS platform combines AI with physics-based methods to work on such difficult targets.",
+      "evidence": [
+        {
+          "url": "https://www.gilead.com/news-and-press/press-room/press-releases/2024/9/gilead-and-genesis-therapeutics-announce-strategic-collaboration-to-discover-and-develop-novel-therapies",
+          "domain": "gilead.com",
+          "date": "2024-09-10",
+          "quote": "Many promising protein targets have a paucity of relevant training data, which makes it difficult to apply off-the-shelf machine learning methods,"
+        },
+        {
+          "url": "https://www.pharmexec.com/view/genesis-molecular-ai-drug-discovery-collaboration-gilead-sciences",
+          "domain": "pharmexec.com",
+          "date": "2026-12-03",
+          "quote": "“Many promising protein targets have a paucity of relevant training data, which makes it difficult to apply off-the-shelf machine learning methods,”"
+        },
+        {
+          "url": "https://www.bioxconomy.com/partnering/gilead-goes-back-to-the-start-with-1-3bn-genesis-molecular-ai-partnership",
+          "domain": "bioxconomy.com",
+          "date": "2026-12-04",
+          "quote": "which unifies generative and predictive AI with physics-based methods to design and optimize drug molecules, particularly for difficult targets."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "This is Genesis's own description of its method; none of the six pages read tests it against other approaches."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is so little of the money paid up front?",
+      "answer": "Most of the $1.3 billion is milestone money, paid only if the programmes move through development, regulatory review and sales. Genesis gets $25 million now, after $35 million in 2024, plus royalties on any product sold.",
+      "evidence": [
+        {
+          "url": "https://hlth.com/insights/news/gilead-expands-genesis-molecular-ai-pact-with-up-to-1-3b-in-milestones",
+          "domain": "hlth.com",
+          "date": "2026-12-03",
+          "quote": "with comparatively modest initial payments and much larger sums contingent on candidates advancing through development, regulatory review and commercialization."
+        },
+        {
+          "url": "https://fourweekmba.com/ai-gilead-widens-genesis-ai-pact-25m-now-up-to-1-3b-later/",
+          "domain": "fourweekmba.com",
+          "date": "2026-12-02",
+          "quote": "The milestones only pay out if the programmes advance; Genesis did not say how many compounds are in development."
+        },
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html",
+          "domain": "globenewswire.com",
+          "date": "2026-12-02",
+          "quote": "Genesis is eligible to receive up to $1.3 billion in potential preclinical, development, regulatory and commercial milestone payments across all five collaboration targets, including those under the initial agreement"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The $1.3 billion covers all five targets, including the original three, so it is not new money for the two added targets alone."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why can no one outside the deal check the performance Gilead cites?",
+      "answer": "Neither company has named the targets, the disease areas, how many compounds exist or when any might reach clinical testing.",
+      "evidence": [
+        {
+          "url": "https://www.bioxconomy.com/partnering/gilead-goes-back-to-the-start-with-1-3bn-genesis-molecular-ai-partnership",
+          "domain": "bioxconomy.com",
+          "date": "2026-12-04",
+          "quote": "Neither company has disclosed the targets or the therapeutic areas involved."
+        },
+        {
+          "url": "https://hlth.com/insights/news/gilead-expands-genesis-molecular-ai-pact-with-up-to-1-3b-in-milestones",
+          "domain": "hlth.com",
+          "date": "2026-12-03",
+          "quote": "Neither company disclosed the identity of the new targets or a timeline for bringing resulting compounds into clinical testing."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found, within the six readable pages for this story"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Gilead used an option written into the 2024 contract to add two targets, citing Genesis's models at optimising molecules for several properties at once on hard targets with little training data. The cash now is small; the large sum depends on compounds advancing, and the targets, disease areas and compound count are all undisclosed.",
+    "open_question": "What did Genesis's models actually produce on the first three targets that persuaded Gilead to add two more?"
+  }
+}

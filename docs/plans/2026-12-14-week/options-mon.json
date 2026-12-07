@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-14",
+ "series": "follow_the_money",
+ "options": [
+  {
+   "id": "a04e99a9-f0b3-4358-a9a9-25f91f35777d",
+   "rank": 1,
+   "pitch": "Wildcard: When an AI company goes bust, what is worth more, the app or the rights? At Character.AI's bankruptcy auction, reported on 2 December, the winning bid for the whole consumer platform was $24.7 million in cash, announced as over $32 million and still subject to court approval, while a Disney affiliate's $20 million bought a licence to some of its IP and legal claims.",
+   "why_now": "Bloomberg Law, 2 Dec 2026; Dealroom, 4 Dec 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "b957cb54-6ccf-45b0-8dc6-c96015b461d4",
+   "rank": 2,
+   "pitch": "How much of a billion-dollar AI deal is money that actually changes hands today? On 2 December the drug company Gilead expanded its AI deal with Genesis Molecular AI to five targets, with $25 million more up front, $60 million in all since 2024, and the rest paid only if drugs advance.",
+   "why_now": "Genesis Molecular AI release, 2 Dec 2026; HLTH, 3 Dec 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}
