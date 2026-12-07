@@ -398,10 +398,10 @@ class TheOneMakeRoute(unittest.TestCase):
                 carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run, root=fake_root(tmp))
             self.assertIn('is not the slide covers.json records', str(r.exception))
 
-    def test_the_repeat_gate_stops_a_blocked_or_unread_carousel(self):
+    def test_the_repeat_gate_stops_a_blocked_carousel_and_flags_an_unread_one(self):
         # Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
         # correction traced to his own words; everything else is flagged, never stopped.
-        for code, said in ((1, 'the repeat gate stopped it'), (2, 'could not read the repeat list')):
+        for code, said in ((1, 'the repeat gate stopped it'), (2, 'the repeat gate did not run')):
             with tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp) / 'out'
                 run, _ = fake_run(out)
@@ -409,6 +409,12 @@ class TheOneMakeRoute(unittest.TestCase):
                     carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
                                        root=fake_root(tmp), gate=lambda piece, slides, o, c=code: (c, o / 'repeat-gate.json'))
                 self.assertIn(said, str(r.exception))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            run, _ = fake_run(out)
+            rec = carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
+                                     root=fake_root(tmp), gate=lambda piece, slides, o: (3, o / 'repeat-gate.json'))
+            self.assertTrue(rec['passed'], 'an unread repeat list is flagged, never a stop')
 
     def test_the_make_route_runs_the_real_repeat_gate_by_default(self):
         import inspect

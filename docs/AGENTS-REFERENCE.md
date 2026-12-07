@@ -415,7 +415,7 @@ its maker runs `python3 scripts/repeat_gate.py --format <maker> --venture
 publication --piece <id> --files <the files> --receipt <folder>/repeat-gate.json`.
 It reads the latest whole week of taste-engine's `taste_repeat_checks` (the
 corrections he gave twice or more; live from `GET /api/repeat-gate`, else the
-`repeats` section of `config/rejection-floor.json`, else exit 2, never a pass),
+`repeats` section of `config/rejection-floor.json`, else not checked: exit 3 and a flag on the hand-off, never a stop and never a pass of any correction),
 runs each correction's deterministic checks (`config/repeat-checks.json`,
 measures in `scripts/repeat_checks.py`), and writes a receipt bound to each
 file's sha256. A fail for a correction traced to his words (`linked_by`

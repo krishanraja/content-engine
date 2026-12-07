@@ -127,8 +127,12 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
     code, receipt = gate(piece, slides, out)
     if code == 1:
         raise Refused(f'the repeat gate stopped it (a correction Krish gave twice or more, traced to his words): {receipt}')
-    if code != 0:
-        raise Refused(f'the repeat gate could not read the repeat list, so nothing passes: {receipt}')
+    if code == 3:
+        # Ruling (Krish, 2026-12-07): only a failed deterministic check traced to his words stops an asset; an unread
+        # repeat list is a flag on the hand-off, said here and kept on the receipt.
+        print(f'carousel: not checked against his repeated corrections (the list could not be read); flagged: {receipt}')
+    elif code != 0:
+        raise Refused(f'the repeat gate did not run: {receipt}')
     return rec
 
 

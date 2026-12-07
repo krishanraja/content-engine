@@ -3,7 +3,7 @@
 Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced
 to his own words; everything else is flagged, never stopped.
 
-Its three outcomes (blocked, flagged, judged), the order the rows are read in (live, the floor's copy, else exit 2),
+Its three outcomes (blocked, flagged, judged), the order the rows are read in (live, the floor's copy, else not checked and flagged),
 the receipt bound to each asset's sha256, and every hand-off refusing a blocked or missing receipt: the carousel's
 manifest draft, the post-pack cover step, the thumbnail verdict, ve readiness, the meme's delivery and the edition check.
 Synthetic pictures drawn here, a stand-in for the engine's route; nothing reaches the network.
@@ -137,7 +137,7 @@ class TheThreeOutcomes(Cards):
 
 
 class TheRowsAndTheReceipt(Cards):
-    def test_live_first_then_the_floors_copy_then_exit_2(self):
+    def test_live_first_then_the_floors_copy_then_not_checked(self):
         floor = self.dir / 'floor-with-repeats.json'
         floor.write_text(json.dumps({'repeats': {'week_start': '2026-11-30', 'rows': [row('graphics.clarity')]}}))
         code, receipt, _, said = self.gate('blurred', [], fetch=down, floor=floor)
@@ -145,11 +145,14 @@ class TheRowsAndTheReceipt(Cards):
         self.assertIn('the live list was not reachable', said)
         self.assertIn('not logged', said, 'a failed log is said, and never fails the hand-off')
         code, receipt, _, said = self.gate('clean', [], fetch=down)
-        self.assertEqual(code, 2)
-        self.assertFalse(receipt['passed'])
-        self.assertIn('NOT RUN', said)
-        problems, _ = repeat_gate.handoff_problems(receipt, [hashlib.sha256(self.cards['clean'].read_bytes()).hexdigest()])
-        self.assertTrue(problems, 'an unread list hands nothing off')
+        # Ruling (Krish, 2026-12-07): an unread list is flagged, never a stop and never a pass of any correction.
+        self.assertEqual(code, 3)
+        self.assertTrue(receipt['unread'])
+        self.assertEqual((receipt['slugs'], receipt['blocked']), ([], []))
+        self.assertIn('NOT CHECKED', said)
+        problems, flags = repeat_gate.handoff_problems(receipt, [hashlib.sha256(self.cards['clean'].read_bytes()).hexdigest()])
+        self.assertEqual(problems, [], 'an unread list never stops the hand-off')
+        self.assertTrue(any('not checked against his repeated corrections' in f for f in flags), 'it is shown as a flag')
 
     def test_the_receipt_binds_each_assets_sha256(self):
         code, receipt, _, _ = self.gate('clean', [row('graphics.clarity')])

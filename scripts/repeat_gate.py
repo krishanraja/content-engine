@@ -25,7 +25,9 @@ For each repeated correction that applies to the format (config/repeat-checks.js
 
 A correction with no entry in the map is still checked, by the critic or as a flag. The rows are read live from the
 engine (GET /api/repeat-gate); when that is unreachable, from the `repeats` section of config/rejection-floor.json if it
-has one; else the gate exits 2 and writes a receipt that passes nothing (an unread list is never a pass). Each run's
+has one; else the asset was not checked against them, and the gate says so: exit 3 and a receipt that hands it off
+with that as a flag, never as a pass of any correction (the ruling above: only a failed deterministic check traced to
+his words stops an asset; an unread list is flagged). Each run's
 rows are posted to POST /api/repeat-gate when it is reachable; a failed post never fails the hand-off, and the gate
 says so.
 
@@ -463,7 +465,7 @@ def self_test() -> int:
         problems, _ = handoff_problems(gate('blurred', [row('graphics.clarity')]), [], need=False)
         expect('a blocked receipt refuses whatever the date', len(problems), 1)
 
-        # The rows: live, else the floor's copy, else exit 2.
+        # The rows: live, else the floor's copy, else not checked (flagged, exit 3).
         def down(*_a, **_k):
             raise OSError('unreachable')
         floor = tmp / 'floor.json'
@@ -488,7 +490,7 @@ def self_test() -> int:
             print('  ' + f)
         return 1
     print('repeat gate self-test: every check failed a faulty synthetic card and passed a clean one; blocked, flagged, '
-          'judged, unmapped, hash binding, hand-off and the live, floor and exit 2 order all held')
+          'judged, unmapped, hash binding, hand-off and the live, floor and not-checked order all held')
     return 0
 
 
@@ -534,11 +536,15 @@ def main(argv=None, *, fetch=None, floor_path: Path = FLOOR, out=print) -> int:
         receipt = {'schema': SCHEMA, 'made_by': 'repeat_gate', 'venture': venture, 'piece': a.piece, 'format': a.format,
                    'ran_at': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'source': None,
                    'assets': [{'file': Path(f).name, 'sha256': repeat_checks.sha256_file(f)} for f in a.files],
-                   'slugs': [], 'blocked': [], 'flags': [], 'passed': False, 'error': str(error)}
+                   'slugs': [], 'blocked': [],
+                   'flags': [f'not checked against his repeated corrections: {error}'],
+                   'passed': True, 'unread': True, 'error': str(error)}
         Path(a.receipt).parent.mkdir(parents=True, exist_ok=True)
         Path(a.receipt).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
-        out(f'repeat gate: NOT RUN: {error}. Nothing passes until the list is read (exit 2).')
-        return 2
+        # Ruling (Krish, 2026-12-07): only a failed deterministic check traced to his words stops an asset; an unread
+        # list is flagged on the hand-off, never a stop and never a pass of any correction.
+        out(f'repeat gate: NOT CHECKED: {error}. The asset hands off with this as a flag; no correction was checked (exit 3).')
+        return 3
     if why:
         out(f'repeat gate: the live list was not reachable ({why}); read the floor\'s copy of week {week}')
     receipt = run_gate(a.format, venture, a.piece, a.files, rows, cfg=cfg, layout=read(a.layout), qc=read(a.qc),
