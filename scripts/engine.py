@@ -27,6 +27,8 @@ the key, it says which of these is the cause.
 
 --sse   for routes that stream (revise): prints only the last data event.
 --full  prints the whole response instead of the first 1,500 characters.
+The HTTP status goes to stderr and the answer alone to stdout, so
+`python3 scripts/engine.py GET /api/idea-queue --full > queue.json` saves valid JSON.
 --budget=USD        required for a paid fact check: the most the run may cost; it is
                     refused when the last run's measured cost (meter_daily) is over it (G2)
 --despite-precheck  run a paid fact check although the free pre-check lists
@@ -292,7 +294,10 @@ def main() -> int:
     if '--sse' in flags:
         events = [line[6:] for line in text.splitlines() if line.startswith('data: ')]
         text = events[-1] if events else text
-    print(status)
+    # The status goes to stderr, so stdout is the answer alone: `> file.json` saves valid JSON. Printed first on
+    # stdout, it made every Sunday ideas run commit a queue.json that began with "200" and failed the copy lint
+    # (content-engine #1091, #1092, #1117; 2026-12-07).
+    print(status, file=sys.stderr)
     print(text if '--full' in flags else text[:1500])
     return 0 if 200 <= status < 300 else 1
 
