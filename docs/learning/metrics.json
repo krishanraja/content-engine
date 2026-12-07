@@ -47,6 +47,36 @@
         "tested": 89,
         "open": 19
       }
+    },
+    {
+      "date": "2026-12-07",
+      "metrics": {
+        "items": 8,
+        "repeats": 0,
+        "repeat_rate": 0.0,
+        "by_stage": {
+          "cut": {
+            "items": 2,
+            "repeats": 0
+          },
+          "session": {
+            "items": 6,
+            "repeats": 0
+          }
+        },
+        "modes": 6,
+        "repeating_modes": 0
+      },
+      "rounds": {
+        "pieces": 0,
+        "mean": null,
+        "one_round": 0
+      },
+      "register": {
+        "guarded": 125,
+        "tested": 89,
+        "open": 19
+      }
     }
   ]
 }
