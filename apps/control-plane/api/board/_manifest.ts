@@ -23,8 +23,11 @@ const BUCKET = 'content-library'
 const MAX_BYTES = 262_144
 
 export interface ManifestAsset { name: string; drive_id: string; sha256: string; order: number; url: string }
+/** One channel's post in a draft, as the week's schedule binds it (contract 1.40.0, _weekSchedule.ts): the sha256 of its
+ *  words and of its title (1.1), the assets it posts by name in order, and its designed cover. Never in the view. */
+export interface DraftPost { words_sha256: string; title_sha256: string | null; assets: string[]; cover: { asset: string; sha256: string; cover_offset_ms: number | null } | null }
 /** A piece's draft manifest as the board reads it. */
-export interface Draft { piece_id: string; sha256: string; qa: string; assets: ManifestAsset[]; channels: string[] }
+export interface Draft { piece_id: string; sha256: string; qa: string; assets: ManifestAsset[]; channels: string[]; posts?: Record<string, DraftPost> }
 /** The view's `manifest` on a series day (1.8.0). */
 export interface ViewManifest {
   sha256: string
@@ -70,7 +73,17 @@ export function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null {
     .map(a => ({ name: String(a.name), drive_id: String(a.drive_id), sha256: String(a.sha256), order: Number(a.order) || 0, url: driveFileUrl(String(a.drive_id)) }))
     .sort((a, b) => a.order - b.order)
   const qa = isObj(d.qa) && typeof d.qa.state === 'string' ? d.qa.state : 'unknown'
-  return { piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa, assets, channels: isObj(d.channels) ? Object.keys(d.channels) : [] }
+  // Each channel's post (1.40.0): its words and title by sha256, never the words themselves, so the week's schedule binds
+  // exactly the caption his Approve for publish covered. A channel whose words are missing has no post here.
+  const posts: Record<string, DraftPost> = {}
+  for (const [ch, e] of Object.entries(isObj(d.channels) ? d.channels : {})) {
+    if (!isObj(e) || typeof e.words !== 'string' || !e.words.trim()) continue
+    const cover = isObj(e.cover) && typeof e.cover.asset === 'string' && typeof e.cover.sha256 === 'string' && SHA.test(e.cover.sha256)
+      ? { asset: e.cover.asset, sha256: e.cover.sha256, cover_offset_ms: Number.isSafeInteger(e.cover.cover_offset_ms) ? Number(e.cover.cover_offset_ms) : null } : null
+    posts[ch] = { words_sha256: sha256(e.words), title_sha256: typeof e.title === 'string' && e.title.trim() ? sha256(e.title) : null,
+      assets: (Array.isArray(e.assets) ? e.assets : []).filter((a): a is string => typeof a === 'string'), cover }
+  }
+  return { piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa, assets, channels: isObj(d.channels) ? Object.keys(d.channels) : [], posts }
 }
 
 /** The week's drafts, by piece id: the newest ready library copy of each piece's draft, its bytes matching the hash the

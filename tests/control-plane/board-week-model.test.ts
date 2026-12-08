@@ -130,7 +130,10 @@ describe('the week model (contract 1.12.0)', () => {
   it('keeps the contract and every rule of the view and the model', () => {
     // 1.39.0 adds the curation mix and each idea's bucket (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
     // business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage).
-    expect(v.contract_version).toBe('1.39.0')
+    // 1.40.0 adds the week's schedule card (_weekSchedule.ts; the Buffer plan Krish approved on 8 Dec 2026), left out of
+    // the model while config/week-schedule.json is off, its default until he rules.
+    expect(v.contract_version).toBe('1.40.0')
+    expect(v.model!.week_schedule).toBeUndefined()
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })), SCHEMA, '$', { open: true })).toEqual([])
     expect(viewProblems(v)).toEqual([])
     expect(modelProblems(v.model!, v.days)).toEqual([])

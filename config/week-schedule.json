@@ -1,0 +1,52 @@
+{
+  "_about": "The week's schedule press, as rows (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts). One card a week lists every made, approved post line for Growth's kept and trial channels, each with its channel, its New York time with its offset, the sha256 of its caption, its files and Growth's one link field, plus the Saturday Note built from Brain Food's format 2 question. One press, Schedule the week, binds the payload_sha256 of the whole set through the existing board press route (picks/week-schedule). Growth's release schedules exactly the signed lines; nothing here sends, schedules or posts. From the Buffer plan of 8 Dec 2026 (plays B1 to B3). OFF until Krish rules: the press as the go-live for the kept channels (decision 3 of that plan) and the channel freeze (decision 20) are his and not yet made, so enabled stays false and the view carries no week_schedule until he says yes and this row is flipped in its own pull request.",
+  "schema": "content-engine-week-schedule-config/1",
+  "enabled": false,
+  "enabled_why": "Off by default: the weekly press as the go-live for Instagram, YouTube and Substack Notes waits on Krish's ruling (Buffer plan, 8 Dec 2026, decision 3), and the kept channels on his decision 20.",
+  "kept_channels": ["instagram", "youtube", "substack-notes"],
+  "trial_channels": {},
+  "trial_why": "A trial channel is {channel: last day, YYYY-MM-DD}; its lines are in the set only for weeks that start on or before that day. Facebook (B5) joins only on Krish's yes: {\"facebook\": \"2026-12-27\"}.",
+  "supply_floor": 2,
+  "slot": {
+    "time": "12:30",
+    "timezone": "America/New_York",
+    "why": "Growth's series slot (apps/control-plane/api/board/_posted.ts OFF_DAY_SLOT); a piece's own meta.offday.slot wins."
+  },
+  "note": {
+    "channel": "substack-notes",
+    "time": "09:30",
+    "timezone": "America/New_York",
+    "text": "This week's question: {question}",
+    "card_title": "This week's question",
+    "card_description": "Three stories, one question. Brain Food, free every Saturday.",
+    "src": "note-{mmdd}",
+    "why": "B3: once Brain Food has sent that Saturday, one Substack Note carries the week's question in the words content-engine wrote it in the format 2 package."
+  },
+  "link": {
+    "base": "https://makeyourmindup.ai/go/subscribe",
+    "from": { "instagram": "ig", "youtube": "yt", "substack-notes": "sn", "facebook": "fb", "linkedin": "li" },
+    "field": { "instagram": "bio", "youtube": "description", "substack-notes": "link_attachment", "facebook": "first_comment", "linkedin": "first_comment" },
+    "src_max": 32,
+    "utm_content_pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+    "why": "B2: captions stay link-free; Growth adds exactly one counted link in the field that clicks. Instagram cannot carry a clickable link, so its line points at the bio (or the ManyChat keyword line once armed) and carries no url."
+  },
+  "board": {
+    "press_doc": "week-schedule",
+    "press_kind": "schedule_week",
+    "label": "Schedule the week",
+    "label_changed": "Schedule the week again",
+    "quiet_label": "Not this week",
+    "reasons": [
+      { "value": "wrong_post", "label": "wrong post" },
+      { "value": "wrong_time", "label": "wrong time" },
+      { "value": "hold_channel", "label": "hold a channel" }
+    ],
+    "title": "Schedule this week: {n} posts on {channels}, {from} to {to}.",
+    "sub": "Every caption, file, time and link is below. Nothing else will post.",
+    "receipt": "Scheduled {n} of {n}. Buffer ids are on each card.",
+    "gate_line": "Held: Brain Food has not sent this Saturday, so no social post promises it.",
+    "supply_line": "Only {k} approved {posts} for {channel} this week.",
+    "waiting_line": "{n} posts are waiting. Nothing has posted on {channels} for {d} days.",
+    "note_hold_line": "Saturday Note held: Brain Food has not sent yet."
+  }
+}

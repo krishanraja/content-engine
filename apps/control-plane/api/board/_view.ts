@@ -31,6 +31,7 @@ import { dayManifest, readDrafts, type Draft, type ViewManifest } from './_manif
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
 import { carriedItems, channelWord, dayLabel, dayOptions, liveOn, readItems, readItemsIn, type GrowthPost, type OffdayItem } from './_offdayItems.js'
 import { ideaStage, lateLine, lateOn, postedStage, truthProblems } from './_stage.js'
+import type { ScheduleConfig } from './_growthPlacement.js'
 import { modelProblems, offdayHead, offdayKind, recentOutOf, weekModel, weekPrompt, type ModelInputs, type WeekModel } from './_weekModel.js'
 import { makeRoute } from './_makeRoute.js'
 import { PLAN_ROLE, parsePlan, type PlanGot, type ProductionPlan } from './_productionPlan.js'
@@ -397,6 +398,14 @@ export interface ViewInputs {
   drafts?: Record<string, Draft>
   /** Contract 1.35.0: the week's edition as the library holds it (_edition.ts readEdition); left out, Saturday has none. */
   edition?: EditionRead | null
+  /** Contract 1.40.0, the week's schedule's edition-sent gate (_weekSchedule.ts): when Brain Food sent, by Saturday, as
+   *  Growth read it back from Substack. No reader fills it yet (Growth's edition_sent_at is its follow-up), so a view
+   *  holds the schedule: missing evidence is never a pass. */
+  edition_sent?: Record<string, string | null> | null
+  /** Contract 1.40.0: the last post Growth sent on each channel (YYYY-MM-DD), for the schedule's Wednesday line. */
+  last_sent?: Record<string, string> | null
+  /** The schedule's switch and rows (config/week-schedule.json); a test gives its own to see the card switched on. */
+  schedule_config?: ScheduleConfig
   /** Contract 1.9.0: the one place an off-day item's day lives (offday_items, _offdayItems.ts): every item on a day of
    *  the week or offered by its plan, or null when it could not be read (the plan's options then show as they are,
    *  and nothing offers a move). Left out, the plan only. */
@@ -1087,6 +1096,9 @@ export function buildView(i: ViewInputs): WeekView {
   const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
   const built = weekModel(days, { week: i.week, now: i.now, work: workByScope(i.overlay ?? null), today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
+    // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
+    drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,
+    editionSent: i.edition_sent ?? null, lastSent: i.last_sent ?? null, scheduleConfig: i.schedule_config,
     scripts: i.scripts ?? {}, productionPlans: i.productionPlans ?? {}, lockReads: Object.fromEntries(Object.keys(decisions).map(id => {
       const lk = Object.values(i.locks).find(t => t && lockPieceId(t) === id)
       // Signed by its own last line or by his words on the board (signedLocks counts both; 17 Nov: Tue 17 was signed in his

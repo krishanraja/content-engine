@@ -2501,6 +2501,8 @@ Every week's ideas board carries the meme templates (Ruling, Krish, 2026-11-19: 
 - `const PROOF_VERDICTS`
 - `const EDITION_DOC: string`
 - `const EDITION_KIND: string`
+- `const SCHEDULE_DOC: string`
+- `const SCHEDULE_KIND: string`
 - `function editionBody(id: string, body: Record<string, unknown>): boolean`
 - `const MIX_ID`
 - `function mixBody(body: Record<string, unknown>): boolean`
@@ -2715,6 +2717,11 @@ Where a finished off-day post goes and when, as Growth already knows it (Krish, 
 - `function channelWords(p: Placement): string`
 - `function driveId(url: string): string | null`
 - `function bufferUrl(url: string): string`
+- `type ScheduleConfig = typeof weekSchedule`
+- `const SCHEDULE_CONFIG: ScheduleConfig`
+- `function scheduleChannels(week: string, cfg: Pick<ScheduleConfig, 'kept_channels' | 'trial_channels'> = SCHEDULE_CONFIG…`
+- `interface LinkField`
+- `function linkField(channel: string, src: string, utmContent: string, cfg: Pick<ScheduleConfig, 'link'> = SCHEDULE_CONFI…`
 
 ### `apps/control-plane/api/board/_handler.ts`
 
@@ -2813,6 +2820,7 @@ How an off-day post is made, said once for every prompt the board copies out (th
 ### `apps/control-plane/api/board/_manifest.ts`
 
 - `interface ManifestAsset`
+- `interface DraftPost`
 - `interface Draft`
 - `interface ViewManifest`
 - `interface ManifestPress`

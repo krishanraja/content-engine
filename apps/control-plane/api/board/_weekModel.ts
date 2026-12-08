@@ -20,6 +20,9 @@ import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
 import { LIVE_BOARD_URL } from './_liveBoard.js'
 import { ideaCuration } from './_mix.js'
+import { scheduleDays, weekSchedule, type ScheduleInputs, type WeekSchedule } from './_weekSchedule.js'
+import type { ScheduleConfig } from './_growthPlacement.js'
+import type { Draft } from './_manifest.js'
 
 // The week model (contract 1.12.0): the one thing the Publish Board draws.
 //
@@ -235,6 +238,11 @@ export interface WeekModel {
   /** Contract 1.37.0: the whole week's Claude production prompt and every item's own prompt in the order it is due
    *  (weekPrompt), set by _view.ts after withSavedNotes. Null when no item waits on a Claude session. */
   week_prompt?: WeekPrompt | null
+  /** Contract 1.40.0 (_weekSchedule.ts; the Buffer plan Krish approved on 8 Dec 2026, plays B1 to B3): the week's
+   *  schedule card, every made, approved post line for Growth's kept and trial channels and the Saturday Note, the
+   *  payload_sha256 of the set his one press binds, the supply count per kept channel and the edition-sent gate. Absent
+   *  while config/week-schedule.json is off (its default, until Krish rules). */
+  week_schedule?: WeekSchedule
 }
 
 /** What the model reads besides the view's days: the week, today, the week's plan and the pieces' rows. */
@@ -272,6 +280,14 @@ export interface ModelInputs {
   picks?: Array<{ doc_id: string; body: Body; updated_by?: string; revision?: number }>
   /** The look, motion and caption choices of an off-day video post's record (_offdayPiece.ts), from its meta (_view.ts). */
   offdayStyle?: (pieceId: string, meta: unknown) => DayStyle | null
+  /** Contract 1.40.0, the week's schedule (_weekSchedule.ts): each piece's draft manifest by piece id, the week's edition
+   *  draft (its Saturday, sha256 and format 2 question), when Brain Food sent by Saturday as Growth read it back, the last
+   *  post sent on each channel, and the switch's rows (config/week-schedule.json unless a test gives its own). */
+  drafts?: Record<string, Draft>
+  edition?: ScheduleInputs['edition']
+  editionSent?: ScheduleInputs['editionSent']
+  lastSent?: ScheduleInputs['lastSent']
+  scheduleConfig?: ScheduleConfig
 }
 
 /** The address of the live board on a week and day: where his typed approval was given. */
@@ -1498,6 +1514,9 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
       md.line = dayLine(md)
     }
   }
+  // The week's schedule card (1.40.0): null, and so left out, while its switch is off.
+  const schedule = weekSchedule({ week: m.week, today: m.today, days: scheduleDays(days), drafts: m.drafts ?? {}, pieces: m.pieces, edition: m.edition ?? null,
+    editionSent: m.editionSent ?? null, lastSent: m.lastSent ?? null, picks: m.picks ?? [] }, m.scheduleConfig)
   return {
     version: 1,
     kinds: [...OFFDAY_KINDS.map(k => ({ key: k.key, label: k.label })), { key: PIECE_KIND.key, label: PIECE_KIND.label }, { key: EDITION_ITEM_KIND, label: EDITION_ITEM_LABEL }],
@@ -1506,6 +1525,7 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
     days: out,
     ideas: waiting,
     repeats,
+    ...(schedule ? { week_schedule: schedule } : {}),
   }
 }
 const shiftDays = (ymd: string, n: number): string => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10)
