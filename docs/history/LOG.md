@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-08
+
+- reconciled at `7a6d43d`: NOW.md re-stamped from `4886c88` (10 non-steward commits: the rejection floor, PR #1121; the engine.py stderr fix, PR #1122; the repeat gate and its unread-list fix, PR #1123; the failure loop's week to 2026-12-07, #1120; two closeout folds). The NOW.md audit passed and no closeout note was left to fold. The 2026-12-07 "What changed recently" bullet, a list of files, was rewritten as the why in the commit's own words, and a bullet for PR #1122 was added. No other document was changed.
+
 ## 2026-12-07
 
 - reconciled at `4886c88`: NOW.md re-stamped from `4a0401d` (6 non-steward commits: two Sunday ideas runs for the week of 2026-12-14 and the rejection floor commit from the same run, all under `docs/plans/2026-12-14-week/`; the flat dev\<repo> layout, PR #1118, whose closeout note had already folded; no note was left to fold). The NOW.md audit flagged `where_too_many` (9 counted bullets, limit 8, with the 6 Dec layout bullet still exempt as fresh). Two pairs of bullets that described one thing were merged, with no claim dropped: the 4 Dec `read_ai_trends` route bullet went into the touch.py and plan-week gather bullet, which already pointed at it as "the first bullet above" though it was third; the 4 Dec clone gate consumer bullet went into the voice-fleet V03 and V02 bullet, which already names `scripts/velib/clone_gate.py`. The curation mix bullet's "the second bullet above" now says "the mandate bullet above". The operator token's variable name was replaced by a description, since `never_publish` lists it. The `scripts/covers/proof.py` `browser.request` defect in "What changed recently" was checked and is still present at line 33. The stale stamps the digest lists were not bumped, because their bodies were not checked in this run.

@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-07
-head: 4886c88
+as_of: 2026-12-08
+head: 7a6d43d
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,7 +32,7 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-07)
+## Where it is right now (as of 2026-12-08)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
@@ -47,7 +47,8 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
-- 2026-12-07 migration 20270101090400_repeat_checks.sql (taste_repeat_checks, repeat_gate_runs), the operator route apps/control-plane/api/repeat-gate, measures in scripts/repeat_checks.py, config in config/repeat-checks.json, receipts read at each hand-off, judge_assets reports repeat_checks outside the score, guard corrections-repeated-to-krish, verify:quick runs the gate's --check.
+- 2026-12-07 The repeat gate (`scripts/repeat_gate.py`, PR #1123): "Twelve corrections he had given twice or more reached him again this week, ten of them on Make Your Mind Up." Every hand-off now refuses a stopped receipt; an unread repeat list is flagged, never stopped (Ruling, Krish, 2026-12-07).
+- 2026-12-07 `scripts/engine.py` sends the HTTP status to stderr (PR #1122): the saved idea queue began with "200", the copy lint refused it, and every Sunday ideas pull request sat red (#1038, #1091, #1092, #1117).
 Older lines: `docs/history/2026-12-07-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
