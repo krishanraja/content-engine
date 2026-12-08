@@ -1,4 +1,4 @@
-<!-- krish-repo-context:start brain=aabfeac6c45f sha=b88d7e84da4b -->
+<!-- krish-repo-context:start brain=848375e34d49 sha=bbc50392c82b -->
 # content-engine: operating context
 
 Generated from the central ai-harness brain. This is a route inventory, not a certification of current architecture. Read the section for the work at hand; repository-owned sources establish current facts. The nightly publisher rechecks source paths and named commands. This file grants no product action or spending authority.
@@ -52,6 +52,7 @@ Run only within existing authority. Check inputs, the owning stage, and the down
 - Locate the authoritative sources, stage owner and verification route for the work. Verify the downstream result actually consumed, and diagnose the owning layer when a failure repeats. [administration.verify-owning-system@1; family]
 - Preserve an experiment's conditions, observed outcome and uncertainty. An unsuccessful trial is evidence for that setting; it does not automatically prohibit a tactic, audience or another repository's work. [administration.experimental-learning@1; family]
 - Record verified outcomes and corrections with source identity and scope. Keep observations, assistant claims and inferred preferences separate from accepted requirements. An observation cannot approve itself or expand operating authority. [administration.evidence-and-acceptance@1; family]
+- In workflow `production` only: Subject cut-outs in production use RobustVideoMatting as the matting engine, run locally at no cost as a separate external tool invoked by the pipeline. Its GPL-licensed source is never copied, vendored or adapted into this repository. Applies when: Applies to subject cut-out or matting steps in the production pipeline of this repository only.; The engine stays a separately installed tool called across a process boundary, not a bundled library.. Uncertainty: The ruling line was written into the commit by the assistant to record the owner's tool choice, so its exact wording is a paraphrase of the owner decision rather than the owner's own words.; It is not recorded whether a later quality or speed problem would reopen the engine choice or only the integration.. [accepted.review.0e6505a06648dc1fb392@1; workflow:production]
 
 ## Learning and decisions
 
