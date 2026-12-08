@@ -74,6 +74,9 @@ export interface EditionDraft {
   pieces: Array<{ day: string; label: string; title: string }>
   news: { items: number; topics: string[] }
   sources: Array<{ label: string; href: string }>
+  /** Format 2's one question of the week (the thread section's question, word for word), or null when the draft has none.
+   *  The week's schedule builds the Saturday Note from it (contract 1.40.0, _weekSchedule.ts); not in the view's edition. */
+  question: string | null
 }
 /** What readEdition found: the draft, its exact bytes, and the preview filed beside it (or null). */
 export interface EditionRead { draft: EditionDraft; bytes: Uint8Array; preview: { object_key: string; sha256: string } | null }
@@ -101,6 +104,7 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
     return (Array.isArray(v) ? v : []).filter(isObj)
   }
   const cited = [...listOf('thread', 'evidence'), ...listOf('numbers', 'items'), ...items]
+  const asked = sections.find(s => s.kind === 'thread')?.question
   return {
     edition_date: date, sha256: sha256(bytes), subject: d.subject, preview_text: d.preview_text,
     checks: { voice: 'pass', kill_list: 'pass', sources: 'pass', words: checks.words },
@@ -108,6 +112,7 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
     pieces, news: { items: items.length, topics: groups.map(g => text(g.topic)).filter(Boolean) },
     sources: cited.filter(i => typeof i.source_url === 'string' && /^https:\/\//.test(i.source_url))
       .map(i => ({ label: text(i.source_name) || 'Source', href: String(i.source_url) })),
+    question: typeof asked === 'string' && asked.trim() ? asked.trim() : null,
   }
 }
 

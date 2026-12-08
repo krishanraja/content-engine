@@ -7,6 +7,8 @@
 // subscribe-route.json is). This file only maps a board kind to one of Growth's lanes; it holds no channel or time of
 // its own. The Publish prompt carries the answer so a session never asks him, and never stops for want of one.
 import mix from '../../../../vendor/makeyourmindup/mix.json' with { type: 'json' }
+import weekSchedule from '../../../../config/week-schedule.json' with { type: 'json' }
+import subscribeLinks from '../../../../config/subscribe-links.json' with { type: 'json' }
 
 export type PlacementKind = 'supporting' | 'voiceover' | 'explainer' | 'good_news' | 'meme'
 
@@ -24,7 +26,8 @@ const LANE_OF: Record<PlacementKind, string> = {
   good_news: 'positive_news',
   voiceover: 'positive_news',
 }
-export const CHANNEL_NAME: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X' }
+export const CHANNEL_NAME: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X',
+  'substack-notes': 'Substack Notes', facebook: 'Facebook', linkedin: 'LinkedIn', threads: 'Threads' }
 
 export interface Placement { lane: string; channels: Array<{ channel: string; name: string; format: string }>; times: string[] }
 
@@ -53,4 +56,57 @@ export function driveId(url: string): string | null {
 export function bufferUrl(url: string): string {
   const id = driveId(url)
   return id ? `https://drive.google.com/uc?export=download&id=${id}` : url
+}
+
+// The week's schedule (contract 1.40.0, _weekSchedule.ts; the Buffer plan of 8 Dec 2026, plays B1, B2 and B5): which of
+// Growth's channels a signed week may carry, and the one counted link Growth adds to each post. Both are rows in
+// config/week-schedule.json, which is off until Krish rules (decisions 3 and 20 of that plan); nothing here posts.
+
+/** The week-schedule rows, as the engine reads them. */
+export type ScheduleConfig = typeof weekSchedule
+export const SCHEDULE_CONFIG: ScheduleConfig = weekSchedule
+
+/** The channels a week's signed set may carry: the kept channels, then each trial channel whose last day is on or after
+ *  the week's Monday, in that order. Never a channel the config does not name. */
+export function scheduleChannels(week: string, cfg: Pick<ScheduleConfig, 'kept_channels' | 'trial_channels'> = SCHEDULE_CONFIG): string[] {
+  const trial = Object.entries(cfg.trial_channels as Record<string, unknown>)
+    .filter(([, until]) => typeof until === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(until) && until >= week).map(([c]) => c)
+  return [...new Set([...cfg.kept_channels, ...trial])]
+}
+
+/** Growth's one link field on a post (B2): the field that clicks on the channel and the counted url, or a pointer with no
+ *  url where the channel cannot carry a clickable link (Instagram: the bio). Null when the channel has no field. */
+export interface LinkField { field: string; url: string | null }
+export function linkField(channel: string, src: string, utmContent: string, cfg: Pick<ScheduleConfig, 'link'> = SCHEDULE_CONFIG): LinkField | null {
+  const field = (cfg.link.field as Record<string, string>)[channel]
+  const from = (cfg.link.from as Record<string, string>)[channel]
+  if (!field || !from) return null
+  if (field === 'bio') return { field, url: null }
+  if (!src || src.length > cfg.link.src_max || !/^[a-z0-9][a-z0-9_-]*$/.test(src)) return null
+  if (!new RegExp(cfg.link.utm_content_pattern).test(utmContent)) return null
+  const q = new URLSearchParams({ from, src, utm_content: utmContent })
+  return { field, url: `${cfg.link.base}?${q.toString()}` }
+}
+
+// The counted route and Growth's keyword mark (config/subscribe-links.json counted_route; the Buffer plan of 8 Dec 2026,
+// play B2, and ManyChat play M1): captions stay link-free and Growth adds the one counted link in the field that clicks;
+// when Growth marks a post cta: keyword, its Instagram or Facebook caption ends on Growth's armed line, word for word.
+// Growth applies both (its subscribe gate reads specs/keywords.json); the Publish prompt says them, so a fallback
+// session in a growth-makeyourmindup checkout applies them the same way.
+
+interface CountedRoute { link_field: Record<string, string>; field_words: Record<string, string>; keyword_channels: string[] }
+const COUNTED = (subscribeLinks as unknown as { counted_route: CountedRoute }).counted_route
+
+/** The channels whose caption ends on Growth's armed keyword line when Growth marks the post cta: keyword. */
+export const KEYWORD_CHANNELS: readonly string[] = [...COUNTED.keyword_channels]
+
+/** Where Growth puts the one counted link on each of these channels, in words: "the first comment on Facebook, the link
+ *  card on Substack Notes". A channel with no field is left out. */
+export function linkFieldWords(channels: string[]): string {
+  const parts = channels.flatMap(c => {
+    const field = COUNTED.link_field[c]
+    const w = field ? COUNTED.field_words[field] : null
+    return w ? [`${w} on ${CHANNEL_NAME[c] ?? c}`] : []
+  })
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0] ?? ''
 }

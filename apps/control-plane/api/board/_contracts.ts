@@ -3,6 +3,8 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import type { VercelRequest } from '@vercel/node'
 import { hasEngineAccess, operatorBearerAllowed } from '../_auth.js'
 import { AUDIO_ID, audioBody } from './_audio.js'
+import { scheduleBody } from './_weekSchedule.js'
+import { SCHEDULE_CONFIG } from './_growthPlacement.js'
 import weeklyEdition from '../../../../config/weekly-edition.json' with { type: 'json' }
 
 export const collections = ['ticks', 'links', 'edits', 'picks', 'queue', 'comments'] as const
@@ -141,6 +143,13 @@ function gateBody(kind: GateKind, body: Record<string, unknown>): boolean {
 // config/weekly-edition.json (board.press_doc, board.press_kind). His press only: a picks document with a kind is his.
 export const EDITION_DOC: string = weeklyEdition.board.press_doc
 export const EDITION_KIND: string = weeklyEdition.board.press_kind
+// His Schedule the week (contract 1.40.0, _weekSchedule.ts; the Buffer plan of 8 Dec 2026, B1): picks/week-schedule,
+// kind schedule_week, the week and the payload_sha256 of the exact set he saw, which the route binds to the set as the
+// view builds it now (checkScheduleBind, 409 schedule_changed); approved false with a reason is Not this week. Both names
+// are rows in config/week-schedule.json (board.press_doc, board.press_kind). His press only: a picks document with a kind
+// is his.
+export const SCHEDULE_DOC: string = SCHEDULE_CONFIG.board.press_doc
+export const SCHEDULE_KIND: string = SCHEDULE_CONFIG.board.press_kind
 export function editionBody(id: string, body: Record<string, unknown>): boolean {
   if (id !== EDITION_DOC || body.kind !== EDITION_KIND || body.day !== weeklyEdition.board.day || 'send' in body) return false
   if (Object.keys(body).some(k => !['kind', 'day', 'edition_date', 'approved', 'edition_sha256', 'at'].includes(k))) return false
@@ -448,6 +457,9 @@ export function validBody(collection: string, id: string, body: unknown): boolea
   if (collection === 'picks' && (CREATIVE_ID.test(id) || body.kind === 'sign_creative')) return creativeBody(id, body)
   // His Approve for send on the week's edition (picks/sat-edition, kind approve_send; contract 1.35.0).
   if (collection === 'picks' && (id === EDITION_DOC || body.kind === EDITION_KIND)) return editionBody(id, body)
+  // His Schedule the week, or Not this week, on the week's schedule (picks/week-schedule, kind schedule_week; contract
+  // 1.40.0, _weekSchedule.ts): the week and the payload_sha256 of the set he signed, or one reason chip.
+  if (collection === 'picks' && (id === SCHEDULE_DOC || body.kind === SCHEDULE_KIND)) return scheduleBody(id, body)
   // His pick of an off-day post's voice or track (picks/audio-<voice|bed>-<item>; contract 1.20.0, _audio.ts).
   if (collection === 'picks' && (AUDIO_ID.test(id) || body.kind === 'audio_pick')) return audioBody(id, body)
   // His swaps on a piece's production plan (picks/plan-<8 hex>, kind plan_swaps, bound to the plan's sha256; contract

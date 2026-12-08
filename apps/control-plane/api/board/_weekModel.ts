@@ -2,7 +2,7 @@ import { SERIES_DAYS, type PostedDay } from './_posted.js'
 import { writeBack } from './_writeBack.js'
 import { corpusLines, corpusOf, type CorpusItem } from './_corpus.js'
 import { whysView, type ModelWhys } from './_whys.js'
-import { bufferUrl, channelWords, placementFor } from './_growthPlacement.js'
+import { CHANNEL_NAME, KEYWORD_CHANNELS, SCHEDULE_CONFIG, bufferUrl, channelWords, linkFieldWords, placementFor, scheduleChannels } from './_growthPlacement.js'
 import { asWritten, backDocId, takenBackAt, wordsBody, wordsDocId } from './_contracts.js'
 import { spokenTitle, type FiledScript, type PieceDecisions } from './_decisions.js'
 import type { MoveSpec, OffdayItem } from './_offdayItems.js'
@@ -20,6 +20,9 @@ import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
 import { LIVE_BOARD_URL } from './_liveBoard.js'
 import { ideaCuration } from './_mix.js'
+import { postLines, scheduleDays, weekSchedule, type ScheduleInputs, type WeekSchedule } from './_weekSchedule.js'
+import type { ScheduleConfig } from './_growthPlacement.js'
+import type { Draft } from './_manifest.js'
 
 // The week model (contract 1.12.0): the one thing the Publish Board draws.
 //
@@ -235,6 +238,11 @@ export interface WeekModel {
   /** Contract 1.37.0: the whole week's Claude production prompt and every item's own prompt in the order it is due
    *  (weekPrompt), set by _view.ts after withSavedNotes. Null when no item waits on a Claude session. */
   week_prompt?: WeekPrompt | null
+  /** Contract 1.40.0 (_weekSchedule.ts; the Buffer plan Krish approved on 8 Dec 2026, plays B1 to B3): the week's
+   *  schedule card, every made, approved post line for Growth's kept and trial channels and the Saturday Note, the
+   *  payload_sha256 of the set his one press binds, the supply count per kept channel and the edition-sent gate. Absent
+   *  while config/week-schedule.json is off (its default, until Krish rules). */
+  week_schedule?: WeekSchedule
 }
 
 /** What the model reads besides the view's days: the week, today, the week's plan and the pieces' rows. */
@@ -272,6 +280,14 @@ export interface ModelInputs {
   picks?: Array<{ doc_id: string; body: Body; updated_by?: string; revision?: number }>
   /** The look, motion and caption choices of an off-day video post's record (_offdayPiece.ts), from its meta (_view.ts). */
   offdayStyle?: (pieceId: string, meta: unknown) => DayStyle | null
+  /** Contract 1.40.0, the week's schedule (_weekSchedule.ts): each piece's draft manifest by piece id, the week's edition
+   *  draft (its Saturday, sha256 and format 2 question), when Brain Food sent by Saturday as Growth read it back, the last
+   *  post sent on each channel, and the switch's rows (config/week-schedule.json unless a test gives its own). */
+  drafts?: Record<string, Draft>
+  edition?: ScheduleInputs['edition']
+  editionSent?: ScheduleInputs['editionSent']
+  lastSent?: ScheduleInputs['lastSent']
+  scheduleConfig?: ScheduleConfig
 }
 
 /** The address of the live board on a week and day: where his typed approval was given. */
@@ -964,24 +980,59 @@ const ASSET_KIND_WORD: Record<string, string> = { cut: 'cut', video: 'video', me
 function publishLines(files: ModelAsset[]): string {
   return files.map((f, i) => `${i + 1}. ${ASSET_KIND_WORD[f.kind] ?? f.kind}: ${f.name}${f.folder ? ` (${f.folder})` : ''} ${bufferUrl(f.url)}${f.slides.length ? ` [${f.slides.length} slides: ${f.slides.map(x => bufferUrl(x.url)).join(' ')}]` : ''}`).join('\n')
 }
-/** The Publish prompt's head: everything a session needs to schedule the post with no question to Krish. The channels and
+/** The channels Growth's weekly release schedules a post on: its lines on the week's Schedule the week card (contract
+ *  1.40.0, _weekSchedule.ts postLines), the same lines the card lists. None while the card's switch is off
+ *  (config/week-schedule.json, until Krish rules), or when the post is not its day's piece with an approved manifest. */
+export function releasedChannels(m: Pick<ModelInputs, 'week' | 'drafts' | 'pieces' | 'scheduleConfig'>, d: Pick<DayView, 'day' | 'date' | 'piece_id' | 'manifest'>, pieceId: string | null): string[] {
+  const cfg = m.scheduleConfig ?? SCHEDULE_CONFIG
+  if (cfg.enabled !== true || !pieceId || !d.piece_id || String(d.piece_id).toLowerCase() !== pieceId.toLowerCase()) return []
+  const day = { day: d.day, date: d.date, piece_id: pieceId.toLowerCase(), manifest: d.manifest ? { sha256: d.manifest.sha256, state: d.manifest.state } : null }
+  return postLines({ drafts: m.drafts ?? {}, pieces: m.pieces }, day, scheduleChannels(m.week, cfg), cfg).map(l => l.channel)
+}
+const channelList = (cs: string[]): string => {
+  const n = cs.map(c => CHANNEL_NAME[c] ?? c)
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0] ?? ''
+}
+/** The Publish prompt's head: everything a session needs to publish the post with no question to Krish. The channels and
  *  the four daily slots are Growth's (vendor/makeyourmindup/mix.json); the captions are the ones content-engine wrote at
  *  make time (scripts/post-pack/channel_captions.py; Ruling, Krish, 2026-11-26), in the account voices (Krish,
- *  2026-11-19: he has never chosen channels, times or captions). */
-function publishHead(kind: string, dateWord: string): string {
+ *  2026-11-19: he has never chosen channels, times or captions).
+ *
+ *  The Buffer plan Krish approved on 8 Dec 2026 (play B1, and what to stop: the hand-pasted Publish prompt skipped the
+ *  subscribe gate, so 0 of the last 100 sends carried a counted link): a channel the week's schedule card carries this
+ *  post on is Growth's release's to schedule, and the session never calls Buffer for it. Any other channel is the
+ *  fallback, run only from a growth-makeyourmindup checkout so Growth's subscribe gate and link fields apply. Captions
+ *  carry no link; Growth adds the one counted link in its field (B2), and when Growth marks the post cta: keyword its
+ *  Instagram or Facebook caption ends on Growth's armed line, word for word (ManyChat play M1). */
+export function publishHead(kind: string, dateWord: string, released: string[] = []): string {
   const p = placementFor(kind)
-  const channels = p ? `${channelWords(p)} (${p.channels.map(c => `${c.name}: ${c.format}`).join('; ')})` : 'the channels of the Make Your Mind Up lane this kind of post belongs to in growth-makeyourmindup mix.json'
+  const rest = p ? p.channels.filter(c => !released.includes(c.channel)) : null
+  const restIds = rest ? rest.map(c => c.channel) : Object.keys(SCHEDULE_CONFIG.link.field).filter(c => c !== 'linkedin')
   const times = p ? p.times.join(', ') : '08:30, 12:30, 17:30, 20:30'
-  return 'This is the Publish step: schedule this one approved, finished post in Buffer, nothing else. Krish pressing this prompt is his approval to schedule exactly the files listed below. '
-    + 'He has never chosen the channels, the time or the captions: Growth already knows them, so nothing here is a question for him, and a missing channel list, time or caption is never a reason to stop. '
-    + `1. Channels: ${channels}: Growth's own placement for this kind of post, Make Your Mind Up's channels only (never Heartside's, fulltime.fm's, yourdoghasnotes' or Krish's LinkedIn). Confirm each with get_account and list_channels. `
+  const ask = 'He has never chosen the channels, the time or the captions: Growth already knows them, so nothing here is a question for him, and a missing channel list, time or caption is never a reason to stop. '
+  const signed = released.length
+    ? `Growth's release schedules it on ${channelList(released)}: those posts are lines of this week's Schedule the week card, and Growth's release (growth-makeyourmindup engine/run/autorelease.py) schedules exactly the lines Krish signs there, at their times, with Growth's one link field. `
+      + `Do not call Buffer for ${channelList(released)} from this session. Check the card lists this post on each of them and say on the board if one is missing; while the card is held or not signed, the post waits there. `
+    : ''
+  if (rest && !rest.length) {
+    return 'This is the Publish step for this one approved, finished post, nothing else. ' + ask + signed
+      + 'Nothing else here is yours to schedule: report on the board that it waits on the week\'s card, and stop.\n\n'
+  }
+  const channels = p ? `${channelWords({ ...p, channels: rest! })} (${rest!.map(c => `${c.name}: ${c.format}`).join('; ')})` : 'the channels of the Make Your Mind Up lane this kind of post belongs to in growth-makeyourmindup mix.json'
+  const keyword = restIds.filter(c => KEYWORD_CHANNELS.includes(c))
+  return (released.length ? 'This is the Publish step for this one approved, finished post, nothing else. ' : 'This is the Publish step: schedule this one approved, finished post in Buffer, nothing else. ')
+    + 'Krish pressing this prompt is his approval to schedule exactly the files listed below. ' + ask + signed
+    + '0. Work from a growth-makeyourmindup checkout: attach krishanraja/growth-makeyourmindup and run from its root, so Growth\'s subscribe gate and its link fields apply to every post. Never schedule it from a content-engine or claude.ai session. '
+    + `1. Channels: ${channels}: Growth's own placement for this kind of post${released.length ? ', less the channels its release schedules' : ''}, Make Your Mind Up's channels only (never Heartside's, fulltime.fm's, yourdoghasnotes' or Krish's LinkedIn). Confirm each with get_account and list_channels. `
     + 'A channel that is not connected, or whose route Growth holds (Buffer TikTok short video is held: social/guides/buffer.md), is skipped and named in your report; it never stops the other channels. '
     + `2. Time: Growth's four daily slots, ${times}, New York time, on the card's day (${dateWord}). For each channel read its scheduled posts for that day from Buffer and take the first slot not taken that is more than 90 minutes away; if none is left, the next day's first. Set dueAt in New York time with its UTC offset. `
     + '3. Captions: use each channel\'s words and title exactly as content-engine wrote them at make time into the piece manifest (scripts/post-pack/channel_captions.py). Only if the card has none, write them now with that step, from the card\'s idea, claim and files only. Instagram and YouTube speak as the publication; X and TikTok are personal: sincere, warm and humble, first person allowed, Krish\'s name never in the text (config/channel-captions.json). '
-    + 'No em dashes, no hashtags, no emojis, no links, never ask for a share, like or follow, and never the tag off.day, off-day or Off day anywhere (Krish, 2026-11-19: never on any post); check each personal caption with check_voice and every caption with the copy lint (config/copy-lint.json). File all of them on the piece with add_piece_material before you schedule. '
+    + `No em dashes, no hashtags, no emojis, no link in the caption: Growth adds the one counted link in its link field${linkFieldWords(restIds) ? ` (${linkFieldWords(restIds)})` : ''}, built by its own route (engine/route.py, specs/subscribe-route.json), never in the words. Never ask for a share, like or follow, and never the tag off.day, off-day or Off day anywhere (Krish, 2026-11-19: never on any post). `
+    + (keyword.length ? `When Growth marks this post cta: keyword (its row in specs/keywords.json), the ${channelList(keyword)} caption ends on Growth's armed line, word for word, with nothing after it; a keyword mark with no armed line holds that channel: skip it and name it in your report. ` : '')
+    + 'Check each personal caption with check_voice and every caption with the copy lint (config/copy-lint.json). File all of them on the piece with add_piece_material before you schedule. '
     + '4. Files: Buffer fetches each file from an https address. The addresses below are Drive download addresses (https://drive.google.com/uc?export=download&id=...), the same form Buffer took for the 18 Nov explainer\'s eight images; use them exactly. '
     + 'Drive\'s share pages are for people, so "there is no public link" is not a blocker. Open each file from its address and check it is the finished one first (the right images in order, the covers and thumbnails); if a file is missing, wrong or unreadable, stop and report blocked naming it; never schedule a different file. A video goes as a video asset, with its designed cover\'s frame as thumbnailOffset. '
-    + '5. Schedule through the Buffer connector: one scheduled post per channel, each with its own caption and its own files attached. Never publish now, and never post a channel outside the list above. '
+    + '5. Schedule through the Buffer connector: one scheduled post per channel, each with its own caption, its own files attached and Growth\'s link in its field. Never publish now, and never post a channel outside the list above. '
     + '6. Read each scheduled post back from Buffer and check its text and every attachment match. 7. Report on the board with the Buffer post ids; Control Centre also reads Buffer every 15 minutes and moves the card to Scheduled by itself. If you cannot schedule it, say exactly why on the board as blocked; never leave the card as it was.\n\n'
 }
 function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
@@ -1042,8 +1093,12 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   const files = made && !missed && !scheduled ? filed : []
   if (files.length) {
     const lineMade = `${where}. Its ${files.length} file${files.length === 1 ? ' is' : 's are'} made and filed. Check each one, then publish: it goes to ${(() => { const pl = placementFor(kind); return pl ? channelWords(pl) : 'its channels' })()} in Growth's next free slot, exactly as listed.`.replace(/\.\./g, '.')
+    // A channel the week's schedule card carries this post on is Growth's release's, never this session's (B1).
+    const released = releasedChannels(m, d, own)
+    const pl = placementFor(kind)
+    const handsOn = !pl || pl.channels.some(c => !released.includes(c.channel))
     const prompt = itemPrompt(m.week, { ...base, line: lineMade }, 'publish', null, null, own ? m.decisions?.[own] ?? null : null, own,
-      `${publishHead(kind, `${DAY_WORD[d.day]} ${d.date}`)}The post: "${base.title}" (${base.kind_label}, ${DAY_WORD[d.day]} ${d.date}, item ${o.doc_id}).\nThe files:\n${publishLines(files)}\n\n`, true)
+      `${publishHead(kind, `${DAY_WORD[d.day]} ${d.date}`, released)}The post: "${base.title}" (${base.kind_label}, ${DAY_WORD[d.day]} ${d.date}, item ${o.doc_id}).\nThe files:\n${publishLines(files)}\n\n`, handsOn)
     return { ...base, line: lineMade, assets: files, next: { ...prompt, label: PUBLISH_LABEL } as ModelAction, decision: false }
   }
   // A post he records himself, its script approved: the next session assumes the take is in the Video Engine Inbox and
@@ -1498,6 +1553,9 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
       md.line = dayLine(md)
     }
   }
+  // The week's schedule card (1.40.0): null, and so left out, while its switch is off.
+  const schedule = weekSchedule({ week: m.week, today: m.today, days: scheduleDays(days), drafts: m.drafts ?? {}, pieces: m.pieces, edition: m.edition ?? null,
+    editionSent: m.editionSent ?? null, lastSent: m.lastSent ?? null, picks: m.picks ?? [] }, m.scheduleConfig)
   return {
     version: 1,
     kinds: [...OFFDAY_KINDS.map(k => ({ key: k.key, label: k.label })), { key: PIECE_KIND.key, label: PIECE_KIND.label }, { key: EDITION_ITEM_KIND, label: EDITION_ITEM_LABEL }],
@@ -1506,6 +1564,7 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
     days: out,
     ideas: waiting,
     repeats,
+    ...(schedule ? { week_schedule: schedule } : {}),
   }
 }
 const shiftDays = (ymd: string, n: number): string => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10)

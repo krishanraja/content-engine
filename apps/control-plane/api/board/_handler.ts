@@ -1,13 +1,15 @@
 import { TAKES_OP, boardNames, pickTakes, takesInOf, unclearLine } from './_takesIn.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { EDITION_DOC, LIVE_ID, actor, growthWriter, collections, hisOnlyRefusal, monday, revision, validBody, validManifest, views, type Manifest, type View } from './_contracts.js'
+import { EDITION_DOC, LIVE_ID, SCHEDULE_DOC, actor, growthWriter, collections, hisOnlyRefusal, monday, revision, validBody, validManifest, views, type Manifest, type View } from './_contracts.js'
 import { PressError, afterPress, preparePress, type PressDeps } from './_presses.js'
 import { readPieces, recordPosted } from './_posted.js'
 import { carryDay } from './_carry.js'
 import { branchSha, readView, readWeekIdeas } from './_view.js'
 import { signMedia } from './_media.js'
 import { ManifestBindError, checkPublishBind } from './_manifest.js'
+import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
+import { SCHEDULE_CONFIG } from './_growthPlacement.js'
 import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionView, readEdition, readHubWeek, readPreview } from './_edition.js'
 import { ShowGateError, checkProofShown } from './_showGate.js'
 import { DRIVE_ID, boardDrive, filesOfPosts } from './_drivePosts.js'
@@ -749,6 +751,19 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         // His Approve for send binds the week's edition as it stands now (1.35.0, _edition.ts).
         if (collection === 'picks' && id === EDITION_DOC) {
           try { await checkEditionBind(db, week, incoming) } catch (e) { if (e instanceof EditionBindError) throw new BoardError(e.status, e.message); throw e }
+        }
+        // His Schedule the week binds the set as the view builds it now (1.40.0, _weekSchedule.ts): the press for the week
+        // the board shows, refused while the gate holds or any line changed under his page. While the switch is off the
+        // card is not on the board, so no write to its document is taken, Not this week included, and the view is not
+        // read (schedule_off).
+        if (collection === 'picks' && id === SCHEDULE_DOC) {
+          if (SCHEDULE_CONFIG.enabled !== true) throw new BoardError(409, 'schedule_off')
+          if (incoming.approved === true) {
+            let current = null
+            try { current = (await readView(db, week, process.env, undefined, undefined, NO_DRIVE)).model?.week_schedule ?? null }
+            catch { throw new BoardError(503, 'board_store_unavailable') }
+            try { checkScheduleBind(incoming, current) } catch (e) { if (e instanceof ScheduleBindError) throw new BoardError(e.status, e.message); throw e }
+          }
         }
         // His Approve proof is refused until the proof carries its show receipt (_showGate.ts, config/ve/show-gate.json).
         if (collection === 'picks' && /-proof(-[0-9a-f]{8})?$/.test(id)) {

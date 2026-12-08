@@ -706,6 +706,36 @@ bucket shares, set by him and versioned, steers every stage. The whole design, t
   read it for one check: from the 7 Dec board a candidate in a bucket at 0 is refused (`story_floor.offbeat_reasons`,
   reason `off_mix`).
 
+## The week's schedule: one press on the real posts (contract 1.40.0, off until Krish rules)
+
+From the Buffer plan Krish approved on 8 Dec 2026 (plays B1 to B3). Off by default: `config/week-schedule.json` has
+`enabled: false`, so the view carries no `model.week_schedule` and the press route refuses any write to
+`picks/week-schedule`, Not this week included, with 409 `schedule_off`. It is switched on in its own pull request, once Krish rules that the weekly press is the go-live for the
+kept channels (that plan's decision 3) and signs the freeze of the rest (decision 20).
+
+- **The lines.** `_weekSchedule.ts` lists every made, approved post line of the week's day pieces for Growth's kept
+  channels (Instagram, YouTube, Substack Notes) and any trial channel still in its trial: one channel's post in the
+  manifest of a piece scheduled on a publishing day, which his Approve for publish binds as it stands now and whose QA
+  has passed (Growth holds every post until it has). Off-day board items (`offday_items`: carousels, memes, voiceovers)
+  carry no manifest here, so they are not in the set or the supply count yet; bringing them in is a follow-up. Each line carries its channel, its New York time with its UTC offset (the piece's own
+  `meta.offday.slot`, else Growth's 12:30), the sha256 of its caption and title (never the words), its files at the
+  address Buffer fetches, its cover, and Growth's one link field (B2: the counted `/go/subscribe` link in the field that
+  clicks; Instagram's is the bio, with no url in the post). Captions stay link-free.
+- **The Saturday Note.** One more line: Brain Food's format 2 question, word for word from the edition's thread section,
+  as "This week's question: ...", on Substack Notes at 09:30 New York with its link card. It holds until that Saturday's
+  edition has sent (`holds_until: edition_sent`).
+- **The press.** `payload_sha256` is the sha256 of the whole set. Schedule the week (`picks/week-schedule`, kind
+  `schedule_week`, `{ week, approved: true, payload_sha256 }`) goes through the existing board press route, which builds
+  the set again and refuses a press bound to anything else (409 `schedule_changed`): an edited caption, file, time or
+  question voids the press. Not this week is the same document with `approved: false` and one reason chip. His press
+  only. Growth's release schedules exactly the signed lines; nothing here sends, schedules or posts.
+- **The gates.** No press until Brain Food sent on the Saturday before the week (`gate`); unknown holds, never passes.
+  No reader fills `edition_sent` yet: Growth's `edition_sent_at`, read back from Substack, is its follow-up, so a
+  switched-on card holds until it arrives. `supply` counts the approved posts per kept channel and says plainly when one
+  has fewer than two; nothing is invented to fill it. From Wednesday an unpressed card says what the silence costs, naming
+  only the kept channels quiet for a day or more, and never sends on its own. The plan's receipt and hold lines are kept
+  in the config for the day Growth reports what it scheduled and held; nothing reads them yet.
+
 ## The view's contract: add freely; never remove or rename a field
 
 Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its shape is
@@ -894,6 +924,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
     Teleprompter try) is set aside before the approval is checked (`asWritten`), so Tue 17's `picks/tue-scripts-words`,
     held, still counts. A `send` written by anyone else is still refused.
 
+- **1.40.0 (8 Dec 2026)** adds **`model.week_schedule`** (`_weekSchedule.ts`; the Buffer plan Krish approved on 8 Dec 2026, B1 to B3), absent while `config/week-schedule.json` is off, its default until he rules: every made, approved post line of the week's day pieces, QA passed, for Growth's kept and trial channels (`lines`: channel, `due_at` with its offset, `caption_sha256`, files, Growth's `link` field), the Saturday Note from Brain Food's format 2 question, the `payload_sha256` of the set his one press, Schedule the week (`picks/week-schedule`, kind `schedule_week`), binds through the board press route (409 `schedule_changed`, `schedule_held`, `schedule_off`), the `supply` count per kept channel and the edition-sent `gate`. See "The week's schedule".
 - **1.39.0 (4 Dec 2026)** adds **`mix`** to the view (`{ version, decided_by, decided_at, rev, shares, sectors, note, stamped }`, or null when it cannot be read): the curation mix the week's options were made under (`meta.week_option.curation_version`), else the version in force; and **`bucket`**, **`bucket_label`** and **`sectors`** to each model idea, from its curation tag (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). "The curation mix" above.
 - **1.38.0 (3 Dec 2026)** adds `credit` ({maker, handle, url}) to a motion style option in `path.style.motion.options` and to its option in the Pick the motion style press (`choose.options`): who a style is credited to when it came from someone else's work. The Creago styles (`renderer: "creago"` in the bank, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry one; the house styles none. A Creago style is `ready: false` ("Coming soon") while its route says `needs_host`, until the Creago home computer is registered.
 - **1.37.0 (1 Dec 2026)** adds `model.week_prompt` (`weekPrompt` in `_weekModel.ts`): the whole week's Claude production prompt (`action`), every item whose next action is its Claude production prompt with that PromptAction itself, in the order it is due (`order`), and what is not a session's to do (`waiting`: his presses, Growth's posting). Null when no item waits on a Claude session.
@@ -1363,7 +1394,14 @@ prompt, and no session could move it on.
   slide, image, cover, thumbnail, caption or note), its folder and its Drive link, so he sees each one beside the button.
 - **The prompt (the fallback, built).** Publish opens a prompt that lists every file and says: check each from its link,
   schedule one post per listed channel through the Buffer connector with each caption verbatim and its files attached, never
-  a different file, never publish now, read each back from Buffer, and report on the board. His pressing it is his approval
+  a different file, never publish now, read each back from Buffer, and report on the board. Since the Buffer plan Krish
+  approved on 8 Dec 2026 (play B1, B2 and what to stop: the hand-pasted prompt skipped Growth's subscribe gate, and 0 of
+  the last 100 sends carried a counted link): a channel the week's schedule card carries the post on (contract 1.40.0,
+  `releasedChannels`, none while that card is off) is Growth's release's, and the prompt says not to call Buffer for it;
+  the rest is run only from a growth-makeyourmindup checkout; captions carry no link, and Growth adds the one counted link
+  in its field (`config/subscribe-links.json` `counted_route`); and when Growth marks the post cta: keyword, its Instagram
+  or Facebook caption ends on Growth's armed line, word for word. With every channel on the card the prompt schedules
+  nothing and keeps the standard wall. Held by `tests/control-plane/publish-prompt.test.ts`. His pressing it is his approval
   for exactly that list, so this one prompt's wall allows scheduling that post and nothing else (`WALLS_SCHEDULE`); every
   other prompt keeps "never post or publish anything". Control Centre reads Buffer every 15 minutes (done-check
   `buffer_sent`) and moves the card to Scheduled by itself.

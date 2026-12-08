@@ -307,7 +307,8 @@ describe('the view\'s mix and tags (contract 1.39.0)', () => {
 
   it('every idea in the pinned week carries its bucket, its label and its sectors, and the view carries the mix key', () => {
     const view = JSON.parse(readFileSync('apps/control-plane/api/board/fixtures/week-2026-11-09.view.json', 'utf8'))
-    expect(view.contract_version).toBe('1.39.0')
+    // 1.40.0 adds the week's schedule (_weekSchedule.ts), absent while its switch is off; the mix stays.
+    expect(view.contract_version).toBe('1.40.0')
     expect('mix' in view).toBe(true)
     expect(view.model.ideas.length).toBeGreaterThan(0)
     for (const i of view.model.ideas) {
@@ -316,7 +317,7 @@ describe('the view\'s mix and tags (contract 1.39.0)', () => {
       expect(Array.isArray(i.sectors)).toBe(true)
     }
     const schema = JSON.parse(readFileSync('apps/control-plane/api/board/view.schema.json', 'utf8'))
-    expect(schema['x-contract-version']).toBe('1.39.0')
+    expect(schema['x-contract-version']).toBe('1.40.0')
     expect(schema.properties.mix['x-since']).toBe('1.39.0')
     expect(Object.keys(schema.$defs.modelIdea.properties)).toEqual(expect.arrayContaining(['bucket', 'bucket_label', 'sectors']))
   })

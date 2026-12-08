@@ -2501,6 +2501,8 @@ Every week's ideas board carries the meme templates (Ruling, Krish, 2026-11-19: 
 - `const PROOF_VERDICTS`
 - `const EDITION_DOC: string`
 - `const EDITION_KIND: string`
+- `const SCHEDULE_DOC: string`
+- `const SCHEDULE_KIND: string`
 - `function editionBody(id: string, body: Record<string, unknown>): boolean`
 - `const MIX_ID`
 - `function mixBody(body: Record<string, unknown>): boolean`
@@ -2715,6 +2717,13 @@ Where a finished off-day post goes and when, as Growth already knows it (Krish, 
 - `function channelWords(p: Placement): string`
 - `function driveId(url: string): string | null`
 - `function bufferUrl(url: string): string`
+- `type ScheduleConfig = typeof weekSchedule`
+- `const SCHEDULE_CONFIG: ScheduleConfig`
+- `function scheduleChannels(week: string, cfg: Pick<ScheduleConfig, 'kept_channels' | 'trial_channels'> = SCHEDULE_CONFIG…`
+- `interface LinkField`
+- `function linkField(channel: string, src: string, utmContent: string, cfg: Pick<ScheduleConfig, 'link'> = SCHEDULE_CONFI…`
+- `const KEYWORD_CHANNELS: readonly string[]`
+- `function linkFieldWords(channels: string[]): string`
 
 ### `apps/control-plane/api/board/_handler.ts`
 
@@ -2813,6 +2822,7 @@ How an off-day post is made, said once for every prompt the board copies out (th
 ### `apps/control-plane/api/board/_manifest.ts`
 
 - `interface ManifestAsset`
+- `interface DraftPost`
 - `interface Draft`
 - `interface ViewManifest`
 - `interface ManifestPress`
@@ -3421,6 +3431,8 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function scriptsPress(week: string, day: string, pieceId: string, title: string, filed: FiledScript[], picks: Array<{ d…`
 - `function scriptsOnCard(m: ModelInputs, d: DayView, it: ModelItem): ModelItem`
 - `function takeBackPress(m: Pick<ModelInputs, 'picks'>, day: string, pieceId: string): PressAction`
+- `function releasedChannels(m: Pick<ModelInputs, 'week' | 'drafts' | 'pieces' | 'scheduleConfig'>, d: Pick<DayView, 'day'…`
+- `function publishHead(kind: string, dateWord: string, released: string[] = []): string`
 - `function recordsItself(kind: string, picks: Array<{ doc_id: string; body: Body; updated_by?: string }>, item: string): …`
 - `interface OffdayScripts`
 - `function offdayScripts(picks: Array<{ doc_id: string; body: Body; updated_by?: string; updated_at?: string }>, raw: Bod…`
@@ -3441,6 +3453,28 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function recentOutOf(m: Pick<ModelInputs, 'week' | 'ideas' | 'plans' | 'pieces'>, _days: DayView[], items: OffdayItem[]…`
 - `function weekModel(days: DayView[], m: ModelInputs): WeekModel`
 - `function modelProblems(model: WeekModel, days: DayView[]): string[]`
+
+### `apps/control-plane/api/board/_weekSchedule.ts`
+
+- `const SCHEDULE_SCHEMA`
+- `interface ScheduleAsset`
+- `interface ScheduleLine`
+- `interface ScheduleSupply`
+- `interface ScheduleGate`
+- `interface WeekSchedule`
+- `interface ScheduleInputs`
+- `const shiftDays = (ymd: string, n: number): string =>`
+- `function localTime(date: string, hhmm: string, timeZone: string): string`
+- `function schedulePayloadSha256(week: string, lines: ScheduleLine[]): string`
+- `function editionGate(date: string, sent: ScheduleInputs['editionSent']): ScheduleGate`
+- `function postLines(i: Pick<ScheduleInputs, 'drafts' | 'pieces'>, d: ScheduleInputs['days'][number], channels: string[],…`
+- `function noteLine(i: Pick<ScheduleInputs, 'edition'>, channels: string[], cfg: ScheduleConfig = SCHEDULE_CONFIG): Sched…`
+- `function weekSchedule(i: ScheduleInputs, cfg: ScheduleConfig = SCHEDULE_CONFIG): WeekSchedule | null`
+- `function scheduleDays(days: Array<{ day: PostedDay; date: string; piece_id: string | null; manifest: { sha256: string; …`
+- `class ScheduleBindError`
+- `function checkScheduleBind(body: Body, current: WeekSchedule | null | undefined, cfg: ScheduleConfig = SCHEDULE_CONFIG)…`
+- `function scheduleBody(id: string, body: Body, cfg: ScheduleConfig = SCHEDULE_CONFIG): boolean`
+- `function reasonOf(body: Body): string | null`
 
 ### `apps/control-plane/api/board/_whys.ts`
 

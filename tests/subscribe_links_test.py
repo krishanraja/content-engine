@@ -65,5 +65,33 @@ class LinksTest(unittest.TestCase):
                 self.assertEqual(sl.spec()['edition'], contract['edition'])
 
 
+    def test_the_contract_names_the_growth_bytes_it_agrees_with(self):
+        # Re-vendoring Growth's subscribe route changes its sha256 in three places in one pull request: here, in
+        # tests/subscribe_route_test.py and in publish_kit.SUBSCRIBE_SPEC_SHA256 (the Buffer plan of 8 Dec 2026, B2).
+        import hashlib
+        import publish_kit
+        contract = sl.config()
+        self.assertRegex(contract['vendored_sha256'], r'^[0-9a-f]{64}$')
+        self.assertEqual(contract['vendored_sha256'], publish_kit.SUBSCRIBE_SPEC_SHA256)
+        if sl.VENDORED.is_file():
+            self.assertEqual(hashlib.sha256(sl.VENDORED.read_bytes()).hexdigest(), contract['vendored_sha256'])
+
+    def test_the_counted_route_is_the_week_schedules_link(self):
+        # One counted link per post, in the field that clicks (B2): the week's schedule card builds it from
+        # config/week-schedule.json, and the two never disagree.
+        route = sl.config()['counted_route']
+        link = json.loads((ROOT / 'config' / 'week-schedule.json').read_text(encoding='utf-8'))['link']
+        self.assertEqual(link['base'], route['page'])
+        self.assertEqual(link['from'], route['from'])
+        self.assertEqual(link['field'], route['link_field'])
+        self.assertEqual(link['src_max'], route['src_max'])
+        self.assertEqual(link['utm_content_pattern'], route['utm_content_pattern'])
+        self.assertTrue(route['page'].startswith('https://makeyourmindup.ai/go/'))
+        # Every field has its words for the Publish prompt, and a keyword channel has a field.
+        self.assertTrue(set(route['link_field'].values()) <= set(route['field_words']))
+        self.assertTrue(set(route['keyword_channels']) <= set(route['link_field']))
+        self.assertEqual(route['keyword_channels'], ['instagram', 'facebook'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -29,5 +29,35 @@
     "profile": "Subscribe: link in bio.",
     "read_the_week": "Read the week: {url}"
   },
-  "krish_click_only": ["linkedin"]
+  "krish_click_only": ["linkedin"],
+  "vendored_sha256": "01f74de9a258897237f8f1ce243f9fbe07b8ff62c42ce5dbf9e4f5dd4153aadb",
+  "vendored_sha256_why": "The sha256 of the Growth bytes this file agrees with (vendor/makeyourmindup/subscribe-route.json, pinned the same in tests/subscribe_route_test.py and scripts/post-pack/publish_kit.py SUBSCRIBE_SPEC_SHA256). Re-vendoring Growth's file changes all three in one pull request; tests/subscribe_links_test.py fails if this one lags.",
+  "counted_route": {
+    "_about": "The one counted link Growth adds to each post (the Buffer plan Krish approved on 8 Dec 2026, play B2; ManyChat play M1). Captions stay link-free: content-engine never writes this link into a caption, and Growth adds exactly one, in the field that clicks on each channel. Growth owns it: growth-makeyourmindup specs/subscribe-route.json takes this shape in its own pull request (link_field, src_of), and then its bytes are re-vendored here with their new sha256. Until then the post links content-engine writes keep the page above. config/week-schedule.json link must equal this block (tests/subscribe_links_test.py).",
+    "page": "https://makeyourmindup.ai/go/subscribe",
+    "from": {
+      "instagram": "ig",
+      "youtube": "yt",
+      "substack-notes": "sn",
+      "facebook": "fb",
+      "linkedin": "li"
+    },
+    "link_field": {
+      "instagram": "bio",
+      "youtube": "description",
+      "substack-notes": "link_attachment",
+      "facebook": "first_comment",
+      "linkedin": "first_comment"
+    },
+    "field_words": {
+      "bio": "the profile bio",
+      "description": "the description's last line",
+      "link_attachment": "the link card",
+      "first_comment": "the first comment"
+    },
+    "src_max": 32,
+    "utm_content_pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+    "keyword_channels": ["instagram", "facebook"],
+    "keyword_rule": "When Growth marks a post cta: keyword (growth-makeyourmindup specs/keywords.json), its Instagram or Facebook caption ends on Growth's armed line, word for word, with nothing after it. A keyword mark with no armed line holds that channel's post; it is never posted without one."
+  }
 }
