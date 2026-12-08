@@ -3450,6 +3450,27 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function weekModel(days: DayView[], m: ModelInputs): WeekModel`
 - `function modelProblems(model: WeekModel, days: DayView[]): string[]`
 
+### `apps/control-plane/api/board/_weekSchedule.ts`
+
+- `const SCHEDULE_SCHEMA`
+- `interface ScheduleAsset`
+- `interface ScheduleLine`
+- `interface ScheduleSupply`
+- `interface ScheduleGate`
+- `interface WeekSchedule`
+- `interface ScheduleInputs`
+- `const shiftDays = (ymd: string, n: number): string =>`
+- `function localTime(date: string, hhmm: string, timeZone: string): string`
+- `function schedulePayloadSha256(week: string, lines: ScheduleLine[]): string`
+- `function editionGate(date: string, sent: ScheduleInputs['editionSent']): ScheduleGate`
+- `function noteLine(i: Pick<ScheduleInputs, 'edition'>, channels: string[], cfg: ScheduleConfig = SCHEDULE_CONFIG): Sched…`
+- `function weekSchedule(i: ScheduleInputs, cfg: ScheduleConfig = SCHEDULE_CONFIG): WeekSchedule | null`
+- `function scheduleDays(days: Array<{ day: PostedDay; date: string; piece_id: string | null; manifest: { sha256: string; …`
+- `class ScheduleBindError`
+- `function checkScheduleBind(body: Body, current: WeekSchedule | null | undefined, cfg: ScheduleConfig = SCHEDULE_CONFIG)…`
+- `function scheduleBody(id: string, body: Body, cfg: ScheduleConfig = SCHEDULE_CONFIG): boolean`
+- `function reasonOf(body: Body): string | null`
+
 ### `apps/control-plane/api/board/_whys.ts`
 
 - `interface WhysProblem`

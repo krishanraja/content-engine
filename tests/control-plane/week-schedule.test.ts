@@ -17,7 +17,8 @@ import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
 // The week's schedule (contract 1.40.0, _weekSchedule.ts; the Buffer plan Krish approved on 8 Dec 2026, plays B1 to B3):
 // one card a week lists every made, approved post line for Growth's kept and trial channels and the Saturday Note, and
 // one press, Schedule the week, binds the payload_sha256 of the set. It is off until he rules, so most tests here give
-// the engine a switched-on copy of config/week-schedule.json. Synthetic pieces, files and words only.
+// the engine a switched-on copy of config/week-schedule.json. The files, captions and question are synthetic; the two
+// piece ids are ones the board fixtures already use, never a person and nothing secret.
 
 type Body = Record<string, any>
 const WEEK = '2026-12-14'
@@ -28,7 +29,7 @@ const WED = '36886e0b-4b32-473b-be72-b0aef31fccef'
 const ON = { ...SCHEDULE_CONFIG, enabled: true } as ScheduleConfig
 const SCHEMA = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')) as Body
 
-const spec = (pieceId: string, words: string) => ({ piece_id: pieceId, qa: { state: 'passed', checked_at: '2026-12-07T07:00:00Z' },
+const spec = (pieceId: string, words: string, qa = 'passed') => ({ piece_id: pieceId, qa: { state: qa, checked_at: '2026-12-07T07:00:00Z' },
   // Checked before the repeat gate's start (8 Dec 2026), so the synthetic draft needs no gate receipt.
   assets: [{ name: 'short_video', drive_id: 'a'.repeat(25), sha256: '1'.repeat(64) }, { name: 'vertical_cover', drive_id: 'b'.repeat(25), sha256: '2'.repeat(64) }],
   channels: {
@@ -38,9 +39,9 @@ const spec = (pieceId: string, words: string) => ({ piece_id: pieceId, qa: { sta
     tiktok: { words, alt_text: null, assets: ['short_video'], cover: { asset: 'vertical_cover', sha256: '2'.repeat(64), cover_offset_ms: 4000 } },
   } })
 /** A draft's exact bytes, as scripts/post-pack/piece_manifest.py draft writes them. */
-function draftOf(pieceId: string, words = 'Synthetic caption.'): Draft {
+function draftOf(pieceId: string, words = 'Synthetic caption.', qa = 'passed'): Draft {
   const code = 'import json,sys; sys.path.insert(0, "scripts/post-pack"); import piece_manifest as pm; sys.stdout.buffer.write(pm.encode(pm.draft(json.loads(sys.argv[1]))))'
-  return parseDraft(execFileSync('python3', ['-c', code, JSON.stringify(spec(pieceId, words))]), pieceId)!
+  return parseDraft(execFileSync('python3', ['-c', code, JSON.stringify(spec(pieceId, words, qa))]), pieceId)!
 }
 const EDITION = { edition_date: SAT, sha256: 'c'.repeat(64), question: 'Who gets paid when AI helps make the work?' }
 const sent = (at: string | null = '2026-12-12T13:00:05Z') => ({ [SAT_BEFORE]: at })
@@ -124,6 +125,21 @@ describe('the lines: every made, approved post on the kept channels, and the Sat
     const other = inputs()
     other.days[1] = { ...other.days[1], manifest: { sha256: 'd'.repeat(64), state: 'approved' } }
     expect(weekSchedule(other, ON)!.lines.some(l => l.day === 'wed')).toBe(false)
+  })
+
+  it('takes no line from an approved manifest whose QA has not passed, and counts none in the supply', () => {
+    // Growth holds every post until QA has passed, even after his Approve (_manifest.ts dayManifest).
+    for (const qa of ['failed', 'held']) {
+      const held = inputs()
+      const d = draftOf(MON, 'Synthetic caption.', qa)
+      expect(d.qa).toBe(qa)
+      held.drafts[MON] = d
+      held.days[0] = { ...held.days[0], manifest: { sha256: d.sha256, state: 'approved' } }
+      held.days = held.days.filter(x => x.day !== 'wed')
+      const s = weekSchedule(held, ON)!
+      expect(s.lines.filter(l => l.kind === 'post')).toEqual([])
+      expect(s.supply.map(x => [x.channel, x.count])).toEqual([['instagram', 0], ['youtube', 0], ['substack-notes', 0]])
+    }
   })
 
   it('takes a piece\'s own slot, and the offset in force on the day (summer time too)', () => {
@@ -253,6 +269,21 @@ describe('the supply count and his one press', () => {
     expect(weekSchedule(inputs({ today: '2026-12-16', editionSent: both }), ON)!.says).toEqual(['7 posts are waiting.'])
   })
 
+  it('says one post in the singular, never names a channel that posted today, and counts one day as a day', () => {
+    // One approved manifest on one kept channel: one post, and no Note (this set carries no question).
+    const one = inputs({ today: '2026-12-16', edition: null, editionSent: sent() })
+    one.days = one.days.filter(d => d.day === 'mon')
+    one.drafts[MON] = { ...one.drafts[MON], posts: { instagram: one.drafts[MON].posts!.instagram } }
+    expect(weekSchedule(one, ON)!.lines).toHaveLength(1)
+    expect(weekSchedule(one, ON)!.says.at(-1)).toBe('1 post is waiting.')
+    expect(weekSchedule({ ...one, lastSent: { instagram: '2026-12-16' } }, ON)!.says.at(-1)).toBe('1 post is waiting.')
+    expect(weekSchedule({ ...one, lastSent: { instagram: '2026-12-15' } }, ON)!.says.at(-1)).toBe('1 post is waiting. Nothing has posted on Instagram for 1 day.')
+    // A channel that posted today is left out; the others are still named, with the shortest of their gaps.
+    const both = { ...sent(), [SAT]: '2026-12-19T13:00:05Z' }
+    const today = weekSchedule(inputs({ today: '2026-12-16', editionSent: both, lastSent: { instagram: '2026-12-16', youtube: '2026-12-10', 'substack-notes': '2026-12-12' } }), ON)!
+    expect(today.says).toEqual(['7 posts are waiting. Nothing has posted on YouTube and Substack Notes for 4 days.'])
+  })
+
   it('keeps the press his: the shape is checked, and no other writer may save it', () => {
     const ok = { kind: 'schedule_week', week: WEEK, approved: true, payload_sha256: 'a'.repeat(64) }
     expect(scheduleBody('week-schedule', ok)).toBe(true)
@@ -314,6 +345,11 @@ describe('the press route', () => {
 
   it('PUT /api/board/<Monday>/picks/week-schedule answers 409 schedule_off while the switch is off, and saves nothing', async () => {
     const r = await put({ kind: 'schedule_week', week: WEEK, approved: true, payload_sha256: 'a'.repeat(64), at: '2026-12-14T09:00:00Z' })
+    expect([r.status, r.out, r.saved]).toEqual([409, { ok: false, error: 'schedule_off' }, false])
+  })
+
+  it('takes no Not this week either while the switch is off: the card is not on the board', async () => {
+    const r = await put({ kind: 'schedule_week', week: WEEK, approved: false, reason: 'wrong_time', at: '2026-12-14T09:00:00Z' })
     expect([r.status, r.out, r.saved]).toEqual([409, { ok: false, error: 'schedule_off' }, false])
   })
 

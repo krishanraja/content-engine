@@ -1,5 +1,5 @@
 {
-  "_about": "The week's schedule press, as rows (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts). One card a week lists every made, approved post line for Growth's kept and trial channels, each with its channel, its New York time with its offset, the sha256 of its caption, its files and Growth's one link field, plus the Saturday Note built from Brain Food's format 2 question. One press, Schedule the week, binds the payload_sha256 of the whole set through the existing board press route (picks/week-schedule). Growth's release schedules exactly the signed lines; nothing here sends, schedules or posts. From the Buffer plan of 8 Dec 2026 (plays B1 to B3). OFF until Krish rules: the press as the go-live for the kept channels (decision 3 of that plan) and the channel freeze (decision 20) are his and not yet made, so enabled stays false and the view carries no week_schedule until he says yes and this row is flipped in its own pull request.",
+  "_about": "The week's schedule press, as rows (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts). One card a week lists every made, approved post line of the week's day pieces (each with its piece manifest, QA passed) for Growth's kept and trial channels; off-day board items carry no manifest and are not in the set yet, each with its channel, its New York time with its offset, the sha256 of its caption, its files and Growth's one link field, plus the Saturday Note built from Brain Food's format 2 question. One press, Schedule the week, binds the payload_sha256 of the whole set through the existing board press route (picks/week-schedule). Growth's release schedules exactly the signed lines; nothing here sends, schedules or posts. From the Buffer plan of 8 Dec 2026 (plays B1 to B3). OFF until Krish rules: the press as the go-live for the kept channels (decision 3 of that plan) and the channel freeze (decision 20) are his and not yet made, so enabled stays false and the view carries no week_schedule until he says yes and this row is flipped in its own pull request.",
   "schema": "content-engine-week-schedule-config/1",
   "enabled": false,
   "enabled_why": "Off by default: the weekly press as the go-live for Instagram, YouTube and Substack Notes waits on Krish's ruling (Buffer plan, 8 Dec 2026, decision 3), and the kept channels on his decision 20.",
@@ -44,9 +44,12 @@
     "title": "Schedule this week: {n} posts on {channels}, {from} to {to}.",
     "sub": "Every caption, file, time and link is below. Nothing else will post.",
     "receipt": "Scheduled {n} of {n}. Buffer ids are on each card.",
+    "hold_line": "{k} held: {reason}, named on each card.",
+    "receipt_why": "The receipt and the hold line are the plan's exact copy, kept here for the day Growth reports what it scheduled and held (Buffer ids, by line); nothing reads them yet.",
     "gate_line": "Held: Brain Food has not sent this Saturday, so no social post promises it.",
     "supply_line": "Only {k} approved {posts} for {channel} this week.",
-    "waiting_line": "{n} posts are waiting. Nothing has posted on {channels} for {d} days.",
+    "waiting_line": "{n} {posts} {are} waiting. Nothing has posted on {channels} for {d} {days}.",
+    "waiting_short": "{n} {posts} {are} waiting.",
     "note_hold_line": "Saturday Note held: Brain Food has not sent yet."
   }
 }

@@ -8,8 +8,10 @@ import type { Draft } from './_manifest.js'
 // The week's schedule (contract 1.40.0): one card a week, one press, Schedule the week (the Buffer plan of 8 Dec 2026,
 // plays B1 to B3, judged and approved with the plan Krish approved that day).
 //
-// It lists every made, approved post line for Growth's kept and trial channels: a channel's post in a piece's manifest
-// whose Approve for publish binds that manifest as it stands now (_manifest.ts dayManifest, state approved). Each line
+// It lists every made, approved post line of the week's day pieces for Growth's kept and trial channels: a channel's post
+// in the manifest of a piece scheduled on a publishing day (_view.ts readDrafts) whose Approve for publish binds that
+// manifest as it stands now (_manifest.ts dayManifest, state approved) and whose QA has passed. Off-day board items
+// (offday_items: carousels, memes, voiceovers) carry no manifest here and are not in the set or the supply count yet. Each line
 // carries its channel, its New York time with its UTC offset, the sha256 of its caption (and title), its files at the
 // address Buffer fetches, and Growth's one link field. The Saturday Note is one more line, built from the week's format 2
 // question (_edition.ts, the thread section), held until Brain Food has sent that Saturday. payload_sha256 is the sha256
@@ -151,8 +153,10 @@ function postLines(i: ScheduleInputs, d: ScheduleInputs['days'][number], channel
   if (!d.piece_id || !d.manifest || d.manifest.state !== 'approved') return []
   const pid = d.piece_id.toLowerCase()
   const draft = i.drafts[pid]
-  // The approved manifest only: a draft that is not the one his press binds is not his approval.
-  if (!draft || draft.sha256 !== d.manifest.sha256 || !draft.posts) return []
+  // The approved manifest only: a draft that is not the one his press binds is not his approval. Its QA must have passed
+  // too: Growth holds every post until QA has passed, even after his Approve (_manifest.ts dayManifest), so a line whose
+  // manifest has not passed QA is neither in the set nor in the supply count.
+  if (!draft || draft.sha256 !== d.manifest.sha256 || draft.qa !== 'passed' || !draft.posts) return []
   const row = i.pieces.find(p => String(p.id).toLowerCase() === pid)
   const own = row && isObj(row.meta) && isObj(row.meta.offday) ? String(row.meta.offday.slot || '') : ''
   const slot = HHMM.test(own) ? own : cfg.slot.time
@@ -251,13 +255,16 @@ export function weekSchedule(i: ScheduleInputs, cfg: ScheduleConfig = SCHEDULE_C
   }
   const declined = his?.body.approved === false
   const reason = declined ? b.reasons.find(r => r.value === reasonOf(his!.body))?.label ?? null : null
-  // From Wednesday, silence is said with what it costs; it never falls back to sending on its own.
+  // From Wednesday, silence is said with what it costs; it never falls back to sending on its own. Only a channel quiet
+  // for a day or more is named (one that posted today is not quiet), and the days are the shortest of their gaps.
   if (!declined && i.today >= shiftDays(i.week, 2)) {
-    const quietOn = channels.filter(c => i.lastSent?.[c])
-    const d = quietOn.length ? Math.min(...quietOn.map(c => Math.round((Date.parse(`${i.today}T00:00:00Z`) - Date.parse(`${i.lastSent![c]}T00:00:00Z`)) / DAY_MS))) : null
-    says.push(d !== null && d >= 0
-      ? fill(b.waiting_line, { n: lines.length, channels: words(quietOn.map(c => CHANNEL_NAME[c] ?? c)), d })
-      : `${lines.length} ${lines.length === 1 ? 'post is' : 'posts are'} waiting.`)
+    const gap = (c: string) => Math.round((Date.parse(`${i.today}T00:00:00Z`) - Date.parse(`${i.lastSent![c]}T00:00:00Z`)) / DAY_MS)
+    const quietOn = channels.filter(c => typeof i.lastSent?.[c] === 'string' && gap(c) >= 1)
+    const d = quietOn.length ? Math.min(...quietOn.map(gap)) : null
+    const n = { n: lines.length, posts: lines.length === 1 ? 'post' : 'posts', are: lines.length === 1 ? 'is' : 'are' }
+    says.push(d !== null
+      ? fill(b.waiting_line, { ...n, channels: words(quietOn.map(c => CHANNEL_NAME[c] ?? c)), d, days: d === 1 ? 'day' : 'days' })
+      : fill(b.waiting_short, n))
   }
   const line = declined ? `Not this week${reason ? `: ${reason}` : ''}. Nothing posts from this card.`
     : yes ? 'The set changed after you signed it, so your press does not cover it. Look again and schedule the week again; nothing posts until you do.'

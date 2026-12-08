@@ -753,15 +753,17 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
           try { await checkEditionBind(db, week, incoming) } catch (e) { if (e instanceof EditionBindError) throw new BoardError(e.status, e.message); throw e }
         }
         // His Schedule the week binds the set as the view builds it now (1.40.0, _weekSchedule.ts): the press for the week
-        // the board shows, refused while the switch is off, the gate holds or any line changed under his page.
-        if (collection === 'picks' && id === SCHEDULE_DOC && incoming.approved === true) {
-          // While the switch is off there is no set to bind, so the view is not read (schedule_off).
-          let current = null
-          if (SCHEDULE_CONFIG.enabled === true) {
+        // the board shows, refused while the gate holds or any line changed under his page. While the switch is off the
+        // card is not on the board, so no write to its document is taken, Not this week included, and the view is not
+        // read (schedule_off).
+        if (collection === 'picks' && id === SCHEDULE_DOC) {
+          if (SCHEDULE_CONFIG.enabled !== true) throw new BoardError(409, 'schedule_off')
+          if (incoming.approved === true) {
+            let current = null
             try { current = (await readView(db, week, process.env, undefined, undefined, NO_DRIVE)).model?.week_schedule ?? null }
             catch { throw new BoardError(503, 'board_store_unavailable') }
+            try { checkScheduleBind(incoming, current) } catch (e) { if (e instanceof ScheduleBindError) throw new BoardError(e.status, e.message); throw e }
           }
-          try { checkScheduleBind(incoming, current) } catch (e) { if (e instanceof ScheduleBindError) throw new BoardError(e.status, e.message); throw e }
         }
         // His Approve proof is refused until the proof carries its show receipt (_showGate.ts, config/ve/show-gate.json).
         if (collection === 'picks' && /-proof(-[0-9a-f]{8})?$/.test(id)) {
