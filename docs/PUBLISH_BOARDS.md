@@ -1394,7 +1394,14 @@ prompt, and no session could move it on.
   slide, image, cover, thumbnail, caption or note), its folder and its Drive link, so he sees each one beside the button.
 - **The prompt (the fallback, built).** Publish opens a prompt that lists every file and says: check each from its link,
   schedule one post per listed channel through the Buffer connector with each caption verbatim and its files attached, never
-  a different file, never publish now, read each back from Buffer, and report on the board. His pressing it is his approval
+  a different file, never publish now, read each back from Buffer, and report on the board. Since the Buffer plan Krish
+  approved on 8 Dec 2026 (play B1, B2 and what to stop: the hand-pasted prompt skipped Growth's subscribe gate, and 0 of
+  the last 100 sends carried a counted link): a channel the week's schedule card carries the post on (contract 1.40.0,
+  `releasedChannels`, none while that card is off) is Growth's release's, and the prompt says not to call Buffer for it;
+  the rest is run only from a growth-makeyourmindup checkout; captions carry no link, and Growth adds the one counted link
+  in its field (`config/subscribe-links.json` `counted_route`); and when Growth marks the post cta: keyword, its Instagram
+  or Facebook caption ends on Growth's armed line, word for word. With every channel on the card the prompt schedules
+  nothing and keeps the standard wall. Held by `tests/control-plane/publish-prompt.test.ts`. His pressing it is his approval
   for exactly that list, so this one prompt's wall allows scheduling that post and nothing else (`WALLS_SCHEDULE`); every
   other prompt keeps "never post or publish anything". Control Centre reads Buffer every 15 minutes (done-check
   `buffer_sent`) and moves the card to Scheduled by itself.

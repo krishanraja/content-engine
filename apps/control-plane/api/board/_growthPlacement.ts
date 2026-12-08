@@ -8,6 +8,7 @@
 // its own. The Publish prompt carries the answer so a session never asks him, and never stops for want of one.
 import mix from '../../../../vendor/makeyourmindup/mix.json' with { type: 'json' }
 import weekSchedule from '../../../../config/week-schedule.json' with { type: 'json' }
+import subscribeLinks from '../../../../config/subscribe-links.json' with { type: 'json' }
 
 export type PlacementKind = 'supporting' | 'voiceover' | 'explainer' | 'good_news' | 'meme'
 
@@ -85,4 +86,27 @@ export function linkField(channel: string, src: string, utmContent: string, cfg:
   if (!new RegExp(cfg.link.utm_content_pattern).test(utmContent)) return null
   const q = new URLSearchParams({ from, src, utm_content: utmContent })
   return { field, url: `${cfg.link.base}?${q.toString()}` }
+}
+
+// The counted route and Growth's keyword mark (config/subscribe-links.json counted_route; the Buffer plan of 8 Dec 2026,
+// play B2, and ManyChat play M1): captions stay link-free and Growth adds the one counted link in the field that clicks;
+// when Growth marks a post cta: keyword, its Instagram or Facebook caption ends on Growth's armed line, word for word.
+// Growth applies both (its subscribe gate reads specs/keywords.json); the Publish prompt says them, so a fallback
+// session in a growth-makeyourmindup checkout applies them the same way.
+
+interface CountedRoute { link_field: Record<string, string>; field_words: Record<string, string>; keyword_channels: string[] }
+const COUNTED = (subscribeLinks as unknown as { counted_route: CountedRoute }).counted_route
+
+/** The channels whose caption ends on Growth's armed keyword line when Growth marks the post cta: keyword. */
+export const KEYWORD_CHANNELS: readonly string[] = [...COUNTED.keyword_channels]
+
+/** Where Growth puts the one counted link on each of these channels, in words: "the first comment on Facebook, the link
+ *  card on Substack Notes". A channel with no field is left out. */
+export function linkFieldWords(channels: string[]): string {
+  const parts = channels.flatMap(c => {
+    const field = COUNTED.link_field[c]
+    const w = field ? COUNTED.field_words[field] : null
+    return w ? [`${w} on ${CHANNEL_NAME[c] ?? c}`] : []
+  })
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0] ?? ''
 }

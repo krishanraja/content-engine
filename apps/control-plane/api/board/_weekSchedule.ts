@@ -148,8 +148,9 @@ export function editionGate(date: string, sent: ScheduleInputs['editionSent']): 
   return typeof at === 'string' && Number.isFinite(Date.parse(at)) ? { edition_date: date, state: 'sent', sent_at: at } : { edition_date: date, state: 'not_sent', sent_at: null }
 }
 
-/** The post lines of one day's approved manifest, on the channels the set may carry. */
-function postLines(i: ScheduleInputs, d: ScheduleInputs['days'][number], channels: string[], cfg: ScheduleConfig): ScheduleLine[] {
+/** The post lines of one day's approved manifest, on the channels the set may carry. The Publish prompt reads the same
+ *  lines (_weekModel.ts publishHead), so a channel this sets out is never also scheduled by hand. */
+export function postLines(i: Pick<ScheduleInputs, 'drafts' | 'pieces'>, d: ScheduleInputs['days'][number], channels: string[], cfg: ScheduleConfig): ScheduleLine[] {
   if (!d.piece_id || !d.manifest || d.manifest.state !== 'approved') return []
   const pid = d.piece_id.toLowerCase()
   const draft = i.drafts[pid]
