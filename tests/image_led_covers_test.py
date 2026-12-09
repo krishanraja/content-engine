@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers"), str(ROOT / "scripts/post-pack")]
 import cover_facts
+import cover_outputs
 from cover_outputs import OUTPUTS, pack_entries
 import make_covers
 import proof
@@ -107,6 +108,26 @@ class ImageLedCoversTest(unittest.TestCase):
         for i, (role, l, t, r, b) in enumerate(cases):
             bounds = {"role": role, "top": t, "left": l, "bottom": b, "right": r}
             self.assertEqual(bool(make_covers.safe_area("vertical", [bounds])), i > 0)
+
+    def test_substack_3x2_crop(self):
+        # A 1200 x 630 cover cropped to 3:2 keeps its height and the central 945 px.
+        left, right = cover_outputs.SUBSTACK_CROP_3X2
+        self.assertEqual((left, right, right - left), (127.5, 1072.5, 945))
+        inside = {"role": "text", "left": 128, "top": 60, "right": 1072, "bottom": 300}
+        cut_left = dict(inside, left=60)
+        cut_right = dict(inside, right=1100)
+        subject = {"role": "subject", "left": 0, "top": 0, "right": 1200, "bottom": 630}
+        mark = dict(inside, role="mark", left=20)
+        self.assertEqual(cover_outputs.crop_3x2([inside, subject]), [])
+        self.assertEqual(cover_outputs.crop_3x2([cut_left, cut_right]), ["text outside the 3:2 crop, x 127.5 to 1072.5"])
+        self.assertEqual(cover_outputs.crop_3x2([mark]), ["mark outside the 3:2 crop, x 127.5 to 1072.5"])
+        # Off by default, so today's templates (words from x 60) still pass; on, the crop holds the set.
+        self.assertFalse(cover_outputs.SUBSTACK_3X2_HOLDS)
+        self.assertEqual(make_covers.safe_area("substack", [cut_left]), [])
+        self.assertEqual(make_covers.safe_area("substack", [cut_left], crop_holds=True),
+                         ["text outside the 3:2 crop, x 127.5 to 1072.5"])
+        self.assertEqual(make_covers.safe_area("substack", [inside], crop_holds=True), [])
+        self.assertEqual(make_covers.safe_area("youtube", [cut_left], crop_holds=True), [])
 
     def test_colour_floor_applies_to_both_vertical_aspects(self):
         for width, height in [(160, 90), (1200, 630), (90, 160), (108, 135), (160, 160)]:
@@ -239,12 +260,18 @@ class ImageLedCoversTest(unittest.TestCase):
             d.rectangle((0, 0, w//3, h), fill="red")
             d.rectangle((w//3, 0, 2*w//3, h), fill="white")
             im.save(dest)
-            return [], {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
+            wide = {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
+            # Words from x 60, as every wide template sets them today: outside Substack's 3:2 crop.
+            return [], wide, [{"role": "text", "left": 60, "top": 100, "right": 600, "bottom": 200}]
 
         with patch.object(make_covers, "browser_session", return_value=nullcontext(object())), patch.object(make_covers, "screenshot", side_effect=shot):
             record = make_covers.build(self.base, out, ["wide", "vertical"])
         self.assertEqual(record["issues"], [])
         self.assertEqual(record["status"], "passed")
+        # The 3:2 crop is measured and recorded on the Substack row, and holds nothing while its switch is off.
+        crop = {item["format"]: item.get("crop_3x2") for item in record["files"]}
+        self.assertEqual(crop["substack"], ["text outside the 3:2 crop, x 127.5 to 1072.5"])
+        self.assertTrue(all(value is None for fmt, value in crop.items() if fmt != "substack"))
         entries = pack_entries(out / "covers.json", "story")
         self.assertTrue(all(item["gate_160"]["fails"] == [] for item in record["files"]))
         self.assertEqual(make_covers.measure(out / OUTPUTS["youtube"][0]),

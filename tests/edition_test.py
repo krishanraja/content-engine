@@ -586,6 +586,88 @@ class RenderAndPackage(unittest.TestCase):
             self.assertIn('canonical bytes', run().stdout)
 
 
+class SaveLinks(unittest.TestCase):
+    """The Save link under each piece and news item (makeyourmindup Build 4, the plan approved on 8 Dec 2026): a change to
+    the edition's format, so it is off until Krish approves it; while off a draft carrying one is refused, and while on
+    every piece and news item carries the one link save_link builds."""
+
+    ON = dict(CONFIG, save_links=dict(CONFIG['save_links'], on=True))
+
+    def with_saves(self, d, cfg=None):
+        cfg = cfg or self.ON
+        for s in d['sections']:
+            if s['kind'] == 'piece':
+                s['save_url'] = ed.save_link(f'piece:piece-{s["day"]}', d['edition_date'], cfg)
+            if s['kind'] == 'news':
+                for g in s['groups']:
+                    for i, item in enumerate(g['items']):
+                        item['save_url'] = ed.save_link(f'story:2026-11-10/hub-{g["topic"][:3].lower()}-{i}', d['edition_date'], cfg)
+        return d
+
+    def test_it_is_off_until_krish_approves_it(self):
+        s = CONFIG['save_links']
+        self.assertIs(s['on'], False)
+        self.assertIsNone(s['approved_by'])
+        self.assertEqual((s['site'], s['from'], s['src'], s['word']), ('https://www.makeyourmindup.ai/', 'bf', 'edition-{date}', 'Save'))
+
+    def test_the_one_save_link(self):
+        url = ed.save_link('story:2026-11-10/hub-2026-11-02', SATURDAY, CONFIG)
+        self.assertEqual(url, 'https://www.makeyourmindup.ai/?save=story%3A2026-11-10%2Fhub-2026-11-02&from=bf&src=edition-2026-11-14')
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        self.assertEqual(q, {'save': 'story:2026-11-10/hub-2026-11-02', 'from': 'bf', 'src': 'edition-2026-11-14'})
+        self.assertNotIn('utm_', url, 'it lands on the site, which counts by from and src, not on Substack')
+        self.assertEqual(ed.save_problems(url, SATURDAY, 'x', CONFIG), [])
+        self.assertTrue(ed.save_link('piece:b358e788-209f-427b-a84d-1f79a8ebb430', SATURDAY, CONFIG).startswith('https://www.makeyourmindup.ai/?save=piece%3A'))
+        for bad in ('idea:x', 'story:2026-11-10/', 'story:yesterday/x', 'piece:a b', 'https://evil.example', '', None):
+            with self.assertRaises(ed.EditionError):
+                ed.save_link(bad, SATURDAY, CONFIG)
+
+    def test_while_off_the_draft_is_as_it_was_and_a_save_link_is_refused(self):
+        self.assertEqual(problems(draft()), [])
+        d = self.with_saves(draft())
+        found = problems(d)
+        self.assertTrue(found)
+        self.assertTrue(all('until Krish approves the Save link' in p for p in found), found)
+
+    def test_while_on_every_piece_and_news_item_carries_it(self):
+        bare = ed.check(draft(), cfg=self.ON, kill=CLEAN)['problems']
+        pieces = len([s for s in draft()['sections'] if s['kind'] == 'piece'])
+        items = sum(len(g['items']) for s in draft()['sections'] if s['kind'] == 'news' for g in s['groups'])
+        self.assertEqual(len([p for p in bare if 'save_url missing' in p]), pieces + items, bare)
+        self.assertEqual(ed.check(self.with_saves(draft()), cfg=self.ON, kill=CLEAN)['problems'], [])
+
+    def test_a_wrong_save_link_is_named(self):
+        def one(url):
+            d = self.with_saves(draft())
+            section(d, 'piece')['save_url'] = url
+            return ed.check(d, cfg=self.ON, kill=CLEAN)['problems']
+        good = ed.save_link('piece:piece-mon', SATURDAY, self.ON)
+        self.assertEqual(one(good), [])
+        self.assertTrue(any('src is' in p for p in one(ed.save_link('piece:piece-mon', '2026-11-07', self.ON))))
+        self.assertTrue(any('from is' in p for p in one(good.replace('from=bf', 'from=li'))))
+        self.assertTrue(any('nowhere else' in p for p in one(good.replace('www.makeyourmindup.ai', 'evil.example'))))
+        self.assertTrue(any('built by edition.py save_link' in p for p in one(good + '&utm_source=newsletter')))
+        self.assertTrue(any('built by edition.py save_link' in p for p in one(good.replace('piece%3Apiece-mon', 'idea%3Ax'))))
+
+    def test_the_preview_shows_it(self):
+        page = ed.render(self.with_saves(draft()), cfg=self.ON)
+        self.assertIn('>Save</a>', page)
+        self.assertIn('href="https://www.makeyourmindup.ai/?save=piece%3Apiece-mon&amp;from=bf&amp;src=edition-2026-11-14"', page)
+        self.assertNotIn('>Save</a>', ed.render(draft()))
+
+    def test_gather_gives_each_piece_and_candidate_its_save_link_only_while_on(self):
+        read = ed._fixture_reader(FIXTURE)
+        off = ed.gather(MONDAY, read)
+        self.assertFalse(any('save_url' in r for r in off['pieces'] + off['candidates']))
+        on = ed.gather(MONDAY, read, cfg=self.ON)
+        mon = on['pieces'][0]
+        self.assertEqual(mon['save_id'], 'piece:' + mon['piece_id'])
+        self.assertEqual(mon['save_url'], ed.save_link(mon['save_id'], SATURDAY, self.ON))
+        first = on['candidates'][0]
+        self.assertEqual(first['save_id'], f'story:{first["days"][0]}/{first["id"]}')
+        self.assertEqual(ed.save_problems(first['save_url'], SATURDAY, 'x', self.ON), [])
+
+
 class TheFridayRun(unittest.TestCase):
     """C5: the guard and the workflow's walls."""
 
