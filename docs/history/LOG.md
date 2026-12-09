@@ -5,6 +5,14 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-09
+
+- reconciled at `1644e5d`: NOW.md re-stamped from `7a6d43d` (15 non-steward commits: the week's schedule card and the Publish prompt following Growth's route, PR #1127; the Brain Food Save link, the bio route to the week's question card and the Substack cover's 3:2 crop measure, PR #1128; the canon sync and repository administration, PRs #1125 and #1126; two closeout folds). The NOW.md audit passed and no closeout note was left to fold. Four "Where it is right now" bullets still said the work was on a branch and not merged; `git merge-base --is-ancestor` shows every commit on main, so each now names its pull request, and none claims it is live (every switch is still off: `save_links.on`, `bio_route.on`, `SUBSTACK_3X2_HOLDS`, `week-schedule.json` enabled). The two week's schedule bullets described one card twice; they are one bullet now. The one "What changed recently" bullet was a list of files and is restated from commit f5e6114d. Stamps the digest flagged (docs/STATE.md, docs/SYSTEM_MAP.md, docs/GLOSSARY.md, docs/STUDIO.md, docs/CONTENT_ENGINE.md) were not bumped: none of these commits changes what they describe, and a date moved without a check is drift.
+- rolled from NOW.md, verbatim (merged into the week's schedule bullet):
+  the week model carries a week_schedule card (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts), built and tested, switched off by default (config/week-schedule.json enabled false): every made, approved post line for Growth's kept and trial channels with its channel, New York time and offset, caption sha256, files and Growth's link field, the Saturday Note built from Brain Food's format 2 question, the payload_sha256 his one press (picks/week-schedule, kind schedule_week) binds through the board press route, the supply count per kept channel and the edition-sent gate. Nothing posts from it. (2026-12-08)
+- rolled from NOW.md, verbatim (replaced by the restated bullet):
+  2026-12-09 config/weekly-edition.json (save_links), scripts/edition/edition.py (save_on, save_link, save_problems, the check, render and gather), tests/edition_test.py (SaveLinks, 7 tests).
+
 ## 2026-12-08
 
 - reconciled at `7a6d43d`: NOW.md re-stamped from `4886c88` (10 non-steward commits: the rejection floor, PR #1121; the engine.py stderr fix, PR #1122; the repeat gate and its unread-list fix, PR #1123; the failure loop's week to 2026-12-07, #1120; two closeout folds). The NOW.md audit passed and no closeout note was left to fold. The 2026-12-07 "What changed recently" bullet, a list of files, was rewritten as the why in the commit's own words, and a bullet for PR #1122 was added. No other document was changed.
