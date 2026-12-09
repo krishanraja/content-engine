@@ -92,6 +92,29 @@ class LinksTest(unittest.TestCase):
         self.assertTrue(set(route['keyword_channels']) <= set(route['link_field']))
         self.assertEqual(route['keyword_channels'], ['instagram', 'facebook'])
 
+    def test_the_bio_route_points_every_bio_at_the_question_card_and_stays_off_until_krish_says_yes(self):
+        # Build 5 of the plan approved on 8 Dec 2026: each bio is makeyourmindup.ai/q?from=<channel>. The from values
+        # are the cover's own social set (makeyourmindup apps/cover/lib/utm.ts, CHANNELS); any other would be counted
+        # as mym there and the channel lost.
+        bio = sl.config()['bio_route']
+        self.assertIs(bio['on'], False, 'the bio change waits on Krish: on only with his words in approved_by')
+        self.assertIsNone(bio['approved_by'])
+        self.assertEqual(bio['page'], 'https://www.makeyourmindup.ai/q')
+        self.assertTrue(set(bio['from'].values()) <= {'li', 'ig', 'fb', 'yt', 'tt'})
+        self.assertEqual(len(set(bio['from'].values())), len(bio['from']), 'one from per channel')
+        for channel, from_ in bio['from'].items():
+            self.assertEqual(bio['links'][channel], bio['page'] + '?from=' + from_)
+        # X is frozen: its bio still points at the card, counted as mym. Threads closes: no link at all.
+        self.assertEqual(bio['links']['x'], bio['page'])
+        self.assertEqual(bio['no_link'], ['threads'])
+        self.assertNotIn('threads', bio['links'])
+        # The card takes over only the bio: each post keeps its one counted link, and both agree on a channel's from
+        # wherever both name it.
+        route = sl.config()['counted_route']
+        for channel, from_ in bio['from'].items():
+            if channel in route['from']:
+                self.assertEqual(route['from'][channel], from_, channel)
+
 
 if __name__ == '__main__':
     unittest.main()

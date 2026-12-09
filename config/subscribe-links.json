@@ -59,5 +59,27 @@
     "utm_content_pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
     "keyword_channels": ["instagram", "facebook"],
     "keyword_rule": "When Growth marks a post cta: keyword (growth-makeyourmindup specs/keywords.json), its Instagram or Facebook caption ends on Growth's armed line, word for word, with nothing after it. A keyword mark with no armed line holds that channel's post; it is never posted without one."
+  },
+  "bio_route": {
+    "_about": "The week's question card (Build 5 of the plan approved on 8 Dec 2026): every social bio points at makeyourmindup.ai/q with the channel's from (the cover's apps/cover/lib/utm.ts, CHANNELS), where an arrival is counted as q_open by from and a sign-up as signup with src=q. Off until Krish says yes to the bio change: on stays false and approved_by null until his words are written in. While on, the card is the bio link on every channel below and replaces counted_route's instagram bio; each post's own counted link (counted_route) does not change. X keeps a bio link with no from (counted as mym) because it is frozen; Threads closes and gets none. Growth's weekly channel audit sets each bio from this block once it is on (growth-makeyourmindup jobs/channel-audit.md). LinkedIn is Krish's own profile: he sets it himself.",
+    "on": false,
+    "approved_by": null,
+    "page": "https://www.makeyourmindup.ai/q",
+    "from": {
+      "instagram": "ig",
+      "youtube": "yt",
+      "facebook": "fb",
+      "tiktok": "tt",
+      "linkedin": "li"
+    },
+    "links": {
+      "instagram": "https://www.makeyourmindup.ai/q?from=ig",
+      "youtube": "https://www.makeyourmindup.ai/q?from=yt",
+      "facebook": "https://www.makeyourmindup.ai/q?from=fb",
+      "tiktok": "https://www.makeyourmindup.ai/q?from=tt",
+      "linkedin": "https://www.makeyourmindup.ai/q?from=li",
+      "x": "https://www.makeyourmindup.ai/q"
+    },
+    "no_link": ["threads"]
   }
 }
