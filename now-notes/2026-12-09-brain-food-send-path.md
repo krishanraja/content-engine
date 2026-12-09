@@ -1,3 +1,0 @@
-Status: Brain Food has never been drafted: both Friday runs on 28 Nov and 5 Dec stopped in seconds because claude-code-action refuses a schedule started by github-actions[bot]. weekly-edition.yml now allows that one bot, as engine-learning-weekly.yml does. A read-only gather for the week of 7 Dec found no piece picked or live on Monday, Wednesday or Friday, so the edition holds by its own rule (send_holds) unless Krish rules otherwise. makeyourmindup's publication.json read "unknown" because Substack's archive refuses limit=50; fixed there on its own branch.
-Next: Krish decides whether the 12 Dec edition sends without a live piece; then the Friday 20:17 UTC run drafts it onto Saturday's card.
-North Star check (2026-12-09): holds.
