@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-08
+as_of: 2026-12-09
 head: 7a6d43d
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,33 +32,32 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-08)
+## Where it is right now (as of 2026-12-09)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- the Brain Food Save link is built and tested behind a switch that is off (makeyourmindup Build 4 of the plan approved on 8 Dec 2026), committed on a branch, not merged and not live. config/weekly-edition.json save_links holds it off with approved_by null; while off, edition.py check refuses any draft carrying a save_url, so the edition is exactly as it was. Once Krish approves the format change and on is set with his words, gather gives each live piece (piece:<piece_id>) and each news candidate (story:<the first daily edition that ran it>/<its hub id>) a save_url, check requires one on every piece and news item and holds it to https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<Saturday>, and the preview shows a "Save" link beside each. (2026-12-09)
+- the bio route to the week's question card is built and tested behind a switch that is off (makeyourmindup Build 5 of the plan approved on 8 Dec 2026), committed on a branch, not merged and not live. config/subscribe-links.json bio_route holds each bio link, https://www.makeyourmindup.ai/q?from=<ig|yt|fb|tt|li>, and X's with no from, with on false and approved_by null; Threads gets none. While off nothing reads it and every bio stays as it is. tests/subscribe_links_test.py holds the links to the cover's social from set and to counted_route's from where both name a channel. (2026-12-09)
+- Built and committed on a branch, not merged: the Substack cover's 3:2 crop is measured on every render (scripts/covers/cover_outputs.py `crop_3x2`, the central 945 px of 1200, x 127.5 to 1072.5) and recorded as `crop_3x2` on the Substack row of covers.json. It holds nothing yet: `SUBSTACK_3X2_HOLDS` is off, because every wide template sets its words from x 60 and switching it on now would hold every cover. (2026-12-08)
 - the week model carries a week_schedule card (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts), built and tested, switched off by default (config/week-schedule.json enabled false): every made, approved post line for Growth's kept and trial channels with its channel, New York time and offset, caption sha256, files and Growth's link field, the Saturday Note built from Brain Food's format 2 question, the payload_sha256 his one press (picks/week-schedule, kind schedule_week) binds through the board press route, the supply count per kept channel and the edition-sent gate. Nothing posts from it. (2026-12-08)
 - the Publish prompt no longer contradicts Growth's route (Buffer plan of 8 Dec 2026, B1, B2 and M1), built and tested. A channel the week's schedule card carries the post on is Growth's release's and the prompt says not to call Buffer for it (none while that card is off, its default); the rest is a fallback run only from a growth-makeyourmindup checkout; "no links" is now "no link in the caption", with Growth adding the one counted link in its field; and when Growth marks a post cta: keyword, its Instagram or Facebook caption ends on Growth's armed line, word for word. (2026-12-08)
 - the week's schedule card (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts) is built, reviewed, fixed and committed on claude/trusting-meitner-uhddk1, still switched off (config/week-schedule.json enabled false). After an independent review it takes only lines whose manifest passed QA, says one waiting post in the singular, names only channels quiet for a day or more, and the press route refuses every write to picks/week-schedule while off, Not this week included (409 schedule_off). Its lines are the week's day pieces with a manifest; off-day board items are not in the set yet. Nothing posts from it. Not pushed, not merged, not deployed. (2026-12-08)
 - one repeat gate (scripts/repeat_gate.py) now runs before every hand-off of a carousel, cover set, thumbnail set, Video Engine cut, meme and weekly edition; it stops an asset only when a deterministic check fails for a correction traced to Krish's own words, and flags everything else. (2026-12-07)
-- scripts/engine.py prints the HTTP status to stderr and the answer alone to stdout, so a Sunday ideas run that saves the idea queue writes valid JSON and its pull request can pass the copy lint. (2026-12-07)
-- C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
-- The standards check-in of 2026-12-05 grouped the new floor standards; config/floor-groups.json holds 119 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-05)
-- The mandate migration 20270101090200_mandate_beat_reader is applied (Krish's yes, 4 Dec): the THE BEAT clause of follow_the_money, under_the_hood and mind_the_gap names business leaders broadly and no longer bans governance, regulation, security or data breaches; each row still holds one THE BEAT clause and nothing else in the mandates changed. Every migration of the curation mix is now live. docs/NORTH_STAR.md now states the business-leaders reader on his word ("Do both", 4 Dec), with the 26 Nov line kept as history. config/beat.json reader.lines_note still says the North Star quotes the old line; it is left for the next change to an engine file, so the blind proof's freeze does not move for a note. (2026-12-04)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-05). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-05)
 
 ## What changed recently
 
-- 2026-12-08 _weekSchedule.ts and its config row, the per-channel post hashes on a draft manifest (_manifest.ts), the edition's question (_edition.ts), the kept and trial channels and the counted link field (_growthPlacement.ts), the press shape (_contracts.ts) and its bind (_handler.ts, 409 schedule_off, schedule_held, schedule_changed), view.schema.json 1.40.0, tests/control-plane/week-schedule.test.ts.
-Older lines: `docs/history/2026-12-08-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-09 config/weekly-edition.json (save_links), scripts/edition/edition.py (save_on, save_link, save_problems, the check, render and gather), tests/edition_test.py (SaveLinks, 7 tests).
+Older lines: `docs/history/2026-12-09-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-08): once Krish rules the weekly press is the go-live for Instagram, YouTube and Substack Notes (Buffer plan of 8 Dec, decision 3) and signs decision 20, flip enabled in config/week-schedule.json in its own pull request, after Growth reports edition_sent_at to the board (until then a switched-on card holds, as missing evidence never passes).
+- Next (2026-12-09): Krish approves or declines the Save link in the edition format; if yes, set save_links.on to true with his words in approved_by, in one pull request, before the edition it first goes in (proposed: 19 Dec).
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-07): 8 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-07.md.
-- North Star check (2026-12-08): holds.
+- North Star check (2026-12-09): holds.
 
 ## Read next
 
