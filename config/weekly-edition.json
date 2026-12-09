@@ -168,6 +168,17 @@
     },
     "sources_untagged": "A news item's source_url is the primary source exactly as its publisher gives it: a citation, never one of the edition's own links, so it carries no tags."
   },
+  "save_links": {
+    "_about": "One Save link under each piece and each news item, to the story on makeyourmindup.ai, which lands with it already saved and an Undo (makeyourmindup apps/cover, Build 4 of the plan approved on 8 Dec 2026). It is a change to the edition's format, so it is off until Krish approves it, and only then does on become true with his words in approved_by. While off, a draft that carries a save_url is refused. The link carries the site counter's from and src, never the four utm tags: it lands on makeyourmindup.ai, which counts by from and src, and it is not a link into Substack.",
+    "on": false,
+    "approved_by": null,
+    "site": "https://www.makeyourmindup.ai/",
+    "from": "bf",
+    "src": "edition-{date}",
+    "word": "Save",
+    "id_pattern": "^(piece:[a-z0-9][a-z0-9_-]{0,79}|story:[0-9]{4}-[0-9]{2}-[0-9]{2}/[A-Za-z0-9][A-Za-z0-9._-]{0,79})$",
+    "rule": "save_url is https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<the Saturday>, built only by edition.py save_link. A piece's id is piece:<its catalogue piece_id>; a news item's is story:<the first daily edition that ran it>/<its hub id>, as gather gives each candidate. Every piece and every news item carries one while on, and none does while off."
+  },
   "copy": {
     "never_name": [
       "Krish",

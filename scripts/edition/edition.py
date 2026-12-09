@@ -18,6 +18,9 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
         The edition runs no gathering of its own. --fixture reads the same answers from files (view.json, hub-week.json, pieces/<id>.json), no network.
     python3 scripts/edition/edition.py link    URL --date YYYY-MM-DD --place PLACE
         One link with the edition's four tags (utm_content edition-<date>-<place>), the only way a link is written.
+        The one exception is the Save link under each piece and news item (save_link, config save_links), which lands
+        on makeyourmindup.ai with the story already saved and carries the site counter's from and src. It is off until
+        Krish approves the format change; while on, gather gives each piece and candidate its save_url to copy.
     python3 scripts/edition/edition.py check   DRAFT [--json]
         The draft against the contract (content-engine-edition/2) and the copy rules: section order, word budgets, every
         news item with its primary source address and the quote that supports it, every link with its four tags and
@@ -225,6 +228,56 @@ def link_problems(url, date: str, place: str, where: str, cfg: dict) -> list[str
     if not re.fullmatch(links['utm_content_pattern'], content):
         out.append(f'{where}: utm_content {content!r} does not match the route\'s pattern')
     return out
+
+
+# ---------------------------------------------------------------- save links
+
+def save_on(cfg: dict) -> bool:
+    """Whether the edition carries Save links: off until Krish approves the format change (config save_links)."""
+    return bool((cfg.get('save_links') or {}).get('on'))
+
+
+def save_link(save_id: str, date: dt.date | str, cfg: dict | None = None) -> str:
+    """The one Save link: makeyourmindup.ai with the save id and the site counter's from and src. A piece's id is
+    piece:<its catalogue piece_id>; a story's is story:<the daily edition that ran it>/<its hub id>."""
+    cfg = cfg or config()
+    s = cfg['save_links']
+    if not isinstance(save_id, str) or not re.fullmatch(s['id_pattern'], save_id):
+        raise EditionError(f'{save_id!r} is not a save id (piece:<piece_id> or story:<YYYY-MM-DD>/<hub id>)')
+    query = urllib.parse.urlencode([('save', save_id), ('from', s['from']), ('src', s['src'].format(date=date))])
+    return f'{s["site"]}?{query}'
+
+
+def save_problems(url, date: str, where: str, cfg: dict) -> list[str]:
+    """Why a save_url is not the one Save link for this edition, or []."""
+    s = cfg['save_links']
+    if not isinstance(url, str):
+        return [f'{where}: save_url missing (copy the save_url gather gives it; edition.py save_link builds it)']
+    parts = urllib.parse.urlsplit(url)
+    pairs = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    site = urllib.parse.urlsplit(s['site'])
+    if (parts.scheme, parts.netloc, parts.path or '/') != (site.scheme, site.netloc, site.path or '/') or parts.fragment:
+        return [f'{where}: save_url goes to {s["site"]} and nowhere else']
+    got = dict(pairs)
+    if [k for k, _ in pairs] != ['save', 'from', 'src'] or not re.fullmatch(s['id_pattern'], got.get('save', '')):
+        return [f'{where}: save_url is {s["site"]}?save=<id>&from={s["from"]}&src=<this edition>, built by edition.py save_link']
+    out = []
+    if got['from'] != s['from']:
+        out.append(f'{where}: save_url from is {got["from"]!r}, not {s["from"]!r}')
+    if got['src'] != s['src'].format(date=date):
+        out.append(f'{where}: save_url src is {got["src"]!r}, not {s["src"].format(date=date)!r}')
+    return out
+
+
+def _save_check(x, where: str, date: str, cfg: dict) -> list[str]:
+    """A piece or a news item's Save link: required and exact while save_links is on, refused while it is off."""
+    if not isinstance(x, dict):
+        return []
+    if save_on(cfg):
+        return save_problems(x.get('save_url'), date, where, cfg)
+    if 'save_url' in x:
+        return [f'{where}: save_url is not in the edition\'s format until Krish approves the Save link (config/weekly-edition.json save_links.on)']
+    return []
 
 
 # ---------------------------------------------------------------- words
@@ -462,9 +515,10 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
                 problems.append(f'{count} {kind} sections; there is at most one')
         elif count != 1:
             problems.append(f'{count} {kind} sections; there is exactly one')
+    # save_url, on a piece and a news item, is held by _save_check: required while save_links is on, refused while off.
     for n, x in enumerate(sections):
         if isinstance(x, dict) and x.get('kind') in SECTION_KEYS:
-            extra = [k for k in x if k not in SECTION_KEYS[x['kind']]]
+            extra = [k for k in x if k not in SECTION_KEYS[x['kind']] and not (x['kind'] == 'piece' and k == 'save_url')]
             if extra:
                 problems.append(f'sections[{n}] {x["kind"]}: unknown keys {", ".join(extra)}')
     words = cfg['words']
@@ -514,6 +568,7 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
             problems.append(f'{where}: figure missing (the piece\'s own figure from its live page, or null)')
         else:
             problems += picture_problems(x.get('figure'), f'{where} figure', required=False)
+        problems += _save_check(x, where, date, cfg)
 
     contents = (by_kind.get('contents') or [{}])[0]
     lines = contents.get('lines')
@@ -632,9 +687,10 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
         for i, item in enumerate(gi):
             where = f'news {topic} item {i + 1}'
             items_total += 1
-            found = source_problems(item, where, cfg)
+            found = source_problems(item, where, cfg, ITEM_KEYS + ('save_url',))
             problems += found
             sources_ok = sources_ok and not found
+            problems += _save_check(item, where, date, cfg)
             if isinstance(item, dict):
                 ns = len(sentences(item.get('text')))
                 b = words['news_item']
@@ -743,6 +799,8 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
         links = [f'<a href="{e(s["url"])}">Read the full piece</a>'] if s.get('url') else []
         if s.get('video_url'):
             links.append(f'<a href="{e(s["video_url"])}">Watch the 5-minute video</a>')
+        if s.get('save_url'):
+            links.append(f'<a href="{e(s["save_url"])}">{e((cfg.get("save_links") or {}).get("word", "Save"))}</a>')
         out.append(f'<p>{" | ".join(links)}</p></article>')
     if pieces:
         out.append('</section>')
@@ -765,7 +823,9 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
         for g in s.get('groups') or []:
             out.append(f'<h3>{e(g.get("topic", ""))}</h3>')
             for item in g.get('items') or []:
-                out.append(f'<p>{e(item.get("text", ""))} <a href="{e(item.get("source_url", ""))}">{e(item.get("source_name", ""))}</a></p>')
+                save = (f' | <a href="{e(item["save_url"])}">{e((cfg.get("save_links") or {}).get("word", "Save"))}</a>'
+                        if item.get('save_url') else '')
+                out.append(f'<p>{e(item.get("text", ""))} <a href="{e(item.get("source_url", ""))}">{e(item.get("source_name", ""))}</a>{save}</p>')
         out.append('</section>')
     for s in by_kind.get('pass_it_on', []):
         out.append(f'<section aria-labelledby="pass"><h2 id="pass">{e(heads["pass_it_on"])}</h2>'
@@ -1027,6 +1087,15 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
                      for st in o['stories'] if isinstance(st, dict)]
     answer = read(f'/api/board/{monday.isoformat()}/edition/news')
     candidates, left_out, hub = hub_candidates(answer, start, end, cfg, heads_cfg, mix)
+    if save_on(cfg):
+        # The Save link for each piece and each news candidate, ready to copy into the draft (config save_links).
+        for p in pieces:
+            p['save_id'] = f'piece:{p["piece_id"]}'
+        for c in candidates:
+            c['save_id'] = f'story:{c["days"][0]}/{c["id"]}' if c.get('days') else None
+        for row in pieces + candidates:
+            ok = isinstance(row.get('save_id'), str) and re.fullmatch(cfg['save_links']['id_pattern'], row['save_id'])
+            row['save_url'] = save_link(row['save_id'], sat, cfg) if ok else None
     return {'week_of': monday.isoformat(), 'edition_date': sat.isoformat(), 'name': cfg['name'],
             'news_window': {'from': start.isoformat(), 'to': end.isoformat()},
             'pieces': pieces, 'not_live': not_live, 'good_news': good, 'candidates': candidates, 'left_out': left_out,
