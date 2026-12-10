@@ -20,6 +20,10 @@
     "mindmake": {
       "repo": "krishanraja/mindmake",
       "engine": "growth-mindmake"
+    },
+    "ctrl": {
+      "repo": "krishanraja/ctrl",
+      "engine": "growth-mindmake"
     }
   }
 }
