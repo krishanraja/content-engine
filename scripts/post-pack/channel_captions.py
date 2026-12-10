@@ -46,6 +46,13 @@ import voice_gate  # noqa: E402
 import voice_profile  # noqa: E402
 
 CONFIG = ROOT / 'config' / 'channel-captions.json'
+# His own accounts' words are in his name, so the writer reads krish-voice and his approved taste first, live, and
+# keeps no copy (Ruling, Krish, 2026-12-10: his voice lives in ai-harness krish-voice; every place that writes or
+# speaks in his name points there at the right moment). The check after writing is voice_gate on each channel.
+KRISH_VOICE_FIRST = ('Before writing the words for his own accounts, read krish-voice live with Control Center get_skill '
+                     '(SKILL.md, and the references it names for a short social post) and his approved taste with '
+                     'get_approved_taste (lane voice, repository krishanraja/content-engine). If either read fails, stop: '
+                     'write nothing for his accounts from memory.')
 BEAT = ROOT / 'config' / 'beat.json'
 
 
@@ -131,6 +138,8 @@ def brief(facts, profile=None, cfg=None):
                      + (f' A title of at most {cfg["title_max"]} characters.' if c['title'] else ' title: an empty string.'))
     if profile is None:
         lines += ['', '(The voice profile could not be read: write to the account rules alone.)']
+    if any(voice_of(facts, ch, cfg) == 'personal' for ch in facts['channels']):
+        lines += ['', KRISH_VOICE_FIRST]
     return '\n'.join(lines) + '\n'
 
 

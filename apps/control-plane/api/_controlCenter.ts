@@ -76,7 +76,7 @@ export async function askChecksForPiece(ideaId: string, deps: Parameters<typeof 
 // publication's channels). This engine keeps no list of its own and asks.
 
 /** The channels the voice check takes for this engine's words. */
-export type VoiceChannel = 'article' | 'script' | 'caption' | 'carousel' | 'substack' | 'linkedin' | 'x' | 'threads' | 'substack_note' | 'instagram' | 'comment' | 'email'
+export type VoiceChannel = 'article' | 'script' | 'caption' | 'carousel' | 'substack' | 'linkedin' | 'x' | 'threads' | 'substack_note' | 'instagram' | 'tiktok' | 'comment' | 'email'
 
 export interface VoiceHard { rule: string; match: string; message: string }
 export interface VoiceAnswer { hard: VoiceHard[]; distance: number | null; source: string | null }
