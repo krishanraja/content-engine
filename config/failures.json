@@ -4503,7 +4503,7 @@
       "status": "guarded",
       "mode": "stale-home-copy",
       "guard_level": "gate",
-      "surface": "scripts/recordings-upload.ps1, scripts/library-sync.ps1 and scripts/install-recordings-upload.ps1 on both home computers; the recordings_drive_inbox run; scripts/checkout_tidy.mjs on a person's copy",
+      "surface": "scripts/recordings-upload.ps1, scripts/library-sync.ps1 and scripts/install-recordings-upload.ps1 on both home computers; the recordings_drive_inbox run; scripts/checkout_tidy.mjs on a person's copy; the Codex lane's clone inside WSL (scripts/velib/codex_lane.py)",
       "guards": [
         {
           "file": "scripts/home-copy.ps1",
@@ -4534,6 +4534,18 @@
           "contains": "function rewrittenOrigin(",
           "how": "a person's copy is never reset: checkout_tidy names a rewrite of origin/main (by patch-id, or over 200 local-only commits) and prints the three commands that back up the old main and realign it",
           "test": "npx vitest run tests/checkout-tidy.test.ts"
+        },
+        {
+          "file": "scripts/velib/codex_lane.py",
+          "contains": "raise LaneBlocked(",
+          "how": "the Codex lane's clone inside WSL is a third copy the heal does not reach: when its pull or listing fails, serve never reads that as an empty queue; it names the failed fast-forward with the realign and keeps one item, codex-lane-blocked, on the board, marked cleared once the queues read again and closed by the session that fixed it",
+          "test": "python3 tests/ve_lane_test.py Blocked"
+        }
+      ],
+      "recurrences": [
+        {
+          "on": "2026-12-10",
+          "what": "The Codex lane's clone inside WSL on LORIMER (~/dev/content-engine, MINDMAKE_CODEX_WSL_REPO) was never realigned: 2,292 commits ahead and 3,191 behind origin/main. From 20 Nov every five-minute pass stopped at its git pull --ff-only, next_venture_card read the empty answer as nothing queued, and CTRL's reader-morning-screen card (queued 10 Dec) sat unbuilt with no sign anywhere."
         }
       ]
     },

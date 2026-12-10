@@ -381,7 +381,18 @@ def serve(client: str = 'codex') -> dict:
             extra = {}
             run = lambda: _run(ref)  # noqa: E731
         else:
-            card = next_venture_card()
+            try:
+                card = next_venture_card()
+            except LaneBlocked as blocked:
+                # Never "nothing queued": the board says the lane is stuck and why, once, until it lists again.
+                item = blocked_item(str(blocked), platform.node(), board)
+                if item:
+                    _upsert(item, client)
+                return {'served': None, 'ok': False, 'why': 'the lane cannot list the ventures\' cards',
+                        'problems': [str(blocked)]}
+            cleared = cleared_item(board, platform.node())
+            if cleared:
+                _upsert(cleared, client)
             if not card:
                 return {'served': None, 'why': 'nothing queued'}
             ref = {'lane': 'codex', 'venture': card['venture'], 'path': card['path'], 'ref': card['branch'],
@@ -423,8 +434,63 @@ def _in_wsl(inner: list[str]) -> dict:
     env = {k: v for k, v in os.environ.items() if k != 'ENGINE_OPERATOR_TOKEN'}
     done = subprocess.run(wsl_ve(inner, distro, repo), capture_output=True, text=True, env=env, timeout=BUILD_HOURS * 3600,
                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-    return last_json(done.stdout) or {'ok': False, 'host': distro, 'problems': [
-        'the WSL run printed no result: ' + ' '.join((done.stdout + done.stderr).strip().splitlines()[-4:])]}
+    return last_json(done.stdout) or {'ok': False, 'host': distro, 'problems': [wsl_problem(done.stdout + done.stderr, repo)]}
+
+
+# The realign scripts/checkout_tidy.mjs prints for a person's copy whose origin/main was rewritten. The WSL clone is
+# never reset by the lane: Krish or a session he asks runs these three, and nothing is lost (the old main stays).
+REALIGN = ('git branch backup/main-before-realign-<stamp> main, git checkout main, git reset --hard origin/main')
+
+
+def wsl_problem(output: str, repo: str) -> str:
+    """One line for a WSL run that printed no result. A failed fast-forward is named as such, with the realign: from
+    20 Nov to 10 Dec 2026 the clone inside WSL could not fast-forward after main's history was rewritten, every pass
+    stopped at `git pull --ff-only`, and the lane read that as an empty queue."""
+    lines = (output or '').strip().splitlines()
+    if any('fast-forward' in line.lower() for line in lines):
+        return (f'the clone inside WSL ({repo}) cannot fast-forward from origin/main (main\'s history was rewritten, or it '
+                f'holds commits main does not), so nothing ran; realign it, keeping the old main: {REALIGN}')
+    return 'the WSL run printed no result: ' + ' '.join(lines[-4:])
+
+
+class LaneBlocked(Exception):
+    """The ventures' queues could not be read, which is never the same as an empty queue."""
+
+
+BLOCKED_ID = PREFIX + 'lane-blocked'
+
+
+def blocked_item(problem: str, host: str, board: dict, at: str | None = None) -> dict | None:
+    """The one board item that says the lane cannot list its cards, or None when it already says exactly that. Its
+    close_ref lane is codex-health, so next_job and `ve lane status` never take it for a card."""
+    open_item = _open_item(board, BLOCKED_ID)
+    ref = (open_item or {}).get('close_ref') or {}
+    since = (ref.get('since') if ref.get('state') == 'blocked' else None) or at or now()
+    detail = (f'Since {since}, the five-minute pass on {host} cannot read the ventures\' Codex queues, so no venture card '
+              f'builds: {problem}')[:2000]
+    if open_item and ref.get('state') == 'blocked' and open_item.get('detail') == detail:
+        return None
+    return {'id': BLOCKED_ID, 'lane': 'in_progress', 'area': AREA, 'closes_on': 'session',
+            'title': f'The Codex lane on {host} cannot list its cards'[:200],
+            'close_ref': {'lane': 'codex-health', 'state': 'blocked', 'since': since, 'host': host[:60]},
+            'detail': detail}
+
+
+def cleared_item(board: dict, host: str, at: str | None = None) -> dict | None:
+    """Records on the blocked item that the queues read again; None when no item says the lane is blocked. The lane
+    never closes it (one closer, scripts/check-one-close.ts): the session that fixed the lane closes it."""
+    open_item = _open_item(board, BLOCKED_ID)
+    ref = (open_item or {}).get('close_ref') or {}
+    if ref.get('state') != 'blocked':
+        return None
+    when = at or now()
+    return {'id': BLOCKED_ID, 'close_ref': {**ref, 'state': 'cleared', 'cleared_at': when},
+            'detail': f'The lane on {host} reads the ventures\' queues again since {when}; it was blocked from '
+                      f'{ref.get("since")}. The session that fixed it closes this item.'[:2000]}
+
+
+def _open_item(board: dict, item: str) -> dict | None:
+    return next((i for i in board.get('items', []) if i.get('id') == item and i.get('lane') in ('in_progress', 'on_you')), None)
 
 
 NO_ROUTE = 'Codex is not on this machine and no WSL route is set (MINDMAKE_CODEX_WSL_DISTRO and MINDMAKE_CODEX_WSL_REPO)'
@@ -522,8 +588,13 @@ def all_pending() -> list[dict]:
 
 
 def next_venture_card() -> dict | None:
+    """The first venture card waiting, or None when none is. A WSL run that gives no list of cards raises LaneBlocked
+    with its reason: it is never read as an empty queue (2026-12-10, the lane looked idle for three weeks)."""
     if _wsl_route():
-        cards = _in_wsl(['lane', 'pending', '--json']).get('cards') or []
+        answer = _in_wsl(['lane', 'pending', '--json'])
+        if not isinstance(answer.get('cards'), list):
+            raise LaneBlocked('; '.join(answer.get('problems') or []) or 'the WSL run gave no list of cards')
+        cards = answer['cards']
     elif has_companion():
         cards = all_pending()
     else:
