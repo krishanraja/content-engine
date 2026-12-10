@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
 - his own TikTok captions are checked on Control Center's tiktok channel (voice_gate.py, the engine's /api/voice/check route and its VoiceChannel), no longer as Instagram; the captions writer's brief now tells the session to read krish-voice and his approved taste live before writing words for his own accounts, and to stop if either read fails. (2026-12-10)
 - Brain Food has never been drafted: both Friday runs on 28 Nov and 5 Dec stopped in seconds because claude-code-action refuses a schedule started by github-actions[bot]. weekly-edition.yml now allows that one bot, as engine-learning-weekly.yml does. A read-only gather for the week of 7 Dec found no piece picked or live on Monday, Wednesday or Friday, so the edition holds by its own rule (send_holds) unless Krish rules otherwise. makeyourmindup's publication.json read "unknown" because Substack's archive refuses limit=50; fixed there on its own branch. (2026-12-09)
 - the Brain Food Save link is built and tested behind a switch that is off (makeyourmindup Build 4 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/weekly-edition.json save_links holds it off with approved_by null; while off, edition.py check refuses any draft carrying a save_url, so the edition is exactly as it was. Once Krish approves the format change and on is set with his words, gather gives each live piece (piece:<piece_id>) and each news candidate (story:<the first daily edition that ran it>/<its hub id>) a save_url, check requires one on every piece and news item and holds it to https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<Saturday>, and the preview shows a "Save" link beside each. (2026-12-09)
@@ -46,13 +47,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-10 CTRL joined the Codex lane so Codex builds the reader's Brain screen and Claude checks each result (Ruling, Krish, 2026-12-10).
 - 2026-12-10 scripts/post-pack/voice_gate.py, scripts/post-pack/channel_captions.py, apps/control-plane/api/voice/check.ts, apps/control-plane/api/_controlCenter.ts, tests/voice_gate_test.py, tests/channel_captions_test.py.
 Older lines: `docs/history/2026-12-10-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-10): confirm control-center #1114 is deployed before the next piece with a TikTok caption; until then its voice check answers not checked and the caption holds, which is the designed fail-closed state.
+- Next (2026-12-10): Check that the first CTRL card builds on the next home-computer pass; if no codex/ branch reaches krishanraja/ctrl within a day, check the lane log on the home computer.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-07): 8 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-07.md.
