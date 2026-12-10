@@ -327,6 +327,78 @@ class Wsl(unittest.TestCase):
         self.assertIsNone(lane.last_json('no result'))
 
 
+class Blocked(unittest.TestCase):
+    """2026-12-10: from 20 Nov the clone inside WSL could not fast-forward after main's history was rewritten. Every
+    pass stopped at `git pull --ff-only`, next_venture_card read the empty answer as an empty queue, and the lane looked
+    idle for three weeks while CTRL's card waited."""
+
+    PULL_FAILED = ("hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\n"
+                   'fatal: Not possible to fast-forward, aborting.\n')
+    REPO = '/home/krish/dev/content-engine'
+
+    def test_a_failed_fast_forward_is_named_with_its_realign(self):
+        said = lane.wsl_problem(self.PULL_FAILED, self.REPO)
+        self.assertIn('cannot fast-forward from origin/main', said)
+        self.assertIn(self.REPO, said)
+        self.assertIn('git branch backup/main-before-realign-', said)
+        self.assertIn('git reset --hard origin/main', said)
+        self.assertTrue(lane.wsl_problem('Traceback\nboom', self.REPO).startswith('the WSL run printed no result: '))
+
+    def test_a_wsl_run_with_no_list_is_never_an_empty_queue(self):
+        from unittest.mock import patch
+        with patch.object(lane, '_wsl_route', return_value=('Ubuntu', self.REPO)), \
+                patch.object(lane, '_in_wsl', return_value={'ok': False, 'problems': ['the clone cannot fast-forward']}):
+            with self.assertRaises(lane.LaneBlocked) as stop:
+                lane.next_venture_card()
+            self.assertIn('cannot fast-forward', str(stop.exception))
+        with patch.object(lane, '_wsl_route', return_value=('Ubuntu', self.REPO)), \
+                patch.object(lane, '_in_wsl', return_value={'cards': []}):
+            self.assertIsNone(lane.next_venture_card())
+
+    def serve(self, board, answer):
+        from unittest.mock import patch
+        sent = []
+        with patch.object(lane, '_take_lock', return_value=True), patch.object(lane, 'LOCK', Path(tempfile.gettempdir()) / 'no-lane-lock'), \
+                patch.object(lane, '_call', return_value=board), patch.object(lane, '_upsert', side_effect=lambda i, c: sent.append(i)), \
+                patch.object(lane, '_wsl_route', return_value=('Ubuntu', self.REPO)), \
+                patch.object(lane, '_in_wsl', return_value=answer), patch.object(lane.platform, 'node', return_value='LORIMER'):
+            return lane.serve(), sent
+
+    def test_serve_puts_a_blocked_lane_on_the_board_once_and_clears_it(self):
+        broken = {'ok': False, 'problems': [lane.wsl_problem(self.PULL_FAILED, self.REPO)]}
+        got, sent = self.serve({'items': []}, broken)
+        self.assertEqual((got['served'], got['ok']), (None, False))
+        self.assertNotEqual(got['why'], 'nothing queued')
+        self.assertEqual([i['id'] for i in sent], ['codex-lane-blocked'])
+        posted = sent[0]
+        self.assertEqual((posted['lane'], posted['closes_on'], posted['close_ref']['lane']), ('in_progress', 'session', 'codex-health'))
+        self.assertIn('cannot fast-forward', posted['detail'])
+        self.assertLessEqual(len(json.dumps(posted['close_ref'])), 1024)
+        self.assertLessEqual(len(posted['detail']), 2000)
+        # The next pass with the same trouble writes nothing, and keeps the first time it was seen.
+        _, again = self.serve({'items': [posted]}, broken)
+        self.assertEqual(again, [])
+        self.assertEqual(lane.blocked_item('other', 'LORIMER', {'items': [posted]})['close_ref']['since'], posted['close_ref']['since'])
+        # The item is never a card: next_job and status pass it by.
+        self.assertIsNone(lane.next_job({'items': [posted]}))
+        self.assertEqual(lane.lane_items({'items': [posted]}), [])
+        # Once the queues read again the item records it, never closing it itself (one closer: the board route), and
+        # an empty queue is still just that.
+        got, sent = self.serve({'items': [posted]}, {'cards': []})
+        self.assertEqual(got['why'], 'nothing queued')
+        self.assertEqual([(i['id'], i['close_ref']['state']) for i in sent], [('codex-lane-blocked', 'cleared')])
+        self.assertNotIn('lane', sent[0])
+        self.assertEqual(sent[0]['close_ref']['lane'], 'codex-health')
+        cleared = {**posted, **sent[0]}
+        _, quiet = self.serve({'items': [cleared]}, {'cards': []})
+        self.assertEqual(quiet, [])
+        _, quiet = self.serve({'items': []}, {'cards': []})
+        self.assertEqual(quiet, [])
+        # Blocked again after it cleared: a new first-seen time, not the old one.
+        again = lane.blocked_item('other', 'LORIMER', {'items': [cleared]}, at='2026-12-11T09:00:00Z')
+        self.assertEqual((again['close_ref']['state'], again['close_ref']['since']), ('blocked', '2026-12-11T09:00:00Z'))
+
+
 class LaneGuards(unittest.TestCase):
     """F22 (Krish, 2026-11-02): a device card with unknown verbs is refused before Codex sees it, and a queued card is
     followed until it is built or failed."""
