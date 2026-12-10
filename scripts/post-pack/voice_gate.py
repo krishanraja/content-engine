@@ -27,11 +27,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import engine  # noqa: E402  scripts/engine.py: the engine's address and key
 
-CHANNELS = ('article', 'script', 'caption', 'carousel', 'substack', 'linkedin', 'x', 'threads', 'substack_note', 'instagram', 'comment', 'email')
+CHANNELS = ('article', 'script', 'caption', 'carousel', 'substack', 'linkedin', 'x', 'threads', 'substack_note', 'instagram', 'tiktok', 'comment', 'email')
 # Growth's channels (piece_manifest.CHANNELS) -> the voice check's, by whose account each is
-# (growth-makeyourmindup social/channels account_context, the same map as its engine/voice.py).
+# (growth-makeyourmindup social/channels account_context). His own TikTok is checked on Control Center's tiktok
+# channel since 2026-12-10, when krish-voice's kill list added it (it scores against his LinkedIn register until
+# TikTok is measured); before that it borrowed instagram.
 MANIFEST_CHANNEL = {
-    'linkedin': 'linkedin', 'x': 'x', 'threads': 'threads', 'substack-notes': 'substack_note', 'tiktok': 'instagram',
+    'linkedin': 'linkedin', 'x': 'x', 'threads': 'threads', 'substack-notes': 'substack_note', 'tiktok': 'tiktok',
     'instagram': 'caption', 'facebook': 'caption', 'youtube': 'caption',
 }
 

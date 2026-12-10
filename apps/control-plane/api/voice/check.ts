@@ -11,7 +11,7 @@ import { askVoiceCheck, type VoiceChannel } from '../_controlCenter.js'
 // one voice check). It judges words and stores nothing; checked false means
 // Control Center could not be asked, never a pass.
 
-const CHANNELS: readonly VoiceChannel[] = ['article', 'script', 'caption', 'carousel', 'substack', 'linkedin', 'x', 'threads', 'substack_note', 'instagram', 'comment', 'email']
+const CHANNELS: readonly VoiceChannel[] = ['article', 'script', 'caption', 'carousel', 'substack', 'linkedin', 'x', 'threads', 'substack_note', 'instagram', 'tiktok', 'comment', 'email']
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardEngine(req, res, ['POST'])) return
