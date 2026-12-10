@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-10
+
+- reconciled at `317e213`: NOW.md re-stamped from `1644e5d` (3 non-steward commits: the weekly edition fix that allows the github-actions bot so the Friday run starts, PR #1129, and its closeout fold). The fix only changes `.github/workflows/weekly-edition.yml`, and the folded note already says so under "Where it is right now", so no prose changed. The NOW.md audit passed and no closeout note was left to fold. No stamp was bumped: no document's subject changed.
+
 ## 2026-12-09
 
 - reconciled at `1644e5d`: NOW.md re-stamped from `7a6d43d` (15 non-steward commits: the week's schedule card and the Publish prompt following Growth's route, PR #1127; the Brain Food Save link, the bio route to the week's question card and the Substack cover's 3:2 crop measure, PR #1128; the canon sync and repository administration, PRs #1125 and #1126; two closeout folds). The NOW.md audit passed and no closeout note was left to fold. Four "Where it is right now" bullets still said the work was on a branch and not merged; `git merge-base --is-ancestor` shows every commit on main, so each now names its pull request, and none claims it is live (every switch is still off: `save_links.on`, `bio_route.on`, `SUBSTACK_3X2_HOLDS`, `week-schedule.json` enabled). The two week's schedule bullets described one card twice; they are one bullet now. The one "What changed recently" bullet was a list of files and is restated from commit f5e6114d. Stamps the digest flagged (docs/STATE.md, docs/SYSTEM_MAP.md, docs/GLOSSARY.md, docs/STUDIO.md, docs/CONTENT_ENGINE.md) were not bumped: none of these commits changes what they describe, and a date moved without a check is drift.
