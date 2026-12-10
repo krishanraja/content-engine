@@ -1,4 +1,0 @@
-Status: his own TikTok captions are checked on Control Center's tiktok channel (voice_gate.py, the engine's /api/voice/check route and its VoiceChannel), no longer as Instagram; the captions writer's brief now tells the session to read krish-voice and his approved taste live before writing words for his own accounts, and to stop if either read fails.
-Changed: scripts/post-pack/voice_gate.py, scripts/post-pack/channel_captions.py, apps/control-plane/api/voice/check.ts, apps/control-plane/api/_controlCenter.ts, tests/voice_gate_test.py, tests/channel_captions_test.py.
-Next: confirm control-center #1114 is deployed before the next piece with a TikTok caption; until then its voice check answers not checked and the caption holds, which is the designed fail-closed state.
-North Star check (2026-12-10): holds.
