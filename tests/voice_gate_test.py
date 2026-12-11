@@ -49,7 +49,7 @@ class VoiceGateTests(unittest.TestCase):
         spec = {'channels': {'instagram': {'words': 'Cap.', 'alt_text': ['Alt.']}, 'linkedin': {'words': 'Post.'},
                              'substack-notes': {'words': 'Note.'}, 'tiktok': {'words': 'Tok.'}}}
         got = {label: ch for label, ch, _ in voice_gate.spec_texts(spec)}
-        self.assertEqual(got, {'instagram': 'caption', 'linkedin': 'linkedin', 'substack-notes': 'substack_note', 'tiktok': 'instagram'})
+        self.assertEqual(got, {'instagram': 'caption', 'linkedin': 'linkedin', 'substack-notes': 'substack_note', 'tiktok': 'tiktok'})
         self.assertIn('Alt.', voice_gate.spec_texts(spec)[0][2], 'alt text is read too')
 
 

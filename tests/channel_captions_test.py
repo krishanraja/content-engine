@@ -57,6 +57,14 @@ class BriefTest(unittest.TestCase):
         self.assertNotIn('Krish', b)
         self.assertIn('(The voice profile could not be read', cc.brief(FACTS, None))
 
+    def test_a_brief_with_his_own_accounts_reads_krish_voice_first(self):
+        b = cc.brief(FACTS, {'personal': 'P-STYLE', 'publication': 'PUB-STYLE'})
+        has_personal = any(cc.voice_of(FACTS, ch, cc.config()) == 'personal' for ch in FACTS['channels'])
+        self.assertEqual(cc.KRISH_VOICE_FIRST in b, has_personal)
+        if has_personal:
+            self.assertIn('get_skill', b)
+            self.assertIn('get_approved_taste', b)
+
     def test_the_blind_review_brief_shows_only_channel_format_files_and_words(self):
         r = cc.review_brief(FACTS, GOOD)
         self.assertIn('"files": ["file 1", "file 2"]', r)

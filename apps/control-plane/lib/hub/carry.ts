@@ -1,5 +1,6 @@
 import { dayMs, sectors, type Story } from './types.js'
 import { inEnglish } from './feeds.js'
+import { admitted, storyPlace } from './regions.js'
 
 /** How long a story stays in the edition after the day it was printed, and how many any one industry keeps. */
 export const CARRY_DAYS = 7
@@ -20,6 +21,9 @@ export function carryForward(previous: Story[], fresh: Story[], date: string, ro
     .filter(s => !seen.has(s.id) && !seen.has(s.url))
     // A story printed before the English rule (4 Dec 2026) is held to it too.
     .filter(s => inEnglish({ title: s.headline, summary: s.dek, outlet: s.source }))
+    // And to the market rule of 11 Dec 2026 (regions.ts): a story from or about anywhere but the United States, the
+    // United Kingdom and Australia is not carried.
+    .filter(s => admitted(storyPlace(s)))
     .filter(s => { const t = Date.parse(s.date + 'T00:00:00Z'); return Number.isFinite(t) && today - t < CARRY_DAYS * dayMs && t <= today })
     .sort((a, b) => b.date.localeCompare(a.date) || (b.curation ?? 0) - (a.curation ?? 0))
   for (const s of recent) {

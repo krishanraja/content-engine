@@ -4,6 +4,7 @@ import { checkSourcedBody } from '../../api/content-ideas/[id]/fact-check.js'
 import { gateStatus } from '../../api/_factGate.js'
 import { hubLineClean } from './editorial.js'
 import { dayMs, sectors, type Story } from './types.js'
+import { admitted, placeOf, hostOf, storyPlace } from './regions.js'
 
 /**
  * What this week means for you (Krish, 3 Dec 2026, on taking share prices off the site: "Nobody cares about share
@@ -34,11 +35,16 @@ type Writer = (story: Story, label: string, today: string) => Promise<WeekCard |
 
 /** The week's cards: each industry keeps its card while its story is under seven days old, unless today brings a story
  *  with more to do with money; a story with no money in it never becomes a card. */
+/** A card's place (regions.ts): from its headline and what it says changed, and its source's address. */
+export const cardPlace = (c: Pick<WeekCard, 'headline' | 'change' | 'url'>) => placeOf({ text: c.headline + ' ' + c.change, host: hostOf(c.url) })
+
 export async function weekCards(items: Story[], previous: WeekCard[] = [], today: string, write: Writer = writeCard): Promise<WeekCard[]> {
   const out: WeekCard[] = []
   for (const { key, label } of sectors) {
-    const kept = previous.find(c => c.subsector === key && daysBetween(c.date, today) < WEEK_DAYS && daysBetween(c.date, today) >= 0)
-    const best = items.filter(i => i.subsector === key).map(i => ({ story: i, money: moneyScore(i) })).filter(c => c.money > 0)
+    // Only the United States, the United Kingdom and Australia (Ruling, Krish, 2026-12-11): a card kept from before the
+    // rule is held to it too, and no story from elsewhere becomes one.
+    const kept = previous.find(c => c.subsector === key && daysBetween(c.date, today) < WEEK_DAYS && daysBetween(c.date, today) >= 0 && admitted(cardPlace(c)))
+    const best = items.filter(i => i.subsector === key && admitted(storyPlace(i))).map(i => ({ story: i, money: moneyScore(i) })).filter(c => c.money > 0)
       .sort((a, b) => b.money - a.money || b.story.date.localeCompare(a.story.date))[0]
     if (best && (!kept || (best.story.id !== kept.story_id && best.money > kept.money))) {
       const card = await write(best.story, label, today).catch(() => null)

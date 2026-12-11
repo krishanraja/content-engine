@@ -4,16 +4,20 @@ import sources from '../../../../config/hub-sources.json' with { type: 'json' }
 import { keywordRegex } from '../../api/_beat.js'
 import { classify as curationTag } from '../../api/_curationMix.js'
 import { dayMs, isoDay, sectors, trendLanes } from './types.js'
+import { admitted, markets, placeOf, type Market, type Region } from './regions.js'
 
-export type Feed = { url: string; subsector: string; outlet: string; trend?: string }
-export type Candidate = { title: string; url: string; summary: string; date: string; outlet: string; domain: string; sector: string; trend?: string }
-export const feeds: Feed[] = [...sources.trades, ...sectors.map(s => ({
-  subsector: s.key, outlet: 'Google News',
-  url: 'https://news.google.com/rss/search?' + new URLSearchParams({ q: s.query + ' when:2d', hl: 'en-GB', gl: 'GB', ceid: 'GB:en' }),
-})), ...trendLanes.map(t => ({
-  subsector: '', trend: t.key, outlet: 'Google News',
-  url: 'https://news.google.com/rss/search?' + new URLSearchParams({ q: t.query + ' when:2d', hl: 'en-GB', gl: 'GB', ceid: 'GB:en' }),
-}))]
+/** `region` is the market whose trade or Google News edition found a story (regions.ts; Ruling, Krish, 2026-12-11). */
+export type Feed = { url: string; subsector: string; outlet: string; trend?: string; region?: Region }
+export type Candidate = { title: string; url: string; summary: string; date: string; outlet: string; domain: string; sector: string; trend?: string; region?: Region }
+/** One Google News search in one market's own edition: the edition decides whose outlets answer. */
+const googleNews = (query: string, m: Market) => 'https://news.google.com/rss/search?' + new URLSearchParams({ q: query + ' when:2d', ...m.google })
+export const feeds: Feed[] = [...(sources.trades as Feed[]),
+  ...sectors.flatMap(s => markets.map(m => ({ subsector: s.key, outlet: 'Google News', region: m.key, url: googleNews(s.query, m) }))),
+  ...trendLanes.flatMap(t => markets.map(m => ({ subsector: '', trend: t.key, outlet: 'Google News', region: m.key, url: googleNews(t.query, m) }))),
+]
+/** Where a candidate is from (regions.ts placeOf): the places its title and summary name, its outlet, its feed's market. */
+export const candidatePlace = (row: Pick<Candidate, 'title' | 'summary' | 'domain' | 'region'>) =>
+  placeOf({ text: (row.title || '') + ' ' + (row.summary || ''), host: row.domain, found: row.region })
 const aiWords = /\b(?:AI|artificial intelligence|machine learning|generative|ChatGPT|OpenAI|Anthropic|Gemini|LLMs?|chatbots?)\b/i
 const sports = keywordRegex([{ keywords: sources.sport_keywords }])
 const exceptions = keywordRegex([{ keywords: sources.sport_exceptions }], 'gi')
@@ -39,6 +43,9 @@ export function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>) 
 export function onBeat(row: Candidate) {
   const text = row.title + ' ' + row.summary
   if (!inEnglish(row)) return false
+  // United States, United Kingdom and Australia only, by their shares downstream (Ruling, Krish, 2026-12-11: "This
+  // should be usa 60% UK 25% AU 15%"): a story from or about anywhere else never reaches the edition.
+  if (!admitted(candidatePlace(row))) return false
   // A trend lane is about AI itself, so it needs AI words, not a sector.
   if (row.trend) return aiWords.test(text)
   // The sport false-positive exceptions ("sports car") come out before either sector test reads the text.
@@ -93,7 +100,7 @@ export function parseFeed(xml: string, feed: Feed, now: number): Candidate[] {
       if (google && title.endsWith(' - ' + outlet)) title = title.slice(0, -(outlet.length + 3))
       if (url && title && outlet && domain && at <= now && at >= now - 2 * dayMs) {
         rows.push({ title, url: url.href, date: new Date(at).toISOString(), summary: plain(fields.description || fields.summary || '').slice(0, 380),
-          outlet, domain, sector: feed.subsector, ...(feed.trend ? { trend: feed.trend } : {}) })
+          outlet, domain, sector: feed.subsector, ...(feed.trend ? { trend: feed.trend } : {}), ...(feed.region ? { region: feed.region } : {}) })
       }
     }
     stack.pop()

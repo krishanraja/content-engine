@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-10
-head: 317e213
+as_of: 2026-12-11
+head: cc6e5df
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,32 +32,34 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-09)
+## Where it is right now (as of 2026-12-11)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
+- The Edition on makeyourmindup.ai now draws its news 60% from the United States, 25% from the United Kingdom and 15% from Australia, and nothing from anywhere else (Ruling, Krish, 2026-12-11). Each industry's and trend lane's Google News search runs in each market's own edition (it was one British search, which let in any English-language outlet anywhere), each trade carries its home market, five Australian trades joined (The Music Network, IF Magazine, Mumbrella, Mediaweek, ArtsHub), and one pure rule, `placeOf` in `apps/control-plane/lib/hub/regions.ts`, places every story by the places it names and its outlet. A story placed elsewhere is turned away at the feed gate, after writing, in carrying forward and in the week's cards; the shortlist and the writer's order follow the shares. Measured on the live feeds on 11 Dec 2026: 144 shortlisted events, 86 American, 37 British, 21 Australian; today's live edition re-placed turns away exactly the Chinese animated feature, the Italian voice clone, and the hellokpop and Vietnam.vn cards. (2026-12-11)
+- The Codex lane no longer reads a failed WSL run as an empty queue: when the clone inside WSL cannot fast-forward or list the ventures' cards, the pass names the cause with the realign and keeps one board item, codex-lane-blocked, open, marked cleared once the queues read again; the session that realigns the clone closes it. On LORIMER that clone (~/dev/content-engine) has not fast-forwarded since main's history was rewritten on 20 Nov, so no venture card has built since. (2026-12-10)
+- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
+- his own TikTok captions are checked on Control Center's tiktok channel (voice_gate.py, the engine's /api/voice/check route and its VoiceChannel), no longer as Instagram; the captions writer's brief now tells the session to read krish-voice and his approved taste live before writing words for his own accounts, and to stop if either read fails. (2026-12-10)
 - Brain Food has never been drafted: both Friday runs on 28 Nov and 5 Dec stopped in seconds because claude-code-action refuses a schedule started by github-actions[bot]. weekly-edition.yml now allows that one bot, as engine-learning-weekly.yml does. A read-only gather for the week of 7 Dec found no piece picked or live on Monday, Wednesday or Friday, so the edition holds by its own rule (send_holds) unless Krish rules otherwise. makeyourmindup's publication.json read "unknown" because Substack's archive refuses limit=50; fixed there on its own branch. (2026-12-09)
 - the Brain Food Save link is built and tested behind a switch that is off (makeyourmindup Build 4 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/weekly-edition.json save_links holds it off with approved_by null; while off, edition.py check refuses any draft carrying a save_url, so the edition is exactly as it was. Once Krish approves the format change and on is set with his words, gather gives each live piece (piece:<piece_id>) and each news candidate (story:<the first daily edition that ran it>/<its hub id>) a save_url, check requires one on every piece and news item and holds it to https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<Saturday>, and the preview shows a "Save" link beside each. (2026-12-09)
 - the bio route to the week's question card is built and tested behind a switch that is off (makeyourmindup Build 5 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/subscribe-links.json bio_route holds each bio link, https://www.makeyourmindup.ai/q?from=<ig|yt|fb|tt|li>, and X's with no from, with on false and approved_by null; Threads gets none. While off nothing reads it and every bio stays as it is. tests/subscribe_links_test.py holds the links to the cover's social from set and to counted_route's from where both name a channel. (2026-12-09)
-- Built and merged to main in PR #1128: the Substack cover's 3:2 crop is measured on every render (scripts/covers/cover_outputs.py `crop_3x2`, the central 945 px of 1200, x 127.5 to 1072.5) and recorded as `crop_3x2` on the Substack row of covers.json. It holds nothing yet: `SUBSTACK_3X2_HOLDS` is off, because every wide template sets its words from x 60 and switching it on now would hold every cover. (2026-12-08)
-- the Publish prompt no longer contradicts Growth's route (Buffer plan of 8 Dec 2026, B1, B2 and M1), built and tested. A channel the week's schedule card carries the post on is Growth's release's and the prompt says not to call Buffer for it (none while that card is off, its default); the rest is a fallback run only from a growth-makeyourmindup checkout; "no links" is now "no link in the caption", with Growth adding the one counted link in its field; and when Growth marks a post cta: keyword, its Instagram or Facebook caption ends on Growth's armed line, word for word. (2026-12-08)
-- the week's schedule card (contract 1.40.0, apps/control-plane/api/board/_weekSchedule.ts) is built, reviewed, fixed and merged to main in PR #1127, still switched off (config/week-schedule.json enabled false): one card listing every made, approved post line for Growth's kept and trial channels, the Saturday Note from Brain Food's format 2 question, and one press (picks/week-schedule) that binds the payload_sha256 of the set. After an independent review it takes only lines whose manifest passed QA, says one waiting post in the singular, names only channels quiet for a day or more, and the press route refuses every write to picks/week-schedule while off, Not this week included (409 schedule_off). Its lines are the week's day pieces with a manifest; off-day board items are not in the set yet. Nothing posts from it; deployment not verified by this run. (2026-12-08)
-- one repeat gate (scripts/repeat_gate.py) now runs before every hand-off of a carousel, cover set, thumbnail set, Video Engine cut, meme and weekly edition; it stops an asset only when a deterministic check fails for a correction traced to Krish's own words, and flags everything else. (2026-12-07)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-05). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-05)
 
 ## What changed recently
 
-- 2026-12-09 Brain Food can carry one Save link under each piece and news item, built behind a switch that is off (PR #1128). It is a format change, so `save_links` stays off with approved_by null until Krish approves it; while off, check refuses any draft with a save_url. The link carries the site counter's from and src, not the four utm tags, "because it lands on makeyourmindup.ai, not Substack" (commit f5e6114d).
-Older lines: `docs/history/2026-12-09-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-10 CTRL joined the Codex lane so Codex builds the reader's Brain screen and Claude checks each result (Ruling, Krish, 2026-12-10).
+- 2026-12-10 codex_lane.py raises LaneBlocked instead of returning no card, names a failed fast-forward, and posts codex-lane-blocked, marked cleared (never closed by the lane) once the queues read again; a recurrence and its guard on home-copies-stale-after-history-rewrite; one line in docs/ve/RUNBOOK.md.
+Older lines: `docs/history/2026-12-11-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-09): Krish decides whether the 12 Dec edition sends without a live piece; then the Friday 20:17 UTC run drafts it onto Saturday's card.
+- Next (2026-12-10): Check that the first CTRL card builds on the next home-computer pass; if no codex/ branch reaches krishanraja/ctrl within a day, check the lane log on the home computer.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-07): 8 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-07.md.
-- North Star check (2026-12-09): holds.
+- North Star check (2026-12-10): holds.
 
 ## Read next
 

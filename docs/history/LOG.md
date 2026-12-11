@@ -5,9 +5,9 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
-## 2026-12-10
+## 2026-12-11
 
-- reconciled at `317e213`: NOW.md re-stamped from `1644e5d` (3 non-steward commits: the weekly edition fix that allows the github-actions bot so the Friday run starts, PR #1129, and its closeout fold). The fix only changes `.github/workflows/weekly-edition.yml`, and the folded note already says so under "Where it is right now", so no prose changed. The NOW.md audit passed and no closeout note was left to fold. No stamp was bumped: no document's subject changed.
+- reconciled at `cc6e5df`: NOW.md re-stamped from `1644e5d` (19 non-steward commits: the weekly-edition workflow allowing the github-actions bot, PR #1129; his TikTok captions checked on their own channel, PR #1131; CTRL on the Codex lane, PRs #1132, #1133 and #1136; the Codex lane naming a failed WSL run instead of reading an empty queue, PR #1134; the Edition's news held to 60% US, 25% UK and 15% Australia, PR #1135; five closeout folds). Every session had already written its own NOW.md lines and folded its note; none was left to fold, and the NOW.md audit passed with no finding. `docs/HUB-PIPELINE.md` and `docs/ve/RUNBOOK.md` were updated by the PRs that changed their code. The digest's stale stamps (`docs/STATE.md`, `docs/SYSTEM_MAP.md`, `docs/GLOSSARY.md`, `docs/STUDIO.md`, `docs/CONTENT_ENGINE.md`) are left as they are: no commit in this range changed what those documents describe, so a bump would be a date without a check. `docs/NORTH_STAR.md` is never edited here.
 
 ## 2026-12-09
 
