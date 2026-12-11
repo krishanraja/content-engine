@@ -5011,6 +5011,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Feed`
 - `type Candidate`
 - `const feeds: Feed[]`
+- `const candidatePlace = (row: Pick<Candidate, 'title' | 'summary' | 'domain' | 'region'>) =>`
 - `const latinShare = (text: string) =>`
 - `function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>)`
 - `function onBeat(row: Candidate)`
@@ -5048,6 +5049,21 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 
 - `async function refresh(mode: Mode, now: number)`
 - `function cron(mode: Mode)`
+
+### `apps/control-plane/lib/hub/regions.ts`
+
+- `type Region = 'us' | 'uk' | 'au'`
+- `type Place = Region | 'elsewhere'`
+- `type Market`
+- `const markets: Market[]`
+- `const SHARES: Record<Region, number>`
+- `function namedPlaces(text: string): Record<Place, number>`
+- `function outletPlace(host: string | null | undefined): Place | null`
+- `function hostOf(url: string | null | undefined): string | null`
+- `function placeOf(row: { text: string; host?: string | null; found?: Region | null }): Place | null`
+- `const admitted = (place: Place | null) =>`
+- `const storyPlace = (s: { headline: string; dek?: string | null; url: string }) =>`
+- `function byShares<T>(rows: readonly T[], place: (row: T) => Place | null, shares: Record<Region, number> = SHARES): T[]`
 
 ### `apps/control-plane/lib/hub/snapshot.ts`
 
@@ -5119,6 +5135,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type WeekCard`
 - `const WEEK_DAYS`
 - `function moneyScore(s: Pick<Story, 'headline' | 'dek' | 'why' | 'curation'>): number`
+- `const cardPlace = (c: Pick<WeekCard, 'headline' | 'change' | 'url'>) =>`
 - `async function weekCards(items: Story[], previous: WeekCard[] = [], today: string, write: Writer = writeCard): Promise<…`
 - `async function writeCard(story: Story, label: string, today: string): Promise<WeekCard | null>`
 

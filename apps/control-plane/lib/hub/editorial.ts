@@ -10,7 +10,8 @@ import { curationPasses } from '../../api/_judges/roster.js'
 import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.json' with { type: 'json' }
 import { readArticle } from './articles.js'
 import { readPageClaims } from '../../api/_claimReader.js'
-import { onBeat, type Candidate } from './feeds.js'
+import { onBeat, candidatePlace, type Candidate } from './feeds.js'
+import { admitted, byShares, storyPlace } from './regions.js'
 import { READER } from '../../api/_beat.js'
 import { HubLedger } from './observe.js'
 import { sectors, stocks, validSector, validTrend, trendLanes, optional, mapLimit, isoDay, type Entity, type Draft, type Trend, type TrendStory, type QuotedFact } from './types.js'
@@ -60,13 +61,18 @@ const best = (a: Candidate[], b: Candidate[]) => rank(b[0]) - rank(a[0]) || b[0]
  *  the curation gate is stricter than the old bar, so the net is wider. */
 export const PER_SECTOR = 24, RELEVANT_MAX = 48
 
-/** Every on-beat group, ranked best first within its sector or trend lane: the ranking the shortlists cut from, and the
- *  list the edition's record keeps whole (observe.ts). */
+/** A group's place is its lead row's (regions.ts); every member already passed the feed gate's region rule. */
+const groupPlace = (g: Candidate[]) => candidatePlace(g[0])
+
+/** Every on-beat group, ranked best first within its sector or trend lane and then taken in the order the market shares
+ *  set (regions.ts byShares; Ruling, Krish, 2026-12-11: 60% United States, 25% United Kingdom, 15% Australia), so a
+ *  shortlist's cut holds each market's share: the ranking the shortlists cut from, and the list the edition's record
+ *  keeps whole (observe.ts). */
 export function rankedGroups(rows: Candidate[]) {
   const sector = grouped(rows.filter(r => !r.trend)), trend = grouped(rows.filter(r => r.trend))
   return {
-    sectors: sectors.map(s => ({ lane: s.key, groups: sector.filter(g => g[0].sector === s.key).sort(best) })),
-    trends: trendLanes.map(t => ({ lane: t.key, groups: trend.filter(g => g[0].trend === t.key).sort(best) })),
+    sectors: sectors.map(s => ({ lane: s.key, groups: byShares(sector.filter(g => g[0].sector === s.key).sort(best), groupPlace) })),
+    trends: trendLanes.map(t => ({ lane: t.key, groups: byShares(trend.filter(g => g[0].trend === t.key).sort(best), groupPlace) })),
   }
 }
 
@@ -326,8 +332,11 @@ export async function writeEdition(rows: Candidate[], now: number = Date.now()):
   // Every paid call below lands in meter_events with this edition's run id, which is how the allowance is measured.
   return meterScope({ pieceId: null, runId }, async () => {
     if (await budget() !== 'ok') throw Error('editorial_budget_unavailable')
-    const [ranked, laneRead] = await Promise.all([classify(rows), optional('trend selection', null as Group[] | null, () => classifyTrends(rows))])
-    const lanes = laneRead ?? []
+    const [relevant, laneRead] = await Promise.all([classify(rows), optional('trend selection', null as Group[] | null, () => classifyTrends(rows))])
+    // The writer takes the relevance call's events in the order the market shares set, best first within each market
+    // (regions.ts byShares; Ruling, Krish, 2026-12-11), so the edition fills to 60% US, 25% UK and 15% Australia.
+    const ranked = byShares(relevant, g => candidatePlace(g.members[0]))
+    const lanes = trendLanes.flatMap(t => byShares((laneRead ?? []).filter(g => g.trend === t.key), g => candidatePlace(g.members[0])))
     const accepted: Draft[] = []
     const funnel = emptyFunnel()
     funnel.candidates = ranked.length
@@ -353,7 +362,12 @@ export async function writeEdition(rows: Candidate[], now: number = Date.now()):
         i += next.length
         const batch = await mapLimit(next,BATCH, g => optional('editorial gate ' + g.members[0].domain, null, () => writeGroup(g,funnel,ledger)))
         batch.forEach((draft, k) => {
-          if (draft && !accepted.some(d => d.item.id === draft.item.id)) accepted.push(draft)
+          // A story whose written summary names only places elsewhere is turned down after all (regions.ts).
+          const place = draft ? storyPlace(draft.item) : null
+          if (draft && !admitted(place)) {
+            ledger.note(next[k].members, { stage: 'edition', surfaced: false, reason: 'off_beat', meta: { subsector: next[k].sector, item_id: draft.item.id, place } })
+            console.warn('hub item held off region')
+          } else if (draft && !accepted.some(d => d.item.id === draft.item.id)) accepted.push(draft)
           else {
             if (draft) ledger.note(next[k].members, { stage: 'edition', surfaced: false, reason: 'duplicate', meta: { subsector: next[k].sector, item_id: draft.item.id } })
             console.warn('hub item held')
@@ -370,7 +384,10 @@ export async function writeEdition(rows: Candidate[], now: number = Date.now()):
         if (left !== 'ok') { console.warn('hub editorial budget held:', left); held = true; break }
         const d = await optional('trend gate ' + g.members[0].domain, null, () => writeGroup(g,funnel,ledger))
         const list = byLane.get(lane.key)!
-        if (d && !list.some(x => x.id === d.item.id) && !accepted.some(x => x.item.id === d.item.id)) {
+        if (d && !admitted(storyPlace(d.item))) {
+          ledger.note(g.members, { stage: 'edition', surfaced: false, reason: 'off_beat', meta: { trend: lane.key, item_id: d.item.id, place: storyPlace(d.item) } })
+          console.warn('hub trend item held off region', lane.key)
+        } else if (d && !list.some(x => x.id === d.item.id) && !accepted.some(x => x.item.id === d.item.id)) {
           const { id, date, source, url, headline, dek, why, coverage } = d.item
           list.push({ id, trend: lane.key, date, source, url, headline, dek, why, coverage, ...(d.facts?.length ? { facts: d.facts } : {}) })
           funnel.trend_accepted++
