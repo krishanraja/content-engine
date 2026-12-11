@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
 - The Edition on makeyourmindup.ai now draws its news 60% from the United States, 25% from the United Kingdom and 15% from Australia, and nothing from anywhere else (Ruling, Krish, 2026-12-11). Each industry's and trend lane's Google News search runs in each market's own edition (it was one British search, which let in any English-language outlet anywhere), each trade carries its home market, five Australian trades joined (The Music Network, IF Magazine, Mumbrella, Mediaweek, ArtsHub), and one pure rule, `placeOf` in `apps/control-plane/lib/hub/regions.ts`, places every story by the places it names and its outlet. A story placed elsewhere is turned away at the feed gate, after writing, in carrying forward and in the week's cards; the shortlist and the writer's order follow the shares. Measured on the live feeds on 11 Dec 2026: 144 shortlisted events, 86 American, 37 British, 21 Australian; today's live edition re-placed turns away exactly the Chinese animated feature, the Italian voice clone, and the hellokpop and Vietnam.vn cards. (2026-12-11)
 - The Codex lane no longer reads a failed WSL run as an empty queue: when the clone inside WSL cannot fast-forward or list the ventures' cards, the pass names the cause with the realign and keeps one board item, codex-lane-blocked, open, marked cleared once the queues read again; the session that realigns the clone closes it. On LORIMER that clone (~/dev/content-engine) has not fast-forwarded since main's history was rewritten on 20 Nov, so no venture card has built since. (2026-12-10)
 - CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
@@ -47,17 +48,18 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-10 CTRL joined the Codex lane so Codex builds the reader's Brain screen and Claude checks each result (Ruling, Krish, 2026-12-10).
 - 2026-12-10 codex_lane.py raises LaneBlocked instead of returning no card, names a failed fast-forward, and posts codex-lane-blocked, marked cleared (never closed by the lane) once the queues read again; a recurrence and its guard on home-copies-stale-after-history-rewrite; one line in docs/ve/RUNBOOK.md.
 Older lines: `docs/history/2026-12-11-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-11): After the next 06:00 edition, read https://content-engine-flame-nu.vercel.app/api/hub/today and count its stories and cards by market against 60, 25 and 15.
+- Next (2026-12-10): Check that the first CTRL card builds on the next home-computer pass; if no codex/ branch reaches krishanraja/ctrl within a day, check the lane log on the home computer.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-07): 8 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-07.md.
-- North Star check (2026-12-11): holds.
+- North Star check (2026-12-10): holds.
 
 ## Read next
 
