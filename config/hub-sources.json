@@ -68,132 +68,188 @@
     {
       "subsector": "music",
       "outlet": "Music Business Worldwide",
-      "url": "https://www.musicbusinessworldwide.com/feed/"
+      "url": "https://www.musicbusinessworldwide.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "music",
       "outlet": "Billboard",
-      "url": "https://www.billboard.com/feed/"
+      "url": "https://www.billboard.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "film_tv",
       "outlet": "Variety",
-      "url": "https://variety.com/feed/"
+      "url": "https://variety.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "film_tv",
       "outlet": "The Hollywood Reporter",
-      "url": "https://www.hollywoodreporter.com/feed/"
+      "url": "https://www.hollywoodreporter.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "film_tv",
       "outlet": "Deadline",
-      "url": "https://deadline.com/feed/"
+      "url": "https://deadline.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "gaming",
       "outlet": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/feed"
+      "url": "https://www.gamesindustry.biz/feed",
+      "region": "uk"
     },
     {
       "subsector": "sport",
       "outlet": "SportBusiness",
-      "url": "https://www.sportbusiness.com/feed/"
+      "url": "https://www.sportbusiness.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "publishing_media",
       "outlet": "Press Gazette",
-      "url": "https://pressgazette.co.uk/feed/"
+      "url": "https://pressgazette.co.uk/feed/",
+      "region": "uk"
     },
     {
       "subsector": "art_design",
       "outlet": "The Art Newspaper",
-      "url": "https://www.theartnewspaper.com/rss.xml"
+      "url": "https://www.theartnewspaper.com/rss.xml",
+      "region": "uk"
     },
     {
       "subsector": "art_design",
       "outlet": "Dezeen",
-      "url": "https://www.dezeen.com/feed/"
+      "url": "https://www.dezeen.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "music",
       "outlet": "Music Ally",
-      "url": "https://musically.com/feed/"
+      "url": "https://musically.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "music",
       "outlet": "Digital Music News",
-      "url": "https://www.digitalmusicnews.com/feed/"
+      "url": "https://www.digitalmusicnews.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "sport",
       "outlet": "Sports Video Group",
-      "url": "https://www.sportsvideo.org/feed/"
+      "url": "https://www.sportsvideo.org/feed/",
+      "region": "us"
     },
     {
       "subsector": "sport",
       "outlet": "Inside World Football",
-      "url": "https://www.insideworldfootball.com/feed/"
+      "url": "https://www.insideworldfootball.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "sport",
       "outlet": "Sportico",
-      "url": "https://www.sportico.com/feed/"
+      "url": "https://www.sportico.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "publishing_media",
       "outlet": "Nieman Lab",
-      "url": "https://www.niemanlab.org/feed/"
+      "url": "https://www.niemanlab.org/feed/",
+      "region": "us"
     },
     {
       "subsector": "publishing_media",
       "outlet": "journalism.co.uk",
-      "url": "https://www.journalism.co.uk/feed/"
+      "url": "https://www.journalism.co.uk/feed/",
+      "region": "uk"
     },
     {
       "subsector": "publishing_media",
       "outlet": "Publishing Perspectives",
-      "url": "https://publishingperspectives.com/feed/"
+      "url": "https://publishingperspectives.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "gaming",
       "outlet": "Game Developer",
-      "url": "https://www.gamedeveloper.com/rss.xml"
+      "url": "https://www.gamedeveloper.com/rss.xml",
+      "region": "us"
     },
     {
       "subsector": "gaming",
       "outlet": "PocketGamer.biz",
-      "url": "https://www.pocketgamer.biz/rss/"
+      "url": "https://www.pocketgamer.biz/rss/",
+      "region": "uk"
     },
     {
       "subsector": "gaming",
       "outlet": "VGC",
-      "url": "https://www.videogameschronicle.com/feed/"
+      "url": "https://www.videogameschronicle.com/feed/",
+      "region": "uk"
     },
     {
       "subsector": "film_tv",
       "outlet": "IndieWire",
-      "url": "https://www.indiewire.com/feed/"
+      "url": "https://www.indiewire.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "film_tv",
       "outlet": "TheWrap",
-      "url": "https://www.thewrap.com/feed/"
+      "url": "https://www.thewrap.com/feed/",
+      "region": "us"
     },
     {
       "subsector": "art_design",
       "outlet": "Creative Bloq",
-      "url": "https://www.creativebloq.com/feed"
+      "url": "https://www.creativebloq.com/feed",
+      "region": "uk"
     },
     {
       "subsector": "art_design",
       "outlet": "Artnet News",
-      "url": "https://news.artnet.com/feed"
+      "url": "https://news.artnet.com/feed",
+      "region": "us"
     },
     {
       "subsector": "music",
       "outlet": "CMU",
-      "url": "https://completemusicupdate.com/feed/"
+      "url": "https://completemusicupdate.com/feed/",
+      "region": "uk"
+    },
+    {
+      "subsector": "music",
+      "outlet": "The Music Network",
+      "url": "https://themusicnetwork.com/feed/",
+      "region": "au"
+    },
+    {
+      "subsector": "film_tv",
+      "outlet": "IF Magazine",
+      "url": "https://www.if.com.au/feed/",
+      "region": "au"
+    },
+    {
+      "subsector": "publishing_media",
+      "outlet": "Mumbrella",
+      "url": "https://mumbrella.com.au/feed",
+      "region": "au"
+    },
+    {
+      "subsector": "publishing_media",
+      "outlet": "Mediaweek",
+      "url": "https://www.mediaweek.com.au/feed/",
+      "region": "au"
+    },
+    {
+      "subsector": "art_design",
+      "outlet": "ArtsHub",
+      "url": "https://www.artshub.com.au/feed/",
+      "region": "au"
     }
   ],
   "sport_keywords": [
@@ -233,5 +289,404 @@
     "sports car",
     "sport utility",
     "f1 score"
-  ]
+  ],
+  "regions_about": "Where the edition's stories come from (Ruling, Krish, 2026-12-11: the news is 60% United States, 25% United Kingdom and 15% Australia, and nothing from anywhere else; his words: \"There's so much Chinese and Vietnamese and Korean news. Why? This should be usa 60% UK 25% AU 15%\"). Each Google News search runs once in each market's own edition, and each trade carries its home market. One rule places every story (apps/control-plane/lib/hub/regions.ts placeOf): first by the places its headline and summary name (a market's cues and marks, against the cues of everywhere else; a market's count must at least match everywhere else's), then by its outlet (a known outlet elsewhere, then the web address's country ending), then by the market whose edition or trade found it. A story placed elsewhere never reaches the edition, a carried story or a week card, and the writer takes the shortlisted stories in the order the shares set, so the edition fills to them. marks are matched with their exact capitals, so US is never the word us.",
+  "regions": [
+    {
+      "key": "us",
+      "label": "United States",
+      "share": 60,
+      "google": {
+        "hl": "en-US",
+        "gl": "US",
+        "ceid": "US:en"
+      },
+      "marks": [
+        "US",
+        "U.S.",
+        "USA",
+        "U.S.A."
+      ],
+      "cues": [
+        "united states",
+        "america",
+        "american",
+        "americans",
+        "hollywood",
+        "silicon valley",
+        "washington",
+        "new york",
+        "california",
+        "los angeles",
+        "san francisco",
+        "seattle",
+        "chicago",
+        "boston",
+        "atlanta",
+        "nashville",
+        "texas",
+        "florida",
+        "broadway",
+        "wall street",
+        "congress",
+        "white house",
+        "federal trade commission",
+        "ftc",
+        "fcc",
+        "us copyright office",
+        "sag-aftra",
+        "nfl",
+        "nba",
+        "mlb",
+        "nhl",
+        "ncaa",
+        "super bowl",
+        "grammys",
+        "oscars",
+        "new england",
+        "new jersey"
+      ],
+      "tlds": [
+        "us",
+        "gov",
+        "mil",
+        "edu"
+      ]
+    },
+    {
+      "key": "uk",
+      "label": "United Kingdom",
+      "share": 25,
+      "google": {
+        "hl": "en-GB",
+        "gl": "GB",
+        "ceid": "GB:en"
+      },
+      "marks": [
+        "UK",
+        "U.K."
+      ],
+      "cues": [
+        "united kingdom",
+        "britain",
+        "british",
+        "england",
+        "scotland",
+        "scottish",
+        "wales",
+        "welsh",
+        "northern ireland",
+        "london",
+        "manchester",
+        "liverpool",
+        "birmingham",
+        "leeds",
+        "bristol",
+        "edinburgh",
+        "glasgow",
+        "bbc",
+        "itv",
+        "channel 4",
+        "ofcom",
+        "westminster",
+        "downing street",
+        "competition and markets authority",
+        "premier league",
+        "fa cup",
+        "wimbledon",
+        "nhs",
+        "bafta",
+        "baftas",
+        "brit awards",
+        "pinewood",
+        "starmer"
+      ],
+      "tlds": [
+        "uk"
+      ]
+    },
+    {
+      "key": "au",
+      "label": "Australia",
+      "share": 15,
+      "google": {
+        "hl": "en-AU",
+        "gl": "AU",
+        "ceid": "AU:en"
+      },
+      "marks": [
+        "NSW",
+        "ACCC",
+        "ACMA"
+      ],
+      "cues": [
+        "australia",
+        "australian",
+        "australians",
+        "aussie",
+        "aussies",
+        "sydney",
+        "melbourne",
+        "brisbane",
+        "perth",
+        "adelaide",
+        "canberra",
+        "hobart",
+        "queensland",
+        "new south wales",
+        "tasmania",
+        "afl",
+        "nrl",
+        "a-league",
+        "cricket australia",
+        "albanese",
+        "esafety"
+      ],
+      "tlds": [
+        "au"
+      ]
+    }
+  ],
+  "elsewhere": {
+    "marks": [
+      "EU",
+      "UAE",
+      "NZ"
+    ],
+    "cues": [
+      "china",
+      "chinese",
+      "beijing",
+      "shanghai",
+      "shenzhen",
+      "hong kong",
+      "taiwan",
+      "taiwanese",
+      "japan",
+      "japanese",
+      "tokyo",
+      "osaka",
+      "korea",
+      "korean",
+      "koreans",
+      "seoul",
+      "k-pop",
+      "kpop",
+      "k-drama",
+      "k-dramas",
+      "vietnam",
+      "vietnamese",
+      "hanoi",
+      "ho chi minh",
+      "india",
+      "indian",
+      "bollywood",
+      "mumbai",
+      "delhi",
+      "bengaluru",
+      "bangalore",
+      "pakistan",
+      "pakistani",
+      "bangladesh",
+      "sri lanka",
+      "singapore",
+      "singaporean",
+      "malaysia",
+      "malaysian",
+      "indonesia",
+      "indonesian",
+      "jakarta",
+      "philippines",
+      "philippine",
+      "filipino",
+      "manila",
+      "thailand",
+      "thai",
+      "bangkok",
+      "cambodia",
+      "myanmar",
+      "russia",
+      "russian",
+      "moscow",
+      "ukraine",
+      "ukrainian",
+      "kyiv",
+      "germany",
+      "german",
+      "berlin",
+      "munich",
+      "france",
+      "french",
+      "paris",
+      "italy",
+      "italian",
+      "rome",
+      "milan",
+      "spain",
+      "madrid",
+      "barcelona",
+      "portugal",
+      "portuguese",
+      "netherlands",
+      "dutch",
+      "amsterdam",
+      "belgium",
+      "belgian",
+      "brussels",
+      "switzerland",
+      "swiss",
+      "austria",
+      "austrian",
+      "sweden",
+      "swedish",
+      "stockholm",
+      "norway",
+      "norwegian",
+      "denmark",
+      "danish",
+      "finland",
+      "finnish",
+      "nordic",
+      "iceland",
+      "ireland",
+      "irish",
+      "dublin",
+      "greece",
+      "greek",
+      "poland",
+      "türkiye",
+      "turkish",
+      "israel",
+      "israeli",
+      "tel aviv",
+      "iran",
+      "iranian",
+      "saudi",
+      "saudi arabia",
+      "riyadh",
+      "emirati",
+      "dubai",
+      "abu dhabi",
+      "qatar",
+      "qatari",
+      "egypt",
+      "egyptian",
+      "nigeria",
+      "nigerian",
+      "lagos",
+      "kenya",
+      "kenyan",
+      "nairobi",
+      "south africa",
+      "south african",
+      "ghana",
+      "morocco",
+      "brazil",
+      "brazilian",
+      "são paulo",
+      "sao paulo",
+      "mexico",
+      "mexican",
+      "argentina",
+      "argentine",
+      "colombia",
+      "colombian",
+      "chile",
+      "chilean",
+      "peru",
+      "canada",
+      "canadian",
+      "canadians",
+      "toronto",
+      "vancouver",
+      "montreal",
+      "quebec",
+      "new zealand",
+      "auckland",
+      "european union",
+      "european commission",
+      "europe",
+      "european",
+      "asia",
+      "asian",
+      "africa",
+      "african",
+      "latin america",
+      "middle east",
+      "south america",
+      "south american",
+      "latin american",
+      "central america"
+    ],
+    "outlets": [
+      "hellokpop.com",
+      "allkpop.com",
+      "soompi.com",
+      "koreaherald.com",
+      "koreajoongangdaily.joins.com",
+      "kedglobal.com",
+      "scmp.com",
+      "sixthtone.com",
+      "caixinglobal.com",
+      "technode.com",
+      "kr-asia.com",
+      "techinasia.com",
+      "straitstimes.com",
+      "channelnewsasia.com",
+      "thehindu.com",
+      "hindustantimes.com",
+      "indiatimes.com",
+      "livemint.com",
+      "ndtv.com",
+      "business-standard.com",
+      "moneycontrol.com",
+      "financialexpress.com",
+      "indianexpress.com",
+      "deccanherald.com",
+      "bangkokpost.com",
+      "nationthailand.com",
+      "vnexpress.net",
+      "inquirer.net",
+      "rappler.com",
+      "nippon.com",
+      "asahi.com",
+      "wantedinrome.com",
+      "dw.com",
+      "france24.com",
+      "euronews.com",
+      "aljazeera.com",
+      "gulfnews.com",
+      "khaleejtimes.com",
+      "arabnews.com",
+      "thenationalnews.com",
+      "timesofisrael.com",
+      "jpost.com",
+      "haaretz.com",
+      "theglobeandmail.com",
+      "irishtimes.com",
+      "siliconrepublic.com",
+      "digitimes.com",
+      "taipeitimes.com"
+    ],
+    "neutral_tlds": [
+      "io",
+      "ai",
+      "co",
+      "tv",
+      "me",
+      "fm",
+      "gg",
+      "ly",
+      "so",
+      "sh",
+      "am",
+      "ws",
+      "cc",
+      "vc",
+      "to",
+      "la",
+      "ac",
+      "xyz"
+    ]
+  }
 }
