@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-11
-head: cc6e5df
+as_of: 2026-12-12
+head: aa2e1d6
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,14 +32,13 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-11)
+## Where it is right now (as of 2026-12-12)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
 - CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
 - The Edition on makeyourmindup.ai now draws its news 60% from the United States, 25% from the United Kingdom and 15% from Australia, and nothing from anywhere else (Ruling, Krish, 2026-12-11). Each industry's and trend lane's Google News search runs in each market's own edition (it was one British search, which let in any English-language outlet anywhere), each trade carries its home market, five Australian trades joined (The Music Network, IF Magazine, Mumbrella, Mediaweek, ArtsHub), and one pure rule, `placeOf` in `apps/control-plane/lib/hub/regions.ts`, places every story by the places it names and its outlet. A story placed elsewhere is turned away at the feed gate, after writing, in carrying forward and in the week's cards; the shortlist and the writer's order follow the shares. Measured on the live feeds on 11 Dec 2026: 144 shortlisted events, 86 American, 37 British, 21 Australian; today's live edition re-placed turns away exactly the Chinese animated feature, the Italian voice clone, and the hellokpop and Vietnam.vn cards. (2026-12-11)
 - The Codex lane no longer reads a failed WSL run as an empty queue: when the clone inside WSL cannot fast-forward or list the ventures' cards, the pass names the cause with the realign and keeps one board item, codex-lane-blocked, open, marked cleared once the queues read again; the session that realigns the clone closes it. On LORIMER that clone (~/dev/content-engine) has not fast-forwarded since main's history was rewritten on 20 Nov, so no venture card has built since. (2026-12-10)
-- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
 - his own TikTok captions are checked on Control Center's tiktok channel (voice_gate.py, the engine's /api/voice/check route and its VoiceChannel), no longer as Instagram; the captions writer's brief now tells the session to read krish-voice and his approved taste live before writing words for his own accounts, and to stop if either read fails. (2026-12-10)
 - Brain Food has never been drafted: both Friday runs on 28 Nov and 5 Dec stopped in seconds because claude-code-action refuses a schedule started by github-actions[bot]. weekly-edition.yml now allows that one bot, as engine-learning-weekly.yml does. A read-only gather for the week of 7 Dec found no piece picked or live on Monday, Wednesday or Friday, so the edition holds by its own rule (send_holds) unless Krish rules otherwise. makeyourmindup's publication.json read "unknown" because Substack's archive refuses limit=50; fixed there on its own branch. (2026-12-09)
 - the Brain Food Save link is built and tested behind a switch that is off (makeyourmindup Build 4 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/weekly-edition.json save_links holds it off with approved_by null; while off, edition.py check refuses any draft carrying a save_url, so the edition is exactly as it was. Once Krish approves the format change and on is set with his words, gather gives each live piece (piece:<piece_id>) and each news candidate (story:<the first daily edition that ran it>/<its hub id>) a save_url, check requires one on every piece and news item and holds it to https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<Saturday>, and the preview shows a "Save" link beside each. (2026-12-09)
