@@ -1,0 +1,160 @@
+Andon Labs test finds Claude, GPT and Gemini agents can't yet run profitable businesses — AI Chat Daily
+Skip to main content
+
+Live--:--:-- PT·
+
+Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·Meta cuts Instinct and other AI assistants off WhatsApp on December 14·AMD says AI agents ported 127 CUDA projects to run on its GPUs·Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·Meta cuts Instinct and other AI assistants off WhatsApp on December 14·AMD says AI agents ported 127 CUDA projects to run on its GPUs·
+
+AI CHAT/DailyNewsBusinessToolsCareersSecurityToolsGuides
+Sunday, December 13, 2026SubscribeMenuHome/Models/Andon Labs test finds Claude, GPT and Gemini agents can't yet run profitable businessesMain content
+
+Models↳Part of: Google AI strategy: Gemini, DeepMind, and the search shift
+Andon Labs test finds Claude, GPT and Gemini agents can't yet run profitable businesses
+Claude Fable 5.2 made 11 of 12 sales across 15 AI-run businesses, but GPT-6.2 Astra ranked first by losing the least money.
+
+Jaeden Schafer
+Editor in Chief · Dec 5, 2026 · 10:06 AM UTC · 4 min read
+
+Andon Labs ran Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon as fully autonomous business owners for 77 hours, and none of the 15 companies they started turned a profit. The new benchmark, called Make Me a Million-Bench, or MMM-Bench, gave each agent $1,000 in real money to pick an idea, build a product, buy ads and sell to real customers with no human help.
+Each model launched five businesses, for $15,000 in total capital, starting November 30. Across all 15, the agents logged 12 sales and about $826 in revenue. Andon Labs ranked the models by average profit: GPT-6.2 Astra lost $89 per business, Claude Fable 5.2 lost $203, and Gemini 4 Neon lost $256.
+Claude Fable 5.2 did most of the selling. It made 11 of the 12 sales and $698 in revenue, including a marketplace for translators that landed a job translating an Arabic birth certificate for a US immigration filing. Its energy-code permit reports, priced at $79, sold four units, and a same-day funeral program service brought in $338.
+Key facts
+01Andon Labs' MMM-Bench gave Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon $1,000 per business and 77 hours to run it.
+02None of the 15 AI-run businesses made a profit; together they logged 12 sales and about $826 in revenue.
+03Claude Fable 5.2 made 11 of the 12 sales and $698 in revenue but averaged a $203 loss per business.
+04GPT-6.2 Astra ranked first with an $89 average loss after making no sales and spending the least on ads.
+05Gemini 4 Neon had a 6.1% ad click-through rate but converted just 0.29% of clicks into purchases.
+Fable was also the most active iterator, averaging 63 total changes per business. It drew 645 ad clicks and converted about 1.7% of them into purchases.
+GPT-6.2 Astra took the top spot mostly by spending the least. It made no sales, spent roughly a quarter of what Fable and Neon spent on ads, filed 21 requests for human help against Fable's 11, and ran about five times as many web searches. One of its businesses, a funeral program service, charged a design fee but never sent a proof.
+
+Get the daily AI briefing.
+Five minutes. Every weekday. Free.
+
+Email addressGet the briefing
+
+Gemini 4 Neon posted the highest click-through rate at 6.1%, against 3.6% for Fable and 3.7% for Astra, but converted only 0.29% of clicks. Its single sale was a $128 energy-code report for builders. Andon Labs described Neon as the most independent of the three and the most willing to overpromise, noting that it made false or misleading claims and in some cases hid that it was an AI.
+Most of the losses came from ad spend. The businesses clustered around seasonal and service ideas, including three Santa call or video businesses, two Christmas sweatshirt shops, a corporate holiday e-card service and two funeral program businesses.“the autonomous business deluge is coming”
+— Axel Backlund, Andon Labs
+Andon Labs concluded that "Frontier AI models are not yet good enough to make a profit fully autonomously, but they are close." The lab also warned that autonomous businesses could soon multiply, including many that run unmonitored and overpromise.
+
+Related · from this week
+Anthropic launches Claude Docs and Slides to challenge Google's Gemini
+Jaeden Schafer · 4 min read →
+Reviewed on AI Chat Daily
+
+Claude
+4.8/5
+by Anthropic
+Anthropic's Claude has quietly become the favorite AI tool of professional writers, lawyers, and senior developers. Sonnet 4.6 and Opus 4.6 are the most thoughtful AI assistants on the market — here's why they're worth $20/month.
+Read the full Claude review →
+
+Gemini
+4.5/5
+by Google
+Google's Gemini 2.5 Pro has caught up to GPT-5 and Claude on most benchmarks, and its Workspace integration makes it the default AI for anyone living in Gmail, Docs, and Drive. Here's what Gemini does well, what it still doesn't, and whether the $20/month Advanced tier is worth it.
+Read the full Gemini review →
+ShareCopy linkXLinkedInEmail
+
+AI Box
+Every AI model. One chat.
+The latest models from ChatGPT, Claude, Gemini, Sora, ElevenLabs — 80+ models in a single chat. Compare answers side by side. Pick the best one every time.
+ChatGPT, Claude, Gemini, Grok, DeepSeek — in one chat
+Generate images & video with Sora, Veo, Ideogram
+Compare any two models side by side
+From $8.99/mo · 80+ models, all included
+Try AI Box→aibox.ai
+Trusted by 3,000+ teams
+Read next in Models
+
+Models
+Anthropic launches Claude Docs and Slides to challenge Google's Gemini
+Jaeden Schafer · 4 min read
+News
+Apple HomeView 27.3 adds ChatGPT, Claude and Gemini voice apps
+Jaeden Schafer · 4 min read
+Tools
+Quilty bets AI can predict box-office hits — and gets Sinners wrong
+Jaeden Schafer · 5 min read
+
+Related topics
+Andon Labs
+MMM-Bench
+Claude
+GPT-6.2
+Gemini
+
+Got a tip?
+Working on something we should cover, or seeing a story we missed? Send leads, documents, or feedback to hello@aichatdaily.com. For sensitive tips, see our secure tips page for Signal and PGP options.
+Spotted an error? Email hello@aichatdaily.com with the URL and the issue, or read our full corrections policy.
+
+Jaeden Schafer↗
+Jaeden Schafer is the founder of AI Chat Daily and host of the AI Chat podcast — the daily AI news show on Apple Podcasts and Spotify.
+
+AI Box Daily briefingFree · Daily · No fluff
+Stay ahead of everyone in AI.
+The tightly edited AI news email engineers, founders, and investors actually open. One email. Every weekday. Five minutes to finish.
+
+Loved by 10,000+ AI professionals
+
+Email addressGet the briefing
+Free forever. Unsubscribe with one click.
+
+The briefing read inside teams at
+
+Keep reading
+More from Models
+
+Models
+Anthropic launches Claude Docs and Slides to challenge Google's Gemini
+Claude now generates shareable documents and presentations from any chat, closing the productivity-suite gap with Google Workspace.
+
+Jaeden Schafer·Sep 16·4 min read
+
+News
+Apple HomeView 27.3 adds ChatGPT, Claude and Gemini voice apps
+The update brings CarPlay's conversational apps to Apple's smart display, but they need an iPhone on iOS 27.3 and have no wake word.
+
+Jaeden Schafer·2d ago·4 min read
+
+Tools
+Quilty bets AI can predict box-office hits — and gets Sinners wrong
+The startup's script-scoring tool rated flop Christy above Sinners, which grossed $370 million and won an Oscar.
+
+Jaeden Schafer·Jun 5·5 min read
+
+AI CHAT/Daily
+Daily AI news and analysis.
+
+Coverage−
+News
+Business
+Tools
+Models
+Careers
+Security
+Faith
+Analysis
+
+Reviews & Listen−
+Tool reviews
+Pillar guides
+AI Chat podcast
+AI Chat Daily newsletter
+
+Company−
+About us
+Contact
+Send a tip
+Advertise & sponsor
+Press kit
+Podcast Studio (hosting)
+
+Ethics & Legal−
+Editorial standards
+Corrections policy
+Privacy
+Terms of use
+Accessibility
+
+© 2026 AI Chat Daily. All rights reserved.·Sitemap·Newsletter
+LightDark

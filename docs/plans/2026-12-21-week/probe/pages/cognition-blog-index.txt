@@ -1,0 +1,335 @@
+
+Blog | Cognition
+Menu
+Close
+Home
+Careers
+Team
+Research
+Blog
+Get a Demo
+Devin
+Home
+Careers
+Team
+Research
+Blog
+Get a Demo
+Devin
+01
+Blog
+Cognition at $78B: Building and Securing the World’s Software
+2026.12.03
+Cognition has raised over $3 billion at a $78 billion valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir.
+Introducing SWE-2.1
+2026.11.24
+We’re releasing SWE-2.1, a major upgrade over SWE-2. Like its predecessor, it is trained with pure reinforcement learning on Kimi K3.
+Introducing SWE-2 Flash
+2026.11.04
+We’re introducing SWE-2 Flash, a fully American coding model that sets a new bar for intelligence at low cost and high speed.
+A Practical Guide to Security in November 2026
+2026.11.03
+The security best practices we’ve known about for years still work. Here’s a recap of recent incidents and a practical guide you can use to step up your security now.
+Corridor is Joining Cognition
+2026.10.28
+Corridor is joining Cognition, where we’ll be taking Devin Security to the next level.
+FrontierCode 2.0
+2026.10.27
+FrontierCode 2.0 is a new generation of our FrontierCode benchmark: more diverse, challenging tasks from more repositories, graded by open-source maintainers on whether agent output is actually mergeable.
+Devin Security: Find and fix your most dangerous vulnerabilities
+2026.10.26
+A major upgrade to Devin Security, with deep scans powered by frontier cyber models, and hundreds of millions of dollars in Devin credits to help enterprises find and fix their most critical vulnerabilities.
+Building in London
+2026.10.22
+With our UK team expanding by more than 200% in six months, we’ve opened a new office at The Gilbert in Finsbury Square and brought in senior leaders to work with customers across the region.
+National Design Studio and Cognition Launch the American Forge Residency
+2026.10.16
+National Design Studio and Cognition are looking for engineers to help modernize America’s federal software infrastructure.
+Cognition Crosses $1B in Annualized Revenue Run Rate
+2026.09.25
+A milestone that belongs to our customers.
+Building the Future of Software Engineering in Latin America
+2026.09.22
+Cognition is expanding into Latin America, starting in São Paulo, building on years of work with the region’s largest banks, consumer leaders, and technology companies.
+Cognition and AWS team up to help ambitious teams ship more, faster
+2026.09.15
+Cognition and AWS have entered a multi-year Strategic Collaboration Agreement to help enterprises deploy autonomous engineers in production, move legacy workloads to AWS faster, and clear engineering backlogs.
+Introducing Fusion in Devin Desktop & CLI
+2026.09.11
+Fusion is the most efficient frontier harness for Opus, Fable and Astra, up to 39% more efficient compared to other model harnesses across major coding benchmarks. Today, we’re making it available in Devin Desktop and CLI.
+Welcoming Dioxus to Cognition
+2026.09.10
+Jonathan Kelley and the Dioxus team are joining Cognition. We will continue supporting Dioxus, Blitz, Taffy, and Subsecond while increasing investment in Dioxus-Native and Blitz.
+Introducing SWE-2: Pushing the Pareto Frontier
+2026.09.10
+Today we’re introducing SWE-2, our most advanced coding model yet. SWE-2 delivers highly competitive agentic coding performance across multiple effort levels, pushing the Pareto frontier of capability and inference cost.
+Factoring RSA-260
+2026.09.09
+How Devin and a Cognition researcher built the world’s highest-performance GPU lattice siever, to make factoring numbers 10x cheaper than the previous state of the art
+Do it all with Devin: Announcing our Series E
+2026.09.08
+Cognition has raised over $2B at a $48B valuation, led by Andreessen Horowitz and Accel, to build the future of software engineering.
+LTM Partners with Cognition To Reduce Cyber Risk in Financial Services
+2026.07.28
+LTM has partnered with Cognition to deploy Devin, the AI software engineer, across its global client base and cybersecurity practice serving over 260 clients, including 26 of the Fortune 500 and the top 5 global banks.
+Welcoming The Interaction Company
+2026.07.23
+Today, we’re welcoming The Interaction Company of California, the makers of Poke, to Cognition.
+Cognition Signs MOU with U.S. Department of Energy to Join The Genesis Mission
+2026.07.22
+Cognition has signed a memorandum of understanding with the U.S. Department of Energy to join the Genesis Mission, a national initiative described as "America's Manhattan Project for AI."
+Welcoming TierZero to Cognition
+2026.07.20
+Anhang and Yun have gone deep on everything that keeps software running once it ships, and we are excited to bring their work on automations into Devin.
+One Year of Building Together
+2026.07.14
+One year ago, Cognition and Windsurf came together over the craziest 72 hours of our lives. Here’s what we’ve built together since.
+Making Fable Cheaper Than Opus
+2026.07.13
+Fable 5 costs twice as much per token as Opus 4.8. But when we ran both models on FrontierCode 1.1 using our new Fusion architecture, Fable cost less — and scored higher. This post explains why, and what that means for pricing agentic work.
+Devin is Now FedRAMP High In-Process, Unlocking Autonomous AI Engineering for Federal Agencies
+2026.07.13
+Cognition’s entire platform is now FedRAMP Class D (High) In-Process and listed on the FedRAMP Marketplace, giving engineering teams working in federal environments access to Devin, the autonomous cloud AI software engineer.
+SWE-1.7: Frontier Intelligence at a Fraction of the Cost
+2026.07.08
+Today, we’re launching SWE-1.7, the most capable model we’ve trained so far. It reaches frontier-level intelligence at a much lower cost, advancing the cost-performance Pareto curve.
+Measuring the Trustworthiness of Open-Source-Derived Models
+2026.07.08
+We built an evaluation suite to assess model trustworthiness. Our results indicate that models developed from open-source models can be trusted, provided that sufficient thought and care is put into their development.
+FrontierCode 1.1
+2026.07.07
+FrontierCode 1.1 refines our methodology to distinguish legitimate internet use from unfair use.
+Introducing the Devin Security Vulnerability Remediation Program
+2026.07.02
+The Devin Security Vulnerability Remediation Program helps organizations clear their vulnerability backlog and set up continuous remediation.
+Introducing Devin Security Swarm
+2026.07.01
+Devin Security Swarm finds vulnerabilities across the codebase, validates exploitability at runtime, and ships remediation PRs.
+Devin Fusion: Frontier Performance at 60% Lower Cost
+2026.06.29
+Introducing Devin Fusion: a hybrid-model harness that keeps frontier-level coding intelligence while cutting costs with sidekick agents and dynamic routing.
+Introducing FrontierCode
+2026.06.08
+Today’s coding benchmarks have established that models can write correct code, but the question we should really be asking is: can models actually write good code?
+Estimating the Productivity of an Autonomous AI Software Engineer
+2026.06.04
+Engineering leaders want to know how much value AI is actually providing. We built a system that measures the number of human-equivalent hours of Devin's work.
+AI should earn its keep: Introducing the AI Productivity Guarantee
+2026.06.04
+Introducing the AI Productivity Guarantee for enterprise customers. If Devin delivers less engineering value than you’re paying for, Cognition will fund your usage until it does, up to $10M.
+Introducing Devin Desktop
+2026.06.02
+The next generation of Windsurf, built around Devin Cloud, the Agent Command Center, and a full IDE for when you need to jump into the code.
+Verifying Agentic Development at Scale
+2026.05.29
+What we’ve learned building end-to-end testing capabilities in Devin’s virtual machine
+More Devins in More Places
+2026.05.27
+Cognition has raised over $1B at a $26B valuation, led by Lux Capital, General Catalyst, and 8VC.
+Devin is Getting a Windows PC
+2026.05.21
+Devin now builds, runs, and tests natively in Windows VMs, bringing the full power of autonomous AI engineering to the world's most mature developer ecosystem.
+Introducing Auto-Triage
+2026.05.18
+Devin can monitor for bugs, alerts, and incidents. When something breaks, Devin responds immediately, investigates with your tools, connects related reports, and can open a PR.
+Devin now supports Android emulators
+2026.05.13
+Devin can now spin up an Android Virtual Device (AVD), enabling autonomous development for Android applications.
+How to Automate Failure Triages and 10x Test Generation: What We've Learned Deploying AI Across HIL/SIL Workflows
+2026.05.11
+Requirements and ticket volumes keep growing while engineering capacity hasn't kept up. Through deployments with RV Tech and Mercedes, we share how AI is shortening validation cycles, automating failure triage, and saving thousands of engineering hours monthly.
+Devin heads east: Cognition opens its Singapore APAC headquarters
+2026.04.30
+Cognition is expanding its APAC presence from Singapore, where enterprise demand, developer talent, and national AI adoption are converging. With Richard Spence leading the region, we’re helping teams across Asia-Pacific bring autonomous software engineering into production.
+Engineering in the fast lane: Mercedes-Benz partners with Cognition
+2026.04.27
+Mercedes-Benz is deploying Devin and Windsurf across its global engineering organization, starting with legacy modernization, cloud-native development, and logistics.
+Devin CLI: Start Local, Hand Off to the Cloud
+2026.04.27
+Start a Devin session in your terminal. When the work outgrows your laptop, hand the same session off to the cloud and keep going.
+What We Learned Building Cloud Agents
+2026.04.23
+Building cloud agents is difficult. We share some learnings from building Devin.
+Multi-Agents: What's Actually Working
+2026.04.22
+10 months ago I argued against building multi-agent systems. Today, a narrower class works, where agents contribute intelligence while writes stay single-threaded. I want to share what we've learned building them at Cognition.
+Devin in Windsurf
+2026.04.15
+Local agents make you faster. Cloud agents do the work while you're not there.
+Introducing SWE-Check: 10x Faster Bug Detection
+2026.04.14
+Smaller specialized models can match or beat frontier generalists on the tasks they're trained for. Working with Applied Compute, we RL-trained SWE-check, a bug detection model that matches Opus 4.6 on our internal evals while running ~10x faster.
+New self-serve plans for Devin
+2026.04.14
+We’re retiring the old Core and Team plans and introducing a new lineup: Free, Pro, Max, Teams, and Enterprise. We’re also beginning to charge for products that have been free until now, including Ask Devin and Devin Review.
+Launching in Japan with Takumi Masai
+2026.04.09
+Today we're launching Cognition Japan, our first expansion into Asia, to partner with Japanese enterprises ready to transform how software gets built.
+How Devin Is Modernizing COBOL at Fortune 500 Companies
+2026.04.08
+We wrote up why COBOL is so hard for agents, what it takes to get it right, and where Devin is delivering today.
+Introducing SWE 1.6: Improving Model UX
+2026.04.07
+We're releasing SWE-1.6, our latest model optimized for both intelligence and model UX.
+Devin can now Schedule Devins
+2026.03.20
+Devin can now schedule its own recurring sessions. Run a task once, and if it goes well, tell Devin to keep doing it. It maintains state between runs, so each session picks up where the last one left off.
+Devin can now Manage Devins
+2026.03.19
+Devin can now break down large tasks and delegate them to a team of managed Devins, with each running in its own isolated VM in parallel.
+An Early Preview of SWE-1.6 and Research Update
+2026.03.01
+We are sharing an early preview of our ongoing SWE-1.6 training run.
+How Cognition Uses Devin to Build Devin
+2026.02.27
+Devin is a cloud agent platform for engineering teams. You work with it like a teammate — give it tasks, review its PRs, and let it handle your backlog. Here's how we use it to build Devin itself.
+Introducing Cognition for Government
+2026.02.25
+Today, we launch Cognition for Government to modernize America’s critical infrastructure with AI software engineering.
+Introducing Devin 2.2
+2026.02.24
+Today we’re releasing Devin 2.2, the most important update to Devin since launch.
+Closing the Agent Loop: Devin Autofixes Review Comments
+2026.02.10
+We built a feature that massively increased our internal token spend on Devin. But our PRs are now much more free of bugs and we can't go back.
+Cognizant partners with Cognition to scale Devin across its engineering organization and global clients
+2026.01.28
+Cognizant has partnered with Cognition to deploy Devin and Devin Desktop across its engineering teams and customer base.
+Devin crosses the pond: Cognition opens its London office
+2026.01.28
+Cognition expands to Europe and opens a London office.
+Devin Review: AI to Stop Slop
+2026.01.21
+As code generation gets easier, code review is the new bottleneck. That's why we're launching a new way to quickly review and understand complex PRs in our latest tool for codebase understanding - augmenting human attention with AI.
+Infosys partners with Cognition to expand engineering capacity and help scale its enterprise business
+2026.01.07
+Infosys, a global leader in digital services and consulting, has partnered with Cognition to deploy Devin, the AI software engineer, across its organization and global client base. 
+Devin's 2025 Performance Review: Learnings From 18 Months of Agents At Work
+2025.11.14
+Eighteen months since launch, Devin’s gone from tackling small projects, to deeply embedding in engineering teams at thousands of companies, including some of the largest businesses in the world. We decided it was well past time for Devin to get a performance review - just like any human engineer.
+Windsurf Codemaps: Understand Code, Before You Vibe It
+2025.11.04
+Codemaps is meant to offer a shared understanding of a system between humans and AI, enabling your AI to teach you about the code you are looking at quickly and elegantly.  A codemap can be generated about any system or snippet to illuminate its code paths, helping users learn and recall. Codemaps allows AI to be a partner that explains code in an accurate and consistent way, rather than generating tons of inscrutable slop.
+Introducing SWE-1.5: Our Fast Agent Model
+2025.10.29
+Today we’re releasing SWE-1.5, the latest in our family of models optimized for software engineering. It is a frontier-size model with hundreds of billions of parameters that achieves near-SOTA coding performance. It also sets a new standard for speed: we partnered with Cerebras to serve it at up to 950 tok/s – 6x faster than Haiku 4.5 and 13x faster than Sonnet 4.5. SWE-1.5 is now available in Windsurf!
+Automating .NET Framework → .NET Core with Devin
+2025.10.28
+Engineering teams dread migrating from .NET Framework to .NET Core. However, autonomous coding agents are rapidly changing the previously known timelines. What once took months, teams are now finishing in as little as two weeks — with Devin.
+Introducing SWE-grep and SWE-grep-mini: RL for Multi-Turn, Fast Context Retrieval
+2025.10.16
+We trained SWE-grep and SWE-grep-mini, fast agentic models specialized in highly parallel context retrieval. They match the retrieval capabilities of frontier coding models, while taking an order of magnitude less time. Available now in Windsurf’s new Fast Context subagent, and our new SWE-grep demo playground! 
+Announcing Devin Agent Preview with Sonnet 4.5
+2025.09.29
+Today we're releasing Claude Sonnet 4.5 in Devin, alongside our new Devin Agent Preview that's over 2x faster and 12% better on our Jr. Developer Evals.
+Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges
+2025.09.29
+We rebuilt Devin for Claude Sonnet 4.5.
+The new version is 2x faster, 12% better on our Junior Developer Evals, and it's available now in Agent Preview. For users who prefer the old Devin, that remains available.
+Funding, growth, and the next frontier of AI coding agents 
+2025.09.08
+Cognition has raised over $400M at a $10.2B post-money valuation led by Founders Fund. Other existing investors are similarly doubling down including Lux Capital and 8VC (who jointly led our previous round), Neo, Elad Gil, Definition Capital, and Swish VC. We’re also joined by new investors including Bain Capital Ventures, Hanabi Capital, and D1 Capital.
+How Eight Sleep Uses Devin as a Data Analyst
+2025.09.04
+Building the future of sleep requires us to make data-driven product, operations, and finance decisions. But as a small team, we faced a challenge every scaling company knows well: the flood of random data asks.
+We needed leverage. So we hired an analyst who never sleeps: Devin AI.
+Build Your Own AI Data Analyst
+2025.08.28
+Our #analytics Slack channel looks completely different than it did a year ago. Like most companies, we used to struggle with analytics. Even seemingly simple questions like "Why is enterprise plan revenue spiking for this cohort?" led to ping chains of doom.
+Getting answers often took days or weeks. Now, it takes minutes. What changed? We trained our own 24/7 on-demand data scientist.
+Enterprise Guide: Migrating from Jenkins to GitHub Actions at Scale
+2025.08.05
+How modern DevOps teams are replacing legacy CI/CD pipelines and accelerating transformation using AI automation.
+Devin's MCP Marketplace
+2025.07.22
+You can now connect your favorite MCP servers to Devin.
+Cognition’s acquisition of Windsurf
+2025.07.14
+Cognition has signed a definitive agreement to acquire Windsurf, the agentic IDE.
+Coding Agents 101: The Art of Actually Getting Things Done
+2025.06.27
+The year is 2025. Coding agents aren't magic, but they're about the closest thing we have. We've noticed some engineers, in particular at the senior-to-staff level, finding success faster than others. Here we share some top lessons sourced from the experience of our customers and ourselves.
+Blockdiff: How we built our own file format for VM disk snapshots
+2025.06.23
+How we built blockdiff, an open-source tool for rapid block-level diffs and snapshots of VM disks.
+Don’t Build Multi-Agents
+2025.06.12
+Frameworks for LLM Agents have been surprisingly disappointing. I want to offer some principles for building agents based on our own trial & error, and explain why some tempting ideas are actually quite bad in practice.
+The DeepWiki MCP Server
+2025.05.22
+The DeepWiki MCP server is here. Get codebase context and answers about any public GitHub repository in seconds.
+The Devin Open Source Initiative is Back
+2025.05.19
+Open source code maintainers can now apply for free Devin ACUs.
+Devin 2.1
+2025.05.15
+We’re announcing some major changes in Devin 2.1. Devin now reports its confidence that it can complete tasks using 🟢 🟡 🔴 and is more likely to succeed in large codebases with better codebase context 🧠
+Kevin-32B: Multi-Turn RL for Writing CUDA Kernels
+2025.05.06
+We explore reinforcement learning in a multi-turn setting, using intermediate feedback from the environment, and masking model thoughts to avoid exploding context over multiple turns.
+DeepWiki: AI docs for any repo
+2025.05.05
+Turn any public GitHub repo into up-to-date documentation you can talk to, for free.
+Devin 2.0
+2025.04.03
+Introducing an agent-native IDE experience and a new Core plan starting at $20.
+Devin February '25 Product Update
+2025.02.26
+Devin is better at testing UI changes locally, can do batch (parallel) edits, and proactively gives you feedback on suboptimal prompts! We've also added support for GitLab, incorporated Sonnet 3.7 into Devin, and more.
+Linktree expands social media platform coverage and ships new features with Devin
+2025.02.13
+How Linktree ships new prototypes and support for new social media platforms with Devin, while skipping the lengthy prioritization process.
+Devin 101: Automatic PR Reviews with the Devin API
+2025.01.21
+How to set up a Github Actions workflow that uses the Devin API to review PRs
+Devin January '25 Product Update
+2025.01.16
+Introducing Devin 1.2! We’ve made major improvements to Devin’s ability to reason in context in a repository. We’ve also introduced voice messages to Devin, enterprise account management, easier usage-based billing, and more.
+Scaling Open Source Development of GOAT with Devin: A Crossmint Case Study
+2025.01.14
+How Crossmint is scaling Open Source Development of GOAT with Devin as part of the Devin Open Source Initiative
+Devin December '24 Product Update (Part 2)
+2024.12.23
+Over the last 2-3 weeks, we've made Devin faster, more cost-efficient, and more customizable. Issues that caused Devin to crash or get stuck have been fixed.
+Announcing The Devin Open Source Initiative
+2024.12.12
+OSS contributions Devin has already helped to make, and more about our Open Source Initiative.
+Devin is now generally available
+2024.12.10
+The work Devin has been doing and how your team can start using Devin today.
+Devin December '24 Product Update
+2024.12.03
+Work with Devin just as you would with human teammates, via Slack threads and PR review comments. Or, try handing Devin async tasks directly from your IDE. Devin now guides you through the onboarding it needs to be successful, better contributes to existing codebases, and is a faster, more reliable teammate.
+A review of OpenAI’s o1 and how we evaluate coding agents
+2024.09.12
+Testing OpenAI’s newest o1 series of models with Devin for autonomous coding tasks 
+Devin September '24 Product Update
+2024.09.05
+Devin is now faster, more accurate with code edits, more reliable at following your instructions, and better at independent decision making. We’ve also improved our support for enterprise security requirements and introduced new ways of working with Devin.
+Using Devin to Recover from the CrowdStrike Outage
+2024.07.20
+A lot of businesses and critical systems were affected by the CrowdStrike outage yesterday, and we wanted to explore how Devin can help.
+Devin June '24 Product Update
+2024.06.05
+We’ve been working closely with a diverse range of companies and developers to make Devin a more collaborative, knowledgeable, and productive teammate. We’re excited to share some recent improvements here.
+SWE-bench technical report
+2024.03.15
+One of our goals at Cognition is to enable Devin, an AI agent specializing in software development, to contribute code successfully to large, complex codebases.
+Introducing Devin, the first AI software engineer
+2024.03.12
+Setting a new state of the art on the SWE-bench coding benchmark. Meet Devin, the world’s first fully autonomous AI software engineer.
+About
+LinkedIn
+X [Twitter]
+Website Terms of Use
+Enterprise Terms of Service
+Platform Terms of Service
+Code of Conduct
+Service Level Agreement
+Data Processing Addendum
+Your Privacy Choices
+Privacy Policy
+Acceptable Use Policy
+Report Vulnerability
+Security
+Devin Security Supported Regions

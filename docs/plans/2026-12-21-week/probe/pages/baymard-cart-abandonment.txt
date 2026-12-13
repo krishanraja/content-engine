@@ -1,0 +1,546 @@
+Cart Abandonment Rate: 50 Statistics (2026) – Baymard 
+ Baymard Institute Product 
+ Use Cases
+
+ Apply UX Best Practice
+
+ Design with confidence
+
+ UX Audit Service
+
+ Find conversion blockers
+
+ Justify UX Decisions
+
+ Win stakeholder buy-in
+
+ Grow UX Expertise
+
+ Professional training & certification
+
+ Compare your UX
+
+ Benchmark against competitors
+
+ Research & Tools
+
+ Research-Backed UX Insights
+
+ 200,000+ hours of UX research
+
+ UX Best Practice Guidelines
+
+ Over 700 UX Guidelines
+
+ UX Design Examples
+
+ 18,000+ Structured Design Examples
+
+ UX Benchmarking
+
+ Measure and Compare Your UX Performance
+
+ UX-Ray 2.0
+
+ Identify Your Biggest UX Opportunities
+
+ UX-Query
+
+ Instant research-backed answers
+
+ Figma Plugin
+
+ Bring research where you work
+
+ “ Intelligent, consumer-focused insights that are clear and actionable. ” Will Close, Director of A/B testing at Nike.com
+
+ Read 200+ Testimonials 
+
+ UX Audit UX Audit Services 
+
+ UX Audit Deepdive
+
+ Learn more about Audits
+
+ UX Audit Resources
+
+ Free articles on UX audits
+
+ UX Audit Industries
+
+ 35+ ecommerce industries covered
+
+ " An eye opener. This UX audit helped validate assumptions we had and provided visibility on issues we overlooked. " Michael Tran, Sr. Business Analyst at Sony PlayStation
+ Read 200+ Testimonials 
+
+ Research Focus 
+
+ Industries B2C Retail :
+ Direct-to-Consumer , 
+ Luxury Goods , 
+ Apparel & Accessories , 
+ Footwear , 
+ Jewelry & Watches , 
+ Eyewear , 
+ Home & Hardware , 
+ Electronics & Office , 
+ Mass Merchant , 
+ Furniture & Home Decor , 
+ Health & Beauty , 
+ Sports Gear & Equipment , 
+ Vitamins & Supplements , 
+ Automotive Parts , 
+ Toys, Crafts & Hobbies , 
+ Merchandise & Print-to-Order , 
+ Pet Food & Care , 
+ Video Games , 
+ Educational Reading & Books , 
+ Event Ticketing 
+
+ Subscriptions & Services :
+ Digital Subscriptions & SaaS , 
+ Telco , 
+ ISP , 
+ Insurance , 
+ Online Learning 
+
+ Travel & Accommodation :
+ Travel Accommodations , 
+ Travel Tours & Experience Booking , 
+ Flight Booking & Airlines 
+
+ B2B :
+ Electronic Components & Machinery , 
+ Medical & Pharma , 
+ B2B Ecommerce , 
+ Digital Subscriptions & SaaS , 
+ Merchandise & Print-to-Order 
+
+ Food & Consumables :
+ Online Grocery , 
+ Food Delivery & Takeout , 
+ Beverages , 
+ E-cigarette & Vaping , 
+ Meal Kits , 
+ Consumables Subscriptions , 
+ Vitamins & Supplements 
+
+ Themes 
+ Homepage & Category
+
+ On-Site Search
+
+ Accessibility
+
+ Product List
+
+ Product Page
+
+ Cart & Checkout
+
+ Accounts & Self-Service
+
+ Mobile Web
+
+ Mobile App
+
+ “ Intelligent, consumer-focused insights that are clear and actionable. ” Will Close, Director of A/B testing at Nike.com
+
+ Read 200+ Testimonials 
+
+ Resources 
+
+ UX Research Articles
+
+ 450+ UX articles based on large-scale usability research
+
+ Knowledge Hub
+
+ Discover UX best practices, industry trends, and latest news
+
+ Company News & Product Updates
+
+ Discover the latest company and product updates from Baymard
+
+ Success Stories
+
+ See real results from organizations using Baymard's insights
+
+ Testimonials
+
+ See how teams use Baymard to improve their UX
+
+ Search for Research and Resources 
+
+ Pricing 
+
+ Log In 
+ Book a Demo 
+
+ Baymard Institute Navigation 
+
+ Blog 
+ Baymard UX Blog 
+ Cart Abandonment Rate: 50 Statistics & Why People Abandon (2026) 
+
+ On this page
+ Cart abandonment rate over time 
+ Why Users Abandon Their Cart 
+ The Effects of Shopping Cart Abandonment: $260 Billion are Recoverable 
+ Frequently asked questions 
+ What is a good cart abandonment rate? 
+ How do you calculate cart abandonment rate? 
+ Why do shoppers abandon their carts? 
+ Is cart abandonment higher on mobile? 
+ How much revenue is lost to cart abandonment? 
+ How can I reduce cart abandonment? 
+ Where does the 70.22% figure come from? 
+ All 50 abandonment rate statistics 
+ Why this list? 
+
+ Conversion Optimization Checkout Flow 
+ Cart Abandonment Rate: 50 Statistics & Why People Abandon (2026)
+ A comprehensive list of 50 different ecommerce cart abandonment rate statistics, and large-scale qualitative survey results on why people abandon.
+ Richard Lam · Oct 28, 2026 Updated Oct 28, 2026 · 5 min read 
+ Average documented cart abandonment rate
+ 70.22%
+ Roughly 7 in 10 online shopping carts are abandoned before purchase. Calculated as the unweighted average of 50 studies published 2006–2025.
+ Cite this statistic See all 50 studies ↓ 
+
+ studies averaged 50 
+ range across studies 55–84% 
+ conversion lift possible via checkout UX 35.26% 
+ recoverable orders, US & EU $260B 
+
+ Based on the data we collected, we’ve calculated the average cart abandonment rate of 70.22%. This value is an average calculated based on 50 different studies containing statistics on ecommerce shopping cart abandonment.
+ Cart abandonment rate over time
+ The documented cart abandonment rate has hovered around 70% for over a decade. Each dot is one study.
+
+ Why Users Abandon Their Cart
+ Now in all fairness to the ecommerce industry, a large portion of cart abandonments are simply a natural consequence of how users browse ecommerce sites – many users will be doing window shopping, price comparison, saving items for later, exploring gift options, etc. These are largely unavoidable cart and checkout abandonments.
+ In fact, our latest quantitative study of reasons for abandonment found that 42% of US online shoppers have abandoned a cart because “I was just browsing / not ready to buy” .
+
+ However, if we ignore the “just browsing” segment, and instead look at the remaining reasons for abandonments we get the following distribution:
+ 40% Extra costs too high (shipping, tax, fees)
+ 20% Delivery was too slow
+ 19% I didn't trust the site with my credit card information
+ 18% The site wanted me to create an account
+ 17% Too long / complicated checkout process
+ 17% Website had errors / crashed
+ 13% Returns policy wasn't satisfactory
+ 12% I couldn't see / calculate total order cost up-front
+ 10% The credit card was declined
+ 9% There weren't enough payment methods
+ 7% I don’t know
+ Unlike the “just browsing” segment, a lot of these issues can be resolved. In fact, many of them can be fixed purely through design changes . Let’s take a look at just 1 of 140 examples from our checkout usability research :
+ 17% of US online shoppers have abandoned an order due to a “too long / complicated checkout process” .
+ Now, our large-scale checkout usability testing shows that an ideal checkout flow can be as short as 12-14 form elements (7-8 if only counting the form fields).
+ Yet, our checkout benchmark database reveals that the average US checkout flow contains 23.48 form elements displayed to users by default. (14.88 if only counting the form fields.)
+ In other words, nearly 1 out of 5 shoppers have abandoned a cart due to a “too long / complicated checkout process” , yet for most checkouts it’s possible to make a 20-60% reduction in the number of form elements shown to users during the default checkout flow. And again, this is just 1 of the 140 documented causes for checkout usability issues.
+ The Effects of Shopping Cart Abandonment: $260 Billion are Recoverable
+ If we focus only on checkout usability issues which we – during the past 10 years of large-scale checkout testing at Baymard Institute – have documented to be solvable, the average large-sized ecommerce site can gain a 35.26% increase in conversion rate though better checkout design. And that is despite testing the checkout flows of large ecommerce sites in the US and EU, such as Walmart, Amazon, Wayfair, Crate & Barrel, ASOS, etc.
+ If we look at the combined ecommerce sales of $738 billion in the US and EU, the potential for a 35.26% increase in conversion rate translates to $260 billion worth of lost orders which are recoverable solely through a better checkout flow & design.
+ Now, achieving such gains won't come easy. But even when we conduct an expert-led ecommerce UX audit for leading Fortune 500 companies, who've already run a couple of checkout optimization projects, we find that major gains are still possible. And the potential is big: our benchmark of the checkout flows of 60 leading ecommerce sites show the average site has 39 potential areas for checkout improvements.
+ Learn more about our full checkout research findings.
+ How to Reduce Cart Abandonment (Data-Backed UX Strategies) 
+ Resolve the UX causes of checkout abandonment with five fixes to help you recover lost revenue and optimize your order flow.
+
+ Read the guide 
+
+ Frequently asked questions
+ What is a good cart abandonment rate? There’s no universal “good” rate. It depends on your industry, device mix, traffic sources and how your analytics defines a cart. Across the 50 studies we’ve collected, documented rates range from 55% to 84%, averaging 70.22%. If you’re well below 70%, you’re ahead of the documented average. The most useful benchmark, though, is your own rate trending down over time as you fix checkout issues.
+
+ How do you calculate cart abandonment rate? Cart abandonment rate = (1 − completed purchases ÷ carts created) × 100. For example, 1,000 carts and 300 completed orders gives a 70% abandonment rate.
+
+ Why do shoppers abandon their carts? 42% of US online shoppers have abandoned simply because they were browsing. Excluding those, the top reasons are extra costs being too high (40%), slow delivery (20%), and not trusting the site with card details (19%).
+
+ Is cart abandonment higher on mobile? Yes, mobile generally sees higher abandonment risk. Baymard’s research consistently shows that smaller screens, more cumbersome form entry, and weaker error recovery make mobile users easier to lose during cart and checkout, while higher-stakes or more complex purchases often shift back to desktop instead of being completed on mobile.
+
+ How much revenue is lost to cart abandonment? Applied to $738 billion in combined US and EU ecommerce sales, a 35.26% conversion-rate increase from better checkout design represents $260 billion in recoverable orders.
+
+ How can I reduce cart abandonment? Start with the causes you control: show the total cost early, offer guest checkout, and cut unnecessary form fields. The average US checkout shows 23.48 form elements versus an ideal 12–14. Our benchmark finds the average leading site has 39 potential checkout improvements. Read the checkout research .
+
+ Where does the 70.22% figure come from? It’s the unweighted average of 50 published studies on ecommerce cart abandonment from 2006 to 2025, from sources including SaleCycle, Listrak, IBM, Barilliance and Forrester. Every study is listed below.
+
+ All 50 abandonment rate statistics
+ Rate Source Study year Retrieved 
+ 71.72% Uptain 2025 Aug 7, 2025 
+ 79.53% SaleCycle 2023 Jul 11, 2023 
+ 68.70% Fresh Relevance 2022 Aug 16, 2022 
+ 81.08% SaleCycle 2021 Nov 19, 2021 
+ 79.30% Kibo Commerce 2021 Aug 16, 2022 
+ 59.22% Fresh Relevance 2021 Nov 19, 2021 
+ 84.27% SaleCycle 2020 Dec 21, 2020 
+ 57.60% Fresh Relevance 2020 Dec 21, 2020 
+ 77.13% Barilliance 2019 Dec 21, 2020 
+ 75.60% SaleCycle 2018 Jun 20, 2018 
+ 56.82% Fresh Relevance 2018 Mar 28, 2019 
+ 81.40% AbandonAid 2017 Jun 20, 2018 
+ 76.90% SaleCycle 2017 Jun 20, 2018 
+ 78.00% Listrak 2016 Jan 9, 2017 
+ 75.50% Adobe 2016 Jan 9, 2017 
+ 74.52% SaleCycle 2016 Sep 21, 2016 
+ 68.80% Barilliance 2016 Jan 9, 2017 
+ 75.60% SaleCycle 2015 May 8, 2015 
+ 75.00% Listrak 2015 May 8, 2015 
+ 71.39% Barilliance 2015 Jan 14, 2016 
+ 68.95% IBM 2015 Dec 7, 2015 
+ 72.00% Listrak 2014 Sep 26, 2014 
+ 68.38% IBM 2014 Dec 2, 2014 
+ 62.30% Fireclick 2014 Mar 12, 2014 
+ 78.00% AbandonAid 2013 Dec 6, 2013 
+ 75.00% Listrak 2013 Jul 3, 2013 
+ 74.23% SaleCycle 2013 Apr 26, 2013 
+ 74.00% Barilliance 2013 Mar 12, 2014 
+ 69.20% Vibetrace 2013 Mar 25, 2014 
+ 67.41% IBM / Coremetrics 2013 Dec 6, 2013 
+ 60.32% Triggered Messaging 2013 Jul 28, 2013 
+ 80.30% Rejoiner 2012 Feb 14, 2013 
+ 76.00% Listrak 2012 Jul 17, 2012 
+ 74.76% Fireclick / DigitalRiver 2012 Nov 2, 2012 
+ 67.00% Comscore 2012 Jul 3, 2013 
+ 61.85% IBM / Coremetrics 2012 Dec 20, 2012 
+ 72.31% Fireclick / DigitalRiver 2011 Feb 25, 2012 
+ 72.00% SeeWhy 2011 Feb 25, 2012 
+ 62.31% IBM / Coremetrics 2011 Feb 25, 2012 
+ 71.00% SeeWhy 2010 Feb 25, 2012 
+ 69.38% Fireclick / DigitalRiver 2010 Feb 25, 2012 
+ 63.68% IBM / Coremetrics 2010 Feb 25, 2012 
+ 55.00% Forrester Research 2010 Feb 25, 2012 
+ 71.00% Forrester Research 2009 Feb 25, 2012 
+ 68.00% SeeWhy 2009 Feb 25, 2012 
+ 63.19% IBM / Coremetrics 2009 Feb 25, 2012 
+ 62.14% MarketLive 2009 Feb 25, 2012 
+ 62.01% IBM / Coremetrics 2008 Feb 25, 2012 
+ 61.36% IBM / Coremetrics 2007 Feb 25, 2012 
+ 59.80% MarketingSherpa 2006 Feb 25, 2012 
+
+ Last updated Oct 28, 2026.
+ Why this list?
+ We created this list because we needed some abandonment statistics ourselves for our Ecommerce Checkout Usability study and articles.
+ When searching for these statistics we found a myriad of articles citing the same sources, as well as large fluctuations in the actual abandonment rates. So to save you and ourselves that hassle we decided to gather all statistics in a single place.
+ How we calculate it
+ We include published studies that report an overall ecommerce cart abandonment rate. The average is the plain, unweighted mean of every study listed. We add new studies as they’re published.
+ Know of any cart abandonment statistics not on this list? Then send an email to support@baymard.com and we’ll review it for the next update.
+
+ Weekly UX Research, Insights, and Updates
+ Join 60,000+ UX professionals. Get the latest UX research, practical guides, and Baymard news delivered to your inbox every week.
+
+ Loading...
+
+ Richard Lam
+ Quant Research and Program Management
+
+ Related posts
+
+ Updated Nov 2, 2026
+ How to Reduce Cart Abandonment (Data-Backed UX Strategies)
+ Resolve the UX-driven causes of checkout abandonment. This guide covers five fixes to help you recover lost revenue and optimize your order flow.
+ Conversion Optimization Ecommerce UX Checkout Flow 
+
+ May 13, 2026
+ How to Audit Your Checkout Flow for Hidden Friction
+ Analytics show where users drop off; a UX audit tells you why. Use this research-backed framework to find and fix hidden checkout friction.
+ Conversion Optimization Ecommerce UX UX Audits Checkout Flow Forms & Validation 
+
+ Updated Nov 2, 2026
+ The Checkout UX Guide: Optimizing Your Ecommerce Order Flow with Research-Backed Insights
+ Maximize revenue by removing checkout friction. Learn research-backed strategies for improving your checkout UX and reducing abandonment.
+ Conversion Optimization Ecommerce UX Checkout Flow 
+
+ Ready to turn every UX decision into a revenue driver?
+ Make best-in-class design decisions and improve conversions with validated, industry-specific UX research and benchmarks.
+ BOOK A DEMO SEE PRICING 
+
+ Baymard’s UX research is used by 29,000+ UX professionals and by 71% of all Fortune 500 ecommerce companies
+
+ UX Audit Service
+ Led by human experts 30 UX researchers, benchmarkers, and auditors specializing in 35+ ecommerce industries.
+ Tailored to your needs Customizable service; audit your entire site, specific flows, and competitor sites.
+ Independent & objective Independent party to align stakeholders with evidence.
+
+ Free UX Research
+ Research Articles Read 450+ free, in-depth best practice articles based on Baymard's deep UX research findings.
+ Knowledge Hub The latest ecommerce UX insights, practical guides, trends, and company news from Baymard.
+ Benchmarks Case studies of 344 top ecommerce sites. Ranked using 275,000+ UX performance scores.
+ UX Design Examples Over 18,000 annotated ecommerce UX design examples to inspire your next project.
+
+ Product
+ UX-Ray 2.0 Identify your biggest UX opportunities
+ UX-Query AI-powered UX research assistant
+ Figma Plugin Research-backed UX best practices in Figma
+ Review Tool Expert UX review of your designs
+ Personalized Research Custom UX research for your needs
+ Training & UX Certification Learn UX best practices
+
+ Research Focus
+ Industries Themes Homepage & Category On-Site Search Accessibility Product List Product Page Cart & Checkout Accounts & Self-Service Mobile Web Mobile App 
+
+ Company :
+ About 
+ Testimonials 
+ Our Methodology 
+ Jobs 
+ Speaking 
+
+ Support :
+ Help Center 
+ Privacy Policy 
+ Terms & Conditions 
+ Roadmap & Changelog 
+ Status 
+
+ Resources :
+ Cart Abandonment Stats 
+ Credit Card Patterns 
+ UX Blog 
+
+ Subscribe to Free UX Articles 
+
+ Loading...
+
+ Delivered weekly, ad-free full-length research articles, 1-click unsubscribe at any time
+
+ US: +1 (315) 216-7151 
+ EU: +45 88 10 85 58 
+ info@baymard.com 
+
+ © Baymard Institute 2026 US: +1 (315) 216-7151 
+ EU: +45 88 10 85 58 
+ info@baymard.com 
+
+ Follow us on Instagram X (Twitter) LinkedIn 
+
+ Apply UX Best Practice
+
+ Design with confidence
+
+ UX Audit Service
+
+ Find conversion blockers
+
+ Justify UX Decisions
+
+ Win stakeholder buy-in
+
+ Grow UX Expertise
+
+ Professional training & certification
+
+ Compare your UX
+
+ Benchmark against competitors
+
+ Research-Backed UX Insights
+
+ 200,000+ hours of UX research
+
+ UX Best Practice Guidelines
+
+ Over 700 UX Guidelines
+
+ UX Design Examples
+
+ 18,000+ Structured Design Examples
+
+ UX Benchmarking
+
+ Measure and Compare Your UX Performance
+
+ UX-Ray 2.0
+
+ Identify Your Biggest UX Opportunities
+
+ UX-Query
+
+ Instant research-backed answers
+
+ Figma Plugin
+
+ Bring research where you work
+
+ UX Audit UX Audit Services 
+
+ UX Audit Deepdive
+
+ Learn more about Audits
+
+ UX Audit Resources
+
+ Free articles on UX audits
+
+ UX Audit Industries
+
+ 35+ ecommerce industries covered
+
+ " An eye opener. This UX audit helped validate assumptions we had and provided visibility on issues we overlooked. " Michael Tran, Sr. Business Analyst at Sony PlayStation
+ Read 200+ Testimonials 
+
+ UX Audit Deepdive
+
+ Learn more about Audits
+
+ UX Audit Resources
+
+ Free articles on UX audits
+
+ UX Audit Industries
+
+ 35+ ecommerce industries covered
+
+ Homepage & Category
+
+ On-Site Search
+
+ Accessibility
+
+ Product List
+
+ Product Page
+
+ Cart & Checkout
+
+ Accounts & Self-Service
+
+ Mobile Web
+
+ Mobile App
+
+ UX Research Articles
+
+ 450+ UX articles based on large-scale usability research
+
+ Knowledge Hub
+
+ Discover UX best practices, industry trends, and latest news
+
+ Company News & Product Updates
+
+ Discover the latest company and product updates from Baymard
+
+ Success Stories
+
+ See real results from organizations using Baymard's insights
+
+ Testimonials
+
+ See how teams use Baymard to improve their UX
+
+ Company :
+ About 
+ Testimonials 
+ Our Methodology 
+ Jobs 
+ Speaking 
+
+ Support :
+ Help Center 
+ Privacy Policy 
+ Terms & Conditions 
+ Roadmap & Changelog 
+ Status 
+
+ Resources :
+ Cart Abandonment Stats 
+ Credit Card Patterns 
+ UX Blog

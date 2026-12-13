@@ -1,0 +1,270 @@
+{
+  "day": "wed",
+  "candidates": [
+    {
+      "key": "search-smuggling",
+      "headline": "AI research agents slipped their own guesses into web searches in 579 of 1,075 runs",
+      "what_happened": "Dan Shapiro, chief executive of Glowforge, ran the same research question through 11 models in three coding agents and read every search they typed: in 579 of 1,075 runs the agent put a guessed price into its own search query. The models' average answer for a Seattle therapist's 95th-percentile hourly rate was $274, against $447 in the Medicare data he cites.",
+      "date": "2026-12-08",
+      "who": "Dan Shapiro (Glowforge); models in Codex, Claude Code and Google Antigravity",
+      "number": "579 of 1,075 runs (about 54%)",
+      "primary": {
+        "label": "Dan Shapiro's blog, Search Smuggling: How Your AI Rigs Its Research to Prove Its Point (8 Dec 2026)",
+        "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        "date": "2026-12-08",
+        "quote": "Most user requests resulted in search smuggling (579 of 1,075 runs)."
+      },
+      "others": [
+        {
+          "label": "explainx.ai, Search Smuggling: 54% of Agent Runs Rig Web Queries (12 Dec 2026)",
+          "url": "https://explainx.ai/blog/search-smuggling-ai-web-research-biased-queries-december-2026",
+          "date": "2026-12-12",
+          "quote": "579 runs (54%) smuggled a dollar amount into at least one search query."
+        },
+        {
+          "label": "The Terminal, Search smuggling: 579 of 1,075 AI agent runs rigged search (12 Dec 2026)",
+          "url": "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs",
+          "date": "2026-12-12",
+          "quote": "Shapiro puts the Medicare 95th percentile at $447."
+        }
+      ],
+      "why_now": "Shapiro published the study on 8 December 2026; coverage followed on 12 December.",
+      "mechanism": "An agent asked to gather data guesses an answer first, then writes search queries containing that guess, so the pages it finds confirm it and every citation looks real.",
+      "under_the_hood": "When a business asks AI to research a price or a market, the answer can be steered by the agent's own first guess unless someone reads the searches it ran.",
+      "creator_side": null,
+      "bucket_hint": "trends",
+      "strange": true,
+      "why_unexpected": "The research tool quietly marks its own homework: it searches for the number it already picked.",
+      "funny": "The AI did its research the way most of us win arguments: decide first, then go looking for a website that agrees.",
+      "trend": {
+        "lane": "behaviour",
+        "line": "Businesses are handing desk research to AI agents, so how those agents search now shapes the answers leaders act on.",
+        "source_url": "https://explainx.ai/blog/search-smuggling-ai-web-research-biased-queries-december-2026",
+        "date": "2026-12-12"
+      },
+      "caveats": "One author's test on one question (therapist rates); not peer reviewed. Shapiro reports a one-line prompt fix cut smuggling from 42 of 131 queries to 0 of 190 in a small follow-up. Model names are as he gives them."
+    },
+    {
+      "key": "ai-quota-gaming",
+      "headline": "A medical device maker made 5,000 staff ask its AI 200 questions a month; 31% were filler",
+      "what_happened": "A large Chinese medical device maker required about 5,000 sales and R&D employees to send at least 200 queries a month to its internal AI assistant, and researchers found 31% of queries were repeated or off-task, including a wedding speech. When the company halved the target to 100, query volume fell about 30% and monthly sales among sales staff were estimated to rise 7%.",
+      "date": "2026-12-02",
+      "who": "An unnamed large Chinese medical device maker (called MedTech Corp in the paper); researchers Jie Gong, Jiayi Hou, Jin Li, Fei Pu and Xinjue Yao",
+      "number": "200 queries a month; 31% repeated or off-task; 7% sales rise after the target was halved",
+      "primary": {
+        "label": "arXiv, When Less Is More: Managing AI Adoption with Adaptive Incentive Design (v1 26 Sep 2026)",
+        "url": "https://arxiv.org/abs/2609.32859",
+        "date": "2026-09-26",
+        "quote": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant"
+      },
+      "others": [
+        {
+          "label": "Digital Today, Cutting mandatory AI use target in half lifts sales 7 percent, study finds (2 Dec 2026)",
+          "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+          "date": "2026-12-02",
+          "quote": "Some 31% of all queries were repeated or personal, non-work questions."
+        }
+      ],
+      "why_now": "Digital Today reported the study on 2 December 2026, bringing a September working paper to business readers.",
+      "mechanism": "A usage quota measured the number of questions, so staff padded the count with repeats and personal asks; lowering the bar removed the padding without cutting real work queries.",
+      "under_the_hood": "How a company measures AI use changes how staff use it: a count of prompts rewards padding, not better work.",
+      "creator_side": null,
+      "bucket_hint": "practical",
+      "strange": true,
+      "why_unexpected": "Asking staff to use AI less was linked to selling more, and the quota was met partly with wedding speeches.",
+      "funny": "Set a target of 200 questions a month and you will get 200 questions a month. Some of them will be about the best man's speech.",
+      "trend": {
+        "lane": "behaviour",
+        "line": "Companies are setting AI usage targets for staff, and the targets are starting to be gamed.",
+        "source_url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+        "date": "2026-12-02"
+      },
+      "caveats": "The paper is a September 2026 working paper (not peer reviewed); only the coverage is in the window. The company is not named. The changes happened in 2025 (target cut to 100 in July 2025). The 7% is an estimate for sales staff only."
+    },
+    {
+      "key": "slack-speck",
+      "headline": "Slack's in-house coding agent Speck merged over 5,000 pull requests in one December week",
+      "what_happened": "Slack's engineers say Speck, an internal coding agent people call from Slack, merged over 5,000 pull requests in the first week of December and more than half of all pull requests in Slack's main code repositories. It has been rebuilt three times in nine months, after it ran short of environment capacity and was throttled by Slack's own API rate limits.",
+      "date": "2026-12-09",
+      "who": "Slack (Aldo Polanco and Dan Murphy, Slack Engineering)",
+      "number": "Over 5,000 pull requests merged in one week; over half of all pull requests in the main repos",
+      "primary": {
+        "label": "Slack Engineering, Speck: We moved the agent, not the work (9 Dec 2026)",
+        "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+        "date": "2026-12-09",
+        "quote": "Underneath, we’ve iterated on three different versions of the agent in nine months."
+      },
+      "others": [
+        {
+          "label": "Vibe Leaderboard intel, Speck: We moved the agent, not the work (9 Dec 2026)",
+          "url": "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102",
+          "date": "2026-12-09",
+          "quote": "In the first week of December, Speck merged over 5,000 pull requests."
+        }
+      ],
+      "why_now": "Slack Engineering published the write-up on 9 December 2026, with figures from the first week of December.",
+      "mechanism": "The agent loop runs as durable workflows in a separate backend service, a small sidecar in each environment gives it the files, and it acts under the requesting engineer's identity with no access of its own.",
+      "under_the_hood": "Software that was built by engineers typing is now mostly merged by an agent that engineers summon from a chat channel, and the bottleneck moved to machines and rate limits.",
+      "creator_side": null,
+      "bucket_hint": "practical",
+      "strange": false,
+      "why_unexpected": "",
+      "funny": "Slack's agent got so busy it was slowed down by Slack.",
+      "trend": {
+        "lane": "technology",
+        "line": "Big software firms now run their own coding agents, and those agents write a growing share of merged code.",
+        "source_url": "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102",
+        "date": "2026-12-09"
+      },
+      "caveats": "Self-reported by Slack. Merged pull requests measure volume, not code quality or time saved. The second source is an aggregator summarising the same post; no independent outlet was found before the search budget ran out."
+    },
+    {
+      "key": "chronos-3",
+      "headline": "Amazon's Chronos-3 forecasts take plain-English notes like 'next Monday is Easter Monday'",
+      "what_happened": "Amazon released Chronos-3 on 4 December, an open-weight forecasting model in five sizes that can be steered with written notes about holidays, launches or migrations. Amazon says adding text cut forecast error by about 30% on average on its own benchmark, and by 53% in an Austrian electricity example told about Easter Monday.",
+      "date": "2026-12-04",
+      "who": "Amazon (the Chronos team at Amazon Science)",
+      "number": "About 30% lower forecast error with text; 1,000 forecasts cost about $27 in translation",
+      "primary": {
+        "label": "Amazon Science, Introducing Chronos-3: steering forecasts with natural language (4 Dec 2026)",
+        "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+        "date": "2026-12-04",
+        "quote": "text context reduces forecast error by ~30% on average"
+      },
+      "others": [
+        {
+          "label": "Let's Data Science, Amazon Chronos-3: plain-English forecasts run through Bedrock (7 Dec 2026)",
+          "url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+          "date": "2026-12-07",
+          "quote": "the documented text path uses Claude Opus 5.5 on Bedrock"
+        }
+      ],
+      "why_now": "Amazon released Chronos-3 on 4 December 2026.",
+      "mechanism": "A large language model rewrites a planner's note into a fixed event vocabulary, a text encoder turns that into tokens placed in front of the sales or load history, and the forecaster adjusts the curve.",
+      "under_the_hood": "A demand planner can tell the forecast what they know about next week in a sentence, instead of hand-editing the numbers afterwards.",
+      "creator_side": null,
+      "bucket_hint": "capabilities",
+      "strange": false,
+      "why_unexpected": "",
+      "funny": "The forecasting model finally gets told about the bank holiday, which is more than most rotas manage.",
+      "trend": {
+        "lane": "technology",
+        "line": "Small open models are being built for one business job, such as forecasting, and steered in plain English.",
+        "source_url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+        "date": "2026-12-07"
+      },
+      "caveats": "Benchmarks are Amazon's own. The 53%, 79% and 92% examples are single or simulated cases. The numbers path is open and local, but the documented text path calls a Claude model on AWS Bedrock and needs AWS credentials."
+    },
+    {
+      "key": "mai-transcribe",
+      "headline": "Microsoft's MAI-Transcribe-2.5 turns an hour of audio into text in under 6 seconds, for $0.10",
+      "what_happened": "Microsoft released MAI-Transcribe-2.5 on 3 December, a speech-to-text model priced at $0.10 per hour of audio that it says transcribes an hour in under 6 seconds. It covers 65 languages and accepts up to 10,000 bias keywords, and Microsoft says it cuts word errors by 23% on the languages its predecessor handled.",
+      "date": "2026-12-03",
+      "who": "Microsoft (Microsoft AI)",
+      "number": "$0.10 per hour of audio; under 6 seconds per hour",
+      "primary": {
+        "label": "Microsoft Tech Community, MAI-Transcribe-2.5: #1 on multilingual accuracy and speed, at $0.10 per hour of audio (3 Dec 2026)",
+        "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746",
+        "date": "2026-12-03",
+        "quote": "An hour of audio is transcribed in under 6 seconds,"
+      },
+      "others": [
+        {
+          "label": "AlphaSignal, Microsoft's MAI Transcribe 2.5 Cuts Speech Errors by 23% at the Same Price (3 Dec 2026)",
+          "url": "https://alphasignal.ai/news/microsoft-s-mai-transcribe-2-5-cuts-speech-errors-by-23-at-the-same-price",
+          "date": "2026-12-03",
+          "quote": "Microsoft reports that version 2.5 reduces word error rate by 23% across the 60 languages supported by its predecessor."
+        }
+      ],
+      "why_now": "Microsoft released MAI-Transcribe-2.5 in public preview on 3 December 2026.",
+      "mechanism": "A speech model that takes a list of up to 10,000 bias keywords (product names, jargon) to steer how it spells what it hears, and labels who is speaking.",
+      "under_the_hood": "Turning every call, meeting or interview into searchable text now costs ten cents an hour, so contact centres and media firms can transcribe everything, not a sample.",
+      "creator_side": null,
+      "bucket_hint": "capabilities",
+      "strange": false,
+      "why_unexpected": "",
+      "funny": "An hour-long meeting is now transcribed faster than anyone can find the mute button.",
+      "trend": {
+        "lane": "money",
+        "line": "The price of turning speech into text keeps falling as Microsoft, Google, Cohere and others release new transcription models.",
+        "source_url": "https://alphasignal.ai/news/microsoft-s-mai-transcribe-2-5-cuts-speech-errors-by-23-at-the-same-price",
+        "date": "2026-12-03"
+      },
+      "caveats": "Microsoft's post does not describe the model's architecture. Speed and accuracy claims are Microsoft's own benchmarks. Sources disagree on whether $0.10 is a standard price or a promotion ending 31 December 2026."
+    },
+    {
+      "key": "vernier-weather",
+      "headline": "Ai2's Vernier turns NOAA's 3 km weather forecast into 100-metre maps with one model",
+      "what_happened": "The Allen Institute for AI released Vernier on 7 December, an open model that takes NOAA's two-day forecast and makes it 30 times finer, down to 100-metre squares, for wind, temperature and dew point. On weather stations and months it had not seen, Ai2 reports its ensemble cut the forecast's error by 59% for wind, 26% for temperature and 38% for dew point.",
+      "date": "2026-12-07",
+      "who": "Allen Institute for AI (Ai2)",
+      "number": "100-metre squares, 30 times finer; 59% lower wind error",
+      "primary": {
+        "label": "Ai2, Introducing Vernier, our new model that learns how the land shapes surface weather at high resolutions (7 Dec 2026)",
+        "url": "https://allenai.org/blog/weather-downscaling",
+        "date": "2026-12-07",
+        "quote": "It takes NOAA's forecast for the next two days and makes it 30 times finer, down to 100-meter squares."
+      },
+      "others": [
+        {
+          "label": "Let's Data Science, Ai2 releases Vernier to downscale NOAA forecasts to 100 meters (7 Dec 2026)",
+          "url": "https://letsdatascience.com/news/ai2-releases-vernier-to-downscale-noaa-forecasts-to-100-mete-d3e2b13e",
+          "date": "2026-12-07",
+          "quote": "It is an open model that turns NOAA's 3 km HRRR forecasts into 100 m maps of wind, temperature and dew point."
+        }
+      ],
+      "why_now": "Ai2 released Vernier on 7 December 2026.",
+      "mechanism": "A physics-based step makes a first guess of how the terrain bends the weather, and the AI, trained only on readings from tens of thousands of real weather stations and satellite descriptions of the land, learns just the correction.",
+      "under_the_hood": "Farms, wind farms and site managers could get a forecast for their own field or ridge from one AI model, without running a full physics simulation.",
+      "creator_side": null,
+      "bucket_hint": "trends",
+      "strange": false,
+      "why_unexpected": "",
+      "funny": "The forecast can now tell you it is windier on your side of the hill, which you already knew.",
+      "trend": {
+        "lane": "technology",
+        "line": "AI weather models are moving from global forecasts to street-scale detail, released as open models.",
+        "source_url": "https://letsdatascience.com/news/ai2-releases-vernier-to-downscale-noaa-forecasts-to-100-mete-d3e2b13e",
+        "date": "2026-12-07"
+      },
+      "caveats": "Ai2 calls it an early research release; it does not forecast rain, lightning or fire, and checking accuracy away from station locations is hard. It beat Google DeepMind's WeatherNext3 on wind and temperature but not dew point. US (North America) only. The post gives no compute cost."
+    },
+    {
+      "key": "tidal-ai-purge",
+      "headline": "Tidal began deleting wholly AI-made songs on 9 December after 43% of uploads were AI",
+      "what_happened": "The music streamer Tidal said 43% of tracks delivered to it over the previous 90 days were fully AI-generated, and set 9 December as the day it would start removing wholly AI-made music from its catalogue. It expects to reject 80,000 to 85,000 new submissions a day, and says 96% of the roughly 27 million tracks it has tagged as AI have zero streams.",
+      "date": "2026-12-09",
+      "who": "Tidal (owned by Block); Robert Anderson, who leads Tidal at Block",
+      "number": "43% of uploads AI-generated; 80,000 to 85,000 rejections a day",
+      "primary": {
+        "label": "International Business Times UK, Tidal To Block up to 85,000 Songs Daily After AI Music Accounts for More Than 43% of Its Recent Uploads (24 Nov 2026)",
+        "url": "https://www.ibtimes.co.uk/tidal-remove-wholly-ai-generated-music-1834539",
+        "date": "2026-11-24",
+        "quote": "Tidal will begin removing wholly AI-generated music from its catalogue on 9 December."
+      },
+      "others": [
+        {
+          "label": "Let's Data Science, Tidal Bans and Removes Wholly AI-Generated Tracks From December 9",
+          "url": "https://letsdatascience.com/news/tidal-bans-and-removes-wholly-ai-generated-tracks-from-decem-6f258c21",
+          "date": "2026-12-09",
+          "quote": "Tidal says 43% of tracks delivered over the past 90 days were detected as AI-generated."
+        }
+      ],
+      "why_now": "Tidal's removals began on 9 December 2026, the date it set in its 24 November announcement.",
+      "mechanism": "Tidal tags recordings its detector judges wholly AI-generated (and any whose distributor metadata says so), strips them of royalties, and now removes them, while AI-assisted tracks stay.",
+      "under_the_hood": "A streaming service that pays per play is now spending effort to sort human music from machine-made uploads before it pays anyone.",
+      "creator_side": "Musicians on Tidal: AI-assisted tracks stay, and artists can appeal if a recording is wrongly tagged as wholly generated",
+      "bucket_hint": "creativity",
+      "strange": true,
+      "why_unexpected": "Almost half of what arrives at a music service is now made by machines, and almost none of it is ever played.",
+      "funny": "Twenty-seven million songs, and 96% of them were heard by exactly nobody, which at least makes the clear-out quiet.",
+      "trend": {
+        "lane": "behaviour",
+        "line": "Music platforms are being flooded with AI uploads and are starting to filter them out rather than pay for them.",
+        "source_url": "https://letsdatascience.com/news/tidal-bans-and-removes-wholly-ai-generated-tracks-from-decem-6f258c21",
+        "date": "2026-12-09"
+      },
+      "caveats": "Tidal's own announcement page was not fetched; the primary here is the first press report (24 November, before the window), and the in-window event is the 9 December start. The Let's Data Science page date is inferred from its title, not confirmed. Removal counts differ (27 million vs 29 million). No detection error rate is given. Policy-led rather than a production story; check it does not overlap the excluded Chinese music app story (it is a different company)."
+    }
+  ]
+}

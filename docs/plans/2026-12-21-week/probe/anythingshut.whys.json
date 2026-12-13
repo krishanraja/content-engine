@@ -1,0 +1,85 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why is Anything telling the people who built apps on it to move them to Replit?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do Anything's users need to move their apps at all?",
+      "answer": "Their apps live on Anything's own hosting. The editor was switched off on 11 December, hosting ends on 4 January and the apps go offline, and anything not exported or migrated by 4 March is deleted. Users can take a ZIP of code, databases, assets and secrets, or move to Replit.",
+      "evidence": [
+        {
+          "url": "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/",
+          "domain": "9to5mac.com",
+          "date": "2026-12-07",
+          "quote": "January 4: Hosting is turned off and your apps go offline. You can still export your existing projects."
+        },
+        {
+          "url": "https://aiweekly.co/alerts/anything-winds-down-ai-app-builder-a-year-after-100m-round",
+          "domain": "aiweekly.co",
+          "date": "2026-12-07",
+          "quote": "Users have until March 4 to export or migrate their projects; after that, the company says code, databases and assets will be permanently deleted. The recommended destination is a direct rival, Replit."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Not a counter to the timeline, but a limit: neither readable source says why Replit in particular was chosen, or whether any arrangement with Replit exists. 9to5mac calls the recommendation 'Interestingly' and leaves it there. Scope: the two readable pages; the TechCrunch original was unreadable as verbatim text."
+      },
+      "mechanism_type": "hosting dependency: the builder also runs the apps, so closing the builder's hosting takes the apps offline",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is Anything turning off its hosting and editor?",
+      "answer": "Because it is leaving the app-building business entirely. Its email to users said it had decided to take the company in a new direction and would no longer be an AI app builder. Its agent platform, Skydive, is being wound down on the same 4 January date.",
+      "evidence": [
+        {
+          "url": "https://aiweekly.co/alerts/anything-winds-down-ai-app-builder-a-year-after-100m-round",
+          "domain": "aiweekly.co",
+          "date": "2026-12-07",
+          "quote": "\"We've made the hard decision to take Anything in a new direction. It will no longer be an AI app builder.\" That is the full public explanation the San Francisco startup gave users in a weekend email for pulling its headline product."
+        },
+        {
+          "url": "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/",
+          "domain": "9to5mac.com",
+          "date": "2026-12-07",
+          "quote": "As TechCrunch reported, Anything informed users over the weekend that “it will no longer be an AI app builder”."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that contradicts it. Both readable sites quote the same email line, and both trace it to TechCrunch's report; the email itself and the support article were not linked from either page, so the company's own words were read only as quoted."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would Anything stop being an app builder a little over a year after raising $11 million at a $100 million valuation?",
+      "answer": "Nothing read answers this. The company gave no reason. The only trouble on record is Apple blocking its iPhone app's updates and twice pulling it from the App Store under guideline 2.5.2, but the sources say Anything did not link that to the decision, and its investors did not comment.",
+      "evidence": [
+        {
+          "url": "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/",
+          "domain": "9to5mac.com",
+          "date": "2026-12-07",
+          "quote": "Anything didn’t disclose what prompted its decision to move away from vibe coding, or whether its difficulties with Apple’s App Store played any part in it."
+        },
+        {
+          "url": "https://aiweekly.co/alerts/anything-winds-down-ai-app-builder-a-year-after-100m-round",
+          "domain": "aiweekly.co",
+          "date": "2026-12-07",
+          "quote": "None of the four investors responded to requests for comment."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "The Apple dispute is the obvious candidate cause, but 9to5mac, which reports it, says the company did not say it played any part. The public numbers cited cut the other way from a struggling product: 'a $2 million ARR within two weeks of launch' and '1.5 million builders' (aiweekly.co). No source gives revenue, cash or costs at the time of the shutdown. Scope: the two readable pages."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder documents how the shutdown reaches users: Anything both built and hosted their apps, so leaving the app-building business takes those apps offline on 4 January and deletes unexported work on 4 March, with Replit named as the place to go. It stops at the company's motive. Anything gave one line, a 'new direction', a year after its $100 million valuation and, per aiweekly.co, after spending $2 million on the Anything.com domain; its Apple dispute is on record but not tied to the decision by anyone.",
+    "open_question": "What changed for a company with a $100 million valuation and 1.5 million claimed builders that it walked away from the one product it was known for, and said only that it was taking a new direction?"
+  }
+}

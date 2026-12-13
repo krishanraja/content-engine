@@ -1,0 +1,42 @@
+Source: https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html
+Fetched 2026-12-13 with WebFetch. The tool would not return the article verbatim; below is what it returned, as fetched (a summary, then exact quotes it extracted on two further requests).
+
+--- Fetch 1 (summary returned by the tool) ---
+**"OpenAI, Microsoft, Nvidia push standards to let enterprises switch AI agents more easily"**
+By Prasanth Aby Thomas, CIO, December 8, 2026
+
+- OpenAI, Microsoft, Nvidia, and Notion are backing an interoperability push so enterprises can move the context AI agents use (knowledge, instructions, and workflows) across platforms instead of rebuilding it for each one.
+- Their open letter, updated December 7, proposes shared knowledge bases that agents from different providers can draw on.
+- The effort will build on existing standards: Model Context Protocol (MCP), AGENTS.md, and Agent Skills. The companies plan to extend these and create new ones where needed, and they invited other industry participants to join a working group.
+- They stopped short of making all context transferable. Users may want to keep past conversations and memories private, and providers may need to protect confidential technical information.
+- The letter gave no timeline and did not say which types of context would be prioritized.
+
+**Business case:** Analysts quoted in the article say context portability could reduce vendor lock-in and let companies pick agents per task. It could also cut custom integration work and the time employees spend preparing context for different agents.
+
+**Risks:** Vendors could build proprietary extensions that give their own agents an edge, or make premium features depend on their own models. Accumulated agent memory may be hard to move, which could keep customers tied to existing providers. Whether the standards succeed also depends on other major AI developers and cloud providers adopting them.
+
+**Governance:** Analysts warn that passing context between agents and platforms weakens traditional security boundaries. They advise CIOs to treat context governance and agent permissions as core infrastructure, include source and access-control details in data payloads, and monitor agent behavior against enterprise policies.
+
+--- Fetch 2 (exact quotes returned by the tool) ---
+**1. Opening sentence:** "OpenAI, Microsoft, Nvidia and Notion are backing a new push for interoperability among AI agents"
+
+**2. Why the companies are doing this:** The companies argue that "arguing that enterprises should be able to move the context that powers those systems across platforms" rather than rebuilding it.
+
+**3. No timeline:** "The letter did not specify a timeline for developing new standards or identify which forms of context would be prioritized."
+
+**4. Context that stays private:** The article says users and platforms "may have reasons to withhold" "past conversations and accumulated memories" from other services, and AI providers may need to protect confidential technical information.
+
+**5. Analyst risk comments:**
+- Neil Shah on proprietary extensions: "Every vendor loves open standards when they are trying to commoditize a rival’s advantage"
+- Neil Shah on memory lock-in: "leaving behind two years of learned behavioral memory will still feel like starting from scratch"
+- Anand Joshi on premium features: "make premium features dependent on metadata that works only with their own models"
+
+**6. Adoption by other developers:** The initiative's effectiveness "will also depend on" "whether other major AI developers and cloud providers adopt the standards," according to Lian Jye Su.
+
+**7. Publication date and author:** Published Dec 8, 2026, by Prasanth Aby Thomas.
+
+--- Fetch 3 (exact quotes returned by the tool) ---
+- **"commoditize a rival":** Shah says vendors support open standards "when they are trying to commoditize a rival's advantage" (partial quote; the full sentence continues past the limit).
+- **"starting from scratch":** Shah says that leaving behind accumulated memory "will still feel like starting from scratch" (partial quote; the full sentence is longer).
+- **"vendor lock-in":** The article's summary says the initiative aims to make AI agent context portable "reducing vendor lock-in and enabling businesses to mix and match agents without rebuilding knowledge bases from scratch." (partial quote; the full sentence is longer).
+- **Why switching agents is costly today:** The article doesn't state this directly. The closest statement is Shah's remark that standardization would avoid having to "re-teach them how the business works every single time." (partial quote). The article also notes that fragmented enterprise data requires custom integration work and employee time spent preparing context for different agents.

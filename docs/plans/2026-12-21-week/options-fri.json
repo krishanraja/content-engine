@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-21",
+ "series": "mind_the_gap",
+ "options": [
+  {
+   "id": "049a34b5-d58a-4a34-95af-84b690816b0b",
+   "rank": 1,
+   "pitch": "Wildcard: Why did viewers decide a cartoon dragon was animated by AI when nothing shows it was? One shot of Dragon in the Shrek 5 teaser, seen 20 million times on X, got called AI. Nothing shows it was.",
+   "why_now": "The Verge, 7 December 2026; Early Game, 3 December 2026; the teaser was posted in late November 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "65916746-c018-4859-b314-6da0b03fc1c5",
+   "rank": 2,
+   "pitch": "Wildcard: If researchers hand AI a real business and a bank card, what does their study find? From 30 November the researchers at Andon Labs gave three AI systems five real businesses each, with $1,000, bank cards and ad accounts; after 77 hours the 15 businesses had made 12 sales and about $826, and none came out ahead. For any business being sold an autonomous assistant, the research puts a number on the gap between demo and balance sheet.",
+   "why_now": "The 77-hour checkpoint passed on 3 December 2026 and results were published that week.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+Anything winds down AI app builder a year after $100M round | AI Weekly
+
+ AI News
+ Archives
+ Learning AI
+ Newsletters
+ AI Index
+ AI News Today
+ Who's Who
+ Use Cases
+ Advertise
+ Login
+
+Join free with your email
+
+With your email
+
+We send you a confirmation link to click.
+
+ Email
+
+ SUBSCRIBE
+
+ Also get daily AI alerts — breaking stories only
+ Critical ones only, about 2 a week
+
+Free. No spam, ever — we'll never share your email address and you can opt out at any time. Already a subscriber? Log in
+
+ techcrunch.com
+
+ web signal
+
+Anything winds down AI app builder a year after $100M round
+
+ By Alexis
+ ·
+ Published
+
+December 7, 2026 at 01:57 UTC
+ ·
+ Updated
+
+December 7, 2026 at 02:30 UTC
+
+ Generative AI
+ Coding Tools
+ Funding
+ ai-business
+
+AI Weekly Pro
+
+Want only the AI that hits your stack?
+
+Build an agent that tracks your companies and topics, and skips everything else.
+ Build your agent →
+
+TL;DR
+
+San Francisco startup Anything, founded by Dhruv Amin and Marcus Lowe, is shuttering its AI app builder a year after raising $11M at a $100M valuation. 
+The app editor goes dark December 11 and hosting ends January 4, 2027; users have until March 4 to export before code and databases are deleted. 
+Anything is pointing its builders to direct rival Replit, and is also winding down Skydive, the AI agent platform it launched in August. 
+
+ Editor's note
+
+A well-funded vibe-coding entrant is folding after one round, with investors silent and users pushed to Replit; if you're underwriting this category, the $2M ARR-in-two-weeks headline that sold Anything a year ago no longer carries.
+
+"We've made the hard decision to take Anything in a new direction. It will no longer be an AI app builder." That is the full public explanation the San Francisco startup gave users in a weekend email for pulling its headline product.
+
+TechCrunch reported that founders Dhruv Amin and Marcus Lowe will disable Anything's app editor on December 11 and discontinue hosting on January 4, 2027. Users have until March 4 to export or migrate their projects; after that, the company says code, databases and assets will be permanently deleted. The recommended destination is a direct rival, Replit.
+
+The timing is awkward on its own terms. Anything raised $11 million last year at a $100 million valuation from Footwork, Uncork Capital, Bessemer Venture Partners and M13, and its public numbers had been loud: a $2 million ARR within two weeks of launch and, per the company's website, 1.5 million builders. In December it spent $2 million to acquire the Anything.com domain.
+
+None of the four investors responded to requests for comment.
+
+Skydive, the AI agent platform Anything launched in August, is being wound down on the same January 4 date. Our tracker has logged 154 coding-tools stories in the last 90 days; Anything's exit lands on the shutdown side of that ledger.
+
+AI Weekly Pro
+
+We scan all of AI. You track a slice of it.
+
+Build an agent that watches only the companies, topics and people you choose. It reads everything our scanners pull and sends you an edition made of just your matches.
+ Build your agent →
+
+ $7/month for the first 2,000 members.
+
+ Shared on Bluesky by 1 AI expert
+
+ V
+ VE, cybersocial occult investigator @vortexegg.com amplified 
+
+ @techcrunch.com
+
+Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation
+ View on Bluesky →
+
+ Originally reported by
+ techcrunch.com
+
+ Read the original article →
+
+ Original headline:
+ Vibe-Coding Startup Anything Shuts Down AI App Builder 15 Months After Raising at $100M Valuation
+
+AI Weekly Pro
+
+This one found you. The next one might not.
+
+Name the companies, topics and people you follow. Your agent watches them across every source we scan and sends you an edition when something lands.
+ Build your agent →
+
+ $7/month for the first 2,000 members.
+
+ Track only the AI that matters to you
+ Your own agent, watching your companies and topics.
+
+ Build your agent →
+ ×
+
+©2015-2026 AI News Weekly | AI News | Archives | Learning AI
+
+Log in | Unsubscribe
+
+ We use essential cookies to keep the site working (login, form security). With your permission, we also use analytics cookies to understand how you use the site.
+ Privacy policy
+
+ Accept All
+ Essential Only
+ Reject Non-Essential

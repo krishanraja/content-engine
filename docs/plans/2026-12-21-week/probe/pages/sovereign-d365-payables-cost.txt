@@ -1,0 +1,78 @@
+Dynamics 365 Payables Agent Cost per Invoice From January
+
+SovereignMagazine
+AI
+Startups
+MarketsBusinessFounders
+TechPoliticsCulture
+
+Sign in
+
+Artificial Intelligence|News
+Microsoft Will Bill Dynamics 365 Agents by Task Complexity From January, at Up to $3 per Payables Invoice
+The Business Central Payables Agent uses 70 to 75 Copilot Credits on a short invoice from a known vendor and up to 300 on a long one with a missing purchase order number, and unused credits in Microsoft's monthly packs do not carry over.
+Darie NaniEditor-in-Chief11 December 2026·5 min read
+
+Image: Microsoft
+
+From January, Microsoft will bill its Dynamics 365 agents by how complex each task is, starting with Business Central and Dynamics 365 ERP. The Business Central Payables Agent reads vendor invoices, matches them to vendors and purchase orders, and drafts purchase invoices for staff to review. In estimates Microsoft published on Dec. 3, the company says the agent will use 70 to 75 Copilot Credits on an invoice of one or two lines from a known vendor and 150 to 300 on a long or complicated one, so the hardest invoice can cost four times the simplest.
+Today each action uses a fixed number of credits, whether it is a single step or a multi-step task drawing on several data sources and tools. Microsoft says that after the change, simpler tasks may use fewer credits and more complex ones more. Dynamics 365 CRM follows in February, along with the Approvals Agent. MCP tool calls in Business Central, Finance & Operations and Commerce also move to usage billing in early 2027, at a fixed 0.1 credits each.
+Microsoft charges $0.01 a credit on its pay-as-you-go meter, so a short invoice costs 70 to 75 cents and a heavy one $1.50 to $3.00. Customers can also buy $200 monthly packs of 25,000 credits, or $0.008 a credit, which puts the same invoices at 56 to 60 cents and $1.20 to $2.40. Microsoft labels every credit figure in its tables as an estimate.
+Microsoft Puts Invoices With Missing Purchase Order Numbers in Its Heavy Tier
+Microsoft estimates 75 to 150 credits for a medium invoice: three to eight lines, some items or accounts that need checking, or a match against a purchase order whose number is on the invoice. An invoice goes in the heavy tier when the purchase order number is missing, when it involves several purchase orders, or when one item has several possible matches. Invoices of nine or more lines are heavy too, especially when the items do not match earlier invoices or existing item references.
+Frank Dickson of Dickson Research told CIO that tasks can be billed in the heavy tier because purchase order numbers are missing or references are vague, and that fixing that data may cut the AI bill more than any negotiation. "Messy data always costs companies time," he said. "Starting in January, it costs them credits as well."
+
+About our ads
+
+Microsoft Estimates Up to 250 Credits for a Complicated Sales Order
+The Business Central Sales Order Agent reads customer requests that arrive by email, checks pricing and availability, prepares quotes and turns approved quotes into sales orders. Microsoft estimates 30 to 50 credits when the agent handles one clear request for known items, and 50 to 120 for a request with several items or missing details that needs clarifying. A multi-turn order with ambiguous items, supply constraints, revisions and several rounds of emails with the customer is estimated at 120 to 250 credits.
+The Sales Research Agent, which answers sales leaders' questions by reasoning across CRM and connected data, switches to the new billing with the CRM apps in February. Microsoft estimates about 60 to 69 credits for each question the agent answers. Its business function builder costs far more, at about 336 to 374 credits per function, per seller.
+Microsoft Blocks Copilot Studio Agents When a Tenant Reaches 125% of Its Prepaid Credits
+Microsoft says the Dynamics 365 agents will be billed "the same way as other Microsoft AI services and tools that use Copilot Credits," and that the admin controls companies use today to manage capacity and spending stay the same. For custom agents on prepaid capacity, Microsoft's Copilot Studio billing documentation says enforcement starts when a tenant reaches 125% of its prepaid capacity, and a blocked agent stops responding, even in a conversation already in progress. Environments set to bill overage to a pay-as-you-go plan are not blocked; the usage their prepaid credits do not cover is billed to that plan instead. Unused credits in the monthly packs do not carry over to the next month.
+On Microsoft's estimates, one 25,000-credit pack covers about 330 short invoices at 75 credits each, or about 83 long ones at 300 credits. Dickson told CIO that buyers need to understand what happens when the credits run out. "A budget cap on an autonomous payables or order agent can become an outage at month end," he said, and he advises deciding in advance which agents may stop and which should switch to pay-as-you-go.
+
+Analysts Tell Buyers to Negotiate the Credit Terms Before Signing
+Analysts who spoke to CIO advise negotiating the terms of the meter before signing, since Microsoft defines what counts as a complex task and then measures it. Scott Bickley of Info-Tech suggests locking in the credit schedule, with enough notice and a right to exit if Microsoft changes it midterm, and asking whether failed jobs and retries use credits. Dickson adds a locked per-credit price and written definitions of the tiers, and he and Zach Nagle of Gartner both want unused credits to roll over. Nagle advises comparing the cost of completing a whole business process rather than unit prices, because "a lower price per credit or action does not necessarily translate into lower overall costs," and testing cases at every complexity level before any large commitment.
+Dickson also suggests Microsoft customers ask for a more predictable pricing option. Salesforce added per-action Flex Credits alongside its $2-per-conversation Agentforce price, and later began selling unmetered per-user Agentforce add-ons after customers said credits were hard to size.
+
+FAQ
+Can companies buy Copilot Credits at a discount?
+Yes. Microsoft sells Copilot Credit Commit Units through a pre-purchase plan for organizations that want to choose their credit amount up front, and says buying them that way saves up to 20%.How are Dynamics 365 Copilot Credits calculated?
+Microsoft's Azure pricing page says "the number of Copilot Credits decremented for each response or action is dependent on the complexity of the task completed by the agent." Some are counted per item or by page count: the Dynamics 365 Finance Account Reconciliation Agent uses 5 credits per exception, and Invoice Capture is estimated by page count, at 15 to 25 credits for a one-page invoice and 120 to 140 for five pages, plus about 1 credit per page for Azure Document Intelligence.How many Copilot Credits does an agent use per task?
+Microsoft estimates 5 to 10 credits for the Project Operations Approvals Agent. The Business Central Expense Agent uses 10 to 15 credits on a simple receipt and 25 to 30 when it has to split a receipt line into subcategories or calculate VAT from tax rates alone. The Project Operations Time Entry Agent uses 10 to 20 credits for a timesheet of one to three entries and 30 to 40 for seven to ten.Explore our coverage of Microsoft →
+
+Enjoying this article?
+Subscribe to our newsletter and never miss a story. No spam, ever.SubscribeNo thanks, keep reading
+
+Written by
+
+Darie Nani
+Editor-in-Chief
+Aiming to inform, educate and sometimes amuse.
+Share
+
+In this article
+MicrosoftCompany
+
+Related stories
+
+Foreign Hackers Breached Two Networks at US Cyber Command, the Military's Cyber ArmThe Pentagon has not confirmed the intrusion and calls its recent outages planned upgrades, while people familiar with the matter say China-linked hackers may have used an offshoot of the AI hacking tool ARTEX.
+
+Stolen Server Keys Can Keep Hackers Inside After Microsoft's Emergency IIS PatchAttackers hit more than 3,200 web servers by 10 December after the NemesIIS fix of 8 December, and closing the holes takes two separate updates, a restart and new ASP.NET machine keys on any server that was exposed.
+
+Shopify Rewrote Its Storefront Renderer in Rust in 90 Days Using AI Coding AgentsShopify says it ran Black Friday and Cyber Monday on the new software, about 350 billion requests in five days, without a single incident and at less than half the CPU of the Ruby system it replaced.
+
+Dario Amodei Is TIME's 2026 Person of the Year, a Year After Sharing the Cover With Seven Other AI LeadersTIME editor-in-chief Sam Jacobs ties the year's biggest stories to the Anthropic chief executive, from the company's February clash with the Pentagon to its Nasdaq listing on Nov. 19.
+
+SovereignMagazine
+Business intelligence for decision makers.
+
+ExploreAIStartupsMarketsFinTechBlockchainBusinessFounders
+MoreTechGreen TechPoliticsCultureNewsletter
+
+DataFunding rounds
+CompanyAboutRSS FeedNani Media House
+Our NetworkThe Quantum of LightRich Woman MagazineRich Man MagazineRich Books MagazineRich Monday PaperRich Mom MagazineRich Dad MagazineRich Health MagazineRich Travel Magazine
+
+Editorial StandardsCorrectionsOwnership & FundingPrivacy PolicyTerms of UseEarnings DisclaimerDo Not Track
+Copyright © 2017-2026 Sovereign Magazine

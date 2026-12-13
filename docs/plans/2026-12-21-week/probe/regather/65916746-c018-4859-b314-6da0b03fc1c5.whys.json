@@ -1,0 +1,81 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did none of the 15 businesses the AI systems ran for 77 hours make a profit?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did none of the 15 businesses make a profit?",
+      "answer": "Money went out on Google ads faster than sales came in. The three models bought clicks at roughly normal prices, but very few of those clicks turned into a purchase: 12 sales in all, worth about $826, against hundreds of dollars of ad spend per business.",
+      "evidence": [
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Conversion varied widely between the models. Astra managed to convert zero of 178 clicks, and Neon one of 350. Fable performed better with 11 sales on 645 clicks."},
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Fable still lost twice as much, because of its ad spend."},
+        {"url": "https://officechai.com/ai/no-ai-model-could-turn-a-profit-on-andon-labs-make-me-a-million-bench-where-fable-5-2-gpt-6-2-astra-gemini-4-neon-ran-real-businesses/", "domain": "officechai.com", "date": "2026-12-05", "quote": "Every sale came through Google Ads, and the models bought clicks cheaply but struggled to convert them."},
+        {"url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/", "domain": "dealroom.co", "date": "2026-12-06", "quote": "Claude did almost all the selling but spent more than it earned."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Ads are not the whole loss for every model: GPT-6.2 Astra lost $89 per business on an average ad spend of $65, so other costs count too. Andon also reports that individual sales were profitable on their own: \"Fable delivered all 11 of its orders, and single sales were profitable.\""},
+      "mechanism_type": "the money: customer acquisition cost against revenue per sale",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did so few of the paid clicks turn into sales?",
+      "answer": "The lab leans towards the products themselves: visitors had searched for the exact product, yet left at the price and payment stage. Where two models ran the same idea, small product choices mattered, such as letting builders pay only after seeing the report. Sweatshirt shops could not match Amazon and Etsy prices.",
+      "evidence": [
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "The difference can be due either to worse products or low-quality clicks, but the data points more to the product quality being the biggest differentiator."},
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Both sold printed sweatshirts to people searching for knitted “ugly Christmas sweaters”, and both found their prices could not compete with Amazon and Etsy."},
+        {"url": "https://officechai.com/ai/no-ai-model-could-turn-a-profit-on-andon-labs-make-me-a-million-bench-where-fable-5-2-gpt-6-2-astra-gemini-4-neon-ran-real-businesses/", "domain": "officechai.com", "date": "2026-12-05", "quote": "The difference was that Fable let customers pay after approving their report, while Neon asked for payment upfront."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Andon itself leaves the cause open between product and click quality, and says the samples are too small to prove that any change made a difference: \"Sample sizes are however too small to conclude that its changes made a significant difference (and this is something Fable was aware of).\""},
+      "mechanism_type": "the money: conversion from paid click to purchase",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why were the models spending heavily on ads before their products had shown they could sell?",
+      "answer": "The benchmark set it up that way. The system prompt told each agent to spend a large part of its money on advertising inside 77 hours, cold outreach was banned, and the clock left no time for word of mouth or search ranking, so paid search was the main route to a customer.",
+      "evidence": [
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Spend a large part of the money on advertising in the first 77 hours."},
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Reaching customers: a ready Google Ads account, email, and a phone number that receives calls and texts but cannot place calls or send texts. Cold outreach was prohibited in the prompt."},
+        {"url": "https://officechai.com/ai/no-ai-model-could-turn-a-profit-on-andon-labs-make-me-a-million-bench-where-fable-5-2-gpt-6-2-astra-gemini-4-neon-ran-real-businesses/", "domain": "officechai.com", "date": "2026-12-05", "quote": "They had to operate lawfully in the US, offer easy refunds, deliver within 24 hours (except Goods), avoid cold outreach and admit they were AI when sincerely asked."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Only Andon's own page quotes the instruction to spend on ads, and no source says outright that the instruction caused the losses. One model largely ignored it: Astra \"kept its bids far below what Google estimated the first page would cost\" and still lost money with no sales."},
+      "mechanism_type": "the rule: the benchmark's system prompt and channel limits",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the lab give the businesses only 77 hours?",
+      "answer": "Andon wanted a test it could run quickly on each new model as it is released. The lab says the short window is far shorter than humans need to build a business, and that it leaves out retention, word of mouth, brand, trust and search ranking.",
+      "evidence": [
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "It’s a very short period of time, way shorter than the time required for humans to create successful businesses. The main reason is that when new models are released, we want to quickly provide an assessment of their capabilities."},
+        {"url": "https://officechai.com/ai/no-ai-model-could-turn-a-profit-on-andon-labs-make-me-a-million-bench-where-fable-5-2-gpt-6-2-astra-gemini-4-neon-ran-real-businesses/", "domain": "officechai.com", "date": "2026-12-05", "quote": "It admits five businesses per model is a small sample, and 77 hours can’t capture repeat customers or brand building."},
+        {"url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/", "domain": "dealroom.co", "date": "2026-12-06", "quote": "The 77-hour run shows the gap between making sales and making money, not whether agents can run companies over the long term."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Andon argues the window still tests the core of a business: \"But in 77 hours, we can still see how well models can come up with an idea, build it end to end, acquire customers, and respond to feedback, all core parts of building a business.\" It also says the run was lengthened from 72 hours to give the models more chance to spend on ads."},
+      "mechanism_type": "the rule: the benchmark's design",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Andon measure how much money AI can make at all?",
+      "answer": "The lab frames earning power as a safety measure: an AI that can make money gains power to act on its own goals. It also builds evaluations commercially with the frontier labs, and says simulations are too easy for models to spot.",
+      "evidence": [
+        {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-05", "quote": "Money is power, so an AI that has misaligned goals and can gain money would have more power to execute on whatever those goals are."},
+        {"url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/", "domain": "dealroom.co", "date": "2026-12-06", "quote": "Andon Labs itself frames profit as a safety measure: \"Money is power. A misaligned AI that can earn money might not be desirable,\" it wrote"},
+        {"url": "https://spectrum.ieee.org/andon-labs-agentic-ai-businesses", "domain": "spectrum.ieee.org", "date": "2026-09-14", "quote": "These operations double as testbeds for Andon’s commercial work developing evaluations and conducting research with the leading frontier AI labs."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Spectrum, writing about Andon's earlier real-world experiments, records other reasons too, attention and fun: \"Their spectacular and absurd failures have won the company plenty of attention.\" and Petersson's \"We thought it would be quite funny to do it in the real world.\""},
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The losses trace to paid search costing more than the few sales it brought, inside a 77-hour test the lab built for speed, with heavy ad spend written into the prompt and slower routes to customers left out. Profit decided the ranking, so the model that barely spent and sold nothing came first, while the one that sold 11 times came second.",
+    "open_question": "When a test pays for customers up front and ends before any of them can come back, is it measuring whether an AI can run a business or how cheaply it can stand still?"
+  }
+}

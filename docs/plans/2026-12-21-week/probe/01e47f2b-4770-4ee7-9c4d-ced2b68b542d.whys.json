@@ -1,0 +1,49 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do most workers in EY's survey say checking AI agents takes more effort than doing the task themselves?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does checking an AI agent's work cost effort at all?",
+      "answer": "Because the output can be wrong and a person stays answerable for the result. EY says people must remain accountable and review AI outputs; The Register reads the 58% figure as the cost of keeping a human in the loop on a fallible technology.",
+      "evidence": [
+        {"url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey", "domain": "ey.com", "date": "2026-12-09", "quote": "People must remain accountable for the end result, even as agents do more of the work. This requires reviewing, interpreting, and using human judgment to evaluate AI outputs."},
+        {"url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621", "domain": "theregister.com", "date": "2026-12-09", "quote": "As even AI advocates point out, the technology is fallible, and keeping a human in the loop can help mitigate the risks should AI go wrong. Hence that 58 percent figure."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The 58% all-worker figure does not appear on EY's own study page, which reports the question only by segment (75% of AI-confident and 43% of AI-cautious employees). The Register also gives prior adoption as 75% in 2024 while EY gives 88% in 2025, so the press figures and the study page do not line up exactly. Cryptobriefing could not be read (403)."},
+      "mechanism_type": "accountability rule: a human signs off on agent output",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why do the best-supported workers report the heaviest checking burden?",
+      "answer": "EY's study finds the AI-confident group, defined by strong employer support, uses AI more often and in more advanced ways and is more than twice as likely to report big workload increases. EY ties part of that extra work to the technology itself, including overseeing agents.",
+      "evidence": [
+        {"url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey", "domain": "ey.com", "date": "2026-12-09", "quote": "Seventy-five percent of AI-confident employees feel that overseeing AI agents requires more effort than just doing the work themselves, compared to only 43% of AI-cautious employees."},
+        {"url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey", "domain": "ey.com", "date": "2026-12-09", "quote": "AI-confident employees are also more likely to use AI more frequently and in more advanced ways, than their AI-cautious peers"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Only EY's page says this; The Register does not break the figure down by group. The segments are self-reported survey answers covering the top 18% and bottom 19% of respondents, and EY says workload 'could be attributed' to the technology, so the link between more use and more checking is EY's reading, not a measured cause."},
+      "mechanism_type": "usage volume: more agent use means more output to oversee",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why have only about a third of firms redesigned work around AI?",
+      "answer": "The sources do not give firms' own reasons. EY describes AI being adopted person by person rather than as a company programme, with clarity on AI strategy fading lower down the organisation; The Register reports that fewer than half of staff understand their firm's AI vision.",
+      "evidence": [
+        {"url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey", "domain": "ey.com", "date": "2026-12-09", "quote": "It requires treating AI-enabled work transformation as an enterprise program, not an individual sport. Results will remain isolated to individual teams or single processes unless leaders act intentionally, coordinating work redesign with clear organizational ownership."},
+        {"url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621", "domain": "theregister.com", "date": "2026-12-09", "quote": "However, only 35 percent say their organizations have redesigned workflows to accommodate AI."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The Register notes that EY sells consulting and that redesigning workflows 'might offer big consultancies another source of revenue', so the framing of redesign as the missing step comes from a firm with an interest in it. No employer's own account of why it has not redesigned work appears in anything read."},
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Checking agent work costs effort because a person stays answerable for output that can be wrong, and in EY's data that cost is reported most by the workers whose employers support AI use best and who use it most. The sources stop at why firms have not redesigned work: EY, which sells that redesign, frames it as missing ownership, and no firm explains itself.",
+    "open_question": "If the workers with the most employer support are the ones most likely to say overseeing agents costs more than doing the work, what would a redesign have to change about the checking itself?"
+  }
+}

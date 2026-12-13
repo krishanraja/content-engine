@@ -1,0 +1,7 @@
+off-tue-tplkittens | clip: Kittens bounce and dance on a green screen. | caption: The sales team the day the AI usage target got halved and sales went up
+off-tue-tplshocked | clip: A person looks up, slowly, in total shock. | caption: The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit
+off-sat-goodnews | headline: Trades firms, fruit farms, a start-up and a 16-year-old: AI paid off. | what you see: A start-up's sales dashboard, a plumber's phone at 9pm, a melon farm and a teenager's laptop.
+off-sat-shopfloor | headline: Four companies where AI took work off people's plates. | what you see: A phone chat window, a SharkNinja product page, a Chipotle kitchen and a WHOOP strap.
+off-sat-creatorsdoors | headline: Roblox players, a car advertiser, musicians and a ballet audience: four AI wins. | what you see: A Roblox game world, Sesimi remaking a car maker's advert in many sizes, a musician's studio paid by Landr and the Swan Lake stage.
+off-sat-deskwork | headline: Four kinds of desk work AI made lighter this month. | what you see: A contract with highlights, a sales record filling itself in, a charity's donation page and a dental front desk.
+off-sat-fieldwork | headline: Four jobs AI helped: the court, the ward, the design floor, the garage. | what you see: A tennis line, a nurse with a tablet, a car design on screen and a garage forecourt.

@@ -1,0 +1,925 @@
+Dynamics 365 Agents and Tools Billing Update | Microsoft Licensing Resources
+
+ This is the Trace Id: ec3c065dd39906ece3ca4e6b63eb6c14
+
+ Skip to main content
+
+ Licensing 
+
+ Azure
+ Dynamics 365
+ Microsoft 365
+ Office 365
+ Power Platform
+ SQL Server
+ System Center
+ Windows
+ Windows 365
+ Windows Server
+ Product licensing briefs
+ Product licensing search
+ Licensing Terms
+
+ Overview
+ Software Assurance Benefits
+ Getting Software Assurance
+ Resources
+ Microsoft Customer Agreement
+
+ Enterprise Agreement
+ Microsoft Products and Services Agreement (MPSA)
+ Open Value
+ Select Plus
+ Licensing program guides
+
+ Software development companies
+ Microsoft solution providers
+ Services Provider License Agreement (SPLA)
+ Microsoft AI Cloud Partner Program
+
+ Find a Microsoft partner
+ For SMBs
+ For Consumers
+ For Students
+ For Enterprises
+ For Government organizations
+ For Educational institutions
+ For Nonprofit organizations
+
+ Tools and resources
+ Product fulfillment
+ Microsoft 365 admin center
+ VLSC training and resources
+ Business Center (for MPSA customers)
+ Business Center training and resources
+
+ Overview
+ Software Assurance Benefits
+ Getting Software Assurance
+ Resources
+
+ Contact a Volume Licensing Activation Center
+ Microsoft 365 admin center
+ Find training and resources for the VLSC
+ Contact Support for the Volume Licensing Service Center
+
+ Find support for Microsoft products
+ Get help with Windows
+ Get help with Office
+ Find answers on Microsoft forums
+
+ Licensing News
+
+ Microsoft Security
+ Azure
+ Dynamics 365
+ Microsoft 365
+ Microsoft Teams
+ Windows 365
+
+ Microsoft AI
+ Azure Space
+ Mixed reality
+ Microsoft HoloLens
+ Microsoft Viva
+ Quantum computing
+ Sustainability
+
+ Education
+ Automotive
+ Financial services
+ Government
+ Healthcare
+ Manufacturing
+ Retail
+
+ Find a partner
+ Become a partner
+ Partner Network
+ Microsoft Marketplace
+ Software companies
+
+ Blog
+ Microsoft Advertising
+ Developer Center
+ Documentation
+ Events
+ Licensing
+ Microsoft Learn
+ Microsoft Research
+
+ View Sitemap
+
+ Dynamics 365 Agents and Tools Billing Update
+
+ Learn more about Dynamics 365 Agents and Tools Billing Update.
+
+December 3, 2026
+
+Starting in January 2027, Copilot Credit usage for the Dynamics 365 agents and AI features listed below will vary based on task complexity. Today, each action uses a fixed number of credits, whether it's a simple single step or a task that draws on multiple data sources and tools. After this update, credits will scale with the task. Simpler tasks may use fewer credits, and more complex tasks may use more.
+
+In addition, as announced in September, the move to usage-based billing for Business Applications tools takes effect for MCP tools in Business Central, Dynamics 365 Finance & Operations, and Commerce in early 2027. Each MCP tool call stays at a fixed 0.1 Copilot Credits.
+
+The rollout will happen in two phases:
+
+January: Business Central and Dynamics 365 ERP
+February: Dynamics 365 CRM, plus the Approvals Agent, and the Commerce and Finance & Operations MCP tools in February.
+
+Both updates mean that these agents and tools will be billed the same way as other Microsoft AI services and tools that use Copilot Credits. The admin controls you use today to manage capacity and spending stay the same.
+
+Dynamics 365 Business Central
+
+To use any of the following prebuilt Dynamics 365 Business Central Agents, users must have a Dynamics 365 Business Central License.
+
+Expense Agent: An autonomous agent that handles employee expenses from start to finish. It reads receipts, pulls out the key details, categorizes and itemizes spend, checks it against company policy, and builds reports ready for approval. Employees spend less time on admin, and finance gets more accurate, policy-compliant reports with fewer exceptions to chase.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+Simple receipt processing with minimal complexity:
+
+Few (<3) lines on receipt
+Few (<3) active expense reports
+No policy rules
+
+ 10–15 credits
+
+Medium
+
+Combines related expenses, performs policy checks, and flags exceptions:
+
+Some (<5) lines on receipt
+Some (<5) active expense reports
+Few (<3) policy rules per category across up to 20 categories
+
+ 15–20 credits
+
+Heavy
+
+Advanced expense processing involving complex itemization and policy evaluation:
+
+Splitting a single receipt line into multiple subcategories
+Calculating VAT when only tax rates or rate-based amounts are available
+Expense grouping and exception flagging
+
+ 25–30 credits
+
+Payables Agent: An autonomous accounts payable agent in Business Central. It processes incoming vendor invoices, extracts and validates the data, matches vendors and purchase orders, suggests coding based on past invoices, and creates purchase invoice drafts. Anything uncertain is sent to a person for review. AP teams process invoices faster, make fewer keying errors and can focus on exceptions instead of data entry.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+ A short invoice, for example 1–2 lines. Business Central recognizes the vendor, similar invoices or existing item references make the items and accounts easy to identify, and no purchase order matching is needed.
+
+ 70–75 credits
+
+Medium
+
+ An invoice with several lines, for example 3–8. Business Central recognizes the vendor, but some items or accounts need investigation. Alternatively, order matching is needed but the exact purchase order number is provided and the corresponding lines are clear.
+
+ 75–150 credits
+
+Heavy
+
+ A longer invoice, for example 9+ lines, especially when previous invoices and item references provide little help. Or an invoice of any size involves several purchase orders, a missing PO number, or several possible matches for the same item.
+
+ 150–300 credits
+
+Sales Order Agent: An autonomous order-intake agent in Business Central. It monitors customer requests coming in by email, identifies the items requested, checks pricing and availability, prepares quotes and replies to the customer, and turns approved quotes into sales orders. Customers get answers faster, sellers do less manual order entry, and orders are captured more accurately.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+Handles one clear customer request for known items and prepares a single quote or response:
+
+Email without attachment
+Requested items
+Match confidence
+
+ 30–50 credits
+
+Medium
+
+Handles a multi-item or incomplete request, clarifies details, checks availability, and prepares a reviewed quote:
+
+Emails with attachments
+Products and quantities
+Clarification turns
+Availability and delivery instructions
+
+ 50–120 credits
+
+Heavy
+
+Manages a multi-turn order with ambiguous items, supply constraints, revisions, and several customer communications:
+
+Conversation length
+Item ambiguity
+Order creation
+Quote revisions
+
+ 120–250 credits
+
+Dynamics 365 ERP
+
+Dynamics 365 Finance
+
+To use any of the following prebuilt Dynamics 365 Agents, users must be licensed with Dynamics 365 Finance Premium.
+
+Account Reconciliation Agent: An autonomous agent that identifies discrepancies between general ledger accounts and subledgers in Dynamics 365 Finance and helps resolve them. It flags each exception, suggests matches and explanations, and speeds up the financial close with less manual review.
+
+ Scenario
+
+ Estimated Copilot Credits
+
+Reconciliation exceptions
+
+ 5 credits per exception
+
+Expense Agent: Expense Agent creates expense reports from receipts in Dynamics 365 Finance and Dynamics 365 Project Operations, checks them against company policy and routes them for approval. Employees spend less time on expense paperwork, and finance gets complete, policy-compliant reports faster.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Light
+
+ An expense report with 1–4 expense lines: “Create an expense report from my taxi and lunch receipts for Tuesday’s customer visit.”
+
+ 15–25 credits
+
+Medium
+
+ An expense report with 5–7 expense lines: “Create my expense report for the two-day Seattle trip: flight, hotel, two taxis and meals.”
+
+ 20–30 credits
+
+Heavy
+
+ An expense report with 8 – 10 expense lines: “Build my expense report for the week-long Chicago conference: airfare, four hotel nights, registration, rideshares and meals.”
+
+ 25–35 credits
+
+Invoice Capture: An autonomous agent that extracts invoice details from vendor documents in Dynamics 365 Finance to streamline accounts payable. It reads header and line data and creates pending vendor invoices, reducing manual keying and errors. Azure Document Intelligence is also required, estimated at 1 credit per page.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+ A one-page vendor invoice.
+
+ 15–25 credits
+
+Medium
+
+ A two-page vendor invoice.
+
+ 45–55 credits
+
+Heavy
+
+ A five-page vendor invoice.
+
+ 120–140 credits
+
+Dynamics 365 Project Operations
+
+To use any of the following prebuilt Dynamics 365 Agents, users must be licensed with Dynamics 365 Project Operations.
+
+Approvals Agent: Activity Approvals reviews and approves project activities, time and expenses in Dynamics 365 Project Operations by checking each submission against your approval policies. Approvers handle fewer routine requests, and project data is approved faster and more consistently.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Number of approvals
+
+ “Review and approve this week’s submitted timesheets for the Contoso project.”
+
+ 5–10 credits
+
+Expense Agent: Expense Agent creates expense reports from receipts in Dynamics 365 Finance and Dynamics 365 Project Operations, checks them against company policy and routes them for approval. Employees spend less time on expense paperwork, and finance gets complete, policy-compliant reports faster.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Light
+
+ An expense report with 1–4 expense lines: “Create an expense report from my taxi and lunch receipts for Tuesday’s customer visit.”
+
+ 15–25 credits
+
+Medium
+
+ An expense report with 5–7 expense lines: “Create my expense report for the two-day Seattle trip: flight, hotel, two taxis and meals.”
+
+ 20–30 credits
+
+Heavy
+
+ An expense report with 8 – 10 expense lines: “Build my expense report for the week-long Chicago conference: airfare, four hotel nights, registration, rideshares and meals.”
+
+ 25–35 credits
+
+Time Entry Agent: Time Entry Agent creates and submits project timesheets in Dynamics 365 Project Operations using calendars, project assignments and past entries. It cuts late and inaccurate time submissions, so project costs and customer billing stay accurate.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Light
+
+ A timesheet with 1–3 entries: “Fill in my timesheet for this week on the Contoso implementation project.”
+
+ 10–20 credits
+
+Medium
+
+ A timesheet with 4–6 entries: “Create my timesheet for this week across the Contoso and Fabrikam projects, including Tuesday’s workshop.”
+
+ 20–30 credits
+
+Heavy
+
+ A timesheet with 7–10 entries: “Build my timesheet for this week across all five of my projects, split by task, using my calendar and last week’s entries.”
+
+ 30–40 credits
+
+Dynamics 365 Supply Chain Management
+
+To use any of the following prebuilt Dynamics 365 Agents, users must be licensed with Supply Chain Management Premium.
+
+Procurement Agent (Inbound): An autonomous agent that processes inbound supplier emails in Dynamics 365 Supply Chain Management, such as purchase order confirmations, change orders and cancellations, with or without attachments. It reads each email, matches it to the right purchase orders and proposes the updates for buyer review, so buyers spend less time on manual email triage and purchase order data stays current.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+ A supplier email that references 1–2 purchase orders
+
+ 60–75 credits
+
+Medium
+
+ A supplier email that references 3–5 purchase orders
+
+ 70–85 credits
+
+Heavy
+
+ A supplier email that references 6–9 purchase orders
+
+ 80–110 credits
+
+Estimated Credit consumption is per email and depends on the number of attachments and number of POs referenced
+
+Procurement Agent (Outbound): An autonomous agent that automates supplier outbound email communications from Dynamics 365 Supply Chain Management, including purchase order inquiries, confirmations, change orders and follow-ups. It drafts and sends each email with the right attachments, so buyers spend less time chasing suppliers and more time on exceptions.
+
+ Scenario
+
+ Estimated Copilot Credits
+
+Emails sent
+
+ 15–25 credits per email
+
+Dynamics 365 CRM
+
+Dynamics 365 Customer Insights
+
+To use any of the following prebuilt Dynamics 365 Agents, users must be licensed with Dynamics 365 Customer Insights.
+
+Journey Creation Agent: Journey Creation Agent is an AI-powered agent that enables marketers to create multi-channel customer journeys using natural language. It translates marketing goals to journey flows, including messaging, timing, and branching logic, leveraging existing customer segments and content. It accelerates journey creation from hours to minutes, reduces manual configuration, and empowers marketers to execute campaigns without deep technical expertise.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Light
+
+ A straightforward journey with one audience, trigger, channel, and action (clear entry criteria, one channel and action, minimal branching): “Send a re-engagement email to contacts who haven’t opened any email in the last 90 days.”
+
+ 50–65 credits
+
+Medium
+
+ A journey using multiple messages, channels, or timing rules, with some refinement (multiple steps, scheduled waits, multi-channel): “Create a 3-step onboarding journey: welcome email now, setup tips after 2 days, and check-in SMS after 5 days.”
+
+ 65–80 credits
+
+Heavy
+
+ A journey requiring branching, multiple conditions, goals, or cross-app orchestration, with multiple refinements: “Route leads by score: high-score leads receive an SMS and priority email; medium-score leads enter a nurture sequence; low-score leads join the newsletter.”
+
+ 120–145 credits
+
+Outreach Optimization Agent: Outreach Optimization Agent is an AI-powered agent that optimizes email send times within customer journeys. It analyzes historical engagement patterns to automatically schedule single emails or multi-email sequences when audiences are most likely to engage. It helps customers achieve higher email engagement, reduced manual scheduling effort, and more effective marketing outreach.
+
+ Scenario
+
+ Estimated Copilot Credits
+
+Automated send-time optimization step in a customer journey
+
+ 2–3 credits per email
+
+Dynamics 365 Customer Service
+
+To use any of the following prebuilt Dynamics 365 Customer Service Agents, users must have a Dynamics 365 Customer Service License.
+
+Case Management Agent: An autonomous agent that manages the case lifecycle from creation and updates through resolution and closure, automating manual case work based on configurable business rules so service representatives can save time and focus on helping customers.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light: Low case and conversation volume with simple emails
+
+ Low number of incoming emails to classify
+
+ 2–5 credits
+
+ Low number of emails per case and fields to enrich
+
+ 5–10 credits
+
+ Low number of follow ups and emails per case for closure
+
+ 40–45 credits
+
+ Low number of emails or cases for resolution
+
+ 40–45 credits
+
+Medium: Moderate case and conversation volume with mid-size emails
+
+ Moderate number of incoming emails to classify
+
+ 2–5 credits
+
+ Moderate number of emails per case and fields to enrich
+
+ 5–10 credits
+
+ Moderate number of follow ups and emails per case for closure
+
+ 75–85 credits
+
+ Moderate number of emails or cases for resolution
+
+ 65–75 credits
+
+Heavy: High case and conversation volume with large, complex emails
+
+ High number of incoming emails to classify
+
+ 2–5 credits
+
+ High number of emails per case and fields to enrich
+
+ 20–25 credits
+
+ High number of follow ups and emails per case for closure
+
+ 140–160 credits
+
+ High number of emails or cases for resolution
+
+ 120–130 credits
+
+Customer Intent Agent: An autonomous agent that uses generative AI to discover and understand customer intents from cases and conversations, identify emerging needs, and recommend relevant knowledge to help deliver faster, more effective resolutions across self-service and assisted service.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+per conversation
+
+Light
+
+Guides brief assisted or self-service conversations.
+
+Short conversation (~7 customer turns), lighter knowledge and tool use.
+
+ 15–20 credits
+
+Mines intent from short cases and conversations
+
+Few email turns per case or turns per conversation (~7 credits)
+
+ 5–10 credits
+
+Medium
+
+Guides typical assisted or self-service conversations.
+
+Moderate conversation (~13 customer turns), medium knowledge and tool use.
+
+ 30–35 credits
+
+Mines intent from moderate-length cases and conversations
+
+Moderate email turns per case or turns per conversation (~9 credits)
+
+ 5–10 credits
+
+Heavy
+
+Guides extended assisted or self-service conversations.
+
+Long conversation (~28 customer turns), heavy knowledge and tool use.
+
+ 100–110 credits
+
+Mines intent from long cases and conversations
+
+Many email turns per case or turns per conversation (~13 credits)
+
+ 10–15 credits
+
+Customer Knowledge Management Agent: An autonomous agent that extracts knowledge from closed cases, identifies and fills knowledge gaps, and helps keep content current and compliant, enabling customers and service representatives to find the right answers faster.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+Knowledge article creation from cases and conversations with few unmapped articles, and supports light article editing:
+
+Automated knowledge discovery (~7 credits)
+Copilot assisted knowledge authoring (~9 credits)
+
+ 5–20 credits
+
+Medium
+
+Knowledge article creation from cases and conversations with a moderate share of unmapped articles, and supports moderate article editing:
+
+Automated knowledge discovery (~9 credits)
+Copilot assisted knowledge authoring (~13 credits)
+
+ 5–25 credits
+
+Heavy
+
+Knowledge article creation from cases and conversations with many unmapped articles, and supports heavy article editing:
+
+Automated knowledge discovery (~10 credits)
+Copilot assisted knowledge authoring (~18 credits)
+
+ 10–30 credits
+
+Quality Evaluation Agent: An autonomous agent that evaluates customer interactions against defined quality and compliance criteria and generates actionable insights, helping organizations improve service quality, strengthen compliance, and continuously develop service representatives.
+
+ Scenario
+
+ Volume assumptions
+
+Light
+
+Low-volume evaluation, few attachment requests and a small coaching footprint:
+
+~125 cases / ~1,000 conversations
+~10% emails with attachments
+~1,500-word KB articles
+
+Medium
+
+Moderate-volume evaluation, some attachment requests and a growing coaching footprint:
+
+~200 cases / ~3,000 conversations
+~25% emails with attachments
+~5,000-word KB articles
+
+Heavy
+
+High-volume evaluation, frequent attachment requests and broad coaching coverage:
+
+~500 cases / ~6,000 conversations
+25%+ emails with attachments
+~10,000-word KB articles
+
+ Capability
+
+ Light
+
+ Medium
+
+ Heavy
+
+Case: Recurring, trigger, on-demand
+
+ 5–15 credits
+
+ 5–15 credits
+
+ 10–25 credits
+
+Conversation: Recurring, trigger, on-demand
+
+ 5–15 credits
+
+ 5–20 credits
+
+ 5–20 credits
+
+Regenerate Summary
+
+ 3–5 credits
+
+ 3–5 credits
+
+ 3–5 credits
+
+Governance
+
+ 5–10 credits
+
+ 5–10 credits
+
+ 5–10 credits
+
+Coaching & Development
+
+ 1–20 credits
+
+ 1–20 credits
+
+ 1–20 credits
+
+Dynamics 365 Sales
+
+To use any of the following prebuilt Dynamics 365 Agents, users must be licensed with Dynamics 365 Sales Professional, Sales Enterprise, or Sales Premium.
+
+Sales Opportunity Agent: An autonomous agent that monitors open opportunities, flags risks and gaps, and recommends or drafts next steps, so sellers can move deals forward and close more of them.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+Researches an opportunity with a low number of emails and competitors, with or without recommended actions:
+
+Low number of emails (~5/week per environment) and no competitors analyzed (126-136 credits)
+Recommended actions (5-10 credits)
+
+ 125–150 credits
+
+Medium
+
+Researches an opportunity with a moderate number of emails and competitors, with or without recommended actions:
+
+Moderate number of emails (~25/week per environment) and 2 competitors analyzed (129-139 credits)
+Recommended actions (18-25 credits)
+
+ 125–170 credits
+
+Heavy
+
+Researches an opportunity with a high number of emails and competitors, with or without recommended actions:
+
+High number of emails (~45/week per environment) and 3 competitors analyzed (183-193 credits)
+Recommended actions (40-50 credits)
+
+ 180–250 credits
+
+Sales Qualification Agent: An agent that researches, ranks and engages inbound leads with personalized outreach, then hands sales-ready leads to sellers, so teams can grow pipeline without adding headcount.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Light
+
+Qualifies leads from companies with a large online presence, like large enterprises, where research is quick:
+
+Short AI research and reasoning to score and qualify the lead (~111 credits)
+Agent orchestration, CRM updates and responsible AI checks (~30 credits)
+Recommended actions (~3 credits)
+
+ 110–150 credits
+
+Medium
+
+Qualifies leads from companies with some public information, like mid-size or regional firms, which takes more reasoning:
+
+More AI research and reasoning to score and qualify the lead (~131 credits)
+Longer agent orchestration, CRM updates and responsible AI checks (~40 credits)
+Recommended actions (~4 credits)
+
+ 165–185 credits
+
+Heavy
+
+Qualifies leads from companies with little public information, like small businesses and local firms, which takes the most searching and reasoning:
+
+Extensive AI research and reasoning to score and qualify the lead (~148 credits)
+Extended agent orchestration, CRM updates and responsible AI checks (~46 credits)
+Recommended actions (~6 credits)
+
+ 190–210 credits
+
+Sales Research Agent: An agent that answers complex business questions by reasoning across CRM and connected data, giving sales leaders fast analysis with charts and explanations, so they can make pipeline and performance decisions faster.
+
+ Scenario
+
+ Example
+
+ Estimated Copilot Credits
+
+Light
+
+Low research activity: “What does my pipeline look like this quarter by region?”
+
+Generating answers (~60 credits per question)
+Business function builder (~336 credits per function, per seller)
+
+ 60–400 credits
+
+Medium
+
+Moderate research activity: “Why is our win rate down this quarter compared to last?”
+
+Generating answers (~61 credits per question)
+Business function builder (~344 credits per function, per seller)
+
+ 60–410 credits
+
+Heavy
+
+High research activity: “Which deals are most likely to slip, and what’s driving the risk by territory?”
+
+Generating answers (~69 credits per question)
+Business function builder (~374 credits per function, per seller)
+
+ 65–450 credits
+
+Data Enrichment: Automatically fills in and updates account, contact and lead records with current company and contact data, so sellers can work from complete, accurate CRM data without manual research.
+
+ Scenario
+
+ Description
+
+ Estimated Copilot Credits
+
+Per record
+
+Light
+
+ Occasional customer contact per record (opportunity, lead): about 3 emails and one meeting per month to wrap up a discussion, with 1–2 notes capturing key points and next steps.
+
+ 25–35 credits
+
+Medium
+
+ Regular customer engagement per record (opportunity, lead): about 10 emails and weekly meetings, with around 4 notes per month capturing outcomes and follow-ups.
+
+ 95–115 credits
+
+Heavy
+
+ Frequent customer engagement per record (opportunity, lead): about 25 emails and two meetings a week, with around 8 notes per month tracking discussions, decisions and next steps.
+
+ 235–260 credits
+
+Example: Estimated monthly Copilot Credit consumption
+
+For 100 active records with the following activity mix:
+
+50% Low + 30% Medium + 20% High = ~9,620 Copilot Credits/month
+
+Recommended Actions: Agentic suggestions, based on customer signals and activity history, for what to do next on each record, so sellers can focus their time on the actions most likely to move a deal forward.
+
+ Scenario
+
+ Estimated Copilot Credits
+
+Recommended actions for custom agents
+
+ 5–10 Credits per action
+
+Seller Guidance: Agentic sales guidance shown in the flow of work, that points sellers to the next best move at each stage of the sales.
+
+ Scenario
+
+ Estimated Copilot Credits
+
+Cue Card Generation: “Create cue cards for our top products against their main competitors.”
+
+ 10–15 credits per 5 cards 
+
+Guidance Card Selection “The customer just said our price is too high. How should I respond?”
+
+ 1–3 credits per minute
+
+ Surface Laptop Ultra 
+ Surface Pro 
+ Surface Laptop 
+ Surface RTX Spark Dev Box 
+ Explore Copilot 
+ Explore Microsoft products 
+ Windows 11 apps 
+
+ Account profile 
+ Download Center 
+ Microsoft Store support 
+ Returns 
+ Order tracking 
+ Certified Refurbished 
+ Why buy from Microsoft Store 
+ Flexible Payments 
+
+ Microsoft in education 
+ Devices for education 
+ Microsoft Teams for Education 
+ Microsoft 365 Education 
+ How to buy for your school 
+ Educator training and development 
+ Deals for students and parents 
+ AI for education 
+
+ Microsoft AI 
+ Microsoft Security 
+ Dynamics 365 
+ Microsoft 365 
+ Microsoft Power Platform 
+ Microsoft Teams 
+ Microsoft Copilot 
+ Small Business 
+
+ Azure 
+ Microsoft Developer 
+ Microsoft Learn 
+ Support for AI marketplace apps 
+ Microsoft Tech Community 
+ Microsoft Marketplace 
+ Software companies 
+ Visual Studio 
+
+ Careers 
+ About Microsoft 
+ Company news 
+ Privacy at Microsoft 
+ Investors 
+ Diversity and inclusion 
+ Accessibility 
+ Sustainability 
+
+ English (United States)
+
+ Your Privacy Choices
+
+ Consumer Health Privacy
+
+ Contact us
+ Privacy
+ Manage cookies
+ Terms of use
+ Trademarks
+ About our ads

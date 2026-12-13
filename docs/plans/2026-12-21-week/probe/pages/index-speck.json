@@ -1,0 +1,14 @@
+{
+  "https://slack.engineering/speck-we-moved-the-agent-not-the-work/": {
+    "file": "slack-speck.txt"
+  },
+  "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102": {
+    "unreadable": "Vercel security checkpoint, HTTP 429, no article text"
+  },
+  "https://docs.slack.dev/ai/slack-code/": {
+    "file": "slack-code-docs.txt"
+  },
+  "https://api.slack.com/partners/code-channels": {
+    "unreadable": "404, partner docs need a signed-in partner workspace"
+  }
+}

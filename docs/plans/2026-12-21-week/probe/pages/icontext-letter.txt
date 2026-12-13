@@ -1,0 +1,25 @@
+Source: https://interoperable-context.org/letter
+Fetched 2026-12-13 with WebFetch. The tool would not return the page verbatim; below is what it returned, as fetched (a summary, then exact quotes it extracted on a second request).
+
+--- Fetch 1 (summary returned by the tool) ---
+**Interoperable Context** (last updated December 7, 2026)
+
+The page is an open letter from companies building agents and context systems. Its signatories are OpenAI, Notion, Microsoft, and NVIDIA.
+
+- **Core idea:** Agents are more useful when they have "context" such as user habits, preferences, trusted sources, and work styles. The letter argues this context should be portable across tools.
+- **Definition:** Interoperable context means users can share their information across AI tools through common formats and protocols. Examples include shared knowledge bases, reusable skills and instructions, and documents or artifacts that multiple agents can use.
+- **Limits:** Conversation histories, memories, personalization, and proprietary model information may remain private to an agent or platform.
+- **Existing standards:** The letter cites MCP, AGENTS.md, Agent Skills, and Agent Plugins as early foundations.
+- **Commitment:** Signatories pledge to expand support for these standards, adopting and extending existing ones and co-developing new ones where needed. They invite other industry partners to join.
+- **Contact:** Companies that support the initiative can reach join@interoperable-context.org to join the working group.
+
+> "Interoperable context gives customers the freedom to share their information across the AI tools they choose."
+
+--- Fetch 2 (exact quotes returned by the tool) ---
+1. **Why context matters:** "For agents, “context” is what makes intelligence useful" and "Without context, even the most capable agent can’t do its best work."
+2. **Definition:** "Interoperable context gives customers the freedom to share their information across the AI tools they choose."
+3. **Private data:** Conversation histories, memories, and personalization may stay private: "conversation histories, memories, personalization, and other internal states to be kept private" and "providers may need to protect proprietary model and system information."
+4. **Existing standards:** "Widely adopted standards such as MCP, AGENTS.md, Agent Skills, and Agent Plugins already make it easier for users to reuse their context across agents."
+5. **Commitment:** The companies "commit to expanding support for standards that enable interoperable context."
+6. **Benefits and ownership:** "Interoperable context benefits everyone." Also, "users should be able to pair the agents they choose with context they control."
+7. **Date and signatories:** "Last updated December 7, 2026." Signatories listed on the page are OpenAI, Notion, Microsoft, and NVIDIA.

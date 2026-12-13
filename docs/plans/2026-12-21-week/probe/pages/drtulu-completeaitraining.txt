@@ -1,0 +1,223 @@
+Ai2 builds a fake internet for under $20 to train research agents that outperform larger rivals
+For Your Job or Business
+AI for your job
+Type your job and see your 3 steps: your AI set up, your courses and your coach.
+Show my 3 steps to AI Expertise
+What you get
+3-step setup · to become an AI expert
+Courses · all relevant courses for your job
+Certifications · each course has its certification
+AI kit · your AI, set up for your job
+AI Coach · 2 minutes a day for your job
+AI for your business
+Let your whole team learn AI · set up in 15m
+Business plans · up to 50 people, or more
+Implementation examples · How businesses train teams for AI
+Complete AI Business ↗Make your whole business AI-ready in 7 days (consultancy and implementation)
+Courses
+Courses
+700+ courses, each with an exam and a certificate. We pick six for your job.
+Show my learning path
+Browse
+Video courses · watch, then get certified
+Newest courses · just added
+Prompt framework courses · learn how to ask
+Prompt courses · ready prompts per task
+Books and guides · read at your pace
+All courses
+For your job
+Learning path for your job
+All learning paths · 500+ jobs
+Browse all job fields
+Certifications
+Certifications
+1,000+ certifications. Pass a short exam and add it to LinkedIn.
+Certification Types
+Live Certificate
+About Live Updating certificateUpdated certificate based on what you do in your AI daily
+Course Certificates
+Certificates sorted by job · by job field
+Most popular · what others earn
+By AI company · ChatGPT, Claude, Copilot
+All Course certifications
+Check one
+Verify a certificate · for employers and recruiters
+See an example · what you get
+AI Library
+AI Library
+Ready-made AI kits that include all plugins, skills, prompts and MCP connections for your job.
+Check all AI Kits
+Use in your AI
+AI plugins · 500+, one per job
+Skills · 7,800+, one task each
+Grok Bot templates · 7,100+ Grok specialists
+Prompts · 66,400+ to copy and paste
+Connect and paste
+AI agents · 3,900+, work toward a goal
+MCP connections · 4,600+ apps you use
+AI Tools
+AI Tools
+9,600+ AI tools, sorted by job and task. Or skip the subscription and build your own.
+Find a tool
+Find a tool
+Newest AI tools · just added
+Popular AI tools · what others use
+AI tools by field · 21 job fields
+All AI tools
+Build your own
+Apps you can build · 2,400+, stop paying monthly
+News
+News
+What changed in AI today, filtered to your work.
+Get my daily brief
+Today
+AI news today · the latest stories
+AI news for your field · 21 job fields
+Newest AI tools · just added
+Newest courses · just added
+All AI news
+Delivered
+Daily newsletter · AI for Work Pulse
+Blog · guides and opinion
+Start for Free
+×
+Your job's AI kit
+Get your AI kit
+Tell us who you are and what you do. We show you your kit right away and email you the link: skills, prompts, AI agents, MCP servers and courses for your job.
+Website
+Your first name
+Your email
+Your job title
+Show my AI kit
+500+ jobs ready, and we make a kit for any other job. No payment needed to look.
+For Your Job or Business
+Show my 3 steps to AI Expertise
+3-step setupto become an AI expertAI kityour AI, set up for your jobAI Coach2 minutes a day for your jobLet your whole team learn AIset up in 15mBusiness plansup to 50 people, or moreImplementation examplesHow businesses train teams for AIComplete AI Business ↗Make your whole business AI-ready in 7 days (consultancy and implementation)Courses
+Show my learning path
+Video courseswatch, then get certifiedNewest coursesjust addedPrompt framework courseslearn how to askPrompt coursesready prompts per taskBooks and guidesread at your paceAll coursesLearning path for your jobAll learning paths500+ jobsBrowse all job fieldsCertifications
+Certification Types
+About Live Updating certificateUpdated certificate based on what you do in your AI dailyCourse CertificatesCertificates sorted by jobby job fieldMost popularwhat others earnBy AI companyChatGPT, Claude, CopilotAll Course certificationsVerify a certificatefor employers and recruitersSee an examplewhat you getAI Library
+Check all AI Kits
+AI plugins500+, one per jobSkills7,800+, one task eachGrok Bot templates7,100+ Grok specialistsPrompts66,400+ to copy and pasteAI agents3,900+, work toward a goalMCP connections4,600+ apps you useAI Tools
+Find a tool
+Newest AI toolsjust addedPopular AI toolswhat others useAI tools by field21 job fieldsAll AI toolsApps you can build2,400+, stop paying monthlyNews
+Get my daily brief
+AI news todaythe latest storiesAI news for your field21 job fieldsNewest AI toolsjust addedNewest coursesjust addedAll AI newsDaily newsletterAI for Work PulseBlogguides and opinionStart for Free
+Black Friday: 50% off your first year. Personal $49.50 $99, Business $495 $990. Ends in a few days See the offer
+Home/AI news/Ai2 builds a fake internet for under $20 to train research… FavoriteShare
+AI news · December 8, 2026
+Ai2 builds a fake internet for under $20 to train research agents that outperform larger rivals
+Ai2 built a simulated internet for $17.52 to train a 4-billion-parameter research agent that beat systems trained on the live web, eliminating roughly $4,500 in search API fees per training run.
+3 min read
+Customer supportEducationIT and developmentOperations
+The Allen Institute for Artificial Intelligence (Ai2) built a simulated internet for under $20 that trains AI research agents to outperform systems trained on the live web. The approach eliminates thousands of dollars in commercial search API fees per training run while producing a 4-billion-parameter model that beat much larger open rivals on most benchmarks.
+DR Tulu 2, released in December 2026, scored higher than every other open research agent Ai2 tested on nine of 10 research evaluations. Its competitors included Alibaba's 30-billion-parameter Tongyi DeepResearch and Qwen3.5-397B, which has nearly 100 times as many parameters but averaged only 0.9 points more.
+A training environment that cost $17.52 to build
+A single training run for a research agent generates roughly 10 million searches. For the original DR Tulu, commercial search API fees reached about $5,000 per run. Ai2 trained DR Tulu 2 in a simulated search environment on its own hardware instead. The environment cost $17.52 to construct, while running the same 9 million training queries through a search API would have cost approximately $4,548.
+Ai2's tool, DR-Anything, generates practice tasks, scoring rules, and a search environment from a collection of documents and a handful of seed terms. An already-trained research agent searches the documents for facts it can support, then writes a difficult question along with a model answer or scoring criteria. The tool also adds irrelevant pages that would appear in a real search, since a collection with only relevant documents makes tasks too easy. It generates likely queries, runs each on the web once, and downloads the top 10 results. After that, training runs entirely on local machines.
+One task began with a search for physiological measurements in capybaras. The agent ran 35 searches across scientific papers, read 17 pages, and collected 75 facts from 50 documents. It wrote a question about whether the higher body weight of capybaras in human-altered Brazilian landscapes could count as a nutritional advantage, along with 20 scoring criteria. Eleven queries yielded 73 additional pages to simulate a realistic search environment.
+Simulation-trained agents beat live-trained agents on the real web
+Ai2 tested the assumption that agents trained in simulation perform worse on the real web than agents trained there. The team gave both groups the same training questions, then evaluated both on the real web. Across three benchmarks, simulation-trained agents averaged 38.2 points against 35.4 for live-trained agents.
+Speed explains part of the gap. Agents waited an average of 0.8 seconds per practice run for search results in the simulation, compared with 186 seconds on the live web. The shorter wait let Ai2 allow up to 150 search and reading actions per task. Some earlier open agents permitted as few as 10.
+The researchers also found that a harder practice environment produced more persistent agents. They compared BM25, a simple keyword search algorithm, with a newer model that matched results by meaning. On the real web, the agent trained with the better search engine searched half as often as the BM25 agent and gave up on 17.4 percent of questions, against 5.4 percent for the BM25 agent.
+Small model, specialized training
+At 4 billion parameters, DR Tulu 2 is unusually small for a research agent. Search accounted for almost all its performance. Across nine of 10 tests, the agent averaged 48.8 points with search and 7.9 without it. OpenAI's GPT-6.1 Sol averaged 37.3 points without search and 65.7 with it, showing that larger models bring broad knowledge that small models cannot easily match.
+Ai2 built two specialized environments alongside its general web tasks. The finance environment used mandatory filings from US companies, while the science environment used research papers. Each needed only 100 practice questions, and each improved the model's performance outside its specialty. After finance training, the model's score on a science benchmark rose from 28.8 to 39. Professionals looking to build specialized research tools with proprietary documents can take a similar approach - AI Agent Courses cover the fundamentals of designing and deploying these systems.
+DR Tulu 2 ran 24 searches and read 26 pages to answer a research question about the ALS protein TDP-43. Its answer came in at just under 3,200 words and received a perfect score.
+Ai2 released DR Tulu 2 on Hugging Face under the Apache 2.0 license, along with the code, training environments, and technical report. The model card recommends a GPU with 24 GB of video memory for research tasks.
+Why this matters for research and development professionals
+This work changes the economics of training AI research agents. A team with a collection of internal documents and a handful of seed terms can now build a specialized research agent without paying for commercial search APIs during training. The simulation approach also produces agents that search more persistently and perform better on the real web. For R&D engineers who need agents that can dig through technical papers, patent filings, or internal knowledge bases, the barrier to entry just dropped from thousands of dollars to under twenty. AI R&D Engineering Courses provide structured paths for teams building these capabilities.
+Share
+Copy link
+For your job
+Only the news for your job
+Two minutes every morning
+In your inbox or inside your AI
+With a new idea to try each day
+Your jobMeet my AI Coach
+500+ jobs · no sign-up to look
+The newsletter archiveEvery issue of the daily AI for Work Pulse.More AI news for customer support
+CodingDINO uses agentic reinforcement learning to teach language models visual representations through code
+CreativesCustomer supportEducation
+Dec 8, 2026
+Sierra ships a major internal AI platform upgrade in two days with Codex
+Customer supportExecutives and strategyIT and development
+Dec 8, 2026
+Liberty Mutual investigates data breach after hackers email customers about stolen home photos and records
+Customer supportInsuranceIT and development
+Dec 8, 2026
+Mixpanel discloses security breach after attackers exploit third-party software flaw
+Customer supportInsuranceIT and development
+Dec 7, 2026
+Become an AI expert in your job, in just a couple of minutes a day.
+Start for FreeSign in
+The Complete AI family
+Complete AI BusinessYour business AI-ready in 7 days
+Complete AI WebHave your business found and recommended by AI
+Complete AI AgentsReady-made AI agents for every process
+Complete AI StrategyA free AI strategy for your company
+Your job
+Your learning path
+Your AI kit
+Your AI Coach
+Microsoft 365 Copilot guide
+Pricing
+All 500+ jobs
+For Business
+AI training for your business
+Implementation examples
+Business plan
+Enterprise
+Affiliates: earn 30%
+Courses
+All courses
+Video courses
+Prompt courses
+Learning paths
+Books and guides
+Courses by job
+Newest courses
+Certifications
+How certification works
+All certifications
+Certifications by job
+By AI company
+By skill
+Verify a certificate
+AI Library
+Prompts
+Skills
+AI plugins for your job
+AI agents
+Connections
+Grok Bot templates
+Prompts from our courses
+AI Tools
+All AI tools
+Newest AI tools
+Popular AI tools
+AI tools by field
+AI tools by category
+Apps you can build
+News
+AI news
+AI news by job
+Newsletter archive
+Blog
+RSS feed
+AI for your job
+Marketing manager
+Sales manager
+Accountant
+HR manager
+Project manager
+Teacher
+Small business owner
+All jobs
+Company
+About us
+Contact
+Privacy policy
+Terms of service
+© 2026 Complete AI Training · from the Complete AI Strategy family · part of Nexibeo
+ChatGPT, Claude, Grok, Gemini, Copilot, Cursor, Codex and LinkedIn are trademarks of their owners; Complete AI Training is independent and not affiliated with them.

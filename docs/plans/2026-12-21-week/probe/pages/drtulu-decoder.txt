@@ -1,0 +1,178 @@
+A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web
+Ad
+Skip to content
+The Decoder
+AI, Menschen, Wirtschaft
+-->
+Log In
+Subscribe
+See plans
+DESwitch to German
+Open menu
+The Decoder
+AI, Menschen, Wirtschaft
+-->
+Log In
+Subscribe
+DESwitch to German
+Open menu
+See plans
+Sign In
+Subscribe Now
+The Decoder
+Discord
+LinkedIn
+Jonathan Kemper
+View the LinkedIn Profile of Jonathan Kemper
+Dec 6, 2026
+AI research
+A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web
+GPT-Image-2.6 Sunburst prompted by THE DECODER
+Ask AI
+Easy
+Perspectives
+Terms
+Own question
+Key Points
+Research institute Ai2 released DR Tulu 2, a 4-billion-parameter research agent that outperformed much larger open rivals on most tests.
+Ai2 used a tool called DR-Anything to generate practice tasks automatically and build a simulated search environment for less than $20. Once the environment was in place, training no longer required a commercial search API.
+Agents trained in the simulation outperformed agents trained on the live web when Ai2 tested both groups on the real web. Faster search results let the agents take far more research steps per training task.
+Ai2 had AI agents write practice tasks and built a search environment for training. A 4-billion-parameter agent trained this way outperformed much larger open research agents.
+A single training run for a research agent generates about 10 million searches. For the original DR Tulu, commercial search API fees alone came to about $5,000 per run.
+The Allen Institute for Artificial Intelligence (Ai2) trained the successor, DR Tulu 2, in a simulated search environment on its own computers. The environment cost $17.52 to build, while running the same training queries, just over 9 million in all, through a search API would've cost about $4,548.
+Ad
+At 4 billion parameters, DR Tulu 2 is unusually small for a research agent. Yet on nine of 10 research tests, it beat every other open research agent Ai2 compared it with, including Alibaba's 30-billion-parameter Tongyi DeepResearch. Qwen3.5-397B has nearly 100 times as many parameters as DR Tulu 2 but scored just 0.9 points higher on average.
+Ad
+DR Tulu 2 nearly matched Qwen3.5-397B's accuracy at a fraction of the cost per question. | Image: Ai2An AI agent writes the practice tasks
+Research agents search dozens of web pages on their own and use what they find to write answers or entire reports. Most learn through reinforcement learning, trying tasks repeatedly and earning rewards for good results. That takes plenty of practice questions, rules for scoring the answers, and a search engine to practice with.
+Ai2's new tool, DR-Anything, generates all three from a collection of documents and a handful of seed terms. An already-trained research agent searches the documents for facts it can support, then uses those facts to write a difficult question along with either a model answer or criteria for scoring one.
+Ad
+One task began with a search for physiological measurements in capybaras. The agent ran 35 searches across a collection of scientific papers, read 17 pages, and collected 75 facts from 50 documents. It wrote a question asking whether the higher body weight of capybaras in human-altered landscapes in Brazil could count as a nutritional advantage, along with 20 criteria for scoring the answer.
+DR-Anything also adds pages that would turn up in a real search, since a collection containing only relevant documents would make the task too easy. The tool generates likely queries, runs each on the web, and downloads the top 10 results for each query just once. For the capybara task, 11 queries yielded 73 additional pages. After that, training runs entirely on local machines.
+Ad
+DR-Anything turns a seed question and a document collection into a complete practice task with its own search environment. | Image: Ai2Agents trained in simulation beat live-trained agents on the real web
+Ai2 tested the prevailing assumption that agents trained in simulation performed worse on the real web than agents trained there. The team gave both groups the same training questions, then tested both on the real web. Across three benchmarks, the agents trained in simulation averaged 38.2 points, compared with 35.4 for the live-trained agents.
+Ad
+Agents spent an average of 0.8 seconds per practice run waiting for search results in the simulation, compared with 186 seconds on the live web. The shorter wait let Ai2 allow up to 150 search and reading actions per task, compared with as few as 10 for some earlier open agents.
+Agents trained in simulation performed slightly better on the real web than live-trained agents, but their search costs were a fraction as high. | Image: Ai2Ai2 chose BM25, a simple keyword search algorithm, and compared it with a newer search model that could also match results by meaning. On the real web, the agent trained with the better search engine searched only half as often as the BM25 agent and gave up on 17.4 percent of questions, compared with 5.4 percent for the BM25 agent. The researchers concluded that a harder practice environment taught agents to search more persistently.
+Ai2 needed just 100 practice questions per specialty
+Ai2 built two specialized environments alongside its general web tasks based on Wikipedia. The finance environment used mandatory filings from US companies, while the science environment used research papers. Each needed just 100 practice questions, and each improved the model's performance outside its specialty.
+The Decoder newsletter
+The AI week in five minutes
+Every week, our editors pick the AI news that matters. No hype, no spam.
+Enter your email
+Sign up free
+Free and weekly. Unsubscribe any time.
+After finance training, for example, the model's score on the FrontierScience-Research science benchmark rose from 28.8 to 39. Ai2 wants developers and researchers to be able to train specialized research agents this way using their own documents.
+Each new training environment improved the model's scores, even on tests outside the specialties it trained on. | Image: Ai2DR Tulu 2 ran 24 searches and read 26 pages to answer a research question about the ALS protein TDP-43. Its answer came in at just under 3,200 words and received a perfect score.
+Search accounted for almost all of DR Tulu 2's performance. Across nine of the 10 tests, the agent averaged 48.8 points with search and just 7.9 without it, barely ahead of its base model's 6.9 points without search. A small model can pack reasoning or retrieval skills into relatively few parameters, but the broad knowledge larger models bring is much harder to compress. OpenAI's GPT-6.1 Sol averaged 37.3 points even without search and 65.7 with it.
+DR Tulu 2 knows little on its own and relies on search for almost all of its results. Larger models, by contrast, can answer many questions from memory. | Image: Ai2Ai2 released DR Tulu 2 on Hugging Face under the Apache 2.0 license as part of its “Beyond the Model” week of open research projects. The model card recommends a GPU with 24 GB of video memory for research tasks. Ai2 also published the code, training environments, and technical report.
+Google recently built Mirror Dimension, a simulated web for agents in Chrome, where AI agents create the pages themselves. In 2025, Alibaba's Tongyi Lab trained search assistants with ZeroSearch without using live web search at all. One study found that leading AI search agents often search the web only to confirm what they learned during training. Ai2's other projects include SERA, which trains coding agents inexpensively on custom codebases, and MolmoBot, which trains robots entirely in simulation.
+THE DECODER+
+AI News Without the Hype – Curated by Humans
+Every Plus article and the full archive
+No ad banners
+Frontier Radar: 6 deep dives a year
+What is included →
+First month −50%
+Monthly
+$4.99 for the first month
+Then $9.99 a month. Cancel any time.
+Subscribe monthly
+Best value
+Yearly
+$8.25 a month
+$99 once a year.
+Subscribe yearly
+Already a subscriber? Sign in
+Source: Ai2
+Comment
+Copy link
+Share
+Earlier coverage
+Mar 23, 2026
+OpenSeeker's open-source approach aims to break up the data monopoly for AI search agents
+Mar 19, 2026
+As demand for realistic AI training grows, Deeptune raises $43 million to build simulated workplaces
+May 9, 2025
+ZeroSearch: Alibaba trains search assistant in AI simulation
+The Decoder newsletter
+The AI week in five minutes
+Every week, our editors pick the AI news that matters. No hype, no spam.
+Enter your email
+Sign up free
+Free and weekly. Unsubscribe any time.
+Ad
+Top
+Stories
+Unclear ownership and superficial security checks leave companies weeks behind AI-driven attackers, SACR finds
+Why you shouldn't blindly trust AI predictions from Silicon Valley
+Meta brings the foundation model approach behind modern AI to brain research
+OpenAI launches GPT-6.3 Astra with direct audio-video processing and a day-long persistent mode
+AI models may be building Plato's vision of one shared factual world
+The AI week
+in five minutes
+Every week, our editors pick the AI news that matters. No hype, no spam.
+Your email address
+Subscribe to our Newsletter
+Most
+Popular
+Frontier Radar #5: If AGI is so close, why is everyone leaving? The neolabs and their bets
+OpenAI’s data suggests that frontier models are hiding their thoughts because developers optimize for capability and compute
+The "Bitter Lesson" lesson now applies to the software that runs AI agents
+Anthropic says one AI agent beats many subagents now that models can handle complexity alone
+Meta's new frontier model Muse Wonder Full breaks into the AI top tier
+Anthropic's Claude Fable 5.2 doesn't generate images, it paints them
+AI Community
+& Insights
+The Decoder
+Follow The Decoder for AI news, background stories and expert analyses.
+Opens LinkedIn in a new tab
+Opens Discord in a new tab
+Ad
+AI-generated from this article
+Own question
+"Ask AI" with your Decoder subscription
+AI perspectives on the topic
+More context from the archive
+Get technical terms explained
+Ask your own questions
+Subscribe now
+Already subscribed? Sign in
+wpDiscuz
+Insert
+Ask AI
+Beta
+New
+Ask a question about the article or an AI topic. You can ask follow-up questions.
+Your question
+AI answers can contain errors. The sources are linked.
+The Decoder
+AI, Menschen, Wirtschaft
+-->
+Newsletter - THE DECODER
+Every week, our editors pick the AI news that matters. No hype, no spam.
+Your email address
+Subscribe to our Newsletter
+Discord
+LinkedIn
+Information
+About
+Advertise
+Publish with us
+Login
+Topics
+AI and society
+AI in practice
+AI research
+Frontier Radar
+Short News
+Legal
+Privacy Policy
+Privacy Manager
+Imprint
+Terms and Conditions
+Cancellation & Refund
+THE DECODER by DEEP CONTENT by heise | All rights reserved 2026
+wpDiscuz
+Insert

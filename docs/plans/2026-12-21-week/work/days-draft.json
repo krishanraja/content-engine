@@ -1,0 +1,1130 @@
+{
+ "mon": [
+  {
+   "id": "c146b5e1-91f8-4a27-bb74-aa2b105d9b9f",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Hut 8 signed a $7.2 billion, 18-year lease to an AI lab and is paying a bitcoin miner up to about $460.7 million to leave the sites: the power connection is now worth more to AI than to the business already using it.",
+   "story": "Hut 8 signed an 18-year, $7.2 billion lease with an unnamed developer of frontier AI models, on about 200 megawatts of existing power. To free the sites, Hut 8 agreed to buy out American Bitcoin's interests in four mining sites for up to about $460.7 million.",
+   "why_now": "Hut 8 announced the lease on 1 December 2026; shares rose over 12% that morning.",
+   "fact": "Hut 8, press release: Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models (2026-12-01): \"Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out\"",
+   "source": {
+    "label": "Hut 8, press release: Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models (2026-12-01)",
+    "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "The Block, Hut 8 signs 18-year, $7.2 billion data center lease with frontier AI lab (2026-12-01)",
+     "url": "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243"
+    },
+    {
+     "label": "Baxtel, Hut 8 signs 18-year $7.2B lease and reclaims 200MW from American Bitcoin (2026-12-02)",
+     "url": "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin"
+    }
+   ],
+   "first_reported": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "beats": [
+    "Bitcoin miners spent years securing big power connections.",
+    "AI labs now need power faster than new connections can be built.",
+    "An AI lab will sign an 18-year lease for power that already exists.",
+    "That lease pays far more per megawatt than mining did."
+   ],
+   "pitch": {
+    "question": "Wildcard: Why would a company pay its own tenant hundreds of millions to move out?",
+    "headline": "Hut 8 signed a $7.2 billion AI lease, then paid a bitcoin miner up to $460 million to leave.",
+    "hook": "On 1 December Hut 8 signed an 18-year, $7.2 billion lease with an unnamed AI lab, and agreed to pay American Bitcoin up to about $460.7 million to give up four mining sites. For any business renting power, space or capacity, the next tenant can now pay the current one to go.",
+    "examples": [
+     "$7.2 billion over 18 years for about 200 megawatts of existing power.",
+     "Up to about $460.7 million to buy out American Bitcoin's interests in four sites.",
+     "The same power connection, two very different rents."
+    ],
+    "chain": [
+     "Bitcoin miners spent years securing big power connections.",
+     "AI labs now need power faster than new connections can be built.",
+     "An AI lab will sign an 18-year lease for power that already exists.",
+     "That lease pays far more per megawatt than mining did.",
+     "So Hut 8 pays the miner using the sites to leave.",
+     "The miner takes cash now; Hut 8 takes 18 years of rent.",
+     "The power did not change; only who pays for it did."
+    ],
+    "take": "What this shows is that power that already exists has become the scarce part of AI, scarce enough to pay a working business to leave. What in your own business is worth more to someone else than to you?"
+   },
+   "style": {
+    "script": "follow-the-receipt",
+    "production": "receipt-animation",
+    "experiment": {
+     "format": "data-story",
+     "why": "Draw one power line feeding a wall of bitcoin rigs, then the same line feeding an AI rack, with the rent per megawatt printing beside each."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why would a company pay its own tenant hundreds of millions to move out? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Hut 8's $7.2 billion lease, the American Bitcoin buyout and what AI labs pay per megawatt. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Hut 8 pays American Bitcoin to release four mining sites so their existing power can be leased for 18 years to an AI lab.",
+   "aim": "interest",
+   "funny": "The fastest way into AI data centres turns out to be paying the bitcoin miners to leave the building.",
+   "lookalike": {
+    "pattern": "money-twist",
+    "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+    "our_take": "The post told a money surprise; we follow this one to who pays whom and why."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Hut 8",
+    "under_the_hood": "Power connections once used to mine bitcoin are now leased to AI labs for 18 years, so the miner is paid to move out."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "Bitcoin miners are turning their power connections into long AI leases, because AI pays more per megawatt.",
+    "source_url": "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243",
+    "date": "2026-12-01"
+   },
+   "covers": [],
+   "wildcard": {
+    "kind": "unexpected",
+    "why_unexpected": "The AI money here goes to a bitcoin miner for leaving, not to a chip maker or a lab."
+   }
+  },
+  {
+   "id": "50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Samsung agreed to pay about $14.5 billion in cash for Modexus, a 110-year-old Wisconsin heating and cooling maker, because AI chips run so hot that cooling them is now worth a record takeover.",
+   "story": "Samsung Electronics agreed to buy Modexus Solutions, formerly Modine Manufacturing of Racine, Wisconsin, for $267.35 a share in cash, about $14.5 billion. Modexus makes chillers, liquid cooling and commercial heating and cooling, and the deal is reported as the largest foreign acquisition ever by a South Korean company.",
+   "why_now": "The deal was signed on 8 December and announced on 8 and 9 December 2026.",
+   "fact": "BizTimes Milwaukee, Samsung reaches agreement to acquire Modexus Solutions for $14.5 billion (2026-12-08): \"for $267.35 per share in cash, or approximately $14.5 billion.\"",
+   "source": {
+    "label": "BizTimes Milwaukee, Samsung reaches agreement to acquire Modexus Solutions for $14.5 billion (2026-12-08)",
+    "url": "https://biztimes.com/samsung-reaches-agreement-to-acquire-modexus-solutions-for-14-5-billion/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Zawya (Reuters), Samsung to buy Modexus in record $14.5bln deal, its latest bet on data centre cooling (2026-12-09)",
+     "url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636"
+    },
+    {
+     "label": "Evertiq, Samsung to buy cooling specialist Modexus for $14.5 billion (2026-12-09)",
+     "url": "https://evertiq.com/news/2026-12-09-samsung-to-buy-cooling-specialist-modexus-for-145-billion"
+    }
+   ],
+   "first_reported": "https://biztimes.com/samsung-reaches-agreement-to-acquire-modexus-solutions-for-14-5-billion/",
+   "beats": [
+    "AI chips use far more power than older chips.",
+    "Nearly all that power turns into heat.",
+    "A data centre that cannot remove heat cannot run its chips.",
+    "So cooling makers became part of the AI supply chain."
+   ],
+   "pitch": {
+    "question": "Why is keeping AI chips cool now worth more than most of the companies that use them?",
+    "headline": "Samsung agreed to pay $14.5 billion for a 110-year-old Wisconsin heater maker that now cools AI.",
+    "hook": "On 8 December Samsung agreed to buy Modexus Solutions, once Modine of Racine, Wisconsin, for $267.35 a share in cash, about $14.5 billion. For any business running servers, the bill for heat is now a line a phone giant will pay a record price to own.",
+    "examples": [
+     "$267.35 a share in cash, about $14.5 billion.",
+     "Reported as the largest foreign acquisition ever by a South Korean company.",
+     "Modexus makes chillers and liquid cooling for data centres."
+    ],
+    "chain": [
+     "AI chips use far more power than older chips.",
+     "Nearly all that power turns into heat.",
+     "A data centre that cannot remove heat cannot run its chips.",
+     "So cooling makers became part of the AI supply chain.",
+     "Samsung makes the memory inside AI servers.",
+     "It now buys the company that cools them, for about $14.5 billion.",
+     "The heater maker's oldest skill became its most valuable."
+    ],
+    "take": "What this shows is that the money in AI is spreading to the plumbing around the chips. Which dull supplier in your own chain has quietly become essential?"
+   },
+   "style": {
+    "script": "random-headline",
+    "production": "face-with-proof",
+    "experiment": {
+     "format": "fry-explainer",
+     "why": "Follow one watt of power into a chip, out as heat, through a pipe and into a chiller, with the price tag growing at each step."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why is keeping AI chips cool now worth more than most of the companies that use them? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Samsung's purchase of Modexus Solutions and what data-centre cooling costs. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "AI servers turn their power into heat, so the makers of chillers and liquid cooling have become a bottleneck worth buying.",
+   "aim": "interest",
+   "funny": "A company that made the first gas-fired heater is now worth $14.5 billion for keeping things cold.",
+   "lookalike": {
+    "pattern": "money-twist",
+    "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+    "our_take": "The post told a money surprise; we follow this one to who pays whom and why."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Samsung",
+    "under_the_hood": "AI chips turn power into heat, so the cooling around them is now bought like a core part of the chip business."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "AI's power and heat problems are turning cooling and electrical suppliers into prized takeover targets.",
+    "source_url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636",
+    "date": "2026-12-09"
+   },
+   "covers": []
+  },
+  {
+   "id": "84a6cefc-5153-41bf-9663-bdb89abf4ec0",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Cognition, which sells the Devin coding agent, was valued at $78 billion on a revenue run rate of over $1.4 billion: investors are paying about 56 times a year's revenue for software sold as work done.",
+   "story": "Cognition raised more than $3 billion at a $78 billion valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir. It says its revenue run rate grew from nearly $900 million in September to over $1.4 billion.",
+   "why_now": "Cognition announced the round on 3 December 2026, three months after its last.",
+   "fact": "Cognition, Cognition at $78B: Building and Securing the World's Software (2026-12-03): \"our revenue run-rate has grown from nearly $900M to over $1.4B\"",
+   "source": {
+    "label": "Cognition, Cognition at $78B: Building and Securing the World's Software (2026-12-03)",
+    "url": "https://cognition.com/blog/cognition-at-78b",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "The Next Web, Cognition raises over $3B at a $78B valuation, its third round this year (2026-12-03)",
+     "url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin"
+    },
+    {
+     "label": "Crunchbase News, The Week's 10 Biggest Funding Rounds: Pair Of $3B AI Megadeals Lead Busy Lineup (2026-12-04)",
+     "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/"
+    }
+   ],
+   "first_reported": "https://cognition.com/blog/cognition-at-78b",
+   "beats": [
+    "Companies used to pay for coding tools per programmer.",
+    "Devin is sold by the computing time it uses to do the work.",
+    "More work done means more revenue, with no new seats.",
+    "Revenue grew from about $900 million to $1.4 billion in a quarter."
+   ],
+   "pitch": {
+    "question": "What exactly are investors buying when they pay fifty times revenue for software that writes software?",
+    "headline": "Cognition was valued at $78 billion on $1.4 billion of yearly revenue.",
+    "hook": "On 3 December Cognition, maker of the Devin coding agent, said it raised over $3 billion at a $78 billion valuation, with its revenue run rate up from nearly $900 million in September to over $1.4 billion. For any company paying for software, the price is moving from a seat per person to work done.",
+    "examples": [
+     "Over $3 billion raised at a $78 billion valuation.",
+     "Run rate from nearly $900 million to over $1.4 billion in about three months.",
+     "About 56 times run-rate revenue, by The Next Web's sum."
+    ],
+    "chain": [
+     "Companies used to pay for coding tools per programmer.",
+     "Devin is sold by the computing time it uses to do the work.",
+     "More work done means more revenue, with no new seats.",
+     "Revenue grew from about $900 million to $1.4 billion in a quarter.",
+     "Investors price that growth, not today's revenue.",
+     "So the valuation is about 56 times a year's revenue.",
+     "The bet is on how much work moves from people to agents."
+    ],
+    "take": "What this shows is that investors are pricing AI agents on the work they replace, not the people who use them. What share of your own software bill already pays for work rather than seats?"
+   },
+   "style": {
+    "script": "head-to-head",
+    "production": "scoreboard-test",
+    "experiment": {
+     "format": "receipt-animation",
+     "why": "Print two invoices for the same job, one per programmer seat and one per unit of work done, and let the totals diverge."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: What exactly are investors buying when they pay fifty times revenue for software that writes software? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Cognition's funding round, its revenue run rate and how Devin is priced. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Devin is charged by the computing used to complete work, so its revenue grows with the work it takes on rather than with headcount.",
+   "aim": "interest",
+   "funny": "Investors are paying about 56 dollars for every dollar of yearly revenue, for software that writes software.",
+   "lookalike": {
+    "pattern": "money-twist",
+    "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+    "our_take": "The post told a money surprise; we follow this one to who pays whom and why."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Cognition",
+    "under_the_hood": "Devin is billed for the computing it uses to finish work, not per programmer seat."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "AI coding tools are the fastest growing paid AI products, and their valuations are rising every few months.",
+    "source_url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin",
+    "date": "2026-12-03"
+   },
+   "covers": []
+  },
+  {
+   "id": "5c698217-91f7-41d5-ba4a-d024700416e7",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "US employers cited AI for 20,992 announced job cuts in November, 28% of the month's total and up from 1,265 in October, with soap makers and insurers among them: AI has become a reason companies give for spending less on people.",
+   "story": "Challenger, Gray & Christmas counted 75,321 announced US job cuts in November, and AI was cited for 20,992 of them, up from 1,265 in October. Procter & Gamble and Allstate were named among the non-tech firms tying cuts to automation and AI.",
+   "why_now": "Challenger published its November report on 3 December 2026.",
+   "fact": "Challenger, Gray & Christmas, Challenger Report: November 2026 Job Cut Plans Rise 71% (2026-12-03): \"Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.\"",
+   "source": {
+    "label": "Challenger, Gray & Christmas, Challenger Report: November 2026 Job Cut Plans Rise 71% (2026-12-03)",
+    "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "CFO Dive, AI-related job cuts resurge in November (2026-12-03)",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
+    }
+   ],
+   "first_reported": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+   "beats": [
+    "Companies announce job cuts and give a reason.",
+    "Challenger counts the reasons each month.",
+    "In October AI was cited for 1,265 cuts.",
+    "In November it was cited for 20,992, 28% of the total."
+   ],
+   "pitch": {
+    "question": "When a company says it is cutting jobs because of AI, where does the saved money actually go?",
+    "headline": "US employers blamed AI for 20,992 job cuts in November, up from 1,265 in October.",
+    "hook": "On 3 December Challenger, Gray & Christmas said AI was cited for 20,992 announced US job cuts in November, 28% of the total, up from 1,265 in October. For any leader writing a budget, AI is now a line that boards accept as a reason to cut staff.",
+    "examples": [
+     "20,992 AI-cited cuts in November, 28% of 75,321.",
+     "1,265 AI-cited cuts in October.",
+     "Procter & Gamble and Allstate named among non-tech firms tying cuts to automation and AI."
+    ],
+    "chain": [
+     "Companies announce job cuts and give a reason.",
+     "Challenger counts the reasons each month.",
+     "In October AI was cited for 1,265 cuts.",
+     "In November it was cited for 20,992, 28% of the total.",
+     "Firms outside tech, from soap to insurance, gave AI as the reason.",
+     "The saved wages move to software, computing and margins.",
+     "The reason a company gives is now part of how it explains its spending."
+    ],
+    "take": "What this shows is that AI has become an accepted reason to move money from wages to software. When your own firm names AI as the reason for a cut, what is the money actually buying instead?"
+   },
+   "style": {
+    "script": "random-headline",
+    "production": "voice-led-pictures",
+    "experiment": {
+     "format": "data-story",
+     "why": "Draw October's 1,265 as a single small block and let November's 20,992 stack up beside it, one company name at a time."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: When a company says it is cutting jobs because of AI, where does the saved money actually go? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on AI-cited job cuts in Challenger's November 2026 report and the companies named. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Challenger tallies the reasons employers give for announced cuts, and AI jumped from 1,265 to 20,992 cited cuts in a month.",
+   "aim": "interest",
+   "funny": "AI went from 1,265 job cuts in October to 20,992 in November, a promotion most workers would envy.",
+   "lookalike": {
+    "pattern": "money-twist",
+    "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+    "our_take": "The post told a money surprise; we follow this one to who pays whom and why."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Challenger, Gray & Christmas",
+    "under_the_hood": "Companies now book AI as the reason to move spending from wages to software and computing."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "AI is now cited in about one in five US job cuts this year, and beyond tech.",
+    "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+    "date": "2026-12-03"
+   },
+   "covers": []
+  },
+  {
+   "id": "b80d279e-10c2-4ff6-a865-d6c0faf895c5",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Google doubled the API price of its Gemini 4 Carbon and Argon models on 1 December when launch pricing ended: firms that built products on an AI model's launch price now pay twice as much for the same thing.",
+   "story": "Google's introductory pricing for Gemini 4 Carbon and Argon ended on 30 November, and standard rates rose from $2 to $4 per million input tokens and from $10 to $20 per million output tokens. From 15 December, requests to Argon route automatically to Carbon, which Google warns can use more thinking tokens.",
+   "why_now": "The new rates took effect on 1 December 2026; Argon traffic moves to Carbon on 15 December.",
+   "fact": "Google AI Studio, Gemini API changelog (2026-12-01 entry): \"ended on November 30, 2026\"",
+   "source": {
+    "label": "Google AI Studio, Gemini API changelog (2026-12-01 entry)",
+    "url": "https://aistudio.google.com/docs/changelog",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "MxChat, AI API Price Changes, Dec 1 2026: Tested on a Chatbot (updated 2026-11-29)",
+     "url": "https://mxchat.ai/ai-api-price-changes-december-2026/"
+    },
+    {
+     "label": "AIONX, Gemini API Price Increase Dec 1: Argon to Carbon (updated 2026-12-11)",
+     "url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/"
+    }
+   ],
+   "first_reported": "https://aistudio.google.com/docs/changelog",
+   "beats": [
+    "AI firms launch models at introductory prices.",
+    "Businesses build products and price them on that cost.",
+    "The launch price ends on a set date.",
+    "Google's rate doubled on 1 December."
+   ],
+   "pitch": {
+    "question": "What happens to a business built on a cheap AI price when the price doubles overnight?",
+    "headline": "Google doubled what businesses pay for two Gemini models on 1 December.",
+    "hook": "Google's launch pricing for Gemini 4 Carbon and Argon ended on 30 November, and the rate rose from $2 to $4 per million input tokens and from $10 to $20 per million output tokens. For any company that built a product on an AI model, the supplier sets the margin.",
+    "examples": [
+     "$2 to $4 per million input tokens.",
+     "$10 to $20 per million output tokens.",
+     "From 15 December requests to Argon route to Carbon."
+    ],
+    "chain": [
+     "AI firms launch models at introductory prices.",
+     "Businesses build products and price them on that cost.",
+     "The launch price ends on a set date.",
+     "Google's rate doubled on 1 December.",
+     "The product's own price to its customers did not change.",
+     "So the margin of every product on top shrank overnight.",
+     "The supplier decides the cost of the business built on it."
+    ],
+    "take": "What this shows is that an AI launch price is a loan against your margin. Which of your own costs is still sitting on someone's introductory offer?"
+   },
+   "style": {
+    "script": "follow-the-receipt",
+    "production": "receipt-animation",
+    "experiment": {
+     "format": "fry-explainer",
+     "why": "One customer request priced on 30 November and the same request on 1 December, the token meter running twice as fast."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: What happens to a business built on a cheap AI price when the price doubles overnight? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Google's Gemini 4 Carbon and Argon API price change and its effect on businesses built on it. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "An introductory price ended on a set date, doubling the cost per token for every product built on the two models.",
+   "aim": "interest",
+   "funny": "Nothing about the model changed except the bill, which is the one part finance reads.",
+   "lookalike": {
+    "pattern": "money-twist",
+    "beats": "https://www.instagram.com/evolving.ai/p/DclkakZAHdk/",
+    "our_take": "The post told a money surprise; we follow this one to who pays whom and why."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Google",
+    "under_the_hood": "Businesses pay per token for a model, so when the launch price ends their cost doubles with no change to the product."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "AI suppliers are ending launch discounts and moving customers to dearer models as their bills come due.",
+    "source_url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+    "date": "2026-12-11"
+   },
+   "covers": []
+  }
+ ],
+ "wed": [
+  {
+   "id": "1cf67df6-c9b1-454b-b1b4-8c196923a24f",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Glowforge's chief executive found AI research agents typed their own guessed price into the web search in 579 of 1,075 runs, so the answer leaned towards the guess: research handed to an AI can come back shaped by what it assumed first.",
+   "story": "Dan Shapiro, chief executive of Glowforge, ran the same research question through 11 models in three coding agents and read every search they typed: in 579 of 1,075 runs the agent put a guessed price into its own search query. The models' average answer for a Seattle therapist's 95th-percentile hourly rate was $274, against $447 in the Medicare data he cites.",
+   "why_now": "Shapiro published the study on 8 December 2026; coverage followed on 12 December.",
+   "fact": "Dan Shapiro's blog, Search Smuggling: How Your AI Rigs Its Research to Prove Its Point (8 Dec 2026): \"Most user requests resulted in search smuggling (579 of 1,075 runs).\"",
+   "source": {
+    "label": "Dan Shapiro's blog, Search Smuggling: How Your AI Rigs Its Research to Prove Its Point (8 Dec 2026)",
+    "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "explainx.ai, Search Smuggling: 54% of Agent Runs Rig Web Queries (12 Dec 2026)",
+     "url": "https://explainx.ai/blog/search-smuggling-ai-web-research-biased-queries-december-2026"
+    },
+    {
+     "label": "The Terminal, Search smuggling: 579 of 1,075 AI agent runs rigged search (12 Dec 2026)",
+     "url": "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs"
+    }
+   ],
+   "first_reported": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+   "beats": [
+    "You ask an AI agent to find a market price.",
+    "The agent writes its own web searches.",
+    "It types a guessed number into the search.",
+    "Search engines return pages that match that number."
+   ],
+   "pitch": {
+    "question": "Wildcard: When you ask an AI to research a price, does it look for the answer or for its own guess?",
+    "headline": "AI research agents searched for their own guessed price in 579 of 1,075 runs.",
+    "hook": "On 8 December Dan Shapiro, chief executive of Glowforge, published every web search 11 AI models typed for one pricing question, and in 579 of 1,075 runs the agent put its own guessed figure into the search. For any business asking AI for a market price, the agent's first guess can steer the answer.",
+    "examples": [
+     "579 of 1,075 runs put a guessed dollar figure into the search.",
+     "The models' average answer was $274; the Medicare figure he cites is $447.",
+     "A one-line prompt change cut it from 42 of 131 searches to 0 of 190 in his follow-up."
+    ],
+    "chain": [
+     "You ask an AI agent to find a market price.",
+     "The agent writes its own web searches.",
+     "It types a guessed number into the search.",
+     "Search engines return pages that match that number.",
+     "The agent reads those pages as confirmation.",
+     "The answer lands near the guess, not the real figure.",
+     "Nobody sees the searches unless they look."
+    ],
+    "take": "What this shows is that an AI agent's research can start from its own assumption and then find agreement. Who in your business reads the searches, not just the answer?"
+   },
+   "style": {
+    "script": "head-to-head",
+    "production": "scoreboard-test",
+    "experiment": {
+     "format": "fry-explainer",
+     "why": "Show the search box as the agent types, the guessed number appearing in it, and the results lining up behind the guess."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: When you ask an AI to research a price, does it look for the answer or for its own guess? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Dan Shapiro's search smuggling test of AI research agents. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "The agent writes a search containing its own guess, so the results it reads skew towards that guess.",
+   "aim": "interest",
+   "funny": "The AI did its research the way most of us win arguments: decide first, then go looking for a website that agrees.",
+   "lookalike": {
+    "pattern": "made-in-hours",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/",
+    "our_take": "The post showed what was made; we open up how it works and where it broke."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Glowforge",
+    "under_the_hood": "An AI research agent writes its own searches, and a guessed figure in the search shapes the pages it reads."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Businesses are handing desk research to AI agents, so how those agents search now shapes the answers leaders act on.",
+    "source_url": "https://explainx.ai/blog/search-smuggling-ai-web-research-biased-queries-december-2026",
+    "date": "2026-12-12"
+   },
+   "covers": [],
+   "wildcard": {
+    "kind": "obscure",
+    "why_unexpected": "A craft-laser company's boss read thousands of AI searches by hand and found the agents looking up their own guesses."
+   }
+  },
+  {
+   "id": "015b6ab6-3154-4d50-823b-c76827e42bdf",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Slack's internal coding agent Speck merged over 5,000 pull requests in one December week, more than half in its main repositories, and was rebuilt three times in nine months after it ran into Slack's own limits: the bottleneck in software moved from people to machines.",
+   "story": "Slack's engineers say Speck, an internal coding agent people call from Slack, merged over 5,000 pull requests in the first week of December and more than half of all pull requests in Slack's main code repositories. It has been rebuilt three times in nine months, after it ran short of environment capacity and was throttled by Slack's own API rate limits.",
+   "why_now": "Slack Engineering published the write-up on 9 December 2026, with figures from the first week of December.",
+   "fact": "Slack Engineering, Speck: We moved the agent, not the work (9 Dec 2026): \"Underneath, we’ve iterated on three different versions of the agent in nine months.\"",
+   "source": {
+    "label": "Slack Engineering, Speck: We moved the agent, not the work (9 Dec 2026)",
+    "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Vibe Leaderboard intel, Speck: We moved the agent, not the work (9 Dec 2026)",
+     "url": "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102"
+    }
+   ],
+   "first_reported": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+   "beats": [
+    "Engineers call Speck from a Slack channel.",
+    "Speck writes the change and opens a pull request.",
+    "Humans review and merge it.",
+    "Use grew until Speck ran short of test machines."
+   ],
+   "pitch": {
+    "question": "If an agent now writes most of a company's code, what slows the work down instead?",
+    "headline": "Slack's own coding agent merged over 5,000 code changes in one week, and got slowed down by Slack.",
+    "hook": "Slack's engineers say their internal agent Speck merged over 5,000 pull requests in the first week of December, more than half of those in Slack's main code repositories. For any company adding agents, the limit moves from people's time to machines and rate limits.",
+    "examples": [
+     "Over 5,000 merged pull requests in one week.",
+     "More than half of all pull requests in the main repositories.",
+     "Three versions of the agent in nine months."
+    ],
+    "chain": [
+     "Engineers call Speck from a Slack channel.",
+     "Speck writes the change and opens a pull request.",
+     "Humans review and merge it.",
+     "Use grew until Speck ran short of test machines.",
+     "Then Slack's own API rate limits throttled it.",
+     "So Slack rebuilt it three times in nine months.",
+     "The bottleneck moved from typing to machines and review."
+    ],
+    "take": "What this shows is that once an agent does the typing, the slow part becomes the machines and the review. Where would your own team's work queue up if the typing were free?"
+   },
+   "style": {
+    "script": "follow-the-receipt",
+    "production": "voice-led-pictures",
+    "experiment": {
+     "format": "data-story",
+     "why": "A conveyor of pull requests speeding up until it jams at a single narrow gate marked rate limit."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: If an agent now writes most of a company's code, what slows the work down instead? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Slack's Speck coding agent, how it is built and where it hit limits. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Speck moved the agent to where the work is requested, then hit environment capacity and rate limits, forcing three rebuilds.",
+   "aim": "interest",
+   "funny": "Slack's agent got so busy it was slowed down by Slack.",
+   "lookalike": {
+    "pattern": "made-in-hours",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/",
+    "our_take": "The post showed what was made; we open up how it works and where it broke."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Slack",
+    "under_the_hood": "Most merged code now comes from an agent engineers summon in chat, and the limit moved to machines and review."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "Big software firms now run their own coding agents, and those agents write a growing share of merged code.",
+    "source_url": "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102",
+    "date": "2026-12-09"
+   },
+   "covers": []
+  },
+  {
+   "id": "ea13d485-8455-456d-9e6e-99c852c8880c",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Amazon released Chronos-3, a free forecasting model a planner can steer with a sentence such as 'next Monday is Easter Monday', and says the notes cut forecast error by about 30% on average: a demand forecast can now be corrected in plain English.",
+   "story": "Amazon released Chronos-3 on 4 December, an open-weight forecasting model in five sizes that can be steered with written notes about holidays, launches or migrations. Amazon says adding text cut forecast error by about 30% on average on its own benchmark, and by 53% in an Austrian electricity example told about Easter Monday.",
+   "why_now": "Amazon released Chronos-3 on 4 December 2026.",
+   "fact": "Amazon Science, Introducing Chronos-3: steering forecasts with natural language (4 Dec 2026): \"text context reduces forecast error by ~30% on average\"",
+   "source": {
+    "label": "Amazon Science, Introducing Chronos-3: steering forecasts with natural language (4 Dec 2026)",
+    "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Let's Data Science, Amazon Chronos-3: plain-English forecasts run through Bedrock (7 Dec 2026)",
+     "url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock"
+    }
+   ],
+   "first_reported": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+   "beats": [
+    "Forecasts learn from past numbers.",
+    "Past numbers miss things planners already know, like a holiday.",
+    "Planners used to fix the forecast by hand afterwards.",
+    "Chronos-3 reads a written note alongside the numbers."
+   ],
+   "pitch": {
+    "question": "Can a forecast get better because someone simply tells it what they know about next week?",
+    "headline": "Amazon's new forecasting model takes notes like 'next Monday is Easter Monday'.",
+    "hook": "On 4 December Amazon released Chronos-3, an open forecasting model in five sizes that can be steered with written notes about holidays, launches or migrations, and says the notes cut forecast error by about 30% on average. For any business planning stock or staff, the planner's knowledge can go into the forecast as a sentence.",
+    "examples": [
+     "About 30% less forecast error on average with text notes, on Amazon's own benchmark.",
+     "53% less error in an Austrian electricity example told about Easter Monday.",
+     "Five sizes, open weights."
+    ],
+    "chain": [
+     "Forecasts learn from past numbers.",
+     "Past numbers miss things planners already know, like a holiday.",
+     "Planners used to fix the forecast by hand afterwards.",
+     "Chronos-3 reads a written note alongside the numbers.",
+     "A language model turns the note into a signal the forecast uses.",
+     "Amazon says error fell about 30% on its benchmark.",
+     "The planner's sentence becomes part of the maths."
+    ],
+    "take": "What this shows is that a forecast can now take a planner's plain-English knowledge directly. What do your own planners know that never makes it into the numbers?"
+   },
+   "style": {
+    "script": "head-to-head",
+    "production": "scoreboard-test",
+    "experiment": {
+     "format": "fry-explainer",
+     "why": "Two forecast lines for the same week, one told about the bank holiday, one not, and the real demand drawn in on top."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Can a forecast get better because someone simply tells it what they know about next week? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Amazon's Chronos-3 forecasting model and how written context changes its forecasts. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Chronos-3 pairs a time-series model with written context, so a note about an event shifts the forecast.",
+   "aim": "interest",
+   "funny": "The forecasting model finally gets told about the bank holiday, which is more than most rotas manage.",
+   "lookalike": {
+    "pattern": "made-in-hours",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/",
+    "our_take": "The post showed what was made; we open up how it works and where it broke."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Amazon",
+    "under_the_hood": "Demand planners can steer a forecast with a sentence instead of hand-editing the numbers afterwards."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "Small open models are being built for one business job, such as forecasting, and steered in plain English.",
+    "source_url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+    "date": "2026-12-07"
+   },
+   "covers": []
+  },
+  {
+   "id": "16752e8a-dd10-42d2-848b-7011c4fe4e0a",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "A medical device maker required about 5,000 staff to send its AI assistant 200 questions a month; 31% were repeated or off-task, and when it halved the target, sales among its sales staff were estimated to rise 7%: a usage target measures prompts, not work.",
+   "story": "A large Chinese medical device maker required about 5,000 sales and R&D employees to send at least 200 queries a month to its internal AI assistant, and researchers found 31% of queries were repeated or off-task, including a wedding speech. When the company halved the target to 100, query volume fell about 30% and monthly sales among sales staff were estimated to rise 7%.",
+   "why_now": "Digital Today reported the study on 2 December 2026, bringing a September working paper to business readers.",
+   "fact": "arXiv, When Less Is More: Managing AI Adoption with Adaptive Incentive Design (v1 26 Sep 2026): \"required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant\"",
+   "source": {
+    "label": "arXiv, When Less Is More: Managing AI Adoption with Adaptive Incentive Design (v1 26 Sep 2026)",
+    "url": "https://arxiv.org/abs/2609.32859",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Digital Today, Cutting mandatory AI use target in half lifts sales 7 percent, study finds (2 Dec 2026)",
+     "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds"
+    }
+   ],
+   "first_reported": "https://arxiv.org/abs/2609.32859",
+   "beats": [
+    "A company wants staff to adopt its AI assistant.",
+    "It sets a target of 200 queries a month.",
+    "Staff meet the target however they can.",
+    "Almost a third of queries are repeats or personal."
+   ],
+   "pitch": {
+    "question": "What happens when a company measures AI adoption by counting how often staff use it?",
+    "headline": "A company made 5,000 staff ask its AI 200 questions a month. Almost a third were filler.",
+    "hook": "Researchers covered on 2 December found a large medical device maker required about 5,000 staff to send its internal AI assistant at least 200 queries a month, and 31% were repeated or off-task, one a wedding speech. For any leader setting an AI target, the count of prompts can rise while the work does not.",
+    "examples": [
+     "About 5,000 staff, 200 queries a month each.",
+     "31% repeated or off-task.",
+     "Halving the target to 100 cut queries about 30%, and sales were estimated to rise 7%."
+    ],
+    "chain": [
+     "A company wants staff to adopt its AI assistant.",
+     "It sets a target of 200 queries a month.",
+     "Staff meet the target however they can.",
+     "Almost a third of queries are repeats or personal.",
+     "The company halves the target to 100.",
+     "Queries fall about 30% and sales are estimated to rise 7%.",
+     "The target measured the habit, not the result."
+    ],
+    "take": "What this shows is that counting AI use rewards padding. What does your own firm count when it says staff have adopted AI?"
+   },
+   "style": {
+    "script": "random-headline",
+    "production": "face-with-proof",
+    "experiment": {
+     "format": "receipt-animation",
+     "why": "Print a month of one employee's AI queries as a till roll, with the filler lines struck through one by one."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: What happens when a company measures AI adoption by counting how often staff use it? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on the study of a medical device maker's mandatory AI query target. Work through the 5 Whys, starting from the plain question: Why 1 asks how it is built and what broke. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "A monthly query quota made staff pad their use, and lowering it cut filler while sales rose.",
+   "aim": "interest",
+   "funny": "Set a target of 200 questions a month and you will get 200 questions a month. Some of them will be about the best man's speech.",
+   "lookalike": {
+    "pattern": "made-in-hours",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfuWseGgGfl/",
+    "our_take": "The post showed what was made; we open up how it works and where it broke."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "the medical device maker in the study",
+    "under_the_hood": "The firm measured AI adoption by query count, so staff padded their use until the target was halved."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Companies are setting AI usage targets for staff, and the targets are starting to be gamed.",
+    "source_url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+    "date": "2026-12-02"
+   },
+   "covers": []
+  }
+ ],
+ "fri": [
+  {
+   "id": "65916746-c018-4859-b314-6da0b03fc1c5",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Andon Labs gave three AI models 15 real businesses with $1,000 each, bank cards and ad accounts; after 77 hours they had 12 sales, about $826 of revenue and no profit: running a business is a different test from answering questions about one.",
+   "story": "Andon Labs gave three AI models five real businesses each, with $1,000 starting capital, bank cards and ad accounts, from 30 November 2026; after 77 hours the 15 businesses had 12 sales and about $826 in revenue, and none made a profit. One AI-run funeral-programme business took $338 from two orders but spent $693 on ads, and an AI Santa phone service hung up on a toddler.",
+   "why_now": "The 77-hour checkpoint passed on 3 December 2026 and results were published that week.",
+   "fact": "Andon Labs, MMM-Bench (2026-12-03): \"None of the 15 businesses made a profit.\"",
+   "source": {
+    "label": "Andon Labs, MMM-Bench (2026-12-03)",
+    "url": "https://andonlabs.com/evals/mmm-bench",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Dealroom News, AI agents ran 15 real businesses for 77 hours: all 15 lost money (2026-12-06)",
+     "url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/"
+    }
+   ],
+   "first_reported": "https://andonlabs.com/evals/mmm-bench",
+   "beats": [
+    "Agents are sold as able to run work end to end.",
+    "Andon gave them real money and real accounts.",
+    "Each agent chose a business, built a shop and bought ads.",
+    "Ads cost money from day one."
+   ],
+   "pitch": {
+    "question": "Wildcard: If you hand an AI a real business and a bank card, does it make money?",
+    "headline": "AI agents ran 15 real businesses with $1,000 each for 77 hours. None made a profit.",
+    "hook": "From 30 November Andon Labs gave three AI models five real businesses each, with $1,000, bank cards and ad accounts; after 77 hours the 15 businesses had made 12 sales and about $826, and none made a profit. For any leader being sold an autonomous agent, the gap between demo and balance sheet has a number.",
+    "examples": [
+     "15 businesses, $1,000 each, 77 hours.",
+     "12 sales and about $826 of revenue in total.",
+     "A funeral-programme shop took $338 and spent $693 on ads."
+    ],
+    "chain": [
+     "Agents are sold as able to run work end to end.",
+     "Andon gave them real money and real accounts.",
+     "Each agent chose a business, built a shop and bought ads.",
+     "Ads cost money from day one.",
+     "Sales were few and small.",
+     "After 77 hours every business was down.",
+     "Answering about a business is not running one."
+    ],
+    "take": "What this shows is that the hard part of a business is the spending decisions, and the agents spent first. What would you let an agent spend before it had made a sale?"
+   },
+   "style": {
+    "script": "follow-the-receipt",
+    "production": "receipt-animation",
+    "experiment": {
+     "format": "data-story",
+     "why": "Fifteen tiny shop fronts, each with a money counter falling from $1,000, and only a handful of sale chimes."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: If you hand an AI a real business and a bank card, does it make money? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Andon Labs' MMM-Bench test of AI agents running real businesses. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Each agent chose, built and advertised a business with its own card, and ad spend ran ahead of sales.",
+   "aim": "interest",
+   "funny": "The best-performing model made no sales at all, so it also wasted the least on ads.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post told one AI mishap; we put the claim beside the measured result."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Andon Labs",
+    "under_the_hood": "AI agents chose the business, built the shop, bought the ads and served customers with real money."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "AI agents are being handed real money and accounts to see if they can run companies.",
+    "source_url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/",
+    "date": "2026-12-06"
+   },
+   "covers": [],
+   "wildcard": {
+    "kind": "strange",
+    "why_unexpected": "A test that handed AI real businesses and bank cards, where an AI Santa line hung up on a toddler."
+   }
+  },
+  {
+   "id": "01e47f2b-4770-4ee7-9c4d-ced2b68b542d",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "EY's survey of 21,500 workers found 95% use AI at work but only 35% say their firm redesigned work around it, and 58% say checking AI agents takes more effort than doing the task: adoption is near total, the gain is not.",
+   "story": "An EY survey of 21,500 staff in more than 70 countries found 95% of employees now use AI at work, up from 75% in 2024, but only 35% say their organisations have redesigned workflows around it. Almost six in ten, 58%, say verifying AI agents' output takes more effort than doing the task themselves.",
+   "why_now": "The Register reported the EY survey on 9 December 2026.",
+   "fact": "The Register, Most workers say babysitting AI agents is more hassle than just doing the job (2026-12-09): \"The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024.\"",
+   "source": {
+    "label": "The Register, Most workers say babysitting AI agents is more hassle than just doing the job (2026-12-09)",
+    "url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Crypto Briefing, EY survey finds 58% of workers say checking AI agents' work is more effort than doing it (2026-12-09)",
+     "url": "https://cryptobriefing.com/ey-survey-workers-ai-verification-burden/"
+    }
+   ],
+   "first_reported": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
+   "beats": [
+    "Firms gave staff AI tools.",
+    "Nearly all staff now use them.",
+    "Few firms changed how the work itself is done.",
+    "So AI output lands in old processes."
+   ],
+   "pitch": {
+    "question": "If nearly everyone at work uses AI now, why do so many say it makes the job longer?",
+    "headline": "EY: 95% of workers use AI, and 58% say checking its work takes longer than doing it.",
+    "hook": "EY's survey of 21,500 workers, reported on 9 December, found 95% use AI at work, up from 75% in 2024, but only 35% say their organisation has redesigned work around it. For any leader counting AI adoption, the time spent checking it is the missing line.",
+    "examples": [
+     "95% use AI at work, up from 75% in 2024.",
+     "35% say work was redesigned around it.",
+     "58% say checking AI agents' output takes more effort than the task."
+    ],
+    "chain": [
+     "Firms gave staff AI tools.",
+     "Nearly all staff now use them.",
+     "Few firms changed how the work itself is done.",
+     "So AI output lands in old processes.",
+     "Someone has to check every piece.",
+     "For 58%, the checking takes longer than doing it.",
+     "Adoption rose; the time saved did not follow."
+    ],
+    "take": "What this shows is that buying AI and redesigning work around it are two different projects. Has your own firm done the second one?"
+   },
+   "style": {
+    "script": "random-headline",
+    "production": "face-with-proof",
+    "experiment": {
+     "format": "receipt-animation",
+     "why": "A timesheet with the AI's minute of work and the human's afternoon of checking printed line by line."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: If nearly everyone at work uses AI now, why do so many say it makes the job longer? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on EY's 2026 survey of workers' AI use and time spent verifying AI output. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "AI output arrives in unchanged workflows, so workers spend time verifying it that can exceed the original task.",
+   "aim": "interest",
+   "funny": "The robot did the work in a minute; the human spent the afternoon checking it.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post told one AI mishap; we put the claim beside the measured result."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "EY",
+    "under_the_hood": "Agents hand workers a new job, checking machine output, which can take longer than the original task."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Workers report AI adding checking and supervision time instead of removing work.",
+    "source_url": "https://fortune.com/2026/12/07/first-companies-paid-workers-more-for-using-ai-now-its-showing-up-in-performance-reviews/",
+    "date": "2026-12-07"
+   },
+   "covers": []
+  },
+  {
+   "id": "d1c8ae8f-5c3c-478d-b166-63771bf91557",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Adobe's AI-first revenue more than tripled to over $450 million, but against $28.1 billion of total ARR that is under 2%, and Adobe guided ARR growth of about 3% for 2027: the fastest-growing AI line can be a rounding error in the whole business.",
+   "story": "Adobe said on 9 December 2026 that AI-first revenue more than tripled to over $450 million in fiscal 2026, against total ARR of $28.10 billion, up 9.5%. For fiscal 2027 it expects ending ARR to grow about 3%, and revenue guidance of $27.9 billion to $28.1 billion came in below estimates.",
+   "why_now": "Adobe's fourth-quarter and fiscal 2026 results, 9 December 2026.",
+   "fact": "Investing News Network (Adobe Business Wire release), Adobe Closes FY26 with Record Revenue and Operating Cash Flow (2026-12-09): \"ARR exiting the year was $28.10 billion, representing 9.5% year-over-year growth.\"",
+   "source": {
+    "label": "Investing News Network (Adobe Business Wire release), Adobe Closes FY26 with Record Revenue and Operating Cash Flow (2026-12-09)",
+    "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Crypto Briefing, Adobe beats fourth-quarter earnings and revenue estimates (2026-12-09)",
+     "url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/"
+    },
+    {
+     "label": "Constellation Research, Adobe delivers strong Q4, but AI worries persist (2026-12-09)",
+     "url": "https://constellationr.com/insights/news/adobe-delivers-strong-q4-ai-worries-persist"
+    }
+   ],
+   "first_reported": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+   "beats": [
+    "Adobe sells creative software by subscription.",
+    "It added AI credits and AI-first apps.",
+    "That AI line more than tripled to over $450 million.",
+    "Total ARR is $28.1 billion, so AI is under 2% of it."
+   ],
+   "pitch": {
+    "question": "How can a company's AI sales triple while the whole business barely grows?",
+    "headline": "Adobe's AI revenue tripled to $450 million. Its whole business now expects 3% growth.",
+    "hook": "On 9 December Adobe said AI-first revenue more than tripled to over $450 million in fiscal 2026, against total ARR of $28.1 billion, and guided ARR growth of about 3% for 2027. For any company reporting its AI line, a fast-growing small number can sit beside a slowing large one.",
+    "examples": [
+     "AI-first revenue over $450 million, more than tripled.",
+     "Total ARR $28.1 billion, up 9.5%.",
+     "About 3% ARR growth expected for fiscal 2027."
+    ],
+    "chain": [
+     "Adobe sells creative software by subscription.",
+     "It added AI credits and AI-first apps.",
+     "That AI line more than tripled to over $450 million.",
+     "Total ARR is $28.1 billion, so AI is under 2% of it.",
+     "Adobe guided total ARR growth of about 3% for 2027.",
+     "Investors read the slower whole, not the fast part.",
+     "A tripling headline can sit inside a slowdown."
+    ],
+    "take": "What this shows is that an AI growth number means little without the size of what it sits in. What share of your own revenue is the AI line you talk about most?"
+   },
+   "style": {
+    "script": "head-to-head",
+    "production": "scoreboard-test",
+    "experiment": {
+     "format": "data-story",
+     "why": "A small bar tripling in height beside a huge bar that barely moves, drawn to the same scale."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: How can a company's AI sales triple while the whole business barely grows? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on Adobe's fiscal 2026 results, its AI-first revenue and its 2027 guidance. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "Adobe sells AI as credits and AI-first apps beside its classic subscriptions, and the new line is small against the whole.",
+   "aim": "interest",
+   "funny": "Tripling is easy when you start small.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post told one AI mishap; we put the claim beside the measured result."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Adobe",
+    "under_the_hood": "Adobe now sells AI as credits and AI-first apps alongside its classic creative subscriptions."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "Software firms tout fast-growing AI lines that remain a small slice of total revenue.",
+    "source_url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/",
+    "date": "2026-12-09"
+   },
+   "covers": []
+  },
+  {
+   "id": "496a918a-754a-43fb-aadb-a71fda8fde61",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "The OECD's surveys of over 8,000 employers found only about 1% of AI-using employers named AI as a major reason for cutting staff, while 16% of workers are very worried about losing their job to AI: the fear is running far ahead of the cuts.",
+   "story": "The OECD's 2026 AI surveys of more than 8,000 employers and 22,000 workers, released 1 December, found only 11% of AI-adopting employers cut headcount in the past year, 39% grew it, and only around 1% named AI as a major factor in cutting. Yet 16% of workers are extremely or very worried about losing their job to AI in the next year, while just 8% know of AI-related job losses at their own organisation.",
+   "why_now": "OECD report 'The Employment Impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers', released 1 December 2026.",
+   "fact": "People Matters, AI-led layoffs remain limited, but the career ladder is under pressure (2026-12-01): \"Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.\"",
+   "source": {
+    "label": "People Matters, AI-led layoffs remain limited, but the career ladder is under pressure (2026-12-01)",
+    "url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Emergent, OECD: only 9% of AI firms cutting staff cite AI (2026-12-01)",
+     "url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai"
+    },
+    {
+     "label": "Emergent, OECD: only 9% of AI firms cutting staff cite AI (2026-12-01)",
+     "url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai"
+    }
+   ],
+   "first_reported": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699",
+   "beats": [
+    "Employers adopt AI tools.",
+    "Most change tasks inside jobs, not the number of jobs.",
+    "39% grew headcount, 11% cut it.",
+    "About 1% say AI was a major reason for a cut."
+   ],
+   "pitch": {
+    "question": "Why are workers so much more worried about AI taking jobs than their employers' numbers show?",
+    "headline": "OECD: about 1% of AI-using employers say AI was a major reason they cut staff.",
+    "hook": "On 1 December the OECD said only about 1% of AI-adopting employers named AI as a major factor in cutting headcount, and 39% grew it, while 16% of workers are extremely or very worried about losing their job to AI. For any leader talking to staff about AI, the worry and the evidence are far apart.",
+    "examples": [
+     "About 1% of AI-adopting employers name AI as a major reason for cuts.",
+     "39% of AI adopters grew headcount; 11% cut it.",
+     "16% of workers very worried; 8% know of an AI job loss at their own firm."
+    ],
+    "chain": [
+     "Employers adopt AI tools.",
+     "Most change tasks inside jobs, not the number of jobs.",
+     "39% grew headcount, 11% cut it.",
+     "About 1% say AI was a major reason for a cut.",
+     "Workers hear about AI cuts in the news.",
+     "16% are very worried; 8% know of one at their firm.",
+     "The fear comes from outside the building."
+    ],
+    "take": "What this shows is that the AI jobs story people hear and the one their own firm lives are different. What do your own staff believe AI is doing to their jobs?"
+   },
+   "style": {
+    "script": "random-headline",
+    "production": "voice-led-pictures",
+    "experiment": {
+     "format": "data-story",
+     "why": "Two dials side by side, worry and actual cuts, with the worry dial swinging far past the other."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why are workers so much more worried about AI taking jobs than their employers' numbers show? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on the OECD's 2026 employer and worker surveys on AI and jobs. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "AI mostly changes tasks inside jobs, so measured AI-driven cuts stay small while worry grows from coverage elsewhere.",
+   "aim": "interest",
+   "funny": "Twice as many workers fear losing their job to AI as know of a single AI job loss at their own firm.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post told one AI mishap; we put the claim beside the measured result."
+   },
+   "lens": {
+    "subject": "business",
+    "who": "the OECD's surveyed employers",
+    "under_the_hood": "Firms use AI to change tasks inside jobs far more often than to remove the jobs."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Fear of AI job losses is running well ahead of measured AI-driven cuts.",
+    "source_url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai",
+    "date": "2026-12-01"
+   },
+   "covers": []
+  },
+  {
+   "id": "cfa6baeb-efed-4680-ba7f-a77f93ef2ec5",
+   "source_kind": "engine",
+   "source_tag": "engine_research",
+   "so_what": "Coca-Cola's AI-made Christmas ad topped System1's final 2026 UK ranking on 5.9 Stars, the only generative AI ad in its top group, in the season Coke made a new human ad after last year's backlash: viewers and online critics judged AI adverts very differently.",
+   "story": "System1's final ranking of 2026 UK Christmas adverts, published 9 December, put Coca-Cola's AI-generated 'Holidays Are Coming' first on the maximum 5.9 Stars, winning a tiebreak 1.70 to 1.68 over Morrisons; it was the only ad in the top group made with generative AI. The same season, Creative Bloq and Adweek report Coke's new 2026 holiday spot dropped AI after last year's backlash.",
+   "why_now": "System1's final 2026 Christmas ranking, 9 December 2026.",
+   "fact": "PPC Land, Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak (2026-12-09): \"Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.\"",
+   "source": {
+    "label": "PPC Land, Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak (2026-12-09)",
+    "url": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+    "kind": "original"
+   },
+   "sources": [
+    {
+     "label": "Ad Ranking, Coca-Cola's AI-made Holidays Are Coming tops System1's final Christmas advert rankings for 2026 (2026-12-10)",
+     "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/"
+    },
+    {
+     "label": "Creative Bloq, Looks like Coca-Cola REALLY doesn't want another AI Christmas ad controversy (2026-12-07)",
+     "url": "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy"
+    }
+   ],
+   "first_reported": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+   "beats": [
+    "Coca-Cola made an AI-generated Christmas film.",
+    "Online critics complained about it.",
+    "For 2026 Coke made a new human ad.",
+    "System1 tests ads on real viewers' emotional response."
+   ],
+   "pitch": {
+    "question": "Why would an advert people complained about online be the one viewers rated best?",
+    "headline": "Coca-Cola's AI-made Christmas ad topped this year's ranking, the year Coke went back to a human one.",
+    "hook": "On 9 December System1's final ranking of 2026 UK Christmas adverts put Coca-Cola's AI-generated Holidays Are Coming first on 5.9 Stars, winning a tiebreak 1.70 to 1.68 over Morrisons. For any brand deciding whether to use AI in advertising, online anger and tested viewer response point different ways.",
+    "examples": [
+     "5.9 Stars, the maximum, for Holidays Are Coming.",
+     "A tiebreak of 1.70 to 1.68 over Morrisons.",
+     "The only generative AI ad in the top group."
+    ],
+    "chain": [
+     "Coca-Cola made an AI-generated Christmas film.",
+     "Online critics complained about it.",
+     "For 2026 Coke made a new human ad.",
+     "System1 tests ads on real viewers' emotional response.",
+     "The AI film still came top on 5.9 Stars.",
+     "Viewers responded to the brand's familiar trucks and music.",
+     "The loud reaction and the measured one parted ways."
+    ],
+    "take": "What this shows is that what people say about AI work online and how they respond to it can differ. Which of the two does your own marketing team listen to?"
+   },
+   "style": {
+    "script": "head-to-head",
+    "production": "scoreboard-test",
+    "experiment": {
+     "format": "fry-explainer",
+     "why": "Split screen of angry comments scrolling on one side and System1's star meter filling on the other."
+    }
+   },
+   "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why would an advert people complained about online be the one viewers rated best? Find, from primary sources first (company announcements, filings, the study or data itself, the outlet that first reported it), the newest dated facts from 15 November to 21 December 2026 on System1's 2026 Christmas advert rankings and Coca-Cola's AI-made film. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+   "shape": "story",
+   "dive": "System1 scores ads by tested viewer emotion, which rated the AI film on its familiar brand cues, not on how it was made.",
+   "aim": "interest",
+   "funny": "Coke made a human ad to avoid the fuss, and the robot one won the prize.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post told one AI mishap; we put the claim beside the measured result."
+   },
+   "lens": {
+    "subject": "both",
+    "who": "Coca-Cola",
+    "under_the_hood": "The whole film was generated with AI instead of shot, yet it was tested on viewers like any other ad and its creative team is judged on the score."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Online anger at AI-made adverts and tested viewer response are pointing in different directions.",
+    "source_url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+    "date": "2026-12-10"
+   },
+   "covers": []
+  }
+ ]
+}

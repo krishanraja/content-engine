@@ -1,0 +1,14 @@
+{
+  "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/": {
+    "file": "investingnews-adobe-fy26.txt"
+  },
+  "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/": {
+    "file": "cryptobriefing-adobe-q4.txt"
+  },
+  "https://constellationr.com/insights/news/adobe-delivers-strong-q4-ai-worries-persist": {
+    "unreadable": "403 bot challenge, no article text"
+  },
+  "http://www.adobe.com/ADBE": {
+    "unreadable": "403 forbidden to direct fetch"
+  }
+}

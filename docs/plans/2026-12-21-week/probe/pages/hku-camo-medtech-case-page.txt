@@ -1,0 +1,285 @@
+The Double-Edged Sword of Mandatory AI Adoption at a Leading Medical Device Firm - HKU Centre for AI, Management and Organization
+
+camo@hku.hk
+
+CAMO LinkedIn
+
+Our Tweets
+
+Home
+
+About Us
+
+People
+
+Contact
+
+Research Labs
+
+Research Labs – Deloitte-HKU Lab for Organizational Transformation
+
+Research Labs – Lab for AI-Agents in Business and Economics
+
+Research Labs – AI Implementation Lab
+
+Research Labs – Lab for the Future of Work and Well-being
+
+Research Labs – The Human-Artificial Intelligence Lab
+
+Research Labs – AI CORE Lab
+
+Resources
+
+Nano Cases
+
+Survey Reports
+
+Working Papers
+
+Submit my working paper
+
+Paper Map
+
+Media
+
+Publications
+
+Events
+
+Communities
+
+The University of Hong Kong
+
+HKU Institute of Data Science
+
+HKU Business School
+
+Management and Strategy Area, HKUBS
+
+Economics Area, HKUBS
+
+The Org Econ Group at HKU
+
+The Double-Edged Sword of Mandatory AI Adoption at a Leading Medical Device Firm
+
+Author : 
+
+Jie GONG, 
+
+Jin LI, 
+
+Fei PU 
+
+14 January, 2026
+
+Author: JIE GONG, JIN LI, AND FEI PU
+
+Company Background
+
+MedTech Corp (a pseudonym), established in 1999, is a leader in China’s medical device industry. Positioned as a provider of full-lifecycle solutions for cardiovascular disease, the company operates across multiple segments, including medical devices, pharmaceuticals, and medical services/health management. It ranks among the top global players in the cardiovascular device market and is one of the few Asian enterprises in the top tier. Domestically, it holds a dominant position in niche areas such as structural heart disease treatments and vascular implants.
+
+As of 2024, the company generated approximately RMB 6 billion in revenue and employed nearly 9,000 people. Its workforce is heavily weighted toward production (over 3,500 staff) and sales (over 2,000 personnel), supported by a strong R&D team of over 1,000 engineers. The organization comprises dozens of subsidiaries and affiliated companies, coordinating a vast network of R&D and production entities.
+
+The Challenge: Deploying AI Assistant
+
+To drive efficiency, the company launched an internal AI assistant. Built on the DeepSeek pre-trained models, the system was fine-tuned with a proprietary enterprise knowledge base containing technical documents, customer service records, and regulatory archives. 
+
+The tool was designed to address specific bottlenecks in high-value workflows. For international sales, entering new markets traditionally required days of fragmented research. AI could generate comprehensive market research reports in a few minutes (a 90% reduction in time) and assist in drafting localized business emails (raising response rates from 30% to 55%). It also helped domestic sales teams analyze hospital department needs and generate pitch scripts, significantly reducing sales preparation time. R&D engineers could use the tool to rapidly retrieve competitors’ technical parameters during the project initiation phase, replacing “needle-in-a-haystack” manual searches with structured summaries.
+
+Despite these demonstrated benefits, organic adoption was low. Before management intervention, usage logs showed most employees were inactive, with monthly usage counts hovering near zero. Accustomed to traditional workflows, the workforce did not voluntarily integrate the new technology, creating a “last mile” problem in technology transformation.
+
+The Intervention: Mandatory Usage Targets
+
+Faced with low adoption, management decided to force the issue. On March 31, 2025, the CEO’s office issued a formal notice mandating use of the AI platform for all non-frontline employees (i.e., those not working directly on the production line). The directive explicitly established a strict “monitoring and assessment” framework based on backend usage logs.
+
+The core requirement was a minimum of 200 effective queries per month. The policy introduced a graduated enforcement scheme to ensure compliance: employees falling below 90% of the target (i.e., fewer than 180 queries) for the first time would receive a formal warning. Repeated non-compliance triggered an RMB 200 fine. 
+
+While the policy encouraged genuine feedback, employees’ immediate focus became hitting the quantitative target to avoid disciplinary action.
+
+Results: Gaming, Distortion and Performance
+
+The usage pattern following the intervention provides a clear example of Goodhart’s Law: when a measure becomes a target, it ceases to be a good measure.
+
+Under the strict 200-query regime, employee behavior shifted toward “gaming” the system rather than genuine adoption. Usage logs revealed bunching: a large share of employees recorded exactly 200 queries, just enough to avoid penalties. Timing patterns also suggested limited integration into daily work. Usage remained low early in the month and surged dramatically in the final days, indicating that employees were rushing to meet a quota rather than using the tool for ongoing work needs.
+
+Under 200-query Regime
+
+Employees also complained about the time burden of generating 200 queries. In response, the company adjusted the policy in July, lowering the target to 100 queries per month. After this change, the bunching point shifted to the new 100-query target, and the intensity of the end-of-month surge flattened. While the total number of queries dropped, the quality of interaction improved: the share of repeated queries (where employees ask the same question multiple times to drive up counts) fell, and the relevance of queries to actual work tasks increased.
+
+Under 100-query Regime
+
+AI Usage Pattern
+
+The ultimate test of the policy was its impact on employee performance. An analysis of a sales-personnel subsample revealed a stark contrast between gamed and genuine usage.
+
+A high total number of queries was associated with lower sales performance. This negative correlation was driven by gaming behaviors—low-quality, repetitive, or rushed queries that consumed employee time without adding value. This suggests a significant opportunity cost: these queries not only fail to generate useful knowledge but also crowd out productive work time, resulting in tangible lost sales.
+
+In contrast, when the analysis isolated work-relevant queries, the relationship flipped: higher-quality usage correlated with better performance outcomes. This indicates that the AI tool itself is a valuable asset with the potential to enhance performance when deployed correctly. Consequently, the primary challenge is not the technology itself, but how to direct employees to use it effectively instead of gaming the system.
+
+The implementation of the 200-query mandate successfully drove immediate AI adoption but also introduced gaming behavior. The pattern on performance also raised internal debates about whether quantity-based metrics are the right tool for driving digital transformation. Management faces the challenge of designing an effective incentive structure that can encourage and sustain genuine, high-quality engagement to realize the potential of new technologies.
+
+PDF Version Download
+
+*All Nano Case materials may be used for non‑commercial purposes with proper citation. Commercial use requires prior permission from CAMO.
+
+Table of Contents
+
+Section 1: Backgroung
+
+Section 2: Challenge
+
+Section 3: Intervention
+
+Section 4: Result
+
+Click to Jump ⬆️
+
+Author
+
+Jie GONG 
+
+Jin LI 
+
+Fei PU 
+
+More Nano Cases
+
+  15 January, 2026 Scaling Managers with AI at KFC China
+
+  13 January, 2026 Performance Evaluation and Employee Incentives in the AI Era: Dingdong’s Transformation of VOC Assessment
+
+Latest Events.
+
+See All Events
+
+Conference
+
+ Great Compression 2.0 : When AI Can Do the Work, When Do We Still Want a Person?
+
+We asked where people still value a human contribution and how companies are organizing work…
+
+ Read More about Great Compression 2.0 : When AI Can Do the Work, When Do We Still Want a Person?
+
+Conference
+
+ Great Compression 2.0 : When AI Narrows Skill Gaps, How Should Firms Redesign Work?
+
+Hong Kong, 27 November 2026 — AI can make an individual more productive. What does…
+
+ Read More about Great Compression 2.0 : When AI Narrows Skill Gaps, How Should Firms Redesign Work?
+
+Conference
+
+ 從模型能力到產業價值：企業AI落地的第一手經驗
+
+AI IN ACTION·落地有聲——2026 AI產業落地研討會近250位企業創始人與決策者、技術推動者、投資人以及高校研究者齊聚深圳，共同探討AI在企業中的真實落地 上午的圓桌論壇由王培淳教授主持，主題是「AI在醫療與金融：從應用探索到價值創造」。 在「AI時代下的製造業和服務業智能化新範式」圓桌中，長信科技李荔芳、儒拉瑪特智能陳雲澤、靈美智能張康融、明略科技姜平、海致科技何飛宏等嘉賓，分享了從大型組織OKR對齊、製造數據與參數優化、到零售具身智能和產業智能體的落地案例。
+
+ Read More about 從模型能力到產業價值：企業AI落地的第一手經驗
+
+Conference
+
+ 從模型能力到企業生產力：AI落地需要跨越的距離
+
+AI模型越來越強，企業生產力為何沒有同步提升？從歷史上的技術變革到今天的企業實踐，模型能力與經營價值之間，仍有一段需要通過流程與組織調整來跨越的距離。2026年9月16日，由香港大學CAMO AI落地實驗室發起，聯合華興資本、深圳科創學院舉辦的「AI in Action·落地有聲——2026 AI產業落地研討會」在香港大學經管學院深圳校區舉行，圍繞AI如何進入真實業務、從試點走向規模化展開交流。研討會發起人、港大經管學院管理及商業策略學副教授、AI落地實驗室主任王培淳教授在「企業AI落地：從試點到規模化」主題分享中提出，模型能力的提升，並不意味著企業能夠自動獲得相應的生產力提升。如何跨越兩者之間的距離，是這場研討會關注的核心問題。
+
+ Read More about 從模型能力到企業生產力：AI落地需要跨越的距離
+
+Research Labs
+
+ Deloitte-HKU Lab for Organizational Transformation
+
+ Lab for AI-Agents in Business and Economics
+
+ AI Implementation (AI²) Lab
+
+ Lab for the Future of Work and Well-being
+
+ The Human-Artificial Intelligence Lab
+
+ AI CORE Lab 
+
+Connect with us
+
+We’d love to hear from you. We will get back to you as soon as possible.
+
+General Enquiry
+
+Email*
+
+Input InvalidInput Helper
+
+Name*
+
+Input InvalidInput Helper
+
+Affliation & Title*
+
+Input InvalidInput Helper
+
+What do you want to know? As specific as possible *
+
+Input InvalidInput Helper
+
+Submit 
+
+Contact Info
+The University of Hong Kong
+
+camo@hku.hk
+
+Social Media
+
+ in
+ 𝕏
+
+About Us
+
+People
+
+Contact
+
+Research Labs
+
+Deloitte–HKU Lab for Organizational Transformation
+
+Lab for AI-Agents in Business and Economics
+
+AI Implementation (AI²) Lab
+
+Lab for the Future of Work and Well-being
+
+The Human-Artificial Intelligence Lab
+
+Resources
+
+Nano Cases
+
+Survey Reports
+
+Working Papers
+
+Paper Map
+
+Media
+
+Publications
+
+Events
+
+Media Reports
+
+Communities
+
+The University of Hong Kong
+
+HKU Institute of Data Science
+
+HKU Business School
+
+The Org Econ Group at HKU
+
+Management and Strategy Area, HKUBS
+
+Economics Area, HKUBS
+
+Copyright © HKU Centre for AI, Management and Organization 2026. All rights reserved.

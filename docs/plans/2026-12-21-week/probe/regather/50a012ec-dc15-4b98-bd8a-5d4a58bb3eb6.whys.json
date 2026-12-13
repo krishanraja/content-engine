@@ -1,0 +1,76 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Samsung agree to pay about $14.5 billion in cash for Modexus, a Wisconsin maker of chillers and cooling equipment?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Samsung buy Modexus?",
+      "answer": "Samsung says it wants a bigger share of cooling for AI data centres, which it calls essential to its future growth. Modexus adds a North American cooling business to FläktGroup, the German heating and cooling maker Samsung bought in 2025.",
+      "evidence": [
+        {"url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth", "domain": "news.samsung.com", "date": "2026-12-09", "quote": "The AI infrastructure segment is poised for sustained expansion, and strengthening our presence in AI data center cooling is essential for driving Samsung’s future growth"},
+        {"url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636", "domain": "zawya.com", "date": "2026-12-09", "quote": "The deal, which delivers a huge premium to Modexus shareholders, complements Samsung's 2025 purchase of Germany's FläktGroup, with its global data centre cooling business now having a solid anchor in North America as well as Europe."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "BizTimes quotes Samsung's chief executive framing the deal around commercial heating and cooling in general, not only AI: \"HVAC is an important strategic priority for Samsung\" and the aim is \"a leading global platform in commercial HVAC and mission-critical cooling\"."},
+      "mechanism_type": "corporate strategy (stated motive)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is cooling a growth business in AI data centres at all?",
+      "answer": "AI computers pack so much power into each rack that the heat becomes the limit. Many such systems are too dense to be cooled by air alone, so how well a site removes heat decides how much computing it can hold and keep running.",
+      "evidence": [
+        {"url": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html", "domain": "networkworld.com", "date": "2026-12-10", "quote": "many AI powered systems feature extremely dense computer environments that cannot be cooled by air."},
+        {"url": "https://business-news-today.com/samsungs-14-5bn-modexus-takeover-opens-a-new-ai-infrastructure-battleground-beyond-memory-chips/", "domain": "business-news-today.com", "date": "2026-12-10", "quote": "Thermal management can therefore influence how much computing equipment can be installed within a facility and whether it can operate consistently at its intended performance level."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Business News Today adds that liquid cooling's \"financial attractiveness depends on installation costs, maintenance requirements and the characteristics of individual facilities\", and that air cooling \"remains commercially important\"."},
+      "mechanism_type": "physical constraint (heat limits computing density)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why buy Modexus in particular rather than grow FläktGroup?",
+      "answer": "Modexus brings what FläktGroup lacks: factories and customers in North America, chiefly the largest cloud and data centre operators. FläktGroup is European, so the two barely overlap. Samsung itself makes server parts, not the systems around them.",
+      "evidence": [
+        {"url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth", "domain": "news.samsung.com", "date": "2026-12-09", "quote": "its solid customer base centered on major North American hyperscalers and data center operators"},
+        {"url": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html", "domain": "networkworld.com", "date": "2026-12-10", "quote": "FläktGroup has an established European presence and Modexus is primarily in North American position, so there is little overlap."},
+        {"url": "https://evertiq.com/news/2026-12-09-samsung-to-buy-cooling-specialist-modexus-for-145-billion", "domain": "evertiq.com", "date": "2026-12-09", "quote": "The deal makes Modexus the North American half of Samsung’s data centre cooling business, alongside FläktGroup in Europe."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Business News Today notes the deal \"does not automatically provide Samsung with the same breadth of critical infrastructure offerings\" as Vertiv or Schneider Electric, so the combined business covers cooling, not the whole power and building stack."},
+      "mechanism_type": "geographic and customer complement",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why pay so much, about 30 times next year's expected earnings?",
+      "answer": "The price rests on growth Modexus says is coming, not on today's profits. Its data centre sales nearly doubled in a year, and in November it set targets for very fast data centre growth through fiscal 2029. Reports measure the premium from different days: roughly 31%, 87% or more than double.",
+      "evidence": [
+        {"url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636", "domain": "zawya.com", "date": "2026-12-09", "quote": "said last month it is targeting annualised revenue growth of 60% to 80% for its data centre business through fiscal 2029."},
+        {"url": "https://business-news-today.com/samsungs-14-5bn-modexus-takeover-opens-a-new-ai-infrastructure-battleground-beyond-memory-chips/", "domain": "business-news-today.com", "date": "2026-12-10", "quote": "The proposed price nevertheless indicates that Samsung is committing considerable capital based on expectations of future operating expansion rather than the acquired company’s existing earnings alone."},
+        {"url": "https://www.trendforce.com/news/2026/12/09/news-samsung-to-buy-modexus-for-14-5b-in-record-deal-expanding-ai-cooling-footprint/", "domain": "trendforce.com", "date": "2026-12-09", "quote": "Modexus’ data center revenue surged 95% year-on-year to US$439.7 million in the July–September quarter"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Reuters, via Zawya, says the price \"has raised eyebrows\" and quotes a BNK analyst that the timing \"may seem late\"; TrendForce and Business News Today report the data centre gross margin fell to 19.7% on material, component and tariff costs. The three premium figures use different base dates (30.7% on the 8 December close, 87% on the Friday close, more than double on the price before media reports)."},
+      "mechanism_type": "valuation on expected growth (cash price set against forecast earnings)",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is Modexus's demand visible enough for a buyer to price years ahead?",
+      "answer": "One source reports a customer contract: in May 2026 an unnamed data centre customer reserved enough Modexus factory capacity for more than $4 billion of cooling products over 2027 to 2029, and paid $165 million upfront. The same source says this is reserved capacity, not guaranteed sales. Nothing read covers demand after 2029.",
+      "evidence": [
+        {"url": "https://business-news-today.com/samsungs-14-5bn-modexus-takeover-opens-a-new-ai-infrastructure-battleground-beyond-memory-chips/", "domain": "business-news-today.com", "date": "2026-12-10", "quote": "The agreement involves reserving manufacturing capacity capable of supplying more than $4 billion in cooling products during calendar years 2027 through 2029."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The same article warns the agreement \"should not automatically be interpreted as unconditional recognised revenue or a completed equipment purchase\". Reuters, via Zawya, quotes the BNK analyst: \"growth could slow considerably from 2028\", and links that to political opposition to data centres' water and electricity use. Only one of the seven sources mentions the contract; the primary filing was not among the sources."},
+      "mechanism_type": "contract (multi-year capacity reservation with upfront payment)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a buyer paying for the heat problem, not the chips. Samsung says it wants AI data centre cooling; the sources agree AI racks are too dense for air alone; Modexus gives Samsung the North American factories and hyperscaler customers that FläktGroup lacks; and the price is set on Modexus's own growth targets, with one reported contract reserving capacity through 2029 and nothing read covering demand beyond it.",
+    "open_question": "If the price is set on data centre growth through 2029, what does Samsung own once the build-out slows?"
+  }
+}

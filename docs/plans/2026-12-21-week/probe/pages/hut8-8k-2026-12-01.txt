@@ -1,0 +1,129 @@
+false
+ 0001964789
+ 0001964789
+ 2026-11-27
+ 2026-11-27
+ iso4217:USD
+ xbrli:shares
+ iso4217:USD
+ xbrli:shares
+UNITED
+STATES
+SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 8-K
+CURRENT REPORT
+Pursuant to Section 13 or 15(d) of
+the 
+Securities Exchange Act of 1934
+Date of Report (Date of earliest event reported): November 27, 2026 
+Hut
+8 Corp.
+(Exact name of registrant as specified in its charter)
+ Delaware
+ 001-41864
+ 92-2056803
+ (State
+ or other Jurisdiction of
+ incorporation)
+ (Commission
+ File Number)
+ (IRS
+ Employer
+  Identification No.)
+ 777 Brickell Avenue, Suite 200
+ Miami, Florida 
+ 33131
+ (Address of Principal Executive Offices) 
+ (Zip
+ Code)
+Registrant’s Telephone Number,
+Including Area Code: (305) 224-6427
+Check the appropriate box below if the Form 8-K filing
+is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+ ¨
+ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)
+ ¨
+ Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)
+ ¨
+ Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))
+ ¨
+ Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))
+Securities registered
+pursuant to Section 12(b) of the Act:
+Title of each
+ class
+Trading Symbol(s)
+Name of each
+ exchange on which
+ registered
+ Common Stock, par value $0.01 per share
+ HUT
+ The Nasdaq
+Stock Market LLC
+Indicate by check mark whether the registrant
+is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the
+Securities Exchange Act of 1934 (§240.12b-2 of this chapter).
+Emerging growth company ¨ 
+If an emerging growth company, indicate by check
+mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting
+standards provided pursuant to Section 13(a) of the Exchange Act. ¨
+Item 1.01. Entry into a Material Definitive Agreement.
+On November 27, 2026 (the “Effective Date”),
+certain wholly owned subsidiaries (each a “Service Provider” and, collectively, the “Service Providers”) of
+Hut 8 Corp. (the “Company”) entered into a master buyout agreement (the “Agreement”) with American Bitcoin
+Operating LLC (“ABTC”), a subsidiary of American Bitcoin Corp., a controlled affiliate of the Company. Each Service
+Provider provides colocation services to ABTC at a separate facility (each a “Facility”) pursuant to a Master Colocation
+Services Agreement, effective March 31, 2025, by and between ABTC and a wholly owned subsidiary of the Company. Pursuant to the
+Agreement, each Service Provider has the right, in its sole discretion, to require ABTC to surrender its rights to occupy, and
+vacate, that facility within 45 days after delivery of a removal notice. No Service Provider is obligated to deliver a removal
+notice, and notices may be delivered for some, all or none of the Facilities. ABTC will retain its right to occupy each Facility
+until such time, if any, that the relevant Service Provider delivers a removal notice for such facility and ABTC has completed its
+removal obligations.
+As part of the transaction, the Service Providers have agreed, severally
+and not jointly, to pay ABTC the following amounts, allocated among them in proportion to the contracted power capacity at their respective
+facilities: (i) upfront payments together totaling $25.0 million; (ii) removal date payments, together totaling $25.0 million,
+each conditioned on the applicable Service Provider’s delivery of a removal notice with respect to its Facility and ABTC vacating
+the applicable Facility; and (iii) monthly payments (each a “Monthly Payment”) for a period of 36 months after ABTC vacates
+the applicable Facility. Assuming each Service Provider issues a removal notice for its Facility, the maximum amount of Monthly Payments
+payable by all Service Providers, in the aggregate, is approximately $410.7 million. A portion of each Monthly Payment obligation will
+be satisfied through offsets against amounts owed by ABTC to certain of the Company’s subsidiaries, subject to an annual cap. A
+Service Provider may prepay its remaining Monthly Payments at any time at a present-value discount rate of 15% per annum. On the Effective
+Date, the applicable Service Provider issued a removal notice to ABTC with respect to one or more Facilities with approximately 200 MW
+of utility capacity.
+As part of the foregoing transactions, ABTC and the Company also terminated
+the Exclusivity Agreement, dated March 31, 2025, pursuant to which the Company and its subsidiaries were the exclusive providers
+of hosting, colocation and digital asset mining operations services to ABTC.
+The terms of the Agreement described under this Item 1.01, and the
+transactions contemplated thereby, were negotiated under the direction of, and unanimously approved by, a special committee of the Board
+of Directors of the Company, comprised of Joseph Flinn, E. Stanley O’Neal, and Mayo A. Shattuck III, all of whom are independent
+and disinterested with respect to the transactions contemplated by the Agreement.
+The foregoing description of the Agreement and the transactions contemplated
+thereby does not purport to be complete and is qualified in its entirety by reference to the Agreement, a copy of which the Company
+intends to file as an exhibit to its Annual Report on Form 10-K for the fiscal year ending December 31, 2026.
+Item 8.01. Other Events.
+On December 1, 2026, the Company issued a press release announcing
+it had entered into a lease with a developer of frontier AI models and will launch its first in-house AI data center build-out. A copy
+of the Press Release is included herewith as Exhibit 99.1 and is incorporated herein by reference.
+Item 9.01. Financial Statements
+and Exhibits.
+ Exhibit No.
+ Description
+ 99.1
+ Press Release of the Company, dated December 1, 2026.
+ 104
+ Cover Page Interactive Data File (embedded within the Inline XBRL document).
+2 
+SIGNATURES
+Pursuant to the requirements of the Securities Exchange Act of 1934,
+the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.
+ HUT 8 CORP.
+ (Registrant)
+ Date: December 1, 2026
+ By: 
+ /s/ Victor Semah
+ Name: 
+ Victor Semah
+ Title:
+ Chief Legal Officer & Corporate Secretary
+3

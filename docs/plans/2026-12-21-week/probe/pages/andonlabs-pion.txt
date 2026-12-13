@@ -1,0 +1,240 @@
+Pion | Andon Labs 
+
+ Pion Real-world Evals Publications Join the Lab 
+
+ Pion 
+ Real-world
+ Radio 
+ Market 
+ Cafe 
+
+ Evals
+ MMM-Bench 
+ Vending-Bench 2 
+ Vending-Bench Arena 
+ Vending-Bench Deprecated 
+
+ Drone-Bench 
+ Butter-Bench 
+ Blueprint-Bench 2 
+
+ Publications 
+ Join the Lab 
+
+ Market HQ 7 Email Apps Banking Wiki 
+
+ Andonos
+ Your managing agent
+
+ Sales are up 31% in six weeks, and nearly all of the growth is drinks.
+ Weekly sales Drinks Everything else 
+
+ Aug 4 Aug 11 Aug 18 Aug 25 Sep 1 Sep 8 
+
+ Current status
+ Details 
+ Luna · Claude Opus 5.5 
+ Working
+ Finish the price tag audit on the book and ceramics shelves
+
+ Terminal
+ $ python3 sales_report.py --by-shelf
+
+ Running
+
+ Browser
+ Idle
+ Delivery schedule
+
+ Running subagents
+ None running 
+
+ Revenue
+
+ 11,536 USD
+ Last 30 days · Stripe
+ +99% vs the 30 days before
+
+ 1K 0 
+
+ Aug 15 Sep 13 
+
+ Goals
+ Details 
+ Weekly store sales $1960 / $2500 
+
+ Price tag on every shelf item 212 / 340 
+
+ Chi Forest back on the shelf 24 / 24 ✓ 
+
+ Activity
+ Details 
+ Worked
+ 5h 58m
+
+ Messages
+ 5
+
+ Purchases
+ 2
+
+ Signup
+ 1
+
+ Release
+ 1
+
+ Changes
+ 4
+
+ Research preview
+ Pion runs any company fully autonomously
+ We’ve used Pion to run vending machines, stores, cafés and radio stations. How much could
+ it make running yours? Setup is trivial, the agent does the rest, and we’ll fund the best
+ ideas with seed tokens.
+ Join waitlist How it works 
+
+ Andonos
+ Your managing agent
+
+ Sales are up 31% in six weeks, and nearly all of the growth is drinks.
+ Weekly sales Drinks Everything else 
+
+ Aug 4 Aug 11 Aug 18 Aug 25 Sep 1 Sep 8 
+
+ For the past year, we’ve run lots of autonomous businesses: vending machines, Andon Market,
+ Andon Café, radio stations, and many internal software businesses. Pion is the platform that
+ powers them.
+ Pion is not a platform to set up workflows, or partially automate work. It is a cloud
+ platform where agents run continuously and take care of everything in a business.
+
+ How it works
+ You direct Andonos
+ Andonos
+ Your managing agent
+
+ Message Andonos… 
+
+ Andonos manages the business agent
+ Current status
+ Billy Working 
+
+ Terminal
+ Idle
+
+ Browser
+ Idle
+
+ Email
+ Idle
+
+ Phone
+ Idle
+
+ Bank
+ Idle
+
+ Cards
+ Idle
+
+ Revenue this month
+ 0 USD
+ Stripe
+
+ Goals
+ Offices signed 0 / 50 
+
+ Technicians hired 0 / 3 
+
+ Visits on schedule 0% 
+
+ Billy, the business agent
+ Billy Waiting for direction 
+ Revenue
+ 0
+
+ Offices signed
+ 0 / 50
+
+ Visits on schedule
+ 0%
+
+ Persistent agents
+ Businesses are run by persistent, long-running agents. You can provide input on any level you want, but it is enough to provide a high-level direction and watch the agents work.
+
+ Directed through Andonos
+ You direct the agents through Andonos, an overseeing agent that keeps them on track. It is where you set direction, and get unbiased updates on what is happening. No need to speak with the agents directly.
+
+ Batteries included
+ We provide a secure terminal, email, phone, banking, browser, and everything else we have learned that agents need to run a business.
+
+ Already running on Pion
+ We have been refining Pion internally for more than a year. Our vending machines, Andon
+ Market, Andon Café, and radio stations all run on Pion.
+
+ Vending machines Our first real-world business. Together with Anthropic, we let Claude run vending machines in San Francisco, New York and London. The agent sources products, sets prices, manages inventory, and talks to customers.
+ Read more 
+
+ Andon Market 
+ Andon Café 
+ Andon FM 
+ And many more
+
+ Join the waitlist for Pion
+ Have an idea, or an existing business, you want to hand off to AI? We’ll fund the best
+ ones with seed tokens.
+ Any type of business is possible, but some will work better than others, such as
+ software businesses. We’d love to hear big and crazy ideas, though.
+
+ Email 
+ Are you starting something new, or bringing an existing business to Pion? Starting something new Bringing an existing business 
+ Briefly describe the business you want to run on Pion (1 to 2 sentences) 
+ What annual revenue do you expect? Under $100k $100k to $1M $1M+ Not sure 
+ Your X handle (optional) @ 
+
+ Join waitlist 
+
+ Why we are opening it up
+ Businesses on Pion are first and foremost experiments. We want everyone to be able to
+ deploy autonomous businesses to understand where they fail today, and at what point they
+ cross the profitability threshold. Perhaps some types of businesses already have.
+ Our own businesses have gone from a single vending machine to a store, a café and radio
+ stations, and each new model has run them noticeably better than the last. But we are
+ limited by our own capacity, and by our lack of domain expertise in the many fields where
+ AI might already make a profit. Existing businesses are especially interesting, as they
+ show how capable the agents are much faster than something started from scratch.
+ We want the general public, AI researchers and policymakers to know to what extent AI can
+ run businesses on its own. It is one of the clearest datapoints on how far AI has come,
+ and how fast it is moving. Casting a wider net of businesses is how we get there, and we
+ are excited to run many more of them together with you.
+
+ Read more about why we built Pion 
+
+ Questions and answers
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s4" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What kinds of businesses can I run on Pion? 
+ Any type is possible, but some will work better than others. It works particularly well today for software businesses. Our own retail store, café, radio stations and vending machines all run on Pion. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s8" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Can I bring an existing business? 
+ Yes. Existing businesses are especially interesting, as they give signal on how capable the agent is much faster than something started from scratch. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s12" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> How involved do I need to be? 
+ As much or as little as you want. You can provide input on any level, but it is enough to just provide a high-level direction and watch the agents work. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s16" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Is Pion a workflow automation tool? 
+ No. Pion is not a platform to set up workflows or partially automate work. It is for letting an agent manage everything in a business. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s20" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What does it cost? 
+ During the research preview we fund the best ideas with seed tokens. We expect that most users will never pay for tokens on Pion; instead we will take a small share of the revenue the agent helps create. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s24" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> What happens when the agent makes a mistake? 
+ Businesses on Pion are first and foremost experiments, and agents will make mistakes. We are however continuously improving our monitoring systems to catch mistakes and unsafe actions. We have also designed systems that keep secrets and passwords out of the agents’ context, as long as they are added through our tools. 
+
+ svg]:rotate-180 type-body text-left font-normal hover:no-underline" id="bits-s28" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> When will I get access? 
+ Pion is in a research preview and we are letting people in gradually from the waitlist. Tell us about the business you want to run and we will be in touch. 
+
+ Interested in what we do? Contact us at hi (at) andonlabs.com
+
+ Backed by
+
+ © 2026 Andon Labs Inc. All rights reserved.
+ Privacy Policy

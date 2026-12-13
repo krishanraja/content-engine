@@ -1,0 +1,295 @@
+{
+ "day": "fri",
+ "candidates": [
+  {
+   "key": "gartner-pilot-35",
+   "headline": "Gartner: 35% of organisations still keep AI boxed into a few pilot areas",
+   "what_happened": "A Gartner survey of 298 senior technology leaders, published 8 December 2026, found 35% of organisations restrict AI to a few specific production areas, which Gartner reads as still being in the pilot phase. The top barrier to scaling, cited by 31% of infrastructure and operations leaders, was being unable to show clear, measurable business value.",
+   "claim": "Organisations keep investing in AI and agentic systems to transform how they run.",
+   "reality": "35% have AI only in a few narrow production areas, and 31% say they cannot prove its value well enough to scale it.",
+   "date": "2026-12-08",
+   "who": "Gartner (Mark Margevicius, VP Analyst)",
+   "number": "35%",
+   "primary": {
+    "label": "Let's Data Science, Gartner Survey Finds 35% of Organizations Stuck in AI Pilot Phase (2026-12-09)",
+    "url": "https://letsdatascience.com/news/gartner-survey-finds-35-of-organizations-stuck-in-ai-pilot-p-13052d25",
+    "date": "2026-12-09",
+    "quote": "31% of I&O leaders cited the inability to show clear, measurable business value or ROI as the primary barrier to scaling AI"
+   },
+   "others": [
+    {
+     "label": "SME Street, Gartner Finds 35% of Organizations Still Restrict AI to Limited Production Areas (2026-12-10)",
+     "url": "https://smestreet.in/technology/gartner-survey-organizations-restrict-ai-production-areas-12882670",
+     "date": "2026-12-10",
+     "quote": "Many firms believe they have an AI problem when they actually have an operating model problem"
+    },
+    {
+     "label": "TechEdge AI, Gartner Says 35% of Organizations Remain Locked in the AI Pilot Phase (2026-12-10)",
+     "url": "https://techedgeai.com/gartner-says-35-of-organizations-remain-locked-in-the-ai-pilot-phase/",
+     "date": "2026-12-10",
+     "quote": "Thirty-five percent of organizations restrict AI to a few specific production areas"
+    }
+   ],
+   "why_now": "Gartner press release, Las Vegas, 8 December 2026.",
+   "under_the_hood": "AI is meant to run IT operations work across the business, but most firms have only wired it into a few corners.",
+   "creator_side": null,
+   "bucket_hint": "leaders",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "The pilot has now been running long enough to need its own pilot.",
+   "trend": {
+    "lane": "behaviour",
+    "line": "Companies keep buying AI faster than they change how work is organised around it.",
+    "source_url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
+    "date": "2026-12-09"
+   },
+   "caveats": "Gartner's own release page (gartner.com/en/newsroom/press-releases/2026-12-08-...) returned 403 to the fetcher, so quotes come from outlets reprinting it. Sample is infrastructure and operations leaders only, fielded June to August 2026. Secondary sites differ on 8 vs 9 December dateline. The 70% by 2029 figure in the release is a forecast; do not lead with it."
+  },
+  {
+   "key": "ey-agent-babysitting",
+   "headline": "EY: 58% of workers say checking AI agents' work is more effort than doing it",
+   "what_happened": "An EY survey of 21,500 staff in more than 70 countries found 95% of employees now use AI at work, up from 75% in 2024, but only 35% say their organisations have redesigned workflows around it. Almost six in ten, 58%, say verifying AI agents' output takes more effort than doing the task themselves.",
+   "claim": "AI agents promise less work.",
+   "reality": "58% of workers say checking the agents' output is more work than doing the job, and only 35% of employers have redesigned the work.",
+   "date": "2026-12-09",
+   "who": "EY (Kim Billeter, global and Americas people consulting leader)",
+   "number": "58%",
+   "primary": {
+    "label": "The Register, Most workers say babysitting AI agents is more hassle than just doing the job (2026-12-09)",
+    "url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
+    "date": "2026-12-09",
+    "quote": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024."
+   },
+   "others": [
+    {
+     "label": "Crypto Briefing, EY survey finds 58% of workers say checking AI agents' work is more effort than doing it (2026-12-09)",
+     "url": "https://cryptobriefing.com/ey-survey-workers-ai-verification-burden/",
+     "date": "2026-12-09",
+     "quote": "Almost six in ten workers, roughly 58%,"
+    }
+   ],
+   "why_now": "The Register reported the EY survey on 9 December 2026.",
+   "under_the_hood": "Agents hand people a new job: checking machine output, which can take longer than the original task.",
+   "creator_side": null,
+   "bucket_hint": "leaders",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "The robot did the work in a minute; the human spent the afternoon checking it.",
+   "trend": {
+    "lane": "behaviour",
+    "line": "Workers report AI adding checking and supervision time instead of removing work.",
+    "source_url": "https://fortune.com/2026/12/07/first-companies-paid-workers-more-for-using-ai-now-its-showing-up-in-performance-reviews/",
+    "date": "2026-12-07"
+   },
+   "caveats": "EY's own release for this worker survey was not found; The Register links an EY Work Reimagined page. The Register's text says 'Hence that 58 percent figure' and the headline carries the claim; the 58% sentence itself was not captured verbatim from The Register. The Register notes EY sells the workflow-redesign fix. Separate from EY's 3 December leaders survey (1,754 leaders)."
+  },
+  {
+   "key": "adobe-ai-first-revenue",
+   "headline": "Adobe's AI revenue tripled to $450 million; its whole business now expects 3% growth",
+   "what_happened": "Adobe said on 9 December 2026 that AI-first revenue more than tripled to over $450 million in fiscal 2026, against total ARR of $28.10 billion, up 9.5%. For fiscal 2027 it expects ending ARR to grow about 3%, and revenue guidance of $27.9 billion to $28.1 billion came in below estimates.",
+   "claim": "AI-first revenue more than tripled, the headline of Adobe's year.",
+   "reality": "$450 million is under 2% of $28.1 billion ARR, and Adobe expects ARR growth to slow from 9.5% to about 3%.",
+   "date": "2026-12-09",
+   "who": "Adobe",
+   "number": "$450 million AI-first revenue vs $28.10 billion ARR",
+   "primary": {
+    "label": "Investing News Network (Adobe Business Wire release), Adobe Closes FY26 with Record Revenue and Operating Cash Flow (2026-12-09)",
+    "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+    "date": "2026-12-09",
+    "quote": "ARR exiting the year was $28.10 billion, representing 9.5% year-over-year growth."
+   },
+   "others": [
+    {
+     "label": "Crypto Briefing, Adobe beats fourth-quarter earnings and revenue estimates (2026-12-09)",
+     "url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/",
+     "date": "2026-12-09",
+     "quote": "ARR growth is expected at roughly 3%, down sharply from the 9.5% just reported."
+    },
+    {
+     "label": "Constellation Research, Adobe delivers strong Q4, but AI worries persist (2026-12-09)",
+     "url": "https://constellationr.com/insights/news/adobe-delivers-strong-q4-ai-worries-persist",
+     "date": "2026-12-09",
+     "quote": "Adobe's fourth quarter annualized recurring revenue exiting the quarter was $28.1 billion."
+    }
+   ],
+   "why_now": "Adobe's fourth-quarter and fiscal 2026 results, 9 December 2026.",
+   "under_the_hood": "Adobe now sells AI as credits and AI-native apps alongside its classic creative subscriptions.",
+   "creator_side": null,
+   "bucket_hint": "leaders",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "Tripling is easy when you start small.",
+   "trend": {
+    "lane": "money",
+    "line": "Software firms tout fast-growing AI lines that remain a small slice of total revenue.",
+    "source_url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/",
+    "date": "2026-12-09"
+   },
+   "caveats": "Crypto Briefing calls it 'AI-driven revenue ... passing $450 million'; Adobe's term is AI-first revenue. The under-2% share is our arithmetic from the two reported figures. Reports say Adobe is changing to subscription revenue reporting from FY27; whether quarterly ARR disclosure stops was not confirmed on a fetched page. Excluded list has a Cinema 4D credits story, not this."
+  },
+  {
+   "key": "andon-mmm-bench",
+   "headline": "Fifteen AI-run businesses, $1,000 each, 77 hours: none made a profit",
+   "what_happened": "Andon Labs gave three AI models five real businesses each, with $1,000 starting capital, bank cards and ad accounts, from 30 November 2026; after 77 hours the 15 businesses had 12 sales and about $826 in revenue, and none made a profit. One AI-run funeral-programme business took $338 from two orders but spent $693 on ads, and an AI Santa phone service hung up on a toddler.",
+   "claim": "AI agents can run a business end to end with little human help.",
+   "reality": "12 sales and $825.91 revenue across 15 businesses, every one at a loss.",
+   "date": "2026-12-03",
+   "who": "Andon Labs (Make Me a Million-Bench)",
+   "number": "0 of 15 profitable",
+   "primary": {
+    "label": "Andon Labs, MMM-Bench (2026-12-03)",
+    "url": "https://andonlabs.com/evals/mmm-bench",
+    "date": "2026-12-03",
+    "quote": "None of the 15 businesses made a profit."
+   },
+   "others": [
+    {
+     "label": "Dealroom News, AI agents ran 15 real businesses for 77 hours: all 15 lost money (2026-12-06)",
+     "url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/",
+     "date": "2026-12-06",
+     "quote": "The 15 businesses logged 12 sales and about $826 in revenue."
+    }
+   ],
+   "why_now": "The 77-hour checkpoint passed on 3 December 2026 and results were published that week.",
+   "under_the_hood": "The agents picked the business, built the shop, bought the ads and served customers themselves.",
+   "creator_side": null,
+   "bucket_hint": "practical",
+   "strange": true,
+   "why_unexpected": "Two of the 15 AI-chosen businesses were in funerals, and one sold calls from an AI Santa.",
+   "funny": "The best-performing model made no sales at all, so it also wasted the least on ads.",
+   "trend": {
+    "lane": "technology",
+    "line": "AI agents are being handed real money and accounts to see if they can run companies.",
+    "source_url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/",
+    "date": "2026-12-06"
+   },
+   "caveats": "Andon's page shows no publication date; start 30 November and checkpoint 3 December are from the page. Model names on the page (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon) are as published. 'Smallest loss with zero sales' for the GPT model is from the averages (-$89 per business, 0 sales); check before stating it as a ranking. A benchmark, not a commercial rollout."
+  },
+  {
+   "key": "anything-shutdown",
+   "headline": "Anything spent $2 million on its domain, then shut its AI app builder a year later",
+   "what_happened": "Anything, a vibe-coding start-up that raised $11 million at a $100 million valuation and claimed $2 million in ARR within two weeks of launch, turned off its app editor on 11 December 2026 and ends hosting on 4 January 2027. It had spent $2 million on the Anything.com domain, says it has 1.5 million builders, and now tells users to move to Replit.",
+   "claim": "$2 million ARR within two weeks of launch, a $100 million valuation and 1.5 million builders.",
+   "reality": "About a year later the AI app builder is closing and its customers are pointed to a rival.",
+   "date": "2026-12-07",
+   "who": "Anything",
+   "number": "$2 million domain, $100 million valuation",
+   "primary": {
+    "label": "AI Weekly, Anything winds down AI app builder a year after $100M round (2026-12-07)",
+    "url": "https://aiweekly.co/alerts/anything-winds-down-ai-app-builder-a-year-after-100m-round",
+    "date": "2026-12-07",
+    "quote": "spent $2 million to acquire the Anything.com domain"
+   },
+   "others": [
+    {
+     "label": "9to5Mac, Vibe coding platform Anything is shutting down, hosted apps to go offline soon (2026-12-07)",
+     "url": "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/",
+     "date": "2026-12-07",
+     "quote": "just over a year after Anything raised $11 million at a $100 million valuation"
+    }
+   ],
+   "why_now": "Closure notice in early December; editor off 11 December 2026.",
+   "under_the_hood": "AI let anyone describe an app and get one built and hosted, so the builder became the hosting company too.",
+   "creator_side": null,
+   "bucket_hint": "practical",
+   "strange": true,
+   "why_unexpected": "The company paid as much for its name as it said it earned in its first two weeks.",
+   "funny": "It bought the name Anything and ended up doing nothing with it.",
+   "trend": {
+    "lane": "money",
+    "line": "Well-funded AI app start-ups are folding as bigger rivals take the same customers.",
+    "source_url": "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/",
+    "date": "2026-12-07"
+   },
+   "caveats": "No primary page from Anything was fetched (techrepublic and analyticsindiamag returned 403). The company gave no reason for the closure. 9to5Mac says Apple blocked app updates and removed the app from the App Store earlier; that platform dispute may be part of the cause, so avoid saying demand alone failed. ARR claim is the company's own early claim."
+  },
+  {
+   "key": "coke-ai-ad-tops-system1",
+   "headline": "Coca-Cola's AI Christmas ad tops System1's 2026 ranking, the year Coke made a human one",
+   "what_happened": "System1's final ranking of 2026 UK Christmas adverts, published 9 December, put Coca-Cola's AI-generated 'Holidays Are Coming' first on the maximum 5.9 Stars, winning a tiebreak 1.70 to 1.68 over Morrisons; it was the only ad in the top group made with generative AI. The same season, Creative Bloq and Adweek report Coke's new 2026 holiday spot dropped AI after last year's backlash.",
+   "claim": "After the online backlash, AI adverts were treated as a creative and brand risk, and Coke's new 2026 spot left AI out.",
+   "reality": "The AI-made ad still came first for commercial effectiveness in System1's viewer testing, 5.9 Stars out of 5.9.",
+   "date": "2026-12-09",
+   "who": "Coca-Cola; System1 (Andrew Tindall, Chief Growth Officer, Advertising)",
+   "number": "5.9 Stars, Spike 1.70 vs 1.68",
+   "primary": {
+    "label": "PPC Land, Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak (2026-12-09)",
+    "url": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+    "date": "2026-12-09",
+    "quote": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+   },
+   "others": [
+    {
+     "label": "Ad Ranking, Coca-Cola's AI-made Holidays Are Coming tops System1's final Christmas advert rankings for 2026 (2026-12-10)",
+     "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+     "date": "2026-12-10",
+     "quote": "the only ad in the top 12 made with generative AI"
+    },
+    {
+     "label": "Creative Bloq, Looks like Coca-Cola REALLY doesn't want another AI Christmas ad controversy (2026-12-07)",
+     "url": "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy",
+     "date": "2026-12-07",
+     "quote": "The brand seems to have learned its lesson from last year's backlash."
+    }
+   ],
+   "why_now": "System1's final 2026 Christmas ranking, 9 December 2026.",
+   "under_the_hood": "The whole film was generated with AI instead of shot, yet it was tested on viewers like any other ad.",
+   "creator_side": null,
+   "bucket_hint": "creativity",
+   "strange": true,
+   "why_unexpected": "The ad a brand appeared to step back from won the season's effectiveness ranking.",
+   "funny": "Coke made a human ad to avoid the fuss, and the robot one won the prize.",
+   "trend": {
+    "lane": "behaviour",
+    "line": "Online anger at AI-made adverts and tested viewer response are pointing in different directions.",
+    "source_url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+    "date": "2026-12-10"
+   },
+   "caveats": "PPC Land says 'top ten', Ad Ranking 'top 12'. Earlier leaderboard (12 November) had it ninth on 5.7 Stars. It is unclear whether the ranked AI 'Holidays Are Coming' is the 2025 film re-run in the UK or a new 2026 cut; Adweek's page (undated) says Coke's 2026 holiday spot ditched AI. The CARMA social sentiment drop (23.8% to 10.2% positive) applies to the 2025 ad, so do not use it as 2026. No agency or named creative was confirmed for this ad. System1 says the win is about brand assets, not AI."
+  },
+  {
+   "key": "oecd-ai-jobs-cuts",
+   "headline": "OECD: only about 1% of AI-using employers say AI was a major reason they cut staff",
+   "what_happened": "The OECD's 2026 AI surveys of more than 8,000 employers and 22,000 workers, released 1 December, found only 11% of AI-adopting employers cut headcount in the past year, 39% grew it, and only around 1% named AI as a major factor in cutting. Yet 16% of workers are extremely or very worried about losing their job to AI in the next year, while just 8% know of AI-related job losses at their own organisation.",
+   "claim": "AI is driving waves of job cuts, and 16% of workers fear losing their job to it within a year.",
+   "reality": "About 1% of AI-adopting employers say AI was a major reason they cut staff, and 39% of adopters added staff.",
+   "date": "2026-12-01",
+   "who": "OECD",
+   "number": "around 1% of AI-adopting employers",
+   "primary": {
+    "label": "People Matters, AI-led layoffs remain limited, but the career ladder is under pressure (2026-12-01)",
+    "url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699",
+    "date": "2026-12-01",
+    "quote": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount."
+   },
+   "others": [
+    {
+     "label": "Emergent, OECD: only 9% of AI firms cutting staff cite AI (2026-12-01)",
+     "url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai",
+     "date": "2026-12-01",
+     "quote": "39% of AI adopters reported headcount growth, versus 11% reporting reductions."
+    },
+    {
+     "label": "Emergent, OECD: only 9% of AI firms cutting staff cite AI (2026-12-01)",
+     "url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai",
+     "date": "2026-12-01",
+     "quote": "Yet just 8% know of AI-related job losses in their own organisation over the past year."
+    }
+   ],
+   "why_now": "OECD report 'The Employment Impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers', released 1 December 2026.",
+   "under_the_hood": "Firms use AI to change tasks inside jobs far more often than to remove the jobs.",
+   "creator_side": null,
+   "bucket_hint": "economics",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "Twice as many workers fear losing their job to AI as know of a single AI job loss at their own firm.",
+   "trend": {
+    "lane": "behaviour",
+    "line": "Fear of AI job losses is running well ahead of measured AI-driven cuts.",
+    "source_url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai",
+    "date": "2026-12-01"
+   },
+   "caveats": "OECD's own pages (oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en) returned 403 to the fetcher; quotes are from outlets reporting it. Country count is reported as 13 (some coverage says 14, Japan via a separate survey). The 1.7% figure is a different measure (cuts hitting early-career staff harder); do not mix it with the ~1%. Fieldwork dates not confirmed. People Matters page date taken from the report's release date."
+  }
+ ]
+}

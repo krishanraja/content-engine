@@ -1,0 +1,48 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do more Americans now say AI is bad for humanity, with only 15% seeing a positive effect on the economy?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the share saying AI is bad for humanity rise from 47% to 52%?",
+      "answer": "The rise sits in one party. Democrats who agree went from 49% to 60%, while Republicans went from 49% to 47%. In August 2025 both parties stood level; now they are 13 points apart.",
+      "evidence": [
+        {"url": "https://bdnews24.com/technology/wmcc2v1lwm", "domain": "bdnews24.com", "date": "2026-12-09", "quote": "The poll also found that Americans' views on the technology were becoming more partisan, with 60 percent of Democrats seeing AI as bad for humanity, compared with 47 percent of Republicans. In the August 2025 poll, the same share of Democrats and Republicans -- 49 percent -- agreed with the statement."},
+        {"url": "https://techstrong.ai/articles/americans-sour-on-ai-nvidia-ceo-jensen-huang-amid-security-scrutiny-outages-polls/", "domain": "techstrong.ai", "date": "2026-12-09", "quote": "Today, 60% of Democrats view AI as harmful to humanity, compared with 47% of Republicans. In August 2025, an equal 49% share of both parties held that view."},
+        {"url": "https://www.aichatdaily.com/ai-news/ipsos-poll-finds-americans-sour-jensen-huang-ai", "domain": "aichatdaily.com", "date": "2026-12-09", "quote": "60% of Democrats and 47% of Republicans said AI is bad for humanity; in August 2025, both groups stood at 49%."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The Republican move (49% to 47%) is within the stated margin of error of about 2 percentage points, and party subgroups carry wider margins than the whole sample; no source gives subgroup margins. The Ipsos topline itself was not available to read (Reuters page returned 401, no source links the Ipsos release)."},
+      "mechanism_type": "poll composition: a shift in one partisan subgroup moving the national figure",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Democrats move so much more than Republicans?",
+      "answer": "The sources place the split beside a split at the top: Trump boosting AI and praising Huang, Democrats pledging tighter scrutiny as they take Congress. A think-tank head says AI has become political. No source shows voters following their leaders; the link is placed side by side, never measured.",
+      "evidence": [
+        {"url": "https://bdnews24.com/technology/wmcc2v1lwm", "domain": "bdnews24.com", "date": "2026-12-09", "quote": "The parties' leaders' views of AI are also diverging. Trump has emerged as a major booster of artificial intelligence and has advocated rebranding it as \"super intelligence\", while congressional Democrats have pledged tighter scrutiny when they assume control of both chambers next month."},
+        {"url": "https://techstrong.ai/articles/americans-sour-on-ai-nvidia-ceo-jensen-huang-amid-security-scrutiny-outages-polls/", "domain": "techstrong.ai", "date": "2026-12-09", "quote": "Political leaders in Washington are similarly divided. Trump has emerged as a prominent booster of the technology, advocating to rebrand it as “super intelligence.”"},
+        {"url": "https://www.aichatdaily.com/ai-news/ipsos-poll-finds-americans-sour-jensen-huang-ai", "domain": "aichatdaily.com", "date": "2026-12-09", "quote": "Views on AI are splitting along party lines. 60% of Democrats and 47% of Republicans said AI is bad for humanity; in August 2025, both groups stood at 49%.“It's become political in a way that it wasn't before. And I think that's unfortunate.”"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The same reports name a cause that is not partisan: November outages to transport and banking systems, with 58% thinking AI probably played a role, which cybersecurity experts tie to organisations patching vulnerabilities found with AI help. Concern about AI companions also crosses parties (36% of Democrats, 32% of Republicans very concerned). The quoted think tank, ITIF, received funding from major tech companies. Searched: the four readable pages."},
+      "mechanism_type": "political cue: party leaders taking opposite public positions on a technology",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why have the two parties' leaders split over AI?",
+      "answer": "None of the pages say. They report the positions (Trump promoting AI and backing Huang; Warren calling the Huang inquiry \"the start of our work\") but not the reasons behind them. Reasons for a politician's stance would be motive, which these reports do not document.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {"text": "none found; scope: the four readable pages (devdiscourse, techstrong, aichatdaily, bdnews24). Reuters and La Voce di New York pages were unreadable."},
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The headline rise from 47% to 52% comes almost entirely from Democrats, who moved 11 points while Republicans stayed level within the margin of error. Reporters set this beside party leaders taking opposite sides on AI and beside November outages most people link to AI, but the poll as reported measures neither as a cause.",
+    "open_question": "If the national mood on AI moved mainly in one party, is the poll measuring a judgement of the technology or a judgement of who is championing it?"
+  }
+}

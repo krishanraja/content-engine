@@ -1,0 +1,224 @@
+Google launches workplace AI agent that gets its own email address
+
+ Skip to content
+
+ Toggle Navigation
+
+ News
+
+ Events
+
+ TNW Conference
+
+ All Events
+
+ Newsletters
+
+ Advertise with us
+
+Jobs
+
+Contact
+
+ News
+
+ News
+ News
+ News
+
+ Latest
+
+ Deep tech
+
+ Sustainability
+
+ Ecosystems
+
+ Data and security
+
+ Fintech and ecommerce
+
+ Future of work
+
+ More
+
+ Startups and technology
+
+ Investors and funding
+
+ Government and policy
+
+ Corporates and innovation
+
+This article was published on October 8, 2026 GMT
+
+ Artificial Intelligence
+
+Google launches workplace AI agent that gets its own email address
+
+The Gemini agent announced on Thursday creates coworker agents that hold their own Workspace account, calendar and Drive, act under their own identity rather than an employee's, and have every action written to an audit trail attributed to the agent instead of a person
+
+October 8, 2026 - 4:00 pm GMT
+
+ Add as a preferred source
+ Read more TNW news
+
+ Credit: Google
+
+Google’s new Gemini agent gives each coworker agent its own Workspace account, email address, calendar and entry in the company directory, and runs work for days after the laptop closes. Every action is logged to the agent rather than to a person, which is the part European regulators have spent the year asking about.
+
+Google is giving AI agents their own email addresses. The Gemini agent it announced on Thursday creates coworker agents that hold a Workspace account, a calendar, a Drive and an entry in the company directory. They act under their own identity rather than the employee’s.
+
+Each gets a cryptographically attested identity, stamped into its logs and into any virtual machine it starts, Google Cloud chief executive Thomas Kurian wrote in the announcement. Administrators approve role-based permissions. All traffic passes through what Google calls an AI network firewall.
+
+The agent works inline in Gmail, Drive, Docs, Sheets, Slides, Chat and Calendar, and also in Microsoft 365 and Slack. Work that takes hours or days keeps running after the laptop closes. It routes jobs across Google’s own models and Anthropic’s Claude.
+
+One line in the governance section matters more than the rest.
+
+Every action is written to an audit trail attributed to the agent, not a person. Google launched Gemini Enterprise in April as a product line that built and ran agents, and this is the first time it has given one a staff pass.
+
+Britain’s regulator was asking who answers for them that morning.
+
+Hours earlier the Information Commissioner’s Office had named Google among ten developers it secured data protection changes from, and opened a call for evidence on agent risks, with responses due on 20 November. The fact agents act with autonomy “is not an excuse for poor compliance“, its director of technology regulation Richard Nevinson said.
+
+Companies already cannot count the agents they have.
+
+NeuralTrust in Barcelona raised EUR 17.2M in June to map agent sprawl inside large organisations, and says about 1.2% of the interactions it inspects daily are malicious. Gartner expects 40% of enterprises to pull autonomous agents back by 2027 over governance gaps.
+
+Google’s answer is to make them findable.
+
+Its post names Deutsche Telekom as a European data sovereignty customer, though it gives no regions, no pricing and no general availability date. The Commission’s proposed Cloud and AI Development Act would put sensitive public workloads behind EU ownership requirements that Google Cloud cannot currently meet.
+
+There is one thing the post does not cover.
+
+It explains at length how an administrator grants an agent its permissions, maps its identity through OAuth into external systems and caps its spending. It does not say how you take any of it away.
+
+ Story by
+
+ Ana Maria Constantin
+
+ With expertise in digital marketing, product management, and branding &amp; identity, Ana Maria Constantin develops strategies that resonate (show all)
+
+ With expertise in digital marketing, product management, and branding & identity, Ana Maria Constantin develops strategies that resonate with our target audience in the software/SaaS industry. Collaboration and teamwork are paramount to her, as she loves empowering her colleagues to achieve outstanding results and unlock their full potential.
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Also tagged with
+
+ Google
+
+ Google
+
+Published October 8, 2026 - 4:00 pm UTC
+ Back to top
+
+Get more TNW on Google
+
+ Add as a preferred source
+ Read more TNW news
+
+ Follow on Google
+ @thenextweb
+
+ Story by a
+ Ana Maria Constantin
+
+Popular articles
+
+ 1
+
+Magnific passes $300M ARR and may raise outside money next year
+
+ 2
+
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+
+ 3
+
+Everful raises $48.5M for AI agents that source products from factories
+
+ 4
+
+Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+
+ 5
+
+The Apple executive behind the iPhone’s Camera app has left
+
+ Get the TNW newsletter
+
+ ✕ Close
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Related Articles
+
+ artificial-intelligence
+
+ Magnific passes $300M ARR and may raise outside money next year
+
+ microsoft
+
+ Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+
+ artificial-intelligence
+
+ Everful raises $48.5M for AI agents that source products from factories
+
+ microsoft
+
+ Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+
+ apple
+
+ The Apple executive behind the iPhone’s Camera app has left
+
+The heart of tech
+
+More TNW
+
+Media
+
+Events
+
+Newsletters
+
+About TNW
+
+Advertise with us
+
+Terms & Conditions
+
+Cookie Statement
+
+Privacy Statement
+
+Consent Preferences
+
+A Tekpon Company
+
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

@@ -1,0 +1,239 @@
+Enterprise AI Adoption: 35% Remain in Pilot Phase
+Skip to content
+Techedge AI | Latest AI & Technology News Today
+Latest AI & technology news, trends and insights
+Menu
+Home
+AI COMPASS
+ARTIFICIAL INTELLIGENCE
+AI ASSISTANT
+AI AUTOMATION
+AI CLOUD
+AI COMMUNICATION
+AI COMPASS
+AI CORE TECHNOLOGIES
+AI IN BUSINESS
+AI IN COMMERCE
+AI IN FINANCE
+AI IN MARKETING
+AI INNOVATION
+ETHICAL AI
+EDGE AI
+ENTERPRISE AI
+GENERATIVE AI
+VIRTUAL AI
+DATA AND ANALYTICS
+ANALYTICS
+CONSUMER INTELLIGENCE
+DATA INTELLIGENCE
+DECISION INTELLIGENCE
+MACHINE LEARNING
+DEEP LEARNING
+NATURAL LANGUAGE PROCESSING
+COMPUTATIONAL SCIENCE
+COMPUTER VISION
+LARGE LANGUAGE MODELS
+TECHNOLOGY AND DEVELOPMENT
+APP DEVELOPMENT
+AUGMENTED REALITY (AR)
+VIRTUAL REALITY (VR)
+MIXED REALITY (MR)
+BLOCKCHAIN
+DIGITAL EXPERIENCE
+DIGITAL TRANSFORMATION
+EDGE COMPUTING
+IoT (INTERNET OF THINGS)
+SECURITY AND RISK MANAGEMENT
+CYBERSECURITY
+DATA SECURITY
+REPUTATION MANAGEMENT
+BUSINESS INTELLIGENCE AND OPERATIONS
+LEARNING AND DEVELOPMENT
+DECISION MAKING
+INSIGHTS AND REPORTS
+INSIGHTS
+REPORTS
+EVENT INTELLIGENCE
+NEWS
+FEATURED ARTICLES
+VIDEO PODCAST
+EDGE PULSE
+GUEST COLUMN
+PRESS RELEASE
+RESOURCES
+INTERVIEWS
+EVENT SNIPPETS
+Contact Us
+Search for:
+Techedge AI | Latest AI & Technology News Today
+Latest AI & technology news, trends and insights
+Search for:
+Menu
+Home
+AI COMPASS
+ARTIFICIAL INTELLIGENCE
+AI ASSISTANT
+AI AUTOMATION
+AI CLOUD
+AI COMMUNICATION
+AI COMPASS
+AI CORE TECHNOLOGIES
+AI IN BUSINESS
+AI IN COMMERCE
+AI IN FINANCE
+AI IN MARKETING
+AI INNOVATION
+ETHICAL AI
+EDGE AI
+ENTERPRISE AI
+GENERATIVE AI
+VIRTUAL AI
+DATA AND ANALYTICS
+ANALYTICS
+CONSUMER INTELLIGENCE
+DATA INTELLIGENCE
+DECISION INTELLIGENCE
+MACHINE LEARNING
+DEEP LEARNING
+NATURAL LANGUAGE PROCESSING
+COMPUTATIONAL SCIENCE
+COMPUTER VISION
+LARGE LANGUAGE MODELS
+TECHNOLOGY AND DEVELOPMENT
+APP DEVELOPMENT
+AUGMENTED REALITY (AR)
+VIRTUAL REALITY (VR)
+MIXED REALITY (MR)
+BLOCKCHAIN
+DIGITAL EXPERIENCE
+DIGITAL TRANSFORMATION
+EDGE COMPUTING
+IoT (INTERNET OF THINGS)
+SECURITY AND RISK MANAGEMENT
+CYBERSECURITY
+DATA SECURITY
+REPUTATION MANAGEMENT
+BUSINESS INTELLIGENCE AND OPERATIONS
+LEARNING AND DEVELOPMENT
+DECISION MAKING
+INSIGHTS AND REPORTS
+INSIGHTS
+REPORTS
+EVENT INTELLIGENCE
+NEWS
+FEATURED ARTICLES
+VIDEO PODCAST
+EDGE PULSE
+GUEST COLUMN
+PRESS RELEASE
+RESOURCES
+INTERVIEWS
+EVENT SNIPPETS
+Contact Us
+Headlines
+What remediating 1,000+ novel vulnerabilities taught us about the era of AI-driven threats
+December 12, 2026  December 12, 2026
+Fake WatchGuard VPN Site Steals Business Credentials
+December 12, 2026  December 12, 2026
+Beyond AI Adoption: 6 Enterprise AI Predictions Set to Shape 2027
+December 11, 2026  December 11, 2026
+Ascertain Raises $24M to Expand Healthcare Agentic AI
+December 11, 2026  December 11, 2026
+Solid Launches AI Modeling Agent for Enterprise AI Context
+December 11, 2026  December 11, 2026
+Infinitus Launches AI Chat Agents for Healthcare Engagement
+December 11, 2026  December 11, 2026
+DeepL and TaskUs Bring Voice AI to Global Customer Service
+December 11, 2026  December 11, 2026
+Huawei Upgrades Stellar AI Network for Agentic AI Era
+December 11, 2026  December 11, 2026
+LogicGate Wins Gold for Agentic GRC Platform Innovation
+December 11, 2026  December 11, 2026
+Quantiphi Earns Frost & Sullivan Agentic AI Recognition
+December 11, 2026  December 11, 2026
+Press Release
+Gartner Says 35% of Organizations Remain Locked in the AI Pilot Phase
+TechEdge AI      December 10, 2026  December 10, 2026     0   4 mins
+Enterprise AI Adoption: 35% Remain in Pilot Phase
+LAS VEGAS, Nev., December 9, 2026 — Thirty-five percent of organizations restrict AI to a few specific production areas, proving they remain locked in the pilot phase, according to a survey by Gartner, Inc., a business and technology insights company.
+A Gartner survey of 298 senior technology leaders responsible for infrastructure and operations (I&O) and AI strategy conducted from June through August of 2026 found that while organizations continue to invest heavily in AI initiatives and agentic systems, many struggle to scale deployments beyond narrowly defined use cases.
+“Many firms believe they have an AI problem when they actually have an operating model problem,” said Mark Margevicius, VP Analyst at Gartner. “The technology is advancing quickly, but many of the management structures surrounding it haven’t changed. Companies are trying to scale autonomous systems using processes originally designed for people.”
+“Most organizations have already proven AI can generate value somewhere in the business,” said Margevicius. “The next challenge is figuring out how to make that value repeatable, scalable and sustainable across the enterprise.”
+Gartner recommends that heads of I&O take three actions to accelerate AI adoption and move beyond the pilot phase: Establish governance for autonomous systems, shift focus from ROI metrics to value metrics and redesign operating models for the agentic era.
+Establish Governance for Autonomous Systems
+Many organizations continue to apply governance frameworks designed for human-driven decision making to autonomous systems. However, agentic AI can make decisions, initiate actions and execute workflows at a speed and scale that traditional oversight models were not designed to support.
+“Enterprises need governance models capable of operating at machine speed,” said Margevicius. “Without clear decision rights and accountability, enterprises risk creating bottlenecks that limit both the scale and value of AI deployments.”
+Organizations should establish governance mechanisms that define how agentic systems make decisions, when human intervention is required and how accountability is maintained across increasingly autonomous environments.
+Shift Focus from ROI Metrics to Value Metrics
+Thirty-one percent of I&O leaders cited the inability to demonstrate clear, measurable business value or ROI as the primary barrier to scaling AI adoption.
+While many leaders continue to evaluate AI investments through traditional return-on-investment frameworks, Gartner believes those approaches often fail to capture the broader operational impact of autonomous systems.
+“Every AI discussion eventually gets to ROI,” said Margevicius. “That is important, but some of the biggest benefits show up in areas like decision speed, resilience and adaptability. Those outcomes don’t always fit neatly into traditional measurement models.”
+As AI becomes more deeply embedded within I&O, leaders must broaden how success is measured and communicated across the enterprise.
+Redesign Operating Models for the Agentic Era
+Gartner research indicates that many organizations are attempting to scale AI using operating models originally designed for manual workflows and human coordination. As a result, AI deployments frequently remain confined to narrow production silos rather than delivering enterprise-wide transformation.
+“Attempting to scale agentic AI using traditional operating models restricts capabilities to specific production areas,” said Margevicius. “Organizations that successfully scale AI will redesign how work is coordinated, governed and executed across teams, systems and autonomous agents.”
+Gartner predicts that by 2029, 70% of enterprises will deploy agentic AI as part of IT infrastructure operations, up from less than 5% in 2025. As adoption accelerates, companies that modernize operating models will be better positioned to realize business value at scale.
+Gartner is the World Authority on AI
+Gartner is the indispensable partner to C-Level executives and technology providers as they implement AI strategies to achieve their mission-critical priorities. The independence and objectivity of Gartner insights provide clients with the confidence to make informed decisions and unlock the full potential of AI. Clients across the C-Level are using Gartner’s proprietary AskGartner AI tool to determine how to leverage AI in their business. With more than 2,500 business and technology experts, 6,000 written insights, as well as more than 4,000 AI use cases and case studies, Gartner is the world authority on AI. More information can be found  here .
+About Gartner for Infrastructure & IT Operations Leaders
+Gartner for Infrastructure & IT Operations Leaders helps heads of I&O reinvent how they deliver value for the business. Additional information is available at https://www.gartner.com/en/infrastructure-and-it-operations-leaders.
+Follow news and updates from Gartner for Infrastructure & IT Operations Leaders on X and LinkedIn. Visit the Gartner Newsroom for more information and insights.
+About Gartner
+Gartner (NYSE: IT) delivers actionable, objective business and technology insights that drive smarter decisions and stronger performance on an organization’s mission-critical priorities.
+Explore how innovative AI technologies and intelligent automation solutions are helping organizations accelerate digital transformation and operational efficiency.
+Written by
+TechEdge AI
+Techedge AI is a niche publication dedicated to keeping its audience at the forefront of the rapidly evolving AI technology landscape. With a sharp focus on emerging trends, groundbreaking innovations, and expert insights, we cover everything from C-suite interviews and industry news to in-depth articles, podcasts, press releases, and guest posts. Join us as we explore the AI technologies shaping tomorrow's world.
+View all posts by TechEdge AI					→
+Post navigation
+Previous:   Cloudflare and Nebius Partner to Simplify and Secure AI Production for Enterprises
+Next:     Workato Bolsters APAC Leadership Team to Support Regional Growth
+Related Articles
+Riverbed Advances Enterprise Cybersecurity Resilience
+Riverbed Makes Cybersecurity More Effective With Intelligent Observability
+TechEdge AI      December 11, 2026  December 11, 2026                                                 0
+Warehouse Automation Boosts Maersk Throughput by 25%
+Maersk Australia Boosts Daily Order Throughput by 25% with Zebra Technologies
+TechEdge AI      December 11, 2026  December 11, 2026                                                 0
+Workato APAC Leadership Expands for Regional Growth
+Workato Bolsters APAC Leadership Team to Support Regional Growth
+TechEdge AI      December 10, 2026  December 10, 2026                                                 0
+Enterprise AI Infrastructure: Cloudflare and Nebius
+Cloudflare and Nebius Partner to Simplify and Secure AI Production for Enterprises
+TechEdge AI      December 10, 2026  December 11, 2026                                                 0
+Resources
+IBM + AWS: Agentic approach to application migration and modernization
+Engineering at Scale
+Private Cloud Outlook 2026: The AI Tipping Point
+A Proven Modern Virtualization Technical Stack with Red Hat OpenShift Virtualization
+Rethinking Enterprise Virtualization with HPE Morpheus VM Essentials | HPE White Paper
+❮
+❯
+Our Publications
+Discover fresh perspectives, industry trends, and
+the latest tech stories from across our publications.
+An online publication covering AI trends, revolutionary technologies, C-suite insights, industry news, expert opinions, and more.
+Quick Links
+HOME
+FEATURED ARTICLES
+CONTACT US
+VIDEO PODCAST
+GUEST COLUMN
+INTERVIEWS
+Newsletter
+Sign up our newsletter to get
+latest insights and updates
+Subscribe
+© 2026 TechEdgeAI. All rights reserved.
+LinkedIn
+Facebook
+YouTube
+Instagram
+Grow Your
+Brand Visibility
+Looking to publish a press release, guest article, interview or podcast? Connect with us.
+Request proposal
+Subscribe
+Latest AI Breakthrough, Exclusive Interviews, Event Coverage, and Articles. Everything You Need to Stay Ahead in AI.
+Newsletter Signup
+Subscribe Now

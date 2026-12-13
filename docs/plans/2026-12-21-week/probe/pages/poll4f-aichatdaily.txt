@@ -1,0 +1,118 @@
+Ipsos poll finds Americans sour on Jensen Huang as AI skepticism grows — AI Chat Daily
+Skip to main content
+Live--:--:-- PT·
+Samsung weighs $226 million investment in AI chip designer Rebellions·Britannica sues Anthropic and asks court to destroy Claude models trained on its articles·Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·Samsung weighs $226 million investment in AI chip designer Rebellions·Britannica sues Anthropic and asks court to destroy Claude models trained on its articles·Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·
+AI CHAT/DailyNewsBusinessToolsCareersSecurityToolsGuides
+Sunday, December 13, 2026SubscribeMenuHome/News/Ipsos poll finds Americans sour on Jensen Huang as AI skepticism growsMain content
+News
+Ipsos poll finds Americans sour on Jensen Huang as AI skepticism grows
+46% view the Nvidia CEO unfavorably and 52% now say AI is bad for humanity, with Democrats and Republicans drifting apart on the question.
+Jaeden Schafer
+Editor in Chief · 
+Dec 9, 2026 · 12:07 PM UTC · 4 min read
+A new Ipsos poll finds 46% of Americans view Nvidia CEO Jensen Huang unfavorably, against 16% who view him favorably, with the rest saying they had not heard of him or not answering. The same survey found 52% of US adults now agree that AI is bad for humanity, up from 47% in August 2025.
+Ipsos surveyed 4,136 US adults online between December 2 and December 7, with a margin of error of about 2 percentage points. On the humanity question, 31% disagreed and the remainder were unsure or did not answer.
+Views on AI are splitting along party lines. 60% of Democrats and 47% of Republicans said AI is bad for humanity; in August 2025, both groups stood at 49%.“It's become political in a way that it wasn't before. And I think that's unfortunate.”
+— Daniel Castro, Head of the Information Technology & Innovation Foundation
+Key facts
+0146% of Americans view Nvidia CEO Jensen Huang unfavorably; 16% view him favorably.
+0252% agree AI is bad for humanity, up from 47% in August 2025; 31% disagree.
+0360% of Democrats and 47% of Republicans call AI bad for humanity, versus 49% each in August 2025.
+04Ipsos polled 4,136 US adults online from Dec. 2 to Dec. 7, with a margin of error of about 2 points.
+05Huang is due before the House Intelligence Committee on Thursday, Dec. 10.
+Few respondents credit AI with a positive effect so far. 15% said AI has had a positive impact on the US economy, and 13% said the same about society.
+58% of respondents said they think AI probably played a role in recent tech outages that disrupted email and flights. On AI companions, 36% of Democrats and 32% of Republicans said they are very concerned about people replacing in-person relationships with AI.
+Get the daily AI briefing.
+Five minutes. Every weekday. Free.
+Email addressGet the briefing
+The party leaders are moving in different directions. President Trump promotes AI and has praised Huang, while congressional Democrats plan tighter scrutiny once they take control of both chambers next month.
+Sen. Elizabeth Warren (D-Mass.), who is set to chair the committee that oversees US export-control laws, said at a December 3 hearing with Huang that lawmakers' efforts were the start of their work to gather more information. Senators at that hearing accused Huang of jeopardizing national security.
+Huang is scheduled to appear before the House Intelligence Committee on Thursday, December 10.
+Related · from this week
+Warren says Nvidia CEO Jensen Huang lied to Congress, pushes DOJ referral
+Jaeden Schafer · 4 min read →
+ShareCopy linkXLinkedInEmail
+AI Box
+Every AI model. One chat.
+The latest models from ChatGPT, Claude, Gemini, Sora, ElevenLabs — 80+ models in a single chat. Compare answers side by side. Pick the best one every time.
+ChatGPT, Claude, Gemini, Grok, DeepSeek — in one chat
+Generate images & video with Sora, Veo, Ideogram
+Compare any two models side by side
+From $8.99/mo · 80+ models, all included
+Try AI Box→aibox.ai
+Trusted by 3,000+ teams
+Read next in News
+Security
+Warren says Nvidia CEO Jensen Huang lied to Congress, pushes DOJ referral
+Jaeden Schafer · 4 min read
+News
+Nvidia's Microduck robots hit 20,000 preorders after Jensen Huang's GTC Berlin demo
+Jaeden Schafer · 3 min read
+News
+Nvidia commissions DGX GB300 supercomputer at Naval Postgraduate School
+Jaeden Schafer · 5 min read
+Related topics
+Jensen Huang
+Nvidia
+Ipsos
+Elizabeth Warren
+Got a tip?
+Working on something we should cover, or seeing a story we missed? Send leads, documents, or feedback to hello@aichatdaily.com. For sensitive tips, see our secure tips page for Signal and PGP options.
+Spotted an error? Email hello@aichatdaily.com with the URL and the issue, or read our full corrections policy.
+Jaeden Schafer↗
+Jaeden Schafer is the founder of AI Chat Daily and host of the AI Chat podcast — the daily AI news show on Apple Podcasts and Spotify.
+AI Box Daily briefingFree · Daily · No fluff
+Stay ahead of everyone in AI.
+The tightly edited AI news email engineers, founders, and investors actually open. One email. Every weekday. Five minutes to finish.
+Loved by 10,000+ AI professionals
+Email addressGet the briefing
+Free forever. Unsubscribe with one click.
+The briefing read inside teams at
+Keep reading
+More from News
+Security
+Warren says Nvidia CEO Jensen Huang lied to Congress, pushes DOJ referral
+Huang testified under oath that he believed Megaspeed had not diverted Nvidia chips to China and that his past public statements were truthful.
+Jaeden Schafer·
+Dec 4·4 min read
+News
+Nvidia's Microduck robots hit 20,000 preorders after Jensen Huang's GTC Berlin demo
+The open-source waddling robots from Hugging Face's Pollen Robotics unit are set to ship in time for Christmas.
+Jaeden Schafer·
+Oct 24·3 min read
+News
+Nvidia commissions DGX GB300 supercomputer at Naval Postgraduate School
+Jensen Huang switched on the system in Monterey for 1,500 students and 600 faculty running weather, cyber, and disaster models.
+Jaeden Schafer·
+Jul 23·5 min read
+AI CHAT/Daily
+Daily AI news and analysis.
+Coverage−
+News
+Business
+Tools
+Models
+Careers
+Security
+Faith
+Analysis
+Reviews & Listen−
+Tool reviews
+Pillar guides
+AI Chat podcast
+AI Chat Daily newsletter
+Company−
+About us
+Contact
+Send a tip
+Advertise & sponsor
+Press kit
+Podcast Studio (hosting)
+Ethics & Legal−
+Editorial standards
+Corrections policy
+Privacy
+Terms of use
+Accessibility
+© 2026 AI Chat Daily. All rights reserved.·Sitemap·Newsletter
+LightDark
