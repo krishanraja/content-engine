@@ -1,0 +1,23 @@
+off-tue-zapierzaps | headline: Zapier, the automation company, now lets your chatbot build office automations, free accounts too. | what you see: A chatbot drawing a flowchart of the office's apps, and the flowchart running by itself.
+off-tue-copilotsolo | headline: Microsoft, the software company, now sells Copilot without Microsoft 365, at $18 a seat until 31 December. | what you see: A software box with the Office apps missing from it, and a Google calendar tucked inside.
+off-tue-notionnotes | headline: Notion, the software company, now takes your meeting notes and writes the action list, on any call. | what you see: A meeting grid on a laptop, and a notebook filling itself with an action list.
+off-tue-quickbooksclaude | headline: Intuit, the firm behind QuickBooks, now does your bookkeeping inside Claude, and asks before every entry. | what you see: A shoebox of receipts turning into a tidy ledger in a chat window.
+off-tue-aaprompt | headline: American Airlines answered a broken-seat complaint with the AI prompt still attached. | what you see: The airline's apology email, its first lines still telling the AI how sorry to sound.
+off-tue-tplcatcash | clip: A cat sits at a table carefully counting a stack of banknotes. | caption: The AI supplier the morning your launch discount ends
+off-tue-tpltheatre | clip: A packed theatre audience leaps to its feet, cheering wildly. | caption: The board when the AI pilot finally sends one email on its own
+off-tue-tplmcmahon | clip: A man in a suit stands in a wrestling ring with tears streaming down his face. | caption: The finance director reading the AI invoice line called thinking tokens
+off-tue-tplkudus | clip: A footballer scores with an overhead kick, then sits down on a plastic stool by the corner flag. | caption: The AI agent after completing one task and logging it as a full day
+off-thu-canvacora | headline: Canva, the design platform, has a new assistant, Cora, that builds a deck or a website from one prompt. | what you see: A blank whiteboard on one side and a finished, editable deck on the other.
+off-thu-museconnect | headline: Meta's free Muse agent for small businesses now plugs into HubSpot, Xero, Zendesk and Gusto. | what you see: A small shop's tablet with its ads, its accounts and its complaints inbox side by side.
+off-thu-sfchat | headline: Salesforce, the software company, lets sales teams update a deal by talking to ChatGPT. | what you see: A salesperson in a car park, talking to a phone, and the deal record updating itself.
+off-thu-rotas | headline: An AI rota company says it saves hospitals about £250,000 a specialty each year. | what you see: A staff-room wall rota covered in crossings-out, next to a neat one.
+off-thu-anythingshut | headline: Anything spent $2 million on its name, then shut its AI app builder a year later. | what you see: A $2 million web address, an app builder switching off, and a polite note pointing users to a rival.
+off-thu-tplcatzone | clip: A black cat stares blankly into space, eyes unfocused. | caption: Staff on prompt 198 of the 200 the firm says they must send this month
+off-thu-tplmeatloaf | clip: A game show contestant confidently calls out a completely wrong answer at the puzzle board. | caption: The AI research agent giving the board its market size
+off-thu-tpltree | clip: A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop. | caption: The two-week AI pilot carrying the whole 2027 plan
+off-thu-tpldachshund | clip: A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur. | caption: The team searching for the AI savings while still checking every answer by hand
+off-sat-goodnews | headline: A plumber, a melon farm, a start-up and a 16-year-old: AI paid off. | what you see: A start-up's sales dashboard, a plumber's phone at 9pm, a melon farm and a teenager's laptop.
+off-sat-shopfloor | headline: Four companies whose AI made their customers' day easier. | what you see: A phone chat window, a SharkNinja product page, a Chipotle kitchen and a WHOOP strap.
+off-sat-creatorsdoors | headline: Roblox players, a car advertiser, musicians and a ballet audience: four AI wins. | what you see: A Roblox game world, a car advert in many sizes, a musician's studio and the Swan Lake stage.
+off-sat-deskwork | headline: Four kinds of desk work AI made lighter this month. | what you see: A contract with highlights, a training workshop, a small firm's office and a dental front desk.
+off-sat-fieldwork | headline: Three jobs AI helped on the court, the ward and the design floor. | what you see: A tennis line, a nurse with a tablet and a car design on screen.

@@ -1,0 +1,101 @@
+Hut 8 signs $7.2B, 18-year AI data centre lease with an unnamed frontier AI lab and will build it in-house | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo Demo
+News › Hut 8 signs $7.2B, 18-year AI data centre lease with an unna…
+Milestone Dec 1, 2026, 14:46 UTC
+Hut 8 signs $7.2B, 18-year AI data centre lease with an unnamed frontier AI lab and will build it in-house
+What's the deal? Hut 8 has signed an 18-year, $7.2 billion triple-net lease with an unnamed developer of frontier AI models. The company expects the lease to contribute an average of about $400 million a year in net operating income over the base term, which includes a 3% annual rent escalator. Two optional 10-year renewals could lift the contract's total value to about $21.3 billion.
+First in-house build: The site runs on about 200 MW of utility capacity that is already energized and interconnected, and for the first time a Hut 8 affiliate will build the AI data centre itself rather than hire a general contractor, targeting completion in Q2 2027. Hut 8 said it does not expect to issue equity for the project and plans to fund it from parent-level liquidity or project-level cash flows. Shares rose more than 12% in early trading on the news, according to The Block.
+Why it matters: The deal lifts the base-term value of Hut 8's contracted AI leases by 26% to about $35.4 billion, with expected average annual NOI of about $2.2 billion across roughly 1,530 MW of capacity. It is another sign of how former bitcoin miners are turning powered sites into AI infrastructure, and of how much AI labs will pay for power that is available now.
+Sources: Hut 8 press release
+The Block
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Hut8 Signal 94 →
+Go deeper
+Terrestrial compute: the AI build-out
+The physical, ground-based AI-compute stack — neoclouds, hyperscalers and sovereign clouds; GPU brokers and t…
+AI Bottlenecks
+The AI capital cycle is defined by moving bottlenecks: GPUs first, then power, memory, networking and cooling…
+The (New) Neocloud Landscape
+A landscape of the new wave of 'neocloud' companies reshaping AI compute — from GPU-renting providers and pow…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies Export CSV ↓
+just founded · AI agents
+Founded Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week Set alert ⚡
+climate tech · Series B+
+Stage B+ Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies Export CSV ↓
+More top stories
+1h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+Yesterday
+Avere lands $820M to back once-weekly oral psoriasis drug
+Yesterday
+OpenAI opens Shanghai unit to build AI hardware supply chain
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy .
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

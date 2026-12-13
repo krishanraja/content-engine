@@ -1,0 +1,63 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do executives say AI makes frontline jobs easier while most Gen Z frontline workers say it makes theirs harder?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do frontline workers say AI makes their jobs harder?",
+      "answer": "Because in their telling it adds work instead of removing it: the most common complaints were checking or fixing what the AI produced, pressure to work faster or do more, and extra steps added to existing tasks. Many say it raised their workload and burned them out.",
+      "evidence": [
+        {"url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300", "domain": "hcamag.com", "date": "2026-12-08", "quote": "The most common were checking or fixing AI-generated work (31%), pressure to work faster or do more (27%)"},
+        {"url": "https://www.hcamag.com/nz/news/general/executives-say-ai-is-helping-frontline-workers-the-workers-disagree/600197", "domain": "hcamag.com", "date": "2026-12-08", "quote": "Employees described spending more time navigating extra steps, correcting AI-generated output and trying to keep up"},
+        {"url": "https://letsdatascience.com/news/ukg-survey-58-of-gen-z-frontline-workers-plan-to-quit-over-a-e39a2d31", "domain": "letsdatascience.com", "date": "2026-12-09", "quote": "63% of Gen Z employees say AI increased their workload and burned them out, against 49% of all frontline workers"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The workers are not rejecting AI outright: about 79% said they want to use it if it solves real workplace problems, and one commentator quoted by HRD Canada read the frustration as \"a professional plea for protocol for using AI\" rather than a rejection of the technology. All figures are UKG's own vendor-commissioned survey of stated views, and the 58% is an intention to quit, not departures."},
+      "mechanism_type": "workload",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does AI add work on the frontline instead of saving it?",
+      "answer": "UKG's own product executive says companies layer AI on top of existing processes without rethinking how the work is done, and when the AI is inaccurate, workers have to go back and correct it. Almost half of frontline workers say the tools do not solve real workplace problems.",
+      "evidence": [
+        {"url": "https://www.hcamag.com/nz/news/general/executives-say-ai-is-helping-frontline-workers-the-workers-disagree/600197", "domain": "hcamag.com", "date": "2026-12-08", "quote": "a familiar problem with technology rollouts, where companies add new tools without rethinking how the work gets done."},
+        {"url": "https://www.hcamag.com/nz/news/general/executives-say-ai-is-helping-frontline-workers-the-workers-disagree/600197", "domain": "hcamag.com", "date": "2026-12-08", "quote": "because you have to go back now and correct all of the things that were wrong."},
+        {"url": "https://letsdatascience.com/news/ukg-survey-58-of-gen-z-frontline-workers-plan-to-quit-over-a-e39a2d31", "domain": "letsdatascience.com", "date": "2026-12-09", "quote": "Another 49% say their company's AI tools do not solve real workplace problems, and 43% say AI creates more problems"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The process-layering explanation comes from one person, Jay Henderson, group vice president of products at UKG, a company that sells workforce software, and appears on one site only. The survey data shows tools failing to solve problems but does not itself show that processes were left unchanged. No industry or tool breakdown is given."},
+      "mechanism_type": "process design",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do executives still believe AI is making frontline jobs easier?",
+      "answer": "Because most have not asked the people doing the work: 59% of frontline workers say their company has never asked how AI affects them, while 91% of executives believe their AI tools are clearly communicated and understood. Part of the gap may also be how the survey was built.",
+      "evidence": [
+        {"url": "https://www.hcamag.com/nz/news/general/executives-say-ai-is-helping-frontline-workers-the-workers-disagree/600197", "domain": "hcamag.com", "date": "2026-12-08", "quote": "Meanwhile, 91% of executives believe their AI tools are clearly communicated and understood."},
+        {"url": "https://letsdatascience.com/news/ukg-survey-58-of-gen-z-frontline-workers-plan-to-quit-over-a-e39a2d31", "domain": "letsdatascience.com", "date": "2026-12-09", "quote": "According to the study, 59% say their company has never asked how AI is affecting them."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The headline gap is not like for like. HRD Canada reports that \"UKG asked the two groups different questions\", and Let's Data Science notes executives came only from the US, UK and Australia while workers came from ten countries, and that the release does not give the Gen Z subsample size."},
+      "mechanism_type": "feedback loop",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do companies roll out frontline AI without asking frontline workers how it affects them?",
+      "answer": "Nothing read answers this. UKG's chief executive says businesses invest billions in AI without fully understanding the needs of the people who deliver their revenue, but that restates the gap rather than explaining why the asking does not happen.",
+      "evidence": [
+        {"url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300", "domain": "hcamag.com", "date": "2026-12-08", "quote": "The frontline drives the top line. Yet businesses are investing billions in AI without fully understanding"}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found; searched the three readable articles. Both UKG releases returned 403 and techintelpro.com did not answer."},
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "In UKG's own survey, frontline workers describe AI as extra work: fixing its output, extra steps and pressure to go faster. UKG's product executive puts that down to AI layered on unchanged processes. Most workers say nobody asked them, while nearly all executives think their tools are understood. The two groups were asked different questions in different countries, and quitting is stated intent only.",
+    "open_question": "If most companies never ask frontline staff how AI affects their work, what are executives measuring when they say it makes those jobs easier?"
+  }
+}

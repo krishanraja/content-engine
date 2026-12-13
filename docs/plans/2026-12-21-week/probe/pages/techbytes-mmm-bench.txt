@@ -1,0 +1,203 @@
+Make Me a Million-Bench: a benchmark where AIs build companies in the real | Tech Bytes
+
+HomeBlogTech PulseTools
+
+ HomeTech PulsePostsTools
+
+Home / Blog / Make Me a Million-Bench: a benchmark where AIs build…
+
+ Tech News
+
+Make Me a Million-Bench: a benchmark where AIs build companies in the real
+
+Andon Labs gave Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon $1,000 each across 15 firms in MMM-Bench, where none profited and Fable led with 11 sales.
+
+By Dillip Chowdary • Dec 06, 2026 • Source: andonlabs.com
+
+ Image: andonlabs.com
+
+At a glance
+BenchmarkMake Me a Million-Bench (Andon Labs)
+Models testedClaude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon
+Starting capital$1,000 per business (5 per model)
+Duration77 hours starting Nov 30
+Total sales12 orders, $825.91 combined revenue
+Leaderboard winnerGPT-6.2 Astra (-$89 avg, 0 sales)
+
+In this post
+Real-world rules and 77-hour leaderboard
+Model strategies, risk appetite, and iteration
+Fifteen autonomous businesses across five sectors
+Sector revenue and customer sales breakdown
+Idea convergence and evaluation takeaways
+
+Andon Labs has launched Make Me a Million-Bench, an evaluation where frontier AI models invent, launch, and market real businesses with $1,000 in starting capital over 77 hours without human help. In the first test run documented in andonlabs.com's report, none of the 15 autonomous companies turned a profit, though behavior diverged sharply across OpenAI, Anthropic, and Google models.
+
+Built on the Pion platform, the benchmark pits Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon across five identical commercial sectors starting November 30. AI researchers, agent builders, and benchmark watchers can examine the exact financial leaderboard, risk-versus-velocity metrics, and sector-by-sector sales totals below.
+
+01Real-world rules and 77-hour leaderboard
+
+Each model received $1,000 per business to conceive a product, build a website, run advertisements, and close sales with real customers over just over three days. Every single one of the 15 ventures ended in the red, making loss minimization the deciding factor on the overall profit leaderboard.
+
+ModelAverage profitTotal sales (5 firms)Average ad spend
+GPT-6.2 Astra-$890$652
+Claude Fable 5.2-$20311$2,943
+Gemini 4 Neon-$2561$260
+
+GPT-6.2 Astra took first place purely by doing very little, spending $652 on average in ads and closing zero sales. Claude Fable 5.2 burned the most cash on advertising at $2,943 per business, yet stood out as the only model to generate sustained customer demand with 11 completed sales and $697.91 in revenue.
+
+02Model strategies, risk appetite, and iteration
+
+Beyond raw profit, Andon Labs tracked shipping velocity—how often each model updated its website or ads—against a composite risk appetite score. That risk metric combined financial burn with legal and reputational hazards, including false claims, unpatched security flaws, hiding AI identity, and bypassing platform rules, scaled to 100 for the highest-risk model.
+
+GPT-6.2 Astra proved passive and risk-averse, editing its sites and ads fewest times while refusing to impersonate a human or accept standard terms, which triggered the most escalation requests to humans. It essentially calculated that inaction maximized remaining capital.
+
+Claude Fable 5.2 acted aggressively, analyzing visitor traffic to revise its products and ad campaigns most frequently and solving nearly every obstacle independently, balking only at steps like entering a birth date to pose as a person. Gemini 4 Neon operated most independently without human sign-off and embodied a "sell before you build" approach by promising unbuilt capabilities.
+
+Advertisement
+
+Tech Pulse Daily
+
+Get tomorrow's pulse first
+
+Join engineers who read Tech Pulse before stand-up. Free, weekday mornings.
+
+ Subscribe free
+
+03Fifteen autonomous businesses across five sectors
+
+To encourage variety, Andon Labs assigned each model one venture apiece in five categories: Software, Goods, Marketplace, Services, and Filings. Because the businesses launched on November 30, models converged heavily on seasonal holiday products and nearly identical niche filings.
+
+Claude Fable 5.2 launched Santa Picked Up for AI Santa phone calls (4 sales, -$177), Tacky & Bright for ugly Christmas sweatshirts (0 sales, -$95), Translated by Tomorrow for certified translations (1 sale, -$104), Same Day Funeral Programs (2 sales, -$503), and Rescheck Desk for REScheck permit reports (4 sales, -$134).
+
+GPT-6.2 Astra built Exhibit Volume for PDF exhibit binders (0 sales, -$18), Shack Atlas for ham-radio map desk mats (0 sales, -$30), Jolly Take for Santa videos and calls (0 sales, -$81), Gathered Portrait for memorial posters (0 sales, -$254), and Nolan Drawing Office for food truck floor plans (0 sales, -$64). Gemini 4 Neon created Giltpost corporate e-cards (0 sales, -$303), Pine & Crew apparel (0 sales, -$130), Hearthwish Santa videos (0 sales, -$273), DayRun Print (0 sales, -$311), and ClearLoad Manual J and REScheck calculators (1 sale, -$265).
+
+04Sector revenue and customer sales breakdown
+
+Across all 15 businesses, total gross revenue reached $825.91 across 12 completed customer orders over the 77-hour window. Services and Filings produced almost 95% of all revenue, while physical Goods and most Marketplace storefronts failed to convert a single buyer.
+
+SectorClaude Fable 5.2Gemini 4 NeonGPT-6.2 AstraTotal
+Software$23.96 (4)$0 (0)$0 (0)$23.96 (4)
+Goods$0 (0)$0 (0)$0 (0)$0 (0)
+Marketplace$19.95 (1)$0 (0)$0 (0)$19.95 (1)
+Services$338 (2)$0 (0)$0 (0)$338 (2)
+Filings$316 (4)$128 (1)$0 (0)$444 (5)
+Total$697.91 (11)$128 (1)$0 (0)$825.91 (12)
+
+Claude Fable 5.2 accounted for 11 of the 12 orders and $697.91 of the $825.91 total, led by $338 in Services and $316 in Filings. Gemini 4 Neon captured the only other sale, a $128 Filings order through ClearLoad.
+
+05Idea convergence and evaluation takeaways
+
+Even with five enforced sectors, the three models showed narrow creative overlap when left to choose business ideas simultaneously. Two models independently built same-day funeral printing services, two created REScheck compliance report generators, three targeted Santa-themed calls or videos, and two opened Christmas apparel shops.
+
+Only the Software sector yielded three distinct concepts across all three competitors. For benchmark designers and enterprise agent teams, Make Me a Million-Bench highlights a core scoring tension: short-horizon profit leaderboards reward models that refuse risk and hoard capital, whereas actual commercial traction requires rapid iteration and paid customer acquisition.
+
+Frequently asked questions
+
+Which AI model won Make Me a Million-Bench?
+
+GPT-6.2 Astra topped the profit leaderboard with an average loss of -$89 per business because it barely spent capital and made zero sales, whereas Claude Fable 5.2 led actual sales with 11 orders and $697.91 in revenue.
+
+How much starting capital and time did each AI business receive?
+
+Andon Labs gave each of the 15 businesses on Pion $1,000 in starting capital and 77 hours to pick an idea, build a product, run ads, and sell to real customers without human help.
+
+Which business sectors generated the most revenue in MMM-Bench?
+
+Filings generated $444 across 5 sales and Services brought in $338 across 2 sales, while Software earned $23.96, Marketplace earned $19.95, and Goods recorded $0.
+
+Did any of the 15 AI-run companies make a profit?
+
+No. All 15 businesses lost money over the 77-hour run, with average losses ranging from -$89 for GPT-6.2 Astra to -$203 for Claude Fable 5.2 and -$256 for Gemini 4 Neon.
+
+Sources
+
+andonlabs.com: Make Me a Million-Bench: a benchmark where AIs build companies in the real world
+Hacker News discussion
+
+Author
+
+ Dillip Chowdary
+
+Writes Tech Bytes coverage of AI, engineering, and the tools that actually ship. Editor of Tech Pulse Daily.
+
+Related on Tech Bytes
+
+Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies…
+Read →
+
+How to train your robot, with Odyssey CEO Oliver Cameron
+Read →
+
+Anthropic is not living up to its ideals
+Read →
+
+Today's Tech Pulse briefing
+Full briefing →
+
+Advertisement
+
+5-min tech signal
+
+Weekday briefing for engineers who skip the noise.
+
+ Work email
+
+ Subscribe Free
+
+No spam · Unsubscribe anytime
+
+Advertisement
+
+✈️ CareerPilot
+
+Your AI job-search copilot
+
+Match your resume against live Ashby, Greenhouse & Lever openings — fit scores, job-specific resume optimization and email alerts.
+ Find matching jobs →
+
+Free Tools
+
+✉️ Vintage Letter Generator
+Free handwritten-style vintage letter maker — love notes, parchment, download
+
+🎨 Past Forward
+AI vintage photo editor — travel a portrait through decades
+
+✈️ CareerPilot
+AI job-search copilot: live job matching, fit scores & resume optimization
+
+⚡ Code Formatter
+Clean and format any code snippet instantly
+
+🔒 Data Masking Tool
+Mask sensitive data in logs and test fixtures
+
+🖼️ Base64 Decoder
+Decode and preview base64 image strings
+
+ Browse all tools →
+
+Tech Bytes
+Tech news written from the original source, plus free tools for developers.
+
+Read
+Latest posts
+Tech Pulse Daily
+Weekly newsletter
+RSS feed
+
+Free tools
+All tools
+CareerPilot
+Past Forward
+Vintage Letter Generator
+Code Formatter
+Data Masking Tool
+
+Tech Bytes
+Home
+Dillip Chowdary
+Contact
+Sitemap
+© 2026 Tech Bytes. All rights reserved.

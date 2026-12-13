@@ -1,0 +1,536 @@
+AI-related job cuts resurge in November | CFO Dive
+
+ Skip to main content
+
+ CONTINUE TO SITE ➞
+
+ Informa TechTarget
+ |
+
+ Banking Dive
+
+ CFO.com
+
+ HR Dive
+
+ Explore our brands
+
+ An Informa TechTarget Publication
+
+ Deep Dive
+
+ Opinion
+
+ Library
+
+ Events
+
+ Press Releases
+
+ Topics
+
+ Subscribe
+
+ Search
+
+ Subscribe
+
+ Search
+
+Searching our publications…
+
+People also ask
+
+Loading questions...
+
+ Strategy & Operations
+
+ Financial Reporting
+
+ Compliance
+
+ Technology
+
+ Treasury
+
+ Risk Management
+
+ Leadership
+
+ An article from
+
+ Dive Brief
+
+ AI-related job cuts resurge in November
+
+Layoffs tied to AI spiked after three relatively quiet months, amid a growing debate over the technology’s impact on the workforce.
+
+ Published Dec. 3, 2026
+
+ Alexei Alexis
+
+ Reporter
+
+ Share
+
+ Copy link
+
+ Email
+
+ LinkedIn
+
+ X/Twitter
+
+ Facebook
+
+ Print
+
+ License
+
+ Add us on Google
+
+ Procter & Gamble corporate headquarters in Cincinnati, Ohio. The company said last month that it plans to reduce its product-supply workforce by 20% to 30% by 2030.
+
+ Scott Olson/Getty Images via Getty Images
+
+Dive Brief:
+
+Employers announced 20,992 job cuts attributed to artificial intelligence in November, more than 16 times the October total and the highest monthly figure since May, outplacement firm Challenger, Gray & Christmas said in a report Wednesday.
+
+Overall, U.S.-based employers announced 75,321 job cuts in November, up 71% from October and 6% from a year earlier, according to the firm. AI-related cuts accounted for 28% of the latest monthly tally.
+
+“November broke a run of quiet months,” Andy Challenger, chief revenue officer at the Chicago-based firm, said in the report. “Two things are behind the increase: Companies responding to economic conditions and companies reorganizing around automation and AI.”
+
+Dive Insight:
+
+Block, Snap and Atlassian are among major technology companies that have made headlines this year for announcing large workforce reductions while citing AI as a factor. 
+
+More recently, consumer-products maker Procter & Gamble said it plans to reduce its product-supply workforce by 20% to 30% by 2030 as part of an automation effort, while insurer Allstate reportedly is planning workforce reductions in an AI-driven efficiency push.
+
+From January through November, employers announced 142,393 job cuts attributed to AI, about 21% of all cuts and a 160% increase from the 54,694 recorded during the same period in 2025, according to Thursday's report. 
+
+Since 2023, when the firm began tracking AI as a distinct reason for job cuts, employers have cited it in 214,218 announced reductions.
+
+“Last month, the companies that attributed layoffs to automation and AI were primarily outside of tech,” Challenger said in emailed comments. “Prior to this, cuts attributed to AI were overwhelmingly from tech companies. This suggests that as companies in the broader economy adapt or invest in this technology, they will find efficiencies which could lead to job cuts.”
+
+The firm classifies AI-related job cuts based on public statements by companies and their executives, including in interviews and earnings calls. “There may be other reasons at play, but if it’s mentioned, we count it as AI,” Challenger said.
+
+A survey conducted ahead of the November midterm elections found that many voters were concerned about AI's effect on employment. 
+
+In a poll of 2,014 registered voters for Jobs for the Future, 47% said they were pessimistic about AI's impact on jobs in the U.S., compared with 39% who were optimistic. Nearly three-quarters (73%) supported helping workers who lose their jobs to AI with living expenses, job-search assistance, and education and training.
+
+Yet, despite growing concerns, some research has found limited evidence that AI is driving widespread job losses.
+
+In an Organization for Economic Cooperation and Development study published Tuesday, 11% of employers that had adopted AI reported reducing headcount over the previous year. Of those, just nine percent said AI played a major role in the reductions, while 24% said it played a minor role and that other factors were primarily responsible. 
+
+The OECD also found that early-career workers may be more affected by AI-related workforce reductions. Among employers reporting such cuts, 47% said early-career workers were more affected than experienced employees. 
+
+Larger employers were more likely to attribute headcount reductions to AI. Nineteen percent of companies with 250 or more employees said AI played a major role, compared with six percent of those with fewer than 50 employees.
+
+In a July policy brief, researchers at the Stanford Institute for Economic Policy Research urged caution in interpreting companies’ explanations for layoffs. They said some cuts attributed to AI may instead reflect companies seeking to free up cash for AI investments or reducing headcount after pandemic-era overhiring. 
+
+The Stanford researchers found little evidence that AI was causing significant job losses across the economy, although they said the technology may be contributing to a difficult job market for recent graduates.
+
+Challenger told CFO Dive that companies are still assessing how AI will affect their workforces.
+
+“We’re still in early stages of adoption. Large employers are experimenting with it,” he said. “We believe jobs are being created because of it, as well, but we also think companies are seeing what roles they may not need to fill because of it.”
+
+Market and economic conditions remained the leading reason employers cited for job cuts in November, accounting for 25,107 reductions, or 33% of the total, according to Thursday's report. AI ranked second, followed by company closings.
+
+ Add us on Google
+
+ Share
+
+ Copy link
+
+ Email
+
+ LinkedIn
+
+ X/Twitter
+
+ Facebook
+
+ Print
+
+ License
+
+ Filed Under:
+
+ Technology, 
+
+ Leadership
+
+CFO Dive news delivered to your inbox
+
+Get the free daily newsletter read by industry experts
+
+ Email:
+
+ Select Newsletter:
+
+ Daily Dive
+
+ M-F
+
+ Select Newsletter:
+
+ Tech Weekly
+
+ Every Tuesday
+
+ Select user consent:
+
+ By signing up to receive our newsletter, you agree to our Terms of Use and Privacy Policy. You can unsubscribe at anytime.
+
+ Sign up
+
+ A valid email address is required.
+ Please select at least one newsletter.
+
+ Editors' picks
+
+Getty Images
+
+ 2027 finance conference roundup
+
+CFOs and their finance teams can explore the latest best practices for leadership in an uncertain business climate at upcoming industry events.
+
+ By Grace Noto •
+
+ Oct. 6, 2026
+
+Courtesy of CFO DIve Maura Webber Sadovi
+
+ What the fintech cool kids are wearing
+
+A business casual vibe informed the unspoken dress code at the Money20/20 conference in Las Vegas this week. The standouts chose suits.
+
+ By Maura Webber Sadovi •
+
+ Oct. 22, 2026
+
+Get the free newsletter
+
+Subscribe to CFO Dive for top news, trends & analysis
+
+ Email:
+
+ Select Newsletter:
+
+ Daily Dive
+
+ M-F
+
+ Select Newsletter:
+
+ Tech Weekly
+
+ Every Tuesday
+
+ Select user consent:
+
+ By signing up to receive our newsletter, you agree to our Terms of Use and Privacy Policy. You can unsubscribe at anytime.
+
+ Sign up
+
+ A valid email address is required.
+ Please select at least one newsletter.
+
+Take your knowledge further with 
+
+Sign up for the free newsletter. 
+
+ Interested? Explore more of what has to offer.
+
+ One-click newsletter signup
+
+You're all set
+
+ Thanks for signing up!
+ Please keep an eye out for a confirmation email from
+ [email protected]
+ To ensure we make it into your inbox regularly,
+ add us to your allow list, mark us as a safe sender, or add us to your address book.
+ Check out more from
+
+ Most Popular
+
+ Fed’s Waller says he ‘deleted’ Trump email demanding interest rate cut
+
+ Nvidia discloses material weaknesses, delays 10-Q
+
+ 4 takeaways from Nvidia’s SEC filing
+
+ Meta accounting chief predicts AI will create more finance jobs than it eliminates
+
+Library resources
+
+Playbook
+
+ Payment ops guide: A six-step self-assessment guide for finance leaders
+
+ Custom content for 
+ Paystand
+
+Survey Report
+
+ The State of B2B Money Movement: Where AI Stops and Manual Work Starts
+
+ Custom content for 
+ Paystand
+
+Webinar - on demand
+
+ Controlling AI Spend: Lessons from 1Password
+
+ Custom content for 
+ 1Password
+
+ View all
+
+Company Announcements
+
+ View all
+
+ | Post a press release
+
+What We're Reading
+
+ Channel Dive
+
+ Cybersecurity workforce holds steady amid tech layoffs
+
+ Wall Street Journal
+
+ A JPMorgan Veteran Who Clashed With Dimon Is Leaving With a $115 Million Bonus
+
+ Barron’s
+
+ The AI Sector Is Much More Robust Than Investors Realize, Says This Chips Expert
+
+ View all
+
+Events
+
+ View all
+
+ | Promote an event
+
+Industry Intel
+
+ More Cash Faster, at a Lower Cost: Why B2B Finance is Outgrowing "AR Automation"
+
+ Webinar - on demand
+
+ •
+
+ Provided by Billtrust
+
+ Optimize Business Travel for Growth and Savings
+
+ Webinar - on demand
+
+ •
+
+ Provided by Ramp
+
+ Finance Transformation: How to Adopt an Agile Approach and Get Management Buy-in
+
+ Webinar - on demand
+
+ •
+
+ Provided by Prophix
+
+CFO Dive news delivered to your inbox
+
+Get the free daily newsletter read by industry experts
+
+ Email:
+
+ Select Newsletter:
+
+ Daily Dive
+
+ M-F
+
+ Select Newsletter:
+
+ Tech Weekly
+
+ Every Tuesday
+
+ Select user consent:
+
+ By signing up to receive our newsletter, you agree to our Terms of Use and Privacy Policy. You can unsubscribe at anytime.
+
+ Sign up
+
+ A valid email address is required.
+ Please select at least one newsletter.
+
+Company Announcements
+
+ View all
+
+ | Post a press release
+
+ Fraxion Adds Payments to Its Procure-to-Pay Offering With Launch of Fraxion Pay
+
+From Fraxion
+
+November 24, 2026
+
+Want to share a company announcement with your peers?
+
+ Get started
+
+ ➔
+
+ Editors' picks
+
+Permission granted by Stephen Allen/Target
+
+ Profile
+
+ Target CFO Jim Lee: The art of the possible
+
+Jim Lee spoke to CFO Dive about his international work during two decades at Pepsi, his love for problem-solving and how he’s tackling Target’s turnaround plan.
+
+ By Grace Noto •
+
+ Oct. 26, 2026
+
+Scott Olson via Getty Images
+
+ Why AI agents go rogue — and what it means for CFOs
+
+Incidents disclosed by OpenAI and Anthropic expose how AI models can behave in unintended ways, creating new challenges for finance chiefs.
+
+ By Alexei Alexis •
+
+ Oct. 20, 2026
+
+ Latest in Technology
+
+ Adobe CEO says AI is a ‘headwind’ for parts of the business
+
+ By Alexei Alexis
+
+ Meta accounting chief predicts AI will create more finance jobs than it eliminates
+
+ By Alexei Alexis
+
+ AI cost management startup Crystil raises $6M
+
+ By Alexei Alexis
+
+ AI token spending to rise 49% in 2027: IBM
+
+ By Alexei Alexis
+
+Explore
+
+ About
+
+ Editorial Team
+
+ Contact Us
+
+ Newsletter
+
+ Purchase Licensing Rights
+
+ Press Releases
+
+ What We're Reading
+
+Reach our audience
+
+ Advertising
+
+ Post a press release
+
+ Submit an opinion piece
+
+ Promote an event
+
+Related Publications
+
+ Banking Dive
+
+ CFO.com
+
+ HR Dive
+
+ This website is owned and operated by
+ Informa TechTarget,
+ a global network that informs, influences and connects the world's technology buyers and sellers.
+
+ © 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+
+ Privacy policy
+ | Terms of use
+ | Take down policy
+
+ | Cookie Preferences / Do Not Sell
+
+ Search
+
+Searching our publications…
+
+ Home
+
+ Topics
+
+ Strategy & Operations
+
+ Financial Reporting
+
+ Compliance
+
+ Technology
+
+ Treasury
+
+ Risk Management
+
+ Leadership
+
+ Deep Dive
+
+ Opinion
+
+ Library
+
+ Events
+
+ Press Releases
+
+Get CFO Dive in your inbox
+
+The free newsletter covering the top industry headlines
+
+ Email:
+
+ Select Newsletter:
+
+ Daily Dive
+
+ M-F
+
+ Select Newsletter:
+
+ Tech Weekly
+
+ Every Tuesday
+
+ Select user consent:
+
+ By signing up to receive our newsletter, you agree to our Terms of Use and Privacy Policy. You can unsubscribe at anytime.
+
+ Sign up
+
+ A valid email address is required.
+ Please select at least one newsletter.

@@ -1,0 +1,252 @@
+
+ Samsung to pay record-breaking $14.5bn for data center cooling vendor Modexus, previously known as Modine - DCD
+ Search
+ Channels
+Recommended for you...
+ 09 Dec 2026
+ Iran threatens to attack US data centers in region if war restarts
+ Energy & Sustainability
+ Water efficiency, renewable power, carbon capture, and more
+ Data Center Cooling
+ Air, liquid, and the pipes that cool facilities
+ Management & Operations
+ Day-to-day operations, workforce and skills
+ Mission Critical Power
+ From grid power challenges, to on-site solutions
+ Edge Infra & Inference
+ Low-latency systems and AI inference
+ Cloud & Hybrid
+ Where workloads live and why
+ Data Center Construction
+ Site selection, building, and expansion
+ Telecoms & Connectivity
+ Telco towers, spectrum, fiber, and subsea cables
+ Investment & Markets
+ Financing the data center build-out
+ Compute, Storage & Networking
+ Chips, drives, and accelerating compute
+ Media
+Recommended for you...
+ The Networking Supplement
+ 08 Dec 2026
+ News
+ The latest data center & AI happenings
+ Long Reads
+ Deep-dive features and interviews
+ Industry Views
+ Perspectives from those building the future
+ Video Interviews
+ Talks, Studios, and chats with the sector
+ Broadcasts
+ Upcoming and on-demand
+ Whitepapers & Reports
+ Authoritative sector reports
+ Magazines & eBooks
+ Our quarterly mag and mini-mags
+ MarketWatch
+ Perspectives from our partners
+ Podcasts
+ Listen in to Zero Downtime and partner shows
+ Research
+ Surveys and deep dives
+ Intelligence
+ Industry Awards
+ Academy
+ Live Events
+Recommended for you...
+ 21–22 April 2027
+ Connect
+ DCD Connect | India 2027
+Live Events
+ Connect Series
+ Connect | India 2027
+ Connect | New York 2027
+ Connect | Southern Europe 2027
+ Connect | APAC 2027
+ Connect | London 2027
+ Connect | MENA 2027
+ Connect | Brasil 2027
+ Connect | LATAM 2027
+ Connect | Virginia 2027
+ Xcelerated Compute Series
+ The Xcelerated Compute Show New York
+ The Xcelerated Compute Show London
+ The Xcelerated Compute Show Cancun
+ The Xcelerated Compute Show São Paulo
+ Investment Forum Series
+ Investment Forum Brasil 2026
+ Investment Forum India 2027
+ Investment Forum New York 2027
+ Investment Forum Southern Europe 2027
+ Investment Forum APAC 2027
+ Investment Forum London 2027
+ Investment Forum LATAM 2027
+ Investment Forum MENA 2027
+ AI Cities Series
+ AI Cities | Zaragoza 2027
+ AI Cities | Rio de Janeiro 2027
+ Yotta
+ Data Center Nation
+ DCN Warsaw 2027
+ DCN Stockholm 2027
+ DCN Paris 2027
+ DCN Toronto 2027
+ DCN Riyadh 2027
+ DCN Milan 2027
+ Connect | India 2027
+ Connect | New York 2027
+ Connect | Southern Europe 2027
+ Connect | APAC 2027
+ Connect | London 2027
+ Connect | MENA 2027
+ Connect | Brasil 2027
+ Connect | LATAM 2027
+ Connect | Virginia 2027
+ The Xcelerated Compute Show New York
+ The Xcelerated Compute Show London
+ The Xcelerated Compute Show Cancun
+ The Xcelerated Compute Show São Paulo
+ Investment Forum Brasil 2026
+ Investment Forum India 2027
+ Investment Forum New York 2027
+ Investment Forum Southern Europe 2027
+ Investment Forum APAC 2027
+ Investment Forum London 2027
+ Investment Forum LATAM 2027
+ Investment Forum MENA 2027
+ AI Cities | Zaragoza 2027
+ AI Cities | Rio de Janeiro 2027
+ Yotta 2026
+ DCN Warsaw 2027
+ DCN Stockholm 2027
+ DCN Paris 2027
+ DCN Toronto 2027
+ DCN Riyadh 2027
+ DCN Milan 2027
+ Close modal
+Search Suggestions
+ Download the latest Networking Supplement | Networking for the AI era
+ Home
+ News
+ The Data Center Cooling Channel
+Samsung to pay record-breaking $14.5bn for data center cooling vendor Modexus, previously known as Modine
+Will boost Korean electronics giant's cooling portfolio
+ December 09, 2026
+ By
+ Matthew Gooding
+ Have your say
+Samsung is set to pay a record-breaking $14.5 billion for cooling vendor Modexus Solutions.
+The deal will be the largest ever in the cooling space, and the biggest overseas acquisition in Korean firm Samsung’s history. When completed, it will see NYSE-listed Modexus, until recently known as Modine, become a wholly-owned, standalone subsidiary of Samsung.
+ A Modexus factory in the UK. The company is set to be acquired by Samsung
+ – Airedale by Modine
+Samsung said buying Modexus will boost global presence in AI data center cooling and HVAC solutions. Modexus has a portfolio of air and liquid cooling products, and counts US hyperscalers and other major data center firms among its customers.
+Neil D. Brinker, Modexus president and CEO, said: "This transaction delivers substantial and certain value to our shareholders and marks an exciting next chapter for Modexus. We have transformed the company through the consistent execution of our 80/20 operating model and strengthened our focus on data center cooling and commercial HVAC solutions.
+“With Samsung's resources and global reach, Modexus will be able to invest further in our capabilities, better serve our customers and create new opportunities for our employees. I am proud of our team and energized to join forces with Samsung.”
+Last year, Samsung acquired German air cooling specialist FläktGroup, which serves the European market, and said Modexus will give it greater reach in North America.
+“The AI infrastructure segment is poised for sustained expansion, and strengthening our presence in AI data center cooling is essential for driving Samsung’s future growth,” said TM Roh, president and CEO of Samsung Electronics.
+“The addition of Modexus complements FläktGroup and marks a significant step toward building a global data center cooling business through synergies with Samsung. By integrating the technology leadership of both companies with our operational excellence, we will transform the HVAC business into a core growth engine.”
+The transaction is expected to close in mid-2027, subject to shareholder approval. Both companies’ boards are recommending the deal proceed.
+Modexus, based in Wisconsin, was founded in 1916 as Modine Manufacturing, making radiators for tractors and then cars, with its technology featuring in the iconic Model T Ford. After World War Two, it moved into air conditioning, and now has operations in North America, Europe, and Asia, with 29 manufacturing sites across 10 countries. It rebranded as Modexus earlier this year.
+Though it does not publicly reveal the identity of its customers, data posted on GitHub appears to show it has multi-billion-dollar supply deals in place with Google and Amazon’s AWS, among others.
+More in Cooling
+ Warm-water ready
+ 03 Dec 2026
+ Mitsubishi Chemical invests in data center cooling firm ZutaCore
+ 21 Aug 2026
+ Sponsored
+ Liquid cooling is here. Time to scale it
+Tags
+ Modine
+ Modine Manufacturing
+ Modexus
+ Samsung Electronics
+ Samsung
+ Cooling
+ +3
+Comments
+Whitepapers More
+ Guide to APAC data center expansion
+ 09 Dec 2026
+ Confident but wrong
+ 08 Dec 2026
+ NVIDIA says 45°C. We hit 54°C.
+ 08 Dec 2026
+ Building the intelligent data center
+ 07 Dec 2026
+ More
+Stream Now: Preparing EMEA for the next wave of AI infrastructure
+ Thank you! You will receive a confirmation email shortly.
+Browse by Topic
+ Business Operations
+ Construction & Site Selection
+ Investment / M&A / Financing
+ Standards & Regulations
+ Workforce & Skills
+ Cooling
+ Critical Power
+ Grid Level
+ Rack Level
+ Behind-The-Meter
+ Connectivity
+ Carrier Networks
+ Networking
+ Subsea Infrastructure
+ IT Hardware & Semiconductors
+ Sectors
+ Cloud & Hyperscale
+ Colocation & Wholesale
+ Edge & IoT
+ Enterprise
+ Government & Military
+ HPC & Quantum
+ Telecoms & 5G
+ Crypto
+ Security & Risk
+ Cyber
+ Outages
+ Physical Security
+ Software
+ AI & Analytics
+ Infrastructure Management
+ Sustainability
+Browse by Region
+ Africa
+ China
+ Europe
+ Nordics
+ UK & Ireland
+ Latin America
+ Middle East
+ North America
+ Asia Pacific
+ Southeast Asia
+ India
+ Australasia
+ Space
+ Central Asia
+Products
+ Broadcasts
+ Create your free DCD Account today
+ Podcasts
+ Academy
+ DCD Awards 2026
+ CEEDA
+ MarketWatch
+ DCD Magazine
+ Newsletters
+ Language Websites:
+Spanish
+Portuguese
+ © 2026 DCD
+ Terms & Conditions
+ Anti-Discrimination Policy for Learners
+ Data Protection / Privacy Policy
+ Office locations
+ Working for us
+ Work With Us
+ Your Privacy Choices
+Cookie Preferences
+Data Centre Dynamics Ltd (DCD), 32-38 Saffron Hill, London, EC1N 8FH
+ Email. [email protected]
+DCD is a subsidiary of InfraXmedia
+More from InfraXmedia: SDxCentral - Data Center Nation - The AI Cities Summit - Yotta

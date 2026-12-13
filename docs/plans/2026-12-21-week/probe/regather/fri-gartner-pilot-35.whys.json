@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do 35% of organisations still keep AI to a few specific production areas?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do so many organisations keep AI to a few specific production areas?",
+      "answer": "Gartner's reading is that firms are trying to scale AI with operating models built for manual work and human coordination, so deployments stay in narrow production silos. Gartner's analyst calls it an operating model problem, not an AI problem. Every readable source carries the same Gartner release text, so this is one origin repeated.",
+      "evidence": [
+        {
+          "url": "https://cxotoday.com/ai/gartner-35-of-organizations-remain-locked-in-ai-pilot-phase-as-31-cite-value-proof-hurdles/",
+          "domain": "cxotoday.com",
+          "date": "2026-12-09",
+          "quote": "Gartner research indicates that many organizations are attempting to scale AI using operating models originally designed for manual workflows and human coordination. As a result, AI deployments frequently remain confined to narrow production silos rather than delivering enterprise-wide transformation."
+        },
+        {
+          "url": "https://techedgeai.com/gartner-says-35-of-organizations-remain-locked-in-the-ai-pilot-phase/",
+          "domain": "techedgeai.com",
+          "date": "2026-12-10",
+          "quote": "Attempting to scale agentic AI using traditional operating models restricts capabilities to specific production areas,"
+        },
+        {
+          "url": "https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success",
+          "domain": "itpro.com",
+          "date": "2026-12-11",
+          "quote": "Companies are trying to scale autonomous systems using processes originally designed for people."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The sources give no survey figure tying the operating model to the 35%; it is Gartner's interpretation, and the label 'pilot phase' is Gartner's own reading of 'restrict AI to a few specific production areas'. ITPro's editor lists other causes: legacy infrastructure, skills, data pipelines, business context and board pressure on ROI. Scope: the four readable sources; the Gartner page itself would not load."
+      },
+      "mechanism_type": "operating model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does an operating model built for people hold AI back?",
+      "answer": "Gartner says governance built for human decision making cannot keep up with agents that decide and act at machine speed and scale. Without clear decision rights and accountability, it says, firms create bottlenecks that limit how far and how much value AI deployments reach.",
+      "evidence": [
+        {
+          "url": "https://cxotoday.com/ai/gartner-35-of-organizations-remain-locked-in-ai-pilot-phase-as-31-cite-value-proof-hurdles/",
+          "domain": "cxotoday.com",
+          "date": "2026-12-09",
+          "quote": "Many organizations continue to apply governance frameworks designed for human-driven decision making to autonomous systems. However, agentic AI can make decisions, initiate actions and execute workflows at a speed and scale that traditional oversight models were not designed to support."
+        },
+        {
+          "url": "https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success",
+          "domain": "itpro.com",
+          "date": "2026-12-11",
+          "quote": "Without clear decision rights and accountability, enterprises risk creating bottlenecks that limit both the scale and value of AI deployments."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "This is Gartner's argument and recommendation; no source reports a survey number on governance as a barrier. ITPro cites separate IBM and KPMG research on governance lagging adoption, but those are other studies. Scope: the four readable sources."
+      },
+      "mechanism_type": "governance rule",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do leaders say they cannot scale AI further?",
+      "answer": "The barrier cited most often in the survey was being unable to show clear, measurable business value or ROI, named by 31% of infrastructure and operations leaders. ITPro reports it as a 'major' barrier for three in ten; Gartner's release calls it the primary barrier.",
+      "evidence": [
+        {
+          "url": "https://cxotoday.com/ai/gartner-35-of-organizations-remain-locked-in-ai-pilot-phase-as-31-cite-value-proof-hurdles/",
+          "domain": "cxotoday.com",
+          "date": "2026-12-09",
+          "quote": "Thirty-one percent of I&O leaders cited the inability to demonstrate clear, measurable business value or ROI as the primary barrier to scaling AI adoption."
+        },
+        {
+          "url": "https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success",
+          "domain": "itpro.com",
+          "date": "2026-12-11",
+          "quote": "Three-in-ten I/O leaders surveyed by Gartner said that the inability to show measurable ROI was a major barrier to scaling AI adoption."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Gartner's own analyst says value is already shown somewhere in most organisations, and ITPro cites a Kyndryl report in which 64% of leaders report positive returns. 69% did not name value proof as their top barrier, and no source lists the other barriers or their shares. (https://techedgeai.com/gartner-says-35-of-organizations-remain-locked-in-the-ai-pilot-phase/: \"Most organizations have already proven AI can generate value somewhere in the business,\") (https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success: \"shows nearly two-thirds (64%) of leaders now report positive returns on investments.\")"
+      },
+      "mechanism_type": "the money (business case)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is the value so hard to show?",
+      "answer": "Gartner's view is that ROI frameworks miss where much of the benefit lands: decision speed, resilience and adaptability, which do not fit traditional measurement. The sources point to this but do not show that the 31% struggled for this reason; the survey answer is not broken down.",
+      "evidence": [
+        {
+          "url": "https://cxotoday.com/ai/gartner-35-of-organizations-remain-locked-in-ai-pilot-phase-as-31-cite-value-proof-hurdles/",
+          "domain": "cxotoday.com",
+          "date": "2026-12-09",
+          "quote": "While many leaders continue to evaluate AI investments through traditional return-on-investment frameworks, Gartner believes those approaches often fail to capture the broader operational impact of autonomous systems."
+        },
+        {
+          "url": "https://techedgeai.com/gartner-says-35-of-organizations-remain-locked-in-the-ai-pilot-phase/",
+          "domain": "techedgeai.com",
+          "date": "2026-12-10",
+          "quote": "That is important, but some of the biggest benefits show up in areas like decision speed, resilience and adaptability. Those outcomes don’t always fit neatly into traditional measurement models."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "ITPro's own gloss leaves both readings open: the benefits may be hard to measure, or the technology may not be delivering what was promised. (https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success: \"This industry wide problem that suggests AI   benefits are either not easily measured   or the   technology isn't having the impact promised on the bottom line   at companies.\")"
+      },
+      "mechanism_type": "measurement model",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why can the 31% not show the value: because it is there but unmeasured, or because it is not there?",
+      "answer": "Nothing read answers this. The sources report only the headline percentages; the survey questions, the other barriers and any split between unmeasured and missing value are not published in the readable pages, and Gartner's own release page would not load.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the four readable sources (Gartner, LetsDataScience and DIGIT pages were unreadable)."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Every readable source repeats one Gartner release about a June to August 2026 survey of 298 infrastructure, operations and AI strategy leaders. The 35% and 31% figures come from that survey; the explanation (operating models and governance built for people, ROI frameworks that miss speed and resilience) is Gartner's interpretation and advice, not a measured finding. The ladder stops where the survey's own detail is not published.",
+    "open_question": "When a third of leaders say they cannot show AI's value, how would anyone tell value that goes unmeasured apart from value that is not there?"
+  }
+}

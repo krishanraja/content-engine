@@ -1,0 +1,34 @@
+Chronos-3: Release Date, Access & What Changed | No Code MBA
+Courses Newsletter Pricing Login See plans Courses Newsletter Pricing Login See plans AI release tracker / Chronos-3 Updated December 5, 2026
+Chronos-3
+Amazon Science released Chronos-3, a family of pretrained time-series forecasting models that adds text-steered forecasts and aggregate forecasts alongside univariate, multivariate, and covariate-informed forecasting. The official quickstart documents five model sizes and a larger context window than Chronos-2.
+By No Code MBA · Facts checked December 5, 2026
+Provider Amazon
+Announcement date December 4, 2026
+Status at last check Generally available
+The 2-minute brief for AI builders.
+Get the free daily newsletter. We read 100+ AI updates and send you the 3 that matter for building with AI.
+Email address Subscribe free Unsubscribe anytime.
+What changed
+Chronos-3 adds optional natural-language context for steering forecasts and aggregate forecasts such as totals, maxima, or minima over a horizon. Amazon's official quickstart lists five sizes from 25M to 1.5B parameters, a maximum context length of 32,768 versus 8,192 for Chronos-2, and 103 quantile levels versus 21.
+Access and availability
+Install the chronos-forecasting package and load a pretrained model such as amazon/chronos-3-base using the official quickstart. The repository also documents the tiny, mini, small, and large variants.
+Official access documentation What you can build
+Try it on a representative forecasting task with relevant notes about upcoming events, then compare its text-steered and numeric-only forecasts against your current baseline.
+Limitations
+The official quickstart says fine-tuning is not available yet. It recommends a GPU for the example workflow. Benchmark results described by Amazon are provider-reported.
+Sources and release history
+Official Amazon announcement
+More releases from December 2026
+All Amazon releases
+Get a 2-minute AI brief every morning
+We read 100+ AI updates a day. You get the 3 that matter.
+Email address Get the brief
+Free · 2 minutes · Unsubscribe in one click
+Learn
+Courses Full course archive Articles Topics Builder stories Podcast YouTube Tools AI release tracker Compare tools
+Company
+Reviews Reimbursement AI SEO Agency Sponsor Affiliates Membership Login
+Trust
+Privacy Terms Refund policy Email us
+© 2026 No Code MBA

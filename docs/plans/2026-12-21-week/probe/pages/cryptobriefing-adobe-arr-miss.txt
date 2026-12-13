@@ -1,0 +1,8 @@
+Source: https://cryptobriefing.com/adobe-misses-arr-target-shares-slide/
+Note: direct fetch returned HTTP 403; the text below is the sentences the WebFetch tool returned as exact quotes from the page. It is not the whole page.
+
+"Thu 10 Dec 2026 · 16:55 EST"
+"Ending ARR for the year reached $28.10 billion, growth of 9.5%, against a target of 10.2%."
+"Revenue from AI-first products exceeded $450 million in fiscal 2026, with growth of over 200%."
+"Adjusted for accounting calendar quirks, that range implies growth of only 2.8% to 3.5%."
+"New CEO Anil Chakravarthy pointed to difficulty turning freemium users into paying customers in a market being reshaped by AI."

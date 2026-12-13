@@ -1,0 +1,236 @@
+Gartner: 35% of Organizations Remain Locked in AI Pilot Phase as 31% Cite Value Proof Hurdles
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom
+Subscribe Newsletter
+Get all latest content delivered straight to your inbox.
+Join us on socials
+News Corner
+Azul Runtime Inventory Exposes Unpatched JDK Security Gaps Across the Enterprise
+2 days ago
+IBM and AWS Launch APAC Center of Excellence to Help Enterprises Scale AI and Modernize Core Systems
+2 days ago
+Wise Labs Unveils First-of-Its-Kind AI Brain to Turn Goals Into Revenue : Wiseorg.ai
+2 days ago
+ManageEngine Endpoint Central Becomes India’s First Homegrown EDR Tool to be Evaluated by MITRE ATT&CK® Evaluations
+2 days ago
+Barracuda’s Frontline Security Predictions 2027 – AI will test the limits of trust and control
+2 days ago
+Race Engineering plans 500% GPU capacity expansion to widen access for AI developers
+2 days ago
+latest posts
+Why Trust—Not Technology—Decides How Far AI Scales in Construction
+16 hours ago
+Cisco Acquires Stealth AI Security Startup Crimson Ray; Its Fourth Acquisition of 2026
+1 day ago   December 12, 2026
+Funny Side Up: Random Guy Goes After Jensen Huang, CIA Goes Nuts While Chap Sells Moon Rover on Facebook
+1 day ago   December 12, 2026
+TIME Person of Year 2026 – Dario Amodei Wants Top AI Companies to Merge
+2 days ago
+Azul Runtime Inventory Exposes Unpatched JDK Security Gaps Across the Enterprise
+2 days ago
+AI
+Apps
+Big Tech
+Cloud
+Cybersecurity
+Governance
+Hardware
+Software
+Startups & SMEs
+Telecom
+Home           AI       Gartner: 35% of Organizations Remain Locked in AI Pilot Phase as 31% Cite Value Proof Hurdles
+Dec. 09, 2026 at 2:18 pm
+AI
+Gartner: 35% of Organizations Remain Locked in AI Pilot Phase as 31% Cite Value Proof Hurdles
+I&O Leaders Must Redesign Operating Models to Scale Agentic AI
+CXOtoday News Desk       4 days ago
+Thirty-five percent of organizations restrict AI to a few specific production areas, proving they remain locked in the pilot phase, according to a survey by Gartner, Inc., a business and technology insights company.
+A Gartner survey of 298 senior technology leaders responsible for  infrastructure and operations  (I&O) and AI strategy conducted from June through August of 2026 found that while organizations continue to invest heavily in AI initiatives and agentic systems, many struggle to scale deployments beyond narrowly defined use cases.
+“Many firms believe they have an AI problem when they actually have an operating model problem,” said  Mark Margevicius , VP Analyst at Gartner. “The technology is advancing quickly, but many of the management structures surrounding it haven’t changed. Companies are trying to scale autonomous systems using processes originally designed for people.”
+“Most organizations have already proven AI can generate value somewhere in the business,” said Margevicius. “The next challenge is figuring out how to make that value repeatable, scalable and sustainable across the enterprise.”
+Gartner recommends that heads of I&O take three actions to accelerate AI adoption and move beyond the pilot phase: Establish governance for autonomous systems, shift focus from ROI metrics to value metrics and redesign operating models for the agentic era.
+Establish Governance for Autonomous Systems
+Many organizations continue to apply governance frameworks designed for human-driven decision making to autonomous systems. However, agentic AI can make decisions, initiate actions and execute workflows at a speed and scale that traditional oversight models were not designed to support.
+“Enterprises need governance models capable of operating at machine speed,” said Margevicius. “Without clear decision rights and accountability, enterprises risk creating bottlenecks that limit both the scale and value of AI deployments.”
+Organizations should establish governance mechanisms that define how agentic systems make decisions, when human intervention is required and how accountability is maintained across increasingly autonomous environments.
+Shift Focus from ROI Metrics to Value Metrics
+Thirty-one percent of I&O leaders cited the inability to demonstrate clear, measurable business value or ROI as the primary barrier to scaling AI adoption.
+While many leaders continue to evaluate AI investments through traditional return-on-investment frameworks, Gartner believes those approaches often fail to capture the broader operational impact of autonomous systems.
+“Every AI discussion eventually gets to ROI,” said Margevicius. “That is important, but some of the biggest benefits show up in areas like decision speed, resilience and adaptability. Those outcomes don’t always fit neatly into traditional measurement models.”
+As AI becomes more deeply embedded within I&O, leaders must broaden how success is measured and communicated across the enterprise.
+Redesign Operating Models for the Agentic Era
+Gartner research indicates that many organizations are attempting to scale AI using operating models originally designed for manual workflows and human coordination. As a result, AI deployments frequently remain confined to narrow production silos rather than delivering enterprise-wide transformation.
+“Attempting to scale agentic AI using traditional operating models restricts capabilities to specific production areas,” said Margevicius. “Organizations that successfully scale AI will redesign how work is coordinated, governed and executed across teams, systems and autonomous agents.”
+Gartner predicts that by 2029, 70% of enterprises will deploy agentic AI as part of  IT infrastructure  operations, up from less than 5% in 2025. As adoption accelerates, companies that modernize operating models will be better positioned to realize business value at scale.
+add a comment
+CXOtoday News Desk    December 9, 2026  " content="2026-12-09T14:18:44+05:30" itemprop="datePublished">December 9, 2026
+Blue Machines AI Announces Expansion to Bring Applied AI to Enterprise-Wide Workflows, Building on Its Voice and CX AI Roots
+eClerx recognized as a Major Contender and Star Performer in Everest Group’s 2026 Integrated FAS PEAK Matrix
+Top Reviews
+Video Widget
+gallery
+View stream on flickr
+subscribe to my newsletter!
+"Get all latest content delivered straight to your inbox."
+[mc4wp_form id="36"]
+You Might Also Like
+AI  Editor’s Picks  Top Stories
+Funny Side Up: Random Guy Goes After Jensen Huang, CIA Goes Nuts While Chap Sells Moon Rover on Facebook
+Raj N Chandra Shekhar       1 day ago   December 12, 2026
+When we began gathering snippets for this post, it was decided that Nvidia or Jensen Huang would not be welcome...
+AI  Big Tech  Daily News  Top Stories
+TIME Person of Year 2026 – Dario Amodei Wants Top AI Companies to Merge
+Raj N Chandra Shekhar       2 days ago
+Anthropic CEO and the latest Silicon Valley multi-billionaire was named by Times as their Person of the Year 2026 and...
+AI  Daily News  Others
+Global AI-in-medicine patenting grows 22% Y-o-Y with India ranking 18th worldwide
+CXOtoday News Desk       2 days ago   December 11, 2026
+A new study from the European Patent Office (EPO) finds that patenting in AI in medicine grew at an average...
+AI
+Emeritus CLO Strategy Report 2027 (Dec 2026): Only 20% Link AI Learning to Business Outcomes
+CXOtoday News Desk       2 days ago
+As AI takes on more entry-level tasks, employees may have fewer opportunities to develop the judgement they need to recognise...
+Analysis
+Fun Fact: Nvidia Replaced Enron on the S&P 500 Twenty-five Years Ago
+3 days ago
+Did Jensen Huang’s Testimony Queer Nvidia’s Pitch Further?
+6 days ago
+Huang’s Hammering on The Hill Continues, So Does the Blame Game
+1 week ago
+Daily News
+Cisco Acquires Stealth AI Security Startup Crimson Ray; Its Fourth Acquisition of 2026
+1 day ago   December 12, 2026
+TIME Person of Year 2026 – Dario Amodei Wants Top AI Companies to Merge
+2 days ago
+Indian Business Leaders Flag Tech Sovereignty as a Boardroom Priority: Deloitte
+2 days ago   December 11, 2026
+Editor’s Picks
+Funny Side Up: Random Guy Goes After Jensen Huang, CIA Goes Nuts While Chap Sells Moon Rover on Facebook
+1 day ago   December 12, 2026
+Funny Side Up: When Jensen Got a Bipartisan Huanging on Capitol Hill
+1 week ago   December 5, 2026
+Funny Side Up: Trump’s Life Lessons, Musk’s AI Fetish and Their Collective MAGA Moment
+2 weeks ago   November 29, 2026
+About CXOToday
+CXOtoday is a premier resource on the world of IT, relevant to key business decision makers. We offer IT perspective & news to the C-suite audience. We also provide business and technology news to those who evaluate, invest, and manage the IT infrastructure of organizations. CXOtoday has a well-networked and strong community that encourages discussions on what’s happening in the world of IT and its impact on businesses.
+find us on socials
+Useful Links
+About Trivone
+Contact
+Advertisement
+Privacy Policy
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech!
+Subscribe and get the best of CXOtoday every week, straight to your inbox.
+ENtech: Our Weekly Newsletter on All Things Enterprise Tech!
+Thank you for Signing Up
+Subscribe and get the best of CXOtoday every week, straight to your inbox.
+Please correct the marked field(s) below.
+1,true,6,Contact Email,2
+1,false,1,First Name,2
+1,false,1,Last Name,2
+1,false,1,Company Name,2
+*
+I agree to the  Privacy Policy
+Note: It is our responsibility to protect your privacy and we guarantee that your data will be
+completely confidential.
+Copyright © 2025 Trivone. All Rights Reserved.
+Cookie Consent
+We use cookies to improve your experience on our site. By using our site, you consent to cookies.
+Preferences  Reject  Accept All
+Powered by     (opens in a new window)
+This website uses cookies
+×
+Websites store cookies to enhance functionality and personalise your experience. You can manage your preferences, but blocking some cookies may impact site performance and services.
+Toggle Essential   Essential
+Essential cookies enable basic functions and are necessary for the proper function of the website.
+Name
+Description
+Duration
+Cookie Preferences
+This cookie is used to store the user's cookie consent preferences.
+30 days
+Toggle Google reCAPTCHA   Google reCAPTCHA
+Google reCAPTCHA helps protect websites from spam and abuse by verifying user interactions through challenges.
+Name
+Description
+Duration
+_GRECAPTCHA
+Google reCAPTCHA sets a necessary cookie (_GRECAPTCHA) when executed for the purpose of providing its risk analysis.
+179 days
+Toggle Statistics   Statistics
+Statistics cookies collect information anonymously. This information helps us understand how visitors use our website.
+Toggle Google Analytics   Google Analytics
+Google Analytics is a powerful tool that tracks and analyzes website traffic for informed marketing decisions.
+Service URL:  policies.google.com  (opens in a new window)
+Name
+Description
+Duration
+__utmx
+Used to determine whether a user is included in an A / B or Multivariate test.
+18 months
+_ga
+ID used to identify users
+2 years
+_gali
+Used by Google Analytics to determine which links on a page are being clicked
+30 seconds
+_ga_
+ID used to identify users
+2 years
+_gid
+ID used to identify users for 24 hours after last activity
+24 hours
+_gat
+Used to monitor number of Google Analytics server requests when using Google Tag Manager
+1 minute
+_gac_
+Contains information related to marketing campaigns of the user. These are shared with Google AdWords / Google Ads when the Google Ads and Google Analytics accounts are linked together.
+90 days
+__utma
+ID used to identify users and sessions
+2 years after last activity
+__utmt
+Used to monitor number of Google Analytics server requests
+10 minutes
+__utmb
+Used to distinguish new sessions and visits. This cookie is set when the GA.js javascript library is loaded and there is no existing __utmb cookie. The cookie is updated every time data is sent to the Google Analytics server.
+30 minutes after last activity
+__utmc
+Used only with old Urchin versions of Google Analytics and not with GA.js. Was used to distinguish between new sessions and visits at the end of a session.
+End of session (browser)
+__utmz
+Contains information about the traffic source or campaign that directed user to the website. The cookie is set when the GA.js javascript is loaded and updated when data is sent to the Google Anaytics server
+6 months after last activity
+__utmv
+Contains custom information set by the web developer via the _setCustomVar method in Google Analytics. This cookie is updated every time new data is sent to the Google Analytics server.
+2 years after last activity
+Toggle Marketing   Marketing
+Marketing cookies are used to follow visitors to websites. The intention is to show ads that are relevant and engaging to the individual user.
+Toggle X (formerly Twitter) Pixel   X (formerly Twitter) Pixel
+X Pixel enables businesses to track user interactions and optimize ad performance on the X platform effectively.
+Service URL:  x.com  (opens in a new window)
+Name
+Description
+Duration
+guest_id
+This cookie is set by X to identify and track the website visitor. Registers if a users is signed in the X platform and collects information about ad preferences.
+2 years
+personalization_id
+Unique value with which users can be identified by X. Collected information is used to be personalize X services, including X trends, stories, ads and suggestions.
+2 years
+external_referer
+Our Website uses X buttons to allow our visitors to follow our promotional X feeds, and sometimes embed feeds on our Website.
+2 years
+Toggle Cookie Policy   Cookie Policy
+You can find more information in our  Privacy Policy  and  Privacy Policy .
+Accept All  Close
+Save and Close
+Powered by     (opens in a new window)

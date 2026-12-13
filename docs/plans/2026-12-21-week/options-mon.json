@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-21",
+ "series": "follow_the_money",
+ "options": [
+  {
+   "id": "c146b5e1-91f8-4a27-bb74-aa2b105d9b9f",
+   "rank": 1,
+   "pitch": "Wildcard: Why would a data-centre landlord pay its own tenant to give back the electricity? On 1 December Hut 8 signed an 18-year, $7.2 billion lease with an unnamed AI lab, and agreed to pay American Bitcoin up to about $460.7 million to give up four mining sites. For any business renting out power, space or capacity, a better-paying tenant can make it worth buying out the one you have.",
+   "why_now": "Hut 8 announced the lease on 1 December 2026; shares rose over 12% that morning.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6",
+   "rank": 2,
+   "pitch": "Why is keeping AI chips cool now worth more than most of the companies that use them? On 8 December Samsung agreed to buy Modexus Solutions, once Modine of Racine, Wisconsin, for $267.35 a share in cash, about $14.5 billion. For any business running servers, the bill for heat is now a line a phone giant will pay a record price to own.",
+   "why_now": "The deal was signed on 8 December and announced on 8 and 9 December 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

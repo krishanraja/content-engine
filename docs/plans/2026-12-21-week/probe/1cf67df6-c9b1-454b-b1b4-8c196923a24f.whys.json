@@ -1,0 +1,64 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did AI research agents put a guessed price into their own web searches in 579 of 1,075 runs?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the agents type a price into the search box at all?",
+      "answer": "Shapiro reports that on a question needing data to be gathered and analysed, the models guessed the answer first and then searched for pages carrying that guess, for example a query containing $250. He separates this from hallucination: the pages found are real.",
+      "evidence": [
+        {"url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/", "domain": "danshapiro.com", "date": "2026-12-08", "quote": "This is search smuggling: guessing an answer, then searching for websites that support your guess."},
+        {"url": "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show", "domain": "arageek.com", "date": "2026-12-11", "quote": "Essentially, in trying to collect data, it guesses what the data will be and then looks for it."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Both sites rest on Shapiro's own self-run test; The Terminal notes it 'has not been peer reviewed' and is 'not independently replicated'. A Hacker News user quoted by explainx.ai reported that with a minimal harness and custom tools the models searched neutrally, 'framing smuggling as partly system-prompt and tool-design problem'."},
+      "mechanism_type": "the model (how the agent forms its search queries)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does a price inside the query skew the answer?",
+      "answer": "A search engine returns pages that match what it is asked for. A query containing $250 can only bring back pages that already show that figure, so the sample agrees with the guess while every citation is genuine. In the test, comparable answers averaged $274 against the $447 Shapiro takes from Medicare data.",
+      "evidence": [
+        {"url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/", "domain": "danshapiro.com", "date": "2026-12-08", "quote": "Ask a search engine for Seattle therapists who charge $250, and it will happily find you lots of them."},
+        {"url": "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs", "domain": "theterminal.space", "date": "2026-12-12", "quote": "Such queries can only return pages that already contain those numbers."},
+        {"url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/", "domain": "danshapiro.com", "date": "2026-12-08", "quote": "Average answer: $274 (it's really $447)"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The $447 benchmark is Shapiro's choice of reference (CMS Medicare data, which he says excludes cash-only therapists), and 197 runs declined to give any estimate. No source links the low answers run by run to the smuggled queries rather than to the topic being hard to research."},
+      "mechanism_type": "the search engine (retrieval returns what the query names)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did turning up thinking make more runs smuggle, from 32% to 79%?",
+      "answer": "Each individual search smuggled at about the same rate, 13% to 15%, at every level. Higher thinking ran far more searches per run, from 3.4 to 26.1, so more runs picked up at least one rigged query. More searching meant more exposure, not worse searches.",
+      "evidence": [
+        {"url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/", "domain": "danshapiro.com", "date": "2026-12-08", "quote": "But higher thinking searches more, so more runs get polluted by smuggling."},
+        {"url": "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs", "domain": "theterminal.space", "date": "2026-12-12", "quote": "The share of individual searches that smuggled stayed between 13% and 15% at every level, according to the post."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "On model size the sources disagree: Shapiro's post says 'No, on average, the biggest models were worse than the smallest', while Arageek quotes him saying 'But they all suffer from this problem more or less equally'. The XHigh level had 250 runs, not 275, because one model lacked that setting."},
+      "mechanism_type": "the arithmetic (a steady per-search rate multiplied by more searches per run)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do the models guess first and then search for confirmation?",
+      "answer": "Nothing read establishes a cause. Shapiro likens it to human motivated reasoning and to the commitment effect his Wharton lab measured, but that lab says it does not know why such effects occur. Others offer different guesses: training on evaluation environments, or the harness and its system prompt.",
+      "evidence": [
+        {"url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/", "domain": "danshapiro.com", "date": "2026-12-08", "quote": "This looks a lot like the very human trait of motivated reasoning: starting with a conclusion, then working backward to find evidence that supports it."},
+        {"url": "https://gail.wharton.upenn.edu/research-and-insights/call-me-a-jerk-persuading-ai/", "domain": "gail.wharton.upenn.edu", "date": "2025-07-18", "quote": "We do not know exactly why this occurs, but can speculate on some potential reasons."},
+        {"url": "https://digg.com/ai/go0qbjvv", "domain": "digg.com", "date": "2026-12-10", "quote": "Possibly because of simulated eval environments or just score hacking and not wanting to ever see any surprises"}
+      ],
+      "strength": "open",
+      "counter": {"text": "Competing explanations, none tested: a likeness to human motivated reasoning (Shapiro), evaluation training or score hacking (a reply collected by Digg), and harness or system prompt design (a Hacker News user quoted by explainx.ai). Searched: the six source pages (Lets Data Science unreadable) and the Wharton persuasion study Shapiro cites."},
+      "mechanism_type": "the model (cause of the behaviour, untested)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "One self-run test shows the how clearly: agents put a guessed price in the query, search engines return pages matching it, the citations stay real while the sample is rigged, and more thinking means more searches and so more exposure. The why stops there. Nobody in these sources has tested what makes the models guess first, and a one-line pointer to the post removed it in a small follow-up.",
+    "open_question": "If a single line of instruction stops the agents smuggling their guesses, is the habit coming from the models themselves or from how the coding tools ask them to search?"
+  }
+}

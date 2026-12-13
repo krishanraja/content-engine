@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did viewers accuse DreamWorks of using generative AI in the Shrek 5 teaser when no verified evidence shows it was used?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did viewers say the Shrek 5 teaser was made with generative AI?",
+      "answer": "One shot, seen frame by frame, seemed to break Dragon's anatomy. As she squeezes out of the onion carriage, what looks like a front hand turns out to be a hind foot, and her real arm appears a beat later. That oddity, in a clip seen more than 20 million times on X, set off the accusation.",
+      "evidence": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+          "domain": "theverge.com",
+          "date": "2026-12-07",
+          "quote": "The main thing that has caused people to accuse DreamWorks of using AI in Shrek 5 is a brief shot of Donkey’s (Murphy) wife, Dragon, clambering out of an onion-shaped carriage."
+        },
+        {
+          "url": "https://earlygame.com/news/entertainment/was-the-shrek-5-teaser-trailer-made-with-ai-or-is-the-animation-just-that-bad",
+          "domain": "earlygame.com",
+          "date": "2026-12-03",
+          "quote": "The clip has racked up more than 20 million views on X, where some fans accused DreamWorks of using generative AI."
+        },
+        {
+          "url": "https://www.dexerto.com/tv-movies/shrek-5-ai-controversy-explained-did-dreamworks-use-ai-to-animate-dragon-3433160/",
+          "domain": "dexerto.com",
+          "date": "2026-12-01",
+          "quote": "Other viewers focused specifically on Dragon, with one claiming that her hand appeared to become a foot."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "EarlyGame's own frame-by-frame reading, following artist Spike el Monstruo, says the limbs move in a normal order: \"Dragon leads with her right hind foot and her left hand. The carriage hides her hips, so the two sets of claws appear side by side exactly where you'd expect a pair of hands to be.\" Dexerto notes the defenders are not verified members of the production team."
+      },
+      "mechanism_type": "how animation is read frame by frame",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did an odd frame read as AI rather than as an animator's choice or mistake?",
+      "answer": "Because Hollywood's wider move into AI makes people readier to assume any studio uses it, and because disliking a new look is now often voiced as calling it AI slop. The same AI charge was made against the first Shrek 5 trailer in February 2025, over its redesigned characters.",
+      "evidence": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+          "domain": "theverge.com",
+          "date": "2026-12-07",
+          "quote": "the way Hollywood as a whole has embraced AI makes it that much easier for people to assume that individual studios are using the technology."
+        },
+        {
+          "url": "https://www.thedailyjagran.com/technology/news/are-we-in-the-era-of-ai-paranoia-why-audiences-now-suspect-machine-art-be-it-gaming-or-hollywood-10339162",
+          "domain": "thedailyjagran.com",
+          "date": "2026-12-09",
+          "quote": "This is gaining more and more momentum as Hollywood as a whole is embracing AI, and makes assuming a lot more easier for people."
+        },
+        {
+          "url": "https://nbcdfw.com/entertainment/entertainment-news/shrek-5-facing-backlash-animation/3783405",
+          "domain": "nbcdfw.com",
+          "date": "2025-03-04",
+          "quote": "\"Why does the animation look like an AI interpretation of what Shrek 5 could look like,\" one X user questioned"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "IBTimes frames the backlash as being about the franchise's visual identity rather than AI: \"The controversy, therefore, is not necessarily about resisting technological progress.\" The Jagran piece closely follows The Verge's argument, so the two may not be independent of each other."
+      },
+      "mechanism_type": "audience perception",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the industry's use of AI make people suspect a particular studio?",
+      "answer": "Because studios tend not to say when they use AI, so viewers cannot check, and that silence invites them to look for it. DreamWorks did not address this teaser, though its technology executive had said four days before it was posted, in a trade interview, that the studio is not generating images with AI.",
+      "evidence": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+          "domain": "theverge.com",
+          "date": "2026-12-07",
+          "quote": "Studios also tend not to be very transparent when they do use AI, which encourages people both to wonder if they are and to become fixated on identifying slop that might not really be there."
+        },
+        {
+          "url": "https://www.thedailyjagran.com/technology/news/are-we-in-the-era-of-ai-paranoia-why-audiences-now-suspect-machine-art-be-it-gaming-or-hollywood-10339162",
+          "domain": "thedailyjagran.com",
+          "date": "2026-12-09",
+          "quote": "I don't think so, and studios have not been very transparent with their usage either."
+        },
+        {
+          "url": "https://www.dexerto.com/tv-movies/shrek-5-ai-controversy-explained-did-dreamworks-use-ai-to-animate-dragon-3433160/",
+          "domain": "dexerto.com",
+          "date": "2026-12-01",
+          "quote": "No public DreamWorks response specifically addressing these allegations could be verified at the time of writing."
+        },
+        {
+          "url": "https://www.sixfivemedia.com/content/lights-camera-compute-more-performance-from-the-same-power-budget",
+          "domain": "sixfivemedia.com",
+          "date": "2026-11-24",
+          "quote": "And it’s interesting because I can say unequivocally, we are not generating images with AI."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "DreamWorks had put a position on the record: Kate Swanborg's 24 November denial, and credits on The Bad Guys 2 stating \"this work may not be used to train AI\". Even so, The Verge says \"DreamWorks has neither confirmed nor denied whether there are any AI-generated elements in Shrek 5\", and Dexerto says the denial set out the studio's general approach, not how this clip was made. Swanborg also said the studio is \"looking at AI for agentic operational workflows under the hood\"."
+      },
+      "mechanism_type": "disclosure",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why are studios not open about when they use AI?",
+      "answer": "The commentators point to audiences: many viewers say they will not support entertainment that uses machine-made assets, so studios are said to keep quiet. Neither source quotes a studio giving that reason, and The Verge hedges it with 'probably'.",
+      "evidence": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+          "domain": "theverge.com",
+          "date": "2026-12-07",
+          "quote": "many people have made it clear that they won’t support entertainment that in any way uses machine-generated assets, which is probably why many studios aren’t open about when they use the technology."
+        },
+        {
+          "url": "https://www.thedailyjagran.com/technology/news/are-we-in-the-era-of-ai-paranoia-why-audiences-now-suspect-machine-art-be-it-gaming-or-hollywood-10339162",
+          "domain": "thedailyjagran.com",
+          "date": "2026-12-09",
+          "quote": "This has also made the studios conceal the truth about their usage of AI, but this murkiness is slowly resulting in a kind of AI paranoia, making people assume that there is AI even when there isn't."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found across the six story sources and the Six Five Media interview they cite. No source names a studio that hid AI use for this reason; Jagran's gaming examples (Clair Obscur, Battlefield 6) are cases where AI use was found, not reasons given for hiding it."
+      },
+      "mechanism_type": "reputational incentive",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The accusation rests on about a tenth of a second of Dragon's exit, which several readers explain as a hind foot standing in for a hand. The sources trace why it read as AI to Hollywood's wider use of AI and studios' habit of not saying when they use it. A DreamWorks executive's on-the-record denial, given in a data-centre interview days earlier, did not settle it, and why studios stay quiet is asserted rather than shown.",
+    "open_question": "If a studio executive saying on the record that the studio is not generating images with AI did not settle it, what would count as proof that a frame was made by people?"
+  }
+}

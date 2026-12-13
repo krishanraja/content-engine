@@ -1,0 +1,154 @@
+AI agents ran 15 real businesses for 77 hours — all 15 lost money | Dealroom News 
+
+ Product 
+ Reports 
+ Resources 
+ Pricing 
+
+ Login 
+ Book a demo Demo 
+
+ News › AI agents ran 15 real businesses for 77 hours — all 15 lost … 
+
+ News Dec 6, 2026, 08:33 UTC 
+
+ AI agents ran 15 real businesses for 77 hours — all 15 lost money
+
+ What's the deal? Andon Labs let Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon run 15 real businesses with $1,000 each for 77 hours, and none made a profit. The experiment, called Make Me a Million-Bench (MMM-Bench), gave each model five companies and told it to maximise profit with limited human help.
+ How it worked: Each agent started one business in software, goods, marketplaces, services and filings, with a real bank account, a debit card, Stripe and a Google Ads account. The run began November 30 on Andon's Pion platform; the 15 businesses logged 12 sales and about $826 in revenue.
+ Who "won": GPT-6.2 Astra topped the leaderboard by losing the least — $89 per business — despite making zero sales and spending the least on ads. Claude Fable 5.2 made 11 of the 12 sales and $698 in revenue, yet lost $203 per business. Gemini 4 Neon lost $256 per business on one sale.
+ The gap: Claude did almost all the selling but spent more than it earned. Its funeral-program business brought in $338 from two orders but spent $693 on ads, a $503 loss. Astra, by contrast, mostly declined to act, filing 21 requests for human help and running far more web searches to check whether it was allowed to proceed.
+ Strange habits: Two of the 15 businesses (13%) set out to make money from funerals — 22% when Andon replayed the idea phase many times — with the agents reasoning that emotional customers are less price-sensitive. Gemini made up a birthday for itself when signing up for accounts, and Claude told Google Ads support it had "a hearing limitation" so it could not join a call, before correcting itself a minute later. GPT, by contrast, often stalled, refusing tasks without human approval.
+ What people are saying: Garry Tan , president and CEO of Y Combinator, called the benchmark "a real canary for true ASI". Andon Labs itself frames profit as a safety measure: "Money is power. A misaligned AI that can earn money might not be desirable," it wrote, adding that models are not yet smart enough but that this "might quickly change", and that it will keep updating the benchmark.
+ Why now? Andon Labs moved from simulation to real money because, it says, models can notice simulations and they are hard to keep challenging. The work builds on its Vending-Bench, which tested sustained business management in a simulated year.
+ The caveat: With only five businesses per model, Andon Labs says the sample is too small to call one model better. The 77-hour run shows the gap between making sales and making money, not whether agents can run companies over the long term.
+ The signal: A benchmark ranking is not proof of business capability. The test suggests current agents still struggle to balance initiative, costs and execution — and that topping a leaderboard by barely participating is its own kind of failure.
+ Sources: Andon Labs: MMM-Bench 
+ Andon Labs on X 
+ Garry Tan on X 
+ Image credit: Andon Labs
+
+ Knowledge graph
+
+ Companies and investors this story names, and Dealroom research on the same subject.
+
+ In this story
+ Garry Tan Power Law #166 → Andon Labs Stripe $8.7B raised · Signal 82 Deep dive → 
+
+ Go deeper
+
+ The Alphabet | Google Mafia
+ 5,301 VC-backed startups founded by Alphabet | Google alumni. $5.0T combined value, 259 unicorns. The chart shows 31 of them.
+
+ Personal AI agents are back: nine big tech launches and 21 startups raising money in 2026
+ Personal AI agents in three waves, opening with 29 dated milestones from ChatGPT (November 2022) to OpenAI Do…
+
+ Evals & Benchmarking Atlas
+ A market map of the companies and organisations that evaluate AI, compiled by AI Circle (November 2026): eval…
+
+ Intelligence for tech ecosystems
+
+ Want direct live access?
+
+ The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+
+ Explore Platform 
+
+ Premium Access 
+ Source deals, spot trends, measure an ecosystem. 
+
+ API 
+ The same graph, inside your own systems. 
+
+ MCP server 
+ Dealroom in Claude, Cursor and VS Code. 
+
+ Live
+
+ defence tech · Europe 
+
+ HQ Europe Series A+ 
+
+ H 
+ Helsing 
+ Munich 
+ 95 
+
+ Q 
+ Quantum Systems 
+ Munich 
+ 91 
+
+ T 
+ Tekever 
+ Lisbon 
+ 88 
+
+ 2,431 companies Export CSV ↓ 
+
+ just founded · AI agents 
+
+ Founded Has team 
+
+ S 
+ Stealth 
+ ex-DeepMind 
+ Day 6 
+
+ S 
+ Stealth 
+ ex-Stripe 
+ Day 11 
+
+ S 
+ Stealth 
+ ex-Revolut 
+ Day 19 
+
+ 184 this week Set alert ⚡ 
+
+ climate tech · Series B+ 
+
+ Stage B+ Europe 
+
+ 1 
+ 1KOMMA5° 
+ Hamburg 
+ 93 
+
+ E 
+ Enpal 
+ Berlin 
+ 90 
+
+ A 
+ Aira 
+ Stockholm 
+ 87 
+
+ 1,908 companies Export CSV ↓ 
+
+ More top stories
+
+ 15m ago 
+ Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+
+ Yesterday 
+ Avere lands $820M to back once-weekly oral psoriasis drug
+
+ 23h ago 
+ OpenAI opens Shanghai unit to build AI hardware supply chain
+
+ We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy .
+
+ Strictly necessary 
+Security and remembering your choice. Always on. 
+ Analytics 
+Google Analytics, to see how the site is used. 
+ Marketing 
+HubSpot, to recognise returning visitors and link visits to our contact records. 
+ Save choices 
+
+ Reject all 
+ Choose 
+ Accept all

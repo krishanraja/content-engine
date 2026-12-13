@@ -1,0 +1,267 @@
+Vibe coding platform Anything is shutting down - 9to5Mac
+
+ Skip to main content
+
+ Toggle main menu
+
+ Go to the 9to5Mac home page
+
+ Switch site
+
+9to5Toys
+
+9to5Google
+
+Electrek
+
+DroneDJ
+
+Space Explored
+
+About
+
+Privacy
+
+ Toggle social menu
+
+ Toggle dark mode
+
+ Search for: 
+
+ Submit
+
+ Toggle search form
+
+Forums
+
+Store
+
+Podcasts
+
+Apple@Work
+
+Happy Hour
+
+9to5Mac Daily
+
+Overtime
+
+iPhone
+
+iPhone
+
+Mac
+
+Mac
+
+MacBook Pro
+
+MacBook Air
+
+iMac
+
+Mac mini
+
+Mac Studio
+
+Mac Pro
+
+iPad
+
+iPad Pro
+
+iPad Air
+
+iPad mini
+
+iPad
+
+iPadOS
+
+Watch
+
+Apple Watch
+
+Apple Watch Ultra
+
+Apple Health
+
+Apple Watch SE
+
+Vision
+
+Vision Pro
+
+visionOS
+
+Music and TV
+
+Apple Music
+
+AirPods
+
+HomePod
+
+Apple TV
+
+Guides
+
+Reviews
+
+How Tos
+
+AAPL
+
+Apple Store
+
+Apple Arcade
+
+Apple Card
+
+Apple Silicon
+
+Apple One
+
+Apple Fitness+
+
+CarPlay
+
+Siri
+
+HomeKit
+
+ Toggle dark mode
+
+Apps
+
+vibe coding
+
+Vibe coding platform Anything is shutting down, hosted apps to go offline soon 
+
+ Marcus Mendes | Dec 7 2026 - 3:18 pm PT 
+
+ 0 Comments 
+
+In an email to users over the weekend, Anything confirmed that it is shutting down its AI-powered app builder and will discontinue its hosting services in January, recommending that users migrate their projects to rival platform Replit. Here are the details.
+
+A bit of context
+
+Over the past year, Apple has cracked down on vibe coding apps, which allow users to build apps by describing what they want in natural language.
+
+While Apple doesn’t specifically prohibit vibe coding apps on the App Store, the company has taken issue with apps that download or execute code that introduces new functionality or changes how they or other apps work, as this could potentially open the door to abuse by allowing apps to change their behavior after going through the App Store review process.
+
+One of the apps caught up in this crackdown was Anything, which allowed users to build iPhone apps, preview them directly on their devices, and even submit them for App Store review, provided they had a developer account.
+
+According to Anything’s developers, Apple began blocking updates to its iPhone app around the end of last year, citing section 2.5.2 of the App Review Guidelines, despite having previously approved the app.
+
+Over the following months, the developers tried four different technical approaches to address Apple’s concerns, but Apple ended up removing Anything from the App Store on March 26.
+
+After the developers briefly managed to get the app reinstated, Apple pulled it again, prompting Anything to publicly criticize the company and accuse it of shutting out a new generation of app developers.
+
+At the time, Anything had already launched a feature that allowed users to build iPhone apps through text messages, and announced plans for a desktop companion app that would enable on-device previews.
+
+Now, Anything is getting out of the app-building business altogether.
+
+Anything moves away from vibe coding
+
+As TechCrunch reported, Anything informed users over the weekend that “it will no longer be an AI app builder”.
+
+The shutdown comes just over a year after Anything raised $11 million at a $100 million valuation. The company’s website currently touts a community of 1.5 million builders.
+
+In the email, Anything told users that it had “spent the last few weeks making it easier to find a new home” for their projects. In an accompanying support article, the company laid out a timeline for the gradual shutdown of its app-building and hosting services:
+
+Now until December 11: Everything keeps working as usual. Your apps stay live and you can migrate or export your projects as often as you like.
+
+December 11: The Anything editor is turned off. You can no longer update existing apps or start new projects. Your published apps stay live.
+
+January 4: Hosting is turned off and your apps go offline. You can still export your existing projects. Your .created.app address can stop working from this date, so point your domain at your new host and share your new address before then.
+
+March 4: Projects, databases, assets and secrets that haven’t been migrated or exported are permanently deleted.
+
+Interestingly, Anything is recommending that users migrate their projects to rival vibe coding platform Replit, although users can also export their code, databases, assets, and secrets in a ZIP file and transfer any domains purchased through Anything to another registrar.
+
+TechCrunch noted that Skydive, an AI agent-building platform launched by Anything in August, also recently announced that it would wind down its existing platform on January 4.
+
+Anything didn’t disclose what prompted its decision to move away from vibe coding, or whether its difficulties with Apple’s App Store played any part in it.
+
+The company also didn’t disclose what its plans are for the future, saying only that it had “made the hard decision to take Anything in a new direction.”
+
+To read TechCrunch’s full report, follow this link.
+
+Worth checking out on Amazon
+
+Apple HomeView
+
+Apple TV 4K
+
+Apple Watch Series 12
+
+AirPods Pro 3
+
+AirTag (4 Pack)
+
+FTC: We use income earning auto affiliate links. More.
+
+You’re reading 9to5Mac — experts who break news about Apple and its surrounding ecosystem, day after day. Be sure to check out our homepage for all the latest news, and follow 9to5Mac on Twitter, Facebook, and LinkedIn to stay in the loop. Don’t know where to start? Check out our exclusive stories, reviews, how-tos, and subscribe to our YouTube channel 
+
+ Featured 
+
+ from 9to5Mac
+
+Apple releases HomeView 27.3 update with these new features
+
+ Chance Miller
+
+ Dec 10 2026
+
+Apple Watch sleep tracking keeps getting better with these features
+
+ Zac Hall
+
+ Dec 10 2026
+
+CarPlay gets better in iOS 27.3 with convenient new upgrade
+
+ Ryan Christoffel
+
+ Dec 10 2026
+
+Apple should bring the actual iPhone Duo experience to iPhone Mirroring
+
+ Marcus Mendes
+
+ Dec 10 2026
+
+Podcasts
+
+Videos
+
+Check out 9to5Mac on YouTube for more Apple news:
+
+Comments
+
+ Expand
+ Close
+ comments
+
+ Expand
+ Close
+ comments
+
+Guides
+
+Apps
+
+Lead the curve on tomorrow’s iOS and Mac app h…
+
+vibe coding
+
+Author
+
+ Marcus Mendes 
+
+ https://www.threads.com/mvcmendes 
+
+Marcus Mendes is a Brazilian tech podcaster and journalist who has been closely following Apple since the mid-2000s.
+
+He began covering Apple news in Brazilian media in 2012 and later broadened his focus to the wider tech industry, hosting a daily podcast for seven years.

@@ -1,0 +1,20 @@
+{
+  "https://cognition.com/blog/cognition-at-78b": {
+    "file": "cognition-at-78b.txt"
+  },
+  "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin": {
+    "file": "tnw-cognition-78b.txt"
+  },
+  "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/": {
+    "unreadable": "HTTP 403, access refused; retry not permitted"
+  },
+  "https://www.citigroup.com/rcs/citigpa/storage/public/Earnings/Q32026/3q26-citigroup-earnings-transcript.pdf": {
+    "file": "citi-3q26-transcript.txt"
+  },
+  "https://devin.ai/blog/more-efficient-devin": {
+    "file": "devin-more-efficient.txt"
+  },
+  "https://devin.ai/customers/mercor": {
+    "file": "devin-customers-mercor.txt"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "https://andonlabs.com/pion": {
+    "file": "andonlabs-pion.txt"
+  },
+  "https://andonlabs.com/publications": {
+    "file": "andonlabs-publications.txt"
+  },
+  "https://x.com/andonlabs/status/2129017340528660765": {
+    "file": "x-andonlabs-mmm-bench-post.txt"
+  },
+  "https://localiq.com/blog/search-advertising-benchmarks/": {
+    "file": "localiq-search-ad-benchmarks.txt"
+  },
+  "https://baymard.com/lists/cart-abandonment-rate": {
+    "file": "baymard-cart-abandonment.txt"
+  },
+  "https://samedayfuneralprograms.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://rescheckdesk.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://clearloadcalc.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://tackyandbright.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://pineandcrew.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  }
+}

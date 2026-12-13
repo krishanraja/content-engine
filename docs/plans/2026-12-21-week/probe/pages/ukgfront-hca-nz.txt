@@ -1,0 +1,34 @@
+Source: https://www.hcamag.com/nz/news/general/executives-say-ai-is-helping-frontline-workers-the-workers-disagree/600197
+Fetched 2026-12-13 with WebFetch. The fetch tool would not return the full article verbatim; what follows is exactly what it returned (excerpted sentences, long ones cut or split into consecutive exact pieces).
+
+Title: Executives say AI is helping frontline workers. The workers disagree
+Byline: Jackie Dunham
+Publication date: 08 Dec 2026
+
+"A new global survey from UKG and Workplace Intelligence, covering 7,400 frontline employees in 10 countries and 1,770"
+"A lot of times, what you'll see is you layer the technology on top of an existing process," Henderson said.
+"You're just taking the existing process and either automating it with AI or slapping AI on top of it."
+"The survey offers a picture of what layering AI onto existing processes looks like in practice."
+"Employees described spending more time navigating extra steps, correcting AI-generated output and trying to keep up"
+"Among executives at companies using AI for frontline work, 91% said they believe it's making employees' jobs easier."
+"But 73% of Gen Z frontline workers said AI is making their jobs harder."
+"Among Gen Z workers at companies using AI, 58% said they plan to quit because the technology has made their jobs worse."
+"Among frontline workers overall, 49% said AI has increased their workload and burned them out."
+"That figure rises to 63% among Gen Z."
+"Gallup found separately that 29% of employees at organizations that have adopted AI said it has raised expectations"
+"HRD America has similarly reported that employees using AI say they're handling more work at once, rather than less."
+"About 79% said they want to use AI, provided it helps them solve real workplace problems."
+"That kind of assistance depends on the technology working as intended."
+"When it doesn't, Henderson said, AI can create more work rather than eliminate it."
+"If the AI isn't very good or it isn't producing results that are particularly accurate, it can make your job harder,"
+"because you have to go back now and correct all of the things that were wrong."
+"According to the survey, 59% of frontline workers said their company has never asked how AI is affecting them"
+"Meanwhile, 91% of executives believe their AI tools are clearly communicated and understood."
+"Henderson pointed to another survey finding, that 49% of frontline workers said their company's AI tools"
+"don't solve real workplace problems."
+"Gartner research covered by HRD America found a similar disconnect, with executives tracking hours saved while"
+"19% of employees reported no time savings at all."
+"Jay Henderson, group vice president of products at UKG in Lowell, Massachusetts, said the disconnect reflects"
+"a familiar problem with technology rollouts, where companies add new tools without rethinking how the work gets done."
+
+Tool summary (not verbatim): The article attributes the gap largely to companies layering AI onto existing processes without rethinking the work; its main recommendation is to involve frontline workers in designing and piloting AI tools, and to track AI outcomes alongside turnover and labour costs.

@@ -1,0 +1,34 @@
+Source: https://letsdatascience.com/news/ukg-survey-58-of-gen-z-frontline-workers-plan-to-quit-over-a-e39a2d31
+Fetched 2026-12-13 with WebFetch. The fetch tool would not return the full article verbatim; what follows is exactly what it returned (excerpted sentences, long ones cut at about 125 characters with "...").
+
+Byline: LDS Team
+Publication date: December 9, 2026
+Primary source named: UKG newsroom
+
+"58% of Gen Z frontline workers at companies using AI plan to quit because AI has made their jobs worse"
+"86% of Gen Z frontline workers say their company is using AI the wrong way"
+"73% of Gen Z frontline workers say AI is making their jobs harder"
+"63% of Gen Z employees say AI increased their workload and burned them out, against 49% of all frontline workers"
+"79% of Gen Z frontline workers say they want to use AI, as long as it helps solve real workplace problems"
+"A new survey from UKG and Workplace Intelligence finds that 58% of Gen Z frontline workers at companies using AI..."
+"According to UKG's release, the study covers 7,400 frontline employees and 1,770 executives."
+"It also found that 91% of executives think AI makes frontline jobs easier, while 49% of all..."
+"The release says 91% of executives at companies using AI for frontline work believe it makes employees' jobs easier."
+"Just under half of all frontline workers agree."
+"The same share of executives, 91%, believe their AI tools are clearly communicated and understood."
+"According to the study, 59% say their company has never asked how AI is affecting them."
+"Another 49% say their company's AI tools do not solve real workplace problems, and 43% say AI creates more problems"
+"The release names three priorities that Gen Z says are critical."
+"more than three-quarters of frontline workers want AI as simple to use as Siri or Alexa."
+"UKG sells HR, payroll and workforce management software, and it commissioned the study with Workplace Intelligence."
+"The findings are UKG's own, and the survey measures stated intentions, not departures."
+"The 58% figure describes workers who say they plan to quit, not workers who have left."
+"The base populations differ across the headline comparisons."
+"The 58% applies to Gen Z workers at companies using AI."
+"The executive figure applies to executives at companies using AI for frontline work, and the 49% figure..."
+"The text of the release does not give the size of the Gen Z subsample."
+"The survey was run by Walr between August 27, 2026, and October 2, 2026."
+"Frontline workers came from the U.S., Australia, Canada, the U.K., France, Germany, India, Mexico, the Netherlands and Spain."
+"Executives came only from the U.S., UK and Australia, so the executive-versus-worker gap..."
+"The release does not say which AI tools respondents used or break results down by industry."
+"The data is vendor-commissioned and based on stated intentions, so practitioners should read it as a signal..."

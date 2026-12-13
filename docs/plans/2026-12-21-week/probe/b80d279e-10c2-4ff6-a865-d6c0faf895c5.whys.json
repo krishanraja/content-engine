@@ -1,0 +1,90 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Google double the API price of Gemini 4 Carbon and Argon on 1 December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the price of the same two models double overnight on 1 December?",
+      "answer": "Both models launched at an introductory rate of $2 input and $10 output per million tokens that ran only to 30 November. On 1 December the standard rate of $4 and $20 began. The models did not change; only the rate card did, so every token costs twice as much.",
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "domain": "aistudio.google.com",
+          "date": "2026-12-11",
+          "quote": "(`gemini-4-argon`) ended on November 30, 2026. Standard paid-tier rates are"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "domain": "aistudio.google.com",
+          "date": "2026-12-11",
+          "quote": "input tokens and $10.00 per 1M output tokens through November 30, 2026. See"
+        },
+        {
+          "url": "https://mxchat.ai/ai-api-price-changes-december-2026/",
+          "domain": "mxchat.ai",
+          "date": "2026-11-29",
+          "quote": "Google priced both models at $2 / $10 as an introductory rate through 30 November, and its pricing page lists $4 / $20, with cached input at $0.20, from 1 December. Nothing about the model changes, so every token costs exactly twice as much."
+        },
+        {
+          "url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+          "domain": "aionx.co",
+          "date": "2026-12-11",
+          "quote": "Gemini 4 Argon standard API pricing rose from $2/$10 to $4/$20 per 1M input/output tokens on December 1, 2026."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Google's 13 October 2026 changelog entry announcing Argon names no introductory price or end date; only Carbon's 10 November entry states the introductory rate and its 30 November end. For Argon, the 'introductory' label is first stated in Google's own 1 December entry among the pages read."
+      },
+      "mechanism_type": "pricing schedule (a time-limited launch rate ending on a published date)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the rise land on Argon and Carbon together, on one rate card?",
+      "answer": "Google put both models on the same introductory period and the same standard rates, and on 1 December deprecated Argon. Google has announced that from 15 December every Argon request routes to Carbon at Carbon's rates, which match Argon's across Standard, Batch, Flex and Priority, so one rate card covers both.",
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "domain": "aistudio.google.com",
+          "date": "2026-12-11",
+          "quote": "Studio. All API requests to `gemini-4-argon` will automatically route to"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "domain": "aistudio.google.com",
+          "date": "2026-12-11",
+          "quote": "    Standard, Batch, Flex, and Priority rates also match ($4.00 per 1M input"
+        },
+        {
+          "url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+          "domain": "aionx.co",
+          "date": "2026-12-11",
+          "quote": "Google lists Carbon’s standard, Batch and Priority rates as the same as Argon’s new ones ($4 / $20, $2 / $10 and $7.20 / $36 per 1M tokens), so the redirect doesn’t change your bill by itself."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Google's own pages say Carbon spends more thinking tokens per turn than Argon, and thinking tokens are billed as output, so matching per-token rates do not by themselves mean matching per-request bills. MxChat's low-thinking test measured almost no gap ($19.27 against $19.06 per 1,000 answers)."
+      },
+      "mechanism_type": "model retirement with automatic routing at the successor's rates",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did Google launch both models at half their standard price for a limited time?",
+      "answer": "None of the pages read says. Google's release notes, pricing page, deprecations page and launch notes for both models state the introductory rate, its end date and the standard rate, but give no reason for discounting at launch or for the size of the step. The two secondary sources report dates and costs and give no motive either.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the three given sources and the primary records they cite or link: Google's Gemini API pricing page, the release notes, the deprecations page, the 'What's new' pages and model pages for Gemini 4 Carbon and Argon. No Google launch post for either model was cited by any page read, and the Carbon developer guide returned no readable text."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows the doubling was the scheduled end of a launch discount, with no change to the models: Google published a half-price introductory rate for Carbon with a 30 November end date, its standard $4 / $20 rate applied to both models from 1 December, and on the same day it deprecated Argon in favour of Carbon at that one rate. Google's release notes record the same kind of time-limited introductory price for Gemini 3.7 Flash. None of the pages read says why Google prices a launch this way.",
+    "open_question": "What was the half-price window for, when Google's own pages record its start, its end and its size but not its reason?"
+  }
+}

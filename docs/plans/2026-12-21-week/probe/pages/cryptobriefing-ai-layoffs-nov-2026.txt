@@ -1,0 +1,293 @@
+Source: https://cryptobriefing.com/us-companies-ai-layoffs-november-2026/
+Fetched 2026-12-13 with curl; HTML stripped to text.
+
+US companies attribute nearly 21,000 layoffs to AI in November 2026
+Skip to content
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+System
+Light
+Dark
+Log in
+Create account
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.79T
++3.7%
+24h breadth
+179 up
+72 down
+Bitcoin
+$48,036
++5%
+Ethereum
+$1,472
++3.9%
+Solana
+$58
++3.5%
+XRP
+$0.785
++3%
+BNB
+$452
++4%
+Top gainers
+BLAST
+$0.00000043
++22.9%
+PONS
+$0.136
++17.1%
+PEAQ
+$0.020
++10.8%
+Top losers
+KITE
+$0.076
+−19.6%
+NES
+$0.088
+−15.6%
+STRK
+$0.038
+−9.8%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.79T
++3.7%
+24h breadth
+179 up
+72 down
+Bitcoin
+$48,036
++5%
+Ethereum
+$1,472
++3.9%
+Solana
+$58
++3.5%
+XRP
+$0.785
++3%
+BNB
+$452
++4%
+Top gainers
+BLAST
+$0.00000043
++22.9%
+PONS
+$0.136
++17.1%
+PEAQ
+$0.020
++10.8%
+Top losers
+KITE
+$0.076
+−19.6%
+NES
+$0.088
+−15.6%
+STRK
+$0.038
+−9.8%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Menu
+Search Crypto Briefing
+Crypto
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+Crypto sections
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Create account
+Log in
+Appearance
+System
+System
+Light
+Dark
+Español
+US companies attribute nearly 21,000 layoffs to AI in November 2026
+Photo: cottonbro studio / Pexels
+AI-linked job cuts jumped from 1,265 in October, though economic conditions still topped the list of reasons employers gave
+by
+John Chen
+Mon 7 Dec 2026 · 13:42 EST
+·
+2 min read
+In
+AI
+Share
+>
+Follow on Google
+US employers pinned 20,992 planned job cuts on artificial intelligence in November 2026, according to Challenger, Gray & Christmas. In October, that number was 1,265.
+The November numbers
+Challenger’s report, released December 3, 2026, counted 75,321 announced job cuts for November, a 71% increase from October.
+AI accounted for 28% of the month’s cuts. Economic and market conditions remained the most common reason, tied to 25,107 cuts, or 33% of the total.
+Together, those two reasons covered 61% of November’s announced layoffs.
+Consumer products had the most cuts of any sector in November, at 16,807. Insurance posted a record 5,711.
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Procter & Gamble
+and Allstate were among the companies announcing major workforce reductions tied to automation and AI.
+The year so far
+Employers have announced 692,510 job cuts so far in 2026. Of those, 142,393 were attributed to AI, roughly 21% of the total.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+We respect your privacy. Unsubscribe anytime.
+In all of 2025, AI was linked to 54,836 cuts, about 5% of that year’s total. Challenger has tracked 214,218 AI-attributed job cuts since 2023, so most of that tally has come this year.
+Overall layoffs are lower than the monthly spike suggests. Year-to-date announced cuts are 41% below the same period in 2025.
+Hiring plans rose 36% year over year to 678,188, though 72% of those plans were seasonal.
+Is AI really the culprit?
+The data has a problem here. In a late 2025 survey, 59% of HR leaders admitted they had deliberately overstated AI’s role in layoffs, The Decoder reported.
+They did it because stakeholders preferred hearing about AI over hearing about cost-cutting. Telling investors you are “embracing automation” sounds better than saying the budget ran out.
+So the 20,992 figure counts what companies say. It does not verify how many jobs software actually replaced. Employers choose the reason they report, and the incentives all push toward naming AI.
+What this means
+For anyone tracking the labor market, the gap between stated and actual reasons matters a lot. If companies cite AI partly for image reasons, the data may overstate how quickly automation is replacing jobs. It may also understate how much economic pressure is behind the cuts.
+AI-attributed cuts are now roughly 21% of the year’s total, up from about 5% in 2025.
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Disclosure:
+This article was edited by John Chen. For more information on how we create and review content, see our
+Editorial Policy
+.
+Next in AI
+Tether AI Research’s VisionPsy2 models crack Hugging Face’s top 10
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Crypto and stocks news, every morning.
+Sections
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Predictions
+AI
+Tech
+Data
+Newsletter
+Company
+About us
+Team
+Contact
+Advertising
+News API
+Follow
+X
+Facebook
+Telegram
+LinkedIn
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our
+Disclaimer & risk disclosure
+.
+© Decentral Media and Crypto Briefing® 2026.
+Editorial policy
+Disclaimer
+Press release disclaimer
+Privacy policy
+RSS
+Español
+System
+Light
+Dark
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+×
+Free daily briefing
+Email address
+Join
+×
+Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+Create account
+Not now
+Privacy policy

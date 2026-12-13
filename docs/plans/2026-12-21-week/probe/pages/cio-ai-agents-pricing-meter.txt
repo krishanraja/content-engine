@@ -1,0 +1,388 @@
+AI agents are breaking the software pricing model; Microsoft is adjusting its meter | CIO
+
+Topics
+News
+Opinion
+Newsletters
+Resources
+Buyer's Guides
+Events 
+
+ Editions 
+
+ Search 
+
+ Menu 
+
+ Topics
+
+ Close
+
+Analytics
+Artificial Intelligence
+Business Operations
+Careers
+CIO 100
+Cloud Computing
+Commercial Content
+Data Center
+Data Management
+Digital Transformation
+Diversity and Inclusion
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Industry
+Innovation
+IT Leadership
+IT Management
+IT Operations
+IT Strategy
+Networking
+Project Management
+Security
+Software Development
+Vendors and Providers 
+
+ Back
+
+ Close
+
+ Search
+
+ US-EN 
+ Topics
+News
+Opinion
+Newsletters
+Resources
+Buyer's Guides
+Events
+More
+
+Awards
+Blogs
+BrandHubs
+BrandPosts
+CXO Outlook
+DEMO
+Enterprise Spotlights & Buyer’s Guides
+Events
+Podcasts
+Videos 
+
+ Topics
+
+Topics
+
+Analytics
+Artificial Intelligence
+Business Operations
+Careers
+CIO 100
+Cloud Computing
+Commercial Content
+Data Center
+Data Management
+Digital Transformation
+Diversity and Inclusion
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Industry
+Innovation
+IT Leadership
+IT Management
+IT Operations
+IT Strategy
+Networking
+Project Management
+Security
+Software Development
+Vendors and Providers 
+
+Africa
+
+Africa
+Americas
+
+Canada
+United States
+Asia
+
+ASEAN
+India
+Middle East
+日本 (Japan)
+대한민국(Korea)
+Europe
+
+Deutschland (Germany)
+España (Spain)
+Ireland
+Italia (Italy)
+Netherlands
+United Kingdom
+Oceania
+
+Australia
+New Zealand 
+
+ Home
+
+ Enterprise Applications
+
+ ERP Systems
+
+ by Taryn Plumb
+
+AI agents are breaking the software pricing model; Microsoft is adjusting its meter
+
+ News
+
+ Dec 9, 20267 mins
+
+ Beginning in January, Dynamics 365 agents will consume Copilot Credits based on task complexity rather than fixed actions. The shift better reflects the cost of AI work, but complicates enterprise budgeting. 
+
+ Credit: Ole.CNX / Shutterstock 
+
+Predictable per-seat software license is giving way to a more complicated scenario: Paying for AI agents according to how much work they actually do.
+
+Microsoft is embracing this shift by tying Copilot Credit consumption to task complexity in Dynamics 365.
+
+Under its current pricing structure, each action consumes a fixed number of credits, regardless of whether it involves a simple, single-step task or a complex, multi-step workflow. Beginning in January 2027, however, credit consumption by Dynamics 365 agents will vary, potentially significantly, depending on the work involved.
+
+“This is not a Microsoft quirk. It is the business model,” said Frank Dickson of Dickson Research. “IT buyers should expect complexity-based pricing from every major AI vendor.”
+
+From a handful of tokens to hundreds
+
+The new pricing model will be rolled out in phases beginning in January, starting with Business Central and Dynamics 365 ERP.
+
+In its billing update blog post, Microsoft described a variety of light, medium, and heavy usage scenarios for agents across its Dynamics 365 Business Central, ERP, Supply Chain Management, CRM, Customer Service, and Sales suites, including those handling sales orders, inbound and outbound procurement,  account reconciliation, expenses, customer outreach, and many other tasks. Each is assigned an estimated price in credits.
+
+Dickson pointed out that every figure listed in those tables is labeled as an estimate, and “the swings inside a single Microsoft agent are wide.” For instance, a Payables Agent runs 70 to 75 credits for a short invoice from a familiar vendor, but 150 to 300 for a long or messy one. At the $0.01 pay-as-you-go rate, that is 70 cents to $3.00 for the same job. The Sales Research Agent, meanwhile, ranges from 60 to 450 credits per task.
+
+Microsoft laid out this change in its latest earning call, but Salesforce got there first, Dickson noted. Agentforce launched at a flat $2 per conversation, whether simple or hard, then shifted to Flex Credits priced per action, so a bigger job costs more.
+
+The principle is fair, he said: A one-line receipt should not cost the same as a 12-line invoice with no purchase order. But, he pointed out, “the catch is that the vendor owns the meter.” Microsoft defines what counts as complex, then measures it.
+
+Making sure costs don’t skyrocket
+
+Independent tech analyst Carmi Levy added that the cost of conventional software licenses was fairly easy to calculate thanks to predictable per-seat, per-month subscriptions that “scaled linearly as the workforce grew.” But back-end compute costs are very different for basic productivity apps running pre-AI-era architectures compared to those of a token-hungry agentic platform.
+
+“It isn’t that usage-based pricing is an inherently negative thing; it isn’t,” he said. But usage-based pricing without proper transparency, monitoring, or controls is a “giant red flag” for enterprises. They need greater control over variable costs that can quickly skyrocket.
+
+To its credit, he said, Microsoft is introducing a model that, when compared to key competitors like Salesforce’s Agentforce and OpenAI and Anthropic’s APIs, acknowledges that “simply counting rote actions doesn’t fully capture how much value has been created in the process.”
+
+He noted that vendors need to be more transparent about what is and isn’t included in a given pricing tier, and introduce better metering capabilities so customers don’t “crash hard into token limits” before the end of a subscription period.
+
+Providers will also be challenged to come up with creative pricing models incorporating multiple pricing options for clearly-defined workflows, as well as hybrid approaches and outcome-based pricing. The latter, metered based on completed transactions or resolved customer inquiries, could be “another creative way to balance costs against potential bottom-line benefits,” Levy said.
+
+Vendors experimenting with various options
+
+Zach Nagle, an analyst in Gartner’s supply chain and procurement practice, agreed. Vendors are experimenting with various types of pricing structures: Token-based, action-based, outcome-based, per-conversation, or hybrid subscription-usage models.
+
+But these are difficult to compare directly because vendors define and measure consumption differently, he noted.  “A lower price per credit or action does not necessarily translate into lower overall costs,” he said. Therefore, enterprises should evaluate the cost of completing a business process rather than comparing individual unit prices.
+
+Buyers should also negotiate terms providing rate card and future pricing protections, defining overage charges, and providing for unused credit rollover, he advised. Test use cases across different complexity levels to understand actual consumption before making significant financial commitments.
+
+Further, establish spending thresholds, usage monitoring, and alerts to identify unexpected consumption without unnecessarily restricting adoption. And when making a commitment, “prioritize flexibility against immediate discounts,” Nagle said.
+
+Coming up with a reliable budget
+
+Scott Bickley, advisory fellow at Infotech, noted that while Microsoft’s approach gives buyers a way to group tasks by complexity, it’s still difficult to turn those tiers into a reliable budget.
+
+He pointed out that one important question to ask is the cost of a credit, and how many credits it takes to get the job done. “That second number is often buried in technical documentation,” he said.
+
+Bickley advised buyers to try to lock the credit schedule into their contract; if the vendor can adjust it midterm, ask for enough notice of a change to assess the impact, and the right to exit if the new terms undermine the business case.
+
+They should also determine whether failed jobs and retries consume credits, and whether those charges can be verified against actual usage. Buyers might also ask how savings will be passed on if a vendor starts using a less expensive model to do the same work.
+
+Before deployment, organizations should run workflows repeatedly in a sandbox and measure how many credits they use to get a realistic consumption range, Bickley said. Once they go live, monitor usage in near real time to catch spikes before they become surprises on the bill.
+
+Where supported, routing tasks to less expensive models, caching, compressing prompts, or batching jobs can reduce consumption, he noted. Pooling credits across users can give teams more flexibility, and a negotiated cap can help protect against a sudden spike in usage.
+
+Clean data is now a line item
+
+Buyers also need to understand what happens when the money runs out, Dickson said. Microsoft’s documentation states that when a tenant reaches 125% of its prepaid capacity, agents are disabled once the conversation ends.
+
+“A budget cap on an autonomous payables or order agent can become an outage at month end,” he noted. Decide in advance which agents may stop and which should roll over to pay-as-you-go, then negotiate the terms around the meter, including a locked per-credit price, written definitions of the tiers, notice before rates change, and rollover. Dickson pointed out that unused credits in Microsoft’s monthly capacity packs do not carry over.
+
+Buyers could ask for a more predictable pricing option as well; for instance, Salesforce sells unmetered per-user Agentforce add-ons alongside its credits. This came after customers said credits were hard to size. “Microsoft customers should ask too,” he said.
+
+This is also an opportunity to clean up messy data estates, Dickson noted. Agentic tasks can get pushed into the more expensive heavy tier because purchase order (PO) numbers are missing or references are vague. Fixing those problems may cut the AI bill more than any negotiation, forcing companies to be more deliberate about data hygiene.
+
+“Messy data always costs companies time,” said Dickson. “Starting in January, it costs them credits as well.”
+
+ERP SystemsEnterprise ApplicationsMicrosoftVendors and ProvidersArtificial Intelligence
+
+by Taryn Plumb
+
+Taryn Plumb is a freelance writer specializing in AI and cybersecurity. She has also written about data infrastructure, quantum computing, networking hardware and software, and the metaverse. In a pre... Read full bio
+
+ More from this author
+
+news
+Microsoft says AI safety can’t wait; AI agents should be governed as if they were insider threats 
+Dec 8, 2026 8 mins
+
+news
+Nvidia’s leadership crisis puts enterprise AI’s dependence on one company under scrutiny 
+Nov 13, 2026 6 mins
+
+news
+Does AI actually save employees time? Data is contradictory 
+Nov 3, 2026 5 mins
+
+news
+SAP wants Joule to run business workflows, not just answer questions 
+Oct 27, 2026 6 mins
+
+news
+US bans DeepSeek across federal agencies, putting AI supply chains under scrutiny 
+Oct 20, 2026 6 mins
+
+news
+OpenAI’s AI misalignment problem is growing 
+Oct 13, 2026 5 mins
+
+news
+Firefox takes aim at the enterprise browser market 
+Oct 13, 2026 6 mins 
+
+Show me more
+PopularArticlesPodcastsVideos
+
+ brandpost Sponsored by CrowdStrike 
+What CIOs need to know about AI safety 
+By CrowdStrike
+Dec 11, 20267 mins
+
+Artificial Intelligence
+
+ commercial content 
+KNOWIDEA uses AI to help leaders make decisions they can defend 
+By Emma Clapp
+Dec 11, 20267 mins
+
+Commercial Content
+
+ opinion 
+14 reasons to ignore computer science degrees 
+By Author Anonymous
+Dec 11, 202614 mins
+
+CareersHiring
+
+ podcast Sponsored by AWS and partners 
+How Valpak integrated complex data using AI to drive business results 
+
+Dec 9, 202621 mins
+
+Artificial Intelligence
+
+ podcast Sponsored by AWS and partners 
+AI changes constantly: Your governance setup has to keep pace 
+
+Nov 30, 202623 mins
+
+Artificial Intelligence
+
+ podcast Sponsored by AWS and partners 
+Understand recent Claude changes to keep AI transformation on the right track 
+
+Nov 18, 202622 mins
+
+Artificial Intelligence
+
+ video 
+How Edgescale AI helps enterprises move industrial AI from pilot to production 
+
+Dec 10, 202619 mins
+
+Artificial IntelligenceEdge ComputingManufacturing Industry
+
+ video 
+How Ataccama helps enterprises build trust in AI agent responses 
+
+Dec 2, 202613 mins
+
+Artificial IntelligenceGenerative AI
+
+ video 
+Ivalua uses single AI agent to automate procurement, invoice processing 
+
+Nov 18, 202618 mins
+
+Artificial IntelligenceFinance and Accounting SystemsProcurement Software
+
+Sponsored Links
+
+ From pilots to performance: AI‑driven growth with EY Consulting.
+
+ Enterprise Business Tools | Spectrum Business
+
+ Unlock the full potential of agentic AI in an environment that provides governance, interoperability and scale.
+
+ Build AI agents on trusted data and governed workflows, helping your business move faster without adding risk.
+
+ See Why Five9’s AI-Powered CX Platform Drives Real Results
+
+ Is your AI strategy creating “dark zombies”? IT leaders need a holistic and detailed understanding of their infrastructure to thrive in the AI era.
+
+ Govern, build and connect AI agents across systems and workflows - while converting fragmented innovation into interoperable, measurable ROI.
+
+ Govern and orchestrate every AI agent with MuleSoft Agent Fabric
+
+About
+
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Add CIO as a Preferred Source in Google Search
+
+Policies
+
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Privacy Settings
+Licensing & Eprints
+
+More
+
+Awards
+Blogs
+BrandHubs
+BrandPosts
+CXO Outlook
+DEMO
+Enterprise Spotlights & Buyer’s Guides
+Events
+Podcasts
+Videos
+
+Our Network
+
+Computerworld
+CSO
+InfoWorld
+Network World
+
+Facebook
+X
+YouTube
+Google News
+LinkedIn 
+
+ © 2026 FoundryCo, Inc. All Rights Reserved.

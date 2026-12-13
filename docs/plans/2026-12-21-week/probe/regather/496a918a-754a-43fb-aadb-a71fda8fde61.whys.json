@@ -1,0 +1,62 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the OECD find so few AI-adopting employers cutting staff because of AI, in a year full of AI-linked layoff headlines?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does the OECD survey show AI cuts as rare?",
+      "answer": "Among AI adopters, 39% grew headcount and 11% cut it, about the same cut rate as non-adopters (12%). Of the adopters that cut, 9% called AI a major factor, 24% a minor one and 64% said it played no role, so around 1% of all adopters named AI as a major cause.",
+      "evidence": [
+        {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Of these, just 9% said AI played a major role in the reductions, while 24% attributed a minor role to AI, noting that other factors were primarily responsible. A further 64% said AI had played no role."},
+        {"url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai", "domain": "emergent.sh", "date": "2026-12-01", "quote": "AI adopters are no more likely than non-adopters (12%) to report a decrease in staff."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Both sites report the same OECD study; the OECD report and project pages returned HTTP 403, so the figures were not read from the primary record. Emergent lists 2026 AI-linked cuts at Oracle (around 21,000), Meta (8,000), Cisco (around 4,000), Barclays (5,000) and Standard Chartered (more than 7,000 by 2030)."},
+      "mechanism_type": "self-reported employer survey",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the survey picture differ from the layoff headlines?",
+      "answer": "The share of cutting employers naming AI as a major factor rises with size: 19% at firms of 250 or more staff, 13% at 50 to 249 and 6% under 50. The large employers whose cuts are announced and reported are the ones most likely to tie cuts to AI.",
+      "evidence": [
+        {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Among employers that reported workforce reductions, 19% of those with at least 250 employees said AI played a major role, compared with 13% of employers with 50 to 249 employees and 6% of those with fewer than 50 employees."},
+        {"url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai", "domain": "emergent.sh", "date": "2026-12-01", "quote": "The OECD finds the risk is greater at large employers, exactly the firms whose cuts make news."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "SIEPR's brief says some layoffs announced as AI-driven may have other causes: \"others appear driven by a desire to free up cash flow for AI investments or to reduce headcount after pandemic-era over-hiring.\" So a headline naming AI and AI being the mechanism are not the same thing."},
+      "mechanism_type": "firm size and visibility of announcements",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why, if few employers cut for AI, do sources still describe pressure on jobs?",
+      "answer": "The effect shows up more in hiring than in firing. Among employers with AI-related reductions, 38% used hiring freezes, 28% redundancies and 31% both. SIEPR reports HR executives seeing AI's impact as role consolidation and hiring avoidance, which no layoff count records.",
+      "evidence": [
+        {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Among organisations reporting AI-related headcount reductions, 38% said they had implemented hiring freezes, compared with 28% that had resorted to redundancies. Another 31% reported using both approaches."},
+        {"url": "https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality", "domain": "siepr.stanford.edu", "date": "undated", "quote": "Human resource executives say the impacts of AI are more evident in role consolidation and hiring avoidance in roles where AI can automate many tasks."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The OECD figures on hiring freezes cover only the small group of employers with AI-related reductions. SIEPR also reports that among firms that adopted enterprise AI, employment grew by 10 percent in the two years after adoption, and that it finds no evidence AI adoption has cut firms' job postings."},
+      "mechanism_type": "hiring freezes rather than redundancies",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does that hiring pressure fall hardest on early-career workers?",
+      "answer": "Where AI played a role in cuts, 47% of employers said early-career staff were hit harder and 9% said advanced-career staff were. SIEPR notes junior roles involve routine research, analysis and writing that AI can now do, but neither source shows AI as the cause: other pressures on young workers began before generative AI.",
+      "evidence": [
+        {"url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai", "domain": "emergent.sh", "date": "2026-12-01", "quote": "Some 47% of those employers said early-career employees were more affected than advanced-career peers, while only 9% said the opposite."},
+        {"url": "https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality", "domain": "siepr.stanford.edu", "date": "undated", "quote": "Junior roles often involve routine research, analysis, and writing tasks that can now largely be done with AI."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "Only 1.7% of all AI-adopting employers reported AI-related cuts that hit early-career staff harder (People Matters, Emergent). The OECD points to worsening graduate unemployment over a decade, digital offshoring, remote work and weaker qualification signals. SIEPR says hiring in AI-exposed jobs fell after the Fed's 2022 rate rises but before ChatGPT, and that \"isolating AI’s impact is empirically challenging.\""},
+      "mechanism_type": "task overlap with junior roles, confounded by interest rates, remote work and offshoring",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "By the survey's own measures, AI is rarely the stated cause of cuts: about 1% of AI adopters named it a major factor, and adopters cut at the same rate as non-adopters. The cuts that are tied to AI cluster in large firms, the ones that make headlines, and they come more through hiring freezes than redundancies, landing hardest on early-career staff. Past that point, the sources cannot separate AI from interest rates, remote work and offshoring as the reason entry-level hiring has weakened. The figures come from two news reports of the OECD study, as the OECD's own pages could not be loaded.",
+    "open_question": "If AI's first effect is jobs that are never advertised rather than jobs that are cut, what record would show it?"
+  }
+}

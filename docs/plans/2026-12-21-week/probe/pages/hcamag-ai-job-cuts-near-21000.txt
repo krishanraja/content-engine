@@ -1,0 +1,19 @@
+Source: https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171
+Fetched 2026-12-13 with WebFetch. The fetch tool declined to return the page verbatim and returned the following summaries; they are saved exactly as returned. Text inside quotation marks is quoted from the page; the rest is the fetch tool's wording.
+
+**Headline:** AI job cuts near 21,000, the highest monthly total since May
+**Date:** 07 Dec 2026
+**Byline:** None appears on the page.
+
+- **November layoffs rose sharply:** Challenger, Gray & Christmas counted 75,321 announced U.S. job cuts in November 2026, up 71% from October. The total was 6% above November 2025.
+- **AI was cited more often:** Employers named AI in 20,992 cuts, about 28% of the month's total, up from 1,265 in October.
+- **The year is still lower overall:** Announced cuts through November total 692,510, down 41% from the first 11 months of 2025.
+- **Consumer goods and insurance led the shift:** Consumer product makers announced 16,807 cuts, with Procter & Gamble planning to shrink its product supply workforce by 20% to 30% by 2030. Insurers announced 5,711 cuts, the most the sector has recorded in one month, and Allstate cited AI.
+- **Tech still leads for 2026:** Technology firms announced 6,949 cuts in November, down 44% from a year earlier, but still account for about 26% of the year's cuts.
+- **Hiring plans rose:** Employers planned to add 22,884 workers in November, up 152% from a year earlier. About 72% of this year's planned hiring is seasonal.
+
+The article also cautions that Challenger counts the reasons employers give, not verified causes, and that announced cuts don't always become actual job losses. The Bureau of Labor Statistics measures actual job losses.
+
+**Quote:** Andy Challenger said, "AI was back in a big way in November after three quiet months."
+
+**Primary source cited:** https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf

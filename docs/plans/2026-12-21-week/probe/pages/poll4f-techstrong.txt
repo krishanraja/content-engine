@@ -1,0 +1,95 @@
+
+ Americans Sour on AI, NVIDIA CEO Jensen Huang Amid Security Scrutiny, Outages: Polls - Techstrong.ai
+ Skip to content
+Toggle Navigation
+Latest
+Articles
+Features
+News
+Videos
+Webinars
+Upcoming
+On-Demand
+Related Sites
+DevOps.com
+Security Boulevard
+Cloud Native Now
+Digital CxO
+DevOps Dozen
+DevOps TV
+Platform Engineering
+Techstrong TV
+Techstrong TV Podcast
+Techstrong TV Twitch
+Techstrong Group
+About
+Media Kit
+ Search for:
+Toggle Navigation
+AI Infrastructure
+Agentic AI
+AI Careers
+AI Security
+AI Governance
+Data Engineering
+Data Science
+More
+Aerospace
+Agentic AI
+AIOps
+Education
+Energy
+Environmental
+Financial Services
+Generative AI
+Government
+Health Care
+Machine/Deep Learning
+Media/Entertainment
+Professional Services
+Prompt Engineering
+Retail
+Telecommunications
+Transportation/Travel
+Home » Articles » Americans Sour on AI, NVIDIA CEO Jensen Huang Amid Security Scrutiny, Outages: Polls
+Americans Sour on AI, NVIDIA CEO Jensen Huang Amid Security Scrutiny, Outages: Polls
+2.7 min readPublished On: December 9, 2026By Jon Swartz
+Most Americans hold negative views of both artificial intelligence (AI) and NVIDIA Corp. CEO Jensen Huang, marking a sharp contrast with President Donald Trump’s vocal support for the technology and the embattled executive, according to a Reuters/Ipsos poll released this week.
+The survey, completed Monday, found that 46% of U.S. adults view Huang unfavorably, compared with 16% who view him favorably. The remaining respondents were either unfamiliar with the chipmaker’s chief executive or declined to answer.
+At the same time, a majority of Americans view President Donald Trump’s push for NVIDIA’s board to reinstate Huang as inappropriate, while 14% say the executive should have returned to his post, according to a Washington Post-Ipsos poll.
+That survey highlights a divide between public sentiment and the positions held by leaders in the White House and Silicon Valley over Huang, who previously stepped down after acknowledging an affair with a woman suspected of being a Chinese intelligence operative.
+The polls come ahead of Huang’s scheduled Thursday testimony before the House Intelligence Committee.
+Last week, senators criticized Huang over national security risks and scrutinized his account of a relationship with a younger Chinese tech executive whom some U.S. officials have accused of ties to Chinese intelligence, an allegation China has denied.
+Public skepticism extends well beyond Huang and Nvidia. According to the Reuters/Ipsos findings, 52% of respondents agreed that AI is bad for humanity, up from 47% in an August 2025 poll, while 31% disagreed.
+Only 15% of Americans believe AI is having a positive effect on the U.S. economy, and just 13% see a positive impact on society.
+Recent infrastructure disruptions have fueled those anxieties. Roughly 58% of respondents said AI likely contributed to November tech outages that paralyzed email systems, banking, and commercial flights nationwide.
+Many cybersecurity experts have similarly attributed the disruptions to organizations rushing to patch software vulnerabilities newly uncovered with the help of AI, while national security specialists have warned that advancing AI could threaten encryption systems vital to the global economy.
+The survey also revealed a widening partisan rift over the technology. Today, 60% of Democrats view AI as harmful to humanity, compared with 47% of Republicans. In August 2025, an equal 49% share of both parties held that view.
+While Democrats reported higher levels of concern regarding AI-driven job losses and existential threats, worry over social isolation crossed party lines, with 36% of Democrats and 32% of Republicans expressing strong concern that AI companions could replace human relationships.
+Political leaders in Washington are similarly divided. Trump has emerged as a prominent booster of the technology, advocating to rebrand it as “super intelligence.”
+Conversely, congressional Democrats have pledged tighter oversight when they assume control of both chambers next month.
+At a hearing with Huang last week, Sen. Elizabeth Warren, D-Mass., who is slated to chair the committee overseeing U.S. export-control laws, said lawmakers’ investigation into Huang’s actions was “the start of our work.”
+Meanwhile, Daniel Castro, head of the tech-funded Information Technology & Innovation Foundation, called the growing politicization of AI “unfortunate” and warned against passing regulations that could slow innovation.
+The online Reuters/Ipsos poll surveyed 4,136 U.S. adults nationwide from Dec. 2-7 and carries a margin of error of about 2 percentage points.
+TECHSTRONG AI PODCAST
+SHARE THIS STORY
+RELATED STORIES:
+NVIDIA CEO Jensen Huang Concedes Chip Smuggling Risks in Combative Senate Testimony
+NVIDIA CEO Jensen Huang Faces Congressional Scrutiny Over Affair with Suspected Chinese Spy, Chip Export Controls
+NVIDIA General Counsel Contradicts CEO Jensen Huang’s Testimony on China Chip Diversion
+NVIDIA Reinstates Jensen Huang as CEO Following Board Reversal, White House Backing
+Home
+About
+Meet our Authors
+Write for Techstrong AI
+Media Kit
+Sponsor Info
+Copyright
+Terms of Use
+Privacy Policy
+FOLLOW US
+NEWSLETTER SIGN UP
+© Techstrong Group, Inc. ALL RIGHTS RESERVED.
+ Page load link
+ Go to Top
+

@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a medical device maker's sales staff sell more after it halved the number of questions they had to put to its AI assistant?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the company require 200 questions a month in the first place?",
+      "answer": "Almost nobody used the assistant by choice. In the first month only 14.8% of staff had asked it anything, so the CEO's office made use compulsory: 200 queries a month for about 5,000 non-production staff, a warning for a first miss and a 200 yuan fine for repeat misses.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "In the first month after the AI assistant was released, only 14.8% of the employees had submitted at least one query."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+          "domain": "digitaltoday.co.kr",
+          "date": "2026-12-02",
+          "quote": "The company introduced an in-house AI assistant in March 2025, but voluntary usage in the first month was only 14.8%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither source says why the number was set at 200 rather than any other figure; the paper also notes the mandate did work on one measure, as first use rose sharply after it."
+      },
+      "mechanism_type": "rule",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the rule count questions rather than useful work?",
+      "answer": "The paper's authors say the value of each single use of an AI tool is hard for a firm to see, so firms lean on what is easy to count, such as the number of interactions. At this firm the enforced measure was the query count, the only figure the assistant showed each employee.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "Rewarding productive use directly is difficult because the returns to individual uses are hard to observe. Firms may therefore rely on a readily measured input, such as the number of interactions with the tool."
+        },
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "For quantity, we use the platform’s compliance-counted query measure, which is the same measure employees saw on the interface and the firm used to enforce the mandate."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The first quote is the authors' general account of firms, not a reason the company itself gave; neither source records the company's own reasoning for choosing a query count. Searched: the arXiv abstract page, the paper's full HTML text and the Digital Today article."
+      },
+      "mechanism_type": "measurement",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did about a third of the questions turn out repeated or off-task?",
+      "answer": "The rule counted questions, not useful work, so staff aimed at the count. Monthly totals bunched at exactly 200, almost nobody went far past it, and questions piled up in the last days of the month. Duplicates and personal questions, such as a wedding speech, filled the gap.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "Among active employee-month observations, 12% record exactly 200 queries, and 95% submit no more than 220."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+          "domain": "digitaltoday.co.kr",
+          "date": "2026-12-02",
+          "quote": "Among employees who used the AI at least once, 12% entered exactly 200 queries, and 95% stayed at 220 or fewer."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The paper itself allows another reason for repeats: \"Employees may repeat a query when they try to obtain a better answer.\" Off-task labels come from an AI classifier checked against 1,000 human-labelled queries, not from reading every query."
+      },
+      "mechanism_type": "incentive",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the company cut the target to 100?",
+      "answer": "Branches told head office that producing 200 questions a month took too much time. Head office judged the target too demanding and lowered it to 100 in July 2025, without first looking at what staff were actually asking. Branches then switched at different times, which is what let researchers measure the effect.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "Headquarters did not review usage or query content before making this decision."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+          "domain": "digitaltoday.co.kr",
+          "date": "2026-12-02",
+          "quote": "As the burden on employees grew, the company lowered the monthly target to 100 from 200 in July 2025, three months after making it mandatory."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The cut was a response to complaints about time, not to the gaming; the paper says head office had not reviewed the query content. Fifteen branches kept the 200 target through December 2025."
+      },
+      "mechanism_type": "rule",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why would asking the assistant fewer questions lift sales?",
+      "answer": "The researchers do not know for certain. Their candidate reasons are less time spent filling the quota, more of the remaining use going to real work, and less month-end catch-up crowding out selling. They say their data cannot tell these apart, and sales were tracked only for a subset of sales staff.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.32859v1",
+          "domain": "arxiv.org",
+          "date": "2026-09-26",
+          "quote": "The current data do not allow us to separate"
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
+          "domain": "digitaltoday.co.kr",
+          "date": "2026-12-02",
+          "quote": "The researchers suggested that the time and effort spent meeting an excessive usage target may have interfered with sales activities."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Sales are seen only for more than 500 sales staff in eight branches, out of about 5,000 staff in 42; the paper's limitations say the performance results pertain only to sales personnel and that it does not observe whether employees use the AI's answers. The paper reports the 7% holds under wild-bootstrap and leave-one-branch-out checks."
+      },
+      "mechanism_type": "time",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "A count of AI questions became the thing staff worked to: they bunched at the threshold, rushed at month end and padded with repeats and personal queries. When head office lowered the count for reasons of time, the padding fell away, real work queries held steady, and the tracked sales staff's monthly sales were estimated 7% higher. What exactly turned saved effort into sales is not measured.",
+    "open_question": "If a count of AI use is what a company can see, what would it have to measure instead to see whether the tool is doing any work?"
+  }
+}

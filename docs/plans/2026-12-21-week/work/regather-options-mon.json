@@ -1,0 +1,4 @@
+{"week_start": "2026-12-21", "series": "follow_the_money", "options": [
+ {"id": "c146b5e1-91f8-4a27-bb74-aa2b105d9b9f", "rank": 1, "pitch": "Wildcard: Why would a data-centre landlord pay its own tenant to give back the electricity? Hut 8 is paying a bitcoin miner up to $460 million to free its electricity for an AI data centre.", "why_now": "Hut 8 announced the lease on 1 December 2026; shares rose over 12% that morning.", "recommended": true, "covers": []},
+ {"id": "50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6", "rank": 2, "pitch": "Why is keeping AI chips cool now worth more than most of the companies that use them? Samsung agreed to pay $14.5 billion for a 110-year-old Wisconsin heater maker, a record acquisition for the phone giant.", "why_now": "The deal was signed on 8 December and announced on 8 and 9 December 2026.", "recommended": false, "covers": []}
+]}

@@ -1,0 +1,30 @@
+{
+ "week_start": "2026-12-21",
+ "series": "under_the_hood",
+ "options": [
+  {
+   "id": "16752e8a-dd10-42d2-848b-7011c4fe4e0a",
+   "rank": 1,
+   "pitch": "What is the mistake in counting how often staff use AI? Researchers covered on 2 December found a large medical device maker required about 5,000 staff to send its internal AI assistant at least 200 queries a month, and 31% were repeated or off-task, one a wedding speech. For any leader setting an AI target, the count of prompts can rise while the work does not.",
+   "why_now": "Digital Today reported the study on 2 December 2026, bringing a September working paper to business readers.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "1cf67df6-c9b1-454b-b1b4-8c196923a24f",
+   "rank": 2,
+   "pitch": "Wildcard: When research is handed to AI, does it look for the answer or for its own guess? On 8 December Dan Shapiro, who runs Glowforge, published a study of every web search 11 AI systems typed for one research question, and in 579 of 1,075 runs the tool put its own guessed figure into the search. For any business asking AI for a market figure, the research can start from a guess.",
+   "why_now": "Shapiro published the study on 8 December 2026; coverage followed on 12 December.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "ea13d485-8455-456d-9e6e-99c852c8880c",
+   "rank": 3,
+   "pitch": "Can a forecast get better because someone simply tells it what they know about next week? On 4 December Amazon released Chronos-3, an open forecasting model in five sizes that can be steered with written notes about holidays, launches or migrations, and says the notes cut forecast error by about 30% on average. For any business planning stock or staff, the planner's knowledge can go into the forecast as a sentence.",
+   "why_now": "Amazon released Chronos-3 on 4 December 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

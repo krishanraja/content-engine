@@ -1,0 +1,299 @@
+[News] Samsung to Buy Modexus for $14.5B in Record Deal, Expanding AI Cooling Footprint
+
+ Popular Keywords
+
+ #DRAM
+ #Foundry
+ #AI Server
+ #HBM
+ #FOPLP
+ #CoWoS
+ #NAND Flash
+ #Automotive
+ #MLCC
+ #Server
+ #Micro LED
+ #IC Design
+
+ About Us
+
+Research Report
+
+Research Directory
+
+Semiconductor Research
+
+Display Research
+
+Optoelectronics Research
+
+Green Energy Research
+
+ICT Applications Research
+
+ AI & Smart Terminals 
+
+ AI Server / Data Center 
+
+ Consumer Electronics 
+
+ Robot 
+
+ Semiconductors 
+
+ Memory & Storage 
+
+ Wafer Fabrication / Foundry 
+
+ Semiconductor Device 
+
+ IC Design 
+
+ IC Testing & Packaging 
+
+ Optoelectronics & Displays 
+
+ Display Panel 
+
+ Display Applications 
+
+ Specialty LED 
+
+ LED Lighting 
+
+ LED Display 
+
+ Emerging Technologies & Applications 
+
+ Green Energy & Storage 
+
+ Automotive / EV 
+
+ Selected Topics 
+
+ Semiconductors 
+
+ Telecommunications 
+
+ Computer System 
+
+ Consumer Electronics 
+
+ Automotive / EV 
+
+ Green Energy & Storage 
+
+ Display Panel & LED 
+
+ Economics 
+
+ Selected Topics
+
+ Membership
+
+Semiconductor Research
+
+Display Research
+
+Optoelectronics Research
+
+Green Energy Research
+
+ICT Applications Research
+
+Selected Topics
+
+ Price Trends
+
+ DRAM (Index)
+
+DRAM Spot Price
+
+DRAM Contract Price
+
+Module Spot Price
+
+GDDR Spot Price
+
+LPDDR Spot Price
+
+Mobile DRAM Contract Price
+
+ NAND Flash
+
+NAND Flash Spot Price
+
+NAND Flash Contract Price
+
+Wafer Spot Price
+
+Memory Card Spot Price
+
+PC-Client OEM SSD Contract Price
+
+SSD Street Price
+
+NAND Flash Wafer Contract Price
+
+eMMC Spot Price
+
+eMMC/UFS Contract Price
+
+ TFT-LCD (Index)
+
+Large Size Panel Price
+
+LCD Smartphone Panel Price
+
+Street Price
+
+Large Size Panel Shipment
+
+ PV
+
+Polysilicon
+
+Wafer
+
+Cell
+
+Module
+
+PV Glass
+
+ Li-Ion Battery
+
+Battery Cell & Pack
+
+Precursor and Cathode Material
+
+Anode Material
+
+Separator
+
+Electrolyte
+
+Li & Co & Ni
+
+Other
+
+ Press Center
+
+ News
+
+ Events
+
+ Contact Us
+
+ AI Agent
+
+Q&A Assistant
+
+ Beta
+ DataTrack
+
+ About TrendForce News
+
+TrendForce News operates independently from our research team, curating key semiconductor and tech updates to support timely, informed decisions.
+
+Home
+
+News
+
+[News] Samsung to Buy Modexus for $14.5B in Record Deal, Expanding AI Cooling Footprint
+
+ 2026-12-09
+
+ Emerging Technologies
+
+ editor 
+
+Samsung’s biggest-ever acquisition is taking it beyond its semiconductor stronghold. According to Chosun Biz, the South Korean tech giant has agreed to acquire U.S. AI data center cooling specialist Modexus Solutions for US$14.46 billion (KRW 19.02 trillion), eclipsing its landmark US$8 billion takeover of Harman in 2017.
+
+Bloomberg, citing analysts, highlights that the move shows part of Samsung’s broader push beyond memory chips into the AI infrastructure ecosystem. Adding cooling expertise could strengthen its ties with hyperscalers and expand its role in the AI supply chain, the report notes.
+
+According to Samsung’s press release on December 9, the deal is expected to close in mid-2027, subject to approval by holders of at least two-thirds of Modexus’ outstanding voting shares, regulatory clearances, and other customary closing conditions. Bloomberg adds that Samsung would pay US$267.35 per share in cash, which represents a hefty 87% premium over Modexus’ Friday closing price.
+
+From FläktGroup to Modexus: Samsung’s Expanding Global HVAC Footprint
+
+As Maeil Business Newspaper notes, Samsung has been steadily expanding its heating, ventilation, and air conditioning (HVAC) business, establishing a joint venture with U.S. specialist Lennox in 2024 before acquiring Germany’s FläktGroup for €1.5 billion in November 2025. Notably, the latter has also participated in Stargate, the massive AI infrastructure initiative backed by OpenAI and its partners, the report suggests.
+
+Samsung is also translating its HVAC expansion strategy into manufacturing capacity. According to Opinion News, Samsung and FläktGroup broke ground in September on a KRW 240 billion HVAC production facility in Gwangju. Spanning 21,800 square meters, the new facility is slated to begin operations in early 2028.
+
+With Modexus, Samsung is poised to deepen its presence in North America’s data center cooling market. According to Chosun Biz, the U.S. company serves major North American tech giants, with a portfolio spanning data center, commercial, and industrial cooling solutions, including chillers and liquid cooling systems critical to AI infrastructure.
+
+The company’s financial performance reflects surging demand for data center cooling. Maeil Business Newspaper reports that Modexus’ data center revenue surged 95% year-on-year to US$439.7 million in the July–September quarter, while operating profit jumped 70% to US$61.2 million, fueled by soaring orders from major North American data center operators. However, rising raw material costs and tariff pressures squeezed its gross margin from 24.4% to 19.7%, the report adds.
+
+Notably, as Maeil notes, the deal marks Samsung’s first acquisition since Co-CEO Roh Tae-moon stepped down as head of the Mobile eXperience (MX) business to focus on leading the Device eXperience (DX) division.
+
+Read more
+
+[News] Samsung Reportedly Raises 4Q DRAM Prices by Around 20% QoQ, with HBM and Server DRAM Leading Gains
+
+Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce
+
+(Photo credit: Modexus)
+
+Please note that this article cites information from Chosun Biz, Bloomberg, Maeil Business Newspaper, Opinion News and Samsung.
+
+ Samsung
+
+Next Article 
+
+[News] Samsung Reportedly Retreats From SiC, GaN to Prioritize AI Memory While China Expands Capacity
+
+ Subject
+
+ Latest 
+
+ Semiconductors 
+
+ Display 
+
+ Optical Semiconductors 
+
+ Energy 
+
+ Consumer Electronics 
+
+ Telecommunications 
+
+ Emerging Technologies 
+
+ Related Articles
+
+ [Deep Dive] Beyond NVIDIA: Inside the Custom Silicon and Domestic Sourcing Strategies of China’s Four Cloud Giants
+
+ 2026.12.09
+
+ [News] Tesla, SpaceX End Historic Merger Talks Amid Valuation Disputes and Regulatory Concerns
+
+ 2026.12.08
+
+ [News] NVIDIA Probes Taiwan Shipments: AI Server Reportedly Freeze in 5 Markets, Foxconn, Wistron Largely Shielded
+
+ 2026.12.07
+
+About US
+
+Research Report
+
+Terms of Use
+
+Privacy Policy
+
+Membership Terms & Conditions
+
+Contact Us
+
+© 2026 TrendForce Corp. All rights reserved
+
+Get in touch with us
+
+ Your Email
+
+ Message
+
+ Send
+
+ Cancel

@@ -1,0 +1,141 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why can a planner's sentence change Amazon's Chronos-3 forecast, and how far does the 30% claim go?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Amazon build a forecasting model that reads a sentence at all?",
+      "answer": "Because much of what a planner knows (holidays, policy changes, event announcements, deployment notes) is not a number in the sales or load history. Until now it had to be hand-built into extra numeric columns, and some of it only ever exists as text.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Much useful context isn’t naturally available as numerical time series. Users often have to engineer such context into covariates manually, and some of it exists only as text"
+        },
+        {
+          "url": "https://github.com/autogluon/fev/tree/main/benchmarks/fev_text",
+          "domain": "github.com",
+          "date": "2026-12-04",
+          "quote": "in which a text context carries information the history alone does"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Amazon's own model card says text is optional and the model is highly accurate without it, so steering is an add-on to an existing forecasting product, not its only reason to exist. Scope: the four pages saved; the one independent source would not load."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can a typed note such as 'next Monday is Easter Monday' change the numbers?",
+      "answer": "The note never reaches the forecaster as written. A large language model first rewrites it into a fixed set of templated statements; a frozen text encoder turns those into tokens placed in front of the time series, so every layer weighs the note alongside the history.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "At inference time, a large language model (LLM) translates any domain-specific context into this vocabulary, and Chronos-3 uses it together with the numerical data to generate forecasts."
+        },
+        {
+          "url": "https://huggingface.co/amazon/chronos-3-base",
+          "domain": "huggingface.co",
+          "date": "2026-12-04",
+          "quote": "an LLM translates the text into statements the model reads, then predict_df forecasts with them."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found in the saved pages; both describe the same two-step design."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the note have to be translated into a restricted vocabulary first?",
+      "answer": "Amazon says large collections of time series paired with accurate text do not exist publicly, so it trained on synthetic series with injected spikes, shifts and trends, each described by a template. The model therefore learned only that template language, and an LLM has to translate real notes into it.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Training such a model requires large-scale text-annotated time series, which are not available in the public domain."
+        },
+        {
+          "url": "https://huggingface.co/amazon/chronos-3-base",
+          "domain": "huggingface.co",
+          "date": "2026-12-04",
+          "quote": "Chronos-3 was trained on a mix of real-world and synthetic data."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only Amazon's blog states the reason; the model card confirms synthetic training data but says nothing about the text being synthetic or why. Nothing read tests whether real planner notes survive the translation without losing meaning."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is a model described as free still a paid step when it is steered with text?",
+      "answer": "The weights are free under the Apache 2.0 licence, but the translation step calls Claude on Amazon Bedrock with AWS credentials. Amazon puts that at about $27 per 1,000 forecasts with Opus 5.5 as translator, against about $1,120 when Opus 5.5 revises the forecast itself.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Chronos-3 is available as open weights under the Apache 2.0 license"
+        },
+        {
+          "url": "https://github.com/amazon-science/chronos-forecasting",
+          "domain": "github.com",
+          "date": "2026-12-06",
+          "quote": "translating calls Claude on Amazon Bedrock and needs pip install \"chronos-forecasting[text]>=3.0\" and AWS credentials"
+        },
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "1,000 forecasts with Opus 5.5 as the translator cost about $27, against about $1,120 when Opus 5.5 revises the forecast"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The saved pages only show a Bedrock translator in the code examples; none says another LLM route is impossible, so the Bedrock dependency is what the shipped examples use, not a stated restriction. The cost figures are Amazon's own, at its own on-demand pricing."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Amazon say the notes cut forecast error by about 30%?",
+      "answer": "The figure is an average on fev-text, a benchmark the Chronos team built itself, mixing real and simulated scenarios with text, including texts that should be ignored. The headline single cases (53%, 79%, 92%) are one real holiday and two simulated scenarios. No independent measurement was readable.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "We evaluate text-aided forecasting on fev-text, a new benchmark of real and simulated forecasting scenarios and text context, which we developed. Using this context reduces Chronos-3’s forecast error by about 30% on average."
+        },
+        {
+          "url": "https://github.com/autogluon/fev/tree/main/benchmarks/fev_text",
+          "domain": "github.com",
+          "date": "2026-12-04",
+          "quote": "Forecasting with time series and text: 895 items across 126 tasks"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "On the same chart Amazon reports Opus 5.5 revising the forecast scores higher than Chronos-3 with Opus 5.5 translating (62.1 against 59.1); Chronos-3's edge is speed and cost, not top accuracy. The one third-party source (letsdatascience.com) returned a 403 and was not read."
+      },
+      "mechanism_type": "model",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "A planner's sentence changes the numbers the model gives because a large language model first rewrites it into a template language the model learned from synthetic data, and the free open weights lean on a paid Bedrock call for that rewrite. The 30% gain rests on a benchmark Amazon built and scored itself; nothing read checks it from outside.",
+    "open_question": "When a real planner's note is messier than Amazon's test scenarios, how much of its meaning survives the translation into the model's template language?"
+  }
+}

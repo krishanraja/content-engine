@@ -1,0 +1,25 @@
+Source: https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/
+Fetched 2026-12-13 via WebFetch. The tool refused to return the whole article verbatim; below are the exact excerpts it returned, as fetched.
+
+Publication date: "December 9, 2026"
+"took the top spot on the tiebreak: a Spike Rating of 1.70 against 1.68 for Morrisons."
+"Nine of the 12 ads reached the 5.9-Star ceiling, and 0.3 Stars separate first place from twelfth."
+"a forecast of near-term sales lift."
+"Spike Rating (short-term sales potential) used as the tiebreaker for ads with the same Star Rating."
+"measuring their potential to drive long-term brand growth"
+"AI is a new way of executing an established creative idea,"
+"rather than the technology used to create it."
+"much to decades of creative consistency"
+"the only ad in this year's top ten created using generative AI"
+"Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+"48% of US media buyers assume viewers find AI-made creative off-putting"
+"only 10% of US adults surveyed said they disliked the AI-made ads they had seen"
+"System1's release does not say whether the AI version it ranked first was made for 2026"
+"Nearly four weeks ago, in System1's early list, Morrisons and Sainsbury's shared the lead and Coca-Cola's AI entry sat ninth."
+"Andrew Tindall, Chief Growth Officer - Advertising, at System1, went further."
+"The scores are predictions rather than sales results"
+"None of the 12 ads comes with sales, footfall or brand-tracking results."
+"It does not give the sample size, the test dates,"
+Tool note: the article contains no sentence about public backlash.
+
+Primary links cited: https://www.coca-colacompany.com/media-center/coca-cola-2026-holiday-campaign ; https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love

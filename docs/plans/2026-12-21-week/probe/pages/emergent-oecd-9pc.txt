@@ -1,0 +1,148 @@
+OECD: Only 9% of AI Firms Cutting Staff Cite AI as Driver
+Products
+Sites & Pages
+AI Website Builder
+Build and publish websites fast
+AI Landing Page Builder
+Launch pages that convert
+AI Form Builder
+Create forms, collect responses
+AI Survey and Quiz Builder
+Build surveys and quizzes fast
+Apps & Products
+AI App Builder
+Create & launch mobile apps fast
+AI Web App Builder
+Build and ship web apps fast
+AI SaaS Builder
+Build complete SaaS products
+AI Schedule Builder
+Create schedules & automate
+Data & AI
+AI Dashboard Builder
+Build dashboards and track KPIs
+AI CRM Builder
+Build CRMs, manage leads
+AI Automation Builder
+Automate workflows across tools
+AI Agent Builder
+Create AI agents to automate tasks
+Solutions
+SMB Owners
+Build internal tools without dev
+IT Agencies
+Deliver client apps faster
+Product Managers
+Turn requirements into real apps
+Operations Teams
+Automate operations
+Resources
+Get Started
+Tutorials
+Step-by-step guides to build
+Blog
+Product, tech, and updates
+Integrations
+Connect tools and workflows
+AI Contest
+Join build projects and win
+Insights
+Learn
+Ideas, insights, and lessons
+Case Studies
+How teams build products
+News
+Evolution in AI
+Glossary
+Understand AI terminology
+Help
+Docs
+Technical guides to build well
+Community
+Connect with builders
+EnterprisePricingSign up
+Sign up
+Home/
+News/
+OECD: Only 9% of AI Firms Cutting Staff Cite AI as Driver
+OECD: Only 9% of AI Firms Cutting Staff Cite AI as Driver
+Abhinav
+•
+Dec 1, 2026 10:57 PM
+•
+0
+min read
+//. -->
+Select Emergent as your
+Preferred news source
+Select Emergent as your
+💡 TL;DR
+The OECD's 2026 surveys find only 11% of AI-adopting employers cut headcount, and just 9% of those call AI a major driver.
+AI adopters are more than three times as likely to report headcount growth (39%) as reductions (11%).
+When cuts do happen, early-career and low-skilled workers are hit hardest, and worker fears outpace what employees have actually seen.
+AI-driven job cuts are rarer than the headlines suggest. According to new OECD data, only 11% of employers using AI reduced headcount over the past year, and just 9% of those firms say AI was a major driver. The findings sit uneasily beside a year of high-profile, AI-linked layoffs.
+What the OECD surveys found
+The 2026 OECD AI Surveys of Employers and Workers gathered responses from more than 8,000 employers and more than 22,000 workers across 13 OECD countries, with similar data collected in Japan. Both surveys captured self-reported AI use and how intensively it is used.
+39% of AI adopters reported headcount growth, versus 11% reporting reductions.
+AI adopters are no more likely than non-adopters (12%) to report a decrease in staff.
+Only 9% of AI-using firms that cut staff called AI a major driver, according to the OECD.
+Early-career and low-skilled workers face the most exposure
+Where AI did play a major or minor role in reducing staff numbers, the burden was uneven. Some 47% of those employers said early-career employees were more affected than advanced-career peers, while only 9% said the opposite. Similarly, 45% said low-skilled workers were disproportionately hit, compared with 18% who said the reverse. About a third (33%) said both groups were affected equally.
+The scale remains small. Only 1.7% of AI adopters say AI-related downsizing hit early-career staff harder than advanced-career staff. The OECD stresses that AI is one of several forces shaping early-career opportunities, noting that youth unemployment in some countries has been worsening for at least a decade, well before ChatGPT's late-2022 launch. It points to offshoring, remote work and the diminishing signalling value of formal qualifications as other factors.
+Workers are more anxious than the data warrants
+Employee sentiment tells a different story. Some 16% of workers say they are extremely or very worried about losing their job to AI in the next year, and a further 39% are moderately or slightly worried. Only 43% are not worried at all. Yet just 8% know of AI-related job losses in their own organisation over the past year.
+Worry is highest among the least educated: 25% of workers without completed secondary education are extremely or very worried, versus 14% of tertiary-educated workers. Workers aged 18 to 24 are more anxious than those aged 55 to 65, and workers in Spain and Italy are the most concerned by country. The OECD suggests the gap may reflect concern about how fast AI capabilities will improve.
+Why headlines and data diverge
+2026 has produced a string of AI-attributed layoffs. Oracle shed around 21,000 jobs in its 2026 financial year, roughly 13% of its workforce, and its annual report said AI adoption may continue to drive reductions. Meta (8,000 roles), Cisco (around 4,000), Barclays (5,000) and Standard Chartered (more than 7,000 by 2030) have also announced AI-linked cuts. Salesforce CEO Marc Benioff has called it "lazy" for CEOs to blame AI for job cuts.
+Both pictures can be true. The OECD finds the risk is greater at large employers, exactly the firms whose cuts make news. A handful of giants making visible cuts is not the same as economy-wide displacement.
+Customer service offers a closer look. Gartner found 21% of service leaders have cut agent headcount because of AI, yet 7% have already rehired and 11% plan to. The more common lever, used by 45%, is a hiring freeze.
+Availability
+The OECD report was officially released on December 1, 2026, and includes four policy measures aimed at sharing AI's benefits widely. The OECD says its findings do not point to widespread AI-driven job displacement today, but they do flag emerging issues for policymakers.
+What this means
+The data suggests AI's labour-market impact is showing up less as mass layoffs and more as roles that go unfilled, a loss no layoff tracker records. Entry-level workers, who rely on those roles as a way into employment, carry the most risk. For employers and policymakers, the priority is tracking hiring freezes and early-career pipelines, not just announced cuts, while addressing worker anxiety that currently outstrips observed job losses.
+About the writer
+Abhinav
+Software Engineer
+Abhinav is a Software Engineer at Emergent, contributing to the platform's AI-powered app building systems. He previously built products at Digital Product School by UnternehmerTUM and Eylo AI, and holds a Computer Science degree from BITS Pilani.
+More in this category
+Claude Sonnet 5.5 Release Date: What Anthropic Has Confirmed
+September 28, 2026
+Gage Scans Claude Sessions for Bugs Developers Miss
+September 5, 2026
+Meta Launches Muse Spark 1.1 and Its First Paid AI Model API
+July 11, 2026
+Grok 4.5: SpaceXAI's New Model Bets on Speed and Cost Over Power
+July 10, 2026
+GPT-5.6 Launches Today: Everything You Need to Know
+July 10, 2026
+Latest News
+All News Post
+Naver Bud AI Agent Could Launch as Soon as December 16
+December 12, 2026 2:02 PM
+•
+AI Technology
+Ai2 Previews Next Olmo, Targeting Early 2027 Release
+December 12, 2026 1:05 PM
+•
+AI Technology
+Cerebras Opens Inkling 2 Small Preview at 2,000 Tokens/Sec
+December 12, 2026 4:58 AM
+•
+AI Technology
+Start Building
+on Emergent today
+Try Emergent
+Start Building
+Build production-ready apps through conversation. Chat with AI agents that design, code, and deploy your application from start to finish.
+Product
+PricingAI Website BuilderAI Landing Page BuilderAI Form BuilderAI Survey and Quiz BuilderAI App BuilderAI Web App BuilderAI Dashboard BuilderAI CRM BuilderAI SaaS BuilderAI Schedule BuilderAI Automation BuilderAI Agent BuilderAI Chatbot Builder
+Resources
+DocsBlogTutorialsCase StudiesLearnNewsIntegrationsGlossaryCommunityAI ContestsSitemap
+Solutions
+EnterpriseIT AgenciesSMB OwnersProduct ManagersOperations Team
+Company
+AffiliatesAbout usCareersInfoPrivacy PolicyCookie PolicyTerms of ServiceDPASub ProcessorsIP Addresses
+Copyright
+Emergentlabs 2026
+Designed and built by
+the awesome people of Emergent 🩵

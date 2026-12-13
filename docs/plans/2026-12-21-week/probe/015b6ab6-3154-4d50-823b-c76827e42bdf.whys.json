@@ -1,0 +1,129 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why was Slack's coding agent Speck rebuilt three times in nine months?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Slack replace the first version of Speck, the SDK sidecar, with a harness of its own?",
+      "answer": "The first version was tied to one environment per session, built for one person on one branch. Engineers wanted cross-repository changes and stacked pull requests, sessions were slow to start, and the SDK was awkward when Slack wanted to try a second model family.",
+      "evidence": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "It tied Speck to one environment per session, built for one person working on one branch."
+        },
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "Engineers asking for a second environment were met with an error."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one readable source, Slack's own engineering blog by two Speck engineers; the second source was blocked by a security checkpoint, so no second site confirms this. The post also credits the SDK as the reason the alpha shipped in about three months, so the first version was not a failure by its own account."
+      },
+      "mechanism_type": "architecture: agent bound to one development environment per session",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was a third version, in microVMs, needed after the new harness?",
+      "answer": "By late October Speck's growth outran Slack's infrastructure. Environment capacity ran short and Slack's own API rate limits throttled it for a while.",
+      "evidence": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "By late October, Speck’s growth outpaced our infrastructure. We ran short of environment capacity, and for a while Slack’s own API rate limits throttled Speck."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one readable source, Slack's own engineering blog by two Speck engineers; the second source was blocked by a security checkpoint, so no second site confirms this. The third version is described as underway, not finished: the post says \"Soon it will run entirely in lightweight microVMs\", so 'rebuilt three times' counts one rebuild still in progress."
+      },
+      "mechanism_type": "capacity: environment supply and API rate limits",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the environments run short?",
+      "answer": "They were built for an engineer working by hand at human pace. Once the harness let the model start environments for every task it picked up, that became expensive at agent volume.",
+      "evidence": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "Our harness let Speck manage them, but they were built for an engineer at a keyboard with the tooling that human-paced development requires. Starting one for every task an agent picks up is expensive."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one readable source, Slack's own engineering blog by two Speck engineers; the second source was blocked by a security checkpoint, so no second site confirms this. The post gives no cost figures, environment counts or capacity numbers, so how expensive is not shown."
+      },
+      "mechanism_type": "cost model: per-task environments sized for humans",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why was there so much agent work that it hit those limits?",
+      "answer": "Speck needed no setup, lived in the Slack channels people already used, ran as each sender with their own access, and picked up CI failures and review comments by itself. The post reports 1,159 people starting 35,259 code channels from 19 October.",
+      "evidence": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "Users were not required to install or configure anything."
+        },
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "Since October 19, 1,159 people have started 35,259 code channels."
+        },
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "A CI result, a review, or a merge conflict reaches Speck’s backend as a webhook."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one readable source, Slack's own engineering blog by two Speck engineers; the second source was blocked by a security checkpoint, so no second site confirms this. The post links adoption and the capacity shortage by timing, but never says outright which feature drove the load. It also says a person reviews and merges fixes and that Speck commits as the person who sent the message, so how '5,000 pull requests merged by Speck' was counted is not explained."
+      },
+      "mechanism_type": "adoption loop: zero-setup interface plus event-driven follow-up turns",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did Slack keep Speck on the same platform and limits customers get, instead of giving it special access?",
+      "answer": "The team says it was adamant that Speck use only capabilities a customer could replicate, and treats a rate limit that slows Speck as a sign of where the customer platform needs work. Why that matters to Slack commercially is motive, which the post does not lay out.",
+      "evidence": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "We were adamant about keeping Speck’s capabilities to those a customer could replicate."
+        },
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "domain": "slack.engineering",
+          "date": "2026-12-09",
+          "quote": "It runs on the same platform we offer customers, so a rate limit that slows Speck shows us where that platform needs work."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one readable source, Slack's own engineering blog by two Speck engineers; the second source was blocked by a security checkpoint, so no second site confirms this. The post ends with a pitch for customers to build on Slack Code, so the account comes from a party with a product to sell."
+      },
+      "mechanism_type": "rule: internal agent limited to public Slack Code API capabilities",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "On Slack's own account, each rebuild followed a limit the agent's use exposed: first one environment per session, then environment capacity and API rate limits on infrastructure built for people working by hand. All of it rests on one company blog post; the second source could not be read, and the third version is still being built.",
+    "open_question": "If the company's own platform and environments were built for human-paced work, which other parts of how software gets made were sized for the same pace?"
+  }
+}

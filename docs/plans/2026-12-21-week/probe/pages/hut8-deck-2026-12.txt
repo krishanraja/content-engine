@@ -1,0 +1,894 @@
+--- page 1 ---
+Hut 8
+Corporate 
+Overview
+December 2026
+--- page 2 ---
+Disclaimer Cautionary Note Regarding Forward-Looking Information This presentation includes “forward-looking information” and “forward-looking statements” within the meaning of 
+Canadian securities laws and United States securities laws, respectively (collectively, “forward-looking information”). 
+All information, other than statements of historical facts, included in this presentation that address activities, events 
+or developments Hut 8 Corp. (“Hut 8” or the “Company”) expects or anticipates will or may occur in the future, 
+including such things as projections, future business strategy, competitive strengths, goals, future revenues, 
+expansion and growth of Hut 8’s businesses, operations, plans and other such matters is forward-looking 
+information. Forward looking information is often identified by the words “may”, “would”, “could”, “should”, “will”, 
+“intend”, “plan”, “anticipate”, “allow”, “believe”, “estimate”, “expect”, “predict”, “can”, “might”, “potential”,  
+“likely” or similar expressions. In addition, any statements in this presentation that refer to expectations, projections 
+or other characterizations of future events or circumstances contain forward-looking information. 
+Specifically, such forward-looking information included in this presentation includes, among other things, statements 
+with respect to Company’s beliefs in the value of energy, its development model, pipeline and flywheel, the 
+Company’s foundation for structured and disciplined growth, its origination strategy, the Company’s evolution of its 
+asset commercialization profile, its framework for structured, disciplined growth, its access to growth capacity at 
+scale, the Company’s ability to secure new energy capacity, the expected timing and cost of the development, 
+construction, delivery and commissioning of the Company’s River Bend and Beacon Point data centers, the 
+conversion of existing ASIC sites to support AI/HPC use cases, expected lease value, cash flows and NOI 
+contribution, including assumptions regarding lease renewals and power duration, the Company’s ability to complete 
+and finance construction, and the capacity, stage, commercialization and potential expansion of the Company’s 
+development platform and pipeline, and certain projections with respect to the Company's financial performance and 
+liquidity.
+Statements containing forward-looking information are not historical facts, but instead represent management’s 
+expectations, estimates, and projections regarding future events based on certain material factors and assumptions 
+at the time the statement was made. While considered reasonable by Hut 8 as of the date of this presentation, such 
+statements are subject to significant known and unknown risks, uncertainties, assumptions and other factors that 
+may cause the actual results, level of activity, performance, or achievements to be materially different from those 
+expressed or implied by such forward-looking information, and which are difficult or impossible to predict accurately 
+and many of which are beyond the Company's control, including, but not limited to, risks related to the construction 
+of new data centers, data center expansions, or data center redevelopment; liquidity constraints and indebtedness; 
+predicting facility requirements; strategic alliances, joint ventures or launching or spinning out other businesses, 
+including with American Bitcoin and the King Mountain joint venture; entering into new offerings or lines of business; 
+failure of critical systems; significant power requirements; attracting and retaining customers; geographic 
+concentration and market-specific conditions; competition from current and future competitors; changes in leasing 
+arrangements; obtaining, maintaining, and complying with permits and approvals; hazards and operational risks; 
+cybersecurity threats and breaches; Internet-related disruptions; political, social, economic, and other events and 
+circumstances; operating and expanding internationally; dependence on key personnel; operating as a growth-stage 
+company with an evolving business model and strategy; concentration of Bitcoin holdings; uncertainty in the 
+development and acceptance of the Bitcoin network; price fluctuations and rapidly changing technologies; legal, 
+regulatory, governmental, and technological uncertainties; legislative or regulatory changes, including environmental 
+or energy regulations; involvement in legal proceedings; trading volatility; dilution; and other risks described from 
+time to time in Company’s filings with the U.S. Securities and Exchange Commission. In particular, see the 
+Company’s recent and upcoming annual and quarterly reports and other continuous disclosure documents, which 
+are available under the Company’s EDGAR profile at www.sec.gov and SEDAR+ profile at www.sedarplus.ca.
+These factors are not intended to represent a complete list of the factors that could affect Hut 8; however, these
+factors should be considered carefully. There can be no assurance that such estimates and assumptions will prove 
+to be correct. Should one or more of these risks or uncertainties materialize, or should assumptions underlying the 
+forward-looking information prove incorrect, actual results may vary materially from those described in this 
+presentation as intended, planned, anticipated, believed, sought, proposed, estimated, forecasted, expected, 
+projected or targeted and such forward-looking statements included in this presentation should not be unduly relied 
+upon. The impact of any one assumption, risk, uncertainty, or other factor on a particular forward-looking statement 
+cannot be determined with certainty because they are interdependent and Hut 8’s future decisions and actions will 
+depend on management’s assessment of all information at the relevant time. The forward-looking statements 
+contained in this presentation are made as of the date of this presentation, and Hut 8 expressly disclaims any 
+obligation to update or alter statements containing any forward-looking information, or the factors or assumptions 
+underlying them, whether as a result of new information, future events or otherwise, except as required by law. 
+Non-GAAP Financial Measures
+This presentation includes certain financial information that is not prepared in accordance with U.S. generally 
+accepted accounting principles (“GAAP”) and has important limitations as an analytical tool, including projected NOI 
+contribution of announced leases and adjusted cash G&A. The Company defines projected NOI contribution of 
+announced leases as expected lease revenue for River Bend, Beacon Point 1, Beacon Point 2, and the Transaction 
+less any non-reimbursable operating expenses attributable to the leased property. The Company defines adjusted 
+cash G&A as reported general and administrative expense excluding stock-based compensation and non-recurring 
+items. Operating income (loss) and general and administrative expense are the most directly comparable GAAP 
+measures to projected NOI contribution of announced leases and adjusted cash G&A, respectively. See footnote 3 
+on slide 22 for a reconciliation of adjusted cash G&A to the most comparable GAAP measure, general and 
+administrative expense, and an explanation of this measure. Non-GAAP financial measures are supplemental, 
+should only be used in conjunction with results presented in accordance with GAAP and should not be considered in 
+isolation or as a substitute for such GAAP results. No reconciliation of forward-looking non-GAAP financial measures 
+for projected NOI contribution of announced leases, is provided because certain amounts cannot be quantified 
+without unreasonable effort.
+Third Party Information
+This presentation includes market and industry data which was obtained from various publicly available sources and 
+other sources believed by Hut 8 to be true. Although Hut 8 believes it to be reliable, it has not independently verified 
+any of the data from third party sources referred to in this presentation or analyzed or verified the underlying reports 
+relied upon or referred to by such sources, or ascertained the underlying assumptions relied upon by such sources. 
+Hut 8 does not make any representation as to the accuracy of such information.
+Notice Regarding Logos and Trademarks
+All logos, trademarks, and brand names used throughout this presentation belong to their respective owners. 
+Hut 8
+
+--- page 3 ---
+Business Update
+Hut 8
+
+--- page 4 ---
+Hut 8 4
+Strategic Priorities
+Advance River Bend
+Accelerate pipeline conversion
+Optimize capital efficiency
+Scale with operating discipline
+2026 execution: 
+Progress against 
+strategic priorities
+Note: Refer to the Disclaimer for further details on the non-GAAP financial measure; All figures represent utility capacity unless otherwise noted. (1) TCV represents total contracted lease payments over the initial lease terms, excluding extension options. (2) Adjusted to reflect the extension of the Beacon 
+Point Phase 2 lease from 15 to 17 years, which adds ~$1.6B of TCV and ~$18M of projected average annual NOI. (3) Adjusted cash G&A is a non-GAAP financial measure; see footnote 3 on slide 22 for a reconciliation of adjusted cash G&A to the most comparable GAAP measure, general and 
+administrative expense.
+April 
+2026
+Financed River Bend Phase 1
+Closed $3.25 billion of investment-grade financing—the first single-sponsor data center project 
+to access the investment-grade construction bond market—without dilution or recourse to Hut 8.
+May 
+2026
+Signed Beacon Point Phase 1 Lease
+Represents $9.8 billion in base-term total contract value (TCV)1under a 15-year AI data center 
+lease supported by 500 MW utility capacity with a high-investment-grade tenant.
+June 
+2026
+Financed Beacon Point Phase 1
+Closed $4.25 billion of investment-grade financing at a spread 20 basis points inside that of 
+the River Bend financing and demonstrated the repeatability of Hut 8’s financing model.
+July 
+2026
+Fully commercialized Beacon Point
+Increased base-term TCV1to approximately $21.2 billion2and projected average annual NOI to 
+approximately $1.3 billion through a second lease supported by 500 MW utility capacity.
+September 
+2026
+Closed a $1.07 billion revolving credit facility
+Expanded access to low-cost, flexible, non-dilutive capital to support growth.
+November 
+2026
+Reported lower adjusted cash G&A per megawatt (MW) of development pipeline
+Reduced adjusted cash G&A3per MW year over year, even as the development pipeline 
+nearly doubled and headcount expanded to support growth.
+December 
+2026
+Announced first in-house build-out of an AI data center
+Transaction highlights the speed-to-compute advantages of Hut 8’s platform and represents 
+approximately $7.2 billion of TCV1 over 18 yearswith base rent expected to commence in Q2 2027. 
+--- page 5 ---
+Hut 8 5
+Total contract value has increased to $35.4Bsince September 30, 2026
+Note: See the Disclaimer for further details on forward-looking statements and non-GAAP financial measures. All figures represent utility capacity unless otherwise noted. (1) Projected NOI contribution of announced leases is a non-GAAP financial measure. (2) TCV represents total contracted lease 
+payments over the initial lease terms, excluding extension options. (3) The extension-term reflects total contracted lease payments if extension options under those leases are exercised.(4) Adjusted to reflect the extension of the Beacon Point Phase 2 lease from 15 to 17 years, which adds ~$1.6B of TCV 
+and ~$18M of projected average annual NOI.
+Extension-
+term TCV3of 
+announced 
+leases
+As of Sep. 30, 20264 As of Dec. 1, 2026 
+$67.8B
+$89.1B
++$21.3B (+31%)Base-term 
+TCV2of 
+announced 
+leases
+As of Sep. 30, 20264 As of Dec. 1, 2026 
+$28.2B $35.4B
++$7.2B (+26%)
+Utility 
+Capacity of 
+Announced 
+Leases
+As of Sep. 30, 2026 As of Dec. 1, 2026 
+1,330 MW
+~1,530 MW
++~200 MW (+15%)Projected 
+Average 
+Annual NOI 
+Contribution1
+As of Sep. 30, 20264 As of Dec. 1, 2026 
+$1,785M
++$400M (+22%)
+$2,185M
+Projected average annual NOI contribution of announced leases1has increased by 22%, and utility capacity supporting them by 15%
+--- page 6 ---
+Overview
+Hut 8
+
+--- page 7 ---
+Hut 8
+We take a power-first, innovation-driven approach to developing, 
+commercializing, and operating the critical infrastructure that 
+underpins the breakthrough technologies of today and tomorrow.
+Hut 8 is an energy 
+infrastructure platform 
+that integrates power, 
+digital infrastructure, 
+and compute at scale.
+
+--- page 8 ---
+Hut 8 8
+We follow the electron to what we believe to be the highest return use case to monetize megawatts
+Note: (1) Morgan Stanley Research as of October 9, 2026. Power need is the projected 2026–28 US data center requirement; solutions covered include data centers under construction, available grid capacity, nuclear, unannounced turbines/engines and fuel cells. Figures may not sum due to rounding.
+Our conviction: The value of the electron will only grow over time
+We believe demand will continue to outpace supply… …and that the highest-return use cases will continue to evolve
+PAST PRESENT FUTURE
+Refining AI compute Advanced manufacturing
+Smelting ASIC compute Desalination
+Manufacturing Other HPC applications Hydrogen
+Other heavy industry Carbon capture
+Space economy
+Re-shoring
+~97 GW ~65 GW
+~32 GW
+Projected US 
+data center power 
+demand, 2028
+Portion of demand 
+covered by identified 
+power solutions
+Net supply shortfall
+US data center power need vs. supply solutions1
+2026–2028
+
+--- page 9 ---
+Hut 8 9
+Our strategy: Power-first platform development model
+We apply a repeatable framework for structured, disciplined growth
+Hut 8
+Development
+Flywheel
+01
+Originate
+02
+Invest
+03
+Commercialize
+04
+Optimize
+Identify high-potential 
+sites and assets that 
+can support next-
+generation, energy-
+intensive technologies 
+such as AI
+Integrate select assets 
+from our pipeline into 
+our platform through 
+targeted underwriting 
+and disciplined capital 
+deployment
+Commercialize each 
+asset with the use-case 
+we believe will deliver 
+the highest risk-
+adjusted returns
+Drive innovations in 
+infrastructure design, 
+development, and 
+operations to enhance 
+asset performance
+If applicable, assess 
+ASIC compute as a 
+transitional load to 
+enable more rapid, cost-
+effective monetization
+Prioritize lower-cost-
+of-capital segments 
+supported by long-term, 
+contracted demand
+Assess prevailing 
+market conditions,
+asset characteristics, 
+and customer demand
+Maximize portfolio yield 
+by transitioning suitable 
+assets to higher-returns 
+use cases
+--- page 10 ---
+Hut 8 10
+Power-first: Hut 8 acquires, develops, and commercializes power 
+toward its highest-value use at any point in time
+Our power expertise spans the full value 
+chain and every stage of the asset lifecycle
+Bravo (2022)
+Deployed utility-scale compute at 
+fraction of industry cost and time
+Energized a 42 MW ASIC compute site in 78 days at ~$350K per 
+MW, partnering with a manufacturer to design proprietary modular 
+infrastructure for extreme Texas operating conditions.
+King Mountain (2022)
+Operated behind-the-meter 
+compute infrastructure
+Operated one of the earliest examples of utility-scale 
+behind-the-meter ASIC compute by co-locating with generation 
+assets to secure direct access to stable, low-cost power.
+Vega (2025)
+Designed, built, and energized rack-based, 
+DTC-liquid-cooled infrastructure for ASIC compute
+Built Vega, a 205 MW data center that supports ASIC compute at 
+densities of up to 180 kW per rack. The facility debuted a proprietary, 
+rack-based architecture for ASIC compute with direct-to-chip liquid 
+cooling designed in-house by Hut 8.
+Beacon Point (2026)
+Repositioned ASIC-underwritten 
+site into hyperscale AI campus
+Secured Beacon Point, a 1,000 MW site, on a speed-to-power 
+thesis around ASIC compute, then repositioned and fully 
+commercialized the campus for AI compute through two 
+NNN leases with a high-investment-grade tenant.
+River Bend (2025)
+Commercialized hyperscale AI site
+outside established data center corridors
+Commercialized River Bend, a site in Louisiana, a non-traditional 
+data center market, navigating a complex, regulated power market 
+to commercialize hyperscale AI infrastructure under a 15-year lease 
+supported by 330 MW utility capacity.
+Charlie & Delta (2022)
+Operated utility-scale infrastructure for 
+institutional capital via Managed Services
+Launched the Managed Services business and was selected by
+a multibillion-dollar AUM renewable infrastructure investment firm 
+to operate 400 MW of ASIC compute assets, proving the platform's 
+ability to energize, operate, and optimize power-dense infrastructure 
+against the standards of sophisticated institutional owners.
+Far North (2024)
+Acquired, restored, and monetized 
+a distressed generation portfolio
+Acquired a 310 MW portfolio of four natural gas plants in Ontario 
+out of bankruptcy, re-established the assets as revenue-generating 
+facilities, secured five-year capacity contracts across all four sites 
+through the IESO MT2 auction, and monetized the portfolio through 
+a sale to TransAlta, one of Canada's largest power generators.
+Note: All figures represent utility capacity unless otherwise noted. (1) TCV represents total contracted lease payments over theinitial lease terms, excluding extension options.
+--- page 11 ---
+Hut 8 11
+PROJECT CONTEXT INDUSTRY DEFAULT HUT 8 APPROACH BEFORE AFTER
+Alpha
+2021
+Legacy sodium
+smelting facility in 
+Niagara Falls, NY 
+with existing 
+infrastructure
+Legacy industrial sites are 
+demolished and rebuilt
+Hut 8 repurposed the existing facility 
+and added modular containers around 
+it to develop a 50 MW ASIC compute site
+Vega
+2025
+Greenfield site in 
+Amarillo, TX with 
+adjacent wind 
+generation
+ASIC compute sites are built using 
+air-cooled containerized units to 
+supplier specifications
+Hut 8 designed a proprietary rack-based 
+architecture in-house, with direct-to-chip 
+liquid cooling at up to 180 kW per rack, 
+and energized a 205 MW ASIC compute 
+site within one year of site acquisition
+River Bend
+2025
+Greenfield site in 
+West Feliciana Parish, 
+LA, located outside 
+established data 
+center corridors
+Data centers are built in established 
+markets, where the utility manages 
+interconnection and sets the power 
+delivery timeline
+Hut 8 entered a non-traditional market as 
+a first-mover, where it assumed some of the 
+interconnection functions typically managed 
+by the utility to accelerate power delivery
+First-principles approach: Hut 8 questions and rethinks how digital 
+infrastructure is designed and developed
+
+--- page 12 ---
+Hut 8 12
+Deep bench across the investment lifecycle
+Proven builder-operators
+Veteran team: Hut 8 has developed and operated a portfolio of more 
+than one gigawatt1of infrastructure across the US and Canada
+Veterans of energy
+Institutional discipline
+Decades of collective experience across the development and commercialization value chain
+Former senior executives or advisors from some of North America’s largest generation owners, 
+utilities, energy investment firms, infrastructure developers, and trading desks
+$80B+ track record of advising or partnering with major energy generation owners 
+and utilities in power origination, commercialization, and strategic transactions
+In-house development organization with 
+heritage of value-engineering and innovation
+Data center operators with extensive expertise in 
+traditional Tier 3 center design, build, and operations
+Track record of scaling teams and operating platforms 
+from early stage through institutional-grade execution
+Includes 915 MW of infrastructure built in-house, without a general contractor, for the Company’s own portfolio and for others
+Note: (1) Includes 310 MW of power generation assets divested in Q1 2026
+
+--- page 13 ---
+Hut 8 13
+SEGMENT WHAT WE DO FOCUS AREAS SCALE
+As of September 30, 2026
+Power Acquire, develop, and manage critical 
+energy assets such as powered land, 
+interconnects, substations, switchyards, 
+generation assets, and related 
+electrical systems
+Front-of-the-Meter (FTM)
+Behind-the-Meter (BTM)
+Total (Development Platform) ~8,569 MW
+Under Diligence1 ~3,300 MW
+Under Exclusivity2 ~3,180 MW
+Under Development3 ~49 MW
+Under Construction4 ~1,330 MW
+Under Management5 710 MW
+Digital 
+Infrastructure
+Design, build, commercialize, and operate 
+purpose-built data center facilities for 
+next-generation, energy-intensive 
+technology applications
+GPU Infrastructure
+CPU Infrastructure
+ASIC Infrastructure
+Total 13 sites
+Compute Own, operate, and scale purpose-built 
+businesses that acquire, deploy, and 
+monetize specialized hardware for next-
+generation, energy-intensive technologies
+AI Cloud
+ASIC Compute
+NVIDIA GPU Units7 ~1,670
+ASIC Servers6 ~107,200
+~2,090 MW portfolio8,9
+Hut 8: Integrated energy infrastructure platform
+UNDER CONSTRUCTION
+King Mountain9280 MW
+Vega 205 MW
+Medicine Hat 67 MW
+Salt Creek 63 MW
+Alpha 50 MW
+Drumheller 42 MW
+Note: (1) Greenfield sites identified for next-generation, energy-intensive technologies. At this stage, Hut 8 generally investslimited development capital, representing an immaterial portion of the project’s anticipated total development cost, to assess a site’s potential by engaging with utilities, landowners, 
+power generators, local, state and regulatory bodies, and other stakeholders to evaluate critical factors, including power availability, infrastructure readiness, fiber connectivity, and overall commercial viability; (2) Sites where Hut 8 has secured site control and completed a suitable power study indicating a 
+viable path to the power and infrastructure required for deployment; (3) Sites where Hut 8 is actively investing in development and commercialization by executing definitive land and/or power agreements, advancing site design and infrastructure buildout, and engaging with prospective customers; (4) Sites 
+where Hut 8 has executed definitive commercial agreements for the relevant capacity and commenced construction activities; (5) All power-related assets managed by Hut 8, including power generation, managed services, ASIC and CPU infrastructure, and non-operational sites; (6) Includes ~89,200 ASIC 
+servers owned by American Bitcoin and 18,000 held by Hut 8 through its ownership stake in the King Mountain Joint Venture in which the Company has a 50% membership interest and a Fortune 200 renewable energy producer has the remaining 50% membership interest; (7) Operated through the 
+Highrise AI wholly owned subsidiary; (8) As of September 30, 2026; comprises energy capacity under development, construction,and management; (9) Excludes assets under definitive agreement to be acquired with up to 230 MW of utility capacity upon full energization, which remains subject to 
+satisfaction of closing conditions.
+UNDER DEVELOPMENT
+River Bend
+Phase 1
+330 MW
+AI
+Batavia 49 MW
+Beacon Point
+Phases 1 and 2
+1,000 MW
+AI
+ASIC COMPUTE
+COLOCATION
+Vaughan 0.6 MW
+Vancouver Vault 0.5 MW
+Vancouver 0.3 MW
+Kelowna 1.1 MW
+Mississauga 0.9 MW
+--- page 14 ---
+Development Platform
+Hut 8
+
+--- page 15 ---
+Hut 8 15
+Description Greenfield sites identified for 
+next-generation, energy-intensive 
+technologies. At this stage, Hut 8 
+invests nominal development 
+capital to evaluate critical 
+factors, including power 
+availability, infrastructure 
+readiness, fiber connectivity, 
+and overall commercial viability. 
+Sites where Hut 8 has secured 
+site control and completed a 
+suitable power study indicating a 
+viable path to the power and 
+infrastructure required for 
+deployment. 
+Sites where Hut 8 is actively 
+investing in development and 
+commercialization by executing 
+definitive land and/or power 
+agreements, advancing site 
+design and infrastructure 
+buildout, and engaging with 
+prospective customers. 
+Sites where Hut 8 has executed 
+definitive commercial agreements 
+for the relevant capacity and 
+commenced construction 
+activities. 
+All power-related assets managed 
+by Hut 8, including power 
+generation, managed services, 
+ASIC and CPU infrastructure, and 
+non-operational sites. 
+Hut 8’s development platform 
+consists of Energy Capacity 
+Under Management and 
+Development Pipeline capacity
+~2,040 MW commercialized Under Management and Under Construction and a ~7,859 MW1,2development pipeline
+Note: All figures represent utility capacity unless otherwise noted; (1) Excludes 1,000 MW of potential IT expansion capacityatRiver Bend (subject to the expansion of power at the site); (2) Excludes assets under definitive agreement to be acquired with up to 230 MW of utility capacity upon full 
+energization, which remains subject to satisfaction of closing conditions.
+Energy Capacity 
+Under Diligence
+~3,300 MW
+DEVELOPMENT PIPELINE (~7,859MW1)
+~3,180 MW
+Energy Capacity 
+Under Exclusivity 
+Energy Capacity 
+Under Development
+Energy Capacity
+Under Construction
+Energy Capacity 
+Under Management
+~49 MW
+~1,330 MW
+710 MW ~8,569 MW
+Development 
+Platform
+Hut 8 Development Platform
+Our development platform
+--- page 16 ---
+Hut 8 16
+Capacity by stage
+The largest individually identified region represents ~25% of capacity, and the three largest defined regions together represent~60%
+Capacity by power region4
+Capacity under diligence and exclusivity is diversified across regions, with 
+limited exposure to any single region
+Note: All figures represent utility capacity unless otherwise noted; (1) Excludes 1,000 MW of potential IT expansion capacity at RiverBend (subject to the expansion of power at the site);(2) Excludes assets under definitive agreement to be acquired with up to 230 MW of utility capacity upon full 
+energization, which remains subject to satisfaction of closing conditions; (3) Projects may comprise more than one site; (4) Where regional footprints overlap, each site is assigned to a single region
+Total Energy Capacity Under 
+Diligence and Exclusivity
+~6,480 MW1,2
+~3,180 MW
+Under Exclusivity
+~3,300 MW
+Under Diligence
+Energy capacity 
+under diligence 
+and exclusivity 
+spans 9 projects, 
+averaging ~720 
+MW per project3
+~6,480 MW1,2
+MISO
+Midcontinent Independent System 
+Operator, Central US
+~25%
+~20%
+~35%
+PJM
+PJM Interconnection, 
+Mid-Atlantic US
+~15%
+SERC
+SERC Reliability Corporation region, 
+Southeast US
+ERCOT
+Electric Reliability 
+Council of Texas
+Other
+Additional regions
+<5%
+--- page 17 ---
+Hut 8 17
+~2,090 MW comprises the most mature projects in the pipeline, 
+commercialized projects under construction, and operational assets
+Focus on delivering projects under construction and commercializing pipeline, including optionality in capacity under management
+Note: All figures represent utility capacity unless otherwise noted. (1) Sites where Hut 8 is developing and commercializing capacity by executing definitive land or power agreements, advancing site design and infrastructure buildout, and engaging with prospective customers. (2) Sites where Hut 8 has 
+executed definitive commercial agreements for the relevant capacity and commenced construction activities. (3) All power-relatedassets managed by Hut 8, including power generation, managed services, ASIC and CPU infrastructure, and non-operational sites. (4) King Mountain is a Joint Venture in which 
+the Company has a 50% membership interest and a Fortune 200 renewable energy producer has the remaining 50% membership interest
+Capacity by stage Capacity by project
+~1,330 MW
+Under Construction2
+710 MW
+Under Management3
+~49 MW
+Under 
+Development1
+Total Energy Capacity Under 
+Management, Construction 
+and Development
+~2,090 MW
+Under Development Batavia 49 MW
+Under Construction Beacon Point Phase 1 500 MW
+Beacon Point Phase 2 500 MW
+River Bend Phase 1 330 MW
+Under Management King Mountain 280 MW
+Vega 205 MW
+Medicine Hat 67 MW
+Salt Creek 63 MW
+Alpha 50 MW
+Drumheller 42 MW
+Hut 8 Canada Colocation 3 MW
+PROJECT CAPACITY
+--- page 18 ---
+Hut 8 18
+Hut 8 has commercialized ~1,530 MW of utility capacity under AI data 
+center leases since Q4 2025
+Note: All figures represent utility capacity unless otherwise noted. NNN denotes triple-net. Initial delivery targets are forward-looking, and actual results and timing may differ materially. See the Disclaimer for further details on forward-looking statements. (1) Contracted critical IT capacity is 245 MW for 
+River Bend Phase 1, 352 MW for Beacon Point Phase 1, and 352 MW for Beacon Point Phase 2. (2) Represents the quarter in whichinitial delivery of capacity is expected.
+Q4 2025 Q1 2026 Q2 2026 Q3 2026 Current
+Cumulative utility capacity under announced AI data center leases, megawatts (MW)
+~4.6x
+330 MW
+500 MW
+500 MW
+~200 MW
+330 MW 330 MW
+830 MW
+1,330 MW
+~1,530 MW
+Project River Bend
+Phase 1
+Beacon Point
+Phase 1
+Beacon Point
+Phase 2
+The 
+Transaction
+Lease Profile 15-year NNN 15-year NNN 17-year NNN 18-year NNN
+Initial Delivery Target2 Q2 20272 Q3 20272 Q2 20282 Q2 20272
+Base lease terms 
+start at 15 years 
+and have increased 
+over time
+--- page 19 ---
+Financials
+Hut 8
+
+--- page 20 ---
+Hut 8 20
+Announced leases are expected to generate ~$2.2B of average annual 
+NOI and $35.4B of total contract value as of December 1, 2026
+Note: These projections are for illustrative purposes only, actual results and timing may change materially as explained in the Disclaimer; refer to the Disclaimer for further details on the non-GAAP financial measure; (1) Projected NOI contribution of announced leases is a non-GAAP financial measure; 
+(2) The base-term represents total contracted lease payments over the initial lease terms, excluding extension options, of the leases at River Bend, Beacon Point Phase 1, Beacon Point Phase 2, and the Transaction. (3) The extension-term reflects total contracted lease payments if extension options 
+under those leases are exercised.
+Net operating income (NOI)
+Projected average 
+annual NOI contribution 
+of announced leases1~$2.2B
+Total contract value (TCV)
+Total base-term TCV2
+of announced leases
+Total extension-term TCV3of 
+announced leases
+$35.4B
+$89.1B
+--- page 21 ---
+Hut 8 21
+Energized AI data center capacity is expected to ramp to ~1,530 MW 
+by Q1 2029, based on announced leases to date
+Note: Projections presented are for illustrative purposes only, and actual results and timing may differ materially. See the Disclaimer for further details on forward-looking statements. All figures represent utility capacity unless otherwise noted. Figures reflect cumulative energized capacity under announced 
+AI data center leases at River Bend, Beacon Point Phase 1, Beacon Point Phase 2, and the Transaction.
+~370 MW
+~560 MW
+~795 MW
+~950 MW
+~1,140 MW
+~1,295 MW
+~1,450 MW~1,530 MW
+Q2 2027EQ3 2027EQ4 2027EQ1 2028EQ2 2028EQ3 2028EQ4 2028EQ1 2029E
+~795 MW
+~1,450 MW~1,530 MW
+2027E 2028E 2029E
+~4.1x
+~2x
+Cumulative energized AI data center capacity by quarter-end, megawatts (MW) By year-end, megawatts (MW)
+--- page 22 ---
+Hut 8 22
+Note: Projections presented are for illustrative purposes only, and actual results and timing may differ materially. See the Disclaimer for further details on forward-looking statements and non-GAAP financial measures. (1) Projected NOI contribution of announced leases is a non-GAAP financial measure. (2) 
+Management estimates that approximately 25% to 35% of the $111.7M of adjusted cash G&A incurred by Hut 8 in the twelve monthsended September 30, 2026 is attributable to maintaining operations at River Bend, Beacon Point Phase 1, Beacon Point Phase 2, and the facility related to the 
+Transaction. The resulting range is rounded to the nearest $5M and is consistent with management's expectation that approximately 30% of adjusted cash G&A will relate to maintaining the announced sites. (3) Adjusted cash G&A is a non-GAAP financial measure; See the Disclaimer slide for an 
+explanation of the measure and why Management uses it. For the twelve months ended September 30, 2026, adjusted cash G&A of $111.7 million reconciles to GAAP G&A expense of $303.1 million, less $206.9 million of stock-based compensation, plus $15.5 millionof adjustments for non-recurring 
+items.
+Announced leases are expected to contribute meaningfully to the NOI 
+of the Digital Infrastructure segment at full run-rate
+$170–$190
+$315–$335
+$535–$555
+Q2 2027E Q3 2027E Q4 2027E
+Cumulative projected NOI contribution of announced leases1, $M
+$535–$555
+$1,325–$1,345
+$1,775–$1,795
+2027E 2028E 2029E
+Stabilized NOI
+of announced 
+leases
+Annual projected NOI contribution of announced leases1, $M
+Total: $3,635–$3,695
+~$30–$40M2Estimated annual adjusted cash G&A3attributable to maintaining operations at the announced sites
+--- page 23 ---
+Hut 8 23
+A strong balance sheet positions Hut 8 for growth, and we do not expect 
+to issue equity to support delivery of announced leases
+Note: (1) Includes restricted and unrestricted cash, cash equivalents and short-term investments, available capacity under the revolving credit facility, and the estimated value of unencumbered Bitcoin; (2) Undrawn as of November 26, 2026; $3.9 million of letters of credit were outstanding under the 
+facility; The Revolving Credit Agreement contains customary affirmative and negative covenants and events of default, and, beginning with the fiscal quarter ending March 31, 2027, requires the Company to maintain minimum liquidity of 40% of the aggregate commitments prior to the Stabilization Date (as 
+defined therein) and 25% thereafter; (3) Estimated value based on $60,384/BTC and 1,361 unencumbered BTC as of November 26, 2026; (4) Comprises $1.2 billion of restricted cash and money market funds and $4.5 billion held in restricted managed investmentportfolios as of November 26, 2026; 
+(5) Includes River Bend and Beacon Point Phase 1; (6) During the quarter ended September 30, 2026, Hut 8 repurchased and retired953,802 shares of common stock for an aggregate purchase price of $74.7M. Subsequent to quarter-end, Hut 8 repurchased and retired an additional 2,384,677 shares 
+for an aggregate purchase price of $175.3M. In total, Hut 8 repurchased and retired 3,338,479 shares for $250.0M.
+Balance sheet and liquidity Capital structure highlights
+Parent-level liquidity
+Revolving credit facility2, 
+unrestricted cash and 
+unencumbered BTC3
+Total Liquidity Position1
+~$7.0B
+Project-level liquidity
+Restricted cash and 
+investments4; held in project 
+accounts for construction, 
+debt-service reserves and 
+other project purposes
+~$1.3B
+~$5.7B
+Parent-level 
+recourse debt
+$0 Financings announced to date are secured 
+by project assets and accounts; designed to 
+be serviced from each project’s contracted 
+lease cash flows
+Landmark project-
+level financings5
+No refinancing 
+risk with fully
+amortizing bonds
+$7.5B total secured against contract 
+revenues; 16.5-year project-level bonds fully 
+amortized over the base contract terms
+Share buyback 
+program6
+$250M completed 
+to date
+As of November 26, 2026, Hut 8 has 
+repurchased $250M of its common stock 
+under its $1B share repurchase program
+--- page 24 ---
+Hut 8 24
+Total contract value (TCV)1 Expected growth capex5
+Total contract value of $35.4B1base term compares with expected
+growth capex of $12.8–$13.4B, of which $7.5B is funded
+Note: Projections presented are for illustrative purposes only, and actual results and timing may differ materially. See the Disclaimer for further details on forward-looking statements and non-GAAP financial measures. (1) Total contracted lease payments over the initial term, excluding extension options. 
+(2) The base-term represents total contracted lease payments over the initial lease terms, excluding extension options, of the leases at River Bend, Beacon Point Phase 1, Beacon Point Phase 2, and the Transaction. (3) The extension-term reflects total contracted lease payments if extension options 
+under those leases are exercised. (4) Projected NOI contribution of announced leases is a non-GAAP financial measure. (5) Expected growth capex is the aggregate for those sites and excludes maintenance capital expenditures. (6) The portion remaining to be funded has not been arranged or committed, 
+and its amount, timing and terms may change materially. The terms of existing indebtedness limit the incurrence of future indebtedness secured by the assets supporting the base term TCV, which may restrict the financing available for this portion.
+Total Contract Value1
+Up to $89.1B
+$53.7B
+Extension-term3
+Incremental TCV
+$35.4B
+Base-term2
+~$2.2B4
+Projected average 
+annual base term 
+NOI of announced 
+leases4
+$12.8–$13.4B
+Growth Capex
+Funded
+Project-level debt, 
+non-recourse to Hut 8
+$7.5B
+To be funded6 $5.3–$5.9B
+~6.0–6.7x
+Base-term 
+TCV1relative to 
+expected growth 
+capex remaining 
+to be funded6
+--- page 25 ---
+Appendix
+Hut 8
+
+--- page 26 ---
+Hut 8 26
+Our reporting structure
+Our reporting structure is designed to illustrate how each layer of our platform contributes to growth, profitability, and valuecreation
+Power
+1.1 Power Generation Power generation facilities supplying capacity and energy directly to the electrical grid
+1.2 Managed Services End-to-end energy and data center infrastructure development, construction, and contracted data center operations
+Digital 
+Infrastructure
+2.1 ASIC Infrastructure Hosting and operating mining equipment on behalf of third parties, on fixed or profit-sharing fees plus pass-through costs such as electricity
+2.2 CPU Infrastructure Colocation services from Hut 8 Canada across five locations in Canada, on a fixed monthly fee for a set amount of resources
+2.3 AI Infrastructure New business expected under announced AI leases1
+Compute
+3.1 ASIC Compute Providing ASIC compute to mining pools that operate nodes and validate blocks on the blockchain
+3.2 AI Cloud Providing compute capacity to developers that build, train, and deploy AI models
+SEGMENT BUSINESS DESCRIPTION
+Note: (1) Includes River Bend, Beacon Point Phase 1 and 2, and the Transaction.
+--- page 27 ---
+Hut 8 27
+Two landmark financings are funding the construction of River Bend and 
+Beacon Point Phase 1 on a fully amortizing, non-recourse, non-dilutive basis
+Hut 8 has raised $7.5B in cumulative project-level, investment-grade data center construction financing to date, demonstrating 
+a repeatable model for funding construction-stage development
+River Bend
+Phase 1
+Beacon Point 
+Phase 1
+Instrument Senior-secured notes Senior-secured notes
+Closing Date April 30, 2026 June 9, 2026
+Issue Size $3.25B $4.25B
+Coupon 6.192% 6.129%
+Maturity 2042 2042
+Rating BBB–(S&P, Positive); BBB–(Fitch; Stable) Baa2 (Moody’s)
+Recourse Profile Non-recourse to Hut 8 Non-recourse to Hut 8
+Amortization Fully amortizing; no refinancing risk Fully amortizing; no refinancing risk 
+Incremental Equity Contribution Required No incremental equity contribution required No incremental equity contribution required
+--- page 28 ---
+Hut 8 28
+Independent directors
+CHAIR
+E. Stanley 
+O’Neal
+BOARD MEMBER
+Amy 
+Wilkinson
+BOARD MEMBER
+Joseph 
+Flinn
+BOARD MEMBER
+Mayo A.
+Shattuck III
+BOARD MEMBER
+Carl J. (Rick) 
+Rickertsen
+BOARD MEMBER
+Bill 
+Tai
+• Former CEO and Chairman 
+of Merrill Lynch
+• Board Member of Clearway 
+Energy and Element Solutions
+• Former Board Member 
+of General Motors and 
+Arconic Corporation
+• CEO of innovation firm 
+Ingenuity (clients include 
+Google, Salesforce, and Cisco)
+• Former Special Assistant to 
+the U.S. Trade Representative; 
+White House Fellow and 
+Senior Advisor
+• Lecturer at Stanford Graduate 
+School of Business
+• CFO of Seaboard 
+Transportation Group, 
+a major international bulk 
+transportation group of 
+companies
+• Former CFO and Eastern 
+Division President of 
+Sysco Canada
+• Former Chairman of 
+Exelon Group and Deutsche 
+Bank Alex Brown
+• Former Chairman, 
+President, and CEO of 
+Constellation Energy
+• Board Member of Capital 
+One Financial Corporation 
+and Gap Inc.
+• Managing Partner of 
+Pine Creek Partners
+• Board Member of Strategy 
+and Magnera Corporation
+• Former Board Member of 
+Apollo Senior Floating Rate 
+Fund and Apollo Tactical 
+Income Fund
+• Former Board Member of 
+Berry Global Inc.
+• Venture capitalist of 30+ years 
+• Early investor in Canva, 
+Color Health, Dapper Labs, 
+SafetyCulture, X Pro, and Zoom
+• Co-founder and Chairman of 
+Treasure Data Inc. and IP 
+Infusion
+
+--- page 29 ---
+Investor Relations
+Public Relations
+ir@hut8.com
+media@hut8.com
+Hut 8

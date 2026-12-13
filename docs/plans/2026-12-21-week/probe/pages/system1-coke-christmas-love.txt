@@ -1,0 +1,15 @@
+Source: https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love
+Fetched 2026-12-13 via WebFetch. The tool refused to return the whole article verbatim; below are the exact excerpts it returned, as fetched.
+
+"Published: 20 November 2025"; "Tom Ewing" ("Editor in chief")
+"Our Test Your Ad panel gave the new “Holidays Are Coming” a 5.9-Star Rating"
+"Coke’s ad scored Exceptional ratings on our two other key metrics – short-term Spike Rating and Brand Fluency"
+"It uses the same iconic assets – Santa, the trucks, the snowy landscape, the excited onlookers and the music"
+"woodland creatures – and some more unusual animals, like sloths – react with wonder as the Coke Trucks pass."
+"“Animals” and “Christmas” come out high in the key associations – AI isn’t mentioned."
+"the use of AI has drawn attention and criticism"
+"There are a few negative comments criticising it"
+"Coke has worked with Silverside AI to generate this ad"
+"reportedly working from 70,000 AI generated clips"
+"Brand Fluency, which measures rapid recognition of the brand."
+Tool note: the article does not define Spike Rating.

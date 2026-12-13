@@ -1,0 +1,32 @@
+Source: https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300
+Fetched 2026-12-13 with WebFetch. The fetch tool would not return the full article verbatim; what follows is exactly what it returned (excerpted sentences, long ones cut or split into consecutive exact pieces).
+
+Headline: AI is pushing Gen Z frontline workers to quit: report
+Byline: Jim Wilson
+Publication date: "08 Dec. 2026"
+
+"In a global survey released by UKG and Workplace Intelligence, 58.2% of Gen Z frontline employees..."
+"Across all generations, the figure was 44%."
+Jennifer Morgan, CEO of UKG: "The frontline drives the top line. Yet businesses are investing billions in AI without fully understanding"
+"the needs of the people who deliver their revenue and represent their brand,"
+"If AI isn't making those workers more successful, leaders should be questioning the return on their investment."
+"Walr conducted the survey between Aug. 27 and Oct. 2, polling 7,400 frontline employees in 10 countries,"
+"including Canada, and 1,770 executives in the U.S., U.K. and Australia."
+"Among UKG's frontline respondents who answered questions about AI's effect on their jobs, 65% named"
+"at least one way it made work harder."
+"The most common were checking or fixing AI-generated work (31%), pressure to work faster or do more (27%)"
+"and extra steps added to existing tasks (24%)."
+"Nearly 79% of frontline employees feel burned out at least sometimes, according to the report..."
+"Among Gen Z, the share was 63%."
+"A Robert Half survey covered by HRD found nearly two-thirds of Canadian professionals are burned out, with 37%..."
+"Among executives at companies using AI for frontline work, 91% said it makes jobs easier, though UKG asked"
+"the two groups different questions."
+"According to the report, 59% of frontline workers say their employer has never asked how AI affects their work..."
+"'Leaders are making AI decisions without asking the frontline, and that blind spot is costing them their most..."
+"Alex Beene, a financial literacy instructor at the University of Tennessee at Martin, told Newsweek..."
+"...worker frustration amounts to 'a professional plea for protocol for using AI' rather than a rejection of the technology."
+"Executives in the survey said productivity is usually the first casualty when frontline problems go unresolved (25%)..."
+"Statistics Canada's profile of workplace AI use in Canada found 22% of workers aged 15 to 69 used generative AI..."
+"In the UKG survey, 77% said it had raised their productivity, and 84% said they would be more willing"
+"to use it if they understood how it makes decisions."
+"The people doing the work can tell us where AI helps and where it gets in the way. Their feedback should shape..."

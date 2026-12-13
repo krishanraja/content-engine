@@ -1,0 +1,121 @@
+Digg 
+
+ Toggle Sidebar 
+
+ Home Technology Gaming Entertainment World & Business Science Sports AI 
+
+ Home Home 
+
+ Technology Technology 
+
+ Gaming Gaming 
+
+ Entertainment Entertainment 
+
+ World & Business World & Business 
+
+ Science Science 
+
+ Sports Sports 
+
+ AI AI 
+
+ Home Home 
+
+ Technology Technology 
+
+ Gaming Gaming 
+
+ Entertainment Entertainment 
+
+ World & Business World & Business 
+
+ Science Science 
+
+ Sports Sports 
+
+ AI AI 
+
+ Dan Shapiro flags ‘search smuggling’: AI queries with guesses baked in · Digg 
+
+ AI 
+
+ Report 
+ Dan Shapiro flags ‘search smuggling’: AI queries with guesses baked in
+ Shapiro reports guessed prices in searches during 579 of 1,075 AI runs researching Seattle therapist rates.
+
+ digg it 59 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 
+ EM 
+ SW 
+ DF 
+
+ 5 Sources , , 
+
+ TLDR
+ In a test across 11 models, Dan Shapiro says AI agents often slipped guessed prices into search queries, steering research toward their own assumptions. He calls it “search smuggling” and warns that valid citations can disguise a biased sample. His advice: inspect the queries, not just the links. He also reports no price-smuggling queries in a small follow-up test that supplied models with his post.
+
+ Combined views 
+ 112.5K
+
+ 5 Sources , first seen 3d ago
+
+ Combined views 
+ 112.5K
+
+ 5 Sources , first seen 3d ago
+
+ 1.7K likes 
+
+ 3d ago
+ first seen 3d ago
+ 1.7K likes 
+ 470 comments 
+ 638 saves 
+ 183 reposts 
+
+ 470 comments 
+ 638 saves 
+ 183 reposts 
+
+ 5 Sources 
+
+ @emollick A potentially serious & subtle failure mode of current models doing research discovered by @danshapiro: "search smuggling" where the AI includes its beliefs about its answer in the search it is conducting, returning biased answers that support its point. https://www.danshapiro.com/blog/2026/12/search-smuggling/ 3d @deepfates yes, i call this "streetlight peeking". They always want to search for their own assumptions rather than open endedly look for actual unknowns. Possibly because of simulated eval environments or just score hacking and not wanting to ever see any surprises 3d @simonw Another example of why agent transparency is so important: agents need to actively make what they're doing visible to their users, so we can spot things like searches that target a forgone conclusion 2d EM 
+ DF 
+
+ and 2 more 
+
+ 5 Sources 
+
+ @emollick A potentially serious & subtle failure mode of current models doing research discovered by @danshapiro: "search smuggling" where the AI includes its beliefs about its answer in the search it is conducting, returning biased answers that support its point. https://www.danshapiro.com/blog/2026/12/search-smuggling/ 3d @deepfates yes, i call this "streetlight peeking". They always want to search for their own assumptions rather than open endedly look for actual unknowns. Possibly because of simulated eval environments or just score hacking and not wanting to ever see any surprises 3d @simonw Another example of why agent transparency is so important: agents need to actively make what they're doing visible to their users, so we can spot things like searches that target a forgone conclusion 2d EM 
+ DF 
+
+ and 2 more 
+
+ Today's Rank —
+ Not ranked yet
+
+ Today's Rank —
+ Not ranked yet
+
+ Image: danshapiro.com
+
+ Featured Source 
+
+ 5 Sources 
+
+ @emollick A potentially serious & subtle failure mode of current models doing research discovered by @danshapiro: "search smuggling" where the AI includes its beliefs about its answer in the search it is conducting, returning biased answers that support its point. https://www.danshapiro.com/blog/2026/12/search-smuggling/ 3d @deepfates yes, i call this "streetlight peeking". They always want to search for their own assumptions rather than open endedly look for actual unknowns. Possibly because of simulated eval environments or just score hacking and not wanting to ever see any surprises 3d @simonw Another example of why agent transparency is so important: agents need to actively make what they're doing visible to their users, so we can spot things like searches that target a forgone conclusion 2d EM 
+ DF 
+
+ and 2 more 
+
+ 5 Sources 
+
+ @emollick A potentially serious & subtle failure mode of current models doing research discovered by @danshapiro: "search smuggling" where the AI includes its beliefs about its answer in the search it is conducting, returning biased answers that support its point. https://www.danshapiro.com/blog/2026/12/search-smuggling/ 3d @deepfates yes, i call this "streetlight peeking". They always want to search for their own assumptions rather than open endedly look for actual unknowns. Possibly because of simulated eval environments or just score hacking and not wanting to ever see any surprises 3d @simonw Another example of why agent transparency is so important: agents need to actively make what they're doing visible to their users, so we can spot things like searches that target a forgone conclusion 2d EM 
+ DF 
+
+ and 2 more 
+
+ Comments
+
+ No comments yet
+ Be the first to join the conversation.

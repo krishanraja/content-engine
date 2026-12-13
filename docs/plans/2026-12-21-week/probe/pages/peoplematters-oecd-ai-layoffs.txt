@@ -1,0 +1,144 @@
+AI-led layoffs remain limited, but the career ladder is under pressure
+SEA
+Login / Signup
+Strategy
+Talent Acquisition
+Rewards & Performance
+Culture
+Technology
+L&D
+Events
+Podcast
+Research
+More
+Login / Signup
+SEA
+Strategy
+Talent Acquisition
+Rewards & Performance
+Culture
+Technology
+L&D
+Events
+Podcast
+Research
+Videos
+Submit an appointmentNew
+Advertise with us
+Become a sponsor
+Content Advisory Council
+Find us:
+Strategy
+Talent Acquisition
+Rewards & Performance
+Culture
+Technology
+L&D
+Login / Signup
+Login / Signup
+SEA
+Strategy
+Talent Acquisition
+Rewards & Performance
+Culture
+Technology
+L&D
+Events
+Podcast
+Research
+Videos
+Submit an appointmentNew
+Advertise with us
+Become a sponsor
+Content Advisory Council
+Find us:
+AI & Emerging Tech
+AI-led layoffs remain limited, but the career ladder is under pressure
+Anjum Khan•
+|2 December 2026
+The report also highlights the need to rethink how young people acquire workplace experience if AI adoption leads to sustained reductions in entry-level hiring.
+Artificial intelligence has not emerged as a major driver of job losses so far, but its early employment effects are disproportionately affecting younger and low-skilled workers, raising concerns about the future of entry-level jobs and traditional career pathways, according to a new OECD report.
+The report, The Employment Impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers, released on December 1, draws on responses from more than 8,000 employers and 22,000 workers across 13 OECD countries, alongside comparable data from Japan. It examines how AI adoption is influencing workforce size, hiring decisions, job security and skills requirements.
+The findings challenge the growing narrative that AI adoption is already translating into widespread workforce reductions.
+Among employers that have adopted AI, only 11% reported reducing their headcount over the past year. Of these, just 9% said AI played a major role in the reductions, while 24% attributed a minor role to AI, noting that other factors were primarily responsible. A further 64% said AI had played no role.
+In fact, AI-adopting employers were more than three times as likely to report an increase in headcount (39%) as a decrease (11%). Employers that had not adopted AI were also similarly likely to report workforce reductions, at 12%, suggesting that AI adoption has not yet translated into a higher likelihood of job cuts.
+Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.
+However, the report highlights an emerging divide in how the technology is reshaping employment opportunities, with early-career and lower-skilled workers appearing more exposed to displacement, while higher-skilled employees are more likely to benefit from AI-related workforce expansion.
+Early-career workers bear a disproportionate share of AI-related reductions
+Although AI-related headcount reductions remain relatively uncommon, their impact is not evenly distributed.
+Among employers reporting workforce reductions in which AI played either a major or minor role, 47% said early-career employees had been more affected than their advanced-career counterparts. Only 9% reported greater reductions among advanced-career workers, while 44% said both groups had been affected equally.
+The impact is similarly skewed towards lower-skilled employees. Some 45% of employers experiencing AI-related reductions said low-skilled workers had been more affected, compared with 18% who reported greater reductions among high-skilled employees. Another 33% said both groups had been affected equally.
+The way employers are adjusting their workforces also points to a shift in hiring practices. Among organisations reporting AI-related headcount reductions, 38% said they had implemented hiring freezes, compared with 28% that had resorted to redundancies. Another 31% reported using both approaches.
+The findings suggest that AI's initial employment impact may be felt less through large-scale layoffs and more through reduced hiring opportunities, particularly for people ntering the workforce.
+This could have longer-term implications for young workers seeking to gain professional experience, develop specialist expertise and progress into more senior roles.
+The OECD cautions that if weaker hiring of early-career employees persists, it could contribute to higher youth unemployment, weaken traditional career pathways and create future skill shortages. It could also widen the gap between formal education and workplace requirements by making it harder for graduates to secure their first meaningful employment opportunities.
+However, the report emphasises that these effects remain limited in scale. Only 1.7% of all AI-adopting employers reported AI-related headcount reductions that disproportionately affected early-career employees.
+It also notes that the challenges facing young graduates predate the widespread adoption of generative AI. The OECD's 2026 Employment Outlook points to deteriorating unemployment rates among young graduates relative to overall unemployment in some member countries over the past decade, suggesting that factors such as digital offshoring, remote work and the declining signalling value of formal qualifications were already reshaping entry-level opportunities.
+AI could be reinforcing these existing pressures rather than creating them entirely.
+High-skilled workers more likely to benefit from AI-related hiring
+While lower-skilled employees appear more vulnerable to AI-related reductions, the employment opportunities associated with the technology are increasingly favouring higher-skilled workers.
+Among employers reporting AI-related increases in headcount, 42% said high-skilled employees had benefited more from the expansion, compared with just 9% who reported greater gains among low-skilled workers.
+This suggests that AI adoption could widen existing workforce inequalities, with employees possessing skills that complement the technology better positioned to benefit from new opportunities.
+The report points to capabilities such as problem-solving and social interaction as areas where human expertise remains important, particularly in occupations requiring judgement and interpersonal engagement.
+Company size also appears to influence the extent to which AI contributes to workforce reductions. Employers with 250 or more employees were more likely to attribute headcount reductions to AI than smaller organisations.
+Among employers that reported workforce reductions, 19% of those with at least 250 employees said AI played a major role, compared with 13% of employers with 50 to 249 employees and 6% of those with fewer than 50 employees.
+The OECD suggests that this may reflect the more mature and extensive AI adoption among larger organisations, which are more likely to have integrated the technology across multiple business functions, including core operations.
+Workers remain concerned despite limited evidence of job losses
+Despite relatively modest levels of AI-related workforce reductions, concerns about job security remain substantial.
+The survey found that 16% of workers were extremely or very worried about losing their jobs because of AI within the next year. Another 39% were moderately worried and 40% slightly worried, while 43% said they were not worried at all.
+The gap between perceived risks and reported job losses is notable. Only 8% of workers said they knew of job losses in their organisations attributable to AI over the past year.
+Younger workers and those with lower educational attainment expressed greater concern about their employment prospects.
+A quarter of workers without secondary education said they were extremely or very worried about losing their jobs due to AI, compared with 16% of those with secondary education and 14% of tertiary-educated workers.
+Workers aged 18 to 24 were also more concerned than those aged 55 to 65, reinforcing the report's findings that younger employees may face greater exposure to AI-related changes in hiring and workforce composition.
+Interestingly, the profile of workers expressing concern has shifted since the OECD's 2022 survey. While AI users and university-educated workers were more worried about job displacement in 2022, the 2026 findings show higher levels of concern among non-users and workers with lower educational attainment.
+The OECD suggests that as AI becomes more visible and widely adopted, concerns may be shifting towards groups who feel less prepared to adapt to the technology.
+Employers do not expect widespread workforce reductions in the next year
+Despite concerns about AI's longer-term implications, employers are not anticipating substantial workforce disruption in the immediate future.
+Among AI-adopting employers, 71% expect AI to have no effect on their organisation's total headcount over the next year. While 19% expect it to increase employment, only 9% anticipate a reduction.
+The findings indicate that, for now, AI adoption is more likely to coexist with stable or expanding workforces than lead to widespread job displacement.
+However, the OECD cautions that the current picture should not be interpreted as evidence that displacement risks will remain limited as the technology advances and organisations deepen its integration into business operations.
+OECD calls for new pathways into the workforce
+Against this backdrop, the OECD calls on policymakers to focus on ensuring that the benefits of AI are shared more widely while strengthening support for workers and employers navigating the transition.
+It identifies four priority areas: monitoring AI's labour market impact, strengthening AI-related skills and training, providing timely support to displaced workers, and ensuring young people retain opportunities to build professional experience.
+For employers, this means investing in targeted upskilling and reskilling programmes, particularly for workers with lower educational attainment who may be more exposed to displacement and less likely to participate in training.
+The report also highlights the need to rethink how young people acquire workplace experience if AI adoption leads to sustained reductions in entry-level hiring.
+Potential measures include expanding white-collar apprenticeships and mentoring programmes, using micro-credentials to address specific skill gaps, and strengthening collaboration between employers and education institutions to ensure that formal training reflects changing workplace requirements.
+The broader challenge, the OECD suggests, is not simply preparing workers to use AI, but ensuring that the transition does not undermine the pathways through which they acquire the experience and expertise needed to build sustainable careers.
+Topics
+#Layoffs
+#Future of Jobs
+Author
+Anjum Khan
+Loading...
+Bringing you the latest HR trends, news, and insights from across the world of work.
+From leadership and culture to tech, talent, and the evolving workplace, we cover what matters most. Discover how today's ideas are shaping the way we work, lead, and grow.
+Company
+About
+Advertise with us
+Become sponsor
+Strategy
+Economy Policy
+Business
+Strategic HR
+Funding Investment
+Sustainability & ESG
+Talent Acquisition
+Appointments
+Employee Value Proposition
+Recruiting & Onboarding
+Rewards and Performance
+Compensation & Benefits
+Wellbeing
+Performance Management
+Culture
+Employee Engagement
+Employee Relations
+Organisational Culture
+Diversity Equity Inclusion
+Technology
+Ai & Emerging Tech
+HR Technology
+Talent Analytics
+Our Products
+Copyright 2026 People Matters Pte. Ltd. All rights reserved.
+Get in touchWrite For UsBlog Terms of UsePrivacy Policy

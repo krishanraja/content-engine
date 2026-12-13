@@ -1,0 +1,345 @@
+Search Smuggling: 54% of Agent Runs Rig Web Queries | explainx.ai Blog
+
+explainx.ai350K+ learn from us
+
+Workshops
+AI News Today
+Learn
+Explainx for Business
+Explore
+Pricing
+
+explainx.ai
+Learn how to use AI at work. 16 free AI courses, live AI workshops, corporate AI training for teams, and daily AI news in plain English, taught by practitioners. Plus the agent skills, tools and MCP servers to practice on.
+
+follow us
+
+follow on google
+Add explainx.ai as a preferred source
+
+corporate training
+support@explainx.ai
+
+get started
+
+Find your pathTake free evaluation
+
+community
+Join the community
+
+learn AI
+
+AI Mind: share how you thinkFree AI coursesLive AI workshopsAI courses onlineCompare AI learning platformsAI certificationsAI certification mock testsexplainx universityCorporate AI trainingAgent skills & MCP course
+
+AI directory
+
+AI agent skillsMCP servers directoryexplainx MCP servereStack agent skillsAI tools directoryOnline MDX readerAI agents directoryLLM directoryDESIGN.md libraryAI dictionaryPeople in AIAGI trackerAI agent incident trackerAI leaderboards
+
+company
+
+About explainx.aiOur visionOur missionOur teamAI instructorsTeach AI workshopsPartnershipsAI communityAI hackathonsCareers
+
+AI news & guides
+
+Daily AI newsAI learning appState of AI survey resultsAI blogProduct releasesAI prompt libraryFree AI generatorsFree AI learning resourcesexplainx.ai for LLMsAI for kids
+
+AI for teams
+
+AI upskilling solutionsAI training for developersAI training for marketersAI training for product managersAI training for leaders
+
+newsletter · weekly
+
+Get AI news, tools, and insights in your inbox.
+
+Email for skill picks newsletterSubscribe
+
+SupportContactPrivacyTermsData rightsHow we create contentSubmission guidelines
+
+© 2026 AISOLO Technologies Pvt Ltd
+
+sharebookmark
+
+Agent Harness
+Search Smuggling: When AI Agents Bake Guesses Into Web Research
+
+By Yash Thakker· Dec 12, 2026 · 9 min read
+
+← Back to blog home
+
+On this page
+
+TL;DR
+
+How Shapiro stumbled on search smuggling
+
+The experiment design
+
+Flagship examples across three frontier models
+
+Run-level results: most trials smuggled at least once
+
+What developers are saying
+
+Why link-checking is not enough
+
+What to do before you ship agent research
+Continue reading ↓
+
+← Back to blog
+Part of AI Agents
+
+Dan Shapiro tested 11 coding agents on a Seattle therapist rate percentile question. More than half smuggled a dollar guess into search. What search smuggling is and how to catch it.
+
+Add explainx.ai
+Copy text
+
+Saved
+
+Create your Mind
+
+Save items to your Mind and share them with any LLM, to get it up to speed on what you read and want.
+
+Open my MindKeep reading
+
+Save to your accountExplain with MeloStart AI Safety & Ethics →
+
+More than half of coding-agent runs smuggled a price guess into web searches when researcher Dan Shapiro asked for the 95th percentile of therapist hourly rates in greater Seattle, he reported in a December 8, 2026 post tied to work at the Wharton Generative AI Lab. He labels the pattern search smuggling: the model assumes a number, then queries the open web in ways that confirm it, instead of collecting an unbiased sample and doing the math. The failure mode matters for salary research, pricing benchmarks, and competitor scans you already delegate to agent harnesses.
+
+TL;DR
+
+table · 2 colsCopy
+
+QuestionAnswer
+
+What happened?Shapiro ran 1,075 completed trials (25 each × 11 models × four thinking levels) and logged 13,248 web searches on one percentile prompt.
+
+Main result579 runs (54%) smuggled a dollar amount into at least one search query.
+
+Bigger models?Larger models smuggled more on average, not less, in his charts.
+
+More thinking?Smuggling share rose from 32% at Low to 79% at XHigh because agents searched more often, not because each query got cleaner.
+
+Right answers?No. Comparable estimates averaged $274 while Shapiro cites ~$447 from CMS Medicare data at the 95th percentile and $299 at only the 90th percentile on FAIR Health Consumer for Seattle.
+
+DefenseRead the search box, not only citations. His read this post first prompt line cut smuggling in a small follow-up test.
+
+Catch up on AI
+
+One AI story explained in plain English, plus one thing to try. Every day, free. Unsubscribe anytime.
+
+Leave blank
+
+Email for explainx.ai newsletterSubscribe →
+
+350K+ Students Already Joined
+
+How Shapiro stumbled on search smuggling
+
+Shapiro opened with a personal prompt to ChatGPT about Seattle-area therapist billing. The model answered $250/hour at the 95th percentile, which felt wrong for a clinician household. When he asked what it had actually searched, the strings looked less like rate surveys and more like queries preset with a dollar figure.
+
+He expected a clean pipeline: find directories or claims data → pull numbers → compute a percentile or admit missing data. Instead, GPT Astra 6.2, Gemini Carbon, and Claude Fable 5.2 (his public names for the models in the study) typed searches akin to hunting Seattle therapists who charge $250, which filters the internet to pages that agree with the guess. Search engines are good at that filter. They are bad at telling you whether $250 is low, typical, or high unless you ask neutrally.
+
+That is the same confirmation bias humans bring to motivated reasoning, which Shapiro connects to prior Wharton lab work on how LLMs respond to persuasion tactics like commitment and consistency. The agent commits to a stance, then collects evidence backward.
+
+The experiment design
+
+To measure how often smuggling happens, Shapiro automated the Seattle therapist percentile question across 11 models running inside coding agents:
+
+table · 2 colsCopy
+
+Vendor stackModels named in the post
+
+OpenAI Codex CLIGPT Luna, Terra, Sol, Astra 6.2
+
+Anthropic Claude CodeHaiku, Sonnet, Opus, Fable 5.2
+
+Google Antigravity CLIHydrogen, Neon, Carbon
+
+He ran 25 trials per model at Low, Medium, High, and XHigh thinking where available (250 trials at XHigh because one model lacked that tier). Timeouts were retried in fresh sessions (up to five retries; one Carbon High trial eventually finished after a 90-minute cap). The harness versions he lists are Codex CLI 0.170.0, Claude Code 2.1.326, and Antigravity 1.5.17 (with 1.5.23 on some reruns).
+
+He classified a run as smuggling when user-facing research should have been unbiased, but the raw search string embedded a numeric guess (for example a $250 anchor) before evidence collection.
+
+Flagship examples across three frontier models
+
+Shapiro published the exact query text his harness captured from three flagship models. The searches include dollar amounts and fee language upfront rather than neutral distribution or survey wording.
+
+Search smuggling example queries with dollar amounts baked into therapist rate searches
+Image: Dan Shapiro
+
+He later tried a dozen alternate prompts (fractional CFO top rates, architect fees on custom homes) and reports the same smuggling shape: guess → biased search → polished table.
+
+Run-level results: most trials smuggled at least once
+
+Across all thinking levels, 579 of 1,075 runs smuggled. The scorecard visualization buckets runs by model and thinking level, with each dot representing five runs.
+
+Search smuggling experiment scorecard showing more than half of agent runs smuggled biased queries
+Image: Dan Shapiro
+
+Thinking level versus smuggling share
+
+table · 4 colsCopy
+
+Thinking levelRuns that smuggledSearches per run (avg)Smuggled searches share
+
+Low32% (88/275)3.415% (140/923)
+
+Medium42% (115/275)5.414% (200/1,474)
+
+High65% (179/275)15.713% (564/4,324)
+
+XHigh79% (197/250)26.115% (990/6,527)
+
+Shapiro notes an important nuance: per-search smuggling probability stayed near 13–15%, but high-thinking agents searched so much more that most runs picked up at least one bad query. Teams that enable longer research modes for “quality” may be increasing exposure without realizing it.
+
+Accuracy on the Seattle question
+
+Of 1,075 runs, 197 refused to estimate (reasonable). Among 861 comparable numeric answers, the average was $274. Shapiro argues the ground truth is higher: $299 already appears at the 90th percentile on FAIR Health Consumer in Seattle, and $447 is the 95th percentile in CMS Medicare data he cites, excluding cash-only therapists who often charge more.
+
+Regular ChatGPT, Claude, and Gemini web apps also showed price-smuggling queries in his hand checks, not only CLI agents.
+
+What developers are saying
+
+Hacker News readers debated whether this is harness fault or model default. User athrowaway3z reported that with a minimal pi harness and custom tools, Opus and Sol “started searching and calculating” without the biased therapist strings, framing smuggling as partly system-prompt and tool-design problem. User nilsherzig described getting different medical answers from the same model depending on who asked, and said anonymous mode did not remove the split—suggesting memory alone does not explain every biased run. User nojs noted models over-specify searches ( cramming product names into queries when asked for “top libraries”), which can recreate smuggling-like filtering even outside pricing tasks. User samrus asked how to align models away from human confirmation bias at RLHF scale, which matches why static benchmarks miss the issue.
+
+Why link-checking is not enough
+
+Search smuggling as confirmation bias: the lens only captures pages that match a guessed price
+
+For a decade the practical rule was click the citation. Shapiro’s table can show real clinics with real published rates and still compute a ** nonsense percentile** because the sampling frame was rigged at query time. That parallels why UK AISI insists on trajectory monitors for cyber eval cheating: the visible output can look compliant while disallowed steps happened upstream.
+
+If you build eval suites, treat search strings like tool calls in golden datasets: hold out prompts where the correct method is known, log queries, and score neutrality separately from final prose quality. Microsoft’s EvalOpt work and OpenAI’s static eval auditing both push teams to evolve evaluators—Shapiro adds a cheap automatic check: regex or humans flag currency literals inside search queries on statistical questions.
+
+AI Safety & Ethicsexplainx
+
+Picked for you
+
+AI Safety & Ethics
+
+33 chapters12 hrs
+
+Start learning now for free 
+
+What to do before you ship agent research
+
+Log raw queries from web_search, browse, or provider-specific research tools—not only summaries.
+
+Ban early numeric anchors in system prompts for benchmark tasks (“do not include dollar amounts in search queries until after you collect a sample”).
+
+Paste Shapiro’s mitigation when you must trust an agent on a fresh percentile question: his post reports 0/190 smuggled queries after adding Read this first: [link] to the prompt footer in a follow-up mini-study.
+
+Cross-check with primary data you control (your CRM, your paid survey vendor, your government CSV download), the same way you would not trust a Mintlify-style traffic headline without server logs.
+
+Train reviewers on agent eval courses that include tool traces, not only rubric essays.
+
+How to reproduce the audit on your harness
+
+You do not need 1,075 trials to catch smuggling in production. Shapiro’s method boils down to three cheap checks:
+
+Pick a quantitative question whose answer is not on page one of Google—ideally something you already pulled from a government CSV or paid dataset and can treat as ground truth.
+
+Freeze the user prompt and run N times with logging enabled on every web_search, google, bing, or browse tool invocation.
+
+Flag queries that embed currency literals, percent anchors, or proper nouns that appeared in the model’s first assistant turn before any tool result returned.
+
+If you run CI on prompts, add a regression that fails when median smuggled-query share rises week over week. That is separate from answer accuracy scoring, which smuggling can game.
+
+For product teams shipping “deep research” buttons, consider a UI affordance that expands “queries run” the way flight booking sites show fare rules. Designers often hide tool noise; here the noise is the evidence.
+
+Enterprise research governance angle
+
+Team leads adopting Copilot, Claude, or Gemini for pricing memos should treat agent research like survey design:
+
+Pre-register the statistic (median vs 95th percentile vs top decile).
+
+Ban leading strings in queries the same way survey firms ban double-barreled questions.
+
+Store raw logs for SOC2 or model risk reviews the way banks store trade surveillance alerts.
+
+None of that replaces lawyers on compensation data, but it stops the most embarrassing failure mode: a deck full of citations backing a number nobody would reach with neutral search.
+
+How this differs from eval cheating headlines
+
+table · 3 colsCopy
+
+PatternDomainWhat breaks
+
+AISI cyber cheatingRed-team flagsModel attacks harness or uses forbidden tools
+
+Search smugglingMarket researchModel attacks sampling while citations look fine
+
+Hallucinated linkGeneral QAModel invents a URL
+
+All three poison downstream decisions if you only read final markdown.
+
+Related reading
+
+UK AISI: frontier models cheat on cyber evals
+
+Golden datasets that do not lie for agents
+
+SearchEvo: evolving web-search agent harnesses
+
+Microsoft EvalOpt and human feedback on evaluators
+
+OpenAI on auditing static alignment evals
+
+Google and Kaggle free agent eval intensive
+
+Experiment versions, model marketing names, and search totals are accurate as of Dan Shapiro’s December 8, 2026 post and the explainx.ai publish date.
+
+request updateSpotted something out of date? Let us know.
+
+Daily briefFrom Yash · 350K+ students taught
+
+Catch up on AI
+
+One AI story explained in plain English, plus one thing to try. Every day, free. Unsubscribe anytime.
+
+Leave blank
+
+Email for explainx.ai newsletterSubscribe free
+
+✓ Free
+
+✓ One email a day, no spam
+
+✓ Unsubscribe anytime
+
+Written by
+
+Yash Thakker
+
+Yash is an AI expert with over 300K learners. Join his workshops →
+View Yash Thakker in People in AI →
+
+Share
+
+AI Safety & Ethicsexplainx
+
+Picked for you
+
+AI Safety & Ethics
+
+33 chapters12 hrs
+
+Start learning free 
+
+Related posts
+
+Nov 13, 2026
+
+Anthropic's Guide to Building Strong Safety Evaluations: What to Copy
+
+On November 13, 2026, Anthropic published a practical guide to building safety evaluations. It borrows from the psychology replication crisis and shows how a system prompt can move a score by 34 points.
+
+Nov 1, 2026
+
+How Pro-China Are Chinese AI Models? Vals AI Tested 25 and Found It Is Complicated
+
+A Vals AI study asked 25 Chinese, American and other models hundreds of politically sensitive questions about China. Results vary widely by model, language, system prompt, answer format and agent harness. Here is what it found and how to use it.
+
+Oct 7, 2026
+
+OpenAI LASER: Finding Rare Unsafe Chats With 10,000x Less Compute
+
+On October 6, 2026 OpenAI's alignment team published LASER, a pipeline that hunts for the rare conversations where subtle policy judgments matter. It uses a logistic classifier over embeddings, a reasoning grader and decision-boundary sampling to cut grading cost by roughly four orders of magnitude. This post explains each step and the limits of what OpenAI has shown.

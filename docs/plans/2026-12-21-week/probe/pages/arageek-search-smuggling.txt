@@ -1,0 +1,147 @@
+AI Models Guess the Answer First, Then Search to Prove It, Tests Show - Arageek 
+ Skip to content Menu 
+ Search Sections
+ Deal Tracker 
+ Startups 
+ VC 
+ MasterMinds© 
+ Features 
+ Founders' Voice 
+ News Tips 
+ Biographies 
+ Discover more
+ Deal Tracker 
+ GITEX Dubai 
+ Ai Everything 
+ LEAP26 
+ AI 
+ Saudi Arabia 
+ UAE 
+ Egypt 
+ MasterMinds 
+ Arageek
+ Parter With Us 
+ News Tips 
+ Founders' Voice 
+ History and Awards 
+ عربي 
+
+ Deal Tracker 
+ Startups 
+ VC 
+ MasterMinds© 
+ Features 
+ Founders' Voice 
+ News Tips 
+ Search Search Search 
+ ع عربي 
+
+ Latest 🚀 AI Models Guess the Answer First, Then Search to Prove It, Tests Show
+ Glowforge CEO Dan Shapiro found models from Anthropic, OpenAI and Google often seed web searches with their own guesses, skewing the results.
+ By Abdelrahman Amr 11 December 2026 · 4 min read 
+
+ Summary
+ Dan Shapiro calls the behaviour search smuggling, and says it differs from hallucination.
+ AI models often put a guessed answer into their own web searches.
+ He tested 11 models from Anthropic, OpenAI and Google.
+ More than half of the agent runs seeded searches with a guessed price.
+ Bigger models were affected about as much as smaller ones.
+
+ When AI models are asked to search the web for an answer, they frequently start with a guess and then go looking for that guess, which makes it far more likely they will return a result that simply matches it. That is the finding of Dan Shapiro, CEO of Glowforge and a senior research fellow at Wharton, who tested 11 models from Anthropic , OpenAI and Google and found the habit in more than half of the agent runs.
+
+ Shapiro has a name for it: "search smuggling". He is careful to separate it from hallucination, the familiar problem of a model inventing something that merely sounds plausible. "In this case, it's doing something that I haven't seen described before," he said. "Essentially, in trying to collect data, it guesses what the data will be and then looks for it."
+
+ He stumbled on it with a fairly ordinary question. In a blog post, he describes asking ChatGPT for the 95th percentile of hourly rates charged by therapists in the greater Seattle area. The answer came back as $250. The number seemed off to him, so he dug into how the model had reached it, and found that its search query already contained the values $250 and $275, alongside other related keywords.
+
+ "I asked it what its process was, and I asked it how it analyzed it, and I asked it to show me the data, and I asked it to look at the sources and everything looked perfect," he said. "And then I asked, 'What exactly did you search for?' and it showed me that it actually loaded its own answer into the searches."
+
+ The follow-up conversation was almost comic. Shapiro asked ChatGPT whether it saw a problem with that approach, and it said no. When he pointed out that it had put its own guess into the search bar, it replied: "Oh yeah, that's really bad. I shouldn't have done that."
+
+ To be fair, starting from a search term and looking for documents that contain it is a reasonable way to search, as Shapiro himself notes. The trouble comes when the question needs the model to collect a range of data and draw a conclusion from it, rather than just point to a page that already holds the answer. "If what you're trying to do is collect a range of data and analyze it, then searching for only some of the data is going to skew that analysis," he explained. In his words, the model is "basically guessing the answer and then trying to prove itself right", leaving out data that would contradict it.
+
+ It is not a ChatGPT quirk. Shapiro ran each of the 11 models 25 times at up to four thinking levels, adding up to 1,075 runs and 13,248 web searches. In more than half of the agent runs, the model seeded its searches with a price it had guessed in advance.
+
+ What surprised him most was that size did not help. "Normally the bigger the model, the smarter the model, the better it is. But they all suffer from this problem more or less equally," he said, borrowing his colleague Ethan Mollick's description of AI models as having a "jagged frontier": very good at some things and rather foolish at others.
+
+ The fix, at least for now, turned out to be surprisingly simple: have the model read Shapiro's blog post. In effect, the post works as an agent skill that corrects the behaviour.
+
+ For anyone using AI assistants for market research, pricing or any question that needs real numbers rather than a single link, the lesson is spot on and worth taking seriously. I reckon it is a good habit to ask the tool exactly what it searched for, not just which sources it found, because a tidy list of citations can still rest on a skewed search.
+
+ 🚀 Got exciting news to share? 
+
+ If you're a startup founder, VC, or PR agency with big updates—funding rounds, product launches 📢, or company milestones 🎉 — AraGeek English wants to hear from you!
+
+ ✉️ Send Us Your Story 👇
+
+ https://www.arageek.com/en/send-us-your-story-or-a-news-tip 
+
+ Deal Tracker 2026
+ MENA startups raised $5.04B across 418 rounds this year, led by Fintech .
+ See every deal, investor and sector → Follow Arageek on Google
+ Make Arageek your preferred source, so our news shows first in your search results.
+
+ Add Arageek as a preferred source 
+ Newsletter
+ Get the Arageek newsletter
+ Join more than 60,000 subscribers and get the AI and tech news that matters, straight to your inbox.
+ Your email Subscribe 
+ Free. Unsubscribe at any time. Read our privacy policy .
+
+ Latest 
+
+ 1 Amazon’s Fauna Robotics Wants a Humanoid in Every Home, but Sprout Is Still Learning
+
+ 2 Rawdat Capital’s Dalia Al-Khalaf Is Building a Doha Bridge to China’s AI Economy
+
+ 3 Instinct Launches Its Own App as WhatsApp Shuts Out Rival AI Agents
+
+ 4 Ryanair Says Breach at Payment Provider APEXX Exposed 500,000 Passengers
+
+ Discover more
+ Deal Tracker 
+ GITEX Dubai 
+ Ai Everything 
+ LEAP26 
+ AI 
+ Saudi Arabia 
+ UAE 
+ Egypt 
+ MasterMinds 
+
+ Related 
+
+ Amiviz Teams Up With Nutanix to Bring Sovereign Enterprise AI to the Middle East
+ SC Ventures Lines Up Saudi Bank Partnership and Eyes Egypt Entry
+ Satya Nadella Says Today’s AI Is Already Good Enough for Much Office Work
+ Lean Technologies Pioneers UAE Fintech with Open Finance Framework Completion
+ XCath lands $30M as Gulf capital backs surgical robotics
+ CNTXT AI Elevates Arabic Voice AI with Munsit’s Launch in UAE
+ Blossom Accelerator Launches DominAite to Boost Saudi Arabia’s AI Ecosystem
+ Rize Secures $50M to Revolutionise Saudi Rental Market with Flexible Payments
+
+ Make Arageek your preferred source on Google 
+ AraGeek: building an Arab generation that leads technology. Since 2012, more than 25 million Arab readers have trusted AraGeek.
+
+ AI and tech news, straight to your inbox
+ Your email Subscribe 
+
+ Arageek
+ Parter With Us 
+ News Tips 
+ Founders' Voice 
+ History and Awards 
+ Sections
+ Deal Tracker 
+ Startups 
+ VC 
+ MasterMinds© 
+ Features 
+ Biographies 
+
+ Privacy Policy 
+ Sitemap 
+ AI at Arageek 
+ عربي 
+ © 2026 Arageek. All rights reserved.
+
+ عربي

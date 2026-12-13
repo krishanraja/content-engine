@@ -1,0 +1,116 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why was Cognition, the maker of the Devin coding agent, valued at $78 billion?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why was Cognition valued at $78 billion?",
+      "answer": "Investors led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir put in over $3 billion at that price, the company's third round of 2026, after its revenue run rate grew from about $900 million in September to over $1.4 billion.",
+      "evidence": [
+        {
+          "url": "https://cognition.com/blog/cognition-at-78b",
+          "domain": "cognition.com",
+          "date": "2026-12-03",
+          "quote": "Since our last round in September, daily merged Devin PRs have gone up 95%, and our revenue run-rate has grown from nearly $900M to over $1.4B."
+        },
+        {
+          "url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin",
+          "domain": "thenextweb.com",
+          "date": "2026-12-03",
+          "quote": "The company says its annual revenue run rate rose from $900M in September to more than $1.4B this month."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The price is far above the revenue: TNW notes \"That puts its new valuation at about 56 times run-rate revenue\", and that \"the valuation includes the new money\". The run-rate figure is the company's own; TNW attributes it with \"The company says\". TNW also reports \"Rival Factory raised $200M at $5B in September.\""
+      },
+      "mechanism_type": "the money: a priced funding round set against a revenue run rate",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Cognition's revenue run rate grow so fast?",
+      "answer": "The company points to more use of Devin (daily merged pull requests up 95%), new products (Devin Bots, Devin Security 2.0) and large customers such as Citi, where 14,000 engineers use it. Neither the company nor anyone else read says how much of the growth each one brought.",
+      "evidence": [
+        {
+          "url": "https://cognition.com/blog/cognition-at-78b",
+          "domain": "cognition.com",
+          "date": "2026-12-03",
+          "quote": "Citi has deployed Devin across 14,000 engineers, driving 30% savings in tech vendor spend – an ROI of more than 20x."
+        },
+        {
+          "url": "https://cognition.com/blog/cognition-at-78b",
+          "domain": "cognition.com",
+          "date": "2026-12-03",
+          "quote": "We launched both Devin Bots, our fastest-growing product yet, and Devin Security 2.0, while making all Devin sessions up to 40% more cost-efficient."
+        },
+        {
+          "url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin",
+          "domain": "thenextweb.com",
+          "date": "2026-12-03",
+          "quote": "Customers include Nvidia, Citigroup and Gap, which said Devin helped it fix website problems and recover “millions in sales”."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Devin got cheaper per task over the same months: \"Devin is now significantly cheaper to use: 30-40% cheaper in Fusion and Normal mode, 15-20% in Ultra, and up to 70% cheaper in Devin Review.\" (devin.ai, 2026-09-28). No page read says whether that lowered or raised what customers spend. Scope: the two readable source pages and the Cognition and Citi pages the round post links."
+      },
+      "mechanism_type": "the model: usage-based selling of an AI coding agent to large engineering teams",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would a large company such as Citi put Devin in front of 14,000 engineers?",
+      "answer": "Citi says Devin lets it do work in-house that it used to pay outside technology vendors for, and that its tech vendor spend fell 30% year on year as it brought that work in. Cognition cites the same 14,000 engineers and 30% figure.",
+      "evidence": [
+        {
+          "url": "https://www.citigroup.com/rcs/citigpa/storage/public/Earnings/Q32026/3q26-citigroup-earnings-transcript.pdf",
+          "domain": "www.citigroup.com",
+          "date": "2026-10-13",
+          "quote": "Another example: 14,000 of our engineers use our main agentic coding tool, Devin, making it much more efficient to do work in-house. We've been in-sourcing work and have reduced our tech vendor spend by 30% year-over-year as a consequence, with a long way still to run."
+        },
+        {
+          "url": "https://cognition.com/blog/cognition-at-78b",
+          "domain": "cognition.com",
+          "date": "2026-12-03",
+          "quote": "Citi has deployed Devin across 14,000 engineers, driving 30% savings in tech vendor spend – an ROI of more than 20x."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Citi's call gives Devin as one example among several AI programmes and does not state a return figure; the \"ROI of more than 20x\" appears only on Cognition's page. Scope: the Citi third-quarter 2026 call transcript and Cognition's round post."
+      },
+      "mechanism_type": "the money: agent spend replacing outside vendor contracts",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is work done with Devin cheaper than paying outside vendors for it?",
+      "answer": "Citi says only that Devin makes in-house work much more efficient. Cognition says Devin is billed per use and has cut its cost per task by choosing cheaper models for each step and reusing cached context. No page read compares Devin's price with a vendor's price for the same work.",
+      "evidence": [
+        {
+          "url": "https://www.citigroup.com/rcs/citigpa/storage/public/Earnings/Q32026/3q26-citigroup-earnings-transcript.pdf",
+          "domain": "www.citigroup.com",
+          "date": "2026-10-13",
+          "quote": "14,000 of our engineers use our main agentic coding tool, Devin, making it much more efficient to do work in-house."
+        },
+        {
+          "url": "https://devin.ai/blog/more-efficient-devin",
+          "domain": "devin.ai",
+          "date": "2026-09-28",
+          "quote": "These improvements come from incorporating the latest models, including SWE-2, and engineering Devin’s Cloud harness to make the most out of them. These gains mean that your Devin usage can go much further."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "none found; scope: the Citi transcript, Cognition's round post and its 28 September efficiency post. Neither gives a vendor price to set against Devin's."
+      },
+      "mechanism_type": "the model: per-use pricing whose cost per task falls with model choice and context caching",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The $78 billion price sits on a run rate the company reports itself, up from about $900 million to over $1.4 billion in roughly three months, about 56 times that run rate. One customer's own record, Citi's earnings call, confirms the kind of buying behind it: 14,000 engineers on Devin and tech vendor spend down 30% as work moved in-house. How much of the run rate comes from customers like that, the sources do not show.",
+    "open_question": "If a bank's spending on outside tech vendors falls 30% while an AI agent's revenue run rate climbs past $1.4 billion, how much of that money has simply moved from one supplier's invoice to another's?"
+  }
+}

@@ -1,0 +1,153 @@
+Implan says missing entry-level AI-exposed jobs cost the US $11.1 billion a year — AI Chat Daily
+Skip to main content
+
+Live--:--:-- PT·
+
+Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·Meta cuts Instinct and other AI assistants off WhatsApp on December 14·AMD says AI agents ported 127 CUDA projects to run on its GPUs·Vance tells CEOs AI productivity gains must lift wages or risk a 'revolution'·Albanese to press Amodei, Altman and Pichai on AI-fueled cyberattacks at G20·Anthropic backer Jaan Tallinn calls for a halt to training more powerful AI·Google pauses work with Mercor, the $20 billion AI data-labeling startup, report says·OpenAI posts AI-written papers claiming proofs of abc and extended Riemann hypothesis·Former Anthropic and OpenAI safety staff join Encode to push frontier AI limits·Meta cuts Instinct and other AI assistants off WhatsApp on December 14·AMD says AI agents ported 127 CUDA projects to run on its GPUs·
+
+AI CHAT/DailyNewsBusinessToolsCareersSecurityToolsGuides
+Sunday, December 13, 2026SubscribeMenuHome/Careers/Implan says missing entry-level AI-exposed jobs cost the US $11.1 billion a yearMain content
+Careers
+Implan says missing entry-level AI-exposed jobs cost the US $11.1 billion a year
+A Census count of 159,000 fewer young hires ripples into 79,500 more lost jobs and $2.5 billion in annual tax revenue, Implan estimates.
+
+Jaeden Schafer
+Editor in Chief · Dec 11, 2026 · 4:15 PM UTC · 5 min read
+
+Economic modeling firm Implan says the shortfall of entry-level workers in the most AI-exposed US industries costs the economy about $11.1 billion in GDP a year. The estimate, published Dec. 10 in an analysis titled "AI's Impact on Entry-Level Jobs: What It Costs Main Street," starts from a Census Bureau finding that employers in those industries have about 159,000 fewer workers aged 22 to 24 than before ChatGPT launched in late 2022.
+Implan's model adds roughly 79,500 jobs lost elsewhere in the economy, as paychecks that would have gone to rent, groceries, health care and dining never get spent. That brings the total estimated job loss to about 238,500. The firm also estimates $5.6 billion in lost wages, $18.7 billion in lost business sales and about $2.5 billion a year in lost tax revenue: $1.5 billion federal, $576 million state and $483 million local.
+The Census figure comes from a 2026 working paper by Census Bureau researcher Lee C. Tucker, "You're (not) Hired: Artificial Intelligence and Early Career Hiring in the Quarterly Workforce Indicators." Implan says the gap comes mostly from companies hiring fewer young people, not from layoffs of existing staff.
+Key facts
+01Implan estimates missing entry-level jobs in AI-exposed industries cost the US about $11.1 billion in GDP a year.
+02Census data show 159,000 fewer workers aged 22 to 24 in the most AI-exposed industries since ChatGPT launched in late 2022.
+03Implan models another 79,500 jobs lost elsewhere, for a total of about 238,500.
+04Lost tax revenue is estimated at about $2.5 billion a year, $1.5 billion of it federal.
+05A lower Vanguard-based scenario puts the cost at $7.0 billion in GDP and about 50,000 jobs.
+Professional, scientific and technical services account for 40% of early-career employment in the most AI-exposed industries, and finance and insurance for another 20%. The ripple effects land on Main Street: retail, health care and restaurants make up more than a third of the 79,500 indirect job losses, according to Implan.
+Nadège Ngomsi, the Implan economist who conducted the analysis, valued each missing position at $60,000 a year, the New York Fed's median wage for recent full-time college graduates, and ran the figures through Implan's input-output model of the US economy using 2025 data. Implan notes that the $60,000 figure may overstate earnings for a group that includes non-graduates, and that the analysis does not establish that AI causes the shortfall.“I believe that the economy is undergoing a structural change”
+— Nadège Ngomsi, Economist at Implan
+
+Get the daily AI briefing.
+Five minutes. Every weekday. Free.
+
+Email addressGet the briefing
+
+Implan also ran a lower scenario based on a Vanguard estimate of about 100,000 college graduates aged 22 to 26 below trend. That version produces roughly 50,000 total lost jobs and $7.0 billion in lost GDP. Vanguard concluded in November that AI is not the main factor and attributed the trend to a low-hire labor market, while Stripe and the New York Fed have pointed to remote work.
+Other data cited in the report point in the same direction. The New York Fed put the unemployment rate for recent college graduates at 5.2% in the third quarter of 2026, up from 3.6% in March 2019. A separate Census study found graduates of the most AI-exposed majors are 5 percentage points less likely to land initial employment, with starting salaries 13% lower.
+Adoption keeps widening. About a quarter of US businesses had adopted AI as of September, according to the Yale Budget Lab, a share that tops 50% in the information sector. Challenger data cited by Implan shows companies named AI in 121,401 announced job cuts through October 2026, more than double the total for all of 2025, though only 1,265 of those cuts came in October.
+
+Related · from this week
+Greenhouse CEO calls the AI hiring market a doom loop as both sides lose trust
+Jaeden Schafer · 5 min read →
+Our full review
+
+ChatGPT
+4.7/5
+by OpenAI
+ChatGPT remains the most widely used AI chatbot in the world, but Claude and Gemini have closed the gap. Here's what GPT-5 actually does well in 2026, what it still gets wrong, and whether ChatGPT Plus is worth $20/month.
+Read the full ChatGPT review →
+ShareCopy linkXLinkedInEmail
+
+AI Box
+Every AI model. One chat.
+The latest models from ChatGPT, Claude, Gemini, Sora, ElevenLabs — 80+ models in a single chat. Compare answers side by side. Pick the best one every time.
+ChatGPT, Claude, Gemini, Grok, DeepSeek — in one chat
+Generate images & video with Sora, Veo, Ideogram
+Compare any two models side by side
+From $8.99/mo · 80+ models, all included
+Try AI Box→aibox.ai
+Trusted by 3,000+ teams
+Read next in Careers
+
+Careers
+Greenhouse CEO calls the AI hiring market a doom loop as both sides lose trust
+Jaeden Schafer · 5 min read
+Careers
+Saber denies replacing Rideshare Stimulator writers with ChatGPT
+Jaeden Schafer · 4 min read
+Careers
+AI's job impact remains small as unemployment in exposed roles stays below average
+Jaeden Schafer · 5 min read
+
+Related topics
+Implan
+Census Bureau
+ChatGPT
+Vanguard
+New York Fed
+
+Got a tip?
+Working on something we should cover, or seeing a story we missed? Send leads, documents, or feedback to hello@aichatdaily.com. For sensitive tips, see our secure tips page for Signal and PGP options.
+Spotted an error? Email hello@aichatdaily.com with the URL and the issue, or read our full corrections policy.
+
+Jaeden Schafer↗
+Jaeden Schafer is the founder of AI Chat Daily and host of the AI Chat podcast — the daily AI news show on Apple Podcasts and Spotify.
+
+AI Box Daily briefingFree · Daily · No fluff
+Stay ahead of everyone in AI.
+The tightly edited AI news email engineers, founders, and investors actually open. One email. Every weekday. Five minutes to finish.
+
+Loved by 10,000+ AI professionals
+
+Email addressGet the briefing
+Free forever. Unsubscribe with one click.
+
+The briefing read inside teams at
+
+Keep reading
+More from Careers
+
+Careers
+Greenhouse CEO calls the AI hiring market a doom loop as both sides lose trust
+Job seekers pay $30–$50 a month to game applicant tracking systems that employers may not even use for ranking.
+
+Jaeden Schafer·Sep 4·5 min read
+
+Careers
+Saber denies replacing Rideshare Stimulator writers with ChatGPT
+CEO Matthew Karch says no writers were replaced by AI; former lead writer Stella Sacco says she was cut in December 2023.
+
+Jaeden Schafer·Aug 12·4 min read
+
+Careers
+AI's job impact remains small as unemployment in exposed roles stays below average
+BLS data shows no large-scale labor disruption yet, despite tech layoffs and adoption by 40% of workers.
+
+Jaeden Schafer·May 26·5 min read
+
+AI CHAT/Daily
+Daily AI news and analysis.
+
+Coverage−
+News
+Business
+Tools
+Models
+Careers
+Security
+Faith
+Analysis
+
+Reviews & Listen−
+Tool reviews
+Pillar guides
+AI Chat podcast
+AI Chat Daily newsletter
+
+Company−
+About us
+Contact
+Send a tip
+Advertise & sponsor
+Press kit
+Podcast Studio (hosting)
+
+Ethics & Legal−
+Editorial standards
+Corrections policy
+Privacy
+Terms of use
+Accessibility
+
+© 2026 AI Chat Daily. All rights reserved.·Sitemap·Newsletter
+LightDark

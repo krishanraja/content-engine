@@ -1,0 +1,220 @@
+Most workers say babysitting AI agents is more hassle than just doing the job
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+ai and ml
+Most workers say babysitting AI agents is more hassle than just doing the job
+EY poll of 21,500 staff finds near-universal adoption, scant workflow redesign, and a consultancy keen to sell the fix
+Lindsay Clark
+Lindsay
+Clark
+BUSINESS SOFTWARE AND DATABASE REPORTER
+Published
+wed 9 Dec 2026 // 17:18 UTC
+Make us preferred on Google
+READ MORE
+AI models often skew searches by guessing, then finding online sources that match their guesses
+1 day ago
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+2 days ago
+Frontier AI agents keep mum about past indiscretions
+2 days ago
+Anthropic forbids Claude from being used to conjure hostile math
+4 days ago
+Claude likes to silently change your contracts
+5 days ago
+Almost six in ten workers say that verifying the work completed by AI agents wastes more effort than just doing the task themselves in the first place, according to consultancy EY.
+This, we're told by the company, challenges "assumptions that greater AI adoption automatically translates into productivity gains." Though plenty of studies have cast doubt on how effective our bot underlords actually are. Here and here for instance.
+At the same time, fewer than half (46 percent) of employees understand their organization’s AI vision and strategy, according to a survey of 21,500 staff in more than 70 countries and 19 sectors.
+REG AD
+The research suggests that despite widespread AI adoption, organizations still struggle to manage the risks and realize its value.
+REG AD
+The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024. However, only 35 percent say their organizations have redesigned workflows to accommodate AI.
+As even AI advocates point out, the technology is fallible, and keeping a human in the loop can help mitigate the risks should AI go wrong. Hence that 58 percent figure.
+"AI value will be defined by how organizations build confidence around its use. AI is already embedded in the workplace, but adoption alone does not equate to sustainable business growth," said Kim Billeter, EY's global and Americas people consulting leader.
+"Employees are moving quickly and organizations now need to move with them by redesigning work and giving people the clear guardrails, team support and access to the right tools and training they need to use AI effectively."
+The findings contrast with the more upbeat picture painted by EY in July 2024, when, based on a survey of 500 US senior executives, it said AI "investments are delivering positive returns, especially in areas like operational efficiencies (77 percent), employee productivity (74 percent) and customer satisfaction (72 percent)."
+There might be reasons consultancies like EY want to convince businesses there is more work to do to squeeze value from AI. Reports suggest the Big Four consultancies are being challenged by AI in their markets.
+Some consultancies are weighing job cuts , others are making them , while smaller rivals can use AI to challenge the dominance of larger firms. Redesigning workflows might offer big consultancies another source of revenue, at least until AI can do that too. ®
+ai and ml
+ey
+artificial intelligence
+consulting
+ai agents
+Make us preferred on Google
+REG AD
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+4 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+1 day ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+1 day ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+1 day ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+4 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+4 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+4 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+8 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+8 days ago
+✕
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives 27 years of articles
+Copyright. All rights reserved © 1998-2026.

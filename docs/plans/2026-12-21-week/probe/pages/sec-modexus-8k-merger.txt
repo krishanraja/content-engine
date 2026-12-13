@@ -1,0 +1,153 @@
+false 0000067347 0000067347 2026-12-08 2026-12-08 iso4217:USD xbrli:shares iso4217:USD xbrli:shares 
+
+UNITED STATES 
+SECURITIES AND EXCHANGE COMMISSION 
+Washington, D.C. 20549 
+
+FORM 8-K 
+
+CURRENT REPORT 
+Pursuant to Section 13 OR 15(d) of The
+ Securities Exchange Act of 1934 
+
+Date of Report (Date of earliest event reported): December 8, 2026 
+
+Modexus Solutions, Inc. 
+(Exact Name of Registrant as Specified in Its Charter) 
+
+ Wisconsin 001-01373 39-0482000 
+ (State or Other Jurisdiction of 
+ Incorporation) (Commission File Number) (IRS Employer Identification No.) 
+
+ 1500 DeKoven Avenue, Racine, Wisconsin 53403 
+ (Address of Principal Executive Offices) (Zip Code) 
+
+(262) 636-1200 
+(Registrant's Telephone Number, Including Area Code) 
+
+N/A 
+(Former Name or Former Address, If Changed Since Last Report) 
+
+Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): 
+
+ ¨ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) 
+
+ x Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12) 
+
+ ¨ Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b)) 
+
+ ¨ Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c)) 
+
+Securities registered pursuant to Section 12(b) of the Exchange Act: 
+
+ Title of Each Class Trading Symbol Name of Each Exchange on Which 
+ Registered 
+ Common Stock, $0.625 par value MOD New York Stock Exchange 
+
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). 
+
+Emerging growth company ¨ 
+
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ¨ 
+
+ Item 1.01.Entry into a Material Definitive Agreement. 
+
+On December 8, 2026, Modexus Solutions, Inc., a Wisconsin corporation (the “Company”), entered into an Agreement and Plan of Merger (the “Merger Agreement”) with Samsung Electronics Co., Ltd., a corporation formed and existing under the laws of the Republic of Korea (“Parent”), and Santana WI Holdings Inc., a Wisconsin corporation and an indirect wholly owned subsidiary of Parent (“Merger Sub”). The Merger Agreement provides that, on the terms and subject to the conditions set forth therein, Merger Sub will merge with and into the Company (the “Merger”), with the Company surviving the Merger as a wholly owned subsidiary of Parent. Capitalized terms used but not otherwise defined herein have the meanings given to them in the Merger Agreement. 
+
+The Board of Directors of the Company (the “Board”) has unanimously approved the Merger Agreement and the transactions contemplated thereby, including the Merger, and resolved to recommend that the Company’s shareholders approve the Merger Agreement. 
+
+At the effective time of the Merger (the “Effective Time”), each share of common stock, par value $0.625 per share, of the Company (each, a “Share”) issued and outstanding immediately prior to the Effective Time (other than Shares owned by Parent, Merger Sub, the Company or any of their respective wholly owned subsidiaries) will be converted into the right to receive $267.35 in cash, without interest (the “Per Share Merger Consideration”). 
+
+Pursuant to the Merger Agreement, immediately prior to the Effective Time, the Company’s outstanding equity awards will be treated as follows (with all amounts payable without interest and less applicable withholding taxes): 
+
+ ·Options. Each outstanding option to purchase Shares (each, an “Option”), all of which are vested, to the extent unexercised, will be cancelled and converted into the right to receive an amount in cash equal to the number of Shares subject to the Option multiplied by the excess, if any, of the Per Share Merger Consideration over the Option’s exercise price per Share. 
+
+ ·Restricted Stock Units. Subject to certain exceptions, each outstanding restricted stock unit (other than a PSU or a Deferred Unit, each as defined below) (each, an “RSU”) will vest in full and be cancelled and converted into the right to receive an amount in cash equal to the number of Shares subject to the RSU multiplied by the Per Share Merger Consideration. 
+
+ ·Performance Stock Units. Subject to certain exceptions, each outstanding performance stock unit award (each, a “PSU”) will vest in full and be cancelled and converted into the right to receive an amount in cash equal to the number of Shares subject to the PSU multiplied by the Per Share Merger Consideration, with the number of Shares determined (i) for PSUs granted within the twelve months preceding the Effective Time, based on the greater of target performance and extrapolated actual performance as of the most recent practicable date prior to the Effective Time, and (ii) for all other PSUs, based on maximum performance, in each case without proration. 
+
+ ·Director Deferred Units. Each outstanding deferred stock unit held by a current or former non-employee director (each, a “Deferred Unit”) will vest in full (to the extent unvested) and be cancelled and converted into the right to receive an amount in cash equal to the number of Shares subject to the Deferred Unit multiplied by the Per Share Merger Consideration. 
+
+In addition, each RSU granted after the date of the Merger Agreement and prior to the Effective Time as part of the Company’s annual equity award cycle for the fiscal year beginning April 1, 2027, or to newly hired or promoted employees following the date of the Merger Agreement, will vest solely based on continued service in substantially equal annual installments on the first three anniversaries of the applicable grant date and will not vest as a result of the Merger, instead being converted at the Effective Time into a restricted cash award in an amount equal to the number of Shares subject to the RSU multiplied by the Per Share Merger Consideration. Each restricted cash award will remain subject to the same terms and conditions, including vesting and forfeiture provisions, as applied to the RSU immediately prior to the Effective Time, and will vest in full and will be paid out in cash upon a termination of the holder’s employment without cause or, if applicable, the holder’s resignation for good reason, in each case that occurs within two years following the closing of the Merger. 
+
+If the Merger is consummated, the Shares will be delisted from the New York Stock Exchange and deregistered under the Securities Exchange Act of 1934, as amended (the “Exchange Act”). 
+
+1 
+
+The Merger Agreement contains customary representations, warranties and covenants of the Company, Parent and Merger Sub, including covenants by the Company to use commercially reasonable efforts to conduct its business in the ordinary course in all material respects prior to the Effective Time, not to take certain actions during that period without Parent’s consent, to convene a meeting of its shareholders to vote on the approval of the Merger Agreement and, subject to certain exceptions, to recommend that its shareholders approve the Merger Agreement. The Merger Agreement also contains customary “no-shop” provisions that restrict the Company’s ability to solicit alternative acquisition proposals from third parties, or to engage in discussions or negotiations with, or furnish non-public information to, third parties regarding alternative acquisition proposals, subject to certain exceptions that permit the Board, prior to the receipt of the Company Requisite Vote (as defined below), to respond to certain unsolicited acquisition proposals, to change its recommendation in response to a Superior Proposal or an Intervening Event and to terminate the Merger Agreement in order to enter into a definitive agreement with respect to a Superior Proposal, in each case in accordance with the terms of the Merger Agreement. 
+
+Each of the Company and Parent has agreed, subject to the terms and conditions of the Merger Agreement, to use its reasonable best efforts to take all actions necessary to consummate the Merger at the earliest practicable date, including to obtain the regulatory approvals required to consummate the Merger. 
+
+The Merger Agreement contains certain termination rights for the Company and Parent, including the right of the Company, prior to the receipt of the Company Requisite Vote, to terminate the Merger Agreement in order to enter into a definitive agreement with respect to a Superior Proposal, and the right of Parent to terminate the Merger Agreement if the Board changes its recommendation, each subject to the terms and conditions of the Merger Agreement. Upon termination of the Merger Agreement under specified circumstances, including those described in the preceding sentence, and, in certain circumstances, if the Company enters into a definitive agreement for or completes an alternative acquisition transaction within twelve months following termination, the Company will be required to pay Parent a termination fee of $525,000,000. Upon termination of the Merger Agreement under specified circumstances relating to the failure to obtain required regulatory approvals, including as a result of a breach by Parent of its regulatory efforts covenants, Parent will be required to pay the Company a termination fee of $525,000,000. 
+
+In addition, subject to certain limitations, either the Company or Parent may terminate the Merger Agreement if the Merger is not consummated by December 8, 2027 (the “End Date”), which will be automatically extended to June 8, 2028 if the only closing conditions that remain unsatisfied on that date (other than those to be satisfied at the closing) relate to regulatory approvals. 
+
+The consummation of the Merger is subject to customary closing conditions, including (i) the approval of the Merger Agreement by the holders of at least two-thirds of the outstanding Shares entitled to vote thereon (the “Company Requisite Vote”); (ii) the absence of any law or injunction prohibiting the consummation of the Merger; (iii) the expiration or termination of the waiting period under the Hart-Scott-Rodino Antitrust Improvements Act of 1976, as amended; (iv) clearance by the Committee on Foreign Investment in the United States; (v) the receipt of certain other antitrust and foreign investment approvals and the expiration, without objection, of the notification period under Section 122.4(b) of the International Traffic in Arms Regulations; (vi) the accuracy of the parties’ representations and warranties (subject to certain materiality qualifiers) and compliance in all material respects with their covenants; and (vii) in the case of the obligations of Parent and Merger Sub, the absence of a Material Adverse Effect. The consummation of the Merger is not subject to a financing condition. 
+
+The foregoing description of the Merger Agreement and the transactions contemplated thereby does not purport to be complete and is subject to, and qualified in its entirety by reference to, the full text of the Merger Agreement, a copy of which is filed as Exhibit 2.1 to this Current Report on Form 8-K and is incorporated herein by reference. 
+
+The Merger Agreement has been included to provide investors with information regarding its terms. It is not intended to provide any other factual information about the Company, Parent or Merger Sub. The representations, warranties and covenants contained in the Merger Agreement were made only for purposes of the Merger Agreement and as of specific dates, were solely for the benefit of the parties to the Merger Agreement, may be subject to limitations agreed upon by the parties, including being qualified by confidential disclosures made for the purpose of allocating contractual risk between the parties instead of establishing these matters as facts, and may be subject to standards of materiality applicable to the parties that differ from those applicable to investors. Investors are not third-party beneficiaries under the Merger Agreement, except for the limited purposes expressly set forth therein, and should not rely on the representations, warranties and covenants or any descriptions thereof as characterizations of the actual state of facts or condition of the Company, Parent or Merger Sub. Moreover, information concerning the subject matter of the representations and warranties may change after the date of the Merger Agreement, which subsequent information may or may not be fully reflected in the Company’s public disclosures. 
+
+2 
+
+ Item 5.02.Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. 
+
+In connection with the Company’s entry into the Merger Agreement, on December 8, 2026, the Human Capital and Compensation Committee of the Board approved a cash retention program for selected employees of the Company and its subsidiaries in an aggregate amount not to exceed $17,000,000 (the “Retention Program”). Up to 125 employees are expected to be eligible to participate in the Retention Program, with individual awards generally ranging from approximately 30% to 100% of the participant’s annualized base salary. 
+
+Under the Retention Program, effective immediately following the execution of the Merger Agreement, the Company granted a cash retention award to Erin J. Roth (Vice President, General Counsel and Chief Compliance Officer), a named executive officer of the Company, in the aggregate amount of $500,000, and to each of the following employees of the Company in the following amounts: David G. Furlong (President, Commercial HVAC), $500,000; Michael B. Mahan (President, Data Centers), $500,000; Daniel J. Hedstrom (Vice President, Chief Information Officer), $125,000; and Mark D. Hudson (Vice President, Corporate Controller and Chief Accounting Officer), $125,000. Each retention award will be paid on the closing of the Merger, subject to the applicable employee’s continued employment through such date. 
+
+In addition, as contemplated by the Merger Agreement, on December 8, 2026, the Board, upon the recommendation of the Human Capital and Compensation Committee of the Board, approved the payment in calendar year 2026 of all or a portion of the annual cash bonus in respect of the Company’s fiscal year ending March 31, 2027, to each employee of the Company who is a “disqualified individual” (within the meaning of Section 280G of the Internal Revenue Code of 1986, as amended (the “Code”)), including the Company’s named executive officers, who would reasonably be expected to be entitled to “parachute payments” (within the meaning of Section 280G of the Code) in connection with the Merger, in each case only to the extent necessary to mitigate the potential impact of Sections 280G and 4999 of the Code. Each accelerated payment is subject to clawback, on a net after-tax basis, if, before the date on which the bonus would ordinarily have been paid, the recipient resigns or is terminated under circumstances that would otherwise cause them to forfeit such payment. 
+
+ Item 8.01.Other Events. 
+
+On December 8, 2026, the Company issued a press release announcing the execution of the Merger Agreement. A copy of the press release is attached as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. 
+
+ Item 9.01.Financial Statements and Exhibits. 
+
+(d) Exhibits. 
+
+ Exhibit No. Description 
+
+ 2.1 Agreement and Plan of Merger, dated as of December 8, 2026, by and among Modexus Solutions, Inc., Samsung Electronics Co., Ltd. and Santana WI Holdings Inc. 
+
+ 99.1 Press Release, dated December 8, 2026. 
+
+ 104 Cover Page Interactive Data File (embedded within the Inline XBRL document). 
+
+3 
+
+Forward-Looking Statements 
+
+This communication includes “forward-looking statements” as that term is defined in Section 27A of the Securities Act of 1933, and Section 21E of the Securities Exchange Act of 1934, as amended, and within the meaning of the safe harbor provisions of the Private Securities Litigation Reform Act of 1995, including statements regarding the proposed transaction and the anticipated benefits of the proposed transaction. These forward-looking statements may be identified by the words “believe,” “feel,” “project,” “expect,” “anticipate,” “appear,” “estimate,” “forecast,” “outlook,” “target,” “endeavor,” “seek,” “predict,” “intend,” “suggest,” “strategy,” “plan,” “may,” “could,” “should,” “will,” “would,” “will be,” “will continue,” “will likely result,” or the negative thereof or variations thereon or similar terminology generally intended to identify forward-looking statements. All statements, other than historical facts, including, but not limited to, statements regarding the expected timing, completion and effects of the proposed transaction and the timing of the special meeting of shareholders to vote on the proposed transaction are forward-looking statements. 
+
+Readers are cautioned not to place undue reliance on these forward-looking statements. All forward-looking statements in this communication speak only as of the date hereof and are based on current expectations and involve risks and uncertainties that could cause actual results to differ materially from those expressed or implied by such forward-looking statements. None of Modexus, its directors, executive officers, advisors or representatives make any representation or provide any assurance or guarantee that the occurrence of the events expressed or implied in any forward-looking statements will actually occur. The inclusion of such statements should not be regarded as a representation that such plans, estimates or expectations will be achieved. Modexus will be subject to certain risks during the pendency of the proposed transaction, and may not be able to complete the proposed transaction on the terms or in the time frame described herein or at all because of a number of factors, including without limitation (1) the occurrence of any event, change or other circumstances that could give rise to the termination of the merger agreement, (2) the risk that one or more closing conditions, including certain regulatory approvals, may not be satisfied or waived, on a timely basis or otherwise, including that a governmental entity may require conditions, limitations or restrictions in connection with such approvals, or that the requisite approval of Modexus’s shareholders may not be obtained, (3) risks related to diversion of management’s attention from Modexus’s ongoing business operations due to the proposed transaction, (4) the outcome of any litigation relating to the proposed transaction, (5) significant transaction costs associated with the proposed transaction, (6) certain restrictions during the pendency of the proposed transaction that may impact Modexus’s ability to pursue certain business opportunities or strategic transactions, (7) the effect of the announcement or pendency of the proposed transaction on the ability of Modexus to retain and hire key personnel, maintain relationships with its customers and suppliers, and conduct its operations and carry on its business generally, (8) the risk that the price of Modexus’s common stock may decline significantly if the proposed transaction is not completed and (9) legislative, regulatory and economic developments. Additional factors that may affect the business or financial results of Modexus or its ability to complete the proposed transaction are described in the risk factors included in Modexus’s filings with the SEC, including its Annual Report on Form 10-K for the fiscal year ended March 31, 2026 and its subsequent Quarterly Reports on Form 10-Q. Modexus disclaims any obligation to update any forward-looking statements, except as required by law. 
+
+Additional Information and Where to Find It 
+
+This communication is being made in connection with the proposed transaction between Samsung Electronics Co., Ltd. and Modexus Solutions, Inc. (“Modexus” or the “Company”). In connection with the proposed transaction, Modexus intends to file a preliminary proxy statement and a definitive proxy statement (together with any amendments or supplements, the “proxy statement”) with the U.S. Securities and Exchange Commission (the “SEC”) for the meeting at which Modexus shareholders will be asked to vote on the proposed transaction. Modexus may also file other relevant documents with the SEC regarding the proposed transaction. The information in the preliminary proxy statement will not be complete and may be changed. The definitive proxy statement will be delivered to shareholders of Modexus. This communication is not a substitute for the proxy statement or any other document that may be filed with the SEC in connection with the proposed transaction. 
+
+BEFORE MAKING A VOTING DECISION, INVESTORS AND SECURITY HOLDERS OF MODEXUS ARE URGED TO READ THE PROXY STATEMENT AND ANY OTHER RELEVANT DOCUMENTS THAT MAY BE FILED WITH THE SEC, AS WELL AS ANY AMENDMENTS OR SUPPLEMENTS TO THESE DOCUMENTS, CAREFULLY AND IN THEIR ENTIRETY WHEN THEY BECOME AVAILABLE BECAUSE THEY CONTAIN OR WILL CONTAIN IMPORTANT INFORMATION ABOUT MODEXUS SOLUTIONS AND THE PROPOSED TRANSACTION. 
+
+Investors and security holders will be able to obtain free copies of the proxy statement (when available) and other documents containing important information about the Company and the proposed transaction once such documents are filed with the SEC through the website maintained by the SEC at https://www.sec.gov. Copies of the documents filed with the SEC by the Company will be available free of charge on the Company’s website at https://investors.modexussolutions.com. The information included on, or accessible through, the Company’s website is not incorporated by reference herein. 
+
+4 
+
+Participants in the Solicitation 
+
+The Company, its directors, certain of its executive officers and other members of management and employees, may be deemed to be participants in the solicitation of proxies from the Company’s shareholders in connection with the proposed transaction. Information regarding the directors and executive officers of the Company, including their beneficial ownership of Company securities, is set forth in the Company’s definitive proxy statement for its 2026 Annual Meeting of Shareholders, including under the headings “Item 1– Election of Directors,” “Compensation Discussion and Analysis,” “Security Ownership of Certain Beneficial Owners and Management” and “Certain Relationships and Related Party Transactions,” which was filed with the SEC on July 10, 2026 and is available at https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000067347&type=&dateb=&owner=only&count=40&search_text=. To the extent holdings of the Company’s securities by its directors or executive officers have changed since the date as of which such holdings were set forth in the Company’s definitive proxy statement for its 2026 Annual Meeting of Shareholders, such changes have been or will be reflected on Initial Statements of Beneficial Ownership of Securities on Form 3, Statements of Changes in Beneficial Ownership on Form 4, or Annual Statements of Changes in Beneficial Ownership of Securities on Form 5 filed with the SEC, which are available at https://www.sec.gov/edgar/browse/?CIK=67347&owner=only. Additional information regarding the participants and their direct or indirect interests in the proposed transaction, by security holdings or otherwise, will be included in the proxy statement and other relevant materials to be filed with the SEC when they become available. You may obtain free copies of these documents as described above under the heading “Additional Information and Where to Find It.” 
+
+5 
+
+SIGNATURES 
+
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. 
+
+ MODEXUS SOLUTIONS, INC. 
+
+ By: /s/ Erin J. Roth 
+ Erin J. Roth 
+ Vice President, General Counsel and Chief Compliance Officer 
+
+Date: December 9, 2026 
+
+6

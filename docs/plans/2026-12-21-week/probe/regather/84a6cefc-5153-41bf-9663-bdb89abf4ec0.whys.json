@@ -1,0 +1,66 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did investors put more than $3 billion into Cognition at a $78 billion valuation?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Cognition's value rise to $78 billion within the year?",
+      "answer": "The company reports that its revenue run rate rose from nearly $900 million in September to over $1.4 billion by December. The round is its third of 2026, after valuations of $26 billion in May and $48 billion in September; TNW works the new price out at about 56 times run-rate revenue.",
+      "evidence": [
+        {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Since our last round in September, daily merged Devin PRs have gone up 95%, and our revenue run-rate has grown from nearly $900M to over $1.4B."},
+        {"url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin", "domain": "thenextweb.com", "date": "2026-12-03", "quote": "It was valued at $26B in May and $48B in September, and Bloomberg reported talks at about $75B last month."},
+        {"url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin", "domain": "thenextweb.com", "date": "2026-12-03", "quote": "That puts its new valuation at about 56 times run-rate revenue."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Both sites rest on the same company figure: TNW writes \"The company says\" and relies on Bloomberg. A run rate is an annualised snapshot, not booked annual revenue, and no audited or filed figure appears in any source read."},
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the revenue run rate grow from about $900 million to over $1.4 billion in three months?",
+      "answer": "Cognition does not say what drove it. Beside the figure it lists more usage (daily merged Devin pull requests up 95%), new products (Devin Bots, Devin Security 2.0), security scans up fivefold, and large deployments such as Citi across 14,000 engineers. The sources set these next to the revenue, without tying them to it.",
+      "evidence": [
+        {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "We launched both Devin Bots, our fastest-growing product yet, and Devin Security 2.0, while making all Devin sessions up to 40% more cost-efficient."},
+        {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Citi has deployed Devin across 14,000 engineers, driving 30% savings in tech vendor spend – an ROI of more than 20x."},
+        {"url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin", "domain": "thenextweb.com", "date": "2026-12-03", "quote": "Customers include Nvidia, Citigroup and Gap, which said Devin helped it fix website problems and recover “millions in sales”."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "No source breaks revenue down by product or customer. The customer figures (Citi's 20x ROI, Mercor's \"10 to 15 times\" productivity) come from Cognition's own blog; the saved Mercor customer page carries no figures at all, only a company description."},
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why could Devin sessions get up to 40% cheaper while usage grew?",
+      "answer": "Cognition says it swaps between many makers' models, including its own SWE-2, pairing a strong lead model with a cheaper helper. Its harness batches several commands into one model call and reuses cached context, so fewer tokens are processed from scratch; providers' cache reads also became cheaper.",
+      "evidence": [
+        {"url": "https://devin.ai/blog/more-efficient-devin", "domain": "devin.ai", "date": "2026-09-28", "quote": "Fusion puts this flexibility to work by pairing a capable lead model with a more cost-effective sidekick, benefiting from advances in both intelligence and efficiency."},
+        {"url": "https://devin.ai/blog/more-efficient-devin", "domain": "devin.ai", "date": "2026-09-28", "quote": "The model needs fewer turns and spends fewer tokens coordinating the work, making the overall session cheaper to complete."},
+        {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "making all Devin sessions up to 40% more cost-efficient"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The price cut is on two sites, but both belong to Cognition, and the how is told only on devin.ai, with token counts it labels \"rounded examples\" from an \"Illustrative session\". Cheaper sessions would lower revenue per session, so the cut alone does not explain higher revenue; no source says whether cheaper sessions brought in more usage."},
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would investors pay about 56 times run-rate revenue?",
+      "answer": "The sources give only a lead investor's view and the market around it: Avenir calls AI coding the largest market in AI, SpaceX bought rival Cursor for $60 billion in August and approached Cognition, which did not pursue a deal. Why each investor chose this price is a motive the sources do not lay out.",
+      "evidence": [
+        {"url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin", "domain": "thenextweb.com", "date": "2026-12-03", "quote": "“We think it’s the largest market of AI,” said Andrew Sugrue, a founding partner at Avenir."},
+        {"url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin", "domain": "thenextweb.com", "date": "2026-12-03", "quote": "SpaceX bought rival Cursor for $60B in August and approached Cognition days later, but the startup did not pursue a deal."},
+        {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "There is a massive market for intelligence, and our job is to bring it into the world’s companies"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "None found within the four sources read; no source gives terms of the round, investor reasoning beyond one quote, or margins. Rival Factory raised at $5B in September, a much lower price, but TNW gives no revenue for it to compare."},
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder rests on Cognition's own numbers: a run rate up from nearly $900 million to over $1.4 billion in three months, priced at about 56 times. The company sets more usage, new bots, security work and big enterprise deployments beside that growth, and says sessions got up to 40% cheaper through model switching, batching and caching. No source ties the price cut or any product to the revenue, and none is independent of the company or Bloomberg's reporting of it.",
+    "open_question": "If each Devin session now costs customers up to 40% less, how much more work did they have to hand Devin for the run rate to rise by about half in three months?"
+  }
+}

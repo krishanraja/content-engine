@@ -1,0 +1,97 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Adobe guide ARR growth of only about 3% for fiscal 2027 when its AI-first revenue more than tripled?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does AI-first revenue tripling not lift Adobe's overall ARR growth?",
+      "answer": "Because it is still small. Just over $450 million of AI-first revenue sits inside a business with $28.10 billion of ARR, about 1.6% of it, so even fast growth there moves the total very little.",
+      "evidence": [
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "FY26 AI-first revenue more than triples year over year to over $450 million"
+        },
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "ARR exiting the year was $28.10 billion, representing 9.5% year-over-year growth."
+        },
+        {
+          "url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-09",
+          "quote": "Adobe’s AI revenue is growing fast, but at more than $450 million it is still a small part of a business that brings in over $26 billion a year."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Adobe counts as AI-first only revenue from AI-native offerings, so AI features sold inside its older products are not in the $450 million figure: \"AI-first revenue  represents subscription, credit plan and enterprise license revenue from AI-native Adobe offerings, across Creativity, Productivity and CXO.\" (investingnews.com, Adobe's release)"
+      },
+      "mechanism_type": "revenue mix and scale",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the rest of the business slow enough to bring the ARR guide down from 9.5% to about 3%?",
+      "answer": "Adobe's guide shows its largest line, Creativity, at $11.89 billion of subscription revenue in fiscal 2026, held relatively flat, while the smaller Productivity and CXO lines keep growing. Creativity grew 9% for the year but 6% in the fourth quarter.",
+      "evidence": [
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "In addition, for FY2027, we expect ending ARR to grow approximately 3%, Creativity subscription revenue to be relatively flat year over year, Productivity subscription revenue to grow high single digits year over year and CXO subscription revenue to grow low double digits year over year."
+        },
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "Creativity subscription revenue was $11.89 billion, which represents 9% year-over-year growth, or 8% in constant currency."
+        },
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "Creativity subscription revenue was $3.01 billion, which represents 6% year-over-year growth, or 5% in constant currency."
+        },
+        {
+          "url": "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-09",
+          "quote": "Adobe also expects Creativity subscription revenue to stay relatively flat."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The segment guides are for subscription revenue, not ARR, and the release does not show how they add up to the 3% ARR figure. Fiscal 2027 also has a 53rd week, which Adobe says adds about $520 million to revenue but which it does not tie to ARR: \"We expect the additional week to contribute approximately $520 million to Q1 and full-year revenue compared to a typical 52-week fiscal year.\" (investingnews.com)"
+      },
+      "mechanism_type": "segment mix",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Adobe expect Creativity, its largest business, to stop growing?",
+      "answer": "Nothing I read says. Adobe's release states the flat guide without a reason, and only talks in general terms of transforming its products and business model for the agentic AI era. The Constellation Research article, whose headline points to AI worries, would not load.",
+      "evidence": [
+        {
+          "url": "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/",
+          "domain": "investingnews.com",
+          "date": "2026-12-09",
+          "quote": "By transforming our products, go-to-market operations and business model for the agentic AI era, we will deliver greater value for customers and drive durable, profitable growth."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the Adobe release as republished by investingnews.com and the cryptobriefing.com report. Constellation Research and Adobe's investor relations site (prepared remarks) returned 403 and were not read."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The tripling of AI-first revenue is real but small: just over $450 million against $28.10 billion of ARR. The slowdown to a 3% ARR guide sits in Creativity, Adobe's largest line, which Adobe guides flat after its growth eased to 6% in the fourth quarter. The sources record that Creativity stalls, not why.",
+    "open_question": "If Adobe's newest AI products are growing fastest, what is happening to the people who used to pay for Creativity?"
+  }
+}
