@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-13
+
+- reconciled at `53e4871`: NOW.md re-stamped from `aa2e1d6` (2 non-steward commits: the canon block in AGENTS.md synced to v2026.12.11.3, PR #1140, which the steward never edits). No closeout note was left to fold and the NOW.md audit passed with no finding. No other document's subject changed, so no stamp was bumped. `docs/NORTH_STAR.md` is never edited here.
+
 ## 2026-12-12
 
 - reconciled at `aa2e1d6`: NOW.md re-stamped from `cc6e5df` (3 non-steward commits: the canon block in AGENTS.md synced to v2026.12.10.9, PR #1138, which the steward never edits; and the archive of the deleted branch steward/2026-12-10, #1139, a merge that changed no file against main). No closeout note was left to fold and the NOW.md audit passed with no finding. "Where it is right now" carried the CTRL Codex lane bullet twice, word for word; the second copy is removed. No other document's subject changed, so no stamp was bumped.
