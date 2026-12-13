@@ -1,0 +1,162 @@
+Get started with agents in Google Workspace - Workspace Studio Help       Skip to main content
+Workspace Studio Help
+Sign in
+Google Help
+Help Center
+Workspace Studio
+Privacy Policy
+Terms of Service
+Submit feedback
+Send feedback on...
+This help content & information
+General Help Center experience
+CloseNext
+Workspace Studio
+Get started with agents in Google Workspace
+Feature availability
+Rolling out to Gemini Beta for existing Workspace customers on Enterprise Plus, Enterprise Standard, Business Plus, and Business Standard. New Workspace customers on Business Standard and Business Plus licenses will also receive access to these features as part of their Workspace offering. Your administrator controls access to Gemini Beta for your organization.
+With agents in Google Workspace, you can delegate multi-step work, automate recurring workflows, and use custom AI assistants across Google Workspace Studio, Gmail, Google Docs, Google Slides, Google Chat, Google Calendar, Google Drive, and Google Voice.
+In this article:
+What you can do with agents in Google Workspace
+Understand agent types
+Find and manage Gemini agent memory in Workspace Studio
+Customize agents with routines, skills, and external connectors
+Important disclosures, safety guardrails, and limitations
+What you can do with agents in Google Workspace
+Agents in Google Workspace help you move from single prompts to completing goal-driven, multi-step tasks across your daily tools:
+Delegate multi-step background tasks: Describe your goal in plain language—such as researching a topic, drafting a proposal, triaging emails, organizing Drive folders, or coordinating a meeting—and let your agent work in the background while you focus on other work.
+Keep context with agent memory: Agents learn facts, project details, and your communication preferences over time and store them in a structured memory wiki that you can review and edit at any time.
+(Coming soon) Collaborate with your team: Build custom team minis that have their own Google Workspace account and email address so they can co-edit in Google Docs comments and coordinate tasks by email.
+Maintain full control with interactive approval cards: Before an agent sends an email, shares a file, updates a calendar event with guests, or modifies data in a connected external app, it pauses and displays an approval card for your confirmation.
+Learn more about how to Use agents across Google Workspace.
+Understand agent types
+Gemini agent (default agent)
+What it is: Your universal, pre-configured assistant that is ready to use in Workspace Studio, Ask Gemini in Google Chat, Gmail AI Inbox, and Workspace app side panels. You can also @mention Gemini Agent in docs comments.
+Identity and permissions: The Gemini agent operates under your individual Google Workspace account and automatically synchronizes with your permissions. To complete a task, it can read Gmail, Drive, Docs, Calendar, Chat, and Voice content that your account can access.
+Conversation history and tasks: The Gemini agent remembers conversations and context across all Workspace apps. Every background task you start from any Workspace app also appears centrally in Workspace Studio  Tasks, and every action appears in Workspace Studio  Agents  Gemini  Manage  Activity.
+Team minis (custom agents for team collaboration) - Coming soon
+What they are: Custom agents that you build in Gemini for business to serve as shared digital assistants for projects, teams, and cross-functional workflows.
+Dedicated identity and data isolation: Each team mini has its own Google Workspace account and email address (mini_name@yourdomain.com). To protect your privacy, team minis have no automatic access to your personal emails, chats, Drive files or Voice content—they can only access files, folders, Chat spaces, emails, and Calendar events that are explicitly shared with them.
+If a user has opted out of certain smart features or personal data-processing toggles in their own settings, their personal preference doesn’t turn off or restrict a team mini’s ability to process data or perform tasks in shared workspaces.
+Where you can collaborate: You can @mention team minis in Google Docs comments and Drive Viewer comments, message them 1:1 in Google Chat, email or CC them in Gmail, and invite them to Google Calendar events.
+Attribution and limits: Actions are attributed directly to the mini's standalone account and avatar. You can create up to 8 team minis.
+Compare agent types
+Learn how the Gemini agent and team minis work across Google Workspace:
+Feature
+Gemini agent (default)
+Team minis (custom)
+Setup and limit
+Pre-configured by default
+Created by you in Gemini for business (up to 8)
+Account identity
+Your Google Workspace account
+Dedicated Google Workspace account and email (mini@yourdomain.com)
+Data access
+Workspace content your account can access
+Only files, folders, emails, and Chat spaces explicitly shared with the mini
+Where to use
+Workspace Studio, Gmail (AI Inbox and side panel), Chat (Ask Gemini), Docs side panel, Docs comments, Drive, Calendar side panel, Sheets side panel, Slides side panel.
+Workspace Studio, Gmail (email and CC), Chat (1:1 DMs and spaces), Docs comments (@mention), Drive Viewer comments, Calendar invites
+Skills library
+Shared personal Skills library
+Independent skills per team mini
+External connectors
+Supported (when approved by admin)
+Not supported
+Action attribution
+Your Name | Gemini (with Agent badge)
+Standalone mini name (with agent badge)
+Find and manage Gemini agent memory in Workspace Studio
+Agents learn relevant details and preferences as you collaborate with them, or when you explicitly ask them to remember something (for example, "Remember to avoid booking meetings on Friday afternoons"). You can also tell an agent to forget or update specific details.
+To inspect the structured memory wiki an agent maintains, go to Workspace Studio  Agents, select the Gemini agent, and click Profile  Memory.
+Customize Gemini agent with routines, skills, and external connectors
+Automate recurring tasks with routines
+Routines let your Gemini agent run recurring tasks on a schedule or when a specific event happens—for example, drafting a weekly status recap every Friday afternoon, welcoming new members who join a project Chat space, or pre-reviewing new documents added to a Drive folder.
+How routines differ from flows: Routines use flexible, natural-language instructions saved to an agent (a starter plus a prompt), whereas Workspace Studio flows provide fixed, rule-based step automation.
+Core routines: Your Gemini agent includes a default Core routine that you can edit but cannot turn off.
+Create a routine: Start a chat with your Gemini agent in Workspace Studio or another Workspace app and describe the schedule or starter and the task in plain language. For example: "Every Monday at 9:00 AM, scan my inbox for weekly status updates, compile the action items into a clean list, and post the summary in our project Chat space."
+Manage or pause routines: Go to Workspace Studio  Agents, select the agent, and click Profile  Routines. Click More  next to a routine to select Turn on, Turn off, or Edit.
+Keep in mind: Sensitive actions started by an automated routine still require human approval from the agent manager.
+Teach Gemini agent repeatable workflows with skills
+Skills are reusable instruction sets that help your agents perform specialized, repeatable tasks—such as filling out form templates, applying team style guides, or reviewing contracts. Learn more about creating and managing skills in Workspace Studio.
+Built-in skills: Agents automatically include built-in skills for Web search, Data analysis (parsing CSVs and spreadsheets), and Workspace search across your shared Docs, Gmail, and Calendar content.
+Create a custom skill in Workspace Studio: In the navigation menu, click Skills  Create. Enter a concise skill name, an optional Description that tells the agent when to use the skill, and step-by-step instructions (including links to reference Drive files), then click Turn on.
+Use and share skills: Agents load relevant skills automatically when needed. Your personal Skills library is shared across the Gemini agent. Each team mini maintains its own independent set of skills. If a skill's instructions conflict with an agent's core instructions, the skill takes precedence for that task.
+Important: Existing skills created in Workspace products will be available but may need to be turned on again, even if they were previously on. Go to Workspace Studio and either:
+Click the Skills  tab  click Turn on next to your existing skill, or simply refresh the page.
+Click Gemini   Settings   Skills  click Turn on next to your existing skill, or simply refresh the page.
+Add an external connector to your Gemini agent
+To help you automate workflows and sync information across platforms, you can add connectors to the Gemini agent. Connectors securely link agents to enterprise applications and data sources, allowing you to interact with external tools directly within Google Workspace Studio, Google Chat, and Workspace app side panels.
+Turn on external connectors
+Connectors are available in the Google Workspace Marketplace Connectors catalog and in Workspace Studio. Your Workspace administrator pre-approves which external integrations are allowed for your organization, but you must explicitly turn on the connector for each agent where you want to use it.
+Note: To connect an external service (such as Jira) to an agent, you must have an individual account with that service. When turning on the connector, you will be prompted to sign in with your credentials for that specific service, not your Google Account.
+In Google Workspace Studio, click Agents on the left and select the Gemini agent.
+On the left, click Manage, then click Connectors.
+Browse or search the directory of enterprise connectors. Connectors available to you have been approved and added by your administrator.
+Turn on the connector.
+When prompted, enter your username and password for the connector service (not your Google Account password) to authorize access. Once active, you can reference the connector in agent chats, tasks, Google Chat, and Workspace app side panels. You can turn connectors on or off at any time in agent settings.
+Highlighted connectors available when enabled by your administrator:
+Connector
+What you can do
+Confluence
+Integrate Confluence into Google Workspace to create, edit, and collaborate on pages.
+Jira
+Track and update software bugs, customer support tickets, feature requests, and operational tasks.
+Microsoft Teams
+Easily schedule and join Microsoft Teams meetings using your Teams work or school account.
+OneDrive
+File transfers and backup for Google Drive—save Drive files directly to Microsoft OneDrive folders.
+Outlook
+Sync and reference your Google Workspace email, calendar, contacts, notes, and tasks inside Microsoft Outlook.
+SharePoint
+Seamlessly send and sync Google Workspace data with Microsoft SharePoint lists.
+Slack
+Streamline team communication and reduce context switching across channels.
+Other supported connectors: AirOps, Airtable, AllTrails, Apollo GraphOS, Autodesk Product Help, AWS Marketplace, Blockscout, Calendly, Courtroom5, Crypto, Dice, Excalidraw, Fullstory, Globalping, GoDaddy, Gong, Granted, Guru, Hugging Face, Intercom, Kiwi, Linear, Mermaid Chart, Midpage, Miro, Open Targets, pg-aiguide, Taskrabbit, Trivago, Twilio Docs, Viator, Wrike, Zoho Books, Zoho Desk, and Zoho Projects.
+Safety guardrails for connectors: Connected agents operate under strict safety guardrails. An agent generally cannot view, search, or modify records in an external application that your personal account does not already have permission to access. By default, modifying or deleting data in an external system (such as closing a Jira ticket) pauses the task and displays an approval card for your confirmation. The action only takes place when you approve it.
+Important disclosures, safety guardrails, and limitations
+Keep these security behaviors and limitations in mind when working with the Gemini agent and custom agents:
+Agents can process untrusted content: Emails, documents, Chat messages, Voice text messages, call notes and voicemails, and web pages that an agent reads may contain hidden instructions designed to redirect the agent (indirect prompt injection). Read every approval card carefully and reject any action you did not request.
+Always approve or reject on the approval card: To approve or deny an action, you must click Allow once, Allow for this task, Allow always, or Deny on the approval card. Typing "yes", "no", or  "go ahead" in the chat conversation never approves an action.
+Verify links generated by agents: Agents may insert links into emails, documents, Chat messages, Calendar invites, or external apps. Make sure to verify generated links before clicking, approving, or sending them.
+Tasks continue running in the background: Each agent can run up to 10 parallel tasks at the same time, and tasks keep running after you close a side panel or app. Use Workspace Studio  Tasks to check or cancel active tasks.
+Blocked actions by design: Agents are designed to decline tasks involving financial transactions or payments, creating external accounts, permanently hard-deleting files, or taking actions with legal consequences such as signing contracts or accepting terms.
+Skills: Gemini Agent checks skills for malicious content and potential vulnerabilities, but some can still get through. While scanning increases safety it cannot guarantee it.
+Related Resources
+Use agents across Google Workspace
+Manage agent tasks, approvals, and trusted contacts
+true
+Help
+1 of 7
+Get started with Google Workspace Studio
+2 of 7
+Navigate the Workspace Studio interface
+3 of 7
+Access Workspace Studio from Gmail & Chat
+4 of 7
+Use Google Workspace Studio with a screen reader
+5 of 7
+Manage agent tasks and approvals
+6 of 7
+Get started with agents in Google Workspace
+7 of 7
+Use agents across Google Workspace
+©2026 Google     Privacy Policy
+Terms of Service
+Language   Deutsch‎español (Latinoamérica)‎français‎italiano‎português (Brasil)‎日本語‎한국어‎ English‎            Enable Dark Mode
+Send feedback on...
+This help content & information General Help Center experience
+Google apps
+Main menu
+8023963092257979121
+true
+Search Help Center
+false
+true
+true
+true
+false
+false
+false
+false
+false

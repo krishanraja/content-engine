@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do 95% of employees use AI at work while only 35% have seen work redesigned around it, and 58% expect checking AI agents' work to take more effort than doing it themselves?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does near-universal AI use not show up as redesigned work?",
+      "answer": "EY's reading of its own survey is that employees took up AI tools on their own faster than their organisations changed how work is done. Use spread person by person; the workflows around it mostly stayed as they were, so only about a third of staff have seen any redesign.",
+      "evidence": [
+        {
+          "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "finds a gap between employee AI adoption and value creation, as employees embrace AI faster than organizations are redesigning work to use it well."
+        },
+        {
+          "url": "https://www.theregister.com/a/5315621",
+          "domain": "www.theregister.com",
+          "date": "2026-12-09",
+          "quote": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024. However, only 35 percent say their organizations have redesigned workflows to accommodate AI."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figures are employees' own reports, not measured workflows, and the second site restates EY's release rather than checking it. The Register also notes EY's July 2024 survey of 500 US senior executives said AI \"investments are delivering positive returns\", a more upbeat picture from a different group of respondents."
+      },
+      "mechanism_type": "organisational adoption: bottom-up tool use without top-down process change",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would checking an AI agent's work take more effort than doing the work?",
+      "answer": "The person stays accountable for the result, so each agent output has to be reviewed and judged before it can be used. Where the work itself has not been redesigned, that review sits on top of the old job. The sources give no measured checking time; the 58% is employees' expectation.",
+      "evidence": [
+        {
+          "url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "People must remain accountable for the end result, even as agents do more of the work. This requires reviewing, interpreting, and using human judgment to evaluate AI outputs."
+        },
+        {
+          "url": "https://www.theregister.com/a/5315621",
+          "domain": "www.theregister.com",
+          "date": "2026-12-09",
+          "quote": "As even AI advocates point out, the technology is fallible, and keeping a human in the loop can help mitigate the risks should AI go wrong. Hence that 58 percent figure."
+        },
+        {
+          "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "Nearly six in 10 (58%) employees surveyed believe checking the work of AI agents will take more effort than simply doing the work themselves"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "EY never says outright why respondents expect checking to cost more; the link to human accountability is the Register's reading and EY's general advice. The question asks what employees believe will happen, not what they measured. The same study reports that most workers (71%) see the value of integrating agents into their work."
+      },
+      "mechanism_type": "accountability rule: a human must review and sign off agent output",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do the best-supported, heaviest AI users find overseeing agents hardest?",
+      "answer": "In EY's full report, 75% of AI-confident employees say overseeing agents takes more effort than doing the work, against 43% of AI-cautious ones. They use AI more often and in more advanced ways, and are more than twice as likely to report big workload increases, some of which EY attributes to the technology itself.",
+      "evidence": [
+        {
+          "url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "Seventy-five percent of AI-confident employees feel that overseeing AI agents requires more effort than just doing the work themselves, compared to only 43% of AI-cautious employees."
+        },
+        {
+          "url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "AI-confident employees are also more than twice as likely as AI-cautious employees to have experienced significant increases in workload. Frustratingly, some of this increased work could be attributed to the very technology that’s supposed to lighten the load."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only EY's own report gives the segment split, and EY hedges it (\"could be attributed\"). The segments are defined by the organisational support people receive, not by how many agents they run, so the gap is a correlation. Searched: the three saved pages only."
+      },
+      "mechanism_type": "workload: more agent use means more output to oversee",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why have organisations not redesigned the work around AI?",
+      "answer": "The sources point to a missing owner and missing sight lines: fewer than half of staff understand their employer's AI strategy, only 16% of leaders can see AI costs and returns clearly, and EY says gains stay inside single teams unless leaders coordinate redesign. No source asks the organisations themselves why they have not done it.",
+      "evidence": [
+        {
+          "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "fewer than half (46%) understand their organization’s AI vision and strategy."
+        },
+        {
+          "url": "https://www.theregister.com/a/5315621",
+          "domain": "www.theregister.com",
+          "date": "2026-12-09",
+          "quote": "fewer than half (46 percent) of employees understand their organization’s AI vision and strategy"
+        },
+        {
+          "url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "Results will remain isolated to individual teams or single processes unless leaders act intentionally, coordinating work redesign with clear organizational ownership."
+        },
+        {
+          "url": "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey",
+          "domain": "www.ey.com",
+          "date": "2026-12-09",
+          "quote": "only 16% of leaders have comprehensive, real-time visibility into AI costs and strong confidence in measuring their AI ROI"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The survey asked employees, not the organisations, so the cause is EY's argument. The Register points out that EY sells this fix: \"Redesigning workflows might offer big consultancies another source of revenue, at least until AI can do that too.\" Searched: the three saved pages only."
+      },
+      "mechanism_type": "governance: no clear ownership of cross-team process redesign",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Adoption happened person by person while the work around it stayed the same, so agents add a layer of review on top of old jobs, and the burden is reported most by the people who use AI most. Why organisations have not redesigned the work is argued by EY, a firm that sells redesign, rather than answered by the organisations themselves.",
+    "open_question": "If the people who lean on AI agents hardest are the ones who say checking them costs more than doing the job, what exactly is being redesigned when a firm says it has redesigned work around AI?"
+  }
+}

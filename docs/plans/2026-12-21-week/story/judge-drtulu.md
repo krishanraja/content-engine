@@ -1,0 +1,4 @@
+## wed/941a9ad9-e13e-43b8-84c2-8b61351de85d
+scale: 5/10 because Ai2 is one notable lab, and the sourced cost gap ($17.52 to build against about $4,548 for 9 million live search queries) matters to anyone training research agents, but the story names no second-order effect on other firms and no consequence for money or work across a sector.
+fun_consume: 7/10 because the oddly specific $17.52 against $4,548 and the line "give it a worse one" make a moment worth repeating, though the payoff ("a more persistent researcher") is vague enough that a stranger is unlikely to send it on before finishing.
+fun_produce: 7/10 because the headline that makes no sense yet ("a $17.52 fake internet") and the receipt that prints fit it, with two bills side by side as the thing to show, but the subject is an abstract training environment with no product or face to film, so it misses the named-thing hold the growth evidence rewards.

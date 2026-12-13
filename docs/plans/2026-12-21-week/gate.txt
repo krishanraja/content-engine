@@ -1,0 +1,27 @@
+gate: REFUSED:
+  story_floor: mon-2 (ac968b6e) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a Monday follows the money: it needs a sourced money figure); replace it or fix what the floor names
+  story: mon-2 (ac968b6e) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: mon-3 (66788072) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: mon-4 (d1c8ae8f) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: mon-4 (d1c8ae8f) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-1 (ea13d485) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero's ladder lands on an open question, no landing veto); replace it or fix what the floor names
+  story_floor: wed-2 (16752e8a) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: wed-3 (e17d0f97) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: wed-4 (941a9ad9) has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: wed-4 (941a9ad9) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give (not read)); replace it or fix what the floor names
+  story_floor: fri-2 (9d59070a) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: fri-3 (5c698217) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-3 (5c698217) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-4 (cfa6baeb) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero's topic is in the mix: the sentence that carries the fact is in a bucket with a share above 0); replace it or fix what the floor names
+  story_floor: off-tue-sesameseed fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read); a short rests on at least one documented why); replace it or fix what the floor names
+  story_floor: off-tue-tplmoney fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplrobotpush fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplaffection fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-launchprice fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read); a short rests on at least one documented why); replace it or fix what the floor names
+  story_floor: off-thu-tplcrying fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tpltheatre fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tplaware has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tplaware fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: mon carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: fri carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

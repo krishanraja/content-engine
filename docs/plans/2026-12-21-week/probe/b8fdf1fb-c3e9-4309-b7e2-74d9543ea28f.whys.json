@@ -1,0 +1,97 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did DoorDash let Instinct's AI agent place DoorDash orders by text, without the customer opening the DoorDash app?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did DoorDash let an outside agent place orders for its customers?",
+      "answer": "No DoorDash statement of its reasons appears in the pages read. The coverage describes the deal as giving DoorDash one more conversational route to an order, within a wider push into automation. The customer links a DoorDash account once, texts Instinct, and confirms the order, total and address before checkout.",
+      "evidence": [
+        {
+          "url": "https://unite.ai/instinct-adds-doordash-ordering-to-its-personal-ai-agent",
+          "domain": "unite.ai",
+          "date": "2026-12-07",
+          "quote": "The partnership gives DoorDash another conversational route to an order, while Instinct’s workflow keeps the final purchase decision with the user after the agent has assembled the details."
+        },
+        {
+          "url": "https://emergent.sh/news/instinct-doordash-launch-agent-led-deliveries",
+          "domain": "emergent.sh",
+          "date": "2026-12-08",
+          "quote": "DoorDash has been leaning further into automation."
+        },
+        {
+          "url": "https://emergent.sh/news/instinct-doordash-launch-agent-led-deliveries",
+          "domain": "emergent.sh",
+          "date": "2026-12-08",
+          "quote": "According to Shinn, users connect their DoorDash account once and then simply text the agent what they need."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Both readable December pages report the deal through Instinct's CEO; neither quotes DoorDash on why it agreed. The Unite.AI article is written by an AI research agent, by its own byline. TechCrunch and Let's Data Science could not be read in full."
+      },
+      "mechanism_type": "distribution channel (account link, then text ordering with user confirmation)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would DoorDash open another route when orders from outside agents are still tiny?",
+      "answer": "DoorDash's chief executive said agent orders total only a few hundred against billions of deliveries, yet the company is building its own text ordering and Ask DoorDash. He framed it as not fighting the pull of the technology while not losing sight of reality. Instinct's route sits beside DoorDash's own.",
+      "evidence": [
+        {
+          "url": "https://www.businessinsider.jp/article/2611-doordash-sees-limited-ai-orders-but-explores-new-tools",
+          "domain": "businessinsider.jp",
+          "date": "2026-11-05",
+          "quote": "フードデリバリー大手のドアダッシュがメタの「Muse」などの自律型エージェントから受けた注文は「累計で数百件程度」にとどまっていると、同社のトニー・シュー（Tony Xu）CEOが10月29日の決算説明会で明かした。"
+        },
+        {
+          "url": "https://www.businessinsider.jp/article/2611-doordash-sees-limited-ai-orders-but-explores-new-tools",
+          "domain": "businessinsider.jp",
+          "date": "2026-11-05",
+          "quote": "「テクノロジー全般に対する私の持論は、『時代の重力（不可逆な技術潮流）には決して逆らってはならない』ということです」と同氏は述べた。"
+        },
+        {
+          "url": "https://unite.ai/instinct-adds-doordash-ordering-to-its-personal-ai-agent",
+          "domain": "unite.ai",
+          "date": "2026-12-07",
+          "quote": "The integration is separate from DoorDash’s own text-ordering experience, introduced on September 30, 2026 through a U.S. beta waitlist."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The same chief executive warned against illusions about agents, and Uber's CFO reported only 500 agent orders out of 320 million trips and orders. The Xu remarks predate the Instinct deal by over a month and do not mention it."
+      },
+      "mechanism_type": "hedge: in-house text ordering alongside third-party agent access",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why are so few customers letting agents place orders?",
+      "answer": "The one source that offers a reason says many shoppers stay wary of letting an agent pay and complete a purchase, and some use single-use virtual cards against mistaken orders. Another notes the evidence of mass demand is thin. Nothing read explains that wariness further.",
+      "evidence": [
+        {
+          "url": "https://www.businessinsider.jp/article/2611-doordash-sees-limited-ai-orders-but-explores-new-tools",
+          "domain": "businessinsider.jp",
+          "date": "2026-11-05",
+          "quote": "AIエージェントはホリデーシーズンのギフトや航空券の価格追跡には便利であるものの、エージェントに決済・購入まで完全に自動実行させることには多くの消費者が依然として慎重姿勢を崩していないと、ユーザーらは今月初頭にビジネスインサイダーへ語っている。"
+        },
+        {
+          "url": "https://emergent.sh/news/instinct-doordash-launch-agent-led-deliveries",
+          "domain": "emergent.sh",
+          "date": "2026-12-08",
+          "quote": "Still, evidence of mass demand for this specific use case is thin."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Emergent says agents have grown more popular over the past year through apps such as Meta's Muse and OpenAI's dots. Scope searched: the three readable pages only."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The readable sources show how the deal works (one account link, orders by text, the customer confirms before checkout) and that DoorDash runs its own text ordering too. They do not carry DoorDash's own reason for the deal, and the only numbers on agent ordering show a few hundred orders at DoorDash and 500 at Uber.",
+    "open_question": "If DoorDash already lets customers order by text through its own service, what does it get from also letting another company's agent stand between it and those customers?"
+  }
+}

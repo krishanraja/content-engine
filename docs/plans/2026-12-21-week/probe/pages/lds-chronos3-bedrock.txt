@@ -1,0 +1,37 @@
+[Fetched with WebFetch on 2026-12-13; the tool returned only these verbatim excerpts, not the full page. Direct fetch returned HTTP 403.]
+URL: https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock
+
+Dateline/byline:
+"Dec 7, 20266 min read"
+"LDS Team"
+
+30% figure:
+Subtitle: "Amazon says written notes cut error about 30% on its own benchmark,"
+"Adding text cut average error by about 30%."
+Aggregation section: "forecasting the aggregate directly reduces fev-bench error by up to 30%"
+
+fev-text:
+"To measure the effect, the team built a new benchmark, fev-text, with 515 forecasts across 44 tasks."
+
+Bedrock:
+"The documented way to turn those notes into model input calls Claude Opus 5.5 on Amazon Bedrock."
+"The model card's text example uses a BedrockTranslator pointed at Claude Opus 5.5 in AWS's us-east-1 region,"
+"That does not mean Bedrock is required."
+Cost comparison: "based on Amazon Bedrock on-demand pricing"
+Bottom line: "its documented route runs through Amazon's own cloud, and its biggest wins come from scenarios Amazon simulated."
+"Whether that note travels through Bedrock is, for now, up to whoever writes the next translator."
+
+AWS credentials:
+"...it requires AWS credentials."
+
+Simulated cases:
+"New supermarket soft opening (simulated):" (79% error reduction)
+"Cloud model migration (simulated):" (92% error reduction)
+"two of the three showcase cases are simulated rather than drawn from real deployments."
+
+Independent comparisons:
+"No independent group has yet run a head-to-head between Chronos-3 and Timestral."
+
+Amazon's own benchmarks:
+Heading: "The Benchmarks Are Amazon's Own"
+"The text results come from a benchmark Amazon built."

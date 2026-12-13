@@ -1,0 +1,57 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why would entry-level jobs that never appeared cost the US economy about $11.1 billion a year?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why does Implan put an $11.1 billion yearly cost on jobs that do not exist?",
+     "answer": "Implan treats each missing job as a missing paycheck. Wages that are never paid are never spent on rent, groceries or eating out, so shops, health care providers and restaurants lose sales and, by its model, about 79,500 further jobs. That lost spending is what adds up to the $11.1 billion hit to GDP.",
+     "evidence": [
+       {"url": "https://cbsnews.com/news/entry-level-job-losses-ai-economy-implan", "domain": "cbsnews.com", "date": "2026-12-10", "quote": "\"Each of these jobs provides a paycheck that would typically be allocated to expenses such as rent, groceries, healthcare and dining. When the paycheck is absent, the associated spending does not occur,\" the firm said."},
+       {"url": "https://fortune.com/2026/12/11/jobless-gen-z-cost-billions-to-american-economy-implan-report-artifical-intelligence-impact-future-of-work", "domain": "fortune.com", "date": "2026-12-11", "quote": "Collectively, that lost spending translates to an $11.1 billion annual hit to U.S. GDP and roughly 79,500 additional jobs lost in sectors like retail, health care, and restaurants."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The figure depends on the model's assumptions. Fortune reports a smaller result from a different starting estimate: \"even under a more conservative impact estimate from Vanguard, the economic fallout of Gen Z’s job struggles totals to roughly 50,000 additional jobs lost and a $7 billion hit to GDP.\" Implan's own report could not be read (its page redirects to a blog index), so its method is known only as the two articles describe it."},
+     "mechanism_type": "spending multiplier (lost wages feeding through household spending to other sectors)",
+     "stop": null},
+    {"n": 2,
+     "question": "Why are there 159,000 missing young workers in the first place?",
+     "answer": "A Census Bureau working paper compares employment of 22-to-24-year-olds in the most AI-exposed industries with what it would have been. It finds the gap came mainly from firms hiring fewer of them, not from layoffs. Implan's lost wages and lost spending are built on that count.",
+     "evidence": [
+       {"url": "https://fortune.com/2026/12/11/jobless-gen-z-cost-billions-to-american-economy-implan-report-artifical-intelligence-impact-future-of-work", "domain": "fortune.com", "date": "2026-12-11", "quote": "There were roughly 159,000 fewer workers ages 22 to 24 employed in 2024 than there would have been had employment remained at 2022’s pre-ChatGPT levels, according to an analysis by the U.S. Census Bureau’s Center for Economic Studies."},
+       {"url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-27.html", "domain": "census.gov", "date": "2026-05-07", "quote": "The decline in hires is the primary cause of large observed declines in employment over the subsequent period."},
+       {"url": "https://cbsnews.com/news/entry-level-job-losses-ai-economy-implan", "domain": "cbsnews.com", "date": "2026-12-10", "quote": "citing U.S. Census Bureau data showing that employers in AI-exposed industries have hired 159,000 fewer 22- to 24-year-olds since OpenAI launched ChatGPT in late 2022."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The two articles describe the 159,000 differently (Fortune as fewer employed, CBS as fewer hired), and the paper says the hiring rate itself came back: \"The rate of hiring largely recovered by early 2025, attributable to a smaller employment base.\" (census.gov abstract). The paper also sizes the loss as \"a loss of 159,000 jobs, or 2.4% of total early career employment.\" (census.gov working paper PDF)"},
+     "mechanism_type": "hiring flows (fewer hires against a counterfactual employment path)",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did firms in those industries hire fewer 22-to-24-year-olds?",
+     "answer": "The sources point to ChatGPT without proving it. Hires in the most exposed industries dropped about 9% at the moment of its release, and the paper calls the timing consistent with an immediate AI effect. Implan, as CBS reports it, says AI doing routine office tasks is shrinking entry-level white-collar work.",
+     "evidence": [
+       {"url": "https://www2.census.gov/ces/wp/2026/CES-WP-26-27.pdf", "domain": "census.gov", "date": "2026-04-01", "quote": "there is evidence of a sharp, immediate and persistent decline in hires at the time of ChatGPT’s release of roughly 9 percent."},
+       {"url": "https://www2.census.gov/ces/wp/2026/CES-WP-26-27.pdf", "domain": "census.gov", "date": "2026-04-01", "quote": "Nonetheless, on its face, the timing and strength of this shift appears to be consistent with an immediate causal impact of generative AI."},
+       {"url": "https://cbsnews.com/news/entry-level-job-losses-ai-economy-implan", "domain": "cbsnews.com", "date": "2026-12-10", "quote": "AI's growing capacity to perform routine office tasks is reducing the number of white-collar jobs available to entry-level workers, Implan said in a report"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The paper's own counterfactual puts a large share on conditions shared with other firms: \"counterfactual trends in hires, separations, and composi- tional efects would have led to a smaller employment decline of 67,000 jobs, or about 40 percent of the size of the 159,000 job decline actually observed in the data.\" (census.gov working paper PDF). Its abstract adds that \"up to one quarter of relative early career employment declines through 2025q2 may be attributable to monetary policy shocks through 2023\"."},
+     "mechanism_type": "event-study timing (most AI-exposed industries against less exposed ones)",
+     "stop": null},
+    {"n": 4,
+     "question": "Why can the evidence not settle whether AI caused the drop in hiring?",
+     "answer": "The paper measures AI exposure by industry, not by which firms actually used AI, and those industries also saw more home working and more graduates from the pandemic on. Some trend shifts began around COVID, before ChatGPT. Implan, per Fortune, accepts economists still argue between AI, a broader slowdown and remote work.",
+     "evidence": [
+       {"url": "https://www2.census.gov/ces/wp/2026/CES-WP-26-27.pdf", "domain": "census.gov", "date": "2026-04-01", "quote": "Since existing analyses have not yet linked frm-level information about adoption to realized worker outcomes, most attempts to infer causal impacts of AI have relied on diference-in-diferences or event study strategies."},
+       {"url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-27.html", "domain": "census.gov", "date": "2026-05-07", "quote": "However, triple difference estimates provide some evidence of earlier trend shifts on employment, hiring, and separations around the onset of the COVID pandemic."},
+       {"url": "https://fortune.com/2026/12/11/jobless-gen-z-cost-billions-to-american-economy-implan-report-artifical-intelligence-impact-future-of-work", "domain": "fortune.com", "date": "2026-12-11", "quote": "Implan acknowledged that economists are still debating whether the shift in entry-level hiring is primarily driven by AI’s transformation of the job market, a broader economic slowdown, or the lingering effects of remote work."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The paper argues those other causes fit gradual change, not a sudden one: \"remote work or changes in labor supply are unlikely to explain such a discontinuous shift in frm behavior.\" (census.gov working paper PDF)"},
+     "mechanism_type": "research design (industry-level exposure measure, no firm-level adoption data)",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The $11.1 billion is a spending model stacked on a count: 159,000 young people the most AI-exposed industries did not take on, priced as about $9.5 billion of unpaid wages that never reached shops and restaurants. The count comes from hires that did not happen, not layoffs. Whether AI caused those missing hires is where the sources stop: the timing fits ChatGPT, yet the paper's own counterfactual attributes 67,000 of the 159,000 to conditions shared with less exposed firms.",
+    "open_question": "If 67,000 of the 159,000 missing jobs would have gone anyway, how much of the $11.1 billion belongs to AI and how much to an ordinary hiring slowdown?"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did investors put over $3 billion into Cognition at a $78 billion valuation in December 2026?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did Cognition raise over $3 billion at a $78 billion valuation?",
+     "answer": "Cognition's own announcement ties the round to growth since its September round: revenue run-rate up from nearly $900 million to over $1.4 billion. It says the money goes to two priorities: agents that work as a team of coworkers, and securing software. It does not say why investors chose $78 billion.",
+     "evidence": [
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Since our last round in September, daily merged Devin PRs have gone up 95%, and our revenue run-rate has grown from nearly $900M to over $1.4B."},
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "With this new capital, we’re focusing on two core priorities:"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found. Only Cognition's own pages were readable; the three independent reports (Analytics India Magazine, GovConWire, TechCrunch) refused or returned no verbatim text, so no outside account of the investors' reasons was checked."},
+     "mechanism_type": "the money",
+     "stop": null},
+    {"n": 2,
+     "question": "Why did the revenue run-rate climb from nearly $900 million to over $1.4 billion in about three months?",
+     "answer": "Cognition sets the revenue figure beside usage figures: daily merged Devin pull requests up 95%, Devin Bots its fastest-growing product, Devin Security scans up five times in two months, and big rollouts such as Citi's across 14,000 engineers. It does not say which of these drove the revenue, or how Devin is priced.",
+     "evidence": [
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "We launched both Devin Bots, our fastest-growing product yet, and Devin Security 2.0, while making all Devin sessions up to"},
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Approximately 20% of Devin sessions now involve security work, and Devin Security scans have grown 5x in the past two months."},
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Citi has deployed Devin across 14,000 engineers,"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The same post says Devin sessions were made up to 40% more cost-efficient, which on its face would lower the cost per task, so usage and revenue need not move together. Cognition's October security launch also gave away \"hundreds of millions of dollars in Devin credits\"; the pages read do not say whether credits count toward run-rate. Scope: Cognition's blog index and two of its posts."},
+     "mechanism_type": "the model",
+     "stop": null},
+    {"n": 3,
+     "question": "Why are large companies putting more of their engineering work through Devin?",
+     "answer": "Cognition gives two reasons in its own words: attackers now use capable models to find vulnerabilities, so security work is urgent, and customers report savings, such as Citi's 30% cut in tech vendor spend. Both come from Cognition's post, not from the customers' own records.",
+     "evidence": [
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "Models have become extraordinarily capable at finding vulnerabilities, and attackers know it."},
+       {"url": "https://cognition.com/blog/cognition-at-78b", "domain": "cognition.com", "date": "2026-12-03", "quote": "in tech vendor spend – an ROI of more than 20x."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found. No customer's own statement and no independent report was readable; every figure here is Cognition describing its customers. Scope: Cognition's blog index and two of its posts."},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 4,
+     "question": "Why does a company whose run-rate passed $1.4 billion need another $3 billion?",
+     "answer": "Nothing read answers this. Cognition names where the money goes, not what it costs to run Devin or how much it spends. The reports that might cover spending were unreadable.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "None found. Scope: Cognition's blog index, its 3 December and 25 September posts; the three outside sources refused to load."},
+     "mechanism_type": "the money",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Every readable fact here comes from Cognition itself: a round of over $3 billion at $78 billion, and a run-rate that went from nearly $900 million in September to over $1.4 billion in December, set beside fast-rising usage and customer savings. By its own figures the price is about 55 times the stated run-rate. What the company spends to earn that revenue is not in anything read.",
+    "open_question": "If Devin earns over $1.4 billion a year and its sessions now cost up to 40% less to run, what is the $3 billion paying for that the revenue cannot?"
+  }
+}

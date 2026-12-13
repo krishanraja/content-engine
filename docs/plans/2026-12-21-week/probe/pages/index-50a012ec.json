@@ -1,0 +1,7 @@
+{
+  "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135801/tm2631533d6_ex99-1.htm": {"file": "modexus-sec-ex99-1.txt"},
+  "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/": {"file": "modexus-dcd.txt"},
+  "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html": {"file": "modexus-networkworld.txt"},
+  "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling": {"file": "modexus-dcfrontier.txt"},
+  "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine": {"file": "modexus-wpr.txt"}
+}

@@ -1,0 +1,428 @@
+{
+  "https://traded.co/vc/articles/rogo-raises-400m-series-e-at-a-3-75b-valuation-co-led-by-bessemer-and-general-catalyst/": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://cryptobriefing.com/rogo-raises-400-million-series-e/": {
+    "unreadable": "HTTP 403 to direct fetch; text not obtained verbatim"
+  },
+  "https://www.bvp.com/news/rogo-the-ai-powered-os-for-finance": {
+    "file": "bvp-rogo-series-e.txt"
+  },
+  "https://www.productmarketfit.tech/p/the-rogo-playbook": {
+    "file": "productmarketfit-rogo-playbook.txt"
+  },
+  "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits": {
+    "file": "a16z-whose-revenue.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm": {
+    "file": "anthropic-s1a2.txt"
+  },
+  "https://storage.fasb.org/ASU_2016-08.pdf": {
+    "unreadable": "PDF downloaded but no text extractor available here"
+  },
+  "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds": {
+    "file": "digitaltoday-mandatory-ai-target.txt"
+  },
+  "https://camo.hku.hk/wp-content/uploads/2026/01/nano_case_2_MedTech-1.pdf": {
+    "file": "hku-camo-medtech-case.txt"
+  },
+  "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace": {
+    "file": "gws-blog-minis.txt"
+  },
+  "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/": {
+    "file": "9to5-gemini-agent-workspace.txt"
+  },
+  "https://thenextweb.com/news/gemini-agent-workspace-identity-europe": {
+    "file": "tnw-gemini-agent-identity.txt"
+  },
+  "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026": {
+    "file": "gcloud-gemini-at-work-2026.txt"
+  },
+  "http://goo.gle/gemini-agent-governance": {
+    "unreadable": "PDF, no text extractor available here"
+  },
+  "https://erp.today/dynamics-365-agent-credit-use-will-vary-by-task-complexity-from-january/": {
+    "file": "erptoday-d365-credit-complexity.txt"
+  },
+  "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html": {
+    "file": "cio-ai-agents-pricing-meter.txt"
+  },
+  "https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits": {
+    "file": "microsoft-d365agents-copilot-credits.txt"
+  },
+  "https://www.microsoft.com/licensing/guidance/Copilot-Credits": {
+    "unreadable": "site error page, no content"
+  },
+  "https://finviz.com/news/431945/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow": {
+    "file": "finviz-adobe-fy26-results.txt"
+  },
+  "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf": {
+    "file": "adobe-fy26-results-pdf.txt"
+  },
+  "https://cryptobriefing.com/adobe-fy2027-guidance-below-estimates/": {
+    "file": "cryptobriefing-adobe-fy27-guidance.txt"
+  },
+  "https://cryptobriefing.com/adobe-misses-arr-target-shares-slide/": {
+    "file": "cryptobriefing-adobe-arr-miss.txt"
+  },
+  "https://www.danshapiro.com/blog/2026/12/search-smuggling/": {
+    "file": "danshapiro-search-smuggling.txt"
+  },
+  "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show": {
+    "file": "arageek-search-smuggling.txt"
+  },
+  "https://letsdatascience.com/news/researcher-finds-ai-models-smuggle-guesses-into-web-searches-e057772e": {
+    "unreadable": "Cloudflare challenge page; fetch tool gave only a summary"
+  },
+  "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/": {
+    "unreadable": "HTTP 403 Forbidden to both fetchers"
+  },
+  "https://huggingface.co/amazon/chronos-3": {
+    "file": "hf-chronos-3-base.txt"
+  },
+  "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock": {
+    "file": "lds-chronos3-bedrock.txt"
+  },
+  "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language": {
+    "file": "amazon-science-chronos3.txt"
+  },
+  "https://andonlabs.com/evals/mmm-bench": {
+    "file": "andonlabs-mmm-bench.txt"
+  },
+  "https://www.aichatdaily.com/ai-models/andon-labs-test-finds-claude-gpt-gemini-agents": {
+    "file": "aichatdaily-andon-mmm-bench.txt"
+  },
+  "https://techbytes.app/posts/make-me-a-million-bench-a-benchmark-where-ais-build/": {
+    "file": "techbytes-mmm-bench.txt"
+  },
+  "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/": {
+    "file": "ppcland-coke-system1-tiebreak-full.txt"
+  },
+  "https://www.advanced-television.com/2026/12/09/analysis-ai-takes-christmas-ad-crown-but-human-creativity-dominates/": {
+    "file": "advtv-coke-christmas-crown.txt"
+  },
+  "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love": {
+    "file": "system1-coke-christmas-love.txt"
+  },
+  "https://www.coca-colacompany.com/media-center/coca-cola-2026-holiday-campaign": {
+    "file": "cocacola-2026-holiday-campaign.txt"
+  },
+  "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-27.html": {
+    "file": "census-ces-wp-26-27.txt"
+  },
+  "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-27.pdf": {
+    "file": "census-ces-wp-26-27-pdf.txt"
+  },
+  "https://fortune.com/2026/12/11/jobless-gen-z-cost-billions-to-american-economy-implan-report-artifical-intelligence-impact-future-of-work": {
+    "file": "fortune-implan-genz-jobs.txt"
+  },
+  "https://cbsnews.com/news/entry-level-job-losses-ai-economy-implan": {
+    "file": "cbs-implan-entry-level.txt"
+  },
+  "https://implan.com/resources/blog/ai-impact-on-entry-level-jobs/": {
+    "unreadable": "redirects to the Implan blog index; report not served"
+  },
+  "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/": {
+    "file": "cfodive-ai-cuts-resurge-nov.txt"
+  },
+  "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171": {
+    "file": "hcamag-ai-job-cuts-near-21000-raw.txt"
+  },
+  "https://www.sdcexec.com/professional-development/retention/news/22956059/challenger-gray-christmas-ai-tariffs-market-conditions-to-blame-for-november-job-cuts": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf": {
+    "file": "challenger-nov-2026-report-pdf.txt"
+  },
+  "https://www.androidheadlines.com/2026/12/google-workspace-gemini-agent-minis-rollout.html": {
+    "unreadable": "403 bot security check page"
+  },
+  "https://www.iphoneincanada.ca/2026/12/09/google-gemini-agent-minis-workspace-canada/": {
+    "unreadable": "403 forbidden, no article text"
+  },
+  "https://www.absolutegeeks.com/tech-news/google-just-gave-ai-agents-their-own-email-addresses-and-calendars/": {
+    "file": "absolutegeeks-agents-email.txt"
+  },
+  "https://support.google.com/workspace-studio/answer/18991145?hl=en": {
+    "file": "gws-support-agents-start.txt"
+  },
+  "https://www.thedeepview.com/articles/google-takes-the-persistent-agent-race-to-work": {
+    "file": "deepview-minis-org-chart.txt"
+  },
+  "https://www.computerworld.com/article/4259212/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter-2.html": {
+    "file": "computerworld-ai-agents-pricing-meter.txt"
+  },
+  "https://www.sovereignmagazine.com/article/dynamics-365-payables-agent-cost-per-invoice": {
+    "file": "sovereign-d365-payables-cost.txt"
+  },
+  "https://learn.microsoft.com/microsoft-copilot-studio/copilot-credits-overview": {
+    "file": "mslearn-copilot-credits-overview.txt"
+  },
+  "https://fourweekmba.com/ai-clouds-bill-48-of-anthropic-revenue-it-keeps-the-customer/": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://hackernoon.com/anthropics-s-1-shows-%24163b-in-half-year-revenue-a-900percent-nrr-and-an-%24807b-loss-that-mostly-isnt": {
+    "file": "hackernoon-anthropic-s1-163b.txt"
+  },
+  "https://www.business-standard.com/world-news/anthropic-ipo-prospectus-lays-bare-deep-dependence-on-big-tech-partners-126093000297_1.html": {
+    "file": "bs-anthropic-ipo-bigtech.txt"
+  },
+  "https://futurumgroup.com/insights/frenemies-in-the-cloud-anthropics-ipo-and-its-hyperscaler-reliance/": {
+    "file": "futurum-frenemies-cloud.txt"
+  },
+  "https://guptadeepak.com/earnings/adobe-q4-fy2026/": {
+    "file": "guptadeepak-adobe-q4-fy2026.txt"
+  },
+  "https://coinpaper.com/40163/adobe-earnings-can-agentic-ai-revive-the-struggling-software-giant": {
+    "file": "coinpaper-adobe-agentic.txt"
+  },
+  "https://fourweekmba.com/ai-adobe-beat-q4-target-arr-grew-9-5-short-of-its-10-2-goal/": {
+    "unreadable": "HTTP 403 on direct fetch"
+  },
+  "https://kalkine.com.au/news/technology/how-did-adobe-nasdaqadbe-close-fy26-and-what-are-its-fy27-targets": {
+    "unreadable": "HTTP 403 on direct fetch"
+  },
+  "https://www.digitaltoday.co.kr/jp/view/134116/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds": {
+    "file": "digitaltoday-jp-mandatory-ai-target.txt"
+  },
+  "https://camo.hku.hk/?p=1543": {
+    "file": "hku-camo-medtech-case-page.txt"
+  },
+  "https://coki.jp/article/column/99452/": {
+    "file": "coki-ai-quota-medtech.txt"
+  },
+  "https://www.unite.ai/rogo-raises-400m-series-e-at-3-75b-valuation-to-expand-financial-ai/": {
+    "file": "unite-rogo-series-e.txt"
+  },
+  "https://business-news-today.com/rogo-hits-3-75bn-valuation-as-wall-streets-ai-spending-enters-a-new-phase/": {
+    "file": "bnt-rogo-valuation.txt"
+  },
+  "https://finimize.com/content/rogo-hits-100-million-arr-as-banks-put-ai-to-work": {
+    "unreadable": "HTTP 202 bot challenge, no article text"
+  },
+  "https://fourweekmba.com/ai-rogo-raises-400m-at-3-75b-5x-its-january-valuation/": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://www.axios.com/pro/fintech-deals/2026/01/28/sequoia-rogo-750m-valuation": {
+    "unreadable": "HTTP 403 bot challenge; Axios Pro paywall"
+  },
+  "https://digg.com/ai/go0qbjvv": {
+    "file": "digg-search-smuggling.txt"
+  },
+  "https://player.captivate.fm/episode/00ace3f7-8762-48d5-822e-0e91551cf841": {
+    "file": "captivate-feedforward-shapiro-2024.txt"
+  },
+  "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review": {
+    "file": "buildfast-chronos3-review.txt"
+  },
+  "https://completeaitraining.com/news/amazon-releases-chronos-3-a-15b-time-series-model-that-uses/": {
+    "file": "completeai-chronos3.txt"
+  },
+  "https://www.nocode.mba/ai-release-tracker/releases/chronos-3": {
+    "file": "nocodemba-chronos3.txt"
+  },
+  "https://pro.thestreet.com/market-commentary/challenger-job-cuts-the-most-for-a-november-since-2022-as-ai-reductions-return": {
+    "file": "thestreet-challenger-nov-2026.txt"
+  },
+  "https://cryptobriefing.com/us-companies-ai-layoffs-november-2026/": {
+    "file": "cryptobriefing-ai-layoffs-nov-2026.txt"
+  },
+  "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/": {
+    "file": "challenger-blog-nov-2026.txt"
+  },
+  "https://finimize.com/content/november-layoff-plans-jumped-and-ai-was-a-big-driver": {
+    "unreadable": "HTTP 202 bot challenge, no article text"
+  },
+  "https://letsdatascience.com/news/us-employers-attribute-20992-november-job-cuts-to-ai-6139bc92": {
+    "unreadable": "HTTP 403 Cloudflare challenge page"
+  },
+  "https://retailtimes.co.uk/ai-takes-christmas-crown-but-human-creativity-dominates-system1-final-christmas-rankings/": {
+    "file": "retailtimes-coke-christmas-crown.txt"
+  },
+  "https://www.bandt.com.au/coke-christmas-and-the-ai-challenge/": {
+    "file": "bandt-coke-ai-challenge.txt"
+  },
+  "https://www.thedrum.com/opinion/coca-cola-wouldn-t-make-a-third-ai-christmas-ad-if-online-backlash-mattered-enough": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://www.marketingweek.com/coca-cola-scores-double-whammy-in-christmas-ad-effectiveness/": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://ai-tldr.dev/releases/andonlabs-make-me-a-million-bench/": {
+    "unreadable": "Cloudflare browser challenge, 403"
+  },
+  "https://fourweekmba.com/ai-agents-ran-15-real-businesses-none-made-a-profit/": {
+    "unreadable": "JavaScript browser check, 403"
+  },
+  "https://tildes.net/~tech/1w16": {
+    "file": "tildes-why-we-built-pion.txt"
+  },
+  "https://andonlabs.com/blog/why-we-built-pion": {
+    "file": "andonlabs-why-we-built-pion.txt"
+  },
+  "https://www2.census.gov/ces/wp/2026/CES-WP-26-27.pdf": {
+    "file": "census-ces-wp-26-27-pdf.txt"
+  },
+  "https://cryptobriefing.com/implan-ai-entry-level-job-losses-gdp": {
+    "unreadable": "HTTP 403 to direct fetch"
+  },
+  "https://aiweekly.co/alerts/implan-ties-ai-exposed-hiring-pullback-to-11b-annual-gdp-hit": {
+    "file": "aiweekly-implan-11b-gdp.txt"
+  },
+  "https://www.aichatdaily.com/ai-careers/implan-says-missing-entry-level-ai-exposed-jobs-cost-us": {
+    "file": "aichatdaily-implan-entry-level-cost.txt"
+  },
+  "https://cloud.google.com/vertex-ai/generative-ai/pricing": {
+    "file": "vertex-ai-pricing.txt"
+  },
+  "https://openai.com/index/how-much-water-and-electricity-does-ai-use/": {
+    "file": "openai-water-electricity.txt"
+  },
+  "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf": {
+    "file": "openai-inference-water-report.txt"
+  },
+  "https://cdn.openai.com/pdf/community-compact.pdf": {
+    "file": "openai-community-compact.txt"
+  },
+  "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference": {
+    "file": "google-cloud-inference-impact.txt"
+  },
+  "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned": {
+    "file": "ey-press-release.txt"
+  },
+  "https://www.theregister.com/a/5315621": {
+    "file": "ey-register.txt"
+  },
+  "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey": {
+    "file": "ey-survey-report.txt"
+  },
+  "https://interoperable-context.org/letter": {
+    "file": "icontext-letter.txt"
+  },
+  "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html": {
+    "file": "icontext-cio.txt"
+  },
+  "https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents/": {
+    "file": "icontext-unite.txt"
+  },
+  "https://officechai.com/ai/openai-microsoft-nvidia-notion-call-for-interoperable-context-across-ai-agents/": {
+    "unreadable": "HTTP 403 Forbidden on both the bare and www host"
+  },
+  "https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand": {
+    "file": "icontext-implicator.txt"
+  },
+  "https://www.zdnet.com/innovation/ai-implementation-ukg-workplace-intelligence-survey-gen-z/": {
+    "file": "ukg-zdnet.txt"
+  },
+  "https://newsweek.com/gen-z-workers-are-ready-to-quit-over-ai-12758168": {
+    "file": "ukg-newsweek.txt"
+  },
+  "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300": {
+    "file": "ukg-hcamag.txt"
+  },
+  "https://www.ukg.com/company/newsroom/ais-productivity-paradox-58-gen-z-frontline-workers-plan-quit-ukg-finds": {
+    "unreadable": "HTTP 403 to curl and WebFetch"
+  },
+  "https://www.ukg.com/sites/default/files/2026-12/AWGR450_FY26_FrontlineGlobalSurvey.pdf": {
+    "unreadable": "HTTP 403 to curl and WebFetch"
+  },
+  "https://www.oecd.org/en/publications/the-impact-of-ai-on-the-workplace-main-findings-from-the-oecd-ai-surveys-of-employers-and-workers_ea0a0fe1-en.html": {
+    "unreadable": "HTTP 403, Cloudflare bot challenge"
+  },
+  "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html": {
+    "unreadable": "HTTP 403, Cloudflare bot challenge"
+  },
+  "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai": {
+    "file": "oecd-emergent.txt"
+  },
+  "https://news.outsourceaccelerator.com/oecd-ai-adopters-add-staff/": {
+    "file": "oecd-outsourceaccelerator.txt"
+  },
+  "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699": {
+    "file": "oecd-peoplematters.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135801/tm2631533d6_ex99-1.htm": {
+    "file": "modexus-sec-ex99-1.txt"
+  },
+  "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/": {
+    "file": "modexus-dcd.txt"
+  },
+  "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html": {
+    "file": "modexus-networkworld.txt"
+  },
+  "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling": {
+    "file": "modexus-dcfrontier.txt"
+  },
+  "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine": {
+    "file": "modexus-wpr.txt"
+  },
+  "https://analyticsindiamag.com/ai-news/cognition-raises-3-bn-at-78-bn-valuation-as-revenue-run-rate-crosses-14-bn": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://www.govconwire.com/articles/cognition-3b-funding-78b-valuation": {
+    "unreadable": "HTTP 403 Forbidden"
+  },
+  "https://cognition.ai/blog": {
+    "file": "cognition-blog-index.txt"
+  },
+  "https://cognition.com/blog/cognition-at-78b": {
+    "file": "cognition-at-78b.txt"
+  },
+  "https://cognition.com/blog/1b-run-rate": {
+    "file": "cognition-1b-run-rate.txt"
+  },
+  "https://techcrunch.com/?p=3161658": {
+    "unreadable": "403 to direct fetch; fetch tool gave only a summary of a September 2026 article, no verbatim text"
+  },
+  "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/": {
+    "file": "drtulu-decoder.txt"
+  },
+  "https://github.com/allenai/dr-tulu2": {
+    "file": "drtulu-github.txt"
+  },
+  "https://arxiv.org/abs/2612.02821": {
+    "file": "drtulu-arxiv-abs.txt"
+  },
+  "https://arxiv.org/html/2612.02821": {
+    "file": "drtulu-arxiv-html.txt"
+  },
+  "https://letsdatascience.com/news/ai2-releases-dr-tulu-2-open-4b-deep-research-agent-4b8632cd": {
+    "unreadable": "403 Cloudflare challenge; fetch tool gave only a summary"
+  },
+  "https://completeaitraining.com/news/ai2-builds-a-fake-internet-for-under-20-to-train-research/": {
+    "file": "drtulu-completeaitraining.txt"
+  },
+  "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/": {
+    "unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"
+  },
+  "https://unite.ai/instinct-adds-doordash-ordering-to-its-personal-ai-agent": {
+    "file": "instinct-unite.txt"
+  },
+  "https://emergent.sh/news/instinct-doordash-launch-agent-led-deliveries": {
+    "file": "instinct-emergent.txt"
+  },
+  "https://www.businessinsider.jp/article/2611-doordash-sees-limited-ai-orders-but-explores-new-tools": {
+    "file": "instinct-bijp.txt"
+  },
+  "https://letsdatascience.com/news/instinct-partners-with-doordash-for-text-based-agent-orders-470b00cb": {
+    "unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"
+  },
+  "https://finviz.com/news/428265/hut-8-signs-18-year-72-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its-first-in-house-ai-data-center-build-out": {
+    "file": "hut8-finviz-release.txt"
+  },
+  "https://www.theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243": {
+    "unreadable": "403 to direct fetch; fetch tool returned only a summary"
+  },
+  "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit": {
+    "file": "hut8-bisnow.txt"
+  },
+  "https://www.proactiveinvestors.com/companies/news/1102748/hut-8-shares-jump-13-on-7-2-billion-ai-infrastructure-deal-1102748.html": {
+    "file": "hut8-proactive.txt"
+  },
+  "https://forklog.com/en/news/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space": {
+    "file": "hut8-forklog.txt"
+  },
+  "https://www.abtc.com/news-and-insights/460-million-transaction-announcement": {
+    "file": "hut8-abtc-release.txt"
+  }
+}

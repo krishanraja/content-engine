@@ -1,0 +1,103 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did US employers cite AI for 20,992 of November's 75,321 announced job cuts, up from 1,265 in October?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the AI-cited count jump more than sixteenfold in one month?",
+      "answer": "A small number of large announcements from outside tech, mainly consumer products makers and insurers such as Procter & Gamble and Allstate, were tied to automation and AI. Tech itself announced fewer cuts than a year earlier.",
+      "evidence": [
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Procter & Gamble’s and Allstate’s announcements are both reportedly tied to automation and AI."
+        },
+        {
+          "url": "https://pro.thestreet.com/market-commentary/challenger-job-cuts-the-most-for-a-november-since-2022-as-ai-reductions-return",
+          "domain": "pro.thestreet.com",
+          "date": "2026-12-03",
+          "quote": "The monthly swings come from a handful of large announcements; on a year-to-date basis AI has stayed between about 20% and 24% of all cuts since June"
+        },
+        {
+          "url": "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171",
+          "domain": "hcamag.com",
+          "date": "2026-12-07",
+          "quote": "That changed in November, when consumer product makers and insurers began tying cuts to automation in large enough numbers to push AI job cuts to their highest monthly level since May."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The jump is a monthly swing, not a change in the year's pattern: TheStreet notes the year-to-date AI share has stayed between about 20% and 24% since June, and October's 1,265 was the year's lowest month. Market/Economic Conditions still led November with 25,107 cuts (33%)."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did a consumer goods maker and an insurer tie their cuts to AI?",
+      "answer": "Challenger says they are tying AI and automation to long-term plans for how the work gets done; Procter & Gamble's plan is to shrink its product-supply workforce by 20% to 30% by 2030. The companies' own announcements were not among the pages read, and Challenger says the link is reported.",
+      "evidence": [
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "These are consumer products makers and insurers, not just technology companies, and they are tying AI and automation to long-term plans for how the work gets done,” said Challenger."
+        },
+        {
+          "url": "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171",
+          "domain": "hcamag.com",
+          "date": "2026-12-07",
+          "quote": "Cincinnati-based Procter & Gamble has said it plans to shrink its product supply workforce by 20% to 30% by 2030 and named AI among the reasons."
+        },
+        {
+          "url": "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171",
+          "domain": "hcamag.com",
+          "date": "2026-12-07",
+          "quote": "Northbrook, Illinois-based Allstate cited AI as a factor in its reductions."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Challenger itself words the link as \"reportedly tied to automation and AI\", and HRD America says Allstate cited AI \"as a factor\", not the sole cause. Neither company's own announcement was cited with a link by any source read, so what each company said, and how much weight it gave AI, is not shown."
+      },
+      "mechanism_type": "multi-year workforce plan",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does a company naming AI put those cuts in the AI column?",
+      "answer": "Challenger tallies the reason an employer cites when it announces cuts. If the employer names AI, the cuts go in the AI column. HRD America adds that these are stated reasons, not verified causes, and that announced cuts do not always become actual job losses.",
+      "evidence": [
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+        },
+        {
+          "url": "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171",
+          "domain": "hcamag.com",
+          "date": "2026-12-07",
+          "quote": "Challenger counts the reasons employers give for cuts, not verified causes"
+        },
+        {
+          "url": "https://pro.thestreet.com/market-commentary/challenger-job-cuts-the-most-for-a-november-since-2022-as-ai-reductions-return",
+          "domain": "pro.thestreet.com",
+          "date": "2026-12-03",
+          "quote": "this time the companies citing it were consumer products makers and insurers rather than tech"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Challenger's own reason table keeps AI apart from \"Technological Update (automation)\" (1,353 in November) and \"Technological Update (possibly AI)\" (12), so its count does separate an explicit AI reason from vaguer ones. Andy Challenger also names reorganising around automation and AI as one of two things behind the rise. Searched: the three source pages and Challenger's November report PDF."
+      },
+      "mechanism_type": "counting rule (stated reasons, not verified causes)",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "November's AI figure rose because a few large non-tech employers, chiefly a consumer goods maker and an insurer, named AI and automation when announcing multi-year cuts, and Challenger counts the reason an employer cites. The sources show what employers said, not how many jobs AI actually took over, and why an employer chooses to name AI is a question of motive none of them answers.",
+    "open_question": "When Procter & Gamble and Allstate put AI in their cut announcements, how much of the work being removed is actually being done by software, and how much would have gone anyway?"
+  }
+}

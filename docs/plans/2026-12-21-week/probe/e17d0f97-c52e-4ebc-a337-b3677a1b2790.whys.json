@@ -1,0 +1,81 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Google give its new Workspace agents, the team minis, their own accounts and email addresses?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does a team mini get its own Workspace account instead of working as the person who made it?",
+      "answer": "Google says an agent that can read your private mail and also message anyone could leak data. So it split agents in two: personal ones that act as you, and team minis with their own account that start with no access and see only what people share with them.",
+      "evidence": [
+        {"url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "domain": "workspace.google.com", "date": "2026-12-09", "quote": "Bringing autonomous agents into an organization raises an immediate security question: If an agent can see all of your private emails and unread drafts, and also message anyone inside or outside your company, how do you prevent an accidental data leak?"},
+        {"url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "domain": "workspace.google.com", "date": "2026-12-09", "quote": "A new team mini always starts with zero access to your private data."},
+        {"url": "https://support.google.com/workspace-studio/answer/18991145?hl=en", "domain": "support.google.com", "date": null, "quote": "To protect your privacy, team minis have no automatic access to your personal emails, chats, Drive files or Voice content"},
+        {"url": "https://www.thedeepview.com/articles/google-takes-the-persistent-agent-race-to-work", "domain": "thedeepview.com", "date": "2026-12-08", "quote": "They also learn from team feedback and shared skills, get their own corporate identity and dedicated email address, Drive and Calendar."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The stated reason comes only from Google's own pages (two Google sites); The Deep View reports the separate identity but gives no reason for it. The support page also says a user's own opt-out does not limit a team mini: \"their personal preference doesn't turn off or restrict a team mini's ability to process data or perform tasks in shared workspaces.\""},
+      "mechanism_type": "data boundary (account-level access separation)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does a separate identity matter once the agent is working?",
+      "answer": "Rules are checked against the agent's verified identity before anything reaches the model, and every action it takes is logged under the agent's own name rather than a person's. That makes its work visible and traceable as its own.",
+      "evidence": [
+        {"url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "domain": "workspace.google.com", "date": "2026-12-09", "quote": "Because every agent carries a verified identity, IT-defined access, collaboration, and grounding policies are enforced before context reaches the model, and external tool traffic routes through an agent gateway for inspection and auditing."},
+        {"url": "https://support.google.com/workspace-studio/answer/18991145?hl=en", "domain": "support.google.com", "date": null, "quote": "Actions are attributed directly to the mini's standalone account and avatar."},
+        {"url": "https://thenextweb.com/news/gemini-agent-workspace-identity-europe", "domain": "thenextweb.com", "date": "2026-10-08", "quote": "Every action is written to an audit trail attributed to the agent, not a person."},
+        {"url": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026", "domain": "cloud.google.com", "date": "2026-10-08", "quote": "Every agent gets its own identity, cryptographically attested and governed like an employee, with least-privilege permissions."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The Next Web article and the Google Cloud keynote it cites are dated 8 October 2026 and describe the Gemini agent announced at Gemini at Work, two months before the 9 December Workspace launch; they describe the same identity design but not this launch. The governance whitepaper (goo.gle/gemini-agent-governance) was a PDF that could not be read here."},
+      "mechanism_type": "identity-based policy enforcement and audit attribution",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Google put governance at the centre of the launch?",
+      "answer": "Google's own pages present governance as the thing that decides whether companies adopt agents at all. The Next Web adds that companies already struggle to count the agents they run, and that the UK regulator was asking who answers for them.",
+      "evidence": [
+        {"url": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026", "domain": "cloud.google.com", "date": "2026-10-08", "quote": "Two factors determine whether an enterprise agent program succeeds or stalls: whether you can govern it, and whether you can afford it."},
+        {"url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "domain": "workspace.google.com", "date": "2026-12-09", "quote": "For enterprise IT leaders, bringing the Gemini agent to Workspace removes a major hurdle to adopting AI."},
+        {"url": "https://thenextweb.com/news/gemini-agent-workspace-identity-europe", "domain": "thenextweb.com", "date": "2026-10-08", "quote": "Companies already cannot count the agents they have."},
+        {"url": "https://thenextweb.com/news/gemini-agent-workspace-identity-europe", "domain": "thenextweb.com", "date": "2026-10-08", "quote": "Britain’s regulator was asking who answers for them that morning."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Google's same keynote names cost as the other deciding factor (\"whether you can afford it\"), and The Deep View frames the launch mainly as distribution: \"many would rather use or buy AI tools that are already packaged in with the services they already work in.\" The link from the regulator's questions to Google's design is The Next Web's framing; Google's pages do not mention the regulator."},
+      "mechanism_type": "enterprise adoption condition",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is a person still in the chain if the agent has its own identity?",
+      "answer": "Each mini has a designated manager set in the admin console, and outward or sensitive actions pause on an approval card that a human must click. Even a scheduled routine cannot send something sensitive without the agent manager's approval.",
+      "evidence": [
+        {"url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace", "domain": "workspace.google.com", "date": "2026-12-09", "quote": "IT and security teams get a simplified control plane to govern Gemini across interfaces, manage minis and their designated managers, enforce access and compliance policies, and monitor usage and spending across the organization."},
+        {"url": "https://support.google.com/workspace-studio/answer/18991145?hl=en", "domain": "support.google.com", "date": null, "quote": "Keep in mind: Sensitive actions started by an automated routine still require human approval from the agent manager."},
+        {"url": "https://support.google.com/workspace-studio/answer/18991145?hl=en", "domain": "support.google.com", "date": null, "quote": "Typing \"yes\", \"no\", or  \"go ahead\" in the chat conversation never approves an action."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Both sources are Google's own; no independent source read here describes the manager role. The support page offers an \"Allow always\" option on approval cards, so a human may approve once for many later actions. Team minis are marked \"Coming soon\" on the support page and \"in preview\" on the blog, so these controls are described, not yet shown in use."},
+      "mechanism_type": "approval rule (human-in-the-loop gate and named agent manager)",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why, or how, is an agent's identity and access taken away when its role ends?",
+      "answer": "Nothing read here answers it. Google's pages describe how access is granted, shared and supervised, and The Next Web points out that the announcement does not say how any of it is removed.",
+      "evidence": [
+        {"url": "https://thenextweb.com/news/gemini-agent-workspace-identity-europe", "domain": "thenextweb.com", "date": "2026-10-08", "quote": "It explains at length how an administrator grants an agent its permissions, maps its identity through OAuth into external systems and caps its spending. It does not say how you take any of it away."}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found; searched the four given sources and the Google Cloud keynote they cite for revoking, removing, offboarding or deleting an agent. The governance whitepaper could not be read."},
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Google gave team minis their own accounts so that an agent's access is limited to what people share with it, its actions are logged under its own name, and policies attach to a verified identity. Google presents this governance as the condition for companies adopting agents, keeps a named human manager and approval cards in the chain, and says nothing in these sources about how an agent's account and access are taken away.",
+    "open_question": "If an agent is onboarded like a new hire, with its own inbox, calendar and directory entry, what happens to everything it holds when the job it was made for ends?"
+  }
+}

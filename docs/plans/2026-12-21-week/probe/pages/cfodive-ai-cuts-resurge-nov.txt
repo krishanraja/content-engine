@@ -1,0 +1,24 @@
+Source: https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/
+Fetched 2026-12-13 with WebFetch. The fetch tool declined to return the page verbatim and returned the following summary with short quotes; it is saved exactly as returned. Text inside quotation marks is quoted from the page; the rest is the fetch tool's wording.
+
+**Headline:** AI-related job cuts resurge in November
+**Byline:** Alexei Alexis, Reporter
+**Published:** Dec. 3, 2026
+**Outlet:** CFO Dive
+
+**Key points from the November 2026 Challenger, Gray & Christmas report:**
+
+- **November AI-attributed cuts:** Employers announced 20,992 AI-linked job cuts, more than 16 times October's total and the highest monthly figure since May.
+- **Overall cuts:** U.S. employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. AI accounted for 28% of the tally.
+- **Year to date:** From January through November, AI-attributed cuts totaled 142,393, about 21% of all cuts and a 160% increase over the same period in 2025.
+- **Leading reason:** Market and economic conditions remained the top stated reason, at 25,107 cuts (33%).
+- **Methodology:** Challenger counts AI as a reason whenever companies mention it. As the firm put it, "There may be other reasons at play, but if it's mentioned, we count it as AI."
+- **Sector shift:** Challenger noted that November's AI-attributed cuts came primarily from outside tech, whereas earlier cuts were mostly tech companies.
+- Challenger said of the November increase: "November broke a run of quiet months."
+
+**Counterpoints in the article:**
+
+- An OECD study found that 11% of employers adopting AI reported reducing headcount over the prior year, and only 9% of those said AI played a major role.
+- Stanford researchers found little evidence that AI is causing significant economy-wide job losses, though it may be contributing to a difficult market for recent graduates.
+
+**Primary source cited:** https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf

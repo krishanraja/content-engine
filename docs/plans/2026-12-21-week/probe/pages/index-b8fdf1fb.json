@@ -1,0 +1,17 @@
+{
+  "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/": {
+    "unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"
+  },
+  "https://unite.ai/instinct-adds-doordash-ordering-to-its-personal-ai-agent": {
+    "file": "instinct-unite.txt"
+  },
+  "https://emergent.sh/news/instinct-doordash-launch-agent-led-deliveries": {
+    "file": "instinct-emergent.txt"
+  },
+  "https://www.businessinsider.jp/article/2611-doordash-sees-limited-ai-orders-but-explores-new-tools": {
+    "file": "instinct-bijp.txt"
+  },
+  "https://letsdatascience.com/news/instinct-partners-with-doordash-for-text-based-agent-orders-470b00cb": {
+    "unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"
+  }
+}

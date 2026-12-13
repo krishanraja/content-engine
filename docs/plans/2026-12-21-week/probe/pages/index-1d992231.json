@@ -1,0 +1,7 @@
+{
+  "https://interoperable-context.org/letter": {"file": "icontext-letter.txt"},
+  "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html": {"file": "icontext-cio.txt"},
+  "https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents/": {"file": "icontext-unite.txt"},
+  "https://officechai.com/ai/openai-microsoft-nvidia-notion-call-for-interoperable-context-across-ai-agents/": {"unreadable": "HTTP 403 Forbidden on both the bare and www host"},
+  "https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand": {"file": "icontext-implicator.txt"}
+}

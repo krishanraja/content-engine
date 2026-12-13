@@ -1,0 +1,280 @@
+Adobe Q4 FY2026: Record $6.87 Billion Quarter, and a 3% ARR
+Skip to content
+/
+◆
+Tech Earnings
+Reports
+IPOs
+Calendar
+Methodology
+Reports
+IPOs
+Calendar
+Methodology
+Tech Earnings
+/
+Adobe
+/
+Q4 FY2026
+Adobe
+(
+ADBE
+) ·
+Q4 FY2026
+·
+reported
+December 9, 2026
+Adobe Q4 FY2026: Record $6.87 Billion Quarter, and a 3% ARR Target for FY2027
+Revenue grew 11% and FY2026 ARR reached $28.10 billion, up 9.5%. For FY2027 Adobe targets ending ARR growth of about 3% and flat Creativity subscription revenue, in a 53-week year.
+Quarter ended
+November 27, 2026
+.
+Adobe
+'s
+fiscal year ends in late November
+. By
+Deepak Gupta
+.
+Key numbers,
+Adobe
+Q4 FY2026
+Q4 revenue was a record $6.87 billion, up 11%, above the $6.80 billion to $6.85 billion Adobe had targeted.
+[
+1
+]
+Total Adobe ARR ended FY2026 at $28.10 billion, up 9.5%. For FY2027, Adobe expects ending ARR to grow approximately 3%.
+[
+1
+]
+FY2027 revenue target: $27.90 billion to $28.10 billion, in a 53-week year whose extra week Adobe expects to add about $520 million.
+[
+1
+]
+Q4 subscription revenue by the new segments: Creativity $3.01 billion, up 6%; Productivity $1.95 billion, up 14%; CXO $1.69 billion, up 20%.
+[
+1
+]
+FY2026 AI-first revenue more than tripled year over year to over $450 million.
+[
+1
+]
+Cite as: Deepak Gupta, “
+Adobe Q4 FY2026: Record $6.87 Billion Quarter, and a 3% ARR Target for FY2027
+”, guptadeepak.com,
+December 2026
+.
+https://guptadeepak.com/earnings/adobe-q4-fy2026/
+The figures
+Metric (
+Q4 FY2026
+)
+Value
+Year earlier
+YoY
+Source
+Total revenue
+The company states 11% growth, 10% in constant currency. Full-year FY2026 revenue was $26.64 billion, up 12%.
+$6.87B
+$6.19B
++10.8%
+[
+1
+]
+SEC filing
+Total Adobe ARR, end of FY2026
+Up 9.5% year over year, as stated by the company. The release does not say how much of it is Semrush.
+$28.10B
+n/a
+n/a
+[
+1
+]
+SEC filing
+GAAP operating income
+Non-GAAP operating income was $3,046 million, up from $2,824 million. Includes $44 million of restructuring and other related charges.
+$2.42B
+$2.26B
++6.9%
+[
+1
+]
+SEC filing
+GAAP net income
+The provision for income taxes rose from $408 million to $511 million.
+$1.87B
+$1.86B
++0.5%
+[
+1
+]
+SEC filing
+GAAP diluted EPS
+Non-GAAP diluted EPS was $6.38. Diluted shares fell from 417 million to 388 million.
+$4.80
+$4.45
++7.9%
+[
+1
+]
+SEC filing
+Remaining performance obligations
+The release states that 66% is current RPO.
+$23.36B
+n/a
+n/a
+[
+1
+]
+SEC filing
+Purchases of property and equipment
+$50M
+$34M
++47.1%
+[
+1
+]
+SEC filing
+Revenue target, Q1 FY2027
+Midpoint of $7.30 billion to $7.35 billion. Q1 has a 14th week, which Adobe expects to add about $520 million. FY2027 target: $27.90 billion to $28.10 billion.
+$7.33B
+n/a
+n/a
+[
+1
+]
+SEC filing
+Year earlier is the same quarter a year before. YoY is computed from the two figures and checked on every build.
+Analysis
+This section is Deepak Gupta's analysis. The figures above are the company's own.
+What the numbers say
+Adobe reported revenue of $6.87 billion for the quarter ended November 27, 2026, up 11% from a year earlier and above its own target of $6.80 billion to $6.85 billion. Full-year revenue was $26.64 billion, up 12%. Total Adobe ARR ended the year at $28.10 billion, up 9.5%. The release says Adobe exceeded its "FY26 revenue and EPS targets". It does not mention ARR against target. Adobe had targeted 10.2% ARR growth for FY2026 since December 2025 and kept that target after adding Semrush, so 9.5% is below it.
+The release also changes how Adobe reports. From FY2027, subscription revenue is split into Creativity, Productivity and CXO (Customer Experience Orchestration). The Q4 figures show why the split matters. Creativity, $3.01 billion, grew 6%. Productivity, $1.95 billion, grew 14%. CXO, $1.69 billion, grew 20%. The creative business that defines Adobe's public identity is now its slowest-growing segment. The release does not say how much of CXO's growth comes from Semrush, which closed in April.
+GAAP operating income was $2.42 billion, up 7%, and GAAP net income was flat at $1.87 billion as the tax provision rose. The quarter carried $44 million of "restructuring and other related charges", a line that was empty a year earlier. Adobe spent $2.02 billion on buybacks in the quarter, and diluted shares fell from 417 million to 388 million.
+The FY2027 targets are the news. Revenue of $27.90 billion to $28.10 billion, ending ARR growth of "approximately 3%", Creativity subscription revenue "relatively flat", Productivity up high single digits and CXO up low double digits. FY2027 has 53 weeks, and Adobe expects the extra week to add about $520 million. By my arithmetic, without that week the revenue midpoint is about 3% above FY2026.
+The AI capex read
+Adobe is not a capex story: purchases of property and equipment were $50 million in the quarter. Its AI figure is revenue. The release says FY2026 "AI-first revenue more than triples year over year to over $450 million", and defines it as "subscription, credit plan and enterprise license revenue from AI-native Adobe offerings". $450 million would be 1.7% of FY2026 revenue; the release gives no exact figure. It is also a different measure from the AI-first ARR figure of over $500 million Adobe gave in June, so the two cannot be compared directly.
+Interim CFO Steve Day said Adobe will "invest behind our highest-priority AI and growth initiatives" in FY2027 while targeting about $11 billion in operating cash flow, up from $10.45 billion in FY2026.
+What it means for security and identity
+The direct link is thin: Adobe sells creative, document and marketing software, not security. The indirect link is the CXO business, which grows fastest and runs on customer data. CXO is where Adobe sells customer profiles, journeys and agentic marketing to enterprises. Its growth makes Adobe a larger processor of first-party customer data, and the release lists "security incidents" and laws "related to information security and privacy" among its stated risks. Buyers adding agentic marketing features should ask what customer data those agents can reach and how their access is logged.
+What to watch next quarter
+Q1 FY2027 revenue against target:
+$7.30 billion to $7.35 billion, including the extra week.
+ARR:
+whether Adobe reports quarterly progress toward the 3% target, and whether it ever separates Semrush.
+Creativity:
+whether the "relatively flat" target holds or slips.
+Restructuring:
+whether the $44 million charge grows into a disclosed plan.
+CFO:
+the release still names Steve Day as interim CFO.
+AI-first revenue:
+whether Adobe reports it quarterly, on a fixed definition.
+Sources
+[
+1
+]
+SEC filing
+Adobe Q4 and FY2026 results release (Form 8-K, Exhibit 99.1)
+[
+2
+]
+Company page
+Adobe investor relations
+Investor relations:
+www.adobe.com/investor-relations.html
+. SEC CIK
+0000796343
+.
+How figures are sourced
+.
+Adobe
+across guptadeepak.com
+Tech Earnings
+Adobe earnings, quarter by quarter
+Breach Atlas
+Adobe customer data and source code breach, 2013
+Blog
+Why Adobe is down, and what its new CEO has to change
+Blog
+Adobe's BPO breach, 2026
+Blog
+Adobe's $1.9 billion acquisition, analysed
+For information only. Not investment advice: nothing on Tech Earnings is a recommendation to buy, sell or hold any security, or an offer to do so.
+Full disclaimer
+.
+Tech Earnings
+Big Tech and security earnings, read for AI spending, cloud and identity, figures sourced to the filing.
+Written by
+Deepak Gupta
+Tech Earnings
+Nvidia
+Alphabet
+Palo Alto Networks
+CrowdStrike
+Okta
+Salesforce
+Snowflake
+Zscaler
+Broadcom
+Adobe
+Anthropic
+Tech IPO Tracker
+Cybersecurity IPOs
+Earnings calendar
+Methodology
+Disclaimer
+From Deepak
+About
+My journey
+Publications
+Newsletter
+Contact
+Send a tip
+Get the newsletter
+New writing on identity, AI security, and building software, delivered when it ships. No tracking pixels, no funnels, unsubscribe with one click.
+Tell us what you read most (optional)
+Identity & CIAM
+AI Security & Agents
+GEO & AI Search
+Scams & Cybersecurity
+Founders & Growth
+Subscribe
+Across guptadeepak.com
+guptadeepak.com
+→
+Identity & security
+CIAM Compass
+GRC Compass
+The Identity Map
+Tech Fines
+The CISO Desk
+Hash Lab
+Agent Security Map
+The Scam Atlas
+Recon Atlas
+Outage Atlas
+Breach Atlas
+Locked Out
+AI, search & tools
+GEO Compass
+Guides
+Research
+Tools
+AI Models
+Founders & reading
+E-Books
+Books
+Podcasts
+Tech Graveyard
+Future Tech
+Technology Rewired
+Startup Offers
+GTM Map
+Web Stories
+©
+2026
+Deepak Gupta
+.
+RSS feed
+News feed
+guptadeepak.com

@@ -1,0 +1,140 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Anthropic's S-1 record cloud marketplace sales at the full price the customer pays?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Anthropic book cloud marketplace sales at the full price rather than its share after the cloud's cut?",
+      "answer": "The filing says Anthropic is the principal in these sales: it holds the contract with the customer, is responsible for providing the service and sets the price. The cloud providers act as collection agents and never take control of the service, so Anthropic records the whole amount as revenue.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+          "domain": "sec.gov",
+          "date": "2026-11-10",
+          "quote": "In these arrangements, the Company is the principal and recognizes revenue on a gross basis because the Company has a direct contractual relationship with customers, is primarily responsible for providing the intelligence service to customers, and establishes pricing."
+        },
+        {
+          "url": "https://www.business-standard.com/world-news/anthropic-ipo-prospectus-lays-bare-deep-dependence-on-big-tech-partners-126093000297_1.html",
+          "domain": "business-standard.com",
+          "date": "2026-09-30",
+          "quote": "Anthropic books the full value of marketplace contracts - sales agreements where customers buy access to Claude through a cloud provider's marketplace - as revenue because it sets prices and delivers the service, while recording the platforms' cut as a marketing cost."
+        },
+        {
+          "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+          "domain": "a16z.news",
+          "date": "2026-12-09",
+          "quote": "We now have a public example of this in Anthropic’s S-1 (page F-21, their revenue recognition policy), and it states that Anthropic records sales made through cloud marketplaces as the full price the customer pays."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Business Standard, citing Reuters: \"OpenAI has told investors and employees this approach inflates Anthropic's reported revenue by billions of dollars, Reuters reported in June.\" Anthropic's answer in the same piece is that it is the principal."
+      },
+      "mechanism_type": "the rule (ASC 606 principal or agent)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does being the principal mean the full price counts as revenue?",
+      "answer": "Under ASC 606 the test is who controls the service before it reaches the customer. The one in control is the principal and records the gross amount; a go-between is an agent and records only its fee. a16z says a marketplace sale on your terms at your price is booked at full price, the fee an expense.",
+      "evidence": [
+        {
+          "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+          "domain": "a16z.news",
+          "date": "2026-12-09",
+          "quote": "Accountants have been asking whether a company is the principal in a sale (and records the gross amount) or an agent (and records only its fee) since the dot-com era, and current guidance is codified in ASC 606. The test is whether you control the product or service before it reaches the customer."
+        },
+        {
+          "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+          "domain": "a16z.news",
+          "date": "2026-12-09",
+          "quote": "The buyer finds you there, signs your terms, and pays the price you set. The marketplace bills them and keeps a fee. In this setup, you record the full price as your revenue, and the marketplace fee is your expense. This treatment long predates AI."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+          "domain": "sec.gov",
+          "date": "2026-11-10",
+          "quote": "The CSPs in these arrangements do not obtain control of the Company’s intelligence service at any point prior to transfer to the customer."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "a16z describes the other side of the same test: where a reseller buys the product, marks it up and signs its own deal, \"the reseller is most likely your customer and your revenue is what the reseller pays you, not what the end user pays you.\" The S-1 says the clouds are collection agents, not resellers; nothing read tests that claim against the actual contracts."
+      },
+      "mechanism_type": "the rule (control test under ASC 606)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does this choice move Anthropic's reported revenue by so much?",
+      "answer": "Because a large share of its sales go through the clouds: 47% of 2025 revenue and 44% in the nine months to September 2026. The clouds collect the money and pass it on net of their fees, and Anthropic records those fees as an expense in sales, marketing and partnerships rather than taking them off revenue.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+          "domain": "sec.gov",
+          "date": "2026-11-10",
+          "quote": "During the years ended December 31, 2023, 2024, and 2025 and the nine months ended September 30, 2026, revenue generated from sales to customers through CSP marketplaces represented approximately 11% , 32% , 47% , and 44% , respectively, of total revenue."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+          "domain": "sec.gov",
+          "date": "2026-11-10",
+          "quote": "These platforms bill end customers, collect payments on our behalf, and remit such amounts to us, net of applicable platform and other fees."
+        },
+        {
+          "url": "https://www.business-standard.com/world-news/anthropic-ipo-prospectus-lays-bare-deep-dependence-on-big-tech-partners-126093000297_1.html",
+          "domain": "business-standard.com",
+          "date": "2026-09-30",
+          "quote": "The company paid roughly $351 million back to the platforms in distribution fees, according to a Reuters analysis, suggesting the cloud providers collected some 16 cents for every dollar of those sales. Anthropic reports channel partner fees within ‌the \"sales, marketing, and partnerships\" operating expense line item on its financial statements."
+        },
+        {
+          "url": "https://futurumgroup.com/insights/frenemies-in-the-cloud-anthropics-ipo-and-its-hyperscaler-reliance/",
+          "domain": "futurumgroup.com",
+          "date": "2026-10-27",
+          "quote": "AWS and Google also sit on the demand side, with Reuters reporting that 47% of Anthropic’s 2025 revenue flowed through their cloud marketplaces, up from 11% in 2023"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 16 cents figure is a Reuters analysis, not a number the S-1 states; the S-1 gives no marketplace fee total in the passages read. On the a16z framing, its $10M or $100M example is general to AI companies and is not a figure about Anthropic: \"The right answer to these questions can be a difference between $10M and $100M of annual revenue\"."
+      },
+      "mechanism_type": "the money (collection net of fees, fees booked as expense)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Anthropic keep the customer contract and the price in its own hands when it sells through the clouds?",
+      "answer": "The S-1 says it wants customers able to buy directly or through the clouds, using the clouds' sales reach. Futurum reads the structure as keeping pricing control so Anthropic gains when its compute costs fall. The filing read does not state that motive itself, so the reason beyond reach is an analyst's reading.",
+      "evidence": [
+        {
+          "url": "https://futurumgroup.com/insights/frenemies-in-the-cloud-anthropics-ipo-and-its-hyperscaler-reliance/",
+          "domain": "futurumgroup.com",
+          "date": "2026-10-27",
+          "quote": "Anthropic has structured these relationships with care, contracting directly with customers who buy Claude through Amazon Bedrock or Google Cloud Vertex AI, paying each cloud provider a fee, and keeping control of pricing, so it captures the benefit when its compute costs fall."
+        },
+        {
+          "url": "https://www.business-standard.com/world-news/anthropic-ipo-prospectus-lays-bare-deep-dependence-on-big-tech-partners-126093000297_1.html",
+          "domain": "business-standard.com",
+          "date": "2026-09-30",
+          "quote": "It said that by offering its Claude AI model through Amazon, Google and Microsoft's cloud platforms, it can tap ‌their vast sales networks and reach customers already using their services, accelerating \"market penetration ​at a scale we believe would be difficult for any single organization to directly replicate.\""
+        },
+        {
+          "url": "https://hackernoon.com/anthropics-s-1-shows-%24163b-in-half-year-revenue-a-900percent-nrr-and-an-%24807b-loss-that-mostly-isnt",
+          "domain": "hackernoon.com",
+          "date": "2026-10-26",
+          "quote": "Much of Claude's diffusion was organic, the company says, and it pays fees to AWS, Google Cloud and Azure under a joint go-to-market model where Anthropic keeps the direct customer contract."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Business Standard reports the filing's own warning that the arrangement cuts both ways: \"The cloud providers also gain visibility into Anthropic's pricing and commercial terms, which could influence their decisions on compute allocation and how ​aggressively they sell its products, the filing said.\" No source read says the structure was chosen to lift reported revenue."
+      },
+      "mechanism_type": "the contract (direct customer contract, cloud as billing channel)",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The full-price booking rests on one accounting test, control of the service, and the S-1 answers it by saying Anthropic holds the contract, the duty to serve and the price, with the clouds as collection agents. Because 44% to 47% of revenue runs through those clouds, the same cash would show a smaller top line if the clouds were treated as the customer. OpenAI disputes the treatment; Anthropic says it is the principal. Why Anthropic chose this contract shape is not stated in anything read.",
+    "open_question": "If the clouds bill the customer, collect the cash and keep a fee, what in the contract would have to change for the cloud, and not Anthropic, to count as the one selling Claude?"
+  }
+}

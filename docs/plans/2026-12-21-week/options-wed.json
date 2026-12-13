@@ -1,0 +1,38 @@
+{
+ "week_start": "2026-12-21",
+ "series": "under_the_hood",
+ "options": [
+  {
+   "id": "ea13d485-8455-456d-9e6e-99c852c8880c",
+   "rank": 1,
+   "pitch": "Amazon built Chronos-3 to read plain-English notes about what is coming, such as a bank holiday or a promotion, beside the numbers, and its errors fell by about 30% when it had them: the people who know the business can now tell the model what the numbers alone cannot.",
+   "why_now": "Amazon Science, early December 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "16752e8a-dd10-42d2-848b-7011c4fe4e0a",
+   "rank": 2,
+   "pitch": "A medical device maker cut its sales staff's monthly AI query target from 200 to 100 and their sales rose about 7%, in a study reported by Digital Today on 2 December: counting how often people use AI can make them use it worse.",
+   "why_now": "Digital Today, 2 Dec 2026; HKU CAMO.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "e17d0f97-c52e-4ebc-a337-b3677a1b2790",
+   "rank": 3,
+   "pitch": "Google's new team minis in Workspace get their own accounts, email and calendars, and start with no access to anyone's private data: an AI helper at work is now set up like a new hire, given only the access someone chooses to give it.",
+   "why_now": "Google Workspace blog, 9 Dec 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "941a9ad9-e13e-43b8-84c2-8b61351de85d",
+   "rank": 4,
+   "pitch": "Wildcard: Why did Ai2 train its AI researcher on a fake internet that cost $17.52? Ai2 trained its research agent DR Tulu 2 on a homemade copy of the web that cost $17.52 to build, where live search for the same training would have cost about $4,548, and the cheap practice internet made a more persistent researcher.",
+   "why_now": "Ai2 paper on arXiv, 1 Dec 2026; The Decoder, 6 Dec 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

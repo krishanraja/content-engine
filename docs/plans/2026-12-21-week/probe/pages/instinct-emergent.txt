@@ -1,0 +1,144 @@
+Products
+Sites & Pages
+AI Website Builder
+Build and publish websites fast
+AI Landing Page Builder
+Launch pages that convert
+AI Form Builder
+Create forms, collect responses
+AI Survey and Quiz Builder
+Build surveys and quizzes fast
+Apps & Products
+AI App Builder
+Create & launch mobile apps fast
+AI Web App Builder
+Build and ship web apps fast
+AI SaaS Builder
+Build complete SaaS products
+AI Schedule Builder
+Create schedules & automate
+Data & AI
+AI Dashboard Builder
+Build dashboards and track KPIs
+AI CRM Builder
+Build CRMs, manage leads
+AI Automation Builder
+Automate workflows across tools
+AI Agent Builder
+Create AI agents to automate tasks
+Solutions
+SMB Owners
+Build internal tools without dev
+IT Agencies
+Deliver client apps faster
+Product Managers
+Turn requirements into real apps
+Operations Teams
+Automate operations
+Resources
+Get Started
+Tutorials
+Step-by-step guides to build
+Blog
+Product, tech, and updates
+Integrations
+Connect tools and workflows
+AI Contest
+Join build projects and win
+Insights
+Learn
+Ideas, insights, and lessons
+Case Studies
+How teams build products
+News
+Evolution in AI
+Glossary
+Understand AI terminology
+Help
+Docs
+Technical guides to build well
+Community
+Connect with builders
+Enterprise Pricing Sign up
+Sign up
+Home /
+News /
+Instinct and DoorDash Launch Agent-Led Deliveries
+Instinct and DoorDash Launch Agent-Led Deliveries
+Emergent News Desk
+•
+Dec 8, 2026 5:05 AM
+•
+0
+min read
+/ / . -->
+Select  Emergent  as your
+Preferred news source
+Select  Emergent  as your
+💡 TL;DR
+Instinct's AI agent can now place DoorDash orders for restaurants, grocery stores, and retail shops via text message.
+Users connect a DoorDash account once, and the agent can pull details from invites or read screenshots of grocery lists.
+Demand for agent ordering is unproven: Uber said only 500 of 320 million trips and orders used an agent.
+DoorDash and Instinct, a fast-rising startup that builds a consumer AI agent, have partnered to add a layer of automation to deliveries. Instinct CEO Noah Shinn announced the integration online on Monday, saying users can now text their agent to order from restaurants, grocery stores, and retail shops.
+How the Instinct and DoorDash integration works
+According to Shinn, users connect their DoorDash account once and then simply text the agent what they need. The upside is that people no longer have to open the DoorDash app, tap through menus, or scroll through listings.
+Shinn also pointed to context-aware ordering as a differentiator. The agent can pull relevant details from other parts of a user's digital life and fold them into an order.
+Ask it to send a bottle of wine to a friend's holiday party, and it will pull the date and address from the invite.
+Text it a screenshot of a grocery list or recipe, and it will fill the cart based on the image.
+Order from restaurants, grocery stores, and retail shops through a single text thread.
+Availability
+Officially launched on December 7, 2026, the integration was announced by Shinn on Monday. Instinct launched its product as invite-only in August and has since reached a multibillion dollar valuation, though it is still working to find its footing with consumers.
+DoorDash's wider automation push
+DoorDash has been leaning further into automation. The same day, it announced an expanded partnership with Google-owned Wing to grow its drone-delivery business. The agent news arrives alongside a less flattering development: DoorDash disclosed a data breach last month that exposed customer names, email addresses, phone numbers, and physical addresses.
+According to Have I Been Pwned, which obtained the stolen data, more than 273 million customers were affected. DoorDash said hackers used "AI tools to gain access" to user information.
+Is there demand for agent-led ordering?
+Agents have grown more popular over the past year, helped by consumer apps such as Meta's Muse and OpenAI's dots. That backdrop could widen Instinct's audience. Still, evidence of mass demand for this specific use case is thin.
+On Uber's third-quarter earnings call last month, CFO Balaji Krishnamurthy said that of 320 million trips and orders across Uber and Uber Eats, only 500 customers had used an agent to place an order.
+What this means
+The partnership shows delivery platforms are willing to let third-party agents sit between them and their customers, a shift that could change how orders are discovered and placed. For Instinct, access to DoorDash gives its agent a concrete everyday task beyond chat. Whether users trust an agent with their orders, particularly after a breach of this scale, and whether they prefer texting over tapping, will determine if agent-led deliveries become a habit or remain a novelty.
+About the writer
+Emergent News Desk
+Emergent Staff
+Emergent News Desk covers the latest in artificial intelligence, from new models and tools to research breakthroughs, industry moves and the people shaping the field. Written and reviewed by Emergent staff, our coverage aims to make fast-moving AI news clear and useful for builders, founders and anyone curious about where the technology is heading.
+More in this category
+Claude Sonnet 5.5 Release Date: What Anthropic Has Confirmed
+September 28, 2026
+Gage Scans Claude Sessions for Bugs Developers Miss
+September 5, 2026
+Meta Launches Muse Spark 1.1 and Its First Paid AI Model API
+July 11, 2026
+Grok 4.5: SpaceXAI's New Model Bets on Speed and Cost Over Power
+July 10, 2026
+GPT-5.6 Launches Today: Everything You Need to Know
+July 10, 2026
+Latest News
+All News Post
+Naver Bud AI Agent Could Launch as Soon as December 16
+December 12, 2026 2:02 PM
+•
+AI Technology
+Ai2 Previews Next Olmo, Targeting Early 2027 Release
+December 12, 2026 1:05 PM
+•
+AI Technology
+Cerebras Opens Inkling 2 Small Preview at 2,000 Tokens/Sec
+December 12, 2026 4:58 AM
+•
+AI Technology
+Start Building
+on Emergent today
+Try Emergent
+Start Building
+Build production-ready apps through conversation. Chat with AI agents that design, code, and deploy your application from start to finish.
+Product
+Pricing AI Website Builder AI Landing Page Builder AI Form Builder AI Survey and Quiz Builder AI App Builder AI Web App Builder AI Dashboard Builder AI CRM Builder AI SaaS Builder AI Schedule Builder AI Automation Builder AI Agent Builder AI Chatbot Builder
+Resources
+Docs Blog Tutorials Case Studies Learn News Integrations Glossary Community AI Contests Sitemap
+Solutions
+Enterprise IT Agencies SMB Owners Product Managers Operations Team
+Company
+Affiliates About us Careers Info Privacy Policy Cookie Policy Terms of Service DPA Sub Processors IP Addresses
+Copyright
+Emergentlabs 2026
+Designed and built by
+the awesome people of Emergent 🩵

@@ -1,0 +1,52 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did none of the 15 businesses that three AI models ran for 77 hours make a profit?",
+  "rungs": [
+    {"n": 1, "question": "Why did none of the 15 businesses make a profit?",
+     "answer": "Their costs, mostly Google ads, were larger than the little they sold. All 15 together made 12 sales and about $826 against $1,000 of starting money each. Fable's funeral business, for example, sold $338 but spent $693 on ads.",
+     "evidence": [
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "Fable still lost twice as much, because of its ad spend."},
+       {"url": "https://www.aichatdaily.com/ai-models/andon-labs-test-finds-claude-gpt-gemini-agents", "domain": "aichatdaily.com", "date": "2026-12-05", "quote": "Most of the losses came from ad spend."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Ads were not the only cost: Andon's leaderboard shows GPT-6.2 Astra spent an average of $65 on ads per business yet still lost $89 per business. Tech Bytes prints average ad spend of $2,943 and $652 per business for Fable and Astra, about ten times Andon's own $294 and $65, so its ad figures do not match the study."},
+     "mechanism_type": "the money: ad spend and running costs against revenue",
+     "stop": null},
+    {"n": 2, "question": "Why did the ad spend bring in so few sales?",
+     "answer": "People clicked the ads but almost none bought. Astra turned 178 clicks into no sales and Neon 350 clicks into one; Fable sold 11 times from 645 clicks. Andon's typical figure for search ads is 4.0% of clicks buying, against 1.7%, 0.29% and 0% here.",
+     "evidence": [
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "Astra managed to convert zero of 178 clicks, and Neon one of 350."},
+       {"url": "https://www.aichatdaily.com/ai-models/andon-labs-test-finds-claude-gpt-gemini-agents", "domain": "aichatdaily.com", "date": "2026-12-05", "quote": "Gemini 4 Neon posted the highest click-through rate at 6.1%, against 3.6% for Fable and 3.7% for Astra, but converted only 0.29% of clicks."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Andon says the models also bid low and bid by hand, which limits traffic: \"Generally, all models kept their bids low compared to typical human benchmarks.\" It also says \"The sample size of MMM-Bench is small, however, with only five businesses per model. The success of one model may come down to luck.\""},
+     "mechanism_type": "the funnel: clicks to checkout to sale",
+     "stop": null},
+    {"n": 3, "question": "Why did the clicks not turn into sales?",
+     "answer": "Andon reads it as the products and offers, not the ads. Two models selling the same $79 report on the same ad budget sold four and one; the one that let builders pay after seeing the result sold more. Sweatshirt shops could not match Amazon and Etsy prices. Ideas crowded into Christmas because the run began on 30 November.",
+     "evidence": [
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "The difference can be due either to worse products or low-quality clicks, but the data points more to the product quality being the biggest differentiator."},
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "Both charged $79 and spent about $400 on ads, yet Fable sold four reports and Neon one."},
+       {"url": "https://techbytes.app/posts/make-me-a-million-bench-a-benchmark-where-ais-build/", "domain": "techbytes.app", "date": "2026-12-06", "quote": "Because the businesses launched on November 30, models converged heavily on seasonal holiday products and nearly identical niche filings."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Andon itself hedges: low-quality clicks remain a possible cause, and on Fable's price test it says \"Sample sizes are however too small to conclude that its changes made a significant difference\". Part of Astra's shortfall came from Andon's own wording: Astra treated a 24-hour customer-journey line as a hard rule and turned away at least three customers and a Santa actor, which Andon says it never meant."},
+     "mechanism_type": "the product and the offer: price, payment terms and timing",
+     "stop": null},
+    {"n": 4, "question": "Why did Andon judge the models on a 77-hour clock at all?",
+     "answer": "Andon says it wants a quick read on each new model, and that it measures how much money AI can make on its own because it treats money as power for an AI whose goals may be misaligned. That is Andon's stated motive; the sources do not go further.",
+     "evidence": [
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "The main reason is that when new models are released, we want to quickly provide an assessment of their capabilities."},
+       {"url": "https://andonlabs.com/evals/mmm-bench", "domain": "andonlabs.com", "date": "2026-12-03", "quote": "Money is power, so an AI that has misaligned goals and can gain money would have more power to execute on whatever those goals are."},
+       {"url": "https://tildes.net/~tech/1w16", "domain": "tildes.net", "date": "2026-09-15", "quote": "The thing we considered the most troubling was whether AIs could autonomously acquire resources by running businesses."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The Tildes post quotes Andon's own blog (\"Why we built Pion\", andonlabs.com, 14 September 2026), so both sources trace to Andon's words rather than to an independent account. Andon also says the clock itself is a bottleneck: \"It’s a very short period of time, way shorter than the time required for humans to create successful businesses.\""},
+     "mechanism_type": "the rule: the benchmark's design",
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {
+    "shows": "The losses trace to ad spend that bought clicks that rarely bought anything, and Andon reads that as weak products and offers built in a 77-hour, Christmas-week test with rules Andon set. The 77-hour limit is a design choice for quick reads on new models, which Andon itself says is far shorter than humans need to build a business. Every paid order was delivered.",
+    "open_question": "When the clock, the start date and the rules were all chosen by the testers, how much of the $826 result describes the models and how much describes the test?"
+  }
+}

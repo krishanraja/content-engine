@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do 58% of Gen Z frontline workers at companies using AI say they plan to quit?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do 58% of Gen Z frontline workers at companies using AI say they plan to quit?",
+      "answer": "Because, by their own account, AI has made their jobs worse. In the same survey 73% of Gen Z frontline respondents said AI made their job harder and 86% said their company uses AI the wrong way. The figure is a stated plan to leave, asked once, not a count of people who left.",
+      "evidence": [
+        {
+          "url": "https://newsweek.com/gen-z-workers-are-ready-to-quit-over-ai-12758168",
+          "domain": "newsweek.com",
+          "date": "2026-12-07",
+          "quote": "Most notably, 58 percent of Gen Z frontline employees at companies using AI said they plan to leave their jobs because AI has made their work experience worse."
+        },
+        {
+          "url": "https://www.zdnet.com/innovation/ai-implementation-ukg-workplace-intelligence-survey-gen-z/",
+          "domain": "zdnet.com",
+          "date": "2026-12-07",
+          "quote": "A significant portion of Gen Z frontline respondents — 86% — reported that their companies are using AI “the wrong way,” while 73% reported that AI complicates their job."
+        },
+        {
+          "url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300",
+          "domain": "hcamag.com",
+          "date": "2026-12-08",
+          "quote": "Across all generations, the figure was 44%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The same survey found 77% of frontline workers said AI had raised their productivity (hcamag.com), and a commentator quoted by Newsweek suggested some may be leaving because they see their jobs being outsourced to AI, not because AI made the work harder. No source reports actual resignations."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why has AI made their jobs harder?",
+      "answer": "Respondents say it adds work: checking or fixing AI output (31%), pressure to work faster or do more (27%) and extra steps added to existing tasks (24%). Among frontline workers answering AI questions, 49% said it increased their workload and burned them out; among Gen Z the share was 63%.",
+      "evidence": [
+        {
+          "url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300",
+          "domain": "hcamag.com",
+          "date": "2026-12-08",
+          "quote": "The most common were checking or fixing AI-generated work (31%), pressure to work faster or do more (27%) and extra steps added to existing tasks (24%)."
+        },
+        {
+          "url": "https://www.zdnet.com/innovation/ai-implementation-ukg-workplace-intelligence-survey-gen-z/",
+          "domain": "zdnet.com",
+          "date": "2026-12-07",
+          "quote": "Surveyed frontline employees reported spending extra time navigating existing workflows with AI, correcting AI’s errors, and struggling to meet service demands."
+        },
+        {
+          "url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300",
+          "domain": "hcamag.com",
+          "date": "2026-12-08",
+          "quote": "Among Gen Z, the share was 63%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The breakdown of how AI made work harder (31%, 27%, 24%) is given for all frontline respondents, not for Gen Z alone; only the workload and burnout share is split out for Gen Z. None found that contradicts the reasons themselves, within the three readable sources."
+      },
+      "mechanism_type": "workload: AI output must be checked and corrected, and output targets rise",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why are the tools rolled out in a way that adds work for the people using them?",
+      "answer": "The sources point to decisions made without frontline input: 59% say their employer never asked how AI affects their work, while 91% of executives at companies using AI said it makes frontline jobs easier. None of the readable sources shows that not asking caused the extra work; that link is the survey authors' reading.",
+      "evidence": [
+        {
+          "url": "https://newsweek.com/gen-z-workers-are-ready-to-quit-over-ai-12758168",
+          "domain": "newsweek.com",
+          "date": "2026-12-07",
+          "quote": "Fifty-nine percent said their employer had never asked them how AI was affecting them, while half said their company had no idea about its impact on their work."
+        },
+        {
+          "url": "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300",
+          "domain": "hcamag.com",
+          "date": "2026-12-08",
+          "quote": "\"Leaders are making AI decisions without asking the frontline, and that blind spot is costing them their most essential workers,\" said Dan Schawbel, managing partner at Workplace Intelligence."
+        },
+        {
+          "url": "https://www.zdnet.com/innovation/ai-implementation-ukg-workplace-intelligence-survey-gen-z/",
+          "domain": "zdnet.com",
+          "date": "2026-12-07",
+          "quote": "Gen Z’s survey results stand in stark contrast with the executives surveyed — 91% of whom said AI is making the jobs of frontline workers easier."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "HR Director notes the executive and worker figures are not like for like: \"Among executives at companies using AI for frontline work, 91% said it makes jobs easier, though UKG asked the two groups different questions.\" The executives were polled in three countries, the workers in ten. The survey was commissioned by UKG, which sells workforce software including AI for the frontline."
+      },
+      "mechanism_type": "governance: who decides how a tool is deployed and whether users are consulted",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do employers deploy AI without asking the frontline how it affects them?",
+      "answer": "Nothing read answers this. One commentator quoted by Newsweek describes employers rushing to adopt AI without guidelines, but that is an outside opinion, not a finding of the survey. The UKG release and report, which might say more, would not load.",
+      "evidence": [
+        {
+          "url": "https://newsweek.com/gen-z-workers-are-ready-to-quit-over-ai-12758168",
+          "domain": "newsweek.com",
+          "date": "2026-12-07",
+          "quote": "“Over the last three years, many employers have rushed to hop on the AI bandwagon to make everyday responsibilities quicker, but not all have established guidelines for best practices when using it.”"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found, within the three readable sources; the UKG press release and survey PDF returned HTTP 403"
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "Young frontline workers in this survey say AI added checking, fixing and speed pressure to their jobs, and most say no one asked them about it. That much is reported by more than one outlet. That this lack of asking causes the extra work, and that stated plans to quit become resignations, is not shown by anything read.",
+    "open_question": "If Gen Z and older frontline workers were given the same tools, why would the youngest be the most ready to leave over them?"
+  }
+}

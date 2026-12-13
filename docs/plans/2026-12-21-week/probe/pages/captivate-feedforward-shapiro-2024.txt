@@ -1,0 +1,2067 @@
+Unlocking AI Superpowers: Dan Shapiro on Transforming Glowforge - Feedforward Member Podcast
+
+                    Unlocking AI Superpowers: Dan Shapiro on Transforming Glowforge
+
+                            Episode 1 • 
+    Bonus Episode • 
+    8th November 2024 •  Feedforward Member Podcast  •  Feedforward
+
+                            00:00:00
+                            00:36:06
+
+                                    1
+
+        Notes
+
+        Transcript
+
+        Follow
+
+        Share
+
+        Notes
+
+        Transcript
+
+        Follow
+
+        Share
+
+                        Share Episode
+
+    Share
+
+    Copy link
+
+            Start at
+
+    Embed
+
+    Copy code
+
+            Download Audio
+
+                        Shownotes
+
+Dan Shapiro, CEO of Glowforge, discusses how the integration of AI has transformed his company, enhancing productivity and innovation. He emphasizes that AI is not merely an add-on but a fundamental component that can redefine workplace efficiency and creativity. Shapiro shares insights on the development of their AI-driven feature, Magic Canvas, which has proved to be a significant revenue driver by allowing users to create optimized images for engraving quickly. The conversation also delves into the challenges and strategies of adopting AI tools internally, including fostering a culture of experimentation and continuous improvement among employees. Ultimately, Shapiro highlights the importance of leadership in guiding organizations through the rapidly evolving landscape of AI technology, ensuring that every employee can leverage these tools to enhance their work.
+Dan Shapiro, co-founder and CEO of Glowforge, is one of the most inventive and aggressive business users of AI. He walks through how his company safely and creatively uses AI throughout the enterprise. 
+
+The inaugural episode of FeedForward's exclusive podcast features an engaging conversation between Adam Davidson and Dan Shapiro, CEO of Glowforge. The discussion unfolds around the transformative impact of artificial intelligence not just on Glowforge's product offerings but also on its internal operations. Shapiro shares how Glowforge, known for its innovative desktop laser cutters, has embraced modern AI technologies to enhance its capabilities and customer experience. Highlighting the launch of their popular subscription feature, Magic Canvas, Shapiro illustrates how generative AI tools have revolutionized the design process, allowing users to create intricate designs without needing artistic skills. This technological leap has not only increased customer satisfaction but also significantly boosted the company's revenue. As the conversation progresses, Shapiro emphasizes the importance of integrating AI within company culture, ensuring that every employee has access to cutting-edge tools to improve productivity and efficiency. By fostering an environment where employees are encouraged to experiment with AI, Glowforge stands at the forefront of innovation in a competitive landscape, illustrating a compelling model for other businesses looking to harness the power of AI.
+Takeaways:
+ The integration of AI at Glowforge has transformed their operations and product offerings significantly, enhancing efficiency and creativity. 
+ Dan Shapiro emphasizes the importance of leadership in adopting AI tools across all levels of a company. 
+ Glowforge's 'Magic Canvas' feature, which uses AI to create optimized images, has become a major profit driver. 
+ Shapiro discusses the rapid pace of AI advancement and its implications for businesses in the current landscape. 
+ AI has not only improved customer-facing features but also internal operations, leading to productivity gains. 
+ Encouraging employees to engage with AI tools has created a culture of innovation and continuous improvement. 
+Companies mentioned in this episode:
+ FeedForward 
+ Glowforge 
+ Etsy 
+ Dall E 
+ Midjourney 
+ Stable Diffusion 
+ Amazon 
+ Costco 
+ Google 
+ NPR 
+
+                        Transcripts
+
+Adam Davidson:
+ 00:00:00
+Hi, this is Adam Davidson, one of the co founders of FeedForward and this is our very first episode of our members only podcast.
+
+Adam Davidson:
+ 00:00:09
+This will be a regular feature only available to members, in which you'll hear intimate, smart conversations with people using AI at companies, people inventing AI, experts talking about AI.
+
+Adam Davidson:
+ 00:00:24
+My goal is to make this an extremely engaging and useful podcast for you, our members.
+
+Adam Davidson:
+ 00:00:31
+Please let me know what you think in the discord and if there are topics or people you think I should talk with.
+
+Adam Davidson:
+ 00:00:37
+Today's episode is an interview with Dan Shapiro.
+
+Adam Davidson:
+ 00:00:41
+He is a member of FeedForward and is also the CEO of Glowforge, which we'll hear about shortly.
+
+Adam Davidson:
+ 00:00:50
+Hey Dan, I'm excited to have you on the podcast.
+
+Dan Shapiro:
+ 00:00:53
+I'm excited to be here.
+
+Adam Davidson:
+ 00:00:54
+So the other day you and I were talking and you said, I've got a new superpower and then you made clear that I have a new superpower is a common statement around glowforge.
+
+Adam Davidson:
+ 00:01:06
+You are CEO of glowforge.
+
+Adam Davidson:
+ 00:01:08
+Maybe a quick introduction to what glowforge is, but then what we really want to talk about is how you are making glowforge an AI enabled workplace.
+
+Dan Shapiro:
+ 00:01:18
+I think that's fair.
+
+Dan Shapiro:
+ 00:01:20
+Glowforge makes a desktop laser cutter that makes it incredibly easy to make beautiful things, and we sell these to schools and small businesses and tons of independent crafters and Etsy entrepreneurs and the like.
+
+Dan Shapiro:
+ 00:01:34
+We've been around for about a decade and most of that was the time before modern AI.
+
+Dan Shapiro:
+ 00:01:39
+And so the advent of modern AI a couple of years ago was transformational.
+
+Dan Shapiro:
+ 00:01:44
+Not automatically, but after a lot of work and thought, it's really changed the way the company operates, it's changed our products, and it's just been a joy to drive that kind of innovation through the organization.
+
+Adam Davidson:
+ 00:01:55
+What does that mean?
+
+Adam Davidson:
+ 00:01:56
+It transformed the company.
+
+Dan Shapiro:
+ 00:01:57
+We're about 80 people and some of our manufacturing happens at our facilities, some of it happens in Mexico, and there's all the operations and logistics that you'd expect.
+
+Dan Shapiro:
+ 00:02:06
+With that, there's the R and D.
+
+Dan Shapiro:
+ 00:02:09
+And then our software team is actually one of our secrets to success.
+
+Dan Shapiro:
+ 00:02:13
+The hardware is beautiful and simple and easy to use, but the software is what makes it magical.
+
+Dan Shapiro:
+ 00:02:19
+About three, four years ago, we started offering an extra set of features as a subscription.
+
+Dan Shapiro:
+ 00:02:24
+So in addition to being able to do everything for free, when you buy your product for another $20 a month, you'd have access to fonts and images and extra storage and lots of add ons.
+
+Dan Shapiro:
+ 00:02:35
+This is where I first saw the tip of the iceberg that the generative image AI Tools, things like Dall E that would let you make beautiful pictures or mid journey Stable Diffusion.
+
+Dan Shapiro:
+ 00:02:45
+I looked at this and said, huh, this seems like it solves an actual customer problem.
+
+Dan Shapiro:
+ 00:02:49
+We have certainly one I have.
+
+Dan Shapiro:
+ 00:02:51
+The one I have is that I have no artistic skills whatsoever.
+
+Dan Shapiro:
+ 00:02:54
+The more common customer problem is like, you can do that, but it takes time and it's difficult to go through the iterative cycle and test out ideas and come up with personalized things for lots of different customers.
+
+Dan Shapiro:
+ 00:03:05
+And that AI images could move that forward much more quickly.
+
+Dan Shapiro:
+ 00:03:10
+I started just dabbling with this in my own time.
+
+Dan Shapiro:
+ 00:03:13
+So I installed Stable Diffusion and I got a subscription to Midjourney and started making stuff.
+
+Dan Shapiro:
+ 00:03:18
+Handed it over to the engineering team and I said, I think we can do something here.
+
+Dan Shapiro:
+ 00:03:22
+And in a matter of months, we launched a feature we call Magic Canvas that actually creates images that are optimized for engraving, right?
+
+Dan Shapiro:
+ 00:03:32
+Can engrave them with the product and can do it in just seconds.
+
+Dan Shapiro:
+ 00:03:35
+We put it in our subscription service.
+
+Dan Shapiro:
+ 00:03:38
+It is now the most popular subscription feature that we have and that's responsible for driving an enormous amount of our company's profits as usage of that continue to grow.
+
+Adam Davidson:
+ 00:03:48
+And to be clear, what glowforge does, for my wife's birthday, I bought these beautiful wood engravings of the specific locations that represented our life.
+
+Adam Davidson:
+ 00:04:00
+Where we met, where we fell in love, where we lived, where we live now, and bought it through Etsy.
+
+Adam Davidson:
+ 00:04:06
+And somebody used glowforge to create these really beautiful wood engravings of maps.
+
+Adam Davidson:
+ 00:04:11
+But you can create all sorts of things, help us understand what can you make with glowforge?
+
+Dan Shapiro:
+ 00:04:16
+We could be here all day, but I'll tell you just a few of my favorites.
+
+Dan Shapiro:
+ 00:04:20
+Because it can cut wood and leather and acrylic and paper and even things like chocolate, you can create beautiful physical products.
+
+Dan Shapiro:
+ 00:04:28
+You can lay down a sheet of leather, hit a button and 15 minutes later you have all the pieces to make a wallet, including all the holes cut.
+
+Dan Shapiro:
+ 00:04:37
+Signs are infinitely popular.
+
+Dan Shapiro:
+ 00:04:39
+Whether it be like little signs for a display or enormous multi feet long signs that go outside a bar, you can engrave just about anything.
+
+Dan Shapiro:
+ 00:04:48
+You can engrave metal, stone, you can engrave your iPad.
+
+Dan Shapiro:
+ 00:04:53
+So you can personalize things, which is a big part of where the first AI image engravings came in.
+
+Dan Shapiro:
+ 00:04:59
+And you can create physical objects with structure, like a gigantic display for cupcakes made out of acrylic.
+
+Dan Shapiro:
+ 00:05:05
+Pretty much anything that you can imagine that's made out of flat pieces that you put together or that you engrave out of a piece of material, you can create from it.
+
+Dan Shapiro:
+ 00:05:14
+It's really fast and easy.
+
+Dan Shapiro:
+ 00:05:16
+Unlike traditional 3D printing, which is like lumpy plastic made slowly.
+
+Dan Shapiro:
+ 00:05:20
+This is quick and made out of really beautiful materials.
+
+Adam Davidson:
+ 00:05:23
+Like you, I'm not particularly creative, but I see stuff and I'm like, oh, I would like something like that.
+
+Adam Davidson:
+ 00:05:28
+So as with so much with AI, the idea that the constraint just becomes my vague imagination.
+
+Adam Davidson:
+ 00:05:35
+I want to give my son a basketball poster in wood of his favorite player, but I have no idea how to actually generate that original image.
+
+Adam Davidson:
+ 00:05:43
+I could look around for available images, but the idea that I could create my own from my own direction.
+
+Adam Davidson:
+ 00:05:48
+So I get that.
+
+Adam Davidson:
+ 00:05:49
+But AI went beyond just those customer friendly tools, right?
+
+Adam Davidson:
+ 00:05:54
+It became an internal tool.
+
+Dan Shapiro:
+ 00:05:56
+As I was thinking about, should glowforge embrace AI?
+
+Dan Shapiro:
+ 00:06:01
+Do we have to?
+
+Dan Shapiro:
+ 00:06:02
+Do we want to?
+
+Dan Shapiro:
+ 00:06:04
+Is it distraction?
+
+Dan Shapiro:
+ 00:06:05
+Is it something fundamental?
+
+Dan Shapiro:
+ 00:06:07
+I thought back to the early age of the Internet.
+
+Dan Shapiro:
+ 00:06:10
+I graduated school in 97 just as the bubble was inflating and got to see the Internet sweep through society from single digit percentages to almost ubiquitous access.
+
+Dan Shapiro:
+ 00:06:22
+And there are different types of companies in terms of how they're affected by the Internet.
+
+Dan Shapiro:
+ 00:06:28
+On the one hand you had things like networking companies and technology companies which if they did not jump on the Internet fully and immediately, it's very clear that they were going to be obsoleted.
+
+Dan Shapiro:
+ 00:06:40
+If you're Microsoft, then you needed to say, oh my gosh, Internet, here we go.
+
+Dan Shapiro:
+ 00:06:44
+You better be on your game because you're going to be obsoleted.
+
+Dan Shapiro:
+ 00:06:46
+If you weren't, that was pretty obvious to everybody.
+
+Dan Shapiro:
+ 00:06:49
+Then there are the companies that did not need to move quickly.
+
+Dan Shapiro:
+ 00:06:52
+Wasn't clear they needed to move at all like Costco, very late to the game in creating a website.
+
+Dan Shapiro:
+ 00:06:58
+And that's fine.
+
+Dan Shapiro:
+ 00:06:59
+Costco's been fine in many completely non technical areas.
+
+Dan Shapiro:
+ 00:07:03
+You had a decade to react and you could watch and see how things unfold.
+
+Dan Shapiro:
+ 00:07:09
+And there's a lot in the middle.
+
+Dan Shapiro:
+ 00:07:11
+If you made phones, okay, you didn't have to get on the Internet right away.
+
+Dan Shapiro:
+ 00:07:15
+But it was going to rock your world eventually.
+
+Dan Shapiro:
+ 00:07:17
+And there are the ones that were total surprises.
+
+Dan Shapiro:
+ 00:07:19
+Like bookstores probably thought that they were in the Costco category.
+
+Dan Shapiro:
+ 00:07:22
+No rush, right?
+
+Dan Shapiro:
+ 00:07:23
+Blockbuster was probably like, no, no, no, cool, we got time.
+
+Dan Shapiro:
+ 00:07:26
+And then boom, gone.
+
+Dan Shapiro:
+ 00:07:29
+So you don't really know where you are on that spectrum.
+
+Dan Shapiro:
+ 00:07:31
+You probably know if you're on the your toast end, if you're on the run immediately end.
+
+Dan Shapiro:
+ 00:07:36
+But you don't necessarily know if you're on the.
+
+Dan Shapiro:
+ 00:07:39
+You have a decade or somebody's going to mess you up right away by eating your lunch online.
+
+Dan Shapiro:
+ 00:07:44
+And with AI, that decade happens in a year.
+
+Dan Shapiro:
+ 00:07:51
+Because the reason you had a decade was because it took a decade for enough people to get the Internet for it to matter.
+
+Dan Shapiro:
+ 00:07:59
+The benefits of the Internet required everybody to have it or most people to have it.
+
+Dan Shapiro:
+ 00:08:05
+But guess what?
+
+Dan Shapiro:
+ 00:08:07
+If you're getting the benefits of AI, you get those benefits and you get to give those benefits to your customers immediately.
+
+Dan Shapiro:
+ 00:08:13
+The day that we turn on our feature, every single glowforge customer had access to it.
+
+Dan Shapiro:
+ 00:08:18
+So if your competitor figures out a way to leverage AI, they're not just reaching the 10% of people who have Internet access after the first year.
+
+Dan Shapiro:
+ 00:08:27
+They're able to deliver that to everyone.
+
+Dan Shapiro:
+ 00:08:30
+So we're not in the position of companies that are obviously rocked by AI, like Google and Facebook and the like, right?
+
+Dan Shapiro:
+ 00:08:38
+We're in that big unwashed middle of maybe we could ignore it for a long time.
+
+Dan Shapiro:
+ 00:08:43
+The analogy in terms of internal versus external is lots of companies had internal email systems right away and got some efficiency.
+
+Dan Shapiro:
+ 00:08:50
+Lots of companies put it off and waited and that was all fine.
+
+Dan Shapiro:
+ 00:08:53
+I'm scared and I think everybody should be scared.
+
+Dan Shapiro:
+ 00:08:55
+It's the kind of excited scared because there's opportunity to be had.
+
+Dan Shapiro:
+ 00:08:59
+But I don't think anybody can say, no, no, no, we're Costco.
+
+Dan Shapiro:
+ 00:09:02
+I think we're all very much in danger of being Barnes and Noble.
+
+Adam Davidson:
+ 00:09:06
+That makes a lot of intuitive sense, I should say.
+
+Adam Davidson:
+ 00:09:08
+I worked for many years with your brother, Ari Shapiro, the fabulous host of All Things Considered and an all around great guy.
+
+Adam Davidson:
+ 00:09:16
+You also have a great radio voice.
+
+Adam Davidson:
+ 00:09:18
+NPR took forever to come up with a digital strategy.
+
+Adam Davidson:
+ 00:09:24
+I Remember conversations in 2007 and 2010 and 2012 where it was still a debate about whether mobile devices, podcasting, et cetera, were really relevant to a national broadcaster.
+
+Adam Davidson:
+ 00:09:36
+I was an early adopter of podcasting, but it was lonely, I think.
+
+Adam Davidson:
+ 00:09:40
+The iPhone podcast app didn't come out till 2012.
+
+Adam Davidson:
+ 00:09:43
+LLMs have been around in this new way for a couple years and Google just upended the podcast industry completely with their Google LM podcast creator.
+
+Adam Davidson:
+ 00:09:54
+My sense is they weren't thinking it was going to be a big thing.
+
+Adam Davidson:
+ 00:09:57
+It was like a nice little toy that some product managers just did on the side.
+
+Dan Shapiro:
+ 00:10:02
+That's chatgpt too.
+
+Dan Shapiro:
+ 00:10:04
+It was an internal project.
+
+Dan Shapiro:
+ 00:10:05
+It almost got killed.
+
+Dan Shapiro:
+ 00:10:06
+It was under resourced.
+
+Dan Shapiro:
+ 00:10:07
+It was okay.
+
+Dan Shapiro:
+ 00:10:08
+We trained our predictive text engine to be able to chat.
+
+Dan Shapiro:
+ 00:10:11
+Maybe that's a cool demo.
+
+Dan Shapiro:
+ 00:10:13
+Even internally, it seems like they did not realize the complete disruption it was going to have and the degree to which that small shift in the application of technology could rock entire world.
+
+Dan Shapiro:
+ 00:10:25
+If I'm a company leader, I've watched a dozen of these things come and go over the last decade.
+
+Dan Shapiro:
+ 00:10:31
+The Internet was real, but everybody saw crypto come up and be like, crypto, is this going to rock my world?
+
+Dan Shapiro:
+ 00:10:37
+If I'm a finance institution, is my whole world turned upside down by crypto?
+
+Dan Shapiro:
+ 00:10:40
+Do retailers need to be on crypto?
+
+Dan Shapiro:
+ 00:10:41
+Should we be taking bitcoin?
+
+Dan Shapiro:
+ 00:10:43
+That whole wave of, is this a real thing or is this a complete fad like NFTs were?
+
+Dan Shapiro:
+ 00:10:50
+Or is this.
+
+Dan Shapiro:
+ 00:10:51
+It's there and it's a piece of the puzzle, but it turns out it's not such a big deal.
+
+Dan Shapiro:
+ 00:10:55
+It is hard to separate those out.
+
+Dan Shapiro:
+ 00:10:57
+And so any leader should be cautious when a bunch of technical evangelists show up and say, hallelujah, it's the second third forthcoming.
+
+Dan Shapiro:
+ 00:11:06
+Everybody put all your resources on this.
+
+Dan Shapiro:
+ 00:11:08
+I'm bringing you the most important thing.
+
+Dan Shapiro:
+ 00:11:10
+Yeah, everybody should be skeptical.
+
+Dan Shapiro:
+ 00:11:12
+And also, this one's real.
+
+Dan Shapiro:
+ 00:11:15
+This really is that level of disruptive change.
+
+Adam Davidson:
+ 00:11:18
+Yeah, yeah, yeah.
+
+Adam Davidson:
+ 00:11:20
+Since I bring everything back to public radio, they did jump in pretty big to satellite radio that was gonna transform public radio in the late 90s and didn't really have the impact that we expected.
+
+Adam Davidson:
+ 00:11:32
+So walk me through that thought process at glowforge.
+
+Adam Davidson:
+ 00:11:37
+How does AI kill glowforge?
+
+Adam Davidson:
+ 00:11:39
+If you decide not to get involved, to say, I'm going to sit this out, I'll wait till there's really safe enterprise tools.
+
+Dan Shapiro:
+ 00:11:46
+I don't think we're in the category where a competitor with AI would kill us, because brilliant, simple software that's easy to use and beautiful, robust hardware that's affordable and powerful is what makes the day.
+
+Dan Shapiro:
+ 00:11:59
+And AI can make all those things better.
+
+Dan Shapiro:
+ 00:12:01
+But it's not the transformative difference of the way MP3s killed CDs because the actual product is so much better, or the way that Amazon killed the booksellers because the actual product delivery experience was so different.
+
+Dan Shapiro:
+ 00:12:15
+I think about it as, how do we outperform in a way that everything's 20% better and that 20% compounds, so you're able to innovate 20% faster, and so those innovations pile up faster.
+
+Dan Shapiro:
+ 00:12:27
+We're able to operate 20% more efficiently, operate like a company that's bigger, with fewer resources, and be more effective in that way.
+
+Dan Shapiro:
+ 00:12:35
+So I think we're in that middle category of a company that gets meaningfully better because of AI, not a company that has a completely different product and product delivery mechanism.
+
+Dan Shapiro:
+ 00:12:45
+That said, if you Told me a year ago when we launched Magic Canvas, the percentage of our revenue that I could attribute directly to it, I would not have believed it, not in a heartbeat.
+
+Dan Shapiro:
+ 00:12:55
+It was a neat add on feature, not something I thought was going to be driving our core profits.
+
+Dan Shapiro:
+ 00:13:00
+But we really looked at AI through both lenses.
+
+Dan Shapiro:
+ 00:13:03
+What could it do on the product side and what could it do through our internal operations?
+
+Dan Shapiro:
+ 00:13:08
+And then with internal operations we split it into two pieces.
+
+Dan Shapiro:
+ 00:13:12
+One is what are the things that we do that we can replace or augment with AI?
+
+Dan Shapiro:
+ 00:13:18
+So this is the conversation about customer support, marketing, execution.
+
+Dan Shapiro:
+ 00:13:22
+Do we generate marketing images with AI?
+
+Dan Shapiro:
+ 00:13:24
+We've decided not to do that for the time being.
+
+Dan Shapiro:
+ 00:13:26
+But that's something we're constantly reevaluating.
+
+Dan Shapiro:
+ 00:13:28
+Do we have AI answer the phones or answer chat?
+
+Dan Shapiro:
+ 00:13:32
+And again, we're close to it.
+
+Dan Shapiro:
+ 00:13:34
+We have not pulled the trigger, but we have AI tools that assist our support team can answer, looking at a ticket, that can propose answers and so on.
+
+Dan Shapiro:
+ 00:13:43
+That's one half.
+
+Dan Shapiro:
+ 00:13:44
+The other half is giving every single employee the ability to leverage AI to do their job better.
+
+Dan Shapiro:
+ 00:13:52
+And that's not enough.
+
+Dan Shapiro:
+ 00:13:54
+Encouraging them and training them and motivating them to use it.
+
+Dan Shapiro:
+ 00:13:59
+So very early on I said it is important to me that we give every employee in the company access to modern, cutting edge LLMs.
+
+Dan Shapiro:
+ 00:14:10
+And that was tricky to do at the time.
+
+Dan Shapiro:
+ 00:14:13
+ChatGPT didn't have an enterprise plan, it was quite early on.
+
+Dan Shapiro:
+ 00:14:17
+So we stood up something ourselves.
+
+Dan Shapiro:
+ 00:14:20
+There's an open source project that you can host and run for everybody, it's called Libre Chat.
+
+Dan Shapiro:
+ 00:14:24
+And our software team put up an instance of that for the company.
+
+Dan Shapiro:
+ 00:14:27
+Super easy, took about a week and everybody in the company had private access to this.
+
+Dan Shapiro:
+ 00:14:32
+And it uses ChatGPT under the hood.
+
+Dan Shapiro:
+ 00:14:34
+And then we added Claude like API.
+
+Adam Davidson:
+ 00:14:37
+Calls to the LLMs underneath.
+
+Dan Shapiro:
+ 00:14:40
+That's what's going on.
+
+Dan Shapiro:
+ 00:14:40
+But from a practical standpoint, it's like installing any software tool.
+
+Dan Shapiro:
+ 00:14:45
+Software team sets it up, everybody gets an account and everybody logs in with their Google account.
+
+Dan Shapiro:
+ 00:14:49
+Because we use Google for authentication, it's secure and we get a single bill for everybody's usage of it.
+
+Dan Shapiro:
+ 00:14:55
+And it's very inexpensive.
+
+Dan Shapiro:
+ 00:14:57
+We keep looking at Copilot and ChatGPT Enterprise and Claude for teams and keep coming back to this because it's much more affordable.
+
+Dan Shapiro:
+ 00:15:05
+It's something that integrates closely with all of our internal systems out of the box.
+
+Dan Shapiro:
+ 00:15:08
+It's really easy to set up with that.
+
+Dan Shapiro:
+ 00:15:10
+And because it's affordable, we just give it to everybody.
+
+Dan Shapiro:
+ 00:15:14
+So the junior guy who is working in the warehouse or our intern helping out with the marketing team, Corey, give them all access to this tool.
+
+Dan Shapiro:
+ 00:15:22
+So everybody has these capabilities to get.
+
+Adam Davidson:
+ 00:15:26
+A little micro on the affordability.
+
+Adam Davidson:
+ 00:15:29
+Are you paying by million tokens?
+
+Adam Davidson:
+ 00:15:32
+Are you paying a monthly fee?
+
+Dan Shapiro:
+ 00:15:34
+We just get a bill from OpenAI.
+
+Dan Shapiro:
+ 00:15:36
+We get a bill from Anthropic for whatever we've used.
+
+Adam Davidson:
+ 00:15:39
+But that can add up.
+
+Adam Davidson:
+ 00:15:40
+Like when I've messed around with Cloud or OpenAI to create software, I use a tool, Claude Dev, that counts the money.
+
+Adam Davidson:
+ 00:15:50
+And if I spend an afternoon messing around, it can add up.
+
+Adam Davidson:
+ 00:15:54
+Not a ton, but 10, 15 bucks is not unreasonable.
+
+Adam Davidson:
+ 00:15:57
+But I could imagine if 80 people are using it every day.
+
+Dan Shapiro:
+ 00:16:01
+That particular tool run things up fast because it'll automatically grab everything you're doing and put it into every prompt so it builds up quickly.
+
+Dan Shapiro:
+ 00:16:09
+What we found is that with a text interface, with the chat interface, and the ability to upload images and sound, because it does all that too, we're spending, I think it's less than $500 a month for 80 people.
+
+Adam Davidson:
+ 00:16:21
+Wow.
+
+Dan Shapiro:
+ 00:16:22
+Crazy affordable, right?
+
+Dan Shapiro:
+ 00:16:23
+I don't even have to think about it.
+
+Dan Shapiro:
+ 00:16:25
+And they all have access to it and increasingly are using it.
+
+Dan Shapiro:
+ 00:16:29
+By the way, it was much less than that early on because nobody was using it.
+
+Dan Shapiro:
+ 00:16:34
+Or a half dozen people were all excited and in love and using it a lot and everybody else was not.
+
+Adam Davidson:
+ 00:16:41
+I assume you have patents, you have proprietary knowledge that you don't want out there.
+
+Adam Davidson:
+ 00:16:46
+So how did you address both the legal and business worries that could have prevented a similar company from adopting this?
+
+Dan Shapiro:
+ 00:16:55
+We definitely took some time and looked at it thoughtfully.
+
+Dan Shapiro:
+ 00:16:59
+We have more than 60 patents, we have numerous trade secrets.
+
+Dan Shapiro:
+ 00:17:03
+And so that was a meaningful concern from the start.
+
+Adam Davidson:
+ 00:17:06
+Tell us like five trade secrets.
+
+Dan Shapiro:
+ 00:17:08
+Just the first one is keep your mouth shut a trade secret.
+
+Dan Shapiro:
+ 00:17:14
+It's not our trade secret.
+
+Adam Davidson:
+ 00:17:15
+Okay, gotcha.
+
+Dan Shapiro:
+ 00:17:16
+Wilsoni is our corporate counsel.
+
+Dan Shapiro:
+ 00:17:18
+She worked with them.
+
+Dan Shapiro:
+ 00:17:19
+And we're like, look, we know everybody's thinking through this stuff at the same time.
+
+Dan Shapiro:
+ 00:17:23
+We don't need a bunch of what's special about glowforge analysis.
+
+Dan Shapiro:
+ 00:17:26
+We need you to go pull together all the analysis that you're doing generally and be like, here's the best and worst practices and here's what to avoid and so on.
+
+Dan Shapiro:
+ 00:17:33
+So we got their punch list.
+
+Dan Shapiro:
+ 00:17:35
+Then we looked very specifically at the APIs that we were using because again, LibreChat, the tool that we're using, calls these programming interfaces directly.
+
+Dan Shapiro:
+ 00:17:44
+So you sign a contract with OpenAI or with Anthropic to use their API.
+
+Dan Shapiro:
+ 00:17:49
+Very well defined legal Constraints and very different from what happens if you're using the free chat client.
+
+Dan Shapiro:
+ 00:17:54
+This is another reason to do it.
+
+Dan Shapiro:
+ 00:17:55
+We didn't want people using the free chat client because that is like corporate secrets out the window.
+
+Dan Shapiro:
+ 00:17:59
+So we banned that immediately.
+
+Adam Davidson:
+ 00:18:02
+By the way, if you didn't make this available, we know from data some number of your employees would have just been using the open chat clients.
+
+Adam Davidson:
+ 00:18:09
+That's just what people do.
+
+Adam Davidson:
+ 00:18:11
+They use them and don't tell their boss.
+
+Dan Shapiro:
+ 00:18:13
+Yes.
+
+Dan Shapiro:
+ 00:18:14
+So we immediately banned using any AI and then we started looking at which tools could we use.
+
+Dan Shapiro:
+ 00:18:20
+And because our tool lets you pull together multiple other companies tools, we could very much gate that on an approval basis.
+
+Dan Shapiro:
+ 00:18:27
+But the truth is it doesn't really matter which provider you use.
+
+Dan Shapiro:
+ 00:18:30
+If you're using ChatGPT Enterprise or Claude for teams or if you're using Copilot or whatever else, it's fine.
+
+Dan Shapiro:
+ 00:18:35
+If you're small like us, then LibreChat is a great way to operate with a lot of control and low cost.
+
+Dan Shapiro:
+ 00:18:41
+If you're a larger organization, I would not even bother.
+
+Dan Shapiro:
+ 00:18:44
+I would go straight to one of the big providers.
+
+Dan Shapiro:
+ 00:18:45
+But the important thing is that you have that ability.
+
+Dan Shapiro:
+ 00:18:48
+And now you can get HEPA compliance.
+
+Dan Shapiro:
+ 00:18:50
+You can get private on prem hosting if you're big enough and want to pay enough money.
+
+Dan Shapiro:
+ 00:18:54
+You just have to figure out how to get that for your employees.
+
+Dan Shapiro:
+ 00:18:58
+Because it is like turning on corporate email.
+
+Dan Shapiro:
+ 00:19:01
+It's like giving everybody a word processor and upgrading their typewriters.
+
+Dan Shapiro:
+ 00:19:05
+There's a lot of resistance.
+
+Dan Shapiro:
+ 00:19:07
+There's a lot of work to get people over that hump.
+
+Dan Shapiro:
+ 00:19:11
+And then productivity is just dramatic.
+
+Adam Davidson:
+ 00:19:14
+So you make this available.
+
+Adam Davidson:
+ 00:19:16
+About half dozen people were like, awesome, I'm in.
+
+Adam Davidson:
+ 00:19:20
+And then 74 people were like, I'm not interested.
+
+Dan Shapiro:
+ 00:19:24
+They just didn't use it.
+
+Dan Shapiro:
+ 00:19:25
+A few people were using it, A lot of people weren't using it.
+
+Adam Davidson:
+ 00:19:28
+You weren't monitoring their use.
+
+Adam Davidson:
+ 00:19:30
+Oh, Frank is doing this and Alice is doing that.
+
+Dan Shapiro:
+ 00:19:33
+It is possible to set it up that way.
+
+Dan Shapiro:
+ 00:19:35
+And we didn't.
+
+Dan Shapiro:
+ 00:19:36
+And we talked about it and we're like, no, in the same way that we don't want to monitor people's individual web surfing.
+
+Dan Shapiro:
+ 00:19:42
+And again, different companies could take a different approach to this.
+
+Dan Shapiro:
+ 00:19:44
+We didn't want the liability, we didn't want the Big Brother feel of.
+
+Dan Shapiro:
+ 00:19:47
+We're looking at your search history, we're looking at your chat.
+
+Dan Shapiro:
+ 00:19:50
+That's just a business decision for our culture and resources.
+
+Adam Davidson:
+ 00:19:54
+Gotcha.
+
+Adam Davidson:
+ 00:19:55
+So you could see, all right, there's not a lot of use here.
+
+Adam Davidson:
+ 00:19:58
+Walk me through how you start getting more people to use it.
+
+Dan Shapiro:
+ 00:20:01
+A number of things, some of them concrete, some of them sort of fuzzy.
+
+Dan Shapiro:
+ 00:20:05
+The fuzzy stuff was we use Slack for communication.
+
+Dan Shapiro:
+ 00:20:08
+So we set up a slack channel with like, here's how I'm using AI.
+
+Dan Shapiro:
+ 00:20:11
+And we just subscribed everybody to it.
+
+Dan Shapiro:
+ 00:20:12
+They could unsubscribe if they wanted.
+
+Dan Shapiro:
+ 00:20:14
+And then I asked my leadership to start regularly posting what they were doing there so that we would have some proof.
+
+Dan Shapiro:
+ 00:20:21
+By example, people could see that their boss or their boss's boss or their grand boss was using this and show that was a cultural norm.
+
+Dan Shapiro:
+ 00:20:27
+And maybe a like, oh, I want to do what they're doing.
+
+Dan Shapiro:
+ 00:20:30
+We started at our monthly all company meeting talking about interesting uses.
+
+Dan Shapiro:
+ 00:20:35
+So we'd highlight one department saying, here's something we're doing.
+
+Dan Shapiro:
+ 00:20:38
+I asked my leadership to start explicitly asking, oh, have you tried AI for this?
+
+Dan Shapiro:
+ 00:20:44
+We call it GlowChat.
+
+Dan Shapiro:
+ 00:20:44
+Have you tried using GlowChat for this?
+
+Dan Shapiro:
+ 00:20:47
+That increased usage by one big jump forward.
+
+Dan Shapiro:
+ 00:20:50
+One of the more successful things, we're incredibly finicky about how we do job posts.
+
+Dan Shapiro:
+ 00:20:56
+So after a lot of research on diversity and inclusion and thinking through what does a candidate want to see versus what usually goes into the job post.
+
+Dan Shapiro:
+ 00:21:04
+A very prescriptive way to write a job post and it's really candidate centric.
+
+Dan Shapiro:
+ 00:21:09
+What are you going to be doing?
+
+Dan Shapiro:
+ 00:21:10
+What will you get from this?
+
+Dan Shapiro:
+ 00:21:11
+What is your experience going to be like and why do we need you?
+
+Dan Shapiro:
+ 00:21:14
+Instead of the normal, here are requirements, punch list bullet points, see if you can make it through the filter.
+
+Dan Shapiro:
+ 00:21:20
+And writing those things takes a long time.
+
+Dan Shapiro:
+ 00:21:22
+It take me easily an hour.
+
+Dan Shapiro:
+ 00:21:24
+And I was constantly having people like have to go back for multiple turns.
+
+Dan Shapiro:
+ 00:21:27
+And anyway, big mess.
+
+Dan Shapiro:
+ 00:21:29
+I wound up with a 20 page prompt and you put the giant prompt in and then you could put whatever information you had about the job afterwards and it would turn out a great job description consistently.
+
+Dan Shapiro:
+ 00:21:41
+I actually shared that with Ethan and he did a blog post about it.
+
+Dan Shapiro:
+ 00:21:44
+You can find the prompt, I've shared it and you can try it yourself.
+
+Dan Shapiro:
+ 00:21:48
+In fact, it works well enough that you could just give it like Baskin Robbins ice cream cone scooper and it'll give you a really great job description for Baskin Robbins ice cream cone scooper.
+
+Dan Shapiro:
+ 00:21:57
+Putting that in manager's hands are like, thank you, thank you, thank you.
+
+Dan Shapiro:
+ 00:22:01
+Yes, I will use this.
+
+Dan Shapiro:
+ 00:22:03
+And also, whoa, okay.
+
+Dan Shapiro:
+ 00:22:05
+Would not have thought that this sort of thing was possible with this.
+
+Adam Davidson:
+ 00:22:08
+We're used to certainly new users of AI thinking it's just generic.
+
+Adam Davidson:
+ 00:22:12
+I wrote a job Posting it was the most generic job posting I've ever seen.
+
+Adam Davidson:
+ 00:22:16
+But of course, when you under prompt, it's going to literally be the weighted average of every job post ever.
+
+Adam Davidson:
+ 00:22:21
+And so it'll be lifeless.
+
+Adam Davidson:
+ 00:22:23
+But I've never done a 20 page prompt.
+
+Adam Davidson:
+ 00:22:25
+That's pretty impressive.
+
+Dan Shapiro:
+ 00:22:27
+I think it wound up about that because it incorporated multiple other job descriptions and it included our entire four page how to write job descriptions.
+
+Dan Shapiro:
+ 00:22:36
+And then it had multiple other job descriptions before and after.
+
+Adam Davidson:
+ 00:22:39
+Yeah, gotcha.
+
+Dan Shapiro:
+ 00:22:41
+The other one, very similar was we acknowledge people's anniversaries and we're a 90% remote company.
+
+Dan Shapiro:
+ 00:22:47
+Our hardware engineers work in person and a few of our marketers, but everybody else is remote.
+
+Dan Shapiro:
+ 00:22:53
+We used to give people an engraved plaque.
+
+Dan Shapiro:
+ 00:22:55
+Now we have a digital plaque.
+
+Dan Shapiro:
+ 00:22:56
+And the plaque always has a saying for, you know, two years of this, that, and it usually has word play and alliteration and punchy and short and meaningful.
+
+Dan Shapiro:
+ 00:23:06
+And that's hard and it would take a long time.
+
+Dan Shapiro:
+ 00:23:09
+It was really difficult.
+
+Dan Shapiro:
+ 00:23:10
+And it's something people really valued.
+
+Dan Shapiro:
+ 00:23:12
+So for page prompt, I took all the last couple of years plaques, dumped them all in there along with a bunch of guidelines for good plaques.
+
+Dan Shapiro:
+ 00:23:20
+And then you just describe the person and what they're known for and what they're appreciated for, and it'll turn out rhyming or alliteration.
+
+Dan Shapiro:
+ 00:23:27
+It'll give you a bunch of different options.
+
+Dan Shapiro:
+ 00:23:29
+And it makes the plaque easy and fun.
+
+Dan Shapiro:
+ 00:23:31
+And then you go in and kind of fine tune it to get it right.
+
+Dan Shapiro:
+ 00:23:34
+If there's one thing I would recommend to drive adoption, it's giving people tools to make something that they don't like into something easier because it really does help to drive things forward.
+
+Adam Davidson:
+ 00:23:44
+A very basic one is I used to have to transcribe hours and hours of audio.
+
+Adam Davidson:
+ 00:23:48
+I'm very happy to never transcribe audio ever again.
+
+Adam Davidson:
+ 00:23:52
+That's all AI ever did.
+
+Adam Davidson:
+ 00:23:54
+I'd think AI is one of the greatest inventions of all time.
+
+Dan Shapiro:
+ 00:23:57
+That's a win.
+
+Adam Davidson:
+ 00:23:58
+Yeah.
+
+Dan Shapiro:
+ 00:23:59
+Yeah.
+
+Dan Shapiro:
+ 00:23:59
+We don't have it taking notes for meetings right now because when we last looked at it, which a while ago, from a legal standpoint, just the liability of having a verbatim recording of every meeting ever had.
+
+Dan Shapiro:
+ 00:24:09
+Our legal advisors say, yeah, maybe that's a little worrisome.
+
+Dan Shapiro:
+ 00:24:13
+Never want to create that headache for ourselves.
+
+Dan Shapiro:
+ 00:24:15
+But there are some modern ones that don't record permanently.
+
+Dan Shapiro:
+ 00:24:18
+They just have the notes afterwards.
+
+Dan Shapiro:
+ 00:24:20
+That seems promising.
+
+Dan Shapiro:
+ 00:24:21
+And if candidates agree and we ask them in advance, we do record and transcribe interviews.
+
+Dan Shapiro:
+ 00:24:28
+It's fantastic because we used to have to take live notes and that lets you instead focus on the results, which has been a big boon.
+
+Dan Shapiro:
+ 00:24:33
+And another thing that people have really appreciated, I mentioned the carrot.
+
+Dan Shapiro:
+ 00:24:38
+There's also a little bit of a stick.
+
+Dan Shapiro:
+ 00:24:40
+It's a very gentle stick, which is there's just no excuse anymore for turning in text that's anything less than grammatically perfect.
+
+Dan Shapiro:
+ 00:24:48
+AI is the ultimate spell checker.
+
+Dan Shapiro:
+ 00:24:50
+And so if somebody sends something to me, I'm like, please run it through glowchat before you ask me to take a look at it.
+
+Dan Shapiro:
+ 00:24:55
+Because there's just no reason not to do want Glow Chat to write the whole thing.
+
+Dan Shapiro:
+ 00:24:58
+No, you don't do that.
+
+Dan Shapiro:
+ 00:24:59
+You say, please highlight any errors or please fix only this or that, and you get some prompting on how to do it.
+
+Dan Shapiro:
+ 00:25:05
+Well, it raises the bar a little bit for what you expect from everybody.
+
+Dan Shapiro:
+ 00:25:09
+Managers are always suggesting ways to use GlowChat to make things better.
+
+Dan Shapiro:
+ 00:25:13
+For example, we had an election themed marketing email and I got a draft of this because it was like, oh, maybe we're playing with fire a little bit.
+
+Dan Shapiro:
+ 00:25:20
+Let's have Dan sign off on this.
+
+Dan Shapiro:
+ 00:25:21
+And I said, glowchat, I want you to highlight any language that looks right or left leaning or that could be interpreted as being biased.
+
+Dan Shapiro:
+ 00:25:28
+And sure enough, it came back and was like, here are five things that are all biased in the same political direction.
+
+Dan Shapiro:
+ 00:25:34
+Unsurprisingly, the direction of the person who wrote it wasn't obvious and certainly wasn't obvious to the person who wrote it, but it was real.
+
+Dan Shapiro:
+ 00:25:42
+And then went back and edited and got rid of all that and came out with something that was much closer to what we wanted.
+
+Dan Shapiro:
+ 00:25:47
+And that's all just talking about the basic chat interface that you can get from any of these providers.
+
+Dan Shapiro:
+ 00:25:53
+But just having chat and having people know that it's not just allowed, not just encouraged, but expected, that they're making use of these tools brings up the level of performance dramatically.
+
+Dan Shapiro:
+ 00:26:08
+And I can say with no doubt that the copy that we turn out is better.
+
+Dan Shapiro:
+ 00:26:11
+People are working more quickly.
+
+Dan Shapiro:
+ 00:26:13
+Except there's one thing.
+
+Dan Shapiro:
+ 00:26:14
+There's one rule that we put in at the very start that I've had to call people out on.
+
+Dan Shapiro:
+ 00:26:19
+Our only rule is we can use AI for generating text for anything, except not for talking to each other.
+
+Dan Shapiro:
+ 00:26:27
+I never want anybody here sending somebody else an AI generated email because it is really easy to turn five bullet points into five paragraphs and waste everybody's time, right?
+
+Dan Shapiro:
+ 00:26:40
+And it's not hard to tell when somebody throws that in.
+
+Dan Shapiro:
+ 00:26:43
+That doesn't Mean, I have absolutely had AI's comment on sensitive emails.
+
+Dan Shapiro:
+ 00:26:47
+I'll be like, if you were reading this, would you take offense?
+
+Dan Shapiro:
+ 00:26:50
+And I find that as useful feedback, but I'm always holding the pen.
+
+Adam Davidson:
+ 00:26:53
+Yeah, I did that very thing with an email I thought was perfect and it said this is likely to cause defensiveness and is a passive aggressive email, which I did not think it was.
+
+Adam Davidson:
+ 00:27:04
+And it turned out it was true because I checked after I sent it instead of before.
+
+Adam Davidson:
+ 00:27:09
+You've mentioned carrots and sticks.
+
+Adam Davidson:
+ 00:27:10
+I would guess a major carrot is you, the CEO are one of the most giddy tinkerers in AI.
+
+Adam Davidson:
+ 00:27:17
+You just love this stuff.
+
+Adam Davidson:
+ 00:27:19
+And when I've done some consulting with companies, I've noticed that because CEOs typically are older than the average head of workforce, they're sometimes slower to get its broader use case or might think of it more the way they think about changing CRMs or some other enterprise tools.
+
+Adam Davidson:
+ 00:27:38
+Your giddy tinkering enthusiasm has got to influence the company.
+
+Dan Shapiro:
+ 00:27:43
+I'm 49.
+
+Dan Shapiro:
+ 00:27:44
+I'm part of the old farts club.
+
+Dan Shapiro:
+ 00:27:46
+Interestingly, I've not seen the correlation with age that I thought just myself.
+
+Dan Shapiro:
+ 00:27:50
+I've seen a lot of younger folks who are pushing off AI and really scared of it.
+
+Dan Shapiro:
+ 00:27:56
+And I think with good reason, because the jobs that I'm most worried about in the AI world are my kids entering the workforce.
+
+Dan Shapiro:
+ 00:28:03
+And AI doesn't replace an experienced person, but man, it's a pretty good intern.
+
+Dan Shapiro:
+ 00:28:07
+But if I just look at this from the perspective of the leader of a giant organization, there's people who come in every month or every week saying, this thing that I'm an expert in is the most important thing in the world right now.
+
+Dan Shapiro:
+ 00:28:19
+Somebody comes in and says, skill at writing is the most important thing.
+
+Dan Shapiro:
+ 00:28:22
+We should uplevel the writing skill of everybody in the organization.
+
+Dan Shapiro:
+ 00:28:26
+And it's not wrong.
+
+Dan Shapiro:
+ 00:28:28
+If everybody in the organization was a better writer, if everybody took a training in whatever it is that they're excited about, everybody would get better at everything.
+
+Dan Shapiro:
+ 00:28:36
+Those things do help.
+
+Dan Shapiro:
+ 00:28:37
+So there's all these advocates of this thing that the whole organization should be paying attention to.
+
+Dan Shapiro:
+ 00:28:42
+And as a leader, you gotta have really thick filters or else you're just gonna be whipsawing your organization all the time.
+
+Dan Shapiro:
+ 00:28:50
+Now we're doing this new sales methodology.
+
+Dan Shapiro:
+ 00:28:52
+Guess what?
+
+Dan Shapiro:
+ 00:28:52
+Now the whole company's gonna be trained.
+
+Adam Davidson:
+ 00:28:53
+In this new communication that's all five dysfunctions.
+
+Adam Davidson:
+ 00:28:56
+It's all whatever.
+
+Dan Shapiro:
+ 00:28:57
+Yeah.
+
+Adam Davidson:
+ 00:28:58
+Which by the way, I love five dysfunctions, but still love five dysfunctions.
+
+Dan Shapiro:
+ 00:29:00
+Yes, but you're never gonna need any work done.
+
+Dan Shapiro:
+ 00:29:03
+You're just gonna be constantly training everybody on everything and shoving new tools in their face.
+
+Dan Shapiro:
+ 00:29:06
+It is a crucial defense mechanism to say, slow down there, tiger.
+
+Dan Shapiro:
+ 00:29:12
+I'm sure what you're doing is important.
+
+Dan Shapiro:
+ 00:29:14
+And also, as a CEO with limited attention and necessity to dictate our entire company's resources to what matters most.
+
+Dan Shapiro:
+ 00:29:21
+I am not going to turn the company upside down because you got excited about this thing this morning.
+
+Dan Shapiro:
+ 00:29:25
+That is the right answer for a CEO.
+
+Dan Shapiro:
+ 00:29:28
+And then now that we've made a little space to think, how do we quickly assess where this impacts us on the scale of this completely rocks our world to maybe, like, we'll wait half a decade, see if anything happens, and if it does, we'll have half a decade to react.
+
+Dan Shapiro:
+ 00:29:45
+So anybody who turned their retail company upside down for Bitcoin is probably regretting that decision.
+
+Dan Shapiro:
+ 00:29:51
+Probably feeling a little like they got snowed.
+
+Adam Davidson:
+ 00:29:54
+What is Gloin trading at now?
+
+Dan Shapiro:
+ 00:29:57
+I mean, like, it's a.
+
+Dan Shapiro:
+ 00:29:59
+It's a legit example.
+
+Dan Shapiro:
+ 00:30:00
+I sat down and spent some real time with the team.
+
+Dan Shapiro:
+ 00:30:03
+Does crypto impact us and should it impact us in any way?
+
+Dan Shapiro:
+ 00:30:07
+And thought hard about that and ultimately decided, no, it doesn't.
+
+Dan Shapiro:
+ 00:30:11
+Then we did the same thing with NFTs when that came up, and we said, ooh, this actually does a little bit, because this all deals with the ownership of creative tools.
+
+Dan Shapiro:
+ 00:30:19
+So we spun up a very small effort to go explore NFTs and then said, nope, this is dumb and it's not providing any value.
+
+Dan Shapiro:
+ 00:30:25
+Shut it down.
+
+Dan Shapiro:
+ 00:30:26
+But from the CEO, when the first person shows up and says, ah, it's rocking our world.
+
+Dan Shapiro:
+ 00:30:30
+The right first answer is cool, not now.
+
+Dan Shapiro:
+ 00:30:33
+And then the right second answer is to go, okay, now how do I figure out if this is real, if Dan and Adam are just on the latest hype train, or if this is actually something that's going to impact us, that's going to harm us if we don't get on the wagon?
+
+Dan Shapiro:
+ 00:30:46
+I do think this is one that you can't squarely delegate.
+
+Dan Shapiro:
+ 00:30:50
+This is one where senior leadership has to get their hands dirty.
+
+Dan Shapiro:
+ 00:30:53
+Doesn't mean you have to geek out like I do.
+
+Dan Shapiro:
+ 00:30:56
+I love spending time on this and find it joyful to experiment with these newfound superpowers because I've never been a developer, but now I can write code and I can stand things up and create ideas.
+
+Dan Shapiro:
+ 00:31:06
+I can do artwork, which is very relevant to my day job.
+
+Dan Shapiro:
+ 00:31:09
+You don't need to do that.
+
+Dan Shapiro:
+ 00:31:10
+But absolutely, spending a month taking everything that you put into Google and putting it into an LLM instead.
+
+Dan Shapiro:
+ 00:31:17
+That's something every leader should be doing.
+
+Adam Davidson:
+ 00:31:19
+It took people a long time to understand mobile, why mobile is not just small websites.
+
+Adam Davidson:
+ 00:31:26
+It's a whole different thing.
+
+Adam Davidson:
+ 00:31:27
+It just takes a while to get your head around AI.
+
+Dan Shapiro:
+ 00:31:30
+By the way, when I was at Google, I was working for the head of ad products.
+
+Dan Shapiro:
+ 00:31:36
+So we are right in the belly of the beast creating advertisements.
+
+Dan Shapiro:
+ 00:31:39
+And I distinctly remember senior executives showing up and saying, well, it just happened.
+
+Dan Shapiro:
+ 00:31:45
+50.1% of our search queries came from phones.
+
+Dan Shapiro:
+ 00:31:50
+And the whole team in there was like, no.
+
+Dan Shapiro:
+ 00:31:54
+And somebody was like, yeah, I told you this was going to happen.
+
+Dan Shapiro:
+ 00:31:56
+But it wasn't supposed to happen for another year.
+
+Dan Shapiro:
+ 00:31:58
+Oh my gosh, what do you mean?
+
+Dan Shapiro:
+ 00:31:59
+A majority of people are searching from their phone and now it's like 90%, right?
+
+Dan Shapiro:
+ 00:32:04
+But like everybody inside Google who had access to the best analytics, the best data could watch the trend line.
+
+Dan Shapiro:
+ 00:32:11
+That was surprising.
+
+Dan Shapiro:
+ 00:32:12
+So we can all be forgiven for saying, oh, is this really a thing?
+
+Dan Shapiro:
+ 00:32:17
+And truthfully, it's the easiest technology initiative to get your head around because you can start playing with it right away.
+
+Dan Shapiro:
+ 00:32:25
+You'll start using it in place of Google and be like, this is terrible, Google's better.
+
+Dan Shapiro:
+ 00:32:28
+Then as you start just trying and failing, you'll start to see, oh, but I can do this thing, but I can do that thing.
+
+Dan Shapiro:
+ 00:32:34
+And it very quickly becomes a useful add on that just makes your day go faster, reduces work and increases quality output.
+
+Dan Shapiro:
+ 00:32:41
+You can start to understand the possibility.
+
+Adam Davidson:
+ 00:32:44
+What are some of the things your teams are doing now that make glowforge a more productive company?
+
+Dan Shapiro:
+ 00:32:50
+We built an internal tool called Ringmaster.
+
+Dan Shapiro:
+ 00:32:53
+It was something I spun up in a weekend.
+
+Dan Shapiro:
+ 00:32:55
+I was just looking at this going, huh, I wonder if AI could be a good sales coach.
+
+Dan Shapiro:
+ 00:33:00
+So every week, one of our sales calls, transcripts, is chosen.
+
+Dan Shapiro:
+ 00:33:06
+Not quite random, but like a long one that is analyzed by the AI.
+
+Dan Shapiro:
+ 00:33:10
+And an email goes out to every sales rep, CCing their manager, the head of sales, and me.
+
+Dan Shapiro:
+ 00:33:17
+That's a big sign that this is serious, right?
+
+Dan Shapiro:
+ 00:33:19
+It goes to everybody and it gives them feedback on the call.
+
+Dan Shapiro:
+ 00:33:23
+Their sales manager owns the block of text that defines how this works.
+
+Dan Shapiro:
+ 00:33:29
+Because there's a prompt in there, just like any prompt.
+
+Dan Shapiro:
+ 00:33:31
+Did they speak for more than half the time?
+
+Dan Shapiro:
+ 00:33:33
+Did they offer a demo, did they interrupt the person, did they listen, whatever.
+
+Dan Shapiro:
+ 00:33:38
+Just the list of things that they train on.
+
+Dan Shapiro:
+ 00:33:40
+And then they get back a very humble, friendly email from Ringmaster saying, hey, I listened to this.
+
+Dan Shapiro:
+ 00:33:47
+I'm not perfect, but I just Want to give you some notes from looking at this.
+
+Dan Shapiro:
+ 00:33:50
+Here's some things you did well.
+
+Dan Shapiro:
+ 00:33:51
+Here's some things you could have improved.
+
+Dan Shapiro:
+ 00:33:53
+And we rolled this out about three months ago, four months ago.
+
+Dan Shapiro:
+ 00:33:57
+And I was expecting a lot of pushback, like, why is an AI rating me?
+
+Dan Shapiro:
+ 00:34:03
+And so on.
+
+Dan Shapiro:
+ 00:34:04
+But what wound up happening was first everybody wanted to meet with their manager, talk about the feedback, either good or bad, or let me explain why this is wrong.
+
+Dan Shapiro:
+ 00:34:12
+Which is terrific because now they're talking about this.
+
+Dan Shapiro:
+ 00:34:15
+The manager said, oh, thank goodness, this is catching all the details that I forget to go into.
+
+Dan Shapiro:
+ 00:34:20
+Or like, this is the fifth time I said, you talk too much.
+
+Dan Shapiro:
+ 00:34:22
+So I just stopped saying it.
+
+Dan Shapiro:
+ 00:34:23
+But this just always reminds the person.
+
+Dan Shapiro:
+ 00:34:25
+And they started asking for more.
+
+Dan Shapiro:
+ 00:34:27
+They started saying, could I get this call reviewed?
+
+Dan Shapiro:
+ 00:34:30
+Could I get that call reviewed?
+
+Dan Shapiro:
+ 00:34:31
+Because this is a really powerful tool.
+
+Dan Shapiro:
+ 00:34:33
+So it's become a part of the continuous improvement cycle of the sales team.
+
+Dan Shapiro:
+ 00:34:37
+We're constantly tweaking it with whatever they're working on, with whatever the focus is on, with whatever changes so they get that feedback.
+
+Adam Davidson:
+ 00:34:44
+And have you seen any impact on sales?
+
+Dan Shapiro:
+ 00:34:48
+Oh, yeah, about a 20% improvement in productivity as best we can attribute to that.
+
+Adam Davidson:
+ 00:34:54
+Wow.
+
+Dan Shapiro:
+ 00:34:55
+Real money.
+
+Adam Davidson:
+ 00:34:55
+Yes, real money.
+
+Adam Davidson:
+ 00:34:57
+That's awesome, Dan.
+
+Adam Davidson:
+ 00:34:59
+Thank you so much.
+
+Adam Davidson:
+ 00:35:00
+This has been lessons both for smaller firms like yours, but for a large enterprise.
+
+Adam Davidson:
+ 00:35:06
+It's folks like you who are on the cutting edge of the things they have to be thinking about not 10 years from now, but thinking about right now.
+
+Adam Davidson:
+ 00:35:15
+So thank you, Dan.
+
+Dan Shapiro:
+ 00:35:17
+If I have one thought, it is.
+
+Dan Shapiro:
+ 00:35:19
+There's a bunch of technology that's AI powered that's going to make its way into the organizations naturally.
+
+Dan Shapiro:
+ 00:35:24
+So when they're thinking about which tool to buy for customer support or whatever else that will come.
+
+Dan Shapiro:
+ 00:35:28
+In the culture of using chat to superpower each and every employee, that's where leadership plays a role.
+
+Dan Shapiro:
+ 00:35:37
+That's where leadership has an opportunity to sculpt, to show, and to gain an outsized and continuous advantage or by not doing it, be disadvantaged relative to competitors.
+
+Dan Shapiro:
+ 00:35:47
+And that's the part that, to me, is most exciting.
+
+Dan Shapiro:
+ 00:35:49
+How we can lead our companies and our employees from the most senior to the most junior into this world that makes them as effective as possible and makes our organizations as effective as possible.
+
+Adam Davidson:
+ 00:35:59
+That is a perfect ending.
+
+Adam Davidson:
+ 00:36:01
+Thank you.
+
+Adam Davidson:
+ 00:36:02
+Dan Shapiro.
+
+Adam Davidson:
+ 00:36:02
+Folks can find you on the Discord.
+
+Dan Shapiro:
+ 00:36:05
+Oh, yes, yes.
+
+                        Follow
+
+                        RSS
+
+                                    Apple Podcasts
+
+                                    Spotify
+
+                                    Pocket Casts
+
+                        Links
+
+                        Chapters
+
+        Video
+
+        More from YouTube

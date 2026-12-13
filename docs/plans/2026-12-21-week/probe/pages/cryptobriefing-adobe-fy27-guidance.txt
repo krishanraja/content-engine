@@ -1,0 +1,11 @@
+Source: https://cryptobriefing.com/adobe-fy2027-guidance-below-estimates/
+Note: direct fetch returned HTTP 403; the text below is the sentences the WebFetch tool returned as exact quotes from the page. It is not the whole page.
+
+"Wed 9 Dec 2026 · 16:18 EST · 2 min read"
+"AI-driven revenue exceeded $450 million in FY2026, roughly tripling year over year."
+"At $450 million-plus, it is still a sliver of a $26.64 billion company."
+"It also guided FY2027 revenue below analyst estimates, with ending annual recurring revenue (ARR) growth near 3%."
+"Consensus estimates sat around $29 billion, so even the top of the range falls short."
+"The first outlook under new CEO Anil Chakravarthy calls for ending ARR growth of approximately 3%."
+"What to watch: whether AI revenue keeps scaling fast enough to offset softness in the core subscription base."
+"This is the first guidance issued under Anil Chakravarthy, who became CEO effective December 1, 2026."

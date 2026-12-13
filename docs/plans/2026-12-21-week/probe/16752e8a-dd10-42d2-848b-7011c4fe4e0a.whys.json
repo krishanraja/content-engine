@@ -1,0 +1,55 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a medical device maker's sales staff sell more after their monthly AI query target was cut from 200 to 100?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did sales staff's monthly sales rise after the target was cut?",
+     "answer": "The researchers' explanation is time. Queries made only to reach the count took working hours and produced nothing useful, so they crowded out selling. Cutting the target freed that time. The 7% is an estimate from the researchers' analysis of the sales staff whose individual results could be tracked.",
+     "evidence": [
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "The researchers suggested that the time and effort spent meeting an excessive usage target may have interfered with sales activities."},
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "This suggests a significant opportunity cost: these queries not only fail to generate useful knowledge but also crowd out productive work time, resulting in tangible lost sales."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The HKU case itself describes associations in a sales subsample (\"A high total number of queries was associated with lower sales performance\") and does not state the 7% figure; the 7% and the staggered-branch method appear only in the news reports of a paper that none of the five sources links, so the size of the effect could not be checked against the study itself."},
+     "mechanism_type": "opportunity cost of working time",
+     "stop": null},
+    {"n": 2,
+     "question": "Why were staff spending working time on queries that did not help their work?",
+     "answer": "Because the rule made the count the goal. Falling short brought a warning and then a 200 yuan fine, so staff aimed at the number: usage bunched at exactly 200, surged at month end, and 31% of all queries were repeated or personal.",
+     "evidence": [
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "Usage logs revealed bunching: a large share of employees recorded exactly 200 queries, just enough to avoid penalties."},
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "Among employees who used the AI at least once, 12% entered exactly 200 queries, and 95% stayed at 220 or fewer."},
+       {"url": "https://coki.jp/article/column/99452/", "domain": "coki.jp", "date": "2026-12-03", "quote": "研究チームが質問内容を分析すると、全体の31％が重複した質問や業務と無関係なものだった。"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Not all quota use was waste: after the cut, Digital Today reports \"there was no statistically significant change in the number of non-repeated, work-related queries\", and the HKU case says work-relevant queries \"correlated with better performance outcomes\"."},
+     "mechanism_type": "the rule: a usage quota enforced by warning and fine",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did management impose a fined query quota in the first place?",
+     "answer": "Because staff were not using the assistant on their own. After its launch in March 2025 most employees stayed inactive, so on 31 March 2025 the CEO's office made use compulsory for all non-production staff, monitored through backend usage logs.",
+     "evidence": [
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "Faced with low adoption, management decided to force the issue."},
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "The company introduced an in-house AI assistant in March 2025, but voluntary usage in the first month was only 14.8%."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The sources describe the low starting point differently (HKU: \"monthly usage counts hovering near zero\"; Digital Today: 14.8% voluntary usage in the first month). The mandate also did what it was set up to do on reach: coki reports the share who had ever used the AI rose to 59.1% by the end of June (\"6月末までに、一度でもAIを使ったことのある社員の割合は59.1％まで上昇。\")."},
+     "mechanism_type": "the rule: compulsory adoption monitored by usage logs",
+     "stop": null},
+    {"n": 4,
+     "question": "Why was adoption measured as a raw count of queries, the same for every role, rather than by what the tool did for the work?",
+     "answer": "The sources point to measurability. The framework was built on backend usage logs, which record who asked how many times; measuring time saved or better selling would need each task checked. One commentary says this outright; the study does not record management's reasoning.",
+     "evidence": [
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "The directive explicitly established a strict “monitoring and assessment” framework based on backend usage logs."},
+       {"url": "https://coki.jp/article/column/99452/", "domain": "coki.jp", "date": "2026-12-03", "quote": "企業にとって、AIの利用回数は管理しやすい数字だ。誰が何回使ったのかをシステムから取得でき、部署ごとの比較もできる。"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found in the five sources and the HKU case PDF; the HKU case says only that the outcome \"raised internal debates about whether quantity-based metrics are the right tool\", and gives no statement from management on why a count was chosen."},
+     "mechanism_type": "measurement: the easiest number in the system became the target",
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {
+    "shows": "The ladder shows a quota built on the one number the usage logs could count, enforced with fines, which the staff met by hitting the number: bunching at exactly 200, month-end surges and 31% repeated or personal queries. Halving it cut mostly that padding, left work queries unchanged, and the researchers estimate sales staff sold 7% more. Why management chose a count is not recorded.",
+    "open_question": "If a usage log can count how often a tool is used but not whether it helped, what would a company have to record to know the second?"
+  }
+}

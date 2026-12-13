@@ -1,0 +1,58 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why will Microsoft meter Copilot Credits for Dynamics 365 agents by the complexity of each task from January 2027?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why is Microsoft dropping the fixed credit charge per agent action?",
+     "answer": "Under the fixed charge, a one-step task and a task drawing on several data sources and tools cost the same. After the change, credits scale with the task, and these agents are billed the same way as Microsoft's other AI services that use Copilot Credits, which Microsoft calls a common currency.",
+     "evidence": [
+       {"url": "https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits", "domain": "microsoft.com", "date": "2026-12-03", "quote": "Today, each action uses a fixed number of credits, whether it's a simple single step or a task that draws on multiple data sources and tools."},
+       {"url": "https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits", "domain": "microsoft.com", "date": "2026-12-03", "quote": "Both updates mean that these agents and tools will be billed the same way as other Microsoft AI services and tools that use Copilot Credits."},
+       {"url": "https://erp.today/dynamics-365-agent-credit-use-will-vary-by-task-complexity-from-january/", "domain": "erp.today", "date": "2026-12-09", "quote": "Microsoft said in a December 3, 2026 licensing update that the listed agents currently draw a preset number of credits per action, whether a task is a single step or spans several sources of data and tooling."},
+       {"url": "https://learn.microsoft.com/microsoft-copilot-studio/copilot-credits-overview", "domain": "learn.microsoft.com", "date": "2026-12-10", "quote": "Copilot Credits are a common currency for eligible Microsoft services with usage-based billing."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "CIO quotes Frank Dickson saying this is not specific to Microsoft: \"This is not a Microsoft quirk. It is the business model,\" and notes Salesforce moved Agentforce from a flat $2 per conversation to Flex Credits priced per action first. Scope: the four saved sources."},
+     "mechanism_type": "pricing meter",
+     "stop": null},
+    {"n": 2,
+     "question": "Why should a multi-step agent task use more credits than a single step?",
+     "answer": "CIO frames it as cost: the shift better reflects the cost of AI work, and analyst Carmi Levy says compute costs for token-hungry agentic platforms differ from older apps. Microsoft's own update describes the difference in tasks but does not name its own running costs as the reason.",
+     "evidence": [
+       {"url": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html", "domain": "cio.com", "date": "2026-12-09", "quote": "The shift better reflects the cost of AI work, but complicates enterprise budgeting."},
+       {"url": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html", "domain": "cio.com", "date": "2026-12-09", "quote": "But back-end compute costs are very different for basic productivity apps running pre-AI-era architectures compared to those of a token-hungry agentic platform."},
+       {"url": "https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits", "domain": "microsoft.com", "date": "2026-12-03", "quote": "Today, each action uses a fixed number of credits, whether it's a simple single step or a task that draws on multiple data sources and tools."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "In the same CIO piece Levy gives a value reason rather than a cost one: the model acknowledges that simply counting rote actions does not fully capture how much value has been created. CIO also says Microsoft laid the change out on its latest earnings call, which none of the saved sources link to. Scope: the four saved sources."},
+     "mechanism_type": "cost of compute",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does one task land in a heavier credit tier than another?",
+     "answer": "Microsoft's tables tie the heavy tier to volume and to messy inputs: longer invoices, several purchase orders, a missing PO number, competing item matches. A Payables Agent invoice runs 70 to 75 credits when simple and 150 to 300 when long or messy.",
+     "evidence": [
+       {"url": "https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits", "domain": "microsoft.com", "date": "2026-12-03", "quote": "Or an invoice of any size involves several purchase orders, a missing PO number, or several possible matches for the same item."},
+       {"url": "https://erp.today/dynamics-365-agent-credit-use-will-vary-by-task-complexity-from-january/", "domain": "erp.today", "date": "2026-12-09", "quote": "Microsoft’s heavy scenarios include missing PO numbers, ambiguous items, and competing matches, so messy inputs sit in the higher credit ranges."},
+       {"url": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html", "domain": "cio.com", "date": "2026-12-09", "quote": "Agentic tasks can get pushed into the more expensive heavy tier because purchase order (PO) numbers are missing or references are vague."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "For several agents the tiers follow size alone, not mess: Invoice Capture runs by page count and the Time Entry Agent by number of entries, and ERP Today says each estimate rises with the volume and complexity of the work submitted. Every figure is labelled an estimate. Scope: the four saved sources."},
+     "mechanism_type": "tier definitions",
+     "stop": null},
+    {"n": 4,
+     "question": "Why does a missing PO number cost more credits: what does the meter actually count?",
+     "answer": "None of the sources say. Microsoft publishes estimated ranges per scenario, not the rule that turns a task into a credit count. CIO quotes analysts saying the vendor owns and defines the meter and that credits per job are often buried in technical documentation.",
+     "evidence": [
+       {"url": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html", "domain": "cio.com", "date": "2026-12-09", "quote": "Microsoft defines what counts as complex, then measures it."},
+       {"url": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html", "domain": "cio.com", "date": "2026-12-09", "quote": "That second number is often buried in technical documentation,"}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; searched the Microsoft licensing update, the Microsoft Learn Copilot Credits overview, ERP Today and CIO for a stated counting rule."},
+     "mechanism_type": "pricing meter",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Microsoft's own update documents what changes: a fixed charge per action becomes a charge that scales with each task, on the same Copilot Credit currency as its other AI services, with heavy tiers tied to longer documents and messy inputs such as missing PO numbers. That this tracks Microsoft's compute cost is the press's reading, not Microsoft's words, and no source shows how the meter turns a task into credits.",
+    "open_question": "If the seller defines what counts as complex and publishes only estimates, how does a buyer check that a messy invoice was billed for the work it really took?"
+  }
+}

@@ -1,0 +1,240 @@
+‘Gemini agent’ and ‘minis’ for business are coming to Google Workspace
+
+ Skip to main content
+
+ Toggle main menu
+
+ Go to the 9to5Google home page
+
+ Switch site
+
+9to5Mac
+
+9to5Toys
+
+Electrek
+
+DroneDJ
+
+Space Explored
+
+About
+
+Privacy
+
+ Toggle social menu
+
+ Toggle dark mode
+
+ Search for: 
+
+ Submit
+
+ Toggle search form
+
+Forums
+
+Exclusives
+
+Gemini
+
+Pixel
+
+Google Pixel 9 Pro Fold
+
+Google Pixel 9 Pro XL
+
+Google Pixel 9 Pro
+
+Google Pixel 9
+
+Pixel 8 Pro
+
+Pixel 8
+
+Google Pixel Watch 3
+
+Pixel Watch
+
+Google Pixel Buds Pro 2
+
+Pixel Buds Pro
+
+Nest
+
+Nest Hub
+
+Nest Hub Max
+
+Nest Mini
+
+Nest Audio
+
+Nest Thermostats
+
+Nest Cam
+
+Nest Doorbell
+
+Android
+
+Android 17
+
+Auto
+
+Wear OS
+
+Samsung
+
+OnePlus
+
+Oppo
+
+Xiaomi
+
+Chrome
+
+Google Chrome
+
+ChromeOS
+
+TV
+
+Google TV
+
+Android TV
+
+Chromecast
+
+Chromecast with Google TV
+
+Workspace
+
+Gmail
+
+Google Meet
+
+Google Chat
+
+Google Calendar
+
+Google Keep
+
+Google Drive
+
+Google Docs
+
+YouTube
+
+YouTube
+
+YouTube Music
+
+YouTube TV
+
+Reviews
+
+Newsletters
+
+Videos
+
+ Toggle dark mode
+
+Gemini
+
+Google Workspace
+
+Google Cloud
+
+‘Gemini agent’ and ‘minis’ for business are coming to Google Workspace
+
+ Abner Li | Dec 9 2026 - 6:30 am PT 
+
+ 3 Comments 
+
+Google Cloud in October announced “Gemini agent” as a universal enterprise agent. After customer testing, it’s now seeing a global rollout, including to Google Workspace, alongside new features.
+
+You give the Gemini agent a high-level goal instead of having to specify step-by-step prompts. Google handles all that in the cloud (rather than on your device) for universal access, while working across your company’s existing data and third-party tools, including Microsoft 365, Salesforce, and Slack. 
+
+The Gemini agent is being natively embedded into Google Workspace. Gmail and Google Chat are where you “hand off work as it arrives and approve external actions before anything goes out.”
+
+Google Docs, Sheets, and Slides become “creation canvases” where the Gemini agent generates “proposals, trackers, and decks that you, your team, and agents can inspect and co-edit in real time.”
+ Advertisement - scroll for more content
+
+Google Drive is your “personal and institutional memory” that stores “all artifacts, powering every agent action with the right files and context.”
+
+A new feature launching today is “minis.” These are AI coworker agents that you can create with a natural-language prompt and customize with a character avatar.
+
+While the Gemini agent supports you across your entire Workspace, minis are specialized agents built for a focused function, role, or ongoing project – either privately for you or shared with your team. 
+
+Minis can be used to hand off recurring work, like customer onboarding and weekly pipeline reports. They can be invoked in email threads, Google Chat @mentions, and Docs comments. Google is first introducing Personal minis, with Team minis for cross-team collaboration coming soon.
+
+Besides Gemini 4, the Gemini agent can use Anthropic Claude and now OpenAI models. There’s also a new admin console for IT and security teams with one live control plane to manage agents, models, and real-time spend. 
+
+Google announced an expanded Salesforce partnership today, along with over 20 MCP partner plugins from Atlassian, Box, and GitHub.
+
+In Workspace, the Gemini agent is first rolling out to “new self-service customers” on Google Workspace Business Standard and Business Plus plans, as well as customers on Business Starter plans. It’s expanding to eligible Business and Enterprise plans over the coming weeks. 
+
+FTC: We use income earning auto affiliate links. More.
+
+You’re reading 9to5Google — experts who break news about Google and its surrounding ecosystem, day after day. Be sure to check out our homepage for all the latest news, and follow 9to5Google on Twitter, Facebook, and LinkedIn to stay in the loop. Don’t know where to start? Check out our exclusive stories, reviews, how-tos, and subscribe to our YouTube channel 
+
+ Featured 
+
+ from 9to5Google
+
+Android XR audio glasses review: No display, no problem
+
+ Abner Li
+
+ Dec 10 2026
+
+Nothing Ear (note) and Essential pair high-quality earbuds with an AI pin-like device, starts at $199
+
+ Nicholas Sutrich
+
+ Dec 8 2026
+
+Galaxy Z Fold 9 getting a bigger battery in a thinner design, report
+
+ Ben Schoon
+
+ Dec 10 2026
+
+YouTube just made a substantial font change on desktop and mobile
+
+ Damien Wilde
+
+ Dec 10 2026
+
+Podcasts
+
+Videos
+
+Check out 9to5Google on YouTube for more news:
+
+Comments
+
+ Expand
+ Close
+ comments
+
+ Expand
+ Close
+ comments
+
+Guides
+
+Gemini
+
+Google Workspace
+
+ Google Cloud
+
+Author
+
+ Abner Li 
+
+ technacity 
+
+Editor-in-chief. Interested in the minutiae of Google and Alphabet. Tips/talk: abner@9to5g.com

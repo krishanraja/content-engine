@@ -1,0 +1,195 @@
+Source: https://pro.thestreet.com/market-commentary/challenger-job-cuts-the-most-for-a-november-since-2022-as-ai-reductions-return
+Fetched 2026-12-13 with curl; HTML stripped to text.
+
+Challenger Job Cuts the Most for a November Since 2022 as AI Reductions Return
+HOME
+PORTFOLIO
+Home
+Holdings
+Action
+Analysis
+Forum
+DAILY DIARY
+TRADE IDEAS
+MARKETS
+Stocks
+Most Active
+Top Gainers
+Top Losers
+Pre-Market Movers
+After-Hours Movers
+ETFs
+Most Active
+Top Gainers
+Top Losers
+Pre-Market Movers
+After-Hours Movers
+Earnings Calendar
+LATEST
+Latest News
+Market Commentary
+Investing
+Technical Analysis
+STOCK MARKET TODAY
+AUTHORS
+All Authors
+Doug Kass
+Helene Meisler
+Rev Shark
+Stephen Guilfoyle
+Chris Versace
+Neil Sethi
+Jason Meshnick
+Ask AI
+Ask AI
+Sign In
+LATEST
+Latest News
+Market Commentary
+Investing
+Technical Analysis
+Want unlimited access?
+👉 UNLOCK PRO TODAY
+Introducing Stock Market Today - Your Live Market Conversation
+Explore Stock Market Today Now
+Home
+>
+market-commentary
+market-commentary
+Challenger Job Cuts the Most for a November Since 2022 as AI Reductions Return
+Employers announced 75,321 job cuts in November, the most for the month since 2022.
+Neil Sethi
+·
+Dec 3, 2026, 10:30 AM EST
+You've reached your free article limit
+You've read 0 of 1 free Pro articles.
+Register free to read more Pro articles
+Want unlimited access? Unlock Pro now
+Already registered or a Pro member? Log in
+U.S. Challenger Job Cuts (Year-over-Year) Nov: 5.6% (prev -71.3%)
+U.S. Challenger Job Cuts Total: 75,321 (prev 43,994)
+Executive Summary
+Employers announced 75,321 job cuts in November, up 71% from October and 6% from a year ago. It was the most for the month since 2022, 59% above the 2015-2025 November average, and the first year-over-year increase since May. Through November, though, cuts of 692,510 are down 41%, the lowest January-to-November total since 2023.
+AI is back. It was cited for 20,992 cuts, 28% of the month, after just 1,265 in October, and this time the companies citing it were consumer products makers and insurers rather than tech. Market and economic conditions still led for a third straight month at 25,107, and every economic-weakness reason together made up 60% of November’s cuts.
+Hiring plans of 22,884 were the most for a November since 2022, but again mostly seasonal. Year to date, plans are up 36%, yet seasonal roles are 72% of them, and January-to-November hiring is still only 62% of its 2017-2019 pace.
+A Busier November
+U.S.-based employers announced 75,321 job cuts in November, according to
+Challenger, Gray & Christmas
+. That is up 71% from October’s 43,994, which was
+a three-year low for the month
+, and up 6% from the 71,321 announced in November 2025.
+It is the most for any November since 2022, when 76,835 cuts were announced, and 59% above the 47,421 average for the month from 2015 to 2025.
+The last time November ran this high, in 2022, it came just ahead of a wave:
+first-quarter cuts in 2023 jumped to 270,416, about 30% above the 207,756 first-quarter average since 1989. The first quarter is the heaviest of the year on average, but as I show below, a busy November has been a poor guide to how heavy it will be.
+November was also the busiest month since May’s 97,006, and only the third this year above its year-earlier level, after January and May.
+Through November, employers have announced 692,510 cuts, down 41% from a year ago and the lowest January-to-November total since 2023
+. So the run of quiet months broke, but the year as a whole is still well below 2025, much of that from last year’s federal cuts dropping out.
+Does a busy November mean a heavy first quarter? Not reliably. Going back to 2012, November totals and the following first quarter have tended to run high or low together, mostly because layoff cycles persist, but they moved in the same direction year over year only eight times in 13. Of the three Novembers above 60,000, only 2022 was followed by a heavy first quarter, 270,416 in 2023. After 2020 and 2025, first-quarter cuts came in at 144,686 and 217,362, below or close to Challenger’s long-run first-quarter average of 207,756.
+Consumer Products and Insurers Lead
+“Two things are behind the increase: companies responding to economic conditions and companies reorganizing around automation and AI,” said Andy Challenger, the firm’s chief revenue officer.
+Consumer products companies led all industries with 16,807 cuts, the sector’s most in any month since at least 2012, after
+Procter & Gamble
+(
+PG
+) said it plans to cut its product-supply workforce by 20% to 30% by 2030, a move Challenger said is reportedly tied to automation and AI. The sector has now announced 51,131 cuts this year, already more than the 45,259 it announced in all of 2025.
+Insurers announced 5,711 cuts, the most in any month Challenger has on record, edging past the 5,459 in November 2008.
+Allstate’s
+(
+ALL
+) announcement is also reportedly tied to automation and AI, according to Challenger. Health care announced 7,345, its most since January, entertainment and leisure 6,327, its most since September 2024, and aerospace and defense 2,880, its most since October 2024.
+Technology, by contrast, announced 6,949, down 44% from a year ago. It still leads 2026 with 178,450 cuts, 26% of the total, but November’s jump came from outside tech: 14 of the 30 industries Challenger tracks announced more cuts than a year earlier.
+AI Is Back, but Economic Conditions Still Lead
+In October AI was cited for just 1,265 cuts, its lowest of the year.
+In November it was back at 20,992, 28% of the total and the most since May’s 38,579.
+As noted above, what’s different is who is citing it. “These are consumer products makers and insurers, not just technology companies, and they are tying AI and automation to long-term plans for how the work gets done,” Challenger said. The monthly swings come from a handful of large announcements; on a year-to-date basis AI has stayed between about 20% and 24% of all cuts since June, and it’s at 142,393 so far, up 160% from 54,694 at this point last year.
+Market and economic conditions led for a third straight month with 25,107 cuts, 33% of the total and the most since January’s 28,392. At 155,638 for the year, it remains the leading reason of 2026, 13,245 ahead of AI. “Companies are still adjusting to higher costs and an uncertain economy, and that is showing up in layoff plans heading into the new year,” Challenger said.
+Group every economic-weakness reason together (market and economic conditions, closings, restructuring, contract loss, demand downturn, bankruptcy and financial loss) and they were 60% of November’s cuts, down from 92% in October. That drop, though, is all about AI’s share jumping: in raw numbers, weakness-driven cuts rose to 45,118 from 40,261.
+For the year, that group accounts for 65% of all cuts and AI for 21%. I leave cost-cutting out of the group, since trimming because you want to is not the same as trimming because you have to.
+One more line worth watching: voluntary severance and buyouts accounted for 6,000 cuts in November and 17,919 this year, against just 1,295 through November 2025. Challenger doesn’t name the companies, so it isn’t clear whether
+Microsoft’s
+(
+MSFT
+) 60,000 voluntary exit offers from October have started to show up.
+Hiring Plans Rise, but Mostly Seasonal
+Employers announced plans to hire 22,884 workers in November, up 152% from a year ago and the most for a November since 2022’s 30,203. Transportation accounted for 17,000 of them, which matches the two seasonal announcements added in November: the U.S. Postal Service with 10,000, its first seasonal plan Challenger has recorded since 2023, and DHL Supply Chain with 7,000, its first since 2020.
+Year to date, hiring plans of 678,188 are up 36%, but seasonal roles are 487,400 of them, or 72%, from just seven companies against 11 last year.
+Seasonal hiring also accounts for 63% of the increase over 2025. And even with the gain, January-to-November hiring is only 62% of its 2017-2019 average of 1,092,101, so the low-fire, low-hire label still fits.
+Where the Cuts Are
+Ohio led all states in November with 15,790 cuts, up from 1,380 a year earlier, followed by California at 12,200 and Missouri at 10,362, up from 105. Illinois added 7,160 and New York 5,334.
+The Midwest accounted for 52% of November’s cuts and is now the only region running above last year
+, up 6% to 141,710.
+Among states with at least 10,000 cuts this year, Missouri is up 145%, Tennessee 59%, Michigan 37% and Illinois 32%. New York is down 58%, New Jersey 51% and Georgia 46%, and the District of Columbia is down 96% as last year’s federal workforce reductions drop out. Overall, 25 states are running above last year and 25 plus the District of Columbia below, so even with the national total well under 2025, cuts have been shifting toward the Midwest.
+What to Watch
+Three things into the new year. First, December. The full fourth quarter has been a far better guide to the next first quarter than November alone: since 1990, when fourth-quarter cuts rose from a year earlier, first-quarter cuts rose 15 of 17 times, and when they fell, first-quarter cuts rose only 6 of 19 times, with a median drop of 20%. October and November total 119,315 against 224,395 a year ago, and December would need 140,633 cuts for this quarter to top last year’s (last December had 35,553), so the longer record leans toward a lighter first quarter, not a heavier one. Second, whether AI keeps spreading beyond tech now that consumer products makers and insurers are tying it to multi-year plans. Third, buyouts, now 17,919 this year, and whether Microsoft’s 60,000 voluntary exit offers start to show up.
+The next read on the labor market comes Friday, when the November jobs report is expected to show payrolls up 90,000, according to
+Bloomberg
+. That follows this week’s
+JOLTS report
+, which showed openings at the highest since May 2024 and layoffs at a 28-month low, and
+ADP’s 76,000
+private-sector gain.
+By
+Neil Sethi
+More News from TheStreet Pro
+Friday’s Charts – The S&P 500 Ends Back Below Its 50-Week Average
+BY
+Neil Sethi
+·
+Dec 11, 2026, 6:27 PM EST
+Weekly Roundup: A Trio of Worries Hit the Market
+BY
+Chris Versace
+·
+Dec 11, 2026, 6:15 PM EST
+A Tech Bounce and an Oil Plunge Stabilize Indexes but Can’t Rescue a Rough Week for Stocks
+BY
+Neil Sethi
+·
+Dec 11, 2026, 5:53 PM EST
+The Market Finally Confronts the Two Elephants in the Room
+BY
+James "Rev Shark" DePorre
+·
+Dec 11, 2026, 4:18 PM EST
+The AI Bubble Is Deflating, and Housing Offers No Safe Haven
+BY
+Bret Jensen
+·
+Dec 11, 2026, 2:00 PM EST
+See More News from TheStreet Pro
+PORTFOLIO
+Home
+Holdings
+Action
+Analysis
+Weekly Roundup
+LATEST
+Home
+Technical Analysis
+Trade Ideas
+Market Commentary
+Investing
+Dividends
+Options
+Earnings
+FEATURED AUTHORS
+Chris Versace
+Neil Sethi
+Stephen Guilfoyle
+Helene Meisler
+Doug Kass
+More Authors
+MORE
+Daily Diary
+Top Stocks
+Columns
+Watchlist
+©
+2026
+Site Map
+Terms of Use
+Privacy Policy
+Market Holidays
+FAQ
+Customer Service
+Report Issue

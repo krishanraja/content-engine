@@ -1,0 +1,171 @@
+{
+ "week": "2026-12-21",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-qbooks",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-transcribe",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-exploreart",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-synthidcheck",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-sesameseed",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplmoney",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplrobotpush",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplaffection",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-textdinner",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-aitracks",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-rampagents",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-astraday",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-launchprice",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplcrying",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpltheatre",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplaware",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-foundit",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-builtbetter",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-hoursback",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-newvoices",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

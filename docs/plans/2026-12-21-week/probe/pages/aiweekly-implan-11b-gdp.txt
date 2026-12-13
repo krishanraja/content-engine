@@ -1,0 +1,123 @@
+
+
+    Implan Ties AI-Exposed Hiring Pullback to $11B Annual GDP Hit | AI Weekly
+
+        AI News
+        Archives
+        Learning AI
+        Newsletters
+        AI Index
+        AI News Today
+        Who's Who
+        Use Cases
+        Advertise
+                  Login
+
+Join free with your email
+
+With your email
+
+We send you a confirmation link to click.
+
+              Email
+
+              SUBSCRIBE
+
+           Also get daily AI alerts — breaking stories only
+           Critical ones only, about 2 a week
+
+Free. No spam, ever — we'll never share your email address and you can opt out at any time. Already a subscriber? Log in
+
+              cnbc.com
+
+          web signal
+
+Implan Ties AI-Exposed Hiring Pullback to $11B Annual GDP Hit
+
+      By Alexis
+      ·
+      Published
+      December 11, 2026 at 10:59 UTC
+              ·
+        Updated
+        December 11, 2026 at 11:15 UTC
+
+                  Jobs
+                  Generative AI
+                                      ai-business
+
+AI Weekly Pro
+
+Want only the AI that hits your stack?
+
+Build an agent that tracks your companies and topics, and skips everything else.
+      Build your agent →
+
+TL;DR
+
+Implan estimates US employers in AI-exposed industries have 159,000 fewer workers aged 22-24 than before ChatGPT, a roughly $11B annual GDP drag.                          
+Spillover adds about 79,500 service-sector jobs lost and $2.5B in forgone annual tax revenue, roughly one service role per two missing entry-level hires.                          
+Implan economist Nadège Ngomsi says the shortfall comes from slower hiring, not layoffs, with underemployment in the 22-27 cohort at 42.5%.                      
+
+US employers in AI-exposed industries have 159,000 fewer workers aged 22 to 24 than before ChatGPT launched in late 2022, a gap that an Implan analysis reported by CNBC pegs at roughly $11 billion a year in lost US GDP.
+
+The economic analysis firm, with the work led by economist Nadège Ngomsi, builds the estimate on Census Bureau research by Lee C. Tucker titled "You're (not) Hired: Artificial Intelligence and Early Career Hiring in the Quarterly Workforce Indicators." Ngomsi stops short of naming AI as the sole cause, but treats the pattern as more than a cyclical dip. "This is alarming. I believe that the economy is undergoing a structural change. We don't know the full effects yet," she says. Alternative factors flagged in the write-up include remote-work trends and a broader hiring slowdown across the economy.
+
+Implan layers on about 79,500 additional service-sector jobs lost through weaker consumer spending, roughly one extra role gone for every two missing entry-level hires, plus $2.5 billion in forgone annual tax revenue. Underemployment for the 22-27 cohort has climbed to 42.5%. Professional, scientific and technical services account for 40% of early-career employment in the AI-exposed set the firm studies, with finance and insurance another 20%; the secondary losses concentrate in retail, healthcare and restaurants.
+
+The shortfall is not coming from pink slips. "This drop isn't because of layoffs. It's mostly because companies are hiring fewer young people," Ngomsi says.
+
+The report lands amid a steady run of AI-and-jobs stories on our tracker. Implan itself notes that $11 billion is small set against national consumption, which has increasingly been driven by well-off and older Americans, and would equate to only about a 0.1% pullback.
+
+          Editor's note
+
+A hiring freeze on junior roles compounds through career pipelines long before it registers in layoff data, so firms substituting AI for entry-level work today are trading a near-term margin win for a 2029 mid-level bench they will not be able to backfill.
+
+          Editor's take
+
+Watch the next monthly BLS prints for the 22-27 cohort unemployment rate, which Implan pegs at 5.2% in September 2026 versus 4% in November 2022; a continued widening against the overall rate would strengthen Ngomsi's structural-change read rather than a cyclical one.
+If hiring, not layoffs, is driving the gap, which specific job categories inside professional, scientific and technical services (40% of the AI-exposed cohort) are no longer being backfilled?
+
+AI Weekly Pro
+
+We scan all of AI. You track a slice of it.
+
+Build an agent that watches only the companies, topics and people you choose. It reads everything our scanners pull and sends you an edition made of just your matches.
+      Build your agent →
+
+                  $7/month for the first 2,000 members.
+
+          Originally reported by
+          cnbc.com
+
+          Read the original article →
+
+            Original headline:
+            Implan Pegs AI-Driven Entry-Level Hiring Pullback at $11B of Annual GDP and 159K Fewer Young Workers
+
+AI Weekly Pro
+
+This one found you. The next one might not.
+
+Name the companies, topics and people you follow. Your agent watches them across every source we scan and sends you an edition when something lands.
+      Build your agent →
+
+                  $7/month for the first 2,000 members.
+
+    Track only the AI that matters to you
+    Your own agent, watching your companies and topics.
+
+  Build your agent →
+  ×
+
+©2015-2026 AI News Weekly | AI News | Archives | Learning AI
+
+Log in | Unsubscribe
+
+          We use essential cookies to keep the site working (login, form security). With your permission, we also use analytics cookies to understand how you use the site.
+          Privacy policy
+
+          Accept All
+          Essential Only
+          Reject Non-Essential
+

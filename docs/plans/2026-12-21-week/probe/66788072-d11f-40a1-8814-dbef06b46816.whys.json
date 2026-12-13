@@ -1,0 +1,62 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did investors put $400 million into Rogo at a $3.75 billion valuation?",
+  "rungs": [
+    {"n": 1, "question": "Why did investors value Rogo at $3.75 billion?",
+     "answer": "Its annual recurring revenue passed $100 million, nearly six times its level at the start of 2026, and its client list now includes most of the world's largest investment banks.",
+     "evidence": [
+       {"url": "https://www.unite.ai/rogo-raises-400m-series-e-at-3-75b-valuation-to-expand-financial-ai/", "domain": "unite.ai", "date": "2026-12-10", "quote": "the company also reported more than $100 million in annual recurring revenue (ARR), nearly six times its level at the start of 2026."},
+       {"url": "https://business-news-today.com/rogo-hits-3-75bn-valuation-as-wall-streets-ai-spending-enters-a-new-phase/", "domain": "business-news-today.com", "date": "2026-12-11", "quote": "the privately held technology company’s annual recurring revenue surpassing $100 million, representing nearly sixfold growth since the beginning of the year."},
+       {"url": "https://www.productmarketfit.tech/p/the-rogo-playbook", "domain": "productmarketfit.tech", "date": "2026-12-11", "quote": "More than $100M in ARR, up nearly 6x since January"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Business News Today notes the price is a steep multiple of a figure that is not recognised revenue: \"the latest valuation corresponds to an indicative valuation-to-annual-recurring-revenue ratio of less than 37.5 times. This remains a substantial premium, particularly given the absence of publicly disclosed profitability, cash consumption and revenue retention metrics.\""},
+     "mechanism_type": "the money: revenue growth priced as a multiple",
+     "stop": null},
+    {"n": 2, "question": "Why did Rogo's recurring revenue grow nearly sixfold in a year?",
+     "answer": "It won new clients, which more than tripled to over 500, and the banks already using it spread it wider: seats at its 20 largest year-old clients more than tripled as pilots turned into firmwide roll-outs.",
+     "evidence": [
+       {"url": "https://www.unite.ai/rogo-raises-400m-series-e-at-3-75b-valuation-to-expand-financial-ai/", "domain": "unite.ai", "date": "2026-12-10", "quote": "That growth accompanied a shift from pilot discussions a year earlier to clients rebuilding workflows and deploying the platform across their institutions."},
+       {"url": "https://business-news-today.com/rogo-hits-3-75bn-valuation-as-wall-streets-ai-spending-enters-a-new-phase/", "domain": "business-news-today.com", "date": "2026-12-11", "quote": "Among its 20 largest customers that have used the platform for at least one year, the number of user seats has increased more than threefold."},
+       {"url": "https://www.bvp.com/news/rogo-the-ai-powered-os-for-finance", "domain": "bvp.com", "date": "2026-12-10", "quote": "Banks that have adopted Rogo for investment banking are now driving it across their firms into equity research, wealth management, corporate and commercial banking, and capital markets."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Business News Today: \"seat expansion alone does not establish the company’s net revenue retention, customer acquisition efficiency or eventual profitability.\" None of the readable sources gives a revenue split between new and existing clients."},
+     "mechanism_type": "the contract: seat-based licences that land in one team and expand across the bank",
+     "stop": null},
+    {"n": 3, "question": "Why did banks move from pilots to firmwide use?",
+     "answer": "The sources describe a product built around bank compliance (licensed data, controls for inside information, an audit trail) and former bankers who embed with each client to build its workflows. They list these features beside the growth; none states outright that this is what moved banks past the pilot.",
+     "evidence": [
+       {"url": "https://www.bvp.com/news/rogo-the-ai-powered-os-for-finance", "domain": "bvp.com", "date": "2026-12-10", "quote": "That meant licensed market data wired into every output, a compliance layer built for material non-public information, team-level agent permissions, and an audit trail on every file."},
+       {"url": "https://www.unite.ai/rogo-raises-400m-series-e-at-3-75b-valuation-to-expand-financial-ai/", "domain": "unite.ai", "date": "2026-12-10", "quote": "Deployment pairs the software with former bankers and investors, who embed with client teams from initial implementation through firmwide rollout."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Business News Today: \"customised implementations can require considerable human and technical support. The long-term economics of Rogo’s business will consequently depend on whether it can standardise enough of its platform to preserve attractive software margins\". The Product Market Fit section on how the first customer was won is behind a paywall and was not read."},
+     "mechanism_type": "the model: software plus forward-deployed former bankers",
+     "stop": null},
+    {"n": 4, "question": "Why do banks need compliance controls and embedded specialists rather than a general AI tool?",
+     "answer": "Bank work is confidential and high-stakes: client information must stay protected, analysis must be traceable and outputs reviewable, and errors in models or deal documents carry financial and reputational cost. The investors' stated thesis is that value goes to applications built for such work.",
+     "evidence": [
+       {"url": "https://business-news-today.com/rogo-hits-3-75bn-valuation-as-wall-streets-ai-spending-enters-a-new-phase/", "domain": "business-news-today.com", "date": "2026-12-11", "quote": "A financial institution must ensure that confidential client information remains protected, investment analysis is traceable and outputs can be reviewed by appropriately authorised personnel."},
+       {"url": "https://www.bvp.com/news/rogo-the-ai-powered-os-for-finance", "domain": "bvp.com", "date": "2026-12-10", "quote": "The platform is also uniquely designed for buyers who can’t afford a security lapse, making governance part of every output."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Business News Today: \"The principal risk is that established competitors may incorporate comparable functionality into software products that customers already purchase.\" It also notes large institutions are building their own internal AI systems."},
+     "mechanism_type": "the rule: confidentiality, traceability and review duties in regulated finance",
+     "stop": null},
+    {"n": 5, "question": "Why have the model labs and incumbent providers not built the same thing for banks themselves?",
+     "answer": "Nothing readable answers this. Business News Today raises it as the main risk, and Product Market Fit promises an answer in a section that sits behind a paywall.",
+     "evidence": [
+       {"url": "https://www.productmarketfit.tech/p/the-rogo-playbook", "domain": "productmarketfit.tech", "date": "2026-12-11", "quote": "Find out what the labs won't build for finance and why Rogo partners with them anyway."},
+       {"url": "https://business-news-today.com/rogo-hits-3-75bn-valuation-as-wall-streets-ai-spending-enters-a-new-phase/", "domain": "business-news-today.com", "date": "2026-12-11", "quote": "Microsoft, established financial information providers, enterprise software developers and specialist AI startups all have potential routes into investment research and banking workflows."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; searched the four readable sources (bvp.com, unite.ai, business-news-today.com, the free part of productmarketfit.tech). Finimize, FourWeekMBA and Axios would not load."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The price rests on revenue that grew nearly sixfold in a year, from new banks signing and from banks already on it spreading it across their firms. The sources tie that spread to a product built around bank compliance and staffed by former bankers who set it up inside each client, at a price of under 37.5 times recurring revenue with no disclosed profit, retention or cash figures. What stops Microsoft, the data providers or the model labs from offering the same inside tools banks already buy is raised as the main risk and answered nowhere readable.",
+    "open_question": "If the edge is former bankers wiring the software into each bank by hand, is Rogo being valued as a software company or as a services firm that sells software?"
+  }
+}

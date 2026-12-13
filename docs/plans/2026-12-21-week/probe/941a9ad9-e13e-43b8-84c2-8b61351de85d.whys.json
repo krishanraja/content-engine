@@ -1,0 +1,55 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Ai2 train DR Tulu 2 in a simulated mini-internet instead of on the live web?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did Ai2 train DR Tulu 2 in a simulated mini-internet instead of on the live web?",
+     "answer": "Training a research agent by trial and reward needs millions of searches, and paying a search API for each one made runs slow and costly. Ai2 used the web only once, to build a local search collection, then trained against that copy with no fee per search.",
+     "evidence": [
+       {"url": "https://arxiv.org/abs/2612.02821", "domain": "arxiv.org", "date": "2026-12-01", "quote": "Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult."},
+       {"url": "https://arxiv.org/html/2612.02821", "domain": "arxiv.org", "date": "2026-12-01", "quote": "By using web search only during environment construction, DR-Anything reduces search API costs 260-fold and average search wait per rollout 233-fold (Figure 1, middle right)."},
+       {"url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/", "domain": "the-decoder.com", "date": "2026-12-06", "quote": "A single training run for a research agent generates about 10 million searches. For the original DR Tulu, commercial search API fees alone came to about $5,000 per run."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The $17.52 against $4,548 compares search credits only: the searches used to build the collection against the 9.10 million training searches priced at $0.50 per 1,000. None of the pages read prices the GPU compute of training. The paper also notes the common belief that local training falls short: \"In fact, training in local environments is widely believed to fall short of training on the live web when the agent is ultimately deployed on the web\" (arxiv.org/html/2612.02821)."},
+     "mechanism_type": "the money: per-query search API fees",
+     "stop": null},
+    {"n": 2,
+     "question": "Why was live search slow as well as costly?",
+     "answer": "Each live search made the agent wait minutes per practice run, and the search provider's rate limit capped how many requests could go through. Past a point, adding GPUs no longer sped training up. Local search cut the wait to under a second and let Ai2 allow up to 150 actions per task.",
+     "evidence": [
+       {"url": "https://arxiv.org/html/2612.02821", "domain": "arxiv.org", "date": "2026-12-01", "quote": "With web search, the API rate limit eventually caps training throughput, even when caching (Xie et al., 2026) all previous search or fetch results during training."},
+       {"url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/", "domain": "the-decoder.com", "date": "2026-12-06", "quote": "Agents spent an average of 0.8 seconds per practice run waiting for search results in the simulation, compared with 186 seconds on the live web. The shorter wait let Ai2 allow up to 150 search and reading actions per task, compared with as few as 10 for some earlier open agents."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The measured training gain is smaller than the 233-fold wait figure suggests. The paper reports: \"On \\envtagenvwebGeneral Web, with 16 rollout GPUs, DR-Anything completed 320 RL updates in 24 hours of active training, compared with 211 using cached web search.\" It also says oversampling already masked some of the live-search latency (arxiv.org/html/2612.02821)."},
+     "mechanism_type": "the infrastructure: API rate limits and search latency",
+     "stop": null},
+    {"n": 3,
+     "question": "Why did training on a cheap local copy not leave the agent worse on the real web, as earlier work had found?",
+     "answer": "Ai2 says two design choices did it. The local collection was padded with the distracting pages a real search would return, fetched once per likely query, so the task stayed hard. And it trained with a plain keyword search, which pushed the agent to search more and give up less.",
+     "evidence": [
+       {"url": "https://arxiv.org/html/2612.02821", "domain": "arxiv.org", "date": "2026-12-01", "quote": "That is, training in the more frugal environment with BM25 elicits more information-seeking ability and persistence from the agent, achieving better generalization to the web, as well as to stronger retrievers such as Qwen3-Embedding-8B."},
+       {"url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/", "domain": "the-decoder.com", "date": "2026-12-06", "quote": "DR-Anything also adds pages that would turn up in a real search, since a collection containing only relevant documents would make the task too easy."},
+       {"url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/", "domain": "the-decoder.com", "date": "2026-12-06", "quote": "The researchers concluded that a harder practice environment taught agents to search more persistently."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both sites trace back to Ai2's own paper, and Ai2 ran every comparison itself: \"We run all evaluations ourselves with Hugging Face blocked to prevent benchmark contamination during evaluation.\" Earlier work found the opposite: \"While prior work has reported a sim-to-real gap for agents trained with local search (Wan et al., 2026), we observe no such gap with DR-Anything.\" The paper's own wording is that simulation is \"at least as effective as training on the web in all three domains\", a weaker claim than the headline's \"outperform\"; and on one of the ten benchmarks, BrowseComp-Plus, Tongyi-DR stays ahead (53.6 vs. 53.1) (arxiv.org/html/2612.02821)."},
+     "mechanism_type": "the training environment: hard-negative pages and a weak keyword retriever",
+     "stop": null},
+    {"n": 4,
+     "question": "Why would practising against a weaker search engine produce an agent that searches more persistently?",
+     "answer": "The sources measure the behaviour but do not explain it. Ai2 reports the keyword-trained agent made about twice as many searches on the live web and gave up about a third as often, and labels this persistence. None of the pages read says why the reward process turns a weaker retriever into that habit.",
+     "evidence": [
+       {"url": "https://arxiv.org/html/2612.02821", "domain": "arxiv.org", "date": "2026-12-01", "quote": "This carries over to the web, where issues about half as many searches as (30.3 vs. 57.1 per question), and gives up, claiming that it cannot find the answer, three times as often (17.4% vs. 5.4%)."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found, scope: the arXiv abstract and full HTML paper, the GitHub README, The Decoder and Complete AI Training articles"},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The saving is real but narrow: Ai2 moved web search from every training step to a one-time build step, which cut search credits about 260-fold and removed the rate limit that stopped extra GPUs from helping. The claim that the cheap copy trains an agent at least as good as the live web rests on Ai2's own paired runs, and its explanation, that a harder and plainer practice search breeds persistence, is measured but not explained.",
+    "open_question": "If a deliberately worse search engine in practice makes a more persistent researcher on the real web, what exactly is the agent learning from the difficulty?"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are 16% of workers very or extremely worried about losing their job to AI within a year when only about 1% of AI-adopting employers name AI as a major reason for cutting staff?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why is the share of employers naming AI as a major reason for cuts as small as about 1%?",
+     "answer": "Two filters multiply. Only 11% of AI-adopting employers cut headcount at all in the past year, and of those only 9% said AI played a major role; 64% said it played none. Employers that had not adopted AI cut at a similar rate, 12%.",
+     "evidence": [
+       {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Among employers that have adopted AI, only 11% reported reducing their headcount over the past year. Of these, just 9% said AI played a major role in the reductions, while 24% attributed a minor role to AI, noting that other factors were primarily responsible. A further 64% said AI had played no role."},
+       {"url": "https://news.outsourceaccelerator.com/oecd-ai-adopters-add-staff/", "domain": "news.outsourceaccelerator.com", "date": "2026-12-10", "quote": "That leaves just 1% of all AI adopters reporting AI as a major factor in cuts, and non-adopting employers report reductions at a similar rate, 12%."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Emergent sets the survey beside a year of AI-linked layoffs at large firms: \"Oracle shed around 21,000 jobs in its 2026 financial year, roughly 13% of its workforce, and its annual report said AI adoption may continue to drive reductions.\" The figures are employers' own self-reports; the OECD report itself returned a 403 and could not be read."},
+     "mechanism_type": "survey arithmetic: a share of a share of self-reported causes",
+     "stop": null},
+    {"n": 2,
+     "question": "Why is worker worry so much higher than what workers have seen in their own workplaces?",
+     "answer": "Only 8% of workers know of AI-related job losses at their own organisation, so most worry is not about cuts they have witnessed. The OECD offers two suggestions rather than a finding: concern about how fast AI capabilities will improve, and worry shifting to groups who feel less prepared to adapt, such as non-users and less educated workers.",
+     "evidence": [
+       {"url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai", "domain": "emergent.sh", "date": "2026-12-01", "quote": "The OECD suggests the gap may reflect concern about how fast AI capabilities will improve."},
+       {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "The OECD suggests that as AI becomes more visible and widely adopted, concerns may be shifting towards groups who feel less prepared to adapt to the technology."},
+       {"url": "https://news.outsourceaccelerator.com/oecd-ai-adopters-add-staff/", "domain": "news.outsourceaccelerator.com", "date": "2026-12-10", "quote": "Some 16% say they are extremely or very worried about losing their job to AI within the next year, while just 8% know of AI-related job losses in their organisation over the past year."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The worry figures do not reconcile across the reports: People Matters gives 16% extremely or very, 39% moderately, 40% slightly and 43% not worried, which sums past 100%; Emergent gives \"a further 39% are moderately or slightly worried\". Without the OECD text the exact split cannot be checked. Both explanations are worded as OECD suggestions, not measured causes."},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 3,
+     "question": "Why might the AI cuts people hear about look larger than the survey average?",
+     "answer": "The survey finds large employers are more likely to tie cuts to AI: among employers that cut, 19% of those with 250 or more staff said AI played a major role, against 6% of those under 50. Emergent adds its own reading that these are the firms whose cuts make news.",
+     "evidence": [
+       {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Among employers that reported workforce reductions, 19% of those with at least 250 employees said AI played a major role, compared with 13% of employers with 50 to 249 employees and 6% of those with fewer than 50 employees."},
+       {"url": "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai", "domain": "emergent.sh", "date": "2026-12-01", "quote": "The OECD finds the risk is greater at large employers, exactly the firms whose cuts make news."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The size pattern is documented on two sites; the step from large-firm cuts to worker worry is Emergent's commentary, and no source measures whether news coverage drives the worry. Emergent also quotes Salesforce's chief executive calling it \"lazy\" for CEOs to blame AI for job cuts, which cuts against taking firms' attributions at face value in either direction."},
+     "mechanism_type": "firm size: larger employers report more mature AI adoption across core operations",
+     "stop": null},
+    {"n": 4,
+     "question": "Why might a count of cuts miss part of what AI is doing to jobs?",
+     "answer": "Among employers reporting AI-related reductions, more used hiring freezes (38%) than redundancies (28%), and 31% used both. A freeze removes jobs that were never filled, so it does not show up as anyone being let go.",
+     "evidence": [
+       {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "Among organisations reporting AI-related headcount reductions, 38% said they had implemented hiring freezes, compared with 28% that had resorted to redundancies. Another 31% reported using both approaches."},
+       {"url": "https://news.outsourceaccelerator.com/oecd-ai-adopters-add-staff/", "domain": "news.outsourceaccelerator.com", "date": "2026-12-10", "quote": "Employers are also more likely to make AI-related reductions through hiring freezes (38%) than through redundancies (28%)."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The base is small: the 38% applies only to the minority of employers reporting AI-related reductions. The OECD stresses scale is limited: \"Only 1.7% of all AI-adopting employers reported AI-related headcount reductions that disproportionately affected early-career employees.\" (People Matters). Emergent cites Gartner that 45% of service leaders used hiring freezes, a different survey."},
+     "mechanism_type": "hiring freeze: headcount falls through unfilled roles rather than redundancies",
+     "stop": null},
+    {"n": 5,
+     "question": "Why do AI-related reductions fall hardest on early-career workers?",
+     "answer": "The sources record that they do (47% of employers with AI-related cuts said early-career staff were more affected, 9% said the opposite) but none says why AI in particular hits them. The OECD points instead to older forces, offshoring, remote work and weaker signalling from qualifications, that were already squeezing young graduates.",
+     "evidence": [
+       {"url": "https://news.outsourceaccelerator.com/oecd-ai-adopters-add-staff/", "domain": "news.outsourceaccelerator.com", "date": "2026-12-10", "quote": "Where AI played any role in cuts, 47% of employers say early-career employees were more affected than advanced-career staff, against 9% who say the opposite."},
+       {"url": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699", "domain": "sea.peoplemattersglobal.com", "date": "2026-12-02", "quote": "It also notes that the challenges facing young graduates predate the widespread adoption of generative AI."}
+     ],
+     "strength": "open",
+     "counter": {"text": "Searched the three readable reports; none gives a mechanism for why employers using AI cut early-career roles first. People Matters gives the equal-effect share as 44%, Emergent as 33%, so even the split is unsettled without the OECD text."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The 1% is a share of a share: few AI adopters cut at all, and few of those blame AI. Most worried workers have seen no AI job losses where they work, and the OECD's explanations for the gap are suggestions, not measurements. Where AI does reduce headcount, it more often does so by not hiring than by letting people go, and early-career staff bear more of it, for reasons the sources leave unexplained.",
+    "open_question": "If AI mostly shrinks jobs by never opening them, what would a count of the jobs that were never filled show next to the 1%?"
+  }
+}

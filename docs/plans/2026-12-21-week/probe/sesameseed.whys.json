@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why is the median ChatGPT query's water a drop the size of a sesame seed (0.002 ml) when the average query uses about a fifth of a teaspoon (0.97 ml)?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why are the median and the average water figures nearly 500 times apart?",
+      "answer": "Water per query depends on which data centre answers it. Closed-loop sites recirculate water and consume almost none; evaporative sites consume it. A typical query can land on a near-dry site, while the average carries the evaporative sites and a small share of long, heavy jobs from power users.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "Water use varies even more, in part because the data centers in our study use different cooling systems."
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "ChatGPT and Codex per-query means are heavily skewed by power users, who use many more"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "But not every site uses water for cooling."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both sources are OpenAI's own (openai.com and its cdn.openai.com report); no independent page read confirms it. Google's comparable median is 0.26 ml, about 130 times OpenAI's, but Google applied one fleetwide average water factor to every prompt: \"Water consumption per prompt was estimated based on energy per prompt, and applying Google’s 2024 average fleetwide water usage effectiveness.\" (cloud.google.com, 2025-08-21)."
+      },
+      "mechanism_type": "cooling design (closed-loop versus evaporative)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does even the sesame-seed figure come with a caveat?",
+      "answer": "OpenAI's report says it suspects the median query is served by a site that does not cool with evaporation, and that the 0.002 ml is that site's domestic water, such as kitchens and bathrooms. It could not confirm this, so it counted the water as consumed.",
+      "evidence": [
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "3We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "cooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "In some cases, we could not verify whether the reported water use was consumptive water use or"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Stated outright only in OpenAI's technical report; the blog post presents the sesame seed without this footnote. The same report says its water measure leaves domestic use out: \"IT energy. This captures operational water usage for cooling, but excludes domestic withdrawals\", which sits in tension with the footnote. Searched: the four pages saved for this story."
+      },
+      "mechanism_type": "the accounting rule (withdrawal versus consumption)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why could OpenAI not check what that water was?",
+      "answer": "OpenAI does not own the data centres that run ChatGPT. It is a tenant of Google Cloud, Azure and CoreWeave, which hold the water records. For 76% of the compute studied it had only cloud-region averages, not figures for the site itself.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "Because we’ve rented capacity rather than built our own, we don’t have that data."
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "OpenAI does not own these data centers."
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "Weighted by compute capacity, 24% of our data has a monthly, site-specific WUE figure and 76% of"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both sources are OpenAI's own. The report argues the averages push its numbers up rather than down: \"where we use regional WUE averages, we expect this to bias our estimates upward.\""
+      },
+      "mechanism_type": "the contract (renting capacity from cloud providers)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has nobody outside OpenAI checked the figures against those records?",
+      "answer": "The one outside reviewer, John Bistline of Watershed, reviewed the method only. OpenAI did not share the underlying records, citing sensitive usage information and confidential operational data, so the results were not independently verified. Why the records stay confidential is not explained in anything read.",
+      "evidence": [
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "this analysis. To protect sensitive usage information and confidential operational data, we did not"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "share the underlying records. His review focused on the methodology and did not include access to"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "the underlying data or code, or independent verification of the results."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Stated outright only in OpenAI's technical report. Google's comparable study carries the same limit on its own figures: \"The data and claims have not been verified by an independent third-party.\" (cloud.google.com, 2025-08-21). OpenAI's compact commits that \"New OpenAI compute campuses will publicly report water use by location\", which covers sites it owns, not the rented ones in this study."
+      },
+      "mechanism_type": "confidentiality (access to the data)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The sesame seed is the median of a one-month sample from rented data centres. OpenAI itself suspects that figure is a site's kitchen and bathroom water rather than cooling, could not confirm it because the cloud providers hold the records, and let no outsider see them. The figure that includes evaporative cooling, the average, is about 500 times larger.",
+    "open_question": "If the smallest number in the study may be water from a data centre's taps rather than its cooling, which of OpenAI's figures tells you what a typical question really costs in water?"
+  }
+}

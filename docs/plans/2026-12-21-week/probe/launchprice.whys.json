@@ -1,0 +1,84 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the input price Google shows for Gemini 4 Carbon and Argon on Vertex AI go from $2.00 to $4.00 per million tokens on 1 December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the price shown change on 1 December?",
+      "answer": "The pricing page lists Carbon and Argon twice: a starred row at $2.00 per million global input tokens running through 30 November 2026, and a row starting 1 December 2026 at $4.00. The star marks the lower row as promotional pricing with an end date, so the $4.00 row is what applies once that period closes.",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "through November 30, 2026"
+        },
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "(Starting December 1, 2026),"
+        },
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "* Promotional pricing provided through 50% credits back on net spend on select models within a given period. Promotional pricing does not apply to Gemini 4 Argon Cyber Permissive, Gemini 4 Carbon Cyber Permissive and Gemini 4 Neon Cyber Permissive."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one site was read, so this cannot reach documented. The page itself calls the lower price \"promotional pricing\", never \"launch pricing\". The page shows no date of its own; the date given is the day it was fetched. Output prices moved the same way, $10.00 to $20.00 global."
+      },
+      "mechanism_type": "price list with a dated promotional period",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was the earlier price exactly half the new one?",
+      "answer": "The promotion was not a lower list price. It was delivered as credits back worth 50% of net spend on the selected models, and $2.00 is half of $4.00. For Argon, a matching 50% monthly credit ran from 13 October to 30 November 2026, issued on the 7th of the next month and expiring after 30 days.",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "* Promotional pricing provided through 50% credits back on net spend on select models within a given period. Promotional pricing does not apply to Gemini 4 Argon Cyber Permissive, Gemini 4 Carbon Cyber Permissive and Gemini 4 Neon Cyber Permissive."
+        },
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "Effective October 13, 2026 through November 30, 2026 for Gemini 4 Argon (excluding Gemini 4 Argon Cyber Permissive), and effective August 13, 2026 through December 31, 2026 for Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash, Google Cloud is injecting a monthly billing credit equal to 50% of net eligible Provisioned Throughput spending on these models."
+        },
+        {
+          "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "domain": "cloud.google.com",
+          "date": "2026-12-13",
+          "quote": "Credits are issued on the 7th day of each month following the billing period, and expire 30 days after issuance, under standard Google Cloud Credit Terms of Service ."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The page never states that $2.00 equals $4.00 less the 50% credit; that link is arithmetic, not a quote. The dated credit section names Argon and Provisioned Throughput spend only; it gives no start date for Carbon. The Cyber Permissive variants were excluded from the promotion. Searched: the whole saved pricing page."
+      },
+      "mechanism_type": "billing credit (50% back on net spend, issued monthly)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did Google run a 50% credit on Carbon and Argon for that period, and end it on 30 November?",
+      "answer": "The pricing page gives no reason for the promotion, its length or its end date. It records the terms only. Nothing read here answers this.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope was the one source page, which links to no announcement of the promotion."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "Google's own price list shows Carbon and Argon input at $2.00 per million global tokens through 30 November 2026 and $4.00 from 1 December, with the lower figure labelled promotional and paid as 50% credits back on net spend. The page records the terms of the discount and its end, and says nothing about why it was offered or why it stopped when it did.",
+    "open_question": "If the first price a buyer saw was half the list price, paid back as credits, what was that buyer actually measuring when they judged the model worth its cost?"
+  }
+}

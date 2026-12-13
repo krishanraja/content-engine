@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon build Chronos-3 to take plain-English notes about upcoming events?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why would a forecasting model need plain-English notes at all?",
+      "answer": "Forecasts learn from past numbers, but much of what moves the future (holidays, policy changes, launches) is not in the history and often exists only as text. Until now users had to hand-build a numerical covariate for each such event.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "amazon.science",
+          "date": "2026-12-04",
+          "quote": "Much useful context isn’t naturally available as numerical time series. Users often have to engineer such context into covariates manually, and some of it exists only as text"
+        },
+        {
+          "url": "https://completeaitraining.com/news/amazon-releases-chronos-3-a-15b-time-series-model-that-uses/",
+          "domain": "completeaitraining.com",
+          "date": "2026-12-07",
+          "quote": "A written note about an Easter holiday can now shift an electricity demand forecast without requiring developers to hand-build covariates for every event the historical data never captured."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that disputes the need, within the three sources."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was the text route built on synthetic data and a translator instead of real notes?",
+      "answer": "Real time series rarely come paired with text, so there was nothing public to train on. Amazon generated synthetic series with injected spikes and shifts, each described by a template sentence. At use time an LLM rewrites a person's note into that restricted template vocabulary for the model to read.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "amazon.science",
+          "date": "2026-12-04",
+          "quote": "Training such a model requires large-scale text-annotated time series, which are not available in the public domain."
+        },
+        {
+          "url": "https://completeaitraining.com/news/amazon-releases-chronos-3-a-15b-time-series-model-that-uses/",
+          "domain": "completeaitraining.com",
+          "date": "2026-12-07",
+          "quote": "Real time series rarely come with matching text, so Amazon trained on synthetic series with injected spikes, level shifts, and trends."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that disputes the method, within the three sources."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the 30% error cut rest on Amazon's own measurement?",
+      "answer": "The figure comes from fev-text, a benchmark the Chronos team built itself from real and simulated scenarios. Two of the three showcase cases, the supermarket and the cloud migration, were simulated. Let's Data Science reports no independent head-to-head test yet.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "amazon.science",
+          "date": "2026-12-04",
+          "quote": "We evaluate text-aided forecasting on fev-text, a new benchmark of real and simulated forecasting scenarios and text context, which we developed. Using this context reduces Chronos-3’s forecast error by about 30% on average."
+        },
+        {
+          "url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+          "domain": "letsdatascience.com",
+          "date": "2026-12-07",
+          "quote": "two of the three showcase cases are simulated rather than drawn from real deployments."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The Easter Monday case is real: Amazon says that given the holiday note the model \"forecast the holiday dip (purple) and cut its forecast error by 53%\", on Austrian electricity load."
+      },
+      "mechanism_type": "evaluation",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does the documented text route run through Amazon's cloud?",
+      "answer": "The note must first be translated by an LLM, and the documented translator calls Claude Opus 5.5 on Amazon Bedrock. Amazon prices its cost comparison, about $27 per 1,000 forecasts, at Bedrock rates. The forecasting weights themselves ship under Apache 2.0.",
+      "evidence": [
+        {
+          "url": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+          "domain": "letsdatascience.com",
+          "date": "2026-12-07",
+          "quote": "The documented way to turn those notes into model input calls Claude Opus 5.5 on Amazon Bedrock."
+        },
+        {
+          "url": "https://completeaitraining.com/news/amazon-releases-chronos-3-a-15b-time-series-model-that-uses/",
+          "domain": "completeaitraining.com",
+          "date": "2026-12-07",
+          "quote": "Text steering adds a 0.6B embedding model plus Claude on Amazon Bedrock."
+        },
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "amazon.science",
+          "date": "2026-12-04",
+          "quote": "at Amazon Bedrock on-demand pricing as of December 2026, 1,000 forecasts with Opus 5.5 as the translator cost about $27"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Let's Data Science adds: \"That does not mean Bedrock is required.\""
+      },
+      "mechanism_type": "product route",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did Amazon give the weights away while pointing the text route at its own paid cloud?",
+      "answer": "Nothing read answers this. The sources set the open licence and the Bedrock route side by side, but none gives Amazon's reason for pairing them.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "None found within the three sources."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "Chronos-3 lets a plain note about a coming event shift a forecast, because such events live in text and are missing from the history. It does this by training on synthetic, template-described events and translating notes with an LLM. The 30% cut is measured on Amazon's own partly simulated benchmark, and the documented translation runs on Amazon Bedrock.",
+    "open_question": "If the weights are free but the documented way to read the notes is a paid call on Amazon's cloud, which part of Chronos-3 is the product?"
+  }
+}

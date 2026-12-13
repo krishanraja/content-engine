@@ -1,0 +1,17 @@
+{
+  "https://www.zdnet.com/innovation/ai-implementation-ukg-workplace-intelligence-survey-gen-z/": {
+    "file": "ukg-zdnet.txt"
+  },
+  "https://newsweek.com/gen-z-workers-are-ready-to-quit-over-ai-12758168": {
+    "file": "ukg-newsweek.txt"
+  },
+  "https://www.hcamag.com/ca/specialization/employee-engagement/ai-is-pushing-gen-z-frontline-workers-to-quit-report/600300": {
+    "file": "ukg-hcamag.txt"
+  },
+  "https://www.ukg.com/company/newsroom/ais-productivity-paradox-58-gen-z-frontline-workers-plan-quit-ukg-finds": {
+    "unreadable": "HTTP 403 to curl and WebFetch"
+  },
+  "https://www.ukg.com/sites/default/files/2026-12/AWGR450_FY26_FrontlineGlobalSurvey.pdf": {
+    "unreadable": "HTTP 403 to curl and WebFetch"
+  }
+}

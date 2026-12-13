@@ -1,0 +1,8 @@
+{
+  "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/": {"file": "drtulu-decoder.txt"},
+  "https://github.com/allenai/dr-tulu2": {"file": "drtulu-github.txt"},
+  "https://arxiv.org/abs/2612.02821": {"file": "drtulu-arxiv-abs.txt"},
+  "https://arxiv.org/html/2612.02821": {"file": "drtulu-arxiv-html.txt"},
+  "https://letsdatascience.com/news/ai2-releases-dr-tulu-2-open-4b-deep-research-agent-4b8632cd": {"unreadable": "403 Cloudflare challenge; fetch tool gave only a summary"},
+  "https://completeaitraining.com/news/ai2-builds-a-fake-internet-for-under-20-to-train-research/": {"file": "drtulu-completeaitraining.txt"}
+}

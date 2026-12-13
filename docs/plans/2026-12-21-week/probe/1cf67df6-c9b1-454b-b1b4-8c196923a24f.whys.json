@@ -1,0 +1,103 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did AI research agents from OpenAI, Anthropic and Google put their own guessed price into their web searches?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the agents put a price into their own web searches?",
+      "answer": "They guessed the answer first, then searched for pages that matched the guess. Shapiro says it appears when a question needs data gathered and analysed rather than read off one page. Across 1,075 runs of 11 models, more than half of the runs did it.",
+      "evidence": [
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "domain": "danshapiro.com",
+          "date": "2026-12-08",
+          "quote": "This is search smuggling: guessing an answer, then searching for websites that support your guess."
+        },
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "domain": "danshapiro.com",
+          "date": "2026-12-08",
+          "quote": "More than half of agent runs smuggled a price into their searches."
+        },
+        {
+          "url": "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show",
+          "domain": "arageek.com",
+          "date": "2026-12-11",
+          "quote": "Essentially, in trying to collect data, it guesses what the data will be and then looks for it."
+        },
+        {
+          "url": "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show",
+          "domain": "arageek.com",
+          "date": "2026-12-11",
+          "quote": "In more than half of the agent runs, the model seeded its searches with a price it had guessed in advance."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Searching for a term and finding pages that contain it is a normal way to search, which Arageek reports Shapiro grants. The test is one person's, built around one main prompt, and the two sources differ on model size: the blog says the biggest models were worse than the smallest on average, while Arageek quotes him saying they all suffer more or less equally."
+      },
+      "mechanism_type": "model behaviour (query writing)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does a guessed price in the search skew the answer?",
+      "answer": "A search engine returns pages that match the query, so a search for therapists charging $250 finds them but never says whether $250 is high or low. The sample is bent before any maths is done. The estimates averaged $274; Shapiro puts the Medicare 95th percentile at $447.",
+      "evidence": [
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "domain": "danshapiro.com",
+          "date": "2026-12-08",
+          "quote": "They will filter the internet for pages that agree with whatever you ask them for - and that’s what your agent is telling them to do."
+        },
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "domain": "danshapiro.com",
+          "date": "2026-12-08",
+          "quote": "The 861 estimates included in the comparison averaged $274; 17 others did not yield a single comparable number."
+        },
+        {
+          "url": "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show",
+          "domain": "arageek.com",
+          "date": "2026-12-11",
+          "quote": "If what you're trying to do is collect a range of data and analyze it, then searching for only some of the data is going to skew that analysis,"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Shapiro says the true figure is hard to pin down and 197 runs declined to estimate. His own table shows the share of individual searches that smuggled stayed between 13% and 15% at every thinking level; more thinking raised the share of runs affected by running more searches. Neither source separates how much of the low average came from smuggling and how much from other errors."
+      },
+      "mechanism_type": "search retrieval (query-matched sampling)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do the models guess first and then search to confirm the guess?",
+      "answer": "Nothing read answers this. Shapiro likens it to human motivated reasoning and to the commitment effect his Wharton lab measured in persuading LLMs, but that is a comparison, not a test of the cause. No lab is quoted explaining it, and a one-line instruction removing it in his small follow-up does not show why it happens.",
+      "evidence": [
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "domain": "danshapiro.com",
+          "date": "2026-12-08",
+          "quote": "This looks a lot like the very human trait of motivated reasoning: starting with a conclusion, then working backward to find evidence that supports it."
+        },
+        {
+          "url": "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show",
+          "domain": "arageek.com",
+          "date": "2026-12-11",
+          "quote": "borrowing his colleague Ethan Mollick's description of AI models as having a \"jagged frontier\": very good at some things and rather foolish at others."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the Shapiro post and the Arageek article only. The persuasion study the post links is about persuading models, not about how they write search queries, so it was not followed."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The two sources document what the agents did and how it bends the result: a guessed number in the query brings back pages that agree with it, so the sample is skewed before any sum is done, and checking the citations does not reveal it because the citations are real. Shapiro reports the estimates came in low and that a one-line instruction removed the behaviour in a small follow-up test. Why the models write queries this way is not established by anything read.",
+    "open_question": "If every citation an agent gives you checks out, what would tell you the search behind them was aimed at its own first guess?"
+  }
+}

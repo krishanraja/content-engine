@@ -1,0 +1,400 @@
+Dynamics 365 Copilot Credits Shift in 2027 | ERP Today
+
+Become a Pro Member
+
+Marketing Services
+
+Topics
+
+Analytics and AI
+
+Application Development and Integration
+
+Automation
+
+Business Process Management and Automation
+
+Clinical Applications
+
+Cloud Platform and Technology
+
+CRM and Customer Experience
+
+Data and Data Management
+
+Digital Commerce
+
+Enterprise Architecture
+
+Enterprise Asset Management
+
+Enterprise Content Management
+
+ERP Strategy and Planning
+
+Financial Management
+
+Governance, Risk, and Compliance
+
+Human Capital Management
+
+Manufacturing Systems and Automation
+
+Product Lifecycle Management
+
+Quality and Testing
+
+Security
+
+Service Management
+
+Spend Management and Procurement
+
+Supply Chain Management
+
+Systems Administration
+
+INDUSTRIES
+
+Aerospace and Defense
+
+Automotive
+
+Building and Construction
+
+Chemicals
+
+Consumer Products
+
+Cross Industry
+
+Education
+
+Fashion and Apparel
+
+Financial Services
+
+Food and Beverage
+
+Healthcare
+
+Industrial Manufacturing
+
+Media and Entertainment
+
+Metals and Mining
+
+Mill Products
+
+Oil Gas and Energy
+
+Passenger Travel and Leisure
+
+Professional Services
+
+Public Sector
+
+Retail and eCommerce
+
+Technology
+
+Telecommunications
+
+Transportation and Logistics
+
+Utilities
+
+Wholesale Distribution
+
+Magazine
+
+Partner Directory
+
+ERP Customer Success Stories
+
+Awards & Events
+
+webinars
+
+About
+
+ERP Vendors
+
+Acumatica
+
+Epicor
+
+Infor
+
+Microsoft
+
+Oracle
+
+QAD
+
+Sage
+
+SAP
+
+Syspro
+
+Unit4
+
+Workday
+
+Log In
+
+Marketing Services
+
+ Follow us
+
+Log In
+
+Marketing Services
+
+Topics
+
+Analytics and AI
+
+Application Development and Integration
+
+Automation
+
+Business Process Management and Automation
+
+Clinical Applications
+
+Cloud Platform and Technology
+
+CRM and Customer Experience
+
+Data and Data Management
+
+Digital Commerce
+
+Enterprise Architecture
+
+Enterprise Asset Management
+
+Enterprise Content Management
+
+ERP Strategy and Planning
+
+Financial Management
+
+Governance, Risk, and Compliance
+
+Human Capital Management
+
+Manufacturing Systems and Automation
+
+Product Lifecycle Management
+
+Quality and Testing
+
+Security
+
+Service Management
+
+Spend Management and Procurement
+
+Supply Chain Management
+
+Systems Administration
+
+INDUSTRIES
+
+Aerospace and Defense
+
+Automotive
+
+Building and Construction
+
+Chemicals
+
+Consumer Products
+
+Cross Industry
+
+Education
+
+Fashion and Apparel
+
+Financial Services
+
+Food and Beverage
+
+Healthcare
+
+Industrial Manufacturing
+
+Media and Entertainment
+
+Metals and Mining
+
+Mill Products
+
+Oil Gas and Energy
+
+Passenger Travel and Leisure
+
+Professional Services
+
+Public Sector
+
+Retail and eCommerce
+
+Technology
+
+Telecommunications
+
+Transportation and Logistics
+
+Utilities
+
+Wholesale Distribution
+
+Magazine
+
+Partner Directory
+
+ERP Customer Success Stories
+
+Awards & Events
+
+webinars
+
+About
+
+ERP Vendors
+
+Acumatica
+
+Epicor
+
+Infor
+
+Microsoft
+
+Oracle
+
+QAD
+
+Sage
+
+SAP
+
+Syspro
+
+Unit4
+
+Workday
+
+ERP Today has established itself as THE independent voice of the enterprise technology sector through its use of dynamic journalism, creativity and purpose.
+Subscribe
+
+-it’s free!
+
+ Top news item
+
+Analytics and AI
+
+December 9, 2026December 9, 2026
+
+Dynamics 365 Agent Credit Use Will Vary by Task Complexity From January 
+
+ ERP Today
+
+ SHARE THIS POST
+
+Key Takeaways
+
+⇨
+
+Microsoft will bill Copilot Credits for Dynamics 365 agents by task complexity starting in January 2027, replacing a fixed credit charge per action.
+
+⇨
+
+Business Central and Dynamics 365 ERP agents move to the new metering first, and CRM agents, the Approvals Agent, and some tools follow in February.
+
+⇨
+
+Published light, medium, and heavy credit estimates now cover most Dynamics 365 agents, while Model Context Protocol (MCP) tool calls carry a fixed charge per call.
+
+Microsoft will meter Copilot Credits for Dynamics 365 agents by the complexity of each task starting in January 2027. Microsoft said in a December 3, 2026 licensing update that the listed agents currently draw a preset number of credits per action, whether a task is a single step or spans several sources of data and tooling.
+
+After the change, credits scale with the task. Simple tasks can consume fewer credits, and demanding tasks more.
+
+Dynamics 365 Business Central and Dynamics 365 ERP agents move in January, with Dynamics 365 CRM following in February. Microsoft is placing these agents on the metering model used across its other AI services that consume Copilot Credits, and administrators keep their existing controls over capacity and spending.
+
+What Changes and When
+
+The January group covers the Business Central Expense Agent, Payables Agent, and Sales Order Agent, plus Dynamics 365 ERP agents such as the Account Reconciliation Agent, Invoice Capture, and the Procurement Agent. Each agent carries a license requirement, including Dynamics 365 Finance Premium for the Finance agents and Supply Chain Management Premium for the Procurement Agent.
+
+The Approvals Agent in Dynamics 365 Project Operations moves in February with the CRM agents.
+
+Usage-based billing for Model Context Protocol (MCP) tools in Business Central, Dynamics 365 Finance & Operations, and Commerce takes effect in early 2027, a move Microsoft announced in September. MCP tools are the calls agents make into those applications, and each call is priced at a flat 0.1 Copilot Credits. The tools for Commerce and for Finance & Operations follow in February.
+
+How Credit Estimates Scale
+
+Microsoft publishes light, medium, and heavy scenarios for most agents, each with an estimated credit range. The Business Central Payables Agent shows the spread. An invoice of one or two lines from a recognized vendor, with no purchase order (PO) matching needed, is estimated at 70–75 credits.
+
+A longer invoice of nine or more lines, or an invoice of any length with several POs, no PO number, or competing item matches, sits in the heavy range of 150–300 credits.
+
+Finance agents also scale with the work. Invoice Capture is estimated at 15–25 credits for a one-page vendor invoice and 120–140 credits for a five-page invoice. The capability also requires Azure Document Intelligence, which Microsoft puts at about 1 credit per page. The Account Reconciliation Agent is estimated at 5 credits per exception.
+
+Supply chain estimates follow the size of each supplier email. Inbound processing in the Procurement Agent runs 60–75 credits for an email from a supplier citing one or two POs and 80–110 credits for one citing six to nine. Outbound supplier emails are estimated at 15–25 credits each.
+
+The Business Central Expense Agent ranges from 10–15 credits for simple receipts to 25–30 credits for itemization, VAT calculations, and exception flagging. The Project Operations Time Entry Agent runs 10–20 credits for a timesheet with one to three entries and 30–40 credits for seven to 10 entries. Each estimate rises with the volume and complexity of the work submitted.
+
+What This Means for ERP Insiders
+
+Agent cost will follow the work performed. Credit consumption tracks how complicated each task is, so a short invoice and a multi-PO invoice carry different estimates. Agent spending in Microsoft’s ERP applications reflects the shape of an organization’s own transactions.
+
+Microsoft’s wider AI billing model extends to ERP agents. ERP and CRM agents follow the consumption approach used across Microsoft’s credit-based AI services. Finance and IT leaders in Microsoft environments can compare agent consumption against other AI workloads in one unit.
+
+Process quality shows up in agent cost. Microsoft’s heavy scenarios include missing PO numbers, ambiguous items, and competing matches, so messy inputs sit in the higher credit ranges. Customers gain a documented link between data quality and agent consumption.
+
+YOU MIGHT ALSO LIKE
+
+ERP Today NewsAnalytics and AI Microsoft Brings Dynamics 365 Activate to ERP in Private Preview
+
+ERP Today NewsERP Strategy and Planning Microsoft Dynamics 365 Agentic ERP Roadmap Runs Through March 2027
+
+BlogsERP Strategy and Planning Microsoft Announces 2025 Release Wave 1 Plan for Dynamics 365 
+
+Partners Mentioned
+
+Microsoft
+
+Key Topics Discussed
+
+Analytics and AI
+
+ERP Strategy and Planning
+
+ Follow us on LinkedIn for the latest updates
+
+Quick Links
+Events
+Customer Success
+Partners
+Videos / Podcasts
+Magazines
+
+About us
+The Team
+Partner with us
+
+Contact
+
+Vendor Hubs
+
+ CXOs and Executive Leaders, 
+request your print copy today!
+
+ Subscribe
+
+ ERP Today Privacy Policy (Updated) 
+
+ ERP Today Magazine Ltd

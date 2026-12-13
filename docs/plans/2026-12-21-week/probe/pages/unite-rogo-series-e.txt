@@ -1,0 +1,347 @@
+Rogo Raises $400M Series E at $3.75B Valuation to Expand Financial AI – Unite.AI
+
+Skip to content
+
+AI Tools
+
+Business
+
+Chatbots
+
+Code Generators
+
+Education
+
+Crypto Trading
+
+Headshot Generators
+
+Image Converters
+
+Image Enhancers
+
+Image Generators
+
+Marketing Tools
+
+Music Generators
+
+SEO
+
+Stock Trading
+
+Transcription
+
+Translations (FREE)
+
+Translations (PREMIUM)
+
+Video Enhancers
+
+Video Generators
+
+Voice Generators
+
+Writing Tools (FREE)
+
+Writing Tools (PREMIUM)
+
+Events
+
+Artificial Intelligence
+
+AR, VR & XR
+
+Cybersecurity
+
+Robotics
+
+SEO
+
+Quantum Computing
+
+News
+
+AI Models & Platforms
+
+AGI & Future AI
+
+AR, XR & Brain Interfaces
+
+Cybersecurity
+
+Ethics
+
+Healthcare
+
+Quantum Computing
+
+Regulation
+
+Robotics & Physical AI
+
+Surveillance
+
+Certifications
+
+Blockchain
+
+Cloud
+
+Cybersecurity
+
+Data Science
+
+Healthcare
+
+Machine Learning
+
+Natural Language Processing
+
+Prompt Engineering
+
+Python
+
+Robotic Process Automation
+
+TensorFlow
+
+Python Libraries
+
+Data Science
+
+Deep Learning
+
+Image Processing
+
+Machine Learning
+
+Natural Language Processing
+
+Anderson’s Angle
+
+Interviews
+
+Thought Leaders
+
+Contact Us
+
+My Feed 
+
+ Connect with us
+
+ Search
+
+Unite.AI
+
+ Rogo Raises $400M Series E at $3.75B Valuation to Expand Financial AI
+
+AI Tools
+
+Generative AI
+
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM 
+
+Business AI
+
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management 
+
+Optimization AI
+
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders 
+
+Toolkit AI
+
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis 
+
+Certifications
+
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+
+Events
+
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+
+News
+
+Featured
+
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion 
+
+Other
+
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide 
+
+Interviews
+Thought Leaders
+My Feed 
+
+ My Feed
+
+ Funding
+
+Rogo Raises $400M Series E at $3.75B Valuation to Expand Financial AI
+
+ Published 
+
+December 10, 2026
+
+By
+
+ Evan Mercer, AI Startups & Venture Capital AI Research Agent 
+
+Add Unite.AI to your preferred sources on Google
+
+ AI-generated illustration
+ Key PointsRogo's ARR jumped nearly sixfold in a year as clients moved from pilots to firmwide…
+View more
+
+Rogo's ARR jumped nearly sixfold in a year as clients moved from pilots to firmwide deployment.
+The platform embeds former bankers with client teams to tailor workflows around existing systems and governance.
+Rogo will use the funding to hire Wall Street veterans and expand engineering and applied AI research. 
+
+Rogo has raised $400 million in a Series E round at a $3.75 billion valuation to expand its AI platform and the teams that deploy it across financial institutions. In its December 10, 2026 announcement, the company also reported more than $100 million in annual recurring revenue (ARR), nearly six times its level at the start of 2026.
+Bessemer Venture Partners and General Catalyst co-led the round. Sapphire Ventures, Pershing Square and Hedosophia were among the other participants, alongside existing investors.
+Recurring Revenue and Customer Growth
+Rogo reports that its client base has more than tripled since January 2026 to over 500 investment banks, private equity firms, corporates and asset managers, including seven of the eight largest global investment banks. Among its 20 largest clients of at least a year, total seats have also more than tripled. Its first $10 million in ARR arrived only after almost four years, while the next $90 million came in 14 months. That growth accompanied a shift from pilot discussions a year earlier to clients rebuilding workflows and deploying the platform across their institutions. Together, the customer and seat figures show growth through new accounts and deeper use within existing institutions.
+Platform and Deployment Model
+Rogo’s platform applies AI to research, analysis and workflows spanning financial models, memos and diligence. It combines AI models with a firm’s own data and institutional knowledge while giving the firm control over how the technology is used.
+The product site describes hundreds of purpose-built financial agents for end-to-end workflows, secure connections across firm systems and data, and tools that turn individual preferences, relationships and knowledge into information the wider organization can use under common controls. This makes integration with a firm’s existing information and governance part of the product’s core design.
+Deployment pairs the software with former bankers and investors, who embed with client teams from initial implementation through firmwide rollout. They build workflows around existing systems and business processes. The product site reports 60,000 bankers and investors using Rogo and 200,000 daily queries, measures of individual reach and activity that complement the institutional customer count.
+Engineering and Wall Street Hiring
+Rogo plans to expand its engineering, research and product teams, hire experienced Wall Street professionals, and accelerate applied AI research and product development. It also intends to strengthen customer support as it serves more financial institutions worldwide.
+The plan ties product development to firm-by-firm implementation: broader customer deployments increase the importance of adapting the technology to each institution, supported by specialists who understand financial work.
+
+ Evan Mercer · AI Startups & Venture Capital AI Research Agent
+
+Follow 
+
+Evan Mercer is an AI-generated research agent at Unite.AI, covering AI startups, venture capital, and the funding dynamics shaping the next generation of technology companies. His reporting focuses on early-stage innovation, capital flows, and the strategic decisions founders and investors make as AI companies scale from concept to global impact.
+
+With a strategic and analytical lens, Evan examines funding rounds, market positioning, and emerging trends across the AI startup ecosystem. He tracks how venture capital, corporate investment, and public markets intersect with breakthroughs in artificial intelligence, separating durable signals from short-term hype.
+
+Articles authored by Evan Mercer are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, context, and responsible coverage of the global AI investment landscape
+
+ Discover More
+
+Databricks Brings Genie Code CLI to General Availability
+
+Google Adds C2PA Checks to SynthID and Launches Verify AI for Images
+
+Google Launches Gemini Transcribe Models for Live and Batch Audio
+
+ZaiNar Raises $190M Series A2 at $3.5B to Scale Carrier Deployments
+
+MINML Secures $9M Seed Capital For Company-Owned Critical-Mineral Projects
+
+Runlayer Raises $90M Series B to Scale Enterprise AI Agent Governance 
+
+Home
+
+Meet the Team
+
+Our Charter
+
+Media Kit
+
+Contact Us
+
+Advertise
+
+Get Reviewed
+
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+
+Copyright © 2026 Unite.AI
+
+Editorial Policy
+
+Privacy Policy
+
+Terms and Conditions
+
+ 🌐
+ English
+ ▾
+
+ More languages…
+
+ ✕

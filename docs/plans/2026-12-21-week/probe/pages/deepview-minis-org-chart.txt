@@ -1,0 +1,87 @@
+Google bets AI agents belong on the org chart | The Deep View
+Subscribe
+Subscribe
+Big TechGovernanceHardwarePolicyProductsResearchStartups
+Sabrina Ortiz
+Senior Reporter
+Dec 8, 2026•2:30pm UTC
+Google bets AI agents belong on the org chart
+Google's answer to persistent agents has arrived, with an enterprise twist.
+On Tuesday, Google announced that it is rolling out Gemini agents to organizations globally. The agents fill the gap between consumer and business needs, using business context and enabling enterprise controls.
+Google has added a few new features to do this more efficiently, including allowing users to build specialized versions, agents working inline across more platforms, and admins having access to a unified admin console.
+Google is calling the agents for specialized tasks "Minis." Following in the footsteps of Meta Muse and ChatGPT Dots, these Minis have cute avatars and can be given specific names.
+Google explains that the Minis can be used for personal tasks or within a team:
+Personal Minis: Behave as extensions of a user's Gemini agent, running under existing credentials and accessing systems with permission granted by the user.
+Team Minis: These are collaborative coworker agents that can work across shared workflows and threads. They also learn from team feedback and shared skills, get their own corporate identity and dedicated email address, Drive and Calendar.
+"The best way to think about Minis is basically coworker agents, so, just like a coworker on your team, they have a specific job, a specific role, a specific function," Devanshi Bhandari, head of product, Mail and Gemini for Gmail, told The Deep View. "They have specific context that's been shared with them, and they really, like, over time as they do more and more of that, become more and more specialized and expert in that function."
+The Gemini agents, Minis included, can connect to Google Workspace and more than 350 business applications and systems, and can connect to other data sources through MCP and skills. In a pre-launch press demo, Google showed a team Mini creating a follow-up plan document after being called in Chat, then updating a section of that Doc when mentioned in a comment. Google said similar interactions would work across Workspace apps, including Sheets, as well as Slack and Microsoft Teams.
+Even though Gemini agent is engineered for Gemini 4 Neon, its mid-sized frontier deep reasoning model, it can route dynamically across Gemini 4 Argon, Gemini 4 Hydrogen, and Gemini Flash depending on task. Users can also choose their third-party preferred models, including those from Anthropic and OpenAI.
+Lastly, the new unified admin console allows administrators to see the full trajectory of employee interactions with the agents, which helps with accountability and monitoring agent costs. For instance, an employee can see each team's quotas, how much they are using them, and adjust accordingly.
+Google says these updates will be available starting December 9, as it's "adopting a phased global rollout across web, mobile (iOS and Android), CLI, Google Workspace, and Slack, with a native desktop app following shortly after."
+Our Deeper View
+It is interesting to see that Google is following the proactive agents trend with a focus on enterprises. While it does have a consumer offering known as Tasks in Gemini (previously known as Gemini Spark), this push seems a lot more intentional and fleshed out, with an emphasis on bringing agentic solutions to their enterprise users. This is a sound strategy, as millions of working professionals rely on the Google productivity suite of tools already, especially as many would rather use or buy AI tools that are already packaged in with the services they already work in.
+Related
+Jason Hiner
+Databricks challenges the all-purpose AI model
+Sabrina Ortiz
+Google bets control is the future of AI images
+Sabrina Ortiz
+Salesforce makes AI rivals its distribution arm
+Share article:Copy link
+Share on X
+Share on LinkedIn
+Share on Instagram
+Share via Facebook
+Google bets AI agents belong on the org chart
+BySabrina Ortiz
+•Dec 8, 2026
+•2:30pm UTC
+Share article:Copy link
+Share on X
+Share on LinkedIn
+Share on Instagram
+Share via Facebook
+Google's answer to persistent agents has arrived, with an enterprise twist.
+On Tuesday, Google announced that it is rolling out Gemini agents to organizations globally. The agents fill the gap between consumer and business needs, using business context and enabling enterprise controls.
+Google has added a few new features to do this more efficiently, including allowing users to build specialized versions, agents working inline across more platforms, and admins having access to a unified admin console.
+Google is calling the agents for specialized tasks "Minis." Following in the footsteps of Meta Muse and ChatGPT Dots, these Minis have cute avatars and can be given specific names.
+Google explains that the Minis can be used for personal tasks or within a team:
+Personal Minis: Behave as extensions of a user's Gemini agent, running under existing credentials and accessing systems with permission granted by the user.
+Team Minis: These are collaborative coworker agents that can work across shared workflows and threads. They also learn from team feedback and shared skills, get their own corporate identity and dedicated email address, Drive and Calendar.
+"The best way to think about Minis is basically coworker agents, so, just like a coworker on your team, they have a specific job, a specific role, a specific function," Devanshi Bhandari, head of product, Mail and Gemini for Gmail, told The Deep View. "They have specific context that's been shared with them, and they really, like, over time as they do more and more of that, become more and more specialized and expert in that function."
+The Gemini agents, Minis included, can connect to Google Workspace and more than 350 business applications and systems, and can connect to other data sources through MCP and skills. In a pre-launch press demo, Google showed a team Mini creating a follow-up plan document after being called in Chat, then updating a section of that Doc when mentioned in a comment. Google said similar interactions would work across Workspace apps, including Sheets, as well as Slack and Microsoft Teams.
+Even though Gemini agent is engineered for Gemini 4 Neon, its mid-sized frontier deep reasoning model, it can route dynamically across Gemini 4 Argon, Gemini 4 Hydrogen, and Gemini Flash depending on task. Users can also choose their third-party preferred models, including those from Anthropic and OpenAI.
+Lastly, the new unified admin console allows administrators to see the full trajectory of employee interactions with the agents, which helps with accountability and monitoring agent costs. For instance, an employee can see each team's quotas, how much they are using them, and adjust accordingly.
+Google says these updates will be available starting December 9, as it's "adopting a phased global rollout across web, mobile (iOS and Android), CLI, Google Workspace, and Slack, with a native desktop app following shortly after."
+Our Deeper View
+It is interesting to see that Google is following the proactive agents trend with a focus on enterprises. While it does have a consumer offering known as Tasks in Gemini (previously known as Gemini Spark), this push seems a lot more intentional and fleshed out, with an emphasis on bringing agentic solutions to their enterprise users. This is a sound strategy, as millions of working professionals rely on the Google productivity suite of tools already, especially as many would rather use or buy AI tools that are already packaged in with the services they already work in.
+Related
+Jason Hiner
+Databricks challenges the all-purpose AI model
+Sabrina Ortiz
+Google bets control is the future of AI images
+Sabrina Ortiz
+Salesforce makes AI rivals its distribution arm
+Intelligence for the Age of Intelligence
+Get our free, daily newsletter that makes you smarter about AI. Read by 750,000+ from Google, Meta, Microsoft, a16z and more.
+Subscribe
+About
+Partnerships
+Podcast
+News
+Newsletter
+Subscribe
+Privacy Policy
+Terms of Service
+Careers
+Contact Us
+Contact Us
+Partnerships
+Careers
+About
+Newsletter
+Podcast
+Privacy PolicyTerms of Service
+© 2026 The Deep View.
+© 2026 The Deep View.
+Big TechGovernanceHardwarePolicyProductsResearchStartups

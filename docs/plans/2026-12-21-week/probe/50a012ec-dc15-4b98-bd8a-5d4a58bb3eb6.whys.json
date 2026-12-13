@@ -1,0 +1,140 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Samsung agree to pay about $14.5 billion in cash for Modexus Solutions?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Samsung agree to buy Modexus?",
+      "answer": "Samsung says it wants a large global business in commercial heating, ventilation and air conditioning and in cooling for data centres, and its chief executive calls a stronger place in AI data-centre cooling essential to the company's growth.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135801/tm2631533d6_ex99-1.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-08",
+          "quote": "HVAC is an important strategic priority for Samsung"
+        },
+        {
+          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+          "domain": "datacenterdynamics.com",
+          "date": "2026-12-09",
+          "quote": "“The AI infrastructure segment is poised for sustained expansion, and strengthening our presence in AI data center cooling is essential for driving Samsung’s future growth,” said TM Roh, president and CEO of Samsung Electronics."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Network World notes Samsung does not make the systems this cooling serves: \"Samsung does not make systems or servers, it makes the components that go in servers.\" The stated reason is Samsung's own words in its announcement, not an outside finding."
+      },
+      "mechanism_type": "corporate strategy (stated by the buyer)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Samsung need a new growth business outside what it already makes?",
+      "answer": "Samsung's consumer devices division has lost money two quarters running, and the company has named heating and cooling among that division's growth priorities. Its chief executive says the deal will turn HVAC into a core growth engine. No source says the losses caused the purchase.",
+      "evidence": [
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "The company's Device eXperience (DX) division reported an operating loss of approximately 800 billion won in the third quarter, its second consecutive quarterly loss, according to the Korea JoongAng Daily."
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "Samsung has identified HVAC, robotics and medical technology as growth priorities for the division."
+        },
+        {
+          "url": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html",
+          "domain": "networkworld.com",
+          "date": "2026-12-10",
+          "quote": "we will transform the HVAC business into a core growth engine."
+        },
+        {
+          "url": "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine",
+          "domain": "wpr.org",
+          "date": "2026-12-09",
+          "quote": "In recent months, Samsung has made moves indicating that it wants to move from supplying memory chips to data centers into other parts of the data center supply chain."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The losses are reported by one site only, citing a Korean newspaper; Samsung's own announcement frames the deal as growth, not repair. Data Center Frontier also notes Samsung's chip business has benefited from AI, so the company is not short of a growing unit."
+      },
+      "mechanism_type": "the money (divisional earnings)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is data-centre cooling a business worth building around?",
+      "answer": "Dense AI computing gives off more heat than air can remove, so data centres need liquid cooling and chillers. Modexus's data-centre sales grew 73 percent to more than $1.1 billion in its 2026 financial year.",
+      "evidence": [
+        {
+          "url": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html",
+          "domain": "networkworld.com",
+          "date": "2026-12-10",
+          "quote": "many AI powered systems feature extremely dense computer environments that cannot be cooled by air."
+        },
+        {
+          "url": "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine",
+          "domain": "wpr.org",
+          "date": "2026-12-09",
+          "quote": "Sales in Modexus’ data center business surged 73 percent in the 2026 fiscal year to pass $1.1 billion, the company’s annual report states."
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "According to Wisconsin Public Radio, data center sales increased 73% in fiscal 2026, exceeding $1.1 billion."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Data Center Frontier reports newer designs that remove some equipment stages and writes \"a growing market for data center cooling is not necessarily one in which every existing category of thermal equipment will experience equivalent growth.\" The sources also disagree on total revenue: Network World gives about $2.1 billion for the 2026 year, WPR $3.2 billion (Data Center Frontier says the $2.1 billion excludes the business Modexus spun off)."
+      },
+      "mechanism_type": "physics and demand (heat density of AI hardware)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why pay a price far above where Modexus shares had been trading?",
+      "answer": "The price sits on Modexus's own targets of 60 to 80 percent a year data-centre growth to 2029, and on a capacity deal worth more than $4 billion in which one customer paid $165 million upfront to reserve production. Samsung is buying factories customers are already queueing for. Only one source sets this out.",
+      "evidence": [
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "The Financial Times reported that the acquisition price represents a premium of nearly 90% over Modexus's closing share price on the Friday preceding the announcement."
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "Data center revenue growth of 60% to 80% annually over the same period."
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "The customer provided Modine with $165 million upfront to support manufacturing expansion and associated expenditures."
+        },
+        {
+          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+          "domain": "datacenterdynamics.com",
+          "date": "2026-12-09",
+          "quote": "counts US hyperscalers and other major data center firms among its customers."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Data Center Frontier, citing The Register, says the shares \"had traded above $297 earlier in the year, exceeding Samsung's proposed acquisition price\", and cites Reuters that some analysts questioned the roughly 30 times EBITDA valuation. WPR reports Baird found the deal \"reasonable and makes sense.\" The growth figures are company targets, not results."
+      },
+      "mechanism_type": "the money (valuation on growth targets and reserved capacity)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a chip and electronics maker buying a century-old radiator business because AI hardware runs too hot for air, cooling sales have jumped, and customers are paying ahead to reserve factory capacity. The price rests on Modexus's own growth targets; why customers now reserve cooling production years ahead is not explained by any source read.",
+    "open_question": "If customers are already paying upfront to reserve cooling factories, is the scarce thing in AI the chips, or the heavy equipment that lets them run?"
+  }
+}

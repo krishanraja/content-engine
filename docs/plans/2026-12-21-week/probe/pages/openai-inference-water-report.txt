@@ -1,0 +1,705 @@
+Inference Water and Energy Use
+Steven Chun, Robert Donnelly, Ali Mohammad, Renaud Gaubert
+OpenAI
+December 9, 2026
+Abstract
+We estimate the electricity and water required to answer a query in ChatGPT or Codex. In July
+2026, median electricity use was 0.33 watt-hours per query, and median onsite water consumption
+was 0.002 milliliters per query. To derive these estimates, we sampled 0.1% of queries, including
+text, image, and audio requests, and traced each query to the servers that processed its inference
+requests. We combined hourly GPU energy measurements with data center records from three
+cloud providers covering more than a quarter of OpenAI’s inference capacity. This approach
+assigns each query a share of the electricity used by servers, cooling systems, and idle equipment.
+For U.S. sites, we matched each request to the regional power grid in the hour it ran. We estimate
+that generating the electricity to serve a query consumed a median of 0.91 milliliters of water
+and produced a median of 0.15 grams of CO2-equivalent emissions.
+1 Introduction
+OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity. That
+mission rings hollow if we do not extend it to how we build AGI. Our goal is to do so as stewards
+of our natural resources and good citizens of our common infrastructure. Part of stewardship is
+understanding; we want to help answer key questions about AI and the environment. The basic
+picture is that OpenAI models, running on servers, consume energy and give off heat, which then
+must be cooled. Cooling may consume water and both cooling and servers require energy, which
+further consumes water and produces emissions. Yet measurements of the energy use, water use,
+and emissions from frontier AI inference remain rare. Public estimates often rely on modeled data
+and disagree about what should count.
+For instance, the numbers for water use floated in public discourse range from five drops of water
+per query [Elsworth et al., 2025] to a water bottle’s worth to write an email [Verma & Tan, 2024].
+We feel we owe everyone a clearer answer.
+This paper estimates that the median onsite water use for a ChatGPT and Codex query is 0.002
+mL, about the volume of a sesame seed and the median energy use is 0.33 Wh or about 15 seconds
+of TV watching. To produce that energy the power grid consumes water and emits greenhouse
+gases; the median indirect water use for a query is 0.91 mL, about one-fifth of a teaspoon, and the
+median CO2-equivalent emitted is 0.15 g, or about 2 feet of driving a gas car.
+To arrive at these numbers, we combine site-level data shared by our compute providers with
+a sample of ChatGPT and Codex activity from July 2026. Our accounting includes not only
+accelerator (e.g., GPU) energy but also CPUs, memory, networking, cooling, electrical losses, and
+idle or unavailable capacity required to operate inference at scale.
+1
+
+In addition to onsite water use, we separately estimate indirect water use from the bulk power
+system, and discuss the complicated ways in which data center designs balance clean energy and
+water use. We also discuss amortizing pretraining energy consumption on a per-query basis.
+We show, in detail, how we used this data to arrive at these numbers, and share additional average
+and 90th percentile estimates. While in-depth, this analysis is meant to be accessible to anyone
+interested in how a data center uses power and water.
+1.1 How Data Centers Use Power and Water
+Our goal with this paper is a clear accounting of water and energy usage per ChatGPT and Codex
+query. To do that, it’s important to arrive at a common understanding of how a data center works
+and how it uses water.
+ChatGPT and Codex run on OpenAI’s inference fleet: data centers around the world filled with
+specialized chips (accelerators) that serve OpenAI models. OpenAI does not own these data centers.
+We’re tenants in data centers operated by cloud service providers (CSPs), which operate the
+infrastructure and, relevant for our purposes, own the energy and water data. We are grateful to
+Google Cloud, Azure, and CoreWeave, whose willingness to share their data has enabled this work.
+Day-to-day, the main inputs to a data center are power and water. The following sections discuss
+each of these in depth and define what we even mean when we say “use.”
+1.1.1 Data Center Electricity Use
+A data center uses electricity onsite to run computing equipment and the systems that support
+it. How much electricity it uses depends partly on how much work those systems are asked to
+do. For example, serving more ChatGPT requests requires more computation and therefore more
+electricity. For this analysis, our CSPs gathered readings from data center level electricity meters.
+These readings show how much electricity each facility consumed.
+A data center’s onsite energy use falls into two broad categories: information technology (IT) load
+and mechanical load. IT load is the energy consumed by equipment that performs computation,
+storage, and networking. It typically makes up over 70% of data center power consumption [Shehabi
+et al., 2024, p. 47] and includes:
+• CPUs and memory
+• Accelerators, such as GPUs
+• Networking equipment, such as switches
+• Storage devices
+Mechanical load covers the rest of a data center’s onsite energy use. The vast majority of mechanical
+load is consumed by equipment used to move heat: chillers, fans, pumps, and ventilation systems.
+For this discussion, we will include electrical losses due to uninterruptible power supplies (UPS),
+transformers, and rectifiers as part of the mechanical load. Sometimes, ancillary loads like office
+lighting or security systems are split out separately as facility loads—for our purposes we’ll group
+those into mechanical loads as well. We therefore use mechanical load as shorthand for all onsite
+energy not consumed directly by computing equipment.
+2
+
+1.1.2 Data Center Water Use
+To describe how OpenAI’s data center operations draw on water resources, we distinguish between
+water withdrawal and water consumption. Water withdrawal refers to the total volume of water
+withdrawn or delivered to support data center operations. Some of that water is later returned or
+reused.
+Water consumption is narrower. It is the portion of withdrawn water that does not make it back
+to a water source. We refer to the U.S. Geological Survey’s definition of “consumptive use,” also
+referred to as “water consumed.”
+The U.S. Geological Survey [2018] defines consumptive use as:
+Consumptive use— “that part of water withdrawn that is evaporated, transpired by
+plants, incorporated into products or crops, consumed by humans or livestock, or
+otherwise removed from the immediate water environment. Also referred to as water
+consumed.”
+This is a standard distinction used in both the referenced prior work on AI water use and in studies
+of industrial and agricultural water use. We consider only consumptive water use in our analysis.
+Throughout this paper, water use and water consumption refer to consumptive use in this sense.
+Direct Water Use We call water consumed onsite direct water use. Every data center withdraws
+water for facilities like bathrooms and kitchens, but some also use water to cool servers. At these
+sites, cooling is by far the dominant use of water. But not every site uses water for cooling. Cooling
+systems fall into two broad categories: closed-loop systems, which recirculate water, and open-loop
+systems, which consume water through evaporation.
+A closed-loop system uses an initial fill of water, but then does not evaporate or otherwise use that
+water; it’s recycled for the lifetime of the data center. Heat is rejected via air-cooled chillers, which
+don’t evaporate the coolant. The day-to-day water used by a closed-loop system is functionally
+zero.1
+Open-loop systems evaporate water via water-cooled chillers; as such, they continually use water
+in day-to-day operations. However, there is an energy-efficiency tradeoff. Open-loop systems take
+advantage of passive evaporation to cool the water, meaning in certain climates they use less energy
+than closed-loop systems [Shehabi et al., 2024, p. 45]. ChatGPT and Codex are served by a range
+of closed- and open-loop data centers built by our CSPs.
+Indirect Water Use In addition to onsite water use, everything that consumes electricity also
+consumes water indirectly. Thermoelectric power plants—that is, fossil-fuel, nuclear, and geothermal
+plants—use water to produce steam and remove waste heat. Hydroelectric plants require damming
+rivers, which raises water levels and increases surface area, in turn increasing the rate of evaporation.2
+Standard practice is to attribute all evaporation upstream of a dam to the primary use of that dam,
+making hydroelectricity a clean but technically water-intensive form of power generation. As large
+consumers of electricity, therefore, data centers indirectly use water.
+1Due to occasional leaks, top-ups may be required, but are both small in volume and uncommon. One CSP
+described that for one 16 MW site, there have been two leaks in the lifetime of the site, both requiring around 25
+gallons to top up.
+2Water that flows through a hydroelectric plant’s penstocks to spin the turbines is restored, often to the same
+source, via the tailraces, meaning that this water is considered withdrawal and not consumption.
+3
+
+This introduces a tradeoff when deciding between a closed-loop and an open-loop system: while a
+closed-loop system decreases direct water use, the increased energy consumption may ultimately
+increase net water consumption. Further complicating this tradeoff, water is a highly local resource.
+It may be desirable to avoid water use in places of high water stress, even if it means greater water
+use at power generation sites elsewhere. This makes the decision, or any broad requirement, to use
+closed-loop cooling highly sensitive to the grid topology, watershed geography, and energy or water
+goals.
+The decision on whether to include indirect water use has been inconsistent between industry and
+academic assessments of AI water use. Elsworth et al. [2025] consider only direct water use, whereas
+Li et al. [2025] and Shehabi et al. [2024] report both direct and indirect water use.
+We believe that public understanding of AI water use is best served by clearly reporting both
+numbers while emphasizing the distinction. As such, we’re proud to report what we believe is the
+first industry assessment of both direct and indirect water consumption for AI inference.
+2 Prior Work
+As we’ve just discussed, measuring any kind of data center energy and water use is a complicated
+decision on what to measure electrically and how to attribute water consumption. Measuring
+per-query energy and water use introduces additional complexity depending on the volume and kind
+of queries being served. This produces a varying set of existing estimates, which we discuss here.
+At the national scale, Lawrence Berkeley National Laboratory’s (LBNL) 2024 United States Data
+Center Energy Usage Report [Shehabi et al., 2024] provides a bottom-up estimate of the energy and
+water use of all U.S. data centers. The study distinguishes between water used onsite for cooling,
+direct water use, and water used in the bulk power system to generate electricity or indirect water
+use. For 2023, it estimates 176 TWh of electricity use, 66 billion liters of direct water consumption,
+and nearly 800 billion liters of indirect water consumption from electricity generation. We adopt
+the same distinction between direct and indirect water use in our own work. The LBNL study
+encompasses all data centers, not just those used for AI, which at the time of the study’s writing
+were estimated to account for less than half of total server energy in the U.S.
+Other studies directly measure inference for a specific model on specific hardware within a particular
+deployment. Samsi et al. [2023] measured LLaMA models in batched experiments, reporting
+approximately 0.15–1 Wh of GPU energy per LLaMA-65B response across different configurations.
+Luccioni et al. [2023] measured a largely idle deployment of the BLOOM model and reported 3.96
+Wh per request, including GPU, CPU, and memory energy but not mechanical overhead.
+Several widely cited per-query estimates rely on modeling approaches. Li et al. [2025] make the
+assumption that a GPT-3 request consumes 4 Wh in 2020, then apply public industry averages to
+estimate onsite water usage and power generation water factors to estimate indirect water use. They
+estimate onsite and power-generation water consumption at 16.9 mL per request under U.S.-average
+conditions and roughly 7–48 mL across modeled Microsoft locations. Oviedo et al. [2026] model an
+H100 deployment of Deepseek and Llama models at production scale and estimate 0.31 Wh and
+0.004 mL for a standard query and 3.91 Wh for a long reasoning query.
+Mistral AI [2025] reports an end-to-end lifecycle estimate of 45 mL of water and 1.14 g CO2e for the
+inference of a 400-token Le Chat response. They also include resource use in aggregate for training a
+model. This is by far the broadest measurement of AI resource usage, a lifecycle analysis capturing
+water, emissions, and materials consumption across hardware manufacturing, construction, training,
+4
+
+and more. However, they do not isolate per-query energy nor do they differentiate between direct
+and indirect water consumption.
+The closest precedent for this work is Elsworth et al. [2025], who use power-supply telemetry and
+actual Gemini traffic to estimate 0.24 Wh and 0.26 mL of onsite water for the median Gemini
+Apps text prompt. Their measurement includes active accelerators, host systems, provisioned idle
+machines, and facility overhead.
+3 Methodology
+3.1 Data Sources and Measurement Boundaries
+Due to varying availability of data from our CSPs, we select July 2026 as our period of analysis.
+While limiting our scope to a single month may not account for seasonal variation, user adoption
+and models are changing at a sufficient pace that any analysis is necessarily a point-in-time estimate.
+3.1.1 Data Center Energy
+We use monthly, site-level IT energy consumption reported by our CSPs, along with Power Usage
+Effectiveness (PUE) factors to translate IT energy into total energy. PUE expresses the ratio of total
+energy use in a data center to IT energy use. PUE factors are either site-specific or provider-specific
+regional averages.
+Other publications vary in the boundary of what they measure. Some simply focus on accelerator
+power as the main driver of power usage; others take a comprehensive approach that includes spare
+compute capacity as well as CPU and memory.
+Our measurement boundary is simple: we allocate all IT energy measured at an inference site across
+the requests that site served, then apply PUE to account for mechanical and other facility energy.
+The monthly site total is our ground truth, so the estimate includes CPUs, memory, networking,
+spare inference capacity, and idle machines undergoing validation or repair—not just GPUs actively
+serving requests. The result is a footprint per request, not just the marginal energy required to
+serve one additional request. We use this broad boundary because all these fixed and variable costs
+are part of operating inference at scale.
+3.1.2 Data Center Water
+We use Water Usage Effectiveness (WUE) factors or utility water bills provided by our CSPs for
+direct water consumption. WUE is defined as the water consumed by a data center per unit of
+IT energy. This captures operational water usage for cooling, but excludes domestic withdrawals
+(kitchens, bathrooms).
+In some cases, we could not verify whether the reported water use was consumptive water use or
+withdrawals; in those cases, we treat the entire amount as consumptive water use3. Site-specific
+monthly WUE factors are not available for every data center in our analysis. In those cases, we
+use the most geographically and operationally specific WUE value available from the provider.
+We multiply that WUE by the data center’s IT energy consumption to estimate onsite water
+consumption.
+3We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively
+cooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we
+treat it as true consumption.
+5
+
+Weighted by compute capacity, 24% of our data has a monthly, site-specific WUE figure and 76% of
+our data uses cloud-region averages.
+3.1.3 ChatGPT and Codex
+We combine the CSP data with ChatGPT and Codex usage data for July 2026. This data includes
+traffic across multiple modes, including image and audio.
+We analyze energy and water in the context of a ChatGPT or Codex query. A query consists of
+one user interaction and all the inference requests made to serve the response. A simple query
+might require a single text-generation inference request to answer; a more complicated query might
+make multiple inference requests or invoke several models, including audio or image models. This
+definition is similar to that used by Elsworth et al. [2025], but more expansive than that of Oviedo
+et al. [2026], who restrict their measurement to a single text-generation request.
+We sample 0.1% of all ChatGPT and Codex queries made during July 2026. We then link each
+query to the inference requests that were made in the process of answering the query.
+Inference requests are served by an engine: a deployment of accelerators serving a particular model.
+For each engine, we observe total GPU energy by hour. We use those totals to allocate GPU energy
+among the requests the engine served during that hour.
+3.1.4 Grid Water and Emissions Data
+To estimate indirect water consumption, we follow the Water IMPACT methodology described
+by Siddik et al. [2024], referencing the accompanying public code and lookup data. This method
+estimates water consumption per unit of electricity supplied within each balancing authority for
+each hour, accounting for electricity generated locally and imported from neighboring balancing
+authorities.
+For our July 2026 analysis, we calculate monthly water consumption factors for each combination
+of generating balancing authority and fuel using 2024 EIA plant-generation and thermoelectric
+cooling-water data, together with Water IMPACT’s published hydroelectric water allocations. We
+then apply these factors to July 2026 hourly generation and electricity-interchange data from
+EIA-930. Our estimates therefore reflect the observed 2026 fuel mix and electricity transfers
+while assuming that the 2024 water intensity associated with each balancing authority and fuel
+remains representative. We calculate both Water IMPACT’s primary-purpose allocation of reservoir
+evaporation to hydroelectricity and an alternative assigning no water consumption to hydroelectricity.
+Appendix A describes the inputs, calculation, missing-data treatment, and validation.
+For emissions, we use hourly grid emissions factors per balancing authority from Electricity Maps
+[n.d.]. These reflect hourly average, location-based emissions. Since we use location-based emissions,
+we do not account for renewable energy purchases, power purchase agreements, or renewable energy
+certificates that would reduce net emissions. Reporting that does include these is referred to as
+market-based emissions. While we don’t have market-based emissions for our whole dataset, Google
+does report both location-based and market-based emissions for its cloud customers. For our Google
+sites, we find that market-based emissions are 89% lower than our location-based estimates.
+We limit our emissions and indirect water analysis to the United States based on data availability.
+6
+
+3.1.5 Pretraining
+While the above data allows us to measure the footprint of a single request, inference is just one
+part of the AI energy use story. Training a frontier model consumes a significant amount of energy,
+though it is only done once per model. The majority of time and energy is spent in pretraining,
+where the model weights are initialized on a large batch of data. Recent model pretrains have
+occurred in sites where OpenAI has access to power meters installed in the data centers. This means
+we are able to precisely measure the energy consumed over the course of model pretraining. By
+dividing this by the total number of queries (ChatGPT, Codex, and API) served by that model over
+its (ongoing) lifetime, we can produce an amortized per-query pretraining energy use. Since the
+models we analyze are currently deployed, this represents the amortized cost if the model stopped
+serving on the day we ran this analysis.
+3.2 Calculating Per-Query IT Energy Use
+This section describes our methodology for attributing resource usage to individual inference requests,
+given a measurement of total resource usage.
+Computing average energy used per query is simple: one could take the energy used by a data
+center over a month and divide by the number of queries served by that data center. However,
+identifying a median requires estimating energy for each individual request. The following explains
+how we do that, and how we extend that to compute water and emissions.
+Monthly site-level IT energy reported by our CSPs serves as the ground truth for total resource
+usage. We combine this data with each query’s inference requests, the inference engines that served
+them, and hour-resolution engine GPU energy telemetry, to attribute resource usage on a per-query
+basis.
+Think of an engine as a persistent set of GPUs, standing by to serve requests. An engine draws
+power when there are no inference requests (idle power) and consumes more power when it serves a
+request. We must therefore allocate each engine’s hourly GPU energy to each of the requests it
+served during that hour.
+We calculate this attribution for each inference request using its assigned engine and recorded service
+hour, allocating the engine’s hourly GPU energy in proportion to active tokens.4 For example, if a
+request accounts for 10% of an engine’s reported active tokens in an hour, we assign it 10% of that
+engine’s hourly GPU energy. Let
+r = an inference request
+e = the inference engine assigned to request r
+h = the recorded service hour assigned to request r
+EGPU e,h = measured GPU energy for engine e in hour h (Wh)
+Ar,e,h = active tokens for request r attributed to engine e in hour h
+Aall e,h = all active tokens reported by engine e in hour h across all traffic
+ˆ︁EGPU r = total GPU energy allocated to request r (Wh)
+4Each request records its context tokens—the prompt and other input—and its generated tokens, including
+reasoning and response tokens. We divide context tokens into cached and uncached tokens. Cached tokens reuse work
+performed for previously seen prompt prefixes and therefore require less computation to process. We define active
+tokens as uncached context tokens plus generated tokens.
+7
+
+We express the total GPU energy EGPU allocated to inference request r as
+ˆ︁EGPU r = EGPU e,h × Ar,e,h Aall e,h
+To test that attributing energy use based on active tokens is a reasonable proxy, we fit a regression
+to predict GPU energy used from active tokens. After controlling for the model family and the
+number of GPUs in the engine, the regression explains 86% of the variation in measured GPU energy.
+Active tokens are therefore a suitable basis for attributing measured GPU energy to requests.
+We now have a methodology for attributing GPU energy to each request. Accelerator energy
+represents just over half of the IT energy used for inference [Elsworth et al., 2025, Oviedo et al.,
+2026]; we still want to attribute the energy consumption by CPU, memory, and networking to
+individual requests. To do so we assume that CPU, memory, networking, and other sources of
+energy consumption scale linearly with GPU energy usage.
+We amortize energy from engine-hours with zero requests at the same site across active engine-hours.
+We multiply each request’s GPU energy by the ratio of measured site IT energy to GPU energy
+from active engine-hours. By excluding GPU energy from idle engines, we amortize idle engine’s
+energy consumption across active engines within that month. This produces an estimate of the total
+IT energy of the request, inclusive of all non-mechanical energy consumption.
+Let
+s = data center site
+m = month
+r = request
+We calculate request-level IT energy as follows:
+EIT r = EGPU r × EIT s,m EGPUs,m
+This scaling has an important property: it allocates all monthly site IT energy to requests. Energy
+consumed by GPUs that are unavailable—for example, because they are unscheduled, undergoing
+validation, or awaiting repair—still appears in the site total and is amortized across requests served
+at that data center.
+This is intentionally an expansive estimate, as it assigns each request a share of resources that were
+not actively serving it. But idle and spare capacity are real costs of operating inference infrastructure
+at scale, and we prefer to include this overhead rather than omit it.
+3.3 Calculating Per-Query Overall Energy and Water Use
+Once we have each request’s IT energy, we apply PUE and WUE factors to determine total energy
+and direct water use. We can write total energy and direct water consumption W Direct as
+ETotal r = EIT r × PUEs,m
+W Direct r = EIT r × WUEs,m
+8
+
+To calculate indirect water use and emissions, we match each request’s hour and site to hourly
+balancing-authority water intensities generated using the LBNL methodology [Siddik et al., 2024]
+and emissions intensities from Electricity Maps [n.d.]. We multiply the total energy consumed
+(computed as described above) by the hourly factors for water intensity (L/kWh) and emission
+intensity (kg CO2e/kWh). Emissions numbers are reported in carbon dioxide equivalent, a measure
+of global warming potential for various greenhouse gases. Thus, given
+WI = water intensity
+EI = emissions intensity
+b = balancing authority
+We calculate indirect water use and emissions C as follows:
+W Indirect r = ETotal r × WIb,h
+Ce,r = ETotal r × EIb,h
+Finally, we sum resource use across all inference requests in each query. For a query q, total energy
+is:
+ETotal q = ∑︂
+r∈Rq
+ETotal r
+We calculate direct water, indirect water, and emissions in the same way.
+3.4 Data Coverage and Limitations
+Our energy and water dataset covers over 27% of our inference fleet capacity and includes data from
+three of our major CSPs. While this sample has a similar balance of models, plan types, accelerator
+models, and other measurable query characteristics to the entirety of our inference fleet, Codex
+queries are underrepresented in our sample relative to their share of overall traffic. To address this,
+we upweight Codex queries, which tend to be more energy intensive, and downweight ChatGPT
+queries to match their relative proportions in our overall traffic data.
+Our CSP data is not uniform in resolution. Where available, we compute the PUE/WUE for each
+site in July 2026, falling back to regional PUE/WUE from our providers. We expect that AI-focused
+data centers are typically newer CSP sites, which tend to be less water- and energy-intensive. So,
+where we use regional WUE averages, we expect this to bias our estimates upward.
+We also don’t account for any energy or emissions from onsite generation, including backup and
+behind-the-meter generators. Though colocated generation has become more common for larger,
+training-oriented sites, it represents a small fraction of the energy consumed by our CSPs’ sites.
+For example, Google [2026, p. 93] reports that its total electricity footprint was 43,586,600 MWh,
+while purchased electricity was 43,476,000 MWh, implying that onsite generation accounted for
+110,600 MWh or 0.25% of total electricity usage (of that, 24,800 MWh or 22.4% was renewable
+onsite generation). We expect that the proportion would be similar for our dataset.
+9
+
+3.4.1 Indirect Water Considerations
+It’s worth spending some time to discuss the water intensity of hydroelectric generation. As
+mentioned, evaporation upstream of hydroelectric dams is considered water used to generate
+electricity. This makes the median hydroelectric plant more than six times as water-intensive as
+the median nuclear or coal plant, and 22 times as water-intensive as the median combined-cycle
+gas plant [Macknick et al., 2011, pp. 12–13]. Notably, this is gross evaporation—all evaporation
+upstream of the dam—and not net evaporation, which would capture just the change in evaporation
+from damming. Grubert [2016], whose work influenced the LBNL methodology, argues that net
+evaporation is more comparable with water accounting for other fuels and estimates average net
+evaporation at 1.7 m3/GJ, compared with 11 m3/GJ gross. One driver of the difference, for example,
+is that the pre-dam land cover still consumed water through evapotranspiration. This rate will
+determine how large net evaporation is or if it is even positive.
+Acknowledging the difficulty in producing high-resolution net evaporation estimates, we report
+indirect water use both with gross hydroelectric water use and with zero hydroelectric water use (both
+of which are calculated following the LBNL methodology). The true rate likely exists somewhere
+between these values.
+3.4.2 Indirect Emissions Limitations
+Our emissions analysis only considers the emissions generated by the grid to serve our CSPs’ inference
+sites. While we expect bulk power systems emissions to dominate, we don’t have measurements for
+onsite generation emissions. This is a gap in our analysis that merits further study. Full-lifecycle
+emissions (e.g., the emissions to manufacture a server or construct a data center) are also outside
+the scope of this analysis.
+3.4.3 Exclusions
+We exclude API traffic,5 as it lacks a conception of a user query and thus is unlike user-facing traffic
+in ChatGPT and Codex. By token share, which is the primary driver of energy usage, API traffic
+accounts for less than 10% of total token volume.
+Additionally, while we report an amortized per-query energy use for pretraining, which consumes
+the majority of energy required to produce a model, we do not account for any post-training or
+finetuning.
+Finally, this analysis considers the energy, water, and emissions associated with responding to a
+query. We do not consider any lifecycle or embodied energy, water, or emissions from construction,
+server manufacturing, or end user devices.
+3.5 External Review
+Dr. John Bistline, Head of Science at Watershed, reviewed drafts of our methodology for estimating
+per-query energy and water consumption and provided valuable recommendations that informed
+this analysis. To protect sensitive usage information and confidential operational data, we did not
+share the underlying records. His review focused on the methodology and did not include access to
+the underlying data or code, or independent verification of the results.
+5Excluding API traffic does not affect the reported per-query results for ChatGPT and Codex; it defines the scope
+of this analysis as user-facing ChatGPT and Codex usage rather than all OpenAI model usage.
+10
+
+4 Results
+ChatGPT and Codex per-query means are heavily skewed by power users, who use many more
+tokens—and thus more power and water—than the median user. As such, we expect the median
+values to be most representative of most users. But we include means and 90th percentiles to give a
+more complete picture of the usage distribution.
+Across queries, median total energy use is 0.33 Wh, of which 0.25 Wh is IT energy. Power users,
+working on longer and harder tasks, end up using many more tokens, which drive up energy
+consumption. The 90th-percentile energy use for a query is 2.7 Wh, of which 2.5 Wh is IT energy.
+The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy.
+In our analysis, we find that the median query by water consumption uses 0.002 mL of water. The
+90th-percentile query by water consumption uses 1.0 mL and the mean query consumes 0.97 mL.
+4.1 Indirect Water Use
+As discussed in previous sections, we believe it’s important to report both direct and indirect use,
+but also for readers to understand the difference between the two.
+The median query by indirect water consumption uses 0.91 mL of indirect water; the 90th-percentile
+query uses 11 mL of indirect water; and the mean uses 11 mL.
+When we assign no water consumption to hydropower, the median falls to 0.55 mL, the 90th
+percentile to 4.9 mL, and the mean to 5.7 mL.
+As discussed, we expect the true value of indirect water consumption to be somewhere between
+these values.
+Median emissions are 0.15 g CO2e; the 90th-percentile query emits 1.5 g CO2e; and the mean query
+emits 1.5 g CO2e.
+Table 1: Resource Use per Query
+Median 90th Percentile Mean
+Energy 0.33 Wh 2.7 Wh 2.9 Wh
+Direct Water 0.002 mL 1.0 mL 0.97 mL
+Indirect Water (U.S. only) 0.91 mL 11 mL 11 mL
+Indirect Water, Excluding Hydropower (U.S. only) 0.55 mL 4.9 mL 5.7 mL
+Emissions (g CO2e, U.S. only) 0.15 g 1.5 g 1.5 g
+To put these numbers in context, 0.002 mL is a volume of water equivalent to a sesame seed.6 0.33
+Wh is about 15 seconds of watching TV. For the mean values, 0.97 mL of water is less than a fifth
+of a teaspoon7 and 2.9 Wh is about 2 minutes and 9 seconds of watching TV.8
+6El-Katony et al. [2024, Table 1] report mean seed volumes of 2.00 mm3 for the common white sesame seed cultivar,
+measured by water displacement. Seed volume varies by cultivar, but this is the version you’ll find on your standard
+burger.
+7NIST [n.d.] gives approximately 4.93 mL per U.S. teaspoon, so 0.97 mL is about 0.20 teaspoon.
+8Urban [2022, slide 6] reports an average active power of 81 W for the U.S. installed television base in 2020. At
+this illustrative benchmark, 0.33 Wh corresponds to approximately 15 seconds of viewing; actual TV power varies by
+model and settings.
+11
+
+As for emissions, the EPA estimates that 1 g of CO2e is equivalent to driving an average gasoline-
+powered car 4 meters or roughly one car’s length. 0.15 g of CO2e would correspond to about 2
+feet.9
+4.2 Pretraining
+This study’s primary focus is inference; however, a full lifecycle accounting of energy and water use
+would also include the energy and water required to train a model. While we don’t do a systematic
+analysis of training energy, we present an estimate for a recent flagship model pretraining run in
+order to give a sense of the magnitudes involved. For this pretraining run, we estimate that as of
+October 7th, 2026, the amortized per-query energy use is 2.43 Wh. This model was trained in a
+closed-loop data center and consumed functionally zero water during its training. Since pretraining
+is a one-time use of energy that is amortized against all queries served during its lifetime — and
+since the model is still active — this number will keep decreasing the longer the model is actively
+serving traffic. To illustrate this point, the amortized per-query energy use has declined 34% month
+over month since the model’s release. We report this to help give a sense of how pretraining factors
+into a user’s energy and water footprint, but because it is an unfinished amortization, we recommend
+against explicitly combining it with inference energy and water usage.
+4.3 Efficiency Improvements
+Our results are a point-in-time measurement because changing usage patterns, model architectures,
+accelerator and data center designs, and much more all influence how much energy and water a
+query uses. Despite this future uncertainty, we find that recent trends have tended towards greater
+efficiency.
+Using the same CSP reporting that informs our primary results, we compared per-query energy and
+onsite water consumption from March of 2026 to July of 2026. During this period, we observed
+a 27% reduction in mean per-query total energy, despite the average number of tokens per query
+increasing over that period. These primarily reflect efficiency gains at the software level, as mean
+IT energy per query also dropped by 27%.
+9Using EPA’s Greenhouse Gas Equivalencies Calculator methodology, an average gasoline-powered passenger
+vehicle emits 3.93 × 10−4 metric tons CO2e per mile, or about 393 g CO2e per mile. That means 1 g CO2e corresponds
+to about 0.0025 miles, or 4.1 meters, of driving; 0.15 g CO2e corresponds to about 0.6 meters, or roughly 2 feet [U.S.
+Environmental Protection Agency, n.d.].
+12
+
+Mean energy per query
+Figure 1: Mean total energy use per query (Wh), March–July 2026.
+Mean per-query onsite water consumption fell by 49%. Lower energy implies lower water use (recall
+that WUE is defined as a ratio of water to energy usage), which likely drives most of the reduction,
+whereas the rest could be driven by shifts in traffic routing or seasonal cooling efficiency
+Mean onsite water consumption per query
+Figure 2: Mean onsite water consumption per query (mL), March–July 2026.
+5 Conclusions
+Our results align well with other comparable industry estimates. Microsoft’s modeled median
+estimate is 0.31 Wh per query, with extremely long reasoning consuming 3.91 Wh [Oviedo et al.,
+13
+
+2026]. Google estimates 0.24 Wh and 0.26 mL for a median query [Elsworth et al., 2025]. Our
+results are not directly comparable to those for two reasons:
+1. Our measurement boundary is broader, measured at the data center level rather than the rack
+level, and includes idle compute not deployed for inference. This is distinct from Google’s
+measurement of spare capacity, which we also include.
+2. We include multimodal queries in our data, which we expect to be more energy intensive.
+We expect both to directionally raise query energy and water consumption, however we don’t have
+an estimate for the magnitude of this difference–indeed it may be small. Additionally, the inherent
+uncertainty of in situ measurements across multiple providers makes it difficult to draw strong
+conclusions from this difference.
+These results show that analyzing water usage requires distinguishing direct and indirect water.
+The water footprint is roughly five to nine times larger10 when indirect water is included, a large
+portion of which is driven by hydroelectricity’s water intensity. These two footprints should not be
+considered together. They may exist in entirely different watersheds and suggest different approaches
+for reducing water usage. The story of a ChatGPT query’s emissions and indirect water is a story
+of the power grid. It is more emissions-intensive where we rely on fossil fuels, and it consumes more
+indirect water where we use a lot of hydroelectricity.
+These estimates describe resource use per query; they do not estimate the total resource needs
+or local impacts of individual existing or planned facilities. For OpenAI-developed sites, we work
+with local communities to understand and mitigate any impact. In the most recent case, Project
+Camellia [OpenAI, 2026] is paying the full grid infrastructure and electric-service costs to avoid any
+added cost to ratepayers, the site is designed to reduce its load during periods of high grid stress,
+and it uses a closed-loop, non-evaporative cooling system.
+This work exists foremost so that our users, from typical users to those pushing the limits of agentic
+work, can be informed about the footprint of their work with OpenAI. We’re also keenly aware that
+communities and policymakers are concerned about AI’s resource use. Answering those concerns
+requires transparency from large AI providers and nuance in our analysis. We hope this work
+provides a foundation for a vigorous and informed public discussion of AI’s resource use.
+10Since we only have indirect water estimates for U.S.-based sites, this comparison is between onsite and indirect
+water consumption in U.S. sites only.
+14
+
+Appendix
+A Hourly Grid Water Consumption Factors
+We estimated hourly water consumption for electricity supplied by each U.S. balancing authority
+(BA), or regional grid operator, in July 2026 using Water IMPACT (Siddik et al., 2024, Sections
+2.2–2.3). Following its method for current estimates, we combined July 2026 hourly generation
+and electricity transfers with water factors for each BA and fuel from July 2024, the most recent
+available plant data for that calendar month.
+A.1 Inputs
+Input Version used Role
+EIA-923 2024 final generation data Monthly plant generation, fuel classification,
+and balancing-authority assignment
+EIA thermoelectric
+cooling data
+2024 cooling summary Monthly plant water consumption, withdrawal,
+cooling type, and associated generation
+Water IMPACT
+lookup tables
+InputDataTables.xlsx from the
+LBNL HydroShare archive
+Fuel-code normalization and plant-specific
+hydroelectric water allocations
+EIA-930 2026 January–June and
+July–December BALANCE and
+INTERCHANGE files
+Hourly generation by fuel and transfers
+between directly connected balancing
+authorities
+A.2 Monthly Generation Factors
+For each BA b, fuel f, and month m:
+Fb,f,m =
+∑︂
+p∈(b,f)
+Wp,m
+∑︂
+p∈(b,f)
+Gp,m
+where W p,m is estimated water consumption (m3) and Gp,m is net generation (MWh) for plant p.
+The factor is in m3/MWh, numerically equal to L/kWh.
+We used Water IMPACT’s plant rules. Each plant’s monthly generation and water use were assigned
+to its dominant fuel. We used reported water consumption at thermal power plants when available.
+For once-through cooling, zero or negative reported consumption was replaced with 1% of withdrawal.
+Missing water use for gas, coal, oil, biomass, and nuclear plants was estimated from the national
+factor for that fuel and month. Unreported solar and wind water use was set to 0.0076 and 0.0036
+m3/MWh, respectively.
+For hydroelectricity, the primary-purpose estimate uses LBNL’s plant allocations of reservoir
+evaporation when electricity generation is the dam’s primary purpose. The zero-hydro estimate
+assigns no water consumption to hydroelectricity [Siddik et al., 2024]. We distributed annual
+allocations across months in proportion to plant generation. These are accounting choices, not
+statistical uncertainty bounds.
+15
+
+We rounded the factors for each BA and fuel to two decimals. For missing months within a BA,
+we used its mean factor across available months for the same fuel, then set remaining missing or
+infinite values to zero.
+A.3 Hourly Consumption Factors
+For consuming BA c in hour h:
+I(v) c,h = ∑︂
+b
+sc←b,h
+∑︂
+f
+qb,f,h F (v) b,f,m(h)
+where sc←b,h is the supply share attributed to BA b, q b,f,h is that BA’s generation share from fuel f
+in hour h, and v identifies the primary-purpose or zero-hydro estimate.
+Local supply is adjusted generation minus reported exports, with negative results set to zero. We
+add reported imports and divide each source’s contribution by the total. Imports use the directly
+connected supplier’s generation mix in that hour; we do not trace the supplier’s imports. Negative
+generation values are set to zero before calculating fuel shares.
+A.4 Changes to Handle 2026 Data
+We made the following changes for the 2026 data:
+• New fuel categories. EIA-930 categories added after June 2024 were mapped to Water
+IMPACT’s eight groups: hydro with pumped storage; solar and wind with their respective
+categories that include batteries; and standalone storage, geothermal, and other sources as
+OTHER. Unknown fuel was excluded.
+• Missing historical BA factors. A source may have a 2026 hourly fuel mix but no matching
+row in the 2024 water factor table. LBNL sets missing factors to zero while still counting fuel
+shares, so its 95% coverage check does not detect the gap. We instead use the national factors
+in Table A1. These avoid treating missing historical data as zero water use, but may be too
+high or low for a given BA.
+• Missing hourly source data. An import may be reported without the source BA’s fuel mix
+for that hour. A national water factor cannot fill this gap because the fuel mix is unknown.
+LBNL sets missing fuel shares to zero. If the remaining shares cover less than 95% of supply, it
+uses the consuming BA’s own generation mix and intensity for the whole hour. We make the
+same calculation but omit and log missing source contributions. At 95–100% coverage, neither
+method rescales the known shares, so the uncovered share contributes no estimated water.
+A.5 National Fallback Factors
+For a thermal plant with no matched cooling record, LBNL uses a national water factor for that
+fuel and month: total water consumption divided by total associated generation in the cooling file.
+The factor is multiplied by the plant’s generation. We used this fallback for 2,006 of 2,711 thermal
+plants with positive generation in July 2024 (74.0% of plants and 8.9% of thermal generation). For
+another 111, water consumption was set to 1% of withdrawal; 594 used matched water records.
+Blank numeric entries in matched records are treated as zero, as in LBNL.
+Table A1 gives the separate national factors used when a source BA has no 2024 factor row. After
+applying the plant rules above, we summed estimated water consumption and net generation across
+16
+
+all plants assigned to each fuel in July 2024, divided the totals, and rounded to two decimals. Larger
+generators therefore contribute more; we did not simply average plant or BA factors. This second
+fallback acts on BA fuel shares rather than individual plants. It applied to 3 of 60 source BAs in
+July 2026: BHBA, SIKE, and SWPW.
+Table A1: National fallback factors by fuel.
+Fuel July 2024 primary factor (L/kWh)
+Coal 1.96
+Natural gas 0.95
+Nuclear 1.89
+Oil 2.02
+Hydro 42.74
+Other 0.27
+Solar 0.03
+Wind 0.00
+In the zero-hydro estimate, the hydro factor is zero; all others are unchanged. These values combine
+plant estimates and are rounded; wind rounds to zero. The hourly calculation weights them by fuel
+and source shares.
+References
+Electricity Maps. Methodology. URL https://www.electricitymaps.com/data/methodology,
+n.d. Accessed: 2026-10-15.
+Taha Mohamed El-Katony, Nemat Mohamed Hassan, Samia Helmy Abo-Ismael, and Shaimaa
+Nassim Abdelfatah. NaCl salt stress and PEG water stress differentially affect germination and
+early seedling growth of two sesame (Sesamum indicum L.) cultivars. Discover Life, 54:20, 2024.
+URL https://doi.org/10.1007/s11084-024-09663-4.
+Cooper Elsworth, Keguo Huang, David Patterson, Ian Schneider, Robert Sedivy, Savannah Goodman,
+Ben Townsend, Parthasarathy Ranganathan, Jeff Dean, Amin Vahdat, Ben Gomes, and James
+Manyika. Measuring the environmental impact of delivering AI at Google Scale. arXiv preprint
+arXiv:2508.15734, 2025. URL https://arxiv.org/abs/2508.15734.
+Google. 2026 Environmental Report. URL https://storage.googleapis.com/gweb-mobius-c
+dn/sustainability/uploads/1699a2e19277e478b38a659f00cb38398a836e8c.pdf, 2026.
+Report.
+Emily A. Grubert. Water consumption from hydroelectricity in the United States. Advances in
+Water Resources, 96:88–94, 2016. URL https://doi.org/10.1016/j.advwatres.2016.07.004.
+Pengfei Li, Jianyi Yang, Mohammad A. Islam, and Shaolei Ren. Making AI less “thirsty”: Uncovering
+and addressing the secret water footprint of AI models. arXiv preprint arXiv:2304.03271v5, 2025.
+URL https://arxiv.org/abs/2304.03271v5.
+Alexandra Sasha Luccioni, Sylvain Viguier, and Anne-Laure Ligozat. Estimating the carbon footprint
+of BLOOM, a 176B parameter language model. Journal of Machine Learning Research, 24(253):1–
+15, 2023. URL https://jmlr.org/papers/v24/23-0069.html.
+17
+
+Jordan Macknick, Robin Newmark, Garvin Heath, and K. C. Hallett. A review of operational
+water consumption and withdrawal factors for electricity generating technologies. Technical
+Report NREL/TP-6A20-50900, National Renewable Energy Laboratory, 2011. URL https:
+//www.nlr.gov/docs/fy11osti/50900.pdf.
+Mistral AI. Our contribution to a global environmental standard for AI. URL https://mistral.ai
+/news/our-contribution-to-a-global-environmental-standard-for-ai/, July 2025. Blog
+post.
+National Institute of Standards and Technology (NIST). Approximate conversions from U.S. cus-
+tomary measures to metric. URL https://www.nist.gov/pml/owm/metric-si/unit-convers
+ion/approximate-conversions-us-customary-measures-metric, n.d. Accessed: 2026-10-15.
+OpenAI. Building AI infrastructure with the Effingham County community. URL https://openai
+.com/index/building-ai-infrastructure-with-the-effingham-county-community/, July
+2026. Blog post.
+Felipe Oviedo, Fiodar Kazhamiaka, Esha Choukse, Allen Kim, Amy Luers, Melanie Nakagawa,
+Ricardo Bianchini, and Juan M. Lavista Ferres. Energy use of AI inference, efficiency pathways,
+and test-time scaling. Joule, 10(8):102430, 2026. URL https://www.cell.com/joule/fulltex
+t/S2542-4351(26)00114-5.
+Siddharth Samsi, Dan Zhao, Joseph McDonald, Baolin Li, Adam Michaleas, Michael Jones, William
+Bergeron, Jeremy Kepner, Devesh Tiwari, and Vijay Gadepally. From words to watts: Bench-
+marking the energy costs of large language model inference. arXiv preprint arXiv:2310.03003,
+2023. URL https://arxiv.org/abs/2310.03003.
+Arman Shehabi, Sarah Josephine Smith, Alex Hubbard, Alexander Newkirk, Nuoa Lei, Md AbuBakar
+Siddik, Billie Holecek, Jonathan G. Koomey, Eric R. Masanet, and Dale A. Sartor. 2024 United
+States Data Center Energy Usage Report. Lawrence Berkeley National Laboratory, 2024. URL
+https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usa
+ge-report.
+Md Abu Bakar Siddik, Arman Shehabi, Prakash Rao, and Landon T. Marston. Spatially and
+Temporally Detailed Water and Carbon Footprints of U.S. Electricity Generation and Use. Water
+Resources Research, 60:e2024WR038350, 2024. URL https://doi.org/10.1029/2024WR038350.
+Bryan Urban. Display energy use in homes: Ownership, power, usage, and trends. Fraunhofer
+USA presentation at the U.S. Department of Energy SSL Workshop, February 2, 2022. URL
+https://www.energy.gov/sites/default/files/2022-02/ssl-rd22_urban_display.pdf.
+U.S. Environmental Protection Agency. Greenhouse Gas Equivalencies Calculator—Calculations
+and References. URL https://www.epa.gov/energy/greenhouse-gas-equivalencies-calcu
+lator-calculations-and-references, n.d. Accessed: 2026-08-11.
+U.S. Geological Survey. Water Science Glossary. URL https://www.usgs.gov/water-science-s
+chool/science/water-science-glossary, June 15, 2018.
+Pranshu Verma and Shelly Tan. A bottle of water per email: The hidden environmental costs of
+using AI chatbots. The Washington Post, September 2024. URL https://www.washingtonpost
+.com/technology/2024/09/18/energy-ai-use-electricity-water-data-centers/.
+18

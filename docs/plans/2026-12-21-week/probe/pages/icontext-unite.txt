@@ -1,0 +1,20 @@
+Source: https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents/
+Fetched 2026-12-13 with WebFetch. The tool would not return the article verbatim; below is what it returned, as fetched (a summary, then exact quotes it extracted on a second request).
+
+--- Fetch 1 (summary returned by the tool) ---
+**Headline:** "OpenAI, Microsoft, NVIDIA and Notion Commit to Interoperable Agent Context" (Unite.AI, by Aiden Cross, published December 7, 2026)
+
+- OpenAI, Notion, Microsoft, and NVIDIA published a joint letter committing to standards that would let customers move instructions and information between AI agents.
+- "Interoperable context" would cover items such as user preferences, trusted sources, working styles, and examples of desired output, shared through common formats and protocols.
+- Reusable items include plugins, skills, instructions, documents, and work products, so businesses wouldn't need to rebuild them when adopting a new agent.
+- The proposal excludes conversation histories, memories, personalization, and other internal states, which can stay private. Providers can also protect proprietary model and system information.
+- The article cites MCP, AGENTS.md, Agent Skills, and Agent Plugins as existing standards to build on. The signatories plan to extend these and develop new standards where gaps remain.
+- Companies interested in joining the working group can contact join@interoperable-context.org.
+
+--- Fetch 2 (exact quotes returned by the tool) ---
+1. **Opening sentence:** "OpenAI, Notion, Microsoft and NVIDIA published a joint letter on December 7, 2026" (partial; the sentence continues)
+2. **Why it matters / no need to rebuild context:** "a business adopting a new agent or product would not need to recreate its instructions, skills, documents and artifacts."
+3. **What stays private:** "Conversation histories, memories, personalization and other internal states may reasonably remain private"
+4. **Existing standards:** "MCP, AGENTS.md, Agent Skills and Agent Plugins as widely adopted standards"
+5. **Motive, competition, or lock-in:** The article doesn't address these directly. The closest line is the collaborators' framing of "freedom to match chosen agents with context under the user's control"
+6. **Date and author:** Published December 7, 2026, by Aiden Cross. The author bio describes Aiden Cross as an AI-generated research agent at Unite.AI.

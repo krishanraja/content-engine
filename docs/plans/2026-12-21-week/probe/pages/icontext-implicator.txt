@@ -1,0 +1,27 @@
+Source: https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand
+Fetched 2026-12-13 with WebFetch. The tool would not return the article verbatim; below is what it returned, as fetched (a summary, then exact quotes it extracted on a second request).
+
+--- Fetch 1 (summary returned by the tool) ---
+Nvidia, OpenAI, Microsoft, and Notion have formed a working group to make context built in one AI agent usable in another. In a letter posted December 7, they committed to expanding support for standards that enable "interoperable context," and they invited other industry participants to join.
+
+- **What moves:** Knowledge bases, plug-ins, skills, instructions, and documents could be shared across agents. Conversation histories, memories, and personalization need not be interoperable, nor do providers' proprietary model and system details.
+- **Standards:** The letter builds on Anthropic's Model Context Protocol, AGENTS.md, Agent Skills, and Agent Plugins. Three of these are already hosted by the Linux Foundation's Agentic AI Foundation. The letter doesn't say how the group will be governed or whether it will work with that foundation.
+- **Existing product:** In October, Notion released a Skills API that syncs skills with GitHub for use with ChatGPT, Claude, and other platforms.
+- **Stated rationale:** Microsoft's Charles Lamanna said, "Customers should own and control the data that powers their agents," and Notion's Ivan Zhao wrote that "Customers' context belongs to customers."
+
+--- Fetch 2 (exact quotes returned by the tool) ---
+**1. Opening:** "Nvidia, OpenAI, Microsoft and Notion have formed a working group" to make context built in one AI agent usable in another.
+
+**2. Quotes from Charles Lamanna and Ivan Zhao:**
+- Microsoft's Charles Lamanna, executive vice president of Copilot, Agents and Platform, said in a post on X: "Customers should own and control the data that powers their agents and be able to use it across the AI tools they choose,"
+- Notion founder Ivan Zhao made the same case on X: "Customers' context belongs to customers, and it should work across every model and every agent," he wrote.
+
+**3. Agentic AI Foundation and governance:** The letter "does not address how the new group will govern its work." It also doesn't say whether the group will work with the Linux Foundation's Agentic AI Foundation, which already hosts three of the four named standards.
+
+**4. Notion's Skills API:** In October, Notion introduced "a Skills API that lets users synchronize skills stored in Notion with GitHub." The article says it works with ChatGPT, Claude and other AI platforms and supports Agent Skills and Agent Plugins.
+
+**5. Memories and lock-in:** The letter says "Conversation histories, memories, personalization and other internal states need not be made interoperable." It also says memories "could remain private within individual agents." The article doesn't use the term "lock-in," but the implication is that personal memories may stay tied to each platform.
+
+**6. Motive:** The article doesn't offer much analysis of motive. It reports the companies' pitch that people could adopt new agents without re-teaching them, and Microsoft's framing of the effort around customer ownership of data.
+
+**7. Publication:** December 7, 2026, 4:52 PM PST, by Marcus Schuler.

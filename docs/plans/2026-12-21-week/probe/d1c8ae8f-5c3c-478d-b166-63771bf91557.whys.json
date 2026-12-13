@@ -1,0 +1,97 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Adobe expect ending ARR to grow only about 3% in fiscal 2027 when its AI-first revenue more than tripled in fiscal 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does AI-first revenue tripling barely move Adobe's total?",
+      "answer": "Because it is still small. Over $450 million of AI-first revenue set against $26.64 billion of fiscal 2026 revenue is under 2% of the whole, so even very fast growth in that line moves the total very little.",
+      "evidence": [
+        {
+          "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf",
+          "domain": "adobe.com",
+          "date": "2026-12-09",
+          "quote": "FY26 AI-first revenue more than triples year over year to over $450 million"
+        },
+        {
+          "url": "https://finviz.com/news/431945/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow",
+          "domain": "finviz.com",
+          "date": "2026-12-09",
+          "quote": "Adobe achieved revenue of $26.64 billion in FY2026, which represents 12% year-over-year growth as reported or 11% in constant currency."
+        },
+        {
+          "url": "https://cryptobriefing.com/adobe-misses-arr-target-shares-slide/",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-10",
+          "quote": "Revenue from AI-first products exceeded $450 million in fiscal 2026, with growth of over 200%."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The share is my arithmetic, not a figure any source gives, and Adobe gives only 'over $450 million'. AI-first revenue is not a separate business: Adobe defines it as revenue 'from AI-native Adobe offerings, across Creativity, Productivity and CXO', so it already sits inside the segments whose growth is slowing."
+      },
+      "mechanism_type": "revenue mix (a small, fast-growing line inside a large, slower one)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why is the rest of Adobe expected to grow so slowly?",
+      "answer": "Adobe expects Creativity subscription revenue, its largest segment at $11.89 billion in fiscal 2026, to be roughly flat in fiscal 2027. It was already the slowest segment in the fourth quarter, growing 6% against 14% for Productivity and 20% for CXO.",
+      "evidence": [
+        {
+          "url": "https://finviz.com/news/431945/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow",
+          "domain": "finviz.com",
+          "date": "2026-12-09",
+          "quote": "In addition, for FY2027, we expect ending ARR to grow approximately 3%, Creativity subscription revenue to be relatively flat year over year, Productivity subscription revenue to grow high single digits year over year and CXO subscription revenue to grow low double digits year over year."
+        },
+        {
+          "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf",
+          "domain": "adobe.com",
+          "date": "2026-12-09",
+          "quote": "Creativity subscription revenue was $3.01 billion, which represents 6% year-over-year growth, or 5% in constant currency."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Creativity is not the only segment slowing: Adobe also guides Productivity down from 15% growth in fiscal 2026 to high single digits and CXO down from 18% to low double digits, so the drop in ARR growth from 9.5% to about 3% is spread across all three segments, not one."
+      },
+      "mechanism_type": "segment mix in subscription revenue",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Adobe expect Creativity subscription revenue to stay flat?",
+      "answer": "Adobe's release gives no reason beyond macroeconomic conditions. One report says the new chief executive pointed to difficulty turning free users into paying customers in a market being reshaped by AI. Only one site says this, and Adobe's own text does not.",
+      "evidence": [
+        {
+          "url": "https://cryptobriefing.com/adobe-misses-arr-target-shares-slide/",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-10",
+          "quote": "New CEO Anil Chakravarthy pointed to difficulty turning freemium users into paying customers in a market being reshaped by AI."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The primary release attributes its targets only in general terms: 'These targets factor in expectations for current macroeconomic conditions.' The Cryptobriefing page returned HTTP 403 and was read only as extracted sentences, not the full page, so the context of the chief executive's remark is not seen."
+      },
+      "mechanism_type": "conversion of free users to paid subscriptions",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is it getting harder to turn free users of Adobe's creative tools into paying subscribers?",
+      "answer": "Nothing read answers this. The sources give no conversion rates, prices, rival products or account of where free users go instead.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the Adobe release on adobe.com, its copy on Finviz and the extracted sentences of the Cryptobriefing page"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The tripling is real but small against the whole: AI-first revenue is under 2% of Adobe's sales and is counted inside segments that are all guided to slow, with Creativity, the largest, guided flat. The one reason given for that, free users not converting in a market reshaped by AI, comes from a single report, and nothing read shows how it works.",
+    "open_question": "If AI-first revenue sits inside Creativity, Productivity and CXO, how much of it is new money and how much is existing customers paying for the same work in a different way?"
+  }
+}

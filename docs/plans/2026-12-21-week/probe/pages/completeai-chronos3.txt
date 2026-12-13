@@ -1,0 +1,229 @@
+
+Amazon releases Chronos-3, a 1.5B time series model that uses text notes to adjust forecasts
+For Your Job or Business
+AI for your job
+Type your job and see your 3 steps: your AI set up, your courses and your coach.
+Show my 3 steps to AI Expertise
+What you get
+3-step setup · to become an AI expert
+Courses · all relevant courses for your job
+Certifications · each course has its certification
+AI kit · your AI, set up for your job
+AI Coach · 2 minutes a day for your job
+AI for your business
+Let your whole team learn AI · set up in 15m
+Business plans · up to 50 people, or more
+Implementation examples · How businesses train teams for AI
+Complete AI Business ↗ Make your whole business AI-ready in 7 days (consultancy and implementation)
+Courses
+Courses
+700+ courses, each with an exam and a certificate. We pick six for your job.
+Show my learning path
+Browse
+Video courses · watch, then get certified
+Newest courses · just added
+Prompt framework courses · learn how to ask
+Prompt courses · ready prompts per task
+Books and guides · read at your pace
+All courses
+For your job
+Learning path for your job
+All learning paths · 500+ jobs
+Browse all job fields
+Certifications
+Certifications
+1,000+ certifications. Pass a short exam and add it to LinkedIn.
+Certification Types
+Live Certificate
+About Live Updating certificate Updated certificate based on what you do in your AI daily
+Course Certificates
+Certificates sorted by job · by job field
+Most popular · what others earn
+By AI company · ChatGPT, Claude, Copilot
+All Course certifications
+Check one
+Verify a certificate · for employers and recruiters
+See an example · what you get
+AI Library
+AI Library
+Ready-made AI kits that include all plugins, skills, prompts and MCP connections for your job.
+Check all AI Kits
+Use in your AI
+AI plugins · 500+, one per job
+Skills · 7,800+, one task each
+Grok Bot templates · 7,100+ Grok specialists
+Prompts · 66,400+ to copy and paste
+Connect and paste
+AI agents · 3,900+, work toward a goal
+MCP connections · 4,600+ apps you use
+AI Tools
+AI Tools
+9,600+ AI tools, sorted by job and task. Or skip the subscription and build your own.
+Find a tool
+Find a tool
+Newest AI tools · just added
+Popular AI tools · what others use
+AI tools by field · 21 job fields
+All AI tools
+Build your own
+Apps you can build · 2,400+, stop paying monthly
+News
+News
+What changed in AI today, filtered to your work.
+Get my daily brief
+Today
+AI news today · the latest stories
+AI news for your field · 21 job fields
+Newest AI tools · just added
+Newest courses · just added
+All AI news
+Delivered
+Daily newsletter · AI for Work Pulse
+Blog · guides and opinion
+Start for Free
+×
+Your job's AI kit
+Get your AI kit
+Tell us who you are and what you do. We show you your kit right away and email you the link: skills, prompts, AI agents, MCP servers and courses for your job.
+Website
+Your first name
+Your email
+Your job title
+Show my AI kit
+500+ jobs ready, and we make a kit for any other job. No payment needed to look.
+For Your Job or Business
+Show my 3 steps to AI Expertise
+3-step setup to become an AI expert AI kit your AI, set up for your job AI Coach 2 minutes a day for your job Let your whole team learn AI set up in 15m Business plans up to 50 people, or more Implementation examples How businesses train teams for AI Complete AI Business ↗ Make your whole business AI-ready in 7 days (consultancy and implementation) Courses
+Show my learning path
+Video courses watch, then get certified Newest courses just added Prompt framework courses learn how to ask Prompt courses ready prompts per task Books and guides read at your pace All courses Learning path for your job All learning paths 500+ jobs Browse all job fields Certifications
+Certification Types
+About Live Updating certificate Updated certificate based on what you do in your AI daily Course Certificates Certificates sorted by job by job field Most popular what others earn By AI company ChatGPT, Claude, Copilot All Course certifications Verify a certificate for employers and recruiters See an example what you get AI Library
+Check all AI Kits
+AI plugins 500+, one per job Skills 7,800+, one task each Grok Bot templates 7,100+ Grok specialists Prompts 66,400+ to copy and paste AI agents 3,900+, work toward a goal MCP connections 4,600+ apps you use AI Tools
+Find a tool
+Newest AI tools just added Popular AI tools what others use AI tools by field 21 job fields All AI tools Apps you can build 2,400+, stop paying monthly News
+Get my daily brief
+AI news today the latest stories AI news for your field 21 job fields Newest AI tools just added Newest courses just added All AI news Daily newsletter AI for Work Pulse Blog guides and opinion Start for Free
+Black Friday: 50% off your first year. Personal $49.50 $99 , Business $495 $990 . Ends in a few days See the offer
+Home / AI news / Amazon releases Chronos-3, a 1.5B time series model that… Favorite Share
+AI news · December 7, 2026
+Amazon releases Chronos-3, a 1.5B time series model that uses text notes to adjust forecasts
+Amazon released Chronos-3, open time series models that cut forecast error by about 30% on average using plain-text notes instead of hand-built covariates. Running 1,000 forecasts costs roughly $27 with the text-steering pipeline, about 98% less than letting an LLM revise the same forecasts.
+3 min read
+Education IT and development Product development Science and research
+Amazon released Chronos-3 on December 5, 2026, a family of open time series foundation models that can read plain-text notes about future events and adjust forecasts accordingly. A written note about an Easter holiday can now shift an electricity demand forecast without requiring developers to hand-build covariates for every event the historical data never captured. The models ship under Apache 2.0 in five sizes, from 25 million to 1.5 billion parameters.
+Chronos-3 is an encoder-only transformer that splits a series into patches and predicts quantiles for many future steps at once, with no autoregressive sampling. It handles univariate, multivariate, and covariate-informed forecasting zero-shot and outputs 103 quantile levels from 0.001 to 0.999 - up from 21 in Chronos-2. The Chronos family has passed 1.3 billion downloads on Hugging Face.
+How text steering works
+Real time series rarely come with matching text, so Amazon trained on synthetic series with injected spikes, level shifts, and trends. Each change was paired with a templated sentence describing it. At inference, three components work together: a translator LLM converts messy domain context into a restricted vocabulary of templated statements, a frozen Qwen3-Embedding-0.6B model turns those statements into prefix tokens, and binary event markers flag the time steps each statement refers to.
+On fev-text, Amazon's new benchmark covering 515 forecasts from 44 tasks across seven scenario families, text context cut forecast error by about 30% on average. Three case studies showed error falling 53% on Austrian electricity load, 79% on a new supermarket, and 92% on a cloud model migration.
+Speed and cost versus LLM revision
+Amazon compared text steering against letting an LLM revise forecasts directly. With Claude Opus 5.5 as translator, Chronos-3 runs about 12 times faster than Opus 5.5 revising forecasts - under 10 seconds per forecast instead of roughly 100. With Haiku 5.5, the gap grows to 32 to 33 times. Running 1,000 forecasts costs about $27 with Opus 5.5 as translator, compared to roughly $1,120 for Opus 5.5 revision, at Amazon Bedrock on-demand prices.
+The trade-off is a small accuracy gap. The Chronos-3 pipeline scored 59.1 probabilistic skill on GIFT-Eval with text, while Opus 5.5 revision scored 62.1 and Opus 5.5 direct forecasting scored 61.7.
+Benchmark performance
+All scores below are probabilistic skill versus Seasonal Naive, self-reported by Amazon. Higher is better.
+Chronos-3 Large (1.5B): 53.5 on fev-bench, 56.9 on GIFT-Eval, 48.5 on TIME
+Chronos-3 Base (473M): 53.1 on fev-bench, 56.4 on GIFT-Eval, 48.4 on TIME
+Chronos-3 Small (156M): 52.6 on fev-bench, 55.9 on GIFT-Eval, 48.1 on TIME
+Chronos-3 Mini (46M): 51.2 on fev-bench, 54.9 on GIFT-Eval, 47.2 on TIME
+Chronos-3 Tiny (25M): 49.9 on fev-bench, 53.8 on GIFT-Eval, 46.3 on TIME
+Chronos-2 (120M): 47.3 on fev-bench, 51.5 on GIFT-Eval, 44.4 on TIME
+Base beats Chronos-2 on 90% of benchmark tasks and lands within 0.5 points of Large on every benchmark. Amazon said Base costs about half as much to run as Large. A new aggregation layer forecasts totals, maxima, or minima over any number of steps and cuts fev-bench error by up to 30% compared to naively combining per-step forecasts.
+Model sizes and hardware requirements
+The five sizes target different hardware profiles. Tiny (25M) and Mini (46M) run on CPUs and edge devices. Small (156M) fits many-core CPUs or GPUs. Base (473M) and Large (1.5B) require a GPU. Text steering adds a 0.6B embedding model plus Claude on Amazon Bedrock. Context length reaches 32,768 steps, compared to 8,192 in Chronos-2.
+Compared to other models, TimesFM 2.5 from Google uses a 200M-parameter decoder-only transformer with optional quantile head and 16k context, while TiRex from NX-AI uses a 35M-parameter xLSTM architecture. Neither publishes comparable skill scores on their model pages. Chronos-2 scored 51.5 on GIFT-Eval, while Chronos-3 Large scored 56.9.
+Why this matters for science and research professionals
+Text steering removes a persistent bottleneck in forecasting pipelines: the need to manually engineer covariates for events that appear nowhere in the training history. For researchers and analysts working with supply chain, energy, or economic data, a plain-text note about a policy change or holiday can now shift model outputs without custom feature engineering. The AI Supply Chain Analytics Courses cover related forecasting techniques, and the cost comparison - roughly 98% cheaper than LLM revision - matters for teams running thousands of forecasts on a budget. The Apache 2.0 license and range of model sizes mean the work can be replicated, modified, and deployed from edge devices to GPU clusters.
+Share
+Copy link
+For your job
+Only the news for your job
+Two minutes every morning
+In your inbox or inside your AI
+With a new idea to try each day
+Your job Meet my AI Coach
+500+ jobs · no sign-up to look
+The newsletter archive Every issue of the daily AI for Work Pulse. More AI news for education
+Chinese developers shift to Google Gemini 4 models for distillation after Anthropic, OpenAI tighten safeguards
+Education IT and development Product development
+Dec 6, 2026
+CMU tests browser nudges that flag risky chatbot responses
+Customer support Education Healthcare
+Dec 5, 2026
+Google researchers develop a method to train reasoning AI without step-by-step examples
+Education Healthcare IT and development
+Dec 5, 2026
+Unity unveils AI tools that let people build video games with plain speech
+Creatives Education Marketing
+Dec 5, 2026
+Become an AI expert in your job, in just a couple of minutes a day.
+Start for Free Sign in
+The Complete AI family
+Complete AI Business Your business AI-ready in 7 days
+Complete AI Web Have your business found and recommended by AI
+Complete AI Agents Ready-made AI agents for every process
+Complete AI Strategy A free AI strategy for your company
+Your job
+Your learning path
+Your AI kit
+Your AI Coach
+Microsoft 365 Copilot guide
+Pricing
+All 500+ jobs
+For Business
+AI training for your business
+Implementation examples
+Business plan
+Enterprise
+Affiliates: earn 30%
+Courses
+All courses
+Video courses
+Prompt courses
+Learning paths
+Books and guides
+Courses by job
+Newest courses
+Certifications
+How certification works
+All certifications
+Certifications by job
+By AI company
+By skill
+Verify a certificate
+AI Library
+Prompts
+Skills
+AI plugins for your job
+AI agents
+Connections
+Grok Bot templates
+Prompts from our courses
+AI Tools
+All AI tools
+Newest AI tools
+Popular AI tools
+AI tools by field
+AI tools by category
+Apps you can build
+News
+AI news
+AI news by job
+Newsletter archive
+Blog
+RSS feed
+AI for your job
+Marketing manager
+Sales manager
+Accountant
+HR manager
+Project manager
+Teacher
+Small business owner
+All jobs
+Company
+About us
+Contact
+Privacy policy
+Terms of service
+© 2026 Complete AI Training · from the Complete AI Strategy family · part of Nexibeo
+ChatGPT, Claude, Grok, Gemini, Copilot, Cursor, Codex and LinkedIn are trademarks of their owners; Complete AI Training is independent and not affiliated with them.

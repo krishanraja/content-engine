@@ -1,0 +1,63 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did OpenAI, Microsoft, Nvidia and Notion commit to making the context people give AI agents portable between rival tools?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the four companies sign a letter committing to portable agent context?",
+      "answer": "Their stated reason is customer ownership: the context people build for agents should belong to the customer and work in whichever tool they choose. The letter adds that agents do poorly without context.",
+      "evidence": [
+        {"url": "https://interoperable-context.org/letter", "domain": "interoperable-context.org", "date": "2026-12-07", "quote": "users should be able to pair the agents they choose with context they control."},
+        {"url": "https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand", "domain": "implicator.ai", "date": "2026-12-07", "quote": "Customers' context belongs to customers, and it should work across every model and every agent,"}
+      ],
+      "strength": "documented",
+      "counter": {"text": "An analyst quoted by CIO reads the motive less generously: \"Every vendor loves open standards when they are trying to commoditize a rival’s advantage\" (cio.com, 2026-12-08)."},
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does it matter to customers whether context moves between tools?",
+      "answer": "Because today a business that changes agent has to rebuild its instructions, skills and documents for the new one. Portable context would remove that rebuilding cost, which is the switching cost that keeps customers with one vendor.",
+      "evidence": [
+        {"url": "https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents/", "domain": "unite.ai", "date": "2026-12-07", "quote": "a business adopting a new agent or product would not need to recreate its instructions, skills, documents and artifacts."},
+        {"url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html", "domain": "cio.com", "date": "2026-12-08", "quote": "reducing vendor lock-in and enabling businesses to mix and match agents without rebuilding knowledge bases from scratch."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "The letter itself says existing standards already do part of this: \"Widely adopted standards such as MCP, AGENTS.md, Agent Skills, and Agent Plugins already make it easier for users to reuse their context across agents.\" So the commitment extends work already under way rather than starting it."},
+      "mechanism_type": "switching cost",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the commitment leave out conversation histories and memories?",
+      "answer": "The letter draws the line itself: histories, memories and personalisation may stay private to each agent, and providers may protect model details. An analyst says that leftover memory is what still makes leaving a provider feel like starting again, so the sticky layer stays with each vendor.",
+      "evidence": [
+        {"url": "https://interoperable-context.org/letter", "domain": "interoperable-context.org", "date": "2026-12-07", "quote": "providers may need to protect proprietary model and system information."},
+        {"url": "https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand", "domain": "implicator.ai", "date": "2026-12-07", "quote": "Conversation histories, memories, personalization and other internal states need not be made interoperable."},
+        {"url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html", "domain": "cio.com", "date": "2026-12-08", "quote": "leaving behind two years of learned behavioral memory will still feel like starting from scratch"}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The exclusion is documented on three sites, but only one analyst (cio.com) links it to keeping customers tied; the letter frames it as privacy for users, and implicator.ai notes the article \"doesn't use the term \\\"lock-in\\\"\". Searched: the four saved pages."},
+      "mechanism_type": "scope of the standard",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would these four vendors, rather than others, want the instruction layer to be portable now?",
+      "answer": "Nothing read answers it. The sources report the stated pitch and one analyst's general remark about vendors and open standards, but none says what each signatory gains, which rival's advantage is meant, or why the letter came in December 2026.",
+      "evidence": [
+        {"url": "https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand", "domain": "implicator.ai", "date": "2026-12-07", "quote": "The article doesn't offer much analysis of motive."},
+        {"url": "https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents/", "domain": "unite.ai", "date": "2026-12-07", "quote": "The article doesn't address these directly."}
+      ],
+      "strength": "open",
+      "counter": {"text": "none found; scope: the letter, cio.com, unite.ai and implicator.ai (officechai.com returned 403)."},
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The sources document that the four firms want the instructions, skills and documents people give agents to move between tools, which removes the cost of rebuilding them when switching. They also document that memories and conversation histories are left out, and one analyst says that is the part that still makes leaving a provider feel like starting over. What each signatory gains is not in anything read.",
+    "open_question": "If your instructions can move but your agent's memory of you cannot, which of the two is it that keeps you with the tool you use now?"
+  }
+}
