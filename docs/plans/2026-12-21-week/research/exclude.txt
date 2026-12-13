@@ -1,0 +1,136 @@
+Stories already offered or posted on the last three boards. Do NOT offer any of these again, nor the same news under new words:
+- Character.AI's platform sold for $24.7 million cash; Disney paid $20 million for a licence.
+- Gilead's $1.3 billion AI drug deal has paid about $60 million up front.
+- Claude Code helped find a hidden power limit in an NVIDIA card, one its owner concluded in 2023 could not be lifted.
+- Anthropic's AI rebuilt the firm's own front door in about a week.
+- Chinese studio Bona Film Group's AI feature film cost over RMB10 million and took about RMB1.88 million.
+- OpenAI says Sierra did three months of work in two days; Sierra says the problem is not solved.
+- OpenAI's ChatGPT Dots now keep working between your chats, for $20 a month, on business plans too.
+- Forrester, the research firm: more than half of CIOs will miss their AI return targets in 2027.
+- Adobe: shoppers sent by AI chatbots bought from retailers 72% more often on Cyber Monday.
+- C3.ai, the software company, dropped its yearly forecast as it switched to pay-per-use.
+- Amazon is building office documents for a firm's staff and AI agents to share.
+- OpenAI earns $50 billion a year. The market: disappointing.
+- The sales team when the AI agent says the deal is basically closed
+- Watching the AI agent reply all to the entire company
+- Finance opening the AI bill after switching to the cheaper model
+- The customer service chatbot when a customer asks for a refund instead of a recommendation
+- Salesforce, the software company, gave no revenue figure for its AI agents this quarter.
+- Anthropic's Claude now splits one request into threads at once, on its business plans.
+- Gmail's AI Inbox feature has reached Google Workspace's small-business plans.
+- Google's voice AI now answers in 0.39 seconds on its Gemini platform.
+- Alibaba gave away an AI a business can run on its own servers.
+- Amazon's AI charges $1 to listen and $3 to talk.
+- The finance director when the AI supplier finally shows a revenue number instead of work units
+- The one colleague who never opened the AI training deck and is somehow fine
+- The one office still on paper, the morning the AI assistant goes down
+- Four businesses AI paid off for in the busiest shopping week of the year.
+  - THG's AI shop assistant turned chats into sales.
+  - Klaviyo's AI earned brands $50 million in a week.
+  - Kogan's AI answered half its customers' questions.
+  - A magazine publisher's new AI ad product earned £11 million.
+- Four teams AI gave hours back to this week.
+  - A small bank gave its teams 87,000 hours back.
+  - A cancer centre's AI phone line frees nurses for patients.
+  - A Wall Street law firm pays its lawyers to build AI tools.
+  - Self-driving lorries now haul cement across Texas.
+- AI helped a schoolboy, a village, a dance team and four artists make something real.
+  - GitHub's former boss hired a 14-year-old who builds with AI.
+  - A Cretan village taught voice AI its dialect in 100 hours.
+  - A Tokyo dance team made its own stage music with AI.
+  - Four artists from an AI residency opened a free LA show.
+- NEC, Zendesk and Outset measured what AI took off their hands.
+  - NEC handed its finance work to AI agents, and the workload shrank.
+  - At Zendesk's top customers, AI agents resolve up to 90% of support.
+  - AI interviewers have talked with customers for 10 million minutes.
+- A development bank, NHS notes and a new online platform where AI took the waiting out this week.
+  - Ghana's development bank pushes farmers' adoption of its AI adviser.
+  - NHS clinicians finish assessments 55% faster in an AI notes pilot.
+  - A hundred game makers shipped 230 games with AI.
+- ElevenLabs paid about $100 million to learn Japanese.
+- Kling's investors were promised their money back, with interest.
+- An AI music start-up will pay indie artists to learn from their songs. Nobody says how much.
+- An AI turned Fortnite into 3 million lines of code, so Epic is retiring the tool it was built in.
+- Cinema 4D's new AI is someone else's AI, sold in credits that expire.
+- Google now rents out playable worlds at 10 cents a second.
+- Animation festivals ask if you used AI. Some entries say they are '3D'.
+- A game had no AI label. Its music files said 'made with Suno'.
+- China's biggest music app says AI songs are 'negligible'. It also filters them out.
+- The New York Times told photographers: do not update Photoshop.
+- Spotify will turn your self-published book into an audiobook, free.
+- Final Cut Pro now writes captions in 23 more languages.
+- Logic on iPad now splits a song's drums apart.
+- Google patented a TV channel starring you, made by AI. The examiner said no.
+- Carragher cheers, Neville sinks: the 4-0 comms cam
+- Two perfect legs in one match
+- The manager's fist pumps to the Kop
+- The buzzer-beater at the Garden
+- Figma now gives you six AI pictures from one prompt.
+- Roblox's AI helper can now watch your game being played, and fix it.
+- Pixelmator Pro now repaints part of a photo from words.
+- Runway now cuts people out of clips, no green screen.
+- People taught a $70 synth new tricks with chatbots, and the music gear makers opened up.
+- The champion on his back in Turin
+- The heroes run in together
+- The headliner brings the legends backstage
+- A fantasy game remade in another decade by AI
+- The touchdown with three seconds left
+- AI put songwriters and bands in front of millions.
+  - Two songwriters used AI to reach number one in Korea.
+  - An AI-made K-pop group released its debut single.
+  - Music teams can now find a track by asking for it.
+  - An AI-made track still booked George Lynch to play guitar.
+- AI helped footballers, a race team and cinemas get noticed.
+  - An AI scouting app got 26 overlooked footballers signed.
+  - A NASCAR team gave its race car an AI voice for guests.
+  - Odeon's cinema assistant answers 40% of questions, no jobs lost.
+- This month AI helped newsrooms keep readers and save time.
+  - Norway's biggest paper uses AI on 200 stories a day.
+  - Der Spiegel's model finds a third of readers about to leave.
+  - Nine plugged its newspapers into business AI tools.
+  - Nearly 500,000 people joined Canva through AI assistants.
+- This month AI turned solo creators into studios.
+  - An AI creator's Desi Batman reached 25 million views.
+  - A fantasy comedy film was made for $28,775.
+  - A creator's AI trailer looks like a blockbuster.
+  - Gary Vee's AI avatar answers a fan a day.
+- AI helped film and TV makers try something new.
+  - Lionsgate Play started an AI-led mythology series.
+  - Seven Korean directors made AI short films for a festival.
+  - An Oscar winner is showing how he used AI on his film.
+- An AI firm is paying $2,203 a book. The publisher may keep half.
+- Warner Music now counts an AI song app as income.
+- ITV makes your first TV advert for free. A third came back to pay.
+- A Dutch firm sold gyms AI music so they could stop paying songwriters.
+- Suno now writes your next eight bars inside Ableton.
+- Suno makes your music video now. Another company's model draws it.
+- TikTok will now watch for fakes of your face. First it needs your ID.
+- A 19th-century folk song got a copyright strike from a 500-channel music mill.
+- At Ubisoft, AI is optional. Skipping it needs a reason.
+- 91% of designers use AI every week. It made them pickier.
+- The first AI film in cinemas has a Foley artist.
+- AI artist of the year. The lyrics were all hers.
+- Take any song apart on your own laptop. $259 until 7 December.
+- A free music studio with 3 million sounds. The catch is the export button.
+- Spotify's AI DJ can finally stop talking.
+- An animation studio for $0: four free tools that do the expensive jobs.
+- Will Ferrell: "I guess I'm feeling a little confused"
+- Steve Carell: "No, God, please, no"
+- Jamie Lee Curtis: "I don't know what day it is, I'm just trying to push through"
+- POV: the AI that needs to think without being disturbed
+- Make a song in one app, post it in another, in one tap. Three months free.
+- Your chatbot just invited a video studio to the table.
+- He got tired of YouTube's picks, so he built a video site in two hours.
+- Thirty seconds of film from 15 of your own pictures.
+- Upload three versions. YouTube tells you which opening worked.
+- The singing Chihuahua
+- Arnold Schwarzenegger is watching
+- Stephen A. Smith: "you might be one of the dumbest folks on the planet"
+- This month AI helped makers reach millions, and gave fans Motty back.
+  - An animator's gentleman went viral helping New Yorkers
+  - A filmmaker turned classical paintings into a Bible epic
+  - Players built games and painted worlds in an afternoon
+  - Football fans can hear John Motson commentate again
+- The Warriors' big screen now talks back. Three more to find.
+  - Warriors fans can play with the arena's big screen
+- Infosys (refused subject: never offer anything about Infosys)

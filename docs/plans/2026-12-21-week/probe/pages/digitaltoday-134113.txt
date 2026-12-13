@@ -1,0 +1,162 @@
+Cutting mandatory AI use target in half lifts sales 7 percent, study finds
+
+ Updated 2:05 PM KST, Sun December 13, 2026
+
+ | Mobile Web
+
+ Header Search Form 
+
+ Search articles
+
+ Search
+
+ ENGLISH
+ JAPANESE
+ CHINESE
+ VIETNAMESE
+ KOREAN
+
+ AI & Enterprise
+
+Cutting mandatory AI use target in half lifts sales 7 percent, study finds
+ Study of a Chinese medical device maker finds forced AI quotas drove formalistic use; a lower target cut waste and boosted sales.
+
+ Generating...
+
+ AI Summary
+
+ A study found that requiring employees to use an in-house AI tool more than 200 times a month and fining those who fell short increased formalistic use rather than practical work use. Researchers analysed a large Chinese medical device manufacturer that mandated the quota for about 5,000 staff. After the company lowered the monthly target to 100 uses, average questions fell about 30 percent, mostly trimming repetitive or non-work queries. Sales staff were estimated to have raised monthly revenue 7 percent.
+
+ Writer Yu Seung-a 
+
+published 2026-12-02 19:40:00
+
+ More sharing options
+
+ Print
+
+ Copy Link
+
+ Copy Link
+
+ Share this article on Twitter
+
+ Twitter
+
+ Share this article on Facebook
+
+ Facebook
+
+ Link copied to clipboard.
+
+ When the company lowered its AI use target to 100 times, work-related use held up and sales revenue rose 7%. [Photo: Shutterstock]
+
+A study has found that a company policy requiring employees to use an in-house artificial intelligence (AI) tool at least 200 times a month and fining those who fell short increased formalistic use rather than actual work use.
+
+IT outlet IT Media reported on Tuesday that University of Hong Kong researchers said in a paper analysing a large Chinese medical device manufacturer that forcing usage volume could instead lower the quality of AI use.
+
+The company introduced an in-house AI assistant in March 2025, but voluntary usage in the first month was only 14.8%. Management then required about 5,000 employees in sales and research and development, excluding production workers, to enter at least 200 queries a month. Those who failed to meet the target for the first time received a warning, and repeated shortfalls brought a 200 yuan fine, about 40,000 won. The number of first-time AI users rose sharply, but usage concentrated on meeting the target.
+
+Among employees who used the AI at least once, 12% entered exactly 200 queries, and 95% stayed at 220 or fewer. Usage was low early in the month, then queries surged as the deadline neared. Some 31% of all queries were repeated or personal, non-work questions. The study also confirmed cases unrelated to work, such as writing a wedding speech or asking about nutrition when cooking fish in an air fryer. With the focus on hitting a number, the AI was used as a performance-management metric rather than a practical work tool.
+
+As the burden on employees grew, the company lowered the monthly target to 100 from 200 in July 2025, three months after making it mandatory. The researchers analysed changes by using the fact that different branches adopted the lower target at different times. As a result, average monthly queries fell about 30%. About 90% of the decline came from repeated or non-work questions, and there was no statistically significant change in the number of non-repeated, work-related queries. The share of highly work-relevant questions improved, and the end-of-month spike in queries eased.
+
+Performance indicators also changed. For sales staff, whose individual results could be tracked, monthly sales after the lower target were estimated to have risen 7%. The researchers suggested that the time and effort spent meeting an excessive usage target may have interfered with sales activities.
+
+Employees who had already been using the AI also reduced unnecessary questions after the target was eased. This suggests that a 200-a-month standard may also have been an excessive burden for staff who used the AI voluntarily.
+
+The researchers stressed that companies should not assess AI adoption performance by usage counts alone. They said it was important to encourage use in ways that help actual work rather than simply increasing volume.
+
+About the Author
+
+ Yu Seung-a
+ ysah@d-today.co.kr
+
+ Keyword
+ #University of Hong Kong
+ #China
+ #AI
+ #IT Media
+ #Shutterstock
+
+This content was produced with the assistance of AI and reviewed by our editorial team. You can read the original version in Korean here.
+
+ Copyright © DigitalToday. All rights reserved. Unauthorized reproduction and redistribution are prohibited.
+
+ Article search
+
+ Search
+
+AI Editor’s Pick
+
+Trending
+
+ 1
+ Samsung Electronics to buy U.S. Modexus Solutions for $14.5 billion
+
+ 2
+ South Korea speeds rollout of post-quantum cryptography to address quantum computing security threats
+
+ 3
+ Government launches joint probe after deeming LG affiliate hacks major incident
+
+ 4
+ LG Energy Solution fully restarts global production facilities three days after cyber attack
+
+ 5
+ LG CNS, NHN Cloud report hacking incidents affecting cloud PCs, containers
+
+ 6
+ Naver Cloud partners with Cyber Operations Command to develop security-focused AI
+
+ 7
+ AI rides telecom networks into reality as Korea’s three carriers unveil future 6G blueprints
+
+ 8
+ Government speeds up drive to foster Korean-made AI chips with public sector as 'first penguin'
+
+ 9
+ Government launches cross-ministry startup control tower, 3 trillion won fund to nurture 50 deep tech unicorns
+
+ 10
+ South Korea to speed tech self-reliance in advanced research equipment with 54 core tasks
+
+ 1
+ iPhone 18 Pro seen getting major camera upgrade, with design largely unchanged
+
+ 2
+ GPT-5.6 rumours stir community as users spot ChatGPT and Codex performance gains
+
+ 3
+ Toss Bank pursues global remittance PoC with Solana
+
+ 4
+ Cardano considered SpaceX spaceflight project; Hoskinson says talks halted over pricing
+
+ 5
+ Japan to invest 100 trillion won in physical AI through 2040, make humanoid robots national strategy
+
+ 6
+ SakanaAI launches multi-model AI system Fugu
+
+ 7
+ Science ministry says K-AI models expand into specialised fields from cancer treatment to defence and chip design
+
+ 8
+ MrBeast becomes first YouTube creator to top 500 million subscribers
+
+ 9
+ OpenAI updates GPT-5.5-Cyber, expands collaboration with security firms
+
+ 10
+ AI cost concerns surge as OpenAI, Anthropic step up South Korea push
+
+Digital Today Media Information
+
+ 3F, 223, Teheran-ro, Gangnam-gu, Seoul, Republic of Korea
+
+Tel : +82-2-786-1104
+
+ Copyright © 2025 DigitalToday. 
+ All rights reserved. Contact: 
+ d-today@d-today.co.kr

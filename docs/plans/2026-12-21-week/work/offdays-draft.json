@@ -1,0 +1,998 @@
+{
+ "tue": [
+  {
+   "id": "zapierzaps",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Zapier blog, agent-built Zaps (2026-12-01)",
+    "url": "https://zapier.com/blog/agent-built-zaps"
+   },
+   "sources": [
+    {
+     "label": "Zapier, pricing page (read 2026-12-13)",
+     "url": "https://zapier.com/pricing"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Zapier says you can now ask an AI agent such as Claude or ChatGPT to build its automations, and Zapier runs and repairs them, on free and paid accounts. Five cards on what you get, what it costs and the catch.",
+   "hook": "Zapier now lets your chatbot build office automations, on free accounts too.",
+   "story": "Zapier says you can now build Zaps from an AI agent such as Claude, ChatGPT or Cursor, and Zapier runs them, shows run history and fixes breakages. It is open to all free and paid accounts, and AI is used only in the steps that need judgement.",
+   "fact": "Zapier blog, agent-built Zaps (2026-12-01): \"Agent-built Zaps are available today to all free and paid Zapier accounts.\"",
+   "pitch": {
+    "see": "A chatbot drawing a flowchart of the office's apps, and the flowchart running by itself.",
+    "lands": "Any business leader who has meant to automate a dull job gets the exact offer, its price and the catch in five cards.",
+    "why_now": "Zapier blog, 2026-12-01.",
+    "share": "Your chatbot can now build the automation you kept meaning to set up."
+   },
+   "shape": "story",
+   "dive": "The AI agent describes the automation to Zapier, which builds it, runs it and repairs breakages, using AI only in the steps that need judgement.",
+   "aim": "utility",
+   "funny": "You can now ask one AI to set up the work for another, and neither of them takes a lunch break.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+    "our_take": "The post listed a new tool's powers; ours gives the price, the free-trial dates and the one catch to watch."
+   },
+   "cards": [
+    {
+     "words": "Your chatbot can now build Zapier automations for you.",
+     "picture": "A chat window beside a flowchart of connected app icons"
+    },
+    {
+     "words": "Describe the job; Zapier builds it, runs it and fixes it when it breaks.",
+     "picture": "Zapier's run history screen"
+    },
+    {
+     "words": "Free plan: 100 tasks a month. Pro from $19.99 a month, paid yearly.",
+     "picture": "Zapier's pricing table"
+    },
+    {
+     "words": "The catch: from 5 January each tool call uses a task.",
+     "picture": "A task counter ticking up"
+    },
+    {
+     "words": "This week: ask your AI to automate one dull job, and check it before switching it on.",
+     "picture": "A to-do list with one repetitive job circled"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Your chatbot can now build Zapier automations for you.",
+      "picture": "A chat window beside a flowchart of connected app icons"
+     },
+     {
+      "words": "Describe the job; Zapier builds it, runs it and fixes it when it breaks.",
+      "picture": "Zapier's run history screen"
+     },
+     {
+      "words": "Free plan: 100 tasks a month. Pro from $19.99 a month, paid yearly.",
+      "picture": "Zapier's pricing table"
+     },
+     {
+      "words": "The catch: from 5 January each tool call uses a task.",
+      "picture": "A task counter ticking up"
+     },
+     {
+      "words": "This week: ask your AI to automate one dull job, and check it before switching it on.",
+      "picture": "A to-do list with one repetitive job circled"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Zapier",
+    "under_the_hood": "AI agents now build the office automations that staff used to set up by hand."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "AI agents now send most of the work to AI models, up from a fifth a year ago",
+    "source_url": "https://openrouter.ai/state-of-ai/2026",
+    "date": "2026-12-08"
+   },
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "copilotsolo",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Microsoft, Microsoft 365 Copilot Business pricing (read 2026-12-13)",
+    "url": "https://www.microsoft.com/en-us/copilot/pricing/business-b"
+   },
+   "sources": [
+    {
+     "label": "The Register, Microsoft will now sell you Copilot without the 365 baggage (2026-12-02)",
+     "url": "https://www.theregister.com/ai-and-ml/2026/12/02/microsoft-will-now-sell-you-copilot-without-the-365-baggage/5313973"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Microsoft 365 Copilot Business can now be bought on its own, with plugins for Google Drive, Sheets and Calendar, at a promotional $18 a user a month. Five cards on what you get, the deadline and the catch.",
+   "hook": "Microsoft now sells its Copilot without Microsoft 365, at $18 a seat until 31 December.",
+   "story": "Microsoft now sells Microsoft 365 Copilot Business without a Microsoft 365 subscription, with plugins for Google Workspace services such as Drive, Sheets and Calendar. The promotional price is $18 per user a month, paid yearly, until 31 December, against a $21 list price.",
+   "fact": "Microsoft, Microsoft 365 Copilot Business pricing (read 2026-12-13): \"An annual commitment is required, and promotional pricing applies to the first year only.\"",
+   "pitch": {
+    "see": "A software box with the Office apps missing from it, and a Google calendar tucked inside.",
+    "lands": "A leader paying for AI seats can compare a cheaper option before a deadline, with the catch spelled out.",
+    "why_now": "Microsoft, 2026-12-02.",
+    "share": "Microsoft's Copilot, now without Microsoft's apps."
+   },
+   "shape": "story",
+   "dive": "Copilot Business is now licensed on its own and reads work data through plugins, including Google Workspace.",
+   "aim": "utility",
+   "funny": "Microsoft's assistant for its own office apps now comes without the office apps, and with plugins for Google's.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/",
+    "our_take": "The post said a tool got cheaper; ours says who it suits, the deadline and what is not in the box."
+   },
+   "cards": [
+    {
+     "words": "Microsoft's Copilot now comes without Microsoft 365.",
+     "picture": "A boxed licence card on a desk beside a calendar circled at 31 December"
+    },
+    {
+     "words": "It plugs into Google Drive, Sheets and Calendar too.",
+     "picture": "Copilot's plugin list"
+    },
+    {
+     "words": "$18 a user a month, paid yearly, until 31 December. Then $21.",
+     "picture": "Microsoft's price page"
+    },
+    {
+     "words": "The catch: no Office apps included, and some AI features bill extra.",
+     "picture": "An invoice with a usage line"
+    },
+    {
+     "words": "Before 31 December: price it against the AI seat you pay for now.",
+     "picture": "Two price tags side by side"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Microsoft's Copilot now comes without Microsoft 365.",
+      "picture": "A boxed licence card on a desk beside a calendar circled at 31 December"
+     },
+     {
+      "words": "It plugs into Google Drive, Sheets and Calendar too.",
+      "picture": "Copilot's plugin list"
+     },
+     {
+      "words": "$18 a user a month, paid yearly, until 31 December. Then $21.",
+      "picture": "Microsoft's price page"
+     },
+     {
+      "words": "The catch: no Office apps included, and some AI features bill extra.",
+      "picture": "An invoice with a usage line"
+     },
+     {
+      "words": "Before 31 December: price it against the AI seat you pay for now.",
+      "picture": "Two price tags side by side"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Microsoft",
+    "under_the_hood": "AI assistants are now sold apart from the office software they used to come bundled with."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Business users asked top reasoning models 3.5 times as much per week since April",
+    "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+    "date": "2026-12-02"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "notionnotes",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Notion, release notes (2026-12-01)",
+    "url": "https://www.notion.com/releases/2026-12-01"
+   },
+   "sources": [
+    {
+     "label": "Notion Help Centre, Notion Notetaker (read 2026-12-13)",
+     "url": "https://www.notion.com/help/ai-meeting-notes"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Notion's Notetaker transcribes a call and returns a summary with action items inside Notion, and can start by itself from your calendar. Five cards on what it does, the plan it needs and the limit.",
+   "hook": "Notion now takes your meeting notes and writes the action list, on any video call.",
+   "story": "Notion Notetaker transcribes a call or a recording and returns a summary with action items inside Notion, and can start automatically from your calendar. Notion says it works with every video-calling tool, with speaker labels on Zoom and Google Meet.",
+   "fact": "Notion, release notes (2026-12-01): \"Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items.\"",
+   "pitch": {
+    "see": "A meeting grid on a laptop, and a notebook filling itself with an action list.",
+    "lands": "Everyone has left a meeting with nobody sure who does what; this says exactly what Notion now does about it and what it costs.",
+    "why_now": "Notion, 2026-12-01.",
+    "share": "Notion now writes the action list nobody wrote down."
+   },
+   "shape": "story",
+   "dive": "Notetaker transcribes the call and a model turns the transcript into a summary and action items inside the workspace.",
+   "aim": "utility",
+   "funny": "Notion's own announcement says it will also take notes when you are just talking to yourself.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/power.ai/p/DfbtORYFfti/",
+    "our_take": "The post listed features; ours says the plan it needs, the daily limit and a five-minute test."
+   },
+   "cards": [
+    {
+     "words": "Notion now writes your meeting notes and the action list.",
+     "picture": "An open notebook beside a laptop showing a video call grid"
+    },
+    {
+     "words": "It transcribes the call and returns a summary with action items.",
+     "picture": "A Notion page with an action list"
+    },
+    {
+     "words": "It starts from your calendar, on any video-calling tool.",
+     "picture": "A calendar invite with a Notion badge"
+    },
+    {
+     "words": "The catch: Business plan, $20 a seat a month, 10 hours a day.",
+     "picture": "Notion's pricing table"
+    },
+    {
+     "words": "This week: record one internal meeting and compare its list with yours.",
+     "picture": "Two action lists side by side"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Notion now writes your meeting notes and the action list.",
+      "picture": "An open notebook beside a laptop showing a video call grid"
+     },
+     {
+      "words": "It transcribes the call and returns a summary with action items.",
+      "picture": "A Notion page with an action list"
+     },
+     {
+      "words": "It starts from your calendar, on any video-calling tool.",
+      "picture": "A calendar invite with a Notion badge"
+     },
+     {
+      "words": "The catch: Business plan, $20 a seat a month, 10 hours a day.",
+      "picture": "Notion's pricing table"
+     },
+     {
+      "words": "This week: record one internal meeting and compare its list with yours.",
+      "picture": "Two action lists side by side"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/power.ai/p/DfbtORYFfti/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Notion",
+    "under_the_hood": "Meeting notes and action lists are now written by AI inside the tools teams already use."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Business users are leaning harder on the strongest AI models, 3.5 times more requests since April",
+    "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+    "date": "2026-12-02"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "quickbooksclaude",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Intuit press release, Intuit and Anthropic announce QuickBooks in Claude (2026-12-08)",
+    "url": "https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses"
+   },
+   "sources": [
+    {
+     "label": "PYMNTS, Intuit and Anthropic enable businesses to use QuickBooks within Claude (2026-12-08)",
+     "url": "https://www.pymnts.com/news/artificial-intelligence/2026/intuit-and-anthropic-enable-businesses-to-use-quickbooks-within-claude/"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Intuit says every US Claude user can now connect QuickBooks to sort transactions, reconcile accounts and handle bills from the chat, approving each change. Five cards on what it does and the limits.",
+   "hook": "QuickBooks now does your bookkeeping inside Claude, and asks before every entry.",
+   "story": "Intuit says all US Claude users can now connect QuickBooks to sort transactions, reconcile accounts, handle bills and get paid from the chat, with every change approved before it is recorded. More than 85,000 businesses used it during the beta and it has completed more than 120,000 reconciliations.",
+   "fact": "Intuit press release, Intuit and Anthropic announce QuickBooks in Claude (2026-12-08): \"Starting today, all U.S. Claude users can discover and securely connect to QuickBooks\"",
+   "pitch": {
+    "see": "A shoebox of receipts turning into a tidy ledger in a chat window.",
+    "lands": "A small business owner can see exactly what the bookkeeping chat does, who can use it and where it stops.",
+    "why_now": "Intuit press release, 2026-12-08.",
+    "share": "Your bookkeeper is now a chat window that asks permission."
+   },
+   "shape": "story",
+   "dive": "Claude reads live QuickBooks data through a plugin and proposes each entry, which the owner approves before it is recorded.",
+   "aim": "utility",
+   "funny": "The new AI bookkeeper has to ask permission before every entry, which is more than some human bookkeepers do.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/",
+    "our_take": "The post listed an agent's powers; ours says who can use it, what it asks first and where it stops."
+   },
+   "cards": [
+    {
+     "words": "QuickBooks now runs inside Claude, for every US user.",
+     "picture": "A shoebox of receipts beside a laptop with a tidy ledger"
+    },
+    {
+     "words": "Sort transactions, reconcile accounts and pay bills from the chat.",
+     "picture": "The QuickBooks plugin in Claude"
+    },
+    {
+     "words": "Every change waits for your yes before it is recorded.",
+     "picture": "An approve button beside a ledger line"
+    },
+    {
+     "words": "Over 85,000 businesses used it in the trial: 120,000 reconciliations.",
+     "picture": "Intuit's announcement"
+    },
+    {
+     "words": "The catch: US only, and some features need a paid QuickBooks plan.",
+     "picture": "A map with the US lit up"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "QuickBooks now runs inside Claude, for every US user.",
+      "picture": "A shoebox of receipts beside a laptop with a tidy ledger"
+     },
+     {
+      "words": "Sort transactions, reconcile accounts and pay bills from the chat.",
+      "picture": "The QuickBooks plugin in Claude"
+     },
+     {
+      "words": "Every change waits for your yes before it is recorded.",
+      "picture": "An approve button beside a ledger line"
+     },
+     {
+      "words": "Over 85,000 businesses used it in the trial: 120,000 reconciliations.",
+      "picture": "Intuit's announcement"
+     },
+     {
+      "words": "The catch: US only, and some features need a paid QuickBooks plan.",
+      "picture": "A map with the US lit up"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Intuit",
+    "under_the_hood": "Bookkeeping is moving into chat, with the AI proposing each entry and a person approving it."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "Agents now send 79% of AI model traffic, up from 19% a year earlier",
+    "source_url": "https://openrouter.ai/state-of-ai/2026",
+    "date": "2026-12-08"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "aaprompt",
+   "kind": "voiceover",
+   "format": "Voiceover short, 60 to 90 seconds, 9:16",
+   "source": {
+    "label": "One Mile at a Time, American Airlines answers broken seat complaint with AI prompt (2026-12-08)",
+    "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/"
+   },
+   "sources": [
+    {
+     "label": "View from the Wing, American Airlines apologized for a broken first class seat but forgot to delete the AI instructions (2026-12-09)",
+     "url": "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "A first-class passenger complained about a broken seat and got a reply that opened with the instructions someone had given a writing tool. A voiceover short on what the email said, and what it shows about AI in customer service.",
+   "hook": "American Airlines answered a broken-seat complaint with the AI prompt still attached.",
+   "story": "A first-class passenger who complained about a broken seat got a reply from American Airlines that opened with what looked like instructions to a writing tool. The reply declined a further refund, noting he had already been given 15,000 AAdvantage miles.",
+   "fact": "One Mile at a Time, American Airlines answers broken seat complaint with AI prompt (2026-12-08): \"The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,\"",
+   "pitch": {
+    "see": "The airline's apology email, its first lines still telling the AI how sorry to sound.",
+    "lands": "Every business now writes some customer replies with AI; this is the funniest way to show why someone still reads them before they go.",
+    "why_now": "One Mile at a Time, 2026-12-08.",
+    "share": "The apology came with its instructions attached."
+   },
+   "shape": "story",
+   "dive": "A support agent used an AI writing tool to draft the reply and sent it without deleting the prompt at the top.",
+   "aim": "humour",
+   "funny": "The apology arrived with its own instructions for how sorry to sound.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post showed one AI mishap; ours tells the business story behind it and what it cost."
+   },
+   "cards": [
+    {
+     "words": "A passenger complained about a broken first-class seat.",
+     "picture": "An airline seat with a broken armrest"
+    },
+    {
+     "words": "The reply began with instructions to an AI.",
+     "picture": "The email, its first lines highlighted"
+    },
+    {
+     "words": "It still turned down a further refund.",
+     "picture": "The 15,000 miles line"
+    },
+    {
+     "words": "Someone has to read the reply before it goes.",
+     "picture": "A send button with a hand hovering"
+    }
+   ],
+   "learned_from": [
+    "\"play on the hilarity of this topic\" (your Improve, 3 Nov, of the homework idea)"
+   ],
+   "direction": {
+    "look": "Voiceover over the real screenshots and footage, captions in the house type",
+    "format": "9:16, 60 to 90 seconds",
+    "frames": [
+     {
+      "words": "A passenger complained about a broken first-class seat.",
+      "picture": "An airline seat with a broken armrest"
+     },
+     {
+      "words": "The reply began with instructions to an AI.",
+      "picture": "The email, its first lines highlighted"
+     },
+     {
+      "words": "It still turned down a further refund.",
+      "picture": "The 15,000 miles line"
+     },
+     {
+      "words": "Someone has to read the reply before it goes.",
+      "picture": "A send button with a hand hovering"
+     }
+    ],
+    "tone": "Deadpan: say the facts straight and let them be funny.",
+    "kit": "v5 Library caption style, brand palette, the source's own screenshots",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "American Airlines",
+    "under_the_hood": "Customer replies are now drafted by AI, so a missing human read shows up in the customer's inbox."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Business users sent 3.5 times as many weekly requests to top AI models since April",
+    "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+    "date": "2026-12-02"
+   },
+   "covers": []
+  }
+ ],
+ "thu": [
+  {
+   "id": "canvacora",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "TechCrunch, Canva launches Cora, a new AI assistant (2026-12-08)",
+    "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+   },
+   "sources": [
+    {
+     "label": "Computerworld, Canva Cora (2026-12-08)",
+     "url": "https://www.computerworld.com/article/4258043/"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Canva launched Cora, an assistant that builds posters, websites, spreadsheets, presentations and charts, for free and paid users. Five cards on what it makes, what it costs and the catch.",
+   "hook": "Canva's new Cora builds a deck, a spreadsheet or a website from one prompt.",
+   "story": "Canva launched Cora, an assistant that can build posters, websites, spreadsheets, presentations and charts, rolling out to free and paid users. Canva says the cost of delivering its AI is now 95% lower than in April.",
+   "fact": "TechCrunch, Canva launches Cora, a new AI assistant (2026-12-08): \"Cora can build posters, websites, spreadsheets, presentations, and charts.\"",
+   "pitch": {
+    "see": "A blank whiteboard on one side and a finished, editable deck on the other.",
+    "lands": "Any leader who builds slides at midnight gets the exact tool, what it costs and a ten-minute test.",
+    "why_now": "TechCrunch, 2026-12-08.",
+    "share": "One prompt, one deck, still editable."
+   },
+   "shape": "story",
+   "dive": "Cora picks between models and produces editable Canva files, and Canva says its cost of running AI fell 95% since April.",
+   "aim": "utility",
+   "funny": "Canva says its AI now costs 95% less to run than it did in April, which is quicker than most office printers lose value.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/",
+    "our_take": "The post listed a launch; ours gives the plan you need, the limit and a test with your own figures."
+   },
+   "cards": [
+    {
+     "words": "Canva's Cora builds a deck from one prompt.",
+     "picture": "A blank whiteboard beside a finished slide deck"
+    },
+    {
+     "words": "Decks, docs, spreadsheets, charts and websites.",
+     "picture": "Cora's output gallery"
+    },
+    {
+     "words": "Everything it makes stays editable in Canva.",
+     "picture": "A slide with its edit handles showing"
+    },
+    {
+     "words": "On free and paid plans; how much you can use depends on the plan.",
+     "picture": "Canva's plan table"
+    },
+    {
+     "words": "This week: give it last quarter's figures and ask for ten slides.",
+     "picture": "A spreadsheet turning into a deck"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Canva's Cora builds a deck from one prompt.",
+      "picture": "A blank whiteboard beside a finished slide deck"
+     },
+     {
+      "words": "Decks, docs, spreadsheets, charts and websites.",
+      "picture": "Cora's output gallery"
+     },
+     {
+      "words": "Everything it makes stays editable in Canva.",
+      "picture": "A slide with its edit handles showing"
+     },
+     {
+      "words": "On free and paid plans; how much you can use depends on the plan.",
+      "picture": "Canva's plan table"
+     },
+     {
+      "words": "This week: give it last quarter's figures and ask for ten slides.",
+      "picture": "A spreadsheet turning into a deck"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DftxXqrgIE4/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Canva",
+    "under_the_hood": "Office documents, decks and sheets are now drafted by AI from one prompt and edited by people."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "US employers blamed AI for 20,992 planned job cuts in November, up from 1,265 in October",
+    "source_url": "https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/",
+    "date": "2026-12-07"
+   },
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "museconnect",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Meta for Business, More ways to get work done and grow your small business with Muse (2026-12-10)",
+    "url": "https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/"
+   },
+   "sources": [
+    {
+     "label": "TechCrunch, Muse now integrates with Adobe, HubSpot and more business platforms (2026-12-10)",
+     "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Meta added connectors to Muse, its free AI agent for small businesses, so it can read your sales, accounts and support tickets together, and nothing sends or spends without your approval. Five cards on what each connector does.",
+   "hook": "Meta's free Muse agent now plugs into HubSpot, Xero, Zendesk and Gusto.",
+   "story": "Meta added seven connectors to Muse, its AI agent for small businesses, including HubSpot, Xero, Zendesk, Gusto, Adobe and Hootsuite, with Airtable coming soon. Muse is free to start, and Meta says nothing publishes, sends or spends without your approval.",
+   "fact": "Meta for Business, More ways to get work done and grow your small business with Muse (2026-12-10): \"That context lives in HubSpot, and now the connector brings it to Muse.\"",
+   "pitch": {
+    "see": "A small shop's tablet with its ads, its accounts and its complaints inbox side by side.",
+    "lands": "A small business owner learns which campaign made money without a data team, and what it costs to try.",
+    "why_now": "Meta for Business, 2026-12-10.",
+    "share": "Your ads and your accounts finally talk to each other."
+   },
+   "shape": "story",
+   "dive": "Connectors give Muse read access to each tool's data, so it can join marketing spend to sales and support.",
+   "aim": "utility",
+   "funny": "Your ads, your accounts and your complaints inbox are finally in the same meeting, and none of them can leave early.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/power.ai/p/DfbtORYFfti/",
+    "our_take": "The post said what a tool unlocks; ours says what each connector does for a small business and the one rule it keeps."
+   },
+   "cards": [
+    {
+     "words": "Meta's free Muse now reads your sales, accounts and support inbox together.",
+     "picture": "A shop counter tablet showing sales, invoices and messages"
+    },
+    {
+     "words": "HubSpot: turns ad and social chats into leads.",
+     "picture": "A lead list"
+    },
+    {
+     "words": "Xero: ties profit to the campaign that brought it.",
+     "picture": "An accounts screen beside an ad"
+    },
+    {
+     "words": "Zendesk: turns customer questions into post ideas.",
+     "picture": "A support ticket and a draft post"
+    },
+    {
+     "words": "Free to start. Nothing sends or spends without your yes.",
+     "picture": "An approve button"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Meta's free Muse now reads your sales, accounts and support inbox together.",
+      "picture": "A shop counter tablet showing sales, invoices and messages"
+     },
+     {
+      "words": "HubSpot: turns ad and social chats into leads.",
+      "picture": "A lead list"
+     },
+     {
+      "words": "Xero: ties profit to the campaign that brought it.",
+      "picture": "An accounts screen beside an ad"
+     },
+     {
+      "words": "Zendesk: turns customer questions into post ideas.",
+      "picture": "A support ticket and a draft post"
+     },
+     {
+      "words": "Free to start. Nothing sends or spends without your yes.",
+      "picture": "An approve button"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/power.ai/p/DfbtORYFfti/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Meta",
+    "under_the_hood": "Small-business AI agents now join marketing, accounts and support data that used to sit apart."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "AI agents now account for most model traffic, 79% in November against 19% a year before",
+    "source_url": "https://openrouter.ai/state-of-ai/2026",
+    "date": "2026-12-08"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "sfchat",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "Salesforce newsroom, ChatGPTforce announcement (2026-12-02)",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+   },
+   "sources": [
+    {
+     "label": "CNBC, Salesforce third-quarter results (2026-12-02)",
+     "url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html"
+    }
+   ],
+   "source_tag": "trade_press",
+   "copy": "Salesforce's plugin for ChatGPT lets salespeople prepare for meetings, spot deal risks, update opportunities and build quotes by talking. Five cards on what it does, who has it and what is still to come.",
+   "hook": "Salesforce lets sales teams update a deal by talking to ChatGPT.",
+   "story": "Salesforce's enhanced plugin for ChatGPT lets sales teams prepare for meetings, spot deal risks, update opportunities and build or revise quotes by talking to ChatGPT. It works inside OpenAI's dots, with access depending on plan and workspace.",
+   "fact": "Salesforce newsroom, ChatGPTforce announcement (2026-12-02): \"Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT.\"",
+   "pitch": {
+    "see": "A salesperson in a car park, talking to a phone, and the deal record updating itself.",
+    "lands": "Every leader has chased a team to update the CRM; this says exactly what now lets them do it by voice.",
+    "why_now": "Salesforce newsroom, 2026-12-02.",
+    "share": "The CRM nobody updates can now be updated by talking."
+   },
+   "shape": "story",
+   "dive": "The plugin lets ChatGPT read and write Salesforce records, so a spoken request becomes an update or a quote.",
+   "aim": "utility",
+   "funny": "The CRM salespeople never update can now be updated by talking, so the excuse has to change.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/",
+    "our_take": "The post listed an integration; ours says what a sales team can do with it this week and what is not ready."
+   },
+   "cards": [
+    {
+     "words": "Salespeople can now update Salesforce by talking to ChatGPT.",
+     "picture": "A car dashboard with a phone showing a deal pipeline"
+    },
+    {
+     "words": "Prepare for a meeting and spot the deal at risk.",
+     "picture": "A meeting brief on a phone"
+    },
+    {
+     "words": "Update the deal and build the quote out loud.",
+     "picture": "A quote being drafted"
+    },
+    {
+     "words": "The catch: no price given, and access depends on your plan.",
+     "picture": "A locked settings page"
+    },
+    {
+     "words": "This week: ask your admin if it is on, then update one deal after a call.",
+     "picture": "A phone call ending and a deal updating"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "Salespeople can now update Salesforce by talking to ChatGPT.",
+      "picture": "A car dashboard with a phone showing a deal pipeline"
+     },
+     {
+      "words": "Prepare for a meeting and spot the deal at risk.",
+      "picture": "A meeting brief on a phone"
+     },
+     {
+      "words": "Update the deal and build the quote out loud.",
+      "picture": "A quote being drafted"
+     },
+     {
+      "words": "The catch: no price given, and access depends on your plan.",
+      "picture": "A locked settings page"
+     },
+     {
+      "words": "This week: ask your admin if it is on, then update one deal after a call.",
+      "picture": "A phone call ending and a deal updating"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfxJW8mAElc/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Salesforce",
+    "under_the_hood": "Sales records are now updated by talking to an assistant instead of typing into the system."
+   },
+   "trend": {
+    "lane": "behaviour",
+    "line": "Weekly requests to frontier models per business user rose 3.5 times between April and November",
+    "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+    "date": "2026-12-02"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "rotas",
+   "kind": "explainer",
+   "format": "Explainer carousel, 5 cards, 4:5",
+   "source": {
+    "label": "CNBC, AI hospital staff scheduling (2026-11-29)",
+    "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html"
+   },
+   "sources": [],
+   "source_tag": "trade_press",
+   "copy": "Patchwork Health builds staff rotas with AI by weighing people's availability and preferences against the shifts that need filling, and says almost 60% of NHS organisations use its products. Five cards on how it works and what any team can copy.",
+   "hook": "An AI rota tool says it saves hospitals about £250,000 a specialty each year.",
+   "story": "Patchwork Health uses AI to build staff rotas by weighing clinicians' availability and preferences against a hospital's staffing needs, and says almost 60% of NHS organisations use one or more of its products. Its co-founder estimates savings of about £250,000 a year per specialty on temporary staff.",
+   "fact": "CNBC, AI hospital staff scheduling (2026-11-29): \"Almost 60% of NHS organizations now use one or more of Patchwork Health's products\"",
+   "pitch": {
+    "see": "A staff-room wall rota covered in crossings-out, next to a neat one.",
+    "lands": "Any manager who builds a rota sees the method and the saving, and the first step they can copy today.",
+    "why_now": "CNBC, 2026-11-29.",
+    "share": "The hardest job in any team is the rota."
+   },
+   "shape": "story",
+   "dive": "The tool matches staff availability and preferences to required shifts, so fewer gaps go to expensive agency cover.",
+   "aim": "utility",
+   "funny": "The hardest job in any hospital turns out to be the spreadsheet of who works Christmas.",
+   "lookalike": {
+    "pattern": "tool-unlock",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/",
+    "our_take": "The post showed a tool; ours shows the method behind the saving and the first step any team can copy."
+   },
+   "cards": [
+    {
+     "words": "The hardest spreadsheet in a hospital: who works which shift.",
+     "picture": "A staff-room wall rota, half crossed out"
+    },
+    {
+     "words": "Patchwork's AI weighs who is free and who prefers what.",
+     "picture": "A rota grid filling itself in"
+    },
+    {
+     "words": "It says it saves about £250,000 a year per specialty on cover.",
+     "picture": "A cheque for temporary staff, shrinking"
+    },
+    {
+     "words": "Almost 60% of NHS organisations use its products.",
+     "picture": "A map of NHS trusts"
+    },
+    {
+     "words": "Copy the first step: put everyone's availability in one sheet.",
+     "picture": "One tidy shared sheet"
+    }
+   ],
+   "learned_from": [
+    "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+   ],
+   "direction": {
+    "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+    "format": "5 cards, 4:5",
+    "frames": [
+     {
+      "words": "The hardest spreadsheet in a hospital: who works which shift.",
+      "picture": "A staff-room wall rota, half crossed out"
+     },
+     {
+      "words": "Patchwork's AI weighs who is free and who prefers what.",
+      "picture": "A rota grid filling itself in"
+     },
+     {
+      "words": "It says it saves about £250,000 a year per specialty on cover.",
+      "picture": "A cheque for temporary staff, shrinking"
+     },
+     {
+      "words": "Almost 60% of NHS organisations use its products.",
+      "picture": "A map of NHS trusts"
+     },
+     {
+      "words": "Copy the first step: put everyone's availability in one sheet.",
+      "picture": "One tidy shared sheet"
+     }
+    ],
+    "tone": "Plain, useful and a little dry: the joke is in the facts.",
+    "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfZlAbRAISa/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Patchwork Health",
+    "under_the_hood": "Shift rotas are now built by AI matching staff preferences to demand, cutting temporary staff costs."
+   },
+   "trend": {
+    "lane": "money",
+    "line": "US employers blamed AI for 20,992 planned job cuts in November, against 1,265 in October",
+    "source_url": "https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/",
+    "date": "2026-12-07"
+   },
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "anythingshut",
+   "kind": "voiceover",
+   "format": "Voiceover short, 60 to 90 seconds, 9:16",
+   "source": {
+    "label": "TechCrunch, Vibe-coding startup Anything shuts down its AI app builder (2026-12-06)",
+    "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+   },
+   "sources": [],
+   "source_tag": "trade_press",
+   "copy": "Anything, an AI app builder valued at $100 million last year, is switching off its editor and telling users to move to a rival. A voiceover short on the company that bought the name Anything.",
+   "hook": "Anything spent $2 million on its name, then shut its AI app builder a year later.",
+   "story": "San Francisco start-up Anything is shutting down its AI app builder and recommending users move their apps to rival Replit; the editor goes off on 11 December and hosting ends on 4 January 2027. It raised $11 million at a $100 million valuation last year and spent $2 million in December 2025 on the Anything.com domain.",
+   "fact": "TechCrunch, Vibe-coding startup Anything shuts down its AI app builder (2026-12-06): \"Anything is recommending that users migrate their apps to rival vibe-coding platform Replit.\"",
+   "pitch": {
+    "see": "A $2 million web address, an app builder switching off, and a polite note pointing users to a rival.",
+    "lands": "Leaders choosing an AI tool learn, with a laugh, what happens when the tool's company stops.",
+    "why_now": "TechCrunch, 2026-12-06.",
+    "share": "It bought the name Anything and ended up doing nothing with it."
+   },
+   "shape": "story",
+   "dive": "The start-up hosted the apps it built, so closing the builder also means moving every user's app elsewhere by 4 January.",
+   "aim": "interest",
+   "funny": "A company called Anything bought the name for $2 million, then decided to do something else.",
+   "lookalike": {
+    "pattern": "ai-backfires",
+    "beats": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/",
+    "our_take": "The post showed one AI mishap; ours tells the business story behind it and what it cost."
+   },
+   "cards": [
+    {
+     "words": "A start-up paid $2 million for the name Anything.",
+     "picture": "The Anything.com address in a browser bar"
+    },
+    {
+     "words": "It was valued at $100 million last year.",
+     "picture": "A funding headline"
+    },
+    {
+     "words": "Now it is switching off its AI app builder.",
+     "picture": "An editor greyed out"
+    },
+    {
+     "words": "Users have until 4 January to move their apps.",
+     "picture": "A calendar page at 4 January"
+    }
+   ],
+   "learned_from": [
+    "\"play on the hilarity of this topic\" (your Improve, 3 Nov, of the homework idea)"
+   ],
+   "direction": {
+    "look": "Voiceover over the real screenshots and footage, captions in the house type",
+    "format": "9:16, 60 to 90 seconds",
+    "frames": [
+     {
+      "words": "A start-up paid $2 million for the name Anything.",
+      "picture": "The Anything.com address in a browser bar"
+     },
+     {
+      "words": "It was valued at $100 million last year.",
+      "picture": "A funding headline"
+     },
+     {
+      "words": "Now it is switching off its AI app builder.",
+      "picture": "An editor greyed out"
+     },
+     {
+      "words": "Users have until 4 January to move their apps.",
+      "picture": "A calendar page at 4 January"
+     }
+    ],
+    "tone": "Deadpan: say the facts straight and let them be funny.",
+    "kit": "v5 Library caption style, brand palette, the source's own screenshots",
+    "inspo_url": "https://www.instagram.com/evolving.ai/p/DfwzCiPgM8u/"
+   },
+   "lens": {
+    "subject": "business",
+    "who": "Anything",
+    "under_the_hood": "AI app builders host what they make, so when one closes its users have to move their apps."
+   },
+   "trend": {
+    "lane": "technology",
+    "line": "AI agents now send 79% of model traffic, and the tools around them keep changing hands",
+    "source_url": "https://openrouter.ai/state-of-ai/2026",
+    "date": "2026-12-08"
+   },
+   "covers": []
+  }
+ ]
+}

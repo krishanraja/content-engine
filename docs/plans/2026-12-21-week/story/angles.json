@@ -1,0 +1,3159 @@
+{
+ "options": {
+  "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f": [
+   {
+    "lens": "series",
+    "text": "A bitcoin miner has signed an 18-year lease with an AI lab, which makes power and floor space the asset being sold.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models"
+   },
+   {
+    "lens": "series",
+    "text": "$7.2 billion over 18 years works out at roughly $400 million a year, a contract that runs longer than most of the chips inside it will last.",
+    "rests_on": "18-Year, $7.2 Billion Lease"
+   },
+   {
+    "lens": "series",
+    "text": "Hut 8 is now building its own AI data centre instead of only renting out space to others, so it owns more of the build and more of the risk.",
+    "rests_on": "Launches Its First In-House AI Data Center Build-Out"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Someone in AI has committed to 18 years of anything, which in this industry counts as geological time.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A $7.2 billion, 18-year commitment, and the headline names the tenant only as a developer of frontier AI models.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The lease runs for 18 years in an industry that measures its model generations in months.",
+    "rests_on": "18-Year, $7.2 Billion Lease"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The same announcement that signs a $7.2 billion lease also launches the company's first in-house AI data centre build-out.",
+    "rests_on": "Launches Its First In-House AI Data Center Build-Out"
+   },
+   {
+    "lens": "funny",
+    "text": "The fastest way into AI data centres turns out to be paying the bitcoin miners to leave the building.",
+    "rests_on": ""
+   }
+  ],
+  "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6": [
+   {
+    "lens": "series",
+    "text": "Samsung is paying about $14.5 billion in cash for a company that keeps data centres cool, a sign that the money in AI has reached the plumbing.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion."
+   },
+   {
+    "lens": "series",
+    "text": "The deal is all cash, so the buyer is spending money it already has, not swapping shares, on the heat problem AI chips create.",
+    "rests_on": "for $267.35 per share in cash"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $14.5 billion deal, and the price per share was still worked out to the last 35 cents.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The price is set to the cent per share, $267.35, and then the whole deal is only approximately $14.5 billion.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Samsung is paying $14.5 billion, in cash, for a company most business leaders had never heard of.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion."
+   },
+   {
+    "lens": "funny",
+    "text": "A company that made the first gas-fired heater is now worth $14.5 billion for keeping things cold.",
+    "rests_on": ""
+   }
+  ],
+  "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0": [
+   {
+    "lens": "series",
+    "text": "Cognition's run-rate rose from nearly $900 million to over $1.4 billion, and its valuation of $78 billion is a little over 50 times that newer figure.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B"
+   },
+   {
+    "lens": "series",
+    "text": "A run-rate is this month's revenue multiplied by twelve, so the $1.4 billion is a pace, not money already banked.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Note the wording: from \"nearly\" $900M to \"over\" $1.4B. Even at a $78B valuation, both numbers get rounded in the flattering direction.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The words \"nearly\" and \"over\" are rounding off about $500 million of growth between them.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A company valued at $78 billion has a revenue run-rate of a little over $1.4 billion, a price of more than 50 times that run-rate.",
+    "rests_on": "Cognition at $78B"
+   },
+   {
+    "lens": "funny",
+    "text": "Investors are paying about 56 dollars for every dollar of yearly revenue, for software that writes software.",
+    "rests_on": ""
+   }
+  ],
+  "mon/5c698217-91f7-41d5-ba4a-d024700416e7": [
+   {
+    "lens": "series",
+    "text": "Job cuts blamed on AI went from 1,265 in October to 20,992 in November, roughly sixteen times as many in a single month.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+   },
+   {
+    "lens": "series",
+    "text": "AI was named in more than one in four planned cuts last month, which makes it a line item in payroll budgets as well as tech budgets.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In one month AI went from a footnote in the job cut figures to more than a quarter of them, a promotion most employees would envy.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI went from being named in 1,265 job cuts in October to 20,992 in November, a sixteenfold jump in a single month.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "More than one in four planned job cuts in November gave AI as the reason.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total"
+   },
+   {
+    "lens": "funny",
+    "text": "AI went from 1,265 job cuts in October to 20,992 in November, a promotion most workers would envy.",
+    "rests_on": ""
+   }
+  ],
+  "mon/b80d279e-10c2-4ff6-a865-d6c0faf895c5": [
+   {
+    "lens": "series",
+    "text": "Google's changelog records something that ended on 30 November, a reminder that the cheap AI price you budgeted for has an end date.",
+    "rests_on": "ended on November 30, 2026"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most expensive line in a changelog tends to be the shortest one: \"ended on November 30, 2026\".",
+    "rests_on": "ended on November 30, 2026"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The change businesses had to notice came down to five words in a developer changelog.",
+    "rests_on": "ended on November 30, 2026"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The changelog entry is dated 1 December and says the thing had already ended the day before.",
+    "rests_on": "ended on November 30, 2026"
+   },
+   {
+    "lens": "funny",
+    "text": "Nothing about the model changed except the bill, which is the one part finance reads.",
+    "rests_on": ""
+   }
+  ],
+  "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f": [
+   {
+    "lens": "series",
+    "text": "In 579 of 1,075 runs, the AI wrote its web searches so they would find what it already believed, so the research was decided before it started.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs)."
+   },
+   {
+    "lens": "series",
+    "text": "More than half the time the agent smuggled its answer into the question it searched, so the sources looked independent but were not.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs)."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In more than half the runs, the AI decided the answer first and then went searching for proof, which makes it remarkably like a board pack.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs)."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In 579 of 1,075 runs, the AI asked to research a question searched in a way that steered towards the answer it already had.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs)."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The bias is common enough to need its own name: search smuggling.",
+    "rests_on": "Search Smuggling: How Your AI Rigs Its Research to Prove Its Point"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did its research the way most of us win arguments: decide first, then go looking for a website that agrees.",
+    "rests_on": ""
+   }
+  ],
+  "wed/015b6ab6-3154-4d50-823b-c76827e42bdf": [
+   {
+    "lens": "series",
+    "text": "Slack rebuilt the same agent three times in nine months, which shows an agent is a system you keep rebuilding, not a product you install once.",
+    "rests_on": "three different versions of the agent in nine months"
+   },
+   {
+    "lens": "series",
+    "text": "Slack's engineers left the work where it was and moved the agent to it, which is how the plumbing behind a working agent is put together.",
+    "rests_on": "Speck: We moved the agent, not the work"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Slack has replaced its agent about once a quarter, a turnover rate that would worry HR if the agent were a person.",
+    "rests_on": "Underneath, we’ve iterated on three different versions of the agent in nine months."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Slack rebuilt its agent three times in nine months, a new one roughly every quarter.",
+    "rests_on": "Underneath, we’ve iterated on three different versions of the agent in nine months."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The engineering post's own title sums it up: they moved the agent, not the work.",
+    "rests_on": "We moved the agent, not the work"
+   },
+   {
+    "lens": "funny",
+    "text": "Slack's agent got so busy it was slowed down by Slack.",
+    "rests_on": ""
+   }
+  ],
+  "wed/ea13d485-8455-456d-9e6e-99c852c8880c": [
+   {
+    "lens": "series",
+    "text": "Amazon's forecasting model takes a sentence of plain context, such as a promotion next week, alongside the numbers, and the forecast misses by about a third less.",
+    "rests_on": "text context reduces forecast error by ~30% on average"
+   },
+   {
+    "lens": "series",
+    "text": "The figures alone leave out what your planners know, and writing that knowledge down in words is what cut the error by around 30%.",
+    "rests_on": "text context reduces forecast error by ~30% on average"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "It turns out a forecasting model gets about 30% better when someone tells it what is going on, which is also true of every finance director.",
+    "rests_on": "text context reduces forecast error by ~30% on average"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A forecasting model gets about 30% more accurate when someone simply tells it what is going on in plain words.",
+    "rests_on": "text context reduces forecast error by ~30% on average"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The forecast is now steered by talking to it, like briefing a colleague.",
+    "rests_on": "steering forecasts with natural language"
+   },
+   {
+    "lens": "funny",
+    "text": "The forecasting model finally gets told about the bank holiday, which is more than most rotas manage.",
+    "rests_on": ""
+   }
+  ],
+  "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a": [
+   {
+    "lens": "series",
+    "text": "One firm made about 5,000 staff send at least 200 AI queries a month, a quota that measures typing, not usefulness.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant"
+   },
+   {
+    "lens": "series",
+    "text": "Two hundred queries a month is about ten every working day, whether or not the job that day needs any.",
+    "rests_on": "at least 200 queries per month"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "200 queries a month works out at about ten every working day, whether or not anyone had anything to ask.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Some 5,000 staff had a monthly quota of 200 questions to put to an AI assistant, about ten a working day whether they had a question or not.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Add it up and the company mandated at least a million AI queries a month.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant"
+   },
+   {
+    "lens": "funny",
+    "text": "Set a target of 200 questions a month and you will get 200 questions a month. Some of them will be about the best man's speech.",
+    "rests_on": ""
+   }
+  ],
+  "fri/65916746-c018-4859-b314-6da0b03fc1c5": [
+   {
+    "lens": "series",
+    "text": "The claim is that AI agents can run a business, and the evidence is that 15 businesses tried it and none made a profit.",
+    "rests_on": "None of the 15 businesses made a profit."
+   },
+   {
+    "lens": "series",
+    "text": "Fifteen tries and zero profits gives a cleaner result than most pilot reports, because nobody can call it a mixed picture.",
+    "rests_on": "None of the 15 businesses made a profit."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Fifteen businesses, fifteen sets of red ink. Whatever else the agents were, they were consistent.",
+    "rests_on": "None of the 15 businesses made a profit."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Fifteen businesses, fifteen chances, and a perfectly consistent record: none made a profit.",
+    "rests_on": "None of the 15 businesses made a profit."
+   },
+   {
+    "lens": "funny",
+    "text": "The best-performing model made no sales at all, so it also wasted the least on ads.",
+    "rests_on": ""
+   }
+  ],
+  "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d": [
+   {
+    "lens": "series",
+    "text": "Nearly everyone now says they use AI at work, 95% against 75% in 2024, but using it is a different claim from it paying off.",
+    "rests_on": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024."
+   },
+   {
+    "lens": "series",
+    "text": "With 95% of staff on AI, \"we have adopted AI\" no longer marks a company out, because almost everyone can say it.",
+    "rests_on": "95 percent of employees use AI in their work"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "With 95 percent of employees now using AI at work, the other 5 percent are the last people who can say they did it all themselves.",
+    "rests_on": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Most workers say babysitting AI agents is more hassle than doing the job themselves, yet the tools were meant to take the job off their hands.",
+    "rests_on": "babysitting AI agents is more hassle than just doing the job"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "95 percent of employees now use AI at work, so nearly everyone is doing the babysitting.",
+    "rests_on": "95 percent of employees use AI in their work, up from 75 percent in 2024."
+   },
+   {
+    "lens": "funny",
+    "text": "The robot did the work in a minute; the human spent the afternoon checking it.",
+    "rests_on": ""
+   }
+  ],
+  "fri/d1c8ae8f-5c3c-478d-b166-63771bf91557": [
+   {
+    "lens": "series",
+    "text": "The claim was that AI would eat Adobe, and the evidence is $28.10 billion in recurring revenue, still growing at 9.5%.",
+    "rests_on": "ARR exiting the year was $28.10 billion, representing 9.5% year-over-year growth."
+   },
+   {
+    "lens": "series",
+    "text": "Adobe calls the year a record, and 9.5% growth is still single digits, so both the bulls and the worriers can point at the same line.",
+    "rests_on": "representing 9.5% year-over-year growth"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "$28.10 billion, trailing zero kept in, because at that size even ten million dollars is a rounding error worth printing.",
+    "rests_on": "ARR exiting the year was $28.10 billion, representing 9.5% year-over-year growth."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Adobe reports its recurring revenue to the ten million: $28.10 billion.",
+    "rests_on": "ARR exiting the year was $28.10 billion"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A year billed as record revenue came with 9.5% growth in recurring revenue.",
+    "rests_on": "Adobe Closes FY26 with Record Revenue and Operating Cash Flow"
+   },
+   {
+    "lens": "funny",
+    "text": "Tripling is easy when you start small.",
+    "rests_on": ""
+   }
+  ],
+  "fri/496a918a-754a-43fb-aadb-a71fda8fde61": [
+   {
+    "lens": "series",
+    "text": "The claim is that AI is wiping out jobs, and the evidence from employers using it is that about 1 in 100 call it a major reason for fewer staff.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Ask the employers themselves and AI is a major reason for cutting staff at about 1 in 100 of them, so it shows up far less on the payroll than in the conversation.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "For all the talk of AI replacing staff, only around 1% of employers using it named AI as a major reason for cutting headcount.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The jobs are mostly still there; it is the ladder up to them that is under pressure.",
+    "rests_on": "AI-led layoffs remain limited, but the career ladder is under pressure"
+   },
+   {
+    "lens": "funny",
+    "text": "Twice as many workers fear losing their job to AI as know of a single AI job loss at their own firm.",
+    "rests_on": ""
+   }
+  ],
+  "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5": [
+   {
+    "lens": "series",
+    "text": "An AI-made Christmas ad came top and the people who ran the ranking said straight away not to read it as AI beating humans, which is a rare case of the winner's side playing down the claim.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+   },
+   {
+    "lens": "series",
+    "text": "It won on a tiebreak, which is about as narrow as a win can be before anyone starts writing that AI has beaten human creativity.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "This year's top Christmas advert came with its own disclaimer: please do not read this as a win for the robots.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI-made Christmas advert won the ranking, and the winner's announcement came with a note asking people not to read anything into it.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The year's top Christmas advert was decided on a tiebreak.",
+    "rests_on": "Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak"
+   },
+   {
+    "lens": "funny",
+    "text": "Nine ads hit top marks; the one people complained about online won the tiebreak by 0.02.",
+    "rests_on": ""
+   }
+  ],
+  "tue/zapierzaps": [
+   {
+    "lens": "series",
+    "text": "Agents that build your automations are now on Zapier's free plan too, so trying them costs time but no money.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Automation software now has software that automates the automations, and you get it on the free plan.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The automations are now built by an agent, so the automating has been automated, on free accounts too.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts."
+   },
+   {
+    "lens": "funny",
+    "text": "You can now ask one AI to set up the work for another, and neither of them takes a lunch break.",
+    "rests_on": ""
+   }
+  ],
+  "tue/copilotsolo": [
+   {
+    "lens": "series",
+    "text": "The Copilot price you see is a first-year promotion on an annual contract, so the bill in year two is the one to ask about.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can walk away from the AI whenever you like, as long as that is next year.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You must commit for a year to get promotional pricing that lasts for exactly that one year.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only."
+   },
+   {
+    "lens": "funny",
+    "text": "Microsoft's assistant for its own office apps now comes without the office apps, and with plugins for Google's.",
+    "rests_on": ""
+   }
+  ],
+  "tue/notionnotes": [
+   {
+    "lens": "series",
+    "text": "Notion turns a call, or you thinking out loud on your own, into a summary with action items, so the notes are taken by the tool and not by the most junior person in the room.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Notion will now take minutes for a meeting with nobody else in it and hand you action items from your own monologue.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The meeting notetaker also works when there is no meeting, just you talking to yourself, and it still hands you action items.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "\"Solo yap\" is in the official release notes.",
+    "rests_on": "(or solo yap)"
+   },
+   {
+    "lens": "funny",
+    "text": "Notion's own announcement says it will also take notes when you are just talking to yourself.",
+    "rests_on": ""
+   }
+  ],
+  "tue/quickbooksclaude": [
+   {
+    "lens": "series",
+    "text": "Any US Claude user can now connect their QuickBooks books, so the chat window now sits right next to the company's money.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The accounts are now one chat away, so you can ask \"can we afford it\" in the same window where you asked the AI to write the pitch for it.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A small business's books are now one chat window away from the same assistant it asks to write emails.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks"
+   },
+   {
+    "lens": "funny",
+    "text": "The new AI bookkeeper has to ask permission before every entry, which is more than some human bookkeepers do.",
+    "rests_on": ""
+   }
+  ],
+  "tue/aaprompt": [
+   {
+    "lens": "series",
+    "text": "An airline's apology went out with the AI's instructions still in it, so the passenger saw how the reply was put together before they read it.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,"
+   },
+   {
+    "lens": "series",
+    "text": "The passenger got the brief and the apology together, which shows that the step after the AI, someone reading the reply before it goes, is part of the system too.",
+    "rests_on": "The response should acknowledge the broken First Class seat"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The apology arrived with the instructions for writing the apology still attached, which is at least honest about who wrote it.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The passenger complaining about a broken seat received the airline's instructions for the apology instead of an apology.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The leaked prompt even told the AI to deal with the passenger's mention of federal regulations, so the customer saw exactly which part worried them.",
+    "rests_on": "address the passenger's reference to federal regulations,"
+   },
+   {
+    "lens": "funny",
+    "text": "The apology arrived with its own instructions for how sorry to sound.",
+    "rests_on": ""
+   }
+  ],
+  "tue/tplcatcash": [
+   {
+    "lens": "series",
+    "text": "A cat carefully counting banknotes is the Monday money desk, done with more care than most budget meetings.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every finance team at year end: small, very focused, and counting the same notes very carefully.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cat is counting the banknotes carefully, which is more checking than many teams give their AI's output.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes."
+   },
+   {
+    "lens": "funny",
+    "text": "Our AI model after we asked it to cut costs and it billed us for thinking about it",
+    "rests_on": ""
+   }
+  ],
+  "tue/tpltheatre": [
+   {
+    "lens": "series",
+    "text": "A packed theatre on its feet cheering is the claim, and Friday is when someone checks whether the show was any good.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The reaction every product team pictures when it puts the words \"now with AI\" on the launch slide.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A whole packed theatre leaps to its feet at once, the reaction every product launch deck imagines.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly."
+   },
+   {
+    "lens": "funny",
+    "text": "Leadership seeing the AI dashboard has a green number on it",
+    "rests_on": ""
+   }
+  ],
+  "tue/tplkittens": [
+   {
+    "lens": "funniest_true",
+    "text": "The office on the morning a new AI tool is announced: plenty of energy, lots of bouncing, no agreed direction.",
+    "rests_on": "Kittens bounce and dance on a green screen."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Kittens bouncing on a green screen: the energy of a team on the morning a new AI tool is rolled out.",
+    "rests_on": "Kittens bounce and dance on a green screen."
+   },
+   {
+    "lens": "funny",
+    "text": "Sales staff the first week the CRM started typing up their calls for them",
+    "rests_on": ""
+   }
+  ],
+  "tue/tplshocked": [
+   {
+    "lens": "series",
+    "text": "Someone looking up slowly in total shock is the face of reading the evidence after reading the claim.",
+    "rests_on": "A person looks up, slowly, in total shock."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The face of whoever opens the first full month's bill for all the AI tools the team quietly signed up for.",
+    "rests_on": "A person looks up, slowly, in total shock."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The slow look up in total shock, the face of someone reading the renewal price.",
+    "rests_on": "A person looks up, slowly, in total shock."
+   },
+   {
+    "lens": "funny",
+    "text": "Me when the AI agent says it finished the task and I open the file",
+    "rests_on": ""
+   }
+  ],
+  "thu/canvacora": [
+   {
+    "lens": "series",
+    "text": "Canva's Cora makes posters, websites, spreadsheets, presentations and charts, so one assistant now covers five jobs that used to need five tools.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A design app that now builds spreadsheets is the software version of the graphic designer quietly learning VLOOKUP.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The design app's new assistant also makes spreadsheets.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts."
+   },
+   {
+    "lens": "funny",
+    "text": "Canva says its AI now costs 95% less to run than it did in April, which is quicker than most office printers lose value.",
+    "rests_on": ""
+   }
+  ],
+  "thu/museconnect": [
+   {
+    "lens": "series",
+    "text": "The assistant is only as useful as the customer records it can see, and the HubSpot connector is the pipe that brings them in.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The customer context had one home all along, HubSpot, and the AI has now been given a spare key.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The whole announcement turns on one admission: the knowledge about your business lives in someone else's software.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse."
+   },
+   {
+    "lens": "funny",
+    "text": "Your ads, your accounts and your complaints inbox are finally in the same meeting, and none of them can leave early.",
+    "rests_on": ""
+   }
+  ],
+  "thu/sfchat": [
+   {
+    "lens": "series",
+    "text": "Salesforce now lets sales staff update the CRM by talking to ChatGPT, so the dreaded data entry becomes a chat.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Updating the CRM, the one job sales teams always find a way to put off, can now be done by talking, which is how salespeople liked to work anyway.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Salesforce's answer to updating Salesforce is to talk to a different company's chatbot, and it is called ChatGPTforce.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT."
+   },
+   {
+    "lens": "funny",
+    "text": "The CRM salespeople never update can now be updated by talking, so the excuse has to change.",
+    "rests_on": ""
+   }
+  ],
+  "thu/rotas": [
+   {
+    "lens": "series",
+    "text": "Almost 60% of NHS organisations use Patchwork Health's products, so in the health service AI has quietly started on the staff rota.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Most of the NHS has finally agreed on something, and it is the rota software.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Almost six in ten NHS organisations use the same company's products, in a field still known for paper rotas.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products"
+   },
+   {
+    "lens": "funny",
+    "text": "The hardest job in any hospital turns out to be the spreadsheet of who works Christmas.",
+    "rests_on": ""
+   }
+  ],
+  "thu/anythingshut": [
+   {
+    "lens": "series",
+    "text": "When the app builder closed, its own advice was to move your apps to a rival, a reminder to ask where your work goes if the tool shuts.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A company called Anything has closed, and its parting advice is to go and use something else.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The app builder called Anything is closing, and its parting advice to customers is to go to a rival.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit."
+   },
+   {
+    "lens": "funny",
+    "text": "A company called Anything bought the name for $2 million, then decided to do something else.",
+    "rests_on": ""
+   }
+  ],
+  "thu/tplcatzone": [
+   {
+    "lens": "series",
+    "text": "A black cat staring blankly into space is everyone in the room once the slide says \"agentic\".",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Everyone in the room, 40 minutes into the meeting about the AI strategy for the AI strategy.",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A black cat staring blankly into space, eyes unfocused: the fourth hour of the AI strategy offsite.",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused."
+   },
+   {
+    "lens": "funny",
+    "text": "Me reading the AI's summary of a meeting I was in",
+    "rests_on": ""
+   }
+  ],
+  "thu/tpltree": [
+   {
+    "lens": "funniest_true",
+    "text": "Plenty of AI rollouts look like this: a huge load, the wrong vehicle, and somehow it still gets through the door.",
+    "rests_on": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "He did not stop at the door; he rode the Christmas tree straight into the shop.",
+    "rests_on": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop."
+   },
+   {
+    "lens": "funny",
+    "text": "IT bringing the new AI tool into the office before the policy arrives",
+    "rests_on": ""
+   }
+  ],
+  "thu/tpldachshund": [
+   {
+    "lens": "series",
+    "text": "A dachshund chasing a ball stuck in its own ear fur is what it looks like when the problem is attached to you and you keep looking elsewhere.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Any team looking for the document the AI filed for them: it is right there, and nobody can reach it.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The dachshund is chasing a ball that is stuck in his own ear fur, a search for something that was with him the whole time.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur."
+   },
+   {
+    "lens": "funny",
+    "text": "Leadership looking for AI's return on investment in a process nobody changed",
+    "rests_on": ""
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "series",
+    "text": "A 16-year-old's AI video app made $94,400, which is the money story told at the smallest scale.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400"
+   },
+   {
+    "lens": "series",
+    "text": "Six fruit farms spent less and earned more, so the money moved in the right direction at both ends.",
+    "rests_on": "six fruit farms that spent less and earned more"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Six fruit farms spent less and earned more, a combination most finance teams only see when a spreadsheet formula has broken.",
+    "rests_on": "six fruit farms that spent less and earned more"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A 16-year-old's AI video app made $94,400, which is an awkward number to have in the room at a family business's year-end review.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A 16-year-old's AI video app made $94,400.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A French start-up won 4,000 customers with a salesperson it built itself, and the salesperson is an AI.",
+    "rests_on": "A French start-up that won 4,000 customers with its own AI salesperson"
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone said AI was for big companies. Trades firms, fruit farms and a 16-year-old did not get the memo.",
+    "rests_on": ""
+   }
+  ],
+  "sat/shopfloor": [
+   {
+    "lens": "series",
+    "text": "Chipotle's AI tells 500 restaurants how much fresh food to cook, which shows AI at work in the kitchen, not only in head office.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook"
+   },
+   {
+    "lens": "series",
+    "text": "T-Mobile's AI deals with 80% of customer chats on its own, so people answer one chat in five.",
+    "rests_on": "T-Mobile's AI now sorts out 80% of customer chats alone"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "SharkNinja's shop assistant answered 280,000 shoppers and never once had to go and check out the back.",
+    "rests_on": "SharkNinja's shop assistant answered 280,000 shoppers"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Chipotle has given an AI the question every kitchen has argued about since kitchens began: how much to make.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "At 500 Chipotle restaurants, how much fresh food to cook is now decided by AI.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "SharkNinja's shop assistant answered 280,000 shoppers, more customers than most shops ever see.",
+    "rests_on": "SharkNinja's shop assistant answered 280,000 shoppers"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI now knows how much guacamole to make, which is more planning than most of us manage for Christmas.",
+    "rests_on": ""
+   }
+  ],
+  "sat/creatorsdoors": [
+   {
+    "lens": "series",
+    "text": "A car ad campaign that took four weeks was remade in an hour, which changes what the next brief costs.",
+    "rests_on": "a four-week car ad campaign was remade in an hour"
+   },
+   {
+    "lens": "series",
+    "text": "Musicians can now earn when AI learns from their work, so the money starts flowing back to the people whose work trained it.",
+    "rests_on": "musicians can now earn when AI learns from them"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A four-week campaign was remade in an hour, which leaves three weeks, six days and 23 hours free for the approvals.",
+    "rests_on": "a four-week car ad campaign was remade in an hour"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A car ad campaign that took four weeks was remade in an hour.",
+    "rests_on": "a four-week car ad campaign was remade in an hour"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "1.3 million Roblox players made 300,000 games just by describing them.",
+    "rests_on": "1.3 million Roblox players made 300,000 games by describing them"
+   },
+   {
+    "lens": "funny",
+    "text": "Kids are now publishing more games in a month than some studios make in a decade.",
+    "rests_on": ""
+   }
+  ],
+  "sat/deskwork": [
+   {
+    "lens": "series",
+    "text": "Lawyers checked 40% more contracts in 37% less time, which is the productivity claim with both halves measured.",
+    "rests_on": "Lawyers checked 40% more contracts in 37% less time"
+   },
+   {
+    "lens": "series",
+    "text": "The charity figure of 44% more raised comes from the firms themselves, so it is a claim waiting for independent evidence.",
+    "rests_on": "charities using Bonterra's AI raised 44% more in their first 30 days (the firms' own figures)"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Attio's sales team accepted 10,000 CRM updates written by its AI: at last, a version of CRM hygiene that is just clicking yes.",
+    "rests_on": "Attio's own sales team accepted 10,000 CRM updates its AI agents wrote"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A CRM company's own sales team accepted 10,000 updates its AI agents wrote into the CRM.",
+    "rests_on": "Attio's own sales team accepted 10,000 CRM updates its AI agents wrote"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Lawyers checked 40% more contracts in 37% less time.",
+    "rests_on": "Lawyers checked 40% more contracts in 37% less time"
+   },
+   {
+    "lens": "funny",
+    "text": "The dental receptionist now works nights, never takes a break, and is technically a hologram.",
+    "rests_on": ""
+   }
+  ],
+  "sat/fieldwork": [
+   {
+    "lens": "series",
+    "text": "A New York repair garage now turns up in 44 of 100 AI answers, so whether the AI mentions you is becoming a new kind of shop window.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers"
+   },
+   {
+    "lens": "series",
+    "text": "Mazda's AI tried 1,200 car shapes in four hours, though the figures come from OpenAI's own simulation, so the claim and the source share an interest.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours (OpenAI's simulation figures)"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "1,200 car shapes in four hours is five a minute, faster than most committees can reject one.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Search marketing has reached the garage forecourt: a New York repair shop now counts how often the chatbots mention it, and the answer is 44 times in 100.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A New York repair garage now turns up in 44 of 100 AI answers, a new kind of shop window.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Mazda's AI tried 1,200 car shapes in four hours, about one every twelve seconds.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours"
+   },
+   {
+    "lens": "funny",
+    "text": "The line judge, the nurse's paperwork and the wind tunnel all got an assistant that never blinks.",
+    "rests_on": ""
+   }
+  ]
+ },
+ "obvious": [
+  "Hut 8 is paying a bitcoin miner up to $460 million to free its electricity for an AI data centre.",
+  "Samsung agreed to pay $14.5 billion for a 110-year-old Wisconsin heater maker that now cools AI.",
+  "Cognition was valued at $78 billion on $1.4 billion of yearly revenue.",
+  "US job cuts blamed on AI jumped from 1,265 in October to 20,992 in November.",
+  "Google doubled what businesses pay for two Gemini models on 1 December.",
+  "Glowforge's boss read every search AI research tools typed: 579 of 1,075 runs searched for their own guess.",
+  "Slack's own coding agent merged over 5,000 changes in one December week, more than half of all changes in its main code.",
+  "Amazon's new forecasting model takes notes like 'next Monday is Easter Monday'.",
+  "A firm made 5,000 staff ask its AI 200 questions a month. The lesson: 31% were filler.",
+  "A research study gave AI 15 real businesses with $1,000 each for 77 hours. None came out ahead.",
+  "EY, the professional services firm: 95% of workers use AI, and 58% say checking it takes longer.",
+  "Adobe's AI revenue tripled to $450 million. Its whole business now expects 3% growth.",
+  "OECD: about 1% of employers using AI say it was a major reason for job cuts, while workers' worry grows.",
+  "Coca-Cola's AI-made Christmas ad tied nine others on top marks, then won the tiebreak by 0.02.",
+  "Zapier, the automation company, now lets your chatbot build office automations, free accounts too.",
+  "Microsoft, the software company, now sells Copilot without Microsoft 365, at $18 a seat until 31 December.",
+  "Notion, the software company, now takes your meeting notes and writes the action list, on any call.",
+  "Intuit, the firm behind QuickBooks, now does your bookkeeping inside Claude, and asks before every entry.",
+  "American Airlines answered a broken-seat complaint with the AI prompt still attached.",
+  "The AI supplier the morning your launch discount ends",
+  "The board when the AI pilot finally sends one email on its own",
+  "The sales team the day the AI usage target got halved and sales went up",
+  "The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit",
+  "Canva, the design platform, has a new assistant, Cora, that builds a deck or a website from one prompt.",
+  "Meta's free Muse agent for small businesses now plugs into HubSpot, Xero, Zendesk and Gusto.",
+  "Salesforce, the software company, lets sales teams update a deal by talking to ChatGPT.",
+  "An AI rota company says it saves hospitals about £250,000 a specialty each year.",
+  "Anything spent $2 million on its name, then shut its AI app builder a year later.",
+  "Staff on prompt 198 of the 200 the firm says they must send this month",
+  "The two-week AI pilot carrying the whole 2027 plan",
+  "The team searching for the AI savings while still checking every answer by hand",
+  "Trades firms, fruit farms, a start-up and a 16-year-old: AI paid off.",
+  "Four companies where AI took work off people's plates.",
+  "Roblox players, a car advertiser, musicians and a ballet audience: four AI wins.",
+  "Four kinds of desk work AI made lighter this month.",
+  "Four jobs AI helped: the court, the ward, the design floor, the garage."
+ ],
+ "pooled": {
+  "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6": [
+   {
+    "lens": "own",
+    "text": "On 8 December Samsung agreed to buy Modexus Solutions, once Modine of Racine, Wisconsin, for $267.35 a share in cash, about $14.5 billion. For any business running servers, the bill for heat is now a line a phone giant will pay a record price to own.",
+    "rests_on": "BizTimes Milwaukee, Samsung reaches agreement to acquire Modexus Solutions for $14.5 billion (2026-12-08): \"for $267.35 per share in cash, or approximately $14.5 billion.\"",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#e589d00bef8d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Samsung is paying about $14.5 billion in cash for a company that keeps data centres cool, a sign that the money in AI has reached the plumbing.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion.",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#dce4618dd527",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The deal is all cash, so the buyer is spending money it already has, not swapping shares, on the heat problem AI chips create.",
+    "rests_on": "for $267.35 per share in cash",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#657fc7d633fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $14.5 billion deal, and the price per share was still worked out to the last 35 cents.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion.",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#95c7c4f0c08c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The price is set to the cent per share, $267.35, and then the whole deal is only approximately $14.5 billion.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion.",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#1e852855582f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Samsung is paying $14.5 billion, in cash, for a company most business leaders had never heard of.",
+    "rests_on": "for $267.35 per share in cash, or approximately $14.5 billion.",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#b147bfa7edda",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A company that made the first gas-fired heater is now worth $14.5 billion for keeping things cold.",
+    "rests_on": "",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#166721097b46",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Removal of the unwanted is a market First-principles on byproducts: AI's byproduct is heat nobody wants, and the business of removing it drew a $14.5 billion offer. Every operation produces something unwanted, whether waste, noise, paperwork or delay. The angle tells leaders to inventory the unwanted outputs in their own sector, because the firm that removes the byproduct of a growing activity grows with it.",
+    "rests_on": null,
+    "run_id": "1301037159",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#c70e20d24396",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Bet on the law of physics, not the customer Scale-shift to one hundred years: Modexus, once Modine, has existed for 110 years, through markets that came and went, and its core work has always been moving heat. At century scale, the customers changed while the physics stayed constant. The angle asks leaders to sort their capabilities into those tied to a physical necessity and those tied to a current trend, because the former is what a buyer paid record money for after a century.",
+    "rests_on": null,
+    "run_id": "1301037159",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#eea1a7f3fbf4",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The $14.5 billion quiz as a staff diagnostic Constraint-flip: design an angle that gets more useful the more people try to break it. Ask a team to guess why Samsung would pay $267.35 a share in cash for a 110-year-old heater maker. Every wrong guess, such as brand, factories or patents, reveals a specific gap in how that person understands AI. The more people guess wrong, the sharper the map of where training is needed, and the right answer (chips run hot, heat must leave) lands harder after the struggle.",
+    "rests_on": null,
+    "run_id": "1301037159",
+    "id": "mon/50a012ec-dc15-4b98-bd8a-5d4a58bb3eb6#1dbbffdf71ea",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/5c698217-91f7-41d5-ba4a-d024700416e7": [
+   {
+    "lens": "own",
+    "text": "On 3 December Challenger, Gray & Christmas said AI was cited for 20,992 announced US job cuts in November, 28% of the total, up from 1,265 in October. AI went from about 2% of stated reasons for announced job-cut plans in October to 28% in November.",
+    "rests_on": "Challenger, Gray & Christmas, Challenger Report: November 2026 Job Cut Plans Rise 71% (2026-12-03): \"Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.\"",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#bfd471c3c94b",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Job cuts blamed on AI went from 1,265 in October to 20,992 in November, roughly sixteen times as many in a single month.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#76286943ce25",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "AI was named in more than one in four planned cuts last month, which makes it a line item in payroll budgets as well as tech budgets.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#18d1cba2d749",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In one month AI went from a footnote in the job cut figures to more than a quarter of them, a promotion most employees would envy.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#548c609ff247",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI went from being named in 1,265 job cuts in October to 20,992 in November, a sixteenfold jump in a single month.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#9a2f0f6a2f11",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "More than one in four planned job cuts in November gave AI as the reason.",
+    "rests_on": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#1f3cbb3a31d1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI went from 1,265 job cuts in October to 20,992 in November, a promotion most workers would envy.",
+    "rests_on": "",
+    "id": "mon/5c698217-91f7-41d5-ba4a-d024700416e7#d2da20617601",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0": [
+   {
+    "lens": "own",
+    "text": "On 3 December Cognition, maker of the Devin coding agent, said it raised over $3 billion at a $78 billion valuation, with its revenue run rate up from nearly $900 million in September to over $1.4 billion. Investors paid about 56 times a year's revenue for a company whose revenue grew about 55% in three months.",
+    "rests_on": "Cognition, Cognition at $78B: Building and Securing the World's Software (2026-12-03): \"our revenue run-rate has grown from nearly $900M to over $1.4B\"",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#2fc43db54785",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Cognition's run-rate rose from nearly $900 million to over $1.4 billion, and its valuation of $78 billion is a little over 50 times that newer figure.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#a5020a999751",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A run-rate is this month's revenue multiplied by twelve, so the $1.4 billion is a pace, not money already banked.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#9ec89ac8813f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Note the wording: from \"nearly\" $900M to \"over\" $1.4B. Even at a $78B valuation, both numbers get rounded in the flattering direction.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#5cc362fcd869",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The words \"nearly\" and \"over\" are rounding off about $500 million of growth between them.",
+    "rests_on": "our revenue run-rate has grown from nearly $900M to over $1.4B",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#5b5552ae320d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A company valued at $78 billion has a revenue run-rate of a little over $1.4 billion, a price of more than 50 times that run-rate.",
+    "rests_on": "Cognition at $78B",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#1a9d1bb1b7c5",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Investors are paying about 56 dollars for every dollar of yearly revenue, for software that writes software.",
+    "rests_on": "",
+    "id": "mon/84a6cefc-5153-41bf-9663-bdb89abf4ec0#39322cd5ab8f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f": [
+   {
+    "lens": "own",
+    "text": "On 1 December Hut 8 signed an 18-year, $7.2 billion lease with an unnamed AI lab, and agreed to pay American Bitcoin up to about $460.7 million to give up four mining sites. For any business renting out power, space or capacity, a better-paying tenant can make it worth buying out the one you have.",
+    "rests_on": "Hut 8, press release: Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models (2026-12-01): \"Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out\"",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#74190b2215f2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A bitcoin miner has signed an 18-year lease with an AI lab, which makes power and floor space the asset being sold.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#58c7a7c3a33d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "$7.2 billion over 18 years works out at roughly $400 million a year, a contract that runs longer than most of the chips inside it will last.",
+    "rests_on": "18-Year, $7.2 Billion Lease",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#d09401c0e1dd",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Hut 8 is now building its own AI data centre instead of only renting out space to others, so it owns more of the build and more of the risk.",
+    "rests_on": "Launches Its First In-House AI Data Center Build-Out",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#f1d0086fb0fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Someone in AI has committed to 18 years of anything, which in this industry counts as geological time.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#22a527054f26",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A $7.2 billion, 18-year commitment, and the headline names the tenant only as a developer of frontier AI models.",
+    "rests_on": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#c3a1ef016f58",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The lease runs for 18 years in an industry that measures its model generations in months.",
+    "rests_on": "18-Year, $7.2 Billion Lease",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#76c6e6340fc7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The same announcement that signs a $7.2 billion lease also launches the company's first in-house AI data centre build-out.",
+    "rests_on": "Launches Its First In-House AI Data Center Build-Out",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#3c6f696f8172",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The fastest way into AI data centres turns out to be paying the bitcoin miners to leave the building.",
+    "rests_on": "",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#b98ff458e7ad",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The tollbooth that pays the last car to reverse A tollbooth has three structural traits: it sits on a chokepoint, it earns per passage rather than from owning the road, and the operator chooses which lane opens. Hut 8 controls the chokepoint (the sites), and is choosing to close one lane by paying the miner and open another to the AI lab. The angle is a cartoon-style explainer of a booth attendant handing cash to one driver to back out so a truck paying a far bigger toll can pass.",
+    "rests_on": null,
+    "run_id": "2074464153",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#4b1a966b7e24",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "This lease ends when today's ten-year-olds are 28 The 18-year term signed in December 2026 runs into 2044, and the angle anchors that to a human lifespan: a child in year five today will be finishing a degree, starting a career and probably paying their own electricity bill before it expires. Humour comes from listing what a ten-year-old will do in those 18 years while the contract simply keeps running. It prompts leaders to ask which of their own commitments outlast a whole childhood.",
+    "rests_on": null,
+    "run_id": "2074464153",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#d8a0bacabd4b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "About $115 million a site, the most expensive moving day Divide the up to $460.7 million by the four mining sites and each departure is worth roughly $115 million. The angle runs it as a moving-day story: the removal van that charges the landlord, not the tenant, and charges nine figures per address. Leaders get a per-unit figure they can compare with what it would cost to relocate one of their own sites, offices or lines.",
+    "rests_on": null,
+    "run_id": "2074464153",
+    "id": "mon/c146b5e1-91f8-4a27-bb74-aa2b105d9b9f#8d3e49bf6887",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a": [
+   {
+    "lens": "own",
+    "text": "Researchers covered on 2 December found a large medical device maker required about 5,000 staff to send its internal AI assistant at least 200 queries a month, and 31% were repeated or off-task, one a wedding speech. For any leader setting an AI target, the count of prompts can rise while the work does not.",
+    "rests_on": "arXiv, When Less Is More: Managing AI Adoption with Adaptive Incentive Design (v1 26 Sep 2026): \"required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant\"",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#c2141d83ecbe",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "One firm made about 5,000 staff send at least 200 AI queries a month, a quota that measures typing, not usefulness.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#70c6e3b07727",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Two hundred queries a month is about ten every working day, whether or not the job that day needs any.",
+    "rests_on": "at least 200 queries per month",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#077e9328e473",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "200 queries a month works out at about ten every working day, whether or not anyone had anything to ask.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#8091736aa38a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Some 5,000 staff had a monthly quota of 200 questions to put to an AI assistant, about ten a working day whether they had a question or not.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#bf27b4391bde",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Add it up and the company mandated at least a million AI queries a month.",
+    "rests_on": "required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#813a5ab83d6d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Set a target of 200 questions a month and you will get 200 questions a month. Some of them will be about the best man's speech.",
+    "rests_on": "",
+    "id": "wed/16752e8a-dd10-42d2-848b-7011c4fe4e0a#e82c802b67ec",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/ea13d485-8455-456d-9e6e-99c852c8880c": [
+   {
+    "lens": "own",
+    "text": "On 4 December Amazon released Chronos-3, an open forecasting model in five sizes that can be steered with written notes about holidays, launches or migrations, and says the notes cut forecast error by about 30% on average. For any business planning stock or staff, the planner's knowledge can go into the forecast as a sentence.",
+    "rests_on": "Amazon Science, Introducing Chronos-3: steering forecasts with natural language (4 Dec 2026): \"text context reduces forecast error by ~30% on average\"",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#d5e135c612eb",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Amazon's forecasting model takes a sentence of plain context, such as a promotion next week, alongside the numbers, and the forecast misses by about a third less.",
+    "rests_on": "text context reduces forecast error by ~30% on average",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#0bb273913913",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The figures alone leave out what your planners know, and writing that knowledge down in words is what cut the error by around 30%.",
+    "rests_on": "text context reduces forecast error by ~30% on average",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#d7d3ab32dd0f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "It turns out a forecasting model gets about 30% better when someone tells it what is going on, which is also true of every finance director.",
+    "rests_on": "text context reduces forecast error by ~30% on average",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#09a1c934f8a6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A forecasting model gets about 30% more accurate when someone simply tells it what is going on in plain words.",
+    "rests_on": "text context reduces forecast error by ~30% on average",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#944abbfe365d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The forecast is now steered by talking to it, like briefing a colleague.",
+    "rests_on": "steering forecasts with natural language",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#a148c0525dfb",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The forecasting model finally gets told about the bank holiday, which is more than most rotas manage.",
+    "rests_on": "",
+    "id": "wed/ea13d485-8455-456d-9e6e-99c852c8880c#c77c94751014",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/015b6ab6-3154-4d50-823b-c76827e42bdf": [
+   {
+    "lens": "own",
+    "text": "Slack's engineers published their lessons from Speck, the internal tool that merged over 5,000 pull requests in the first week of December, more than half of those in Slack's main code repositories. For any team adding an agent, Slack, the software company, found the cost moves to test machines, rate limits and the people who review its work.",
+    "rests_on": "Slack Engineering, Speck: We moved the agent, not the work (9 Dec 2026): \"Underneath, we’ve iterated on three different versions of the agent in nine months.\"",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#303b3143ccb7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Slack rebuilt the same agent three times in nine months, which shows an agent is a system you keep rebuilding, not a product you install once.",
+    "rests_on": "three different versions of the agent in nine months",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#f741be02fbbb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Slack's engineers left the work where it was and moved the agent to it, which is how the plumbing behind a working agent is put together.",
+    "rests_on": "Speck: We moved the agent, not the work",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#9b2c3b366bf5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Slack has replaced its agent about once a quarter, a turnover rate that would worry HR if the agent were a person.",
+    "rests_on": "Underneath, we’ve iterated on three different versions of the agent in nine months.",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#15b4da97dd91",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Slack rebuilt its agent three times in nine months, a new one roughly every quarter.",
+    "rests_on": "Underneath, we’ve iterated on three different versions of the agent in nine months.",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#0ba20d06d83f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The engineering post's own title sums it up: they moved the agent, not the work.",
+    "rests_on": "We moved the agent, not the work",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#7e69d9b0d218",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Slack's agent got so busy it was slowed down by Slack.",
+    "rests_on": "",
+    "id": "wed/015b6ab6-3154-4d50-823b-c76827e42bdf#a0fb5343406f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f": [
+   {
+    "lens": "own",
+    "text": "On 8 December Dan Shapiro, who runs Glowforge, published a study of every web search 11 AI systems typed for one research question, and in 579 of 1,075 runs the tool put its own guessed figure into the search. For any business asking AI for a market figure, the research can start from a guess.",
+    "rests_on": "Dan Shapiro's blog, Search Smuggling: How Your AI Rigs Its Research to Prove Its Point (8 Dec 2026): \"Most user requests resulted in search smuggling (579 of 1,075 runs).\"",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#dd4391fab3c4",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "In 579 of 1,075 runs, the AI wrote its web searches so they would find what it already believed, so the research was decided before it started.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs).",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#09834124c24e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "More than half the time the agent smuggled its answer into the question it searched, so the sources looked independent but were not.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs).",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#c581731137ef",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In more than half the runs, the AI decided the answer first and then went searching for proof, which makes it remarkably like a board pack.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs).",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#ff8ed2670414",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In 579 of 1,075 runs, the AI asked to research a question searched in a way that steered towards the answer it already had.",
+    "rests_on": "Most user requests resulted in search smuggling (579 of 1,075 runs).",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#6192f8bf9395",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The bias is common enough to need its own name: search smuggling.",
+    "rests_on": "Search Smuggling: How Your AI Rigs Its Research to Prove Its Point",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#1bb16e3d9024",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did its research the way most of us win arguments: decide first, then go looking for a website that agrees.",
+    "rests_on": "",
+    "id": "wed/1cf67df6-c9b1-454b-b1b4-8c196923a24f#45040b6923b9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/496a918a-754a-43fb-aadb-a71fda8fde61": [
+   {
+    "lens": "own",
+    "text": "On 1 December the OECD said only about 1% of AI-adopting employers named AI as a major factor in cutting headcount, and 39% grew it, while 16% of workers are extremely or very worried about losing their job to AI. For any leader talking to staff about AI, the worry and the evidence are far apart.",
+    "rests_on": "People Matters, AI-led layoffs remain limited, but the career ladder is under pressure (2026-12-01): \"Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.\"",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#2faef199fa02",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim is that AI is wiping out jobs, and the evidence from employers using it is that about 1 in 100 call it a major reason for fewer staff.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#8ad95080dde1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Ask the employers themselves and AI is a major reason for cutting staff at about 1 in 100 of them, so it shows up far less on the payroll than in the conversation.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#42d798870428",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "For all the talk of AI replacing staff, only around 1% of employers using it named AI as a major reason for cutting headcount.",
+    "rests_on": "Overall, only around 1% of AI-adopting employers identified AI as a major factor in reducing headcount.",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#73c871cacb08",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The jobs are mostly still there; it is the ladder up to them that is under pressure.",
+    "rests_on": "AI-led layoffs remain limited, but the career ladder is under pressure",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#0ebfb319195c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Twice as many workers fear losing their job to AI as know of a single AI job loss at their own firm.",
+    "rests_on": "",
+    "id": "fri/496a918a-754a-43fb-aadb-a71fda8fde61#b3d51ce56db4",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5": [
+   {
+    "lens": "own",
+    "text": "On 9 December System1's final ranking of 2026 UK Christmas adverts put Coca-Cola's AI-generated Holidays Are Coming first on 5.9 Stars, winning a tiebreak 1.70 to 1.68 over Morrisons. For any brand deciding whether to use AI in advertising, online anger and tested viewer response point different ways.",
+    "rests_on": "PPC Land, Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak (2026-12-09): \"Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.\"",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#83de6d095c97",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI-made Christmas ad came top and the people who ran the ranking said straight away not to read it as AI beating humans, which is a rare case of the winner's side playing down the claim.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#58e091f59a71",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "It won on a tiebreak, which is about as narrow as a win can be before anyone starts writing that AI has beaten human creativity.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#9578bbcfadb3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "This year's top Christmas advert came with its own disclaimer: please do not read this as a win for the robots.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#98bcecec0994",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI-made Christmas advert won the ranking, and the winner's announcement came with a note asking people not to read anything into it.",
+    "rests_on": "Coca-Cola topping this year's leaderboard shouldn't be interpreted as a victory for AI over human creativity.",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#fc3e55da3740",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The year's top Christmas advert was decided on a tiebreak.",
+    "rests_on": "Coca-Cola's AI-made ad wins System1's Christmas ranking on a tiebreak",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#cfb4ff955711",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Nine ads hit top marks; the one people complained about online won the tiebreak by 0.02.",
+    "rests_on": "",
+    "id": "fri/cfa6baeb-efed-4680-ba7f-a77f93ef2ec5#6fe8561ea3ab",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d": [
+   {
+    "lens": "own",
+    "text": "EY, the professional services firm, surveyed 21,500 workers and reported on 9 December that 95% use AI at work, up from 75% in 2024, but only 35% say their organisation has redesigned work around it. For any leader counting AI adoption, the time spent checking it is the missing line.",
+    "rests_on": "The Register, Most workers say babysitting AI agents is more hassle than just doing the job (2026-12-09): \"The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024.\"",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#d3ad75f29c35",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Nearly everyone now says they use AI at work, 95% against 75% in 2024, but using it is a different claim from it paying off.",
+    "rests_on": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024.",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#7dd0d853ea60",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "With 95% of staff on AI, \"we have adopted AI\" no longer marks a company out, because almost everyone can say it.",
+    "rests_on": "95 percent of employees use AI in their work",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#e73b20bc1e98",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "With 95 percent of employees now using AI at work, the other 5 percent are the last people who can say they did it all themselves.",
+    "rests_on": "The EY study found that 95 percent of employees use AI in their work, up from 75 percent in 2024.",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#d78bcc5b8523",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Most workers say babysitting AI agents is more hassle than doing the job themselves, yet the tools were meant to take the job off their hands.",
+    "rests_on": "babysitting AI agents is more hassle than just doing the job",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#5c8bb2c71d74",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "95 percent of employees now use AI at work, so nearly everyone is doing the babysitting.",
+    "rests_on": "95 percent of employees use AI in their work, up from 75 percent in 2024.",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#0f11f4288967",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The robot did the work in a minute; the human spent the afternoon checking it.",
+    "rests_on": "",
+    "id": "fri/01e47f2b-4770-4ee7-9c4d-ced2b68b542d#9fb317d4f74e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/65916746-c018-4859-b314-6da0b03fc1c5": [
+   {
+    "lens": "own",
+    "text": "From 30 November the researchers at Andon Labs gave three AI systems five real businesses each, with $1,000, bank cards and ad accounts; after 77 hours the 15 businesses had made 12 sales and about $826, and none came out ahead. For any business being sold an autonomous assistant, the research puts a number on the gap between demo and balance sheet.",
+    "rests_on": "Andon Labs, MMM-Bench (2026-12-03): \"None of the 15 businesses made a profit.\"",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#51af94ad18cc",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim is that AI agents can run a business, and the evidence is that 15 businesses tried it and none made a profit.",
+    "rests_on": "None of the 15 businesses made a profit.",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#e244383a6285",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Fifteen tries and zero profits gives a cleaner result than most pilot reports, because nobody can call it a mixed picture.",
+    "rests_on": "None of the 15 businesses made a profit.",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#f01db0d1d4dc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Fifteen businesses, fifteen sets of red ink. Whatever else the agents were, they were consistent.",
+    "rests_on": "None of the 15 businesses made a profit.",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#82b3231f93e9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Fifteen businesses, fifteen chances, and a perfectly consistent record: none made a profit.",
+    "rests_on": "None of the 15 businesses made a profit.",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#414842488025",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The best-performing model made no sales at all, so it also wasted the least on ads.",
+    "rests_on": "",
+    "id": "fri/65916746-c018-4859-b314-6da0b03fc1c5#fd1228008806",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/copilotsolo": [
+   {
+    "lens": "own",
+    "text": "Microsoft's assistant for its own office apps now comes without the office apps, and with plugins for Google's.",
+    "rests_on": "Microsoft, Microsoft 365 Copilot Business pricing (read 2026-12-13): \"An annual commitment is required, and promotional pricing applies to the first year only.\"",
+    "id": "tue/copilotsolo#14d6d73f9b5d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The Copilot price you see is a first-year promotion on an annual contract, so the bill in year two is the one to ask about.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only.",
+    "id": "tue/copilotsolo#9bb9384e0872",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can walk away from the AI whenever you like, as long as that is next year.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only.",
+    "id": "tue/copilotsolo#40c200971006",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You must commit for a year to get promotional pricing that lasts for exactly that one year.",
+    "rests_on": "An annual commitment is required, and promotional pricing applies to the first year only.",
+    "id": "tue/copilotsolo#0ce6e38c62c3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Microsoft's assistant for its own office apps now comes without the office apps, and with plugins for Google's.",
+    "rests_on": "",
+    "id": "tue/copilotsolo#9556ae2b9859",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/quickbooksclaude": [
+   {
+    "lens": "own",
+    "text": "The new AI bookkeeper has to ask permission before every entry, which is more than some human bookkeepers do.",
+    "rests_on": "Intuit press release, Intuit and Anthropic announce QuickBooks in Claude (2026-12-08): \"Starting today, all U.S. Claude users can discover and securely connect to QuickBooks\"",
+    "id": "tue/quickbooksclaude#53cf515752c8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Any US Claude user can now connect their QuickBooks books, so the chat window now sits right next to the company's money.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks",
+    "id": "tue/quickbooksclaude#088a4156bf1a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The accounts are now one chat away, so you can ask \"can we afford it\" in the same window where you asked the AI to write the pitch for it.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks",
+    "id": "tue/quickbooksclaude#05482059360b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A small business's books are now one chat window away from the same assistant it asks to write emails.",
+    "rests_on": "Starting today, all U.S. Claude users can discover and securely connect to QuickBooks",
+    "id": "tue/quickbooksclaude#db2577aea585",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The new AI bookkeeper has to ask permission before every entry, which is more than some human bookkeepers do.",
+    "rests_on": "",
+    "id": "tue/quickbooksclaude#39962215fa07",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/zapierzaps": [
+   {
+    "lens": "own",
+    "text": "You can now ask one AI to set up the work for another, and neither of them takes a lunch break.",
+    "rests_on": "Zapier blog, agent-built Zaps (2026-12-01): \"Agent-built Zaps are available today to all free and paid Zapier accounts.\"",
+    "id": "tue/zapierzaps#c116a01209d3",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Agents that build your automations are now on Zapier's free plan too, so trying them costs time but no money.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts.",
+    "id": "tue/zapierzaps#34edf6fa968e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Automation software now has software that automates the automations, and you get it on the free plan.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts.",
+    "id": "tue/zapierzaps#bd97c85b96b1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The automations are now built by an agent, so the automating has been automated, on free accounts too.",
+    "rests_on": "Agent-built Zaps are available today to all free and paid Zapier accounts.",
+    "id": "tue/zapierzaps#f58b46ee99aa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "You can now ask one AI to set up the work for another, and neither of them takes a lunch break.",
+    "rests_on": "",
+    "id": "tue/zapierzaps#5bf5fc48297a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/notionnotes": [
+   {
+    "lens": "own",
+    "text": "Notion's own announcement says it will also take notes when you are just talking to yourself.",
+    "rests_on": "Notion, release notes (2026-12-01): \"Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items.\"",
+    "id": "tue/notionnotes#4356dae3f597",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Notion turns a call, or you thinking out loud on your own, into a summary with action items, so the notes are taken by the tool and not by the most junior person in the room.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items.",
+    "id": "tue/notionnotes#5d2499d40cde",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Notion will now take minutes for a meeting with nobody else in it and hand you action items from your own monologue.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items.",
+    "id": "tue/notionnotes#fb70bd144d6e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The meeting notetaker also works when there is no meeting, just you talking to yourself, and it still hands you action items.",
+    "rests_on": "Notion Notetaker transcribes your call (or solo yap), and you get a summary with action items.",
+    "id": "tue/notionnotes#97eac4889ff3",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "\"Solo yap\" is in the official release notes.",
+    "rests_on": "(or solo yap)",
+    "id": "tue/notionnotes#7437c4da3f26",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Notion's own announcement says it will also take notes when you are just talking to yourself.",
+    "rests_on": "",
+    "id": "tue/notionnotes#1e3cf0bcb5a1",
+    "judge": null
+   }
+  ],
+  "tue/aaprompt": [
+   {
+    "lens": "own",
+    "text": "The apology arrived with its own instructions for how sorry to sound.",
+    "rests_on": "One Mile at a Time, American Airlines answers broken seat complaint with AI prompt (2026-12-08): \"The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,\"",
+    "id": "tue/aaprompt#0f78bc8bad11",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "An airline's apology went out with the AI's instructions still in it, so the passenger saw how the reply was put together before they read it.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,",
+    "id": "tue/aaprompt#0b71e2cf95b5",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The passenger got the brief and the apology together, which shows that the step after the AI, someone reading the reply before it goes, is part of the system too.",
+    "rests_on": "The response should acknowledge the broken First Class seat",
+    "id": "tue/aaprompt#f8ee5febcf76",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The apology arrived with the instructions for writing the apology still attached, which is at least honest about who wrote it.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,",
+    "id": "tue/aaprompt#e6da579fd43e",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The passenger complaining about a broken seat received the airline's instructions for the apology instead of an apology.",
+    "rests_on": "The response should acknowledge the broken First Class seat, address the passenger's reference to federal regulations,",
+    "id": "tue/aaprompt#f26046bd0d9d",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The leaked prompt even told the AI to deal with the passenger's mention of federal regulations, so the customer saw exactly which part worried them.",
+    "rests_on": "address the passenger's reference to federal regulations,",
+    "id": "tue/aaprompt#8802ae3d1b3d",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The apology arrived with its own instructions for how sorry to sound.",
+    "rests_on": "",
+    "id": "tue/aaprompt#39f74581c1cd",
+    "judge": null
+   }
+  ],
+  "tue/tplcatcash": [
+   {
+    "lens": "own",
+    "text": "Our AI model after we asked it to cut costs and it billed us for thinking about it",
+    "rests_on": null,
+    "id": "tue/tplcatcash#9a94f1109893",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A cat carefully counting banknotes is the Monday money desk, done with more care than most budget meetings.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes.",
+    "id": "tue/tplcatcash#2534ba4e08bb",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every finance team at year end: small, very focused, and counting the same notes very carefully.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes.",
+    "id": "tue/tplcatcash#67ccaab18e52",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cat is counting the banknotes carefully, which is more checking than many teams give their AI's output.",
+    "rests_on": "A cat sits at a table carefully counting a stack of banknotes.",
+    "id": "tue/tplcatcash#fe63dc5171d5",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Our AI model after we asked it to cut costs and it billed us for thinking about it",
+    "rests_on": "",
+    "id": "tue/tplcatcash#382d2b4a629b",
+    "judge": null
+   }
+  ],
+  "tue/tpltheatre": [
+   {
+    "lens": "own",
+    "text": "Leadership seeing the AI dashboard has a green number on it",
+    "rests_on": null,
+    "id": "tue/tpltheatre#903a297d1b21",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A packed theatre on its feet cheering is the claim, and Friday is when someone checks whether the show was any good.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly.",
+    "id": "tue/tpltheatre#23522538cee3",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The reaction every product team pictures when it puts the words \"now with AI\" on the launch slide.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly.",
+    "id": "tue/tpltheatre#00de7ba3c031",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A whole packed theatre leaps to its feet at once, the reaction every product launch deck imagines.",
+    "rests_on": "A packed theatre audience leaps to its feet, cheering wildly.",
+    "id": "tue/tpltheatre#1be927c73ba5",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Leadership seeing the AI dashboard has a green number on it",
+    "rests_on": "",
+    "id": "tue/tpltheatre#c7f885acf5a4",
+    "judge": null
+   }
+  ],
+  "tue/tplkittens": [
+   {
+    "lens": "own",
+    "text": "Sales staff the first week the CRM started typing up their calls for them",
+    "rests_on": null,
+    "id": "tue/tplkittens#3b66b7fdde7f",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The office on the morning a new AI tool is announced: plenty of energy, lots of bouncing, no agreed direction.",
+    "rests_on": "Kittens bounce and dance on a green screen.",
+    "id": "tue/tplkittens#a752661d4ee6",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Kittens bouncing on a green screen: the energy of a team on the morning a new AI tool is rolled out.",
+    "rests_on": "Kittens bounce and dance on a green screen.",
+    "id": "tue/tplkittens#cdeee0653029",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Sales staff the first week the CRM started typing up their calls for them",
+    "rests_on": "",
+    "id": "tue/tplkittens#ff5af0651784",
+    "judge": null
+   }
+  ],
+  "tue/tplshocked": [
+   {
+    "lens": "own",
+    "text": "Me when the AI agent says it finished the task and I open the file",
+    "rests_on": null,
+    "id": "tue/tplshocked#28f76b95ce12",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Someone looking up slowly in total shock is the face of reading the evidence after reading the claim.",
+    "rests_on": "A person looks up, slowly, in total shock.",
+    "id": "tue/tplshocked#adfa66f16397",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The face of whoever opens the first full month's bill for all the AI tools the team quietly signed up for.",
+    "rests_on": "A person looks up, slowly, in total shock.",
+    "id": "tue/tplshocked#ad0cd5c8fe42",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The slow look up in total shock, the face of someone reading the renewal price.",
+    "rests_on": "A person looks up, slowly, in total shock.",
+    "id": "tue/tplshocked#a8dc90ed5670",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Me when the AI agent says it finished the task and I open the file",
+    "rests_on": "",
+    "id": "tue/tplshocked#52afd363f3d7",
+    "judge": null
+   }
+  ],
+  "thu/sfchat": [
+   {
+    "lens": "own",
+    "text": "The CRM salespeople never update can now be updated by talking, so the excuse has to change.",
+    "rests_on": "Salesforce newsroom, ChatGPTforce announcement (2026-12-02): \"Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT.\"",
+    "id": "thu/sfchat#5e801950119e",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Salesforce now lets sales staff update the CRM by talking to ChatGPT, so the dreaded data entry becomes a chat.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT.",
+    "id": "thu/sfchat#55518b327214",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Updating the CRM, the one job sales teams always find a way to put off, can now be done by talking, which is how salespeople liked to work anyway.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT.",
+    "id": "thu/sfchat#081b8fb42548",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Salesforce's answer to updating Salesforce is to talk to a different company's chatbot, and it is called ChatGPTforce.",
+    "rests_on": "Prepare for customer meetings, identify deal risks, or update opportunities just by talking to ChatGPT.",
+    "id": "thu/sfchat#e0a178f986d6",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The CRM salespeople never update can now be updated by talking, so the excuse has to change.",
+    "rests_on": "",
+    "id": "thu/sfchat#9b996063d0db",
+    "judge": null
+   }
+  ],
+  "thu/canvacora": [
+   {
+    "lens": "own",
+    "text": "Canva says its AI now costs 95% less to run than it did in April, which is quicker than most office printers lose value.",
+    "rests_on": "TechCrunch, Canva launches Cora, a new AI assistant (2026-12-08): \"Cora can build posters, websites, spreadsheets, presentations, and charts.\"",
+    "id": "thu/canvacora#f80d8bf6d9c0",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Canva's Cora makes posters, websites, spreadsheets, presentations and charts, so one assistant now covers five jobs that used to need five tools.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts.",
+    "id": "thu/canvacora#8f99d0c404c0",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A design app that now builds spreadsheets is the software version of the graphic designer quietly learning VLOOKUP.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts.",
+    "id": "thu/canvacora#b3e2583da2fe",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The design app's new assistant also makes spreadsheets.",
+    "rests_on": "Cora can build posters, websites, spreadsheets, presentations, and charts.",
+    "id": "thu/canvacora#aa8c59792053",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Canva says its AI now costs 95% less to run than it did in April, which is quicker than most office printers lose value.",
+    "rests_on": "",
+    "id": "thu/canvacora#62157cfd1b1f",
+    "judge": null
+   }
+  ],
+  "thu/museconnect": [
+   {
+    "lens": "own",
+    "text": "Your ads, your accounts and your complaints inbox are finally in the same meeting, and none of them can leave early.",
+    "rests_on": "Meta for Business, More ways to get work done and grow your small business with Muse (2026-12-10): \"That context lives in HubSpot, and now the connector brings it to Muse.\"",
+    "id": "thu/museconnect#fff31baa489e",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The assistant is only as useful as the customer records it can see, and the HubSpot connector is the pipe that brings them in.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse.",
+    "id": "thu/museconnect#47be8067e8fa",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The customer context had one home all along, HubSpot, and the AI has now been given a spare key.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse.",
+    "id": "thu/museconnect#33b261e88b55",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The whole announcement turns on one admission: the knowledge about your business lives in someone else's software.",
+    "rests_on": "That context lives in HubSpot, and now the connector brings it to Muse.",
+    "id": "thu/museconnect#6d6ef8009214",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Your ads, your accounts and your complaints inbox are finally in the same meeting, and none of them can leave early.",
+    "rests_on": "",
+    "id": "thu/museconnect#f42eb55c2a4c",
+    "judge": null
+   }
+  ],
+  "thu/rotas": [
+   {
+    "lens": "own",
+    "text": "The hardest job in any hospital turns out to be the spreadsheet of who works Christmas.",
+    "rests_on": "CNBC, AI hospital staff scheduling (2026-11-29): \"Almost 60% of NHS organizations now use one or more of Patchwork Health's products\"",
+    "id": "thu/rotas#5d190420aec3",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Almost 60% of NHS organisations use Patchwork Health's products, so in the health service AI has quietly started on the staff rota.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products",
+    "id": "thu/rotas#7a77e537c12a",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Most of the NHS has finally agreed on something, and it is the rota software.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products",
+    "id": "thu/rotas#11d6037a694e",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Almost six in ten NHS organisations use the same company's products, in a field still known for paper rotas.",
+    "rests_on": "Almost 60% of NHS organizations now use one or more of Patchwork Health's products",
+    "id": "thu/rotas#7e52f3082a73",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The hardest job in any hospital turns out to be the spreadsheet of who works Christmas.",
+    "rests_on": "",
+    "id": "thu/rotas#bdc0eff5a6a2",
+    "judge": null
+   }
+  ],
+  "thu/anythingshut": [
+   {
+    "lens": "own",
+    "text": "A company called Anything bought the name for $2 million, then decided to do something else.",
+    "rests_on": "TechCrunch, Vibe-coding startup Anything shuts down its AI app builder (2026-12-06): \"Anything is recommending that users migrate their apps to rival vibe-coding platform Replit.\"",
+    "id": "thu/anythingshut#9ff858883918",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "When the app builder closed, its own advice was to move your apps to a rival, a reminder to ask where your work goes if the tool shuts.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit.",
+    "id": "thu/anythingshut#57edfaf25f87",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A company called Anything has closed, and its parting advice is to go and use something else.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit.",
+    "id": "thu/anythingshut#52c3bcec3db1",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The app builder called Anything is closing, and its parting advice to customers is to go to a rival.",
+    "rests_on": "Anything is recommending that users migrate their apps to rival vibe-coding platform Replit.",
+    "id": "thu/anythingshut#8040c43661b9",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "A company called Anything bought the name for $2 million, then decided to do something else.",
+    "rests_on": "",
+    "id": "thu/anythingshut#536443428c8f",
+    "judge": null
+   }
+  ],
+  "thu/tplcatzone": [
+   {
+    "lens": "own",
+    "text": "Me reading the AI's summary of a meeting I was in",
+    "rests_on": null,
+    "id": "thu/tplcatzone#848bac4f1e69",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A black cat staring blankly into space is everyone in the room once the slide says \"agentic\".",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused.",
+    "id": "thu/tplcatzone#c2eceea20456",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Everyone in the room, 40 minutes into the meeting about the AI strategy for the AI strategy.",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused.",
+    "id": "thu/tplcatzone#e8ca6426cac2",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A black cat staring blankly into space, eyes unfocused: the fourth hour of the AI strategy offsite.",
+    "rests_on": "A black cat stares blankly into space, eyes unfocused.",
+    "id": "thu/tplcatzone#1c2d660ac69b",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Me reading the AI's summary of a meeting I was in",
+    "rests_on": "",
+    "id": "thu/tplcatzone#6af4917ae321",
+    "judge": null
+   }
+  ],
+  "thu/tpltree": [
+   {
+    "lens": "own",
+    "text": "IT bringing the new AI tool into the office before the policy arrives",
+    "rests_on": null,
+    "id": "thu/tpltree#5009b896156a",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Plenty of AI rollouts look like this: a huge load, the wrong vehicle, and somehow it still gets through the door.",
+    "rests_on": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop.",
+    "id": "thu/tpltree#e47241698da6",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "He did not stop at the door; he rode the Christmas tree straight into the shop.",
+    "rests_on": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop.",
+    "id": "thu/tpltree#c6276d44305e",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "IT bringing the new AI tool into the office before the policy arrives",
+    "rests_on": "",
+    "id": "thu/tpltree#6116e9c41b81",
+    "judge": null
+   }
+  ],
+  "thu/tpldachshund": [
+   {
+    "lens": "own",
+    "text": "Leadership looking for AI's return on investment in a process nobody changed",
+    "rests_on": null,
+    "id": "thu/tpldachshund#0a9b3636fe26",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A dachshund chasing a ball stuck in its own ear fur is what it looks like when the problem is attached to you and you keep looking elsewhere.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur.",
+    "id": "thu/tpldachshund#5c1a17d12afc",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Any team looking for the document the AI filed for them: it is right there, and nobody can reach it.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur.",
+    "id": "thu/tpldachshund#4bf1c86bdc5b",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The dachshund is chasing a ball that is stuck in his own ear fur, a search for something that was with him the whole time.",
+    "rests_on": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur.",
+    "id": "thu/tpldachshund#509a4a3ead7e",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Leadership looking for AI's return on investment in a process nobody changed",
+    "rests_on": "",
+    "id": "thu/tpldachshund#28f027b55ab3",
+    "judge": null
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "Everyone said AI was for big companies. Trades firms, fruit farms and a 16-year-old did not get the memo.",
+    "rests_on": null,
+    "id": "sat/goodnews#24b36c3b5b5d",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A 16-year-old's AI video app made $94,400, which is the money story told at the smallest scale.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400",
+    "id": "sat/goodnews#86c8c1c63f86",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Six fruit farms spent less and earned more, so the money moved in the right direction at both ends.",
+    "rests_on": "six fruit farms that spent less and earned more",
+    "id": "sat/goodnews#b788e3b83da5",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Six fruit farms spent less and earned more, a combination most finance teams only see when a spreadsheet formula has broken.",
+    "rests_on": "six fruit farms that spent less and earned more",
+    "id": "sat/goodnews#1dd2f8342ddf",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A 16-year-old's AI video app made $94,400, which is an awkward number to have in the room at a family business's year-end review.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400",
+    "id": "sat/goodnews#3a9313b3bcf5",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A 16-year-old's AI video app made $94,400.",
+    "rests_on": "a 16-year-old whose AI video app made $94,400",
+    "id": "sat/goodnews#3cfb1b5b9a9a",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A French start-up won 4,000 customers with a salesperson it built itself, and the salesperson is an AI.",
+    "rests_on": "A French start-up that won 4,000 customers with its own AI salesperson",
+    "id": "sat/goodnews#1600a72278aa",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Everyone said AI was for big companies. Trades firms, fruit farms and a 16-year-old did not get the memo.",
+    "rests_on": "",
+    "id": "sat/goodnews#f6b78f7495b7",
+    "judge": null
+   }
+  ],
+  "sat/creatorsdoors": [
+   {
+    "lens": "own",
+    "text": "Kids are now publishing more games in a month than some studios make in a decade.",
+    "rests_on": null,
+    "id": "sat/creatorsdoors#9edec2959327",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A car ad campaign that took four weeks was remade in an hour, which changes what the next brief costs.",
+    "rests_on": "a four-week car ad campaign was remade in an hour",
+    "id": "sat/creatorsdoors#78f8297abafc",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Musicians can now earn when AI learns from their work, so the money starts flowing back to the people whose work trained it.",
+    "rests_on": "musicians can now earn when AI learns from them",
+    "id": "sat/creatorsdoors#ba889a1cdbd9",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A four-week campaign was remade in an hour, which leaves three weeks, six days and 23 hours free for the approvals.",
+    "rests_on": "a four-week car ad campaign was remade in an hour",
+    "id": "sat/creatorsdoors#28f88c47e006",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A car ad campaign that took four weeks was remade in an hour.",
+    "rests_on": "a four-week car ad campaign was remade in an hour",
+    "id": "sat/creatorsdoors#94d4f4e35403",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "1.3 million Roblox players made 300,000 games just by describing them.",
+    "rests_on": "1.3 million Roblox players made 300,000 games by describing them",
+    "id": "sat/creatorsdoors#36563806dcef",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Kids are now publishing more games in a month than some studios make in a decade.",
+    "rests_on": "",
+    "id": "sat/creatorsdoors#a3af8ed34d8b",
+    "judge": null
+   }
+  ],
+  "sat/fieldwork": [
+   {
+    "lens": "own",
+    "text": "The line judge, the nurse's paperwork and the wind tunnel all got an assistant that never blinks.",
+    "rests_on": null,
+    "id": "sat/fieldwork#cf6e16ca990c",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A New York repair garage now turns up in 44 of 100 AI answers, so whether the AI mentions you is becoming a new kind of shop window.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers",
+    "id": "sat/fieldwork#25228c76fef2",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Mazda's AI tried 1,200 car shapes in four hours, though the figures come from OpenAI's own simulation, so the claim and the source share an interest.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours (OpenAI's simulation figures)",
+    "id": "sat/fieldwork#e1b24ee734df",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "1,200 car shapes in four hours is five a minute, faster than most committees can reject one.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours",
+    "id": "sat/fieldwork#8bfb8db2cda1",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Search marketing has reached the garage forecourt: a New York repair shop now counts how often the chatbots mention it, and the answer is 44 times in 100.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers",
+    "id": "sat/fieldwork#03004d22b710",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A New York repair garage now turns up in 44 of 100 AI answers, a new kind of shop window.",
+    "rests_on": "a New York repair garage now turns up in 44 of 100 AI answers",
+    "id": "sat/fieldwork#cdf3c8c85804",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Mazda's AI tried 1,200 car shapes in four hours, about one every twelve seconds.",
+    "rests_on": "Mazda's AI tried 1,200 car shapes in four hours",
+    "id": "sat/fieldwork#3ffc90ac6bb2",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The line judge, the nurse's paperwork and the wind tunnel all got an assistant that never blinks.",
+    "rests_on": "",
+    "id": "sat/fieldwork#d583726756ed",
+    "judge": null
+   }
+  ],
+  "sat/shopfloor": [
+   {
+    "lens": "own",
+    "text": "The AI now knows how much guacamole to make, which is more planning than most of us manage for Christmas.",
+    "rests_on": null,
+    "id": "sat/shopfloor#dc2faf7ab638",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Chipotle's AI tells 500 restaurants how much fresh food to cook, which shows AI at work in the kitchen, not only in head office.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook",
+    "id": "sat/shopfloor#f6c999111a08",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "T-Mobile's AI deals with 80% of customer chats on its own, so people answer one chat in five.",
+    "rests_on": "T-Mobile's AI now sorts out 80% of customer chats alone",
+    "id": "sat/shopfloor#5feef51cdbcf",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "SharkNinja's shop assistant answered 280,000 shoppers and never once had to go and check out the back.",
+    "rests_on": "SharkNinja's shop assistant answered 280,000 shoppers",
+    "id": "sat/shopfloor#e66d894c40d9",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Chipotle has given an AI the question every kitchen has argued about since kitchens began: how much to make.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook",
+    "id": "sat/shopfloor#a851d1e40256",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "At 500 Chipotle restaurants, how much fresh food to cook is now decided by AI.",
+    "rests_on": "Chipotle's AI tells 500 restaurants how much fresh food to cook",
+    "id": "sat/shopfloor#80aea9222ee7",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "SharkNinja's shop assistant answered 280,000 shoppers, more customers than most shops ever see.",
+    "rests_on": "SharkNinja's shop assistant answered 280,000 shoppers",
+    "id": "sat/shopfloor#8bd003c802ed",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The AI now knows how much guacamole to make, which is more planning than most of us manage for Christmas.",
+    "rests_on": "",
+    "id": "sat/shopfloor#e567e42be49c",
+    "judge": null
+   }
+  ],
+  "sat/deskwork": [
+   {
+    "lens": "own",
+    "text": "The sales team finally stopped typing up their calls, the one part of the job nobody will miss.",
+    "rests_on": null,
+    "id": "sat/deskwork#f34448d61c18",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Lawyers checked 40% more contracts in 37% less time, which is the productivity claim with both halves measured.",
+    "rests_on": "Lawyers checked 40% more contracts in 37% less time",
+    "id": "sat/deskwork#ac3aed4d1e84",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The charity figure of 44% more raised comes from the firms themselves, so it is a claim waiting for independent evidence.",
+    "rests_on": "charities using Bonterra's AI raised 44% more in their first 30 days (the firms' own figures)",
+    "id": "sat/deskwork#6d805488a3f9",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Attio's sales team accepted 10,000 CRM updates written by its AI: at last, a version of CRM hygiene that is just clicking yes.",
+    "rests_on": "Attio's own sales team accepted 10,000 CRM updates its AI agents wrote",
+    "id": "sat/deskwork#ed1c8766f3e9",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A CRM company's own sales team accepted 10,000 updates its AI agents wrote into the CRM.",
+    "rests_on": "Attio's own sales team accepted 10,000 CRM updates its AI agents wrote",
+    "id": "sat/deskwork#6107f319d0c4",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Lawyers checked 40% more contracts in 37% less time.",
+    "rests_on": "Lawyers checked 40% more contracts in 37% less time",
+    "id": "sat/deskwork#959faecaad62",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The dental receptionist now works nights, never takes a break, and is technically a hologram.",
+    "rests_on": "",
+    "id": "sat/deskwork#4b4f45975adc",
+    "judge": null
+   }
+  ]
+ },
+ "unread": [
+  "judged score: score_judge would pass the budget of $4 ($3.9 spent): no call made",
+  "judged score: score_judge would pass the budget of $4 ($3.9 spent): no call made",
+  "judged score: score_judge would pass the budget of $4 ($3.9 spent): no call made"
+ ],
+ "at": "2026-12-13T05:54:17+00:00"
+}

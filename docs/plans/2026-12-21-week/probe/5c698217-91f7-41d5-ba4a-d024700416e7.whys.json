@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did US employers cite AI for 20,992 announced job cuts in November 2026, up from 1,265 in October?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the AI-cited count jump from 1,265 in October to 20,992 in November?",
+      "answer": "Large employers outside technology, a consumer products maker and an insurer, announced cuts in November that were tied to automation and AI. Before this, AI-cited cuts came mostly from technology companies.",
+      "evidence": [
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Procter & Gamble’s and Allstate’s announcements are both reportedly tied to automation and AI."
+        },
+        {
+          "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+          "domain": "cfodive.com",
+          "date": "2026-12-03",
+          "quote": "Last month, the companies that attributed layoffs to automation and AI were primarily outside of tech"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Challenger's own report hedges the link with the word 'reportedly', and it does not say how many of the 20,992 cuts came from Procter & Gamble or Allstate."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why do those announcements count as AI cuts?",
+      "answer": "Challenger sorts cuts by the reason a company or its executives give in public, including in interviews and earnings calls. If AI is mentioned, the cuts are counted under AI, even when other reasons are also at play.",
+      "evidence": [
+        {
+          "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+          "domain": "cfodive.com",
+          "date": "2026-12-03",
+          "quote": "The firm classifies AI-related job cuts based on public statements by companies and their executives, including in interviews and earnings calls. “There may be other reasons at play, but if it’s mentioned, we count it as AI,” Challenger said."
+        },
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only CFO Dive reports the 'if it's mentioned' rule; Challenger's own report and tables do not state the method. Its reason table also keeps separate rows for 'Technological Update (automation)' and 'Technological Update (possibly AI)', so not every automation mention lands in the AI row."
+      },
+      "mechanism_type": "the rule: a counting rule based on the reason companies give in public",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why can one month swing so far?",
+      "answer": "The report counts announced cuts, not people already laid off, so one company's long plan lands in the month it is announced. Procter & Gamble's plan runs to 2030, and Consumer Products and Insurance both had record or near-record months in November.",
+      "evidence": [
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Procter & Gamble said in November that it plans to reduce its product-supply workforce by 20% to 30% by 2030."
+        },
+        {
+          "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+          "domain": "cfodive.com",
+          "date": "2026-12-03",
+          "quote": "consumer-products maker Procter & Gamble said it plans to reduce its product-supply workforce by 20% to 30% by 2030 as part of an automation effort"
+        },
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Consumer Products companies led all industries in November with 16,807 job cuts, up from 2,304 in November 2025. It is the sector’s highest monthly total since at least 2012."
+        },
+        {
+          "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+          "domain": "challengergray.com",
+          "date": "2026-12-03",
+          "quote": "Insurance companies announced 5,711 job cuts in November, up from 649 in November 2025 and the sector’s highest monthly total on record."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Neither source breaks the 20,992 down by company, so the share that is Procter & Gamble's plan is not shown. Consumer Products and Insurance cuts together (22,518) exceed the AI total, so some of their November cuts were filed under other reasons. The AI count also spiked earlier in 2026: 38,579 in May."
+      },
+      "mechanism_type": "the model: an announcements tally, where a multi-year plan is counted in the month it is announced",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why are these companies naming AI: is AI what is removing the jobs?",
+      "answer": "Nothing read answers this for the November cuts. Challenger says other reasons may be at play. Stanford researchers say some AI-cited cuts look driven by freeing cash for AI spending or undoing pandemic over-hiring, and an OECD survey CFO Dive reports found few employers gave AI a major role.",
+      "evidence": [
+        {
+          "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+          "domain": "cfodive.com",
+          "date": "2026-12-03",
+          "quote": "There may be other reasons at play, but if it’s mentioned, we count it as AI"
+        },
+        {
+          "url": "https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality",
+          "domain": "siepr.stanford.edu",
+          "date": "2026-07",
+          "quote": "While some narrow layoffs may be connected to AI-related automation, others appear driven by a desire to free up cash flow for AI investments or to reduce headcount after pandemic-era over-hiring."
+        },
+        {
+          "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+          "domain": "cfodive.com",
+          "date": "2026-12-03",
+          "quote": "Of those, just nine percent said AI played a major role in the reductions, while 24% said it played a minor role and that other factors were primarily responsible."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "Challenger says these employers are tying AI and automation to long-term plans for how the work gets done: “they are tying AI and automation to long-term plans for how the work gets done”. The OECD study itself could not be read (blocked page), and Procter & Gamble's and Allstate's own statements were not linked as primary records in either source."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The jump is documented as a few big announcements from outside technology, chiefly a consumer products maker and an insurer, that mentioned automation and AI. The count records what companies say when they announce cuts, including plans that run to 2030, and the sources read do not show whether AI is what removes these particular jobs.",
+    "open_question": "When a company names AI in a layoff announcement, how would anyone outside it tell whether the AI is doing the work or just giving the reason?"
+  }
+}

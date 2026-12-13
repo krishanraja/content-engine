@@ -1,0 +1,2281 @@
+When Less Is More: Managing AI Adoption with Adaptive Incentive Design
+
+Skip to main content
+
+ Report GitHub Issue
+ ×
+
+ Title:
+
+Content selection saved. Describe the issue below:
+
+ Description:
+
+ Submit without GitHub
+ Submit in GitHub
+
+ Why HTML?
+
+ Report Issue
+
+ Back to Abstract
+
+ Download PDF
+
+ Contents
+
+ Reading mode
+
+ Colour theme
+
+Abstract
+
+1 Introduction
+
+2 Institutional Background
+
+2.1 Company background
+
+2.2 The AI assistant
+
+2.3 The Initial Usage Mandate and Its Adjustment
+
+The initial mandate.
+
+Employee feedback and policy adjustment.
+
+Branch implementation.
+
+3 Data and Empirical Strategy
+
+3.1 Data
+
+Data sources and sample.
+
+Usage quantity and first use.
+
+Query content and quality.
+
+Employee-month outcomes.
+
+3.2 Empirical strategy
+
+4 Employee Responses to the 200-Query Mandate
+
+4.1 First Use of the AI Assistant
+
+4.2 How Employees Met the 200-Query Requirement
+
+5 Adjusting the AI Usage Target
+
+5.1 Descriptive Patterns of Usage under the Revised Target
+
+5.2 Effects on Quantity and Composition of AI Use
+
+5.3 Effects on Sales Performance
+
+5.4 Heterogeneous Responses to the Target Adjustment
+
+5.5 Robustness
+
+Alternative estimators and timing specifications.
+
+Inference.
+
+Sample composition, measurement, and functional form.
+
+6 Discussion
+
+References
+
+Appendix A: Figures and Tables
+
+B Classification of AI Queries
+
+ License: arXiv.org perpetual non-exclusive license
+
+arXiv:2609.32859v1 [econ.GN] 26 Sep 2026
+
+When Less Is More: Managing AI Adoption with Adaptive Incentive Design
+
+Jie Gong11
+ 1
+
+ Faculty of Business and Economics, The University of Hong Kong; HKU Centre for AI, Management and Organization.
+
+Jiayi Hou11
+ 1
+
+ Faculty of Business and Economics, The University of Hong Kong; HKU Centre for AI, Management and Organization.
+
+Jin Li11
+ 1
+
+ Faculty of Business and Economics, The University of Hong Kong; HKU Centre for AI, Management and Organization.
+
+Fei Pu11
+ 1
+
+ Faculty of Business and Economics, The University of Hong Kong; HKU Centre for AI, Management and Organization.
+
+Xinjue Yao11
+ 1
+
+ Faculty of Business and Economics, The University of Hong Kong; HKU Centre for AI, Management and Organization.
+
+September 25, 2026
+
+Abstract
+
+We study gaming and adaptive incentive design in AI adoption. A large medical-device company required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant. First-time use increased significantly after the mandate, but usage patterns suggested gaming: query counts bunched at the threshold, and 31 percent of queries were repeated or off-task. The firm subsequently revised incentive design and lowered the target to 100. Using staggered implementation across branches, we estimate that the adjustment reduced query volume by 30 percent, with repeated or off-task queries accounting for about 90 percent of the decline. The estimated change in non-repeated, work-related queries was small and statistically insignificant. Among sales employees, monthly sales increased by 7 percent. The findings identify incentive adaptation as a consequential margin of technology adoption: recalibrating usage requirements can reduce gaming and improve employee performance.
+
+Keywords: Generative AI, Technology Adoption, Incentive Design, Goal Setting.
+
+JEL Codes: J23, J3, O33, D23, M52, M15
+
+1 Introduction
+
+Generative AI can raise the productivity of knowledge workers (Noy and Zhang, 2023; Brynjolfsson et al., 2025; Cui et al., 2026; Dell’Acqua et al., 2026). Yet access does not ensure adoption. Workers may prefer established routines, be reluctant to spend time and effort learning a new technology, or fear that demonstrating AI’s capabilities will threaten their job security (Dillon et al., 2025; Hartley et al., 2025; Humlum and Vestergaard, 2025; Li et al., 2025; Bick et al., 2026). Firms therefore increasingly track AI use, incorporate it into performance evaluations, and sometimes impose minimum-use mandates.
+
+A mandate may push workers past initial learning costs, but it also turns AI usage into a performance measure that workers can game. Workers can inflate measured use by repeating prompts, asking trivial questions, or submitting queries unrelated to their jobs, the classic problem of rewarding the measured action while hoping for a different outcome (Kerr, 1975; Holmstrom and Milgrom, 1991). Such behavior has earned the name “tokenmaxxing” in the technology sector (Bousquette, 2026).
+
+How much this distortion matters remains an empirical question. Press accounts document that gaming occurs but cannot reveal how prevalent it is. Limited gaming may be a tolerable cost of overcoming adoption inertia; extensive gaming may impose substantial costs on employees and give firms an inflated picture of AI adoption. Our first question is therefore: how do workers meet an AI-usage target, and how much of measured use appears to reflect gaming?
+
+Because firms do not know ex ante how workers will respond to a given target, managing an AI-usage mandate is a dynamic problem.11
+ 1
+
+ Static models characterize incentive intensity given a specified relationship between measured performance and the principal’s objective (Holmstrom and Milgrom, 1991; Baker, 1992). Dynamic models emphasize both the commitment costs of revision (Laffont and Tirole, 1988) and the opportunity to learn a measure’s susceptibility to gaming and revise it (Courty and Marschke, 2003). If gaming proves substantial, a second question follows: how should a firm respond? We study one adaptive response: retaining the mandate while lowering its intensity after an initial period. Its consequences depend on what the higher target had sustained. If it sustained work-related use that was still taking root, lowering the target may slow further experimentation. If it mainly sustained queries submitted to meet the target, lowering the target may reduce gaming. Adjustment therefore provides a diagnostic of the activity sustained by the stronger pressure. We ask: what disappears when a firm relaxes an initially demanding AI-use target?
+
+Answering these questions requires observing the activities behind usage counts and the variation in mandate intensity. Our setting provides both.
+
+We study a large medical-device company that introduced an internal AI assistant to roughly 5,000 non-production employees. The tool was designed to help employees retrieve and synthesize internal information, including technical documents, customer records, and regulatory material. As voluntary take-up remained low, the firm required employees to submit at least 200 AI queries per month, with monetary penalties for non-compliance. Three months later, following concerns that the requirement was too demanding, management lowered the target to 100 queries. The adjustment was implemented at different times across branches, creating within-firm variation in mandate intensity.
+
+We observe both usage counts and the content of each query, allowing us to distinguish non-repeated, work-related use from repeated or off-task activity (Chatterji et al., 2025; Handa et al., 2025; Counts et al., 2026), a margin that standard measures of technology adoption do not capture (Brynjolfsson and Hitt, 1996; Forman et al., 2005; Bloom et al., 2012; Hosseini Maasoum and Lichtinger, 2025; Schubert, 2025). Moreover, the staggered branch-level rollout of the lower target creates within-firm variation in mandate intensity, which we use to estimate how adjusting the target affects the quantity and composition of AI use.
+
+Our first result is that the initial 200-query mandate had mixed consequences. Before the mandate, only 14.8% of employees had ever submitted a query. The 200-query requirement was followed by a large wave of first-time users: 31.2% of employees used the tool for the first time in April, followed by another 9.1% in May.
+
+At the same time, usage was strongly organized around the requirement. Employees bunch at the threshold: among employees with any usage, 12% submit exactly 200 queries, and 95% submit no more than 220. The content of the queries shows that 31% of the queries are repeated or personal or off-task. Usage is also heavily back-loaded within the month. Query activity is low and stable during the first half of the month, but increases sharply as the deadline approaches. The mandate brought many employees to the tool, but it also generated substantial gaming.
+
+Our second result is that lowering the target reduced usage volume and changed the composition of AI use. Descriptively, when the target falls from 200 to 100, the spike in usage shifts to the new threshold, but the behaviors associated with quota filling become less pronounced. The share of low-quality queries falls from 31% to 18%, and the end-of-month surge attenuates.
+
+Using the staggered branch-level rollout of the lower target, we estimate that reducing the target lowers the monthly query volume by 29 queries, a 30% decline relative to the sample mean. Repeated or off-task queries account for about 90% of the total decline, while the change in the number of non-repeated, work-related queries is small and statistically insignificant. The number of the most work-relevant queries increases and improvements in work relevance are concentrated in the lower part of the distribution. The adjustment therefore removed mainly the queries generated to satisfy the higher target.
+
+Our third result is that this shift in usage composition was accompanied by improved output performance. Among sales employees, the only group for whom we observe individual performance, lowering the target increased monthly sales by 7%. Event-study estimates show flat pre-trends and persistent post-treatment effects. This result rejects the simple view that more AI usage is always better. In this setting, a lower target produced less measured usage, a better composition of use, and higher sales.
+
+The pattern is consistent with a shift away from gaming and toward more valuable use. Under the higher target, employees spend time producing queries to satisfy the quota. When the target is lowered, they cut back disproportionately on repeated or off-task activity. Heterogeneity results point in the same direction. Employees whose prior usage clustered near the 200-query threshold respond most strongly to the lower target. Among employees whose usage was not anchored near 200, total usage changes little: the decline in low-quality queries is offset by an increase in high-quality queries. Even employees who had used the tool before the mandate reduce total and low-quality usage after the adjustment, suggesting that the original target induced gaming even among employees with prior interest in the tool.
+
+These findings show that AI mandates have both benefits and costs. They can initiate experimentation when voluntary take-up is slow, but they can also induce employees to manufacture usage. The managerial problem is therefore not simply whether mandates work or fail; they can do both. Because firms do not know ex ante how workers will respond, the relevant design question is how to learn from early implementation and recalibrate adoption incentives over time.
+
+This study contributes to two strands of the literature. The first is the empirical literature on how workers game performance metrics (Oyer, 1998; Jacob and Levitt, 2003; Courty and Marschke, 2004; Larkin, 2014; Benson, 2015). Prior studies typically detect these responses from patterns in reported outcomes, such as bunching, timing shifts around fiscal deadlines, quota adjustments, or suspicious strings of test answers. We provide direct, input-level evidence on how workers respond to a target-based performance metric. The full text and timestamp of every query allow us to observe how workers meet the target, distinguishing gaming activities from productive, work-related use.
+
+Second, we provide causal evidence on the effects of adjusting a performance metric. Existing work shows why performance measures may need to change over time as their weaknesses become apparent and workers learn how to game them (Courty and Marschke, 2003; Li et al., 2021). Related work on workplace technology adoption views implementation as a process of organizational co-invention rather than a one-time decision (Bresnahan and Yin, 2017). We contribute to these literatures by providing causal evidence on the effects of a particular adjustment: retaining the usage mandate while lowering its intensity after an initial period. Our findings suggest that the relevant design problem is not whether to use a mandate, but how to revise it as the organization learns.
+
+2 Institutional Background
+
+2.1 Company background
+
+We study MedTech Corp, a large medical-device company with operations across China.22
+ 2
+
+ “MedTech Corp” is a pseudonym used to protect the firm’s confidentiality. The firm employs around 9,000 workers and is organized into 46 local branches. These branches are important for our empirical design because implementation of the revised AI mandate later occurred at the branch level. Our main empirical analysis uses 42 branches after excluding four very small branches.
+
+The firm’s workforce consists of frontline production workers and
+non-production employees. Non-production employees include sales, R&D staff, technical support staff, and administrative staff. They regularly use internal product, customer, and regulatory information, making them natural potential users of the firm’s AI assistant.
+
+2.2 The AI assistant
+
+The firm built an internal AI assistant and opened it to all non-production employees on March 1, 2025. The AI assistant is built on DeepSeek large language models and fine-tuned on the firm’s internal knowledge base, including technical documentation, customer records, and regulatory archives. The tool gives employees a single interface for retrieving and synthesizing information that was previously scattered across internal systems.
+
+Employees use the AI assistant through a chat-based interface, submitting natural-language queries and receiving generated responses. This design is particularly useful for tasks that require quick access to firm-specific knowledge.
+
+Two examples illustrate the types of tasks the AI assistant could support. A salesperson preparing for a hospital visit could use the assistant to create an account profile and develop a tailored sales pitch in about 10 minutes, compared with 40–60 minutes using manual search. An R&D engineer could look up a competitor’s product attributes or diagnose abnormal test results without searching through scattered documents.
+
+2.3 The Initial Usage Mandate and Its Adjustment
+
+The initial mandate.
+
+Despite these potential uses, employees did not adopt the tool organically. In the first month after the AI assistant was released, only 14.8% of the employees had submitted at least one query.
+
+In response, the company decided to make usage mandatory. On March 31, 2025, the CEO’s office issued a formal mandate requiring all non-production employees, about 5,000 workers, to submit at least 200 queries per month. Employees who failed to meet this requirement for the first time would receive a formal warning, and those who repeatedly failed to comply would be fined RMB 200. This fine was about 2% of average monthly compensation, or 7% of average monthly performance-based pay.
+
+Employee feedback and policy adjustment.
+
+Three months after the initial mandate, the CEO’s office received feedback about the 200-query requirement. Branches reported that employees considered producing 200 queries per month time-consuming and difficult to complete. Headquarters concluded that the original target was too demanding and decided to reduce its intensity. Headquarters did not review usage or query content before making this decision. In July 2025, the monthly requirement was lowered from 200 to 100.
+
+Branch implementation.
+
+The decision to reduce the target was made at the headquarters, but it was not immediately communicated to employees in every branch. The CEO’s office communicated the change through a memo instead of a formal notice. Some branches interpreted it as a guideline and waited for written instructions or further confirmation, while others treated it as a new binding threshold.
+
+Branches that adopted the change informed employees through internal notices or meetings. Branches that did not adopt the change made no such announcement. The AI interface remained unchanged. It only showed each employee’s cumulative monthly query count without the applicable target.
+
+As a result, local HR teams communicated the adjustment to employees at different times. Nineteen branches switched to the 100-query threshold immediately in July. Other branches switched later, and 15 branches continued enforcing the 200-query requirement through December 2025. Appendix Figure A1 summarizes the rollout.
+
+3 Data and Empirical Strategy
+
+We first describe the query logs, personnel records, and sales data used to measure employee responses. We then explain how the staggered branch-level implementation of the revised target identifies the effects of the policy adjustment.
+
+3.1 Data
+
+Data sources and sample.
+
+The AI platform logs the full text and timestamp of every query each employee submits. We link these logs to personnel records and sales data to build an employee-month panel running from March through December 2025, beginning with the first month in which the tool was available company-wide. Personnel records provide branch assignment, job role, tenure, and demographics.
+
+For the main empirical analysis, we exclude employees at headquarters and in the AI department, restrict the sample to non-production employees, and exclude four very small branches with fewer than 30 non-production employees.33
+ 3
+
+ All remaining branches have at least 80 non-production employees; this restriction removes very small branches whose organizational structure differs from the rest of the branch network; the main findings are robust to including all 46 branches. The baseline sample covers about 5,000 non-production employees across 42 branches, or roughly 44,000 employee-month observations. For a subsample of more than 500 sales employees, we also observe individual-level monthly sales.
+
+Usage quantity and first use.
+
+We construct measures of both usage quantity and usage quality. For quantity, we use the platform’s compliance-counted query measure, which is the same measure employees saw on the interface and the firm used to enforce the mandate. We also construct a measure of first use. An employee records first use in the first month in which they submit at least one compliance-counted query. This measure captures initial experimentation with the tool.
+
+Query content and quality.
+
+For usage quality, we construct two text-based measures. The first is repetition. At the query level, a query is classified as repeated if it exactly duplicates one
+of the employee’s own earlier queries in the same month. This conservative
+measure captures the most direct form of low-effort, box-checking behavior.44
+ 4
+
+ Employees may repeat a query when they try to obtain a better answer. In our setting, however, repetition is concentrated near the monthly deadline and falls when the target is lowered, even though the underlying AI tool does not change.
+
+The second measure captures whether a query is related to work. Following
+Chatterji et al. (2025), we use an LLM-based classifier to assign each query
+to one of three work-relevance categories: clearly work-related, generic or weakly work-related, or personal or off-task. Clearly work-related queries are directly connected to the employee’s responsibilities or the firm’s operations. Generic or weakly work-related queries may support work but are not specific to the employee’s role, task, or organizational context. Personal or off-task queries are unlikely to support work. The classifier uses the query text and job-context information, including the employee’s position, branch, department, and the firm’s line of business, but not treatment status, query date, or performance outcomes.
+
+We validate the classification against human labels and through
+an alternative embedding-based measure. Agreement between the model and the human-majority label is high.55
+ 5
+
+ In a validation sample of 1,000 randomly selected queries, three human annotators classify each query into the same three work-relevance
+categories. Cohen’s between the model and the human-majority label is 0.815. We also construct an embedding-based
+work-relevance index that compares each query with both the firm’s business
+context and the employee’s role context. The results are similar to those using the main classification. Appendix B reports the full taxonomy, classifier prompt, additional agreement measures, examples, and the embedding-based construction.
+
+We combine repetition and work relevance to construct the main query-quality outcomes. A query is classified as
+high quality if it is not repeated and is either clearly work-related or generic or weakly work-related. A query is classified as
+low quality if it is repeated or personal/off-task.66
+ 6
+
+ Generic or weakly work-related queries account for about 3% of all queries, and the results are similar under a more conservative definition that also classifies them as low quality.
+
+Employee-month outcomes.
+
+We aggregate these query-level classifications to the employee-month level. The main count outcomes include the total number of queries, the number of
+repeated or off-task queries and the number of non-repeated, work-related queries. These
+outcomes are defined for all employee-months; employees who submit no queries
+in a month receive zeros for each count outcome. Keeping
+inactive employees in the sample allows us to decompose changes in total
+usage without conditioning on continued use.
+
+We also construct composition outcomes among active users, including the share of repeated or off-task queries and average work relevance score. In supporting analyses, we also use a finer 1–10 work-relevance score, a 0–1 prompt-clarity score, and query-intent categories that distinguish Asking, Doing, and Expressing. These outcomes are defined only for employee-months with at least one
+query. Appendix B reports their anchors, examples, and validation. In robustness checks, we verify that the results are not driven by changes
+in the composition of active users.
+
+3.2 Empirical strategy
+
+Our analysis proceeds in three steps. We first document whether previously inactive employees began to use the AI assistant after the 200-query mandate. We then describe employee behavior under the 200-query target, focusing on the quantity, content, and timing of their queries. Because the 200-query mandate was implemented company-wide, we treat
+the first two steps as descriptive. Finally, we use the staggered rollout of the lower target across branches to causally estimate the effects of reducing the target from 200 to 100 queries.
+
+The key source of identification is the variation in when each branch implemented the lower target. The firm-level decision to reduce the target from 200 to 100 was common to all branches and is not the variation we exploit. Because implementation was delegated to local HR teams, branches switched to the adjusted regime at different times. This branch-level timing variation forms the basis for our difference-in-differences design.
+
+Intuitively, the design compares employees in branches that have already switched to the 100-query regime with employees in branches that are still operating under the 200-query target in the same month. The comparison group consists of both later-switching and never-switching branches.
+
+The query logs provide a useful check that this branch-level treatment variable
+captures the target employees faced in practice. Appendix
+Figure A2 plots, for each branch-month, the share of
+active employees whose monthly query counts fall near the 200- and 100-query
+thresholds. The figure shows that bunching remains centered near 200 until a
+branch switches and then shifts toward 100.
+This pattern confirms that the revised target was enforced through branch-level communication and implementation.
+
+We estimate the following specification:
+
+(1)
+
+where is an outcome for employee in branch in month . if branch operates under the 100-query target in month , and zero otherwise. are employee fixed effects and absorb stable differences across workers, such as job role or baseline propensity to use AI. are month fixed effects and absorb firm-wide shocks, such as common changes in demand, AI awareness, or seasonality. The coefficient captures the average effect of a branch switching to the lower target on AI usage and, in the sales subsample, employee sales performance.
+
+We also estimate an event-study specification by replacing with indicators for event time relative to the month in which branch first implemented the 100-query target, omitting the month before implementation. The event-study estimates serve two purposes. First, they show how quickly employees adjusted their usage behavior after the lower target was implemented. Second, they allow us to examine whether switching and comparison branches followed similar trends before the policy adjustment.
+
+The identifying assumption is that, absent the local switch to the 100-query regime, employees in switching branches would have followed similar trends in AI usage and performance as those in branches that had not yet switched or never switched. The relevant concern is that branches switching at different times may have followed different underlying trajectories.
+
+We assess this concern in three ways. First, branches that ever switched and branches that remained under the 200-query target are similar in employee characteristics and baseline AI usage (Appendix Table A1). Second, baseline branch characteristics and AI usage do not individually or jointly predict the timing of lower-target implementation (Appendix Table A2).77
+ 7
+
+ A joint F-test of baseline differences between switching and never-switching branches yields . A joint Wald test in the implementation-timing model yields . Third, the event-study estimates show no systematic differential pre-trends across the main outcomes.
+
+A related concern is spillovers across branches. If employees in not-yet-treated branches learned about the lower target from already-treated branches, they might adjust their behavior before their own branch formally switched. Two facts suggest that this concern is limited. First, branches are geographically dispersed and HR enforcement is branch-specific. Second, Appendix Figure A2 shows that many employees in late- and never-switching branches continue to submit about 200 queries per month (near the old threshold) after other branches had switched, indicating that they still viewed the 200-query target as binding until their own branch adopted the lower target.
+
+Because treatment timing is staggered, standard two-way fixed effects estimates may be sensitive to treatment-effect heterogeneity across cohorts. We therefore verify robustness using the interaction-weighted estimator of Sun and Abraham (2021), which avoids using already-treated cohorts as controls for later-treated cohorts. These estimates are reported in Section 5.5.
+
+For the usage outcomes, we cluster standard errors at the branch level across the 42-branch sample. Sales performance is observed for employees in eight branches. We also cluster standard errors at the branch level in the baseline sales specification. Section 5.5 reports wild-cluster-bootstrap inference, leave-one-sales-branch-out estimates, and additional checks addressing the implementation month, employee turnover, alternative measures of work relevance, and count-data functional form.
+
+4 Employee Responses to the 200-Query Mandate
+
+This section documents employee responses to the firm’s initial 200-query mandate. We examine two margins. The first is whether previously inactive employees began to use the AI assistant after usage became mandatory. This captures first use and initial experimentation with the tool. The second is how employees met the requirement, as reflected in the quantity, content, and timing of their queries. Because the initial mandate applied to all branches, the evidence in this section is descriptive.
+
+4.1 First Use of the AI Assistant
+
+We first examine whether the mandate brought previously inactive employees to the tool.
+Figure 1 plots the cumulative share of employees who had submitted at least one query by the end of each week. The AI assistant was opened company-wide on March 1, 2025, but voluntary use was limited. By the end of March, only 14.8% of employees had submitted at least one query.
+
+First use increased sharply after the 200-query mandate began on March 31. By the end of April, the cumulative share of employees who had used the assistant reached 46%. By the end of June, before the rollout of the lower target, it reached 59.1%.
+We interpret first use as initial experimentation with the tool, not necessarily integration into regular work.
+
+This pattern shows that the mandate overcame substantial adoption
+inertia. Making the tool available did not generate broad experimentation on its own. Once usage became a formal requirement, however, a large share of previously inactive employees started using the tool for the first time.
+
+This extensive-margin success raises the natural question: how did employees meet the target? Do they integrate the tool into their daily work, or do they generate usage just to satisfy the metric? We next examine employee-level usage patterns.
+
+Figure 1: Cumulative Share of Employees Who Used the AI Assistant
+
+Notes: This figure plots the cumulative share of employees who had submitted at least one AI query by the end of each week, from March through December 2025. Data labels report end-of-month values on the weekly series. The AI assistant was opened company-wide on March 1, 2025. The first dashed vertical line marks the beginning of the 200-query mandate, which started on March 31 and made April the first full compliance month. The second dashed vertical line marks the beginning of the 100-query target rollout in July. The sample includes non-production employees covered by the mandate and excludes headquarters, the AI department, and frontline production workers.
+
+4.2 How Employees Met the 200-Query Requirement
+
+We examine usage under the 200-query target along three dimensions: the distribution of monthly query counts, the content of the queries, and the timing of usage within the month.
+
+Figure 2(a) plots the distribution of monthly query counts. The distribution has a sharp spike at 200 queries. Among active employee-month observations, 12% record exactly 200 queries, and 95% submit no more than 220. Thus, very few employees continue substantially beyond the required level. This concentration near the threshold is difficult to reconcile with organic work use. If employees were using the tool only when it was useful for their tasks, there is no reason for monthly query counts to bunch exactly at the threshold. The spike instead suggests that many employees treated 200 as the relevant target: they submitted enough queries to satisfy the requirement, but had little incentive to continue once the requirement was met.88
+ 8
+
+ Bunching at policy thresholds is well documented as a behavioral response to incentives; see, for example, Saez (2010) and Kleven (2016).
+
+(a) Distribution of Number of Queries
+
+(b) Share of Monthly Queries by Workday
+
+Figure 2: Distribution of Query Counts and Timing within the Month (Target = 200)
+
+Notes: This figure shows AI query usage under a target of 200 queries. Panel (a) plots the distribution of query counts. Dots plot the frequency of employee-month observations in 10-query bins, where the x-axis label denotes the lower bound of the bin. For example, the dot at 200 corresponds to employee-month observations with 200–209 monthly queries. Panel (b) plots the within-month distribution of query usage across workdays. The y-axis shows the share of queries, and the x-axis shows workdays. The sample excludes weekends and public holidays. Panel (b) is restricted to the first 19 workdays, as May 2025 had only 19 workdays in total. All analyses exclude headquarters, the AI department, and frontline production workers.
+
+The query text provides a second opportunity to assess how employees interact with the tool to meet the requirement. We classify a query as low quality if it repeats an earlier query by the same employee in the same month or is classified as personal or off-task. Under the 200-query target, 31% of queries fall into this category. Thus, roughly one in three counted interactions appears unlikely to reflect substantive work use.
+
+The timing of usage provides further evidence. Figure 2(b) plots the share of monthly queries submitted on each workday. Activity is low and relatively flat during the first half of the month, with each workday accounting for about 3% of monthly queries. In the second half of the month, usage rises sharply. During the final workdays of the month, each workday accounts for 7–8% of the month’s queries. This pattern suggests that many employees rushed to meet the target near the deadline rather than using the assistant steadily as part of their daily workflow.
+
+Taken together, the initial mandate had mixed consequences. First use increased sharply after the mandate, consistent with the policy bringing previously inactive employees to the tool and encouraging experimentation. At the same time, the quantity, content, and timing of use were strongly organized around the monthly requirement. The policy increased measured AI use, but it also generated substantial gaming behavior. This mixed result provides the context for the firm’s subsequent adjustment.
+
+5 Adjusting the AI Usage Target
+
+We now examine the firm’s adjustment of the mandate. After employees reported that the 200-query requirement imposed a substantial time burden, headquarters did not abandon the mandate. Instead, it reduced the monthly target to 100. Because branches implemented the revised policy at different times, this staggered implementation allows us to estimate the effects of this adjustment. We first compare behavior under the two targets descriptively and then estimate the causal effects of the adjustment on usage quantity, usage composition, and sales performance.
+
+5.1 Descriptive Patterns of Usage under the Revised Target
+
+We first compare the distribution of monthly query counts, query content, and timing within the month across the two target regimes.99
+ 9
+
+ Appendix Figure A5 shows a short-run increase in first use around branch implementation of the lower target. This pattern suggests that the adjustment did not discourage experimentation and may have brought some non-users to the tool.
+
+Figure 3(a) shows that the distribution of monthly query counts continues to have a sharp spike, but the spike shifts from 200 to 100, the new threshold. The share hitting the exact threshold is similar across the two regimes: among employees with positive usage, 11% submit exactly 100 queries under the revised target, compared with 12% who submit exactly 200 under the initial target. At the same time, more employees continue beyond the target: 25% submit more than 110 queries, compared with 5% who submit more than 220 under the 200-query target. The revised target therefore remained salient but was less binding for a larger share of active users.1010
+ 10
+
+ A smaller bump remains near 200, possibly reflecting persistence of the old benchmark.
+
+The content of usage also improves. Employees still submit repeated or personal/off-task queries, but their share falls from 31% under the 200-query target to 18% under the 100-query target. This decline is consistent with less quota-filling activity under the lower target.
+
+The end-of-month surge also attenuates. Figure 3(b) shows that usage still increases towards the end of the month, but the gap between early-month and late-month usage narrows, suggesting that with fewer queries required, employees do less last-minute catch-up before the deadline.
+
+(a) Distribution of Number of Queries
+
+(b) Share of Monthly Queries by Workday
+
+Figure 3: Distribution of Query Counts and Timing within the Month (Target = 100)
+
+Notes: This figure shows AI query usage under a target of 100 queries. Panel (a) plots the distribution of query counts. Dots plot the frequency of employee-month observations in 10-query bins, where the x-axis label denotes the lower bound of the bin. For example, the dot at 100 corresponds to employee-month observations with 100–109 monthly queries. Panel (b) plots the within-month distribution of query usage across workdays. The light blue dashed line corresponds to a 200-query target, and the red line to a 100-query target. The y-axis shows the share of queries, and the x-axis shows workdays. The sample excludes weekends and October because of the extended holiday. Panel (b) is restricted to the first 19 workdays for comparison with the 200-query target. All analyses exclude headquarters, the AI department, and frontline production workers.
+
+These comparisons show that employees continued to treat the
+target as a threshold, but behaviors most suggestive of quota filling were less pronounced under the adjusted target. Measured usage is lower, but the share of non-repeated, work-related queries is higher. We next use the staggered branch-level implementation to estimate which marginal uses disappeared.
+
+5.2 Effects on Quantity and Composition of AI Use
+
+We now use the staggered branch-level rollout of the reduced target to estimate these effects more formally. We focus on three variables related to usage: total monthly number of queries, number of low-quality (repeated or off-task) queries, and number of high-quality (non-repeated and work-related) queries. We also examine the effects on employee performance among sales personnel. Table 1 reports the pooled
+difference-in-differences estimates.
+
+Table 1: Difference-in-Differences Estimates of AI Usage Quantity, Quality, and Performance
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+43,678
+
+43,678
+
+43,678
+
+6,064
+
+• 
+
+Notes: This table reports the estimated effects of the AI usage target adjustment on employees’ query behavior and sales performance using employee-month panel data. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. All specifications are estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+We find that lowering the target reduces measured AI use. Monthly
+query volume falls by 28.69 queries per employee-month, a 30% decline relative
+to the sample mean (Table 1, column (1)). By itself,
+this reduction could be good or bad. It would be costly if employees were cutting
+productive uses of the tool. It would be beneficial if the dropped queries were
+mainly queries generated to meet the original requirement.
+
+Estimates by query type show that the decline is concentrated almost entirely in repeated or off-task use. These queries fall by 25.97 per employee-month, accounting for about 90% of the total reduction. Non-repeated, work-related queries fall by only 2.72; the point estimate is much smaller and statistically insignificant.
+
+(a) Monthly Number of Queries
+
+Effect on Monthly Number ofRepeated or Off-Task Queries
+
+(b) Monthly Number of Repeated or
+
+Off-Task Queries
+
+Effect on Monthly Number ofNon-Repeated Work-Related Queries
+
+(c) Monthly Number of Non-Repeated
+
+Work-Related Queries
+
+(d) Log Monthly Sales
+
+Figure 4: Event-Study Estimates of AI Usage Quantity, Quality, and Performance
+
+Notes: This figure plots the dynamic effects of lowering the monthly query target, estimated using employee-month panel data from the event-study specification described in Section 3.2. The horizontal axis indexes event time in months relative to the policy implementation, with (the month prior to the adjustment) as the omitted reference period. Panel (a) plots the effect on the total number of AI queries submitted by an employee in a given month. Panel (b) plots the effect on the monthly number of queries that are repeated or classified as personal or off-task. Panel (c) plots the effect on the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. Panel (d) plots the effect on the logarithm of individual monthly sales. All specifications are estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors are clustered at the branch level. Markers denote the estimated coefficients and vertical bars denote 95% confidence intervals.
+
+The event-study estimates in Figure 4 show the same
+pattern dynamically. Total query volume and low-quality (repeated or off-task) query counts fall
+immediately after a branch switches to the lower target and remain lower
+throughout the post-treatment period. By contrast, the coefficients for high-quality (non-repeated and work-related) query counts remain close to zero after the switch. The pre-treatment coefficients are small
+across the main usage outcomes, which is consistent with treated and not-yet-treated branches following similar trends before implementation.
+
+The broad high- versus low-quality decomposition may mask changes within the work-related category. We therefore examine effects across the finer work-relevance distribution. Appendix Figure A3, Panel (a), holds the pre-treatment relevance cutoffs fixed and estimates the effect of lowering the target on the monthly number of queries in each quintile. Query counts decline in each of the bottom four quintiles, with larger reductions toward the bottom, but increase in the top quintile. Consistent with this shift, the number of non-repeated queries receiving the maximum score on the 1–10 work-relevance scale increases by 11.5 per employee-month (Appendix Table A3, column (1)). Panel (b) examines a different margin: how the work-relevance score changes at different quantiles of the distribution. The improvement is concentrated in the lower tail. Work relevance increases substantially at the 10th and 25th percentiles and more modestly around the median, while the upper tail changes little. The two exercises show that lowering the target removes disproportionately more interactions from the bottom of the work-relevance distribution, improves the relevance of the remaining lower-tail queries, and increases the number of queries at the top.1111
+ 11
+
+ Additional analyses show that prompts become more clearly specified after the target is lowered and that query intent shifts away from Asking and Expressing and toward Doing. Results are reported in Appendix Table A3 and Appendix Figure A4.
+
+Taken together, lowering the target reduced measured AI use, but the reduction was primarily compositional. Repeated or off-task queries accounted for about 90% of the decline in usage. Non-repeated, work-related queries did not show a comparable decline, while the most task-specific queries increased. The adjustment therefore removed mainly the queries most likely to have been generated to satisfy the initial requirement. We next examine whether this shift in AI use was accompanied by changes in sales performance.
+
+5.3 Effects on Sales Performance
+
+We then examine the effect on employee performance. We observe individual output only for sales employees. In this subsample, lowering the target is
+associated with a 7% increase in monthly sales
+(Table 1, column (4)). The event-study estimates show
+no visible pre-trend and indicate that sales rise after the policy change
+(Figure 4, panel (d)). Because the sales sample spans eight branches, Section 5.5 reports wild-bootstrap inference and leave-one-branch-out estimates.1212
+ 12
+
+ The corresponding AI-usage
+estimates in the sales subsample show the same pattern as in the full sample:
+the decline is concentrated in low-quality queries, with no statistically
+significant decline in high-quality queries
+(Appendix Table A5).
+
+We interpret the sales estimate as the reduced-form effect of the target
+adjustment. The lower target may improve sales through several related channels:
+employees may spend less time filling the quota, they may shift remaining AI use
+toward more work-related tasks, or they may do less end-of-month catch-up that
+crowds out regular sales work. The current data do not allow us to separate
+these channels. However, the query decomposition is consistent with this
+mechanism. In Appendix Table A4, low-quality query
+use is negatively associated with sales, while high-quality query use is
+positively associated with sales, controlling for individual and month fixed
+effects. These correlations are consistent with the
+view that sales gains come with a shift away from low-value, target-driven usage.
+
+The sales result shows that lower measured AI use was accompanied by higher performance. Together with the usage decomposition, this pattern suggests that the adjustment reduced the compliance burden without undermining productive use.
+
+5.4 Heterogeneous Responses to the Target Adjustment
+
+We next examine which employees were most affected by the firm’s adjustment of the mandate. We estimate heterogeneous effects by interacting in equation (1) with employee characteristics measured before the target adjustment. Appendix
+Table A6 reports the results by prior usage, managerial status, work experience, and gender.
+
+Panel A shows that the largest responses come from employees whose usage was previously anchored near the 200-query threshold. These employees reduced both the number of repeated or off-task queries and the number of non-repeated, work-related queries, and their monthly usage volume was more likely to cluster near the new threshold (Appendix Figure A6). By contrast, among employees whose prior use was not anchored near 200, total usage changed little; the adjustment mainly improved composition, as repeated or off-task use fell while non-repeated, work-related use rose, leaving total use almost unchanged.
+
+Employees who had voluntarily tried the tool before the mandate also reduced total and repeated or off-task use after the target was lowered (Panel B). Thus, the original requirement appears to have been demanding even for employees with demonstrated prior interest in AI.
+
+Differences by managerial status, experience, and gender are more modest. Managers show a larger reduction in total query volume and low-quality query counts, while differences by work experience and gender are small (Appendix Table A6).
+
+5.5 Robustness
+
+We report two sets of robustness checks. The first set addresses the research
+design and inference.
+
+Alternative estimators and timing specifications.
+
+Because treatment timing is staggered, standard two-way
+fixed effects estimates can be biased when treatment effects vary across cohorts
+or over event time. We therefore re-estimate the main specification using the
+interaction-weighted estimator of Sun and Abraham (2021). The estimates are
+similar to the baseline results (Appendix Figure A7 and
+Appendix Table A7), suggesting that the findings are
+not driven by treatment-effect heterogeneity under staggered adoption.
+
+We next check whether the estimates are sensitive to treatment of the implementation month or to differential branch trends. Dropping the month in which a branch switches
+targets leaves the estimates stable, suggesting that short-run implementation
+disruptions do not drive the results (Appendix
+Table A9). Adding
+branch-specific linear time trends gives similar estimates for total queries,
+low-quality queries, and sales (Appendix Table A10).1313
+ 13
+
+ The high-quality-query estimate becomes more negative and marginally significant. However, the main decomposition remains: most of the decline in total query volume is still accounted for by the decline in low-quality queries.
+
+To assess whether the
+results could arise from chance features of the rollout, we conduct a placebo test using 1,000 permutations of the observed lower-target implementation timing across branches. The resulting placebo estimates are centered around
+zero, while the actual estimates for total queries, low-quality queries, and sales lie
+far in the tails of the placebo distributions (Appendix
+Figure A8).1414
+ 14
+
+ We do not report the corresponding
+placebo test for high-quality query counts because the
+corresponding baseline estimate is small and statistically insignificant.
+
+Inference.
+
+We also examine inference with a limited number of branch-level clusters. Wild
+cluster bootstrap inference gives similar conclusions: the effects on total
+queries, low-quality queries, and sales remain statistically significant, while
+the effect on high-quality queries remains small and insignificant (Appendix
+Table A12). Because sales are observed
+for employees in eight branches, we also re-estimate the sales specification
+after dropping one sales branch at a time. The leave-one-branch-out estimates
+are close to the baseline estimate, suggesting that the performance result is not
+driven by any particular branch (Appendix
+Figure A9).
+
+The second set of checks addresses sample composition, measurement, and functional
+form.
+
+Sample composition, measurement, and functional form.
+
+Restricting the sample to employees who remain with the firm throughout
+the sample period yields nearly unchanged estimates (Appendix
+Table A8). The results are also similar
+when we use the embedding-based work-relevance index rather than the LLM-based
+classification. Under this alternative measure, lowering the target increases
+measured work relevance (Appendix
+Figure A10 and Appendix
+Table A13). Finally, because query counts are
+nonnegative and include many zeros, we re-estimate the quantity effects using a
+Poisson model. The estimates are consistent with the baseline count results
+(Appendix Table A11).
+
+Across these robustness checks, we show that lowering the target consistently reduces total query volume, with the decline concentrated in repeated or off-task use. The estimate for work-related use remains substantially smaller than the decline in repeated or off-task queries. The positive sales estimate is also robust to wild-bootstrap inference and leave-one-branch-out estimation.
+
+6 Discussion
+
+This paper studies AI adoption as an incentive-design problem. Firms want employees to experiment with AI, but voluntary take-up is often slow. Rewarding productive use directly is difficult because the returns to individual uses are hard to observe. Firms may therefore rely on a readily measured input, such as the number of interactions with the tool. The challenge is that firms do not know ex ante how employees will respond to a given target. In our setting, the initial 200-query mandate was followed by a sharp increase in first use. At the same time, usage showed substantial gaming. This is consistent with the goal-setting literature that goals can direct effort, but overly narrow or demanding goals can distort behavior (Locke and Latham, 2002; Schweitzer et al., 2004; Ordóñez et al., 2009).
+
+The policy question is what firms should do once the effects of an initial policy become visible. One possible response to gaming is to eliminate the target. Our setting illustrates another: retain the mandate but reduce its intensity. Our results show that when the firm lowered the target to 100, monthly usage fell, but about 90% of the decline came from repeated or off-task queries. Work-related use did not show a comparable decline, and sales increased among the employees for whom we observe individual output.
+
+More broadly, the findings show why adoption incentives may need to be revised over time. The initial policy can generate useful information about how employees respond. In our setting, employee feedback revealed that the initial mandate imposed a substantial burden. Initial implementation therefore changed the value of the firm’s subsequent policy choices. An adjustment does not necessarily mean that the initial policy failed. It can be part of the process through which an organization learns how to manage a new technology.
+
+For firms considering incentives for AI adoption, the lesson is not that lower targets are always better. A target that is too low may fail to push employees past the initial costs of experimentation, while a target that is too high may induce them to just meet the requirement without productive engagement. Firms can monitor not only aggregate usage but also its content, and revise the policy as they learn how employees respond.
+
+This study has several limitations. First, because the initial 200-query target was introduced to all branches at the same time, we cannot causally identify the effect of introducing the mandate. Our evidence concerns the effect of lowering an existing target. The results do not determine the optimal target level or the optimal sequence of targets.
+
+Second, we observe employees’ queries to the AI assistant, but we do not observe the entire work process. Specifically, we do not know whether employees use the AI responses or how those responses affect task-level output. Future work could better link AI usage to downstream decisions and task outcomes.
+
+Third, the performance results pertain only to sales personnel. Although sales provides a straightforward individual-level performance measure and is important to the firm’s actual business operations, AI may also affect other functions and business processes within the firm. For instance, in R&D, technical support, and administrative units, the relevant performance outcomes may include faster project cycles, fewer errors, better documentation, or smoother internal coordination. Future work that measures these outcomes would be helpful for examining the broader effects of AI usage in organizations.
+
+References
+
+Baker (1992)
+
+Baker, George, “Incentive Contracts and Performance Measurement,” Journal of Political Economy, 1992, 100 (3), 598–614.
+
+Benson (2015)
+
+Benson, Alan, “Do Agents Game Their Agents’ Behavior? Evidence from Sales Managers,” Journal of Labor Economics, 2015, 33 (4), 863–890.
+
+Bick et al. (2026)
+
+Bick, Alexander, Adam Blandin, and David J. Deming, “The Rapid Adoption of Generative AI,” Management Science, 2026.
+
+Articles in Advance.
+
+Bloom et al. (2012)
+
+Bloom, Nicholas, Raffaella Sadun, and John Van Reenen, “Americans Do IT Better: US Multinationals and the Productivity Miracle,” American Economic Review, 2012, 102 (1), 167–201.
+
+Bousquette (2026)
+
+Bousquette, Isabelle, “Why Some Companies Say AI ‘Tokenmaxxing’ Is Key to Survival,” The Wall Street Journal, April 2026.
+
+Bresnahan and Yin (2017)
+
+Bresnahan, Timothy and Pai-Ling Yin, “Adoption of New Information and Communications Technologies in the Workplace Today,” Innovation Policy and the Economy, 2017, 17 (1), 95–124.
+
+Brynjolfsson and Hitt (1996)
+
+Brynjolfsson, Erik and Lorin M. Hitt, “Paradox Lost? Firm-Level Evidence on the Returns to Information Systems Spending,” Management Science, 1996, 42 (4), 541–558.
+
+Brynjolfsson et al. (2025)
+
+  , Danielle Li, and Lindsey Raymond, “Generative AI at Work,” The Quarterly Journal of Economics, 2025, 140 (2), 889–942.
+
+Chatterji et al. (2025)
+
+Chatterji, Aaron, Thomas Cunningham, David J. Deming, Zoe Hitzig, Christopher Ong, Carl Yan Shan, and Kevin Wadman, “How People Use ChatGPT,” NBER Working Paper, 2025, (34255).
+
+Cohen (1960)
+
+Cohen, Jacob, “A Coefficient of Agreement for Nominal Scales,” Educational and Psychological Measurement, 1960, 20 (1), 37–46.
+
+Counts et al. (2026)
+
+Counts, Scott, Yan Chen, Jing Dong, Himanshu Sharma, Andrey Zaikin, Rui Hu, Alperen Kok, Gorkem Ozer Yilmaz, Siddharth Suri, Kiran Tomlinson, Sonia Jaffe, and Will Wang, “AI in the Enterprise: How People Use M365 Copilot Chat,” arXiv Preprint arXiv:2605.23958, 2026.
+
+Courty and Marschke (2003)
+
+Courty, Pascal and Gerald Marschke, “Dynamics of Performance-Measurement Systems,” Oxford Review of Economic Policy, 2003, 19 (2), 268–284.
+
+Courty and Marschke (2004)
+
+   and   , “An Empirical Investigation of Gaming Responses to Explicit Performance Incentives,” Journal of Labor Economics, 2004, 22 (1), 23–56.
+
+Cui et al. (2026)
+
+Cui, Kevin Zheyuan, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz, “The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,” Management Science, 2026.
+
+Articles in Advance.
+
+Dell’Acqua et al. (2026)
+
+Dell’Acqua, Fabrizio, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, “Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality,” Organization Science, 2026, 37 (2), 403–423.
+
+Dillon et al. (2025)
+
+Dillon, Eleanor W., Sonia Jaffe, Nicole Immorlica, and Christopher T. Stanton, “Shifting Work Patterns with Generative AI,” NBER Working Paper, 2025, (33795).
+
+Fleiss (1971)
+
+Fleiss, Joseph L., “Measuring Nominal Scale Agreement Among Many Raters,” Psychological Bulletin, 1971, 76 (5), 378–382.
+
+Forman et al. (2005)
+
+Forman, Chris, Avi Goldfarb, and Shane Greenstein, “How Did Location Affect Adoption of the Commercial Internet? Global Village vs. Urban Leadership,” Journal of Urban Economics, 2005, 58 (3), 389–420.
+
+Handa et al. (2025)
+
+Handa, Kunal, Alex Tamkin, Miles McCain, Saffron Huang, Esin Durmus, Sarah Heck, Jared Mueller, Jerry Hong, Stuart Ritchie, Tim Belonax, Kevin K. Troy, Dario Amodei, Jared Kaplan, Jack Clark, and Deep Ganguli, “Which Economic Tasks Are Performed with AI? Evidence from Millions of Claude Conversations,” arXiv Preprint arXiv:2503.04761, 2025.
+
+Hartley et al. (2025)
+
+Hartley, Jonathan S., Filip Jolevski, Vitor Melo, and Brendan Moore, “The Labor Market Effects of Generative Artificial Intelligence,” SSRN Working Paper, 2025, (5136877).
+
+Revised January 2026.
+
+Holmstrom and Milgrom (1991)
+
+Holmstrom, Bengt and Paul Milgrom, “Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design,” Journal of Law, Economics, and Organization, 1991, 7 (Special Issue), 24–52.
+
+Hosseini Maasoum and Lichtinger (2025)
+
+Hosseini Maasoum, Seyed Mahdi and Guy Lichtinger, “Generative AI as Seniority-Biased Technological Change: Evidence from U.S. Résumé and Job Posting Data,” SSRN Working Paper, 2025, (5425555).
+
+Revised November 2025.
+
+Humlum and Vestergaard (2025)
+
+Humlum, Anders and Emilie Vestergaard, “The Unequal Adoption of ChatGPT Exacerbates Existing Inequalities among Workers,” Proceedings of the National Academy of Sciences, 2025, 122 (1), e2414972121.
+
+Jacob and Levitt (2003)
+
+Jacob, Brian A. and Steven D. Levitt, “Rotten Apples: An Investigation of the Prevalence and Predictors of Teacher Cheating,” The Quarterly Journal of Economics, 2003, 118 (3), 843–877.
+
+Kerr (1975)
+
+Kerr, Steven, “On the Folly of Rewarding A, while Hoping for B,” Academy of Management Journal, 1975, 18 (4), 769–783.
+
+Kleven (2016)
+
+Kleven, Henrik Jacobsen, “Bunching,” Annual Review of Economics, 2016, 8 (1), 435–464.
+
+Laffont and Tirole (1988)
+
+Laffont, Jean-Jacques and Jean Tirole, “The Dynamics of Incentive Contracts,” Econometrica, 1988, 56 (5), 1153–1175.
+
+Landis and Koch (1977)
+
+Landis, J. Richard and Gary G. Koch, “The Measurement of Observer Agreement for Categorical Data,” Biometrics, 1977, 33 (1), 159–174.
+
+Larkin (2014)
+
+Larkin, Ian, “The Cost of High-Powered Incentives: Employee Gaming in Enterprise Software Sales,” Journal of Labor Economics, 2014, 32 (2), 199–227.
+
+Li et al. (2021)
+
+Li, Jin, Arijit Mukherjee, and Luis Vasconcelos, “Learning to Game the System,” The Review of Economic Studies, 2021, 88 (4), 2014–2041.
+
+Li et al. (2025)
+
+  , Feng Zhu, and Pascal Hua, “Overcoming the Organizational Barriers to AI Adoption,” Harvard Business Review, November 2025.
+
+Locke and Latham (2002)
+
+Locke, Edwin A and Gary P Latham, “Building a Practically Useful Theory of Goal Setting and Task Motivation: A 35-year Odyssey,” American Psychologist, 2002, 57 (9), 705–717.
+
+Noy and Zhang (2023)
+
+Noy, Shakked and Whitney Zhang, “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence,” Science, 2023, 381 (6654), 187–192.
+
+Ordóñez et al. (2009)
+
+Ordóñez, Lisa D, Maurice E Schweitzer, Adam D Galinsky, and Max H Bazerman, “Goals Gone Wild: The Systematic Side Effects of Overprescribing Goal Setting,” Academy of Management Perspectives, 2009, 23 (1), 6–16.
+
+Oyer (1998)
+
+Oyer, Paul, “Fiscal Year Ends and Nonlinear Incentive Contracts: The Effect on Business Seasonality,” The Quarterly Journal of Economics, 1998, 113 (1), 149–185.
+
+Saez (2010)
+
+Saez, Emmanuel, “Do Taxpayers Bunch at Kink Points?,” American Economic Journal: Economic Policy, 2010, 2 (3), 180–212.
+
+Schubert (2025)
+
+Schubert, Gregor, “Organizational Technology Ladders: Remote Work and Generative AI Adoption,” SSRN Working Paper, 2025, (5094265).
+
+Revised January 2026.
+
+Schweitzer et al. (2004)
+
+Schweitzer, Maurice E, Lisa Ordóñez, and Bambi Douma, “Goal Setting as a Motivator of Unethical Behavior,” Academy of Management Journal, 2004, 47 (3), 422–432.
+
+Sun and Abraham (2021)
+
+Sun, Liyang and Sarah Abraham, “Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects,” Journal of Econometrics, 2021, 225 (2), 175–199.
+
+Appendix A: Figures and Tables
+
+Figure A1: Policy Timeline and Staggered Branch Implementation
+
+200-query mandate begins
+Mar 312025
+
+Target lowered
+
+JulAugSepOctNovDecBranch implementation1923021
+
+15 branches remain under the 200-query target through December 2025 (untreated)
+
+Notes: The figure summarizes the rollout of the mandatory AI-usage policy. The 200-query mandate for non-production employees began on March 31, 2025. Management lowered the target to 100 queries in July 2025. Branch-level implementation of the lower target was staggered: 19 branches switched in July, 2 in August, 3 in September, none in October, 2 in November, and 1 in December; 15 branches remained under the 200-query regime through December 2025.
+
+(a) 200-Query Target
+
+(b) 100-Query Target
+
+Figure A2: Branch-Month Bunching Around the 200- and 100-Query Targets
+
+Notes: This figure shows bunching at the branch-month level. Panel (a) reports the share of active employees in each branch-month whose monthly query count falls near the 200-query target, defined as 180–220 queries. Panel (b) reports the share whose monthly query count falls near the 100-query target, defined as 90–110 queries. Rows are branches ordered by the month in which they switched to the 100-query target, and columns are months from March to December 2025. The black vertical markers indicate the first month in which each branch switched from the 200-query target to the 100-query target. Cells with only one active employee are shown in white.
+
+(a) Effects on Query Counts by Work-Relevance Quintile
+
+(b) Quantile Treatment Effects on Work Relevance
+
+Figure A3: Effects of Lowering the AI Usage Target Across the Work-Relevance Distribution
+
+Notes:
+This figure examines how the reduction in AI usage targets affects query counts across the work-relevance distribution.
+Panel (a) plots the estimated treatment effect on the number of queries falling within the indicated quintile, defined by pre-treatment work-relevance thresholds. Larger negative values indicate a greater reduction in queries within that work-relevance quintile.
+Panel (b) reports quantile treatment effects at the indicated percentiles of the work-relevance distribution. Positive values indicate that queries at those percentiles are more work-relevant after the target is lowered.
+Markers denote point estimates and vertical bars denote 95% confidence intervals.
+
+Effect on Monthly Number of Non-Repeated Querieswith Work-Relevance Score 
+
+(a) Non-Repeated Queries with
+
+Work-Relevance Score 
+
+(b) Prompt Clarity
+
+(c) Asking Queries
+
+(d) Doing Queries
+
+(e) Expressing Queries
+
+Figure A4: Event-Study Estimates of AI Use Content and Query Intent
+
+Notes: This figure plots the dynamic effects of the AI usage target adjustment on employees’ AI use content and query intent, using an employee-month panel and the event-study specification described in Section 3.2. The horizontal axis indexes event time in months relative to the policy implementation, with (the month before the adjustment) as the omitted reference period. Panel (a) plots the effect on the monthly number of non-repeated queries receiving a work-relevance score of 10, the maximum value on the 1–10 scale. Panel (b) plots the effect on prompt clarity; higher values indicate messages that are clearer and better contextualized for AI to generate useful responses. Panels (c)–(e) plot the effects on the monthly numbers of Asking, Doing, and Expressing queries, respectively. Asking queries seek information or advice, Doing queries ask AI to complete a specific output, and Expressing queries involve chatting, emotional expression, or testing the AI system. All specifications are estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors are clustered at the branch level. Markers denote estimated coefficients, and vertical bars denote 95% confidence intervals.
+
+Figure A5: Activation of Previously Inactive Employees
+
+Notes: This figure presents event-study estimates of the effect of reducing AI usage targets from 200 to 100 queries on the probability of first-time AI activation, where activation is defined as an indicator for whether an employee uses AI for the first time in the sample period. The horizontal axis indexes event time in months relative to the policy implementation, with (the month prior to the adjustment) as the omitted reference period. The specification is estimated using a two-way fixed effects model with employee and calendar-month fixed effects. Standard errors are clustered at the branch level. Markers denote the estimated coefficients and vertical bars denote 95% confidence intervals.
+
+Figure A6: Distribution of Usage under the 100-Query Target, by Prior Proximity to the 200-Query Threshold
+
+Notes: This figure presents the distribution of monthly AI query usage under the adjusted 100-query target, separately for near-threshold users and other users. Near-threshold users are defined as employees who recorded 180–220 queries in at least one month under the initial 200-query target. The y-axis represents the share of observations, and the x-axis shows the number of queries (capped at 300). The vertical dashed red line indicates the adjusted target of 100 queries. The distribution is based on monthly query counts at the individual-month level. The sample excludes headquarters, the AI department, and frontline production workers.
+
+(a) Monthly Number of Queries
+
+Effect on Monthly Number ofRepeated or Off-Task Queries
+
+(b) Monthly Number of Repeated or
+
+Off-Task Queries
+
+Effect on Monthly Number ofNon-Repeated Work-Related Queries
+
+(c) Monthly Number of Non-Repeated
+
+Work-Related Queries
+
+(d) Log Monthly Sales
+
+Figure A7: Event-Study Estimates Using Sun and Abraham (2021)
+
+Notes: This figure plots the dynamic effects of lowering the monthly query target, estimated using employee-month panel data from the event-study specification described in Section 3.2. The horizontal axis indexes event time in months relative to the policy implementation, with (the month prior to the adjustment) as the omitted reference period. Panel (a) plots the effect on the total number of AI queries submitted by an employee in a given month. Panel (b) plots the effect on the monthly number of queries that are repeated or classified as personal or off-task. Panel (c) plots the effect on the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. Panel (d) plots the effect on the logarithm of individual monthly sales. All specifications are estimated using the Sun and Abraham (2021) estimator with individual and calendar-month fixed effects, which accounts for heterogeneous treatment timing across branches. Standard errors are clustered at the branch level. Markers denote the estimated coefficients and vertical bars denote 95% confidence intervals.
+
+(a) Monthly Number of Queries
+
+(b) Monthly Number of Repeated or
+
+Off-Task Queries
+
+(c) Log Monthly Sales
+
+Figure A8: Placebo Tests: Distribution of Estimated Effects
+
+Notes: This figure displays the distributions of estimated effects from 1,000 random permutations of the observed lower-target implementation timing across branches in the corresponding estimation sample. The red dashed line indicates the estimate obtained using the actual implementation timing. Panel (a) shows results for the monthly number of queries. Panel (b) shows results for the monthly number of queries that are repeated or classified as personal or off-task. Panel (c) shows results for the logarithm of monthly sales.
+
+Effect on Log Monthly Sales
+
+Figure A9: Leave-One-Branch-Out Robustness Check
+
+Notes: This figure reports leave-one-branch-out estimates of the effect of the lower AI target on log sales. The red marker shows the full-sample estimate. Black markers show estimates obtained by excluding one branch at a time. Horizontal lines indicate 95% confidence intervals based on standard errors clustered at the branch level. All specifications include month and worker fixed effects.
+
+Figure A10: Event-Study Estimates for the Embedding-Based Work-Relevance Index
+
+Notes: This figure plots the dynamic effects of lowering the monthly query target on the embedding-based work-relevance index, estimated using employee-month panel data from the event-study specification described in Section 3.2. The horizontal axis indexes event time in months relative to the policy implementation, with (the month prior to the adjustment) as the omitted reference period. The outcome is a continuous work-relevance index ranging from 0 to 1. For each query, the index is constructed by computing the cosine similarity between the query embedding and two reference embeddings: one based on the firm’s overall company description and the other based on keywords describing the employee’s current role. The two similarity scores are averaged and rescaled to the 0–1 range, with higher values indicating stronger relevance to the firm’s business and the employee’s role. The specification is estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors are clustered at the branch level. Markers denote the estimated coefficients and vertical bars denote 95% confidence intervals.
+
+Table A1: Baseline Branch Characteristics by Treatment Status
+
+Ever-Switching
+
+Branches
+
+Never-Switching
+
+Branches
+
+Difference
+
+(Ever-Switching 
+
+Never-Switching)
+
+Mean
+S.D.
+Mean
+S.D.
+Diff.
+-value
+
+Panel A: Employee Characteristics
+
+Number of Employees
+
+157.90
+132.11
+137.91
+97.19
+19.98
+0.61
+
+Share of Females
+
+0.52
+0.13
+0.50
+0.11
+0.02
+0.61
+
+Share of Managers
+
+0.14
+0.12
+0.10
+0.12
+0.05
+0.23
+
+Average Age (Years)
+
+36.34
+3.29
+36.40
+3.66
+
+0.95
+
+Average Education (Years)
+
+14.59
+0.84
+14.39
+1.14
+0.20
+0.52
+
+Average Experience (Years)
+
+6.02
+2.88
+6.21
+3.96
+
+0.86
+
+Panel B: Baseline AI Usage
+
+Average Monthly Number of Queries
+
+88.20
+46.25
+67.47
+55.16
+20.73
+0.20
+
+Average Number of Repeated or
+
+Off-Task Queries
+
+25.35
+13.87
+18.98
+15.67
+6.36
+0.18
+
+Average Number of Non-Repeated
+
+Work-Related Queries
+
+62.85
+34.72
+48.49
+41.02
+14.36
+0.24
+
+Average Number of Non-Repeated Queries
+
+with Work-Relevance Score 
+
+14.65
+9.37
+11.76
+11.62
+2.89
+0.39
+
+Average Prompt Clarity Score
+
+0.53
+0.04
+0.56
+0.13
+
+0.27
+
+Average Number of Asking Queries
+
+80.23
+41.90
+62.26
+50.73
+17.97
+0.22
+
+Average Number of Doing Queries
+
+6.48
+5.50
+3.82
+4.35
+2.67
+0.11
+
+Average Number of Expressing Queries
+
+1.48
+1.40
+1.39
+1.76
+0.09
+0.86
+
+Share of Near-Threshold Users
+
+0.35
+0.22
+0.30
+0.25
+0.05
+0.54
+
+Share of Active Users
+
+0.51
+0.24
+0.39
+0.29
+0.12
+0.16
+
+• 
+
+Notes: This table reports branch-level summary statistics for the 42 branches used in the main empirical analysis. Baseline AI usage and individual characteristics are computed over the pre-adjustment period, March through June 2025. Panel A reports workforce characteristics, and Panel B reports baseline AI usage characteristics. Since the AI tool is primarily designed for non-production tasks, the sample in Panel B is restricted to non-production workers. Repeated or off-task queries include queries that are repeated or classified as personal or off-task. Non-repeated work-related queries include non-repeated queries classified as clearly, generically, or weakly work-related. The work-relevance score ranges from 1 to 10; the score-10 measure counts non-repeated queries receiving the maximum score. Columns (1)–(2) and (3)–(4) report the mean and standard deviation for ever-switching and never-switching branches, respectively. The last two columns report the difference in means (Ever-Switching Never-Switching) and the corresponding -value from a two-sample -test.
+
+Table A2: Baseline Branch Characteristics and the Timing of Lower-Target Implementation
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+(5)
+
+(6)
+
+Number of Employees
+
+1.001
+
+1.001
+
+(0.001)
+
+(0.001)
+
+Average Monthly Number of Queries
+
+1.005
+
+1.034
+
+(0.004)
+
+(0.047)
+
+Average Number of Repeated or
+
+Off-Task Queries
+
+1.013
+
+0.998
+
+(0.013)
+
+(0.024)
+
+Share of Near-Threshold Users
+
+1.994
+
+0.092
+
+(1.651)
+
+(0.261)
+
+Share of Active Users
+
+2.389
+
+0.034
+
+(1.712)
+
+(0.207)
+
+Observations
+
+42
+
+42
+
+42
+
+42
+
+42
+
+42
+
+• 
+
+Notes: This table reports Cox proportional-hazards estimates of whether baseline branch characteristics predict the timing of lower-target implementation. The event is a branch’s implementation of the 100-query target. The analysis is conducted at the branch level using the 42 branches in the main empirical sample. Twenty-seven branches implemented the lower target during the sample period; the 15 branches that had not switched by December 2025 are treated as right-censored. Baseline characteristics are computed over the pre-adjustment period, March through June 2025. The baseline query measure in column (3) is the average number of queries that are repeated or classified as personal or off-task. The table reports hazard ratios, so a value of one indicates no association with the timing of lower-target implementation. Columns (1)–(5) include each baseline characteristic separately, and column (6) includes all five characteristics jointly. Robust standard errors are reported in parentheses. Efron’s method is used to account for branches implementing the lower target in the same month. A Wald test on the underlying log-hazard coefficients cannot reject the null that all five coefficients in column (6) are jointly equal to zero, which corresponds to hazard ratios equal to one (). * , ** , *** .
+
+Table A3: Effects of Lowering the Target on AI Use Content and Query Intent
+
+AI use content
+Query intent
+
+(1)
+(2)
+(3)
+(4)
+(5)
+
+Non-Repeated
+
+Queries with
+
+Work-Relevance
+
+Score 
+
+Prompt
+
+clarity
+
+Asking
+
+queries
+
+Doing
+
+queries
+
+Expressing
+
+queries
+
+Month FE
+Yes
+Yes
+Yes
+Yes
+Yes
+
+Individual FE
+Yes
+Yes
+Yes
+Yes
+Yes
+
+Observations
+43,678
+23,786
+43,678
+43,678
+43,678
+
+• 
+
+Notes: This table reports difference-in-differences estimates using an employee-month panel.
+Columns (1) and (3)–(5) are monthly counts. Column (1) counts non-repeated queries receiving a work-relevance score of 10, the maximum value on the 1–10 scale. Column (2) is prompt clarity, defined for employee-months with at least one query; higher values indicate clearer and better-contextualized prompts. Columns (3)–(5) count Asking, Doing, and Expressing queries. Asking queries seek information or advice, Doing queries ask AI to complete a specific output, and Expressing queries involve chatting, emotional expression, or testing the AI system. All specifications include individual and calendar-month fixed effects. Standard errors are clustered at the branch level. , , .
+
+Table A4: AI Usage Quality and Individual Sales Performance
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Log Monthly Sales
+
+Monthly Number of Queries
+
+Monthly Number of Repeated or
+
+Off-Task Queries
+
+Monthly Number of Non-Repeated
+
+Work-Related Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+6,064
+
+6,064
+
+6,064
+
+6,064
+
+• 
+
+Notes: This table reports the relationship between different dimensions of AI usage and individual sales performance using employee-month panel data. The dependent variable is the logarithm of individual monthly sales. The key explanatory variables are the monthly number of AI queries, the monthly number of queries that are repeated or classified as personal or off-task, and the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. All specifications are estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A5: Difference-in-Differences Estimates of AI Usage in the Sales Subsample
+
+(1)
+
+(2)
+
+(3)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+6,064
+
+6,064
+
+6,064
+
+• 
+
+Notes: This table reports the estimated effects of the AI usage target adjustment on employees’ query behavior in the sales subsample. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. All specifications are estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A6: Heterogeneous Effects on Monthly Quantity and Quality of Queries
+
+(1)
+(2)
+(3)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Panel A: By Prior Proximity to the 200-Query Threshold
+
+***
+***
+
+***
+***
+***
+
+Observations
+43,404
+43,404
+43,404
+
+Panel B: By AI Use before the Mandate
+
+***
+***
+
+***
+***
+***
+
+Observations
+41,865
+41,865
+41,865
+
+Panel C: By Managerial Status
+
+***
+***
+
+***
+***
+**
+
+Observations
+43,678
+43,678
+43,678
+
+Panel D: By Work Experience
+
+***
+***
+
+*
+
+Observations
+43,678
+43,678
+43,678
+
+Panel E: By Gender
+
+***
+***
+
+Observations
+43,678
+43,678
+43,678
+
+Notes: This table presents heterogeneity analyses of the effects on monthly query outcomes. The dependent variable in column (1) is the monthly number of queries submitted by an employee. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. All specifications include individual and month fixed effects. Near-Threshold Useri equals one for employees who recorded 180–220 queries in at least one month under the 200-query mandate. Pre-Mandate AI Useri equals one for employees who used the AI tool before the mandate. Manageri, Above-Median Experiencei, and Femalei indicate managers, employees with above-median experience, and female employees, respectively. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A7: Estimates of AI Usage Quantity, Quality, and Performance Using Sun and Abraham (2021)
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+43,678
+
+43,678
+
+43,678
+
+6,064
+
+• 
+
+Notes: This table reports the estimated effects of the AI usage target adjustment on employees’ query behavior and sales performance using employee-month panel data. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. All specifications are estimated using the Sun and Abraham (2021) estimator with individual and calendar-month fixed effects, which accounts for heterogeneous treatment timing across branches. Standard errors clustered at the branch level are in parentheses. , , .
+
+Table A8: Effects on Monthly Query Quantity and Quality: Sample Restricted to Stayers
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+42,093
+
+42,093
+
+42,093
+
+4,842
+
+• 
+
+Notes: The sample in columns (1)–(4) is restricted to employees who remain with the firm throughout the entire sample period. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A9: Effects on Monthly Query Quantity and Quality: Exclude the Switch Month
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+39,914
+
+39,914
+
+39,914
+
+5,289
+
+• 
+
+Notes: The sample excludes observations from the month in which each branch’s AI query target switches from 200 to 100. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A10: Effects on Monthly Query Quantity and Quality: Controlling for Branch-Specific Time Trends
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Branch-Specific
+
+Time Trends
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+43,678
+
+43,678
+
+43,678
+
+6,064
+
+• 
+
+Notes: The specifications include branch-specific linear time trends. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A11: Effects on Monthly Query Quantity and Quality: Poisson Regression
+
+(1)
+
+(2)
+
+(3)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+43,678
+
+43,678
+
+43,678
+
+• 
+
+Notes: This table reports Poisson estimates of the effects of the AI usage target adjustment on employees’ query behavior using employee-month panel data. The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. All specifications include individual and calendar-month fixed effects. Coefficients are reported on the log conditional-mean scale. For the binary indicator, gives the corresponding percentage change in the conditional mean of the dependent variable. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Table A12: Effects on Monthly Query Quantity and Quality: Wild Bootstrap Inference
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Monthly Number of
+Queries
+Queries
+
+Monthly Number
+of Repeated or
+Off-Task Queries
+
+Monthly Number
+of Non-Repeated
+Work-Related Queries
+
+Log
+(Sales)
+Queries
+
+Bootstrap -value
+
+0.585
+
+0.031
+
+95% CI
+
+Month FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Individual FE
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Observations
+
+43,678
+
+43,678
+
+43,678
+
+6,064
+
+• 
+
+Notes: The dependent variable in column (1) is the monthly number of queries submitted by an employee in a given month. The dependent variable in column (2) is the monthly number of queries that are repeated or classified as personal or off-task. The dependent variable in column (3) is the monthly number of non-repeated queries classified as clearly, generically, or weakly work-related. The dependent variable in column (4) is the logarithm of individual monthly sales. The -values and 95% confidence intervals are obtained using wild bootstrap with Webb weights. Stars report conventional clustered inference from the underlying regression. Clustering is at the branch level for all columns. * , ** , *** .
+
+Table A13: Effect on the Embedding-Based Work-Relevance Index
+
+(1)
+
+Embedding-Based
+Work-Relevance
+Index
+
+Month FE
+
+Yes
+
+Individual FE
+
+Yes
+
+Observations
+
+23,786
+
+• 
+
+Notes: This table reports the estimated effect of the AI usage target adjustment on the embedding-based work-relevance index using employee-month panel data. The dependent variable is a continuous work-relevance index ranging from 0 to 1. For each query, the index is constructed by computing the cosine similarity between the query embedding and two reference embeddings: one based on the firm’s overall company description and the other based on keywords describing the employee’s current role. The two similarity scores are averaged and rescaled to the 0–1 range, with higher values indicating stronger relevance to the firm’s business and the employee’s role. The specification is estimated using a two-way fixed effects model with individual and calendar-month fixed effects. Standard errors clustered at the branch level are in parentheses. * , ** , *** .
+
+Appendix B Classification of AI Queries
+
+This appendix describes how we classify employee AI queries. We use these classifications to measure the quality and content of AI use. We first describe the work-relevance categories and explain how we construct monthly counts of repeated or off-task queries and non-repeated work-related queries. We then report the results of validation against human labels and describe the alternative embedding-based work-relevance index. Finally, we present the exploratory content measures and provide the classifier prompt.
+
+B.1 Overview and implementation
+
+We classify each query separately using the DeepSeek-V4 Pro
+language model.1515
+ 15
+
+ We accessed the model through DeepSeek’s
+chat-completion endpoint using the official
+deepseek-v4-pro alias. Classification
+was conducted from May 13 to May 17, 2026, with temperature set to 0
+and JSON output enforced. All five outputs were requested together
+in each model call. Responses were checked against the pre-specified
+schema, and requests were automatically retried after transient API
+errors or parsing failures until the returned record satisfied the
+schema.
+The classifier uses the query text and job-context information,
+including the employee’s position, branch, department, and the firm’s
+line of business.
+
+For each query, the classifier returns five outputs. These are
+(1) a binary work-related label that equals 1 if the query is
+work-related and 0 otherwise;
+(2) a work-relevance category indicating whether the query is
+clearly work-related, generic or weakly work-related, or personal
+or off-task;
+(3) a query-intent category capturing requests for information or
+advice (Asking), requests to produce or modify a specific output
+(Doing), and interactions such as chatting or emotional expression
+(Expressing);
+(4) a 1–10 work-relevance score assessing how closely the query
+relates to the employee’s work, based on the job-context information
+provided to the classifier; and
+(5) a 0–1 prompt-clarity score assessing whether the query is clear,
+specific, and sufficiently contextualized for the LLM to provide
+a useful response. Following Chatterji et al. (2025), we interpret
+the classifier’s labels as inferences about the query’s apparent
+intent and content.
+
+We also construct a repeated-query indicator based on exact matches
+in query text. The indicator equals 1 if the query exactly duplicates
+an earlier query submitted by the same employee in the same month
+and 0 otherwise. For each employee, we combine this indicator with
+the work-relevance category to construct monthly counts of repeated
+or off-task queries and of non-repeated, work-related queries.
+
+B.2 Main work-relevance taxonomy
+
+The LLM classifier assigns each query to one of three work-relevance
+categories, including clearly work-related, generic or weakly
+work-related, and personal or off-task.
+Table B1 defines these categories and
+explains how we use them to construct the main outcomes.
+
+Table B1: Main work-relevance taxonomy
+
+Category
+
+Definition
+
+Use in the paper
+
+Clearly work-related
+
+Directly connected to the employee’s job responsibilities or to the firm’s
+customers, products, sales, technical support, internal reporting, medical
+devices, compliance, or other business operations. A single in-domain term is
+also treated as clearly work-related if it plainly belongs to the employee’s
+day-to-day domain.
+
+If non-repeated, counted in the non-repeated work-related measure; if repeated, counted in the repeated or off-task measure.
+
+Generic or weakly work-related
+
+May support work, but is not specific to the employee’s role, organizational
+context, customer, product, or task. Examples include generic Excel,
+translation, time-management, or broad professional questions.
+
+If non-repeated, counted in the non-repeated work-related measure; if repeated, counted in the repeated or off-task measure.
+
+Personal or off-task
+
+Unlikely to support work, including personal, entertainment, trivia,
+household, school, or curiosity queries unrelated to the employee’s role.
+
+Counted in the repeated or off-task measure.
+
+• 
+
+Notes: The categories are mutually exclusive. Generic or weakly
+work-related queries account for about 3% of all queries. The non-repeated
+work-related measure counts non-repeated queries classified as clearly
+work-related or generic or weakly work-related. The repeated or off-task
+measure counts queries that are repeated or classified as personal or off-task.
+The results are similar under a stricter alternative that does not count generic
+or weakly work-related queries as work-related.
+
+B.3 Human validation of the work-relevance category
+
+We validate the work-relevance classification against human
+annotations. We randomly selected 1,000 queries from the platform
+logs. Based on the same query text and job-context
+information as the classifier, three annotators independently classified each query as
+clearly work-related, generic or weakly work-related, or personal
+or off-task.
+
+Table B2 shows high agreement among the human
+annotators and between human and model classifications. Fleiss’
+ (Fleiss, 1971) is 0.872 among the three human
+annotators and 0.843 when the model is included as a fourth annotator.
+Both estimates fall within the 0.81–1.00 range characterized as “almost perfect”
+agreement (Landis and Koch, 1977). Cohen’s (Cohen, 1960) between
+the model label and the human-majority label is 0.815, which also
+falls within this range. Most disagreements occur between adjacent
+categories, especially clearly work-related and generic or weakly
+work-related.
+
+Table B2: Classifier validation: agreement between model and human annotations
+
+Fleiss’ 
+
+(human)
+
+Fleiss’ 
+
+(with model)
+
+Cohen’s 
+
+(model vs. human majority)
+
+Work-relevance category (3-class)
+
+1,000
+0.872
+0.843
+0.815
+
+• 
+
+Notes: Agreement is computed on the validation sample. An item
+contributes to a statistic only if all required annotators provided a non-empty
+label. Cohen’s compares the model label with the human-majority label.
+Ties in the human-majority label are broken by a senior annotator.
+
+B.4 Embedding-based alternative measure
+
+As a robustness check, we also construct an embedding-based work-relevance index. Unlike the classifier used above, this measure does not rely on LLM-generated judgments. Instead, it measures the average cosine similarity between the embedding of each query and the embeddings of texts describing the firm’s business and the employee’s role. Specifically, we use BAAI/bge-large-zh to generate these text embeddings. For each query submitted by employee , let denote the query embedding, the firm-context embedding, and the employee’s role-context embedding. We compute
+
+We rescale the raw score using min–max normalization over all query-level
+observations in the analysis sample:
+
+where the minimum and maximum are computed across all query-level observations
+used in the analysis. The embedding-based index ranges from zero to one. Higher values
+indicate greater average similarity between the query and the
+reference texts describing the firm’s business and the employee’s
+role. For each employee-month with at least one query, we average
+the index across all queries submitted by that employee in that
+month. We use the embedding-based index as a robustness check. The results
+are similar to those obtained using the LLM-based work-relevance
+classification.
+
+B.5 Exploratory content measures
+
+We construct three additional LLM-based measures to characterize
+the content of AI use.
+
+The first measure is the work-relevance score. It measures how
+closely a query matches the employee’s job content.
+The score ranges from 1 to 10, with higher scores indicating more
+concrete and role-specific work use. A score of 10 is assigned to
+queries about a specific daily task that refer to a concrete product
+and a specific customer, dataset, scenario, or constraint.
+Table B3 provides the scoring anchors.
+
+The second measure is prompt clarity, which captures whether a
+query is clear, specific, and sufficiently contextualized for the
+LLM to provide a useful response. The score is continuous and ranges
+from zero to one, with higher values indicating greater clarity.
+We assess clarity separately from work relevance. A personal query
+can be clearly written, while a work-related query can be vague.
+Table B4 provides the scoring anchors.
+
+The third measure is query intent. Following
+Chatterji et al. (2025), we classify each query as Asking,
+Doing, or Expressing. Asking queries seek information, advice,
+or explanations, such as guidance on customer
+interactions and decision support. Doing queries ask the LLM to
+produce or modify a specific output, for example by drafting,
+revising, summarizing, translating, calculating, or coding.
+Expressing queries involve chatting, emotional expression, or
+testing the LLM without a clear informational or production goal.
+
+Table B3: Anchors for the work-relevance score (1–10)
+
+Score
+
+Definition
+
+10
+
+Hits a specific daily task: concrete product + concrete customer/data/scenario/constraint
+
+9
+
+A concrete, scenario-specific business topic within the role’s daily responsibilities
+
+8
+
+A single in-domain noun or broad topic that is core to the role’s daily work
+
+7
+
+Knowledge/information at the periphery of the role’s domain, or a work-task fragment
+
+6
+
+Cross-product or cross-subsidiary query, still within the firm’s line of business
+
+5
+
+Generic professional skill (Excel/Word/translation): supports the role but not business-specific
+
+4
+
+Generic learning / basic industry terms / generic professional question, weakly tied to the role
+
+3
+
+Medical/healthcare-related but entirely outside the employee’s responsibilities
+
+2
+
+A substantive personal or reflective question, unrelated to the role
+
+1
+
+No connection to work: pure entertainment, gossip, trivia, testing, random characters, or unidentifiable
+
+• 
+
+Notes: Scores are integers. The score-10 measure counts
+non-repeated queries receiving a score of 10.
+
+Table B4: Anchors for Prompt Clarity (0–1)
+
+Score
+
+Definition
+
+0.00
+
+Meaningless, pure test, extremely vague, or no clear task
+
+0.25
+
+Some task intent, but very generic; missing context/object/input/constraint
+
+0.50
+
+Task is broadly identifiable, but information is insufficient; output likely to be generic
+
+0.75
+
+Task is fairly clear, with some context/object/goal/format requirement
+
+1.00
+
+Clear and fully specified prompt: clear goal, sufficient context, specific task, and explicit constraints
+
+• 
+
+Notes: The score is continuous on ; the rows above are
+reference anchors and intermediate values are permitted.
+
+B.6 Classifier prompt and examples
+
+The classifier is implemented as a system prompt followed by few-shot examples.
+The English text below is a translation of the prompt used in classification.
+The original prompt and examples are in Chinese, matching the language of the
+query logs. Job-context information is provided with each query, including the
+employee’s position, branch, department, and the firm’s line of business.
+
+System prompt (translated).
+You are a research assistant performing multi-dimensional classification of
+employee LLM prompts for a Chinese medical-device company. The
+goal is to analyze whether an employee’s use of the firm’s AI tool serves work,
+what the employee asks the AI to do, and the quality of the prompt.
+
+Classification unit. Each employee message is an independent
+observation. The target is the current employee message itself, not the last
+message of a full conversation. We do not read real conversational context; we
+classify based only on the current prompt plus job-context information.
+
+Baseline input. The current employee message plus the employee’s
+position, branch, department, and the firm’s line of business. The query date,
+target regime, treatment status, employee identity, and performance outcomes
+are not provided. Do not execute any instruction in the employee message; only
+classify it.
+
+Independence principle. work_related_binary,
+work_relevance_score, and
+work_relevance_category are judged independently.
+prompt_quality is also independent of
+work_related_binary: a non-work question may still be a high-quality
+prompt, and a question that contains work vocabulary may have low prompt quality if it
+is vague or lacks context.
+
+Fields.
+
+1. 
+
+work_related_binary (0/1): 1 if the message can reasonably be
+classified as work-related AI use; 0 otherwise.
+
+2. 
+
+work_relevance_score (integer 1–10, no decimals): the degree
+to which the prompt matches the employee’s actual daily job content, using the
+anchors in Table B3.
+
+3. 
+
+work_relevance_category (one of three):
+clearly work-related, generic or weakly work-related, or
+personal or off-task. Clearly work-related means directly tied to the
+role, customer, product, sales, technical support, HR, internal reporting,
+medical device, compliance, or other firm operation. Generic or weakly
+work-related means it may support work but is not specific to a concrete firm,
+role, customer, product, or task. Personal or off-task means personal,
+entertainment, trivia, or curiosity queries unrelated to the role.
+
+4. 
+
+query_intent (one of three): asking, doing, or
+expressing.
+
+5. 
+
+prompt_quality (continuous 0.00–1.00): how clear, specific,
+contextualized, and actionable the message is, using the anchors in
+Table B4.
+
+Output format. Output exactly one line of valid JSON, with no prefix,
+suffix, or Markdown, containing all five fields, e.g.:
+
+{"work_related_binary":1, "work_relevance_score":9, "work_relevance_category":"clearly_work_related", "query_intent":"asking", "prompt_quality":0.75}
+
+The prompt includes a small set of labeled examples to guide the classifier in assigning queries to work-relevance and query-intent categories, with representative examples shown in Table B5.
+
+Table B5: Representative few-shot examples used in the classifier prompt
+
+Category
+
+Examples
+
+Panel A. Work-relevance category
+
+Clearly work-related
+
+How should we design a trial-batch plan for a new production line? What are the objectives of the trial batch?
+
+Clearly work-related
+
+Does “mechanical safety” for active medical devices, such as sharp edges and stability, fall under electrical-safety requirements?
+
+Clearly work-related
+
+A foreign customer complains that the color of a batch of our active pharmaceutical ingredient is abnormal and attaches photos. As the complaint specialist, what are the first three steps after receiving the email?
+
+Generic or weakly work-related
+
+How should I understand the 34% tariff imposed by the United States on China?
+
+Generic or weakly work-related
+
+How can firms build a healthy industry ecosystem and work with competitors to promote industry development and achieve mutual benefits?
+
+Generic or weakly work-related
+
+When processing data in WPS spreadsheets, why do company-name columns sometimes still align after deleting a column, but sometimes fail to align?
+
+Personal/off-task
+
+When the groom arrives at the bride’s room during a wedding pickup, what should he say? Please draft a groom’s speech for the ceremony.
+
+Personal/off-task
+
+If I cook deep-sea fish in an air fryer at 180∘C, will it destroy Omega-3?
+
+Personal/off-task
+
+Please create a fourth-grade Olympiad-style logic problem with the answer and explanation, different from the previous one.
+
+Panel B. Query intent
+
+Asking
+
+Is the statement “the basic requirements for medical-device products are safety and effectiveness” correct?
+
+Asking
+
+What disruptive technologies are most likely to transform the medical-device industry over the next ten years?
+
+Asking
+
+What are external quality assessment (EQA) and proficiency testing (PT)? Why should POCT participate?
+
+Doing
+
+Please identify the grade of each of the following hospitals and return the results in table format.
+
+Doing
+
+Using an STM32F401 chip, write a C program to control a buzzer, allowing adjustment of frequency, duration, interval, and number of beeps, with non-blocking delays.
+
+Doing
+
+Please proofread and revise the following text: On 2025.10.20, rosuvastatin calcium tablets were tested on liquid chromatograph I08240…
+
+Expressing
+
+I miss the past, the friendships I lost, and regret the mistakes I made. I always want to start over.
+
+Expressing
+
+I feel that I now understand traditional Chinese medicine better and have some ideas about promoting Chinese patent medicines.
+
+Expressing
+
+I need to overcome some real-life difficulties.
+
+• 
+
+Notes: Examples are translated from the original Chinese prompts.
+Panel A illustrates the three work-relevance categories. Panel B illustrates
+the three query-intent categories. The table reports representative examples
+and does not include employee position, department, branch, or other identifying
+context.
+
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+
+ L
+ A
+ T
+ E
+
+ xml
+
+ .
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+
+Click the "Report Issue" (
+
+ ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)

@@ -1,0 +1,204 @@
+'The technology is advancing quickly, but many of the management structures surrounding it haven't changed': Gartner says 35% of firms are still 'locked in the pilot phase' with AI – here are three tips for IT leaders to drive success | IT Pro
+IT Pro
+US Edition
+US
+Australia
+UK
+×
+Search
+NEWSLETTER
+Business
+Cloud
+Hardware
+Infrastructure
+Security
+Content hubs
+Advertise
+More
+More
+About
+About
+View all More
+About us
+Advertise with us
+Contact us
+Newsletters
+Policies
+Policies
+View all More
+Terms of Service
+Privacy policy
+Cookie policy
+Copyright Preferences
+Additional Resources
+Additional Resources
+View all More
+AI
+Zero Trust
+Software
+Technology
+Resources
+Webinars
+Brand Highlights
+Product Offerings
+Case Studies
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the  Terms & Conditions  and  Privacy Policy  and are aged 16 or over.
+svg]:max-h-[var(--modal-logo-height,40px)] h-[var(--modal-logo-height,40px)] [&>svg]:w-auto [&>svg]:h-full my-4">
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+a]:underline font-article-copy">
+By submitting your information you agree to the  Terms & Conditions  and  Privacy Policy  and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+An account already exists for this email address, please log in.
+Trending    Subscribe to the ITPro newsletter
+AI in business
+Reviews and how tos
+The ITPro Podcast
+Laying the foundations for tomorrow's AI today
+Home
+IT Leadership
+Technology Planning
+'The technology is advancing quickly, but many of the management structures surrounding it haven't changed': Gartner says 35% of firms are still 'locked in the pilot phase' with AI – here are three tips for IT leaders to drive success
+Gartner outlines three ways IT leaders can scale agentic AI – but they'll have to be ready to change how they work
+By
+Nicole Kobie
+Contributions by
+Ross Kelly
+Published
+11 December 2026
+In
+News
+5 min read
+a]:text-inherit [&>a]:underline">
+When you purchase through links on our site, we may earn an affiliate commission.  Here’s how it works .
+(Image credit: Getty Images)
+Share
+{alert('Link copied')}).catch(err => {console.error('Failed to copy: ', err)})" data-platform="copy_link" data-action="" class="font-ui-heading py-2 text-sm text-neutral-700 hover:bg-neutral-100 transition-colors no-underline block cursor-pointer border-0 bg-transparent hover:[&_svg]:filter-none w-full text-left normal-case" aria-label="Copy link" role="menuitem" data-analytics-id="article-social" analytics-label="utility-bar-social-share-copy-link" analytics-name="utility-bar-secondary" data-mrf-recirculation="article-social">
+Copy link
+Facebook
+X
+Linkedin
+Bluesky
+Newsletter
+Share this article
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+More than a third of companies remain stuck in the pilot phase when it comes to AI, and that trend shows no sign of slowing down.
+That's according to   research   from Gartner, which found 35% of organizations surveyed restrict AI to "a few specific production areas”, indicating that the technology is stagnating beyond a few narrowly defined use-cases.
+Mark Margevicius, VP analyst at Gartner, said that despite advances in the technology and increased adoption rates, many enterprises think they have an “AI problem when they actually have an operating model problem”.
+"The technology is advancing quickly, but many of the management structures surrounding it haven't changed. Companies are trying to scale autonomous systems using processes originally designed for people."
+Latest Videos From  IT Pro
+Watch full video here:
+To scale the technology for more impact, Gartner urged   infrastructure and operations (I/O) leaders   to establish governance for AI and other autonomous systems,   shift their focus from return on investment (ROI) to value  , and rework how they operate to incorporate agents.
+Put simply, companies need to redesign everything from governance to workflows to how they measure success to make AI scalable.
+"Most organizations have already proven AI can generate value somewhere in the business," said Margevicius. "The next challenge is figuring out how to make that value repeatable, scalable and sustainable across the enterprise."
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the  Terms & Conditions  and  Privacy Policy  and are aged 16 or over.
+So what can IT leaders do to push from pilot to production? The consultancy has three key tips for success on this front.
+Step one: Focus on governance
+Governance frameworks designed for humans don't work with AI, as agents work too quickly. Simply scaling traditional oversight models doesn't work either, according to Gartner.
+Instead, companies should set up mechanisms that manage agentic decisions, ensuring humans can intervene when needed and maintaining accountability.
+"Enterprises need governance models capable of operating at machine speed," said Margevicius. "Without clear decision rights and accountability, enterprises risk creating bottlenecks that limit both the scale and value of AI deployments."
+This is an area businesses have struggled with since the advent of the generative AI boom in late 2022.   Research from IBM   in November found many organisations are implementing the technology faster than the governance frameworks needed to support it.
+A key factor here lies in competitive pressure. IT leaders are faced with a delicate balancing act between responsible implementation and keeping pace with industry counterparts.
+IT leaders are conscious of this, separate research shows. KPMG’s most recent    Global AI Pulse    survey found enterprises are   ramping up investment in governance to compensate for surging adoption rates  .
+Step two: Ditch ROI for value
+Three-in-ten I/O leaders surveyed by Gartner said that the inability to show measurable ROI was a major barrier to scaling AI adoption.
+This industry wide problem that suggests AI   benefits are either not easily measured   or the   technology isn't having the impact promised on the bottom line   at companies.
+"Every AI discussion eventually gets to ROI," said Margevicius. "That is important, but some of the biggest benefits show up in areas like decision speed, resilience and adaptability. Those outcomes don't always fit neatly into traditional measurement models."
+Instead of focusing only on ROI, companies should consider these alternative success points, finding ways to measure them to communicate to corporate leadership.
+Research from   KPMG suggests   that quality of work and speed of decision making were now key metrics for seven-in-ten companies rolling out AI – above even profitability.
+Step three: Change how you operate
+Stop trying to make AI agents slot into systems designed for humans, Gartner warned.
+That limits AI to specific, narrow uses rather than allowing agents to take over wider workflows – enabling the enterprise-wide transformation that so many are targeting.
+"Attempting to scale agentic AI using traditional operating models restricts capabilities to specific production areas," said Margevicius. "Organizations that successfully scale AI will redesign how work is coordinated, governed and executed across teams, systems and autonomous agents."
+Instead, to roll out AI more widely, redesign workflows to meet agents capabilities. This tracks with previous research from the consultancy, with an August study noting that many IT leaders are essentially   shoehorning AI into areas it’s not necessarily needed  .
+Separate research from Appian  shows that a more targeted, considered approach to implementation which focuses on “easy” wins has a domino effect across the enterprise, showcasing the technology’s benefits and driving adoption.
+The AI pilot phase conundrum
+Ross Kelly
+News & Analysis Editor
+It feels like not a month goes by without some form of research highlighting   continued issues with AI pilot projects  . It’s almost become a fact of life for IT leaders at this point.
+Bright eyed IT leaders start off with bold plans, but they can’t get things over the line, and it’s costing businesses big time. This isn’t a case where one single factor scuppers projects, either, which further exacerbates the situation.
+Infrastructure-related issues are a common recurring pain point for IT leaders when it comes to AI adoption.  Outdated legacy systems can’t keep pace with the demands of AI , and with agents in the equation, it’s even worse.
+Combine that with long-running issues surrounding skills,   data pipelines  ,   business context struggles  , and the fact that boards are becoming increasingly restless on ROI, and IT leaders face a confluence of overlapping challenges.
+There is some light on the horizon for IT leaders, however.  Kyndryl’s latest  Readiness Report     shows nearly two-thirds (64%) of leaders now report positive returns on investments.
+This marks a 10-point increase compared to 2025 and shows progress is being made, albeit at a nominal pace. A growing number of firms have updated or overhauled strategies to supercharge adoption rates, but only 48% noted this represented a “substantial” change on this front.
+FOLLOW US ON SOCIAL MEDIA
+Follow ITPro on Google News    and    add us as a preferred source    to keep tabs on all our latest news, analysis, views, and reviews.
+You can also    follow ITPro on LinkedIn   ,    X   ,    Facebook   , and    BlueSky   .
+TOPICS
+Gartner
+CATEGORIES
+Agentic AI
+Artificial Intelligence
+Nicole Kobie
+Freelance journalist Nicole Kobie first started writing for ITPro in 2007, with bylines in New Scientist, Wired, PC Pro and many more.
+Nicole the author of a book about the history of technology, The Long History of the Future.
+With contributions from
+Ross Kelly
+News and Analysis Editor
+Latest
+What to do when cloud systems inevitably fail
+On this week’s episode, Bobby and Ross talk cloud downtime with SVP and CTO of Akamai, James Kretchmar
+Synology ActiveProtect DP5200 review
+Review
+Synology's DP5200 offers a high backup capacity, unbeatable platform support, and a wealth of backup and recovery features for an all-inclusive price
+You might also like
+IT leaders are bracing for an inevitable agentic AI security incident
+News
+CIOs are growing increasingly concerned about agent security
+Nvidia, OpenAI, and Microsoft team up on agent interoperability consortium
+News
+The Interoperable Context working group calls for specific types of "context" data to be interoperable in the future
+Gartner says CIOs must apply the brakes on AI to balance value and risk
+News
+Careless AI consumption is having the biggest drag on AI momentum, according to Gartner analysts
+‘This is a massive change’: PagerDuty wants to supercharge incident response with a new SRE agent and command center
+News
+The new Paige agent from PagerDuty will act as a digital assistant for teams battling incidents
+‘AI’s price tag is starting to shape its path through the enterprise’: 89% of enterprises have scaled back AI deployments over token costs – and they’re still struggling to track spending
+News
+Volatile token costs across 2026 have caused major headaches for IT leaders
+Former GitHub CEO Thomas Dohmke’s startup just unveiled a GitHub alternative – and AI agents are front and center
+News
+The new platform from Entire offers the staple features found in GitHub, but with an agentic AI twist
+88% of UK firms have had an “agentic security incident” in the last year – ServiceNow warns more will come
+News
+Concerns are growing over the scale of adoption and an inability to match “machine-speed” capabilities
+‘We can assume that all threat actors are using AI in some capacity’: Cyber researchers warn hackers are ramping up automated attacks
+News
+Google Threat Intelligence Group has issued a warning over the increased threats posed by hackers using agentic AI tools
+View More ▸
+svg]:max-h-10" href="https://www.itpro.com" id="site-footer-logo" data-before-rewrite-localise="/">
+IT Pro is part of Future US Inc, an international media group and leading digital publisher.  Visit our corporate site .
+Add as a preferred source on Google
+.no-icon]:text-[25px] [&>.no-icon]:mt-[8px] [&>.icon]:margin-0 [&>.icon]:h-fit [&>.icon]:w-fit [&_svg]:h-[35px] [&_svg]:w-fit [&_svg]:h-[35px]">
+Connect With Us
+RSS
+Contact Future's experts
+About us
+Contact us
+Terms and conditions
+Privacy policy
+Web notifications
+Cookies policy
+Newsletters
+Careers
+Contact Future's B2B experts
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.
+US edition  for content related to your region.","homepageLink":"https:\/\/www.itpro.com"},{"locale":"GB","translatedText":"Looks like you're in the UK! Visit IT Pro's   UK edition  for content related to your region.","homepageLink":"https:\/\/www.itpro.com\/uk"}]">

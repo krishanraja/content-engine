@@ -1,0 +1,287 @@
+{
+ "day": "mon",
+ "candidates": [
+  {
+   "key": "hut8-miner-buyout",
+   "headline": "Hut 8 signs a $7.2 billion AI lease, and pays a bitcoin miner up to $460 million to leave",
+   "what_happened": "Hut 8 signed an 18-year, $7.2 billion lease with an unnamed developer of frontier AI models, on about 200 megawatts of existing power. To free the sites, Hut 8 agreed to buy out American Bitcoin's interests in four mining sites for up to about $460.7 million.",
+   "date": "2026-12-01",
+   "who": "Hut 8",
+   "number": "$7.2 billion lease; up to about $460 million to American Bitcoin",
+   "primary": {
+    "label": "Hut 8, press release: Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models (2026-12-01)",
+    "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+    "date": "2026-12-01",
+    "quote": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out"
+   },
+   "others": [
+    {
+     "label": "The Block, Hut 8 signs 18-year, $7.2 billion data center lease with frontier AI lab (2026-12-01)",
+     "url": "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243",
+     "date": "2026-12-01",
+     "quote": "Hut 8 signed an 18-year, $7.2 billion lease with an unnamed developer of frontier AI models, the company announced Tuesday."
+    },
+    {
+     "label": "Baxtel, Hut 8 signs 18-year $7.2B lease and reclaims 200MW from American Bitcoin (2026-12-02)",
+     "url": "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin",
+     "date": "2026-12-02",
+     "quote": "agreed to buy out American Bitcoin's interests in four mining sites for up to about $460.7 million."
+    }
+   ],
+   "why_now": "Hut 8 announced the lease on 1 December 2026; shares rose over 12% that morning.",
+   "under_the_hood": "Power hookups once used to mine bitcoin now earn more rented to AI labs, so the miners get paid to move out.",
+   "creator_side": null,
+   "bucket_hint": "economics",
+   "strange": true,
+   "why_unexpected": "Part of the AI money ends up paying a bitcoin miner to unplug its machines.",
+   "funny": "The fastest way into AI data centres turns out to be paying the bitcoin miners to leave the building.",
+   "trend": {
+    "lane": "money",
+    "line": "Bitcoin miners are turning their power connections into long AI leases, because AI pays more per megawatt.",
+    "source_url": "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243",
+    "date": "2026-12-01"
+   },
+   "caveats": "The AI tenant is not named. The buyout figure is 'up to'; The Block gives $25 million unconditional plus up to $435 million tied to site transitions, Baxtel says up to about $460.7 million. One outlet reported $7.28 billion for the lease."
+  },
+  {
+   "key": "panthalassa-ocean-compute",
+   "headline": "Panthalassa raised $250 million to run AI chips on wave-powered boats at sea",
+   "what_happened": "Panthalassa, an Oregon company, closed a $250 million round to build floating nodes that turn ocean waves into electricity and run AI computing on board. Its 170-foot test vessel makes about 30 kilowatts and was in Everett, Washington, before heading to sea.",
+   "date": "2026-12-03",
+   "who": "Panthalassa",
+   "number": "$250 million (reported valuation $1.95 billion)",
+   "primary": {
+    "label": "Unite.AI, Panthalassa raises $250M Series B Plus to speed ocean node deployment (2026-12-04)",
+    "url": "https://unite.ai/panthalassa-raises-250m-series-b-plus-to-speed-ocean-node-deployment",
+    "date": "2026-12-04",
+    "quote": "Panthalassa's nodes pair wave power with onboard AI computing so electricity never needs transmission to shore."
+   },
+   "others": [
+    {
+     "label": "Let's Data Science, Panthalassa Readies Wave-Powered Floating AI Data Center and Raises $250M (2026-12-04)",
+     "url": "https://letsdatascience.com/news/panthalassa-readies-wave-powered-floating-ai-data-center-and-15e803c2",
+     "date": "2026-12-04",
+     "quote": "The startup also announced a $250 million round on December 3 that reportedly values it at $1.95 billion."
+    },
+    {
+     "label": "Let's Data Science, same article (2026-12-04)",
+     "url": "https://letsdatascience.com/news/panthalassa-readies-wave-powered-floating-ai-data-center-and-15e803c2",
+     "date": "2026-12-04",
+     "quote": "The 170-foot vessel generates about 30 kilowatts and carries GPUs for inference."
+    }
+   ],
+   "why_now": "Panthalassa announced the $250 million round on 3 December 2026.",
+   "under_the_hood": "Instead of paying for grid power and land, the company makes its own electricity from waves and sells the computing done on the water.",
+   "creator_side": null,
+   "bucket_hint": "investors",
+   "strange": true,
+   "why_unexpected": "A quarter of a billion dollars has gone into AI chips that float in the Pacific.",
+   "funny": "A quarter of a billion dollars to put computers where the nearest plug socket is the sea.",
+   "trend": {
+    "lane": "money",
+    "line": "With power on land scarce, AI money is chasing compute in odd places, from orbit to open sea.",
+    "source_url": "https://letsdatascience.com/news/panthalassa-readies-wave-powered-floating-ai-data-center-and-15e803c2",
+    "date": "2026-12-04"
+   },
+   "caveats": "No company press release found; the $1.95 billion valuation is reported, not confirmed. Coverage notes the 30 kW vessel is a test, not commercial."
+  },
+  {
+   "key": "samsung-modexus",
+   "headline": "Samsung pays $14.5 billion for a 110-year-old Wisconsin heater maker that now cools AI data centres",
+   "what_happened": "Samsung Electronics agreed to buy Modexus Solutions, formerly Modine Manufacturing of Racine, Wisconsin, for $267.35 a share in cash, about $14.5 billion. Modexus makes chillers, liquid cooling and commercial heating and cooling, and the deal is reported as the largest foreign acquisition ever by a South Korean company.",
+   "date": "2026-12-08",
+   "who": "Samsung Electronics; Modexus Solutions",
+   "number": "$14.5 billion ($267.35 a share)",
+   "primary": {
+    "label": "BizTimes Milwaukee, Samsung reaches agreement to acquire Modexus Solutions for $14.5 billion (2026-12-08)",
+    "url": "https://biztimes.com/samsung-reaches-agreement-to-acquire-modexus-solutions-for-14-5-billion/",
+    "date": "2026-12-08",
+    "quote": "for $267.35 per share in cash, or approximately $14.5 billion."
+   },
+   "others": [
+    {
+     "label": "Zawya (Reuters), Samsung to buy Modexus in record $14.5bln deal, its latest bet on data centre cooling (2026-12-09)",
+     "url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636",
+     "date": "2026-12-09",
+     "quote": "the largest-ever foreign acquisition by a South Korean company."
+    },
+    {
+     "label": "Evertiq, Samsung to buy cooling specialist Modexus for $14.5 billion (2026-12-09)",
+     "url": "https://evertiq.com/news/2026-12-09-samsung-to-buy-cooling-specialist-modexus-for-145-billion",
+     "date": "2026-12-09",
+     "quote": "The deal is expected to close in mid-2027."
+    }
+   ],
+   "why_now": "The deal was signed on 8 December and announced on 8 and 9 December 2026.",
+   "under_the_hood": "AI chips run so hot that the companies selling the cooling around them are now worth a phone giant's record cheque.",
+   "creator_side": null,
+   "bucket_hint": "investors",
+   "strange": true,
+   "why_unexpected": "Samsung's biggest ever deal is not chips or phones but a century-old heating and cooling firm from Racine.",
+   "funny": "A company that made the first gas-fired heater is now worth $14.5 billion for keeping things cold.",
+   "trend": {
+    "lane": "money",
+    "line": "AI's power and heat problems are turning cooling and electrical suppliers into prized takeover targets.",
+    "source_url": "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636",
+    "date": "2026-12-09"
+   },
+   "caveats": "No Samsung or Modexus press release fetched; BizTimes and Zawya carry the terms. Zawya says the 'first gas-fired heater' claim is the company's own. Zawya page shows no explicit date; image file name suggests 9 December. Some aggregators give $14.46 billion."
+  },
+  {
+   "key": "cognition-78b",
+   "headline": "Cognition, maker of the Devin coding agent, raised over $3 billion at a $78 billion valuation",
+   "what_happened": "Cognition raised more than $3 billion at a $78 billion valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir. It says its revenue run rate grew from nearly $900 million in September to over $1.4 billion.",
+   "date": "2026-12-03",
+   "who": "Cognition",
+   "number": "$78 billion valuation; over $1.4 billion revenue run rate",
+   "primary": {
+    "label": "Cognition, Cognition at $78B: Building and Securing the World's Software (2026-12-03)",
+    "url": "https://cognition.com/blog/cognition-at-78b",
+    "date": "2026-12-03",
+    "quote": "our revenue run-rate has grown from nearly $900M to over $1.4B"
+   },
+   "others": [
+    {
+     "label": "The Next Web, Cognition raises over $3B at a $78B valuation, its third round this year (2026-12-03)",
+     "url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin",
+     "date": "2026-12-03",
+     "quote": "That puts its new valuation at about 56 times run-rate revenue."
+    },
+    {
+     "label": "Crunchbase News, The Week's 10 Biggest Funding Rounds: Pair Of $3B AI Megadeals Lead Busy Lineup (2026-12-04)",
+     "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/",
+     "date": "2026-12-04",
+     "quote": "has raised over $3 billion at a $78 billion valuation."
+    }
+   ],
+   "why_now": "Cognition announced the round on 3 December 2026, three months after its last.",
+   "under_the_hood": "Devin is sold as work done, charged for the computing time it uses, rather than as a seat per programmer.",
+   "creator_side": null,
+   "bucket_hint": "investors",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "Investors are paying about 56 dollars for every dollar of yearly revenue, for software that writes software.",
+   "trend": {
+    "lane": "money",
+    "line": "AI coding tools are the fastest growing paid AI products, and their valuations are rising every few months.",
+    "source_url": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin",
+    "date": "2026-12-03"
+   },
+   "caveats": "The $1.4 billion run rate includes Windsurf, the editor Cognition bought in 2025 (per Sacra, not fetched). The Next Web notes the valuation includes the new money."
+  },
+  {
+   "key": "challenger-ai-cuts-nov",
+   "headline": "US employers blamed AI for 20,992 job cuts in November, 28% of the total",
+   "what_happened": "Challenger, Gray & Christmas counted 75,321 announced US job cuts in November, and AI was cited for 20,992 of them, up from 1,265 in October. Procter & Gamble and Allstate were named among the non-tech firms tying cuts to automation and AI.",
+   "date": "2026-12-03",
+   "who": "Challenger, Gray & Christmas",
+   "number": "20,992 AI-cited job cuts (28%)",
+   "primary": {
+    "label": "Challenger, Gray & Christmas, Challenger Report: November 2026 Job Cut Plans Rise 71% (2026-12-03)",
+    "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+    "date": "2026-12-03",
+    "quote": "Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October."
+   },
+   "others": [
+    {
+     "label": "CFO Dive, AI-related job cuts resurge in November (2026-12-03)",
+     "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+     "date": "2026-12-03",
+     "quote": "Employers announced 20,992 job cuts attributed to artificial intelligence in November"
+    }
+   ],
+   "why_now": "Challenger published its November report on 3 December 2026.",
+   "under_the_hood": "Firms outside tech, from soap makers to insurers, now book AI as a reason to spend less on people.",
+   "creator_side": null,
+   "bucket_hint": "economics",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "AI went from 1,265 job cuts in October to 20,992 in November, a promotion most workers would envy.",
+   "trend": {
+    "lane": "money",
+    "line": "AI is now cited in about one in five US job cuts this year, and beyond tech.",
+    "source_url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+    "date": "2026-12-03"
+   },
+   "caveats": "These are announced plans, not confirmed layoffs. Year-to-date cuts are down 41% on 2025. Allstate has not confirmed its reported cut numbers."
+  },
+  {
+   "key": "gemini-price-doubles",
+   "headline": "Google doubled the price of its Gemini 4 Carbon and Argon AI models on 1 December",
+   "what_happened": "Google's introductory pricing for Gemini 4 Carbon and Argon ended on 30 November, and standard rates rose from $2 to $4 per million input tokens and from $10 to $20 per million output tokens. From 15 December, requests to Argon route automatically to Carbon, which Google warns can use more thinking tokens.",
+   "date": "2026-12-01",
+   "who": "Google (Gemini API)",
+   "number": "$4 / $20 per million tokens, up from $2 / $10",
+   "primary": {
+    "label": "Google AI Studio, Gemini API changelog (2026-12-01 entry)",
+    "url": "https://aistudio.google.com/docs/changelog",
+    "date": "2026-12-01",
+    "quote": "ended on November 30, 2026"
+   },
+   "others": [
+    {
+     "label": "MxChat, AI API Price Changes, Dec 1 2026: Tested on a Chatbot (updated 2026-11-29)",
+     "url": "https://mxchat.ai/ai-api-price-changes-december-2026/",
+     "date": "2026-11-29",
+     "quote": "Gemini 4 Carbon and Gemini 4 Argon double from $2 / $10 to $4 / $20 per million tokens."
+    },
+    {
+     "label": "AIONX, Gemini API Price Increase Dec 1: Argon to Carbon (updated 2026-12-11)",
+     "url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+     "date": "2026-12-11",
+     "quote": "Google doubled the paid Gemini API price of Gemini 4 Argon on December 1, 2026"
+    }
+   ],
+   "why_now": "The new rates took effect on 1 December 2026; Argon traffic moves to Carbon on 15 December.",
+   "under_the_hood": "Firms that built products on a launch price now pay twice as much per word for the same model.",
+   "creator_side": null,
+   "bucket_hint": "leaders",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "Nothing about the model changed except the bill, which is the one part finance reads.",
+   "trend": {
+    "lane": "money",
+    "line": "AI suppliers are ending launch discounts and moving customers to dearer models as their bills come due.",
+    "source_url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+    "date": "2026-12-11"
+   },
+   "caveats": "The changelog quote is a fragment; the $4 and $20 rates are on the same changelog entry (read via fetch summary, re-check exact wording before use). The other two sources are small developer blogs. Google also announced a cheaper Transcribe 1 on 10 December, 37% lower."
+  },
+  {
+   "key": "microsoft-60000-buyout",
+   "headline": "Microsoft's buyout offer to about 60,000 staff closed on 9 December as it goes all in on AI",
+   "what_happened": "Microsoft offered a voluntary exit with a standard-severance package to about 60,000 employees in the US, Canada, India and the UK, about 27% of its workforce. The window closed on 1 December outside the US and on 9 December in the US, and leavers go on 31 December.",
+   "date": "2026-12-09",
+   "who": "Microsoft",
+   "number": "about 60,000 employees offered buyouts",
+   "primary": {
+    "label": "CNBC, Microsoft's 60,000-worker buyout offer deadline is near. Corporate America is watching closely (2026-12-03)",
+    "url": "https://www.cnbc.com/2026/12/03/microsoft-buyout-ai-jobs-workforce.html",
+    "date": "2026-12-03",
+    "quote": "sweeping voluntary exit offer to about 60,000 employees"
+   },
+   "others": [
+    {
+     "label": "Trak.in, Microsoft Tells 60,000 Staff to Go All In on AI or Take a Buyout (2026-12-11)",
+     "url": "https://trak.in/stories/microsoft-tells-60000-staff-go-all-in-on-ai-or-take-buyout/",
+     "date": "2026-12-11",
+     "quote": "The offer reached roughly 60,000 employees, accounting for 27 per cent of its 223,000-strong global workforce."
+    }
+   ],
+   "why_now": "The US sign-up window closed on 9 December 2026; leavers go on 31 December.",
+   "under_the_hood": "Microsoft is paying people to leave so the ones who stay work around AI, and other boards are watching the take-up.",
+   "creator_side": null,
+   "bucket_hint": "leaders",
+   "strange": false,
+   "why_unexpected": "",
+   "funny": "The offer asked staff to be 1,000 per cent all in, which is at least 900 per cent more than most budgets allow.",
+   "trend": {
+    "lane": "behaviour",
+    "line": "Big employers are reshaping staff around AI with buyouts and attrition rather than only layoffs.",
+    "source_url": "https://www.cnbc.com/2026/12/03/microsoft-buyout-ai-jobs-workforce.html",
+    "date": "2026-12-03"
+   },
+   "caveats": "The offer was announced on 26 October; the dated event is the 9 December deadline. Headcount differs: CNBC quotes Nadella on 200,000 people, Trak.in says 223,000. The '1,000 per cent all in' words are Jacob Andreou's, Copilot's executive vice president, per Trak.in. Take-up numbers not yet reported. CNBC quotes are fragments."
+  }
+ ]
+}

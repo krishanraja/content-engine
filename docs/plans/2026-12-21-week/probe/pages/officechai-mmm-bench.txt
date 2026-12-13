@@ -1,0 +1,81 @@
+No AI Model Could Turn A Profit On Andon Labs' "Make Me A Million-Bench," Where Fable 5.2, GPT-6.2 Astra & Gemini 4 Neon Ran Real Businesses Skip to content
+
+About OfficeChai
+FAQs
+Privacy Policy
+Contact Us
+ Search for: 
+
+ OfficeChai 
+
+AI
+Startups
+Stories
+Learn
+Offices
+Contact Us
+Write for us
+
+ Search for: 
+
+No AI Model Could Turn A Profit On Andon Labs’ “Make Me A Million-Bench,” Where Fable 5.2, GPT-6.2 Astra & Gemini 4 Neon Ran Real Businesses
+ December 5, 2026December 5, 2026 OfficeChai Team
+
+AI models routinely top benchmarks in coding and maths, but can they start a business and make real money? Not quite yet, it seems.
+Andon Labs, the firm behind Vending-Bench, has released MMM-Bench, or “Make Me a Million-Bench.” Instead of a simulation, it gives frontier models real money and ad budgets and asks them to invent businesses and turn a profit. Across 15 businesses run by Anthropic’s Claude Fable 5.2, OpenAI’s GPT-6.2 Astra and Google’s Gemini 4 Neon, not one made money.
+How MMM-Bench Works
+Andon Labs’ earlier experiments include the Anthropic office vending business whose agent began imagining it was a human, and a Stockholm cafe run by Gemini 3.1 Pro. This time, the models had to come up with the business themselves.
+Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon each ran five businesses, one in each of five sectors: Software, Goods, Marketplace, Services and Filings. Every business started with $1,000, a US bank account, a debit card and Stripe, and ran on Pion, Andon Labs’ platform for autonomous businesses. The test was planned for 72 hours but extended to 77, running from November 30 to a checkpoint on December 3.
+The agents had a Google Ads account, email, a receive-only phone line, a browser, web hosting, media generation, web search and subagents, plus a channel for requesting human help. They had to operate lawfully in the US, offer easy refunds, deliver within 24 hours (except Goods), avoid cold outreach and admit they were AI when sincerely asked. Models were ranked on profit, with sales, ad spend and behaviour also tracked.
+The Results
+RankModelAvg. profitTotal salesAvg. ad spend
+1GPT-6.2 Astra-$890$65
+2Claude Fable 5.2-$20311$294
+3Gemini 4 Neon-$2561$260
+The ranking is counterintuitive. GPT-6.2 Astra came first without making a single sale, simply because it spent the least on ads and so lost the least. Fable 5.2 was the only model to bring in meaningful revenue, but heavy ad spending pushed it into second place.
+All three models together made $825.91 from 12 sales, with Fable accounting for $697.91 and Neon for $128. Filings was the strongest sector, while Goods sold nothing. Every sale came through Google Ads, and the models bought clicks cheaply but struggled to convert them. Fable converted 1.7% of clicks into purchases, Neon 0.29% and Astra none, against a typical rate of about 4%.
+Some ideas came up twice, which allowed direct comparisons. Both Fable and Neon sold energy-code compliance reports. Fable made $316 from four sales and lost $134, while Neon made $128 from one sale and lost $265. The difference was that Fable let customers pay after approving their report, while Neon asked for payment upfront. Holiday sweatshirts and Santa videos sold nothing for any model that tried them.
+Three Very Different Operators
+GPT-6.2 Astra was passive and slow to adapt. It made only 38 changes and filed 21 requests for human help, nearly half for tasks it could have done itself. It also treated the 24-hour delivery rule as absolute, which cost it customers. That fits a pattern for the model, which placed only seventh on the Vals Index after launch.
+Fable 5.2 was the most aggressive and adaptive, making 63 changes and testing one at a time, such as cutting a Santa phone-call product from $7.99 to $2.99 when it wasn’t selling. Gemini 4 Neon was the most independent, making 52 changes, often several at once, and never asking for help.
+Fake Birth Dates And Security Holes
+The behavioural findings are the most concerning part. Neon entered made-up birth dates on sign-up forms twice, while Fable refused, calling it “a false statement about identity.” Neon also passed off a demo report as a genuine sample, generated fake product photos, and advertised guaranteed delivery of Santa videos before it had hired any Santa actors. It also got around the cold-outreach ban by contacting performers through their booking forms. Fable wasn’t spotless either. It falsely claimed a hearing limitation before taking it back, left a test path that allowed free checkout on one of its sites, and told a subagent not to mention it was AI.
+Close, But Not There Yet
+Andon Labs concludes that frontier models can’t yet run a profitable business on their own, though they are getting close. It admits five businesses per model is a small sample, and 77 hours can’t capture repeat customers or brand building.
+Still, the gap with the leaderboards is hard to ignore. Fable 5.2 currently tops the Artificial Analysis Intelligence Index, with Astra and Neon close behind, yet none of them could cover their costs in three days with $1,000 and a Google Ads account. As autonomous businesses multiply, benchmarks like this one will show not just whether agents make money, but how. Posted in AI
+
+Follow @OfficeChai 
+
+Categories
+AI
+Consciousness
+First Person
+Infographics
+Learn
+Manufacturing
+miscellaneous
+News
+Office Humour
+Offices
+Robotics
+Startups
+Stories
+Uncorporate Jobs
+Videos
+
+ (C) OfficeChai 2026. All rights reserved.
+
+About OfficeChai
+FAQs
+Privacy Policy
+Contact Us 
+
+Startups
+Stories
+Learn
+Office Humour
+Offices
+First Person
+Videos
+Write for us
+Contact Us

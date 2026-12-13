@@ -1,0 +1,10 @@
+{
+ "week_start": "2026-12-21",
+ "series": "mind_the_gap",
+ "options": [
+  {"id": "496a918a-754a-43fb-aadb-a71fda8fde61", "rank": 1, "pitch": "Why is the fear of losing jobs to AI so far ahead of the actual job cuts? OECD: about 1% of employers using AI say it was a major reason for job cuts, while workers' worry grows.", "why_now": "OECD report 'The Employment Impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers', released 1 December 2026.", "recommended": true, "covers": []},
+  {"id": "cfa6baeb-efed-4680-ba7f-a77f93ef2ec5", "rank": 2, "pitch": "Why would a creative film people complained about online be the one viewers rated best? Coca-Cola's AI-made Christmas advertising film tied nine others on top marks, then won the tiebreak by 0.02.", "why_now": "System1's final 2026 Christmas ranking, 9 December 2026.", "recommended": false, "covers": []},
+  {"id": "01e47f2b-4770-4ee7-9c4d-ced2b68b542d", "rank": 3, "pitch": "If nearly everyone at work uses AI now, why do so many say it makes the job longer? EY, the professional services firm: 95% of workers use AI, and 58% say checking it takes longer.", "why_now": "The Register reported the EY survey on 9 December 2026.", "recommended": false, "covers": []},
+  {"id": "65916746-c018-4859-b314-6da0b03fc1c5", "rank": 4, "pitch": "Wildcard: If researchers hand AI a real business and a bank card, what does their study find? A research study gave AI 15 real businesses with $1,000 each for 77 hours. None came out ahead.", "why_now": "The 77-hour checkpoint passed on 3 December 2026 and results were published that week.", "recommended": false, "covers": []}
+ ]
+}

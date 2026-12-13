@@ -1,0 +1,10 @@
+{
+ "week_start": "2026-12-21",
+ "series": "under_the_hood",
+ "options": [
+  {"id": "16752e8a-dd10-42d2-848b-7011c4fe4e0a", "rank": 1, "pitch": "What is the mistake in counting how often staff use AI? A firm made 5,000 staff ask its AI 200 questions a month. The lesson: 31% were filler.", "why_now": "Digital Today reported the study on 2 December 2026, bringing a September working paper to business readers.", "recommended": true, "covers": []},
+  {"id": "ea13d485-8455-456d-9e6e-99c852c8880c", "rank": 2, "pitch": "Can a forecast get better because someone simply tells it what they know about next week? Amazon's new forecasting model takes notes like 'next Monday is Easter Monday'.", "why_now": "Amazon released Chronos-3 on 4 December 2026.", "recommended": false, "covers": []},
+  {"id": "015b6ab6-3154-4d50-823b-c76827e42bdf", "rank": 3, "pitch": "What lessons does a team learn when an agent writes most of its code? Slack's own coding agent merged over 5,000 changes in one December week, more than half of all changes in its main code.", "why_now": "Slack Engineering published the write-up on 9 December 2026, with figures from the first week of December.", "recommended": false, "covers": []},
+  {"id": "1cf67df6-c9b1-454b-b1b4-8c196923a24f", "rank": 4, "pitch": "Wildcard: When research is handed to AI, does it look for the answer or for its own guess? Glowforge's boss read every search AI research tools typed: 579 of 1,075 runs searched for their own guess.", "why_now": "Shapiro published the study on 8 December 2026; coverage followed on 12 December.", "recommended": false, "covers": []}
+ ]
+}

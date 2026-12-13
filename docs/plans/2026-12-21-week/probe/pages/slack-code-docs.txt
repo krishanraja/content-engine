@@ -1,0 +1,234 @@
+Slack Code | Slack Developer Docs
+
+guide
+
+Skip to main content
+
+GuidesReferenceSamplesTools
+ChangelogDev Program
+
+MANAGE APPS
+
+QuickstartResources
+Slack platform concepts
+AI in Slack
+Slack agents
+QuickstartDeveloping an agentSlack Code
+Slack Code out-of-the-boxLifecycle of a code channelCode channel propertiesUsing PR tabsAgent slash commandsAgent sessionsMigrating to the Agent messaging experienceManaging contextManaging governance and trustBuild with AI
+Slackbot skillsMCP
+AI integrations
+APIs
+App management
+App manifests
+Admin resources
+Authentication
+Block Kit
+Enterprise
+Enterprise Search for apps
+GovSlackInteractivity
+Messaging
+Slack Marketplace
+Surfaces
+Workflows
+Legacy
+日本語のドキュメント
+
+AI in SlackSlack agentsSlack CodeCopy as markdown
+
+On this page
+Slack Code
+
+Slack Code is how humans work with agents to build with AI in Slack using dedicated channels built for working with agents, called code channels. When a user mentions your agent app, your app can create a code channel where users can collaborate with your agent on a task.
+
+Your app controls the channel including its title, status, context bar, and view tabs via the agents.conversations.* and agents.sessions.* API methods. A code channel looks and acts like a normal channel: users send messages, your agent responds, and everyone in the channel can follow along.
+
+Code channels also display a status for the session, a context bar of agent-supplied items (repository, branch, etc.) just above the message composer, and view tabs that your agent manages (diffs, HTML, Block Kit, canvases, Slack Lists, or GitHub pull requests). Your app can archive a code channel when its work is done. Once archived, the channel and its history remain viewable, searchable, and can be reopened if needed.
+
+Want to see it in action now?
+Copy and paste one prompt into your coding agent to see code channels in action in your developer sandbox in minutes.
+
+Session management and code channels​
+
+The agents.sessions.* API methods are unified API methods that work for both code channels and session threads. The thread_ts parameter selects the session type: pass it for a thread session, omit it for a code channel. These methods require only the chat:write scope. Refer to Agent sessions for more details on thread-based usage.
+
+MethodUseagents.sessions.renameRename a session. Can be used for both session threads and code channels.agents.sessions.setStatusSet status and create thread sessions. This method does not support a loading_message. While a session is in processing, Slack shows the standard "Working…" loading UX so code channels and session threads look and behave the same. For code channels, thread_ts is not supported. The channel is one session, so separate agent sessions in its threads are not allowed.
+Code channel management​
+
+The agents.conversations.* API methods manage tasks specific to code channels, such as creating the channel and setting channel-level properties (context bar, external resources). They require the code_channels:manage scope.
+
+MethodDescriptionagents.conversations.createCreate a code channel.agents.conversations.archiveArchive a code channel, optionally recording a summary.agents.conversations.setPropertiesSet context bar items and external resource details.agents.conversations.setCommandsRegister the agent's per-channel slash commands.agents.conversations.setViewCreate or update a view tab (html, diff, block_kit, canvas, list, or pull_request).agents.conversations.listViewsList views attached to the channel.agents.conversations.removeViewRemove a view tab.agents.conversations.getCanvasRead a canvas's content and its comment threads.agents.conversations.setCanvasContentReplace a canvas's content while preserving comment anchors.
+Enabling code channels for your app​
+
+If your app already responds to mentions, follow these steps to enable them for use with code channels:
+
+Enable code channels in your app manifest as follows:
+
+features:
+
+ code_channels:
+
+ enabled: true
+
+ slash_command_url: https://example.com/slack/code-channel-commands # optional
+
+With features.code_channels.enabled set to true, your app receives app_mention events when users mention it, so your app can decide whether to create a code channel or reply in-place. It can also call the agents.conversations.* API methods.
+
+The optional slash_command_url field tells Slack where to deliver invocations of your agent's runtime-registered slash commands. It must be https:// (or http://), and at most 3000 characters. Socket Mode and hosted apps don't need this. Refer to agent slash commands for details.
+
+Handle mentions. When a user mentions your agent (e.g., @YourAgent please fix the flaky login test) in any channel, your app receives a normal app_mention event via the Events API (or Socket Mode). Your app decides whether to create a dedicated code channel.
+
+Your app can also receive an app_mention event inside a code channel it didn't create; for example, if a user started the channel via Slack's ephemeral prompt in a DM, or from Slack's own code channel UI. To recognize it, call the conversations.info API method on the channel and check that properties.record_channel.record_type is set to agent_channel. Refer to code channels properties for more details.
+
+Create the code channel. Call the agents.conversations.create API method with the origin channel and message timestamp. Slack creates the channel, matches privacy, and invites your bot:
+
+POST /api/agents.conversations.create
+
+{
+
+ "name": "Fix flaky login test",
+
+ "session_id": "ses_abc123",
+
+ "origin_channel_id": "C0123456789",
+
+ "origin_message_ts": "1717171717.123456"
+
+}
+
+Set status and context as users and agents begin working:
+
+POST /api/agents.sessions.setStatus
+
+{
+
+ "channel_id": "C9876543210",
+
+ "status": "processing"
+
+}
+
+POST /api/agents.conversations.setProperties
+
+{
+
+ "channel_id": "C9876543210",
+
+ "code_channel": {
+
+ "context_bar_items": [
+
+ { "key": "repo", "label": "borant/billing", "icon": "folder", "url": "https://github.com/borant/billing" }
+
+ ]
+
+ }
+
+}
+
+Show the work. For work that will become a pull request, open a draft pull request as soon as your agent has changes to show, and add a PR tab for it:
+
+POST /api/agents.conversations.setView
+
+{
+
+ "channel_id": "C9876543210",
+
+ "type": "pull_request",
+
+ "view_key": "borant/billing#42",
+
+ "pr_url": "https://github.com/borant/billing/pull/42"
+
+}
+
+Then set the channel's code_channel.pr_status to draft with the agents.conversations.setProperties API method, and update it as the channel's pull requests change. For changes that won't be tied to a pull request, send a type: "diff" view instead. With no view_key, it shows in the channel's Code tab, and with a view_key, it gets its own tab. PR tabs need the Slack Code GitHub App. Refer to choosing between a PR tab and the diff.
+
+Archive the channel when done, recording your final summary message on the channel:
+
+POST /api/agents.conversations.archive
+
+{
+
+ "channel_id": "C9876543210",
+
+ "summary_message_ts": "1717182000.456789"
+
+}
+
+Refer to the code channel lifecycle for more details about the end-to-end flow.
+
+To see these steps in a working app, try the Coding Agent for Slack sample app for Bolt for JavaScript or Bolt for Python. When mentioned with a task and a repo, it decides whether to answer in place or create a code channel. In a code channel, it makes changes to the repo with your approval and keeps the channel's plan, context bar, and code tab up to date.
+
+Scopes​
+
+The two API families require different scopes. The agents.sessions.* API methods require the chat:write scope, while the agents.conversations.* API methods require code_channels:manage.
+
+Apps that use code channels should always request the code_channels:manage scope explicitly. Two broader bot scopes also satisfy the requirement:
+
+The channels:manage scope always includes the code_channels:manage scope.
+
+The assistant:write scope includes the code_channels:manage scope by default, but workspace admins can turn this grant off so you shouldn't rely on it. Instead, request the code_channels:manage scope directly.
+
+A bot token that already has the channels:manage scope can call the agents.conversations.* API methods before the app is reinstalled with the code_channels:manage scope. The token's granted scopes, such as those in the x-oauth-scopes response header, won't list the code_channels:manage scope in that case.
+
+You'll also want the standard scopes any conversational agent uses: app_mentions:read to receive mentions, chat:write to reply, and channels:history (or groups:history for private channels) to receive message events.
+
+If your app already subscribes to message.channels (and/or message.groups) to receive messages elsewhere, those subscriptions also deliver messages from code channels, with no additional subscription needed. If you want to subscribe only to messages in code channels, the message.session event type allows that. It requires the same channels:history / groups:history scopes and delivers the same message event payloads. The only difference is which channels the messages are routed from. An app may subscribe to both message.session and message.channels / message.groups without receiving duplicates; each message is delivered at most once.
+
+Authorization model​
+
+All agents.conversations.* API methods other than create operate on an existing code channel, and are governed by the same rule: the caller must be the agent bot assigned to the channel, or a member of the channel. Calls against a channel that isn't a code channel fail with not_agent_channel; calls from a bot that isn't the channel's agent fail with not_authorized. Your bot must be in the channel (it is invited automatically at creation).
+
+Next steps​
+
+See code channels in action using a scripted Slack Code app installed in your developer sandbox.
+
+Try the Coding Agent for Slack sample app for either Bolt for JavaScript or Bolt for Python to see code channels working end to end.
+
+Read more about the code channel lifecycle: from creation through archive.
+
+Refer to code channel properties for more about context bar items and external resource details.
+
+Learn about using PR tabs to show the pull requests your agent opens.
+
+Learn about Agent slash commands for registering per-channel slash commands your agent offers.
+
+See session threads for more about thread-based sessions using the agents.sessions.* API methods.
+
+Previous
+Developing an agent
+Next
+Slack Code out-of-the-box
+
+Copy as markdown
+
+Session management and code channelsCode channel managementEnabling code channels for your appScopesAuthorization modelNext steps
+
+.
+
+Tools
+Slack CLIBolt frameworksSlack SDKsBlock Kit BuilderDeveloper programCode samples & tutorialsLLM? Read llms.txtAll tools
+Learn
+Learning pathsWorkshopsSlack certificationsTrailheadResource libraryAll learning resources
+Community
+Slack communitySlack events
+Resources
+DocsBlogSlack marketplaceDeveloper newsletter
+Manage Apps
+Your apps
+
+ Status
+
+ Privacy
+
+ Terms
+
+ Cookie Preferences
+
+ Support
+
+ Changelog
+
+ Your Privacy Choices
+
+ © 2026 Slack Technologies, LLC, a Salesforce company. All rights reserved. Various trademarks held by their respective owners.

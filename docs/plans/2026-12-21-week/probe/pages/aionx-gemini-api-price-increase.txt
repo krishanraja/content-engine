@@ -1,0 +1,185 @@
+Gemini API Price Increase Dec 1: Argon to Carbon | AionX 
+Skip to content 
+AI Tools ▾ 
+ Compare Pricing
+ ChatGPT Plus 
+ $20/mo 
+ Largest GPT & app ecosystem 
+ Claude Pro 
+ $20/mo 
+ Highly Rated 
+ Long-context accuracy & writing 
+ Google AI Pro 
+ $19.99/mo 
+ Deep Google Workspace tie-in 
+ Grok 
+ from $8/mo 
+ X Subscription plans explained 
+ Partner offer 
+ All 4 AIs in one: Bluehost AI 
+ $20/mo 
+ ChatGPT, Claude, Gemini & Grok in one dashboard vs ~$90/mo separately 
+See Full Pricing Comparison
+ Browse by Category
+ AI Coding Assistants 
+ Write, review, and ship code faster 
+ AI Code Review Tools 
+ Automated pull-request review 
+ Image & Video Generators 
+ From concept art to full video 
+ SEO & Marketing Tools 
+ Built for content marketers 
+ Subscription Guide 
+ New to AI subscriptions? Start here 
+Reviews ▾ 
+ CodeRabbit Review 
+ FLORA Review 
+ Semrush Review 
+ Sider AI Review 
+ See All Reviews & Comparisons 
+Free Tools ▾ 
+ AI Subscription Cost Calculator 
+ Subscription vs API Calculator 
+ Which AI Subscription? Quiz 
+ AI Subscription Audit Tool 
+ AI API Token & Cost Calculator 
+ All Free Tools 
+ FAQ 
+About ▾ 
+ About AionX 
+ How We Review 
+ Contact Us 
+ Sitemap 
+ Compare AI Pricing 
+ Gemini API Price Increase on December 1, 2026: What Changes and What It Costs
+George Mitchell 
+ - Updated on December 11, 2026 
+ AIonX • Gemini Advanced Reviews • Gemini API Price Increase on December 1, 2026: What Changes and What It Costs 
+ News, first published October 22, 2026. Updated in December 2026. Google doubled the paid Gemini API price of Gemini 4 Argon on December 1, 2026: input went from $2 to $4 per 1M tokens and output from $10 to $20, according to Google’s Gemini API pricing page . Batch and context-caching rates doubled on the same day. Google has also deprecated Argon: from December 15, 2026, requests to gemini-4-argon automatically route to Gemini 4 Carbon at Carbon’s rates, which are the same $4 / $20 per 1M tokens. The Gemini 3.8 Flash and 3.6 Flash API prices follow on January 1, 2027.
+ Key Takeaways
+ Gemini 4 Argon standard API pricing rose from $2/$10 to $4/$20 per 1M input/output tokens on December 1, 2026.
+ Batch pricing rose from $1/$5 to $2/$10, and cached input from $0.10 to $0.20 per 1M tokens.
+ Argon is deprecated. From December 15, 2026, requests to it automatically route to Gemini 4 Carbon, which is listed at the same $4/$20 standard rate.
+ Neither Argon nor Carbon is on the Gemini API free tier, so every request is paid.
+ Gemini 3.8 Flash and 3.6 Flash double on January 1, 2027 ($0.75/$3.75 to $1.50/$7.50).
+ The change applies to the Gemini API. Google AI Plus, Pro and Ultra are subscriptions billed separately.
+ What Changed on December 1, 2026?
+ Google’s pricing page lists each Gemini 4 Argon rate with its December 1 replacement. All prices are per 1M tokens in USD.
+ Gemini 4 Argon rate Through Nov 30, 2026 Since Dec 1, 2026 
+ Standard input $2.00 $4.00 
+ Standard output $10.00 $20.00 
+ Batch input $1.00 $2.00 
+ Batch output $5.00 $10.00 
+ Context caching (cached input) $0.10 $0.20 
+ Priority input $3.60 $7.20 
+ Priority output $18.00 $36.00 
+ Source: ai.google.dev/gemini-api/docs/pricing , first checked October 22, 2026 and rechecked December 7, 2026. Google lists no prompt-size tiers for Argon. 
+ Two details on the same page matter for planning. Google says “Gemini 4 Argon is not available on the Free tier”, and the same is true of Carbon, so there’s no free allowance to fall back on. Both models support “implicit caching only (explicit caching is not supported)”, so you can’t pin a large prompt in a cache yourself; you get the cached rate only when the API detects a repeated prefix. If your requests are failing with 429 RESOURCE_EXHAUSTED rather than costing too much, see our Gemini API 429 fix guide .
+ Who Is Affected?
+ Anyone who calls Gemini 4 Argon through the paid Gemini API was affected, whether directly from code, from Google AI Studio projects with billing turned on, or through a tool that bills you per token for Argon. Requests sent at the standard, Batch or Priority tier all doubled.
+ Argon’s retirement adds one more step. Google’s pricing page says that effective December 15, 2026, Argon is no longer available to select in Google AI Studio, and API requests to gemini-4-argon automatically route to Gemini 4 Carbon ( gemini-4-carbon ) at Carbon’s rates. Google lists Carbon’s standard, Batch and Priority rates as the same as Argon’s new ones ($4 / $20, $2 / $10 and $7.20 / $36 per 1M tokens), so the redirect doesn’t change your bill by itself. Google also points to Gemini 4 Neon ($3 input / $15 output) for faster responses and lower per-turn token spend. Contributor Tier eligibility is managed separately and doesn’t transfer automatically through the redirect.
+ The increase is an API price change. As of December 7, 2026, Google’s consumer subscriptions page lists Google AI Plus at $4.99 a month, Pro at $19.99 and Ultra at $99.99 or $199.99. Those plans are billed separately from the API. Our guide to Google AI Pro and Gemini API access explains why a subscription doesn’t cover API usage.
+ Want the numbers for your own workload? Our free AI API token and cost calculator estimates tokens from your prompt and compares the monthly cost across current OpenAI, Anthropic and Google models, including caching and Batch discounts.
+ What Does a Typical Workload Cost Now?
+ Here’s one worked example (illustrative, assumed figures). A support chatbot handles 1,000 conversations a day for 30 days. Each conversation sends about 2,000 input tokens and gets back about 500 output tokens. That’s 60M input tokens and 15M output tokens a month.
+ Argon, standard, before December 1: 60 x $2 = $120 input, plus 15 x $10 = $150 output, for $270 a month .
+ Argon, standard, since December 1: 60 x $4 = $240, plus 15 x $20 = $300, for $540 a month . Carbon, which takes over Argon’s traffic on December 15, costs the same at the standard rate.
+ Argon or Carbon, Batch: 60 x $2 = $120, plus 15 x $10 = $150, for $270 a month , the same as the old standard price, if your work can wait for batch results.
+ Gemini 4 Neon, standard: 60 x $3 = $180, plus 15 x $15 = $225, for $405 a month , about 25% less than Argon or Carbon.
+ Output tokens drive most of the bill here, so trimming response length saves more than trimming prompts. Our subscription vs API cost calculator lets you plug in your own volumes.
+ Flash isn’t a long-term escape from the increase. Gemini 3.8 Flash and Gemini 3.6 Flash also double on January 1, 2027, from $0.75 to $1.50 per 1M input tokens and from $3.75 to $7.50 per 1M output tokens ( Google pricing page ). Budget for both dates.
+ What Are the Cheaper Alternatives?
+ Using the same 60M input / 15M output example, here’s what other Gemini API models on Google’s pricing page cost at standard rates:
+ Gemini 4 Neon
+ $3 / $15 per 1M tokens with a 1M-token context window and no free tier. Example: $405 a month. Google suggests it for faster responses and lower per-turn token spend.
+ Gemini 3.8 Flash
+ $0.75 / $3.75 per 1M tokens until December 31, then $1.50 / $7.50. Example: $101.25 a month in December, $202.50 from January. Free tier available.
+ Gemini 3.6 Flash
+ Same prices and the same January 1 increase as 3.8 Flash. Batch and Flex run at half price ($0.375 / $1.875 before the increase).
+ Gemini 3.5 Flash-Lite
+ $0.30 / $2.50 per 1M tokens, with no scheduled change listed. Example: $55.50 a month. Batch and Flex: $0.15 / $1.25.
+ Gemini 3.1 Flash-Lite
+ $0.25 / $1.50 per 1M tokens for text, image and video input, with no scheduled change listed. Example: $37.50 a month.
+ Example figures are our arithmetic from Google’s listed prices. Smaller models aren’t drop-in replacements for Argon or Carbon on hard tasks, so test quality on your own prompts first. 
+ Can Batch or Caching Cut the Cost?
+ Yes, within limits. The Batch tier stays at half the standard price after December 1 ($2 / $10 for Argon, and the same for Carbon), which suits jobs like overnight document processing or bulk classification. Our batch processing guide covers how batch jobs work.
+ Caching helps when many requests share a long, identical prefix such as a system prompt or reference document. On Argon and Carbon the cached input rate is $0.20 per 1M tokens, 5% of the $4 standard rate, but only through implicit caching, so put the shared content at the start of every prompt. Gemini 3.8 Flash and 3.6 Flash list context caching with a separate storage charge per 1M tokens per hour.
+ What Should You Do Now?
+ Check your usage. Find out how many Argon input and output tokens you sent last month and multiply by the new rates.
+ Move off Argon before December 15. Switch to gemini-4-carbon explicitly rather than relying on the automatic redirect, or test Neon if you want a lower bill.
+ Route by task. Keep Carbon for the requests that need it and test Neon, Hydrogen, Flash or Flash-Lite on the rest.
+ Move deferrable work to Batch. Anything that can wait gets the 50% batch rate.
+ Plan for January too. If you move to Flash, budget for its January 1 increase.
+ Compare providers. Token counts differ between models, so measure your own traffic. See our AI API comparison and token pricing analysis for OpenAI and Anthropic rates.
+ We track this and other dated changes in our AI subscription price changes log .
+ Compare Current AI Prices
+ See current subscription and API prices for Gemini, ChatGPT, Claude and more in one place, with each change dated and sourced.
+ See the Price Changes Log 
+ Frequently Asked Questions
+ When did the Gemini API price increase take effect? Gemini 4 Argon’s new prices applied from December 1, 2026. Gemini 3.8 Flash and 3.6 Flash change on January 1, 2027. Both dates come from Google’s Gemini API pricing page.
+ What happens to Gemini 4 Argon on December 15, 2026? Argon is deprecated. Per Google’s pricing page, from December 15, 2026 it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon automatically route to Gemini 4 Carbon at Carbon’s rates ($4 input / $20 output per 1M tokens at standard).
+ How much is the Gemini 4 Argon API after December 1? $4 per 1M input tokens and $20 per 1M output tokens at the standard tier, $2 / $10 on Batch, and $0.20 per 1M cached input tokens. Gemini 4 Carbon, which replaces it, is listed at the same rates.
+ Does the increase affect Google AI Pro or Ultra subscriptions? Google lists the change only on its Gemini API pricing page. Its consumer plans page shows AI Plus at $4.99, AI Pro at $19.99 and AI Ultra at $99.99 or $199.99 a month as of December 7, 2026. Those plans are billed separately from the API.
+ Is Gemini 4 Argon free to use in the Gemini API? No. Google’s pricing page says Argon and Carbon aren’t available on the Free tier. Gemini 4 Hydrogen, Gemini 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite and 3.1 Flash-Lite are listed with free-tier access.
+ Related reading: 
+ GPT-6.2 Astra vs Claude Fable 5.2 vs Gemini 4 Carbon 
+ Gemini 4 Carbon vs Neon vs Hydrogen: Price and Plan Access 
+ Is Gemini 4 Free? What You Get in the App and the API 
+ Gemini 4 Argon Deprecation: Requests Route to Carbon on Dec 15 
+ Stop Paying for 4 Separate AI Subscriptions
+ ChatGPT, Claude, Gemini, and Grok — all in one Bluehost AI plan for $20/month per seat, instead of about $90 bought separately. Premium usage limits apply.
+ Get All 4 AI Models — $20/Month 
+ Affiliate link: AionX may earn a commission if you buy through it.
+ Gemini Advanced Reviews 
+George Mitchell 
+ George Mitchell is an author on AionX, covering AI tools, subscription pricing, and practical workflows.
+ AionX publishes reviews, comparisons, and guides to help readers evaluate tools. Check individual articles for their sources and any description of product testing.
+ AionX earns revenue through disclosed affiliate links and display advertising. It does not sell or resell AI subscriptions.
+ For editorial questions or corrections, contact [email protected] .
+George Mitchell 
+ George Mitchell is an author on AionX, covering AI tools, subscription pricing, and practical workflows.
+ AionX publishes reviews, comparisons, and guides to help readers evaluate tools. Check individual articles for their sources and any description of product testing.
+ AionX earns revenue through disclosed affiliate links and display advertising. It does not sell or resell AI subscriptions.
+ For editorial questions or corrections, contact [email protected] .
+ Related Posts
+ Prev Previous ChatGPT Billing Settings: How to Open Them and What You Can Change 
+ Next Claude Sonnet 4.5 Retirement on November 30, 2026: What to Migrate To Next 
+ ChatGPT Reviews & Features
+ChatGPT Pro $100 vs $200 vs $500: What Each Tier Includes 
+ ChatGPT Pro costs $100, $200 or $500 per month in USD. Pro 100 is the lowest-priced Pro tier and has no Ultrafast access. Pro 200 includes more Work and Codex usage and adds Ultrafast for GPT-6.2 Sol in Codex only. Pro 500 has the largest included allowance and supports Ultrafast
+ General AI Comparisons
+Nano Banana 3: Price, API Access and What Is New 
+ Google made Gemini Nano Banana 3 generally available on December 8, 2026, for paid Gemini API use. The model generates and edits images, with native PNG transparency, tools for separating a scene into layers or extracting objects, and output up to 8K. Google lists standard image output at $0.0336 for
+ ChatGPT Reviews & Features
+GPT-6.1 Terra: What It Is, Plans, Limits and API Price 
+ GPT-6.1 Terra is an OpenAI model for visual reasoning, computer use, and writing. OpenAI lists it in ChatGPT Work and Codex on Plus, Pro, Business, Enterprise, and Edu, with access depending on the workspace and which product you can use. Standard Chat does not offer Terra. OpenAI also publishes API
+ The Independent Guide to AI Tools & Subscriptions. Real pricing, honest reviews — we don’t sell subscriptions or resell access.
+ 📧 [email protected] 
+ Popular Guides
+ ChatGPT Plus Pricing 
+ Claude Pro Pricing 
+ Google AI Pro Pricing 
+ Grok Pricing 
+ SeeDream AI Pricing 
+ Compare All Pricing → 
+ Free Tools
+ AI Cost Calculator 
+ Subscription vs API 
+ Which AI Subscription? 
+ AI Subscription Audit 
+ AI API Cost Calculator 
+ All Free Tools → 
+ Company
+ About AionX 
+ How We Review 
+ Contact Us 
+ FAQ 
+ Sitemap 
+ Legal
+ Privacy Policy 
+ Terms of Service 
+ Refund Policy 
+ Cookie Policy 
+ ChatGPT and ChatGPT Plus are trademarks of OpenAI OpCo, LLC. Claude and Claude Pro are trademarks of Anthropic PBC. Gemini and Google AI Pro are trademarks of Google LLC. Grok is a trademark of X Corp. AionX is an independent AI tools and subscription comparison publisher and is not affiliated with, endorsed by, sponsored by, or otherwise associated with any of these companies. All product names, logos, and brands are the property of their respective owners. AionX does not sell, resell, or provide access to any AI subscription — we publish independent comparisons and link to each provider’s official signup page. Some links on this site are affiliate links, disclosed accordingly; they never influence our rankings. Use of trademarks on this site is for identification and reference purposes only and does not imply any affiliation with or endorsement by the trademark holders.
+ © Copyright 2026. All rights reserved
+ Sitemap

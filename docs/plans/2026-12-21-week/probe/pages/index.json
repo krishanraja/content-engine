@@ -1,0 +1,380 @@
+{
+  "https://emergent.sh/news/oecd-only-9-ai-firms-cutting-staff-cite-ai": {
+    "file": "emergent-oecd-9pc.txt"
+  },
+  "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699": {
+    "file": "peoplematters-oecd-ai-layoffs.txt"
+  },
+  "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin": {
+    "file": "tnw-cognition-78b.txt"
+  },
+  "https://cognition.com/blog/cognition-at-78b": {
+    "file": "cognition-at-78b.txt"
+  },
+  "https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/": {
+    "file": "anythingshut-9to5mac.txt"
+  },
+  "https://aiweekly.co/alerts/anything-winds-down-ai-app-builder-a-year-after-100m-round": {
+    "file": "anythingshut-aiweekly.txt"
+  },
+  "https://cryptobriefing.com/adobe-beats-q4-earnings-revenue-estimates/": {
+    "file": "cryptobriefing-adobe-q4.txt"
+  },
+  "https://investingnews.com/adobe-closes-fy26-with-record-revenue-and-operating-cash-flow/": {
+    "file": "investingnews-adobe-fy26.txt"
+  },
+  "https://arxiv.org/abs/2609.32859": {
+    "file": "arxiv-2609-32859-abs.txt"
+  },
+  "https://arxiv.org/html/2609.32859v1": {
+    "file": "arxiv-2609-32859-html.txt"
+  },
+  "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds": {
+    "file": "digitaltoday-134113.txt"
+  },
+  "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language": {
+    "file": "chronos3-amazon-science.txt"
+  },
+  "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://huggingface.co/amazon/chronos-3-base": {
+    "file": "chronos3-hf-model-card.txt"
+  },
+  "https://github.com/amazon-science/chronos-forecasting": {
+    "file": "chronos-github-repo.txt"
+  },
+  "https://github.com/autogluon/fev/tree/main/benchmarks/fev_text": {
+    "file": "fev-text-github-readme.txt"
+  },
+  "https://andonlabs.com/evals/mmm-bench": {
+    "file": "andonlabs-mmm-bench.txt"
+  },
+  "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/": {
+    "file": "dealroom-andon-mmm-bench.txt"
+  },
+  "https://biztimes.com/samsung-reaches-agreement-to-acquire-modexus-solutions-for-14-5-billion/": {
+    "file": "biztimes-samsung-modexus.txt"
+  },
+  "https://www.zawya.com/en/special-coverage/ma/samsung-to-buy-modexus-in-record-14.5bln-deal-its-latest-bet-on-data-centre-cooling-2884636": {
+    "file": "zawya-samsung-modexus.txt"
+  },
+  "https://evertiq.com/news/2026-12-09-samsung-to-buy-cooling-specialist-modexus-for-145-billion": {
+    "file": "evertiq-samsung-modexus.txt"
+  },
+  "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/": {
+    "file": "cfa6-ppc-land.txt"
+  },
+  "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/": {
+    "file": "cfa6-adranking.txt"
+  },
+  "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy": {
+    "file": "cfa6-creativebloq.txt"
+  },
+  "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts": {
+    "file": "cfa6-system1-blog-2026.txt"
+  },
+  "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love": {
+    "file": "cfa6-system1-aotw-2025.txt"
+  },
+  "https://www.coca-colacompany.com/media-center/coca-cola-2026-holiday-campaign": {
+    "file": "cfa6-coca-cola-2026-holiday.txt"
+  },
+  "https://aistudio.google.com/docs/changelog": {
+    "file": "gemini-changelog.txt"
+  },
+  "https://mxchat.ai/ai-api-price-changes-december-2026/": {
+    "file": "mxchat-dec1-price-changes.txt"
+  },
+  "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/": {
+    "file": "aionx-gemini-api-price-increase.txt"
+  },
+  "https://ai.google.dev/gemini-api/docs/pricing": {
+    "file": "gemini-pricing.txt"
+  },
+  "https://aistudio.google.com/docs/whats-new-gemini-4-carbon": {
+    "file": "gemini-4-carbon-whats-new.txt"
+  },
+  "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621": {
+    "file": "register-ey-agents.txt"
+  },
+  "https://cryptobriefing.com/ey-survey-workers-ai-verification-burden/": {
+    "unreadable": "403, Cloudflare bot challenge page"
+  },
+  "https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey": {
+    "file": "ey-work-reimagined-2026.txt"
+  },
+  "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its": {
+    "file": "hut8-lease-pr.txt"
+  },
+  "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243": {
+    "unreadable": "403 bot challenge, no text served"
+  },
+  "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin": {
+    "file": "baxtel-hut8-lease.txt"
+  },
+  "https://www.prnewswire.com/news-releases/american-bitcoin-announces-up-to-460m-transaction-to-monetize-site-interests-retain-its-mining-fleet-and-gain-operating-autonomy-302953411.html": {
+    "file": "abtc-460m-pr.txt"
+  },
+  "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/": {
+    "file": "aaprompt-omaat.txt"
+  },
+  "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/": {
+    "file": "aaprompt-vftw.txt"
+  },
+  "https://www.danshapiro.com/blog/2026/12/search-smuggling/": {
+    "file": "shapiro.txt"
+  },
+  "https://explainx.ai/blog/search-smuggling-ai-web-research-biased-queries-december-2026": {
+    "file": "explainx.txt"
+  },
+  "https://theterminal.space/ai/search-smuggling-shapiro-579-of-1075-agent-runs": {
+    "file": "terminal.txt"
+  },
+  "https://gail.wharton.upenn.edu/research-and-insights/call-me-a-jerk-persuading-ai/": {
+    "file": "gail-persuasion.txt"
+  },
+  "https://constellationr.com/insights/news/adobe-delivers-strong-q4-ai-worries-persist": {
+    "unreadable": "403 bot challenge, no article text"
+  },
+  "http://www.adobe.com/ADBE": {
+    "unreadable": "403 forbidden to direct fetch"
+  },
+  "https://andonlabs.com/pion": {
+    "file": "andonlabs-pion.txt"
+  },
+  "https://andonlabs.com/publications": {
+    "file": "andonlabs-publications.txt"
+  },
+  "https://x.com/andonlabs/status/2129017340528660765": {
+    "file": "x-andonlabs-mmm-bench-post.txt"
+  },
+  "https://localiq.com/blog/search-advertising-benchmarks/": {
+    "file": "localiq-search-ad-benchmarks.txt"
+  },
+  "https://baymard.com/lists/cart-abandonment-rate": {
+    "file": "baymard-cart-abandonment.txt"
+  },
+  "https://samedayfuneralprograms.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://rescheckdesk.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://clearloadcalc.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://tackyandbright.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://pineandcrew.com": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/": {
+    "file": "challenger-nov2026-blog.txt"
+  },
+  "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf": {
+    "file": "challenger-nov2026-report-pdf.txt"
+  },
+  "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/": {
+    "file": "cfodive-ai-cuts-nov2026.txt"
+  },
+  "https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality": {
+    "file": "siepr-ai-hype-reality.txt"
+  },
+  "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html": {
+    "unreadable": "blocked by a bot check (403)"
+  },
+  "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/": {
+    "unreadable": "HTTP 403, access refused; retry not permitted"
+  },
+  "https://www.citigroup.com/rcs/citigpa/storage/public/Earnings/Q32026/3q26-citigroup-earnings-transcript.pdf": {
+    "file": "citi-3q26-transcript.txt"
+  },
+  "https://devin.ai/blog/more-efficient-devin": {
+    "file": "devin-more-efficient.txt"
+  },
+  "https://devin.ai/customers/mercor": {
+    "file": "devin-customers-mercor.txt"
+  },
+  "https://fortune.com/2026/12/07/first-companies-paid-workers-more-for-using-ai-now-its-showing-up-in-performance-reviews/": {
+    "unreadable": "403, CloudFront request blocked"
+  },
+  "https://aistudio.google.com/docs/whats-new-gemini-4-argon": {
+    "file": "gemini-4-argon-whats-new.txt"
+  },
+  "https://aistudio.google.com/docs/deprecations": {
+    "file": "gemini-deprecations.txt"
+  },
+  "https://aistudio.google.com/docs/models/gemini-4-carbon": {
+    "file": "gemini-4-carbon-model.txt"
+  },
+  "https://aistudio.google.com/docs/models/gemini-4-argon": {
+    "file": "gemini-4-argon-model.txt"
+  },
+  "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide": {
+    "unreadable": "script-rendered page, no article text in fetch"
+  },
+  "https://blog.google/technology/google-deepmind/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://blog.google/technology/google-deepmind/gemini-4-argon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://blog.google/products/gemini/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://developers.googleblog.com/en/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm": {
+    "file": "hut8-8k-2026-12-01.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/1755953/000119312526482829/abtc-20261127.htm": {
+    "file": "abtc-8k-2026-12-01.txt"
+  },
+  "https://www.hut8.com/investors/events-presentations": {
+    "file": "hut8-ir-events-presentations.txt"
+  },
+  "https://cdn.sanity.io/files/2iccs2ie/production/638bef261a18be7d015f5eac4589cb02f9ba66c8.pdf": {
+    "file": "hut8-deck-2026-12.txt"
+  },
+  "https://www.oecd.org/en/publications/the-employment-impact-of-ai_evidence-from-the-2026-oecd-ai-surveys-of-employers-and-workers.html": {
+    "unreadable": "HTTP 403 to curl and fetch; URL built from the report title, neither source links it"
+  },
+  "https://www.oecd.org/en/publications/oecd-employment-outlook-2026.html": {
+    "unreadable": "HTTP 403 to curl; URL built from the title, neither source links it"
+  },
+  "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth": {
+    "file": "samsung-newsroom-modexus.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_ex99-1.htm": {
+    "file": "sec-modexus-8k-ex99-1-release.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm": {
+    "file": "sec-modexus-8k-merger.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135808/tm2631533d2_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d2.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135807/tm2631533d8_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d8.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135806/tm2631533d7_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d7.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135805/tm2631533d4_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d4.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135802/tm2631533d3_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d3.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135801/tm2631533d6_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d6.txt"
+  },
+  "https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/": {
+    "file": "smuggling-gail-persuasion-2026.txt"
+  },
+  "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5357179": {
+    "unreadable": "SSRN blocked the automated request (403)"
+  },
+  "https://slack.engineering/speck-we-moved-the-agent-not-the-work/": {
+    "file": "slack-speck.txt"
+  },
+  "https://www.vibeleaderboard.ai/intel/79693659-21df-41de-9e0c-5fd428bac102": {
+    "unreadable": "Vercel security checkpoint, HTTP 429, no article text"
+  },
+  "https://docs.slack.dev/ai/slack-code/": {
+    "file": "slack-code-docs.txt"
+  },
+  "https://api.slack.com/partners/code-channels": {
+    "unreadable": "404, partner docs need a signed-in partner workspace"
+  },
+  "https://letsdatascience.com/news/researcher-finds-ai-models-smuggle-guesses-into-web-searches-e057772e": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://www.arageek.com/en/ai-models-guess-the-answer-first-then-search-to-prove-it-tests-show": {
+    "file": "arageek-search-smuggling.txt"
+  },
+  "https://digg.com/ai/go0qbjvv": {
+    "file": "digg-search-smuggling.txt"
+  },
+  "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html": {
+    "unreadable": "HTTP 403 bot check to curl"
+  },
+  "https://www.oecd.org/en/about/projects/aisurveysofemployersandworkers.html": {
+    "unreadable": "HTTP 403 bot check to curl"
+  },
+  "https://www.oecd.org/future-of-work/aisurveysofemployersandworkers.htm": {
+    "unreadable": "HTTP 403 bot check to curl"
+  },
+  "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit": {
+    "file": "bisnow-hut8-lease.txt"
+  },
+  "https://forklog.com/en/news/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space": {
+    "file": "forklog-hut8-abtc.txt"
+  },
+  "https://dealroom.co/news/177746-hut-8-signs-7-2b-18-year-ai-data-centre-lease-with-an-unnamed-frontier-a/": {
+    "file": "dealroom-hut8-lease.txt"
+  },
+  "https://blockspace.media/insight/hut-8-ai-lease/": {
+    "unreadable": "403 bot challenge, no text served"
+  },
+  "https://www.prnewswire.com/news-releases/american-bitcoin-announces-up-to-460m-transaction-to-monetize-site-interests-retain-its-mining-fleet": {
+    "unreadable": "404 at this truncated url; the full release url is saved as abtc-460m-pr.txt"
+  },
+  "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html": {
+    "file": "networkworld-samsung-modexus.txt"
+  },
+  "https://www.trendforce.com/news/2026/12/09/news-samsung-to-buy-modexus-for-14-5b-in-record-deal-expanding-ai-cooling-footprint/": {
+    "file": "trendforce-samsung-modexus.txt"
+  },
+  "https://business-news-today.com/samsungs-14-5bn-modexus-takeover-opens-a-new-ai-infrastructure-battleground-beyond-memory-chips/": {
+    "file": "bnt-samsung-modexus.txt"
+  },
+  "https://sea.peoplemattersglobal.com/amp/news/ai-and-emerging-tech/ai-led-layoffs-remain-limited-but-the-career-ladder-is-under-pressure-53699": {
+    "file": "peoplematters-oecd-ai-layoffs-amp.txt"
+  },
+  "https://www.oecd.org/en/topics/ai-and-work.html": {
+    "unreadable": "HTTP 403 bot check to curl"
+  },
+  "https://spectrum.ieee.org/andon-labs-agentic-ai-businesses": {
+    "file": "spectrum-andon-real-businesses.txt"
+  },
+  "https://officechai.com/ai/no-ai-model-could-turn-a-profit-on-andon-labs-make-me-a-million-bench-where-fable-5-2-gpt-6-2-astra-gemini-4-neon-ran-real-businesses/": {
+    "file": "officechai-mmm-bench.txt"
+  },
+  "https://letsdatascience.com/news/andon-labs-mmm-bench-shows-ai-agents-lose-money-running-real-fbfb2784": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://fourweekmba.com/ai-agents-ran-15-real-businesses-none-made-a-profit/": {
+    "unreadable": "403, blocked automated fetch"
+  },
+  "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned": {
+    "file": "ey-newsroom-work-reimagined.txt"
+  },
+  "https://www.theregister.com/a/5315621": {
+    "file": "register-ey-agents-a.txt"
+  },
+  "https://www.gartner.com/en/newsroom/press-releases/2026-12-08-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://www.itpro.com/it-leadership/technology-planning/the-technology-is-advancing-quickly-but-many-of-the-management-structures-surrounding-it-havent-changed-gartner-says-35-percent-of-firms-are-still-locked-in-the-pilot-phase-with-ai-here-are-three-tips-for-it-leaders-to-drive-success": {
+    "file": "gartner35-itpro.txt"
+  },
+  "https://letsdatascience.com/news/gartner-survey-finds-35-of-organizations-stuck-in-ai-pilot-p-13052d25": {
+    "unreadable": "403, Cloudflare bot challenge"
+  },
+  "https://www.digit.fyi/gartner-says-35-of-organisations-remain-locked-in-ai-pilot-phase/": {
+    "unreadable": "403, empty response"
+  },
+  "https://cxotoday.com/ai/gartner-35-of-organizations-remain-locked-in-ai-pilot-phase-as-31-cite-value-proof-hurdles/": {
+    "file": "gartner35-cxotoday.txt"
+  },
+  "https://smestreet.in/technology/gartner-survey-organizations-restrict-ai-production-areas-12882670": {
+    "file": "gartner35-smestreet.txt"
+  },
+  "https://techedgeai.com/gartner-says-35-of-organizations-remain-locked-in-the-ai-pilot-phase/": {
+    "file": "gartner35-techedgeai.txt"
+  }
+}

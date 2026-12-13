@@ -1,0 +1,121 @@
+-->         Gartner Finds 35% of Organizations Still Restrict AI to Limited Production Areas                                                *{flex-shrink:0;width:100%;max-width:100%;padding-right:calc(var(--bs-gutter-x)/ 2);padding-left:calc(var(--bs-gutter-x)/ 2);margin-top:var(--bs-gutter-y)} -->
+Subscribe
+0
+Login
+Join SME Street.
+Sign In with Google
+Sign in with Email
+Sign Up with Facebook
+Sign Up with Twitter
+Sign Up with Instagram
+Sign Up with LinkedIn
+-->   By clicking the button, I accept the  Terms of Use of the service  and its  Privacy Policy , as well as consent to the processing of personal data.
+Don’t have an account?  Signup
+Bookmarks
+My Profile
+Log Out
+NEWS
+POLICIES
+MSME OPPORTUNITIES
+TECHNOLOGY
+BANKING & FINANCE
+SECTORS
+GLOBAL
+Investment
+LEGAL
+Tender News
+KNOWLEDGE QUEST
+Future Ready Forum 2025
+Ek Nayi Udaan
+Future Ready Summit 2024
+ADVERTISE WITH US
+News
+Policies
+Banking & Finance
+MSME Opportunities
+InFocus
+Sectors
+Global
+Web Stories
+Technology For SMEs
+Powered by :
+You have successfully subscribed the newsletter.
+Technology For SMEs
+IoT & AI
+Gartner Finds 35% of Organizations Still Restrict AI to Limited Production Areas
+A Gartner survey of 298 senior technology leaders found that 35% of organizations restrict AI to a few specific production areas, highlighting challenges in scaling AI beyond pilot projects.
+SMEStreet Edit Desk
+10 Dec 2026
+11:09
+IST
+Follow Us
+New Update
+Listen to this article
+0.75x  1x  1.5x
+00:00  /  00:00
+Thirty-five percent of organizations restrict     AI     to a few specific production areas, proving they remain locked in the pilot phase, according to a survey by Gartner, Inc., a business and technology insights company.
+A Gartner survey of 298 senior technology leaders responsible for     infrastructure and operations     (I&O) and AI strategy conducted from June through August of 2026 found that while organizations continue to invest heavily in AI initiatives and agentic systems, many struggle to scale deployments beyond narrowly defined use cases.
+“Many firms believe they have an AI problem when they actually have an operating model problem,” said     Mark Margevicius    , VP Analyst at Gartner. “The technology is advancing quickly, but many of the management structures surrounding it haven't changed. Companies are trying to scale autonomous systems using processes originally designed for people.”
+“Most organizations have already proven AI can generate value somewhere in the business,” said Margevicius. “The next challenge is figuring out how to make that value repeatable, scalable and sustainable across the enterprise.”
+Gartner recommends that heads of I&O take three actions to accelerate AI adoption and move beyond the pilot phase: Establish governance for autonomous systems, shift focus from ROI metrics to value metrics and redesign operating models for the agentic era.
+Establish Governance for Autonomous Systems
+Many organizations continue to apply governance frameworks designed for human-driven decision making to autonomous systems. However, agentic AI can make decisions, initiate actions and execute workflows at a speed and scale that traditional oversight models were not designed to support.
+“Enterprises need governance models capable of operating at machine speed,” said Margevicius. “Without clear decision rights and accountability, enterprises risk creating bottlenecks that limit both the scale and value of AI deployments.”
+Organizations should establish governance mechanisms that define how agentic systems make decisions, when human intervention is required and how accountability is maintained across increasingly autonomous environments.
+Shift Focus from ROI Metrics to Value Metrics
+Thirty-one percent of I&O leaders cited the inability to demonstrate clear, measurable business value or ROI as the primary barrier to scaling AI adoption.
+While many leaders continue to evaluate AI investments through traditional return-on-investment frameworks, Gartner believes those approaches often fail to capture the broader operational impact of autonomous systems.
+“Every AI discussion eventually gets to ROI,” said Margevicius. “That is important, but some of the biggest benefits show up in areas like decision speed, resilience and adaptability. Those outcomes don't always fit neatly into traditional measurement models.”
+As AI becomes more deeply embedded within I&O, leaders must broaden how success is measured and communicated across the enterprise.
+Redesign Operating Models for the Agentic Era
+Gartner research indicates that many organizations are attempting to scale AI using operating models originally designed for manual workflows and human coordination. As a result, AI deployments frequently remain confined to narrow production silos rather than delivering enterprise-wide transformation.
+“Attempting to scale agentic AI using traditional operating models restricts capabilities to specific production areas,” said Margevicius. “Organizations that successfully scale AI will redesign how work is coordinated, governed and executed across teams, systems and autonomous agents.”
+Gartner predicts that by 2029, 70% of enterprises will deploy agentic AI as part of     IT infrastructure      operations, up from less than 5% in 2025. As adoption accelerates, companies that modernize operating models will be better positioned to realize business value at scale.
+Gartner is the World Authority on AI
+Gartner is the indispensable partner to C-Level executives and technology providers as they implement AI strategies to achieve their mission-critical priorities. The independence and objectivity of Gartner insights provide clients with the confidence to make informed decisions and unlock the full potential of AI. Clients across the C-Level are using Gartner's proprietary     AskGartner      AI tool to determine how to leverage AI in their business. With more than 2,500 business and technology experts, 6,000 written insights, as well as more than 4,000 AI use cases and case studies, Gartner is the world authority on AI.
+Gartner
+Artificial Intelligence
+AI Adoption
+Agentic AI
+Subscribe to our Newsletter!
+Be the first to get exclusive offers and the latest news
+Subscribe Now
+Related Articles
+Read the Next Article
+Latest Stories
+Subscribe to our Newsletter!
+Be the first to get exclusive offers and the latest news
+Subscribe Now
+-->
+-->
+Quick Links
+About US
+Vertical Business Media
+Contact
+Privacy Policy
+Media Coverage
+Advertise With Us
+SMB Rise
+Ek Nayi Udaan
+Terms Of Service
+Refund & Cancellation Policy
+Top Categories
+News
+Policies
+MSME Opportunities
+MSME Opportunities
+Banking & Finance
+Technology For SMEs
+Sectors
+Copyright © 2026 SMESTREET.IN All Rights Reserved
+Powered by
+Select Language
+English
+Cancel
+Share this article
+If you liked this article share it with your friends.
+they will thank you later
+Facebook
+Twitter
+Whatsapp
+Copied!

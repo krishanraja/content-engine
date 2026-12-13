@@ -1,0 +1,496 @@
+Samsung's $14.5bn Modexus takeover opens a new AI infrastructure
+
+ 🧬 Interested in pharma, biotech and medical device news? Visit PharmaDeviceNews.com →
+
+ Business news, market intelligence, and global industry analysis.
+
+Breaking News
+
+Energy
+
+Oil and Gas/Power
+
+Metals and Mining Industry News
+
+Healthcare
+
+Pharma
+
+General
+
+General business news
+
+Food Industry News
+
+Retail Industry News
+
+Cosmetic Industry News
+
+Gaming, Casino and Gambling Industry News
+
+Hotel and Hospitality
+
+Chemical Industry News
+
+Drinks Industry News
+
+Restaurant Industry News
+
+Technology
+
+Auto and Transport
+
+Company Profiles
+
+ The Latest
+
+ Strabag and NDI secure PLN 820m road contracts for Poland’s Port Polska airport
+
+ Why OHLA’s $791m Miami port project matters as the Spanish construction group cuts debt
+
+ Why Infineon is betting on Carborundum Universal to reshape India’s semiconductor supply chain
+
+ Neumora eliminates two-thirds of staff. Can one experimental drug save its future?
+
+ μFR system 
+
+ αvβ6-integrin 
+
+ α4β7 integrin 
+
+ Þorgerður Katrín Gunnarsdóttir 
+
+ Zywie Ventures 
+
+ ZYUS Life Sciences 
+
+ Zyrtec 
+
+ Zyprexa Zydis 
+
+ Zynyz 
+
+ ZYNRELEF 
+
+Technology Industry News
+Samsung’s $14.5bn Modexus takeover opens a new AI infrastructure battleground beyond memory chips 
+
+ Samsung Electronics’ $14.5 billion acquisition of Modexus Solutions would establish a substantial global data centre cooling platform alongside its European FläktGroup business.
+
+Share this:
+
+ Share on Facebook (Opens in new window)
+ Facebook
+
+ Share on X (Opens in new window)
+ X
+
+ Print (Opens in new window)
+ Print
+
+ Email a link to a friend (Opens in new window)
+ Email
+
+ Share on LinkedIn (Opens in new window)
+ LinkedIn
+
+ Share on Reddit (Opens in new window)
+ Reddit
+
+ Share on Tumblr (Opens in new window)
+ Tumblr
+
+ Share on Pinterest (Opens in new window)
+ Pinterest
+
+ Share on Telegram (Opens in new window)
+ Telegram
+
+ Share on Threads (Opens in new window)
+ Threads
+
+ Share on WhatsApp (Opens in new window)
+ WhatsApp
+
+bySrinath
+December 10, 2026 
+
+Total
+
+0
+
+Shares
+
+ 0
+
+ 0
+
+ 0
+
+Samsung Electronics Co., Ltd. (KRX: 005930), the South Korean semiconductor and electronics conglomerate, has agreed to acquire American thermal management specialist Modexus Solutions, Inc. (NYSE: MOD) for approximately $14.5 billion in cash, substantially expanding its exposure to artificial intelligence data centre cooling. The definitive merger agreement, signed on December 8 and announced by Samsung Electronics on December 9, 2026, values Modexus Solutions at $267.35 per share and is expected to close in mid-2027, subject to shareholder and regulatory approvals. The acquisition follows Samsung’s purchase of German heating, ventilation and air conditioning technology provider FläktGroup in 2025, establishing complementary industrial infrastructure businesses across North America and Europe. Modexus Solutions, formerly known as Modine Manufacturing Company, recently outlined ambitious growth targets supported by accelerating hyperscale data centre demand and expanding manufacturing capacity. The transaction represents a substantial diversification of Samsung’s artificial intelligence investment strategy beyond semiconductor manufacturing into the thermal infrastructure required to operate increasingly power-intensive computing systems.
+
+Why is Samsung Electronics investing $14.5 billion in data centre cooling instead of concentrating exclusively on AI memory chips?
+
+Samsung Electronics already occupies an important position within the artificial intelligence supply chain through its memory semiconductor manufacturing capabilities. High-bandwidth memory, conventional dynamic random-access memory and enterprise storage technologies provide exposure to the infrastructure expenditure associated with increasingly sophisticated AI computing systems. However, semiconductor manufacturing represents only one component of the investment required to establish and operate large-scale data centres.
+
+Advanced computing systems generate considerable heat as electrical power is consumed by processors, memory devices, networking equipment and associated infrastructure. Removing that heat reliably becomes progressively more challenging as operators increase computing capacity within individual server racks. Thermal management can therefore influence how much computing equipment can be installed within a facility and whether it can operate consistently at its intended performance level.
+
+Samsung’s proposed acquisition of Modexus Solutions allows the electronics conglomerate to participate more directly in this infrastructure requirement. The American company develops commercial heating, ventilation and air conditioning equipment alongside specialised data centre cooling products, including air cooling, liquid cooling and chiller technologies.
+
+The strategic attraction involves accessing an additional category of infrastructure expenditure that does not depend exclusively on customers selecting Samsung-manufactured semiconductor components. Data centre operators require thermal management systems regardless of whether they deploy NVIDIA graphics processors, Broadcom custom accelerators or other computing architectures.
+
+This provides Samsung Electronics with a potential diversification mechanism within the AI investment cycle. Nevertheless, both semiconductor manufacturing and data centre cooling remain exposed to broader technology infrastructure expenditure, meaning the acquisition does not eliminate sensitivity to hyperscale investment decisions.
+
+What exactly is Samsung acquiring following Modine Manufacturing Company’s transformation into Modexus Solutions?
+
+Modine Manufacturing Company completed the separation of its Performance Technologies business and its subsequent combination with Gentherm Incorporated on October 1, 2026. The transaction narrowed the remaining company’s commercial focus towards data centre cooling and commercial heating, ventilation and air conditioning technologies.
+
+Following shareholder approval on November 13, the company formally changed its name to Modexus Solutions on November 16. Its shares continued trading on the New York Stock Exchange under the existing MOD ticker.
+
+The chronology is important when assessing Samsung’s acquisition because the proposed transaction does not encompass the same industrial portfolio historically associated with Modine Manufacturing Company. The Performance Technologies operations transferred through the earlier Gentherm transaction are no longer part of the business Samsung intends to acquire.
+
+Samsung Electronics is instead pursuing a more concentrated thermal management technology provider with approximately 9,000 employees and 29 manufacturing sites across ten countries. Modexus Solutions’ established engineering, production and customer support capabilities extend across North America, Europe and Asia.
+
+Following completion, Modexus Solutions is expected to operate as a wholly owned standalone subsidiary of Samsung Electronics, retaining its current management team, Wisconsin headquarters and existing global facilities. Maintaining this operating structure could help preserve established customer relationships and specialised engineering capabilities while providing access to Samsung’s financial and operational resources.
+
+How does Modexus Solutions’ $4 billion Airedale capacity agreement strengthen Samsung’s commercial acquisition rationale?
+
+In May 2026, Modine announced a long-term capacity agreement with an undisclosed strategic data centre customer covering its Airedale cooling technology portfolio. The agreement involves reserving manufacturing capacity capable of supplying more than $4 billion in cooling products during calendar years 2027 through 2029.
+
+The customer provided an upfront payment of $165 million to support the manufacturing investments and associated expenditure required to satisfy the capacity commitments. That payment represented approximately 4.1% of the stated $4 billion reference value, providing financial support for production expansion ahead of anticipated equipment deliveries.
+
+The agreement offers important insight into the economics of the data centre cooling industry. Hyperscale infrastructure customers increasingly require suppliers to provide dependable manufacturing capacity across multiyear deployment programmes. Thermal management equipment can become a critical dependency within facility construction schedules, particularly where product configurations must be adapted to specialised operating requirements.
+
+For cooling equipment manufacturers, securing longer-duration commercial arrangements can improve visibility into future manufacturing requirements and support investment in additional production facilities. Customer contributions towards capacity expansion may also reduce portions of the working capital and financing burden associated with preparing for large equipment programmes.
+
+However, the $4 billion agreement involves guaranteed supply capacity and should not automatically be interpreted as unconditional recognised revenue or a completed equipment purchase. Actual sales will depend on customer orders, delivery schedules and the applicable commercial terms.
+
+Samsung’s proposed acquisition provides access to the capabilities and customer relationships supporting such arrangements. The longer-term commercial opportunity involves expanding production efficiently while maintaining sufficient flexibility to accommodate changes in hyperscale customers’ infrastructure requirements.
+
+Why are liquid cooling systems and industrial chillers becoming critical infrastructure for artificial intelligence?
+
+Conventional data centres have historically relied extensively on air cooling, using fans, air handling equipment and temperature-controlled environments to remove heat generated by computing hardware. Although air cooling remains commercially important, increasingly concentrated computing capacity can introduce thermal loads that are difficult to manage efficiently through air circulation alone.
+
+Liquid cooling can transfer heat more directly from computing components through specialised systems involving coolant distribution, cold plates and associated heat exchange equipment. These configurations may support higher computing densities, although their financial attractiveness depends on installation costs, maintenance requirements and the characteristics of individual facilities.
+
+The transition does not eliminate the requirement for wider building-level thermal management infrastructure. Heat transferred away from computing equipment must still be rejected through suitable cooling systems, which may involve chillers, heat exchangers or other equipment depending on the facility architecture and environmental conditions.
+
+Modexus Solutions’ exposure to multiple cooling technologies could therefore become an important commercial advantage. Different generations of computing hardware and data centre designs may require different combinations of air and liquid cooling rather than a universal replacement of existing equipment.
+
+Samsung Electronics could potentially participate earlier in infrastructure development discussions through closer coordination between its thermal management subsidiaries and semiconductor businesses. Such collaboration may improve understanding of future equipment requirements, although the transaction announcement does not establish that customers will be required to purchase Samsung semiconductors and cooling systems together.
+
+The greater opportunity involves developing interoperable cooling solutions capable of supporting numerous computing platforms. Maintaining compatibility with competing semiconductor architectures will be particularly important if Samsung intends to establish a broadly accessible global data centre cooling business.
+
+Can Samsung’s combination of FläktGroup and Modexus Solutions challenge Vertiv and Schneider Electric?
+
+Samsung’s earlier acquisition of FläktGroup established a commercial foundation in European air technology and industrial heating, ventilation and air conditioning systems. Modexus Solutions adds a substantial North American manufacturing network and established relationships with major hyperscale infrastructure customers.
+
+Together, the businesses could provide Samsung Electronics with broader geographic coverage and a more diversified portfolio of thermal management equipment. This creates a potential platform for competing with established infrastructure suppliers such as Vertiv Holdings Co. and Schneider Electric SE, which provide equipment and services supporting critical digital infrastructure.
+
+Competition in this market extends beyond the sale of individual cooling components. Data centre operators must coordinate electricity distribution, thermal management, monitoring systems, equipment installation and maintenance across facilities expected to operate continuously. Suppliers capable of supporting larger portions of those requirements may establish more extensive customer relationships.
+
+Vertiv has developed a commercial position spanning critical power infrastructure, thermal management and associated services, while Schneider Electric combines electricity management, automation and data centre infrastructure technologies. Samsung’s expanded portfolio could introduce additional competition, particularly within specialised thermal management equipment.
+
+Nevertheless, the proposed acquisition does not automatically provide Samsung with the same breadth of critical infrastructure offerings possessed by its established competitors. Its initial competitive opportunity may be concentrated in cooling technologies rather than the complete electrical and mechanical infrastructure stack.
+
+Future integration between FläktGroup and Modexus Solutions could create purchasing efficiencies, shared engineering resources and opportunities for geographic expansion. Whether these benefits emerge will depend on preserving customer service capabilities while avoiding unnecessary organisational complexity across the two businesses.
+
+Does Modexus Solutions’ fiscal 2029 growth strategy justify Samsung’s $14.5 billion acquisition valuation?
+
+Modexus Solutions presented its longer-term financial ambitions during an investor day on November 18, less than a month before Samsung announced the proposed acquisition. Management targeted compound annual revenue growth of between 40% and 55% across the three years through fiscal 2029, excluding additional acquisitions.
+
+The growth strategy anticipates particularly rapid expansion within the Data Centers business, alongside more moderate growth in Commercial HVAC. Management also expects consolidated adjusted earnings before interest, taxes, depreciation and amortisation margins of between 19% and 21% during fiscal 2029.
+
+The company’s existing fiscal 2027 guidance anticipates continuing-business revenue of between $3.1 billion and $3.2 billion and adjusted EBITDA of between $470 million and $500 million. Based on the respective guidance midpoints, Samsung’s $14.5 billion equity purchase price corresponds to approximately 4.6 times annual sales and 29.9 times adjusted EBITDA.
+
+These are equity-price-based reference ratios rather than conventional enterprise-value-to-revenue or enterprise-value-to-EBITDA acquisition multiples. A complete enterprise valuation would require appropriate adjustments for debt, cash and other relevant financial obligations following the Performance Technologies separation.
+
+The proposed price nevertheless indicates that Samsung is committing considerable capital based on expectations of future operating expansion rather than the acquired company’s existing earnings alone. Delivering the projected growth and margin improvements will be central to determining whether the acquisition generates satisfactory long-term returns.
+
+The use of cash consideration also means Samsung will not share the acquisition’s future financial performance with former Modexus shareholders through an equity exchange. Existing Modexus investors would receive the agreed cash consideration upon completion, while Samsung would assume the continuing commercial risks and opportunities associated with the business.
+
+Why could manufacturing capacity and working capital determine Samsung’s returns from the Modexus acquisition?
+
+Modexus Solutions reported Data Centers segment revenue of $439.7 million during the quarter ended September 30, 2026, compared with $225 million a year earlier. Adjusted EBITDA increased 66% to $67.6 million, demonstrating the substantial earnings potential associated with higher cooling equipment volumes.
+
+However, segment gross margin declined by 470 basis points to 19.7%, with management identifying higher material, component and tariff costs among the principal contributing factors. The performance illustrates how rapidly increasing demand can coexist with pressure on manufacturing economics.
+
+The broader company recorded a free cash outflow of $145.6 million during the six months ended September, reflecting increased capital expenditure and working capital requirements, among other factors. Those historical figures include operations subsequently separated through the Performance Technologies transaction and should not be treated as an exact representation of the current standalone Modexus business.
+
+Samsung’s financial resources could support additional manufacturing investment and procurement commitments required to meet increasing customer demand. The economics of expansion will nevertheless depend on production utilisation, component sourcing, inventory management and the ability to recover higher costs through customer pricing.
+
+Data centre cooling equipment manufacturers can encounter considerable timing differences between investing in production capacity and receiving payment for delivered products. Samsung must therefore evaluate Modexus Solutions’ future cash generation alongside revenue growth and adjusted profitability rather than treating higher equipment sales as an automatic indicator of stronger investment returns.
+
+What do Samsung Electronics and Modexus Solutions stock movements reveal about market confidence in the transaction?
+
+Modexus Solutions shares closed at $251 on December 9, increasing 22.7% from the preceding session’s closing price of $204.57. Samsung’s agreed offer of $267.35 represents a premium of approximately 30.7% to the December 8 close.
+
+The target company’s shares nevertheless remain around 6.5% below the agreed cash consideration when the difference is expressed relative to the December 9 market price. The resulting merger spread reflects the period before anticipated completion and uncertainty associated with the remaining transaction conditions.
+
+Modexus Solutions had already experienced substantial gains before the acquisition announcement. Its December 9 closing price represented an increase of approximately 75.4% from its December 2 close of $143.07 and around 143.5% from its November 10 close of $103.07. Published market data places its 52-week trading range at approximately $87.84 to $323.25, although some providers report different endpoints.
+
+Samsung Electronics shares closed at KRW 186,900 on December 10, gaining approximately 2.47% after declining 2.46% during the preceding session. The shares remained approximately 7% below their December 3 close of KRW 201,000 and around 6% below their November 10 close of KRW 198,900.
+
+Samsung’s relatively limited net movement over the two sessions indicates a more measured market response than the sharp appreciation of the acquisition target. The transaction’s financial significance must also be assessed within the context of Samsung’s much larger semiconductor, consumer electronics and technology manufacturing operations.
+
+The contrasting stock movements do not establish a definitive institutional assessment of the acquisition. For Modexus investors, attention is increasingly directed towards transaction completion, while Samsung shareholders must evaluate the acquired business’s prospective growth against the substantial cash consideration committed.
+
+Will Samsung’s Modexus acquisition establish data centre cooling as its next global industrial growth engine?
+
+The proposed transaction requires approval from holders of at least two-thirds of Modexus Solutions shares entitled to vote, alongside relevant regulatory clearances, including review by the Committee on Foreign Investment in the United States. Both companies expect completion during the middle of calendar 2027, although that timetable remains conditional on satisfying the required approvals and closing requirements.
+
+Following completion, Samsung’s immediate priorities would involve maintaining customer relationships, supporting manufacturing expansion and coordinating commercial opportunities across Modexus Solutions and FläktGroup. Subsequent disclosures concerning production capacity, equipment orders, margins and cash generation will provide more meaningful indicators of acquisition performance than the transaction’s headline value alone.
+
+The proposed acquisition reveals an increasingly important characteristic of the artificial intelligence investment cycle. Competitive advantage is no longer concentrated exclusively among companies designing models, manufacturing processors or operating cloud computing platforms. Industrial businesses capable of solving electricity distribution and thermal management constraints are becoming increasingly valuable participants in the infrastructure supply chain.
+
+Samsung Electronics’ $14.5 billion capital commitment positions the conglomerate to participate more directly in that opportunity. Its ultimate success will depend on whether combining global manufacturing resources with specialised thermal engineering can create a commercially differentiated infrastructure business delivering sustainable financial returns beyond the semiconductor industry.
+
+Share this:
+
+ Share on Facebook (Opens in new window)
+ Facebook
+
+ Share on X (Opens in new window)
+ X
+
+ Print (Opens in new window)
+ Print
+
+ Email a link to a friend (Opens in new window)
+ Email
+
+ Share on LinkedIn (Opens in new window)
+ LinkedIn
+
+ Share on Reddit (Opens in new window)
+ Reddit
+
+ Share on Tumblr (Opens in new window)
+ Tumblr
+
+ Share on Pinterest (Opens in new window)
+ Pinterest
+
+ Share on Telegram (Opens in new window)
+ Telegram
+
+ Share on Threads (Opens in new window)
+ Threads
+
+ Share on WhatsApp (Opens in new window)
+ WhatsApp
+
+Related
+
+Discover more from Business-News-Today.com
+
+Subscribe to get the latest posts sent to your email.
+
+ Type your email… 
+
+ Subscribe 
+
+Airedale
+FläktGroup
+Gentherm
+Modexus Solutions
+Modine Manufacturing Company
+Neil Brinker
+Samsung Electronics
+Schneider Electric
+South Korea
+TM Roh
+Vertiv Holdings
+Wisconsin 
+
+Total
+
+0
+
+Shares
+
+ Share
+
+ 0
+
+ Tweet
+
+ 0
+
+ Pin it
+
+ 0
+
+ Share
+
+ 0
+
+ Share
+
+ 0
+
+ Share
+
+ 0
+
+ Share
+
+ 0
+
+Featured Posts
+
+ Strabag and NDI secure PLN 820m road contracts for Poland’s Port Polska airport
+
+December 12, 2026 
+
+ Why OHLA’s $791m Miami port project matters as the Spanish construction group cuts debt
+
+December 12, 2026 
+
+ Why Infineon is betting on Carborundum Universal to reshape India’s semiconductor supply chain
+
+December 12, 2026 
+
+ Neumora eliminates two-thirds of staff. Can one experimental drug save its future?
+
+December 12, 2026 
+
+ Mercedes-Benz secures €7bn plant deal as workers accept longer hours without extra pay
+
+December 12, 2026 
+
+Recent Posts
+
+ England announces £70m NHS maternity overhaul with proposed 15-minute assessment standard
+
+December 12, 2026 
+
+ Minda Corporation approves Rs 127cr expansion as EV products reach 35% of its order book value
+
+December 12, 2026 
+
+ US Supreme Court blocks restoration of deportation protections for 600,000 Venezuelan migrants
+
+December 12, 2026 
+
+ Latest from PharmaDeviceNews.com
+Before symptoms begin: Is the pharmaceutical industry moving towards preventive treatment for Parkinson’s and Alzheimer’s?
+Bristol Myers Squibb bets $1.8bn-plus on Halia Therapeutics to expand its blood disorder franchise beyond Reblozyl
+Resivant Medical wins FDA clearance for Cutiva PLUS22 as adhesive surgical closure targets sutures and staples
+Diagonal Therapeutics advances DIAG723 into Phase 2 after clinical evidence of ALK1 pathway activation in HHT
+SonoMotion raises $76m to challenge conventional kidney stone surgery with anaesthesia-free ultrasound technology
+Categories
+
+Auto and Transport Industry News (2,546)
+
+Business News Articles (23)
+
+Chemical Industry News (378)
+
+Company Profiles (38)
+
+Cosmetic Industry News (206)
+
+Drinks Industry News (501)
+
+Energy Industry News (6,259)
+
+Food Industry News (1,093)
+
+Gaming, Casino and Gambling Industry News (280)
+
+General business news (9,194)
+
+General news updates (6,735)
+
+Healthcare Industry News (2,906)
+
+Hotel and Hospitality (309)
+
+Insurance industry news (88)
+
+Metals and Mining Industry News (2,385)
+
+Pharma Industry News (4,836)
+
+Restaurant Industry News (344)
+
+Retail Industry News (1,622)
+
+Technology Industry News (8,386)
+
+Technology News (94)
+
+World News Headlines (5)
+
+Contact US 
+
+ Your Name *
+
+ Your Email *
+
+Your Message *
+
+ Related Posts
+
+ Read More
+
+Technology Industry News
+
+WebPros expands digital infrastructure reach with strategic acquisition of Comet Backup
+
+ WebPros acquires Comet Backup to strengthen its global web enablement ecosystem with advanced data protection for MSPs. Learn what this means for partners. 
+
+byPallavi Madhiraju 
+
+ Read More
+
+Technology Industry News
+
+Why Silicon Motion’s new SSD controller could shift QLC from cold to warm storage
+
+ Silicon Motion’s SM8388 PCIe Gen5 SSD controller sets a new benchmark in energy‑efficient AI nearline storage. Explore its impact on QLC flash adoption. 
+
+byVenkatesh 
+
+ Read More
+
+Technology Industry News
+
+NetApp targets AI storage bottleneck with PEAK acquisition
+
+ NetApp plans to acquire PEAK to add high-performance parallel file systems and scalable metadata technology to ONTAP, extending an acquisition-led push into the increasingly valuable data infrastructure behind artificial intelligence workloads. 
+
+bySrinath 
+
+ Read More
+
+Healthcare Industry News
+
+Technology Industry News
+
+How C8 Health’s $12m Series A could reshape hospital care with real‑time AI best practices
+
+ Find out how C8 Health’s $12 million Series A funding is powering its AI‑driven platform to standardise clinical care and accelerate best practices adoption. 
+
+byPallavi Madhiraju 
+
+ Business-News-Today.com 
+
+ 0
+
+ 0
+
+ 0
+
+About Business-News-Today.com
+
+Contact Business-News-Today.com
+
+Disclaimer for Business-News-Today.com
+
+Privacy Policy
+
+ © 2026 Business-News-Today.com. All rights reserved. Content is for informational purposes only. 
+
+ Subscribe

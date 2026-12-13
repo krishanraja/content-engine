@@ -1,0 +1,109 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did American Airlines answer a broken first-class seat complaint with an email that opened on instructions to a writing tool?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the email open with lines that read like instructions to a writing tool?",
+      "answer": "Two sites report the opening line was an AI drafting instruction left in the email when it was sent. Both quote the same line word for word.",
+      "evidence": [
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "here’s an interesting situation where American forgot to delete part of the prompt while emailing a customer"
+        },
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "The response should acknowledge the broken First Class seat, address the passenger’s reference to federal regulations, and clearly communicate the compensation decision without overstating refund eligibility."
+        },
+        {
+          "url": "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/",
+          "domain": "viewfromthewing.com",
+          "date": "2026-12-09",
+          "quote": "The email also included the AI instruction telling the system how to respond to him."
+        },
+        {
+          "url": "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/",
+          "domain": "viewfromthewing.com",
+          "date": "2026-12-09",
+          "quote": "The response should acknowledge the broken First Class seat, address the passenger’s reference to federal regulations, and clearly communicate the compensation decision without overstating refund eligibility."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "View from the Wing notes the line does not show how it got there: \"The leaked instruction doesn’t tell us who made the compensation decision, whether an employee actually reviewed the email, or what software provided it.\" A reader comment on One Mile at a Time, not reporting, says an automated agent, not a human, probably left it."
+      },
+      "mechanism_type": "the workflow",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was an AI prompt part of a customer relations reply at all?",
+      "answer": "Both sites say American uses AI in customer relations. View from the Wing adds that American's technology chief said generative AI helps Customer Relations agents answer complaints \"in a more empathetic manner\". One Mile at a Time says airlines increasingly use AI on complaints.",
+      "evidence": [
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "Unsurprisingly, airlines are increasingly using AI to interact with customers, including when responding to complaints."
+        },
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "And honestly, having a human at least prompt AI on how to respond to customer complaints is a step up from what I covered back in 2023"
+        },
+        {
+          "url": "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/",
+          "domain": "viewfromthewing.com",
+          "date": "2026-12-09",
+          "quote": "And American’s technology chief Ganesh Jayaram said in a March internal interview that generative AI helps Customer Relations agents respond to complaints “in a more empathetic manner than they were done in the past.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "American's customer service plan, as quoted by View from the Wing, says \"All customer feedback is personally read and a response is sent to the customer.\" American's only public answer was \"We’re sorry you’re unhappy with the response. Customer Relations is still reviewing your case.\""
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the reply decline a further refund?",
+      "answer": "One site gives the stated reason: the email said he had flown in the first class cabin he bought and had already received 15,000 AAdvantage miles. Who decided, and how the federal refund rule he cited was weighed, neither site says.",
+      "evidence": [
+        {
+          "url": "https://viewfromthewing.com/american-airlines-apologized-for-a-broken-first-class-seat-but-forgot-to-delete-the-ai-instructions/",
+          "domain": "viewfromthewing.com",
+          "date": "2026-12-09",
+          "quote": "It addressed his reference to a federal refund rule, said he had traveled in his purchased first class cabin, and declined an additional refund, noting he’d already been given 15,000 AAdvantage miles."
+        },
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "The response should acknowledge the broken First Class seat, address the passenger’s reference to federal regulations, and clearly communicate the compensation decision without overstating refund eligibility."
+        },
+        {
+          "url": "https://onemileatatime.com/news/american-airlines-answers-broken-seat-complaint-ai-prompt/",
+          "domain": "onemileatatime.com",
+          "date": "2026-12-08",
+          "quote": "I assume (hope?) that’s still happening."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "View from the Wing: \"And it’s not clear that the passenger was owed the refund he requested. There’s not quite enough information here for that.\" One Mile at a Time states no reason for the refusal. Scope: both source pages."
+      },
+      "mechanism_type": "the rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Two sites show the email carried a leftover AI drafting instruction and that American uses AI to help answer complaints. The instruction already framed the refund as decided. One site gives the stated reason (the cabin was flown, 15,000 miles were given); who decided, and by what reading of the federal rule, is not in either source.",
+    "open_question": "If the instruction to the writing tool already held the compensation decision, where in American's process was that decision made, and by whom?"
+  }
+}

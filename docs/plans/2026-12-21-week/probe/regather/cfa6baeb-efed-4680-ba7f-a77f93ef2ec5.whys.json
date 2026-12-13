@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Coca-Cola's AI-generated 'Holidays Are Coming' top System1's final 2026 UK Christmas ad ranking?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Coca-Cola's ad come first when eight other ads had the same maximum Star Rating?",
+      "answer": "System1 ranks by Star Rating and breaks ties with its Spike Rating, a short-term sales score. Nine of the top 12 ads hit the 5.9 ceiling, so the order among them came down to Spike: Coca-Cola 1.70, Morrisons 1.68.",
+      "evidence": [
+        {
+          "url": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+          "domain": "ppc.land",
+          "date": "2026-12-09",
+          "quote": "The ads are ranked by Star Rating (long-term brand-building potential), with Spike Rating (short-term sales potential) used as the tiebreaker for ads with the same Star Rating."
+        },
+        {
+          "url": "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts",
+          "domain": "system1group.com",
+          "date": "2026-12-09",
+          "quote": "With so many brands sharing the maximum Star Rating, it was our Spike measure, which predicts an ad’s short-term sales potential, that separated the crackers from the Christmas puddings."
+        },
+        {
+          "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+          "domain": "adranking.co.uk",
+          "date": "2026-12-10",
+          "quote": "The Star Rating, from 1.0 to 5.9, predicts long-term brand building, and the Spike Rating predicts short-term sales and separates ads on the same Star score."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "In the 12 November early list the Coca-Cola entry sat ninth on 5.7 Stars. PPC Land: \"The release does not say whether the November score of 5.7 Stars belonged to a shorter cut, so the jump from ninth to first may reflect a different edit rather than a change in how one ad was rated.\" System1 says the 30-second cut arrived first and the 60-second version is the one ranked."
+      },
+      "mechanism_type": "ranking rule (Star Rating first, Spike Rating as tiebreaker)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did so many ads reach the 5.9 ceiling at once?",
+      "answer": "The Star scale stops at 5.9, and Christmas ads in System1's testing draw far more positive emotion than ordinary ads. System1 says 32% of UK Christmas launches scored 5.0 or above, against 6% of all ads tested in November and December and about 1% of ads generally.",
+      "evidence": [
+        {
+          "url": "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts",
+          "domain": "system1group.com",
+          "date": "2026-12-09",
+          "quote": "This year, 32% of UK Christmas ad launches achieved a 5.0 Stars or above."
+        },
+        {
+          "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+          "domain": "adranking.co.uk",
+          "date": "2026-12-10",
+          "quote": "Across the season, 32% of UK Christmas ads scored 5.0 Stars or more, against 6% of all ads tested in November and December."
+        },
+        {
+          "url": "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love",
+          "domain": "system1group.com",
+          "date": "2025-11-20",
+          "quote": "Holiday ads generally score higher than ordinary ads, because there’s so much more emphasis in them on positive emotion"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figures all come from System1. PPC Land notes what the release leaves out: \"It does not give the sample size, the test dates, the number of Christmas ads tested in 2026, or the scores of ads outside the top 12.\""
+      },
+      "mechanism_type": "scoring scale with a ceiling",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the Coca-Cola ad score at the top in emotional-response testing at all?",
+      "answer": "System1 credits familiarity rather than the production method: the trucks and music used since 1995 mean viewers recognise the brand within seconds. Its own release says the win owed much to decades of creative consistency.",
+      "evidence": [
+        {
+          "url": "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts",
+          "domain": "system1group.com",
+          "date": "2026-12-09",
+          "quote": "The trucks, the music and the unmistakable festive world have been building Coca-Cola’s brand equity since 1995. Viewers know whose ad they’re watching within seconds, regardless of how it was made."
+        },
+        {
+          "url": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+          "domain": "ppc.land",
+          "date": "2026-12-09",
+          "quote": "The brand has spent decades building emotional associations with Christmas through its iconic trucks, music and distinctive visual assets."
+        },
+        {
+          "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+          "domain": "adranking.co.uk",
+          "date": "2026-12-10",
+          "quote": "Viewers have known the trucks and the jingle since 1995, so they know whose ad it is within seconds, however it was made."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "This is System1's own interpretation of its own scores, repeated by the other sites. The scores are forecasts: \"The scores remain forecasts. None of the 12 ads comes with sales, footfall or brand-tracking results.\""
+      },
+      "mechanism_type": "brand familiarity measured through viewer emotion and recognition",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did being made with generative AI not pull the score down?",
+      "answer": "In System1's test of the 2025 version, viewers' associations were animals and Christmas, and AI was not mentioned; only a few comments criticised it. System1's spokesman says viewers do not award points for how an ad is made.",
+      "evidence": [
+        {
+          "url": "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love",
+          "domain": "system1group.com",
+          "date": "2025-11-20",
+          "quote": "“Animals” and “Christmas” come out high in the key associations – AI isn’t mentioned."
+        },
+        {
+          "url": "https://adranking.co.uk/news/system1-christmas-adverts-2026-final-rankings/",
+          "domain": "adranking.co.uk",
+          "date": "2026-12-10",
+          "quote": "Consumers don’t award extra points for an ad being handmade or AI-generated."
+        },
+        {
+          "url": "https://ppc.land/coca-colas-ai-made-ad-wins-system1s-christmas-ranking-on-a-tiebreak/",
+          "domain": "ppc.land",
+          "date": "2026-12-09",
+          "quote": "But consumers don't award extra points for an ad being handmade or AI-generated."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Creative Bloq reports public backlash to the AI ads: \"Last year's ad was the subject of a fierce backlash, as was 2024's offering.\" System1 itself noted \"There are a few negative comments criticising it\". And the 2025 test may not describe the ad ranked in 2026: \"System1's release does not say whether the AI version it ranked first was made for 2026 or is the one Coca-Cola released in 2025\"."
+      },
+      "mechanism_type": "panel emotional-response test, which records feeling rather than stated opinion of the method",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Coca-Cola run the AI-made trucks ad in Britain while its 2026 US lead spot is made without generative AI?",
+      "answer": "Nothing read answers this. Coca-Cola's announcement covers only the US campaign and does not mention AI. Creative Bloq reads the US change as a response to backlash, but that is its reading, not a statement from the company.",
+      "evidence": [
+        {
+          "url": "https://www.coca-colacompany.com/media-center/coca-cola-2026-holiday-campaign",
+          "domain": "coca-colacompany.com",
+          "date": "2026-11-19",
+          "quote": "Coca‑Cola’s 2026 holiday campaign features a new winter-inspired TV spot, titled “Enjoy Joy,\" with two versions tailored for general market and Hispanic audiences in the U.S."
+        },
+        {
+          "url": "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy",
+          "domain": "creativebloq.com",
+          "date": "2026-12-07",
+          "quote": "The brand seems to have learned its lesson from last year's backlash."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the six sources listed for this story, read in full"
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The first place is a tiebreak: nine ads sat on System1's 5.9 ceiling and a 0.02 gap in a short-term sales forecast ordered them. System1 puts the Coca-Cola ad's score down to 30 years of the same trucks and music, not to AI, and its test of the 2025 version found viewers did not mention AI. The scores are forecasts with no sales data, the November and December entries may be different cuts, and the company's own US lead spot this year was made without AI.",
+    "open_question": "If viewers in System1's panel did not mark the ad down for being AI-made, what made Coca-Cola make its US lead spot for 2026 without it?"
+  }
+}

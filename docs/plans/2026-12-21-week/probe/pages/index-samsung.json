@@ -1,0 +1,29 @@
+{
+  "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth": {
+    "file": "samsung-newsroom-modexus.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_ex99-1.htm": {
+    "file": "sec-modexus-8k-ex99-1-release.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm": {
+    "file": "sec-modexus-8k-merger.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135808/tm2631533d2_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d2.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135807/tm2631533d8_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d8.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135806/tm2631533d7_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d7.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135805/tm2631533d4_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d4.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135802/tm2631533d3_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d3.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/67347/000110465926135801/tm2631533d6_defa14a.htm": {
+    "file": "sec-modexus-defa14a-d6.txt"
+  }
+}

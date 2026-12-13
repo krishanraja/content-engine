@@ -1,0 +1,42 @@
+gate: REFUSED:
+  story_floor: mon-1 (50a012ec) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: mon-2 (5c698217) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: mon-2 (5c698217) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: mon-3 (84a6cefc) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: mon-3 (84a6cefc) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: mon-4 (c146b5e1) has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: mon-4 (c146b5e1) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give (not read); whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: mon-4 (c146b5e1) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-1 (16752e8a) fails its floor (a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: wed-2 (ea13d485) fails its floor (a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: wed-3 (015b6ab6) fails its floor (a hero holds at least three documented whys before he picks; a hero has at least one sound angle (not read); a Wednesday shows how it works: at least one documented mechanism rung); replace it or fix what the floor names
+  story: wed-3 (015b6ab6) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: wed-4 (1cf67df6) has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: wed-4 (1cf67df6) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give (not read); whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: wed-4 (1cf67df6) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-1 (496a918a) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: fri-2 (cfa6baeb) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: fri-3 (01e47f2b) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: fri-3 (01e47f2b) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story: fri-4 (65916746) has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: fri-4 (65916746) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give (not read); whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: fri-4 (65916746) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: off-tue-aaprompt fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story: off-tue-tplcatcash has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-tue-tplcatcash fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-tue-tpltheatre has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-tue-tpltheatre fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-tue-tplkittens has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-tue-tplkittens fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-tue-tplshocked has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-tue-tplshocked fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-anythingshut fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tplcatzone has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tplcatzone fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tpltree has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tpltree fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tpldachshund has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tpldachshund fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: mon carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: fri carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

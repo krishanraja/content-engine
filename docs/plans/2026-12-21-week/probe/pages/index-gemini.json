@@ -1,0 +1,44 @@
+{
+  "https://aistudio.google.com/docs/changelog": {
+    "file": "gemini-changelog.txt"
+  },
+  "https://mxchat.ai/ai-api-price-changes-december-2026/": {
+    "file": "mxchat-dec1-price-changes.txt"
+  },
+  "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/": {
+    "file": "aionx-gemini-api-price-increase.txt"
+  },
+  "https://ai.google.dev/gemini-api/docs/pricing": {
+    "file": "gemini-pricing.txt"
+  },
+  "https://aistudio.google.com/docs/whats-new-gemini-4-carbon": {
+    "file": "gemini-4-carbon-whats-new.txt"
+  },
+  "https://aistudio.google.com/docs/whats-new-gemini-4-argon": {
+    "file": "gemini-4-argon-whats-new.txt"
+  },
+  "https://aistudio.google.com/docs/deprecations": {
+    "file": "gemini-deprecations.txt"
+  },
+  "https://aistudio.google.com/docs/models/gemini-4-carbon": {
+    "file": "gemini-4-carbon-model.txt"
+  },
+  "https://aistudio.google.com/docs/models/gemini-4-argon": {
+    "file": "gemini-4-argon-model.txt"
+  },
+  "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide": {
+    "unreadable": "script-rendered page, no article text in fetch"
+  },
+  "https://blog.google/technology/google-deepmind/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://blog.google/technology/google-deepmind/gemini-4-argon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://blog.google/products/gemini/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  },
+  "https://developers.googleblog.com/en/gemini-4-carbon/": {
+    "unreadable": "404; no launch post url cited by any Google page read"
+  }
+}

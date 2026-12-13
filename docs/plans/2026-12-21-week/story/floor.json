@@ -1,0 +1,188 @@
+{
+ "week": "2026-12-21",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": true,
+   "reasons": [
+    "rejected line (2026-10-13): matches \\b(?:the|a) company(?:'s)?\\b(?! (?:that|which|called)); instead, name it every time: Meta, OpenAI, Google, Apple"
+   ]
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-zapierzaps",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-copilotsolo",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-notionnotes",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-quickbooksclaude",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-aaprompt",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplcatcash",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpltheatre",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplkittens",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplshocked",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-canvacora",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-museconnect",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-sfchat",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-rotas",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-anythingshut",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplcatzone",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpltree",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpldachshund",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-shopfloor",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-creatorsdoors",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-deskwork",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-fieldwork",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

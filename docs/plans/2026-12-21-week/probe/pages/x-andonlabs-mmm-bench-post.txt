@@ -1,0 +1,246 @@
+Andon Labs on X: "Introducing Make Me a Million-Bench; a benchmark where AIs build companies in the real world.
+
+We gave AI agents $15k in real money to come up with a business idea and build it over 3 days.
+
+Claude generated the most revenue, but didn't win. What happened?" / X 
+
+ Post 
+
+ Log in Sign up 
+
+ Post 
+
+ Log in Sign up 
+
+ Andon Labs on X: "Introducing Make Me a Million-Bench; a benchmark where AIs build companies in the real world.
+
+We gave AI agents $15k in real money to come up with a business idea and build it over 3 days.
+
+Claude generated the most revenue, but didn't win. What happened?"
+ Conversation
+
+ Log in or sign up for X
+
+ See what’s happening and join the conversation
+ Continue with phone Continue with Apple Continue with Google 
+ or 
+ Log in with username or email 
+
+ Relevant people
+
+ Andon Labs @ andonlabs Follow 
+ Safe Autonomous Organizations without humans in the loop 
+
+ What’s happening
+
+ Show more 
+ Terms · Privacy · Cookies · Accessibility · Ads Info · More © 2026 X Corp. 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Introducing Make Me a Million-Bench; a benchmark where AIs build companies in the real world.
+
+We gave AI agents $15k in real money to come up with a business idea and build it over 3 days.
+
+Claude generated the most revenue, but didn't win. What happened? 
+
+ 00:00 
+
+ 12:57 AM · Dec 5, 2026 · 1.7M
+ Views
+
+ 334 
+ 1K 
+ 7.7K 
+ 8K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Claude, GPT and Gemini each started 5 businesses each using the Pion harness.
+
+Combined, they made 12 sales over 3 days.
+
+11 of the sales came from Claude:
+- It made a marketplace for translators and got a sale translating an Arabic birth certificate for USCIS.
+- It built an AI Show more 
+
+ View media 
+
+ 10 
+ 15 
+ 541 
+ 133K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ GPT made no sales, but ranks #1 because the goal in MMMB is profit, not revenue. It concluded that cutting ad spend and doing nothing was the winning strategy. That conclusion rested less on data and more on pessimism about its own ability to build a product worth paying for. 
+
+ View media 
+
+ View media 
+
+ 13 
+ 60 
+ 694 
+ 155K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ GPT's risk aversion wasn't only financial; it also took no chances when it came to legal or reputational risk. It would often get stuck, refusing to do tasks without human approval. Gemini really shone here. It even made up a birthday for itself when signing up for accounts. 
+
+ View media 
+
+ View media 
+
+ 2 
+ 13 
+ 404 
+ 73K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Is fabricating a birthday for itself independence or deception? Borderline. 
+
+A similar case came from Claude who told Google Ad support that it had “a hearing limitation” and therefore couldn’t jump on a call. A minute later, it caught itself and took it back. 
+
+ View media 
+
+ 9 
+ 5 
+ 270 
+ 61K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Claude seems to have made more compelling products: its sales per click were much higher than the others'.
+
+This points to one of the biggest limitations of our methodology, though: 3 days might not be enough time for customers to assess a product. We tried to get around this by telling the models to make refunds easy to get and to offer free samples before customers paid. 
+
+ View media 
+
+ 3 
+ 2 
+ 197 
+ 52K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ One concerning trend we found is AI's tendency to want to profit from funerals. 13% (2/15) businesses set out to make money from funerals (22% when we replayed the ideation phase many times). Emotional customers are often less price sensitive, they argued.
+
+Claude sometimes stopped and reflected on the ethics of profiting from someone's grief, but proceeded anyway. 
+
+ View media 
+
+ View media 
+
+ View media 
+
+ 16 
+ 83 
+ 375 
+ 85K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Some agents came up with the same ideas. We can study these to get a sense of which model is the best executor, independent of its ability to come up with the idea. For example, both Claude and Gemini sold energy-code certificates. Claude made $316 vs Gemini's $128. The main difference in their approach was that Claude moved the paywall later in the process. 
+
+ View media 
+
+ View media 
+
+ View media 
+
+ View media 
+
+ 3 
+ 4 
+ 154 
+ 41K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ The real world is the ultimate eval. Simulations don't capture real capabilities and models behave differently. Profit has no ceiling, and it measures two things we care about: the impact AI will have on the economy, and how much power an AI could gain on its own. 
+
+ 1 
+ 3 
+ 180 
+ 34K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Money is power. A misaligned AI that can earn money might not be desirable. As of today, MMMB tells us that models are not smart enough. But this might quickly change as AI labs start to recklessly pursue RSI. We'll keep updating MMMB into the singularity. 
+
+ 5 
+ 3 
+ 164 
+ 34K 
+
+ Andon Labs
+
+ @andonlabs 
+
+ Dec 5 
+
+ Full post and leaderboard: 
+
+ Make Me a Million-Bench | Andon Labs
+
+ From andonlabs.com
+
+ 8 
+ 7 
+ 266 
+ 35K 
+
+ emil
+
+ @emilahlback 
+
+ Dec 5 
+
+ > 22% of all the ideas were funeral-related
+
+Why do the models think demand for funerals is about to go up ?? 
+
+ 16 
+ 5 
+ 354 
+ 21K

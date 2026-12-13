@@ -1,0 +1,93 @@
+Mercor customer story | Devin by Cognition
+Product
+Solutions
+Resources
+Customers
+Pricing
+Blog
+Get a demoLog inGet started
+How Mercor's engineers build around the clock with Devin
+About the company
+Mercor is organizing human intelligence to power the AI economy. Leading AI labs rely on Mercor's expert network to train and evaluate frontier models. Mercor has raised more than $480M, including a $350M Series C led by Felicis at a $10B valuation.
+Industry: AIVisit site 
+Related customer stories
+How Exa Ships to Production Without Engineers Ever Pulling Code Locally
+How Modal uses Devin to investigate 80% of its incidents before an engineer opens the thread
+How Melius Ships 100 PRs a Day with a Small Team
+Surfaces
+Devin Cloud
+Devin Desktop
+Devin CLI
+Mobile
+@Devin
+Features
+DeepWiki
+Review
+Bots
+Security
+Devin Oncall
+Devin Apps
+Platform
+Cost Controls
+Analytics
+Automations
+Plugins
+Outposts
+Windows VM
+MacOS VM
+Models
+Fusion
+SWE
+Evals
+Use cases
+Code review
+Codebase understanding
+Vulnerability remediation
+Enterprise
+Enterprise
+Healthcare
+Financial services
+Gaming
+Public sector
+Programs
+AI Productivity Guarantee
+Devin for Startups
+Partnerships
+Learn
+Documentation
+Changelog
+Devin University
+Devin community
+Blog
+Explore
+Customers
+Pricing
+Download
+Log in
+Get started
+Company
+About
+Brand
+Careers
+Contact sales
+Support
+Get a demo
+Legal & Trust
+Terms of Service
+Acceptable Use Policy
+Privacy Policy
+Data Use
+Your Privacy Choices
+Trust Center
+Social
+X
+LinkedIn
+YouTube
+Reddit
+Product
+Solutions
+Resources
+Customers
+Pricing
+Blog
+Get a demoLog inGet started
