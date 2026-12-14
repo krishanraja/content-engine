@@ -57,7 +57,7 @@ Older lines: `docs/history/2026-12-11-NOW-moved-1.md` (it names every earlier mo
 - Next (2026-12-10): Check that the first CTRL card builds on the next home-computer pass; if no codex/ branch reaches krishanraja/ctrl within a day, check the lane log on the home computer.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
-- Failure loop (2026-12-07): 8 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-07.md.
+- Failure loop (2026-12-14): 7 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-14.md.
 - North Star check (2026-12-10): holds.
 
 ## Read next
