@@ -28,7 +28,9 @@ exception to "No Claude artifact, ever". On 15 Nov he decided the 23 new floor g
   pull request that merges itself.
 - **Evolutions.** His amendments since the last check-in, and standards that supersede an older version.
 - **Why.** For every item his quotes (text, when, where), the piece and item they were about, and up to two stills,
-  each a JPEG of 60 KB or less.
+  each a JPEG of 60 KB or less, and 400 KB of stills at most across the whole payload (the management API refuses a
+  request body that is too large; `TOTAL_STILL_BYTES` in `scripts/standards_checkin.py`, internal-auditor#87): an item
+  past that budget carries its quotes without stills.
 
 His answers apply exactly as the 23 were relayed on 15 Nov: the one decision write
 (`apps/control-plane/api/_learningDecision.ts`), status only while proposed, `decided_by` 'Krish', his words only on a
