@@ -44,6 +44,7 @@ VENTURE = 'publication'
 MAX_STILLS = 2
 STILL_BYTES = 60 * 1024
 MAX_QUOTES = 5
+TOTAL_STILL_BYTES = 400 * 1024  # all stills in one payload; the management API refuses a request body that is too large
 DECIDED = ('approved', 'corrected')
 CHOICE_STATUS = {'approve': 'approved', 'corrected': 'corrected', 'reject': 'rejected'}
 ITEM = re.compile(r'^(group|evolution|standard):([A-Za-z0-9_]{1,80})$')
@@ -232,7 +233,7 @@ def still(b64, max_bytes=STILL_BYTES):
     return None
 
 
-def why(quote_ids, quotes, rejections, media, limit_quotes=MAX_QUOTES):
+def why(quote_ids, quotes, rejections, media, limit_quotes=MAX_QUOTES, budget=None):
     """His words, the content they were about, and up to two stills, for one item."""
     out, used_stills = [], 0
     for qid in quote_ids:
@@ -245,8 +246,12 @@ def why(quote_ids, quotes, rejections, media, limit_quotes=MAX_QUOTES):
             for sha in r.get('media_sha256') or []:
                 if used_stills >= MAX_STILLS or sha not in media:
                     continue
+                if budget is not None and budget['left'] <= 0:
+                    continue
                 jpeg = still(media[sha])
-                if jpeg:
+                if jpeg and (budget is None or len(jpeg) <= budget['left']):
+                    if budget is not None:
+                        budget['left'] -= len(jpeg)
                     stills.append({'sha256': sha, 'mime': 'image/jpeg', 'b64': jpeg})
                     used_stills += 1
         out.append({'quote': q['text'], 'said_at': q.get('said_at'), 'said_where': q.get('said_where'),
@@ -370,6 +375,7 @@ def build(week_of, apply):
     quotes, rejections, media = read_why(quote_ids)
 
     items = []
+    budget = {'left': TOTAL_STILL_BYTES}
     for g in new_groups + pending:
         qids = [q for m in g['members'] for q in (by_sid.get(m) or {}).get('quote_ids') or []]
         items.append({
@@ -380,7 +386,7 @@ def build(week_of, apply):
                          'check': floor['standards'][m].get('check_before_delivery'),
                          'theme': floor['standards'][m].get('theme')} for m in g['members']],
             'choices': ['approve', 'corrected', 'reject'],
-            'why': why(qids, quotes, rejections, media)})
+            'why': why(qids, quotes, rejections, media, budget=budget)})
     for a in amendments:
         items.append({'key': f'group:{a["group_key"]}', 'kind': 'amended', 'group': {'key': a['group_key']},
                       'statement': a['statement'], 'decided_at': a['decided_at'], 'source': a['source'],
@@ -388,7 +394,7 @@ def build(week_of, apply):
     for r in revised:
         items.append({'key': f'standard:{sid(r["fingerprint"])}', 'kind': 'standard revised',
                       'statement': r['statement'], 'supersedes': r['supersedes'], 'choices': [],
-                      'why': why(r.get('quote_ids') or [], quotes, rejections, media)})
+                      'why': why(r.get('quote_ids') or [], quotes, rejections, media, budget=budget)})
     payload = {'week_of': week_of, 'since': since, 'built_by': 'scripts/standards_checkin.py',
                'counts': {'new_groups': sum(1 for g in new_groups if not g.get('evolves')),
                           'evolutions': sum(1 for g in new_groups if g.get('evolves')),
