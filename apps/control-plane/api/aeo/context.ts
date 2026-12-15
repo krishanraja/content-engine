@@ -4,7 +4,7 @@ import { supabase } from '../_supabase.js'
 import { loadConfig, loadVoiceBlock } from '../_content.js'
 import { loadCuratedVoices } from '../_creators.js'
 import { LANE_SLUG, mondayOf } from '../_growth.js'
-import { CONTEXT_FEATURES, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, brandChecksOf, brandNamesOf, heldProducts, currentLanding, searchSignalsFor, shippedFor, subjectHostsOf, type SearchSignals } from '../_aeo.js'
+import { CONTEXT_FEATURES, CRAWLER_WINDOW_DAYS, KRISH_DOMAINS, NOT_OURS, PACKET_FEATURES, aiCrawlersFor, brandChecksOf, crawlerHostsOf, brandNamesOf, heldProducts, currentLanding, searchSignalsFor, shippedFor, subjectHostsOf, withCrawlers, type AiCrawlerHits, type SearchSignals } from '../_aeo.js'
 // The room lane stays in Control Center, so its 293-line helper does not come
 // with this route for one column list. Copied deliberately, named so a drift is
 // findable: api/_room.ts CONTACT_COLUMNS in krishanraja/control-center.
@@ -111,6 +111,38 @@ async function readSearchSignals(subjects: Row[]): Promise<Map<string, SearchSig
     console.warn('[aeo/context] search signals unread:', (e as Error)?.message?.slice(0, 200))
     return null
   }
+}
+
+/**
+ * Each venture subject's AI crawler counts over the last 28 days by subject id
+ * (Control Center's growth_crawler_visits, migration
+ * 20261231320000_aeo_crawler_visits.sql, on this same database): one
+ * growth_crawler_visits_window read for every venture host and its www form.
+ * A subject with no rows is left out, and a failed read returns an empty map:
+ * unknown, never zero (Ruling, Krish, 2026-12-15).
+ */
+async function readAiCrawlers(subjects: Row[]): Promise<Map<string, AiCrawlerHits[]>> {
+  const hostsBy = new Map<string, string[]>()
+  for (const s of subjects) {
+    if (s.kind !== 'venture') continue
+    const hosts = subjectHostsOf(s.domains)
+    if (hosts.length) hostsBy.set(String(s.id), hosts)
+  }
+  const out = new Map<string, AiCrawlerHits[]>()
+  if (!hostsBy.size) return out
+  try {
+    const all = [...new Set([...hostsBy.values()].flatMap(crawlerHostsOf))]
+    const r = await supabase.rpc('growth_crawler_visits_window', { p_hosts: all, p_days: CRAWLER_WINDOW_DAYS })
+    if (r.error) throw new Error(r.error.message)
+    const rows = Array.isArray(r.data) ? (r.data as Row[]) : []
+    for (const [id, hosts] of hostsBy) {
+      const hits = aiCrawlersFor(hosts, rows)
+      if (hits) out.set(id, hits)
+    }
+  } catch (e: unknown) {
+    console.warn('[aeo/context] AI crawler counts unread:', (e as Error)?.message?.slice(0, 200))
+  }
+  return out
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -229,7 +261,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // check (api/_searchSignals.ts there). AEO-Engine holds none of those keys.
     // A read that fails here leaves every venture's search_signals null:
     // unknown, never zero, and never a failed context.
-    const signals = await readSearchSignals(subjects)
+    // And which AI crawlers fetched which of their pages (Ruling, Krish,
+    // 2026-12-15): counted by Control Center's crawler-visits ingest, absent
+    // when unknown.
+    const [signals, crawlers] = await Promise.all([readSearchSignals(subjects), readAiCrawlers(subjects)])
 
     const out = subjects.map(s => {
       const id = String(s.id)
@@ -255,7 +290,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         brand_checks: brandChecksOf(s.brand_checks),
         ...(s.kind === 'venture' && product ? { shipped: shippedFor(shipped, product) } : {}),
         ...(s.kind === 'venture' ? { engine_held: !!product && held.has(product) } : {}),
-        ...(s.kind === 'venture' ? { search_signals: signals?.get(id) ?? null } : {}),
+        ...(s.kind === 'venture' ? { search_signals: withCrawlers(signals?.get(id) ?? null, crawlers.get(id)) } : {}),
         room_target: room ? {
           id: room.id,
           // The company and the title, never the person's name or email:
