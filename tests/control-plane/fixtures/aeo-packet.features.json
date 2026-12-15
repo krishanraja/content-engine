@@ -154,7 +154,7 @@
             "https://mindmake.co/ctrl",
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -176,7 +176,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -262,7 +262,7 @@
             "https://www.example-prompting.com/voice-guide",
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [
             "https://www.example-prompting.com/voice-guide",
             "https://ctrl.mindmake.co/answers/personal-ai-writing-style",
@@ -288,7 +288,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
@@ -405,7 +405,7 @@
             "https://www.example-consultancy.com/insights/executive-ai",
             "https://www.example-business-review.com/2026/ai-drafting"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -423,7 +423,7 @@
             "https://www.example-business-review.com/2026/ai-drafting",
             "https://www.example-consultancy.com/insights/executive-ai"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -513,7 +513,7 @@
             "https://help.example-assistant.com/style",
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -531,7 +531,7 @@
             "https://forum.example-dev.org/t/skills/123",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -624,7 +624,7 @@
             "https://help.example-assistant.com/style",
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -642,7 +642,7 @@
             "https://forum.example-dev.org/t/skills/123",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -740,7 +740,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -758,7 +758,7 @@
             "https://www.example-writer-tools.com/guide/voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -845,7 +845,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -863,7 +863,7 @@
             "https://www.example-prompting.com/voice-guide",
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -955,7 +955,7 @@
             "https://mindmake.co/ctrl",
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -977,7 +977,7 @@
             "https://ctrl.mindmake.co",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1068,7 +1068,7 @@
             "https://forum.example-dev.org/t/skills/123",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1086,7 +1086,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1192,7 +1192,7 @@
             "https://help.example-assistant.com/style",
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1210,7 +1210,7 @@
             "https://forum.example-dev.org/t/skills/123",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1288,7 +1288,7 @@
             "https://www.example-productivity.com/ai/consistent-voice",
             "https://www.example-writer-tools.com/guides/style-drift"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1306,7 +1306,7 @@
             "https://www.example-writer-tools.com/guides/style-drift",
             "https://www.example-productivity.com/ai/consistent-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1387,7 +1387,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1405,7 +1405,7 @@
             "https://www.example-prompting.com/voice-guide",
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1484,7 +1484,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1502,7 +1502,7 @@
             "https://www.example-writer-tools.com/guide/voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1580,7 +1580,7 @@
             "https://docs.example-ai-vendor.com/custom-instructions",
             "https://www.example-writer-tools.com/blog/style-rules"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1598,7 +1598,7 @@
             "https://www.example-writer-tools.com/blog/style-rules",
             "https://docs.example-ai-vendor.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1676,7 +1676,7 @@
             "https://www.example-productivity.com/ai/paid-vs-free",
             "https://www.example-reviews.com/ai-writing-tools-2026"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1694,7 +1694,7 @@
             "https://www.example-reviews.com/ai-writing-tools-2026",
             "https://www.example-productivity.com/ai/paid-vs-free"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1779,7 +1779,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1796,7 +1796,7 @@
           "citations": [
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1877,7 +1877,7 @@
             "https://forum.example-dev.org/t/skills/123",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1895,7 +1895,7 @@
             "https://www.example-writer-tools.com/blog/2026/train-your-voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1976,7 +1976,7 @@
             "https://www.example-prompting.com/voice-guide",
             "https://forum.example-dev.org/t/skills/123"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -1994,7 +1994,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2072,7 +2072,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-prompting.com/voice-guide"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2090,7 +2090,7 @@
             "https://www.example-writer-tools.com/guide/voice",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2170,7 +2170,7 @@
             "https://www.example-prompting.com/voice-guide",
             "https://docs.example-assistant.com/custom-instructions"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2188,7 +2188,7 @@
             "https://docs.example-assistant.com/custom-instructions",
             "https://www.example-writer-tools.com/blog/2026/train-your-voice"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2271,7 +2271,7 @@
           "citations": [
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2288,7 +2288,7 @@
           "citations": [
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2363,7 +2363,7 @@
           "citations": [
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2380,7 +2380,7 @@
           "citations": [
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2457,7 +2457,7 @@
           "citations": [
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2474,7 +2474,7 @@
           "citations": [
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2551,7 +2551,7 @@
           "citations": [
             "https://www.example-writer-tools.com/guide/voice"
           ],
-          "cost_usd": 0.05,
+          "cost_usd": 0.1,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2568,7 +2568,7 @@
           "citations": [
             "https://help.example-assistant.com/style"
           ],
-          "cost_usd": 0.07,
+          "cost_usd": 0.15,
           "retrieved": [],
           "searched": true,
           "fan_out": [],
@@ -2797,7 +2797,7 @@
     "probes": 71,
     "probes_failed": 1,
     "probes_skipped_cap": 0,
-    "cost_usd": 3.11,
+    "cost_usd": 6.23,
     "engines": 3,
     "transcripts": 2,
     "digest_writer": "claude"
@@ -2894,10 +2894,24 @@
       ],
       "site_fixes": [
         {
+          "gate": "page_markdown_alternate",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/answers/personal-ai-writing-style",
+          "fix": "Serve a Markdown copy of the page at its .md address, generated from the same source, and link it from the page with <link rel=\"alternate\" type=\"text/markdown\">.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
           "gate": "sitemap_present",
           "host": "mindmake.co",
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
+          "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
           "owner_repo": "krishanraja/mindmake"
         }
       ],
@@ -2909,7 +2923,10 @@
             "chatgpt"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by chatgpt; no route for this kind of page"
         },
         {
           "host": "docs.example-assistant.com",
@@ -2918,21 +2935,30 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by claude; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "help.example-assistant.com",
           "source_type": "reference",
           "engines": [
             "perplexity"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
           "source_type": "forum",
           "engines": [
             "chatgpt"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt; a discussion thread: answer the question in it, in the open"
         }
       ],
       "verify": {
@@ -2951,8 +2977,8 @@
         "demand 60 of 100; priority 4.8",
         "answered on 3 engines: cited on 0, first on 0, a page of ours retrieved on 1",
         "first cited: example-writer-tools.com (vendor)",
-        "our best page matches 100 percent of the question's distinctive words",
-        "outcome, last 28 days: Search Console 160 impressions, 7 clicks, position 8.5; Bing indexed, crawled 2026-09-10; AI referrals GA4 3, Clarity 2"
+        "outcome, last 28 days: Search Console 160 impressions, 7 clicks, position 8.5; Bing indexed, crawled 2026-09-10; AI referrals GA4 3, Clarity 2",
+        "AI crawler fetches, last 28 days: openai 6, anthropic 2"
       ]
     },
     {
@@ -3047,27 +3073,48 @@
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Point the page's canonical at the page itself.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "page_answer_first",
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Open with the answer capsule right under the H1: 40 to 60 words that answer the question as asked.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "page_dated",
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Date the page: datePublished and dateModified in JSON-LD, and a visible date.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
+          "gate": "page_markdown_alternate",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
+          "fix": "Serve a Markdown copy of the page at its .md address, generated from the same source, and link it from the page with <link rel=\"alternate\" type=\"text/markdown\">.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
+          "gate": "page_in_llms_txt",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
+          "fix": "List the page in /llms.txt, its HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "sitemap_present",
           "host": "mindmake.co",
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
+          "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
           "owner_repo": "krishanraja/mindmake"
         }
       ],
@@ -3078,7 +3125,10 @@
           "engines": [
             "perplexity",
             "chatgpt"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity, chatgpt; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
@@ -3086,7 +3136,10 @@
           "engines": [
             "chatgpt",
             "claude"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt, claude; a discussion thread: answer the question in it, in the open"
         }
       ],
       "verify": {
@@ -3105,8 +3158,8 @@
         "demand 50 of 100; priority 3",
         "answered on 3 engines: cited on 0, first on 0, a page of ours retrieved on 0",
         "first cited: example-writer-tools.com (vendor)",
-        "our best page matches 75 percent of the question's distinctive words",
-        "outcome, last 28 days: Search Console 0 impressions, 0 clicks; AI referrals GA4 0, Clarity 0"
+        "outcome, last 28 days: Search Console 0 impressions, 0 clicks; AI referrals GA4 0, Clarity 0",
+        "never_fetched_by_ai: no AI crawler fetched this page in the last 28 days, while other pages on its host were fetched 12 times"
       ]
     },
     {
@@ -3194,10 +3247,24 @@
       ],
       "site_fixes": [
         {
+          "gate": "page_markdown_alternate",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/answers/personal-ai-writing-style",
+          "fix": "Serve a Markdown copy of the page at its .md address, generated from the same source, and link it from the page with <link rel=\"alternate\" type=\"text/markdown\">.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
           "gate": "sitemap_present",
           "host": "mindmake.co",
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
+          "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
           "owner_repo": "krishanraja/mindmake"
         }
       ],
@@ -3207,14 +3274,20 @@
           "source_type": "reference",
           "engines": [
             "perplexity"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
           "source_type": "forum",
           "engines": [
             "chatgpt"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt; a discussion thread: answer the question in it, in the open"
         },
         {
           "host": "example-prompting.com",
@@ -3223,7 +3296,10 @@
             "chatgpt"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by chatgpt; no route for this kind of page"
         },
         {
           "host": "docs.example-assistant.com",
@@ -3232,7 +3308,10 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by claude; an editorial or reference source: offer a piece or a sourced fact"
         }
       ],
       "verify": {
@@ -3251,8 +3330,8 @@
         "demand 40 of 100; priority 2.8",
         "answered on 3 engines: cited on 0, first on 0, a page of ours retrieved on 0",
         "first cited: help.example-assistant.com (reference)",
-        "our best page matches 67 percent of the question's distinctive words",
-        "outcome, last 28 days: Search Console 160 impressions, 7 clicks, position 8.5; Bing indexed, crawled 2026-09-10; AI referrals GA4 3, Clarity 2"
+        "outcome, last 28 days: Search Console 160 impressions, 7 clicks, position 8.5; Bing indexed, crawled 2026-09-10; AI referrals GA4 3, Clarity 2",
+        "AI crawler fetches, last 28 days: openai 6, anthropic 2"
       ]
     },
     {
@@ -3344,27 +3423,48 @@
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Point the page's canonical at the page itself.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "page_answer_first",
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Open with the answer capsule right under the H1: 40 to 60 words that answer the question as asked.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "page_dated",
           "host": "ctrl.mindmake.co",
           "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
           "fix": "Date the page: datePublished and dateModified in JSON-LD, and a visible date.",
-          "owner_repo": "krishanraja/mindmake"
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
+          "gate": "page_markdown_alternate",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
+          "fix": "Serve a Markdown copy of the page at its .md address, generated from the same source, and link it from the page with <link rel=\"alternate\" type=\"text/markdown\">.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
+        },
+        {
+          "gate": "page_in_llms_txt",
+          "host": "ctrl.mindmake.co",
+          "url": "https://ctrl.mindmake.co/blog/style-guide-for-an-ai-assistant",
+          "fix": "List the page in /llms.txt, its HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake-ctrl"
         },
         {
           "gate": "sitemap_present",
           "host": "mindmake.co",
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
+          "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
           "owner_repo": "krishanraja/mindmake"
         }
       ],
@@ -3377,7 +3477,10 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by chatgpt, claude; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "example-prompting.com",
@@ -3386,7 +3489,10 @@
             "chatgpt"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by chatgpt; no route for this kind of page"
         }
       ],
       "verify": {
@@ -3405,8 +3511,8 @@
         "demand 20 of 100; priority 2.4",
         "answered on 3 engines: cited on 0, first on 0, a page of ours retrieved on 0",
         "first cited: example-writer-tools.com (vendor)",
-        "our best page matches 50 percent of the question's distinctive words",
-        "outcome, last 28 days: Search Console 0 impressions, 0 clicks; AI referrals GA4 0, Clarity 0"
+        "outcome, last 28 days: Search Console 0 impressions, 0 clicks; AI referrals GA4 0, Clarity 0",
+        "never_fetched_by_ai: no AI crawler fetched this page in the last 28 days, while other pages on its host were fetched 12 times"
       ]
     },
     {
@@ -3499,6 +3605,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -3508,7 +3621,10 @@
           "engines": [
             "perplexity",
             "chatgpt"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity, chatgpt; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
@@ -3516,7 +3632,10 @@
           "engines": [
             "chatgpt",
             "claude"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt, claude; a discussion thread: answer the question in it, in the open"
         }
       ],
       "verify": {
@@ -3629,6 +3748,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -3638,7 +3764,10 @@
           "engines": [
             "perplexity",
             "chatgpt"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity, chatgpt; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
@@ -3646,7 +3775,10 @@
           "engines": [
             "chatgpt",
             "claude"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt, claude; a discussion thread: answer the question in it, in the open"
         }
       ],
       "verify": {
@@ -3759,6 +3891,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -3767,7 +3906,10 @@
           "source_type": "forum",
           "engines": [
             "perplexity"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by perplexity; a discussion thread: answer the question in it, in the open"
         },
         {
           "host": "example-prompting.com",
@@ -3776,7 +3918,10 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by claude; no route for this kind of page"
         },
         {
           "host": "docs.example-assistant.com",
@@ -3785,14 +3930,20 @@
             "perplexity"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "help.example-assistant.com",
           "source_type": "reference",
           "engines": [
             "claude"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by claude; an editorial or reference source: offer a piece or a sourced fact"
         }
       ],
       "verify": {
@@ -3905,6 +4056,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -3915,7 +4073,10 @@
             "chatgpt"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by chatgpt; no route for this kind of page"
         },
         {
           "host": "docs.example-assistant.com",
@@ -3924,21 +4085,30 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by claude; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "help.example-assistant.com",
           "source_type": "reference",
           "engines": [
             "perplexity"
-          ]
+          ],
+          "url": "https://help.example-assistant.com/style",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity; an editorial or reference source: offer a piece or a sourced fact"
         },
         {
           "host": "forum.example-dev.org",
           "source_type": "forum",
           "engines": [
             "chatgpt"
-          ]
+          ],
+          "url": "https://forum.example-dev.org/t/skills/123",
+          "route": "answer_thread",
+          "why": "forum page cited by chatgpt; a discussion thread: answer the question in it, in the open"
         }
       ],
       "verify": {
@@ -4051,6 +4221,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -4062,7 +4239,10 @@
             "chatgpt"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://www.example-prompting.com/voice-guide",
+          "route": "none",
+          "why": "unknown page cited by perplexity, chatgpt; no route for this kind of page"
         },
         {
           "host": "docs.example-assistant.com",
@@ -4072,7 +4252,10 @@
             "claude"
           ],
           "mention": "none",
-          "mention_ok": null
+          "mention_ok": null,
+          "url": "https://docs.example-assistant.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by chatgpt, claude; an editorial or reference source: offer a piece or a sourced fact"
         }
       ],
       "verify": {
@@ -4185,6 +4368,13 @@
           "url": null,
           "fix": "Publish a sitemap at /sitemap.xml and name it in robots.txt.",
           "owner_repo": "krishanraja/mindmake"
+        },
+        {
+          "gate": "llms_txt_present",
+          "host": "mindmake.co",
+          "url": null,
+          "fix": "Publish /llms.txt listing the answer pages, each HTML address with its Markdown copy beside it.",
+          "owner_repo": "krishanraja/mindmake"
         }
       ],
       "off_site": [
@@ -4195,7 +4385,10 @@
             "perplexity",
             "chatgpt",
             "claude"
-          ]
+          ],
+          "url": "https://docs.example-ai-vendor.com/custom-instructions",
+          "route": "guest_piece",
+          "why": "reference page cited by perplexity, chatgpt, claude; an editorial or reference source: offer a piece or a sourced fact"
         }
       ],
       "verify": {

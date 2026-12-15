@@ -299,6 +299,11 @@ Every tracked TypeScript module outside tests, with its leading comment and its 
 - `function subjectHostsOf(domains: unknown): string[]`
 - `interface SearchRead`
 - `interface SearchSignals`
+- `interface AiCrawlerHits`
+- `const CRAWLER_WINDOW_DAYS`
+- `function crawlerHostsOf(hosts: readonly string[]): string[]`
+- `function aiCrawlersFor(hosts: readonly string[], rows: ReadonlyArray<Record<string, unknown>>): AiCrawlerHits[] | null`
+- `function withCrawlers(signals: SearchSignals | null, crawlers: AiCrawlerHits[] | null | undefined): SearchSignals | null`
 - `function searchSignalsFor(hosts: readonly string[], input: { reads: readonly SigRow[]; gsc: readonly SigRow[]; bing: re…`
 
 ### `apps/control-plane/api/_alert.ts`

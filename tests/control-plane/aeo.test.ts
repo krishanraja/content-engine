@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import {
   EDITORIAL_AEO_SUBJECTS, KRISH_DOMAINS, isKrishsOwn, MAX_IDEAS_PER_SUBJECT, NOT_OURS, PACKET_FEATURES, SIGNAL_TTL_DAYS, aeoSignalRow, aeoSignalSummary, aeoSourceRef,
-  brandChecksOf, brandNamesOf, citedPageRows, heldProducts, searchSignalsFor, shippedFor, subjectHostsOf, isEditorialAeoSubject, probeRows, queryRows, validatePacket,
+  aiCrawlersFor, brandChecksOf, brandNamesOf, citedPageRows, crawlerHostsOf, withCrawlers, heldProducts, searchSignalsFor, shippedFor, subjectHostsOf, isEditorialAeoSubject, probeRows, queryRows, validatePacket,
   type AeoPacket,
 } from '../../apps/control-plane/api/_aeo.ts'
 import { CONTENT_ENGINE_JOBS, contentEngineAttention } from '../../apps/control-plane/lib/contentEngineSchedule.ts'
@@ -218,7 +218,25 @@ test("Krish's own sites are his, and fractionl.us is never ours (Ruling, Krish, 
 })
 
 test('every optional packet field AEO-Engine knows is listed, and each is stored', () => {
-  assert.deepEqual([...PACKET_FEATURES].sort(), ['cited_pages', 'diagnosis', 'engine_gemini', 'kits', 'name_mentions', 'outcome', 'panel', 'probe_detail', 'run_kind', 'samples', 'site'])
+  assert.deepEqual([...PACKET_FEATURES].sort(), ['cited_pages', 'diagnosis', 'engine_gemini', 'kits', 'name_mentions', 'off_site_routes', 'outcome', 'panel', 'probe_detail', 'run_kind', 'samples', 'site'])
+})
+
+test("the packet schema is AEO-Engine's byte for byte, and a kit's off_site places may carry url, route and why (Ruling, Krish, 2026-12-15)", () => {
+  const raw = readFileSync(new URL('../../docs/AEO-PACKET.schema.json', import.meta.url), 'utf8')
+  const off = JSON.parse(raw).$defs.kit.properties.off_site.items.properties
+  assert.deepEqual(off.route.enum, ['comparison_inclusion', 'listing', 'guest_piece', 'correction', 'answer_thread', 'none'])
+  assert.equal(off.why.maxLength, 200)
+  const full = fixture('aeo-packet.features.json')
+  const places = (full.kits ?? []).flatMap(k => (Array.isArray(k.off_site) ? k.off_site : []) as Array<Record<string, unknown>>)
+  assert.ok(places.some(p => typeof p.route === 'string' && typeof p.why === 'string'), 'the fixture carries routed places')
+  const r = validatePacket(full)
+  assert.equal(r.ok, true, r.ok ? '' : r.errors.join('; '))
+  const bad = fixture('aeo-packet.features.json')
+  const place = (bad.kits ?? []).flatMap(k => (Array.isArray(k.off_site) ? k.off_site : []) as Array<Record<string, unknown>>).find(p => 'route' in p)!
+  place.route = 'cold_email'
+  const r2 = validatePacket(bad)
+  assert.equal(r2.ok, false)
+  if (!r2.ok) assert.ok(r2.errors.some(e => /off_site\[\d+\]\.route: unknown value/.test(e)), r2.errors.join('; '))
 })
 
 // The contract with AEO-Engine: its own packets, copied from its
@@ -382,6 +400,32 @@ test('search signals: Bing lists by part, newest index detail a page, newest cra
   assert.deepEqual(out.bing?.crawl_issues, [{ url: 'https://mindmake.co/old', http_code: 404, issues: 2, in_links: 1, checked: '2026-11-14' }])
   assert.deepEqual(out.bing?.keyword_volume, [{ query: 'what is an ai pilot', volume: 140, weeks: 4, date_from: '2026-10-19', date_to: '2026-11-09' }])
   assert.deepEqual(out.ai_referrals?.map(r => [r.via, r.sessions]), [['clarity', 2], ['ga4', 1]], 'each via apart, never summed')
+})
+
+test('AI crawler counts: page is https://<host><path> on the subject\'s hosts and their www form; no rows is unknown, never zero (Ruling, Krish, 2026-12-15)', () => {
+  assert.deepEqual(crawlerHostsOf(['mindmake.co']), ['mindmake.co', 'www.mindmake.co'])
+  const rows = [
+    { host: 'mindmake.co', path: '/answers/ai-pilot', bot: 'gptbot', hits: '7', date_from: '2026-11-18', date_to: '2026-12-15' },
+    { host: 'www.mindmake.co', path: '/', bot: 'claudebot', hits: 2, date_from: '2026-11-18', date_to: '2026-12-15' },
+    { host: 'fulltime.fm', path: '/', bot: 'gptbot', hits: 9, date_from: '2026-11-18', date_to: '2026-12-15' },
+    { host: 'mindmake.co', path: 'no-slash', bot: 'gptbot', hits: 1, date_from: '2026-11-18', date_to: '2026-12-15' },
+    { host: 'mindmake.co', path: '/x', bot: 'gptbot', hits: 0, date_from: '2026-11-18', date_to: '2026-12-15' },
+  ]
+  const hits = aiCrawlersFor(['mindmake.co'], rows)
+  assert.deepEqual(hits, [
+    { bot: 'gptbot', page: 'https://mindmake.co/answers/ai-pilot', hits: 7, from: '2026-11-18', to: '2026-12-15' },
+    { bot: 'claudebot', page: 'https://www.mindmake.co/', hits: 2, from: '2026-11-18', to: '2026-12-15' },
+  ])
+  assert.equal(aiCrawlersFor(['heartside.io'], rows), null, 'no row for a host is unknown')
+  assert.equal(aiCrawlersFor(['mindmake.co'], []), null)
+
+  const signals = searchSignalsFor(['mindmake.co'], { reads: [], gsc: [], bing: [], recent: [], referrals: [] })
+  assert.equal('ai_crawlers' in withCrawlers(signals, null)!, false, 'unknown leaves the field out')
+  assert.equal(withCrawlers(null, undefined), null)
+  assert.deepEqual(withCrawlers(signals, hits)!.ai_crawlers, hits)
+  const alone = withCrawlers(null, hits)!
+  assert.deepEqual([alone.gsc_queries, alone.bing, alone.ai_referrals], [null, null, null], 'the other reads stay unknown')
+  assert.equal(alone.ai_crawlers!.length, 2)
 })
 
 test("his LinkedIn profile counts as his; the in/krishraja path and look-alikes never do (AEO lane, 14 Nov 2026)", () => {

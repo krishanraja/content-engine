@@ -775,6 +775,8 @@ export const NOT_OURS: readonly string[] = ['fractionl.us']
  */
 export const PACKET_FEATURES: readonly string[] = [
   'probe_detail', 'name_mentions', 'samples', 'panel', 'diagnosis', 'kits', 'site', 'run_kind', 'engine_gemini', 'outcome', 'cited_pages',
+  // A kit's off_site places carry url, route and why (Ruling, Krish, 2026-12-15); checked by the schema with kits.
+  'off_site_routes',
 ]
 
 /**
@@ -906,6 +908,60 @@ export interface SearchSignals {
   } | null
   ai_referrals: Array<{ landing_page: string; source: string | null; sessions: number; date: string; via: 'ga4' | 'clarity' }> | null
   reads: SearchRead[]
+  /** AI crawler fetches of the subject's pages over the last 28 days. Absent when unknown, never an empty list read as zero. */
+  ai_crawlers?: AiCrawlerHits[]
+}
+
+/** One bot's fetches of one page over a window, as AEO-Engine reads `subject.search_signals.ai_crawlers`. */
+export interface AiCrawlerHits { bot: string; page: string; hits: number; from: string; to: string }
+
+/** The window AEO reads crawler counts over (Ruling, Krish, 2026-12-15). */
+export const CRAWLER_WINDOW_DAYS = 28
+
+/**
+ * The hosts a subject's crawler visits are stored under (Control Center's
+ * growth_crawler_visits keeps the request host, lower case, no port): each
+ * bare host and its www form.
+ */
+export function crawlerHostsOf(hosts: readonly string[]): string[] {
+  const out = new Set<string>()
+  for (const h of hosts) { out.add(h); if (!h.startsWith('www.')) out.add(`www.${h}`) }
+  return [...out]
+}
+
+const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * One subject's AI crawler counts from Control Center's
+ * growth_crawler_visits_window rows (host, path, bot, hits, date_from,
+ * date_to): page is https://<host><path>. Rows off the subject's hosts or in
+ * the wrong form are left out. Returns null when nothing is left: no row means
+ * unknown (a site's counter may not be live yet), never zero. Pure.
+ */
+export function aiCrawlersFor(hosts: readonly string[], rows: ReadonlyArray<Record<string, unknown>>): AiCrawlerHits[] | null {
+  const mine = new Set(crawlerHostsOf(hosts))
+  const out: AiCrawlerHits[] = []
+  for (const r of rows) {
+    const host = typeof r.host === 'string' ? r.host : ''
+    const path = typeof r.path === 'string' ? r.path : ''
+    const bot = typeof r.bot === 'string' ? r.bot : ''
+    const hits = n(r.hits)
+    const from = typeof r.date_from === 'string' ? r.date_from.slice(0, 10) : ''
+    const to = typeof r.date_to === 'string' ? r.date_to.slice(0, 10) : ''
+    if (!mine.has(host) || !path.startsWith('/') || !bot || hits == null || hits <= 0 || !YMD_RE.test(from) || !YMD_RE.test(to)) continue
+    out.push({ bot, page: `https://${host}${path}`, hits, from, to })
+  }
+  return out.length ? out : null
+}
+
+/**
+ * A venture's search signals with its AI crawler counts beside them. With no
+ * counts the signals are unchanged (ai_crawlers absent); with counts but no
+ * other read, every other list stays null (unknown). Pure.
+ */
+export function withCrawlers(signals: SearchSignals | null, crawlers: AiCrawlerHits[] | null | undefined): SearchSignals | null {
+  if (!crawlers || !crawlers.length) return signals
+  return { ...(signals ?? { gsc_queries: null, bing: null, ai_referrals: null, reads: [] }), ai_crawlers: crawlers }
 }
 
 type SigRow = Record<string, unknown>
