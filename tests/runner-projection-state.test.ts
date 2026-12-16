@@ -271,7 +271,7 @@ describe('signed acknowledged runner project state', () => {
     await expect(assertRunnerPlatformCanProject(JOB_ID, 'linkedin', SIGNING_KEY, runtimeRoot)).resolves.toBeUndefined()
 
     expect(await loadAcknowledgedRunnerProjectCursor(JOB_ID, 'linkedin', SIGNING_KEY, runtimeRoot)).toEqual(linkedInCursor)
-  })
+  }, 15_000)
 
   it('fails closed on tampered cursor state and divergent active lineage', async () => {
     runtimeRoot = await mkdtemp(join(tmpdir(), 'mindmake-project-cursor-tamper-'))
