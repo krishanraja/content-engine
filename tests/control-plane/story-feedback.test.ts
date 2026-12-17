@@ -29,10 +29,14 @@ describe('measured story selection', () => {
     const rows = [10, 12, 500, 3, 4, 5].map((v, i) => piece(i, v, i < 3 ? story : 'General news'))
     const read = () => storyFeedback({ idea: story }, 'gap', block(rows))
     expect(read().lift).toBe(2)
+    expect(read().reason).toContain('In the first week, the median')
     rows[0]!.article_visits = rows[1]!.article_visits = 1
     expect(read().lift).toBe(-2)
     rows[5]!.series = 'other'
     expect(read().lift).toBe(0)
+    // Control Centre checks the email for internal labels such as lowercase hyphenated slugs.
+    expect(read().reason).toContain('visits in the first week.')
+    expect(read().reason).not.toMatch(/first-week/i)
     expect(storyFeedback({ idea: 'A giant announced an acquisition' }, 'gap', block(rows)).eligible).toBe(false)
     expect(storyFeedback({ idea: 'A giant announced an acquisition', pitch: 'Why would a buyer need to own a cooling business?' }, 'gap', block(rows)).eligible).toBe(true)
   })
