@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -215,6 +216,18 @@ class RunTest(Folder):
         thu = next(x for x in rows + not_shown if x['day'] == 'thu')
         self.assertIn('tie', thu['why'], 'one Thursday option: the same story on both sides')
 
+    def test_a_changed_engine_blocks_before_the_budget_or_a_call(self):
+        poster = sp.FakePoster()
+        with patch.object(sp, 'engine_changed', return_value=['scripts/post-pack/story_score.py']) as changed:
+            code, summary = sp.run(WEEK, 'S', budget_usd=0.2, plans=self.plans, cache=self.cache, poster=poster, cap=UNDER, kill=CLEAN, cfg=self.cfg)
+        changed.assert_called_once_with(sp.frozen_sha(), self.cfg)
+        self.assertEqual(code, 2)
+        self.assertEqual(poster.calls, [])
+        self.assertEqual(summary['unread'], ['the engine differs from the frozen SHA: scripts/post-pack/story_score.py'])
+
+    # These three cases exercise gates after the frozen-engine check. The historical
+    # proof stays pinned even as this checkout's scoring and editorial rules evolve.
+    @patch.object(sp, 'engine_changed', new=lambda sha, cfg: [])
     def test_the_budget_refuses_a_real_run_before_any_call(self):
         poster = sp.FakePoster()
         code, summary = sp.run(WEEK, 'S', budget_usd=0.2, plans=self.plans, cache=self.cache, poster=poster, cap=UNDER, kill=CLEAN, cfg=self.cfg)
@@ -222,12 +235,15 @@ class RunTest(Folder):
         self.assertEqual(poster.calls, [], 'no call made')
         self.assertTrue(any('no call made' in u for u in summary['unread']))
 
+    @patch.object(sp, 'engine_changed', new=lambda sha, cfg: [])
     def test_the_chain_refuses_a_real_run_before_any_call(self):
         poster = sp.FakePoster()
         code, summary = sp.run(WEEK, 'S', budget_usd=10, plans=self.plans, cache=self.cache, poster=poster, cap=OVER, kill=CLEAN, cfg=self.cfg)
+        self.assertTrue(any('the chain has no room' in u for u in summary['unread']), summary['unread'])
         self.assertEqual(code, 2)
         self.assertEqual(poster.calls, [])
 
+    @patch.object(sp, 'engine_changed', new=lambda sha, cfg: [])
     def test_a_real_run_needs_the_sessions_judges_and_probes(self):
         poster = sp.FakePoster()
         code, summary = sp.run(WEEK, 'S', budget_usd=10, plans=self.plans, cache=self.cache, poster=poster, cap=UNDER, kill=CLEAN, cfg=self.cfg)

@@ -1129,5 +1129,32 @@ class Wildcard(unittest.TestCase):
         finally:
             shutil.rmtree(plans, ignore_errors=True)
 
+class AudienceOrderTest(unittest.TestCase):
+    def test_feedback_is_bounded_and_keeps_floors_and_locked_slots(self):
+        opts = [{'id': 'a'}, {'weekly': True}, {'id': 'b'}]
+        scores = {'a': {'total': 80}, 'b': {'total': 79, 'story_feedback': {'lift': 2}}}
+        def first():
+            rows, _ = ss.order_day(opts, scores, ['a', 'weekly', 'b'])
+            self.assertTrue(rows[1]['weekly'])
+            return rows[0]['id']
+        self.assertEqual(first(), 'b')
+        scores['b']['floored'] = True
+        self.assertEqual(first(), 'a')
+        scores['b']['floored'] = False
+        scores['b']['story_feedback']['lift'] = 99
+        self.assertEqual(first(), 'a')
+        scores['b']['story_feedback'] = {'lift': 2, 'eligible': False}
+        self.assertFalse(ss.passes(scores['b']))
+        self.assertEqual(first(), 'a')
+
+    def test_spoken_forecast_requires_independent_check_and_disproof(self):
+        import story_check
+        text = 'I predict UK vacancies will exceed 900000 by 31 December 2099. Check the ONS vacancies bulletin. I am wrong if vacancies reach 900000 or fewer.'
+        self.assertEqual(story_check.call_problems([text]), [])
+        self.assertTrue(story_check.call_problems([text.replace('ONS vacancies bulletin', 'internal report')]))
+        self.assertTrue(story_check.call_problems([text.split(' I am wrong')[0]]))
+        self.assertTrue(story_check.call_problems([text + ' Our call is clear.']))
+
+
 if __name__ == '__main__':
     unittest.main()

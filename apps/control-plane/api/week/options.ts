@@ -1,3 +1,4 @@
+import { articlePath, attachLandings, feedbackIndex, storyFeedback } from './_storyFeedback.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../_auth.js'
@@ -76,6 +77,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'GET') {
     const week = String(req.query.week_start || '')
     if (!isMonday(week)) return res.status(400).json({ ok: false, error: 'week_start must be a Monday, YYYY-MM-DD' })
+    const audienceRead = recentAudience(week)
     const [formats, rows, dropped, held] = await Promise.all([
       supabase.from('venture_formats').select('slug,label,cadence_label,mandate').eq('venture_slug', 'publication').eq('kind', 'subchannel').eq('active', true),
       supabase.from('content_ideas').select('id,idea,thesis,state,lane_slot,scheduled_for,meta,created_at,updated_at').in('state', LIVE_STATES).is('buried_at', null).is('library_at', null).limit(1500),
@@ -88,13 +90,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // The title of record (content_ideas.title, 20261120090000_content_ideas_title.sql); none until that migration runs.
     const titled = scheduledRows.length ? await supabase.from('content_ideas').select('id,title').in('id', scheduledRows.map(r => r.id)) : null
     const titleOf = new Map(((titled && !titled.error && titled.data) || []).map((r: Record<string, any>) => [r.id, r.title || null]))
+    const audience = await audienceRead
     const series = ((formats.data || []) as Array<Record<string, any>>).map(f => {
       const mine = all.filter(r => r.lane_slot === f.slug)
       const score = (r: Record<string, any>) => Number(r.meta?.ladder?.final?.score ?? r.meta?.ladder?.score ?? -1)
       return {
         slug: f.slug, label: f.label, cadence: f.cadence_label, mandate: f.mandate ? mandateWithoutCall(f.mandate) : f.mandate,
         options: all.filter(r => r.meta?.week_option?.week_start === week && r.meta?.week_option?.series === f.slug)
-          .map(r => ({ id: r.id, idea: r.idea, state: r.state, ...r.meta.week_option })).sort((a, b) => a.rank - b.rank),
+          .map(r => ({ id: r.id, idea: r.idea, state: r.state, ...r.meta.week_option,
+            story_feedback: storyFeedback({ ...r.meta.week_option, idea: r.idea, id: r.id }, f.slug, audience.block) })).sort((a, b) => a.rank - b.rank),
         in_flight: mine.filter(r => ['drafting', 'review', 'approved'].includes(r.state)).map(r => ({ id: r.id, idea: r.idea, state: r.state, scheduled_for: r.scheduled_for })),
         scheduled: scheduledRows.filter(r => r.lane_slot === f.slug)
           .map(r => ({ id: r.id, idea: r.idea, title: titleOf.get(r.id) ?? null, state: r.state, scheduled_for: r.scheduled_for }))
@@ -200,7 +204,7 @@ async function readSources(week: string, slugs: string[]) {
   // the idea already read here is the one Sunday counts, so its card is not counted again.
   const listed = ((rows.data || []) as Array<Record<string, any>>).map(r => String(r.id))
   const [inspiration, cues, offday, unvetoed, ticks, rules, audience] = await Promise.all([readInspiration(week, listed), readCues(), readOffdayVerdicts(week), readUnvetoed(week),
-    readInstructions(), readTasteRules(), readAudience(week)])
+    readInstructions(), readTasteRules(), recentAudience(week)])
   // His ticked cards (Ruling, Krish, 2026-11-12: a ticked inspiration card is an instruction that jumps the queue): a
   // Content tick its own run has not turned into an idea yet is owed a place on the board like a routed card.
   const owed = new Set((inspiration.must_cover || []).map((m: { id: string }) => m.id))
@@ -218,6 +222,7 @@ async function readSources(week: string, slugs: string[]) {
     ...(unvetoed.empty ? [unvetoed.empty] : []), ...(ticks.empty ? [ticks.empty] : []), ...(rules.empty ? [rules.empty] : []), ...(audience.empty ? [audience.empty] : [])]
   return { ...sources, empty, inspiration, cues: cues.cues, offday_verdicts: offday.block, outcomes: outcomes.block, unvetoed: unvetoed.list,
     instructions: ticks.list, taste_rules: rules.list, audience: audience.block,
+    story_feedback: feedbackIndex((rows.data || []) as Array<Record<string, any>>, audience.block),
     house_rules: IDEA_RULES.map(id => HOUSE_RULES.find(r => r.id === id)).filter(r => r && r.status === 'live').map(r => ({ id: r!.id, name: r!.name, text: r!.text, on: r!.on })) }
 }
 
@@ -271,7 +276,7 @@ export const AUDIENCE_WEEKS = 8
 export const AUDIENCE_DAYS = 7
 export const AUDIENCE_SIGN_UP = 'sign_up'
 export interface AudienceCount { sessions: number; sign_ups: number }
-export interface AudiencePiece { id: string; idea: string | null; series: string | null; published_on: string; sessions: number | null; sign_ups: number | null;
+export interface AudiencePiece { article_visits?: number; id: string; idea: string | null; series: string | null; published_on: string; sessions: number | null; sign_ups: number | null;
   posts: Array<{ post: string } & AudienceCount>; reason: string | null }
 export interface AudienceBlock { basis: string; since: string; per_post_rows: { first: string; last: string } | null; pieces: AudiencePiece[];
   counts: { pieces: number; measured: number; unmeasured: number } }
@@ -317,7 +322,7 @@ export function buildAudience(input: { since: string; pieces: Array<Record<strin
       if (event === AUDIENCE_SIGN_UP) { mine.sign_ups += sessions; signUps += sessions }
       posts.set(post, mine)
     }
-    if (!posts.size) { unknown(`no visit was recorded on its links in its ${AUDIENCE_DAYS} days (an untracked post looks the same)`); continue }
+    if (![...posts.values()].some(p => p.sessions > 0)) { unknown(`no visit was recorded on its links in its ${AUDIENCE_DAYS} days (an untracked post looks the same)`); continue }
     const list = [...posts.entries()].map(([post, c]) => ({ post, ...c })).sort((a, b) => b.sign_ups - a.sign_ups || b.sessions - a.sessions || a.post.localeCompare(b.post))
     pieces.push({ ...base, sessions: list.reduce((n, x) => n + x.sessions, 0), sign_ups: signUps, posts: list, reason: null })
   }
@@ -327,29 +332,50 @@ export function buildAudience(input: { since: string; pieces: Array<Record<strin
 }
 
 /** The reads behind `audience`. Never fails the gather: a read that fails is said in `empty`. */
+// Share reads across overlapping widget, planning and Home requests. Keep only the last week in memory.
+let recent: { week: string; until: number; read: ReturnType<typeof readAudience> } | undefined
+function recentAudience(week: string) {
+  if (recent?.week === week && recent.until > Date.now()) return recent.read
+  const read = readAudience(week)
+  recent = { week, read, until: Date.now() + 300_000 }
+  void read.then(r => {
+    if (recent?.read === read && r.empty && !r.block.pieces.some(p => p.article_visits !== undefined)) recent = undefined
+  })
+  return read
+}
+
 export async function readAudience(week: string, db: { from: typeof supabase.from } = supabase) {
   const since = shiftDay(week, -AUDIENCE_WEEKS * 7)
   const blank = buildAudience({ since, pieces: [], rows: [], span: null })
   try {
-    const published = await db.from('content_ideas').select('id,idea,lane_slot,published_at').not('published_at', 'is', null).is('buried_at', null)
+    const published = await db.from('content_ideas').select('id,idea,lane_slot,published_at,published_url').not('published_at', 'is', null).is('buried_at', null)
       .gte('published_at', since).lt('published_at', week).order('published_at', { ascending: false }).limit(100)
     if (published.error) return { block: blank, empty: `audience: the published pieces could not be read (${published.error.message})` }
     const list = ((published.data || []) as Array<Record<string, any>>).filter(p => typeof p.id === 'string' && UUID.test(p.id))
     if (!list.length) return { block: blank, empty: `audience: no piece was published in the ${AUDIENCE_WEEKS} weeks before ${week}` }
+    if (list.length >= 100) return { block: blank, empty: 'audience: publication history truncated, ranking held neutral' }
+    const hasPages = list.some(p => articlePath(p.published_url))
     const perPost = () => db.from('web_analytics_daily').select('metric_date').eq('property', 'mymu').eq('dim_type', 'utm_content')
-    const [oldest, newest, rows] = await Promise.all([
+    const [oldest, newest, rows, articles, daily] = await Promise.all([
       perPost().order('metric_date', { ascending: true }).limit(1),
       perPost().order('metric_date', { ascending: false }).limit(1),
       db.from('web_analytics_daily').select('metric_date,dim_value,sessions').eq('property', 'mymu').eq('dim_type', 'utm_content')
-        .gte('metric_date', since).or(list.map(p => `dim_value.like.${String(p.id).toLowerCase()}-*`).join(',')).limit(5000),
+        .gte('metric_date', since).or(list.map(p => `dim_value.like.${String(p.id).toLowerCase()}-*`).join(',')).limit(1000),
+      hasPages ? db.from('web_analytics_daily').select('metric_date,dim_value,sessions').eq('property', 'mymu')
+        .eq('dim_type', 'landing_page').gte('metric_date', since).lt('metric_date', week).limit(1000) : null,
+      hasPages ? db.from('growth_metrics').select('metric_date').eq('metric_key', 'mymu_sessions_1d').eq('source', 'ga4')
+        .gte('metric_date', since).lt('metric_date', week).limit(100) : null,
     ])
-    const failed = oldest.error || newest.error || rows.error
+    const failed = oldest.error || newest.error || rows.error || ((rows.data || []).length >= 1000 ? { message: 'incomplete post history' } : null)
     const firstDay = (oldest.data as Array<Record<string, any>> | null)?.[0]?.metric_date, lastDay = (newest.data as Array<Record<string, any>> | null)?.[0]?.metric_date
     const span = !failed && typeof firstDay === 'string' && typeof lastDay === 'string' ? { first: firstDay.slice(0, 10), last: lastDay.slice(0, 10) } : null
     const block = buildAudience({ since, pieces: list, rows: failed ? null : (rows.data || []) as Array<Record<string, any>>, span, rowsError: failed ? failed.message : null })
-    const empty = failed ? `audience: the GA4 rows could not be read (${failed.message}); every piece is unknown this week`
-      : !span ? 'audience: Control Center holds no per-post GA4 rows for makeyourmindup yet; every piece is unknown'
-        : (rows.data || []).length >= 5000 ? 'audience: the GA4 rows were cut at 5000; a count may be short' : null
+    if (articles && daily && !articles.error && !daily.error && articles.data && daily.data && articles.data.length < 1000) {
+      attachLandings(block, list, articles.data, daily.data)
+    }
+    const empty = failed ? `audience: the GA4 rows could not be read (${failed.message}); per-post sign-ups are unknown this week`
+      : !span ? 'audience: Control Center holds no per-post GA4 rows for makeyourmindup yet; per-post sign-ups are unknown'
+        : hasPages && (articles?.error || daily?.error || (articles?.data?.length ?? 0) >= 1000) ? 'audience: article visits incomplete' : null
     return { block, empty }
   } catch (e) {
     return { block: blank, empty: `audience: could not be read (${String((e as Error).message || 'unknown error').slice(0, 160)})` }

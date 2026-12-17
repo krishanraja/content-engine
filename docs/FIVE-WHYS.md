@@ -1,5 +1,17 @@
 # The 5 Whys: the signature format
 
+## Current rule, 17 December 2026
+
+Krish retained Five Whys for causal explanation and added alternative scenarios for genuinely interesting industry
+angles. Explain the premise, what changes under each scenario and the observable signal that would separate them.
+Keep a reader question. A forecast is optional. It needs a concrete outcome, a deadline and an independent public
+check. Name what would disprove it. Confirm the source measures that outcome. A syntactic pass alone cannot do this.
+Use this form, replacing the example figures and date.
+
+> I predict UK vacancies will exceed 900000 by 31 December 2027. Check the ONS vacancies bulletin. I am wrong if the total is 900000 or fewer.
+
+This supersedes the blanket forecast prohibition in the November history below. Odds and confidence scores remain out.
+
 Status: canonical from 24 November 2026. Every makeyourmindup piece, on every
 day and every surface, is built as a why-ladder. It replaces Predictions and
 Calls everywhere (Ruling, Krish, 2026-11-24: the signature format is the 5
@@ -77,7 +89,7 @@ Each rung holds:
 `checkWhyLadder` refuses: fewer than 3 rungs unless a rung sets `stop`; more
 than 7; a rung that is not open with fewer than 2 independent sources (two
 items from one producer are one source, even on different domains; an item
-with no `producer` falls back to the domain rule); an answer over 60 words; and a landing with forecast, odds,
+with no `producer` falls back to the domain rule); an answer over 60 words; and a landing with an unsupported forecast, odds,
 confidence or preaching wording. A failing rung is shown with its reason ("Why
 3 needs a second source"); it is never dropped silently.
 
@@ -100,7 +112,7 @@ The landing is two things, on one card:
 2. **An open question handed to the viewer.** One question the viewer can
    take into their own world and answer for themselves.
 
-The landing is never a verdict, a forecast, odds, a confidence number, a
+The landing is never a verdict, an unsupported forecast, odds, a confidence number, a
 lesson for leaders, or "the real question for leaders". The makeyourmindup
 kill list blocks those under `preach_pattern`, which cannot be appealed.
 

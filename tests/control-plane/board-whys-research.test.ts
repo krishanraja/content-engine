@@ -63,10 +63,11 @@ describe('one research prompt: the 5 Whys', () => {
     expect(p).not.toMatch(/\u2014|\u2013/)
   })
 
-  it('never asks for a forecast, odds, confidence or a lesson: the landing hands the viewer a question', () => {
+  it('keeps a forecast optional and asks for independent verification: the landing hands the viewer a question', () => {
     const p = researchPromptFor(context as never)
-    expect(p).toContain('Never a verdict, a forecast, odds, how sure anyone is, or a lesson for leaders.')
-    expect(p).not.toMatch(/what would change the story|five findings|predict|how sure we are|confidence|decide what to do/i)
+    expect(p).toContain('named independent public record')
+    expect(p).toContain('compare two plausible scenarios')
+    expect(p).not.toMatch(/what would change the story|five findings|how sure we are|decide what to do/i)
   })
 
   it('biases Why 1 by series', () => {

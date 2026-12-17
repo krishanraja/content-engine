@@ -1,3 +1,4 @@
+import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 // Turns an arc plus its beats into the six-field card the lint and the scorer
 // already expect.
 //
@@ -81,7 +82,7 @@ export function buildComposePrompt(arc: ComposableArc) {
     '  Address whoever owns revenue or position, not whoever owns risk or exposure.',
     '  It must not be satisfiable by writing a policy, a charter or a document. If someone could comply by producing paperwork, it is the wrong opening.',
     '',
-    'where_this_goes — the landing: what this arc shows, in one or two sentences, then ONE open question handed to the reader, ending with "?". Never a prediction, a forecast to a date, odds or a confidence number, and never "this will continue" (Ruling, Krish, 2026-11-24: the signature format is the 5 Whys; no predictions, calls, dated, odds or scores).',
+    'where_this_goes — the landing: what this arc shows, in one or two sentences, then ONE open question handed to the reader, ending with "?". ' + FORECAST_RULE,
     '',
     'reader_decision — a DECISION the reader already faces, whose inputs this changes. Phrase it as a choice: "whether to ... or ...". Never an instruction, so never "Reprice your ..." or "Build your ...".',
     '',
@@ -152,7 +153,7 @@ export function buildRepairPrompt(card: ComposedCard, failures: LintFailure[]) {
     `  Words banned from headline, the_opening, where_this_goes and reader_decision: ${TECHNICAL_JARGON.join(', ')}. Allowed in what_changed only.`,
     '  No em dash or en dash anywhere. Use a comma or a full stop.',
     '  what_changed is 2 to 4 sentences. why_now is 1 or 2. the_opening is 1 to 3.',
-    '  where_this_goes is what the arc shows plus one open question ending in "?"; no forecast, date to check, odds or confidence.',
+    '  where_this_goes is what the arc shows plus one open question ending in "?". ' + FORECAST_RULE,
     '  reader_decision names a choice the reader already faces ("whether to ... or ..."), never an instruction.',
     '',
     'Return the complete corrected card as JSON, same shape, all six fields plus format. No commentary.',

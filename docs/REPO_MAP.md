@@ -497,8 +497,6 @@ The step that was missing: an arc gets a lens and, where one honestly fits,
 
 ### `apps/control-plane/api/_compose.ts`
 
-Turns an arc plus its beats into the six-field card the lint and the scorer
-
 - `interface ComposableArc`
 - `interface ComposedCard`
 - `function buildComposePrompt(arc: ComposableArc)`
@@ -700,8 +698,6 @@ OpenAI text-embedding-3-small. Used for two purposes:
 
 ### `apps/control-plane/api/_factGate.ts`
 
-The fact gate.
-
 - `type ClaimKind`
 - `type OnFileVerdict = 'supported' | 'contradicted' | 'not_found'`
 - `type IndependentVerdict = 'supported' | 'contradicted' | 'unclear' | 'unavailable'`
@@ -725,7 +721,7 @@ The fact gate.
 - `function sectionOf(body: string, sentence: string): string`
 - `function readsAsForecast(sentence: string): boolean`
 - `function labelledAside(sentence: string, reason = '', section = ''): boolean`
-- `const NO_PREDICTION_MARK`
+- `const FORECAST_REVIEW`
 - `function asideFlag(sentence: string): string`
 - `function staleAside(sentence: string, entry: LedgerEntry | undefined): boolean`
 - `function numbersIn(s: string): string[]`
@@ -780,8 +776,6 @@ Krish's feedback cues, for Sunday's gather (GET /api/week/options?include=source
 - `function cuesFrom(res: { data: Row[] | null; error: { message?: string; code?: string } | null }): { cues: CuesBlock; e…`
 
 ### `apps/control-plane/api/_finalPass.ts`
-
-_finalPass — the per-venture Final Pass rubric, prompt, and parse helpers.
 
 - `type VentureKey`
 - `function laneToVenture(lane?: string | null, slot?: string | null): VentureKey`
@@ -1966,8 +1960,6 @@ One retry policy for model calls, because an overload is weather.
 
 ### `apps/control-plane/api/_revisePrompt.ts`
 
-_revisePrompt — the prompt behind /api/content-ideas/:id/revise.
-
 - `type ReviseMode = 'tone' | 'length' | 'zoom' | 'feedback' | 'humor'`
 - `const REVISE_MODES: readonly ReviseMode[]`
 - `const ZOOM_FALLBACK`
@@ -2279,8 +2271,6 @@ Stored embeddings, read without a model call. Pure: no imports, so a unit test a
 - `async function verifiedMaking(db: any, pieceId: string, making: Making | null): Promise<Making | null>`
 
 ### `apps/control-plane/api/_video.ts`
-
-Video script formats, 15 seconds to 20 minutes. Every piece uses two of
 
 - `interface VideoFormat`
 - `function wordCeiling(f: Pick<VideoFormat, 'words'>): number`
@@ -3674,7 +3664,7 @@ What this deployment needs before it can do its job.
 ### `apps/control-plane/api/content-ideas/[id]/draft.ts`
 
 - `export { curationBlock }`
-- `const NO_PREDICTION_LINE`
+- `const FORECAST_LINE`
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 - `const config`
 
@@ -4844,6 +4834,16 @@ His verdicts on past off-day options, for Sunday's gather (GET /api/week/options
 - `interface OffdayVerdict`
 - `function buildOffdayVerdicts(rows: Row[]): { verdicts: OffdayVerdict[]; counts: Record<string, number> }`
 - `function offdayWeeksBefore(week: string, n = OFFDAY_WEEKS): string[]`
+
+### `apps/control-plane/api/week/_storyFeedback.ts`
+
+Read-only evidence for the Sunday room and Control Centre. No vote, approval or judge input.
+
+- `function articlePath(url: unknown)`
+- `function attachLandings(audience: AudienceBlock, publications: Row[], landings: Row[], coverage: Row[])`
+- `function framing(text: string)`
+- `function storyFeedback(option: Row, series: string, audience: AudienceBlock)`
+- `function feedbackIndex(rows: Row[], audience: AudienceBlock)`
 
 ### `apps/control-plane/api/week/options.ts`
 
@@ -7753,6 +7753,8 @@ Artifact-bound user confirmation references.
 
 The why-ladder: the signature format of every makeyourmindup piece (Ruling, Krish, 2026-11-24: the signature format
 
+- `const FORECAST_RULE`
+- `function withoutTestableForecast(text: string, today = new Date().toISOString().slice(0, 10))`
 - `const WHY_LADDER_SCHEMA`
 - `type WhyStrength = 'documented' | 'inferred' | 'open'`
 - `type WhyStop`

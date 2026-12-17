@@ -67,7 +67,7 @@ describe('no prediction check, rule or prompt line remains (why-ladder-close)', 
     for (const id of PREDICTION_IDS) assert.ok(!PACKAGING_RULES.some(r => r.id === id), id)
     for (const prompt of [EXTRACT_SYSTEM, SECOND_LOOK_SYSTEM]) {
       assert.doesNotMatch(prompt, /own prediction or bet/)
-      assert.match(prompt, /The piece makes no prediction/)
+      assert.match(prompt, /named independent public record/)
     }
   })
 
@@ -88,16 +88,16 @@ describe('no prediction check, rule or prompt line remains (why-ladder-close)', 
     assert.doesNotMatch(readFileSync('apps/control-plane/api/_spine.ts', 'utf8'), /The prediction is the piece/)
   })
 
-  test('no final-pass rubric accepts a prediction, and the no-prediction rule wins over the mandate\'s close', () => {
+  test('only an independently checkable forecast may accompany the mandate\'s close', () => {
     assert.doesNotMatch(readFileSync('apps/control-plane/api/_finalPass.ts', 'utf8'), /Bold predictions are allowed/)
-    assert.match(rubricFor('investigation').evidenceBar, /No prediction or forecast/)
+    assert.match(rubricFor('investigation').evidenceBar, /A forecast is optional/)
     const live = subchannelRubric({ slug: 'follow_the_money', label: 'follow.the.money', mandate: 'THE CLOSE is a verdict.' })
-    assert.match(live.mustHave.join(' '), /where the mandate asks for a verdict or what is coming, it lands on what the evidence shows/)
+    assert.match(live.mustHave.join(' '), /where the mandate asks for a verdict or what is coming, it lands on what the evidence shows/i)
   })
 
-  test('the writers are told the piece makes none, and the mandate\'s old close never reaches them', () => {
+  test('the writers use the shared forecast rule, and the mandate\'s old close never reaches them', () => {
     const draft = readFileSync('apps/control-plane/api/content-ideas/[id]/draft.ts', 'utf8')
-    assert.match(draft, /export const NO_PREDICTION_LINE = 'The piece makes no prediction: no call, no dated forecast, no odds and no confidence number\./)
+    assert.match(draft, /export const FORECAST_LINE = FORECAST_RULE/)
     assert.doesNotMatch(draft, /make none|predictionWanted|guardConfidence/)
     const override = /This wins over any close the mandate asks for, including a verdict or what is coming\./
     assert.match(draft, override)
