@@ -36,7 +36,9 @@ export const WHY_LADDER_SCHEMA = 'why-ladder/1'
 export type WhyStrength = 'documented' | 'inferred' | 'open'
 export type WhyStop = 'evidence_exhausted' | 'motive_not_mechanism' | 'restatement' | 'abstraction_drift' | 'out_of_scope' | 'cap'
 
-export interface WhyEvidence { url: string; domain: string; date: string; quote: string; tier?: string }
+/** One source for a Why. producer is who made the claim or the number (the company that filed it, the lab that ran the
+ *  test), never the outlet that repeated it: two items with one producer are one source, whatever their domains. */
+export interface WhyEvidence { url: string; domain: string; date: string; quote: string; tier?: string; producer?: string }
 export interface WhyBranch { join: 'AND' | 'OR'; answers: { answer: string; evidence: WhyEvidence[] }[]; followed: number }
 export interface WhyRung {
   n: number
@@ -123,7 +125,11 @@ function evidenceOf(raw: unknown, where: string, problems: string[]): WhyEvidenc
     }
     const url = str(e.url)
     const tier = str(e.tier)
-    out.push({ url, domain: str(e.domain).toLowerCase().replace(/^www\./, '') || domainOf(url), date: str(e.date), quote: str(e.quote), ...(tier ? { tier } : {}) })
+    const producer = str(e.producer)
+    out.push({
+      url, domain: str(e.domain).toLowerCase().replace(/^www\./, '') || domainOf(url), date: str(e.date), quote: str(e.quote),
+      ...(tier ? { tier } : {}), ...(producer ? { producer } : {}),
+    })
   })
   return out
 }
@@ -275,19 +281,39 @@ function sourceProblems(evidence: WhyEvidence[], where: string): string[] {
   return out
 }
 
-/** Why an answer is not yet backed: fewer than two sources, or two on one domain. [] when it is. */
+/** A producer's name made comparable: "Nvidia", "NVIDIA " and "nvidia." are one producer. '' when none is given. */
+export function producerKey(producer: string | undefined): string {
+  return String(producer || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/^the /, '')
+}
+
+/** How many independent sources a list of evidence holds. Two items are one source when they name the same producer
+ *  (even on different domains), or when either names no producer and both sit on one site (the domain rule, kept for
+ *  evidence that does not say who made it). */
+export function independentSources(evidence: WhyEvidence[]): number {
+  const items = evidence.map(e => ({ producer: producerKey(e.producer), site: siteOf(e.domain || domainOf(e.url)) }))
+  const parent = items.map((_x, k) => k)
+  const root = (k: number): number => (parent[k] === k ? k : (parent[k] = root(parent[k]!)))
+  items.forEach((a, i) => items.forEach((b, j) => {
+    if (j <= i) return
+    const same = a.producer && b.producer ? a.producer === b.producer : a.site === b.site
+    if (same) parent[root(j)] = root(i)
+  }))
+  return new Set(items.map((_x, k) => root(k))).size
+}
+
+/** Why an answer is not yet backed: fewer than two sources, two on one domain, or two from one producer. [] when it is. */
 function backingProblems(n: number, evidence: WhyEvidence[], what: string): string[] {
   const linked = evidence.filter(e => domainOf(e.url) || e.domain)
   if (linked.length === 0) return [`Why ${n} needs two sources${what}`]
   if (linked.length === 1) return [`Why ${n} needs a second source${what}`]
-  const sites = new Set(linked.map(e => siteOf(e.domain || domainOf(e.url))))
-  if (sites.size < 2) return [`Why ${n} needs a second source on a different domain${what}`]
-  return []
+  if (independentSources(linked) >= 2) return []
+  if (linked.some(e => producerKey(e.producer))) return [`Why ${n} needs a second source from a different producer${what}`]
+  return [`Why ${n} needs a second source on a different domain${what}`]
 }
 
 /** Where a ladder falls short, rung by rung (rung null for the ladder as a whole). [] when it stands: 3 to 7 Whys (fewer
- *  than 3 only when the last says why it stopped), every Why that is not open backed by at least two sources on two
- *  domains with its strongest counter-evidence or "none found" and the scope searched, an answer of 60 words or fewer,
+ *  than 3 only when the last says why it stopped), every Why that is not open backed by at least two independent sources
+ *  (two producers where the evidence names them, else two domains) with its strongest counter-evidence or "none found" and the scope searched, an answer of 60 words or fewer,
  *  never climbing past an open Why or a stop, and a landing with no forecast, odds, confidence or preaching. */
 export function checkWhyLadder(l: WhyLadder): { rung: number | null; problem: string }[] {
   const out: { rung: number | null; problem: string }[] = []

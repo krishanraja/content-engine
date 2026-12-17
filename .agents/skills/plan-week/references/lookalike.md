@@ -15,12 +15,38 @@ scripts for pieces and all suggestions for off days."
 ## The lookalike step
 
 1. `python3 scripts/post-pack/lookalike.py prepare <Monday>` reads his Instagram inspo sheet ("Instagram inspo.xlsx",
-   tabs Themes and Posts) through the engine (`GET /api/inspiration/instagram-sheet`, read-only, no spend) into
-   `docs/plans/<Monday>-week/lookalike-input.json`: the newest 100 posts (by Published, else Retrieved: rows the
-   profile-grid backfill added have no Published date), the Themes tab, and how fresh the sheet is (`freshness`:
-   newest Published, newest Retrieved, rows, rows of the last 7 days). When the sheet cannot be read it says why and
-   falls back to the feed the gather read (`sources.json` `inspiration.lookalike_feed`, the same sheet's rows over 45
-   days), with `source: "feed_fallback"` and the reason. Say its counts, its freshness and every warning in your reply.
+   tabs Posts, Themes, Sources and Insights) through the engine (`GET /api/inspiration/instagram-sheet`, read-only, no
+   spend) into `docs/plans/<Monday>-week/lookalike-input.json`: the newest 100 posts that may be relied on, by Published
+   only, then the newest real carousels with their slides past them; the Themes tab; and how fresh the sheet is
+   (`freshness`: newest Published, rows, rows dated, rows of the last 7 days, with Retrieved apart under `capture`). When
+   the sheet cannot be read it says why and falls back to the feed the gather read (`sources.json`
+   `inspiration.lookalike_feed`, the same sheet's rows over 45 days), with `source: "feed_fallback"` and the reason. Say
+   its counts, its freshness, its held count, its Sources lines and every warning in your reply.
+
+   Read the input by his evidence rules (Ruling, Krish, 2026-12-17: the AI Circle chat may steer content angles but is
+   never quoted, named or cited; every public claim needs its own named public producer):
+
+   - `reliance` (`full_media`, `caption_and_time`, `caption_only` or `partial`) says what the capture can bear. A
+     partial row is never an example, a card flow, a good-news pick or a meme: it sits under `held` (`count`,
+     `by_account`, the newest few with their capture status and never their words).
+   - Published dates the event, Retrieved dates the capture. `published_estimated` (decoded from the post's shortcode,
+     for a row with no Published date) is an estimate: it never ranks a row and is never written as Published.
+   - A carousel is a post whose type starts with Carousel, Mixed-media carousel or Sidecar, or that has more than one
+     page. "Post (image/carousel unverified)" is not one. A card flow comes only from a real carousel with
+     `has_slides` and its media in full.
+   - `caption` and `slides` are the post's own words, verbatim. `analysis` is the workbook's reading of them (summary,
+     claims, horizon, evidence, and from the Insights tab claim kind, topic tags, evidence cue and review state): a
+     reading, never a fact you can cite.
+   - Posts with one `story_id` (`story_key`, `accounts_in_story`) are one story. Many accounts posting it is repeated
+     coverage, never corroboration: `check` refuses a pattern whose examples are all one story, and a `why_it_travels`
+     that counts accounts as proof.
+   - `account_role` says who posted it (producer, aggregator, commentary, constructive news) and `collaboration` marks
+     a post filed on another account's URL. Only a producer's own post can point at its primary source, and even then
+     the post is where the story was found (`found`), never its `source`: instagram.com is never primary
+     (`config/story-score.json` `never_primary`).
+   - Each theme keeps its supporting URLs whole in `urls`, with its `Evidence caveat`; `theme_urls` says how many are
+     in the Posts tab. `sources` and `source_warnings` name any account past its review cadence or missing from the
+     Sources tab.
 2. Write `docs/plans/<Monday>-week/lookalike.json`: 5 to 8 patterns, what travels in those posts, each
    `{"id": "<short id>", "pattern": "<what the posts have in common, a plain sentence>", "why_it_travels": "<why people
    share it>", "aim": "utility" | "interest" | "humour", "examples": [<post URLs from lookalike-input.json>],

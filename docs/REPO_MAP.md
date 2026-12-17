@@ -3954,6 +3954,7 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `const INSTAGRAM_SHEET_ID`
 - `const XLSX_TYPE`
 - `const SHEET_MAX_BYTES`
+- `const VERCEL_RESPONSE_LIMIT_BYTES`
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
 ### `apps/control-plane/api/inspiration/uses.ts`
@@ -7779,6 +7780,8 @@ The why-ladder: the signature format of every makeyourmindup piece (Ruling, Kris
 - `function loopTarget(rung: Pick<WhyRung, 'answer'>): number | null`
 - `const WHY_LANDING_VETO: ReadonlyArray<{ kind: string; pattern: RegExp }>`
 - `function landingVetoes(landing: WhyLanding): Array<{ kind: string; said: string }>`
+- `function producerKey(producer: string | undefined): string`
+- `function independentSources(evidence: WhyEvidence[]): number`
 - `function checkWhyLadder(l: WhyLadder): { rung: number | null; problem: string }[]`
 
 ### `packages/core/src/analytics.ts`
