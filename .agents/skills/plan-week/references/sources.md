@@ -46,6 +46,15 @@ one series. Use the measured adjustment only once, in order. The blind panel, hi
 approved pieces and the publishing gate remain independent. Show the strongest contrasting example, the sample size
 and what would change the recommendation. A small sample is a reason to test, never a permanent rule.
 
+For each story, distributed_on lists channels with a recorded live URL. A distribution link alone proves no click.
+Read channels for the publication counter's matched subscription clicks and accepted forms by channel. Read posts
+for GA4 tagged sessions and sign-up sessions. They can overlap. Never add these two sets of conversions.
+Read returns for first arrivals and subsequent page sessions from the original tag over the next seven days.
+A return visit is a session. It cannot establish that a particular subscriber returned. Shared bios remain unassigned.
+Compare at least three similar stories and three alternatives in one series. When each has at least 20 first arrivals,
+use return visits per 100 new readers. Otherwise use comparable accepted forms per 100 clicks, then sign-up sessions,
+then article visits. Keep evidence gaps explicit and use the engine adjustment only once.
+
 ## The curation mix in force (`curation_mix`)
 
 The gather reads the mix in force once and writes it here: its `version`, `shares` per bucket, the `sectors` he

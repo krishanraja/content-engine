@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { articlePath, attachLandings, storyFeedback } from '../../apps/control-plane/api/week/_storyFeedback'
+import { attachChannels, postKey, articlePath, attachLandings, storyFeedback } from '../../apps/control-plane/api/week/_storyFeedback'
 import { landingVetoes, withoutTestableForecast } from '../../packages/contracts/src/whys'
 import type { AudienceBlock, AudiencePiece } from '../../apps/control-plane/api/week/options'
 
@@ -56,4 +56,46 @@ it('allows one measurable forecast while retaining independent evidence, odds an
   for (const bad of [shows.replace('December', 'February'), shows.replace('the ONS vacancies bulletin', 'our internal data'),
     shows.replace('exceed 900000', 'rise'), shows.split(' I am wrong')[0]!, shows + ' I predict nothing.', shows + ' I am 90% confident.'])
     expect(veto(bad).length).toBeGreaterThan(0)
+})
+
+describe('distribution evidence', () => {
+  const id = '12345678-1111-4222-8333-444444444444'
+  const tag = 'piece-' + id + '-youtube'
+  const edition = { id, channels:{youtube:{url:'https://youtube.com/watch?id=demo'},tiktok:{status:'planned'}}, scheduled_for: '2026-11-01' }
+  const beats = Array.from({ length: 7 }, (_, i) => ({ day: '2026-11-0' + (i + 1), event:'beat', n:1 }))
+  const click = { day:'2026-11-02', event:'go:subscribe', from_door:'yt', src:'sun-1101-12345678', n:5 }
+  const read = { metric_date:'2026-11-03', dim_value:tag, users:12, sessions:8, captured_at:'2026-11-15T12:00:00Z' }
+  it('keeps both schedule and legacy tags, never a bio or a different story', () => {
+    expect(postKey(tag,id)).toBe('youtube')
+    expect(postKey(id + '-short-x',id)).toBe('short-x')
+    for(const key of ['bio',tag+'|x',tag.replace('1234','4444'),id+'-']) expect(postKey(key,id)).toBeNull()
+  })
+  it('joins exact schedule and channel counts separately from later sessions', () => {
+    const audience = block([{...piece(1,2), id}])
+    attachChannels(audience,[edition],[...beats,click,{...click,event:'signup',n:2},{...click,src:'bio'},
+      {...click,day:'2026-11-08'},{...click,from_door:'ig'}],[read,{...read,metric_date:'2026-11-08'}])
+    expect(audience.pieces[0]).toMatchObject({distributed_on:['youtube'],channels:[{channel:'youtube',clicks:5,accepted:2}],returns:[{post:'youtube',arrivals:12,visits:8}],sign_ups:null})
+    const feedback=storyFeedback({idea:story},'gap',audience)
+    expect(feedback.reason).toContain('5 clicks and 2 accepted sign-ups')
+    expect(feedback.reason).toContain('8 return visits from 12 new readers')
+    expect(feedback.lift).toBe(0)
+  })
+  it('holds incomplete and ambiguous evidence', () => {
+    for(const [sources, counts] of [[[edition],[...beats.slice(1),click]],[[edition,{...edition,id:id.slice(0,-1)+'5'}],[...beats,click]],
+      [[edition],[...beats,click,{...click,src:'overflow'}]]] as const) {
+      const audience = block([{...piece(1,2),id}])
+      attachChannels(audience,[...sources],[...counts],[{...read,captured_at:'2026-11-14'}])
+      expect(audience.pieces[0]?.channels).toBeUndefined()
+      expect(audience.pieces[0]?.returns).toBeUndefined()
+    }
+  })
+  it('prefers comparable returns, then cover conversion, without adding overlapping GA conversions', () => {
+    const rows = Array.from({length:6},(_,i) => ({...piece(i,10,i<3?story:'Other'),sessions:100,sign_ups:1,
+      channels:[{channel:'youtube',clicks:100,accepted:i<3?2:12}],returns:[{post:'youtube',arrivals:100,visits:i<3?80:30}]}))
+    const pick=()=>storyFeedback({idea:story},'gap',block(rows))
+    expect(pick()).toMatchObject({basis:'return_visits',lift:2})
+    rows[0]!.returns[0]!.arrivals=19
+    expect(pick()).toMatchObject({basis:'cover_signups',lift:-2})
+    expect(pick().reason.length).toBeLessThanOrEqual(230)
+  })
 })
