@@ -863,7 +863,7 @@
       "on": "2026-11-24",
       "krish": "get rid of everything that suggests predictions, calls, dated, etc etc",
       "why": "He made the 5 Whys the signature format: a ladder the viewer follows step by step that ends somewhere insightful, not on a verdict. The opt-in prediction path of 19 Nov, the dated call, the confidence number, the market odds and the held-or-broke scoreboard all still told writers, judges and readers that a piece forecasts, and he wants nothing left that suggests it.",
-      "means": "Every piece lands on a why-ladder insight (what this shows) and an open question handed to the reader. No piece carries a prediction, call, dated forecast, odds, confidence number or score, and no check, rule, prompt, opt-in or route asks for, shapes, scores or tracks one. The mandates' old close is taken out as they are read until the venture_formats rows are rewritten on his yes. Supersedes near-term-backed-predictions and no-required-predictions. Internal strategist, revenue-desk, council, business-scorecard and idea-quality confidence fields are not prediction content and stay.",
+      "means": "Every piece lands on a why-ladder insight (what this shows) and an open question handed to the reader. Amended by Krish on 17 December 2026. An optional prediction needs a concrete outcome, deadline, independent public check and falsifier. Never attach odds or a confidence score. The mandates' old close is taken out as they are read until the venture_formats rows are rewritten on his yes. Supersedes near-term-backed-predictions and no-required-predictions. Internal strategist, revenue-desk, council, business-scorecard and idea-quality confidence fields are not prediction content and stay.",
       "status": "encoded",
       "encoded": [
         {
@@ -878,8 +878,8 @@
         },
         {
           "file": "apps/control-plane/api/content-ideas/[id]/draft.ts",
-          "contains": "export const NO_PREDICTION_LINE = 'The piece makes no prediction: no call, no dated forecast, no odds and no confidence number.",
-          "how": "the drafter is told the piece makes none and lands on what the evidence shows and an open question"
+          "contains": "export const FORECAST_LINE = FORECAST_RULE",
+          "how": "the drafter uses the optional testable forecast rule and an open question"
         },
         {
           "file": "apps/control-plane/api/_factGate.ts",
@@ -894,7 +894,7 @@
         {
           "file": "tests/control-plane/no-prediction.test.ts",
           "contains": "no prediction check, rule or prompt line remains (why-ladder-close)",
-          "how": "fails on any prediction check, house rule, packaging rule, fact-gate prompt line or live call vocabulary in the control plane"
+          "how": "protects independent checks and keeps the old compulsory call out of the publishing and packaging gates"
         }
       ]
     },

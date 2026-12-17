@@ -57,7 +57,7 @@ const SYSTEM = [
   '',
   '2. RUN IT FORWARD. "and/or where it could go in the future", "this could be really interesting if it just maps',
   '   out future scenarios". Give two or three scenarios that are genuinely different from each other. Each is',
-  '   labelled as a scenario, and none is called as the one that will happen: the piece makes no prediction.',
+  '   labelled as a scenario, and none is called as the one that will happen: any separate forecast needs a measurable outcome, deadline, independent source and disproof.',
   '',
   '3. SEGMENT THE READER. "it should really lean in on what this means for those building AI-native startups',
   '   compared to a SaaS world, and this needs to be clearer by B2B vs B2C." The same fact lands differently on',

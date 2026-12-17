@@ -112,7 +112,7 @@ export const IDEA_JUDGES: Judge[] = [
       + 'stops honestly where the evidence runs out. A LABELLED INFERENCE THAT REASONS FROM SOMETHING REAL IS NOT A '
       + 'LOW SCORE, and an honest stop scores HIGH. What scores low is an unlabelled inference dressed as a finding, '
       + 'or a forecast of what will happen: the piece lands on what the evidence shows and an open question, and '
-      + 'makes no prediction (Ruling, Krish, 2026-11-24). Do not score whether the claim is true.',
+      + 'may forecast only with a measurable outcome, deadline, independent check and disproof. Do not score whether the claim is true.',
     evidence: 'Name the load-bearing step, and say whether it is sourced, labelled as inference, or neither.',
   },
   {

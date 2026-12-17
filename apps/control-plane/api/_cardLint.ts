@@ -32,7 +32,7 @@
 // implemented. If a field was meant to be dropped, it needs naming.
 // ---------------------------------------------------------------------------
 
-import { landingVetoes } from '../../../packages/contracts/src/whys.js'
+import { landingVetoes, withoutTestableForecast } from '../../../packages/contracts/src/whys.js'
 
 export interface Card {
   headline: string
@@ -265,7 +265,7 @@ export function lintCard(card: Card, ctx: LintContext = {}): LintFailure[] {
       add('where_this_goes', 'continuation_not_claim',
         `"${cont}" says the current direction continues: that is a forecast, and a card makes none`)
     }
-    const dated = DATED_FORECAST.exec(wtg)
+    const dated = DATED_FORECAST.exec(withoutTestableForecast(wtg))
     if (dated) {
       add('where_this_goes', 'forecast',
         `"${dated[0]}" forecasts to a date; land on what the arc shows and an open question instead`)
@@ -273,7 +273,7 @@ export function lintCard(card: Card, ctx: LintContext = {}): LintFailure[] {
     const ask = wtg.lastIndexOf('?')
     const cut = ask > 0 ? wtg.lastIndexOf('.', ask) + 1 : wtg.length
     for (const v of landingVetoes({ shows: wtg.slice(0, cut), open_question: wtg.slice(cut) })) {
-      add('where_this_goes', 'forecast', `"${v.said}" reads as ${v.kind}; a card makes no prediction, call, odds or confidence`)
+      add('where_this_goes', 'forecast', `"${v.said}" reads as ${v.kind}; use a measurable forecast with an independent check or remove the claim`)
     }
     if (!/\?\s*$/.test(wtg)) {
       add('where_this_goes', 'no_open_question', 'end on one open question handed to the reader')

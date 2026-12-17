@@ -12,6 +12,25 @@
 // Pure and dependency free: the control plane imports this file by its relative path (as it does call.ts), so it must
 // stay clear of zod and the rest of the contracts.
 
+// Ruling, Krish, 2026-12-17. No required forecasts or automatic approval.
+export const FORECAST_RULE = 'A forecast is optional. Use one concrete, time-bound outcome and a named independent public record. Form: I predict [subject] will [measurable change with a number] by 31 December 2027. Check [named independent public record]. I am wrong if [specific falsifier with a number]. Replace the example date. Verify the source and premise, label inference and keep the open question. No odds, confidence scores or unqualified predictions.'
+
+// Remove only the validated passage for the forecast lint. All other checks still see the full text.
+export function withoutTestableForecast(text: string, today = new Date().toISOString().slice(0, 10)) {
+  const pattern = /\bI predict ([^.!?\n]{12,180}) by (\d{1,2}) ([A-Za-z]+) (20\d\d)\. Check ([^.!?\n]{8,140})\. I am wrong if ([^.!?\n]{10,160})\./i
+  return text.replace(pattern, (full, claim: string, d: string, m: string, y: string, source: string, wrong: string) => {
+    const month = 'january february march april may june july august september october november december'.split(' ').indexOf(m.toLowerCase()) + 1
+    const day = y + '-' + String(month).padStart(2, '0') + '-' + d.padStart(2, '0')
+    const date = new Date(day + 'T00:00:00Z')
+    if (!Number.isFinite(date.getTime()) || day <= today || date.toISOString().slice(0, 10) !== day) return full
+    if (!/^.{3,100}\bwill\b.{2,}\d/i.test(claim) || !/\d/.test(wrong) ||
+        !/\b(?:[A-Z]{2,}|[A-Z][a-z]+ [A-Z][a-z]+)\b/.test(source) ||
+        !/\b(?:report|index|release|statistics|register|dataset|data|survey|bulletin|series|figures|filings|table|records)\b/i.test(source) ||
+        /\b(?:ours?|internal|private|rumou?r|company|self.reported|unknown|TBD)\b/i.test(source)) return full
+    return ''
+  })
+}
+
 export const WHY_LADDER_SCHEMA = 'why-ladder/1'
 
 export type WhyStrength = 'documented' | 'inferred' | 'open'
@@ -217,7 +236,7 @@ export function loopTarget(rung: Pick<WhyRung, 'answer'>): number | null {
 // stated confidence, never the bare nouns: "consumer confidence fell" and "the likelihood of a recall" are facts a
 // landing may carry.
 export const WHY_LANDING_VETO: ReadonlyArray<{ kind: string; pattern: RegExp }> = [
-  { kind: 'a forecast', pattern: /\b(?:predict(?:s|ed|ion|ions)?|forecast(?:s|ed|ing)?|(?:is|are) (?:going|set|poised|likely|expected|bound) to|will (?:soon|likely|probably|eventually|inevitably|definitely|certainly|replace|kill|win|lose|collapse|dominate|disappear|overtake|become)|by (?:the end of )?(?:19|20)\d\d\b|in the (?:next|coming) (?:few )?(?:\d+ )?(?:days|weeks|months|years|decades?))/i },
+  { kind: 'a forecast', pattern: /\b(?:predict(?:s|ed|ion|ions)?|will\b[^.?!]{0,130}\bby \d{1,2} [A-Za-z]+ 20\d\d|forecast(?:s|ed|ing)?|(?:is|are) (?:going|set|poised|likely|expected|bound) to|will (?:soon|likely|probably|eventually|inevitably|definitely|certainly|replace|kill|win|lose|collapse|dominate|disappear|overtake|become)|by (?:the end of )?(?:19|20)\d\d\b|in the (?:next|coming) (?:few )?(?:\d+ )?(?:days|weeks|months|years|decades?))/i },
   { kind: 'odds', pattern: /\b(?:(?:the )?odds (?:are|favou?rs?)|long shot|sure thing|chances are|(?:high|low|good|slim|strong|real|even) (?:probability|likelihood|chance) (?:of|that))\b|\d{1,3}(?:\.\d+)?\s?(?:%|per ?cent)\s*(?:chance|likely|likelihood|probability)/i },
   { kind: 'a confidence number', pattern: /\b(?:how sure|how confident|confidence (?:level|score|rating|number|interval)|(?:with|at) (?:high|low|medium|moderate|full) confidence|(?:we|i)(?:'re|'m| are| am) (?:sure|certain|confident))\b|\d{1,3}(?:\.\d+)?\s?(?:%|per ?cent)\s*(?:sure|confident|certain)/i },
   { kind: 'a verdict or a lesson', pattern: /\b(?:lessons? for (?:leaders|executives|ceos|founders|boards|managers|business(?:es)?)|the real question for leaders|(?:the|our) verdict|our call|the call is|the (?:key )?takeaway (?:is|here)|takeaway:|the bottom line is|bottom line:)/i },
@@ -234,7 +253,7 @@ export function landingVetoes(landing: WhyLanding): Array<{ kind: string; said: 
   const text = `${shows}\n${question}`
   const out: Array<{ kind: string; said: string }> = []
   for (const v of WHY_LANDING_VETO) {
-    const m = v.pattern.exec(text)
+    const m = v.pattern.exec(v.kind === 'a forecast' ? withoutTestableForecast(shows) + '\n' + question : text)
     if (m) out.push({ kind: v.kind, said: m[0].trim() })
   }
   if (!out.some(v => v.kind === 'a verdict or a lesson')) {
