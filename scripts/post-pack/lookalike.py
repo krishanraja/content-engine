@@ -9,6 +9,13 @@ should always be immediate utility for the user, or interest, or humor."
 
     python3 scripts/post-pack/lookalike.py prepare 2026-11-23
     python3 scripts/post-pack/lookalike.py check 2026-11-23
+    python3 scripts/post-pack/lookalike.py weekly 2026-12-21 [--write]
+
+weekly is the Saturday inspo job (.github/workflows/inspo-weekly.yml, no model call, records only): pointer records of
+the sheet's rows retrieved after GO_LIVE, each with an exact Published time, for Control Center's trend store
+(collector content-engine/instagram-inspo; a title, a link, two dates, the story key and enum codes, never a caption),
+and the week's "Signals reading", built from fixed templates and filed as research on the Monday. A dry run that
+prints both payloads unless --write is passed.
 
 prepare reads the sheet ("Instagram inspo.xlsx", Drive 1N3qftTy5aHiFjMkK_2c_O4rOvTAirw3N, tabs Themes, Posts, Sources
 and Insights) through the engine (GET /api/inspiration/instagram-sheet, the operator key, read-only, no spend), and
@@ -781,6 +788,303 @@ def goodnews_input(week, call_bytes=None, plans=None, today=None, sheet_file=Non
     return path, lines
 
 
+# The weekly inspo job (.github/workflows/inspo-weekly.yml, Saturdays, no model call): pointer records of the sheet's
+# new rows for Control Center's trend store, and the week's "Signals reading" filed as research on the coming Monday.
+# Records only: it touches no board, sends nothing and spends nothing.
+#
+# A pointer only points at a post kept in the workbook, so a reader can find it again. content-engine is a public
+# caller (its runner logs are public), so a pointer carries a title, a link, two dates, its story key and enum codes,
+# never a caption, a snippet or any free text; Control Center refuses one whose raw holds anything else
+# (control-center api/_trends.ts POINTER_COLLECTORS, pointerRawOk). Pointers are kept out of weekly momentum there, and
+# never callable: they are our own feed.
+GO_LIVE = '2026-12-18T00:00:00Z'  # rows retrieved after this only: the 16 Nov profile-grid backfill never becomes news
+POINTER_COLLECTOR = 'content-engine/instagram-inspo'
+POINTER_ORIGIN = 'instagram'
+POINTER_RAW_KEYS = ('reliance', 'claim_kind', 'account_role')  # the only keys Control Center accepts on a pointer
+POINTER_CODE = re.compile(r'^[a-z][a-z0-9_]{0,39}$')
+POINTER_BATCH = 500  # control-center MAX_OBSERVATIONS
+WEEKLY_LOOKBACK_DAYS = 14  # a week the job missed is still picked up the week after; reposting writes nothing new
+TRENDS_PATH = '/api/trends/content-engine'
+STORE_PATH = '/api/content-ideas/store?op=text'
+SHEET_CAP_BYTES = 8_000_000           # apps/control-plane/api/inspiration/instagram-sheet.ts SHEET_MAX_BYTES
+VERCEL_RESPONSE_LIMIT_BYTES = 4_500_000  # the same file's VERCEL_RESPONSE_LIMIT_BYTES
+READING_STORIES, READING_URLS = 25, 5
+POST_URL = re.compile(r'instagram\.com/(?:[A-Za-z0-9._]+/)?(p|reels?|tv)/([A-Za-z0-9_-]+)', re.I)
+# The Insights tab's claim kinds as short codes, in one fixed order: a post may carry several ("Future claim or
+# prediction; Evidence or source cited" is prediction_cited).
+CLAIM_KINDS = {'report or commentary': 'report', 'future claim or prediction': 'prediction', 'demonstration or example': 'demo',
+               'evidence or source cited': 'cited', 'release or announcement': 'release'}
+CLAIM_ORDER = ('report', 'prediction', 'demo', 'cited', 'release', 'other')
+CLAIM_LABELS = {'report': 'reported or commentary', 'prediction': 'prediction', 'demo': 'demonstration or example',
+                'cited': 'names its evidence or source', 'release': 'release or announcement', 'other': 'another label'}
+
+
+def claim_kind_code(label):
+    """The Insights claim kind as one short code, or None when the row has none."""
+    parts = [' '.join(p.lower().split()) for p in str(label or '').split(';')]
+    codes = {CLAIM_KINDS.get(p, 'other') for p in parts if p}
+    return '_'.join(c for c in CLAIM_ORDER if c in codes) or None
+
+
+def canonical_post_url(url):
+    """https://www.instagram.com/<p|reel|tv>/<shortcode>/, whichever account's path or query the sheet stored it under."""
+    m = POST_URL.search(str(url or ''))
+    if not m:
+        return str(url or '').split('#')[0].split('?')[0]
+    kind = m.group(1).lower()
+    return f"https://www.instagram.com/{'reel' if kind.startswith('reel') else kind}/{m.group(2)}/"
+
+
+def exact_published(post):
+    """Whether the row has an exact Published time: a Published cell, and a capture that does not say it is missing."""
+    return bool(post.get('published')) and 'exact publication timestamp unavailable' not in str(post.get('capture_status') or '').lower()
+
+
+def held_reason(status):
+    """Why a partial row is held, as one of a few fixed phrases (never the capture status's own words)."""
+    s, _ = _clauses(status)
+    if not s:
+        return 'no capture status'
+    head = re.sub(r'^exact publication timestamp unavailable\.\s*', '', s)
+    if head.startswith('partial'):
+        return 'capture marked partial'
+    if 'caption' not in s:
+        return 'no caption captured'
+    return 'caption missing or cut'
+
+
+def _utc(stamp):
+    return datetime.fromisoformat(str(stamp).replace('Z', '+00:00'))
+
+
+def weekly_window(week, since=None):
+    """(from, to) as UTC times for the pointer records: retrieved after GO_LIVE and after `since` (default
+    WEEKLY_LOOKBACK_DAYS before the Monday), and before the Monday's midnight."""
+    wk = date.fromisoformat(monday(week))
+    end = datetime.combine(wk, datetime.min.time(), timezone.utc)
+    start = datetime.combine(date.fromisoformat(since) if since else wk - timedelta(days=WEEKLY_LOOKBACK_DAYS),
+                             datetime.min.time(), timezone.utc)
+    return max(start, _utc(GO_LIVE)), end
+
+
+def pointer_observation(post):
+    """One post as a pointer record for POST /api/trends/content-engine: no caption, no snippet, no free text."""
+    title = ' '.join(str(post.get('headline') or '').split())[:300] or f"Instagram post {shortcode(post.get('url')) or 'without a shortcode'}"
+    raw = {'reliance': post.get('reliance'), 'claim_kind': claim_kind_code((post.get('analysis') or {}).get('claim_kind')),
+           'account_role': post.get('account_role')}
+    raw = {k: (v if isinstance(v, str) and POINTER_CODE.fullmatch(v) else None) for k, v in raw.items()}
+    return {'observed_on': post['retrieved'][:10], 'origin': POINTER_ORIGIN, 'collector': POINTER_COLLECTOR, 'title': title,
+            'url': canonical_post_url(post.get('url')), 'source_host': 'instagram.com', 'published_at': post['published'],
+            'story_key': str(post.get('story_key') or '')[:200] or None, 'surfaced': False, 'raw': raw}
+
+
+def pointer_rows(posts, week, since=None):
+    """The pointer records for the week: rows retrieved strictly after GO_LIVE (and in weekly_window), each with an exact
+    Published time, one per post, in a fixed order."""
+    start, end = weekly_window(week, since)
+    keep, seen = [], set()
+    for p in posts:
+        got = p.get('retrieved')
+        if not got or not exact_published(p) or not (start < _utc(got) < end):
+            continue
+        url = canonical_post_url(p.get('url'))
+        if url in seen:
+            continue
+        seen.add(url)
+        keep.append(p)
+    keep.sort(key=lambda p: (p['retrieved'], canonical_post_url(p.get('url'))))
+    return [pointer_observation(p) for p in keep]
+
+
+def _in(stamp, start, end):
+    return bool(stamp) and start <= _utc(stamp) < end
+
+
+def weekly_reading(book, week, sheet_bytes=None, pointers=None):
+    """(title, Markdown) of the week's Signals reading, from fixed templates over the parsed workbook: new stories with
+    their links, claim kinds, the held list with its reasons, themes, overdue sources, the sheet's size against its cap,
+    and dated posts with no Insights row. The window is the seven days before the Monday, by Published. Pure."""
+    wk = monday(week)
+    end = datetime.combine(date.fromisoformat(wk), datetime.min.time(), timezone.utc)
+    start = end - timedelta(days=7)
+    posts = book['posts']
+    dated = [p for p in posts if _in(p.get('published'), start, end)]
+    title = f'Signals reading, week of {wk}'
+    out = [f'# {title}', '',
+           'Built by `scripts/post-pack/lookalike.py weekly` from the Instagram inspo workbook by fixed rules, with no model '
+           'call. A post is where a story was found, never its source: every public claim needs its own named public '
+           'producer. Posts in one story are one story, never corroboration of each other.', '',
+           f'Window: posts Published from {start:%Y-%m-%d} to {(end - timedelta(days=1)):%Y-%m-%d} (UTC): {len(dated)} of '
+           f'{len(posts)} rows in the sheet.', '']
+    # New stories: those whose first post (by Published) falls in the window.
+    stories = {}
+    for p in posts:
+        if p.get('story_id'):
+            stories.setdefault(p['story_id'], []).append(p)
+    fresh = []
+    for sid, members in stories.items():
+        stamps = sorted(m['published'] for m in members if m.get('published'))
+        if stamps and _in(stamps[0], start, end):
+            fresh.append((sid, members, stamps))
+    fresh.sort(key=lambda x: (-len(x[1]), x[2][0], x[1][0].get('story_key') or ''))
+    out += ['## New stories', '',
+            f'{len(fresh)} stories began in the window' + (f'; the {READING_STORIES} with the most posts:' if len(fresh) > READING_STORIES else ':')
+            if fresh else 'No story began in the window.', '']
+    for sid, members, stamps in fresh[:READING_STORIES]:
+        urls = sorted({canonical_post_url(m.get('url')) for m in members})
+        accounts = len({m.get('account') for m in members if m.get('account')})
+        out.append(f"- `{members[0].get('story_key') or 'untagged'}` ({sid}): {_n(len(members), 'post')} from {_n(accounts, 'account')}, "
+                   f"first {stamps[0][:10]}, last {stamps[-1][:10]}.")
+        out += [f'  - {u}' for u in urls[:READING_URLS]]
+        if len(urls) > READING_URLS:
+            out.append(f'  - and {len(urls) - READING_URLS} more')
+    # Claim kinds of the window's posts, from the Insights tab.
+    kinds = Counter(claim_kind_code((p.get('analysis') or {}).get('claim_kind')) or 'none' for p in dated)
+    out += ['', '## Claim kinds', '', 'How the Insights tab labels the window\'s posts (the workbook checks none of them '
+            'independently):', '']
+    for code, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])):
+        label = 'no Insights label' if code == 'none' else ' and '.join(CLAIM_LABELS.get(c, c) for c in code.split('_'))
+        out.append(f'- {label} (`{code}`): {n}')
+    if not dated:
+        out.append('- none: no post in the window')
+    # Held: partial captures in the window, never relied on.
+    held = [p for p in dated if p.get('reliance') == 'partial']
+    out += ['', '## Held', '', f'{len(held)} of the window\'s {len(dated)} posts are partial captures, never a pattern, a card '
+            'flow, a good-news pick or a meme.' if dated else 'No post in the window.']
+    if held:
+        out += ['', 'By reason:'] + [f'- {r}: {n}' for r, n in sorted(Counter(held_reason(p.get('capture_status')) for p in held).items(), key=lambda kv: (-kv[1], kv[0]))]
+        out += ['', 'By account:'] + [f'- {a}: {n}' for a, n in sorted(Counter(p.get('account') or 'unknown' for p in held).items(), key=lambda kv: (-kv[1], kv[0]))]
+    # Themes: one read cannot see a theme's words change, so the reading says which themes draw on the window's posts.
+    codes = {shortcode(p.get('url')) for p in dated} - {None}
+    touched = sorted(((t.get('Theme') or t.get('theme') or 'untitled'), sum(1 for u in t.get('urls') or [] if shortcode(u) in codes))
+                     for t in book.get('themes') or [])
+    touched = [(name, n) for name, n in touched if n]
+    out += ['', '## Themes', '', 'A change to a theme\'s wording cannot be seen from one read of the sheet. Themes whose '
+            'supporting posts include the window\'s:' if touched else 'No theme cites a post from the window.', '']
+    out += [f'- {name}: {n} of its posts' for name, n in sorted(touched, key=lambda x: (-x[1], x[0]))]
+    tu = book.get('theme_urls') or {}
+    if tu:
+        out.append(f"\nTheme links: {tu.get('in_posts', 0)} of {tu.get('listed', 0)} are posts in the Posts tab; "
+                   f"{len(tu.get('not_in_posts') or [])} are not.")
+    # Sources overdue.
+    lines = source_warnings(book.get('sources') or [], posts)
+    out += ['', '## Sources', '', f'Review cadence checked as of {wk}.', ''] + ([f'- {line}' for line in lines] if lines else ['No account is past its review cadence.'])
+    # The sheet's size against the route's cap.
+    out += ['', '## Sheet size', '']
+    if sheet_bytes is None:
+        out.append('Not measured: the reading was built without the workbook\'s bytes.')
+    else:
+        out.append(f'{sheet_bytes:,} bytes, {sheet_bytes * 100 // SHEET_CAP_BYTES}% of the engine route\'s cap of '
+                   f'{SHEET_CAP_BYTES:,}; ' + ('over' if sheet_bytes > VERCEL_RESPONSE_LIMIT_BYTES else 'under')
+                   + f' Vercel\'s response limit of {VERCEL_RESPONSE_LIMIT_BYTES:,}.')
+    # Dated posts in the window with no Insights row.
+    missing = sorted(canonical_post_url(p.get('url')) for p in dated if not (p.get('analysis') or {}).get('insights_row'))
+    out += ['', '## Insights rows missing', '',
+            f'{len(missing)} of the window\'s {len(dated)} dated posts have no Insights row' + (':' if missing else '.')]
+    out += ([''] if missing else []) + [f'- {u}' for u in missing[:30]]
+    if len(missing) > 30:
+        out.append(f'- and {len(missing) - 30} more')
+    if pointers is not None:
+        out += ['', '## Pointer records', '', f'{len(pointers)} new rows (retrieved after {GO_LIVE[:10]}, with an exact Published '
+                f'time) go to Control Center\'s trend store as pointers under `{POINTER_COLLECTOR}`: a title, a link, two '
+                'dates, the story key and enum codes, never a caption.']
+    return title, '\n'.join(out).rstrip() + '\n'
+
+
+def _n(n, word):
+    return f'{n} {word}' + ('' if n == 1 else 's')
+
+
+def reading_material(week, title, content):
+    """The store body that files the reading on the coming Monday as research (POST /api/content-ideas/store?op=text).
+    Its key carries the text's hash, so the same reading filed twice is one material."""
+    wk = monday(week)
+    digest = hashlib.sha256(content.encode('utf-8')).hexdigest()[:12]
+    return {'week': wk, 'day': 'mon', 'content': content, 'title': title, 'kind': 'research', 'role': 'research',
+            'by': 'content-engine inspo-weekly', 'material_key': f'inspo-weekly:{wk}:{digest}',
+            'note': 'Built by scripts/post-pack/lookalike.py weekly from fixed templates, with no model call.'}
+
+
+def _post_json(url, body, token, timeout=60):
+    """(status, json) from a POST. Never raises for HTTP or network errors; never prints the token."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), method='POST',
+                                 headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read() or b'{}')
+        except ValueError:
+            return e.code, {}
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return None, {'error': type(e).__name__}
+
+
+def post_pointers(rows, token, origin=None, post=None):
+    """Post the pointers to Control Center in batches. (lines, ok): counts and each refusal's reason, never a row."""
+    import os
+    base = (origin or os.environ.get('CONTROL_CENTER_URL') or 'https://controlcenter.krishraja.com').rstrip('/')
+    send = post or _post_json
+    lines, ok = [], True
+    for i in range(0, len(rows), POINTER_BATCH):
+        status, body = send(base + TRENDS_PATH, {'observations': rows[i:i + POINTER_BATCH]}, token)
+        tally = (body or {}).get('observations') if isinstance(body, dict) else None
+        if status != 200 or not isinstance(tally, dict):
+            ok = False
+            lines.append(f'pointers {i + 1} to {i + len(rows[i:i + POINTER_BATCH])}: Control Center answered '
+                         f'{status or "nothing (unreachable)"} {str((body or {}).get("error") or "")[:80]}'.rstrip())
+            continue
+        refused = tally.get('refusals') or []
+        ok = ok and not refused
+        lines.append(f"pointers {i + 1} to {i + len(rows[i:i + POINTER_BATCH])}: {tally.get('inserted', 0)} inserted, "
+                     f"{tally.get('duplicate', 0)} already there, {tally.get('refused', 0)} refused")
+        lines += [f"  refused row {i + int(r.get('index', 0)) + 1}: {r.get('reason')}" for r in refused[:20] if isinstance(r, dict)]
+    return lines, ok
+
+
+def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post=None, store=None, token=None, summary=False):
+    """(exit code, lines): builds the week's pointer records and Signals reading; prints both payloads on a dry run
+    (the default), or with write posts the pointers to Control Center and files the reading. `summary` prints counts
+    only (the workflow's public log)."""
+    wk = monday(week)
+    data = Path(sheet_file).read_bytes() if sheet_file else download(call_bytes)
+    book = parse_book(data, date.fromisoformat(wk))
+    rows = pointer_rows(book['posts'], wk, since)
+    title, content = weekly_reading(book, wk, len(data), rows)
+    material = reading_material(wk, title, content)
+    start, end = weekly_window(wk, since)
+    lines = [f'inspo weekly for the week of {wk}: {len(rows)} pointer records (retrieved after {start:%Y-%m-%dT%H:%M:%SZ}, '
+             f'before {end:%Y-%m-%dT%H:%M:%SZ}, each with an exact Published time); reading "{title}", {len(content)} characters']
+    if not write:
+        if not summary:
+            lines += ['', 'POST ' + TRENDS_PATH, json.dumps({'observations': rows}, indent=1, ensure_ascii=False),
+                      '', 'POST ' + STORE_PATH, json.dumps(material, indent=1, ensure_ascii=False)]
+        lines.append('dry run: nothing posted or filed (pass --write to do both)')
+        return 0, lines
+    import engine
+    key = token or engine.operator_key()
+    ok = True
+    if rows:
+        posted, ok = post_pointers(rows, key, post=post)
+        lines += posted
+    else:
+        lines.append('no new rows: no pointer posted')
+    status, answer = (store or (lambda body: engine.call('POST', STORE_PATH, body, token=key)))(material)
+    if isinstance(answer, str):
+        try:
+            answer = json.loads(answer or '{}')
+        except ValueError:
+            answer = {'error': answer[:200]}
+    filed = status in (200, 201) and isinstance(answer, dict) and isinstance(answer.get('material'), dict)
+    lines.append(f"reading: {'filed' if filed else 'NOT filed'} on {wk} (mon) as research"
+                 + ('' if filed else f" ({status} {str((answer or {}).get('error') or '')[:80]})")
+                 + (' (already on file)' if filed and answer.get('duplicate') else ''))
+    return (0 if ok and filed else 1), lines
+
+
 # A why_it_travels that counts accounts, pages or outlets as if they confirmed each other: one story retold is one story.
 COUNTS_ACCOUNTS = re.compile(
     r'(?i)\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|several|many|multiple|lots of|dozens of|all|every|most)\s+'
@@ -877,8 +1181,25 @@ def main(argv=None):
     g.add_argument('week', help='the Monday the week starts on, YYYY-MM-DD')
     g.add_argument('--file', help='read this workbook instead of downloading it (offline)')
     g.add_argument('--today', help='YYYY-MM-DD, for how fresh the sheet is (default: today, UTC)')
+    w = sub.add_parser('weekly', help="the weekly inspo job: pointer records of the sheet's new rows for Control Center, and "
+                       "the week's Signals reading filed as research on the Monday (a dry run unless --write)")
+    w.add_argument('week', nargs='?', help='the Monday the reading is filed on, YYYY-MM-DD (default: the coming Monday, UTC)')
+    w.add_argument('--file', help='read this workbook instead of downloading it (offline)')
+    w.add_argument('--since', help=f'YYYY-MM-DD: pointers for rows retrieved from this day (default: {WEEKLY_LOOKBACK_DAYS} days '
+                   f'before the Monday; never before {GO_LIVE})')
+    w.add_argument('--write', action='store_true', help='post the pointers and file the reading (default: a dry run that prints both)')
+    w.add_argument('--dry-run', action='store_true', help='print both payloads and write nothing (the default)')
+    w.add_argument('--summary', action='store_true', help='print counts only, never a payload (for a public log)')
     args = ap.parse_args(argv)
     try:
+        if args.cmd == 'weekly':
+            if args.write and args.dry_run:
+                raise LookalikeError('--write and --dry-run together: choose one')
+            today = datetime.now(timezone.utc).date()
+            week = args.week or (today + timedelta(days=(7 - today.weekday()) % 7 or 7)).isoformat()
+            code, lines = weekly(week, sheet_file=args.file, since=args.since, write=args.write, summary=args.summary)
+            print('\n'.join(lines))
+            return code
         if args.cmd == 'goodnews':
             today = date.fromisoformat(args.today) if args.today else None
             path, lines = goodnews_input(args.week, today=today, sheet_file=args.file)
