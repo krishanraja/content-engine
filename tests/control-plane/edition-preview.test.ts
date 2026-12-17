@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest'
 import twin from '../fixtures/edition/preview-twin.json' with { type: 'json' }
 import hub from '../fixtures/edition/week-2026-11-09/hub-week.json' with { type: 'json' }
 import { editionPreview, headsOf, newsWindow, steerSets } from '../../apps/control-plane/api/board/_editionPreview'
-import { moveOf, radarLane, radarLaneItems } from '../../apps/control-plane/lib/radar'
+import { editionTakes, moveOf, radarLane, radarLaneItems } from '../../apps/control-plane/lib/radar'
+import edition from '../../config/weekly-edition.json' with { type: 'json' }
 
 describe('the Brain Food preview', () => {
   it('answers every twin case as the Python edition does', () => {
@@ -48,6 +49,17 @@ describe('the radar reader', () => {
     // Trade press is a lead, never a primary source; a regulator is one.
     expect(moveOf(row({ raw: { source_kind: 'trade_press', official: false, judged: true } }))!.primary).toBe(false)
     expect(moveOf(row({ raw: { source_kind: 'policy', official: false, judged: true } }))!.primary).toBe(true)
+  })
+  it('Brain Food takes a move only in English, from no status page, confirmed by the radar\'s judge', () => {
+    // Read live on 17 Dec 2026: a French Oracle page and ChatGPT status notices reached the fill.
+    const rule = edition.news.radar
+    expect(editionTakes(moveOf(row())!, rule)).toBe(true)
+    expect(editionTakes(moveOf(row({ title: 'Oracle présente ses Cloud Universal Credits pour aider les clients à accélérer leur adoption de l\'IA',
+      snippet: 'Les clients peuvent désormais utiliser leurs crédits pour les services de la plateforme dans le cloud.' }))!, rule)).toBe(false)
+    expect(editionTakes(moveOf(row({ raw: { source_kind: 'status', official: true, judged: true } }))!, rule)).toBe(false)
+    expect(editionTakes(moveOf(row({ raw: { source_kind: 'newsroom', official: true, judged: false } }))!, rule)).toBe(false)
+    // Only a top move is lifted inside its bucket.
+    expect(rule.tier_boost).toEqual({ 1: 3 })
   })
   it('prints only primary, judged moves on the public lane, best tier first, in the source\'s own words', () => {
     const moves = [moveOf(row({ id: 1, score: 2 }))!, moveOf(row({ id: 2, url: 'https://cnbc.com/x', raw: { source_kind: 'trade_press', official: false, judged: true } }))!,

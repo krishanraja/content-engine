@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import edition from '../../../../config/weekly-edition.json' with { type: 'json' }
 import { EDITION_DOC, EDITION_KIND } from './_contracts.js'
 import { approvedWhen } from './_gate.js'
-import { RADAR_LANE, readRadarMoves, type RadarMove } from '../../lib/radar.js'
+import { RADAR_LANE, editionTakes, readRadarMoves, type RadarMove } from '../../lib/radar.js'
 
 // The weekly edition on the Saturday card, and his one press, Approve for send (contract 1.35.0).
 //
@@ -309,7 +309,8 @@ export async function readHubWeek(db: SupabaseClient, week: string): Promise<Hub
   let radar: HubItem[] = []
   let radar_read = true
   try {
-    radar = (await readRadarMoves(db, `${from}T00:00:00.000Z`, `${to}T23:59:59.999Z`, edition.news.radar.max_tier)).map(radarItem)
+    radar = (await readRadarMoves(db, `${from}T00:00:00.000Z`, `${to}T23:59:59.999Z`, edition.news.radar.max_tier))
+      .filter(m => editionTakes(m, edition.news.radar)).map(radarItem)
   } catch { radar_read = false }
   return { from, to, days, missing, radar, radar_read }
 }

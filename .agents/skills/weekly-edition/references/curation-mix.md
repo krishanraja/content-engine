@@ -22,7 +22,9 @@ Food carries the big tech moves, steered by the same curation mix). The news rou
 by `curation.move_tag`: its words first, like any story, and only with no cue at all the bucket its radar kind names
 (`config/curation-mix.json` `radar_kinds`). So his sliders steer moves exactly as they steer every story: a move in a
 bucket at 0 is `off_mix` too. Inside its bucket a move ranks by the hub's score plus `news.radar.tier_boost`, so a tier
-1 move fills before a quieter story of its bucket. `moves` says whether the radar was read and names the tier 1 ids.
+1 move fills before a quieter story of its bucket. Brain Food takes a move only in English, from no status page, and
+confirmed by the radar's judge (`news.radar` `english_only`, `leave_out_kinds`, `judged_only`; read live on 17 Dec 2026).
+`moves` says whether the radar was read and names the tier 1 ids.
 
 His steer for the week (`news.steer`, picks/edition-steer, set in Control Centre's Brain Food drawer) comes on the same
 route. A candidate he leaves out is never a candidate, under any id that carries its story (`left_out.krish`). A

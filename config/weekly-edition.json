@@ -132,10 +132,15 @@
       "table": "trend_observations (collector ai-observatory/radar)",
       "max_tier": 2,
       "tier_boost": {
-        "1": 3,
-        "2": 1
+        "1": 3
       },
-      "rule": "Big tech moves (Ruling, Krish, 2026-12-17: Brain Food carries the big tech moves, steered by the same curation mix): every move the AI observatory's radar posted inside the news window, tier 1 or 2, its first report of the story, read by apps/control-plane/lib/radar.ts and served with the week's hub items. Each is a candidate under the Big tech moves head, tagged by the one classifier (its words first, its radar kind only with no cue; config/curation-mix.json radar_kinds), so the sliders steer it like any story, and ranked inside its bucket by the hub's own score plus tier_boost, so a tier 1 move is considered before a quieter story of its bucket. A move is where an item may come from, never its source: the drafter checks it against its primary source like any item, and a move whose link is the company's own page, a regulator or a filing is already that source. The radar's why line is a lead for the drafter, never a sentence to copy."
+      "rule": "Big tech moves (Ruling, Krish, 2026-12-17: Brain Food carries the big tech moves, steered by the same curation mix): every move the AI observatory's radar posted inside the news window, tier 1 or 2, its first report of the story, read by apps/control-plane/lib/radar.ts and served with the week's hub items. Each is a candidate under the Big tech moves head, tagged by the one classifier (its words first, its radar kind only with no cue; config/curation-mix.json radar_kinds), so the sliders steer it like any story, and ranked inside its bucket by the hub's own score plus tier_boost, so a tier 1 move is considered before a quieter story of its bucket. A move is where an item may come from, never its source: the drafter checks it against its primary source like any item, and a move whose link is the company's own page, a regulator or a filing is already that source. The radar's why line is a lead for the drafter, never a sentence to copy.",
+      "leave_out_kinds": [
+        "status"
+      ],
+      "judged_only": true,
+      "english_only": true,
+      "curation": "Read live on 17 Dec 2026, the week's first moves showed what a fill must not carry: a French-language page, ChatGPT status notices counted as top moves, and routine release notes outranking the hub's stories. So Brain Food takes a move only when it is in English (lib/hub/feeds.ts inEnglish, the hub's own check), is no status page (an outage is the observatory's to show, not the email's), and was confirmed by the radar's judge (judged); and only a top move (tier 1) is lifted inside its bucket. The daily hub's lane keeps its own, stricter rule (primary sources only)."
     },
     "steer": {
       "doc": "edition-steer",
