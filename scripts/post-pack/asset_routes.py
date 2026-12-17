@@ -5,7 +5,8 @@ Ruling (Krish, 2026-11-26): "I believe that growth should move all asset product
 kind growth-makeyourmindup used to make is a row in config/asset-routes.json, mapped to the Library command and set that
 makes it now. The Library templates are the only artwork: covers and thumbnails come only from
 scripts/covers/make_covers.py, carousels only from scripts/library/make_piece.py --set <set>, always through
-scripts/carousel_make.py, which holds the deck and the drawn slides to config/carousel-format.json. Both land with the v5
+scripts/carousel_make.py, which holds the deck and the drawn slides to config/carousel-format.json, and a single card
+only from scripts/library/make_piece.py --card <template> (Ruling, Krish, 2026-12-17). Both land with the v5
 Library (on content-engine main since #984, b0cf8943); on a checkout without them this refuses with the config's
 `absent` words, and never falls back to another renderer.
 
@@ -70,7 +71,8 @@ def command_for(routes, kind, piece, out, root=ROOT, deck=None):
     refusal = library_present(routes, row['command'], root)
     if refusal:
         raise Refused(refusal, 2)
-    fill = {'piece': str(piece), 'out': str(out), 'set': row.get('set') or '', 'deck': str(deck or '<DECK.json>')}
+    fill = {'piece': str(piece), 'out': str(out), 'set': row.get('set') or '', 'deck': str(deck or '<DECK.json>'),
+            'template': row.get('template') or ''}
     # A carousel goes through scripts/carousel_make.py ("via"), which checks the deck against the carousel format before
     # make_piece.py draws anything (Krish, 2026-11-26: enforce the carousel format); never make_piece.py alone.
     spec = routes['commands'][row['command']]
@@ -103,6 +105,8 @@ def problems(routes, library=None):
                 out.append(f'{kind}: names one of the carousel sets ({", ".join(sorted(sets))})')
             elif command == 'covers' and not set(row.get('outputs') or []) <= outputs:
                 out.append(f'{kind}: names cover outputs make_covers.py writes ({", ".join(sorted(outputs))})')
+            elif command == 'card' and row.get('template') not in ((commands.get('card') or {}).get('templates') or []):
+                out.append(f'{kind}: names one of the card templates ({", ".join((commands.get("card") or {}).get("templates") or [])})')
         if status == 'gap' and not row.get('gap'):
             out.append(f'{kind}: a gap says what is missing')
         if status == 'retired' and not row.get('reason'):

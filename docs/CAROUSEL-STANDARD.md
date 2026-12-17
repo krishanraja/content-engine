@@ -95,7 +95,13 @@ headless model run or a template engine. The Studio's old carousel commands are 
 
 Memes and Notes images take the same route with no deck: a meme carousel is the Library's `meme` set; a single meme
 image, a tall meme with its clip and a Notes image (`social-meme`, `social-meme-video`, `social-note-image`) have no
-Library command yet (`config/asset-routes.json` lists them as gaps), so they are not made another way. Off-day voiceover shorts, and meme videos, take the video engine's route in a
+Library command yet (`config/asset-routes.json` lists them as gaps), so they are not made another way. A sourced news
+card is one image with a route (Ruling, Krish, 2026-12-17: build the single-image command): `python
+scripts/library/make_piece.py <piece> --card social-quote` (the 4:5 feed card; `social-receipt` is the wide one), filled
+by the same rules as a carousel, the producer's own page as the evidence and a label naming that producer
+(`config/asset-routes.json` kinds `sourced-news-card` and `sourced-news-card-wide`). Like every Library render, it runs
+where the Library's locks verify (`render.py --check-locks`): a host whose renderer paints the locked templates
+differently is refused before anything is drawn. Off-day voiceover shorts, and meme videos, take the video engine's route in a
 content-engine session: the session writes the script and the signed spec, Codex builds the devices and plates from
 cards, `ve` renders, and a separate reviewer watches and listens before it is called ready (`docs/ve/ENGINE.md`,
 `docs/ve/RUNBOOK.md`). The voice is an ElevenLabs voice from `config/voice-bank.json` (his Krish v2 voice by default,
