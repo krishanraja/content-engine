@@ -44,8 +44,8 @@ each problem by rung. A piece stores its ladder in `meta.whys`, and the
       "question": "Why <...>?",
       "answer": "<60 words or fewer>",
       "evidence": [
-        { "url": "<url>", "domain": "<domain>", "date": "<yyyy-mm-dd>", "quote": "<verbatim words from the page>", "tier": "<source tier>" },
-        { "url": "<url>", "domain": "<a second domain>", "date": "<yyyy-mm-dd>", "quote": "<verbatim words>", "tier": "<source tier>" }
+        { "url": "<url>", "domain": "<domain>", "date": "<yyyy-mm-dd>", "quote": "<verbatim words from the page>", "tier": "<source tier>", "producer": "<who made the claim>" },
+        { "url": "<url>", "domain": "<a second domain>", "date": "<yyyy-mm-dd>", "quote": "<verbatim words>", "tier": "<source tier>", "producer": "<a second producer>" }
       ],
       "strength": "documented",
       "counter": { "text": "<the strongest competing explanation>" },
@@ -67,7 +67,7 @@ Each rung holds:
 | `n` | the rung's number, from 1 | in order, no gaps |
 | `question` | the Why this rung asks | the previous rung's answer leads to it |
 | `answer` | the answer, in plain words | 60 words or fewer |
-| `evidence[]` | `url`, `domain`, `date`, a verbatim `quote`, optional `tier` | at least 2 items on at least 2 domains for any rung that is not open |
+| `evidence[]` | `url`, `domain`, `date`, a verbatim `quote`, optional `tier`, optional `producer` | at least 2 independent sources for any rung that is not open: 2 producers where the items name them, else 2 domains |
 | `strength` | `documented`, `inferred` or `open` | `documented`: the sources say it; `inferred`: the sources support it but do not say it; `open`: no evidence yet |
 | `counter` | the strongest competing explanation (`text`), or none found with the scope searched (`none_found_scope`) | never empty: either a counter or the scope that found none |
 | `branch` | when the evidence splits: `join` (`AND` or `OR`), the `answers` with their own evidence, and which one was `followed` | at most two branches |
@@ -75,8 +75,9 @@ Each rung holds:
 | `stop` | why the ladder stops here, or `null` | `evidence_exhausted`, `motive_not_mechanism`, `restatement`, `abstraction_drift`, `out_of_scope` or `cap` |
 
 `checkWhyLadder` refuses: fewer than 3 rungs unless a rung sets `stop`; more
-than 7; a rung that is not open with fewer than 2 sources or sources on one
-domain; an answer over 60 words; and a landing with forecast, odds,
+than 7; a rung that is not open with fewer than 2 independent sources (two
+items from one producer are one source, even on different domains; an item
+with no `producer` falls back to the domain rule); an answer over 60 words; and a landing with forecast, odds,
 confidence or preaching wording. A failing rung is shown with its reason ("Why
 3 needs a second source"); it is never dropped silently.
 
@@ -158,6 +159,9 @@ Research backs each Why, not the piece as a whole.
 
 - **One sourced answer per Why.** Every rung that is not open carries at
   least 2 verbatim quotes from at least 2 domains, each with its URL and date.
+  Name each source's `producer`: who made the claim or the number, never the
+  outlet that repeated it. Five outlets repeating one company's statement are
+  one source.
   The insight-desk rule applies to each claim: "because Z", plus the source
   and when it was read, or it is marked as an assumption.
 - **Counter-evidence on every rung.** The research names the strongest
