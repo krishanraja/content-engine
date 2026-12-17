@@ -87,8 +87,21 @@ export const ALLOWED_SOURCE = new Set([
   'week_research',
   'shift_write',
   'pilot_build',
+  // An anonymised pattern from a finished Mindmake Sprint (Ruling, Krish,
+  // 2026-12-17: "Allow Sprint patterns"; migration 20270101090500). It must
+  // carry source_ref story:S-<nn> and never name a product or Krish.
+  'sprint_pattern',
   'build_signal',
 ])
+
+/** The ref a Sprint pattern carries: an opaque story id that names nobody. */
+export const STORY_REF = /^story:S-\d{2,3}$/
+
+/** Words a Sprint pattern may never say: makeyourmindup editorial never names
+ *  Mindmake or CTRL (kill list, product_in_editorial) nor Krish (personal_name).
+ *  Whole words, any case. The client's own name is screened upstream, in
+ *  mindmake's story loop, from the private record this repository never sees. */
+export const SPRINT_PATTERN_NEVER = /(^|[^\p{L}\p{N}])(mindmake|mindmaker|mind\/make|ctrl|krish)($|[^\p{L}\p{N}])/iu
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -138,6 +151,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         error: 'manual_needs_his_words',
         detail: 'manual is only for words Krish said. Send source_ref "said:<said_parts id>", or name your own source.',
       })
+    }
+    if (sourceType === 'sprint_pattern') {
+      if (!(typeof body.source_ref === 'string' && STORY_REF.test(body.source_ref))) {
+        return res.status(400).json({
+          ok: false,
+          error: 'sprint_pattern_needs_story_ref',
+          detail: 'A Sprint pattern carries source_ref "story:S-<nn>", the opaque story id from the story loop.',
+        })
+      }
+      if (SPRINT_PATTERN_NEVER.test(rawText) || /[\u2013\u2014]/.test(rawText)) {
+        return res.status(400).json({
+          ok: false,
+          error: 'sprint_pattern_not_anonymous',
+          detail: 'A Sprint pattern never names Mindmake, CTRL or Krish, and carries no dashes.',
+        })
+      }
     }
 
     // ── Dedup gate ──────────────────────────────────────────────────────────
