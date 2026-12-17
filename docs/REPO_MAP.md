@@ -4840,6 +4840,10 @@ Read-only evidence for the Sunday room and Control Centre. No vote, approval or 
 
 - `function articlePath(url: unknown)`
 - `function attachLandings(audience: AudienceBlock, publications: Row[], landings: Row[], coverage: Row[])`
+- `interface ChannelEvidence`
+- `interface ReturnEvidence`
+- `function postKey(content: string, id: string): string | null`
+- `function attachChannels(block: AudienceBlock, publications: Row[], counts: Row[], returns: Row[])`
 - `function framing(text: string)`
 - `function storyFeedback(option: Row, series: string, audience: AudienceBlock)`
 - `function feedbackIndex(rows: Row[], audience: AudienceBlock)`
