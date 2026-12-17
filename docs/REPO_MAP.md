@@ -2688,7 +2688,18 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `const STEER_KIND: string`
 - `const STEER_MAX: number`
 - `interface EditionSteer`
+- `function steerPress(week: string, steer: EditionSteer)`
 - `async function readEditionSteer(db: SupabaseClient, week: string): Promise<EditionSteer>`
+
+### `apps/control-plane/api/board/_editionPreview.ts`
+
+- `interface PreviewCandidate`
+- `interface EditionPreview`
+- `function newsWindow(week: string): { from: Date; to: Date }`
+- `function headsOf(): Array<{ key: string; label: string }>`
+- `function steerSets(steer: Partial<EditionSteer> | null | undefined)`
+- `function editionPreview(week: string, answer: Pick<HubWeek, 'days' | 'radar' | 'radar_read'>, mix: Pick<Mix, 'version' …`
+- `export type { HubItem }`
 
 ### `apps/control-plane/api/board/_gate.ts`
 
@@ -5163,6 +5174,17 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function wikiClient(deadline = Infinity)`
 - `function generateStill(brief: string): Image`
 - `async function chooseImage(draft: Draft, index: number, lookup: ReturnType<typeof wikiClient>['image'])`
+
+### `apps/control-plane/lib/radar.ts`
+
+- `const RADAR_COLLECTOR`
+- `interface RadarLaneConfig`
+- `const RADAR_LANE`
+- `interface RadarMove`
+- `function moveOf(row: Row): RadarMove | null`
+- `async function readRadarMoves(db: SupabaseClient, from: string, to: string, maxTier = 2, limit = 400): Promise<RadarMov…`
+- `function radarLaneItems(moves: readonly RadarMove[], date: string)`
+- `function radarLane(moves: readonly RadarMove[], date: string)`
 
 ### `apps/control-plane/lib/readCatalogue.ts`
 
