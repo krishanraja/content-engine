@@ -1,3 +1,0 @@
-Status: Re-read Brain Food's news route live after #1156: no status page and no unjudged move reach the fill (137 moves, 13 top), but an English Oracle page whose feed gave it a French title still passed the hub's English check, which wants three foreign words. A move is now English only when its title carries no foreign word without an English one (lib/radar.ts moveInEnglish); over the week's 137 live moves it drops that one title and no other.
-Next: after this merges, read GET /api/board/2026-12-14/edition/news again and check the Oracle French title is gone from the fill.
-North Star check (2026-12-17): holds.
