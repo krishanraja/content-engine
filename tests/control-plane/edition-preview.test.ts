@@ -56,6 +56,9 @@ describe('the radar reader', () => {
     expect(editionTakes(moveOf(row())!, rule)).toBe(true)
     expect(editionTakes(moveOf(row({ title: 'Oracle présente ses Cloud Universal Credits pour aider les clients à accélérer leur adoption de l\'IA',
       snippet: 'Les clients peuvent désormais utiliser leurs crédits pour les services de la plateforme dans le cloud.' }))!, rule)).toBe(false)
+    // The live case: an English page whose feed gave it a French title and no summary.
+    expect(editionTakes(moveOf(row({ title: 'Oracle présente ses Cloud Universal Credits pour aider les clients à accélérer leur adoption de l\u2019IA', snippet: null }))!, rule)).toBe(false)
+    expect(editionTakes(moveOf(row({ title: 'Oracle introduces Cloud Universal Credits to help customers accelerate AI adoption', snippet: null }))!, rule)).toBe(true)
     expect(editionTakes(moveOf(row({ raw: { source_kind: 'status', official: true, judged: true } }))!, rule)).toBe(false)
     expect(editionTakes(moveOf(row({ raw: { source_kind: 'newsroom', official: true, judged: false } }))!, rule)).toBe(false)
     // Only a top move is lifted inside its bucket.

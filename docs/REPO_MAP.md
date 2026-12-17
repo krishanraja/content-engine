@@ -5040,6 +5040,8 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Candidate`
 - `const feeds: Feed[]`
 - `const candidatePlace = (row: Pick<Candidate, 'title' | 'summary' | 'domain' | 'region'>) =>`
+- `const ENGLISH`
+- `const FOREIGN`
 - `const latinShare = (text: string) =>`
 - `function inEnglish(row: Pick<Candidate, 'title' | 'summary' | 'outlet'>)`
 - `function onBeat(row: Candidate)`
@@ -5186,6 +5188,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `function moveOf(row: Row): RadarMove | null`
 - `async function readRadarMoves(db: SupabaseClient, from: string, to: string, maxTier = 2, limit = 400): Promise<RadarMov…`
 - `function editionTakes(m: RadarMove, rule: { leave_out_kinds?: readonly string[]; judged_only?: boolean; english_only?: …`
+- `function moveInEnglish(m: Pick<RadarMove, 'title' | 'excerpt' | 'host'>): boolean`
 - `function radarLaneItems(moves: readonly RadarMove[], date: string)`
 - `function radarLane(moves: readonly RadarMove[], date: string)`
 
