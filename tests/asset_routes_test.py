@@ -55,6 +55,7 @@ class RoutesTest(unittest.TestCase):
         cmds = self.routes['commands']
         self.assertEqual(cmds['covers']['argv'][:2], ['python', 'scripts/covers/make_covers.py'])
         self.assertEqual(cmds['carousel']['argv'][:2], ['python', 'scripts/library/make_piece.py'])
+        self.assertEqual(cmds['card']['argv'][:4], ['python', 'scripts/library/make_piece.py', '{piece}', '--card'])
         text = json.dumps(self.routes)
         for retired in ('render_mocks', '--set covers"', '--set video"', 'kits.py run', 'growth.py run kit'):
             self.assertNotIn(retired, text)
@@ -66,6 +67,10 @@ class RoutesTest(unittest.TestCase):
         found = asset_routes.problems(bad, fake_library())
         self.assertTrue(any('not in the Library set piece' in f for f in found), found)
         self.assertTrue(any('social-nope is not a Library template' in f for f in found), found)
+        bad_card = json.loads(json.dumps(self.routes))
+        row = next(r for r in bad_card['kinds'] if r['kind'] == 'sourced-news-card')
+        row['template'] = 'social-square'
+        self.assertTrue(any('names one of the card templates' in f for f in asset_routes.problems(bad_card)))
         lib = fake_library()
         lib['carousel_sets'] = dict(SETS, extra={'cover': 'carousel-cover', 'inside': [], 'close': 'carousel-close'})
         self.assertTrue(any('the carousel sets are the Library' in f for f in asset_routes.problems(self.routes, lib)))

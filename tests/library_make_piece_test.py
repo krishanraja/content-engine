@@ -41,6 +41,64 @@ class PackTest(unittest.TestCase):
             make_piece.facts_path(self.out / 'missing')
 
 
+class CardTest(unittest.TestCase):
+    """One card from one Library template (Ruling, Krish, 2026-12-17: build the single-image command), by the carousel's
+    own rules: every word from the piece, the checked proof in the evidence slot, never another template."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        from PIL import Image
+        Image.new('RGB', (1200, 800), 'white').save(self.dir / 'proof.png')
+        self.facts = self.dir / 'cover-facts.json'
+        self.facts.write_text(json.dumps({
+            'date': '2026-12-18', 'subchannel': 'good-news',
+            'sources': {'maker': {'url': 'https://example.com/announcement'}},
+            'cover': {'proof': {'page': 'https://example.com/announcement', 'source': 'maker', 'tag': 'Example Lab, 17 Dec 2026'}},
+            'library': {'proof_ink_px': 40, 'social-quote': {'headline_1': 'A lab opens its model to schools', 'label_1': 'SOURCE: EXAMPLE LAB, 17 DEC 2026'}},
+        }), encoding='utf-8')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_card_is_one_template_filled_from_the_piece(self):
+        with patch.object(make_piece, 'proof_image', return_value=self.dir / 'proof.png'):
+            pack, outputs, extra = make_piece.build_pack(self.facts, None, self.dir / 'out', card='social-quote')
+        self.assertEqual(outputs, [('social-quote', 'card/social-quote.png')])
+        self.assertEqual(pack['piece']['set'], 'card:social-quote')
+        self.assertEqual(list(pack['content']), ['social-quote'])
+        self.assertEqual(pack['content']['social-quote']['label_1'], 'SOURCE: EXAMPLE LAB, 17 DEC 2026')
+        self.assertEqual(pack['content']['social-quote']['document_1'], 'piece-proof')
+        self.assertEqual(extra['proof']['source'], 'maker')
+        entries = make_piece.post_pack_entries('card:social-quote', [self.dir / 'out' / 'card' / 'social-quote.png'], self.dir / 'out', [])
+        self.assertEqual(entries[0]['purpose'], 'Single card (social-quote), from the Library.')
+
+    def test_a_card_refuses_another_template_and_missing_words(self):
+        with self.assertRaisesRegex(make_piece.PieceError, 'not a card template'):
+            make_piece.build_pack(self.facts, None, self.dir / 'out', card='social-square')
+        facts = json.loads(self.facts.read_text(encoding='utf-8'))
+        del facts['library']['social-quote']['label_1']
+        self.facts.write_text(json.dumps(facts), encoding='utf-8')
+        with patch.object(make_piece, 'proof_image', return_value=self.dir / 'proof.png'), \
+                self.assertRaisesRegex(make_piece.PieceError, 'needs its label_1 from the piece'):
+            make_piece.build_pack(self.facts, None, self.dir / 'out', card='social-quote')
+
+    def test_every_card_template_is_live_and_carries_no_fixed_device(self):
+        items = {i['id']: i for i in make_piece.registry()['items']}
+        for template in make_piece.CARD_TEMPLATES:
+            with self.subTest(template=template):
+                self.assertIn(template, items)
+                self.assertNotEqual(items[template].get('status'), 'retired')
+                kinds = {op['kind'] for op in items[template].get('scene') or []}
+                self.assertFalse(kinds & make_piece.FIXED_DEVICES)
+                roles = {r.get('role') for r in (items[template].get('slots') or {}).values()}
+                self.assertTrue({'document', 'label', 'headline'} <= roles, roles)
+
+    def test_set_and_card_are_one_or_the_other(self):
+        with self.assertRaises(SystemExit):
+            make_piece.main([str(self.facts), '--set', 'good-news', '--card', 'social-quote'])
+
+
 class LibraryRecordTest(unittest.TestCase):
     def test_the_gate_refuses_an_incomplete_library_record(self):
         import visual_gate
