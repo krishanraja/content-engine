@@ -1,4 +1,4 @@
-import { articlePath, attachLandings, feedbackIndex, storyFeedback } from './_storyFeedback.js'
+import { attachChannels, postKey, type ChannelEvidence, type ReturnEvidence, articlePath, attachLandings, feedbackIndex, storyFeedback } from './_storyFeedback.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../_auth.js'
@@ -269,14 +269,14 @@ export async function readTasteRules(db: { from: typeof supabase.from } = supaba
  *  judged by subscribers): sign_up sessions on the post's own utm_content (invariants/ga4.json verified sign_up on
  *  2026-11-12, not a key event, so a sign-up counts the sessions it fired in). A piece's posts carry
  *  utm_content = <piece id>-<cut>-<channel> (docs/GROWTH-HANDOFF.md, "One subscribe route"), so a row belongs to the
- *  piece whose id it starts with. Each piece is counted over its first AUDIENCE_DAYS days from its publish day (UTC).
+ *  piece whose exact id it carries. Scheduled posts use piece-<id>-<channel>. Each piece is counted over its first AUDIENCE_DAYS days from its publish day (UTC).
  *  Unknown is never zero: a piece whose days are not all read, or with no visit recorded on its links (an untracked
  *  post looks the same), carries null and the reason. Never a name, an address or a message. Never fails the gather. */
 export const AUDIENCE_WEEKS = 8
 export const AUDIENCE_DAYS = 7
 export const AUDIENCE_SIGN_UP = 'sign_up'
 export interface AudienceCount { sessions: number; sign_ups: number }
-export interface AudiencePiece { article_visits?: number; id: string; idea: string | null; series: string | null; published_on: string; sessions: number | null; sign_ups: number | null;
+export interface AudiencePiece { distributed_on?: string[]; channels?: ChannelEvidence[]; returns?: ReturnEvidence[]; article_visits?: number; id: string; idea: string | null; series: string | null; published_on: string; sessions: number | null; sign_ups: number | null;
   posts: Array<{ post: string } & AudienceCount>; reason: string | null }
 export interface AudienceBlock { basis: string; since: string; per_post_rows: { first: string; last: string } | null; pieces: AudiencePiece[];
   counts: { pieces: number; measured: number; unmeasured: number } }
@@ -312,8 +312,8 @@ export function buildAudience(input: { since: string; pieces: Array<Record<strin
       const first = value.indexOf('|'), last = value.lastIndexOf('|')
       if (first < 0 || first === last || date < day || date > end) continue
       const content = value.slice(0, first).toLowerCase(), source = value.slice(first + 1, last), event = value.slice(last + 1)
-      if (!content.startsWith(`${id}-`)) continue
-      const post = content.slice(id.length + 1) || '(none)'
+      const post = postKey(content, id)
+      if (!post) continue
       const sessions = Number(r.sessions) || 0
       const mine = posts.get(post) || { sessions: 0, sign_ups: 0 }
       const key = `${date}|${source}|${content}`
@@ -348,7 +348,7 @@ export async function readAudience(week: string, db: { from: typeof supabase.fro
   const since = shiftDay(week, -AUDIENCE_WEEKS * 7)
   const blank = buildAudience({ since, pieces: [], rows: [], span: null })
   try {
-    const published = await db.from('content_ideas').select('id,idea,lane_slot,published_at,published_url').not('published_at', 'is', null).is('buried_at', null)
+    const published = await db.from('content_ideas').select('id,idea,lane_slot,published_at,published_url,scheduled_for,channels:meta->making->channels').not('published_at', 'is', null).is('buried_at', null)
       .gte('published_at', since).lt('published_at', week).order('published_at', { ascending: false }).limit(100)
     if (published.error) return { block: blank, empty: `audience: the published pieces could not be read (${published.error.message})` }
     const list = ((published.data || []) as Array<Record<string, any>>).filter(p => typeof p.id === 'string' && UUID.test(p.id))
@@ -356,15 +356,18 @@ export async function readAudience(week: string, db: { from: typeof supabase.fro
     if (list.length >= 100) return { block: blank, empty: 'audience: publication history truncated, ranking held neutral' }
     const hasPages = list.some(p => articlePath(p.published_url))
     const perPost = () => db.from('web_analytics_daily').select('metric_date').eq('property', 'mymu').eq('dim_type', 'utm_content')
-    const [oldest, newest, rows, articles, daily] = await Promise.all([
+    const [oldest, newest, rows, articles, daily, cover, returns] = await Promise.all([
       perPost().order('metric_date', { ascending: true }).limit(1),
       perPost().order('metric_date', { ascending: false }).limit(1),
       db.from('web_analytics_daily').select('metric_date,dim_value,sessions').eq('property', 'mymu').eq('dim_type', 'utm_content')
-        .gte('metric_date', since).or(list.map(p => `dim_value.like.${String(p.id).toLowerCase()}-*`).join(',')).limit(1000),
+        .gte('metric_date', since).lt('metric_date', week).limit(1000),
       hasPages ? db.from('web_analytics_daily').select('metric_date,dim_value,sessions').eq('property', 'mymu')
         .eq('dim_type', 'landing_page').gte('metric_date', since).lt('metric_date', week).limit(1000) : null,
       hasPages ? db.from('growth_metrics').select('metric_date').eq('metric_key', 'mymu_sessions_1d').eq('source', 'ga4')
         .gte('metric_date', since).lt('metric_date', week).limit(100) : null,
+      db.from('mym_site_counts').select('day,event,from_door,src,n').gte('day', since).lt('day', week).limit(1000),
+      db.from('web_analytics_daily').select('metric_date,dim_value,sessions,users,captured_at').eq('property','mymu')
+        .eq('dim_type','story_return').gte('metric_date', since).lt('metric_date', week).limit(1000),
     ])
     const failed = oldest.error || newest.error || rows.error || ((rows.data || []).length >= 1000 ? { message: 'incomplete post history' } : null)
     const firstDay = (oldest.data as Array<Record<string, any>> | null)?.[0]?.metric_date, lastDay = (newest.data as Array<Record<string, any>> | null)?.[0]?.metric_date
@@ -373,9 +376,13 @@ export async function readAudience(week: string, db: { from: typeof supabase.fro
     if (articles && daily && !articles.error && !daily.error && articles.data && daily.data && articles.data.length < 1000) {
       attachLandings(block, list, articles.data, daily.data)
     }
+    const complete = (r: { data: unknown[] | null; error: unknown } | undefined) =>
+      r && !r.error && Array.isArray(r.data) && r.data.length < 1000 ? r.data as Array<Record<string, any>> : []
+    attachChannels(block, list, complete(cover), complete(returns))
+    const incomplete = [cover, returns].some(r => r?.error || (r?.data?.length ?? 0) >= 1000)
     const empty = failed ? `audience: the GA4 rows could not be read (${failed.message}); per-post sign-ups are unknown this week`
       : !span ? 'audience: Control Center holds no per-post GA4 rows for makeyourmindup yet; per-post sign-ups are unknown'
-        : hasPages && (articles?.error || daily?.error || (articles?.data?.length ?? 0) >= 1000) ? 'audience: article visits incomplete' : null
+        : incomplete ? 'audience: cover or return evidence incomplete' : hasPages && (articles?.error || daily?.error || (articles?.data?.length ?? 0) >= 1000) ? 'audience: article visits incomplete' : null
     return { block, empty }
   } catch (e) {
     return { block: blank, empty: `audience: could not be read (${String((e as Error).message || 'unknown error').slice(0, 160)})` }
