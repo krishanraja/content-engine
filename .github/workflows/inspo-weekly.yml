@@ -12,9 +12,10 @@ name: Inspo weekly
 #      engine's store (POST /api/content-ideas/store?op=text, kind research).
 #
 # Both are scripts/post-pack/lookalike.py weekly. It stays off until Control Center's pointer-collector migration
-# (control-center supabase/migrations/20261231350000_trend_pointer_collectors.sql) is applied: set the repository
-# variable INSPO_WEEKLY_ENABLED to 'true' then. Until that variable is 'true' the scheduled run does nothing; a hand run
-# is a dry run unless dry_run is unticked, and even a hand run writes only when the variable is 'true'.
+# (control-center supabase/migrations/20261231350000_trend_pointer_collectors.sql) is applied. It is switched on by
+# config/inspo-weekly.json ("enabled": true, committed with Krish's yes of 17 Dec 2026 once that migration was applied
+# and read back) or by the repository variable INSPO_WEEKLY_ENABLED = 'true'. While neither is on, the scheduled run
+# does nothing; a hand run is a dry run unless dry_run is unticked, and even a hand run writes only when it is on.
 #
 # When: Saturday 09:43 UTC, before the Sunday ideas run (sunday-ideas.yml, Saturday 12:17 and 20:47 UTC).
 #
@@ -45,18 +46,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Off until Control Center's pointer migration is applied
         id: gate
         env:
-          ENABLED: ${{ vars.INSPO_WEEKLY_ENABLED }}
+          VAR_ENABLED: ${{ vars.INSPO_WEEKLY_ENABLED }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
         run: |
+          FILE_ENABLED=$(python3 -c "import json; print('true' if json.load(open('config/inspo-weekly.json')).get('enabled') is True else 'false')" 2>/dev/null || echo false)
+          ENABLED=false
+          if [ "$VAR_ENABLED" = "true" ] || [ "$FILE_ENABLED" = "true" ]; then ENABLED=true; fi
           if [ "$ENABLED" != "true" ] && [ "$DRY_RUN" != "true" ]; then
-            echo "::notice::INSPO_WEEKLY_ENABLED is not 'true', so this run does nothing. Set it once Control Center's pointer-collector migration is applied."
+            echo "::notice::The inspo weekly job is off (config/inspo-weekly.json and INSPO_WEEKLY_ENABLED), so this run does nothing."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "enabled=$ENABLED" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
       - name: The engine key is there
@@ -68,11 +77,6 @@ jobs:
             echo "::error::No ENGINE_OPERATOR_TOKEN, so the run cannot read the sheet, post the pointers or file the reading."
             exit 1
           fi
-
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.go == 'true'
-        with:
-          persist-credentials: false
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.go == 'true'
@@ -92,7 +96,7 @@ jobs:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           WEEK: ${{ inputs.week }}
           DRY_RUN: ${{ steps.gate.outputs.dry_run }}
-          ENABLED: ${{ vars.INSPO_WEEKLY_ENABLED }}
+          ENABLED: ${{ steps.gate.outputs.enabled }}
         run: |
           # A typed week is held to YYYY-MM-DD before it reaches the command; lookalike.py refuses one that is not a Monday.
           if [ -n "$WEEK" ] && ! [[ "$WEEK" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
