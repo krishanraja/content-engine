@@ -72,10 +72,10 @@ export function storyFeedback(option: Row, series: string, audience: AudienceBlo
   const unit = conversions ? '% sign-up sessions' : ' article visits'
   const visits = pages.reduce((n, p) => n + p.article_visits!, 0)
   const tracked = peers.filter(p => p.sessions !== null && p.sessions > 0 && p.sign_ups !== null).length
-  const context = pages.length ? pages.length + (pages.length === 1 ? ' piece' : ' pieces') + ' in this series drew ' + visits + (visits === 1 ? ' first-week visit.' : ' first-week visits.') : 'No matched article visits yet.'
+  const context = pages.length ? pages.length + (pages.length === 1 ? ' piece' : ' pieces') + ' in this series drew ' + visits + (visits === 1 ? ' visit' : ' visits') + ' in the first week.' : 'No matched article visits yet.'
   const reason = a !== null && b !== null
-    ? 'First-week median for ' + same.length + ' similar stories was ' + Number(a.toFixed(1)) + unit + ' vs ' + Number(b.toFixed(1)) + ' across ' + rest.length + ' others in this series.'
-    : context + (tracked ? ' ' + tracked + (tracked === 1 ? ' piece had tracked traffic.' : ' pieces had tracked traffic.') : ' Sign-ups unknown.') + ' Too little evidence to change rank.'
+    ? 'In the first week, the median for ' + same.length + ' similar stories was ' + Number(a.toFixed(1)) + unit + ' vs ' + Number(b.toFixed(1)) + ' across ' + rest.length + ' others in this series.'
+    : context + (tracked ? ' ' + tracked + (tracked === 1 ? ' piece had tracked traffic.' : ' pieces had tracked traffic.') : ' Sign-ups unknown.') + ' Too early to change the order.'
   return { kind, eligible, angle, lift, reason, similar: same.length, comparison: rest.length, since: audience.since,
     basis: conversions ? 'sign_up_rate' : 'article_visits', ids: pool.map(p => p.id) }
 }
