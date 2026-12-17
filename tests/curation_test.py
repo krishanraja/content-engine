@@ -21,6 +21,14 @@ class CurationTest(unittest.TestCase):
             got = c.classify(case['title'], case['body'])
             self.assertEqual((case['title'], got['bucket'], got['sectors']), (case['title'], case['bucket'], case['sectors']))
 
+    def test_move_tag_matches_the_fixture(self):
+        # A big tech move is tagged from its words, and only with no cue at all by its radar kind (Ruling, Krish,
+        # 2026-12-17): the same answers as _curationMix.ts moveTag.
+        for case in FIXTURE['move_tag']:
+            self.assertEqual(c.move_tag(case['kind'], case['title'], case['body'])['bucket'], case['bucket'], case['title'])
+        self.assertEqual(c.move_tag('pricing', 'A note from our team', '')['bucket'], 'investors')
+        self.assertIsNone(c.move_tag('_about', 'A note from our team', '')['bucket'])
+
     def test_fill_and_allocate_match_the_fixture(self):
         for f in FIXTURE['fill']:
             got = c.fill(FIXTURE['candidates'], f['shares'], f['n'], f['sectors'])

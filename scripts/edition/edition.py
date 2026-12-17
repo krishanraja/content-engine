@@ -127,7 +127,12 @@ def topic_heads(cfg: dict | None = None, heads_cfg: dict | None = None) -> list[
     heads_cfg = heads_cfg or hub_sources()
     th = cfg['topic_heads']
     out = set(th.get('leave_out') or [])
-    rows = list(heads_cfg[th['list']]) + (list(heads_cfg.get(th['also']) or []) if th.get('also') else [])
+    also = th.get('also') or []
+    rows = list(heads_cfg[th['list']])
+    for key in ([also] if isinstance(also, str) else list(also)):
+        more = heads_cfg.get(key)
+        # A list of lanes (trends) or one lane (radar_lane, Big tech moves; Ruling, Krish, 2026-12-17).
+        rows += [more] if isinstance(more, dict) else list(more or [])
     heads = [{'key': row[th['key']], 'label': row[th['label']]} for row in rows if row[th['key']] not in out]
     return heads + [{'key': 'good_news', 'label': cfg['good_news']['topic']}]
 
@@ -982,21 +987,36 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
     mix = mix if isinstance(mix, dict) and isinstance(mix.get('shares'), dict) else curation.default_mix()
     heads = {h['key']: h['label'] for h in topic_heads(cfg, heads_cfg) if h['key'] != 'good_news'}
     order = list(heads)
-    left_out = {'outside_window': 0, 'off_mix': 0, 'no_subsector': 0, 'unreadable': 0, 'repeat': 0}
+    left_out = {'outside_window': 0, 'off_mix': 0, 'no_subsector': 0, 'unreadable': 0, 'repeat': 0, 'krish': 0}
+    keep, leave = steer_of(answer, cfg)
+    radar_key = (heads_cfg.get('radar_lane') or {}).get('key')
+    left_keys: set[str] = set()
     days = [d for d in answer.get('days') or [] if isinstance(d, dict) and isinstance(d.get('edition_date'), str)]
     by_key: dict[str, dict] = {}
     # The week's stories by industry, as the daily editions carried them: each story once, inside the window, before the
     # mix leaves any out (it is a count of what the site showed, not of what the edition may use). The numbers section
     # copies it; nobody counts by hand.
     counted: dict[str, int] = {}
-    for day in sorted(days, key=lambda d: d['edition_date']):
-        left_out['unreadable'] += _count(day.get('skipped'), 0)
-        for it in day.get('items') or []:
+    # The week's big tech moves (news.radar; Ruling, Krish, 2026-12-17) are read after the hub's days, each under its
+    # own day, as the radar lane's head: the same story once, by its address, whoever carried it first.
+    radar_days = {}
+    for it in answer.get('radar') or []:
+        if isinstance(it, dict) and isinstance(it.get('date'), str):
+            radar_days.setdefault(it['date'][:10], []).append(dict(it, subsector=radar_key or it.get('subsector')))
+    sources = [(d['edition_date'], d.get('items') or [], d.get('skipped')) for d in sorted(days, key=lambda d: d['edition_date'])]
+    sources += [(day, items, 0) for day, items in sorted(radar_days.items())]
+    for edition_day, day_items, skipped in sources:
+        day = {'edition_date': edition_day}
+        left_out['unreadable'] += _count(skipped, 0)
+        for it in day_items:
             if not isinstance(it, dict) or any(not isinstance(it.get(k), str) or not it[k].strip() for k in HUB_FIELDS) \
                     or not it['url'].startswith('https://'):
                 left_out['unreadable'] += 1
                 continue
             key = _story_key(it['url'])
+            if key in left_keys:  # a story he left out stays out under any id that carries it
+                left_out['krish'] += 1
+                continue
             seen = by_key.get(key) or next((c for c in by_key.values() if c['id'] == it['id']), None)
             if seen:
                 left_out['repeat'] += 1
@@ -1011,24 +1031,58 @@ def hub_candidates(answer: dict, start: dt.datetime, end: dt.datetime, cfg: dict
             if not at or not (start <= at <= end):
                 left_out['outside_window'] += 1
                 continue
-            counted[it['subsector']] = counted.get(it['subsector'], 0) + 1
-            tagged = tag_of(it['headline'], it['dek'], it['subsector'], heads_cfg)
-            if tagged['bucket'] and not (mix['shares'].get(tagged['bucket']) or 0) > 0:
+            if it['subsector'] != radar_key:  # the week in numbers counts the site's industries, never the moves
+                counted[it['subsector']] = counted.get(it['subsector'], 0) + 1
+            if it['id'] in leave:
+                left_out['krish'] += 1
+                left_keys.add(key)
+                continue
+            move = it['subsector'] == radar_key and it.get('tier') in (1, 2, 3)
+            tagged = move_tag_of(it) if move else tag_of(it['headline'], it['dek'], it['subsector'], heads_cfg)
+            kept = it['id'] in keep
+            if tagged['bucket'] and not (mix['shares'].get(tagged['bucket']) or 0) > 0 and not kept:
                 left_out['off_mix'] += 1
                 continue
-            by_key[key] = {'id': it['id'], 'topic': heads[it['subsector']], 'subsector': it['subsector'],
-                           'bucket': tagged['bucket'], 'bucket_label': tagged['bucket_label'], 'sectors': tagged['sectors'],
-                           'headline': it['headline'], 'dek': it['dek'], 'why': it.get('why') or None,
-                           'report_source': it['source'], 'report_url': it['url'], 'date': it['date'],
-                           'coverage': _coverage(it), 'days': [day['edition_date']]}
+            row = {'id': it['id'], 'topic': heads[it['subsector']], 'subsector': it['subsector'],
+                   'bucket': tagged['bucket'], 'bucket_label': tagged['bucket_label'], 'sectors': tagged['sectors'],
+                   'headline': it['headline'], 'dek': it['dek'], 'why': it.get('why') or None,
+                   'report_source': it['source'], 'report_url': it['url'], 'date': it['date'],
+                   'coverage': _coverage(it), 'days': [day['edition_date']]}
+            if move:
+                row['move'] = {k: it.get(k) for k in ('company', 'kind', 'tier', 'primary')}
+            if kept:
+                row['kept_by_krish'] = True
+            by_key[key] = row
     candidates = sorted(by_key.values(), key=lambda c: (order.index(c['subsector']), -c['coverage'], -len(c['days']), c['date']))
     hub = {'from': answer.get('from'), 'to': answer.get('to'),
            'days_read': [d['edition_date'] for d in sorted(days, key=lambda d: d['edition_date'])],
            'days_missing': list(answer.get('missing') or []),
            'counts': {'stories': sum(counted.values()),
-                      'by_industry': [{'industry': heads[k], 'stories': counted.get(k, 0)} for k in order]}}
+                      'by_industry': [{'industry': heads[k], 'stories': counted.get(k, 0)} for k in order if k != radar_key]}}
+    hub['moves'] = {'read': answer.get('radar_read') is not False if 'radar' in answer else False,
+                    'candidates': sum(1 for c in candidates if c.get('move')),
+                    'tier_1': [c['id'] for c in candidates if (c.get('move') or {}).get('tier') == 1]}
+    hub['steer'] = {'keep': sorted(keep), 'leave_out': sorted(leave)}
     hub['mix_fill'] = fill_of(candidates, mix, cfg)
     return candidates, left_out, hub
+
+
+def steer_of(answer: dict, cfg: dict) -> tuple[set, set]:
+    """His steer for the week's news (news.steer): the ids he keeps and the ids he leaves out, as the news route serves
+    picks/edition-steer. An id on both lists is left out. Anything malformed is no steer."""
+    st = answer.get('steer') if isinstance(answer.get('steer'), dict) else {}
+    cap = int((cfg.get('news', {}).get('steer') or {}).get('max_ids', 40))
+    ids = lambda v: {x for x in (v if isinstance(v, list) else [])[:cap] if isinstance(x, str) and x.strip()}  # noqa: E731
+    leave = ids(st.get('leave_out'))
+    return ids(st.get('keep')) - leave, leave
+
+
+def move_tag_of(it: dict) -> dict:
+    """A big tech move's tag: curation.move_tag (its words first, its radar kind only with no cue), as the hub's own
+    stories are tagged by tag_of."""
+    t = curation.move_tag(it.get('kind'), it.get('headline'), it.get('dek'))
+    return {'bucket': t['bucket'], 'bucket_label': curation.LABELS.get(t['bucket']) if t['bucket'] else None,
+            'sectors': list(t['sectors']), 'rev': curation.REV}
 
 
 def fill_of(candidates: list[dict], mix: dict, cfg: dict) -> dict:
@@ -1037,10 +1091,14 @@ def fill_of(candidates: list[dict], mix: dict, cfg: dict) -> dict:
     bucket. {ids, want, got, short, version}: the order the session drafts from; each item is still checked against its
     own primary source, and one that fails is dropped and the next in its bucket taken."""
     n = int(cfg['news']['max_items'])
+    boost = {int(k): v for k, v in ((cfg['news'].get('radar') or {}).get('tier_boost') or {}).items()}
+    # What he keeps fills a slot first, in the candidates' order; the shares fill the rest (news.steer).
+    kept = [c['id'] for c in candidates if c.get('kept_by_krish')][:n]
     rows = [{'id': c['id'], 'bucket': c.get('bucket'), 'sectors': c.get('sectors') or [],
-             'score': c.get('coverage', 1) + len(c.get('days') or []) / 10} for c in candidates]
-    got = curation.fill(rows, mix['shares'], n, mix.get('sectors') or [])
-    return dict(got, version=mix.get('version', 0), source=mix.get('source'))
+             'score': c.get('coverage', 1) + len(c.get('days') or []) / 10 + boost.get((c.get('move') or {}).get('tier'), 0)}
+            for c in candidates if c['id'] not in kept]
+    got = curation.fill(rows, mix['shares'], n - len(kept), mix.get('sectors') or [])
+    return dict(got, ids=kept + got['ids'], kept=kept, version=mix.get('version', 0), source=mix.get('source'))
 
 
 def _count(n, floor: int) -> int:
@@ -1103,7 +1161,8 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
             'library': library_paths(sat, cfg), 'send_holds': not pieces,
             'rule': cfg['news']['from_hub']['rule'],
             'curation_mix': {k: mix.get(k) for k in ('version', 'decided_by', 'decided_at', 'shares', 'sectors', 'source')},
-            'news_fill': hub['mix_fill']}
+            'news_fill': hub['mix_fill'], 'moves': hub['moves'], 'steer': hub['steer'],
+            'radar_rule': (cfg['news'].get('radar') or {}).get('rule'), 'steer_rule': (cfg['news'].get('steer') or {}).get('rule')}
 
 
 # ---------------------------------------------------------------- the command line

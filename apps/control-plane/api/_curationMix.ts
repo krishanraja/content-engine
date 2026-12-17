@@ -32,6 +32,7 @@ export const CURATION = taxonomy as unknown as {
   sectors: readonly Sector[]
   defaults: Record<string, { shares: Record<string, number>; sectors: readonly string[]; note: string }>
   selection: { sector_bonus: number; tolerance_slots: number }
+  radar_kinds: Record<string, string | null>
 }
 
 export const BUCKET_IDS: readonly string[] = CURATION.buckets.map(b => b.id)
@@ -101,6 +102,18 @@ export function classify(input: { title?: string | null; body?: string | null } 
   const both = `${title}\n${body}`
   const sectors = SECTOR_CUES.filter(s => hits(s.res, both) > 0).map(s => s.id)
   return { bucket: best, sectors, rev: CURATION_REV, by: best ? 'rules' : 'none', scores }
+}
+
+/** A big tech move's tag (the AI observatory's radar, collector ai-observatory/radar): read from what it says like any
+ *  story, and only when its words carry no cue at all, the bucket its radar kind names (config/curation-mix.json
+ *  radar_kinds), so the sliders steer moves as they steer every story (Ruling, Krish, 2026-12-17). The twin of
+ *  scripts/post-pack/curation.py move_tag, held to the same answers by tests/fixtures/curation/classify.json. */
+export function moveTag(move: { kind?: string | null; title?: string | null; body?: string | null }): CurationTag {
+  const tag = classify({ title: move.title, body: move.body })
+  if (tag.bucket) return tag
+  const kinds = CURATION.radar_kinds ?? {}
+  const kind = typeof move.kind === 'string' && Object.hasOwn(kinds, move.kind) && !move.kind.startsWith('_') ? kinds[move.kind] : null
+  return kind && BUCKET_IDS.includes(kind) ? { ...tag, bucket: kind, by: 'rules' } : tag
 }
 
 /** The tag kept on a content_ideas row, in meta.curation (written with a jsonb merge, never a whole-meta write). */

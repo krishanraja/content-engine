@@ -753,5 +753,18 @@
     "sector_bonus": 0.5,
     "tolerance_slots": 1
   },
+  "radar_kinds": {
+    "_about": "A big tech move (krishanraja/ai-observatory's radar, collector ai-observatory/radar) is tagged like any story: its bucket from what it says (its title as the title, the source's own excerpt as the body). Only a move whose words carry no cue at all takes the bucket its radar kind names here, so a move is never left untagged for want of a keyword, and the sliders steer moves exactly as they steer every other story (Ruling, Krish, 2026-12-17: Brain Food carries the big tech moves, steered by the same mix). A kind mapped to null stays untagged and never fills a slot.",
+    "pricing": "investors",
+    "partnership": "investors",
+    "usage": "leaders",
+    "organisation": "leaders",
+    "model": "capabilities",
+    "agents": "capabilities",
+    "product": "capabilities",
+    "policy": "policy",
+    "outage": "practical",
+    "other": null
+  },
   "_decisive": "A bucket's decisive cues settle the tag outright when one is in the title: a breach that cost money is still a breach story, and a safety pause with a revenue figure in it is still a safety story (the old NEVER_BEAT tier of _beat.ts, now a tag rather than a refusal). In the body they count as ordinary cues. When titles carry decisive cues of more than one bucket, the bucket with most wins, ties to the earlier bucket."
 }

@@ -623,6 +623,7 @@ _curationMix: the one classifier and the curation mix.
 - `const CURATION_REV`
 - `interface CurationTag`
 - `function classify(input: { title?: string | null; body?: string | null } | string): CurationTag`
+- `function moveTag(move: { kind?: string | null; title?: string | null; body?: string | null }): CurationTag`
 - `function metaTag(tag: CurationTag, at: Date = new Date())`
 - `function ideaText(row: { title?: string | null; summary?: string | null; hook?: string | null; meta?: unknown })`
 - `function tagOf(row: { title?: string | null; summary?: string | null; hook?: string | null; meta?: unknown }): Curation…`
@@ -2508,6 +2509,9 @@ Every week's ideas board carries the meme templates (Ruling, Krish, 2026-11-19: 
 - `const EDITION_KIND: string`
 - `const SCHEDULE_DOC: string`
 - `const SCHEDULE_KIND: string`
+- `const STEER_DOC: string`
+- `const STEER_KIND: string`
+- `function steerBody(id: string, body: Record<string, unknown>): boolean`
 - `function editionBody(id: string, body: Record<string, unknown>): boolean`
 - `const MIX_ID`
 - `function mixBody(body: Record<string, unknown>): boolean`
@@ -2679,6 +2683,12 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface HubWeek`
 - `class HubUnavailable`
 - `async function readHubWeek(db: SupabaseClient, week: string): Promise<HubWeek>`
+- `function radarItem(m: RadarMove): HubItem`
+- `const STEER_DOC: string`
+- `const STEER_KIND: string`
+- `const STEER_MAX: number`
+- `interface EditionSteer`
+- `async function readEditionSteer(db: SupabaseClient, week: string): Promise<EditionSteer>`
 
 ### `apps/control-plane/api/board/_gate.ts`
 

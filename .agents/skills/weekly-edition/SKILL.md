@@ -42,8 +42,9 @@ how each section is written, the pictures and what to do when the week goes wron
    board's view and each piece's record), Saturday's good-news stories, and the news candidates from the week's daily
    hub editions (the items makeyourmindup.ai showed; the edition gathers nothing of its own), each under its head,
    inside the news window (the seven days to Friday 12:00 New York), the same story once with its coverage, nothing
-   left out for its topic, then filled by the curation mix (`references/curation-mix.md`, "Gather"). Say the counts,
-   the hub days missing (`hub`), what it left out (`off_mix`), and the mix's version and source (`curation_mix`). When `send_holds` is true (no piece went live this
+   left out for its topic, then filled by the curation mix, with big tech moves and his steer
+   (`references/curation-mix.md`). Say the counts, the missing hub days, `left_out`,
+   `curation_mix`, `moves` and `steer`. When `send_holds` is true (no piece went live this
    week), the edition holds: report `blocked` with "No piece went live this week, so the edition holds and waits for
    Krish." and stop. A week with one or two live pieces sends with what went live. In the earlier scheduled run
    (the prompt names it, `17 20 * * 5`) only: when `not_live` lists a day with a `piece_id` (a piece picked for this
@@ -65,7 +66,7 @@ how each section is written, the pictures and what to do when the week goes wron
    company, a deal, a number, a product or a person); a business leader would decide, buy, say or do something
    differently for knowing it; and it is not one of the week's own pieces. The news then follows the mix's shares as
    the gather filled them: draft it from `gathered.json` `news_fill` (`references/curation-mix.md`, "Drafting the
-   news").
+   news"), moves, steer.
 
 4. **Check every claim against its primary source, the same day**: the question's evidence, each number and each
    cluster item. The primary source is the company's own

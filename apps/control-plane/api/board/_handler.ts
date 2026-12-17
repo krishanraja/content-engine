@@ -10,7 +10,8 @@ import { signMedia } from './_media.js'
 import { ManifestBindError, checkPublishBind } from './_manifest.js'
 import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
-import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionView, readEdition, readHubWeek, readPreview } from './_edition.js'
+import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionView, readEdition, readEditionSteer, readHubWeek, readPreview } from './_edition.js'
+import { editionPreview } from './_editionPreview.js'
 import { ShowGateError, checkProofShown } from './_showGate.js'
 import { DRIVE_ID, boardDrive, filesOfPosts } from './_drivePosts.js'
 import { notModified, viewEtag } from './_viewContract.js'
@@ -247,7 +248,13 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         const db = await getDb()
         if (file === 'news') {
           try {
-            return res.status(200).json({ ok: true, week, ...(await readHubWeek(db, week)) })
+            // The week's hub items and big tech moves, his steer (picks/edition-steer) and what the mix in force would
+            // fill from them (editionPreview, the twin of edition.py; Ruling, Krish, 2026-12-17).
+            const hub = await readHubWeek(db, week)
+            const steer = await readEditionSteer(db, week).catch(() => null)
+            const mix = await readMix(db).catch(() => null)
+            const preview = mix ? editionPreview(week, hub, mix, steer) : null
+            return res.status(200).json({ ok: true, week, ...hub, steer, steer_read: steer !== null, mix_read: mix !== null, preview })
           } catch (error) {
             if (error instanceof HubUnavailable) return res.status(503).json({ ok: false, error: 'hub_unavailable' })
             throw error

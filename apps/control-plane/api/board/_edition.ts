@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import edition from '../../../../config/weekly-edition.json' with { type: 'json' }
 import { EDITION_DOC, EDITION_KIND } from './_contracts.js'
 import { approvedWhen } from './_gate.js'
+import { RADAR_LANE, readRadarMoves, type RadarMove } from '../../lib/radar.js'
 
 // The weekly edition on the Saturday card, and his one press, Approve for send (contract 1.35.0).
 //
@@ -256,8 +257,17 @@ export const PREVIEW_POLICY = "default-src 'none'; img-src https: data:; style-s
 export interface HubItem {
   id: string; subsector: string; date: string; source: string; url: string
   headline: string; dek: string; why: string | null; coverage: number
+  /** A big tech move's own facts (news.radar): the company, the radar's kind and tier, and whether its link is a primary
+   *  source. Only on the week's moves (HubWeek.radar). */
+  company?: string | null; kind?: string | null; tier?: 1 | 2 | 3; primary?: boolean
 }
-export interface HubWeek { from: string; to: string; days: { edition_date: string; items: HubItem[]; skipped: number }[]; missing: string[] }
+export interface HubWeek {
+  from: string; to: string; days: { edition_date: string; items: HubItem[]; skipped: number }[]; missing: string[]
+  /** Every big tech move of the week, tier 2 or better (lib/radar.ts; Ruling, Krish, 2026-12-17: Brain Food carries the
+   *  big tech moves, steered by the same curation mix). radar_read false says the radar could not be read: no moves is
+   *  then unknown, never none. */
+  radar: HubItem[]; radar_read: boolean
+}
 export class HubUnavailable extends Error { constructor() { super('hub_unavailable') } }
 
 const HUB_TEXT = ['id', 'subsector', 'date', 'source', 'url', 'headline', 'dek'] as const
@@ -288,12 +298,48 @@ export async function readHubWeek(db: SupabaseClient, week: string): Promise<Hub
     // key, so Brain Food's news reaches past the six creative rooms (Ruling, Krish, 2026-12-04: sliders replace the
     // bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned,
     // steers every stage).
-    const trendItems = (Array.isArray(p.trends) ? p.trends as unknown[] : []).filter(isObj)
+    // The big tech moves lane is left out here: HubWeek.radar carries every move of the week, not the lane's three a day.
+    const trendItems = (Array.isArray(p.trends) ? p.trends as unknown[] : []).filter(isObj).filter(t => t.key !== RADAR_LANE.key)
       .flatMap(t => (Array.isArray(t.items) ? t.items as unknown[] : []).filter(isObj).map(i => ({ ...i, subsector: t.key })))
     const items = [...(p.items as unknown[]), ...trendItems].map(hubItem)
     days.push({ edition_date: date, items: items.filter((i): i is HubItem => i !== null), skipped: items.filter(i => i === null).length })
   }
   const read = new Set(days.map(d => d.edition_date))
   const missing = Array.from({ length: 8 }, (_, i) => day(i - 3)).filter(d => !read.has(d))
-  return { from, to, days, missing }
+  let radar: HubItem[] = []
+  let radar_read = true
+  try {
+    radar = (await readRadarMoves(db, `${from}T00:00:00.000Z`, `${to}T23:59:59.999Z`, edition.news.radar.max_tier)).map(radarItem)
+  } catch { radar_read = false }
+  return { from, to, days, missing, radar, radar_read }
+}
+
+/** A move as the edition reads a news candidate: under the big tech moves head, its day, its host as the report's
+ *  source, the source's own words as the dek, and the radar's facts beside it. */
+export function radarItem(m: RadarMove): HubItem {
+  return { id: m.id, subsector: RADAR_LANE.key, date: m.published_at.slice(0, 10), source: m.host || 'source', url: m.url,
+    headline: m.title, dek: m.excerpt || m.title, why: m.why, coverage: 1, company: m.company, kind: m.kind, tier: m.tier, primary: m.primary }
+}
+
+// His steer for the week's news (config/weekly-edition.json news.steer; Ruling, Krish, 2026-12-17: the control-center
+// UI has a place to view and design Brain Food every week): picks/edition-steer, kind edition_steer, written from
+// Control Centre's Brain Food drawer on his login. keep names candidates he wants in, leave_out candidates he wants out,
+// by the candidate's id. It steers this week only; the mix stays his standing choice.
+export const STEER_DOC: string = edition.news.steer.doc
+export const STEER_KIND: string = edition.news.steer.kind
+export const STEER_MAX: number = edition.news.steer.max_ids
+export interface EditionSteer { keep: string[]; leave_out: string[]; at: string | null; revision: number }
+
+/** His steer as the picks document stands (his login only), or an empty one. An id on both lists is left out. */
+export async function readEditionSteer(db: SupabaseClient, week: string): Promise<EditionSteer> {
+  const { data, error } = await db.from('board_documents').select('doc_id,body,updated_by,revision')
+    .eq('week', week).eq('collection', 'picks').eq('doc_id', STEER_DOC)
+  if (error || !Array.isArray(data)) throw new Error('board_store_unavailable')
+  const doc = (data as PickDoc[]).find(p => p.doc_id === STEER_DOC && p.updated_by === 'Krish' && isObj(p.body) && p.body.kind === STEER_KIND)
+  const revision = Number((data as PickDoc[])[0]?.revision ?? 0) || 0
+  if (!doc) return { keep: [], leave_out: [], at: null, revision }
+  const ids = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, STEER_MAX).filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+  const leave = ids(doc.body.leave_out)
+  return { keep: ids(doc.body.keep).filter(id => !leave.includes(id)), leave_out: leave,
+    at: typeof doc.body.at === 'string' ? doc.body.at : null, revision: Number(doc.revision ?? 0) || 0 }
 }

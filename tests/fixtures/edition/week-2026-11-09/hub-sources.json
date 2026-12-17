@@ -31,5 +31,10 @@
       "label": "Art & Design",
       "sector": "creator"
     }
-  ]
+  ],
+  "radar_lane": {
+    "key": "big_tech",
+    "label": "Big tech moves",
+    "line": "What the biggest AI and tech companies changed, from their own announcements."
+  }
 }
