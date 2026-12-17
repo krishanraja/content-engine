@@ -1,3 +1,0 @@
-Status: The lookalike step reads the Instagram inspo workbook by its evidence rules: Capture status sets a reliance level and partial rows are held apart, ranking and freshness use Published only, a shortcode date is a separate estimate, the Insights tab joins under analysis, posts about one event share a story id, a real carousel with captured slides is the only card-flow source, Themes URLs are kept whole, Sources are checked for overdue verification, instagram.com is never a primary source, meme candidates skip unreviewed audio, and the sheet route cap is 8 MB.
-Next: Nothing further on the gated parse; the weekly job's next step is in now-notes/2026-12-17-instagram-inspo-integration.md.
-North Star check (2026-12-17): holds.
