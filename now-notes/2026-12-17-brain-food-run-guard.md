@@ -1,3 +1,3 @@
 Status: The weekly edition run's bot fix (PR #1129) now has a test and a failures entry (edition-run-refused-as-bot), so it cannot be lost. The 12 Dec runs started and held correctly because no piece went live; Brain Food has still never sent (publication.json last_brain_food_sent null, state stale). Growth's Substack step is still off-until-krish, its v5 branding line is unrecorded, and Save links stay off with approved_by null.
-Next: Krish decides whether the first Brain Food may send with no live piece, and switches on Growth's edition job and records the v5 branding line.
+Next: Brain Food waits for a live piece (Ruling, Krish, 2026-12-17); the next edition drafts on the first Friday run after a Monday, Wednesday or Friday piece is live. Before it can send, Krish switches on Growth's edition job and records the v5 branding line.
 North Star check (2026-12-17): holds.
