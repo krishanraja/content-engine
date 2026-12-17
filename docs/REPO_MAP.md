@@ -3640,6 +3640,8 @@ What this deployment needs before it can do its job.
 ### `apps/control-plane/api/content-ideas.ts`
 
 - `const ALLOWED_SOURCE`
+- `const STORY_REF`
+- `const SPRINT_PATTERN_NEVER`
 - `const SAID_REF`
 - `const PIECE_COLUMNS`
 - `default async function handler(req: VercelRequest, res: VercelResponse)`

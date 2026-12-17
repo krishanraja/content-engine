@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The idea intake takes a new source, `sprint_pattern` (Ruling, Krish, 2026-12-17: "Allow Sprint patterns"): an anonymised pattern from a finished Mindmake Sprint whose client consented and Krish approved. POST /api/content-ideas accepts it only with source_ref story:S-<nn> and refuses a pattern that names Mindmake, CTRL or Krish or carries a dash; migration 20270101090500 adds its intake_sources row under content-engine. Built on branch claude/sprint-pattern-source, not merged; the migration is not applied, so until it is, a write of it fails the foreign key. Nothing files one yet: mindmake's story loop keeps its idea switch off. (2026-12-17)
 - Big tech moves now flow through one path. The AI observatory's radar is read once (apps/control-plane/lib/radar.ts) and each move is tagged into the curation mix's buckets by the one classifier (moveTag, words first, the radar kind only with no cue). The daily hub prints a Big tech moves lane of primary-source headlines in the source's own words. Brain Food's news route serves every move of the week with Krish's Keep and Leave out steer (picks/edition-steer) and a preview of what the mix will fill (_editionPreview.ts, the twin of edition.py, held by tests/fixtures/edition/preview-twin.json). The Sunday ideas read the same moves. The weekly-edition skill curates tier 1 moves first and names any left out. (2026-12-17)
 - The AEO context now serves each venture's AI crawler counts from the last 28 days as search_signals.ai_crawlers, read from Control Center's crawler visits table on the shared database and left out when unknown. It also lists off_site_routes, and the packet schema copy matches AEO-Engine's, so kits whose off-site places carry url, route and why are accepted. (2026-12-15)
 - CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
@@ -47,13 +48,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-17 apps/control-plane/api/content-ideas.ts, supabase/migrations/20270101090500_sprint_pattern_source.sql, tests/control-plane/honest-sources.test.ts (31 tests pass), control-plane typecheck clean.
 - 2026-12-17 config/hub-sources.json radar_lane, config/curation-mix.json radar_kinds, config/weekly-edition.json news.radar and news.steer; the hub snapshot allows four lanes.
 Older lines: `docs/history/2026-12-17-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-17): Control Centre's Brain Food drawer reads GET /api/board/<Monday>/edition/news (preview, steer) and writes picks/edition-steer, and makeyourmindup.ai draws the big_tech lane.
+- Next (2026-12-17): Merge, apply the migration with the next migration batch, then mindmake turns its idea switch on for the first consented story.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-14): 7 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-14.md.
