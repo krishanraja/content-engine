@@ -5185,6 +5185,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `interface RadarMove`
 - `function moveOf(row: Row): RadarMove | null`
 - `async function readRadarMoves(db: SupabaseClient, from: string, to: string, maxTier = 2, limit = 400): Promise<RadarMov…`
+- `function editionTakes(m: RadarMove, rule: { leave_out_kinds?: readonly string[]; judged_only?: boolean; english_only?: …`
 - `function radarLaneItems(moves: readonly RadarMove[], date: string)`
 - `function radarLane(moves: readonly RadarMove[], date: string)`
 

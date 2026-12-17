@@ -1,0 +1,3 @@
+Status: Checked Brain Food live after #1152 merged: the news route served 150 moves for the week of 14 Dec, but the fill carried a French-language Oracle page, ChatGPT status notices counted as top moves, and a Google Ads tip. Brain Food now takes a move only in English, from no status page, and confirmed by the radar's judge, and lifts only tier 1 moves inside their bucket (config/weekly-edition.json news.radar). The hub's lane checks English too.
+Next: after this merges, read GET /api/board/2026-12-14/edition/news again and check the fill carries no status page or non-English move.
+North Star check (2026-12-17): holds.
