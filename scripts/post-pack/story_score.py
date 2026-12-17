@@ -852,7 +852,13 @@ def rank_key(item, cfg):
     s = s or {}
     bad = bool(s.get('floored') or s.get('floors_failed'))
     t = s.get('total')
-    return (bad, t is None, -(t or 0), t is None or not his(o, cfg), n)
+    signal = s.get('story_feedback') or {}
+    # The measured adjustment is separate from the blind panel and its hard floors.
+    lift = signal.get('lift', 0)
+    adjustment = lift if lift in (-2, 0, 2) else 0
+    primary = signal.get('kind') in ('experiment', 'workplace')
+    return (bad, t is None, signal.get('eligible') is False, -(t or 0) - adjustment - (2 if primary else 0),
+            t is None or not his(o, cfg), n)
 
 
 def close_call(a, b, cfg=None):
@@ -882,11 +888,11 @@ def order_day(opts, scores, keys, council=None, cfg=None):
     tids = {(s or {}).get('type') for _n, _o, s in movable}
     if movable and tids & set(cfg['humour_map']['unread_never_first_on']) and (movable[0][2] or {}).get('humour_unread'):
         alt = next((i for i, it in enumerate(movable) if not (it[2] or {}).get('humour_unread')
-                    and not (it[2] or {}).get('floored') and not (it[2] or {}).get('floors_failed')), None)
+                    and passes(it[2])), None)
         if alt:
             movable.insert(0, movable.pop(alt))
     call = None
-    ok = [it for it in movable if it[2] and not it[2].get('floored') and not it[2].get('floors_failed') and it[2].get('total') is not None]
+    ok = [it for it in movable if passes(it[2])]
     if len(ok) >= 2 and movable[0] is ok[0] and movable[1] is ok[1]:
         why = close_call(ok[0][2], ok[1][2], cfg)
         if why:
@@ -906,7 +912,7 @@ def order_day(opts, scores, keys, council=None, cfg=None):
 
 def passes(s):
     """A scored option that holds every hard floor and the floor did not refuse."""
-    return isinstance(s, dict) and not s.get('floored') and not s.get('floors_failed') and s.get('total') is not None
+    return isinstance(s, dict) and (s.get('story_feedback') or {}).get('eligible') is not False and not s.get('floored') and not s.get('floors_failed') and s.get('total') is not None
 
 
 def thin_says(ideas, group, day, opts, scores, cfg=None):
@@ -954,7 +960,7 @@ def order_board(ideas, scores, status, council=None, cfg=None, before=None):
             first = next((o for o in ordered if isinstance(o, dict) and not o.get('weekly')), None)
             for o in ordered:
                 if isinstance(o, dict) and not o.get('weekly'):
-                    if o is first:
+                    if o is first and ((scores.get(key_of(day, o)) or {}).get('story_feedback') or {}).get('eligible') is not False:
                         o['recommended'] = True
                     else:
                         o.pop('recommended', None)
@@ -1609,6 +1615,11 @@ def cmd_score(a, ideas, ideas_path, plans, kill, cfg):
     import mix_gate
     mix = ic.set_mix(mix_gate.week_mix(load(week_dir(a.week, plans) / 'sources.json', {}) or {}))
     scores = score_board(ideas, inputs_for(a.week, ideas, plans, floor=a.floor, probes=a.probes, kill=kill, lint=_lint, cfg=cfg), cfg)
+    signals = (load(week_dir(a.week, plans) / 'sources.json', {}) or {}).get('story_feedback') or {}
+    for key, _day, main, option in board(ideas):
+        signal = signals.get(str(option.get('id') or ''))
+        if main and isinstance(signal, dict) and key in scores:
+            scores[key]['story_feedback'] = {k: signal[k] for k in ('kind', 'eligible', 'lift', 'reason', 'since') if k in signal}
     unscored = sorted(k for k, s in scores.items() if s['total'] is None and not s['floored'])
     save(file_of(a.week, 'scores', plans, cfg), {'rubric_version': cfg['rubric_version'], 'week': a.week, 'at': now_iso(),
                                                  'options': scores, 'unscored': unscored,

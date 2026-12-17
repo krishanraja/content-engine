@@ -1,3 +1,4 @@
+import { FORECAST_RULE } from '../../../../../packages/contracts/src/whys.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { supabase } from '../../_supabase.js'
@@ -90,7 +91,7 @@ export { curationBlock }
 
 /** What the drafter is told about the close, whatever any mandate says
  *  (Ruling, Krish, 2026-11-24). */
-export const NO_PREDICTION_LINE = 'The piece makes no prediction: no call, no dated forecast, no odds and no confidence number. It lands on what the evidence shows and an open question handed to the reader, never a verdict on what will happen. This wins over any close the mandate asks for, including a verdict or what is coming.'
+export const FORECAST_LINE = FORECAST_RULE + ' This wins over any close the mandate asks for, including a verdict or what is coming.'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const started = Date.now()
@@ -121,7 +122,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const [voice, corpus, taste] = await Promise.all([loadVoiceBlock(), loadCorpus(), loadTasteBlock(['voice', 'strategy'])])
   const system = [
     `You are drafting one piece for makeyourmindup, in the voice below, for the subchannel ${sub.label}. The article and its title, subtitle and description speak as the publication, "we", and never name or describe its maker (house rule NO_NAME).`,
-    `=== THE MANDATE FOR ${sub.label.toUpperCase()} ===\n${sub.mandate}\n\nThe mandate is the test this piece must pass. It governs the question the piece asks, its structure and how it closes. Where the voice notes below disagree with the mandate about structure or the close, the mandate wins. Krish's house rules win over both. ${NO_PREDICTION_LINE}`,
+    `=== THE MANDATE FOR ${sub.label.toUpperCase()} ===\n${sub.mandate}\n\nThe mandate is the test this piece must pass. It governs the question the piece asks, its structure and how it closes. Where the voice notes below disagree with the mandate about structure or the close, the mandate wins. Krish's house rules win over both. ${FORECAST_LINE}`,
     subchannelRulesBlock('write', sub.slug),
     voice ? `=== VOICE ===\n${voice}` : '',
     taste ? `=== HOW KRISH LIKES IT (approved by him, form only) ===\n${taste}` : '',

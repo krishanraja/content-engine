@@ -448,6 +448,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None):
         # What his audience did with each piece of the eight weeks before (F2, 2026-11-29): GA4 sign-ups and visits on its
         # posts' own utm_content, counts only, null with the reason where unknown, never zero (options.ts readAudience).
         # None when the route predates it.
+        'story_feedback': sources.get('story_feedback') if isinstance(sources.get('story_feedback'), dict) else {},
         'audience': sources.get('audience') if isinstance(sources.get('audience'), dict) else None,
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
