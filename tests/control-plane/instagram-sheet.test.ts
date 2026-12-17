@@ -31,7 +31,7 @@ vi.mock('../../apps/control-plane/api/_google.js', () => ({
   },
 }))
 
-import handler, { INSTAGRAM_SHEET_ID, XLSX_TYPE } from '../../apps/control-plane/api/inspiration/instagram-sheet.js'
+import handler, { INSTAGRAM_SHEET_ID, SHEET_MAX_BYTES, VERCEL_RESPONSE_LIMIT_BYTES, XLSX_TYPE } from '../../apps/control-plane/api/inspiration/instagram-sheet.js'
 
 class MockResponse {
   statusCode = 200
@@ -54,6 +54,7 @@ const XLSX_BYTES = Buffer.from('PK\u0003\u0004 a pretend workbook')
 
 let fetched: string[] = []
 let driveStatus: Record<string, number> = {}
+let driveBytes: Buffer = XLSX_BYTES
 
 beforeEach(() => {
   google.configured = true
@@ -62,10 +63,11 @@ beforeEach(() => {
   google.serviceToken = 'service-token'
   fetched = []
   driveStatus = {}
+  driveBytes = XLSX_BYTES
   vi.stubGlobal('fetch', async (input: string, init: { headers: Record<string, string> }) => {
     fetched.push(`${init.headers.Authorization} ${input}`)
     const status = driveStatus[init.headers.Authorization] ?? 200
-    return new Response(status === 200 ? XLSX_BYTES : JSON.stringify({ error: {} }), { status })
+    return new Response(status === 200 ? driveBytes : JSON.stringify({ error: {} }), { status })
   })
 })
 
@@ -103,6 +105,26 @@ describe('the Instagram inspo sheet, read for the lookalike step', () => {
     expect(none.statusCode).toBe(502)
     expect(none.body).toEqual({ ok: false, error: 'sheet_unreadable', why: ['drive answered 403', 'drive answered 404'] })
     expect(none.sent).toBeNull()
+  })
+
+  it('answers a sheet up to 8 MB, says when it is past Vercel\'s 4.5 MB response limit, and refuses one past its cap', async () => {
+    // 2.5 MB on 17 Dec 2026 and growing: the old 4 MB cap would have been reached around February or March 2027.
+    expect(SHEET_MAX_BYTES).toBe(8_000_000)
+    expect(VERCEL_RESPONSE_LIMIT_BYTES).toBe(4_500_000)
+    driveBytes = Buffer.alloc(2_500_000, 1)
+    const today = await call(asOperator)
+    expect(today.statusCode).toBe(200)
+    expect(today.headers.get('x-sheet-over-response-limit')).toBe('no')
+    driveBytes = Buffer.alloc(5_000_000, 1)
+    const past = await call(asOperator)
+    expect(past.statusCode).toBe(200)
+    expect(past.sent?.length).toBe(5_000_000)
+    expect(past.headers.get('x-sheet-over-response-limit')).toBe('yes')
+    driveBytes = Buffer.alloc(SHEET_MAX_BYTES + 1, 1)
+    const over = await call(asOperator)
+    expect(over.statusCode).toBe(502)
+    expect(over.body).toEqual({ ok: false, error: 'sheet_too_large', bytes: SHEET_MAX_BYTES + 1 })
+    expect(over.sent).toBeNull()
   })
 
   it('says so when Google is not set up, never an empty sheet', async () => {

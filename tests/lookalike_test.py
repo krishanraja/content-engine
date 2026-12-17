@@ -6,7 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from io import BytesIO
 from pathlib import Path
 
@@ -14,12 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import lookalike  # noqa: E402
 
+INSIGHT_HEAD = ['Post URL', 'Account', 'Published (UTC)', 'Week starting (UTC)', 'Headline', 'Topic tags', 'Claim kind',
+                'Named entities', 'Time horizon', 'Evidence cue', 'Media type', 'Review state', 'Posts row']
 HEAD = ['Post ID', 'Published (UTC)', 'Retrieved (UTC)', 'Type', 'Pages', 'Capture status', 'Headline', 'Faithful summary',
         'Future-of-AI claims', 'Named entities', 'Time horizon', 'Evidence or source named', 'Full caption',
         'Carousel slide text (ordered)', 'Post URL', 'Account']
 
 
-def workbook(rows, themes=True, titled=False):
+def workbook(rows, themes=True, titled=False, insights=None, sources=None, theme_rows=None):
     import openpyxl
     book = openpyxl.Workbook()
     posts = book.active
@@ -35,16 +37,39 @@ def workbook(rows, themes=True, titled=False):
         if titled:
             for r in ([], ['Instagram inspo: themes'], ['A note.'], [], ['Posts captured', 4000], ['Profiles', 12], []):
                 t.append(r)
-        t.append(['Theme', 'Why it travels'])
-        t.append(['Robots at work', 'People like seeing the robot fail first'])
+        t.append(['Theme', 'Why it travels'] + (['Supporting source URLs', 'Evidence caveat'] if theme_rows else []))
+        for r in theme_rows or [['Robots at work', 'People like seeing the robot fail first']]:
+            t.append(r)
+    if insights is not None:
+        i = book.create_sheet('Insights')
+        i.append(['Caption-derived analytical index'])
+        i.append([])
+        i.append(INSIGHT_HEAD)
+        for r in insights:
+            i.append(r)
+    if sources is not None:
+        src = book.create_sheet('Sources')
+        src.append(['Account', 'Profile URL', 'Coverage', 'Review cadence', 'Backfill start (UTC)', 'Backfill state',
+                    'Last profile verification (UTC)', 'Notes'])
+        for r in sources:
+            src.append(r)
     out = BytesIO()
     book.save(out)
     return out.getvalue()
 
 
-def row(n, published=None, retrieved=datetime(2026, 11, 16, 6, 0), kind='carousel', pages=5):
-    return [f'p{n}', published, retrieved, kind, pages, 'ok', f'Headline {n}', f'What post {n} says.', '', 'Acme', 'now', 'a paper',
-            'caption', 'slide one | slide two', f'https://www.instagram.com/p/post{n}/', '@someone']
+CAPTION_AND_TIME = 'Full caption and exact time; visual text and audio unreviewed'
+FULL_MEDIA = 'Complete caption and ordered OCR of every slide'
+GRID = 'Partial: grid capture; caption captured. Publication time, slide text and transcript were not exposed.'
+SLIDES = 'Slide 1: A claim that stops you | Slide 2: The proof behind it | Slide 3: What to try'
+
+
+def row(n, published=None, retrieved=datetime(2026, 11, 16, 6, 0), kind='Carousel', pages=5, status=None, slides=SLIDES,
+        account='@someone', url=None, headline=None, entities='Acme'):
+    status = status or ((FULL_MEDIA if published else 'Complete caption and ordered OCR of every slide; publication time unavailable')
+                        if 'carousel' in str(kind).lower() else (CAPTION_AND_TIME if published else GRID))
+    return [f'p{n}', published, retrieved, kind, pages, status, headline or f'Headline {n}', f'What post {n} says.', '', entities, 'now',
+            'a paper', 'caption', slides, url or f'https://www.instagram.com/someone/p/post{n}/', account]
 
 
 TODAY = date(2026, 11, 16)
@@ -52,33 +77,50 @@ XLSX = lookalike.XLSX_TYPE
 
 
 class PrepareTest(unittest.TestCase):
-    def test_the_newest_posts_by_published_else_retrieved_with_how_fresh_the_sheet_is(self):
-        rows = [row(1, published=datetime(2026, 11, 14, 9)), row(2, published=datetime(2026, 10, 1)), row(3)]  # row 3: backfill, no Published
+    def test_the_newest_posts_by_published_only_with_how_fresh_the_sheet_is(self):
+        # Published dates events; Retrieved dates captures. A row with no Published date is never ranked.
+        rows = [row(1, published=datetime(2026, 11, 14, 9)), row(2, published=datetime(2026, 10, 1)), row(3)]  # row 3: no Published
         rows += [row(n, published=datetime(2026, 9, 1), kind='Post', pages=None) for n in range(4, 110)]
         with tempfile.TemporaryDirectory() as tmp:
             path, lines = lookalike.prepare('2026-11-23', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
             data = json.loads(path.read_text())
         self.assertEqual(data['source'], 'sheet')
         self.assertEqual(len(data['posts']), lookalike.NEWEST)
-        self.assertEqual([p['post_id'] for p in data['posts'][:3]], ['p3', 'p1', 'p2'], 'Retrieved stands in when Published is blank')
-        self.assertEqual(data['freshness'], {'newest_published': '2026-11-14T09:00:00Z', 'newest_retrieved': '2026-11-16T06:00:00Z',
-                                             'rows_total': 109, 'rows_last_7_days': 2})
+        self.assertEqual([p['post_id'] for p in data['posts'][:3]], ['p1', 'p2', 'p4'], 'ranked by Published only')
+        self.assertNotIn('p3', [p['post_id'] for p in data['posts']], 'Retrieved never stands in for Published')
+        self.assertEqual(data['freshness'], {'clock': 'published', 'newest_published': '2026-11-14T09:00:00Z', 'rows_total': 109,
+                                             'rows_dated': 108, 'rows_last_7_days': 1,
+                                             'capture': {'newest_retrieved': '2026-11-16T06:00:00Z', 'retrieved_last_7_days': 109}})
         self.assertEqual(data['themes'], [{'Theme': 'Robots at work', 'Why it travels': 'People like seeing the robot fail first'}])
         self.assertEqual(data['warnings'], [])
         self.assertIn('sheet, 100 of 109 posts, 1 themes', lines[0])
+        self.assertIn('newest retrieved 2026-11-16T06:00:00Z (capture history)', lines[0])
 
-    def test_the_sheets_newest_carousels_come_with_the_newest_posts_when_the_backfill_crowds_them_out(self):
-        # 16 Nov: the profile-grid backfill filled the newest rows with Posts and Reels, so the newest 100 held no carousel
-        # and no Saturday option (each modelled on a sheet carousel) could pass the 30 Nov or 7 Dec gate.
-        rows = [row(n, kind='Post', pages=None) for n in range(1, 106)]
+    def test_a_fresh_capture_of_old_posts_is_still_a_stale_sheet(self):
+        # Retrieved today, Published a month ago: the capture is new, the news is not.
+        old = [row(1, published=datetime(2026, 10, 14), retrieved=datetime(2026, 11, 16, 6))]
+        fresh = lookalike.freshness(lookalike.parse_sheet(workbook(old))[0], TODAY)
+        self.assertEqual(fresh['capture']['newest_retrieved'], '2026-11-16T06:00:00Z')
+        self.assertTrue(lookalike.stale_warning(fresh, TODAY).startswith("Stale sheet: the Instagram inspo sheet's newest Published row is 2026-10-14"))
+        none = lookalike.freshness(lookalike.parse_sheet(workbook([row(2)]))[0], TODAY)
+        self.assertIn('newest Published row is none', lookalike.stale_warning(none, TODAY))
+
+    def test_the_sheets_newest_carousels_come_with_the_newest_posts_when_other_posts_crowd_them_out(self):
+        # 16 Nov: the newest rows were Posts and Reels, so the newest 100 held no carousel and no Saturday option (each
+        # modelled on a sheet carousel) could pass the 30 Nov or 7 Dec gate. Only a carousel a card flow can be read
+        # from comes with them: never an unverified post, never a carousel whose slides were not captured.
+        rows = [row(n, published=datetime(2026, 11, 15), kind='Post', pages=None) for n in range(1, 106)]
         rows += [row(n, published=datetime(2026, 10, 1), kind='Carousel', pages=6) for n in range(200, 240)]
+        rows += [row(n, published=datetime(2026, 10, 2), kind='Post (image/carousel unverified)', pages=None) for n in range(300, 305)]
+        rows += [row(n, published=datetime(2026, 10, 3), kind='Carousel', pages=4, slides='') for n in range(400, 403)]
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = lookalike.prepare('2026-12-07', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
             data = json.loads(path.read_text())
         posts = data['posts']
         self.assertEqual(len(posts), lookalike.NEWEST + lookalike.NEWEST_CAROUSELS)
-        self.assertFalse(any(lookalike.is_carousel(p) for p in posts[:lookalike.NEWEST]), 'the newest 100 are the backfill')
-        self.assertTrue(all(lookalike.is_carousel(p) for p in posts[lookalike.NEWEST:]))
+        self.assertFalse(any(lookalike.is_carousel(p) for p in posts[:lookalike.NEWEST]), 'the newest 100 are Posts')
+        self.assertTrue(all(lookalike.card_flow_ready(p) for p in posts[lookalike.NEWEST:]))
+        self.assertEqual({p['post_id'][:2] for p in posts[lookalike.NEWEST:]}, {'p2'})
         self.assertEqual(len({p['url'] for p in posts}), len(posts), 'no post twice')
 
     def test_a_stale_sheet_is_a_warning_never_a_quiet_skip(self):
@@ -139,7 +181,7 @@ class CheckTest(unittest.TestCase):
 
     def test_a_pattern_drawn_from_carousels_says_how_the_story_moves_card_to_card(self):
         # Krish, 2026-11-16: "Look at it for the way the narrative goes from card to card."
-        given = {'posts': [{'url': 'https://www.instagram.com/p/post1/', 'type': 'carousel', 'pages': 5},
+        given = {'posts': [{'url': 'https://www.instagram.com/p/post1/', 'type': 'Carousel', 'pages': 5, 'slides': SLIDES},
                            {'url': 'https://www.instagram.com/p/reel1/', 'type': 'reel', 'pages': 1}], 'warnings': []}
         flat = {'patterns': [pattern(n) for n in range(5)]}
         lines = lookalike.check_lookalike(flat, given)
@@ -153,6 +195,38 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(lookalike.is_carousel({'type': 'Sidecar'}))
         self.assertTrue(lookalike.is_carousel({'type': None, 'pages': '6'}))
         self.assertFalse(lookalike.is_carousel({'type': 'reel', 'pages': 'n/a'}))
+
+    def test_an_unverified_post_is_not_a_carousel(self):
+        # 16 Dec: "Post (image/carousel unverified)" counted as a carousel because its type held the word; of the 130 rows
+        # read, 105 counted as carousels and 7 were.
+        self.assertFalse(lookalike.is_carousel({'type': 'Post (image/carousel unverified)'}))
+        self.assertFalse(lookalike.is_carousel({'type': 'Post (image/carousel unverified)', 'pages': 1}))
+        for kind in ('Carousel', 'Carousel (embedded video)', 'Mixed-media carousel', 'carousel'):
+            self.assertTrue(lookalike.is_carousel({'type': kind}), kind)
+        self.assertTrue(lookalike.is_carousel({'type': 'Post', 'pages': 3}), 'more than one page is several cards')
+        self.assertTrue(lookalike.has_slides({'slides': SLIDES}))
+        for notes in ('A reel: its transcript was not captured.',
+                      '[Page 1] Text unavailable here. [Page 2] Text unavailable here.',
+                      'Slide 1: [no text read] Slide 2: [no text read]',
+                      'Slide 1: Only one card'):
+            self.assertFalse(lookalike.has_slides({'slides': notes}), notes)
+
+    def test_a_card_flow_is_asked_for_and_read_only_from_a_real_carousel_with_its_slides(self):
+        unverified = {'url': 'https://www.instagram.com/p/post1/', 'type': 'Post (image/carousel unverified)', 'reliance': 'caption_and_time',
+                      'slides': SLIDES, 'story_id': 'st-a'}
+        bare = {'url': 'https://www.instagram.com/p/post2/', 'type': 'Carousel', 'pages': 5, 'reliance': 'caption_and_time', 'slides': '', 'story_id': 'st-b'}
+        unreviewed = {'url': 'https://www.instagram.com/p/post3/', 'type': 'Carousel', 'pages': 5, 'reliance': 'caption_and_time',
+                      'slides': SLIDES, 'story_id': 'st-c'}
+        real = {'url': 'https://www.instagram.com/p/post4/', 'type': 'Carousel', 'pages': 5, 'reliance': 'full_media', 'slides': SLIDES, 'story_id': 'st-d'}
+        given = {'posts': [unverified, bare, unreviewed, real], 'warnings': []}
+        two = lambda a, b, **kw: [pattern(n, examples=[a['url'], b['url']], **kw) for n in range(5)]  # noqa: E731
+        self.assertEqual(lookalike.check_lookalike({'patterns': two(unverified, bare)}, given), [], 'nothing to read a flow from, none asked')
+        flow = ['A claim that stops the scroll', 'The proof', 'What it means for you']
+        lines = lookalike.check_lookalike({'patterns': two(unverified, unreviewed, card_flow=flow)}, given)
+        self.assertEqual(len(lines), 5)
+        self.assertTrue(all('no carousel among its examples whose slides were captured in full' in x for x in lines), lines)
+        self.assertEqual(len(lookalike.check_lookalike({'patterns': two(unverified, real)}, given)), 5, 'a real carousel asks for its flow')
+        self.assertEqual(lookalike.check_lookalike({'patterns': two(unverified, real, card_flow=flow)}, given), [])
 
     def test_every_warning_is_carried_word_for_word(self):
         given = dict(self.given, warnings=['Stale sheet: the newest row is 2026-11-01.'])
@@ -176,7 +250,7 @@ class CheckTest(unittest.TestCase):
 class TitledSheetTest(unittest.TestCase):
     def test_headings_under_a_title_and_a_note_are_found(self):
         # The live sheet on 16 Nov: Posts headings on row 5, Themes headings on row 9. Read as row 1 it was never read.
-        rows = [row(1, published=datetime(2026, 11, 14, 9)), row(2)]
+        rows = [row(1, published=datetime(2026, 11, 14, 9)), row(2, published=datetime(2026, 11, 15, 9))]
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = lookalike.prepare('2026-11-23', call_bytes=lambda p: (200, workbook(rows, titled=True), XLSX), plans=tmp, today=TODAY)
             data = json.loads(path.read_text())
@@ -202,12 +276,18 @@ class GoodNewsInputTest(unittest.TestCase):
         self.assertIn('never its source', data['_about'])
         self.assertTrue(all('caption' not in line and 'Headline' not in line for line in lines), 'the log carries counts only')
 
-    def test_a_dated_post_comes_before_the_undated_backfill(self):
-        rows = [row(1), row(2, published=datetime(2026, 11, 12, 9)), row(3, published=datetime(2026, 11, 15, 9))]
+    def test_only_dated_posts_that_may_be_relied_on_and_the_backfill_held(self):
+        rows = [row(1, kind='Post', pages=None), row(2, published=datetime(2026, 11, 12, 9)), row(3, published=datetime(2026, 11, 15, 9)),
+                row(4, published=datetime(2026, 11, 15, 10), kind='Post', pages=None,
+                    status='Partial: caption and exact time captured; media text missing.')]
         with tempfile.TemporaryDirectory() as tmp:
-            path, _ = lookalike.goodnews_input('2026-11-16', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
+            path, lines = lookalike.goodnews_input('2026-11-16', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
             data = json.loads(path.read_text())
-        self.assertEqual([p['post_id'] for p in data['posts']], ['p3', 'p2', 'p1'])
+        self.assertEqual([p['post_id'] for p in data['posts']], ['p3', 'p2'])
+        self.assertEqual(data['held'], {'count': 2, 'by_account': {'someone': 2}})
+        self.assertIn('2 held (partial captures)', lines[0])
+        self.assertEqual(set(data['posts'][0]['analysis']), {'summary', 'evidence'}, 'the workbook\'s reading, apart from the caption')
+        self.assertNotIn('summary', data['posts'][0])
 
     def test_a_sheet_it_cannot_read_is_said_and_the_run_goes_on(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -220,6 +300,172 @@ class GoodNewsInputTest(unittest.TestCase):
     def test_the_input_is_never_committed(self):
         ignored = (ROOT / '.gitignore').read_text()
         self.assertIn('docs/plans/*-week/goodnews-input.json', ignored)
+
+
+def shortcode_at(when_utc):
+    """An invented shortcode whose media id carries this time (Instagram's id: milliseconds since its epoch, shifted 23)."""
+    n = (int(when_utc.replace(tzinfo=timezone.utc).timestamp() * 1000) - lookalike.INSTAGRAM_EPOCH_MS) << 23
+    out = ''
+    while n:
+        n, r = divmod(n, 64)
+        out = lookalike.SHORTCODE_ALPHABET[r] + out
+    return out
+
+
+class RelianceTest(unittest.TestCase):
+    """Capture status gates what can be relied on: a partial capture is never a pattern's example, a card flow, a
+    good-news pick or a meme, and is listed apart as held, with a count."""
+
+    def test_capture_status_maps_to_a_reliance(self):
+        at = '2026-11-14T09:00:00Z'
+        self.assertEqual(lookalike.reliance_of(FULL_MEDIA, at, 'Carousel'), 'full_media')
+        self.assertEqual(lookalike.reliance_of(FULL_MEDIA, None, 'Carousel'), 'caption_only', 'no exact time')
+        self.assertEqual(lookalike.reliance_of(CAPTION_AND_TIME, at, 'Post (image/carousel unverified)'), 'caption_and_time')
+        self.assertEqual(lookalike.reliance_of('Complete caption and exact time; slide OCR unreviewed', at, 'Carousel'),
+                         'caption_and_time', 'unreviewed slide text is not the media in full')
+        self.assertEqual(lookalike.reliance_of(GRID, None, 'Post'), 'partial')
+        self.assertEqual(lookalike.reliance_of('Six pages read by OCR; caption truncated', at, 'Carousel'), 'partial')
+        self.assertEqual(lookalike.reliance_of('Exact publication timestamp unavailable. Partial: only the link was captured.', None, 'Carousel'), 'partial')
+        self.assertEqual(lookalike.reliance_of('', at, 'Post'), 'partial')
+
+    def test_partial_rows_are_held_apart_and_never_in_the_newest_set(self):
+        rows = [row(n, published=datetime(2026, 11, 15, 9), kind='Post', pages=None, status=GRID) for n in range(1, 6)]
+        rows += [row(n, published=datetime(2026, 11, 14, 9), kind='Post', pages=None) for n in range(10, 13)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path, lines = lookalike.prepare('2026-11-23', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
+            data = json.loads(path.read_text())
+        self.assertEqual([p['post_id'] for p in data['posts']], ['p10', 'p11', 'p12'])
+        self.assertFalse([p for p in data['posts'] if p['reliance'] == 'partial'])
+        self.assertEqual(data['held']['count'], 5)
+        self.assertEqual(data['held']['by_account'], {'someone': 5})
+        self.assertEqual(len(data['held']['newest']), 5)
+        self.assertNotIn('caption', data['held']['newest'][0], 'held rows are listed by where they are, never their words')
+        self.assertTrue(any('held (partial captures): 5' in line for line in lines))
+
+
+class TwoClocksTest(unittest.TestCase):
+    def test_an_undated_post_gets_an_estimate_from_its_shortcode_kept_apart_from_published(self):
+        at = datetime(2026, 11, 12, 8, 30, 15)
+        code = shortcode_at(at)
+        self.assertEqual(lookalike.published_estimate(f'https://www.instagram.com/someone/p/{code}/'), '2026-11-12T08:30:15Z')
+        rows = [row(1, url=f'https://www.instagram.com/someone/p/{code}/', kind='Post', pages=None, status=GRID),
+                row(2, published=datetime(2026, 11, 14, 9), kind='Post', pages=None)]
+        posts = {p['post_id']: p for p in lookalike.parse_sheet(workbook(rows))[0]}
+        self.assertIsNone(posts['p1']['published'], 'an estimate is never written into Published')
+        self.assertEqual(posts['p1']['published_estimated'], '2026-11-12T08:30:15Z')
+        self.assertIsNone(posts['p2']['published_estimated'], 'a dated row needs no estimate')
+        self.assertEqual([p['post_id'] for p in lookalike.newest_first(posts.values())], ['p2'], 'an estimate never ranks a row')
+        self.assertEqual(lookalike.freshness(list(posts.values()), TODAY)['newest_published'], '2026-11-14T09:00:00Z')
+
+
+class InsightsTest(unittest.TestCase):
+    def test_insights_join_under_analysis_and_the_caption_stays_verbatim(self):
+        rows = [row(1, published=datetime(2026, 11, 14, 9), kind='Reel', pages=0), row(2, published=datetime(2026, 11, 13, 9), kind='Post', pages=None)]
+        insights = [
+            # Joined by its Posts row (the sheet row: headings on row 1, so the first post is row 2).
+            ['https://www.instagram.com/someone/reel/post1/', '@someone', None, None, 'H', 'Video tools', 'Release or announcement',
+             'Acme', 'Now', "The maker's own post", 'Reel', 'Visual/audio review pending', 2],
+            # A Posts row that points elsewhere falls back to the URL.
+            ['https://www.instagram.com/someone/p/post2/', 'someone', None, None, 'H', 'Jobs', 'Future claim or prediction',
+             'Acme', 'Unavailable; not inferred.', 'A survey', 'Post', 'See capture status in Posts', 99],
+            ['https://www.instagram.com/someone/p/nowhere/', 'someone', None, None, 'H', 'x', 'y', 'z', 'w', 'v', 'Post', 'r', 500],
+        ]
+        rows[0][14] = 'https://www.instagram.com/someone/reel/post1/'
+        book = lookalike.parse_book(workbook(rows, insights=insights))
+        self.assertEqual(book['insights'], {'rows': 3, 'joined': 2, 'by_row': 1, 'by_url': 1, 'unmatched': 1})
+        posts = {p['post_id']: p for p in book['posts']}
+        a = posts['p1']['analysis']
+        self.assertEqual((a['claim_kind'], a['topic_tags'], a['evidence_cue'], a['review_state']),
+                         ('Release or announcement', 'Video tools', "The maker's own post", 'Visual/audio review pending'))
+        self.assertEqual(a['summary'], 'What post 1 says.')
+        self.assertTrue(a['insights_row'])
+        self.assertEqual(posts['p1']['caption'], 'caption', 'the caption stays verbatim, apart from the reading')
+        self.assertNotIn('summary', posts['p1'])
+        self.assertFalse(posts['p1']['audio_reviewed'], 'a pending review is not a reviewed sound')
+        self.assertEqual(posts['p2']['analysis']['claim_kind'], 'Future claim or prediction')
+        self.assertEqual(posts['p2']['analysis']['horizon'], 'now', "the Posts tab's horizon; 'Unavailable' is no reading")
+
+
+class StoryTest(unittest.TestCase):
+    """Repeated coverage of one story is not corroboration (Ruling, Krish, 2026-12-17)."""
+
+    def test_posts_about_one_event_are_one_story(self):
+        a = row(1, published=datetime(2026, 11, 12, 9), kind='Post', pages=None, account='evolving.ai', entities='Nvidia; Jensen Huang',
+                headline='Jensen Huang resigns as Nvidia chief executive after board vote', url='https://www.instagram.com/evolving.ai/p/a1/')
+        b = row(2, published=datetime(2026, 11, 13, 9), kind='Post', pages=None, account='therundownai', entities='Nvidia; Jensen Huang',
+                headline='Nvidia board vote ends Jensen Huang era as he resigns', url='https://www.instagram.com/therundownai/p/b1/')
+        c = row(3, published=datetime(2026, 11, 13, 20), kind='Post', pages=None, account='@getintoai', entities='Nvidia; Jensen Huang',
+                headline='Jensen Huang returns as Nvidia boss', url='https://www.instagram.com/getintoai/p/c1/')
+        d = row(4, published=datetime(2026, 11, 28, 9), kind='Post', pages=None, account='power.ai', entities='Nvidia; Jensen Huang',
+                headline='Jensen Huang talks nuclear reactors at a summit', url='https://www.instagram.com/power.ai/p/d1/')
+        e = row(5, published=datetime(2026, 11, 12, 10), kind='Post', pages=None, account='evolving.ai', entities='Suno',
+                headline='Suno signs a licensing deal with a label', url='https://www.instagram.com/evolving.ai/p/e1/')
+        posts = {p['post_id']: p for p in lookalike.parse_sheet(workbook([a, b, c, d, e]))[0]}
+        self.assertEqual(posts['p1']['story_id'], posts['p2']['story_id'], 'shared names and words within two days')
+        self.assertEqual(posts['p1']['story_id'], posts['p3']['story_id'], 'the same two names within a day')
+        self.assertNotEqual(posts['p1']['story_id'], posts['p4']['story_id'], 'two weeks later is another story')
+        self.assertNotEqual(posts['p1']['story_id'], posts['p5']['story_id'])
+        self.assertEqual(posts['p1']['accounts_in_story'], 3)
+        self.assertEqual(posts['p1']['story_key'], 'huang+jensen+nvidia/2026-11-12')
+        again = {p['post_id']: p['story_id'] for p in lookalike.parse_sheet(workbook([e, d, c, b, a]))[0]}
+        self.assertEqual(again, {k: v['story_id'] for k, v in posts.items()}, 'pure: the same posts give the same stories')
+
+    def test_a_pattern_from_one_story_or_counting_accounts_is_refused(self):
+        posts = [{'url': f'https://www.instagram.com/p/s{n}/', 'story_id': 'st-one' if n < 3 else f'st-{n}'} for n in range(5)]
+        given = {'posts': posts, 'warnings': []}
+        one = {'patterns': [pattern(n, examples=[posts[0]['url'], posts[1]['url'], posts[2]['url']]) for n in range(5)]}
+        lines = lookalike.check_lookalike(one, given)
+        self.assertEqual(len(lines), 5)
+        self.assertTrue(all('all one story (st-one)' in x for x in lines), lines)
+        apart = {'patterns': [pattern(n, examples=[posts[0]['url'], posts[3]['url']]) for n in range(5)]}
+        self.assertEqual(lookalike.check_lookalike(apart, given), [])
+        for why in ('Five accounts posted it within a day, so it is real.', 'It travels across 3 pages at once.',
+                    'Several outlets confirm it.', 'Every account ran it.'):
+            counted = {'patterns': [pattern(0, examples=[posts[0]['url'], posts[3]['url']], why_it_travels=why)]
+                       + [pattern(n, examples=[posts[0]['url'], posts[3]['url']]) for n in range(1, 5)]}
+            got = lookalike.check_lookalike(counted, given)
+            self.assertEqual(len(got), 1, (why, got))
+            self.assertIn('counts accounts as corroboration', got[0])
+
+
+class ThemesAndSourcesTest(unittest.TestCase):
+    def test_theme_urls_are_kept_whole_as_a_list_with_the_caveat_and_checked_against_posts(self):
+        rows = [row(n, published=datetime(2026, 11, 14, 9), kind='Post', pages=None) for n in range(1, 41)]
+        urls = [f'https://www.instagram.com/someone/p/post{n}/' for n in range(1, 41)] + ['https://www.instagram.com/someone/p/gone/']
+        theme_rows = [['Robots at work', 'People like seeing the robot fail first', '\n'.join(urls), 'Most of it is one lab\'s own demos.']]
+        book = lookalike.parse_book(workbook(rows, theme_rows=theme_rows))
+        self.assertGreater(len('\n'.join(urls)), 600, 'the old cut fell at 600 characters')
+        theme = book['themes'][0]
+        self.assertEqual(theme['urls'], urls)
+        self.assertEqual(theme['Evidence caveat'], "Most of it is one lab's own demos.")
+        self.assertEqual(book['theme_urls'], {'listed': 41, 'distinct': 41, 'in_posts': 40,
+                                              'not_in_posts': ['https://www.instagram.com/someone/p/gone/']})
+
+    def test_sources_overdue_for_verification_are_said_and_accounts_lose_their_at(self):
+        sources = [['@evolving.ai', 'https://www.instagram.com/evolving.ai/', 'AI news', '48 hours', None, 'enumerated', datetime(2026, 11, 10, 9)],
+                   ['openai', 'https://www.instagram.com/openai/', 'Primary lab', '7 days', None, 'enumerated', datetime(2026, 11, 14, 9)],
+                   ['syntaix.ai', 'https://www.instagram.com/syntaix.ai/', 'Commentary', '7 days', None, 'enumerated', None]]
+        rows = [row(1, published=datetime(2026, 11, 14, 9), kind='Post', pages=None, account='@evolving.ai',
+                    url='https://www.instagram.com/evolving.ai/p/one/'),
+                row(2, published=datetime(2026, 11, 14, 9), kind='Post', pages=None, account='openai',
+                    url='https://www.instagram.com/evolving.ai/p/two/'),
+                row(3, published=datetime(2026, 11, 14, 9), kind='Post', pages=None, account='goodgoodgoodco',
+                    url='https://www.instagram.com/goodgoodgoodco/p/three/')]
+        book = lookalike.parse_book(workbook(rows, sources=sources), today=TODAY)
+        by = {s['account']: s for s in book['sources']}
+        self.assertEqual(set(by), {'evolving.ai', 'openai', 'syntaix.ai'})
+        self.assertEqual((by['evolving.ai']['overdue'], by['openai']['overdue'], by['syntaix.ai']['overdue']), (True, False, True))
+        self.assertEqual(by['openai']['role'], 'producer')
+        lines = lookalike.source_warnings(book['sources'], book['posts'])
+        self.assertIn('Source overdue: evolving.ai was last verified 2026-11-10, past its 48-hour review cadence.', lines)
+        self.assertIn('Source overdue: syntaix.ai was last verified never, past its 168-hour review cadence.', lines)
+        self.assertIn('Source missing: goodgoodgoodco has posts in the sheet and no row in its Sources tab.', lines)
+        posts = {p['post_id']: p for p in book['posts']}
+        self.assertEqual(posts['p1']['account'], 'evolving.ai')
+        self.assertEqual((posts['p1']['account_role'], posts['p2']['account_role'], posts['p3']['account_role']),
+                         ('aggregator', 'producer', 'constructive_news'))
+        self.assertEqual((posts['p1']['collaboration'], posts['p2']['collaboration']), (False, True),
+                         "a post on another account's URL is a collaboration")
 
 
 if __name__ == '__main__':

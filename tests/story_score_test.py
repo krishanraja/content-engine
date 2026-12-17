@@ -293,6 +293,15 @@ class Deterministic(unittest.TestCase):
         self.assertEqual(ss.primary_sources(story(url='https://www.msn.com/suno')), 0, 'msn is never Suno')
         self.assertEqual(ss.primary_sources(story(first_reported='not a url')), 0)
 
+    def test_an_instagram_post_is_where_a_story_was_found_never_its_source(self):
+        # Ruling (Krish, 2026-12-17): every public claim needs its own named public producer. A post in his inspo sheet
+        # can be `found`, never the source, whoever posted it (an aggregator's retelling or a lab's own account).
+        story = lambda **kw: ss.blind_view(hero(A, 'OpenAI ships a model', 'OpenAI shipped a model.', url=kw.pop('url'), **kw))  # noqa: E731
+        for post in ('https://www.instagram.com/someaccount/p/AbCdEfGhIjK/', 'https://instagram.com/openai/reel/abc/'):
+            self.assertTrue(ss.never_primary(post), post)
+            self.assertEqual(ss.primary_sources(story(url=post, first_reported=post)), 0, post)
+            self.assertEqual(ss.primary_sources(story(url=post, sources=[{'url': post, 'kind': 'original'}])), 0, post)
+
     def test_fit_reads_the_bucket_in_the_sentence_that_carries_the_fact(self):
         # Rewritten by design: the named entities of the focus sectors no longer earn fit; the sentence's bucket does.
         fit = lambda hook, fact: ss.fit_axis(ss.blind_view(hero(A, hook, fact, story=fact, so_what=hook)), True)  # noqa: E731

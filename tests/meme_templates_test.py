@@ -51,14 +51,30 @@ class RedditTest(unittest.TestCase):
 
 class SheetAndCardsTest(unittest.TestCase):
     def test_sheet_videos_with_a_meme_signal_and_recent(self):
-        posts = [{'url': 'https://www.instagram.com/reel/AAA/', 'type': 'Video', 'headline': 'POV: your agent clicks everything', 'account': '@funnyai', 'published': '2026-11-25'},
-                 {'url': 'https://www.instagram.com/p/BBB/', 'type': 'Sidecar', 'headline': 'Funny carousel', 'published': '2026-11-25'},
-                 {'url': 'https://www.instagram.com/reel/CCC/', 'type': 'Video', 'headline': 'A serious keynote', 'published': '2026-11-25'},
-                 {'url': 'https://www.instagram.com/reel/DDD/', 'type': 'Video', 'headline': 'Old meme', 'published': '2026-09-01'}]
+        heard = {'audio_reviewed': True, 'reliance': 'caption_and_time'}
+        posts = [{'url': 'https://www.instagram.com/reel/AAA/', 'type': 'Video', 'headline': 'POV: your agent clicks everything', 'account': '@funnyai', 'published': '2026-11-25', **heard},
+                 {'url': 'https://www.instagram.com/p/BBB/', 'type': 'Sidecar', 'headline': 'Funny carousel', 'published': '2026-11-25', **heard},
+                 {'url': 'https://www.instagram.com/reel/CCC/', 'type': 'Video', 'headline': 'A serious keynote', 'published': '2026-11-25', **heard},
+                 {'url': 'https://www.instagram.com/reel/DDD/', 'type': 'Video', 'headline': 'Old meme', 'published': '2026-09-01', **heard}]
         got = mt.sheet_candidates(posts, date(2026, 11, 29))
         self.assertEqual([c['clip']['page'] for c in got], ['https://www.instagram.com/reel/AAA/'])
         self.assertEqual(got[0]['found']['place'], 'sheet')
         self.assertEqual(got[0]['credit'], '@funnyai on Instagram')
+        self.assertEqual(mt.sheet_candidates([dict(posts[0], account='funnyai')], date(2026, 11, 29))[0]['credit'], '@funnyai on Instagram',
+                         'the sheet spells an account without its @')
+
+    def test_a_reel_whose_audio_is_unreviewed_or_whose_capture_is_partial_is_never_offered(self):
+        # A meme is its sound as much as its picture: 1,179 of the sheet's 1,197 Insights rows said visual and audio
+        # review was pending on 17 Dec, and a partial capture is held apart (lookalike.py).
+        reel = {'url': 'https://www.instagram.com/reel/EEE/', 'type': 'Reel', 'headline': 'POV: the agent books the wrong flight',
+                'published': '2026-11-25', 'reliance': 'caption_and_time', 'analysis': {'summary': 'A funny skit.'}}
+        self.assertEqual(mt.sheet_candidates([dict(reel, audio_reviewed=False)], date(2026, 11, 29)), [])
+        self.assertEqual(mt.sheet_candidates([reel], date(2026, 11, 29)), [], 'unknown is not reviewed')
+        self.assertEqual(mt.sheet_candidates([dict(reel, audio_reviewed=True, reliance='partial')], date(2026, 11, 29)), [])
+        got = mt.sheet_candidates([dict(reel, audio_reviewed=True)], date(2026, 11, 29))
+        self.assertEqual(got[0]['what_happens'], 'A funny skit.', 'the workbook\'s summary is read from analysis')
+        old = dict(reel, audio_reviewed=True, published=None, retrieved='2026-11-28')
+        self.assertEqual(mt.sheet_candidates([old], date(2026, 11, 29))[0]['date'], None, 'Retrieved never dates a clip')
 
     def test_his_video_cards_that_ask_for_a_meme(self):
         src = {'inspiration': {'liked': [{'id': 'c1', 'kind': 'video', 'platform': 'instagram', 'link': 'https://www.instagram.com/reel/EEE/',
