@@ -5,6 +5,14 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-17
+
+- reconciled at `805f3ed`: NOW.md re-stamped (as_of 2026-12-17); no non-steward commit since `805f3ed` and no closeout note to fold. The NOW.md audit flagged `where_too_many` (9 bullets in "Where it is right now", limit 8), so the two bullets on the switched-off makeyourmindup builds from PR #1128 (the Brain Food Save link and the bio route) became one bullet; nothing in them was changed or dropped from the record.
+- rolled from NOW.md, verbatim (merged into the switched-off builds bullet):
+  the Brain Food Save link is built and tested behind a switch that is off (makeyourmindup Build 4 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/weekly-edition.json save_links holds it off with approved_by null; while off, edition.py check refuses any draft carrying a save_url, so the edition is exactly as it was. Once Krish approves the format change and on is set with his words, gather gives each live piece (piece:<piece_id>) and each news candidate (story:<the first daily edition that ran it>/<its hub id>) a save_url, check requires one on every piece and news item and holds it to https://www.makeyourmindup.ai/?save=<id>&from=bf&src=edition-<Saturday>, and the preview shows a "Save" link beside each. (2026-12-09)
+- rolled from NOW.md, verbatim (merged into the switched-off builds bullet):
+  the bio route to the week's question card is built and tested behind a switch that is off (makeyourmindup Build 5 of the plan approved on 8 Dec 2026), merged to main in PR #1128 and not live. config/subscribe-links.json bio_route holds each bio link, https://www.makeyourmindup.ai/q?from=<ig|yt|fb|tt|li>, and X's with no from, with on false and approved_by null; Threads gets none. While off nothing reads it and every bio stays as it is. tests/subscribe_links_test.py holds the links to the cover's social from set and to counted_route's from where both name a channel. (2026-12-09)
+
 ## 2026-12-12
 
 - reconciled at `aa2e1d6`: NOW.md re-stamped from `cc6e5df` (3 non-steward commits: the canon block in AGENTS.md synced to v2026.12.10.9, PR #1138, which the steward never edits; and the archive of the deleted branch steward/2026-12-10, #1139, a merge that changed no file against main). No closeout note was left to fold and the NOW.md audit passed with no finding. "Where it is right now" carried the CTRL Codex lane bullet twice, word for word; the second copy is removed. No other document's subject changed, so no stamp was bumped.
