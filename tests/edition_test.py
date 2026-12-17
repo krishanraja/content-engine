@@ -761,6 +761,10 @@ class TheFridayRun(unittest.TestCase):
         self.assertRegex(WORKFLOW, r"if: steps\.guard\.outputs\.go == 'true'\n\s+uses: anthropics/claude-code-action")
         self.assertRegex(WORKFLOW, r'permissions:\n  contents: read\n  id-token: write\n')
         self.assertIn('.agents/skills/weekly-edition/SKILL.md', WORKFLOW)
+        # The schedule's actor is github-actions[bot] after an auto-merge: without this the action refuses every
+        # Friday run (failures.json, edition-run-refused-as-bot). That one bot, never '*'.
+        self.assertRegex(WORKFLOW, r"uses: anthropics/claude-code-action@v1\n(?:.*\n){0,10}?\s+allowed_bots: 'github-actions'\n")
+        self.assertNotIn("allowed_bots: '*'", WORKFLOW)
         # A scheduled job that runs Claude builds, publishes or bumps no board (tests/no-claude-routines.test.ts), and
         # never pushes or merges.
         steps = '\n'.join(line for line in WORKFLOW.splitlines() if not line.lstrip().startswith('#'))
