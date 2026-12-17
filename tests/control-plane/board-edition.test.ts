@@ -269,6 +269,10 @@ describe('the board refuses a press bound to anything but the edition as it stan
     expect(news.status).toBe(200)
     expect(news.out.radar.map((m: Body) => [m.id, m.subsector, m.tier, m.primary])).toEqual([['radar-1', 'big_tech', 1, true], ['radar-2', 'big_tech', 2, true]])
     expect(news.out.steer).toMatchObject({ keep: [], leave_out: ['radar-2'], revision: 4 })
+    // His steer's press is the engine's, filled by Control Centre and held by the contract (steerBody).
+    expect(news.out.steer_press).toMatchObject({ kind: 'press', collection: 'picks', id: 'edition-steer', revision: 4, stamp: ['at'],
+      body: { kind: 'edition_steer', day: 'sat', edition_date: SATURDAY, keep: [], leave_out: ['radar-2'] } })
+    expect(validBody('picks', news.out.steer_press.id, { ...news.out.steer_press.body, at: '2026-11-12T09:00:00Z' })).toBe(true)
     const p = news.out.preview
     expect(p.candidates.map((c: Body) => [c.id, c.topic, c.bucket])).toEqual([['radar-1', 'Big tech moves', 'investors']])
     expect([p.left_out.krish, p.left_by_krish.map((x: Body) => x.id), p.moves.tier_1, p.fill.ids]).toEqual([1, ['radar-2'], ['radar-1'], ['radar-1']])

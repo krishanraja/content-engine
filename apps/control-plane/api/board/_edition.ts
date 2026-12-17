@@ -330,6 +330,18 @@ export const STEER_KIND: string = edition.news.steer.kind
 export const STEER_MAX: number = edition.news.steer.max_ids
 export interface EditionSteer { keep: string[]; leave_out: string[]; at: string | null; revision: number }
 
+/** His steer's press, as the engine builds every press the board sends (view contract 1.1.0 PressAction): the picks
+ *  document, its revision and its body, which Control Centre fills with his two lists and the time, and never builds a
+ *  path of its own (control-center check-one-gate, one-press). */
+export function steerPress(week: string, steer: EditionSteer) {
+  return {
+    kind: 'press' as const, label: 'Save your steer', collection: 'picks' as const, id: STEER_DOC, revision: steer.revision,
+    body: { kind: STEER_KIND, day: EDITION_DAY, edition_date: editionDate(week), keep: steer.keep, leave_out: steer.leave_out },
+    stamp: ['at'], max: STEER_MAX,
+    done: 'Saved. The Friday run drafts Brain Food with your steer: what you keep goes in first, what you leave out stays out.',
+  }
+}
+
 /** His steer as the picks document stands (his login only), or an empty one. An id on both lists is left out. */
 export async function readEditionSteer(db: SupabaseClient, week: string): Promise<EditionSteer> {
   const { data, error } = await db.from('board_documents').select('doc_id,body,updated_by,revision')
