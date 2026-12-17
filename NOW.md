@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- Audience evidence describes the first week in plain language so the morning email accepts the same line as Home and the widget. (2026-12-17)
 - The weekly gather and Control Centre read first-week GA4 sessions from exact published article URLs, separately from tagged sign-ups. Comparable series results can adjust close choices. Forecasts require a measurable outcome, deadline, independent source and disproof. (2026-12-17)
 - Re-read Brain Food's news route live after #1156: no status page and no unjudged move reach the fill (137 moves, 13 top), but an English Oracle page whose feed gave it a French title still passed the hub's English check, which wants three foreign words. A move is now English only when its title carries no foreign word without an English one (lib/radar.ts moveInEnglish); over the week's 137 live moves it drops that one title and no other. (2026-12-17)
 - Checked Brain Food live after #1152 merged: the news route served 150 moves for the week of 14 Dec, but the fill carried a French-language Oracle page, ChatGPT status notices counted as top moves, and a Google Ads tip. Brain Food now takes a move only in English, from no status page, and confirmed by the radar's judge, and lifts only tier 1 moves inside their bucket (config/weekly-edition.json news.radar). The hub's lane checks English too. (2026-12-17)
@@ -54,7 +55,7 @@ Older lines: `docs/history/2026-12-17-NOW-moved-3.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-17): Check the next measured edition against its exact tagged links and article URLs.
+- Next (2026-12-17): Check the next measured edition for attributable sign-ups.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-14): 7 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-14.md.
