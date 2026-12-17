@@ -4815,6 +4815,26 @@
           "how": "ve status and ve file hold a cut the repeat gate stopped, and from 8 Dec 2026 one with no passing receipt"
         }
       ]
+    },
+    {
+      "id": "inspo-unverified-post-read-as-carousel",
+      "on": "2026-12-17",
+      "krish": "Not raised in his words: found by the read-only mapping of the Instagram inspo workbook for the plan he approved on 17 Dec 2026. Ruling (Krish, 2026-12-17): the AI Circle chat may steer content angles but is never quoted, named or cited; every public claim needs its own named public producer.",
+      "what": "The Sunday ideas run's lookalike step counted any Instagram inspo post whose type held the word carousel as a carousel, so \"Post (image/carousel unverified)\" rows were read as carousels: of the 130 rows it selected, 105 counted as carousels and 7 were.",
+      "symptom": "Lookalike patterns, the Saturday good-news inputs and the card flows they ask for were drawn from posts that were single images or whose slides were never captured, so a carousel option was modelled on cards that did not exist.",
+      "cause": "is_carousel in scripts/post-pack/lookalike.py matched the substring carousel anywhere in the type, and nothing checked that the slides had been captured before a card flow was read from the post.",
+      "status": "guarded",
+      "mode": "inspo-type-substring-read-as-format",
+      "guard_level": "gate",
+      "surface": "scripts/post-pack/lookalike.py prepare and check (the Sunday ideas run), board_feed.saturday_inputs and the good-news picks",
+      "guards": [
+        {
+          "file": "scripts/post-pack/lookalike.py",
+          "contains": "kind.startswith(('carousel', 'mixed-media carousel', 'sidecar')) or pages > 1",
+          "how": "A carousel is a post whose type starts with Carousel, Mixed-media carousel or Sidecar, or that has more than one page; a card flow is read only from one whose slides were captured in full (card_flow_ready), and check refuses a card flow drawn from anything else",
+          "test": "python3 tests/lookalike_test.py"
+        }
+      ]
     }
   ]
 }
