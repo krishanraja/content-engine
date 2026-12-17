@@ -116,6 +116,9 @@ SHORTCODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345
 INSTAGRAM_EPOCH_MS = 1314220021721
 SHORTCODE = re.compile(r'instagram\.com/(?:([A-Za-z0-9._]+)/)?(?:p|reel|reels|tv)/([A-Za-z0-9_-]+)', re.I)
 
+STORY_SAGA_DAYS = 21  # the longest one saga may run, first post to last
+STORY_SAGA_GAP_DAYS = 7  # a saga's next chunk must start within this many days of the last one ending
+STORY_SPAN_DAYS = 4  # the longest a story may run from its first post to its last
 STORY_DAYS = 2
 
 
@@ -352,6 +355,15 @@ def story_groups(posts):
     order = sorted(range(len(posts)), key=lambda i: at[i])
     stamps = [datetime.fromisoformat(at[i].replace('Z', '+00:00')) if at[i] else None for i in order]
     window = timedelta(days=STORY_DAYS)
+    # A story may not chain past STORY_SPAN_DAYS from its first post to its last: without the cap one bridging post
+    # (a visit, a quote) links two different events days apart into one story.
+    span = timedelta(days=STORY_SPAN_DAYS)
+    first = {order[a]: stamps[a] for a in range(len(order))}
+    last = dict(first)
+    names = {i: Counter(ents[i]) for i in range(len(posts))}
+
+    def lead(counts):
+        return {w for w, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:2]}
     for a, i in enumerate(order):
         if stamps[a] is None:
             continue
@@ -365,7 +377,46 @@ def story_groups(posts):
             small = min(len(words[i]), len(words[j])) or 1
             close = stamps[b] - stamps[a] <= timedelta(days=1) and len(rare[i] & rare[j]) >= 2
             if close or len(shared) >= 2 or (shared and len(shared) / small >= 0.5):
-                parent[find(i)] = find(j)
+                ri, rj = find(i), find(j)
+                if ri == rj:
+                    continue
+                lo, hi = min(first[ri], first[rj]), max(last[ri], last[rj])
+                if hi - lo > span:
+                    continue
+                # Each side must name what the other is mostly about, so a post that mentions two events (a visit,
+                # a quote) cannot bridge them into one story.
+                if not (set(names[ri]) & lead(names[rj])) or not (set(names[rj]) & lead(names[ri])):
+                    continue
+                parent[ri] = rj
+                first[rj], last[rj] = lo, hi
+                names[rj] = names[rj] + names[ri]
+    groups = {}
+    for i in range(len(posts)):
+        groups.setdefault(find(i), []).append(i)
+
+    def top_of(members):
+        counts = Counter(w for i in members for w in ents[i])
+        return tuple(sorted(sorted(counts, key=lambda w: (-counts[w], w))[:3]))
+
+    # A long saga outruns the span cap in chunks. Chunks with the same three most named words, each starting within
+    # STORY_SAGA_GAP_DAYS of the previous chunk's last post, are one story again: one event told for a fortnight is
+    # still one event, while a bridge to another event (other names) stays out.
+    chunks = sorted((g for g in groups.values() if any(at[i] for i in g)), key=lambda g: min(at[i] for i in g if at[i]))
+    gap = timedelta(days=STORY_SAGA_GAP_DAYS)
+    saga_span = timedelta(days=STORY_SAGA_DAYS)
+    open_saga = {}
+    for g in chunks:
+        dated = sorted(at[i] for i in g if at[i])
+        start, end = (datetime.fromisoformat(d.replace('Z', '+00:00')) for d in (dated[0], dated[-1]))
+        top = top_of(g)
+        if len(top) < 2:  # one name alone ('claude') is a topic, never a saga
+            continue
+        prev = open_saga.get(top)
+        if prev is not None and start - prev[1] <= gap and max(prev[1], end) - prev[2] <= saga_span:
+            parent[find(g[0])] = find(prev[0])
+            open_saga[top] = (prev[0], max(prev[1], end), prev[2])
+        else:
+            open_saga[top] = (g[0], end, start)
     groups = {}
     for i in range(len(posts)):
         groups.setdefault(find(i), []).append(i)
@@ -1215,6 +1266,11 @@ def main(argv=None):
         problems = check(args.week)
     except (LookalikeError, ValueError) as error:
         print(f'lookalike {args.cmd}: {error}', file=sys.stderr)
+        return 1
+    except Exception as error:  # the weekly write's engine errors (no key, unreachable) are one line, never a traceback
+        if args.cmd != 'weekly':
+            raise
+        print(f'lookalike weekly: {type(error).__name__}: {error}', file=sys.stderr)
         return 1
     print('lookalike check: ' + ('NOT READY:\n  ' + '\n  '.join(problems) if problems else 'every pattern is drawn from posts in the input, with its aim and what to search for'))
     return 1 if problems else 0

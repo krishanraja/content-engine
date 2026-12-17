@@ -6,7 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 
@@ -409,6 +409,32 @@ class StoryTest(unittest.TestCase):
         self.assertEqual(posts['p1']['story_key'], 'huang+jensen+nvidia/2026-11-12')
         again = {p['post_id']: p['story_id'] for p in lookalike.parse_sheet(workbook([e, d, c, b, a]))[0]}
         self.assertEqual(again, {k: v['story_id'] for k, v in posts.items()}, 'pure: the same posts give the same stories')
+
+    def test_a_bridging_post_cannot_chain_two_events_into_one_story(self):
+        # Each neighbour shares names and words with the next, under two days apart, but the middle posts are mostly
+        # about someone else: a post that mentions two events never joins them.
+        a = row(1, published=datetime(2026, 11, 19, 9), kind='Post', pages=None, account='evolving.ai', entities='Nvidia; Jensen Huang',
+                headline='Jensen Huang returns to Nvidia boardroom', url='https://www.instagram.com/evolving.ai/p/ch1/')
+        b = row(2, published=datetime(2026, 11, 21, 7), kind='Post', pages=None, account='therundownai', entities='Nvidia; Elon Musk',
+                headline='Elon Musk tours Nvidia boardroom studio returns', url='https://www.instagram.com/therundownai/p/ch2/')
+        c = row(3, published=datetime(2026, 11, 23, 5), kind='Post', pages=None, account='getintoai', entities='Elon Musk; Grok',
+                headline='Elon Musk tours studio launching Grok', url='https://www.instagram.com/getintoai/p/ch3/')
+        d = row(4, published=datetime(2026, 11, 25, 3), kind='Post', pages=None, account='power.ai', entities='Grok',
+                headline='Grok studio launching film tools', url='https://www.instagram.com/power.ai/p/ch4/')
+        posts = {p['post_id']: p for p in lookalike.parse_sheet(workbook([a, b, c, d]))[0]}
+        self.assertNotEqual(posts['p1']['story_id'], posts['p2']['story_id'], 'the visit is about Musk, not the Nvidia event')
+        self.assertNotEqual(posts['p1']['story_id'], posts['p4']['story_id'])
+
+    def test_a_saga_with_the_same_names_stays_one_story_up_to_its_limit(self):
+        rows = [row(n, published=datetime(2026, 11, 1, 9) + timedelta(days=2 * (n - 1)), kind='Post', pages=None,
+                    account=('evolving.ai', 'therundownai')[n % 2], entities='Nvidia; Jensen Huang',
+                    headline=f'Jensen Huang and the Nvidia board, day {2 * n} of the standoff', url=f'https://www.instagram.com/x/p/sg{n}/')
+                for n in range(1, 7)]  # 1 to 11 Nov: one saga past the four-day span
+        late = row(7, published=datetime(2026, 12, 9, 9), kind='Post', pages=None, account='power.ai', entities='Nvidia; Jensen Huang',
+                   headline='Jensen Huang and the Nvidia board, a month on from the standoff', url='https://www.instagram.com/x/p/sg7/')
+        posts = {p['post_id']: p for p in lookalike.parse_sheet(workbook(rows + [late]))[0]}
+        self.assertEqual(len({posts[f'p{n}']['story_id'] for n in range(1, 7)}), 1, 'ten days of one standoff is one story')
+        self.assertNotEqual(posts['p1']['story_id'], posts['p7']['story_id'], 'a month later is another story')
 
     def test_a_pattern_from_one_story_or_counting_accounts_is_refused(self):
         posts = [{'url': f'https://www.instagram.com/p/s{n}/', 'story_id': 'st-one' if n < 3 else f'st-{n}'} for n in range(5)]
