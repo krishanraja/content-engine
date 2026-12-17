@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import sources from '../../../config/hub-sources.json' with { type: 'json' }
 import { moveTag } from '../api/_curationMix.js'
-import { inEnglish } from './hub/feeds.js'
+import { ENGLISH, FOREIGN, inEnglish } from './hub/feeds.js'
 
 // Big tech moves: the one reader of the AI observatory's radar in this repository (Ruling, Krish, 2026-12-17: Brain
 // Food carries the big tech moves, steered by the same curation mix; and they appear on the public daily hub as
@@ -102,8 +102,17 @@ export async function readRadarMoves(db: SupabaseClient, from: string, to: strin
 export function editionTakes(m: RadarMove, rule: { leave_out_kinds?: readonly string[]; judged_only?: boolean; english_only?: boolean }): boolean {
   if (rule.judged_only && !m.judged) return false
   if (m.source_kind && (rule.leave_out_kinds ?? []).includes(m.source_kind)) return false
-  if (rule.english_only && !inEnglish({ title: m.title, summary: m.excerpt, outlet: m.host })) return false
+  if (rule.english_only && !moveInEnglish(m)) return false
   return true
+}
+
+/** A move in English: the hub's own check, and, since a move is often a title alone (a feed with no summary), a title
+ *  with a foreign word and no English one is not (read live on 17 Dec 2026: an English Oracle page whose feed gave it a
+ *  French title passed the hub's check, which wants three foreign words). */
+export function moveInEnglish(m: Pick<RadarMove, 'title' | 'excerpt' | 'host'>): boolean {
+  if (!inEnglish({ title: m.title, summary: m.excerpt, outlet: m.host })) return false
+  const text = `${m.title} ${m.excerpt}`
+  return !((text.match(FOREIGN)?.length ?? 0) >= 1 && !(text.match(ENGLISH)?.length ?? 0))
 }
 
 /** The public lane's stories: primary sources only, judged by the radar, best tier first then newest, at most
@@ -111,7 +120,7 @@ export function editionTakes(m: RadarMove, rule: { leave_out_kinds?: readonly st
  *  plainly, never a model's line. */
 export function radarLaneItems(moves: readonly RadarMove[], date: string) {
   const day = (iso: string) => iso.slice(0, 10)
-  return moves.filter(m => m.primary && m.judged && m.tier <= RADAR_LANE.max_tier && inEnglish({ title: m.title, summary: m.excerpt, outlet: m.host }))
+  return moves.filter(m => m.primary && m.judged && m.tier <= RADAR_LANE.max_tier && moveInEnglish(m))
     .sort((a, b) => a.tier - b.tier || b.published_at.localeCompare(a.published_at))
     .slice(0, RADAR_LANE.max_items)
     .map(m => ({
