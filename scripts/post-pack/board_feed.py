@@ -296,7 +296,8 @@ def read_status(wk, call):
     return option_status(view, outcomes), None
 
 
-HUB_FIELDS = ('id', 'subsector', 'trend', 'date', 'source', 'url', 'headline', 'dek', 'why', 'companies', 'coverage')
+HUB_FIELDS = ('id', 'subsector', 'trend', 'date', 'source', 'url', 'headline', 'dek', 'why', 'companies', 'coverage',
+              'company', 'kind', 'tier', 'primary')
 HUB_ROUTES = ('/api/board/{week}/edition/news', '/api/hub/today')
 
 
@@ -305,6 +306,9 @@ def hub_items(answer):
     if not isinstance(answer, dict):
         return []
     rows = list(answer.get('items') or []) + [i for t in answer.get('trends') or [] if isinstance(t, dict) for i in t.get('items') or []]
+    # The week's big tech moves (the edition news route's radar; Ruling, Krish, 2026-12-17): every move of the week, not
+    # only the three the hub's lane printed a day, each a fact with its own source.
+    rows += [i for i in answer.get('radar') or [] if isinstance(i, dict)]
     for d in answer.get('days') or []:
         if not isinstance(d, dict):
             continue

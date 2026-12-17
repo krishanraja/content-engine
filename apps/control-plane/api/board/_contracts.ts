@@ -150,6 +150,24 @@ export const EDITION_KIND: string = weeklyEdition.board.press_kind
 // is his.
 export const SCHEDULE_DOC: string = SCHEDULE_CONFIG.board.press_doc
 export const SCHEDULE_KIND: string = SCHEDULE_CONFIG.board.press_kind
+// His steer for the week's news (config/weekly-edition.json news.steer, _edition.ts readEditionSteer; Ruling, Krish,
+// 2026-12-17: the control-center UI has a place to view and design Brain Food every week): picks/edition-steer, kind
+// edition_steer, the Saturday it steers and two lists of candidate ids, keep and leave_out, at most news.steer.max_ids
+// each. It names stories only: it sends, schedules and approves nothing. His press only: a picks document with a kind is
+// his.
+export const STEER_DOC: string = weeklyEdition.news.steer.doc
+export const STEER_KIND: string = weeklyEdition.news.steer.kind
+const STEER_ID = /^[A-Za-z0-9][A-Za-z0-9:_.-]{0,119}$/
+export function steerBody(id: string, body: Record<string, unknown>): boolean {
+  if (id !== STEER_DOC || body.kind !== STEER_KIND || body.day !== weeklyEdition.board.day || 'send' in body) return false
+  if (Object.keys(body).some(k => !['kind', 'day', 'edition_date', 'keep', 'leave_out', 'at'].includes(k))) return false
+  const date = String(body.edition_date)
+  const d = new Date(`${date}T00:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(+d) || d.toISOString().slice(0, 10) !== date || d.getUTCDay() !== 6) return false
+  const list = (v: unknown) => Array.isArray(v) && v.length <= weeklyEdition.news.steer.max_ids && v.every(x => typeof x === 'string' && STEER_ID.test(x))
+    && new Set(v).size === v.length
+  return list(body.keep) && list(body.leave_out)
+}
 export function editionBody(id: string, body: Record<string, unknown>): boolean {
   if (id !== EDITION_DOC || body.kind !== EDITION_KIND || body.day !== weeklyEdition.board.day || 'send' in body) return false
   if (Object.keys(body).some(k => !['kind', 'day', 'edition_date', 'approved', 'edition_sha256', 'at'].includes(k))) return false
@@ -457,6 +475,8 @@ export function validBody(collection: string, id: string, body: unknown): boolea
   if (collection === 'picks' && (CREATIVE_ID.test(id) || body.kind === 'sign_creative')) return creativeBody(id, body)
   // His Approve for send on the week's edition (picks/sat-edition, kind approve_send; contract 1.35.0).
   if (collection === 'picks' && (id === EDITION_DOC || body.kind === EDITION_KIND)) return editionBody(id, body)
+  // His steer for the week's news (picks/edition-steer, kind edition_steer; Ruling, Krish, 2026-12-17).
+  if (collection === 'picks' && (id === STEER_DOC || body.kind === STEER_KIND)) return steerBody(id, body)
   // His Schedule the week, or Not this week, on the week's schedule (picks/week-schedule, kind schedule_week; contract
   // 1.40.0, _weekSchedule.ts): the week and the payload_sha256 of the set he signed, or one reason chip.
   if (collection === 'picks' && (id === SCHEDULE_DOC || body.kind === SCHEDULE_KIND)) return scheduleBody(id, body)

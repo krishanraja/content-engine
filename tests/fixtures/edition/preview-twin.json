@@ -1,0 +1,497 @@
+{
+ "_about": "Both twins answer these identically: scripts/edition/edition.py hub_candidates and fill_of, and apps/control-plane/api/board/_editionPreview.ts editionPreview, over the 9 November fixture week with four big tech moves and his steer. Regenerate with the snippet in tests/edition_test.py PreviewTwin and read the diff.",
+ "week": "2026-11-09",
+ "moves": [
+  {
+   "id": "radar-101",
+   "subsector": "big_tech",
+   "date": "2026-11-10",
+   "source": "openai.com",
+   "url": "https://openai.com/index/new-business-pricing",
+   "headline": "New pricing for ChatGPT Business",
+   "dek": "Seats now cost less for teams of more than 150.",
+   "why": "Cheaper seats for big teams.",
+   "coverage": 1,
+   "company": "openai",
+   "kind": "pricing",
+   "tier": 1,
+   "primary": true
+  },
+  {
+   "id": "radar-102",
+   "subsector": "big_tech",
+   "date": "2026-11-11",
+   "source": "anthropic.com",
+   "url": "https://anthropic.com/news/a-note",
+   "headline": "A note from our team",
+   "dek": "We are hiring in London.",
+   "why": null,
+   "coverage": 1,
+   "company": "anthropic",
+   "kind": "organisation",
+   "tier": 2,
+   "primary": true
+  },
+  {
+   "id": "radar-104",
+   "subsector": "big_tech",
+   "date": "2026-11-12",
+   "source": "example.org",
+   "url": "https://example.org/trade/label-licence",
+   "headline": "A label licenses its catalogue",
+   "dek": "Repeat of a hub story.",
+   "why": null,
+   "coverage": 1,
+   "company": "google",
+   "kind": "partnership",
+   "tier": 2,
+   "primary": false
+  },
+  {
+   "id": "radar-103",
+   "subsector": "big_tech",
+   "date": "2026-11-01",
+   "source": "google.com",
+   "url": "https://blog.google/old",
+   "headline": "An old launch",
+   "dek": "Too early.",
+   "why": null,
+   "coverage": 1,
+   "company": "google",
+   "kind": "product",
+   "tier": 1,
+   "primary": true
+  }
+ ],
+ "mixes": {
+  "defaults": {
+   "version": 0,
+   "shares": {
+    "economics": 20,
+    "investors": 15,
+    "leaders": 20,
+    "practical": 15,
+    "capabilities": 10,
+    "trends": 10,
+    "creativity": 10,
+    "policy": 0
+   },
+   "sectors": []
+  },
+  "no_money": {
+   "version": 7,
+   "shares": {
+    "economics": 35,
+    "investors": 0,
+    "leaders": 20,
+    "practical": 15,
+    "capabilities": 10,
+    "trends": 10,
+    "creativity": 10,
+    "policy": 0
+   },
+   "sectors": []
+  }
+ },
+ "steers": {
+  "none": {
+   "keep": [],
+   "leave_out": []
+  },
+  "steered": {
+   "keep": [
+    "radar-101",
+    "hub-2026-11-08"
+   ],
+   "leave_out": [
+    "radar-102",
+    "hub-2026-11-02"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "mix": "defaults",
+   "steer": "none",
+   "candidates": [
+    [
+     "hub-2026-11-02",
+     "capabilities",
+     false
+    ],
+    [
+     "hub-2026-11-10",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-03",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-04",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-12",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-05",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-06",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-07",
+     null,
+     false
+    ],
+    [
+     "radar-101",
+     "investors",
+     false
+    ],
+    [
+     "radar-102",
+     "leaders",
+     false
+    ]
+   ],
+   "left_out": {
+    "outside_window": 3,
+    "off_mix": 1,
+    "no_subsector": 1,
+    "unreadable": 1,
+    "repeat": 2,
+    "krish": 0
+   },
+   "fill": {
+    "ids": [
+     "radar-102",
+     "radar-101",
+     "hub-2026-11-02",
+     "hub-2026-11-04",
+     "hub-2026-11-03",
+     "hub-2026-11-05",
+     "hub-2026-11-06",
+     "hub-2026-11-12"
+    ],
+    "want": {
+     "economics": 2,
+     "investors": 1,
+     "leaders": 1,
+     "practical": 1,
+     "capabilities": 1,
+     "trends": 1,
+     "creativity": 1,
+     "policy": 0
+    },
+    "got": {
+     "economics": 0,
+     "investors": 1,
+     "leaders": 1,
+     "practical": 0,
+     "capabilities": 1,
+     "trends": 0,
+     "creativity": 5,
+     "policy": 0
+    },
+    "short": 0,
+    "kept": []
+   }
+  },
+  {
+   "mix": "defaults",
+   "steer": "steered",
+   "candidates": [
+    [
+     "hub-2026-11-08",
+     "policy",
+     true
+    ],
+    [
+     "hub-2026-11-10",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-03",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-04",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-12",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-05",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-06",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-07",
+     null,
+     false
+    ],
+    [
+     "radar-101",
+     "investors",
+     true
+    ]
+   ],
+   "left_out": {
+    "outside_window": 3,
+    "off_mix": 0,
+    "no_subsector": 1,
+    "unreadable": 1,
+    "repeat": 0,
+    "krish": 4
+   },
+   "fill": {
+    "ids": [
+     "hub-2026-11-08",
+     "radar-101",
+     "hub-2026-11-04",
+     "hub-2026-11-03",
+     "hub-2026-11-05",
+     "hub-2026-11-06",
+     "hub-2026-11-12",
+     "hub-2026-11-10"
+    ],
+    "want": {
+     "economics": 1,
+     "investors": 1,
+     "leaders": 1,
+     "practical": 1,
+     "capabilities": 1,
+     "trends": 1,
+     "creativity": 0,
+     "policy": 0
+    },
+    "got": {
+     "economics": 0,
+     "investors": 0,
+     "leaders": 0,
+     "practical": 0,
+     "capabilities": 0,
+     "trends": 0,
+     "creativity": 6,
+     "policy": 0
+    },
+    "short": 0,
+    "kept": [
+     "hub-2026-11-08",
+     "radar-101"
+    ]
+   }
+  },
+  {
+   "mix": "no_money",
+   "steer": "none",
+   "candidates": [
+    [
+     "hub-2026-11-02",
+     "capabilities",
+     false
+    ],
+    [
+     "hub-2026-11-10",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-03",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-04",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-12",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-05",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-06",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-07",
+     null,
+     false
+    ],
+    [
+     "radar-102",
+     "leaders",
+     false
+    ]
+   ],
+   "left_out": {
+    "outside_window": 3,
+    "off_mix": 2,
+    "no_subsector": 1,
+    "unreadable": 1,
+    "repeat": 2,
+    "krish": 0
+   },
+   "fill": {
+    "ids": [
+     "radar-102",
+     "hub-2026-11-02",
+     "hub-2026-11-04",
+     "hub-2026-11-03",
+     "hub-2026-11-05",
+     "hub-2026-11-06",
+     "hub-2026-11-12",
+     "hub-2026-11-10"
+    ],
+    "want": {
+     "economics": 3,
+     "investors": 0,
+     "leaders": 1,
+     "practical": 1,
+     "capabilities": 1,
+     "trends": 1,
+     "creativity": 1,
+     "policy": 0
+    },
+    "got": {
+     "economics": 0,
+     "investors": 0,
+     "leaders": 1,
+     "practical": 0,
+     "capabilities": 1,
+     "trends": 0,
+     "creativity": 6,
+     "policy": 0
+    },
+    "short": 0,
+    "kept": []
+   }
+  },
+  {
+   "mix": "no_money",
+   "steer": "steered",
+   "candidates": [
+    [
+     "hub-2026-11-08",
+     "policy",
+     true
+    ],
+    [
+     "hub-2026-11-10",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-03",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-04",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-12",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-05",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-06",
+     "creativity",
+     false
+    ],
+    [
+     "hub-2026-11-07",
+     null,
+     false
+    ],
+    [
+     "radar-101",
+     "investors",
+     true
+    ]
+   ],
+   "left_out": {
+    "outside_window": 3,
+    "off_mix": 0,
+    "no_subsector": 1,
+    "unreadable": 1,
+    "repeat": 0,
+    "krish": 4
+   },
+   "fill": {
+    "ids": [
+     "hub-2026-11-08",
+     "radar-101",
+     "hub-2026-11-04",
+     "hub-2026-11-03",
+     "hub-2026-11-05",
+     "hub-2026-11-06",
+     "hub-2026-11-12",
+     "hub-2026-11-10"
+    ],
+    "want": {
+     "economics": 2,
+     "investors": 0,
+     "leaders": 1,
+     "practical": 1,
+     "capabilities": 1,
+     "trends": 1,
+     "creativity": 0,
+     "policy": 0
+    },
+    "got": {
+     "economics": 0,
+     "investors": 0,
+     "leaders": 0,
+     "practical": 0,
+     "capabilities": 0,
+     "trends": 0,
+     "creativity": 6,
+     "policy": 0
+    },
+    "short": 0,
+    "kept": [
+     "hub-2026-11-08",
+     "radar-101"
+    ]
+   }
+  }
+ ]
+}

@@ -34,6 +34,17 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
       expect(u.searchParams.get('limit')).toBe('3')
       return reply([1,2,3].map(i => ({ id:'p'+i,idea:'Published '+i,published_at:'2026-11-25T15:00:00Z',published_url:'https://publisher.example/p/'+i })))
     }
+    // The AI observatory's radar (lib/radar.ts; Ruling, Krish, 2026-12-17): one move from the company's own newsroom
+    // and one from the trade press, which the public lane never prints.
+    if (table === 'trend_observations') {
+      expect(u.searchParams.get('collector')).toBe('eq.ai-observatory/radar')
+      const raw = (official: boolean, source_kind: string) => ({ company:'openai',kind:'pricing',tier:1,why:'Cheaper seats.',judged:true,official,source_kind,corroborates:null })
+      return reply([
+        { id:41,title:'New pricing for ChatGPT Business',url:'https://openai.com/index/business-pricing',published_at:'2026-11-25T18:00:00Z',
+          snippet:'Seats now cost less for teams of more than 150.',category:'pricing',score:1,story_key:'openai:1',raw:raw(true,'newsroom') },
+        { id:42,title:'OpenAI cuts prices, says a report',url:'https://press.example/openai-prices',published_at:'2026-11-25T19:00:00Z',
+          snippet:'A report says prices fell.',category:'pricing',score:1,story_key:'openai:2',raw:raw(false,'trade_press') }])
+    }
     if (table !== 'hub_snapshots') return reply([])
     if (init.method === 'GET') {
       const before = u.searchParams.get('edition_date')?.slice(3)
@@ -124,7 +135,11 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   expect(morning.body.items.filter((i:any) => i.question)).toHaveLength(7)
   expect(morning.body.items.find((i:any) => i.headline.endsWith(' 3')).question).toBeUndefined()
   expect(morning.body.subsectors.find((s:any) => s.key === 'music').story_count).toBe(8)
-  expect(morning.body.trends.map((t:any) => [t.key,t.items.length,t.moving])).toEqual([['money',0,null],['behaviour',0,null],['technology',0,null]])
+  expect(morning.body.trends.map((t:any) => [t.key,t.items.length,t.moving])).toEqual([['money',0,null],['behaviour',0,null],['technology',0,null],['big_tech',1,null]])
+  // The big tech moves lane prints the company's own page in its own words, never the trade press or the radar's model line.
+  expect(morning.body.trends.at(-1).items[0]).toMatchObject({ id:'radar-41',headline:'New pricing for ChatGPT Business',
+    dek:'Seats now cost less for teams of more than 150.',url:'https://openai.com/index/business-pricing',source:'openai.com' })
+  expect(JSON.stringify(morning.body.trends.at(-1))).not.toContain('Cheaper seats')
   expect(morning.body.ticker.stocks.SPOT.price).toBe(100)
   expect(io.model.mock.calls.filter(([o]) => o.agent === 'hub-relevance')).toHaveLength(1)
   expect(await refresh('daily',now + 1000)).toEqual({ skipped:'already published' })

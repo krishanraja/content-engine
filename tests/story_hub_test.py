@@ -36,6 +36,17 @@ class Hub(unittest.TestCase):
         self.assertEqual(sorted(i['id'] for i in got['items']), ['h1', 'h2', 'h4'], 'the same story once, the week before only')
         self.assertNotIn('image', got['items'][0], 'only what the session reads')
 
+    def test_the_weeks_big_tech_moves_reach_the_sunday_ideas(self):
+        # Ruling (Krish, 2026-12-17): the week's moves from the edition's news route join the Sunday pool, each once.
+        move = {'id': 'radar-9', 'subsector': 'big_tech', 'date': '2026-11-26', 'source': 'openai.com', 'url': 'https://openai.com/index/x',
+                'headline': 'New pricing for ChatGPT Business', 'dek': 'Seats cost less.', 'why': 'Cheaper seats.', 'coverage': 1,
+                'company': 'openai', 'kind': 'pricing', 'tier': 1, 'primary': True}
+        week = {'ok': True, 'days': [{'edition_date': '2026-11-24', 'items': [item(1, '2026-11-24')]}], 'radar': [move, dict(move)]}
+        got = board_feed.hub_source(WEEK, lambda p: week if 'edition/news' in p else {'ok': True, 'items': []}, today=ON_THE_DAY)
+        moves = [i for i in got['items'] if i['id'] == 'radar-9']
+        self.assertEqual(len(moves), 1)
+        self.assertEqual((moves[0]['kind'], moves[0]['tier'], moves[0]['company']), ('pricing', 1, 'openai'))
+
     def test_unreachable_is_skipped_with_its_reason(self):
         def read(path):
             raise ValueError(f'Board request failed: HTTP 404 (GET {path})')

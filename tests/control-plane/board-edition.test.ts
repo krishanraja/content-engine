@@ -132,7 +132,7 @@ describe('the Saturday carries the edition and his Approve for send, bound to it
 })
 
 /** A store holding the week's edition, its preview and his press, read through the same calls the board makes. */
-function store(bytes: Buffer, opts: { libSha?: string; none?: boolean; press?: Body; hub?: Body[]; hubError?: boolean; asked?: Body } = {}) {
+function store(bytes: Buffer, opts: { libSha?: string; none?: boolean; press?: Body; hub?: Body[]; hubError?: boolean; asked?: Body; radar?: Body[]; radarError?: boolean } = {}) {
   const page = Buffer.from('<!doctype html><title>Preview</title>')
   const paths = editionPaths(SATURDAY)
   const rows: Record<string, Body> = {
@@ -144,13 +144,14 @@ function store(bytes: Buffer, opts: { libSha?: string; none?: boolean; press?: B
     const q: Body = {}
     for (const k of ['select', 'in', 'order', 'gte', 'lte', 'limit', 'not', 'is', 'like']) q[k] = () => q
     q.eq = (k: string, v: unknown) => { filters[k] = v; return q }
-    q.gte = (k: string, v: unknown) => { if (opts.asked) opts.asked[`${table} ${k} >=`] = v; return q }
-    q.lte = (k: string, v: unknown) => { if (opts.asked) opts.asked[`${table} ${k} <=`] = v; return q }
+    q.gte = (k: string, v: unknown) => { if (opts.asked && table === 'hub_snapshots') opts.asked[`${table} ${k} >=`] = v; return q }
+    q.lte = (k: string, v: unknown) => { if (opts.asked && table === 'hub_snapshots') opts.asked[`${table} ${k} <=`] = v; return q }
     q.maybeSingle = async () => ({ error: null, data: null })
     q.then = (resolve: (v: unknown) => void) => resolve(table === 'content_library_files'
       ? { error: null, data: opts.none ? [] : [rows[String(filters.path)]].filter(Boolean) }
       : table === 'board_documents' ? { error: null, data: opts.press ? [opts.press] : [] }
       : table === 'hub_snapshots' ? (opts.hubError ? { error: { message: 'relation "public.hub_snapshots" does not exist' }, data: null } : { error: null, data: opts.hub ?? [] })
+      : table === 'trend_observations' ? (opts.radarError ? { error: { message: 'down' }, data: null } : { error: null, data: opts.radar ?? [] })
       : { error: null, data: [] })
     return q
   }
@@ -237,7 +238,7 @@ describe('the board refuses a press bound to anything but the edition as it stan
     expect(news.status).toBe(200)
     // The eight daily editions the window can draw on: the Friday before the week to its Friday.
     expect(asked).toEqual({ 'hub_snapshots edition_date >=': '2026-11-06', 'hub_snapshots edition_date <=': '2026-11-13' })
-    expect(news.out).toEqual({ ok: true, week: WEEK, from: '2026-11-06', to: '2026-11-13',
+    expect(news.out).toMatchObject({ ok: true, week: WEEK, from: '2026-11-06', to: '2026-11-13',
       days: [
         { edition_date: '2026-11-09', skipped: 2, items: [{ id: 'a', subsector: 'music', date: '2026-11-10T09:00:00Z', source: 'Example Trade',
           url: 'https://example.org/trade/a', headline: 'A label licenses its catalogue', dek: 'It is paid on every track.', why: 'It pays.', coverage: 3 }] },
@@ -246,9 +247,51 @@ describe('the board refuses a press bound to anything but the edition as it stan
       ],
       // A row that is not a good snapshot is said as missing, never read.
       missing: ['2026-11-06', '2026-11-07', '2026-11-08', '2026-11-11', '2026-11-12', '2026-11-13'] })
+    // No moves this week, his steer empty, and what the mix in force would fill (the twin of edition.py).
+    expect([news.out.radar, news.out.radar_read, news.out.steer, news.out.steer_read]).toEqual([[], true, { keep: [], leave_out: [], at: null, revision: 0 }, true])
+    expect(news.out.preview.candidates.map((c: Body) => c.id)).toEqual(['a', 'd'])
+    // An unread radar is said, never read as a quiet week.
+    const down = await get(store(bytes, { hub, radarError: true }))
+    expect([down.status, down.out.radar_read, down.out.preview.moves.read]).toEqual([200, false, false])
     expect(await get(store(bytes, { hubError: true }))).toMatchObject({ status: 503, out: { ok: false, error: 'hub_unavailable' } })
     expect((await get(store(bytes, { hub }), {})).status).toBe(401)
     expect((await call(store(bytes, { hub }), { method: 'POST', headers: { cookie: cookie(), origin: 'https://controlcenter.krishraja.com' }, query: { week: WEEK, op: 'edition', id: 'news' }, body: {} })).status).toBe(405)
+  })
+
+  it('serves the week\'s big tech moves and his steer, and the preview keeps what he keeps and leaves out what he leaves out', async () => {
+    process.env.ACCESS_CODE = 'synthetic-board-test'
+    const move = (id: number, extra: Body = {}) => ({ id, title: 'New pricing for ChatGPT Business', url: `https://openai.com/index/pricing-${id}`,
+      published_at: '2026-11-10T15:00:00Z', snippet: 'Seats now cost less for teams of more than 150.', category: 'pricing', score: 1, story_key: `openai:${id}`,
+      raw: { company: 'openai', kind: 'pricing', tier: 1, why: 'Cheaper seats.', judged: true, official: true, source_kind: 'newsroom', corroborates: null }, ...extra })
+    const steer = { doc_id: 'edition-steer', updated_by: 'Krish', revision: 4,
+      body: { kind: 'edition_steer', day: 'sat', edition_date: SATURDAY, keep: [], leave_out: ['radar-2'], at: '2026-11-12T09:00:00Z' } }
+    const news = await call(store(bytes, { radar: [move(1), move(2, { score: 2 })], press: steer }), { method: 'GET', headers: { cookie: cookie() }, query: { week: WEEK, op: 'edition', id: 'news' } })
+    expect(news.status).toBe(200)
+    expect(news.out.radar.map((m: Body) => [m.id, m.subsector, m.tier, m.primary])).toEqual([['radar-1', 'big_tech', 1, true], ['radar-2', 'big_tech', 2, true]])
+    expect(news.out.steer).toMatchObject({ keep: [], leave_out: ['radar-2'], revision: 4 })
+    // His steer's press is the engine's, filled by Control Centre and held by the contract (steerBody).
+    expect(news.out.steer_press).toMatchObject({ kind: 'press', collection: 'picks', id: 'edition-steer', revision: 4, stamp: ['at'],
+      body: { kind: 'edition_steer', day: 'sat', edition_date: SATURDAY, keep: [], leave_out: ['radar-2'] } })
+    expect(validBody('picks', news.out.steer_press.id, { ...news.out.steer_press.body, at: '2026-11-12T09:00:00Z' })).toBe(true)
+    const p = news.out.preview
+    expect(p.candidates.map((c: Body) => [c.id, c.topic, c.bucket])).toEqual([['radar-1', 'Big tech moves', 'investors']])
+    expect([p.left_out.krish, p.left_by_krish.map((x: Body) => x.id), p.moves.tier_1, p.fill.ids]).toEqual([1, ['radar-2'], ['radar-1'], ['radar-1']])
+    // A steer from anyone but him is no steer.
+    const forged = await call(store(bytes, { radar: [move(1), move(2)], press: { ...steer, updated_by: 'engine' } }), { method: 'GET', headers: { cookie: cookie() }, query: { week: WEEK, op: 'edition', id: 'news' } })
+    expect(forged.out.steer.leave_out).toEqual([])
+  })
+
+  it('a steer is his press, names stories only and is held to its shape', () => {
+    const ok = { kind: 'edition_steer', day: 'sat', edition_date: SATURDAY, keep: ['radar-1'], leave_out: ['hub-2026-11-02'] }
+    expect(validBody('picks', 'edition-steer', ok)).toBe(true)
+    expect(validBody('picks', 'edition-steer', { ...ok, edition_date: '2026-11-13' })).toBe(false)
+    expect(validBody('picks', 'edition-steer', { ...ok, keep: ['radar-1', 'radar-1'] })).toBe(false)
+    expect(validBody('picks', 'edition-steer', { ...ok, keep: Array.from({ length: 41 }, (_, i) => `radar-${i}`) })).toBe(false)
+    expect(validBody('picks', 'edition-steer', { ...ok, send: true })).toBe(false)
+    expect(validBody('picks', 'edition-steer', { ...ok, note: 'hi' })).toBe(false)
+    expect(validBody('picks', 'other-doc', ok)).toBe(false)
+    expect(hisOnlyRefusal('picks', ok, 'engine')).toBe('decision_is_his')
+    expect(hisOnlyRefusal('picks', ok, 'Krish')).toBeNull()
   })
 
   it('routes /api/board/<Monday>/edition[/<file>] to the edition before the board\'s collections', () => {

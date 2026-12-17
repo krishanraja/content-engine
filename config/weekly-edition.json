@@ -126,6 +126,22 @@
       "route": "GET /api/board/<Monday>/edition/news",
       "table": "hub_snapshots",
       "rule": "Candidates are the week's daily hub items (the hub pipeline's one snapshot a day, the same items makeyourmindup.ai shows), read inside the news window, the same story once: the edition runs no gathering of its own (26 Nov 2026). A hub item carries its day only (YYYY-MM-DD, UTC), read as that day's start, so a week takes the stories dated Saturday to Friday and each day falls in exactly one week. A hub item is where an item may come from, never its source: its address is the report the hub's writer read, so each item is still checked against its own primary source, and one whose source cannot be found or does not say what the item says is dropped (DESIGN.md section 3)."
+    },
+    "radar": {
+      "route": "GET /api/board/<Monday>/edition/news (radar)",
+      "table": "trend_observations (collector ai-observatory/radar)",
+      "max_tier": 2,
+      "tier_boost": {
+        "1": 3,
+        "2": 1
+      },
+      "rule": "Big tech moves (Ruling, Krish, 2026-12-17: Brain Food carries the big tech moves, steered by the same curation mix): every move the AI observatory's radar posted inside the news window, tier 1 or 2, its first report of the story, read by apps/control-plane/lib/radar.ts and served with the week's hub items. Each is a candidate under the Big tech moves head, tagged by the one classifier (its words first, its radar kind only with no cue; config/curation-mix.json radar_kinds), so the sliders steer it like any story, and ranked inside its bucket by the hub's own score plus tier_boost, so a tier 1 move is considered before a quieter story of its bucket. A move is where an item may come from, never its source: the drafter checks it against its primary source like any item, and a move whose link is the company's own page, a regulator or a filing is already that source. The radar's why line is a lead for the drafter, never a sentence to copy."
+    },
+    "steer": {
+      "doc": "edition-steer",
+      "kind": "edition_steer",
+      "max_ids": 40,
+      "rule": "His steer for the week's news (Ruling, Krish, 2026-12-17: the control-center UI has a place to view and design Brain Food every week): picks/edition-steer, kind edition_steer, written from Control Centre's Brain Food drawer, names candidates he wants kept and candidates he wants left out, by the candidate's id. A candidate he leaves out is never a candidate (left_out krish). A candidate he keeps is a candidate whatever its bucket's share, fills a slot before the shares fill the rest, and is still checked against its primary source; one that fails is dropped and named in the done report, never softened. It steers this week only; the mix stays his standing choice."
     }
   },
   "topic_heads": {
@@ -134,8 +150,11 @@
     "key": "key",
     "label": "label",
     "leave_out": [],
-    "rule": "Each news group's topic is the label of one of the hub's subsectors or of its three trend lanes (also: money, behaviour, technology, the lanes above the rooms), the rooms of makeyourmindup.ai, read from config/hub-sources.json by its key and in its order, never copied here, so the edition and the site cut the week the same way (Krish approved the hub on 26 Nov 2026: \"just keep it focused on the subsectors\"). A subsector key in leave_out is no head and its stories are no candidates: empty, so every room the hub has is in the edition. Each subsector names the curation sector it maps to (config/hub-sources.json subsectors[].sector, a row of config/curation-mix.json sectors). There is no avoid list (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.): every candidate is tagged with its curation bucket, one in a bucket at 0 is left out (off_mix), and the news is filled by the mix's shares (edition.py fill_of, curation.fill).",
-    "also": "trends"
+    "rule": "Each news group's topic is the label of one of the hub's subsectors or of its three trend lanes (also: money, behaviour, technology, the lanes above the rooms) or its big tech moves lane (also: radar_lane, Big tech moves, the AI observatory's radar; Ruling, Krish, 2026-12-17), the rooms of makeyourmindup.ai, read from config/hub-sources.json by its key and in its order, never copied here, so the edition and the site cut the week the same way (Krish approved the hub on 26 Nov 2026: \"just keep it focused on the subsectors\"). A subsector key in leave_out is no head and its stories are no candidates: empty, so every room the hub has is in the edition. Each subsector names the curation sector it maps to (config/hub-sources.json subsectors[].sector, a row of config/curation-mix.json sectors). There is no avoid list (Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.): every candidate is tagged with its curation bucket, one in a bucket at 0 is left out (off_mix), and the news is filled by the mix's shares (edition.py fill_of, curation.fill).",
+    "also": [
+      "trends",
+      "radar_lane"
+    ]
   },
   "good_news": {
     "topic": "Good news",

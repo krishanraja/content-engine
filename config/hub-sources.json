@@ -64,6 +64,26 @@
       "query": "\"AI model\" OR OpenAI OR Anthropic OR \"Google Gemini\" OR \"AI agents\" OR \"AI benchmark\""
     }
   ],
+  "radar_lane": {
+    "_about": "The big tech moves lane (Ruling, Krish, 2026-12-17: big tech moves also appear on the public daily hub at makeyourmindup.ai as headlines linking their official source). Its stories are not found by the hub: they are the AI observatory's radar (krishanraja/ai-observatory, collector ai-observatory/radar in trend_observations), read by apps/control-plane/lib/radar.ts, the one reader. The lane prints only a move whose link is a primary source (the company's own page, a regulator, a filing), judged by the radar's model, its first report of the story, inside the last `hours`, at most `max_items`, best tier first then newest. It writes nothing with a model: the headline is the source's own title, the dek its own words (the radar's excerpt). Brain Food and the Sunday ideas read every move of the week through the same reader, so the lane's limit never hides one from them. A move is a fact with a source, never one of the observatory's calls.",
+    "key": "big_tech",
+    "label": "Big tech moves",
+    "line": "What the biggest AI and tech companies changed, from their own announcements.",
+    "collector": "ai-observatory/radar",
+    "hours": 48,
+    "max_items": 3,
+    "max_tier": 2,
+    "primary_kinds": [
+      "newsroom",
+      "blog",
+      "changelog",
+      "pricing",
+      "sec",
+      "investor",
+      "youtube",
+      "policy"
+    ]
+  },
   "trades": [
     {
       "subsector": "music",

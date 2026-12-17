@@ -14,6 +14,7 @@ import { pieceQuestions } from './pieceQuestions.js'
 import { weekCards } from './weekCards.js'
 import { pieceVoices, storyVoices } from './voices.js'
 import { meterScope, OWN_ALLOWANCES } from '../../api/_meter.js'
+import { RADAR_LANE, radarLane, readRadarMoves } from '../radar.js'
 
 type Mode = 'daily' | 'prices'
 
@@ -51,7 +52,12 @@ export async function refresh(mode: Mode, now: number) {
       readMarket(), optional('catalogue',previous?.pieces || [],pieces),
       optional('editorial stage',{ drafts: [], trends: [] },() => discover(now).then(rows => writeEdition(rows,now)),['editorial_budget_unavailable']),
     ])
-    const { drafts, trends } = edition
+    const { drafts } = edition
+    // Big tech moves (Ruling, Krish, 2026-12-17): the AI observatory's radar fills its own lane, primary sources only,
+    // the source's own words, no model (lib/radar.ts). An unread radar leaves the lane out, never the edition.
+    const moves = await optional('radar lane', null, () => readRadarMoves(supabase,
+      new Date(now - RADAR_LANE.hours * 3_600_000).toISOString(), new Date(now).toISOString(), RADAR_LANE.max_tier).then(m => radarLane(m, date)))
+    const trends = moves ? [...edition.trends, moves] : edition.trends
     const funnel = 'funnel' in edition ? edition.funnel : undefined
     ledger = 'ledger' in edition ? edition.ledger : undefined
     // A thin day still refreshes: the week's stories carry forward to fill each industry and reach MIN_ITEMS (carry.ts;

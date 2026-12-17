@@ -104,8 +104,10 @@ class TheSettings(unittest.TestCase):
         # Every room the hub has is in the edition, Sport among them, until a key is put in leave_out.
         self.assertEqual(th['leave_out'], [])
         heads = ed.topic_heads()
-        self.assertEqual([h['key'] for h in heads[:-1]], [row['key'] for row in HUB['subsectors']])
-        self.assertEqual([h['label'] for h in heads[:-1]], [row['label'] for row in HUB['subsectors']])
+        self.assertEqual([h['key'] for h in heads[:-2]], [row['key'] for row in HUB['subsectors']])
+        self.assertEqual([h['label'] for h in heads[:-2]], [row['label'] for row in HUB['subsectors']])
+        # The big tech moves lane is read the same way (also: radar_lane; Ruling, Krish, 2026-12-17), then good news.
+        self.assertEqual(heads[-2], {'key': 'big_tech', 'label': 'Big tech moves'})
         self.assertEqual(heads[-1], {'key': 'good_news', 'label': 'Good news'})
         text = json.dumps(CONFIG)
         for row in HUB['subsectors']:
@@ -128,6 +130,7 @@ class TheSettings(unittest.TestCase):
         real = json.loads(REAL_HUB_SOURCES.read_text(encoding='utf-8'))
         self.assertEqual([(r['key'], r['label'], r.get('sector')) for r in real['subsectors']],
                          [(r['key'], r['label'], r.get('sector')) for r in HUB['subsectors']])
+        self.assertEqual({k: real['radar_lane'][k] for k in ('key', 'label', 'line')}, HUB['radar_lane'])
 
     def test_the_link_tags_are_growths_edition_route(self):
         links = CONFIG['links']
@@ -208,7 +211,7 @@ class Gather(unittest.TestCase):
         self.assertEqual([(c['topic'], c['id'][-2:]) for c in g['candidates']], [
             ('Music', '02'), ('Music', '10'), ('Film & TV', '03'), ('Gaming', '04'), ('Gaming', '12'),
             ('Sport', '05'), ('Publishing & Media', '06'), ('Art & Design', '07')])
-        self.assertEqual(g['left_out'], {'outside_window': 2, 'off_mix': 1, 'no_subsector': 1, 'unreadable': 1, 'repeat': 1})
+        self.assertEqual(g['left_out'], {'outside_window': 2, 'off_mix': 1, 'no_subsector': 1, 'unreadable': 1, 'repeat': 1, 'krish': 0})
         # The fixture answers no mix, so the edition is filled by the defaults and says the mix was not read.
         self.assertEqual((g['curation_mix']['source'], g['curation_mix']['version']), ('unread', 0))
         self.assertEqual((g['news_fill']['source'], g['news_fill']['short']), ('unread', 1))  # eight candidates for the fixture's slots, the breach held out by policy at 0
@@ -218,7 +221,8 @@ class Gather(unittest.TestCase):
         counts = {'stories': 9, 'by_industry': [{'industry': 'Music', 'stories': 3}, {'industry': 'Film & TV', 'stories': 1}, {'industry': 'Gaming', 'stories': 2},
                                                 {'industry': 'Sport', 'stories': 1}, {'industry': 'Publishing & Media', 'stories': 1}, {'industry': 'Art & Design', 'stories': 1}]}
         self.assertEqual(g['hub']['mix_fill'], g['news_fill'])
-        self.assertEqual({k: v for k, v in g['hub'].items() if k != 'mix_fill'}, {'from': '2026-11-06', 'to': '2026-11-13', 'days_read': ['2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-13'],
+        self.assertEqual((g['moves'], g['steer']), ({'read': False, 'candidates': 0, 'tier_1': []}, {'keep': [], 'leave_out': []}))
+        self.assertEqual({k: v for k, v in g['hub'].items() if k not in ('mix_fill', 'moves', 'steer')}, {'from': '2026-11-06', 'to': '2026-11-13', 'days_read': ['2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-13'],
                                     'days_missing': ['2026-11-07', '2026-11-08', '2026-11-12'], 'counts': counts})
         self.assertEqual(g['week_counts'], counts)
         self.assertEqual(section(draft(), 'numbers')['counts'], counts)
@@ -256,6 +260,67 @@ class Gather(unittest.TestCase):
         policy = dict(back, version=6, shares=dict(back['shares'], policy=10, economics=10))
         g = ed.gather(MONDAY, self.read, mix=policy)
         self.assertEqual(g['left_out']['off_mix'], 0)
+
+    def _with(self, radar=None, steer=None):
+        """The fixture's reader with the week's big tech moves and his steer on the news route (news.radar, news.steer)."""
+        def read(path):
+            got = self.read(path)
+            if path.endswith('/edition/news'):
+                got = dict(got)
+                if radar is not None:
+                    got['radar'], got['radar_read'] = radar, True
+                if steer is not None:
+                    got['steer'] = steer
+            return got
+        return read
+
+    MOVES = [
+        {'id': 'radar-101', 'subsector': 'big_tech', 'date': '2026-11-10', 'source': 'openai.com', 'url': 'https://openai.com/index/new-business-pricing',
+         'headline': 'New pricing for ChatGPT Business', 'dek': 'Seats now cost less for teams of more than 150.', 'why': 'Cheaper seats for big teams.',
+         'coverage': 1, 'company': 'openai', 'kind': 'pricing', 'tier': 1, 'primary': True},
+        {'id': 'radar-102', 'subsector': 'big_tech', 'date': '2026-11-11', 'source': 'anthropic.com', 'url': 'https://anthropic.com/news/a-note',
+         'headline': 'A note from our team', 'dek': 'We are hiring in London.', 'why': None,
+         'coverage': 1, 'company': 'anthropic', 'kind': 'organisation', 'tier': 2, 'primary': True},
+        {'id': 'radar-103', 'subsector': 'big_tech', 'date': '2026-11-01', 'source': 'google.com', 'url': 'https://blog.google/old',
+         'headline': 'An old launch', 'dek': 'Too early for this week.', 'why': None, 'coverage': 1, 'company': 'google', 'kind': 'product', 'tier': 1, 'primary': True},
+    ]
+
+    def test_the_weeks_big_tech_moves_are_candidates_steered_by_the_same_mix(self):
+        # Ruling (Krish, 2026-12-17): Brain Food carries the big tech moves, steered by the same curation mix.
+        g = ed.gather(MONDAY, self._with(radar=self.MOVES))
+        moves = {c['id']: c for c in g['candidates'] if c.get('move')}
+        self.assertEqual(set(moves), {'radar-101', 'radar-102'})  # radar-103 is outside the news window
+        self.assertEqual(moves['radar-101']['topic'], 'Big tech moves')
+        self.assertEqual((moves['radar-101']['bucket'], moves['radar-101']['move']['tier']), ('investors', 1))
+        # Words with no cue take the bucket the radar kind names.
+        self.assertEqual(moves['radar-102']['bucket'], 'leaders')
+        self.assertEqual((g['moves']['read'], g['moves']['candidates'], g['moves']['tier_1']), (True, 2, ['radar-101']))
+        # A tier 1 move is considered first in its bucket: its slot is taken before a quieter story of the same bucket.
+        self.assertIn('radar-101', g['news_fill']['ids'])
+        self.assertIn('Big tech moves', g['heads'])
+        # His slider steers moves as it steers every story: investors at 0 leaves the pricing move out.
+        no_money = dict(curation.default_mix(), version=7, source='engine',
+                        shares=dict(curation.default_mix()['shares'], investors=0, economics=35))
+        g = ed.gather(MONDAY, self._with(radar=self.MOVES), mix=no_money)
+        self.assertNotIn('radar-101', [c['id'] for c in g['candidates']])
+
+    def test_his_keep_fills_first_and_his_leave_out_is_never_a_candidate(self):
+        no_money = dict(curation.default_mix(), version=7, source='engine',
+                        shares=dict(curation.default_mix()['shares'], investors=0, economics=35))
+        g = ed.gather(MONDAY, self._with(radar=self.MOVES, steer={'keep': ['radar-101'], 'leave_out': ['radar-102', 'hub-2026-11-02']}), mix=no_money)
+        ids = [c['id'] for c in g['candidates']]
+        # He keeps a move whose bucket is at 0 for this week: it is a candidate and fills the first slot.
+        self.assertIn('radar-101', ids)
+        self.assertEqual(g['news_fill']['ids'][0], 'radar-101')
+        self.assertEqual(g['news_fill']['kept'], ['radar-101'])
+        # What he leaves out is no candidate, counted under his name, every day it ran.
+        self.assertNotIn('radar-102', ids)
+        self.assertNotIn('hub-2026-11-02', ids)
+        self.assertGreaterEqual(g['left_out']['krish'], 2)
+        self.assertEqual(g['steer'], {'keep': ['radar-101'], 'leave_out': ['hub-2026-11-02', 'radar-102']})
+        # An id on both lists is left out; a malformed steer is no steer.
+        self.assertEqual(ed.steer_of({'steer': {'keep': ['a', 'b'], 'leave_out': ['b']}}, CONFIG), ({'a'}, {'b'}))
+        self.assertEqual(ed.steer_of({'steer': 'keep everything'}, CONFIG), (set(), set()))
 
     def test_a_story_is_tagged_by_what_it_says_and_its_subsector_sector(self):
         t = ed.tag_of('A football club cuts highlight clips with AI', '', 'sport', HUB)
@@ -713,3 +778,21 @@ class TheFridayRun(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PreviewTwin(unittest.TestCase):
+    """The news route's preview (apps/control-plane/api/board/_editionPreview.ts) is this module's twin: both answer
+    tests/fixtures/edition/preview-twin.json, so the week Krish steers in Control Centre's Brain Food drawer is the week
+    the drafter is handed (Ruling, Krish, 2026-12-17)."""
+
+    def test_the_twin_fixture_is_what_hub_candidates_and_fill_of_answer(self):
+        fx = json.loads((ROOT / 'tests' / 'fixtures' / 'edition' / 'preview-twin.json').read_text(encoding='utf-8'))
+        hub = json.loads((FIXTURE / 'hub-week.json').read_text(encoding='utf-8'))
+        heads_cfg = json.loads(REAL_HUB_SOURCES.read_text(encoding='utf-8'))
+        start, end = ed.news_window(ed.monday_arg(fx['week']), CONFIG)
+        for case in fx['cases']:
+            answer = dict(hub, radar=fx['moves'], radar_read=True, steer=fx['steers'][case['steer']])
+            c, left, h = ed.hub_candidates(answer, start, end, CONFIG, heads_cfg, fx['mixes'][case['mix']])
+            self.assertEqual([[x['id'], x['bucket'], x.get('kept_by_krish', False)] for x in c], case['candidates'], case['mix'] + case['steer'])
+            self.assertEqual(left, case['left_out'])
+            self.assertEqual({k: h['mix_fill'][k] for k in ('ids', 'want', 'got', 'short', 'kept')}, case['fill'])

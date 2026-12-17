@@ -2,7 +2,7 @@
 // Ruling (Krish, 2026-12-04): sliders replace the bans; one curation mix of bucket shares steers every stage.
 import { describe, expect, it } from 'vitest'
 import fixture from '../fixtures/curation/classify.json' with { type: 'json' }
-import { allocate, BUCKET_IDS, checkSectors, checkShares, classify, CURATION_REV, defaultMix, fill, mixGap, tagOf } from '../../apps/control-plane/api/_curationMix'
+import { allocate, BUCKET_IDS, checkSectors, checkShares, classify, CURATION_REV, defaultMix, fill, mixGap, moveTag, tagOf } from '../../apps/control-plane/api/_curationMix'
 
 describe('curation classifier', () => {
   it('answers every fixture case as the Python twin does', () => {
@@ -11,6 +11,13 @@ describe('curation classifier', () => {
       const got = classify({ title: c.title, body: c.body })
       expect({ title: c.title, bucket: got.bucket, sectors: got.sectors }).toEqual({ title: c.title, bucket: c.bucket, sectors: c.sectors })
     }
+  })
+  it('tags a big tech move as the Python twin does: its words first, its radar kind only with no cue', () => {
+    for (const c of (fixture as unknown as { move_tag: Array<{ kind: string; title: string; body: string; bucket: string | null }> }).move_tag) {
+      expect({ title: c.title, bucket: moveTag(c).bucket }).toEqual({ title: c.title, bucket: c.bucket })
+    }
+    expect(moveTag({ kind: 'pricing', title: 'A note from our team' }).bucket).toBe('investors')
+    expect(moveTag({ kind: '_about', title: 'A note from our team' }).bucket).toBeNull()
   })
   it('fills and allocates as the Python twin does', () => {
     for (const f of fixture.fill) {

@@ -606,5 +606,49 @@
     "policy": 5
    }
   }
+ ],
+ "move_tag": [
+  {
+   "kind": "pricing",
+   "title": "Apple is capping Siri AI just as it gives users more reasons to try it",
+   "body": "Apple is tying access to its most advanced AI features to paid iCloud+ subscriptions",
+   "bucket": "investors"
+  },
+  {
+   "kind": "model",
+   "title": "Introducing Gemini 3.5",
+   "body": "Our most capable model yet.",
+   "bucket": "capabilities"
+  },
+  {
+   "kind": "organisation",
+   "title": "Microsoft names new head of AI",
+   "body": "",
+   "bucket": "leaders"
+  },
+  {
+   "kind": "outage",
+   "title": "Elevated errors on Claude.ai",
+   "body": "We are investigating.",
+   "bucket": "capabilities"
+  },
+  {
+   "kind": "other",
+   "title": "A note from our team",
+   "body": "",
+   "bucket": null
+  },
+  {
+   "kind": "nonsense",
+   "title": "Hello",
+   "body": "",
+   "bucket": null
+  },
+  {
+   "kind": "policy",
+   "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children's Privacy Law",
+   "body": "Order blocks Google from requiring children to interact with a Gemini-powered chatbot",
+   "bucket": "policy"
+  }
  ]
 }
