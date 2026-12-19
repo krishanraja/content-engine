@@ -5,6 +5,20 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-19
+
+- reconciled at `800ff1c`: NOW.md re-stamped from `4423f93` (7 non-steward commits: the signoff-apply test starting from empty configs and the weekly-edition run failing when the week holds with nothing filed, PR #1169, with its closeout note already folded at `800ff1c`; the REPO_MAP regeneration for the sprint_pattern intake source, #1167). No closeout note was left to fold. The NOW.md audit flagged `where_too_many` (10 bullets in "Where it is right now", limit 8). The Instagram inspo integration bullet still said the work was on its branch and the job off until INSPO_WEEKLY_ENABLED was 'true'; `.github/workflows/inspo-weekly.yml` is on main and `config/inspo-weekly.json` has "enabled": true, so it is folded into the switched-on bullet without those two stale claims. The audience-evidence and GA4 bullets joined the weekly planning bullet, all three from 17 Dec and about the same return evidence. No other document's subject changed, so no stamp was bumped.
+- rolled from NOW.md, verbatim (merged into a combined bullet):
+  The Instagram inspo integration is built in content-engine on its branch: why-ladder evidence may name its producer and checkWhyLadder counts one producer on two domains as one source, the carousel misread is in config/failures.json with its guard, the plan-week lookalike reference teaches the gated sheet, and lookalike.py weekly (with .github/workflows/inspo-weekly.yml, Saturdays 09:43 UTC, Python only) builds pointer records of new rows for Control Center and a Signals reading filed as research on the Monday. The job is off until the repository variable INSPO_WEEKLY_ENABLED is 'true'. (2026-12-17)
+- rolled from NOW.md, verbatim (merged into a combined bullet):
+  Audience evidence describes the first week in plain language so the morning email accepts the same line as Home and the widget. (2026-12-17)
+- rolled from NOW.md, verbatim (merged into a combined bullet):
+  The weekly Instagram inspo job is switched on by config/inspo-weekly.json ("enabled": true), on Krish's yes of 17 Dec 2026, after Control Center's pointer-collector migration was applied to production and read back. GitHub refused a repository-variable write from the session, so the switch is a committed file; the variable INSPO_WEEKLY_ENABLED still works as a second switch. Set "enabled" to false to stop it. (2026-12-17)
+- rolled from NOW.md, verbatim (merged into a combined bullet):
+  Weekly planning and Control Centre recognise both post tag formats, publication receipts, counter clicks and accepted forms. Sufficient mature return evidence leads the comparison, with other evidence kept separate. (2026-12-17)
+- rolled from NOW.md, verbatim (merged into a combined bullet):
+  The weekly gather and Control Centre read first-week GA4 sessions from exact published article URLs, separately from tagged sign-ups. Comparable series results can adjust close choices. Forecasts require a measurable outcome, deadline, independent source and disproof. (2026-12-17)
+
 ## 2026-12-17
 
 - reconciled at `805f3ed`: NOW.md re-stamped (as_of 2026-12-17); no non-steward commit since `805f3ed` and no closeout note to fold. The NOW.md audit flagged `where_too_many` (9 bullets in "Where it is right now", limit 8), so the two bullets on the switched-off makeyourmindup builds from PR #1128 (the Brain Food Save link and the bio route) became one bullet; nothing in them was changed or dropped from the record.
