@@ -167,10 +167,12 @@ jobs:
         run: |
           set -euo pipefail
           draft="docs/plans/$MONDAY-week/edition/pack/0 Publish/edition.draft.json"
+          # A held week fails the run, named: every green run from 12 to 19 Dec 2026 (48963859764, 48974414773,
+          # 50412585760, 50433278107) held and filed nothing, and a green tick hid that no edition has ever been filed.
           if [ ! -f "$draft" ]; then
-            echo "::warning::No edition was packaged for the week of $MONDAY: it holds (the Saturday card says why), and nothing is filed."
             echo "filed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "::error::No edition was packaged for the week of $MONDAY: it holds (the Saturday card says why), and nothing is filed."
+            exit 1
           fi
           # Only the draft is taken from the run; its preview is drawn again from it here, and both go into the one
           # folder the guard named, so nothing the run wrote decides where a file lands or what else is filed.
