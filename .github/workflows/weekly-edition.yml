@@ -164,13 +164,20 @@ jobs:
           MONDAY: ${{ steps.guard.outputs.monday }}
           SATURDAY: ${{ steps.guard.outputs.saturday }}
           FOLDER: ${{ steps.guard.outputs.folder }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           draft="docs/plans/$MONDAY-week/edition/pack/0 Publish/edition.draft.json"
           # A held week fails the run, named: every green run from 12 to 19 Dec 2026 (48963859764, 48974414773,
           # 50412585760, 50433278107) held and filed nothing, and a green tick hid that no edition has ever been filed.
+          # The earlier firing ('17 20 * * 5') holds by design while Friday's piece is not live yet, so the 23:47 run
+          # drafts it (docs/CADENCE.md); only that firing's hold stays a warning. The 23:47 run and hand runs fail.
           if [ ! -f "$draft" ]; then
             echo "filed=false" >> "$GITHUB_OUTPUT"
+            if [ "$SCHEDULE" = "17 20 * * 5" ]; then
+              echo "::warning::No edition was packaged for the week of $MONDAY by the earlier firing: it holds (the Saturday card says why), and the 23:47 UTC firing drafts it."
+              exit 0
+            fi
             echo "::error::No edition was packaged for the week of $MONDAY: it holds (the Saturday card says why), and nothing is filed."
             exit 1
           fi
