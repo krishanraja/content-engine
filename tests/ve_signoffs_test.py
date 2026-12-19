@@ -38,6 +38,16 @@ class SignOffs(unittest.TestCase):
         shutil.copyfile(ROOT / 'config' / 'sfx-approved.json', self.root / 'config' / 'sfx-approved.json')
         shutil.copyfile(ROOT / 'config' / 've' / 'golden-frames.json', self.root / 'config' / 've' / 'golden-frames.json')
         shutil.copyfile(ROOT / 'config' / 've' / 'design-lock.json', self.root / 'config' / 've' / 'design-lock.json')
+        # Start from configs no press has written yet: signoff-apply.yml runs this test straight after it writes his
+        # real presses into the checkout, and on 2 Dec 2026 (run 46849751836) those real rows (low-thud-deep, slot g1)
+        # failed 7 of these tests, so the job never opened its pull request and none of his presses reached main.
+        sfx_doc = self.config('config', 'sfx-approved.json')
+        sfx_doc['approved'] = []
+        sfx_doc.pop('declined', None)
+        (self.root / 'config' / 'sfx-approved.json').write_text(json.dumps(sfx_doc, indent=2) + '\n', encoding='utf-8')
+        golden_doc = self.config('config', 've', 'golden-frames.json')
+        golden_doc['slots'] = [{'slot': s['slot'], 'status': 'empty'} for s in golden_doc['slots']]
+        (self.root / 'config' / 've' / 'golden-frames.json').write_text(json.dumps(golden_doc, indent=2) + '\n', encoding='utf-8')
         # The samples Drive holds: a sound, a frame and four 16:9 stills, each with the sha256 his press binds.
         self.drive = self.tmp / 'drive'
         self.drive.mkdir()
