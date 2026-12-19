@@ -1,0 +1,419 @@
+Cloudflare says the world doesn’t have enough CPUs to run agents, so it wants to use yours
+
+ Jump to main content
+
+ Search
+
+TOPICS
+
+ Security
+
+ All Security
+
+ Cyber-crime
+
+ Patches
+
+ Research
+
+ CSO
+
+ Off-Prem
+
+ All Off-Prem
+
+ Edge and IoT
+
+ Channel
+
+ PaaS and IaaS
+
+ SaaS
+
+ On-Prem
+
+ All On-Prem
+
+ Systems
+
+ Storage
+
+ Networks
+
+ HPC
+
+ Personal Tech
+
+ Cx0
+
+ Public Sector
+
+ Software
+
+ All Software
+
+ AI and ML
+
+ Applications
+
+ Databases
+
+ DevOps
+
+ OS Platforms
+
+ Virtualization
+
+ Offbeat
+
+ All Offbeat
+
+ Columnists
+
+ BOFH
+
+ Legal
+
+ Site News
+
+ About Us
+
+ Special Features
+
+ All Special Features
+
+ SC 26
+
+ Supercomputing Month 2026
+
+ Nvidia GTC Berlin 2026
+
+ Cybersecurity Month 2026
+
+ VMware Explore 2026
+
+ Cloud Infrastructure Month 2026
+
+ HPE: AI Explainers
+
+ Agentic AI
+
+ The Future of the Datacenter
+
+ Nvidia GTC
+
+ Computex 2026
+
+ AI Infrastructure Month 2026
+
+ The State of Storage 2026
+
+ RSA Conference
+
+ Vendor Voice
+
+ All Vendor Voice
+
+ Modernizing Financial Services with FIS and AWS
+
+ Barco
+
+ Infinidat
+
+ Everpure
+
+ Rubrik
+
+ Make it real with Capgemini and AWS
+
+ Money Movement Hub
+
+ ZTE
+
+ Nutanix: Scale Kubernetes. Not Chaos.
+
+ AWS New Horizon
+
+ Digicert
+
+ Netscout
+
+ Resources
+
+ Intelligence
+
+ Webinars & Events
+
+ Newsletters
+
+ Search
+
+ Sign in
+
+ AI
+
+ Security
+
+ Software
+
+ Microsoft
+
+ DevOps
+
+ Open Source
+
+ BOFH
+
+ Who, Me?
+
+ On Call
+
+ Podcasts
+
+ REG AD
+
+ systems
+
+ Cloudflare says the world doesn’t have enough CPUs to run agents, so it wants to use yours
+
+ Brings its serverless platform on-prem but only for big buyers
+
+ Simon Sharwood
+
+ Simon
+ Sharwood
+
+ Asia-Pacific Editor
+
+ Published
+
+tue 15 Dec 2026 // 03:44 UTC
+
+ Make us preferred on Google
+
+READ MORE
+
+Perplexity's new agent collaborates with a medley of models
+
+20 hours ago
+
+Open-weight models as good as frontier LLMs for diagnosing outages
+
+21 hours ago
+
+If Google can turn off AI Overviews for school kids, what about the rest of us?
+
+1 day ago
+
+From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production
+
+1 day ago
+
+China can have our AI chip hand-me-downs when we've outgrown them, says Uncle Sam's bean counter
+
+1 day ago
+
+Cloudflare has created a version of some services that can run in customers’ on-prem infrastructure.
+Called “Cloudflare Everywhere,” the new offering means users can run “the building blocks of Cloudflare's platform in a private cloud or an on-premises data center.”
+The company is pitching the offering as necessary to scale agentic workloads.
+
+ REG AD
+
+“Demand for the processors (CPUs) that power agents is outpacing what the industry can build,” Cloudflare asserts. “There are not enough CPUs to give hundreds of millions, let alone billions, of agents their own virtual machines or containerized compute environments. Agents need a lighter way to run.”
+
+ REG AD
+
+Cloudflare’s preferred lighter way is its serverless “Workers” and “Durable Objects” – Workers with persistent storage.
+The company will only offer Everywhere to “select companies and sovereign entities.”
+We’ve asked Cloudflare for details on what infrastructure is needed to adopt the service and will update this story if we receive a substantive reply.
+For what it’s worth, Cloudflare’s 13th-generation servers – the boxen it uses to run its services – pack a 192-core AMD EPYC Turin 9965 processor, 768 GB of DDR5-6400 memory, 24 TB of PCIe 5.0 NVMe storage, and dual 100 GbE port network interface card. Each server consumes 850W during typical operations.
+The Register used Dell’s server configuration tools and built a machine with a similar spec. The price came in at around $110,000, which we mention to show that running Cloudflare Everywhere won’t be cheap.
+On a busy day for Cloudflare, it also announced an $8.6 billion deal with “a leading U.S.-based AI company” that it will provide with $7.9 billion worth of “CPU compute infrastructure” and another $750 million of other cloud services.
+The latter sum represents “an expansion of the customer's commitment.” ®
+
+ cloudflare
+ ai and ml
+ serverless
+ server
+ cpu
+ systems
+
+ Make us preferred on Google
+
+ REG AD
+
+British space worms splash down to help long-term space missions 
+
+ Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight
+
+Perplexity's new agent collaborates with a medley of models
+
+ Perplexity for Engineering adds to its namesake company's confusing product lineup
+
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+
+ PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+
+Open-weight models as good as frontier LLMs for diagnosing outages
+
+ Turns out LLMs are far better at pinning down problems when the clues are already in context
+
+The pundits are wrong – this year's AWS re:Invent was one of the best
+
+ The ultra-mega cloud conference is a confusing multiheaded hydra, but this year had something for everyone
+
+Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop
+
+ Around 240 allegedly used their clearances for government work, including 180 working for the Pentagon
+
+ TOP STORIES
+
+ UPDATED
+
+Microsoft's latest outage is mostly over
+
+Cloudflare says the world doesn’t have enough CPUs to run agents, so it wants to use yours
+
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+
+Windows 11 throws a TPM tantrum after November update
+
+Cisco says Belgian copyright law is offside, will pull OpenDNS on Dec 17
+
+1Password to ditch corporate Linux devices after bogus job interview led to breach
+
+AI
+
+Anthropic offers scientists $100 million to find out whether its AI is talking nonsense
+
+AI biz enlists scientists to test hundreds of unproven theories about the natural world
+
+1 day ago
+
+Nvidia cargo theft bust by Cali cops, $200M-plus in stolen chips recovered
+
+'Sophisticated criminal syndicate' believed to be behind Grand Theft Auto mission real-life plot to steal tractor-trailer loads of AI hardware
+
+2 days ago
+
+EXCLUSIVE
+
+Gimlet Labs serves up Nvidia GPUs on Cerebras' dinner-plate-sized chips for super-fast inference
+
+Offering promises to squeeze more than 1,600 tok/s from Meta's Muse Spark Open model by making long-time rivals play nice
+
+3 days ago
+
+Airbus's all-hands bug alarms go off 65 times as AI flaw finding goes into overdrive 
+
+Planemaker logged ten P-zero panics in 2025, and reckons attackers will soon only need an hour to pounce
+
+3 days ago
+
+Backblaze says AI hard disk shortage limits its choice of drives
+
+Hyperscaler appetite for smaller models pushes storage firm toward higher capacities
+
+4 days ago
+
+Infosec
+
+Never-before-seen cyberweapon used in US water system attacks
+
+Turntag is the tenth known strain of ICS malware
+
+6 hours ago
+
+Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop
+
+Around 240 allegedly used their clearances for government work, including 180 working for the Pentagon
+
+23 hours ago
+
+1Password to ditch corporate Linux devices after bogus job interview led to breach
+
+Password manager's postmortem reveals holes in endpoint security and software release controls
+
+1 day ago
+
+Three UK councils suffer disruption amid suspected NemesIIS fallout
+
+South Cambridgeshire restores services while Cambridge and Huntingdonshire work through remaining outages
+
+1 day ago
+
+Blue Badge holders' personal details exposed in parking supplier breach
+
+APCOA warns customers addresses, vehicle registrations, and transaction histories affected, but payment data untouched
+
+1 day ago
+
+FOSS
+
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+
+Maybe threats, tariffs, and capricious policies aren't great for business
+
+10 days ago
+
+SQLite 3.55.0 ends the database's entirely human-written run
+
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+
+10 days ago
+
+LLMs are driving Lisp OS experimentation
+
+Claude and kin lend a hand to computing's more unconventional projects
+
+11 days ago
+
+Alpine Linux gives the all clear for AI-assisted code 
+
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+
+11 days ago
+
+Good news, everyone! Fortnite on Linux is in beta
+
+Commercial reality pushes for signed, sealed kernels and more
+
+15 days ago
+
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+
+15 days ago
+
+ ✕
+
+Biting the hand that feeds IT
+
+About Us
+
+ Contact us
+Advertise with us
+Who we are
+Newsletter
+
+Our Websites
+
+ The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+
+Your Privacy
+
+ Cookies Policy
+Privacy Policy
+Ts & Cs
+Do Not Sell or Share My Personal Information
+Your Consent Options
+
+Archives
+
+27 years of articles
+
+ Copyright. All rights reserved © 1998-2026.

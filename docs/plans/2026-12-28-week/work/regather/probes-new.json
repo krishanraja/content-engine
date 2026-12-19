@@ -1,0 +1,1224 @@
+{
+  "283dcecc-54b1-4ab6-99df-564b12a37345": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 2,
+    "mechanism_rungs": 1,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "afrotech.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "afrotech.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "afrotech.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "afrotech.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "afrotech.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "4e6002ca-8d31-40b1-b6a7-be668e7ee51c": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 2,
+    "sites": 2,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [
+      "Why 3 needs a second source on a different domain",
+      "Why 4 needs a second source on a different domain"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aiblmedia.com",
+          "lse.ac.uk"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aiblmedia.com",
+          "lse.ac.uk"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "lse.ac.uk"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "lse.ac.uk"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "5f0cee6b-be15-4b0b-ad31-97dbd454af13": {
+    "schema": "whys-probe/1",
+    "documented": 1,
+    "inferred": 2,
+    "sites": 3,
+    "mechanism_rungs": 1,
+    "counter_rungs": 1,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [
+      "Why 2 needs a second source on a different domain",
+      "Why 3 needs a second source on a different domain"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "apple.com",
+          "hermesagent.com",
+          "the-decoder.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "the-decoder.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "the-decoder.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "6fb9ebea-5922-454c-8166-c2907eebfecd": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 1,
+    "sites": 3,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "goodfire.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "goodfire.com",
+          "newsquawk.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "goodfire.com",
+          "thenextweb.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "7560346c-eebb-4fe4-ab6b-9b576dfc0e90": {
+    "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 1,
+    "sites": 6,
+    "mechanism_rungs": 2,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "pharmexec.com",
+          "technologyreview.com",
+          "welcome.ai"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aiexpertmagazine.com",
+          "cryptobriefing.com",
+          "pharmexec.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aiexpertmagazine.com",
+          "technologyreview.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "forklog.com",
+          "technologyreview.com",
+          "welcome.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "forklog.com",
+          "technologyreview.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "7c05c4d2-77f4-4947-bcb7-0287126e1ba6": {
+    "schema": "whys-probe/1",
+    "documented": 5,
+    "inferred": 0,
+    "sites": 6,
+    "mechanism_rungs": 5,
+    "counter_rungs": 5,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "6abc.com",
+          "cryptobriefing.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "yourstory.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "6abc.com",
+          "cryptobriefing.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "6abc.com",
+          "interestingengineering.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "6abc.com",
+          "openai.com",
+          "theverge.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "87543477-d020-4d50-ae9b-aa123dcaf3ea": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 1,
+    "sites": 4,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "anthropic.com",
+          "techcrunch.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "anthropic.com",
+          "officechai.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "anthropic.com",
+          "techcrunch.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 5,
+    "mechanism_rungs": 2,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bgov.com",
+          "citybiz.co"
+        ],
+        "mechanism": false,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aiweekly.co",
+          "cryptobriefing.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "citybiz.co",
+          "yourstory.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "citybiz.co",
+          "yourstory.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "citybiz.co",
+          "yourstory.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "925e5320-d706-4485-8b33-b828293a35be": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 2,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": false,
+    "unreadable": [],
+    "problems": [
+      "Why 4 needs a second source on a different domain",
+      "The landing reads as a forecast (\"predict\"): land on what this shows and an open question for the viewer, never a verdict, forecast, odds or a lesson"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "arxiv.org",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "arxiv.org",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "arxiv.org",
+          "huggingface.co"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "huggingface.co"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "99eaf822-2409-41cf-8209-b7b865101ea8": {
+    "schema": "whys-probe/1",
+    "documented": 4,
+    "inferred": 1,
+    "sites": 6,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aboutamazon.com",
+          "geekwire.com",
+          "nextplatform.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "geekwire.com",
+          "hackernoon.com",
+          "techcrunch.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "geekwire.com",
+          "hackernoon.com",
+          "nextplatform.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "aboutamazon.com",
+          "geekwire.com",
+          "techcrunch.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "nextplatform.com",
+          "tradingview.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "af1b80dc-3c3d-4805-a410-240e14e41069": {
+    "schema": "whys-probe/1",
+    "documented": 1,
+    "inferred": 2,
+    "sites": 3,
+    "mechanism_rungs": 1,
+    "counter_rungs": 1,
+    "landing_ok": false,
+    "unreadable": [],
+    "problems": [
+      "The landing reads as a forecast (\"forecast\"): land on what this shows and an open question for the viewer, never a verdict, forecast, odds or a lesson"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "cryptobriefing.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "openai.com",
+          "unite.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "openai.com",
+          "unite.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "bafd131e-7834-4b56-abde-4cc3217454a9": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 5,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "helpnetsecurity.com",
+          "sec.gov"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "datacenterdynamics.com",
+          "sec.gov",
+          "theregister.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "sec.gov",
+          "theregister.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "helpnetsecurity.com",
+          "sec.gov"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "ppc.land",
+          "sec.gov"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 6,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "bb1703e0-39a9-40a8-8b48-4517abe148bf": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 7,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "google.com",
+          "techrepublic.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "blog.google",
+          "cryptobriefing.com",
+          "techtimes.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "blog.google",
+          "techrepublic.com",
+          "thenextweb.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "blog.google",
+          "cryptobriefing.com",
+          "theoutpost.ai"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "c3122759-c1c8-4eea-9760-07649948c4dd": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 3,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "dexerto.com",
+          "netinfluencer.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "decrypt.co",
+          "dexerto.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "decrypt.co",
+          "dexerto.com",
+          "netinfluencer.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "dexerto.com",
+          "netinfluencer.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "decrypt.co",
+          "netinfluencer.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "duplex": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [
+      "Why 4: the quote from storage.googleapis.com is not in its page word for word",
+      "Why 4: the quote from storage.googleapis.com is not in its page word for word"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "9to5google.com",
+          "blog.google"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "9to5google.com",
+          "blog.google",
+          "googleapis.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "arxiv.org",
+          "blog.google"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "arxiv.org"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "e7d207b8-fa33-45a9-925a-6315fe0a178b": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 2,
+    "sites": 4,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [
+      "Why 5 needs a second source on a different domain"
+    ],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "betanews.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "betanews.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "betanews.com",
+          "financefeeds.com",
+          "openai.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "financefeeds.com",
+          "openai.com",
+          "qcode.cc"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "financefeeds.com"
+        ],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "f53546b7-86cd-40ad-8704-415596f157a3": {
+    "schema": "whys-probe/1",
+    "documented": 3,
+    "inferred": 1,
+    "sites": 6,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "cio.de",
+          "openai.com",
+          "telekom.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "openai.com",
+          "retail-news.de",
+          "telekom.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "channelpartner.de",
+          "cio.de",
+          "horizont.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "channelpartner.de",
+          "cio.de",
+          "horizont.net"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 5,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  },
+  "fa497141-c356-47d4-b37c-343e86052f37": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 1,
+    "sites": 5,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "investinglive.com",
+          "newsghana.com.gh",
+          "sec.gov"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "investinglive.com",
+          "sec.gov",
+          "zerohedge.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "cryptobriefing.com",
+          "investinglive.com",
+          "sec.gov"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "open",
+        "counted": "open",
+        "verified_sites": [],
+        "mechanism": false,
+        "counter": true
+      }
+    ]
+  },
+  "nvidiasay": {
+    "schema": "whys-probe/1",
+    "documented": 2,
+    "inferred": 2,
+    "sites": 4,
+    "mechanism_rungs": 2,
+    "counter_rungs": 2,
+    "landing_ok": true,
+    "unreadable": [],
+    "problems": [],
+    "rungs": [
+      {
+        "n": 1,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "digitaltoday.co.kr",
+          "longbridge.com",
+          "x.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 2,
+        "claimed": "documented",
+        "counted": "documented",
+        "verified_sites": [
+          "bluewin.ch",
+          "digitaltoday.co.kr"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 3,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "bluewin.ch",
+          "digitaltoday.co.kr",
+          "longbridge.com"
+        ],
+        "mechanism": true,
+        "counter": true
+      },
+      {
+        "n": 4,
+        "claimed": "inferred",
+        "counted": "inferred",
+        "verified_sites": [
+          "bluewin.ch",
+          "digitaltoday.co.kr"
+        ],
+        "mechanism": true,
+        "counter": true
+      }
+    ]
+  }
+}

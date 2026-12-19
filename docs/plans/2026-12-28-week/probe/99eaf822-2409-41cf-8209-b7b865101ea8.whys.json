@@ -1,0 +1,183 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon give away the weights of Ergo, a 1.1 trillion parameter model, while selling access to it on Bedrock at $1 and $3 per million tokens?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Amazon let anyone download Ergo instead of keeping it on its own cloud like its earlier Nova models?",
+      "answer": "Amazon says customers asked for models they control: to run on their own hardware or train on their own data. Its executives also say there is no strong American open-weights model, so the best open models enterprises can download mostly come from Chinese labs.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data."
+        },
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "“Today there really isn’t a competitive, viable U.S. based open weights model, and we think that there should be,” Wood said."
+        },
+        {
+          "url": "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775",
+          "domain": "nextplatform.com",
+          "date": "2026-12-04",
+          "quote": "The reason is to provide more American alternatives to the very popular Chinese open weight models"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "TechCrunch reads the privacy pitch as self-interest: \"This is good marketing for the cloud providers that want to sell their own AI services\". GeekWire notes US options already exist (OpenAI gpt-oss, Nvidia Nemotron, Meta Muse Glimmer), which weakens the \"no American option\" claim."
+      },
+      "mechanism_type": "customer demand and a market gap",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would enterprises want an American open model rather than the Chinese ones that already lead?",
+      "answer": "Amazon says buyers worry about continuity of supply, security and regulation when the leading open models come from China, and US officials have weighed restricting Chinese AI labs. Buyers also want their prompts kept private from model makers.",
+      "evidence": [
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "DeSantis made a similar case on stage Tuesday, saying customers worry about continuity of supply, security and regulation when the leading open models come from a few companies, most of them based in China."
+        },
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "The Commerce Department has looked at adding Chinese AI labs to its entity list, which would require U.S. companies to get a license to use their models"
+        },
+        {
+          "url": "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet",
+          "domain": "hackernoon.com",
+          "date": "2026-12-02",
+          "quote": "\"Customers are worried about continuity of supply, security and new regulations,\" he told Seoul Economic Daily, adding that the open models enterprises want mostly come from China."
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-01",
+          "quote": "“Customers want two things in particular. One is they they want to make sure that their prompts are private and no one sees their prompts,” Diamant said."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The regulatory threat is reported as considered, not enacted (\"has looked at\", \"has considered\"). HackerNoon reports that China's Kimi K3.1 Pro \"still wins most head-to-heads\", so buyers trade some capability for origin. No buyer survey was found in the sources read."
+      },
+      "mechanism_type": "regulation and supply risk",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why give the model away if Amazon still wants to make money from it?",
+      "answer": "The money is in serving it. Ergo is tuned to Amazon's Trainium chips, reaches its headline speeds only there, and Amazon charges per token on Bedrock. A free model draws customers onto the paid compute underneath.",
+      "evidence": [
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "Amazon is running a new AI playbook: give away the model and sell the speed."
+        },
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "Ergo will run on other hardware, Wood said, but not at those speeds on off-the-shelf GPUs."
+        },
+        {
+          "url": "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775",
+          "domain": "nextplatform.com",
+          "date": "2026-12-04",
+          "quote": "those who can afford to give away open weight models because they make money on hardware (AWS and Nvidia) or on other services (Meta Platforms) can afford to be generous and drive people to their platforms"
+        },
+        {
+          "url": "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet",
+          "domain": "hackernoon.com",
+          "date": "2026-12-02",
+          "quote": "It is Amazon doing what Amazon does: commoditizing the layer above its own infrastructure so customers spend more on the layer below."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The weights run elsewhere: Amazon says \"Run Ergo on your own hardware with SGLang or vLLM, supported from day one.\" A customer who self-hosts pays Amazon nothing, so the lock-in rests on speed, not on the licence. TechCrunch adds \"it’s a little unclear how easy that will be to do at first.\""
+      },
+      "mechanism_type": "the money: free complement, paid compute",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why can Amazon sell Ergo at $1 and $3 per million tokens and still claim it is fast?",
+      "answer": "Amazon built the model and its chips together. Its chip and model teams were put under one leader, found that existing model shapes suited the hardware poorly, and designed Ergo around Trainium. Ergo is also a mixture of experts: 1.1 trillion parameters, but only 55 billion used per token.",
+      "evidence": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "Ergo’s speed comes from co-designing the model, hardware, and software."
+        },
+        {
+          "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "domain": "geekwire.com",
+          "date": "2026-12-01",
+          "quote": "“Co-developing the model with the chips turned out to be the key to drive down cost and to drive up speed,” said Matt Wood, AWS chief AI and technology officer"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-01",
+          "quote": "“As part of this, we discovered a bunch of things. We discovered that model shapes are not ideal for the hardware,” he described."
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/aws/amazon-ergo",
+          "domain": "aboutamazon.com",
+          "date": "2026-12-01",
+          "quote": "the model has 1.1 trillion parameters in total but uses only 55 billion of them for each token."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Ergo was not built on Amazon's chips throughout: \"Ergo was pretrained on large GPU clusters on AWS and post-trained on a mix of accelerators, including Trainium.\" The Next Platform: \"We have no idea how much Trainium iron it took to drive those tokens.\" Every speed and cost figure is Amazon's own."
+      },
+      "mechanism_type": "the model and hardware co-design",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Amazon need a model of its own to get value from its chips, when Bedrock already sells other labs' models?",
+      "answer": "Outside labs must tune their models for many chips, so none will optimise for Trainium the way Amazon can. A house model lets Amazon squeeze the most from hardware it has already paid for and shift Bedrock further off Nvidia. Only one analyst says this outright.",
+      "evidence": [
+        {
+          "url": "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775",
+          "domain": "nextplatform.com",
+          "date": "2026-12-04",
+          "quote": "once AWS is doing Trainium hardware, it almost has to do AI model development – and at a much larger investment in AI and people – to get the maximum value out of that very expensive hardware."
+        },
+        {
+          "url": "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775",
+          "domain": "nextplatform.com",
+          "date": "2026-12-04",
+          "quote": "relying on OpenAI or Anthropic to have the same maniacal focus for their respective GPT and Claude models on Trainium chips is unreasonable"
+        },
+        {
+          "url": "https://www.tradingview.com/news/gurufocus:f7b311ac4094b:0-amazon-says-bedrock-now-mostly-runs-on-trainium",
+          "domain": "tradingview.com",
+          "date": "2025-10-15",
+          "quote": "White's comments suggest that using Trainium helps AWS cut costs and boost margins"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "GeekWire reports \"Amazon plans to tune more Bedrock models to run on it over time, including models from partners\", so partner models may get the same treatment. The TradingView item predates Ergo (October 2025) and says Nvidia GPUs are \"still used alongside\" Trainium."
+      },
+      "mechanism_type": "the money: margin on owned hardware",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder runs from a stated customer reason (control, and a US alternative to Chinese open models) to a business mechanism several sources name: the model is free, the fast serving on Amazon's own chips is what is sold. It stops where the sources stop: nobody read here shows whether $1 and $3 per million tokens covers Amazon's cost, only that DeSantis says it is not introductory pricing. Two futures follow from different assumptions. If Trainium speed is the moat, Ergo use concentrates on Bedrock and Amazon reports a growing Trainium share of Bedrock. If self-hosting on ordinary GPUs is good enough, Ergo spreads as downloads and fine-tunes that pay Amazon nothing. The signal that separates them is whether Amazon discloses Ergo usage on Bedrock against Hugging Face downloads and derivative models in the coming quarters.",
+    "open_question": "If the model is free and the speed is only fast on Amazon's chips, are businesses choosing an open model or choosing Amazon's hardware?"
+  }
+}

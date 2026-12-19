@@ -1,0 +1,179 @@
+ Google Doubles Gemini 4 Carbon and Argon API Prices 
+ Top Products AI Developer Payroll Security Events 
+ Resources 
+Resource Hubs
+ The Enterprise Guide to Scalable AI The AI-Ready Workplace Hub The IRIS Reality Check TechRepublic Premium TechRepublic Academy Newsletters Resource Library Forums Sponsored 
+Featured Resources
+ Why Data, Not Models, Determines AI Success 
+ Strong models alone are not enough, and this article shows why data readiness, accessibility, and governance often determine whether AI succeeds in production. 
+ Proving the ROI of Enterprise AI: From ESG Insights to Business Outcomes 
+ Enterprise leaders are under pressure to show that AI investments deliver more than experimentation, and this piece explores how to connect initiatives to measurable business outcomes. 
+ Where Should AI Workloads Run? Rethinking Workload Placement in a Hybrid AI World 
+ Because placement decisions affect cost, performance, and control, this piece examines how data gravity and latency shape where AI workloads should run. 
+ Dell's Vrashank Jain on the Data Problem That Could Break Your AI 
+ In this eSpeaks conversation, Vrashank Jain explains why fragmented environments, pipeline complexity, and data bottlenecks continue to slow enterprise AI progress. 
+ More 
+ Popular Topics Project Management Accounting CRM Academy Cloud Innovation Cheat Sheets Big Data View All Topics 
+EN
+ English Deutsch Français Español Português 
+Sign In Go Premium 
+Go Premium
+Popular Topics
+ Top Products AI Developer Payroll Security Events Project Management Accounting CRM Academy Cloud Innovation Cheat Sheets Big Data 
+View All Topics
+Resources
+ The Enterprise Guide to Scalable AI The AI-Ready Workplace Hub The IRIS Reality Check TechRepublic Premium TechRepublic Academy Newsletters Resource Library Forums Sponsored 
+ Home 
+ Artificial Intelligence 
+ SHARE 
+ Add TechRepublic to favorites 
+Gemini 4 Carbon and Argon API Prices Double as Discounts End 
+Google doubled Gemini 4 Carbon and Argon API token rates after launch discounts ended. See the new prices and what to check before Argon redirects to Carbon.
+ Written By 
+ Aminu Abdullahi 
+ Dec 9, 2026 Listen to this article Listening 
+Developers face higher AI bills as Google doubles Gemini 4 API prices. Image: Karollyne Videira Hubert/Unsplash 
+Save for later
+ Continue reading 
+We may earn from vendors via affiliate links or
+ sponsorships. This might affect product placement on our
+ site, but not the content of our reviews. See our Terms of Use for
+ details.
+The same code review can now cost twice as much in Gemini API token charges on Carbon or Argon.
+Google ended its 50% launch discounts for both models on Nov. 30. As of Dec. 1, token rates doubled across Standard, Batch, Flex, and Priority. Neither model offers a free tier.
+If you call Argon through the Gemini Developer API, Google will start routing those requests to Carbon on Dec. 15. Budget for the new rates now, then test whether the switch changes how many tokens your usual jobs use.
+What the Gemini API costs now
+Model
+Token Type
+Old Standard Rate (per 1M)
+New Standard Rate (per 1M)
+Effective Date
+Gemini 4 Carbon & Argon
+Input
+$2.00
+$4.00
+Dec. 1, 2026
+Gemini 4 Carbon & Argon
+Output
+$10.00
+$20.00
+Dec. 1, 2026
+Gemini 4 Carbon & Argon
+Cached Input
+$0.10
+$0.20
+Dec. 1, 2026
+Gemini 3.8 & 3.6 Flash
+Input
+$0.75
+$1.50
+Jan. 1, 2027
+Gemini 3.8 & 3.6 Flash
+Output
+$3.75
+$7.50
+Jan. 1, 2027
+Google pushed back against the characterization of the jump as a surprise. “These updates reflect the scheduled end of temporary 50 percent introductory discounts announced at launch, moving to published standard rates rather than unannounced price hikes,” a Google spokesperson told The Register.
+ Advertisement 
+Agentic coding takes the hit
+Developers have more lower-priced AI models to choose from, but Google’s change shows why teams still need to budget by model. A coding agent can make several model calls to complete a single job, with billable tokens accumulating along the way. In June, Gartner forecast that AI coding costs could exceed the average developer’s salary by 2028 as token usage rises and vendors shift to usage-based pricing.
+“A doubling on the same model is a different signal: what you pay to run AI is now a budget line that can move against you,” software pricing analyst Alan Lui told The Register.
+What the new rates mean for your bill
+Start with a week of actual usage, not the number of requests.
+A short classification call and a coding session that reads several files can land in the same request count while costing very different amounts. Pull your token totals by model, project, and billing tier. Separate uncached input, cached input, and billed output so you can apply the right rate to each.
+ Advertisement 
+Take a team that uses 25 million uncached input tokens and 5 million billed output tokens a month on Carbon or Argon’s Standard tier. At the launch rates, that workload cost $100 in tokens: $50 for input and $50 for output. At the new rates, the same workload costs $200. That example keeps usage steady, counts thinking tokens in the output, and excludes any separate charges, such as grounding.
+The decision gets harder when switching models changes how much work it takes to finish a task. For a small pilot, run the same set of real jobs on both models and compare the cost per completed job. Include retries and manual fixes, not just the first response. For a code review, that might mean tracking how often a developer has to rerun a check or correct a missed issue.
+If you use Google Cloud budget alerts, revisit the thresholds against that new estimate. An alerts-only budget sends a notification; it does not stop usage. Decide who gets the alert and who can pause a nonessential job if costs climb faster than planned.
+ Advertisement 
+More must-read AI coverage
+ SS&C Intralinks DealCentre AI vs. Datasite: Which platform is built for the future of dealmaking? 
+ SS&C Intralinks FundCentre AI vs. Juniper Square: Which platform better supports modern private markets fund managers? 
+ Why Data, Not Models, Determines AI Success 
+ The Rise of the AI-Native Factory: How Physical AI Is Transforming Manufacturing 
+How this price jump affects engineering teams and developers
+On Dec. 15, Argon will no longer be selectable in Google AI Studio, and Gemini Developer API calls that still name Argon will automatically route to Carbon at Carbon’s rates. Google’s changelog says the models share the same API schema and rate limits, but Carbon can use more thinking tokens on complex tasks. That can increase cost and response time even when the rates match. Access to discounted Contributor pricing does not transfer automatically.
+To keep December invoices from exploding, engineering teams should take immediate action:
+Audit your configs: Review thinking_level, max_output_tokens, and client timeouts before the Dec. 15 Argon redirect hits.
+Reroute routine work: Test routine jobs on Gemini 4 Neon ($3 input, $15 output) or Gemini 4 Hydrogen ($1.50 input, $7.50 output). These are Standard rates per million tokens.
+Leverage caching and batching: Check actual cache hits before counting on savings. Standard cached input is $0.20 per million tokens on Carbon and Argon; explicit caching is not supported. For non-urgent jobs, Batch costs $2 per million input tokens and $10 per million output tokens.
+Update spending alerts: Reforecast spend at the new rates and adjust alert thresholds so the team has time to respond.
+ Advertisement 
+Ultimately, these increases turn Carbon and Argon from promotional bargains into strict premium tiers. Organizations that route routine queries to cheaper siblings while reserving flagship power for complex reasoning will absorb the shock, while teams running unmonitored defaults will feel the full weight on their next invoice.
+Also read: A cheaper model can still cost more per job if it needs extra calls to finish. See why AI agent bills are hard to predict and what to measure before rolling agents out to more teams.
+ Listen to this article 
+ Advertisement 
+ Advertisement 
+Aminu Abdullahi 
+Aminu Abdullahi is a B2C and B2B technology and finance writer with more than six years of experience covering enterprise IT, cybersecurity, cloud computing, artificial intelligence, fintech, business software, and emerging technologies. He has written for a wide range of technical and business audiences, from IT professionals and cybersecurity leaders to small business owners, executives, and technology buyers.
+His work has appeared in publications including:
+ TechRepublic
+ eWEEK
+ Channel Insider
+ Geekflare
+ Enterprise Networking Planet
+ eSecurity Planet
+ CIO Insight
+ Webopedia
+With a background in computer science, Aminu specializes in translating complex technical subjects into clear, practical, and accessible content. His writing helps readers understand emerging technologies, evaluate business software, strengthen cybersecurity strategies, and make more informed decisions about technology investments.
+Across his work, Aminu focuses on the real-world impact of technology, connecting technical innovation with business value, operational efficiency, security, and long-term digital transformation. 
+The tech headlines and insights trusted by 500K+ subscribers.
+Daily tech news, product updates, and curated resources that keep professionals informed on the trends shaping technology today. Delivered daily.
+ENTER YOUR EMAILJoin For Free
+By subscribing, you agree to receive emails from TechRepublic. You can unsubscribe at any time. View our Terms and Privacy Policy. 
+More from Aminu Abdullahi
+TikTok’s $2 Billion EU Fine: The Beginning of the End for Infinite Scroll?
+Adobe Adds a Generative AI Off Switch to Photoshop and Lightroom
+Google’s $1B FTC Deal: Schools Could Turn Off AI Overviews and AI Mode
+Adobe Unveils Tools for Retailers to Manage AI Shopping Agents
+Recommended for you... 
+Artificial Intelligence Google Brings Gemma 4 to Apple’s Neural Engine: What Can Macs Run Offline? 
+See what Google’s Gemma 4 can run offline on Apple silicon Macs, how to set up Neural Engine acceleration, and what to test before upgrading your hardware.
+ Kezia Jungco 
+Dec 18, 2026
+Artificial Intelligence Robot Dogs as Delivery Workers? Boston Dynamics and Veho Put Them to the Test 
+Boston Dynamics and Veho are testing Spot for doorstep delivery near Boston. See what teams should verify about safety, reliability, and driver oversight.
+ Eric Mboizi 
+Dec 18, 2026
+Artificial Intelligence Why Security Concerns Could Slow AI Projects in 2027 
+Kiteworks’ 2027 survey finds security concerns could delay AI projects. See how access limits, tested kill switches, and audit trails can help teams prepare.
+ Tim Freestone 
+Dec 18, 2026
+Artificial Intelligence AI-Ready Workplaces Need More Than AI PCs 
+Learn what an AI-ready workplace needs beyond AI PCs, including secure endpoints and compatible software for responsible deployment.
+ Marianne Sison 
+Dec 18, 2026 
+ Loading more content… 
+facebook 
+x 
+linkedin 
+youtube 
+pinterest 
+rss 
+We use cookies and other data collection technologies to
+ provide the best experience for our customers. You may
+ request that your data not be shared with third parties
+ here: Do Not Sell My Data.
+ Services 
+ About Us 
+ Contact Us 
+ Newsletters 
+ RSS Feeds 
+ Site Map 
+ Site Help & Feedback 
+ FAQ 
+ Advertise 
+ Do Not Sell My Information 
+ Careers 
+ Explore 
+ Downloads 
+ TechRepublic Forums 
+ TechRepublic Academy 
+ TechRepublic Premium 
+ Resource Library 
+ Photos 
+ Videos 
+ Editorial Policy 
+ Legal Terms Privacy Policy 
+© 2026 TechnologyAdvice. All rights reserved.
+ 

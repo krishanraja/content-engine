@@ -1,0 +1,296 @@
+Nous Research launches Hermes Mobile for iPhone and Android, but app store subscribers pay about 50 percent more
+
+Ad
+
+ Skip to content
+
+ Log In 
+
+ Subscribe 
+ See plans
+ DESwitch to German
+
+ Open menu
+
+ Log In 
+
+ Subscribe 
+ DESwitch to German
+
+ Open menu
+
+ See plans 
+
+ Sign In 
+
+ Subscribe Now 
+
+The Decoder
+
+ Discord
+ LinkedIn
+
+ Jonathan Kemper
+
+ View the LinkedIn Profile of Jonathan Kemper
+
+ Dec 18, 2026
+
+ AI in practice 
+
+Nous Research launches Hermes Mobile for iPhone and Android, but app store subscribers pay about 50 percent more
+
+ Nous Research
+
+ Ask AI
+
+ Easy
+ Perspectives
+ Terms
+ Own question
+
+Key Points
+
+Nous Research has released Hermes Mobile, a new official iOS and Android app for its open-source AI agent Hermes.
+
+The app syncs with the desktop and web versions of Hermes and supports voice conversations, automated briefings, and integrations with third-party services like Slack.
+
+The app is free to use with your own server, but cloud subscriptions and credits cost up to 50 percent more in Apple's and Google's app stores than on the web.
+
+Nous Research has launched its own app for its open-source Hermes agent on iPhone, iPad, and Android. But subscriptions cost considerably more on the App Store than on the web.
+Until now, anyone who wanted to use Hermes on a smartphone had to rely on messaging services like Telegram or third-party apps. Hermes Mobile gives them an official client. Users can ask the agent to send them a briefing every weekday with their appointments, important emails, and the weather, for example.
+Hermes Mobile integrates with services like Slack and lets users choose from several AI providers. They can create multiple agents, each with its own name, skills, and memory, and bring them together in a group chat. When an agent needs approval, users can grant it right from the notification the agent sends. A Live mode lets users talk to the agent hands-free.
+
+Ad
+
+The agent itself runs in the Hermes Cloud or on the user's own computer or server. According to the Hermes documentation, the mobile app shares sessions, memory, skills, and routines with the desktop app, web app, and command-line interface. Previews in push notifications are end-to-end encrypted.
+
+Ad
+
+Nutzer richten in der App Routinen ein, binden Dienste an und verwalten ihre Agenten. | Image: Nous Research
+App Store subscriptions come with a hefty markup
+The app is free, and there's no extra charge to connect it to a self-hosted Hermes server. Subscriptions that include a cloud agent and AI usage range from €34.99 to €349.99 a month on the German App Store, compared with $20 to $200 on the Hermes website. Subscriptions are cheaper on Google Play than on Apple's App Store. Plus costs €26.99 instead of €34.99, and Super costs €129.99 instead of €179.99.
+Alternatively, users can buy credits for the cloud agent and AI usage. A $10 credit costs €17.99 on the App Store and €15.99 on Google Play. For $100 in credits, users pay €179.99 and €165.99, respectively.
+
+Ad
+
+Subscriptions on the US App Store also cost about 50 percent more than they do on the web. Users who buy credits there pay 50 to 60 percent more than the amount credited to their accounts. That markup is a bit higher than it would need to be to cover Apple's standard 30 percent commission. In the US, ChatGPT Plus costs virtually the same in the app as it does on the web. 
+
+The Decoder newsletter
+
+The AI week in five minutes
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+ Enter your email
+
+ Sign up free
+
+Nous Research doesn't have OpenAI's financial resources. The ChatGPT maker was last valued at $1.25 trillion. But the much smaller startup has attracted some big-name backers of its own. In October, investors including Nvidia and Samsung put a total of $90 million into Nous Research at a valuation of $1.5 billion. Nous Research plans to use the money to build out its enterprise business.
+
+Ad
+
+Getting started with Hermes is about as easy as it is with ChatGPT. Once users sign up and buy a subscription or credits, the cloud agent starts automatically. That could help Nous Research reach people who previously found running their own server or setting up Hermes in the terminal too much of a hassle.
+
+Ad
+
+Hermes already has plenty of third-party mobile clients, including Hermex, Hermes Conduit, and another app called Hermes Mobile. With the official app, users don't have to trust another provider with their login credentials and API keys. In its documentation, Nous Research advises users to enter both only in the company's own apps. Hermes Mobile requires iOS 26 on the iPhone but runs on Android 9 or later. Nous Research released a preview of the desktop app in June and announced a Microsoft Teams integration in November. 
+
+ THE DECODER+
+
+Go deeper with THE DECODER+
+
+All Plus articles and our complete archive
+
+No banner ads
+
+Six issues of Frontier Radar a year
+
+ See all benefits →
+
+Use Ask AI to explore different perspectives and get answers about any article
+
+Join the discussion in the comments
+
+ Compare plans and see FAQs →
+
+ 50% off your first month
+ Monthly
+ $4.99 for your first month
+ Then $9.99 a month. Cancel anytime.
+ Choose monthly plan
+
+ Best value
+ Annual Winter Sale 15% Off
+
+ $84.15 for your first year
+ $99
+
+ Ends Jan. 6 at 6 p.m. ET. Renews at $99 a year.
+ $30.73 less than paying monthly
+ Choose annual plan
+
+Prices are in USD before tax. You may be charged in your local currency. 
+
+ Already a subscriber? Sign in
+
+ Source: Nous Research
+
+ Comment
+
+ Copy link
+
+ Share
+
+ Earlier coverage
+
+ Nov 20, 2026
+ Hermes Agent's Collective Wisdom feature turns one employee's AI trick into the whole team's skill
+
+ Jun 3, 2026
+ Nous Research releases Hermes Desktop, an open-source AI agent for every platform
+
+The Decoder newsletter
+
+The AI week in five minutes
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+ Enter your email
+
+ Sign up free
+
+Ad
+
+ Top
+Stories 
+
+ OpenAI warns AI could erode human agency and calls for slower progress to preserve understanding 
+
+ How decades of human management research could guide the design of AI agent teams 
+
+ Nvidia's Nanolize uses AI agents to rebuild bloated codebases from scratch 
+
+ AI isn't killing US jobs yet, Anthropic says 
+
+ Google Deepmind launches Gemini Titanium, a cybersecurity AI model that found over 100 zero-days in 48 hours 
+
+The AI week
+in five minutes
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+ Your email address
+
+ Subscribe to our Newsletter
+
+ Most
+Popular 
+
+ Frontier Radar #5: If AGI is so close, why is everyone leaving? The neolabs and their bets 
+
+ The "Bitter Lesson" lesson now applies to the software that runs AI agents 
+
+ OpenAI’s data suggests that frontier models are hiding their thoughts because developers optimize for capability and compute 
+
+ Anthropic says one AI agent beats many subagents now that models can handle complexity alone 
+
+ Anthropic's Claude Fable 5.2 doesn't generate images, it paints them 
+
+ Meta's new frontier model Muse Wonder Full breaks into the AI top tier 
+
+ AI Community 
+& Insights 
+
+The Decoder
+
+ Follow The Decoder for AI news, background stories and expert analyses. 
+
+ Opens LinkedIn in a new tab 
+
+ Opens Discord in a new tab 
+
+Ad
+
+ AI-generated from this article
+
+ Own question
+
+"Ask AI" with your Decoder subscription
+
+AI perspectives on the topic
+
+More context from the archive
+
+Get technical terms explained
+
+Ask your own questions
+
+ Subscribe now
+ Already subscribed? Sign in
+
+ wpDiscuz
+
+Insert
+
+ Ask AI
+ Beta
+
+ New
+
+Ask a question about the article or an AI topic. You can ask follow-up questions.
+
+ Your question
+
+AI answers can contain errors. The sources are linked.
+
+ Newsletter - THE DECODER
+
+Every week, our editors pick the AI news that matters. No hype, no spam.
+
+ Your email address
+
+ Subscribe to our Newsletter
+
+ Discord
+ LinkedIn
+
+ Information 
+
+ About 
+
+ Advertise 
+
+ Publish with us 
+
+ Login 
+
+ Topics 
+
+AI and society
+
+AI in practice
+
+AI research
+
+Frontier Radar
+
+Short News
+
+ Legal 
+
+Privacy Policy
+
+Privacy Manager
+
+Imprint
+
+Terms and Conditions
+
+Cancellation & Refund
+
+ THE DECODER by DEEP CONTENT by heise | All rights reserved 2026 
+
+ wpDiscuz
+
+Insert

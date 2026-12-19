@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why is the gap in AI use between OpenAI's heaviest enterprise customers and its typical ones getting wider?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the frontier gap rise from 4.9 times in May to 8.1 times in November?",
+      "answer": "Output per active user grew far faster at the top tenth of ChatGPT Enterprise customers than at the middle tenth. Against typical firms in September 2025, frontier firms now produce about 20 times as many output tokens per user, typical firms 2.5 times. Both grew; the top grew much more.",
+      "evidence": [
+        {
+          "url": "https://openai.com/signals/enterprise-data/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "Despite AI usage more than doubling at typical firms over the past year, frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May."
+        },
+        {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "Compared to typical firms in September 2025, frontier firms today generate 20x as many output tokens per person, compared to just 2.5x at typical firms."
+        },
+        {
+          "url": "https://cryptobriefing.com/openai-ai-usage-gap-frontier-firms/",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-15",
+          "quote": "Measured from September 2025, frontier firms now produce 20 times as many tokens per person. Typical firms produce 2.5 times as many over the same period."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Every outlet repeats OpenAI's own count; none measured it. The yardstick is output tokens, which OpenAI says \"does not directly measure business value or cost\", and it changed the method mid-series: \"we have revised how we calculate the frontier gap with more reliable data\". FourWeekMBA notes OpenAI \"does not say how many firms are in the sample\"."
+      },
+      "mechanism_type": "the metric",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did the top firms pull away from May onwards?",
+      "answer": "OpenAI ties the widening to agents. As Codex, ChatGPT Work and Dots grew reliable, agentic products rose from 38% to 76% of enterprise output tokens in six months, and the gap widened over the same months. OpenAI shows the timing and says so; it does not test the cause.",
+      "evidence": [
+        {
+          "url": "https://openai.com/signals/enterprise-data/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "However, as agentic products became more reliable at work, we saw the frontier gap begin to widen, with frontier firms pulling away."
+        },
+        {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "By the end of November 2026, the share of tokens from agentic products (including ChatGPT Work, Codex, and Dots) doubled, accounting for 76% of enterprise output tokens, up from 38% in the past six months."
+        },
+        {
+          "url": "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/",
+          "domain": "unite.ai",
+          "date": "2026-12-15",
+          "quote": "OpenAI associates the widening with frontier firms pulling away as agentic products became more reliable at work."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Agents may inflate the yardstick itself. OpenAI says \"A more capable model may use more tokens to complete a task but require fewer attempts and less human intervention\". FourWeekMBA quotes its founder: one agent task \"can involve dozens or hundreds of interactions between models, tools, applications and other agents\", so tokens track work volume handed to agents, not people or value."
+      },
+      "mechanism_type": "the product",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do frontier firms get more out of agents than typical firms?",
+      "answer": "They switch on and regularly use the capabilities that let agents act: computer use (15% of users against 2%), plugins (23% against 6%), skills (42% against 16%), scheduled tasks (10% against 5%). More of their staff may connect work tools: about 80%, against 59 to 65% at typical firms.",
+      "evidence": [
+        {
+          "url": "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/",
+          "domain": "unite.ai",
+          "date": "2026-12-15",
+          "quote": "rates were 15% versus 2% for browser or computer tools, 23% versus 6% for plugins, 42% versus 16% for skills, and 10% versus 5% for scheduled tasks."
+        },
+        {
+          "url": "https://openai.com/signals/enterprise-data/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "At frontier firms, around 80% of weekly active users had permission to connect a plugin in each category, compared with 59–65% at typical firms."
+        },
+        {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "More than 75% of OpenAI employees regularly used browser or computer tools, compared with 15% at frontier firms and just 2% at typical firms."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "This is correlation in one dataset, and the groups differ in make-up: OpenAI says \"professional services and information firms were more common among frontier firms, while finance and manufacturing were more common among typical firms\", with North America overrepresented. Against that, OpenAI says the widening is \"a trend that holds across industries, geographies, and different firm sizes\", which weakens an industry-only story but not a role-mix one."
+      },
+      "mechanism_type": "the access rules",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why do typical firms give fewer staff permission to connect tools, and why do staff with permission leave them unconnected?",
+      "answer": "No source says. OpenAI and Unite.AI describe the gap: more than 30% of users at both kinds of firm had permission but never connected a plugin. OpenAI offers advice, such as building in governance and limiting agent access, not a reason. Whether it is security policy, cost, regulation or inertia is not in the record.",
+      "evidence": [
+        {
+          "url": "https://openai.com/signals/enterprise-data/",
+          "domain": "openai.com",
+          "date": "2026-12-15",
+          "quote": "In each category, more than 30% of weekly active users at both frontier and typical firms had permission to connect a plugin but hadn’t done so."
+        },
+        {
+          "url": "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/",
+          "domain": "unite.ai",
+          "date": "2026-12-15",
+          "quote": "That leaves a practical enablement gap between granting permission and making agents useful in daily work."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the six saved pages (two OpenAI pages, The Rundown, Unite.AI, Crypto Briefing, FourWeekMBA), none of which gives a stated reason for admins withholding access or staff not connecting tools. letsdatascience.com would not load."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds for three rungs. The 8.1 times gap is OpenAI's own token count, which it says is not business value, and it widened as agents took over enterprise output, a medium that burns many tokens per task. Top firms switch on agent tools more and let more staff connect work apps. Why typical firms hold back is not in the record. The story's line that OpenAI sells the scoreboard goes further than the sources: the comparison is \"Available to selected ChatGPT Enterprise users with admin-approved access to Enterprise Signals\" and no price is named; it reads as a free tool that also promotes the product. Two futures follow from two assumptions. If the gap is mostly switched-off access, typical firms close it as admins open plugins and computer use, and the next Enterprise Signals shows typical-firm plugin permission nearing 80% and the gap narrowing. If it is mostly role mix and token-hungry agents, access rises but the gap holds or grows. The separating signal is whether the gap moves with access in the next edition. No forecast is offered, since only OpenAI measures this number.",
+    "open_question": "If the yardstick is tokens and agents burn far more tokens per task, is the widening gap a gap in work done or a gap in how much of OpenAI's product each firm buys?"
+  }
+}

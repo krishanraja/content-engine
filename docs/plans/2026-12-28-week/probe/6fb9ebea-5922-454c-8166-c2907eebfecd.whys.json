@@ -1,0 +1,153 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did investors put $200 million into Goodfire, a firm that reads AI models' internal signals, at a reported $2.1 billion valuation, up from $1.25 billion in February?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Goodfire raise $200 million?",
+      "answer": "Goodfire says the money is to solve interpretability, meaning to understand what happens inside AI models so they can be checked and steered. Its chief executive told Semafor the cash goes on more computing power and more staff.",
+      "evidence": [
+        {
+          "url": "https://www.goodfire.com/blog/our-series-c",
+          "domain": "goodfire.com",
+          "date": "2026-12-15",
+          "quote": "We just raised a $200M Series C to solve interpretability. This round was led by NEA, with participation from Juniper Ventures as well as other new and returning investors.",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "It will spend the new money on computing power and hiring.",
+          "producer": "Semafor, as reported by TNW"
+        },
+        {
+          "url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "“This is just more resources, more compute, more energy towards solving these problems,” co-founder and chief executive Eric Ho told Semafor.",
+          "producer": "Eric Ho, via Semafor and TNW"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Goodfire's own announcement names no use of funds beyond the aim and the investors; the compute and hiring detail rests on one Semafor interview relayed by TNW."
+      },
+      "mechanism_type": "money: venture round spent on compute and staff",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does understanding AI models need that much compute?",
+      "answer": "Because Goodfire's biggest project is to reverse-engineer a whole language model, starting with at least $10 million on an open Alibaba Qwen model. Its plan is to have AI agents run the experiments, so progress grows with computing power. Goodfire says the most capable models may need billions in shared costs.",
+      "evidence": [
+        {
+          "url": "https://www.goodfire.com/blog/accelerating-interpretability",
+          "domain": "goodfire.com",
+          "date": "2026-10-26",
+          "quote": "Our first goal is to unlock scaling laws for interpretability, where our understanding of a model grows predictably with compute, by placing capable agents in an environment where they can run and verify experiments at scale.",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://www.goodfire.com/blog/accelerating-interpretability",
+          "domain": "goodfire.com",
+          "date": "2026-10-26",
+          "quote": "scaling to the most capable models may require billions in shared costs",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "It will soon spend at least $10M doing that for an open-weight model from Alibaba’s Qwen family.",
+          "producer": "Semafor, as reported by TNW"
+        },
+        {
+          "url": "https://www.newsquawk.com/headlines/goodfire-will-soon-spend-at-least-usd-10mln-to-fully-reverse-engineer-an-open-weight-model-from-alibabas-baba-qwen-semafor-reports",
+          "domain": "newsquawk.com",
+          "date": "2026-12-15",
+          "quote": "Goodfire will soon spend at least USD 10mln to fully reverse-engineer an open-weight model from Alibaba’s (BABA) Qwen, Semafor reports.",
+          "producer": "Semafor, as reported by Newsquawk"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Newsquawk reads the Qwen commitment as small: \"USD 10mln is small against the labs' training budgets, so the commitment reads as signalling rather than capability.\" The claim that understanding scales with compute is Goodfire's own goal, stated as something to unlock, not a result."
+      },
+      "mechanism_type": "model: agent-run experiments turn compute into research throughput",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would investors pay about two thirds more for the company than in February?",
+      "answer": "No source says what the investors were thinking. Between the two rounds Goodfire won embedded access to OpenAI's internal models, shipped safety monitors for an open model, and The Information reported OpenAI had weighed buying it for over $5 billion. The higher price follows that run, but the link is not stated.",
+      "evidence": [
+        {
+          "url": "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai",
+          "domain": "goodfire.com",
+          "date": "2026-11-16",
+          "quote": "Our researchers will have deep access to OpenAI’s internal models and systems. The primary audience of our findings will be OpenAI researchers, who will use our insights to improve model safety.",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "OpenAI had also explored buying Goodfire for more than $5B, The Information reported in November. No deal was announced.",
+          "producer": "The Information, as reported by TNW"
+        },
+        {
+          "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+          "domain": "goodfire.com",
+          "date": "2026-12-07",
+          "quote": "External red-teaming by FAR.AI found that our monitors decreased universal jailbreaks against Kimi from 138 to zero.",
+          "producer": "Goodfire"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The $2.1 billion figure itself comes only from Semafor; Goodfire's own Series C post gives no valuation, and the fourweekmba page could not be read. The rise may reflect the wider funding market for AI firms rather than anything Goodfire did; nothing read rules that out."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "But how does Goodfire earn money from that access, and does OpenAI pay for the audit?",
+      "answer": "Nothing read answers it. Goodfire describes partners, customers and a platform it deploys with them, and limits its Kimi monitors to firms serving that model, but no source gives revenue, prices, or whether OpenAI pays for the embedded work.",
+      "evidence": [
+        {
+          "url": "https://www.goodfire.com/blog/our-series-b",
+          "domain": "goodfire.com",
+          "date": "2026-02-05",
+          "quote": "We use this environment internally for research, and deploy it forward with our customers, collaborating in a shared environment.",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://www.goodfire.com/blog/our-series-c",
+          "domain": "goodfire.com",
+          "date": "2026-12-15",
+          "quote": "We partner with frontier safety, preparedness, and alignment teams to debug training runs and test models before release.",
+          "producer": "Goodfire"
+        },
+        {
+          "url": "https://www.unite.ai/goodfire-raises-200m-series-c-to-solve-ai-interpretability/",
+          "domain": "unite.ai",
+          "date": "2026-12-15",
+          "quote": "Access to the probes and judge prompts is limited to organizations serving Kimi K3.1 to reduce adversarial exploitation, while the inference code is open source.",
+          "producer": "Unite.AI, restating Goodfire"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the five readable sources and three Goodfire primary posts they cite (OpenAI collaboration, Human Genome Project essay, Kimi monitors). Semafor and The Information were not read."
+      },
+      "mechanism_type": "contract: terms of the OpenAI embedded assessment, undisclosed",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The money buys compute and people for a bet that AI agents can take a whole model apart, and the higher price follows Goodfire getting inside OpenAI's models, but nothing read shows how that access turns into revenue or who pays for the audit. Two futures: if frontier labs come to treat outside interpretability checks as a standing cost, Goodfire becomes a paid audit layer, and the signal is a second frontier lab embedding its researchers or Goodfire publishing findings from the OpenAI work as it promised. If labs keep this work in house, as Anthropic does with its own tools, Goodfire's value rests on being bought, and the signal is an acquisition offer rather than new lab contracts. Both are assumptions; the sources state neither.",
+    "open_question": "When the auditor of a frontier lab gets its access from that lab and was once weighed as its acquisition, what would tell you its findings are independent?"
+  }
+}

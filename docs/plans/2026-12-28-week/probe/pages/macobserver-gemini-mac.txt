@@ -1,0 +1,118 @@
+Google Gemini Can Now Control Your Mac Without a Paid Subscription
+News
+Deals
+Round-Ups
+How-To
+iPhone 18
+iPhone Duo
+Watch
+iOS 27
+Apple TV
+Login
+Search
+Latest news
+iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair
+4 hours ago
+Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico
+5 hours ago
+ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut
+5 hours ago
+ChatGPT Voice Adds Live Video and Screen Sharing to GPT-Live on iPhone
+14 hours ago
+Claude Adds Quick Write and Live Translation in Beta
+15 hours ago
+Home
+›
+News
+›
+Google Gemini Can Now Control Your Mac Without a Paid Subscription
+Google Gemini Can Now Control Your Mac Without a Paid Subscription
+Shane Watson
+1 minute read
+Dec 17th, 2026 10:56 AM EET
+|
+News
+Google has started rolling out Computer Use to free users of the Gemini Mac app, removing the need for a paid Google AI subscription. The feature allows Gemini to control desktop applications, access local files, and complete tasks across multiple apps with your permission.
+Google initially introduced
+Computer Use for Gemini on Mac
+in November, limiting access to Google AI Plus, Pro, and Ultra subscribers in the United States.
+According to Google’s
+December 15 release notes
+, the company is expanding free access to users in the United States, India, Japan, and South Korea. The feature currently supports English and requires a personal Google account belonging to someone aged 18 or older.
+Don’t miss the best of
+The Mac Observer
+Add us to your Google favorites and see more of our Apple reporting in your
+Google Search
+results. One tap, no account changes.
+Or get it by email
+What Can Gemini Computer Use Do on Mac?
+Gemini can click buttons, navigate menus, enter information, and move data between applications. For example, you can ask Gemini to extract details from PDF receipts and enter them into an expense report or edit multiple photos in Lightroom.
+Google also explains how Gemini handles these tasks while you continue using your Mac.
+Everything runs in its own virtual display so your screen and cursor stay free, while you choose which apps Gemini can access.
+You can monitor progress through a live preview in the chat window and select Stop task whenever necessary. Gemini also asks for confirmation before performing sensitive actions.
+How to Enable Gemini Computer Use on Mac
+You need an Apple silicon Mac running macOS Sequoia 15.0 or later. Once you
+download the Gemini Mac app
+, follow these steps.
+Open Gemini and sign in with your personal Google account.
+Click Gemini in the menu bar and select Settings.
+Select Computer use from the sidebar.
+Turn on Allow Gemini to work with your Mac.
+Enable Accessibility and Screen & System Audio Recording permissions when prompted.
+To start a task, click Task below the chat box, type @Computer use, and describe what you want Gemini to do.
+Google’s
+support documentation
+also recommends enabling on-demand file backups so Gemini can create copies of your files before making changes.
+Discussion
+Cancel reply
+Join the discussion
+Commenting as a guest — your email is never published ·
+Log in
+Protected by Akismet — be kind, stay on topic.
+Preview
+Post comment
+Δ
+This site uses Akismet to reduce spam.
+Learn how your comment data is processed.
+Related Articles
+01
+iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair
+iFixit has published its teardown of Apple’s latest iPad mini with the A20 Pro chip, revealing several internal design changes...
+02
+Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico
+Apple has brought Hearing Test and Hearing Aid to AirPods Pro 2 and AirPods Pro 3 in Mexico. The company...
+03
+ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut
+OpenAI announced three new features for ChatGPT Dot on Thursday, December 17. The update lets you message or call your...
+04
+ChatGPT Voice Adds Live Video and Screen Sharing to GPT-Live on iPhone
+OpenAI is rolling out live video and screen sharing in ChatGPT Voice on iPhone with GPT-Live-1.2. The update lets ChatGPT...
+497659
+Shane Watson
+news
+0
+1797505003
+Get in touch
+Twitter
+Facebook
+YouTube
+Threads
+Contact us
+About TMO
+Privacy Policy
+Affiliate Disclosure
+Explore
+News
+How-To
+Mac
+iPhone
+iPad
+AirPods
+More
+Apple Vision Pro
+Apple Watch
+Apple TV
+iOS
+macOS
+iCloud
+© 1998–2026 The Mac Observer. All rights reserved.

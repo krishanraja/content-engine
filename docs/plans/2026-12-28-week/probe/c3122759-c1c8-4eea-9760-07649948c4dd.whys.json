@@ -1,0 +1,165 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did xQc build a Roblox game by running many Claude Code sessions at once instead of writing code?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did xQc build the game by running many Claude Code sessions at once?",
+      "answer": "He says he has no coding knowledge, so he describes what he wants in plain words and lets the agents write the code. To go faster he split the work, giving separate sessions the cars, the island, the graphics and the gameplay at the same time.",
+      "evidence": [
+        {
+          "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+          "domain": "dexerto.com",
+          "date": "2026-12-11",
+          "quote": "xQc assigned different Claude sessions to work on the cars, island, graphics, and gameplay at the same time."
+        },
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "“Swarming” means putting many AI agents on one project at once, with one building cars while another handles scenery."
+        },
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "Zero knowledge, Zero lines of code"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Part of the appeal is spectacle rather than method: Decrypt frames the sessions as \"rage coding\", screaming and demanding the agents work harder, so the parallel split may be as much performance as a deliberate build plan."
+      },
+      "mechanism_type": "technical",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can someone who cannot code get a playable game out of parallel agents?",
+      "answer": "The coding tools now let one agent hand tasks to many sub-agents that work simultaneously. The human's job shifts to assigning work, settling clashes between agents, reviewing results and dropping the ones that underperform, which is management rather than programming.",
+      "evidence": [
+        {
+          "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+          "domain": "decrypt.co",
+          "date": "2026-12-15",
+          "quote": "Things escalated considerably after xQc discovered agent swarms, a technique in which an AI system delegates different tasks to multiple instances of AI models that can work simultaneously."
+        },
+        {
+          "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+          "domain": "decrypt.co",
+          "date": "2026-12-15",
+          "quote": "He divided his agents into departments, intervened in their conflicting assignments, fired underperforming models, and promoted OpenAI's Astra after reviewing its work."
+        },
+        {
+          "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+          "domain": "dexerto.com",
+          "date": "2026-12-11",
+          "quote": "xQc describes what he wants in plain language or sketches it out, then has Anthropic’s Claude Code write and revise the code. He tries the results in Roblox Studio and asks for changes as he goes."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The output is unproven: Decrypt reports the agents \"encountered conflicting instructions, produced unwanted assets, and struggled with bugs\", and Dexerto found \"no public Roblox link or release date confirmed as of December 11\"."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does directing agents stand in for coding skill here?",
+      "answer": "Because the gap is filled with money. Every agent burns paid tokens, and running dozens at once costs thousands of dollars a session. xQc paid that freely, so spend on compute did the work that skill or time would otherwise have done.",
+      "evidence": [
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "Claude’s usage meter showed $8,215.37 in extra spending by the end of the stream that began on December 11, Stream Centric reported."
+        },
+        {
+          "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+          "domain": "decrypt.co",
+          "date": "2026-12-15",
+          "quote": "After claiming to have added $1,000 to replenish his AI tokens, he later announced plans to load $100,000 worth of credits."
+        },
+        {
+          "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+          "domain": "dexerto.com",
+          "date": "2026-12-11",
+          "quote": "“I’m overspending on useless prompts but I CANT STOP.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Decrypt notes that \"throwing more computing power at a problem doesn't necessarily produce better software\", so spend may buy volume and spectacle without buying a better game."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is that spending worth it to him?",
+      "answer": "The build is the show. His audience roughly tripled during the project, his first video passed half a million views and clips of him managing agents spread widely. The streams give him content to distribute, whether or not a game ships.",
+      "evidence": [
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "xQc’s Twitch streams on December 1 and December 3 peaked at about 25,000 and 23,000 viewers, according to tracker Who to Follow Live. The December 13 broadcast, with “ASTRA MEGACOOKING TODAY” in its title, more than tripled both."
+        },
+        {
+          "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+          "domain": "dexerto.com",
+          "date": "2026-12-11",
+          "quote": "His first main-channel video about the build passed half a million views as shorter clips of his playtests and arguments with Claude spread on X."
+        },
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "The sessions also give xQc more material to distribute."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "xQc says the game itself is the goal: \"I will make and finish and publish a game that will be good.\" (Net Influencer, quoting a clip of 15 December). No source gives his own accounting of spend against earnings."
+      },
+      "mechanism_type": "incentive",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why are AI companies joining his streams and supplying credits?",
+      "answer": "Staff from OpenAI and ElevenLabs offered help, instructions and credits, and an xAI engineer copied his method. The sources show what they did, not why. Reaching a large gaming audience with their tools on screen is the likely reason, but no company says so.",
+      "evidence": [
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "An employee said on X that they had sent xQc 11 million credits and “would love to work with him to get his voice clone on our marketplace.”"
+        },
+        {
+          "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+          "domain": "netinfluencer.com",
+          "date": "2026-12-16",
+          "quote": "During the next day’s stream, Sottiaux posted instructions for running 128 agents at once, followed by a warning: “This will destroy your usage.”"
+        },
+        {
+          "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+          "domain": "decrypt.co",
+          "date": "2026-12-15",
+          "quote": "The AI actually did its job—so good, shall we add, that xAI’s Grok Bod lead tried to copy his technique."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The involvement may be individual staff enthusiasm rather than company strategy; the posts quoted are from employees' own accounts, and no company statement was found in the three readable sources."
+      },
+      "mechanism_type": "incentive",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "What was shown off is a management loop bought with tokens: split the work, review it, cut what fails, pay for more. The sources measure audience and spend, not a finished game. If agent output keeps improving, the director's taste becomes the scarce skill; if it stalls on bugs and clashes, coders stay essential. The signal is whether a public, playable game ships.",
+    "open_question": "If money can buy the agents and the agents write the code, what is the person in charge actually contributing?"
+  }
+}

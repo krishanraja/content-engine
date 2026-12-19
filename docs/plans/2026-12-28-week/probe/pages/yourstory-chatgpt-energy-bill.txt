@@ -1,0 +1,135 @@
+Sidebar is Loading...
+A one-stop shop to explore the latest in AI and deeptech
+Explore the latest in AI and deeptech
+Loading...
+Founder first
+Just In
+Brands
+Resources
+YSTV
+Events
+Newsletter
+Reports
+Brands
+Resources
+YSTV
+Brands
+The CapTable
+AI Story
+HerStory
+Social Story
+Enterprise Story
+YS Hindi
+YS Tamil
+Topics
+ChatGPT
+Gemini
+Perplexity
+Google
+OpenAI
+Microsoft
+NVIDIA
+Meta
+Anthropic
+xAI
+AWS
+GitHub
+Resource Hub
+Glossary
+How-to’s
+knowledge base
+Opinion
+Unicorns of India
+Fundraising Thermometer
+Upcoming Events
+SheSparks
+Discover
+Partner with us
+Pitch To Us
+Browse Startups
+Bharat Project
+AI Story Newsletter
+Start your day with impactful startup stories and concise news! All delivered in a quick five-minute read in your inbox.
+Subscribe
+I hereby consent to the processing of the personal data that I have provided and declare my agreement with the data protection regulations in the privacy policy on the website.
+Advertise with Newsletter
+Follow Us
+About Us Careers Privacy Policy Terms & Condition
+Copyright © 2026 YourStory Media Pvt. Ltd. All rights reserved.
+Brands
+Topics
+Resource Hub
+Upcoming Events
+Discover
+Advertise with Newsletter About Us Careers Privacy Policy Terms & Condition
+Copyright © 2026 YourStory Media Pvt. Ltd. All rights reserved.
+ADVERTISEMENT
+ChatGPT's energy bill: OpenAI shares how much one query uses | YourStory
+ADVERTISEMENT
+Artificial Intelligence
+ChatGPT's energy bill: OpenAI shares how much one query uses
+How much electricity does a ChatGPT prompt really use? OpenAI says less than many estimates suggest, but complex queries and heavy usage tell a different story.
+Nucleus_AI 4415 Stories
+Thursday December 10, 2026 , 3 min Read
+Every time someone asks ChatGPT anything, a little electricity gets used. But just how much power does an AI conversation actually consume?
+The AI firm has finally put some numbers on it, and a simple query might be less energy-hungry than many people imagine.
+OpenAI said a typical ChatGPT or Codex query used 0.33 watt-hours of electricity in July 2026, about as much as running a television for 15 seconds. Median on-site water use was estimated at 0.002 millilitres per query.
+The figures were published on 9 December 2026 in a company blog post and technical report examining the resources needed to respond to real user requests.
+OpenAI said its estimates account for more than just the electricity used by computing chips. They also include cooling systems, electrical losses and the idle or spare equipment required to keep AI services running at scale.
+A simple ChatGPT prompt is not the same as a heavy AI task
+While the median electricity consumption stood at 0.33 watt-hours, the average was considerably higher at 2.9 watt-hours. The 90th percentile stood at 2.7 watt-hours.
+The difference comes down to the kind of work users ask AI systems to perform. A straightforward text query requires fewer resources than demanding coding assignments, data-heavy tasks or complex Codex workflows.
+Water consumption also varied depending on how it was measured. OpenAI estimated median on-site water use at 0.002 millilitres per query, compared with an average of 0.97 millilitres.
+The company separately calculated indirect water consumption associated with electricity generation. For US data centres, generating electricity for a median query was estimated to consume 0.91 millilitres of water and produce 0.15 grams of CO₂ equivalent emissions.
+The analysis used a 0.1% sample of ChatGPT and Codex queries from July 2026, covering text, image and audio requests.
+OpenAI combined hourly GPU energy measurements with data centre records from Google Cloud, Microsoft Azure and CoreWeave, representing more than a quarter of its inference capacity. It also clarified that it operates as a tenant in these facilities rather than owning the data centres.
+Small queries, bigger infrastructure demands
+The disclosure comes as AI companies expand their infrastructure to support growing demand for increasingly complex models and services.
+A single text prompt may have a relatively modest energy footprint, but millions of users running repeated queries and resource-intensive workflows can create substantial demand for electricity and water.
+OpenAI also acknowledged limitations in its analysis. Grid-related water and emissions estimates covered only US sites, while the report does not establish how individual data centres affect water availability in their surrounding communities.
+The company said future data centres it owns and operates will have custom water plans and public reporting.
+The numbers offer a useful starting point for understanding AI's environmental footprint. But the real challenge is not just how much electricity one ChatGPT query consumes. It is how much infrastructure the world will need when billions of such queries become part of everyday life.
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Artificial Intelligence
+ChatGPT's energy bill: OpenAI shares how much one query uses
+How much electricity does a ChatGPT prompt really use? OpenAI says less than many estimates suggest, but complex queries and heavy usage tell a different story.
+Nucleus_AI 4415 Stories
+Thursday December 10, 2026 , 3 min Read
+Every time someone asks ChatGPT anything, a little electricity gets used. But just how much power does an AI conversation actually consume?
+The AI firm has finally put some numbers on it, and a simple query might be less energy-hungry than many people imagine.
+OpenAI said a typical ChatGPT or Codex query used 0.33 watt-hours of electricity in July 2026, about as much as running a television for 15 seconds. Median on-site water use was estimated at 0.002 millilitres per query.
+The figures were published on 9 December 2026 in a company blog post and technical report examining the resources needed to respond to real user requests.
+OpenAI said its estimates account for more than just the electricity used by computing chips. They also include cooling systems, electrical losses and the idle or spare equipment required to keep AI services running at scale.
+A simple ChatGPT prompt is not the same as a heavy AI task
+While the median electricity consumption stood at 0.33 watt-hours, the average was considerably higher at 2.9 watt-hours. The 90th percentile stood at 2.7 watt-hours.
+The difference comes down to the kind of work users ask AI systems to perform. A straightforward text query requires fewer resources than demanding coding assignments, data-heavy tasks or complex Codex workflows.
+Water consumption also varied depending on how it was measured. OpenAI estimated median on-site water use at 0.002 millilitres per query, compared with an average of 0.97 millilitres.
+The company separately calculated indirect water consumption associated with electricity generation. For US data centres, generating electricity for a median query was estimated to consume 0.91 millilitres of water and produce 0.15 grams of CO₂ equivalent emissions.
+The analysis used a 0.1% sample of ChatGPT and Codex queries from July 2026, covering text, image and audio requests.
+OpenAI combined hourly GPU energy measurements with data centre records from Google Cloud, Microsoft Azure and CoreWeave, representing more than a quarter of its inference capacity. It also clarified that it operates as a tenant in these facilities rather than owning the data centres.
+Small queries, bigger infrastructure demands
+The disclosure comes as AI companies expand their infrastructure to support growing demand for increasingly complex models and services.
+A single text prompt may have a relatively modest energy footprint, but millions of users running repeated queries and resource-intensive workflows can create substantial demand for electricity and water.
+OpenAI also acknowledged limitations in its analysis. Grid-related water and emissions estimates covered only US sites, while the report does not establish how individual data centres affect water availability in their surrounding communities.
+The company said future data centres it owns and operates will have custom water plans and public reporting.
+The numbers offer a useful starting point for understanding AI's environmental footprint. But the real challenge is not just how much electricity one ChatGPT query consumes. It is how much infrastructure the world will need when billions of such queries become part of everyday life.
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us
+ADVERTISEMENT
+Advertise with us

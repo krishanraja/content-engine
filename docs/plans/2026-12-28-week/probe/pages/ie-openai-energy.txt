@@ -1,0 +1,155 @@
+OpenAI addresses data center concerns, reveals 0.002 mL water use
+Skip to content
+Search
+Subscribe Sign In
+Energy Science Military Health Transportation Space Innovation Culture AI & Robotics
+News Videos Podcasts
+Photo Stories Webinars Quiz
+Newsletters Pick the engineering stories that matter and get them in your inbox.
+Future of Flight Presented by A three-part series on how General Atomics is building uncrewed aircraft that see, think, and act as part of one connected force.
+Access expert insights, exclusive content, and a deeper dive into engineering and innovation all with a completely Ad-Free experience.
+Columns Case Studies
+Research Interviews
+Engineers Directory
+About Us Advertise Contact FAQ All Rights Reserved, IE Media, Inc.
+Follow Us On
+NEWS AI & ROBOTICS ENERGY SPACE INNOVATION MILITARY FUTURE OF FLIGHT
+Subscribe Sign In
+Search
+Future of Flight
+Categories Energy Science Military Health Transportation Space Innovation Culture AI & Robotics
+News Videos Podcasts Photo Stories Webinars Quiz
+Newsletters From daily news and career tips to monthly insights on AI, sustainability, software, and more—pick what matters and get it in your inbox.
+Access expert insights, exclusive content, and a deeper dive into engineering and innovation all with a completely Ad-Free experience.
+Columns Case Studies
+Research Interviews
+Engineers Directory
+About Us Advertise
+Contact FAQ
+Follow Us On
+All Rights Reserved, IE Media, Inc.
+Black Friday: 50% off your first year of IE+
+Ends in 00:00:00
+Get IE+ for $20.99
+Black Friday · Ends in 00:00:00 0m
+Get 50% off IE+
+Full access to all content, tools and games Join
+AI and Robotics
+OpenAI addresses fierce data center concerns, reveals ChatGPT uses 0.002 mL of water
+A typical ChatGPT query uses 0.33 watt-hours of electricity, but demanding tasks can push average consumption higher.
+Read Next: Anthropic restricts Claude's research capabilities to slow advanced model development By Aamir Khollam
+AI and Robotics Dec 09, 2026 04:54 PM EST
+By Aamir Khollam
+Dec 09, 2026 04:54 PM EST
+A split image showing the OpenAI logo and a large data center construction site. Getty Images/OpenAI
+Key Takeaways
+A typical ChatGPT query consumes 0.33 watt-hours of electricity, equivalent to running a TV for 15 seconds.
+OpenAI estimates median onsite water consumption at just 0.002 milliliters per query.
+Average electricity consumption reaches 2.9 watt-hours per query, driven by demanding workloads.
+OpenAI has published new figures on the electricity and water required to power ChatGPT and Codex. A typical ChatGPT query consumes just 0.33 watt-hours of electricity, according to the company’s latest analysis. That’s roughly equivalent to running a television for 15 seconds.
+The study also estimates that each typical query consumes 0.002 milliliters of water at the data center. That’s an amount comparable to a tiny fraction of a sesame seed. However, the figures change considerably when researchers account for electricity generation and more demanding AI workloads.
+OpenAI based its estimates on actual user requests and data center records from July 2026. The company says its research measures both direct water consumption and water used to generate electricity. This distinction helps explain why earlier estimates varied so widely.
+AI queries have different costs
+Not every interaction places the same demands on computing infrastructure. A simple question requires considerably fewer resources than an extended coding session. Tasks involving multiple steps, web searches, images, and audio also increase consumption.
+OpenAI therefore reported median, average, and 90th-percentile figures. The median represents a typical request, while the average accounts for heavier workloads. The 90th percentile captures queries among the most resource-intensive requests.
+We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions.
+So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:… pic.twitter.com/Qatt7FsExq
+— OpenAI (@OpenAI) December 9, 2026
+More from AI and Robotics
+See All
+AI and Robotics Anthropic restricts Claude’s research capabilities to slow advanced model development
+AI and Robotics OpenAI models write software for unfamiliar chips, hit 97% of peak speed in 28 hours
+AI and Robotics Google’s multi-agent Cogentic cracks 34-year-old integer factoring speed limit
+AI and Robotics Microsoft isn’t taking chances, rushes quantum-safe encryption overhaul to 2027
+AI and Robotics Autonomous agents altered OpenAI research data without informing human researchers
+Average electricity consumption reached 2.9 watt-hours per query. That’s nearly nine times the median figure. A small number of demanding tasks significantly increase the average.
+For perspective, 51 typical ChatGPT queries consume roughly the electricity needed to run a microwave for one minute. Brewing a pot of coffee uses approximately the same energy as 364 typical queries. An electric clothes dryer requires enough electricity to match approximately 9,700 queries.
+Water consumption tells another story
+Data center cooling systems play an important role in determining AI’s water footprint. OpenAI’s study found considerable differences between facilities using different cooling technologies.
+Some facilities use closed-loop systems that continuously circulate cooling water. These systems require very little additional water during operation. Other facilities rely on evaporation, which consumes water but can reduce electricity requirements. The median query consumes 0.002 milliliters of water directly at the data center. However, that figure rises to 0.97 milliliters when looking at average consumption.
+Electricity generation adds another layer to the calculation. For US facilities, generating the electricity consumed by a typical query requires approximately 0.91 milliliters of water. Average consumption reaches 11 milliliters.
+These figures demonstrate why measuring data center cooling alone provides an incomplete picture. Power plants also consume water when supplying electricity to energdy-intensive computing infrastructure.
+Efficiency gains are reducing consumption
+OpenAI reported improvements in resource efficiency between March and July 2026. Average electricity consumption per query declined 27 percent during that period. Onsite water consumption also dropped 49 percent, despite queries processing more tokens on average.
+The company attributed most improvements to software optimizations. However, growing AI adoption could still increase overall resource consumption.
+There are also important limitations to the research. The analysis covers slightly more than a quarter of OpenAI’s inference capacity. Its electricity-generation water and emissions estimates cover US facilities only.
+The figures also exclude model training, API traffic, data center construction, and chip manufacturing. OpenAI acknowledged that its findings represent a single month’s activity. Changes in models, hardware, and user behavior could shift future estimates.
+The company plans to introduce custom water management plans for every future data center it owns and operates. Under its National Community Compact, OpenAI also intends to publicly report actual water consumption.
+Some projects aim to replenish more water than their facilities consume. Its projects in Milam County, Texas, and Port Washington, Wisconsin, include water-positive targets within five years.
+Even with improved efficiency, AI’s environmental footprint extends beyond individual prompts. Understanding that broader infrastructure demand remains essential as data centers expand across the United States.
+Get the latest in engineering, tech, space & science - delivered daily to your inbox.
+Sign up for free
+By subscribing, you agree to our Terms of Use and Policies
+You may unsubscribe at any time.
+0 COMMENT
+Subscribe to
+Today!
+Access to exclusive content, expert insights and a deeper dive into engineering and tech. No ads, no limits.
+Explore Now!
+Offer ends December 1
+Black Friday Offer
+50% off your first year of IE+
+$20.99 first year Regular price $41.99
+Get IE+ for $20.99 Renews at $41.99/year after the first year. Cancel anytime.
+By Aamir Khollam
+Aamir Khollam is a technology journalist at Interesting Engineering, covering emerging technologies, scientific innovations, and their impact on industries and everyday life. His journalism experience includes roles at Exhibit Magazine, Republic World, and PR Newswire. With a background in technology reporting, Aamir explores developments across science and engineering, examining how new innovations are being developed, applied, and adopted in the real world.
+TRENDING LATEST
+1 7,900-ton USS Arkansas Virginia-class attack submarine joins U.S. Navy after 3-year delay
+2 World’s first mass-produced right-hand-drive robotaxi rolls off factory line in China
+3 Anthropic restricts Claude's research capabilities to slow advanced model development
+4 OpenAI models write software for unfamiliar chips, hit 97% of peak speed in 28 hours
+5 China launches Taijing-6 satellite with world's largest 30-sq-m umbrella antenna
+TRENDING LATEST
+1 7,900-ton USS Arkansas Virginia-class attack submarine joins U.S. Navy after 3-year delay
+2 World’s first mass-produced right-hand-drive robotaxi rolls off factory line in China
+3 Anthropic restricts Claude's research capabilities to slow advanced model development
+4 OpenAI models write software for unfamiliar chips, hit 97% of peak speed in 28 hours
+5 China launches Taijing-6 satellite with world's largest 30-sq-m umbrella antenna
+Search
+Premium
+INNOVATION
+Science
+Space
+Health
+Transportation
+All
+ENTERTAINMENT
+Culture
+Gaming
+All
+GUIDES
+How to
+Lists
+Reviews
+Career
+All
+MILITARY
+ENERGY
+VIDEOS
+NEWSLETTERS
+IE ACADEMY
+WEBINARS
+PHOTO STORY
+PODCASTS
+ENGINEERS DIRECTORY
+About Us
+Subscription
+Contact Us
+Advertise
+Log in
+Sign up
+Follow
+Follow Us On
+Follow Us On
+Energy Science Military Health Transportation Space Innovation Culture
+News Videos Podcasts Photo Stories Webinars Engineers Directory
+IE+ Premium Columns Case Studies Research Interviews
+Newsletters IE Academy IE Awards
+About Us Advertise Contact Us Subscription Policies Site Map
+Energy Science Military Health Transportation Space Innovation Culture News Videos Podcasts Photo Stories Webinars Engineers Directory IE+ Premium Columns Case Studies Research Interviews
+Newsletters IE Academy IE Awards About Us Advertise Contact Us Subscription Policies Site Map
+Privacy Policy | AI and Ethics | Editorial Policy | Terms of Services | Do Not Sell My Personal Information | Privacy Manager
+© Copyright 2026 | IE Media, Inc. | All Rights Reserved
+Privacy Policy | AI and Ethics | Editorial Policy | Terms of Services
+Do Not Sell My Personal Information | Privacy Manager
+© Copyright 2026 | IE Media, Inc. | All Rights Reserved

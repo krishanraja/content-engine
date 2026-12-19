@@ -1,0 +1,356 @@
+Doctors Are Earning $500 an Hour to Train AI Versions of Themselves - Gadget Review
+
+Skip to content
+
+When you buy through our links, you’re supporting our mission.
+
+x
+
+Tech
+
+Personal Tech
+
+Gadgets
+TVs
+Projectors
+Speakers
+
+Bluetooth Speakers
+Soundbars
+Computing
+
+Computer Monitors
+Gaming Monitors
+Printers
+Routers
+Emerging Tech
+
+AI
+Cryptocurrency
+Gaming
+
+Gaming Headsets
+Gaming Chairs
+Mobile & Watches
+
+Smartphones
+Watches
+Cell Phone Insurance
+Vehicles
+
+Cars
+Trucks
+SUVs
+Electric Vehicles
+Motorcycles
+Personal Transport
+Watercraft & Aviation
+
+Boats
+Flying
+Motorhomes
+Home & Office
+
+Home Appliances
+
+Vacuum Cleaners
+
+Robot Vacuums
+Home Security
+Air Conditioners
+Furniture & Living Spaces
+
+Office Chairs
+Kitchen
+Culture
+
+Toys
+Outdoor
+
+Camping
+Travel
+Survival
+
+Tools
+Innovations
+
+Military
+Science
+Architecture
+Inventions
+Cybersecurity
+DISCOVER
+
+News
+MORE
+
+Deals
+
+Gifts
+
+Search
+
+Home / Emerging Tech / AI
+Doctors Are Earning $500 an Hour to Train AI Versions of Themselves
+
+Brox pays physicians up to $3,000 to train AI replicas, then sells pharma firms annual access for up to $2 million
+
+Read Next:
+
+Nvidia VP Kimberly Powell, Who Is Said to Have Had an Affair With Huang, Now on Leave
+
+C. da Costa
+
+C. da Costa
+
+X
+LinkedIn
+Pinterest
+Grew up back East, got sick of the cold and headed West. Since I was small I have been pushing buttons – both electronic and human. With an insatiable need for tech I thought “why not start a website focusing on technology, and use my dislikes and likes to post on gadgets.
+
+All Articles by C. da Costa
+→
+
+By
+
+C. da Costa
+
+C. da Costa
+
+LinkedIn
+Pinterest
+Twitter
+Grew up back East, got sick of the cold and headed West. Since I was small I have been pushing buttons – both electronic and human. With an insatiable need for tech I thought “why not start a website focusing on technology, and use my dislikes and likes to post on gadgets.
+
+All Articles by
+C. da Costa
+→
+
+Dec 14, 2026
+·
+
+ 3 min read
+
+Image: Deposit Photos
+
+Key Takeaways
+
+Key Takeaways
+
+Brox pays physicians up to $3,000 to create AI replicas, then charges pharma up to $2 million annually.
+Digital twin accuracy reached 71.72% across 2,058 participants, but person-specific insight over generic models remains unconfirmed.
+Consent, identity ownership, and regulatory frameworks for physician AI cloning remain entirely unresolved.
+
+Brox pays physicians roughly $500 an hour, with some specialists receiving approximately $3,000 total, to complete structured interviews, according to reporting by MIT Technology Review. Those interviews train AI replicas that pharmaceutical companies can query on treatment choices, drug effectiveness, and clinical decisions without scheduling another live conversation.
+Not a Chatbot. A Copy.
+The distinction between a digital twin and a generic chatbot is exactly what pharmaceutical clients say they are paying for.
+A digital twin is built to reproduce how a specific person answers questions. A generic chatbot generates plausible responses from broad training data and prompt context. The commercial value proposition rests on that gap between an individual doctor’s judgment and the general medical knowledge a language model already carries.
+A Thousand Physicians and Counting
+Brox has built a network of physician replicas concentrated in two specialties, with smaller samples in narrower niches.
+Brox has recruited more than 1,000 physicians, primarily oncologists and dermatologists, according to Brocklebank. It holds roughly 400 dermatologist clones, representing about one for every 12 U.S. dermatologists in its target pool, Brocklebank says; that denominator reflects the company’s defined research subset, not all practicing U.S. dermatologists. For oncologists treating metastatic colorectal cancer, Brocklebank says 42 of approximately 2,500 U.S. physicians in that niche have created clones. He describes the product as an edited excerpt of a longer statement: “super-rapid market research.”
+The Commercial Logic Is Repeatability
+One doctor’s interview becomes a research asset that pharmaceutical companies can draw on across multiple studies.
+Brox charges up to $2 million annually for access to its clone network, according to available reporting. The business model depends on reuse: a single set of interviews can serve multiple studies and product cycles without additional physician recruitment. For narrow specialties where doctors are difficult to recruit, that efficiency may carry real value, though no source has independently measured that benefit.
+Beyond Medicine
+Brox operates in a rapidly expanding market for simulated research respondents that extends well beyond health care.
+Listen Labs, which has worked with brands including Levi’s and Sweetgreen, was reportedly acquired by Salesforce for a rumored $2 billion; the companies did not confirm that figure. Simile, founded by researchers associated with Stanford, reportedly reached a $2 billion valuation working with whiskey brands and pollsters. Brox has also built clones of anime fans and billionaires, positioning the technology as a broad research infrastructure rather than a health-care-specific tool.
+What the Accuracy Data Actually Shows
+Academic research supports the concept, but does not confirm that every commercial clone adds insight beyond what a generic model could produce.
+Columbia Business School researcher Olivier Toubia has studied whether digital twins capture distinctively individual behavior or largely reproduce what a language model already knows. In a study of 2,058 participants answering more than 500 questions, digital twins reached an average accuracy of 71.72%. That figure equals 87.67% of participants’ own test-retest benchmark, according to research published in Marketing Science. The result is meaningful, but it does not confirm that every commercial clone adds person-specific insight beyond what a generic model could produce from demographic data alone. Toubia also found that using AI agents rather than human interviewers to collect data improved how closely clones reflected the original individuals, suggesting the data-collection process itself affects clone quality.
+What Remains Unresolved
+Several commercial, ethical, and regulatory questions about physician cloning have no established answers in current reporting.
+Compensation incentives could shape the available sample; physicians willing to spend hours training a replica and consent to ongoing commercial querying may differ from those who decline. Consent, identity ownership, and disclosure obligations remain unresolved , questions that parallel emerging debates over AI label rule enforcement in other contexts. So does the risk that pharmaceutical clients treat synthetic responses as a substitute for direct clinical judgment. No regulatory framework governing this practice is established in the available reporting.
+
+Share this
+
+You Might Also Like_
+
+• Amazon Lets You Create AI Videos of Arnold Schwarzenegger Saying Whatever You Want on Gift Cards
+
+• Rutgers University Will Not Guarantee That Every Class Will Be Taught By a Human
+
+• One Cyberattack Knocked Out 70 Omaha Government Offices
+
+Our Editorial Process
+At Gadget Review, our guides, reviews, and news are driven by thorough human expertise and use our Trust Rating system and the True Score. AI assists in refining our editorial process, ensuring that every article is engaging, clear and succinct. See how we write our content here →
+
+Join over 150k Readers
+Join 150,000+ readers discovering the coolest gadgets, smart buying guides, and the tech news that actually matters.
+
+LATEST Lists_
+
+13 Thoughtful Gifts for People Who Love Their Home and Hobbies
+
+Dec 16, 2026
+
+7 of the Best Ski Jackets to Stay Warm On The Slopes This Winter
+
+Dec 16, 2026
+
+7 of the Best Dash Cams That Keep an Eye on Your Car When You Can’t
+
+Dec 16, 2026
+
+Why Trust Gadget Review
+With over 25 years of experience, our editorial process is built on human expertise, ensuring that every article is reliable and trustworthy. AI helps us shape our content to be as succinct and engaging as possible.
+Learn more about our commitment to integrity in our Code of Ethics.
+
+LATEST NEWS_
+
+Rutgers University Will Not Guarantee That Every Class Will Be Taught By a Human
+
+Alex Barrientos
+·
+14 hours ago
+
+One Cyberattack Knocked Out 70 Omaha Government Offices
+
+Al Landes
+·
+14 hours ago
+
+AI “Reskinning” Is Stealing Creators’ Performances, Even Their Bedrooms
+
+Annemarije de Boer
+·
+15 hours ago
+
+Sony’s PS5 Has Sold 100 Million Units. Sony CEO Says the Company Is in ‘No Rush’ to Push Next-Generation PS6 Console Yet.
+
+Nikshep Myle
+·
+15 hours ago
+
+China Debuts Armored Humanoid War Robot. Battlefield Use Is Years Away.
+
+C. da Costa
+·
+15 hours ago
+
+Latest Buying Guides_
+
+10 Best Red Light Therapy Devices
+
+6 Best Balance Bikes for Toddlers
+
+Best Cars
+
+Best Credit Cards Cell Phone Insurance
+
+Best Software Apps
+
+Latest Reviews_
+
+Kingbull Expedition Review
+
+86
+
+Absolutely Fresh
+Gaby
+
+Sylvox 43-Inch Frameless Pro Outdoor TV Review
+
+84
+
+Absolutely Fresh
+Gaby
+
+Blackview PlayPop 8 Review: The Game Console Your Kids Play Standing Up
+
+83
+
+Absolutely Fresh
+C. da Costa
+
+Bambu Lab P2S Combo Review
+
+90
+
+Cosmic Wonder
+C. da Costa
+
+Bambu Lab A1 mini Combo Review
+
+87
+
+Absolutely Fresh
+C. da Costa
+
+LATEST Resource Articles_
+
+How to Connect Speakers to a Receiver
+
+How to Use Aux Mode in a Bluetooth Speaker
+
+How to Make Speakers Bluetooth
+
+How to Connect Bluetooth Speakers to a PC
+
+How to Connect Bluetooth Speakers to an Xbox One
+
+ALL CATEGORIES_
+
+TVs
+
+Soundbars
+
+Office Chairs
+
+Gaming Chairs
+
+Speakers
+
+Printers
+
+Computer Monitors
+
+Gaming Headsets
+
+Routers
+
+Projectors
+
+Vacuum Cleaners
+
+Air Conditioners
+
+Can You Trust What You Read Online?
+Fake reviews are taking over tech journalism—45% of publications are faking product tests.
+Sign up now for exclusive access to Gadget Review’s bombshell investigation. Plus, stay ahead with our daily newsletter, packed with news, lists, and deals you can trust.
+
+We’re on a mission to fix the broken Product Review system.
+
+1321 Upland Dr. PMB 18642
+Houston, Texas 77043 USA
+(737) 471-4266‬
+[email protected]
+
+Partner with us
+Advertising Options
+
+INSIDE GR
+Why We Exist
+How We Get Our Data
+How We Test The Testers
+How We Score
+How We Make Money
+Partnerships
+Code of Ethics
+Do Not Sell My Info
+Limit Use of My Data
+Contact Us
+
+CATEGORIES
+Categories In Progress
+Latest Reviews
+TVs
+Soundbars
+Computer Monitors
+Gaming Headsets
+Speakers
+Vehicles
+
+Made with
+© 2026 All Rights Reserved  |  Gadget Review
+
+Accessibility • Privacy Policy • Cookie Policy • Disclaimer • Terms of Use

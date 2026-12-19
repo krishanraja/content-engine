@@ -1,0 +1,159 @@
+{
+ "mon/bafd131e-7834-4b56-abde-4cc3217454a9": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#aa617af446f3": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#2609bc04e118": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#f8a7c3648a65": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#c58791cba43f": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#e5e5888d372b": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#8dde41b9d9ca": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#12756dc330a9": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#63fa912b425b": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#b9dc50f769f4": null,
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#525340832419": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "mon/bafd131e-7834-4b56-abde-4cc3217454a9#b6855402b92c": null
+  }
+ },
+ "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#8db798c33649": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#97f8f98eaa49": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#466da6e4f44a": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#d59b9f078688": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#791d2b0d60fc": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#7aaa00c93a99": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#139a05b2c9b5": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#c807341175a5": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#b1d0a5cfad6b": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#d596b2cbf486": null,
+   "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#80b99a83c306": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   }
+  }
+ },
+ "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": {
+  "fact": null,
+  "line": null,
+  "angles": {
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#9a650c09f03f": {
+    "comic_reading": "ambiguous",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   },
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#2c937ee091f5": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#a7980123fe09": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#52ffe173829b": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#79fae669b5e6": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#8d6b8d1b43cf": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#3f2e8b1e0299": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#23511decf529": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#40a5e5bab64e": null,
+   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#7a036a42de5e": {
+    "comic_reading": "not_supported",
+    "attempted": false,
+    "needs_explaining": true,
+    "mechanism": [],
+    "target": []
+   }
+  }
+ },
+ "tue/tplconfused": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/tpliseasy": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/tplnervous": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "wed/283dcecc-54b1-4ab6-99df-564b12a37345": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/c3122759-c1c8-4eea-9760-07649948c4dd": {
+  "fact": {
+   "comic_reading": "supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [
+    "personification",
+    "incongruity"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "line": null,
+  "angles": {}
+ },
+ "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/duplex": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/nvidiasay": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/tplnono": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/tplcrowd": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/tplfeliz": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ }
+}

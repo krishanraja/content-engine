@@ -1,0 +1,515 @@
+Cloudflare wins $8.6bn compute deal from one unnamed AI company
+Skip to Sidebar
+Skip to Content
+Search
+Anonymous
+Sign in
+Home
+Membership
+FAQ
+About
+Advertise
+Contact
+Tags
+Pulse
+Landline
+Decoded
+Intermission
+Gridlock
+Pulse
+Landline
+Decoded
+Intermission
+Gridlock
+About
+Privacy
+RSS
+info@ppc.land
+Cloudflare's $8.6bn AI compute deal: 90% of $2.3bn hardware spend lands before mid-2027 capacity
+Pulse
+Cloudflare wins $8.6bn compute deal from one unnamed AI company
+About 90% of the $2.3bn hardware build lands before first capacity goes live in mid-2027. What changes for publishers that rely on Cloudflare to police AI bots?
+by
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+December 15, 2026
+•
+17 min read
+Subscribe to Newsletter
+Subscribe
+Sending
+Sent
+Please check your inbox and click the confirmation link.
+Comments
+Share
+Share on X
+Share on Facebook
+Share on LinkedIn
+Share on Pinterest
+Email
+Copy link
+Cloudflare signed a contract on December 10, 2026 to supply an unnamed "leading US-based AI company" with CPU compute infrastructure worth about $7.9 billion, according to a
+Form 8-K the company filed with the US Securities and Exchange Commission
+. A
+press release issued on December 14
+puts the whole relationship at more than $8.6 billion over seven years, once a separate commitment of more than $750 million for Cloudflare's cloud services is added. Neither document names the customer.
+The money arrives late and the spending comes early. Cloudflare expects incremental capital expenditures of about $2.3 billion to fulfil the contract, roughly half of it in the fourth quarter of 2026. The customer owes nothing for capacity until it has been delivered and accepted, and the first block, about 45% of the total, is due at the end of the second quarter of 2027. In a risk factor added to the filing, Cloudflare warns that the agreement is expected to "result in a significant portion of our future revenue coming from a single customer."
+For the marketing and publishing industry, the deal changes the profile of a company that stands between a large share of websites and the AI systems that crawl them. Cloudflare sells publishers the tools to block, meter and charge AI bots. From the second half of 2027, a significant part of its revenue is expected to come from one AI company.
+In Short
+Cloudflare, which runs a network in front of a large share of the world's websites, signed a deal worth more than $8.6 billion over seven years to provide dedicated computing capacity to an AI company it has not named. The deal matters to publishers and advertisers because Cloudflare also sells the tools many websites use to block or charge AI bots, and one AI firm is now set to become a major source of its income. Cloudflare has to spend about $2.3 billion on hardware first, gets paid only once capacity is delivered from mid-2027, and the customer can cancel parts of the deal if delivery slips.
+What Cloudflare signed
+The filing calls the contract the
+CPU Compute Infrastructure Agreement
+. Under it, Cloudflare "has agreed to provide Customer with CPU compute infrastructure services," delivered "in multiple tranches during 2027." Each tranche carries "a commitment end date of 84 months from the delivery and acceptance of the tranche," and the agreement as a whole lasts until the commitment end date of the last tranche delivered and accepted.
+That structure makes the "seven-year" label in the press release a description of each tranche rather than of the calendar. If the final tranche is accepted at the end of 2027, as scheduled, its commitment would run to around the end of 2034, by PPC Land's calculation.
+The filing puts aggregate payments to Cloudflare over the term at approximately $7.9 billion, "subject to certain adjustments and late delivery discounts and service and other credits under the agreement." The press release, whose headline reads "Cloudflare Announces $8.6+ Billion Agreement with Leading AI Company," does not repeat those qualifications. It adds that "Today's agreement equates to more than $1.2 billion in average annual contract value over a seven-year period."
+The second element appears only in the release. It describes "an expansion of the customer's commitment with a pool-of-funds agreement for more than $750 million in cloud services." A pool-of-funds contract is one in which
+a customer commits to a spending amount and draws it down across Cloudflare's products
+, as chief financial officer Thomas Seifert described it on the third-quarter call in November. The word "expansion" indicates the customer already held such a commitment. The CPU contract, by contrast, is new ground: "we have not entered into other agreements like the CPU compute infrastructure agreement with the Customer in the past," the filing says.
+Adding the two parts gives about $8.65 billion, or about $1.24 billion a year over seven years, by PPC Land's calculation. The CPU contract alone works out at about $1.13 billion a year.
+The deal at a glance
+Item
+Detail
+Source
+Agreement name
+CPU Compute Infrastructure Agreement
+Form 8-K
+Signed
+December 10, 2026
+Form 8-K
+Announced
+December 14, 2026
+Press release (Exhibit 99.1)
+Customer
+"a leading US-based AI company", not named
+Both documents
+Service type
+"single-tenant CPU compute infrastructure services"
+Form 8-K risk factor
+CPU contract value
+About $7.9 billion, subject to adjustments, discounts and credits
+Form 8-K
+Cloud services commitment
+More than $750 million, pool of funds
+Press release
+Combined value
+More than $8.6 billion
+Press release
+Average annual contract value
+More than $1.2 billion over seven years
+Press release
+Commitment per tranche
+84 months from delivery and acceptance
+Form 8-K
+Initial capacity
+About 45% of the total, end of Q2 2027
+Both documents
+Full deployment
+Year-end 2027
+Both documents
+Incremental capital expenditure
+About $2.3 billion
+Both documents
+Funding available
+$5.1 billion in cash, cash equivalents and available-for-sale securities at end of Q3 2026
+Press release
+Full contract text
+To be filed with the annual report for 2026
+Form 8-K
+Spending first, billing later
+The capital spending schedule is front-loaded. According to both documents, about half of the $2.3 billion is expected to be deployed in the fourth quarter of 2026, about 40% in the first half of 2027 and the remainder in the third quarter of 2027.
+Period
+Share of incremental capex
+Approximate amount (PPC Land calculation)
+Q4 2026
+About half
+About $1.15 billion
+H1 2027
+About 40%
+About $0.92 billion
+Q3 2027
+Remainder
+About $0.23 billion
+Total
+100%
+About $2.3 billion
+Set against the delivery dates, about 90% of the spending, roughly $2.07 billion, falls before the first 45% of capacity is due at the end of June 2027, by PPC Land's calculation. The filing says as much in its own words: "we expect to incur a substantial portion of these expenditures before the related services are delivered and accepted and Customer begins paying fees for them."
+The quarter in which half the money is expected to go out ends 21 days after the signing date. Its scale stands out against Cloudflare's recent spending. In the third quarter of 2026,
+purchases of property and equipment were $121.8 million
+and
+free cash flow
+was $82.1 million. About $1.15 billion in a single quarter would be roughly 9.4 times that third-quarter equipment outlay, by PPC Land's calculation.
+Cloudflare says it can pay for all of it from its own balance sheet. The company "has the flexibility to fully fund these capital expenditures with cash, cash equivalents, and available-for-sale securities on its balance sheet, which totaled $5.1 billion as of the end of the third quarter of fiscal 2026," according to the release. The full $2.3 billion equals about 45% of that sum, by PPC Land's calculation. Cloudflare's third-quarter report had already disclosed that it
+entered into several large compute and co-location agreements in October 2026
+, with estimated future payments of $461.1 million over 3 to 10 years. Neither of the December documents refers back to those agreements.
+Who carries the hardware risk
+One clause shifts part of the component risk to the customer. Under the agreement, the filing states, "the price customer pays for the CPU compute infrastructure services will be adjusted up or down based on changes in the cost of certain hardware components." Everything else stays with Cloudflare. The filing lists increases in the cost of "other hardware components," higher costs under existing data center agreements and higher costs in new data center agreements as risks that "would result in us failing to obtain the return we expect on our investment in hardware and data centers."
+Those risks were already in view. In its third-quarter report, Cloudflare
+warned of significant component shortages in memory, solid state drives, CPUs and hard drives
+, driven partly by demand from AI infrastructure. The December filing names the specific delays that could follow: "delays in when our hardware vendors make deliveries to us, delays in entering into contracts for data center space needed to provide the services to the Customer, delays in data centers that are under contract being available," and interruptions in "the power and other resources needed to operate the data centers."
+How the contract works, according to the filing
+The Form 8-K and its risk factor set out the life of the agreement in seven stages.
+Cloudflare commits "to provide hardware and related data center availability by certain deadlines during 2027," in multiple tranches.
+Each tranche is delivered and must be accepted by the customer. Its 84-month commitment starts on delivery and acceptance.
+Fees for a tranche begin only after acceptance. If Cloudflare misses a deadline, the customer "will not owe fees for the undelivered services until they are delivered and accepted."
+Late delivery also triggers fee discounts "based on the length of the delay." If the delay "exceeds a specified amount of time," the customer has "the right to terminate the undelivered services."
+Once capacity is running, service level commitments apply, "with credits to Customer for failures to meet them." If availability or uptime for the total committed services at a data center site "falls below specified thresholds for sustained periods, the Customer may terminate the affected services, but not the entire agreement."
+The price moves up or down with the cost of "certain hardware components."
+The agreement runs until the commitment end date of the last delivered and accepted tranche, unless one of the termination events applies.
+None of the thresholds, delay periods or discount rates is disclosed. Those terms will become public only if the full agreement, due as an exhibit to the annual report for the year ending December 31, 2026, is filed without redactions.
+The exit doors
+The filing describes four ways the agreement can shrink or end early. Two concern delivery and uptime, covered above. The other two are broader.
+Trigger
+Who can act
+Effect, according to the Form 8-K
+Missed delivery deadline
+Applies automatically
+No fees until delivered and accepted; discounts by length of delay
+Delay beyond a specified period
+Customer
+Termination of the undelivered services
+Missed service levels
+Applies automatically
+Credits to the customer
+Sustained availability failure at a site
+Customer
+Termination of affected services at that site, not the whole agreement
+Change of control of Cloudflare in favor of certain specified companies
+Customer
+Termination "without liability"
+Uncured material breach, or certain insolvency events
+Either party
+Termination of the agreement
+The change-of-control clause is the unusual one. The customer "may terminate the CPU Compute Infrastructure Agreement without liability upon a change of control of the Company in favor of certain specified companies," the filing states. It does not list those companies. In practical terms, a sale of Cloudflare to any of them would put roughly $7.9 billion of contracted payments at risk, which narrows the field of buyers for whom the contract would survive a takeover.
+The filing is also candid about the limits of Cloudflare's experience. "While we have significant historical experience in operating hardware in data centers around the world as part of our global network, we have limited experience delivering large-scale infrastructure for a single customer under a long term arrangement like the CPU compute infrastructure agreement," it says. It adds that "we will not control the operation of the data centers that we use to provide compute infrastructure services for the Customer."
+Two further warnings concern the customer itself and Cloudflare's other clients. "The Customer has a number of other significant liabilities and obligations to other parties in addition to its obligations to us under the agreement," the filing notes, and a customer that became unable to pay could cause "a material adverse impact on our business." And the agreement "could negatively impact our relationships with some of our existing customers, particularly those that are competitors of the Customer." If the contract were terminated in whole or in part, Cloudflare says it "may find it difficult to redeploy the infrastructure to other customers on comparable terms, which could result in underutilized infrastructure and impairment charges."
+Isolates in the press release, single tenant in the filing
+The two documents describe the product in different language. The press release leans on Cloudflare's software. "Our Cloudflare Workers Developer Platform that allowed us to build our widespread network turns out to be perfect to also deliver some of the densest, high performance compute in the world," co-founder and chief executive Matthew Prince said in the release. It credits "the unique isolate-based architecture of Cloudflare's Workers developer platform and efficiency across compute primitives from Workers to Durable Objects and Containers." Isolates are a lightweight way of running many customers' code side by side within shared processes.
+The risk factor, written for investors, describes something plainer: "single-tenant CPU compute infrastructure services," and a commitment to provide "hardware and related data center availability." Single tenant means the capacity is dedicated to one customer. Neither document says whether the AI company's workloads will run on Workers, and the release does not use the phrase "single-tenant."
+Prince framed the deal around operations. "Cloudflare has built one of the largest, most sophisticated global networks. We've become experts at the operational excellence needed to deploy hardware at scale," he said. According to the release, Cloudflare "designs and operates its own servers across a network that spans more than 340 cities in more than 130 countries" and "has specialized in CPU efficiency across its global network since 2010."
+The release focuses on CPUs rather than the graphics processors most associated with training AI models. "CPUs are the general-purpose processors found in most servers, and they handle the constant, high-volume work of executing AI-powered workflows at scale," the release states. Cloudflare ties the demand to
+agentic AI
+, software that takes actions on a person's behalf: "Cloudflare estimates agents will outnumber humans online within the next five years by 1,000 to 1." Prince gave the same ratio in September, when he
+told The Verge's Decoder podcast that bot traffic would reach about 1,000 times human traffic within about five years
+.
+The deal invites comparison with remarks Prince made five weeks earlier. On the November 5 earnings call, he contrasted Cloudflare's isolates with the container technology of the large
+hyperscalers
+,
+described Cloudflare as an engineering company rather than a financial engineering company, and was dismissive of capacity deals struck elsewhere in the industry
+. The December contract is a long-term, single-customer capacity commitment funded with $2.3 billion of up-front hardware spending.
+A similar deal at Akamai
+Cloudflare is not the first network company of its kind to sell CPU capacity to an AI developer on a seven-year horizon. On September 24, 2026, Akamai
+announced an $11.6 billion multi-year agreement with Anthropic
+to support growth in CPU workloads, with potential expansion by up to $9 billion more, according to Akamai. Akamai put the capital expenditure behind the $11.6 billion commitment at about $5.5 billion, and the arrangement includes a warrant covering up to about 5% of its common stock.
+The ratios differ. Akamai's expected capital spending equals about 47% of its contract value; Cloudflare's $2.3 billion equals about 29% of its $7.9 billion CPU contract, by PPC Land's calculation. Neither Cloudflare document mentions warrants or any equity component. Cloudflare's filing does not identify its customer, and nothing in either document connects it to Akamai's.
+An outlook raised by $30 million
+Cloudflare used the announcement to raise its guidance for the fourth quarter and for 2026, but it attributed little of the change to the deal. "These updates reflect de minimis incremental benefit from today's agreement relative to the outlook provided in its press release dated November 5, 2026," the release states.
+Metric
+Outlook, November 5
+Outlook, December 14
+Change (PPC Land calculation)
+Q4 2026 revenue
+$845.0m to $846.0m
+$875.0m to $876.0m
++$30.0m (+3.5% at midpoint)
+Q4 2026 non-GAAP income from operations
+$156.0m to $157.0m
+$186.0m to $187.0m
++$30.0m (+19.2% at midpoint)
+Q4 2026 non-GAAP net income per share
+$0.43
+$0.49
++$0.06
+Q4 2026 weighted average shares
+About 379m
+About 379m
+Unchanged
+FY 2026 revenue
+$2,963.0m to $2,964.0m
+$2,993.0m to $2,994.0m
++$30.0m (+1.0% at midpoint)
+FY 2026 non-GAAP income from operations
+$462.0m to $463.0m
+$492.0m to $493.0m
++$30.0m (+6.5% at midpoint)
+FY 2026 non-GAAP net income per share
+$1.35
+$1.41
++$0.06
+The November figures are those
+Cloudflare gave with its third-quarter results
+. Revenue and non-GAAP operating income rise by the same $30 million, so the implied fourth-quarter non-GAAP operating margin moves to about 21.3% from about 18.5%, by PPC Land's calculation. Against 2025 revenue of $2.168 billion, the new full-year range implies growth of about 38%, up from about 37%. The release does not say what, beyond the deal's "de minimis" contribution, accounts for the change.
+Seifert presented the contract as profitable from the outset. "With our highly-efficient server architecture, our disciplined supply chain execution, and the unmatched deployment velocity and operational excellence of Cloudflare's world-class infrastructure and engineering teams, we are able to support this customer's massive scale with best-in-class unit economics and a profitability profile that is significantly accretive to our long-term operating model targets," he said in the release. No margin figure for the contract is given in either document.
+Cloudflare held an investor call on the agreement at 2:00 p.m. Pacific time on December 14.
+Why this matters for marketers and publishers
+The first issue is size. More than $1.2 billion a year in average contract value is equal to about 40% of the $2.99 billion Cloudflare now expects to book in revenue for all of 2026, by PPC Land's calculation. Once the capacity is running, one AI company would sit near the top of a customer list that, in the third quarter, included
+5,006 customers paying more than $100,000 a year
+.
+That matters because of the role Cloudflare has taken on in the dispute between publishers and AI companies. It
+launched Pay Per Crawl in private beta in July 2025
+, letting websites charge AI crawlers for access, and a year later
+began moving toward payments tied to citations in AI answers
+. It
+opened a research pilot with OpenAI in July 2026
+that feeds network signals into OpenAI's search system, set out in October a plan to give its Verified bots
+trust scores for ignoring site rules such as robots.txt
+, and in late November
+let websites switch on a search endpoint built for AI agents
+. In each case, Cloudflare stands between the website and the AI system.
+The new filing anticipates friction with one group: existing customers "that are competitors of the Customer." It says nothing about website operators that use Cloudflare to limit or price access by AI crawlers. Can a company that expects a significant portion of its future revenue from one AI developer continue to be seen as a neutral referee by the publishers whose content that developer's systems may want to read? The December documents do not address the question.
+There is also the traffic itself. Cloudflare's case for the contract rests on a forecast that AI agents will vastly outnumber people online, and on CPUs doing "the constant, high-volume work" of running them. For advertisers, a web increasingly visited by software rather than people raises questions about what an impression or a visit measures.
+Half of the traffic on Cloudflare's network was already non-human
+, according to the company's November investor presentation. The new contract gives Cloudflare a direct financial stake in that growth on the supply side as well as the gatekeeping side.
+What the documents do not say
+The customer is not named. The filing does not list the "specified companies" whose acquisition of Cloudflare would let the customer walk away, nor the delay periods, discount rates or uptime thresholds that govern credits and partial termination. There is no information on data center locations, operating partners or the CPU vendor, and no term or product list for the $750 million cloud services commitment. Neither document says whether this customer is the
+fast-growing AI company that signed a one-year, $11 million pool-of-funds contract
+in the third quarter. The content of the December 14 call is not in either document, and the release does not explain what drove the rest of the $30 million guidance increase.
+Key facts
+Company:
+Cloudflare, Inc. (NYSE: NET), Delaware; Commission File Number 001-39039
+Agreement:
+CPU Compute Infrastructure Agreement, signed December 10, 2026, with "a leading US-based AI company" (unnamed)
+Value:
+About $7.9 billion for CPU compute infrastructure, subject to adjustments, late delivery discounts and service and other credits; plus a pool-of-funds commitment of more than $750 million for cloud services; more than $8.6 billion combined
+Average annual contract value:
+More than $1.2 billion over seven years, according to the release
+Delivery:
+Multiple tranches during 2027; about 45% at end of Q2 2027; full deployment by year-end 2027; 84-month commitment per tranche from delivery and acceptance
+Incremental capital expenditure:
+About $2.3 billion; about half in Q4 2026, about 40% in H1 2027, remainder in Q3 2027
+Funding:
+$5.1 billion in cash, cash equivalents and available-for-sale securities at end of Q3 2026
+Updated outlook:
+Q4 2026 revenue $875.0m to $876.0m; FY 2026 revenue $2,993.0m to $2,994.0m; FY non-GAAP net income per share $1.41
+Source documents:
+Form 8-K, Items 1.01, 7.01, 8.01 and 9.01
+, date of report December 10, 2026, signed December 14, 2026 by Alissa Starzak, Chief Legal Officer and Secretary;
+Exhibit 99.1, "Cloudflare Announces $8.6+ Billion Agreement with Leading AI Company"
+, dated December 14, 2026
+Full contract:
+To be filed as an exhibit to the Form 10-K for the year ending December 31, 2026
+Investor call:
+December 14, 2026, 2:00 p.m. Pacific time
+Timeline
+July 1, 2025:
+Cloudflare launches Pay Per Crawl in private beta
+July 1, 2026:
+Cloudflare moves toward paying publishers when their content is cited in AI answers
+July 8, 2026:
+Cloudflare and OpenAI announce a research pilot sharing network signals
+September 24, 2026:
+Akamai announces an $11.6 billion, seven-year agreement with Anthropic for CPU workloads
+September 26, 2026:
+Prince tells The Verge's Decoder that bot traffic could reach 1,000 times human traffic within five years
+October 2026:
+Cloudflare enters several large compute and co-location agreements worth $461.1 million in future payments
+October 16, 2026:
+Cloudflare outlines trust scores for Verified bots
+November 5, 2026:
+Cloudflare reports third-quarter revenue of $782.5 million and guides to Q4 revenue of $845.0 million to $846.0 million
+November 25, 2026:
+Cloudflare launches Search for Agents in beta
+December 10, 2026:
+Cloudflare signs the CPU Compute Infrastructure Agreement
+December 14, 2026:
+Cloudflare announces the agreement, raises its Q4 and full-year outlook, files the Form 8-K and holds an investor call at 2:00 p.m. Pacific time
+Q4 2026:
+About half of the $2.3 billion in incremental capital expenditure expected
+H1 2027:
+About 40% of the incremental capital expenditure expected
+End of Q2 2027:
+Initial capacity of about 45% expected to be delivered
+Q3 2027:
+Remaining incremental capital expenditure expected
+Year-end 2027:
+Full deployment expected
+With the 2026 annual report:
+Full agreement to be filed as an exhibit to the Form 10-K
+Around end of 2034:
+Commitment end for a tranche accepted at year-end 2027, by PPC Land's calculation
+Related PPC Land coverage
+Cloudflare revenue gains 39% to $782.5m, fastest growth in nearly four years
+- The third-quarter 2026 results, the November guidance that the December release raised, and Prince's remarks on capacity deals.
+Cloudflare CEO expects bot traffic to hit 1,000 times human within 5 years
+- The Decoder interview behind the 1,000-to-1 agent forecast repeated in the deal announcement.
+Cloudflare launches pay per crawl to monetize AI content access
+- The July 2025 private beta that lets websites charge AI crawlers for access.
+Cloudflare ties AI payouts to citations as 50% of crawls waste
+- Cloudflare's July 2026 shift toward paying publishers when AI answers use their content.
+Cloudflare gives OpenAI network signals covering 20% of the web
+- The research pilot that feeds Cloudflare network data into OpenAI's search system.
+Cloudflare Verified bots face trust scores for ignoring site rules
+- Cloudflare's plan to score Verified bots on whether they honour robots.txt and rate limits.
+Cloudflare lets websites switch on a search box built for AI agents
+- Search for Agents, the beta endpoint and its pricing.
+Summary
+Who:
+Cloudflare, Inc., the San Francisco network and security company, and an unnamed "leading US-based AI company." Chief executive Matthew Prince and chief financial officer Thomas Seifert are quoted in the release; chief legal officer Alissa Starzak signed the filing.
+What:
+A CPU Compute Infrastructure Agreement worth about $7.9 billion for single-tenant computing capacity, plus a pool-of-funds commitment of more than $750 million for cloud services, together more than $8.6 billion. Cloudflare expects about $2.3 billion of incremental capital spending, mostly before the customer starts paying, and the customer can end parts of the deal over late delivery or poor uptime, or all of it without liability if certain specified companies take control of Cloudflare.
+When:
+Signed December 10, 2026 and announced December 14, 2026. Capacity is due in tranches during 2027, starting with about 45% at the end of the second quarter, with each tranche committed for 84 months.
+Where:
+The filing names no data center locations. Cloudflare's network spans more than 340 cities in more than 130 countries, but the filing says it will not control the operation of the data centers used for this contract.
+Why:
+Cloudflare says demand for CPUs to run AI agents is rising and that its server design and operations suit that work. For publishers and marketers, the deal makes an AI company a significant source of revenue for the network that many websites use to block, meter and charge AI crawlers.
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+On this page
+Unlock full content
+Subscribe to Newsletter
+Subscribe
+Sending
+Sent
+Please check your inbox and click the confirmation link.
+Read Next
+14 min read
+Half the ad market's new money goes to social media, WARC figures show
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+12 min read
+Ofcom tells platforms named in drug-rape cases to review their safeguards
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+17 min read
+Three seconds of fame is over, TikTok tells brands in its 2027 forecast
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+15 min read
+Blackburn and Blumenthal want a kids' online safety law before January 3
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+18 min read
+Schiff bill would let one official decide copyright claims of up to $30,000
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+18 min read
+Hire the team, license the tech: FTC and DOJ want a merger filing
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+13 min read
+Amazon ads with AI-made people need a California label from January 1
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+14 min read
+AliExpress faces September 2027 deadline to fix what cost it €550m
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+17 min read
+AT&T pays 43 states $59m over breaches that hit nearly every wireless user
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+14 min read
+Not on the playground: Sweden's privacy regulator eyes a smart glasses ban
+Luis Rijo
+Luis Rijo
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+Website
+LinkedIn
+•
+Dec 19, 2026
+•
+Pulse
+Subscribe to Newsletter
+Every morning, get a curated digest of the last 24 hours in advertising
+Subscribe
+Sending
+Sent
+Please check your inbox and click the confirmation link.
+Discussion
+info@ppc.land
+About
+Privacy
+RSS
+Home
+Membership
+FAQ
+About
+Advertise
+Contact
+Tags
+Pulse
+Landline
+Decoded
+Intermission
+Gridlock
+About
+Privacy
+RSS
+info@ppc.land
+Continue Reading. It's free.
+Every morning, receive our newsletter with marketing news. Landline is our free daily digest of the latest 24 hours. Confirm your address through the link we send, and unsubscribe anytime.
+Subscribe
+Sending
+Sent
+Please check your inbox and click the confirmation link.
+Already a member?
+Sign in

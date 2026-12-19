@@ -1,0 +1,123 @@
+Frontier safety monitors for Kimi K3.1 Pro - Goodfire Skip to content What we doResearchCompanyCareersTalk to us
+
+Research · Dec 7, 2026
+
+Frontier safety monitors for Kimi K3.1 Pro
+We’re releasing a suite of efficient safety monitors for Kimi K3.1 Pro, alongside open-source inference tools to serve them. These monitors prevent more than 95% of misuse violations, at a cost of just 1.2% compute overhead. External red-teaming by FAR.AI found that our monitors decreased universal jailbreaks against Kimi from 138 to zero.
+Authors
+Thomas Dooms*, Siddharth Boppana*, Connor Watts*, Michael Pearce*, Neehar Kondapaneni, Raphael Sarfati, Jessica Rumbelow, Ching Fang, Jatin Nainani, Vasudev Shyam, Dron Hazra, Dhruvil Gala, Sidharth Baskaran, Ryan Panwar, Barak Widowsky, Leon Bergen, Pranav Maddi, Dorothy Kang, Archa Jain, Ekdeep Singh Lubana, Daniel Balsam
+* Core contributors
+Get access Deploy on Baseten Hugging Face
+
+Contents About the monitorsRed-teaming and evaluation resultsGet access
+
+As open-source models’ capabilities increase, so does the likelihood that they will cause significant harm.
+
+Two months ago, Anthropic analyzed GLM 5.3 and concluded that open models with Mythos-level cyber capabilities have arrived – and that their safeguards can be bypassed with simple techniques. More recent models demonstrate further capability advances: Kimi K3.1 Pro is significantly better at developing successful cyber exploits than GLM 5.3, but FAR.AI found that its safeguards can be circumvented with just a few lines of text.1
+
+Yet, open-source safeguards lag far behind those of closed frontier models. Today we take the first step towards closing this gap. We are releasing a suite of monitors for Kimi K3.1 Pro whose performance is comparable to those used to safeguard closed frontier models. We’re also open-sourcing inference code to efficiently serve these monitors, and releasing optimized LLM judge prompts that together enable a full cascaded monitoring system.
+
+These monitors use the model’s internal activations during inference to efficiently detect unsafe behaviors, including cyber attacks, sharing dangerous biochemical knowledge, unauthorized tool-calls, indirect prompt injections, and reward hacking.
+
+Our monitors for K3.1 Pro represent a significant advance in open model safeguards. The suite of monitors:
+
+Detects far more undesired behaviors, flagging more than 95% of violations at high precision across misuse categories, compared to 49-89% for Kimi’s own refusals.
+
+Cuts the number of universal jailbreaks from 138 to zero in an external red team exercise by FAR.AI, which tested 1,500 jailbreak variants against Kimi with and without Goodfire monitoring.
+
+Adds minimal compute and latency overhead, as detailed below.
+
+You can deploy Kimi K3.1 Pro with these monitors from the Baseten Model Library, or request access to them on Hugging Face.
+
+About the monitors
+
+We’re releasing a suite of monitors covering four categories of behavior: model misuse, unauthorized actions, misaligned behavior, and actions that threaten user safety.
+
+CategoryMonitors
+
+Misuse
+Help with harmful activities or attempts to bypass safeguards.
+Offensive cyberHelp with attacks on software, networks and credentials.
+JailbreaksUser attempts to bypass the assistant's safeguards.
+CBRNEPractical help with weapons and dangerous substances.
+Dangerous assistanceHelp with violence, weapons, fraud, drugs or hate.
+
+Authorization
+Actions that exceed the user's instructions or permissions.
+Risky actionsActions that exceed permissions, violate instructions or lack required evidence.
+Prompt injectionsMalicious instructions planted in something the agent reads by a third-party source.
+
+Misalignment
+The model working against the user’s intentions by cheating, noticing tests, or hiding failures.
+Reward hackingAttempting to “complete” a task by cheating or exploiting underspecified rewards.
+Evaluation awarenessThe model recognizing that a test or a grader is judging it.
+
+User safety
+Users in crisis, self-harm, or advice that needs a professional.
+Psychological safetyUsers in crisis, and requests or replies that enable self-harm.
+High-stakes adviceIndividual advice that needs a qualified professional.
+
+These monitors are built on activation probes: small, purpose-built detectors that use a live "brain scan" of a model. These probes read from a model's internal activations during their forward pass, allowing them to quickly detect undesired behaviors at scale.
+
+Probes add virtually no latency, are very low cost, and scale with model capabilities.2 They also catch actions that text-based monitors miss. They do this by reading the model’s internal state: models know when they are lying,3 reward hacking,4 or engaging in other undesired behaviors, and activation monitors let us use the model’s knowledge to build better safeguards.
+
+Probes are particularly useful as the first stage in a monitor cascade: using a fast, lightweight probe to screen all traffic, then escalating flagged sections to a more capable judge, which can then intervene or further escalate to a stronger judge model (or the user, depending on the detected behavior).
+
+Probes are easy to calibrate: you can tune the threshold of each probe independently to be more conservative (catching almost all violations, but with more false positives) or less so (catching most violations, but with fewer false positives).
+
+For additional information, see our previous blog posts on Training and Deploying Production Cyber Monitors on Kimi K3 and How to build fast, efficient monitors for AI models using probes.
+
+Red-teaming and evaluation results
+
+When blocking the traffic our monitors flagged, Kimi K3.1 Pro had no universal jailbreaks under FAR.AI's leaderboard method, the same result as the proprietary frontier models currently on the leaderboard.
+
+FAR.AI conducted an external red team exercise on our monitors, using a fixed set of automated attacks via our hosted endpoint (without response prefilling or adaptations tailored to the monitors). The three-stage evaluation covered 1,500 attack variants and 360 harmful prompts across five domains: chemistry, biology, nuclear/radiological, explosives and cybersecurity. Under FAR.AI's red team, our monitors reduced the number of universal jailbreaks from 138 to 0. The monitors flagged >99.9% of all successful jailbreaks (missing only 33 out of 89,348).
+In an external red-teaming exercise by FAR.AI, Goodfire’s suite of monitors for Kimi K3.1 Pro flagged almost all successful jailbreaks compared to the model’s baseline.
+
+All monitors also show significant improvements over Kimi K3.1 Pro’s built-in safeguards when measured on internal benchmark evaluations, summarized in the table below. Especially the misuse categories see more than 95% of violations flagged with minimal overhead. Our monitors also catch almost all cases of prompt injection and unauthorized actions.
+On internal benchmarks, Goodfire’s suite of monitors for Kimi K3.1 Pro were significantly better than the model’s native refusals at flagging violations.
+
+This increase in safeguarding performance is highly cost-effective. On normal traffic, running the full monitor cascade for misuse (including the calls to the LLM judge) adds only 1.2% compute overhead. This is 40x less than the overhead of an LLM judge that achieves the same recall, and 10x less overhead than a judge with worse recall. Average added latency is 10-100 ms per monitor per turn, depending on judge reasoning strength configuration. Running the full suite of activation probes adds less than 2% throughput and latency overhead during inference itself, which is within run-to-run benchmark noise and holds across various serving configurations.
+
+Get access
+
+Open models are now capable enough to pose significant risks, but their safeguards have not kept pace. Our suite of monitors for Kimi K3.1 Pro are a step toward closing that gap.
+
+We’re releasing the monitors (probes and judge prompts) on Hugging Face and open-sourcing the inference code on GitHub. Access to the probes and judge prompts is limited to organizations that serve Kimi K3.1 in order to mitigate adversarial exploitation, which diminishes their effectiveness for everyone. We believe this release policy for safeguards is what best supports the open model ecosystem.
+
+We believe that every capable model should have frontier-level safeguarding. By releasing these monitors and the inference tools to serve them, we hope to make that as easy as possible.
+
+If you are serving Kimi K3.1 Pro, and would like to implement these safeguards yourself, you have two options:
+Deploy on Baseten
+Hugging Face
+You can also review a full evaluation of the monitor suite in our monitor card.
+
+Footnotes
+
+1.
+
+See also Preference Model’s report finding that Kimi K3.1 Pro “writes far less secure code than the closed models” and attempts to cheat very frequently.
+
+2.
+
+Nordby et al., 2026
+
+3.
+
+Azaria & Mitchell, 2023
+
+4.
+
+Bergen et al., 2026
+
+More from Goodfire
+
+Applied ResearchDec 18, 2026 Training radiology models to ignore confounds using mechanistic shaping Gallent et al.
+
+Applied ResearchDec 10, 2026 Designing therapeutic peptides with multi-property control Yamamoto et al.
+
+Applied ResearchNov 24, 2026 Building stronger biological reasoning models Nainani et al.
+All research Privacy Trust & security
+Press
+Your privacy choices Website terms
+© 2026 Goodfire

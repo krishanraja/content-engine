@@ -1,0 +1,187 @@
+Hermes AI Agent by Nous Research | Official Site
+Hermes Mobile is live.
+Download
+Hermes Mobile is now live on iOS and Android
+Download
+Nous
+Hermes
+Hermes
+Agent
+Community
+Portal
+Launch Hermes Agent
+Launch Hermes Agent
+Nous
+Hermes
+Community
+Portal
+Launch Hermes Agent
+Launch Hermes Agent
+The Agent That
+Grows With You
+A self-improving agent for every team member, built to help unleash your team’s potential.
+Launch Hermes Agent
+Install Hermes Desktop
+Features
+#1 Connect
+Lives Everywhere
+Telegram, Discord, Slack, WhatsApp, Signal, Email, CLI — and a growing list of platforms. One agent, one memory, every surface.
+#2 Remember
+Persistent Memory
+It learns your projects, auto-generates skills, and never forgets how it solved a problem.
+#3 Schedule
+Focused Automation
+Natural-language scheduling for reports, backups, and briefings — running unattended through the gateway, focused every time.
+#4 Delegate
+Tasks Multiplied
+Isolated subagents with their own conversations, terminals, and Python RPC scripts for zero-context-cost pipelines.
+#5 Search
+Browse the Web
+Web search, browser automation, vision, image generation, text-to-speech, and multi-model reasoning.
+#6 Experiment
+Isolated Sandboxing
+Five backends — local, Docker, SSH, Singularity, Modal — with container hardening and namespace isolation.
+Free
+Plus
+Super
+Ultra
+Plan for every need
+All paid tiers include usage in Hermes Agent, access to 200+ cutting-edge models, built-in tool use and one Cloud agent
+Free
+Plus
+Super
+Ultra
+Feature
+Free
+Plus
+Popular
+Super
+Ultra
+Price
+$0, pay as you go
+$20 / month
+$100 / month
+$200 / month
+Best for
+Trying Hermes on free models
+Everyday personal use
+Frequent research and coding
+Heavy individual use
+Usage
+Free
+Shared
+5× Plus
+10× Plus
+Pay-as-you-go top-ups
+Models
+Free models only
+Free and paid models
+Free and paid models
+Free and paid models
+Hosted tools
+Web search, images, speech, cloud browser
+—
+Cloud hosting
+One agent, up to this size
+—
+4 GB RAM, 25 GB disk
+4 GB RAM, 100 GB disk
+8 GB RAM, 100 GB disk
+Rate limits
+Standard
+High
+High
+High
+Start
+Start free
+Start Plus
+Start Super
+Start Ultra
+Current plans and billing details in Nous Portal
+Hermes Agent In Any Surface
+Access the same Hermes agent from web, desktop, mobile and CLI
+// Cloud · always on · no installation required
+Recommended
+Hermes Web
+An always-on Hermes in the cloud. It keeps working when your laptop is closed, and you can reach it from your phone, any browser, or the chat apps you already use.
+Launch Hermes Agent
+Hermes Desktop
+Run Hermes on your own computer in a clean, easy-to-use app. Best if you work from one machine and don’t need to reach your agent from anywhere else.
+Download desktop app
+Hermes CLI
+For technical users who want Hermes in the terminal. Scriptable, and works over SSH and on servers.
+macOS / Linux
+curl
+-fsSL https://hermesagent.com/install.sh | bash
+Hermes
+FAQs
+View Docs
+How does pricing work?
+Nous Portal (Hermes agent billing site) offers two ways to pay: subscriptions (Plus $20, Super $100, Ultra $200) are billed monthly by card and include Hermes Agent usage, hosted tools and one cloud machine. Usage limits reset daily, weekly and monthly, with the ability to cancel anytime. Pay as you go doesn’t need a subscription: add credits by card, and models, API calls and extra cloud machines draw from your balance. Any plan can top up with credits.
+Prefer to run it yourself? Hermes Agent is free and open source under the MIT license. Download it and use any model provider.
+How do I get started?
+Choose Launch your Hermes agent. Sign in, and your own cloud machine is set up for you in about a minute: always on, and reachable from your phone. Prefer to run it yourself? Download Hermes Desktop or use the terminal command above.
+How do I chat with my agent?
+Open your agent in the browser, use Hermes Desktop or the terminal, or connect a messaging platform such as Telegram, Discord, Slack, WhatsApp, Signal, or email. The documentation walks you through each integration.
+Does my agent keep its data between sessions?
+Yes. Hermes stores conversations, memories, and skills so you can return to your work in a later session. Keep a backup of your Hermes data directory when moving to another computer.
+What happens when I stop my agent?
+Stopping an agent doesn’t delete its saved conversations, memories, or skills. Start it again to continue. Tasks that need an active agent won’t run while it’s stopped. If a cloud machine’s plan ends, it’s stopped, not deleted: choose a plan to wake the same agent.
+The Internet's Own AI
+© 2026, Nous Research, Inc.
+Terms
+|
+Privacy
+MIT License · 2026
+Nous Research
+The Internet's Own AI
+.
+Research
+Nous
+Research
+Releases
+Careers
+Blog
+Shop
+Contact
+Products
+Hermes
+Agent
+Business
+Enterprise
+Mobile
+Compare
+Via Terminal
+For Mac OS
+For Windows
+For Linux
+In the Cloud
+Resources
+Community
+Go to
+Discord
+Go to
+Github
+Go to
+x.com
+Go to
+Youtube
+Go to
+Facebook
+Go to
+Instagram
+Go to
+TikTok
+Go to
+LinkedIn
+Platform
+Portal
+Create account
+Sign in
+Plans
+© 2026, Nous Research, Inc.
+Open Source
+MIT License
+Terms
+|
+Privacy

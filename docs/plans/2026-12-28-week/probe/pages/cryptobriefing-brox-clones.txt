@@ -1,0 +1,173 @@
+Brox and other startups pay doctors to build AI clones for pharma market research
+
+Skip to content
+
+ Crypto
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+SystemLightDark
+ Log in
+ Create account
+
+Fear & Greed12 Extreme FearCrypto market$1.80T+4%24h breadth221 up26 downBitcoin$47,377+5.1%Ethereum$1,565+5.5%Solana$60+7.6%XRP$0.799+4.8%BNB$457+3.8%Top gainersVELO$0.0019+25.1%GNO$82+23.8%KNTQ$0.220+23.2%Top losersGALA$0.0010−10.3%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+Fear & Greed12 Extreme FearCrypto market$1.80T+4%24h breadth221 up26 downBitcoin$47,377+5.1%Ethereum$1,565+5.5%Solana$60+7.6%XRP$0.799+4.8%BNB$457+3.8%Top gainersVELO$0.0019+25.1%GNO$82+23.8%KNTQ$0.220+23.2%Top losersGALA$0.0010−10.3%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Menu
+
+ Search Crypto Briefing
+
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+Crypto sections
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Create account
+ Log in
+
+AppearanceSystem
+SystemLightDark Español
+
+Brox and other startups pay doctors to build AI clones for pharma market research
+
+Photo: Ludovic Delot / Pexels
+
+Drug companies may soon poll digital twins of physicians instead of the physicians themselves.
+
+ by 
+ Diego Almada Lopez
+
+Mon 14 Dec 2026 · 05:10 EST
+ ·
+ 2 min read 
+
+In AI 
+
+Share
+
+ Follow on Google
+
+Pharma companies spend billions of dollars a year paying doctors to explain how they prescribe. A crop of startups thinks the doctors themselves may be optional.
+
+As MIT Technology Review reported, these companies interview physicians, train AI models on their answers, and then sell drug makers access to the resulting clones. The pitch: the copies are cheaper and easier to reach than the originals.
+
+Crypto Briefing News API
+Get stories like this one into your own app as soon as we publish them. Crypto and stock news as JSON, free to start.Get a free key →
+
+How the clone business works
+
+The process starts with a long conversation. Startups question doctors across specialties about how they make clinical calls, such as how they weigh a treatment’s benefits against its side effects.
+
+Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Those answers become training data for a model built to respond the way that specific doctor would. Drug companies can then survey the clones on anything from preferred cancer therapies to how they prescribe GLP-1s.
+
+One of the companies doing this is Brox.AI, founded in Amsterdam in 2022 by Hamish Brocklebank and Durge Seerden. Physicians typically get around $500 an hour for market research. Brox says it pays up to $2,000 an hour or more.
+
+AI, tech, and the markets they move, in one daily briefing.
+
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email address
+
+ Subscribe free
+
+We respect your privacy. Unsubscribe anytime.
+
+Brox can pay more because it reuses what it buys. A traditional interview answers one client’s question once. A digital clone can be queried again and again across many studies.
+
+The numbers Brox is putting up
+
+Brox says it maintains a live panel of 60,000 digital twins in the US, UK, Japan, and Turkey. That figure was reported as of May 2026.
+
+In some small specialties, the panel covers a sizable share of the field. As of late October 2026, the company said it had recruited about 80 pancreatic cancer specialists, roughly 8% of an estimated 1,000 US prescribers in that field.
+
+Clients pay between $100,000 and $1.5 million a year for subscriptions. Brox has also reported 10x revenue growth from 2025 to 2026.
+
+Most of its customers are still pharma companies. The company has also built panels in finance, where clients ask similar questions about how professionals make decisions.
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy.
+
+ Next in AI
+ Cango books first AI infrastructure revenue as Bitcoin output halves
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Crypto and stocks news, every morning.
+
+Sections
+
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+
+Company
+ About usTeamContactAdvertisingNews API 
+
+Follow
+ XFacebookTelegramLinkedIn 
+
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+
+© Decentral Media and Crypto Briefing® 2026.
+
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+
+SystemLightDark 
+
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email addressSubscribe free
+ ×
+
+ Free daily briefing
+ Email addressJoin
+ ×
+
+ Crypto Briefing Pro
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+
+Privacy policy

@@ -1,0 +1,204 @@
+Telekom kontert WhatsApp: KI-Assistent übersetzt direkt im Netz | CIO DE
+Themen
+CIO des Jahres
+25 Jahre CIO
+CIO-Wechsel
+Newsletter
+Events 
+ Editionen 
+ Suche 
+ Menü 
+ Themen
+ Schließen
+Analytics
+Artificial Intelligence
+Business Operations
+Karriere
+CIO des Jahres
+Cloud Computing
+Computer und Peripheriegeräte
+Unterhaltungselektronik
+Rechenzentrum
+Data Management
+Emerging Technology
+Business-Software
+Hamburger IT-Strategietage
+Industrie
+IT-Leadership
+IT-Management
+IT-Betrieb
+Mobile
+Networking
+Betriebssysteme
+Productivity-Software
+Sicherheit
+Software-Entwicklung
+Anbieter und Dienstleister 
+ Zurück
+ Schließen
+ Suche
+ DE-DE 
+ Themen
+CIO des Jahres
+Newsletter
+Webcasts
+Whitepaper
+BrandHubs 
+ Topics
+Themen
+Analytics
+Artificial Intelligence
+Business Operations
+Karriere
+CIO des Jahres
+Cloud Computing
+Computer und Peripheriegeräte
+Unterhaltungselektronik
+Rechenzentrum
+Data Management
+Emerging Technology
+Business-Software
+Hamburger IT-Strategietage
+Industrie
+IT-Leadership
+IT-Management
+IT-Betrieb
+Mobile
+Networking
+Betriebssysteme
+Productivity-Software
+Sicherheit
+Software-Entwicklung
+Anbieter und Dienstleister 
+Afrika
+Afrika
+Amerika
+Kanada
+US
+Asien
+ASEAN
+Indien
+Japan
+Korea
+Mittlerer Osten
+Europa
+Deutschland
+Irland
+Italien
+Niederlande
+Spanien
+UK
+Ozeanien
+Australien
+Neuseeland 
+ Home
+ Productivity-Software
+ Sprachassistenten
+ von dpa (Deutsche Presse-Agentur)
+Telekom kontert WhatsApp: KI-Assistent übersetzt direkt im Netz
+ News
+ 14. Dez. 20265 Minuten
+ Ohne App, selbst auf alten Handys: Der "Magenta AI Assistant" dolmetscht in 17 Sprachen und fasst Anrufe zusammen. Was die Netz-KI kostet – und wo sie im Test patzt. 
+ In Gesprächen kann Künstliche Intelligenz hilfreich sein. Schnell mal das Smartphone zücken, eine App öffnen und Fragen stellen. Die Telekom will das nun einfacher und über das Telefon machen.
+PeopleImages.com – Yuri A – shutterstock.com
+Die Deutsche Telekom bringt einen KI-Assistenten in ihr Handynetz, um die Nachfrage nach Sprachtelefonie zu stärken. Mit dem “Magenta AI Assistant” startet der Bonner Konzern am Dienstag einen Dienst, den es in Europa bislang nicht gibt. Ein Überblick über die Technologie. 
+Was kann der KI-Assistent? 
+Wer jemanden anruft, kann die Künstliche Intelligenz per “Hey Magenta”-Sprachbefehl aktivieren und Live-Übersetzungen in 17 Sprachen bekommen – darunter Englisch, Französisch, Spanisch, Ukrainisch und Arabisch. Außerdem kann man dem KI-Assistenten Fragen stellen und er liefert Antworten, die dem Gespräch weiterhelfen können, etwa Restaurant-Tipps oder historische Fakten. Die dritte Funktion der KI sind Gesprächszusammenfassungen, die der Anrufer als Text bekommt und mit denen er den Inhalt des Gesprächs noch einmal nachlesen kann.
+Was ist daran neu? 
+KI-Funktionen gibt es bereits – so sind Live-Übersetzungen etwa bei Google Meet und Microsoft Teams möglich. Es gibt diverse Apps und auch Hardware, darunter Bluetooth-Kopfhörer mit Live-Übersetzungen. Bei der Telekom sind aber weder Hightech-Geräte noch spezielle Apps nötig. Denn dort sitzt die KI im Netz – der Anrufer kann ein altes Handy haben und damit auf einem uralten Festnetz-Telefon anrufen. Der KI-Assistent ist trotzdem nutzbar. 
+Bietet die Konkurrenz das auch? 
+Nein. Die anderen deutschen Handynetzbetreiber O2, 1&1 und Vodafone haben so einen KI-Assistenten nicht. Vodafone arbeitet aber zumindest daran, zum möglichen Startzeitpunkt hält sich das Unternehmen bedeckt. Mit dem “Magenta AI Assistant” hat die Telekom etwas Neues, was die Konkurrenz nicht hat. Global betrachtet gibt es ein ähnliches Angebot bereits in Südkorea. Der dortige Anbieter SK Telecom bietet in seinem Netz Übersetzungen und Zusammenfassungen an.
+Wie sieht es aus mit dem Datenschutz? 
+Die Telekom arbeitet bei dem KI-Assistenten zwar mit den US-amerikanischen KI-Unternehmen OpenAI und ElevenLabs zusammen. Verarbeitet werden die Daten aber in der EU, gespeichert werden die Gespräche nach Unternehmensangaben nicht. Die Kundendaten blieben bei der Telekom. Die Angerufenen werden zudem gefragt, ob sie mit der Aktivierung des KI-Assistenten einverstanden sind – sind sie das nicht, bleibt es bei einem Gespräch unter zwei Menschen, ganz ohne Beteiligung einer künstlichen Intelligenz, heißt es.
+Was kostet das? 
+Bis Juni bietet die Telekom ihren Kunden den AI Assistant gratis an, danach wird ein Preis fällig. Dann kann man wählen, ob man die Funktion nur einen Tag nutzt für rund zwei Euro, für eine Woche (drei Euro) oder einen Monat (sieben Euro). Eine teure Sache kann der “Magenta AI Assistant” bei Anrufen auf ausländische Nummern sein – dann werden in bestimmten Tarifen Minutenpreise fällig.
+Nötig ist ein Vertrag direkt bei der Telekom. Andere Anbieter wie die Telekom-Tochter Congstar, deren Kunden ebenfalls mit dem Telekom-Handynetz verbunden sind, haben keinen Zugriff auf den KI-Assistenten.
+Wie gut ist das Angebot? 
+Ein Vor-Ort-Test in der Bonner Telekom-Deutschlandzentrale zeigt Licht und Schatten. Ein Testanruf bei einem Spanier zeigte eine hervorragende Übersetzungsqualität – auch ein medizinischer Sachverhalt wird zwischen Deutsch und Spanisch gut hin und her übersetzt. Nach wenigen Sekunden wird die Stimme des anderen Gesprächsteilnehmers leiser und von einer männlichen Stimme in der gewünschten Sprache übertönt. 
+Der KI-Recherche-Assistent hat allerdings noch Luft nach oben: Die Frage, wann ein bestimmter Fußballverein das nächste Mal spielt, wird unpräzise beantwortet, und den nächsten Zug von Bonn nach Düsseldorf weiß die KI auch nicht. Die KI-Gesprächszusammenfassung wiederum ist kurz und inhaltlich zutreffend.
+Warum macht die Telekom das?
+In den vergangenen Jahren hat die Nachfrage nach klassischer Telefonie nachgelassen: Waren es 2021 laut Bundesnetzagentur noch 163 Milliarden Gesprächsminuten in Deutschlands Mobilfunk, so waren es 2025 nur noch 132 Milliarden. Stattdessen nutzen die Menschen immer stärker Internetdienste für Chatnachrichten, Audio-Anrufe und Videogespräche. Dieses Geschäft wird dominiert von US-Diensten wie Whatsapp, deutsche Netzbetreiber schauen als reine Datentransporteure nur vom Seitenrand zu. 
+Der “Magenta AI Assistant” soll dazu beitragen, dass die Sprachtelefonie wieder attraktiver wird. “Sprache ist die natürliche Form der Kommunikation, bei der mit Emotionen und Intonationen mehr transportiert wird als mit geschriebenem Text”, sagt der Telekom-Entwickler Mukesh Kumar Das.
+Auch der Marketing-Faktor ist relevant: Die Telekom möchte als innovative Marke beim Kunden punkten. In Deutschlands Telekommunikationsbranche gleicht sich die Qualität der Dienstleistung immer mehr an, ein Unternehmen kann sich gegenüber dem Wettbewerber nur noch schwer differenzieren. Denn alle Handynetze sind in den vergangenen Jahren besser geworden – es gibt zwar noch Unterschiede, die sind aber längst nicht mehr so groß wie früher. Ein gutes Handynetz ist inzwischen zur Selbstverständlichkeit geworden und damit häufig kein entscheidendes Verkaufsargument mehr.
+Muss ich jetzt überhaupt noch Vokabeln lernen?
+Aber ja doch. Ein Übersetzungstool könne zwar motivieren, um sich in die fremdsprachliche Kommunikation zu wagen, sagt Susanne Lin-Klitzing vom Deutschen Philologenverband. Das mache den Erwerb von Sprachkompetenz aber nicht überflüssig. “Sprachkenntnisse sind eine kognitive und kulturelle Ressource – und die ist bei echten menschlichen Begegnungen unersetzbar.” (dpa/rs)
+SprachassistentenProductivity-SoftwareGenerative AIArtificial Intelligence
+von dpa
+ Mehr von diesem Autor
+news
+Ostsee-Anrainer: Gemeinsames Vorgehen gegen hybride Bedrohungen 
+18. Dez. 2026 3 Minuten
+news
+So will Nvidia die eigene KI-Chip-Nutzung kontrollieren 
+18. Dez. 2026 2 Minuten
+analyse
+KI löst größtes Mathematik-Rätsel – und hängt den Menschen ab 
+17. Dez. 2026 3 Minuten
+news
+EU zwingt TikTok zum App-Umbau: 1,91 Milliarden Euro Rekordstrafe 
+17. Dez. 2026 5 Minuten
+news
+Google knickt ein: Milliardenstrafe kippt KI-Zwang an Schulen 
+17. Dez. 2026 2 Minuten
+news
+KI-Training und Urheberrecht: BGH fordert EuGH-Machtwort 
+17. Dez. 2026 2 Minuten
+analyse
+Wirtschaft 2027: Reformstau und Deutschlands KI-Chance 
+16. Dez. 2026 6 Minuten
+news
+Gerresheimer-Übernahme: Investoren ködern Aktionäre mit 45 Euro 
+16. Dez. 2026 2 Minuten 
+Mehr anzeigen
+Populär
+ brandpost Sponsored by Dell | Intel | Microsoft 
+Software für KI-PCs: Was läuft schon und was lohnt sich? 
+18. Dez. 20264 Minuten
+DellEdge ComputingMachine Learning
+ brandpost Sponsored by Atlassian 
+KI braucht neue Abläufe, nicht nur neue Werkzeuge 
+18. Dez. 20265 Minuten
+Artificial Intelligence
+ Analyse 
+Die 8 Typen von ITlern 
+Von Andrea König
+18. Dez. 20268 Minuten
+Karriere
+Über uns
+Impressum
+CIO-Redaktion
+Newsletter
+IT Excellence Benchmark
+Jobs
+Werbung
+Foundry Careers
+Lizenzen und & Eprints
+CIO Experte werden
+Rechtliches
+Nutzungsbedingungen
+Datenschutz
+Cookie Policy
+Urheberrechtshinweis
+Über AdChoices
+Einstellungen für Mitglieder
+California Consumer Privacy Act (CCPA)
+Privatsphäre-Einstellungen
+Mehr
+Webcasts
+Whitepaper
+BrandHubs
+Brandposts
+Unser Netzwerk
+Computerwoche
+ChannelPartner
+CSO
+InfoWorld
+Network World
+Facebook
+X
+LinkedIn
+Xing 
+ © 2026 FoundryCo, Inc. All Rights Reserved. 
+ Close
+ Previous
+ Next

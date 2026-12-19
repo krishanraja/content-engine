@@ -1,0 +1,289 @@
+OpenAI’s new water and power numbers are missing the big picture | The Verge Skip to main content The homepage
+Tech
+Reviews
+Science
+Entertainment
+AI
+Policy
+The homepage
+Navigation Drawer
+Login /
+Sign Up
+close
+Search
+Light System Dark
+Tech Amazon
+Apple
+Facebook
+Google
+Microsoft
+Samsung
+Business
+See all tech
+Reviews Smart Home Reviews
+Phone Reviews
+Tablet Reviews
+Headphone Reviews
+See all reviews
+Science Space
+Energy
+Environment
+Health
+See all science
+Entertainment TV Shows
+Movies
+Audio
+See all entertainment
+AI OpenAI
+Anthropic
+See all AI
+Policy Antitrust
+Politics
+Law
+Security
+See all policy
+Gadgets Laptops
+Phones
+TVs
+Headphones
+Speakers
+Wearables
+See all gadgets
+Verge Shopping Buying Guides
+Deals
+Gift Guides
+See all shopping
+Gaming Xbox
+PlayStation
+Nintendo
+See all gaming
+Streaming Disney
+HBO
+Netflix
+YouTube
+Creators
+See all streaming
+Transportation Electric Cars
+Autonomous Cars
+Ride-sharing
+Scooters
+See all transportation
+Features
+Verge Video TikTok
+YouTube
+Instagram
+Podcasts Decoder
+The Vergecast
+Version History
+Newsletters
+Archives
+Store
+Verge Product Updates
+Subscribe
+OpenAI’s new water and power numbers are missing the big picture
+Comments Drawer
+Comments
+Loading comments
+Getting the conversation ready...
+Report Report
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Report
+AI AI
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All AI
+Science Science
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Science
+OpenAI’s new water and power numbers are missing the big picture
+The company says a single ChatGPT query uses a drop of water, but this per-prompt math is hiding the real strain on communities.
+The company says a single ChatGPT query uses a drop of water, but this per-prompt math is hiding the real strain on communities.
+by Justine Calma
+Justine Calma
+Senior Science Reporter
+Posts from this author will be added to your daily email digest and your homepage feed.
+Follow See All by Justine Calma
+Dec 12, 2026, 5:24 PM UTC
+Image: Cath Virginia / The Verge, Getty Images
+Part Of
+All the latest updates on AI data centers
+see all updates
+Justine Calma
+Justine Calma
+Posts from this author will be added to your daily email digest and your homepage feed.
+Follow See All by Justine Calma
+is a senior science reporter covering energy and the environment with more than a decade of experience. She is also the host of Hell or High Water: When Disaster Hits Home , a podcast from Vox Media and Audible Originals.
+OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities.
+In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy — or roughly 15 seconds of television — and 0.002 milliliters of water, a drop the size of a sesame seed.
+But buried in the disclosures is a crucial caveat. OpenAI is measuring individual queries, not the massive data centers running them — and certainly not the impact on the communities living in their shadows.
+“It measures queries, not communities.”
+Given how little information companies share with the public about how their facilities operate, it’s helpful to have some actual data on data centers. But the disclosures that caught my attention in this post are about what OpenAI says it still doesn’t know.
+“It measures queries, not communities,” the post says. “This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid.”
+The impact on a particular place or community, for me as an environmental reporter, is the reason why we dig for this information in the first place. It’s easier to dismiss the environmental impact of ChatGPT when focusing on medians, averages, and percentiles, as does this new report from OpenAI. You have to zoom in more to know why these numbers matter, and for whom.
+Here are the numbers, according to OpenAI, on electricity use and carbon emissions per query (based on a sample taken in the US in July 2026):
+Electricity:
+Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds.
+Average: 2.9 watt-hours, a little over two minutes of TV.
+90th percentile: 2.7 watt-hours, about two minutes of TV.
+Emissions (US sites only):
+Median: 0.15 grams of CO₂ equivalent, about what a gas-powered car emits driving 2 feet.
+Average: 1.5 grams, about 20 feet of driving.
+90th percentile: 1.5 grams, about 20 feet of driving.
+Doesn’t seem like much, does it? But, as OpenAI cautions toward the bottom of its blog, it’s an incomplete picture. There are at least a few big blind spots: These self-reported numbers exclude electricity used to train AI models, as well as manufacturing chips and building data centers.
+Zoom in, and a single hyperscale facility might demand as much electricity as several cities. It could be filled with as many as hundreds of thousands of GPUs. Never mind that the energy consumption and resulting carbon emissions from manufacturing GPUs have ballooned in recent years , too. Let’s just pay attention, for now, to what those chips are doing at the data center. Hyperscale facilities typically perform different types of workloads, including training models and fulfilling queries. Training often accounts for the bulk of the aggregate power consumption of these facilities .
+OpenAI does point to a separate analysis — included in the technical report but not counted in the headline numbers — that the company completed on energy used for pretraining “one recent flagship model.” This accounts for the bulk of training, but excludes fine-tuning the model. By dividing how much energy it took to pretrain the model by the number of queries the model answered through October 7th, they found that electricity use per query was 2.43 watt-hours. “That figure falls as the model answers more queries, so we recommend against adding it to the headline figures,” OpenAI spokesperson Aaron McLear says in an email to The Verge .
+Training AI in particular poses challenges to power systems that go beyond how much energy it uses. It involves rapid fluctuations in electricity consumption as GPUs simultaneously oscillate between periods of high- and lower-power phases. It’s difficult for typical utility-scale power plants and renewables to cope with those fluctuations. The data center industry, however, has found a solution by increasingly turning to inefficient gas turbines or reciprocating engines that can ramp up and ramp down more quickly than typical power plants on the grid. The trade-off is that this type of gas generation is more polluting.
+At the community level, this inefficient technology looks like jet engine-like generators creating noise and air pollution around the clock. A recent MIT study found that these gas turbines, mounted on trailers to power xAI’s Colossus 2 data center in Memphis, Tennessee, created enough smog-forming NOx pollution to be detected by satellite . The NAACP is suing xAI over the pollution.
+When it comes to water used per query, OpenAI shares:
+Median: 0.002 milliliters, a drop about the size of a sesame seed.
+Average: 0.97 milliliters, about a fifth of a teaspoon.
+90th percentile: 1.0 milliliter, also about a fifth of a teaspoon.
+Water consumed to generate electricity [for data centers in the US]:
+Median: 0.91 milliliters, about a fifth of a teaspoon.
+Average: 11 milliliters, a little over two teaspoons.
+90th percentile: 11 milliliters, a little over two teaspoons.
+It’s notable that OpenAI includes water used to generate electricity for data centers. Other companies omit those figures in their own reports even though a majority of the water a data center uses often stems from its electricity consumption .
+Related
+OpenAI slapped with a human rights complaint over its climate pollution
+But water issues in particular are hyperlocal. Knowing how much water a company uses overall isn’t as useful if we don’t know where that water is being pulled from — is it a place where resources are abundant or where drought makes every drop of water precious?
+A majority of new data centers are being built in rural areas, which can pose specific challenges for small community water systems with low budgets. Just as there are swings in how much electricity an AI training facility uses, data center water demand can also spike suddenly. These facilities typically need more water for cooling when temperatures rise, which can place more pressure on water utilities that might already be struggling to provide enough water to the rest of the community. If tech companies don’t step up to help pay for the additional electricity and water infrastructure they need, they could wind up shifting costs to residents.
+In its blog post, OpenAI says that it lacks community-level data to date because it rents compute capacity rather than building its own data centers. For new data centers it designs, the company says, “our approach to water reflects local conditions.” OpenAI has also pledged to share information about its water and electricity use at future data centers it owns and operates. The company says it already pays for “grid upgrades and electrical service our projects need” to avoid passing infrastructure costs onto other folks.
+OpenAI’s recent disclosures come on the heels of a human rights complaint that an international group filed against the company with the United Nations last week over its climate impact. That complaint won’t drag the company into court, but advocacy groups are hoping that the UN might prod the company to disclose more data on its pollution or provide legal clarification on what responsibility AI companies have to limit any harm their environmental impact poses to people.
+“We have a responsibility to reduce our environmental impact and protect the resources communities depend on,” McLear tells The Verge .
+Follow topics and authors from this story to see more like this in your personalized homepage feed and to receive email updates. Justine Calma
+Justine Calma
+Senior Science Reporter
+Posts from this author will be added to your daily email digest and your homepage feed.
+Follow See All by Justine Calma
+AI AI
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All AI
+Analysis Analysis
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Analysis
+Energy Energy
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Energy
+Environment Environment
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Environment
+OpenAI OpenAI
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All OpenAI
+Report Report
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Report
+Science Science
+Posts from this topic will be added to your daily email digest and your homepage feed.
+Follow See All Science
+More in: All the latest updates on AI data centers
+Meta’s massive AI data center is putting Congress’ new permitting law to the test
+Justine Calma Dec 18
+A SpaceX data center created so much pollution scientists spotted it from space.
+Justine Calma Dec 16
+SpaceX’s $50 billion data center advances in Arizona.
+Emma Roth Dec 10
+Most Popular
+Most Popular
+People are going viral turning GPT-6.3 Astra into a surveillance machine
+The Snap Specs are a disaster
+TP-Link changed its name to Arqorem in the US
+Rivian thinks it can shrink Tesla’s self-driving lead — here’s how
+ChatGPT’s Skydive voice control is now on Windows
+The Verge Daily
+A free daily digest of the news that matters most.
+Email (required)
+Sign Up
+By providing your information, you agree to our Terms of Use and our Privacy Policy . We use vendors that may also process your information to help provide our services. This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+Advertiser Content From
+This is the title for the native ad
+More in Report
+Rivian thinks it can shrink Tesla’s self-driving lead — here’s how
+Congress found a guy they’re madder at than Jensen Huang
+GTA VI has made me obsessed with virtual photography
+Who’s responsible for what an AI agent does with your money? No one’s sure
+Your Govee smart Christmas lights could have given a hacker your home address
+OpenAI thinks AI agents need to get simpler
+Rivian thinks it can shrink Tesla’s self-driving lead — here’s how
+Andrew J. Hawkins Dec 18
+Congress found a guy they’re madder at than Jensen Huang
+Lauren Feiner Dec 17
+GTA VI has made me obsessed with virtual photography
+Tauriq Moosa Dec 17
+Who’s responsible for what an AI agent does with your money? No one’s sure
+Mia Sato Dec 17
+Your Govee smart Christmas lights could have given a hacker your home address
+Sean Hollister Dec 17
+OpenAI thinks AI agents need to get simpler
+Hayden Field Dec 16
+Advertiser Content From
+This is the title for the native ad
+Top Stories
+1:00 PM UTC
+Our favorite Installer things of 2026
+Dec 18
+The Snap Specs are a disaster
+Two hours ago
+The year AI got better, and the backlash got worse ﻿
+2:00 PM UTC
+Of course AI can’t make GTA VI
+Dec 17
+People are going viral turning GPT-6.3 Astra into a surveillance machine
+Contact
+Tip Us
+Community Guidelines
+Archives
+About
+Ethics Statement
+How We Rate and Review Products
+Cookie Settings
+Terms of Use
+Privacy Policy
+Your California Privacy Rights
+Your Privacy Choices
+Cookie Notice
+AdChoices
+Licensing FAQ
+Accessibility
+Platform Status
+Penske Media Corporation The Verge is a part of PMX Global, LLC, a subsidiary of Penske Media Corporation.
+© 2026 VM Publishing, LLC. All rights reserved.
+Our Sites
+The American Pavilion
+ARTnews
+Art in America
+Artforum
+Art Week NYC
+Beauty Inc
+Billboard
+Deadline
+Dick Clark Productions
+The Dodo
+Eater
+Flow Space
+FN
+Gold Derby
+Golden Globes
+The Hollywood Reporter
+IndieWire
+Life is Beautiful
+Popsugar
+Punch
+SJ Denim
+Robb Report
+Rolling Stone
+SB Nation
+SHE Media
+She Knows
+Sourcing Journal
+Soaps
+Sportico
+StyleCaster
+SXSW
+Thrillist
+Variety
+The Verge
+Vibe
+WWD
+Notifications Drawer
+Sign in to see your notifications or create an account to join the conversation.
+Sign in

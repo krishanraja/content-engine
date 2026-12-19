@@ -1,0 +1,22 @@
+{
+ "week_start": "2026-12-28",
+ "series": "under_the_hood",
+ "options": [
+  {
+   "id": "e7d207b8-fa33-45a9-925a-6315fe0a178b",
+   "rank": 1,
+   "pitch": "How do you put a price on an AI that works your computer for you, and what are you really buying? OpenAI's Skydive, out since 14 December, sees your screen and clicks through your apps, and OpenAI prices it in hours a week: about 5 on Pro 100, 10 on Pro 200 and 25 on Pro 500. For any business thinking of it for admin, the tip is to budget it like a temp's hours, and the mistake to avoid is the fast setting, which uses them up first.",
+   "why_now": "OpenAI launched Skydive on 14 December 2026 and added Windows on 18 December.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "283dcecc-54b1-4ab6-99df-564b12a37345",
+   "rank": 2,
+   "pitch": "Wildcard: How could a piece of software earn a real college degree, and what was it actually doing all along? Riley Walz wrote in The New York Times on 14 December that an AI agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, and that he read its answers aloud in the oral exams. For any business that hires on qualifications, it shows how much of a certificate can now be done by software.",
+   "why_now": "Walz's essay ran in The New York Times on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}
