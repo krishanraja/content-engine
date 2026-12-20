@@ -1,0 +1,111 @@
+Cloudflare signs $8.6B deal to supply CPUs to an unnamed AI company
+ Skip to content
+ Toggle Navigation
+ News
+ Events
+ TNW Conference
+ All Events
+ Newsletters
+ Advertise with us
+Jobs
+Contact
+ News
+ News
+ News
+ News
+ Latest
+ Deep tech
+ Sustainability
+ Ecosystems
+ Data and security
+ Fintech and ecommerce
+ Future of work
+ More
+ Startups and technology
+ Investors and funding
+ Government and policy
+ Corporates and innovation
+ Business
+Cloudflare signs $8.6B deal to supply CPUs to an unnamed AI company
+The seven-year contract is Cloudflare’s first to dedicate hardware to one customer, and it is built for AI agents.
+December 14, 2026 - 10:34 pm GMT
+ Add as a preferred source
+ Read more TNW news
+A Cloudflare sign at GITEX Global in Dubai, 9 December 2026
+ Credit: Cristian Dina / TNW
+Cloudflare has signed a seven-year agreement worth more than $8.6B with a leading US-based AI company it did not name.
+The deal pairs a $7.9B contract for CPU compute infrastructure with a commitment of more than $750M in cloud services. For a company best known for protecting and speeding up websites, it dwarfs every AI contract disclosed before.
+The agreement is the first in which the company dedicates hardware capacity to a single customer, and it averages more than $1.2B a year, roughly 40% of the revenue Cloudflare expects for all of 2026.
+Its securities filing carries the matching caution, warning that a significant portion of future revenue will depend on this one customer, and notes the $7.9B figure is subject to adjustments, late-delivery discounts, and service credits.
+The deal is also notable for what it does not buy, because the money goes to CPUs, the general-purpose processors in ordinary servers, rather than the GPU clusters that dominate AI infrastructure spending.
+Cloudflare’s reasoning is that AI agents run on exactly this kind of high-volume, general-purpose compute, and the company estimates agents will outnumber humans online by 1,000 to one within five years.
+Delivery moves quickly, with about 45% of the capacity due to be deployed by the end of June 2027 and the rest by the end of that year. Cloudflare expects around $2.3B in additional capital spending to build it, funded from its $5.1B in cash and securities.
+Alongside the deal, Cloudflare raised its full-year revenue forecast to between $2.993B and $2.994B, up from the $2.963B to $2.964B it guided in November. The company says the new agreement itself adds little revenue this year, with the ramp coming through 2027.
+CFO Thomas Seifert said the deal’s structure supports strong unit economics and helps the company’s long-term operating targets. Shares rose in after-hours trading.
+The contract caps an extraordinary Monday for AI money, which also saw Rogo raise $400M for its AI finance analyst, while financing moves at AI infrastructure firms like Nscale keep drawing scrutiny.
+ Story by
+ Darius Popa
+ Technology enthusiast and intern at The Next Web, contributing to research-backed content and investigating new technologies and global even (show all)
+ Technology enthusiast and intern at The Next Web, contributing to research-backed content and investigating new technologies and global events. Interested in business and how the narrative and perception of technology is shaped.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+ Email address
+ Subscribe
+ Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our Privacy Statement.
+Published 
+December 14, 2026 - 10:34 pm UTC
+ Back to top
+Get more TNW on Google
+ Add as a preferred source
+ Read more TNW news
+ Follow on Google
+ @thenextweb
+ Story by
+ Darius Popa
+Popular articles
+ 1
+Mark Zuckerberg is worth $243bn, $12.5bn more than Larry Page, says Forbes
+ 2
+Boston Dynamics CEO Rohit Prasad tells Bloomberg he is speeding up Atlas
+ 3
+Salesforce says AI got its sellers ready for 11 new products in 36 hours
+ 4
+Glean’s AI assistant can now run recurring work without being asked
+ 5
+Elon Musk denies report that SpaceX is developing an AI chip with Broadcom
+ Get the TNW newsletter
+ ✕ Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+ Email address
+ Subscribe
+ Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our Privacy Statement.
+Related Articles
+ meta
+ Mark Zuckerberg is worth $243bn, $12.5bn more than Larry Page, says Forbes
+ robots
+ Boston Dynamics CEO Rohit Prasad tells Bloomberg he is speeding up Atlas
+ anthropic
+ Salesforce says AI got its sellers ready for 11 new products in 36 hours
+ apps
+ Glean’s AI assistant can now run recurring work without being asked
+ spacex
+ Elon Musk denies report that SpaceX is developing an AI chip with Broadcom
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+Advertise with us
+About TNW
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+Do Not Sell or Share My Personal Information
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

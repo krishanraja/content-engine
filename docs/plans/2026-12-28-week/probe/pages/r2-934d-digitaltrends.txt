@@ -1,0 +1,241 @@
+Google just gave the Gemini app a voice upgrade to make conversations feel more human - Digital Trends
+
+ Skip to main content
+
+Trending:
+Grand Theft Auto VI
+Six New iPhones For 2027
+Best Mac Utilities
+Best Handheld PCs
+How to Use AI Browsers
+iPhone 17 Alternatives
+Favorite Gemini Prompts
+GPT-5 Explained
+Next Apple TV
+PlayStation 6
+iPhone: What To Know 
+One UI 8
+iPad: What To Know 
+Upcoming Games
+Google Pixel Leaks
+Galaxy Watch 8 Series
+Best Flagship Phone Battery?
+Xbox VR Headset?
+5 Things the iPhone 17 Needs
+Every iPhone Release 
+
+ Google 
+
+Earlier this week, Google turned Gemini into a full-fledged AI agent, allowing users to hand off multiple tasks over a voice conversation and keep talking while the AI gets to work. The voice experience is already getting an upgrade, courtesy of a new model called Gemini Live 1, which is now available in the Gemini app on mobile.
+
+Google has also introduced another model called Gemini Live Duplex 1. Both build upon the foundation of Gemini 4 Live, which was introduced just two weeks ago.
+
+Talking to Gemini should feel more natural
+
+Aside from improvements to the expressive qualities of the AI’s voice, Google says Gemini Live 1 does a better job of keeping the conversation going while it’s reasoning or working on tasks in the background. There are improvements to its task completion capabilities across languages, too.
+
+Meet Gemini Live Duplex 1, our first full-duplex model that can see, listen, and talk at the same time.
+
+It launches alongside Gemini Live 1, our upgraded real-time voice model across 70+ languages, taking #1 and #3 on @ArtificialAnlys‘s Speech-to-Speech Index 🧵 pic.twitter.com/CKLoYMjPmp— Google (@Google) December 16, 2026
+
+Google’s new Duplex model takes things a step further. Say, you’re sketching something on a piece of paper while talking to Gemini. The AI can keep an eye on the sketch as it takes shape, even while it’s talking to you, and jump in if it spots a mistake.
+
+Recommended Videos
+
+It can also tell when you’re merely acknowledging something it said, so a quick “yeah” doesn’t necessarily bring its response to an abrupt halt.
+
+Some more major upgrades with two new live models out today: Gemini Live Duplex 1 and Gemini Live 1.
+
+These models are advancing both the frontier of natural, real-time conversation and the production voice agents developers build at scale. Together they take #1 and #3 on the… pic.twitter.com/jxRd80Y6h0— Sundar Pichai (@sundarpichai) December 16, 2026
+
+How does it stack up against the competition?
+
+OpenAI’s GPT-Live model already supports simultaneous listening and speaking. However, ChatGPT still switches to its older Advanced Voice technology for live video and screen-sharing sessions. Meta’s Muse, meanwhile, has been offering real-time voice conversations since November, alongside interactive avatars that react to what users are saying. The AI agent is now making its way to Meta’s smart glasses, too.
+
+As far as Google’s new Duplex model goes, it’s currently available to try in Google AI Studio and through the Live Interactions API. Google hasn’t said when it will bring the model to the Gemini app.
+
+Related Coverage
+
+ChatGPT gets a huge GPT 6.3 Astra upgrade that lets it understand audio, video, and work autonomously for a day
+
+ChatGPT Dots could soon make the phone calls you keep putting off
+
+Gemini 4 Live is learning to describe the world to blind users before they ask
+
+ChatGPT now supports live dictation, and the 10-minute recording limit is gone as well
+
+Meta’s Muse can now make your phone calls, but it won’t do it for free
+
+Apple’s iOS 27.3 update gives Siri more powers and your Health app a makeover
+
+ Sudhanshu Kumar Mangalam 
+
+ Contributor 
+
+ linkedin 
+
+ twitter 
+
+ Email 
+
+ Sudhanshu Kumar Manglam is a tech journalist at Digital Trends, where he covers consumer technology, science, and games. 
+
+ Topics 
+
+ Phones 
+
+ Artificial Intelligence 
+
+ Google 
+
+ Google Gemini 
+
+ Tech News 
+
+ Computing
+
+ Drive Fast & Take Chances: The HP OmniBook Ultra 14 (Snapdragon X2 Elite) review 
+
+ This book cooks… in AI. And a bunch of other places. It's a rewarding ultrabook with a fittingly high asking price. 
+
+see at HP 
+
+Quick Summary 
+
+ Read more 
+
+ Computing
+
+ Meta’s Muse will soon share what it knows about you with Facebook and Instagram 
+
+ New users get the ad-sharing switch turned on before they even ask 
+
+If you tell Meta's Muse what you plan to buy or try next, that could influence the kind of ads you see on Facebook or Instagram. Meta is now rolling out Interests, a new optional connector that allows Muse to share a summary of your likes, shopping interests and shopping taste with its other apps. New Muse users who already have a Facebook or Instagram profile linked to their Meta account will see the feature switched on by default, which means many users will end up sharing their interests without even choosing to.
+
+Meta will roll out Interests over the coming days in various regions, but it won't use it for tailored ads before March 31, 2027. This suggests that from now until March, Muse may build a summary of your likes and shopping trends and eventually use it for ads from April onward. Though Meta hasn't said so directly, this is a shift from Muse's September launch, when it said your conversations would stay out of Meta's ad systems. 
+
+ Read more 
+
+ Cars
+
+ Grok Bot just landed on CarPlay to handle your work chores from the dashboard 
+
+ The hands-free update follows its Apple Watch debut just a week ago 
+
+Trying to check your emails and handle work chores while stuck in traffic is a recipe for distraction. The Grok Bot AI agent has finally landed on Apple CarPlay, which now lets you call your bot from your vehicle's built-in display and assign it a task like pushing back a meeting. Since compatible CarPlay voice AI apps can also show up on Apple's HomeView, the update could bring your bot to the smart home display.
+
+Last week, a dedicated Grok Bot app was introduced for Apple Watch, and now, on December 18, it has also landed on Apple CarPlay. It should be noted that the Grok chatbot landed on CarPlay back in May with its Voice Mode, but Grok Bot, which is an always-on AI agent, has just arrived. With both apps installed, users will find two Grok apps on their dashboard. 
+
+ Read more 
+
+Sponsored
+
+ T-Mobile Is Offering a Massive Discount on New Samsung Galaxy Watches for Android Users 
+
+In partnership with T-Mobile
+
+Sponsored
+
+ Don’t Pay Full Price for an Apple Watch: Save Up to $400 at T-Mobile 
+
+In partnership with T-Mobile
+
+Sponsored
+
+ T-Mobile 5G Home Internet now offers up to $200 back 
+
+In partnership with T-Mobile
+
+Sponsored
+
+ 7 VEVOR upgrades for winter projects around your home 
+
+In partnership with VEVOR
+
+Sponsored
+
+ TCL is taking up to $500 off its QD-Mini LED gaming monitors this holiday season 
+
+In partnership with TCL
+
+Sponsored
+
+ AI could help scientists design drugs for proteins they can’t pin down 
+
+In partnership with Ainnocence
+
+Sponsored
+
+ ASUS AEMP Mix Tuning takes the complexity out of mixing DDR5 memory 
+
+In partnership with ASUS
+
+Sponsored
+
+ TCL CSOT takes display innovation to the next level with IJP OLED and APEX 
+
+In partnership with TCL CSOT
+
+Sponsored
+
+ Snooping Around INIU’s Virtual Christmas Tree Can Pay Off This Season 
+
+In partnership with INIU
+
+Sponsored
+
+ Stay Off the Wall Charger and In the Moment With INIU’s “Gifts Under the Tree” Christmas Deals 
+
+In partnership with INIU
+
+Sponsored
+
+ INIU’s Black Friday sale brings discounts on compact and fast-charging power banks 
+
+In partnership with INIU
+
+Sponsored
+
+ COSLUS E40 water flosser makes dental care easier 
+
+In partnership with COSLUS
+
+From Our Partners
+
+Sponsored
+
+ T-Mobile Is Offering a Massive Discount on New Samsung Galaxy Watches for Android Users 
+
+In partnership with T-Mobile
+
+Sponsored
+
+ 7 VEVOR upgrades for winter projects around your home 
+
+In partnership with VEVOR
+
+Sponsored
+
+ TCL is taking up to $500 off its QD-Mini LED gaming monitors this holiday season 
+
+In partnership with TCL
+
+More AI News
+
+ AI can create a song in seconds, but it’s abysmal at actually listening to music 
+
+ Grok Bot just landed on CarPlay to handle your work chores from the dashboard 
+
+ ChatGPT Skydive lands on Windows, and ChatGPT Plus users also get a brief taste for free 
+
+ Google just let schools avoid AI in Search. EFF’s free extension lets you do the same on mobile and desktop 
+
+ OpenAI’s smart speaker launch delays are already causing more drama 
+
+ Upgrade your inbox: sign-up for our newsletters
+
+ Subscribe 
+
+ Check your inbox! 
+
+ Privacy Policy

@@ -1,0 +1,66 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why could six AI agents design an eight-storey office's building services in about four and a half hours?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did the work take hours rather than the weeks such coordination usually takes?",
+     "answer": "The work was split. Five agents each designed one system (air, heating and cooling, plumbing, sprinklers, power) at the same time, instead of one after another, and a sixth agent did nothing but check their work. The agents ran for about four and a half hours in total.",
+     "evidence": [
+       {"url": "https://www.whatpeoplemade.com/i/six-agents-designed-a-full-mep-plan-for-an-8-story-offic-208514.html", "domain": "whatpeoplemade.com", "date": "2026-12-05", "quote": "5 agents designed the systems at the same time. The 6th one only checked their work."},
+       {"url": "https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/", "domain": "linkedin.com", "date": "2026-12-07", "quote": "In this experiment, five AI agents worked simultaneously to design the mechanical, electrical, plumbing and fire protection systems of an eight-story commercial building."},
+       {"url": "https://robfleuren.nl/robotics/posts/six-ai-agents-design-an-office-s-building-systems-in-4-5-hours.html", "domain": "robfleuren.nl", "date": "2026-12-09", "quote": "Five agents, all running on Anthropic's Claude Opus 5.5, each designed their own system at the same time."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "No source gives a like-for-like human time for this building. The 'weeks' comparison is the reporter's and commenters' framing: robfleuren.nl says coordination 'today often takes weeks of puzzling, could soon take hours', with no measured baseline. Searched the four saved pages."},
+     "mechanism_type": "workflow: parallel specialist agents plus one reviewer",
+     "stop": null},
+    {"n": 2,
+     "question": "Why was a separate checking agent needed?",
+     "answer": "Because every system has to fit into the same ceiling space, so systems designed separately collide. In the first round the checker found 345 problems, such as sprinkler pipes running through air ducts and cable trays over air vents. Its findings went back to the design agents to fix.",
+     "evidence": [
+       {"url": "https://www.whatpeoplemade.com/i/six-agents-designed-a-full-mep-plan-for-an-8-story-offic-208514.html", "domain": "whatpeoplemade.com", "date": "2026-12-05", "quote": "In the first round alone it found 345 problems, like sprinkler pipes running straight through ducts and cable trays sitting on top of air vents."},
+       {"url": "https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/", "domain": "linkedin.com", "date": "2026-12-07", "quote": "A sixth agent acted as an independent reviewer, identifying conflicts and feeding corrections back to the design agents."},
+       {"url": "https://robfleuren.nl/robotics/posts/six-ai-agents-design-an-office-s-building-systems-in-4-5-hours.html", "domain": "robfleuren.nl", "date": "2026-12-09", "quote": "It is exactly the kind of work where construction projects often go wrong, because all those systems have to fit into the same cramped ceiling space."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "A commenter on the LinkedIn post says clashes remain: 'I saw clashes with column 🙂 For a simple project, this might work.This is just for the presentation.' No source shows the clash report itself."},
+     "mechanism_type": "the model: a reviewer agent feeding clash findings back to design agents",
+     "stop": null},
+    {"n": 3,
+     "question": "Why was the design called finished?",
+     "answer": "Finished meant the checker's own list was cleared: after six rounds of checking and fixing, all 371 problems it had identified were resolved. The yardstick was the reviewing agent's findings, not a sign-off from an engineer.",
+     "evidence": [
+       {"url": "https://www.whatpeoplemade.com/i/six-agents-designed-a-full-mep-plan-for-an-8-story-offic-208514.html", "domain": "whatpeoplemade.com", "date": "2026-12-05", "quote": "Check, fix, check again, 6 rounds in total, until all 371 problems were gone."},
+       {"url": "https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/", "domain": "linkedin.com", "date": "2026-12-07", "quote": "Across six iterations, all 371 identified issues were resolved by the agents."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Commenters on the LinkedIn post question whether clearing the list means the design is right: 'There is no closed-loop process. How can I check if everything has been calculated correctly?' and 'Did the reviewer agent check those too, or only geometric clashes?' No reply in the saved page answers them."},
+     "mechanism_type": "the rule: done is defined by the reviewer agent's issue list reaching zero",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is the result not yet a building design anyone could build from?",
+     "answer": "Because it is a 3D visualisation built from the agents' data, with US building, electrical and sprinkler codes used as references. A real design still has to be calculated and approved by licensed engineers, and no source says an engineer has checked this one.",
+     "evidence": [
+       {"url": "https://www.whatpeoplemade.com/i/six-agents-designed-a-full-mep-plan-for-an-8-story-offic-208514.html", "domain": "whatpeoplemade.com", "date": "2026-12-05", "quote": "It's a visualization built on data from the AI agents' runs, following the 2021 IBC, 2023 NEC and NFPA 13."},
+       {"url": "https://robfleuren.nl/robotics/posts/six-ai-agents-design-an-office-s-building-systems-in-4-5-hours.html", "domain": "robfleuren.nl", "date": "2026-12-09", "quote": "One caveat: this is an experiment and a 3D visualization based on the agents' data. A real building design still has to be calculated and approved by licensed engineers."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The LinkedIn post calls it 'The resulting engineering model', which reads as more than a picture. It does not say an engineer checked it."},
+     "mechanism_type": "the rule: licensed engineer approval before a design is buildable",
+     "stop": null},
+    {"n": 5,
+     "question": "Why would the agents' design pass or fail a licensed engineer's check?",
+     "answer": "Nothing read answers this. No source shows the load, flow or pressure calculations, the checker's method beyond geometry, or any engineer's review. Who made it is also unclear: the X post is by Solvaix, while the LinkedIn post presents it as a Moving Atoms experiment.",
+     "evidence": [
+       {"url": "https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/", "domain": "linkedin.com", "date": "2026-12-07", "quote": "Was it also checked by human engineer if it is correct, up to the code ect.? If yes, than it is truly amazing"}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; searched the four saved pages (robfleuren.nl, lifeboat.com, whatpeoplemade.com, linkedin.com). The pasqualepillitteri.it article and the X post itself would not load."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The speed is real as reported and comes from splitting the work: five agents designing at once and a sixth checking for collisions, six rounds, 371 problems cleared. But 'finished' was judged by the agents' own checker, and the output is a visualisation that no source says a licensed engineer has checked. Two futures follow from different assumptions. If the checker's clean list holds up under an engineer's calculations, coordination that takes weeks becomes hours and engineers become reviewers. If it only catches geometric clashes, the hours saved are on drawing, and the slow, costly part stays human. The signal that separates them is a published engineer's review or a permitted building designed this way.",
+    "open_question": "When the agents' own checker says zero problems, what would an engineer of record find?"
+  }
+}

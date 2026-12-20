@@ -1,0 +1,783 @@
+Introducing Chronos-3: Steering forecasts with natural language - Amazon Science
+
+ Research
+
+ Research
+
+ Research areas
+
+Automated reasoning
+
+Cloud and systems
+
+Computer vision
+
+Conversational AI
+
+Economics
+
+Information and knowledge management
+
+Machine learning
+
+Operations research and optimization
+
+Quantum technologies
+
+Robotics
+
+Search and information retrieval
+
+Security, privacy, and abuse prevention
+
+Sustainability
+
+ Our scientific contributions
+
+ Publications
+
+Research from our scientists and collaborators.
+
+ Conferences
+
+Our experts present and discuss cutting-edge research at scientific meetings globally.
+
+ Research areas
+
+Automated reasoning
+
+Cloud and systems
+
+Computer vision
+
+Conversational AI
+
+Economics
+
+Information and knowledge management
+
+Machine learning
+
+Operations research and optimization
+
+Quantum technologies
+
+Robotics
+
+Search and information retrieval
+
+Security, privacy, and abuse prevention
+
+Sustainability
+
+ Our scientific contributions
+
+ Publications
+
+Research from our scientists and collaborators.
+
+ Conferences
+
+Our experts present and discuss cutting-edge research at scientific meetings globally.
+
+ News & blog
+
+ News & blog
+
+ The latest from Amazon researchers
+
+ Amazon Science Blog
+
+Technical deep-dives and perspectives from our scientists.
+
+ News
+
+Research milestones and recent achievements.
+
+ The latest from Amazon researchers
+
+ Amazon Science Blog
+
+Technical deep-dives and perspectives from our scientists.
+
+ News
+
+Research milestones and recent achievements.
+
+ Collaborations
+
+ Collaborations
+
+ Amazon Research Awards
+
+Overview
+
+Call for proposals
+
+Latest news
+
+Research stories
+
+Recipients
+
+ Amazon Nova AI Challenge
+
+Overview
+
+Rules
+
+FAQs
+
+Teams
+
+ Research collaborations
+
+Overview
+
+Carnegie Mellon University
+
+Columbia University
+
+IIT Bombay
+
+Johns Hopkins University
+
+MIT
+
+University of California, Los Angeles
+
+University of Illinois Urbana-Champaign
+
+University of Texas at Austin
+
+Virginia Tech
+
+University of Washington
+
+Georgia Tech
+
+Stanford University 
+
+ Amazon Research Awards
+
+Overview
+
+Call for proposals
+
+Latest news
+
+Research stories
+
+Recipients
+
+ Amazon Nova AI Challenge
+
+Overview
+
+Rules
+
+FAQs
+
+Teams
+
+ Research collaborations
+
+Overview
+
+Carnegie Mellon University
+
+Columbia University
+
+IIT Bombay
+
+Johns Hopkins University
+
+MIT
+
+University of California, Los Angeles
+
+University of Illinois Urbana-Champaign
+
+University of Texas at Austin
+
+Virginia Tech
+
+University of Washington
+
+Georgia Tech
+
+Stanford University 
+
+ Resources
+
+ Resources
+
+Code and datasets
+
+ Amazon Nova
+
+Try Amazon’s frontier foundation models.
+
+Code and datasets
+
+ Amazon Nova
+
+Try Amazon’s frontier foundation models.
+
+ Careers
+
+ Careers
+
+ Careers
+
+Explore our open roles.
+
+ Amazon Scholars
+
+Faculty research opportunities on industry-scale technical challenges.
+
+ Postdoctoral Science Program
+
+Early-career research opportunities alongside experienced industry scientists.
+
+ Careers
+
+Explore our open roles.
+
+ Amazon Scholars
+
+Faculty research opportunities on industry-scale technical challenges.
+
+ Postdoctoral Science Program
+
+Early-career research opportunities alongside experienced industry scientists.
+
+Social
+
+ bluesky
+
+ threads
+
+ twitter
+
+ instagram
+
+ youtube
+
+ facebook
+
+ linkedin
+
+ github
+
+ rss
+
+ Menu
+
+ Research
+
+ Research areas
+
+Automated reasoning
+
+Cloud and systems
+
+Computer vision
+
+Conversational AI
+
+Economics
+
+Information and knowledge management
+
+Machine learning
+
+Operations research and optimization
+
+Quantum technologies
+
+Robotics
+
+Search and information retrieval
+
+Security, privacy, and abuse prevention
+
+Sustainability
+
+ Our scientific contributions
+
+ Publications
+
+Research from our scientists and collaborators.
+
+ Conferences
+
+Our experts present and discuss cutting-edge research at scientific meetings globally.
+
+ Research areas
+
+Automated reasoning
+
+Cloud and systems
+
+Computer vision
+
+Conversational AI
+
+Economics
+
+Information and knowledge management
+
+Machine learning
+
+Operations research and optimization
+
+Quantum technologies
+
+Robotics
+
+Search and information retrieval
+
+Security, privacy, and abuse prevention
+
+Sustainability
+
+ Our scientific contributions
+
+ Publications
+
+Research from our scientists and collaborators.
+
+ Conferences
+
+Our experts present and discuss cutting-edge research at scientific meetings globally.
+
+ News & blog
+
+ The latest from Amazon researchers
+
+ Amazon Science Blog
+
+Technical deep-dives and perspectives from our scientists.
+
+ News
+
+Research milestones and recent achievements.
+
+ The latest from Amazon researchers
+
+ Amazon Science Blog
+
+Technical deep-dives and perspectives from our scientists.
+
+ News
+
+Research milestones and recent achievements.
+
+ Collaborations
+
+ Amazon Research Awards
+
+Overview
+
+Call for proposals
+
+Latest news
+
+Research stories
+
+Recipients
+
+ Amazon Nova AI Challenge
+
+Overview
+
+Rules
+
+FAQs
+
+Teams
+
+ Research collaborations
+
+Overview
+
+Carnegie Mellon University
+
+Columbia University
+
+IIT Bombay
+
+Johns Hopkins University
+
+MIT
+
+University of California, Los Angeles
+
+University of Illinois Urbana-Champaign
+
+University of Texas at Austin
+
+Virginia Tech
+
+University of Washington
+
+Georgia Tech
+
+Stanford University 
+
+ Amazon Research Awards
+
+Overview
+
+Call for proposals
+
+Latest news
+
+Research stories
+
+Recipients
+
+ Amazon Nova AI Challenge
+
+Overview
+
+Rules
+
+FAQs
+
+Teams
+
+ Research collaborations
+
+Overview
+
+Carnegie Mellon University
+
+Columbia University
+
+IIT Bombay
+
+Johns Hopkins University
+
+MIT
+
+University of California, Los Angeles
+
+University of Illinois Urbana-Champaign
+
+University of Texas at Austin
+
+Virginia Tech
+
+University of Washington
+
+Georgia Tech
+
+Stanford University 
+
+ Resources
+
+Code and datasets
+
+ Amazon Nova
+
+Try Amazon’s frontier foundation models.
+
+Code and datasets
+
+ Amazon Nova
+
+Try Amazon’s frontier foundation models.
+
+ Careers
+
+ Careers
+
+Explore our open roles.
+
+ Amazon Scholars
+
+Faculty research opportunities on industry-scale technical challenges.
+
+ Postdoctoral Science Program
+
+Early-career research opportunities alongside experienced industry scientists.
+
+ Careers
+
+Explore our open roles.
+
+ Amazon Scholars
+
+Faculty research opportunities on industry-scale technical challenges.
+
+ Postdoctoral Science Program
+
+Early-career research opportunities alongside experienced industry scientists.
+
+ Search
+
+ Submit Search
+
+ Machine learning
+
+ Introducing Chronos-3: Steering forecasts with natural language
+
+Forecast steering lets time series foundation models use textual context that numerical covariates alone can’t capture.
+
+ By the Chronos team
+
+ December 4, 2026
+
+5 min read
+
+ Share
+
+ Share
+
+ Copy link
+
+ Email
+
+ X
+
+ LinkedIn
+
+ Facebook
+
+ Line
+
+ Reddit
+
+ QZone
+
+ Sina Weibo
+
+ WeChat
+
+ WhatsApp
+
+ 分享到微信
+
+ x
+
+ Key takeaways
+
+Chronos-3 is the latest version of Amazon's time-series foundation model, which uses natural-language context to improve forecasts — for example, accounting for an Easter holiday's impact on electricity demand.
+Chronos-3 uses a text encoder to incorporate context into forecasts, with an LLM translating domain-specific information into a restricted vocabulary. On the fev-text benchmark, text context reduces forecast error by ~30% on average.
+Chronos-3 (Large) ranks first on fev-bench, GIFT-Eval, and TIME, while Chronos-3 (Base) outperforms Chronos-2 on 90% of benchmark tasks. A new aggregation layer forecasts totals, maximums, or minimums across any number of time steps.
+
+Was this answer helpful?
+
+Time series foundation models (TSFMs) are changing how forecasting is done, allowing users to generate accurate predictions without task-specific training. In the last two years, TSFMs have exploded in popularity and demand, as the download numbers show: since their initial release, the models in Amazon’s Chronos family have been downloaded more than 1.3 billion times from Hugging Face.
+
+Chronos-3 results on the fev-bench, GIFT-Eval, and TIME time series benchmarks. The average skill score is computed with respect to the quantile loss, which evaluates probabilistic-forecasting performance. Higher values are better. Chronos-3 (Base) and Chronos-3 (Large) outperform all other models shown on all three benchmarks, and even the smallest Chronos-3 model outperforms Chronos-2.
+
+One year ago, Chronos-2 introduced zero-shot multivariate forecasting and use of covariates. This allowed users to predict coevolving time series (multivariate forecasting) and use additional numerical data to forecast time series that depend on external factors (covariate-informed forecasting). Since the release of Chronos-2, there has been impressive progress on time series forecasting benchmarks, with several new TSFMs being released in the last month.
+Today, we release Chronos-3, a state-of-the-art time series foundation model that can be steered with natural language. Chronos-3 (Large) ranks first on three comprehensive time series forecasting benchmarks — fev-bench, GIFT-Eval, and TIME — outperforming the other forecasting models we evaluated. On these benchmarks, Chronos-3 (Base) is more accurate than Chronos-2 on 90% of tasks, making it a substantial upgrade for existing Chronos-2 users. Chronos-3 comes in five model sizes (Tiny, Mini, Small, Base, and Large), and even the smallest model, Chronos-3 (Tiny), outperforms Chronos-2.
+Beyond benchmark accuracy, Chronos-3 addresses a more fundamental limitation of today’s forecasting models. Much useful context isn’t naturally available as numerical time series. Users often have to engineer such context into covariates manually, and some of it exists only as text — for example, holidays, policy changes, event announcements, vendor communications, and deployment notes.
+
+Applications
+
+Consider holidays: instead of building a holiday covariate, users can simply tell Chronos-3 that next Monday is Easter Monday and that demand fell so much on the last two Easter Mondays. In a grid-load-forecasting example, that note is enough for Chronos-3 to forecast the holiday dip in electricity load.
+
+Hourly electricity load in Austria (ENTSO-E), from a public dataset, in the days before Easter Monday, April 22, 2019. Without text, Chronos-3 forecast an ordinary Monday (gray). Given a note that Monday is Easter Monday and information on how far load fell on the last two Easter Mondays, it forecast the holiday dip (purple) and cut its forecast error by 53%.
+
+Some context cannot easily be turned into a covariate. Consider a retail scenario: a new store has only a month of sales from its soft opening, with shortened hours and a limited range of products. A note from operations that full trading starts on Saturday, together with information about expected sales patterns once the store is fully open, is enough for Chronos-3 to work with: it adjusts the forecast, even though nothing in the store’s sales history shows the change yet.
+
+Daily checkouts at a new supermarket in a simulated soft opening, built on public retail data. Without text, Chronos-3 expected trends during the soft opening (gray) to continue. Given a note from operations that full trading starts on Saturday, together with information about expected sales patterns once the store is fully open, it adjusted the forecast (purple) and cut its forecast error by 79%.
+
+Text can also describe how multiple time series relate to each other. Consider a multivariate cloud-operations scenario where a team deploys a new model. So far, the new model has run only in shadow mode, receiving copies of about 5% of requests sent to the old model. A deployment note says that production traffic will move to the new model over the next 24 hours. With this note, Chronos-3 forecast demand on the old deployment’s CPU draining to zero while the new model’s demand ramps up, a handover that neither model’s traffic history yet reflects.
+
+Demand on the CPUs of an old and a new model deployment in a simulated traffic handover, built on public cloud workload traces. Without text, Chronos-3 expected more of the same for both (gray). Given a deployment note that production traffic will move to the new model over the next 24 hours, it forecast the old deployment’s demand draining to zero while the new model’s demand ramps up (purple), cutting its forecast error by 92%.
+
+Innovations
+
+Enabling forecast steering required both a new architecture and a new kind of training data. Chronos-3 includes a text encoder that converts text into tokens, which are added as prefix tokens to the time series tokens.
+Training such a model requires large-scale text-annotated time series, which are not available in the public domain. Instead, we use synthetic-data generators that inject events such as spikes, level shifts, and trends into time series and use text templates to describe each change. Because the text is based on the generator’s own representations of the events, it is accurate by construction, and we can generate it in large quantities.
+Together, the text templates form a “restricted vocabulary” that describes how text relates to the time series in an abstract, domain-agnostic way. At inference time, a large language model (LLM) translates any domain-specific context into this vocabulary, and Chronos-3 uses it together with the numerical data to generate forecasts.
+
+Top: Chronos-3 turns templated statements into prefix tokens using a frozen text encoder (Qwen3-Embedding-0.6B) and adds binary event markers to the steps the statements refer to. In this example, the forecast that uses the statement rises over March 8–12 (solid); without the statement, the forecast stays at its recent level (dashed). Bottom: During training, each input statement is based on the record of a synthetic event injected into a series, so it is true by construction.
+
+Evaluation
+
+We evaluate text-aided forecasting on fev-text, a new benchmark of real and simulated forecasting scenarios and text context, which we developed. Using this context reduces Chronos-3’s forecast error by about 30% on average. When Opus 5.5 translates the context into the restricted vocabulary, Chronos-3 is also about 12 times as fast as having Opus 5.5 revise the Chronos-3 forecast — less than 10 seconds per forecast instead of about 100. Chronos-3 is also far cheaper to run: at Amazon Bedrock on-demand pricing as of December 2026, 1,000 forecasts with Opus 5.5 as the translator cost about $27, against about $1,120 when Opus 5.5 revises the forecast (a cost reduction of about 98%).
+
+The fev-text benchmark includes real and simulated forecasting scenarios with text context, sorted into seven families, such as planned events, capacity changes, and irrelevant text that should be ignored. The average skill score is computed with respect to the quantile loss. Elapsed time is measured as the mean end-to-end time per forecast, including LLM calls and retries, across 515 forecasts sampled from 44 tasks. Higher and further left are better. Chronos-3 (Base) with Opus 5.5 as the LLM translator is about 12 times as fast as having Opus 5.5 revise a Chronos-3 forecast or forecast directly, while the skill score is only two to three points lower (Chronos-3 w/ Opus 5.5: 59.1; Opus 5.5, revision: 62.1; Opus 5.5, direct: 61.7). With Haiku 5.5, Chronos-3 is 32–33 times as fast as having Haiku 5.5 do the revision or the direct forecast, and it’s also more accurate. The LLM baselines use low reasoning effort. The solid line is the Pareto frontier, the best accuracy reachable within each time budget. The dashed and dotted lines mark Chronos-3 without text and Chronos-2, which cannot use text.
+
+Chronos-3 can also do something that, to our knowledge, other leading time series foundation models can’t do natively: answer questions about the forecast horizon as a whole. Many practical questions concern a period rather than a single step: How many units will we sell next week? What will peak electricity demand be tomorrow? Most existing TSFMs forecast each time step separately, and those forecasts cannot simply be added up.
+To see why, consider a product that sells about one unit a week, on an unpredictable day. On any given day the most likely outcome is no sale, so summing the daily forecasts gives zero for the week, even though the most likely weekly total is one. Chronos-3 answers such questions natively. It includes a new aggregation layer that forecasts the total, maximum, or minimum over any number of time steps, together with a measure of the forecast uncertainty. This reduces the error on fev-bench by up to 30% relative to naïvely combining the per-step forecasts.
+Chronos-3’s state-of-the-art time series performance and ability to steer forecasts based on natural language mark the next step in time series foundation models’ evolution. Chronos-3 is available as open weights under the Apache 2.0 license (links below). We invite researchers and practitioners to engage with Chronos-3 and further push the boundaries on what is possible in forecasting.
+
+Learn more
+
+Chronos-3 model card
+Chronos GitHub repository
+fev-text benchmark
+
+ Research areas
+
+ Machine learning
+
+ Tags
+
+ Time series
+
+ Probabilistic forecasting
+
+About the Author
+
+ the Chronos team
+
+ The Chronos team includes Abdul Fatir Ansari, Andreas Auer, Anirudh Dagar, Bernie Wang, Boran Han, Haoyang Fang, Kaicheng Zhang, Michael Bohlke-Schneider, Moritz Haas, Oleksandr Shchur, Onkar Dabeer, Pedro Eduardo Mercado Lopez, Stefano Damato, Syama Rangapuram, Vihang Patil, Volkan Cevher, and Xiyuan Zhang.
+
+Related content
+
+ Mitra-v2: Scaling synthetic pretraining for tabular foundation models
+
+Chris (Luyang) Kong
+
+November 10, 2026
+
+Expanding the mix of synthetic data used to train a tabular foundation model enables it to adapt to new tables without new models and lead the single-model field on the TabArena benchmark.
+
+ Machine learning
+
+ Advancing AI for biology: Teaching models to design and characterize antibodies
+
+Melih Yilmaz, Luca Giancardo
+
+September 21, 2026
+
+Three new papers from Amazon Bio Discovery address bottlenecks in AI-driven antibody engineering, from benchmarking binding predictors to experimentally validating de novo design.
+
+ Machine learning
+
+ BenchProofer: Formally verified coding benchmarks, on demand
+
+the BenchProofer team
+
+November 16, 2026
+
+New open-source tool turns existing test suites into sets of formal-verification tasks, which catch buggy solutions that tests alone would miss.
+
+Work with usSee more jobs
+
+ See more jobs
+
+ Sr. Applied Scientist, Amazon Customer Service 
+
+US, CA, Santa Clara
+
+Are you excited about pushing the boundaries of machine learning and artificial intelligence to solve real-world problems at massive scale? Amazon is looking for a talented Senior Applied Scientist to join a team where your scientific expertise will directly shape products and services used by millions. In this role, you will tackle ambiguous, scientifically complex challenges — designing and deploying novel models and systems that create measurable impact for customers. You will combine rigorous research methodology with practical engineering to move ideas from concept to production, collaborating with engineers and scientists who share your passion for innovation. If you thrive on turning complexity into elegant, scalable solutions and want your work to matter, this is the opportunity for you. Key job responsibilities - Define and drive the scientific strategy for your team's problem space, identifying new research directions, proposing initiatives, and securing alignment with leadership on the technical roadmap. - Design, develop, and deploy novel machine learning models and systems that address complex customer and business problems, writing significant portions of the critical scientific components yourself. - Conduct rigorous experimentation, hypothesis testing, and data analysis to evaluate model performance, iterating on approaches to continuously improve accuracy and relevance in production. - Collaborate with engineering and product partners to translate scientific innovations into scalable, maintainable production systems, providing system-level design guidance and ensuring technical quality. - Mentor and coach scientists and engineers across the organization, raising the technical bar through design reviews, code reviews, and knowledge sharing while contributing to the broader scientific community. - Leads development of customer-service multimodal foundation models for chat and voice. - Designs and runs testing and validation protocols for AI systems – this team is doing evaluation - Leads quality improvements for launched AI solutions. - Works with PMs, UX designers, applied scientists and SDEs to shape the science vision for AI-driven customer experience. - Explores defining quality for associate-facing LLM tools to boost productivity. What's distinctive: The emphasis is on evaluation and quality, not only building models. A day in the life You might start your morning reviewing experiment results from a model you recently redesigned, digging into metrics to understand where performance improved and where edge cases remain. After a design review with engineering partners on how to integrate your latest approach into the production pipeline, you spend the afternoon prototyping a new technique inspired by a recent research paper. Between deep technical work, you find time to pair with a junior scientist on their experimental methodology and wrap up by drafting a proposal for a new initiative you plan to present to leadership. About the team Our team is focused on applying advanced machine learning and AI to solve meaningful problems for Amazon's customers. We operate in a collaborative environment where scientists and engineers work closely together to move research into production systems at scale. We value scientific rigor, creative problem-solving, and a commitment to continuous learning. As we look ahead, we are investing in generative AI and new modeling paradigms that will shape the next generation of our products, and you will play a key role in defining that direction.
+
+ Applied Scientist, Artificial General Intelligence, Frontier AI
+
+US, WA, Bellevue
+
+The Artificial General Intelligence (AGI) team is seeking a dedicated, skilled, and innovative Applied Scientist with a robust background in machine learning, statistics, quality assurance, auditing methodologies, and automated evaluation systems to ensure the highest standards of data quality, to build industry-leading technology with Large Language Models (LLMs) and multimodal systems. Key job responsibilities As part of the AGI team, an Applied Scientist will collaborate closely with core scientist team developing Amazon Nova models. They will lead the development of comprehensive quality strategies and auditing frameworks that safeguard the integrity of data collection workflows. This includes designing auditing strategies with detailed SOPs, quality metrics, and sampling methodologies that help Nova improve performances on benchmarks. The Applied Scientist will perform expert-level manual audits, conduct meta-audits to evaluate auditor performance, and provide targeted coaching to uplift overall quality capabilities. A critical aspect of this role involves developing and maintaining LLM-as-a-Judge systems, including designing judge architectures, creating evaluation rubrics, and building machine learning models for automated quality assessment. The Applied Scientist will also set up the configuration of data collection workflows and communicate quality feedback to stakeholders. An Applied Scientist will also have a direct impact on enhancing customer experiences through high-quality training and evaluation data that powers state-of-the-art LLM products and services. A day in the life An Applied Scientist with the AGI team will support quality solution design, conduct root cause analysis on data quality issues, research new auditing methodologies, and find innovative ways of optimizing data quality while setting examples for the team on quality assurance best practices and standards. Besides theoretical analysis and quality framework development, an Applied Scientist will also work closely with talented engineers, domain experts, and vendor teams to put quality strategies and automated judging systems into practice.
+
+ Applied Scientist, AGI Information / W&K Services
+
+US, CA, El Segundo
+
+We are looking for an Applied Scientist to join our team of scientists and engineers in building ML systems used by millions of customers. Together, we design model architectures and new algorithms, optimize them for efficiency and scale, and take them from research to production. Key job responsibilities - Research open, ambiguous problems with us, and develop new approaches where existing methods fall short. - Design model architectures and algorithms, and build them into production systems with clean, maintainable code. - Make models efficient and scalable, optimizing quality, latency and cost at web scale. - Partner with scientists, engineers and product teams to turn research into measurable customer impact. - Use generative AI tools to speed up experiments and raise the quality of our work. - Share findings through docs, design reviews and, where it fits, peer-reviewed publications. A day in the life Your day mixes hands-on science with teamwork: reviewing experiment results, whiteboarding solutions to problems the research literature rarely covers at Amazon's scale, refining model architectures, and running large-scale experiments. You will help teammates, learn from them, and see your work reach customers. About the team Our goal is to deliver measurable impact for Amazon's customers. We start from customer problems, test ideas with rigorous experiments, and ship what works. You will have the resources to take ambitious research all the way to customers, on a team where every voice shapes what we deliver.
+
+ 2027 Applied Scientist internship - Frontier AI & Robotics, Amazon University Talent Acquisition
+
+CH, Zurich
+
+Join the next revolution in robotics at Amazon's Frontier AI & Robotics team, where you'll work alongside world-renowned AI pioneers to push the boundaries of what's possible in robotic intelligence. Completing an Applied Science internship, you'll be at the forefront of developing breakthrough foundation models that enable robots to perceive, understand, and interact with the world in unprecedented ways. You'll drive independent research initiatives in areas such as perception, manipulation, science understanding, locomotion, manipulation, sim2real transfer, multi-modal foundation models and multi-task robot learning, designing novel frameworks that bridge the gap between state-of-the-art research and real-world deployment at Amazon scale. In this role, you'll balance innovative technical exploration with practical implementation, collaborating with platform teams to ensure your models and algorithms perform robustly in dynamic real-world environments. You'll have access to Amazon's vast computational resources, enabling you to tackle ambitious problems in areas like very large multi-modal robotic foundation models and efficient, promptable model architectures that can scale across diverse robotic applications. Check out the details below including the job responsibilities, team details, and basic qualifications before submitting your application. You can find more information about the Amazon Science community as well as interview preparation tips via the links below; - https://www.amazon.science/ - https://amazon.jobs/content/en/career-programs/university/science - https://amazon.jobs/content/en/how-we-hire/university-roles/applied-science Key job responsibilities As an Applied Science Intern you will; Drive independent research initiatives across the robotics stack, including robotics foundation models, focusing on breakthrough approaches in perception, and manipulation, for example open-vocabulary panoptic scene understanding, scaling up multi-modal LLMs, sim2real/real2sim techniques, end-to-end vision-language-action models, efficient model inference, video tokenization Design and implement novel deep learning architectures that push the boundaries of what robots can understand and accomplish Lead full-stack robotics projects from conceptualization through deployment, taking a system-level approach that integrates hardware considerations with algorithmic development, ensuring robust performance in production environments Collaborate with platform and hardware teams to ensure seamless integration across the entire robotics stack, optimizing and scaling models for real-world applications Contribute to the team's technical strategy and help shape our approach to next-generation robotics challenges The ideal intern should have the ability to work with diverse groups of people and cross-functional teams to solve complex business problems. A day in the life You'll spend your first weeks scoping your project with your mentor, then own the research and implementation end-to-end. Design and implement novel foundation model architectures and innovative systems and algorithms, leveraging our extensive infrastructure to prototype and evaluate at scale Collaborate with our world-class research team to solve complex technical challenges Lead technical initiatives from conception to deployment, working closely with robotics engineers to integrate your solutions into production systems Participate in technical discussions and brainstorming sessions with team leaders and fellow scientists Leverage our massive compute cluster and extensive robotics infrastructure to rapidly prototype and validate new ideas Transform theoretical insights into practical solutions that can handle the complexities of real-world robotics applications Many interns publish at top-tier conferences or see their work deployed to production before the internship ends. Interns may also be considered for a return offer at the end of their internship, subject to performance evaluation and headcount availability. Further benefits of an Amazon Science internship include; - All of our internships offer a competitive salary - Interns are paired with an experienced manager and mentor(s) - Interns get invited to different intern program or office events - Interns can build their professional and personal network with other Amazon Scientists - Interns can potentially publish work at top tier conferences About the team At Frontier AI & Robotics, we're not just advancing robotics – we're reimagining it from the ground up. Our team is building the future of intelligent robotics through innovative foundation models and end-to-end learned systems. We tackle some of the most challenging problems in AI and robotics, from developing sophisticated perception systems to creating adaptive manipulation strategies that work in complex, real-world scenarios. What sets us apart is our unique combination of ambitious research vision and practical impact. We leverage Amazon's massive computational infrastructure and rich real-world datasets to train and deploy state-of-the-art foundation models. Our work spans the full spectrum of robotics intelligence – from multimodal perception using images, videos, and sensor data, to sophisticated manipulation strategies that can handle diverse real-world scenarios. We're building systems that don't just work in the lab, but scale to meet the demands of Amazon's global operations. Join us if you're excited about pushing the boundaries of what's possible in robotics, working with world-class researchers, and seeing your innovations deployed at unprecedented scale. Please note we do not offer remote internships.
+
+ Applied Scientist, Numerical & Floating-Point Verification, Annapurna Neuron ARG
+
+US, WA, Seattle
+
+AWS Neuron is the software stack that runs AI models on Amazon's custom AI accelerators, Trainium and Inferentia. This role is for scientists who reason rigorously about how numbers behave on hardware. To run faster on Trainium, models are often compiled into reduced-precision formats such as fp16 and bf16. You will make sure those choices never quietly cost customers accuracy. You will build analyses and proofs that bound numerical error, and verify that precision-changing transformations preserve the properties customers rely on. You will partner closely with compiler engineers and the Trainium hardware team, prototype new verification ideas, publish when there is novelty, and then harden those ideas into robust tools the team and our customers depend on. You will also mentor engineers and scientists and help set technical direction for automated reasoning in Neuron. The team works heavily in Lean, and you will develop and verify Lean code as a core part of this role; experience with any interactive theorem prover transfers well. Key job responsibilities Reason formally about floating-point and reduced-precision (e.g., fp32/fp16/bf16) arithmetic in the Neuron compiler and generated kernels. Build analyses and proofs that bound numerical error and verify that precision-changing and accuracy-affecting transformations are sound. Develop verification tooling (theorem proving, SMT-based reasoning, model checking) for numerical properties of compiled code. Work with the Trainium hardware team and kernel developers to define and prove accuracy guarantees for reduced-precision formats (fp16, bf16) and the kernels that use them. Translate research into production-grade tools; opportunity to publish novel results at leading venues. Mentor engineers and scientists and help shape the group's technical direction.
+
+ Applied Scientist II, Amazon Industrial Robotics
+
+US, MA, Wilmington
+
+Amazon is seeking exceptional talent to help develop the next generation of advanced robotics systems that will transform automation at Amazon's scale. We're building revolutionary robotic systems that combine cutting-edge AI, sophisticated control systems, and advanced mechanical design to create adaptable automation solutions capable of working safely alongside humans in dynamic environments. This is a unique opportunity to shape the future of robotics and automation at an unprecedented scale, working with world-class teams pushing the boundaries of what's possible in robotic dexterous manipulation, locomotion, and human-robot interaction. This role presents an opportunity to shape the future of robotics through innovative applications of deep learning and large language models. At Amazon we leverage advanced robotics, machine learning, and artificial intelligence to solve complex operational challenges at an unprecedented scale. Our fleet of robots operates across hundreds of facilities worldwide, working in sophisticated coordination to fulfill our mission of customer excellence. We are pioneering the development of dexterous manipulation system that: - Enables unprecedented generalization across diverse tasks - Enables contact-rich manipulation in different environments - Seamlessly integrates low-level skills and high-level behaviors - Leverage mechanical intelligence, multi-modal sensor feedback and advanced control techniques. The ideal candidate will contribute to research that bridges the gap between theoretical advancement and practical implementation in robotics. You will be part of a team that's revolutionizing how robots learn, adapt, and interact with their environment. Join us in building the next generation of intelligent robotics systems that will transform the future of automation and human-robot collaboration. Key job responsibilities - Design and implement methods for dexterous manipulation - Design and implement methods for use of dexterous end effectors with force and tactile sensing - Develop a hierarchical system that combines low-level control with high-level planning - Utilize state-of-the-art manipulation models and optimal control techniques
+
+ Data Scientist II, Risk and Compliance Solutions (RCS)
+
+IN, KA, Bengaluru
+
+Can you predict which compliance risks turn into breaches before they do? What would you build with control testing results, alert data, and investigation outcomes from across Amazon's regulated entities in one place? How would you define the target variable when a breach means different things to Compliance, Assurance, and the regulator? We are seeking a Data Scientist to join the Data and Analytics team within Risk and Compliance Solutions (RCS). Our team builds the analytics and modeling layer that RCS runs on: the datasets, models, and intelligence products that tell Compliance Officers and our first line of defense (1LoD) partners where risk concentrates and which controls hold. You build the predictive side of that layer. You score which open risks and control weaknesses convert to breaches, quantify control effectiveness across regions, and put the answer in front of the people who act on it. Financial crime compliance is the first domain where we apply this, and the pattern extends across the RCS portfolio from there. Threats change faster than control sets adapt, and the intelligence that explains a control failure in one entity rarely reaches the teams running the same controls elsewhere. You close that gap with models, and you carry the approach into the next domain once it proves out. You own problems end to end: framing the question with Compliance and 1LoD partners, building and calibrating models on control, alert, and investigation data, and moving the output into production reporting. You define what counts as a breach before you model it, which means anchoring event dates to control testing cycles, designing out temporal leakage, and mapping the target variable to the taxonomy Compliance and Assurance already recognize. You work with technologies including Amazon Redshift, Amazon SageMaker, AWS Lambda, and Amazon QuickSight, and you partner with data engineers, business intelligence engineers, and software development engineers across RCS. The successful candidate reasons about causality rather than correlation, defends a model to an audience that answers to regulators, and stays comfortable in problems where defining the target variable is the hardest part of the work. Key job responsibilities • Build, deploy, and monitor predictive models that identify which risks and control weaknesses convert to breaches, and calibrate them so a score carries a defensible meaning • Define target variables and labels with Compliance and 1LoD partners so model output maps to the risk taxonomy already in use • Combine control testing results, alert and escalation data, investigation outcomes, and gross merchandise sales at risk into analysis-ready datasets • Quantify control effectiveness across regions and separate genuine control failure from shifts in underlying exposure • Design backtesting against historical events and select evaluation metrics suited to rare outcomes, including precision-recall and calibration measures • Design and evaluate the analytics behind a joint testing environment where first line and second line teams test monitoring rule and risk model changes before release • Turn model output into intelligence that reaches Compliance Officers and 1LoD teams across regions through forums, briefings, and alerting • Apply generative artificial intelligence (GenAI) where it removes manual effort in control testing, requirement translation, and reporting • Present model results, assumptions, and limitations to Compliance and business audiences, and document methodology to a standard that holds up under internal audit and external examination • Extend proven approaches from the first compliance domain to the next, so each model becomes a reusable capability rather than a one-time analysis • Learn Amazon's broad range of data resources and know how, when, and what to use A day in the life You might start your morning reviewing model performance metrics and diagnosing an unexpected shift in prediction accuracy. By mid-morning, you are whiteboarding a new experimental design with a fellow scientist before joining a working session with engineers to discuss data pipeline requirements. After lunch, you present preliminary findings to business stakeholders, translating statistical results into language that informs their next decision. Later, you spend focused time writing and refining code, exploring a new modeling approach you identified during a recent peer review. About the team Risk and Compliance Solutions (RCS) serves as a crucial safeguard for Amazon's buyers, brands, and selling partners while ensuring business teams meet their regulatory obligations. Operating under the Three Lines of Defense (3LoD) model, RCS functions as the second line of defense, providing specialized oversight, monitoring, and expertise while setting policies and procedures that guide Amazon's compliance framework. RCS's mission is to apply specialist industry insights and Amazon's unique approach to scale through technology, delighting customers through tailored compliance solutions. Our work spans multiple critical areas, including: • Enabling Amazon's financial services expansion through streamlined license acquisition • Managing existing business risks across the organization • Delivering comprehensive governance, risk, and assurance services • Developing innovative solutions like Compliance as a Service (CaaS) • Transforming compliance operations into a proactive, intelligence-led framework
+
+ Applied Scientist, Manipulation, Fauna
+
+US, WA, Bellevue
+
+We are seeking a Applied Scientist to push the state of the art in robot learning and help bring capable robots out of the lab and into everyday homes at Fauna Robotics. In this role, you will design novel algorithms across perception, manipulation, sim2real transfer, reinforcement learning, and multi-task learning, closing the gap between research and real-world deployment. You will work where robotics research meets production systems. You'll combine hands-on technical work with scientific leadership to guide the team toward the most promising directions. Working closely with software engineers and scientists, you will turn new ideas into robust solutions for dynamic, unstructured home environments. Homes bring challenges that structured settings like warehouses don't, and consumer-grade sensors and actuators have real limits, so this work calls for creative, out-of-the-box approaches. Key job responsibilities - Lead technical initiatives in areas such as robotics foundation models, reinforcement learning and manipulation - - Design experiments to identify the limitations of current state-of-the-art models and developing new models or techniques that can surpass these models - Design and implement novel deep learning architectures that push the boundaries of what robots can understand and accomplish - Mentor fellow scientists while maintaining strong individual technical contributions - Collaborate with engineering teams to optimize and scale models for real-world applications - Influence technical decisions and implementation strategies within your area of focus - Experienced in communicating complex technical work to a non-technical audience - The ability to work with minimal guidance, be proactive and to handle ambiguity and the challenge of quickly evolving goals About the team Fauna Robotics, an Amazon company, is building capable, safe, and genuinely delightful robots for everyday life. Our goal is simple: make robots people actually want to live and interact with in everyday human spaces. We believe that future won’t arrive until building for robotics becomes far more accessible. Today, too much effort is spent reinventing the fundamentals. We’re changing that by developing tightly integrated hardware and software systems that make it faster, safer, and more intuitive to create real-world robotic products. Our work spans the full stack: mechanical design, control systems, dynamic modeling, and intelligent software. The focus is not just functionality, but experience. We’re building robots that feel responsive, expressive, and genuinely useful. At Fauna, you’ll work at the frontier of this space, helping define how robots move, manipulate, and interact with people in natural environments. It’s an opportunity to solve hard problems across hardware and software with a team focused on making robotics accessible and joyful to build. If you care about making robotics real for everyone and building systems that are as delightful as they are capable, we’re interested in hearing from you.
+
+ Applied Scientist, Center for Quantum Computing
+
+US, CA, Pasadena
+
+The Amazon Center for Quantum Computing (CQC) in Pasadena, CA, is looking to hire an Applied Scientist focused on materials integration and process development for superconducting quantum processors. You will join a multi-disciplinary team of theoretical and experimental physicists, materials scientists, and hardware and software engineers working on quantum computing. You should have expertise in thin-film deposition, semiconductor integration processes, and materials characterization, with a strong understanding of how device topography and process sequences constrain materials integration choices. Candidates with a track record in materials integration for superconducting or semiconductor devices at wafer scale will be preferred. We are looking for candidates with strong scientific and engineering principles, resourcefulness and a bias for action, superior problem solving, and excellent communication skills. As an Applied Scientist at CQC, you will be expected to drive materials integration R&D from process development through hardware demonstration and stay abreast of advances in superconducting materials and semiconductor manufacturing. Key job responsibilities You will develop and optimize materials for superconducting quantum hardware, with an emphasis on thin-film deposition processes and materials solutions that enable integration architectures for scaling qubit density. This includes establishing process-structure-property relationships for production-relevant films and interfaces, qualifying new tools and process modules, and designing integration schemes compatible with larger wafer formats. You will coordinate with cross-functional teams to translate materials advances into production, and publish results in scientific journals when appropriate.
+
+ Principal Applied Scientist, AGI Web Search
+
+US, CA, Sunnyvale
+
+Amazon’s Artificial General Intelligence (AGI) organization is developing a next-generation web search system to support Agentic applications across Amazon and externally as an AWS service. We are looking for a Principal Scientist with expertise in information retrieval (IR) and ranking to join the team! If you are looking for an opportunity to develop innovative solutions to deep technical problems in web-scale IR, having a massive customer impact, this is the role for you! As a Principal Scientist, you will work with smart, passionate colleagues in a fast-paced environment. You will invent, develop, and help deploy novel, scalable algorithms to advance the state-of-the-art in agentic web search. You will keep up with relevant research in the field of IR, NLP, and AI and publish your work in top-tier conferences. You will develop and help lead the execution of multi-year research roadmaps, enabling the team to focus on the right technical challenges to delight our customers. Key job responsibilities - Serve as a scientific advisor at the organizational level, providing expert guidance on technical strategy and partnering with leadership to drive research priorities across multiple teams and programs. - Design and deliver innovative, scalable scientific solutions for complex customer challenges, ensuring accuracy, cost-effectiveness, and extensibility across systems and models. - Lead cross-team scientific initiatives by defining project scope, dividing responsibilities, and coordinating execution so that independent workstreams integrate into cohesive outcomes. - Conduct scientific reviews for complex solutions across your organization, define evaluation methods and metrics aligned with business objectives, and diagnose system performance through offline and online analysis. - Mentor scientists at all levels, participate in promotion assessments and performance discussions, and contribute to the broader scientific community through conferences, workshops, and knowledge-sharing efforts. About the team The AGI Web Search organization is responsible for developing state-of-the-art agentic web search.
+
+ See more jobs
+
+ About
+
+ Research areas
+
+ Blog
+
+ Publications
+
+ Conferences
+
+ Code and datasets
+
+ Academia
+
+ Amazon News
+
+ Amazon Developer
+
+ Amazon Web Services
+
+ Awards and recognitions
+
+ Newsletter
+
+ Careers
+
+ FAQs
+
+Get more from Amazon Science
+
+Subscribe to our newsletter
+
+Amazon.com | Conditions of Use | Privacy | © 1996-2026 Amazon.com, Inc. or its affiliates
+
+Social
+
+ bluesky
+
+ threads
+
+ twitter
+
+ instagram
+
+ youtube
+
+ facebook
+
+ linkedin
+
+ github
+
+ rss

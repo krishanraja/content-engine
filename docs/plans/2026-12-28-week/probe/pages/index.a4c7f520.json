@@ -1,0 +1,10 @@
+{
+  "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm": {"file": "r2-a4c7-sec-ex991.txt"},
+  "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/cloud-20261210.htm": {"file": "r2-a4c7-sec-8k.txt"},
+  "https://thenextweb.com/news/cloudflare-8-6b-cpu-deal-unnamed-ai-company": {"file": "r2-a4c7-tnw.txt"},
+  "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/": {"file": "r2-a4c7-helpnet.txt"},
+  "https://analyticsindiamag.com/ai-news/cloudflare-signs-ai-deal-worth-86-billion-to-supply-dedicated-cpu-infrastructure": {"unreadable": "HTTP 403, access refused"},
+  "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/": {"file": "r2-a4c7-dcd.txt"},
+  "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/": {"file": "r2-a4c7-ppcland.txt"},
+  "https://finimize.com/content/cloudflare-landed-an-86-billion-ai-deal": {"unreadable": "HTTP 202 with empty body"}
+}

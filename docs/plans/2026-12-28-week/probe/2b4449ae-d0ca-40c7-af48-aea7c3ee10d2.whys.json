@@ -1,0 +1,140 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Apple commit about $8.5 billion to develop and buy memory for its own modems from Micron’s Virginia plant, starting in 2028?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is Apple paying to have this memory made in America at all?",
+      "answer": "Apple says it wants a chip supply chain that runs end to end inside the US, under its American Manufacturing Program and its $600 billion US pledge. Memory was a missing piece; Micron is the latest partner in that programme.",
+      "evidence": [
+        {
+          "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+          "domain": "apple.com",
+          "date": "2026-12-16",
+          "quote": "American-made memory from Manassas will support Apple’s goal of building an end-to-end domestic semiconductor supply chain, which Apple is pursuing through its American Manufacturing Program (AMP) and $600 billion commitment to the U.S."
+        },
+        {
+          "url": "https://www.mobileworldlive.com/apple/apple-micron-agree-8-5b-memory-deal/",
+          "domain": "mobileworldlive.com",
+          "date": "2026-12-17",
+          "quote": "For Apple, the deal supports a goal to build an end-to-end domestic semiconductor supply chain through its American Manufacturing Program (AMP), supported by a $600 billion investment commitment."
+        },
+        {
+          "url": "https://www.androidheadlines.com/2026/12/apple-micron-8-5-billion-us-memory-deal.html",
+          "domain": "androidheadlines.com",
+          "date": "2026-12-17",
+          "quote": "Apple wants an end-to-end silicon supply chain in the US, and memory has been one of the missing pieces."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Two sources frame the motive as political rather than supply-chain design: SiliconANGLE reports Apple told CNBC the money comes from its US tariff refunds and that Micron, like Apple, is \"striving to appease U.S. President Donald Trump\"; Korea JoongAng Daily (Reuters) sets the deal \"amid White House pressure to bring manufacturing back to American soil\". The stated goal and the political pressure are not exclusive."
+      },
+      "mechanism_type": "corporate programme (domestic sourcing commitment)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why sign a multi-year purchase commitment years before production, rather than buy memory as needed?",
+      "answer": "Because memory is scarce. Apple’s own chief executive says consumer memory remains constrained and Micron says demand exceeds supply. A direct purchase commitment reserves future output at one plant, which reporters describe as Apple locking down supply for later modems.",
+      "evidence": [
+        {
+          "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+          "domain": "apple.com",
+          "date": "2026-12-16",
+          "quote": "While memory for consumer products remains constrained, our announcement today is a step forward in producing new American-made memory."
+        },
+        {
+          "url": "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/",
+          "domain": "siliconangle.com",
+          "date": "2026-12-16",
+          "quote": "Apple Inc. has locked down its supply of essential memory chips for the foreseeable future, inking an $8.5 billion deal with the semiconductor firm Micron Technology Inc. to procure them from its U.S. factory."
+        },
+        {
+          "url": "https://www.androidheadlines.com/2026/12/apple-micron-8-5-billion-us-memory-deal.html",
+          "domain": "androidheadlines.com",
+          "date": "2026-12-17",
+          "quote": "Apple CEO John Ternus didn’t hide that memory is still a problem."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "SiliconANGLE cites analysts saying Apple has already bought enough memory for its current C1, C1X and C2 modems, so the deal is about the future C3 and perhaps C4, not today’s squeeze; Korea JoongAng Daily (Reuters) notes the companies did not say what period the $8.5 billion covers; Android Headlines says it does not change what buyers pay today."
+      },
+      "mechanism_type": "contract (direct purchase commitment against a named plant)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is memory so constrained that a buyer the size of Apple must pre-commit?",
+      "answer": "AI demand. Data-centre buying of memory has tightened supply and raised prices, and most memory makers are pointing output at AI servers rather than consumer devices. The low-power LPDDR5X type in this deal is described as especially hard to get.",
+      "evidence": [
+        {
+          "url": "https://www.koreajoongangdaily.com/business/micron-apple-seal-85-billion-deal-for-usmade-iphone-memory-chips/13029074",
+          "domain": "koreajoongangdaily.com",
+          "date": "2026-12-17",
+          "quote": "Micron's shares have more than doubled this year as booming demand for memory chips used in AI applications has tightened supplies and lifted prices."
+        },
+        {
+          "url": "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/",
+          "domain": "siliconangle.com",
+          "date": "2026-12-16",
+          "quote": "EMarketer analyst Jacob Bourne told SiliconANGLE that the partnership with Apple reinforces the importance of Micron’s consumer electronics business segment at a time when most memory chipmakers are focused on supplying artificial intelligence data centers."
+        },
+        {
+          "url": "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/",
+          "domain": "siliconangle.com",
+          "date": "2026-12-16",
+          "quote": "The specialized chips that Micron will manufacture for Apple, which use a type of memory known as LPDDR5X, are especially difficult to procure these days."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Android Headlines reports that in June a Micron executive suggested Apple helped cause the shortage with its tough pricing, which puts part of the cause on buyer behaviour rather than AI demand alone. Finimize, which reportedly mentions softer secondary-market prices, could not be read verbatim."
+      },
+      "mechanism_type": "market (demand from AI data centres outrunning memory supply)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would Micron tie $1 billion of new capacity to a consumer modem customer while AI buyers want everything it makes?",
+      "answer": "The sources point to two reasons without the companies stating either: a hedge against slower data-centre spending, and settling a public quarrel in which Micron lobbied against Apple buying Chinese memory while Apple said Micron was not adding supply fast enough. Only an analyst says the first; the companies say nothing on the second.",
+      "evidence": [
+        {
+          "url": "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/",
+          "domain": "siliconangle.com",
+          "date": "2026-12-16",
+          "quote": "“It gives Micron diversification amid uncertainty about the pace of data center buildouts post-midterms,” Bourne added."
+        },
+        {
+          "url": "https://www.koreajoongangdaily.com/business/micron-apple-seal-85-billion-deal-for-usmade-iphone-memory-chips/13029074",
+          "domain": "koreajoongangdaily.com",
+          "date": "2026-12-17",
+          "quote": "\"For Micron, it reinforces the importance of its consumer electronics business segment at a time when much of the memory industry's focus is fixed on AI infrastructure,\" Emarketer analyst Jacob Bourne said."
+        },
+        {
+          "url": "https://www.iclarified.com/104514/apple-and-micron-strike-85-billion-deal-for-us-made-modem-memory",
+          "domain": "iclarified.com",
+          "date": "2026-12-16",
+          "quote": "In July, Micron reportedly urged U.S. officials to block Apple's efforts to buy memory from Chinese suppliers CXMT and YMTC. Apple argued at the time that Micron wasn't expanding supply quickly enough to meet consumer demand."
+        },
+        {
+          "url": "https://www.androidheadlines.com/2026/12/apple-micron-8-5-billion-us-memory-deal.html",
+          "domain": "androidheadlines.com",
+          "date": "2026-12-17",
+          "quote": "reportedly tested memory from China’s CXMT, which put it at odds with Micron."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "iClarified states that neither company said whether the agreement changes Apple’s broader memory sourcing plans, and Apple also signed a multi-year DRAM deal with Samsung (Android Headlines), so the deal may be one supplier among several rather than a settlement. The diversification reason is one analyst’s view, carried by two outlets."
+      },
+      "mechanism_type": "supplier economics (long-term anchor customer justifying capex)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for three steps: Apple wants a US supply chain it has pledged to build, memory is scarce, and memory is scarce because AI data centres are buying it. It turns to inference at the supplier’s side: why Micron would reserve new Virginia capacity for a phone modem part rests on one analyst and on a reported quarrel over Chinese memory that neither company addresses. Two futures follow from different assumptions. If the shortage is structural (AI demand keeps outrunning supply), pre-committed volume becomes the normal way big device makers buy memory, and more such named-plant deals will follow. If the shortage is cyclical (prices ease as capacity lands), the deal reads mainly as a political and tariff-refund gesture with a 2028 delivery date. The signal that separates them is memory contract pricing through 2027 and whether Apple keeps sourcing from Chinese makers such as CXMT. The $8.5 billion has no stated term, so its yearly size is unknown.",
+    "open_question": "Does a purchase commitment like this end Apple’s search for cheaper Chinese memory, or is Micron simply one more supplier in a hedge that still includes CXMT?"
+  }
+}

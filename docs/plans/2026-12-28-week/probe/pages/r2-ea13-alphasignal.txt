@@ -1,0 +1,113 @@
+Amazon's Chronos-3 Cuts Forecast Errors 79% by Reading Plain-English Event Notes
+
+Skip to main content 
+
+ Feed Topics Companies Editorial Newsletter 
+ Search ⌘K Sign in Sign up 
+ Back Menu 
+
+Amazon's Chronos-3 Cuts Forecast Errors 79% by Reading Plain-English Event Notes 
+Amazon's new open-weight forecasting family reads plain-English notes about future events, cutting error around 30% on their text benchmark. 
+
+ AlphaSignal · Dec 15, 2026 
+ Upvote 17 · 
+ Pro 
+
+Details By AlphaSignal newsroom 
+
+Author 
+By AlphaSignal newsroom 
+Type 
+Model 
+Topics 
+ LLMs Benchmarks 
+Subtopics 
+ Small models Structured output 
+
+ Set AI source 
+ Copy page Model, Full Access 
+
+Takeaways 
+
+Amazon released Chronos-3, an open-weight time series foundation model steerable by plain English notes.
+Text context cuts forecast error about 30% on fev-text, up to 79% in a supermarket soft-opening scenario.
+Five Apache 2.0 sizes from 25M to 1.5B; even tiny beats Chronos-2 on most tasks.
+Encoder-only transformer, 32,768 step context, 103 quantiles, non-autoregressive, aggregates sum/max/min natively.
+Text pipeline uses frozen Qwen3-Embedding-0.6B plus an LLM translator (reference uses Claude on Bedrock).
+No fine-tuning yet in v3; GitHub and quickstart notebook available now. 
+
+Historical sales data cannot encode a promotion scheduled for next Saturday or an Easter Monday closure absent from the training window. Amazon’s new Chronos-3 model card describes a time-series model that accepts short notes about future events alongside numerical history. Developers can use those notes to steer zero-shot forecasts without creating a dedicated feature for every event. Amazon released five model sizes, ranging from 25 million to 1.5 billion parameters, under the Apache 2.0 license.
+
+Chronos-3 is the third generation of Amazon’s open time-series foundation model family. These models train across many datasets and then forecast previously unseen series. In this context, zero-shot means applying the pretrained model without fitting it to the target dataset. Amazon says the work was presented at NeurIPS 2026, and its model weights, repository, and release notes are public.
+
+Event notes become model inputs
+
+Chronos-3 processes text in two stages. An external large language model translates a domain-specific note into a constrained description such as a temporary spike, sustained increase, level shift, or trend. A frozen Qwen3-Embedding-0.6B encoder converts that normalized description into representations that are placed before the time-series tokens.
+
+Training data comes from synthetic generators that insert events into numerical series and describe them with templates. This process teaches the forecasting model a limited event vocabulary with predictable meanings. The model does not interpret unrestricted prose directly; the translator compiles each note into event patterns seen during training.
+
+Reported gains from a sentence
+
+Amazon reports three text-assisted forecasting results:
+
+Evaluation
+Event information
+Reported error reduction
+
+fev-text
+
+Templated notes across Amazon’s text benchmark
+
+About 30% on average
+
+Electricity load
+
+Easter Monday plus the declines recorded on two previous Easter Mondays
+
+53%
+
+Supermarket demand
+
+A store ending its soft-opening period
+
+79%
+
+This story is free to read 
+Sign in or create a free account to keep reading. 
+
+ Email 
+ Continue with email 
+
+ or 
+
+ Continue with Google Continue with GitHub Continue with X 
+ Subscribe to the AlphaSignal newsletter 
+By continuing, you agree to our Terms and Privacy Policy. 
+ Back to home 
+
+ Pause 
+
+AI moves faster than any field in history. AlphaSignal tracks every paper, repo, model and
+ release in real time: organized, searchable, and tuned to your work. 
+
+Newsletter 
+Email Subscribe 
+
+Product 
+Feed
+Topics
+Companies
+
+Resources 
+Newsletter
+Archive
+Advertise
+Support
+
+Company 
+Editorial team
+About
+Terms
+Privacy
+Cookie preferences 
+© 2026 AlphaSignal

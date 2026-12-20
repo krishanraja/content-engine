@@ -1,0 +1,17 @@
+178 likes, 6 comments - therundownai on December 16, 2026: "OpenAI published new data on how its business customers use AI, finding that the top 10% of companies now generate 8x as much AI output per user as the typical one, with the lead growing significantly since May.
+
+The gap is counted in tokens, the small chunks of text AI writes in, which OpenAI says show depth of use but don’t “directly measure business value or cost.”
+
+Agents now make up about three-quarters of customer AI output, up from just 3% a year ago, with adoption varying twice as much by job as it does by industry.
+
+Writing and recording info was the top task in OpenAI’s November sample at 22% of interactions, far ahead of decision-making and problem-solving at 12%.
+
+OpenAI’s own teams are far past its best customers, with even its recruiters generating 59x what the typical firm’s users do and its applied engineers at 259x.
+
+Just 23% of users at top firms regularly use plugins that link AI to work apps, and 15% take advantage of computer use, versus 89% and 76% of OpenAI’s own staff.
+
+Launches like Skydive get the hype, but OpenAI’s data shows how far everyday business use trails the frontier. Even OpenAI’s top customers mostly aren’t using plugins or computer-use tools, and the top use is still paperwork. Better features will keep coming, but most companies haven’t even caught up to what they have.
+
+Follow us (@therundownAI) to keep up with the latest news in tech and AI.
+
+Source: The Rundown AI Newsletter".

@@ -1,0 +1,106 @@
+
+Six agents designed a full MEP plan for an 8-story office
+Home
+All use cases
+3022
+Topics
+Games
+534
+Art, video & music
+748
+Apps & websites
+688
+Everyday life
+196
+Learning
+257
+Robots & gadgets
+127
+Science
+234
+Work
+238
+Data
+API
+Join the newsletter
+A free weekly report on AI tools, products and awesome use cases.
+Join
+← Back
+/
+Apps & websites
+Apps & websites
+·
+Long runs
+Six agents designed a full MEP plan for an 8-story office
+Solvaix had six Claude Opus 5.5 agents design a full MEP plan for an eight-story office with an atrium. A checker found 345 problems, and after six rounds all 371 were fixed. The result includes 15 miles of pipe, 5 miles of duct and 3,342 sprinkler heads.
+View on X
+Copy link
+473
+likes
+66
+reposts
+483
+saves
+36K
+views
+Made with
+Claude Opus 5.5
+Posted
+5 December 2026
+Solvaix
+@Solvaix
+THIS IS THE BIGGEST THING I'VE BUILT WITH AI.
+The agents worked for about 4 and a half hours. Check, fix, check again, 6 rounds in total, until all 371 problems were gone.
+6 AI agents running on Claude Opus 5.5 drew a full composite MEP plan for an 8-story office built around a big open atrium in the middle. Air, heating, cooling, plumbing, sprinklers, power. Almost 4,000 elements on one sheet, then the whole thing went 3D.
+5 agents designed the systems at the same time. The 6th one only checked their work. In the first round alone it found 345 problems, like sprinkler pipes running straight through ducts and cable trays sitting on top of air vents.
+The atrium makes fire safety harder. Floors 1 to 3 are open to it, floors 4 to 8 sit behind glass. If there's a fire, 4 big exhaust fans on the roof pull out 140,000 cfm of smoke, and sprinklers line the glass on every upper floor.
+Across all 8 floors that's about 15 miles of pipe, over 5 miles of duct and 3,342 sprinkler heads.
+It's a visualization built on data from the AI agents' runs, following the 2021 IBC, 2023 NEC and NFPA 13.
+5 Dec 2026
+View on X
+Join the newsletter
+A free weekly report on AI tools, products and awesome use cases.
+Join
+← Previous in Apps & websites
+AI drives Cubism Editor to turn one illustration into a Live2D model
+Surprise me
+Next in Apps & websites →
+Gemini 4 rewrites awkward Japanese in a Claude-built app
+More in Apps & websites
+Dimitri Fourny, a security researcher, let Claude work on a VPS for a few weeks. It returned a Rust decompiler that handles OpenTTD in 6 seconds versus Ghidra’s 27 minutes, and the 133 MB Godot editor in 28 seconds, where Ghidra produced nothing after 6.5 hours. MIT licensed.
+354 saves on X
+Claude built a decompiler 200–500× faster than Ghidra
+Apps & websites
+@DimitriFourny
+377
+14
+354
+1 / 5
+Told Fable 5.2 to build something that shows off its capability, aGim got a single HTML file containing a RISC-V emulator, an assembler, and a C compiler with demos. The project consumed the 5-hour limit twice.
+274 saves on X
+One HTML file with RISC-V emulator, assembler and C compiler
+Apps & websites
+@aGim_asf
+501
+8
+274
+0:36
+KOBATAKA had Claude Opus 5.5 drive Blender to create a detailed fictional study room, drawing on personal history to place objects like a grandfather's Noh mask. The 50-prompt, mostly overnight run cost $455 in API fees and used Tripo for mesh generation and GPT Images 2.5 for backgrounds.
+872 saves on X
+Opus 5.5 built a personal study room in Blender for $455
+Apps & websites
+@shion_takk
+730
+72
+872
+0:36
+FA engineer 自宅工房 woke up to a working machining center simulator made by Claude: a replica of a real control panel where you can write NC programs and watch the tool move, playable in a PC browser.
+294 saves on X
+Claude built a machining center simulator overnight
+Apps & websites
+@zitakukobo
+404
+48
+294
+Made by 
+@Erc721_stefan

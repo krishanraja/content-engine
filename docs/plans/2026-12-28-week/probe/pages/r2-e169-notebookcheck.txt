@@ -1,0 +1,59 @@
+Skynet? Not yet. OpenAI's Skydive lets ChatGPT take control of your Mac - Notebookcheck News
+4
+Reviews
+← exclude selected types
+← exclude selected tags
+We're not quite at the point where artificial intelligence takes control of the world's computers, but OpenAI is now offering to take control of yours. With your permission, of course. On December 14, the company introduced Skydive, a new feature integrated into the ChatGPT desktop app for macOS that allows users to operate their computers using spoken or typed instructions.
+Skydive is powered by GPT-6.1 Terra, can navigate applications, edit documents, manipulate images and even provide interactive on-screen instructions. Instead of relying on individual screenshots, it receives a continuous video feed of the desktop and can begin executing a task before the user finishes describing it.
+After OpenAI's internal testing, the developers reported that Skydive responds 17 times faster than its existing computer use implementation, or up to 26 times faster in Fastest mode. However, the improvement in actual task completion times is more modest: in the OSWorld 2.1 benchmark, the average dropped from 11 minutes to approximately two, with similar accuracy.
+ⓘ OpenAIOpenAI's Skydive reduces average reaction time from 4,561 ms to just 180 ms in Fastest mode.
+The launch raised few eyebrows already. Giving AI access to an entire desktop inevitably raises privacy concerns. As the recent incident involving Google's Antigravity demonstrated, giving AI agents access to local files is not without risks. OpenAI says it does not retain screen recordings or microphone audio, although text-based records may be kept if the computer’s safety systems flag a concern. When Skydive is managing the desktop, the users can regain control by moving the mouse, while sensitive actions such as permanently deleting files require additional review.
+Skydive is initially available to ChatGPT Pro subscribers outside the UK, EEA and Switzerland, as well as Business Premium subscribers worldwide. Usage allowances depend on the subscription, with the $100 Pro plan providing up to five hours per week for now. Windows support is planned, but no release date has been announced.
+Can AI make me a soup? I don't think so. So we're safe. For now.
+Source(s)
+OpenAI
+4
+News
+← exclude selected types
+← exclude selected tags
+⟨
+Previous articleSnapdragon 8 Elite Extreme Gen 6 said to be 2.7x more expensive than Snapdragon 8 Gen 1
+Next articleSamsung Galaxy Watch 7 finally gets Wear OS 7, but most owners will have to wait
+⟩
+Add as a preferred source on Google
+static version load dynamic
+Loading Comments
+Comment on this article
+Related Articles
+OpenAI's Skydive gets an open-source rival built in just 30 minutes
+12/17/2026
+ChatGPT's auto-switching is back: How to protect your Plus limit
+12/15/2026
+Free operating system based on Apple’s kernel returns after eight years
+12/14/2026
+Google AI tool reportedly writes 1 TB to SSD in just 10 minutes
+12/14/2026
+ChatGPT, Gemini, Claude: What your AI plan gets you now
+12/14/2026
+GPT-6.3 Astra in ChatGPT Plus: 3x the usage, but only in Work
+12/12/2026
+New AI smart ring records conversations and offers subscription-free transcription
+12/12/2026
+Free Microsoft Office rival gains AI tools and adds Microsoft Visio support
+12/12/2026
+Claude Duet leaves preview: Team plans turn it on December 17
+12/12/2026
+ChatGPT dots reach Plus in Europe: What the agent does on its own
+12/03/2026
+OpenAI launches Dots, always-on AI workers with their own cloud computers
+09/29/2026
+Show more articles
+Aurelian Nedelcu - Tech Writer - 158 articles published on Notebookcheck since 2026
+Aurelian Nedelcu is a technology enthusiast with a background in journalism and radio. His years working aboard cruise ships took him around the world, broadening his perspective. A lifelong music lover and active DJ, he has a keen interest in consumer electronics, audio technology, and emerging trends, bringing curiosity and hands-on experience to his writing.
+contact me via:
+Facebook, aurelian.nedelcu, LinkedIn
+> Expert reviews and news on laptops, smartphones and tech innovations > News > News Archive > Newsarchive 2026 12 > Skynet? Not yet. OpenAI's Skydive lets ChatGPT take control of your Mac
+Aurelian Nedelcu, 2026-12-15 (Update: 2026-12-15)
+10
+← exclude selected types
+← exclude selected tags

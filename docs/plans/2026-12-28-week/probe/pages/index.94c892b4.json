@@ -1,0 +1,11 @@
+{
+  "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability": {"file": "r2-94c8-tnw.txt"},
+  "https://cryptobriefing.com/goodfire-raises-200m-series-c-ai-interpretability/": {"unreadable": "HTTP 403, access refused"},
+  "https://fourweekmba.com/ai-goodfire-raises-200m-at-2-1b-up-68-since-february/": {"unreadable": "HTTP 403, access refused"},
+  "https://letsdatascience.com/news/goodfire-raises-200m-at-21b-valuation-according-to-semafor-95426987": {"unreadable": "HTTP 403, access refused"},
+  "https://www.arageek.com/en/goodfire-raises-200m-at-2-1b-valuation-to-decode-how-ai-models-think": {"file": "r2-94c8-arageek.txt"},
+  "https://valueaddvc.com/pulse/goodfire-200m-series-c-2-1b-valuation-nea-2026": {"file": "r2-94c8-valueadd.txt"},
+  "https://www.startupresearcher.com/news/goodfire-raises-us-200-million-series-c": {"unreadable": "HTTP 429, bot checkpoint page only"},
+  "https://www.goodfire.com/blog/our-series-c": {"file": "r2-94c8-goodfire-seriesc.txt"},
+  "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai": {"file": "r2-94c8-goodfire-openai.txt"}
+}

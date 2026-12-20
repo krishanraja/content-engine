@@ -1,0 +1,345 @@
+Samsung Signs Record $14.5B Deal for Data Center Cooling Firm Modexus
+
+ Map
+
+ News
+
+ Events
+
+ Services
+
+ Datasets
+
+ Find Colo Inventory
+
+ Sell Your Property
+
+ Site Selection
+
+ Get a Quote
+
+ Company
+
+ Podcast
+
+ About Us
+
+ Press
+
+ Advertise
+
+ Contact
+
+ Login
+ Get Started
+
+ Clear search
+
+ Login
+ Get Started
+
+ Baxtel News
+
+ News
+ Finance
+
+ United States
+
+ Samsung Signs Record $14.5B Deal for Data Center Cooling Firm Modexus
+
+ Abdul-Rahman Oladimeji
+
+ December 09, 2026
+
+Samsung Electronics has signed a definitive agreement to acquire Modexus Solutions for $267.35 per share in cash, valuing the Racine, Wisconsin-based maker of data center cooling systems at roughly $14.5 billion in equity. It is the largest acquisition in SamsunFeatured: An Airedale by Modine industrial chiller manufactured for mission-critical data center cooling.g's history and, according to DCD, the largest ever in the cooling sector. The signing comes four weeks after talks between the two companies were first reported.
+
+The terms
+
+Modexus announced the agreement on Tuesday and Samsung on Wednesday in Korea. Samsung will fund the purchase entirely from cash on hand, and the transaction carries no financing condition. Both companies' boards approved it unanimously.
+
+Closing is expected in mid-2027. Before then, the deal needs approval from holders of at least two-thirds of Modexus shares, expiration of the US antitrust waiting period under Hart-Scott-Rodino, and clearance from the Committee on Foreign Investment in the United States. Modexus will operate as a standalone subsidiary of Samsung, keeping its management team and its southeast Wisconsin headquarters.
+
+Cooling as a growth engine
+
+"HVAC is an important strategic priority for Samsung, and this transaction is a significant step toward Samsung's ambition to build a leading global platform in commercial HVAC and mission-critical cooling," said TM Roh, president and CEO of Samsung Electronics, in the company's announcement.
+
+Samsung said Modexus will pair with FläktGroup, the German air cooling specialist it acquired last year, anchoring a cooling business across North America and Europe. At $14.5 billion, the price is 1.8 times the $8 billion Samsung paid for car audio and electronics firm Harman in 2017, previously its largest acquisition, The Investor reported.
+
+Samsung's data center exposure has so far run through memory chips and its IT services arm Samsung SDS, which broke ground on a 60MW AI data center in Gumi in November and operates the 114MW Dongtan facility outside Seoul. In September, Samsung also invested $1 billion in Helix Digital Infrastructure, the KKR-backed data center power platform.
+
+The target
+
+Modexus was founded in 1916 as Modine Manufacturing, a radiator maker whose technology featured in the Model T Ford, and rebranded this year after spinning off its Performance Technologies unit on Oct. 1, Ground News reported. The company employs more than 9,000 people across manufacturing and technology centers in North America, Europe and Asia, with a customer base centered on major North American hyperscalers, according to Samsung. Data posted on GitHub indicates multi-billion-dollar supply agreements with Google and AWS, DCD reported. Data center segment sales rose 95 percent to $439.7 million in the quarter ended Sept. 30.
+
+The purchase price is nearly twice Modexus's $7.6 billion market capitalization before news of the talks surfaced, BigGo Finance noted.
+
+Market context
+
+Baxtel tracks 6,900 data center facilities in the United States, the largest single site being Lancium's Abilene campus at 1,200MW. Cooling vendors have drawn a run of deals this month alone, including Mitsubishi Chemical's investment in liquid cooling developer ZutaCore.
+
+Why it matters
+
+Samsung is paying roughly double market value for manufacturing capacity it cannot build quickly on its own. Liquid cooling has become one of the binding constraints on AI data center deployment, and the independent specialists are being absorbed: incumbents including Vertiv, Daikin and LG Electronics, named by Dealroom as the rivals to watch, now face a competitor that pairs chillers with the memory chips inside the servers those chillers cool. The next milestones are the Modexus shareholder vote and the CFIUS review, both due ahead of the targeted mid-2027 close.
+
+Related on Baxtel
+
+Samsung SDS
+
+Samsung in Talks To Acquire Data Center Cooling Maker Modine
+
+Samsung Invests $1bn in KKR-Backed Helix Data Center Platform
+
+Samsung SDS Breaks Ground on 60MW Gumi AI Data Center in South Korea
+
+ United States Power Growth
+
+ Unlock full market data
+
+Related Articles
+
+ Samsung in Talks To Acquire Data Center Cooling Maker Modine
+
+ Nov 13, 2026
+
+ Naver Signs $9B Brookfield Deal for 200MW Sejong AI Factory
+
+ Oct 29, 2026
+
+ Samsung Invests $1bn in KKR-Backed Helix Data Center Platform
+
+ Sep 29, 2026
+
+ Samsung SDS Breaks Ground on 60MW Gumi AI Data Center in South Korea
+
+ Nov 03, 2026
+
+ There are 7152 data centers in
+ United States.
+
+ HW2: 17 Skyline Drive
+
+ Posted in TierPoint: Hawthorne HW2
+ | 
+
+ Guard Gate
+
+ Posted in Bloomberg Orangetown
+ | 
+
+ Street View
+
+ Posted in Bloomberg Orangetown
+ | 
+
+ Posted in DataBank Minneapolis Eagan MSP2
+ | 
+
+ Rendering
+
+ Posted in STACK SVY02A
+
+ Source: Skybox Datacenters
+
+ The "Black Iron Forest"
+
+ Posted in Switch Las Vegas 7
+
+ Source: Switch
+
+ Power spine
+
+ Posted in Switch Las Vegas 7
+
+ Source: Switch
+
+ Edged Phoenix
+
+ Posted in Edged Energy: Phoenix, Arizona
+
+ Source: Edged
+
+ Festive 910 15th at Night
+
+ Posted in CoreSite Denver DE1
+ | 
+
+ An Historic view of Denver's 910 15th
+
+ Posted in CoreSite Denver DE1
+
+ Source: Denver Public Library
+
+ Satellite view, 2026-12-01
+
+ Posted in Lumon: Marshfield, MO
+
+ Source: Contains modified Copernicus Sentinel data 2026
+
+ Satellite view, 2026-02-09
+
+ Posted in Lumon: Marshfield, MO
+
+ Source: Contains modified Copernicus Sentinel data 2026
+
+ Satellite view, 2026-11-08
+
+ Posted in AAIM: Missouri
+
+ Source: Contains modified Copernicus Sentinel data 2026
+
+ Satellite view, 2023-12-09
+
+ Posted in AAIM: Missouri
+
+ Source: Contains modified Copernicus Sentinel data 2023
+
+ Satellite view, 2026-11-16
+
+ Posted in Nebius: Independence 1
+
+ Source: Contains modified Copernicus Sentinel data 2026
+
+ Satellite view, 2025-11-03
+
+ Posted in Nebius: Independence 1
+
+ Source: Contains modified Copernicus Sentinel data 2025
+
+ Eagan data center
+
+ Posted in IronGate: MSP3
+ | 
+
+ Exterior view of the Eagan data center
+
+ Posted in IronGate: MSP3
+ | 
+
+ Data center at 3180 Players Lane in Memphis
+
+ Posted in Expedient Memphis
+
+ Source: Baxtel
+
+ Aerial view of the first building on the Meadowville campus
+
+ Posted in Chirisa: CTP-01
+ | 
+
+ Meadowville campus development plan (Digital Fortress)
+
+ Posted in Chirisa: CTP-01
+ | 
+
+ Site layout for Amazon's River Park Campus in Butts County, Georgia.
+
+ Posted in Amazon: River Park 1
+ | 
+
+ Hut 8 launched Project Vega in Texas
+
+ Posted in Hut 8: Vega, TX
+
+ Source: Hut 8
+
+ IREN Data Center Expansion: Horizons 1 through 4
+
+ Posted in IREN: Horizon 1
+ | 
+
+ Rendering of Meta's El Paso Data Center in West Texas
+
+ Posted in Meta: El Paso 1
+
+ Source: Meta Platforms
+
+ Red Oak Campus Rendering at full build out
+
+ Posted in Compass: Red Oak I
+
+ Source: Compass
+
+ Location
+
+ About
+
+ Total SqFt
+
+ Power (MW)
+
+ Energy Data CenterInterested in this information?Contact us
+
+ Data center facility details are available on request.Interested in this information?Contact us
+
+ Energy Data CenterInterested in this information?Contact us
+
+ Data center facility details are available on request.Interested in this information?Contact us
+
+ Energy Data CenterInterested in this information?Contact us
+
+ Data center facility details are available on request.Interested in this information?Contact us
+
+ Energy Data CenterInterested in this information?Contact us
+
+ Data center facility details are available on request.Interested in this information?Contact us
+
+ Get Started
+
+ Ready to Level Up Your
+ Data Center Strategy?
+
+ Tell us what you're looking for. We respond within one business day.
+
+ Message Us
+
+ Book a Consultation
+
+ Baxtel Advisory. Where
+ robust data meets
+ market experience.
+
+ © 2026 Baxtel. All rights reserved.
+
+ Terms & Privacy
+
+ Top Data Center Regions
+
+ Dallas
+
+ Atlanta
+
+ Northern Virginia
+
+ Phoenix
+
+ AWS US East (N. Virginia)
+
+ San Francisco Bay Area
+
+ Frankfurt
+
+ Paris
+
+ Company
+
+ About Us
+
+ Press
+
+ Podcast
+
+ Advertise
+
+ Contact
+
+ Services
+
+ Datasets
+
+ Find Colo Inventory
+
+ Sell Your Property
+
+ Site Selection
+
+ Get a Quote

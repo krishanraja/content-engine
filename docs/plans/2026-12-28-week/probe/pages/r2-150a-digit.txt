@@ -1,0 +1,187 @@
+Meta launches Muse Image 2 and Video 2 AI models: 30-second videos to improved realism, check all enhancements
+LanguageEnglishहिन्दीবাংলাಕನ್ನಡമലയാളംதமிழ்తెలుగు
+E-Magazine
+Mobiles
+Latest
+Vivo V80 FE
+Motorola Edge 70 Neo
+Samsung Galaxy A38
+Oppo Reno 17 Pro
+Popular
+Vivo X500 Pro
+Oppo Find X10 Pro Max
+Apple iPhone Duo
+Apple iPhone 18 Pro Max
+News
+Samsung Galaxy S27 Ultra vs Motorola Signature 27 vs Oppo Find X10 Pro Max: Price in India, cameras, processor, battery, and more expected differences
+Google Pixel 11a leaks hint at major upgrades over Pixel 10a: Check expected India price, launch timeline and specs
+Realme 17 Ultra vs Vivo X300 FE vs iQOO 15: Price in India, camera, processor and other expected differences
+Oppo Reno 17 series India launch teased: Check expected price, specs and more details
+Reviews
+Vivo V80 FE Review: Great cameras and battery life, but performance holds it back
+Motorola Signature 27 Review: A flagship with an exceptional display and versatile cameras
+Motorola Edge 70 Neo Review: Is this the phone to buy under Rs 40,000
+Vivo X500 review: Small in size, big on features
+Laptops
+Latest
+ASUS TUF Gaming 16 FX610JH
+Acer NITRO 5 PRO
+Alienware 15 (RTX 5050 2026)
+Alienware 15 (RTX 5060 2026)
+Popular
+Alienware 15 (RTX 5050 2026)
+Dell XPS 14
+MacBook Air 13 inch (M5 chip / 512 GB SSD / 16 GB memory)
+Asus Zenbook 14
+News
+Apple MacBook Air M5 vs Samsung Galaxy Book 6 price drop: Which one is a better deal under Rs 1.5 lakh?
+Apple MacBook Neo vs HP OmniBook 3 price drop: Which one is a better deal under Rs 80,000?
+Apple may discontinue discontinue mini-LED MacBook Pro models in 2027, here is why
+Asus TUF A15, Lenovo ThinkBook 16, MacBook Neo and more: 5 laptop deals under Rs 1 lakh worth checking out
+Reviews
+Samsung Galaxy Book 6 review: Light, long-lasting and a pleasure to use
+Asus TUF 16 Review: A tough gaming laptop that trails its rivals
+Apple MacBook Air M5 long-term review: A familiar face that’s still hard to beat
+Acer Swift Pro 2026 review: A lightweight laptop that gets the basics right
+Audio
+TVs
+Appliances
+News
+Features
+Reviews
+Digit.AI
+DITAA
+Zero1 Awards 2026
+SKOAR!
+How To
+Top 10s
+Digit Hindi
+Digit Bangla
+Digit Kannada
+Digit Tamil
+Digit Telugu
+Digit Malayalam
+Web Stories
+Digit Binge
+Amazon Center
+Magazine
+Digit Shop
+Digit Geek
+Digit Squad
+Digit Community
+Apple iPhone Duo
+Apple iPhone 18 Pro
+Apple iPhone 18 Pro Max
+Vivo X500 Pro Max
+Gaming Laptops
+55 inch TVS
+Washing Machine
+HomeNewsGeneral
+Meta launches Muse Image 2 and Video 2 AI models: 30-second videos to improved realism, check all enhancements
+By Vikas Yadav | Updated on 17-Dec-2026
+Add Digit as a 
+preferred source
+Follow Us
+Highlights
+Muse Video 2 can generate 720p clips lasting 4 to 30 seconds with synced audio and support for six aspect ratios.
+Muse Image 2 promises improved realism, factual accuracy and character consistency, along with reference-image support and natural language editing.
+Both models are available across WhatsApp, Instagram, Messenger, Threads and other Meta platforms, with API access for developers.
+A day after introducing Muse AI for iOS users in India, Meta has announced Muse Video 2 and Image 2 models for media generation. Dubbed a "creative partner", it can generate enhanced video or image output compared to previous Meta models based on text, and users can review the output for further revisions. For starters, Video 2 can generate HD output across six aspect ratios ranging from 21:9 to 9:16 to suit a wide range of platforms from computers to phones. Further, Image 2 offers stronger realism and more. Here are the details worth knowing about the new models.
+Muse Video 2
+According to a Meta blog post, Muse Video 2 can generate clips ranging from 4 to 30 seconds with audio synced to the on-screen frames in 720p. For long-form, it can generate multiple clips with different scenes and stitch them together later. Plus, it can extend clips to build new footage with similar motion, audio and lighting.
+Also Read: Meta Muse AI agent now available in India, but there is a catch
+Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today. https://t.co/RI3qFL21l1— Mark Zuckerberg (@finkd) December 16, 2026
+Further, users can give the model a reference image, clip or audio (apart from textual prompts) to ensure the character and style of the output remain similar to the source. As for the model's other capabilities, it can also turn 3D animation into films. For users who do not want to start from scratch, the 'Ideas' will offer presets for content inspiration in the Muse app.
+Muse Image 2
+Muse Image 2 brings improved photo generation and editing controls in Meta AI and Muse. It is said to offer "improved realism, factual accuracy and character consistency". Within a video keyframe at a specific timestamp, users can command the model to make changes.
+Also Read: Meta brings its Muse AI assistant to India, but when will the Muse Charm arrive?
+Users can even add reference images to help Image 2 "match a subject, style, composition or look" and refine the input with natural language edits. Developers can use Muse Video 2 and Image 2 via the Meta Model API and Muse Code, at $0.08 per second for videos and $0.01 per image.
+Muse Image 2 and Video 2 on WhatsApp, Instagram and more
+Both models will be available on Instagram, Instagram Direct, Edits, Messenger, Threads and WhatsApp. Users can turn photos into a video with new effects, add motion and more on the photo-sharing app, while WhatsApp, Messenger and Instagram Direct users can access it within Meta AI chat. To ensure transparency, the output will carry an invisible watermark that helps label it as AI-generated. Meanwhile, the update comes a day after the company launched the Muse AI app for iPhones in India.
+Vikas Yadav
+Vikas Yadav Vikas, a Copy Editor at Digit, writes to express his interest in technology. He covers consumer-centric tech news while hunting the day's most "VFM" smartphone deal. Plus, this curious geek enjoys digging into the last-mile intricacies of latest gadgets. Before Digit, he reported for Jagran English. Off work, you'll find him emotionally attached to historical sites or lost in tales of India's past. Simply put, tech is his 9-to-5, the rest is history.View full profile
+Latest Article 
+Mobile Phones
+These 5 smartphones defined the flagship market in 2026
+Home Appliances
+Christmas 2026: 5 home appliances that make thoughtful gifts for your loved ones
+General
+Google launches Gemini Helium AI model with improved coding, reasoning and agentic capabilities: Check details
+General
+ChatGPT's Skydive computer control now available on Windows: Here is how to set it up
+View More
+SUBSCRIBESubscribe for the industry's biggest tech newsEnter your email to get notified about our new solutions
+By submitting your email, you agree to our 
+Terms and Privacy Notice.
+SUBSCRIBE
+Recommended Articles 
+Mobile Phones
+Samsung Galaxy S27 Ultra vs Motorola Signature 27 vs Oppo Find X10 Pro Max: Price in India, cameras, processor, battery, and more expected differences
+Mobile Phones
+Google Pixel 11a leaks hint at major upgrades over Pixel 10a: Check expected India price, launch timeline and specs
+General
+Sarvam Al is offering free lifetime Al access to physically challenged users: Check eligibility and how to apply
+General
+Major banks to shut down in 96 hours? X account that predicted internet outages makes new claim, here is the truth
+General
+Govt steps in over WhatsApp blocking third-party AI agents before Meta Muse launch
+Mobile Phones
+Realme 17 Ultra vs Vivo X300 FE vs iQOO 15: Price in India, camera, processor and other expected differences
+Most Searched Mobile Phones
+Best Phones Under 10000
+Best Phones Under 20000
+Best Phones Under 30000
+Upcoming Phones in 2026
+Latest Mobile Phones
+Latest Phones
+Vivo X500
+Vivo X500 Pro
+Motorola Razr Fold
+Oppo K14 Plus
+Most Searched Laptops
+Best Laptops Under 30000
+Best Laptops Under 40000
+Best Laptops Under 50000
+Trending Movies
+Ramayana: Rise of a Legend
+Chor Nikal Ke Bhaga 2
+Avengers: Doomsday
+Eetha
+King
+Movies & Web Series
+Best Movies
+Latest Movies
+Upcoming Movies
+Best TV Shows & Web Series
+Latest TV Shows & Web Series
+Upcoming TV Shows & Web Series
+Trending Web Series
+Dil Ki Bewafaiyaan
+OT-8 Mrityulok
+Dhai Chaal
+Panchayat Season 5
+Pushpaka Vimaan
+OTT Providers
+Netflix
+ZEE5
+JioHotstar
+SonyLiv
+SUBSCRIBESubscribe for the industry's biggest tech newsEnter your email to get notified about our new solutions
+By submitting your email, you agree to our 
+Terms and Privacy Notice.
+SUBSCRIBE
+CONNECT WITH US
+Times Center, FC-6, 1st Floor, Sector 16A, Film City, Noida - 201301
+(+91-120-6776999)
+(1800 121 0005)
+Suggestion: editor@digit.in
+Business: business@digit.in
+Website: sales@digit.in
+© 2026 Digit.in, All rights reserved
+About Us
+Contact Us
+Advertise with us
+Regulatory
+Terms & Conditions
+Privacy Policy
+Disclaimer

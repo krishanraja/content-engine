@@ -1,0 +1,201 @@
+OpenAI Releases GPT-6.3 Astra With New Persistent Mode and Better Coding
+
+ News
+Deals
+Round-Ups
+How-To
+iPhone 18
+iPhone Duo
+Watch
+iOS 27
+Apple TV
+
+Login 
+
+ Search
+
+ Latest news 
+
+Safari Technology Preview 259 Fixes Tab Reloads, Video Loading and Trackpad Zoom
+
+ 15 hours ago 
+
+iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair
+
+ 21 hours ago 
+
+Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico
+
+ 22 hours ago 
+
+ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut
+
+ 22 hours ago 
+
+ChatGPT Voice Adds Live Video and Screen Sharing to GPT-Live on iPhone
+
+ 1 day ago 
+
+Home›News›OpenAI Releases GPT-6.3 Astra With New Persistent Mode and Better Coding
+OpenAI Releases GPT-6.3 Astra With New Persistent Mode and Better Coding 
+
+ Shane Watson
+
+ 1 minute read
+
+Dec 11th, 2026 9:13 PM EET | News
+
+OpenAI has launched GPT-6.3 Astra, its latest flagship AI model, with native audio and video understanding, improved coding capabilities, and faster reasoning. The update also introduces a new Persistent mode that allows the model to work independently on complex tasks for more than 24 hours.
+
+The release comes less than a month after GPT-6.2 arrived in ChatGPT, with OpenAI now focusing on better communication, token efficiency, and professional workflows.
+
+GPT-6.3 Astra brings native audio and video understanding
+
+GPT-6.3 Astra can directly process sound and motion, identify changes in a speaker’s tone, recognize background noises, and understand how audio corresponds with on-screen activity.
+
+ Don’t miss the best of The Mac Observer
+
+Add us to your Google favorites and see more of our Apple reporting in your Google Search results. One tap, no account changes.
+
+ Or get it by email
+
+The model also processes multiple video frames together to reduce token consumption, making lengthy recordings cheaper and faster to analyze.
+
+Improved coding, reasoning, and professional performance
+
+OpenAI shared several benchmark results demonstrating improvements across software engineering, scientific research, and professional tasks.
+
+Terminal-Bench 4.1: 67.3%
+
+Vals Code Migration: 89.6%
+
+Terminal-Bench-Science: 78.9%
+
+Vals Index v2.3: 71.7%
+
+Julius DeepFinance: 64.7%
+
+GPT-6.3 Astra outperforms Claude Fable 5.2 and Gemini 4 Neon on Terminal-Bench 4.1, while also improving frontend development, 3D modeling, and hardware engineering.
+
+New Persistent mode supports extended AI tasks
+
+Available through Codex and the Responses API, Persistent mode gives developers additional computing time for demanding projects that require extensive experimentation and verification.
+
+OpenAI explains:
+
+It can work independently for hours, sometimes for more than a day, questioning its assumptions and using what it learns from each attempt to improve the next.
+
+In mathematical research evaluations, Persistent mode increased accuracy from 67.3% at maximum reasoning effort to 78.5%.
+
+How to access GPT-6.3 Astra in ChatGPT
+
+OpenAI is rolling out the model to ChatGPT Plus, Pro, Business, Edu, and Enterprise subscribers.
+
+To access the new model:
+
+Open ChatGPT and start a new conversation.
+
+Check the model or reasoning selector for GPT-6.3 Astra.
+
+Upload an audio or video recording to try its new multimodal capabilities.
+
+OpenAI is also tripling Astra usage limits for Plus, Pro, and Business subscribers while increasing API speeds by 25%.
+
+API pricing remains unchanged at $8 per million input tokens, $0.40 per million cached input tokens, and $40 per million output tokens. Developers can access the model using the gpt-6.3-astra identifier.
+
+Discussion
+
+ Cancel reply
+
+Join the discussionCommenting as a guest — your email is never published · Log in
+
+Protected by Akismet — be kind, stay on topic.
+PreviewPost comment 
+
+Δ
+
+This site uses Akismet to reduce spam. Learn how your comment data is processed. 
+
+Related Articles
+
+ 01
+
+ Safari Technology Preview 259 Fixes Tab Reloads, Video Loading and Trackpad Zoom 
+
+ Apple released Safari Technology Preview 259 on December 17, 2026, with several bug fixes and performance improvements. The latest experimental... 
+
+ 02
+
+ iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair 
+
+ iFixit has published its teardown of Apple’s latest iPad mini with the A20 Pro chip, revealing several internal design changes... 
+
+ 03
+
+ Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico 
+
+ Apple has brought Hearing Test and Hearing Aid to AirPods Pro 2 and AirPods Pro 3 in Mexico. The company... 
+
+ 04
+
+ ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut 
+
+ OpenAI announced three new features for ChatGPT Dot on Thursday, December 17. The update lets you message or call your... 
+
+497482
+
+Shane Watson
+
+news
+
+0
+
+1797023630
+
+Get in touch
+
+Twitter
+
+Facebook
+
+YouTube
+
+Threads
+
+Contact us
+
+About TMO
+
+Privacy Policy
+
+Affiliate Disclosure
+
+Explore
+
+News
+
+How-To
+
+Mac
+
+iPhone
+
+iPad
+
+AirPods
+
+More
+
+Apple Vision Pro
+
+Apple Watch
+
+Apple TV
+
+iOS
+
+macOS
+
+iCloud
+
+ © 1998–2026 The Mac Observer. All rights reserved.

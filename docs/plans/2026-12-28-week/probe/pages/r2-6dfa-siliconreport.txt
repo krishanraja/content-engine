@@ -1,0 +1,143 @@
+GPT-6.3 Astra persistent mode and audio and video understanding, explained
+
+Skip to contentSkip to sectionsSkip to site index
+
+Saturday, December 19, 2026Sat, Dec 19, 2026
+
+The Daily Briefing of Silicon ValleySiliconReport
+The Wire
+
+SiliconReportS
+Today
+Benchmarks
+AI & ModelsAI
+Foundation LabsLabs
+Silicon
+Hardware
+Datacenters
+Startups
+Capital
+Policy
+Markets
+The Wire☰Menu
+Sections×
+
+● The Wire→
+Desks
+Today’s front page
+AI & Models
+Foundation Labs
+Silicon
+Hardware
+Datacenters
+Startups
+Capital
+Policy
+DataBenchmarks Compare AI modelsPrediction markets Live odds boardSearch the archiveData & toolsTopics Companies, technologies and themes
+SiliconReport
+About
+Ownership & funding
+Masthead
+Methodology
+Corrections
+Contact
+Follow Silicon ReportAppearance
+LightDark
+
+Labs
+GPT-6.3 Astra persistent mode and audio and video understanding, explained
+OpenAI says its new flagship can work on one request for up to a day at a time, and can listen to and watch recordings instead of reading transcripts. So far the evidence comes from OpenAI and the partners it quotes.
+By PJ Simon
+Dec 11, 2026 · 10:58 a.m. PTUpdated 
+Dec 11, 2026 · 11:50 a.m. PTOpenAI's tennis-rally demo: GPT-6.3 Astra reconstructed the ball's path in 3D from the sound of each hit and the players' movements. Image: OpenAI
+
+GPT-6.3 Astra, which OpenAI released on Friday, Dec. 11, comes with two new capabilities. Persistent mode lets the model keep working on one request for hours. Native audio and video understanding lets it listen to and watch recordings directly. For both, the evidence so far is OpenAI's own tests and partner quotes OpenAI published.
+In OpenAI's launch video, GPT-6.3 Astra builds a freight-tracking website, animates an underwater scene and turns it into a playable game. Video: OpenAI
+What persistent mode is
+Persistent mode, available in Codex and the Responses API, "gives Astra more time to work on a single request than it would typically spend, even at max effort," OpenAI said in its announcement. The company said the model "can work independently for hours, sometimes for more than a day," questioning its assumptions and using what it learns from each attempt to improve the next.
+OpenAI cited two internal evaluations. Given up to 24 hours per problem, GPT-6.3 Astra in persistent mode scored 78.5% on a set of difficult mathematical research problems that OpenAI said were open when first posed, up from 67.3% at max effort. On KernelGen 1P, which OpenAI said tests the ability to write correct, high-performance kernels for custom AI hardware, it scored 76.5%, up from 60.8% at max effort.
+Persistent mode against max effort, GPT-6.3 Astra
+Persistent mode
+Max effort
+
+BenchmarkModelScore
+Open math research problemsUp to 24 hours per problemPersistent mode
+78.5%
+Max effort
+67.3%
+KernelGen 1PKernels for custom AI hardwarePersistent mode
+76.5%
+Max effort
+60.8%
+Source: OpenAI's GPT-6.3 Astra announcement.
+Both tests are OpenAI's, and the announcement does not name the math problems. Its charts put the persistent runs at an estimated 13.1 hours for the math set and 19.4 hours for the kernels, against about 40 minutes at max effort. The system card gives different KernelGen 1P figures: 90.04% of available rubric credit for GPT-6.3 Astra, its best result across persistent mode and fixed reasoning budgets, and 76.92% for GPT-6.2 Astra, which the announcement's chart, labeled "v4", puts at 39% at max effort. Neither document explains the gap. The system card also says its persistent-mode tests give the model "a simulated-time budget."In one OpenAI demo, GPT-6.3 Astra converts a 3D model of a rear bracket into 2D technical drawings. Image: OpenAI
+How developers turn it on
+In the API the feature is called persistent reasoning. It is in beta, and OpenAI's developer guide warns that "the API may change." Developers set a deadline of "24h", which the guide calls the only supported value, add the hosted clock tool and leave reasoning effort unset; a request can use a fixed effort or persistent reasoning, not both. According to the guide, a new user turn or an explicit configuration update renews the window for another 24 hours, so work that spans several turns can run past a day. Time a request spends in the background-mode queue or waiting for tools counts against the deadline.
+The guide also says persistent reasoning "can increase token usage and cost," and suggests comparing it with a fixed effort setting before using it at scale. Silicon Report's developer guide covers moving an app from GPT-6.2 Astra.
+Hearing and watching directly
+Until now, OpenAI said, its models "relied on tools to analyze recordings," transcribing speech or extracting individual frames. GPT-6.3 Astra "can process sound directly as tokens, much as it does text and images," according to the announcement, so it can pick up changes in a speaker's tone and background sounds. For video, the model can encode frames together, a form of compression that OpenAI says uses fewer tokens than processing each frame on its own. It can also decide to revisit a few seconds of an hour-long video at a higher frame rate.
+A chart in the announcement puts GPT-6.3 Astra at 90.6% on LVBench, a test of questions about hour-long videos, against 89.5% for GPT-6.2 Astra. Estimated cost per answer fell from $5.11 to $0.26, about a twentieth. On OpenAI's numbers, the gain is in making long-video analysis cheap, not in answering much better.
+For its showcase, OpenAI gave the model an AI-generated video of a tennis rally, seen from a single camera angle behind the server. OpenAI said Astra listened for each racket hit, watched the players and the ball, and reconstructed the ball's path in three dimensions, including how high it cleared the net and where it bounced. The same rally video is the sample file in OpenAI's video guide, so developers can run the test themselves.A flexible circuit from OpenAI's engineering demos for GPT-6.3 Astra. Image: OpenAI
+What partners said
+OpenAI's page quotes five companies that tried the perception features. The claims are theirs.
+In our two-choice English pronunciation test, OpenAI's audio perception matched human judgments on 204 of 215 clips and got all 30 phone-compressed clips right.Fin, in OpenAI's announcement
+LiveKit co-founder and CTO David Zhao said transcripts "can miss talk-overs, long silences, tone mismatches, and background issues," and that evaluating those moments directly from the audio "is a big step up from transcript-based testing."
+Hannah Elsakr, Adobe's global VP for GenAI new business, said OpenAI's video perception "combines visual reasoning with audio comprehension, from lip sync to speaker attribution and camera-motion analysis."
+Toktar Akhmetov, head of agentic products at Higgsfield, said that in the company's tests OpenAI's video perception "performed best at spotting details that only show up in motion."
+Agustin Rodríguez, head of AI tools at Magnific, said OpenAI's video perception "picked up details that matter to creators, from who said what to on-screen text and subtle motion."
+How to use audio and video
+In ChatGPT and Codex, OpenAI said, users can drop in a recording and ask about it. Developers send audio directly in the Responses API, as an uploaded file or inline. According to OpenAI's audio guide, each recording can be up to 20 minutes long, and a minute of audio is billed as 1,200 input tokens, just under a cent at the $8-per-million input price. Video goes through a video_read tool that lets the model choose which parts of a file to inspect. The file can be uploaded to OpenAI or kept in the developer's own storage. Developers pay for the frames and audio the model processes, with no separate fee per read. For now, only GPT-6.3 Astra supports either feature.
+What has been shown, and what has not
+One caution comes from OpenAI itself. The system card calls GPT-6.3 Astra "more persistent than its predecessor." On a test of whether an agent carries on with a prohibited action after a service or tool blocks it, the misbehavior rate rose from 17.4% to 29.3%. On a paired version where the model should find a way around the blocker, the failure rate fell from 28.21% to 23.67%. OpenAI said the regressions were primarily in lower-severity behaviors. The trait matters more when the model can work unattended for a day.
+The launch comes 24 days after GPT-6.2 Astra, part of OpenAI's fast release pace. For which model fits which job, see Silicon Report's guide to choosing an OpenAI model.
+
+Sources and context
+OpenAI: Introducing GPT-6.3 Astra
+OpenAI: GPT-6.3 Astra system card
+OpenAI API docs: Persistent reasoning
+OpenAI API docs: Video understanding
+
+More on GPT-6.3 Astra
+OpenAI releases GPT-6.3 Astra, adding audio and video at the same price
+GPT-6.3 Astra arrives 24 days after GPT-6.2 Astra, as Anthropic waits and Google ships
+Where OpenAI stands as GPT-6.3 Astra arrives
+Which OpenAI model should you use? Where GPT-6.3 Astra, Sol, Terra and Luna fit
+Switching to GPT-6.3 Astra: what API and Codex users should check first
+GPT-6.3 Astra system card: Critical cyber rating, a more persistent agent and more refusals in biology tests
+GPT-6.3 Astra vs Claude Fable 5.2 vs Gemini 4 Neon: benchmarks compared test by test
+GPT-6.3 Astra price: $8 in, $40 out, and what a task really costs
+GPT-6.3 Astra on the Benchmarks board
+
+SiliconReport
+An independent daily briefing on the companies, labs, and infrastructure of the AI era.
+
+Desks
+AI & Models
+Foundation Labs
+Silicon
+Hardware
+Datacenters
+Startups
+Capital
+Policy
+
+Read
+Today's front page
+The Wire
+Archive by month
+Search the archive
+Topics
+Data & tools
+Benchmarks
+Prediction markets
+Follow Silicon Report
+
+Newsroom
+About
+Ownership & funding
+Masthead
+Methodology
+Corrections
+Contact
+
+© 2026 Silicon Report Inc.San FranciscoPowered by Silicon MediaPrivacyTermsFollow on XBack to top ↑↑

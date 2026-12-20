@@ -1,0 +1,57 @@
+Source: https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/
+datePublished: 2026-12-17T08:27:04+00:00
+
+Meta Muse Video 2: Multi-Shot AI Video With Sound Tops Text-to-Video Rankings
+by Nino Leitner
+3 days agomode_comment --> -->Jump to Comment Section
+Subscribe to News - Software                                                                        
+Log in to subscribe to this category.                    
+New to CineD?                    Register                                                                                            
+Email address                                                                                            
+Password                                                                            
+Stay logged in                                                                                                                                                                                                                                                                
+Log in                                                                                            
+or                                                                        
+Connect with                                            
+You are logged in as                                                     
+You are now subscribed to this category:                                        
+News - Software                                        
+We will send you notifications in your browser, every time a new article is published in this category.                                
+You can change which notifications you are subscribed to in your notification settings.                                        
+Software NewsAI
+by Nino Leitner3 days ago
+Subscribe to News - Software                        
+Meta has just released Muse Video 2, its new AI video model that plans several shots from one prompt, generates clips of up to 30 seconds with synced audio, and edits or extends existing footage with plain-language instructions. Two independent-looking leaderboards already put it at the top for text-to-video. But some of the numbers going around on social media do not match what Meta and its partners actually say, so I went through the sources.
+If your Instagram feed looks like mine this week, you have probably seen posts claiming Muse Video 2 makes 30-second videos with “100+ cuts” for four cents a second, with 15 free minutes per day. Several of these posts are paid partner content for Higgsfield, one of the platforms that sells access to the model. So instead of repeating them, we checked Meta’s own research blog, its developer documentation, the Higgsfield Arena leaderboard and Artificial Analysis. Here is what holds up, and what does not.
+Muse Video 2 arrives one day after our look at the Kling 4.5 Preview, and in a month where Seedance 2.5, Gemini Omni Flash and the tools in our AI video roundup all pushed longer, multi-shot generation. The pace is hard to keep up with, even for us.
+What Meta announced
+According to Meta’s research blog, Muse Video 2 and Muse Image 2 are “starting to roll out” in the Meta Model API, in Meta’s Muse app and across Meta’s apps. Mark Zuckerberg announced both models yesterday.
+The headline feature is multi-shot generation. Instead of one continuous take, the model breaks a prompt into separate shots and cuts between them, with consistent characters and settings. Meta shows a six-panel claymation storyboard used as an input, which the model turned into six matching shots. Another of Meta’s example prompts simply asks for “3 separate shots with hard cuts”. Clips can then be extended seamlessly from the last frame.
+The second big feature is editing. You can take an existing video, generated or not, and change the look, the camera, the motion or the sound with a written instruction. Audio is generated natively and in sync with the picture, so dialogue, effects and ambience come out of the same pass.A six-panel storyboard Meta used as input for a six-shot Muse Video 2 generation. Image credit: Meta
+Specs: 720p, up to 30 seconds
+On paper, the specs are modest in resolution and generous in length and control. Per Meta’s model page, clips run from 4 to 30 seconds at 720p. There are six aspect ratios, from 21:9 to 9:16, so both cinemascope-style framing and vertical social formats are covered.
+For references, Muse Video 2 accepts a text prompt plus up to 20 reference images, 5 reference videos and 5 audio clips. That is a lot of steering for a model at this level, and it is where it gets interesting for previs and pitch work: you can feed in character sheets, a location photo, a camera move from an existing clip and a temp music cue at the same time.
+720p is the obvious limit. For storyboards, animatics, mood films or social content, that is fine. For anything that needs to sit next to camera footage in a 4K timeline, it is not, and upscaling only goes so far.A frame from Meta’s Muse Video 2 launch film. Image credit: Meta
+Where you can use it, and what it costs
+Developers get access through the Meta Model API (model id “muse-video-2.0”). Meta lists the price at $0.08 per second of input and output video. A full 30-second clip therefore costs $2.40 at list price, before any editing passes.
+Meta also names launch partners in its developer blog: Higgsfield, fal and the Runway Developer API have the model now, and Adobe Firefly will add it “soon”. Higgsfield’s Head of Product, Axultan Alimkulov, says in Meta’s post that the model reads a scene “the way a collaborator would”. Partner quotes are partner quotes, of course.
+Higgsfield sells the model in credits, not per second. Its X post says Muse Video 2 is “live now at 64% off” with “daily free usage for new users”. The site’s plans currently start at $19 per month for 270 credits (Starter) and go up to Ultra with 3,000 credits. Paid plans include seven days of free Muse Video use at two to six times “the standard daily limit”, but Higgsfield does not publish what that standard limit is.The same launch film switches to an anime look. Image credit: Meta
+Is it really number one?
+Partly, yes. On the Higgsfield Arena, where users vote blind between two generations, Muse Video 2 competed under the code name “Black Swan” before launch. When I checked the Text to Video board on December 17, it sat at number one with an Elo score of 1147 (±26), a 70.9% win rate and 3,472 votes. Kling 4.5 Preview followed at 1085, then Happy Wan at 1071 and Seedance 2.5 at 1063.
+The broader picture is more mixed. On the same Arena’s overall video board, Muse Video 2 is second (1125) behind Happy Wan (1157), and it is also second in Reference to Video. In the vote categories, it wins clearly in physics, acting and camera movement, but scores only 47% in “Editing & Montage”, where Kling 4.5 Preview leads with 73%. That is a little ironic for a model sold on its cuts. Keep in mind that Higgsfield both runs this Arena and sells the model.
+Artificial Analysis, which runs its own blind-vote arena, puts Muse Video 2 at number one in five of its six video leaderboards. It leads text to video with audio by more than 50 Elo points. In image to video with audio, Happy Wan and PixVerse V7 are still ahead. Artificial Analysis also compares the price: $4.80 per minute, against $8.45 for PixVerse V7 and $12 for Happy Wan.
+What we could not confirm
+Here are the claims from the social posts that we could not verify in any primary source:
+“$0.04 per second”: Meta’s own API price is $0.08 per second. Higgsfield’s 64% launch discount on credits may bring the effective cost down, but neither company quotes a per-second price of $0.04.
+“15 free minutes per day”: Higgsfield only says there is a daily free limit for new users that resets the next day. It gives no number.
+“30 seconds with 100+ cuts”: Meta gives no maximum number of cuts. A Higgsfield guide uses “a hundred cuts” as a section title for its stress tests, and its published example prompt asks for “about 20 shots joined by hard cuts” in 28 seconds.
+“Recreate any Reel with the same pacing and camera work”: Meta does not describe such a feature. Reference videos can guide motion and camera movement, so something close may work, but that is not the same as a promised feature.
+None of this makes the model bad. It does show why paid posts are not a spec sheet.A frame from Mark Zuckerberg’s teaser video for Muse Video 2. Image credit: Meta
+What it means for filmmakers
+The combination that stands out to me is not the length or the ranking, but references plus editing. Being able to change the camera move or the sound of an existing clip with a sentence, while keeping the shot itself, is much closer to how directors actually give notes. If you want to think through where tools like this fit in a production, and where the ethical lines are, Drew Geraci’s MZed course Directing the Future: Ethical AI Video for Filmmakers is a good place to start.
+Meta has not posted its launch film on YouTube. Here is the launch post from AI at Meta on X, with the film:
+Introducing Muse Video 2 and Muse Image 2, our most capable media models yet, built to take creation from initial ideas to complete films.
+Designed to work together across the full creative workflow:
+🎬 Muse Video 2 brings multi-shot generation, seamless video extension, and… pic.twitter.com/Z909bqM9OA— AI at Meta (@AIatMeta) December 16, 2026
+Higgsfield, which sells access to the model, published its own launch video on YouTube:
+Have you tried Muse Video 2 yet, and does multi-shot generation change how you would use AI video for previs or pitches? Or is 720p still a dealbreaker for you? Let us know in the comments below!

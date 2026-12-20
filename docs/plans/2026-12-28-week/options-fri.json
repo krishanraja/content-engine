@@ -1,0 +1,38 @@
+{
+ "week_start": "2026-12-28",
+ "series": "mind_the_gap",
+ "options": [
+  {
+   "id": "f9757300-165e-4318-8de2-9606d5bd620e",
+   "rank": 1,
+   "pitch": "Anthropic runs 43,000 agents, and a team of ten never does ten times the work: an org design decision for every leader. Anthropic runs about 43,000 agents for about 5,300 staff, and across 14 tests a team of agents got between 38% and 91% of the extra work you would expect. For leaders budgeting for agents in a workflow, more is better, but never one for one.",
+   "why_now": "Anthropic published the report on 15 December 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "5e82027c-28b0-4e36-a07e-52a5912fe509",
+   "rank": 2,
+   "pitch": "AI predicted a mystery radio station's messages 62% of the time; nobody yet knows what they mean. An Estonian researcher says AI found repeating sequences in the messages of Russia's mystery radio station, predicting them with up to 62% accuracy. Hobbyists who have tracked it for years say he found the pattern and still not the meaning. For any business, it is a sharp lesson in what AI pattern-finding is.",
+   "why_now": "Meduza reported the claim and the doubts on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "11581ddd-2a89-48ee-b61d-e603c2ea9b27",
+   "rank": 3,
+   "pitch": "Benchmarking firm Vals AI found 18 of 25 AI models overstated their chances of success by 7 to 37 points. Vals AI asked 25 models to bid their chance of success before 923 tasks: 18 overstated it by 7 to 37 points, and one bid 69.5% and managed 32.3%. For anyone who trusts an AI because it sounds sure, sureness is the wrong signal.",
+   "why_now": "Vals AI published the study on 16 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "2c9ee253-089a-497e-bd9f-1b9ceb61cf65",
+   "rank": 4,
+   "pitch": "Enterprise leaders now get 8.1 times the typical firm's AI output per worker, up from 4.9. OpenAI's data shows the heaviest business users got 8.1 times as much AI output per active user as the median firm in November, up from 4.9 in May, with agents doing 76% of it. For any business, the gap between leaders and the rest is widening.",
+   "why_now": "OpenAI published the December edition on 15 December 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

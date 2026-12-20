@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why could an AI agent earn a man a college degree without him learning anything?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Riley Walz hand his whole degree to an AI agent?",
+      "answer": "He ran it as a test. He wanted to see whether a machine could automate college, half hoping it could not. He wrote it up as a New York Times opinion essay to raise questions about how AI is used in education.",
+      "evidence": [
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "Part of me hoped a machine couldn’t automate it. It could,"
+        },
+        {
+          "url": "https://newser.com/story/401708/he-got-a-college-degree-but-ai-did-all-the-work.html",
+          "domain": "newser.com",
+          "date": "2026-12-15",
+          "quote": "the stunt raises fundamental questions about how it's used in education and beyond"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Futurism doubts the value of the stunt: \"His point ... is one that’s been clear for years now\", and it calls the deception manipulative. The original essay could not be read (paywall), so his full stated motive is known only through these two summaries."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why could an agent do the coursework at all?",
+      "answer": "The degree was fully online at Newlane University, an accredited college in Utah. Essays and exams were submitted through the university's website, so an agent given access to that site could write the essays and sit the exams itself.",
+      "evidence": [
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "He built an AI agent and gave it access to the university’s website where students submit work and take exams."
+        },
+        {
+          "url": "https://newser.com/story/401708/he-got-a-college-degree-but-ai-did-all-the-work.html",
+          "domain": "newser.com",
+          "date": "2026-12-15",
+          "quote": "Walz then built an AI agent to complete an associate's degree for him: writing essays, taking exams"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that the agent was blocked from any coursework. Searched both source pages; the cited Times essay was unreadable."
+      },
+      "mechanism_type": "the model: all assessment runs through one web portal a logged-in agent can use",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did no instructor flag the work as AI?",
+      "answer": "He told the agent to write like a mediocre student, with typos and slang. Instructors judged by how human the writing sounded, and the deliberate flaws passed that test. One professor praised his essay for its human voice.",
+      "evidence": [
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "he instructed it to write like a mediocre college student and deliberately sprinkle in typos."
+        },
+        {
+          "url": "https://newser.com/story/401708/he-got-a-college-degree-but-ai-did-all-the-work.html",
+          "domain": "newser.com",
+          "date": "2026-12-15",
+          "quote": "Walz intentionally told the bot to mimic a mediocre student, complete with typos and slang, and cruised through 22 courses without being flagged"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The figure of 22 courses appears only on Newser; Futurism says only \"a full associate’s degree\". Newser also reports \"his degree is now under review\", so whether he finally holds the degree is not settled."
+      },
+      "mechanism_type": "the rule: detection rests on whether writing reads as human, which an agent can fake",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did the live video check fail to catch him?",
+      "answer": "Newlane's anti-plagiarism step was a 30 minute video call at the end of each class. It checked that a real person answered on camera, not where the answers came from. The agent listened to the call and put lines on his screen to say.",
+      "evidence": [
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "Newlane required students to participate in a 30 minute video call at the end of each class as a measure against plagiarism, and even this Riley automated with AI."
+        },
+        {
+          "url": "https://newser.com/story/401708/he-got-a-college-degree-but-ai-did-all-the-work.html",
+          "domain": "newser.com",
+          "date": "2026-12-15",
+          "quote": "feeding him real-time answers on his screen during required video calls with professors"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found. Neither source reports Newlane's response to the method or any change to the call. Scope: both source pages."
+      },
+      "mechanism_type": "the rule: the check proves a person is present, not that the thinking is theirs",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why do the people running the course not police it harder?",
+      "answer": "The sources hint that staff see AI cheating as everywhere and treat learning as the student's own choice. His professor was disappointed, not surprised, and not keen to hunt cheaters. Nothing read gives Newlane's own reasons, its costs or its rules.",
+      "evidence": [
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "His anthropology professor said she was disappointed but not surprised because of how ubiquitous AI cheating is."
+        },
+        {
+          "url": "https://futurism.com/future-society/man-graduates-degrees-ai-agent",
+          "domain": "futurism.com",
+          "date": "2026-12-15",
+          "quote": "“The people who want to learn, learn,” she said."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Newser reports his degree \"is now under review\", which suggests the school does act once told. Futurism notes Princeton now mandates proctors for in-class exams, so some institutions are policing harder."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The degree was assessed entirely through things an agent can produce: files on a portal, writing that sounds human, and spoken answers on a call. Each check tested the output, not who did the thinking. Two futures follow. If schools assume agents are normal, assessment moves back to supervised rooms, as Princeton's proctors suggest, and online degrees cost more to run. If they keep remote checks, an online credential certifies access to a good agent more than learning. The signal that separates them is whether Newlane revokes this degree and changes its video-call rule.",
+    "open_question": "If every test a degree uses can be passed by an agent, what is the diploma still proving?"
+  }
+}

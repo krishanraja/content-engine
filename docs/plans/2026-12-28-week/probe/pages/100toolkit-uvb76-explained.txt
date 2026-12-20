@@ -1,0 +1,251 @@
+We finally know who runs the Buzzer, Russia's doomsday radio, and what it's for
+
+← 100toolkit.comMessage me
+
+We finally know who runs the Buzzer, Russia's doomsday radio, and what it's for
+
+Erik Markus Kannike, December 2026
+
+БРОНТОЗАВР
+
+"Brontosaurus", the code word that reached a Soviet missile base in October 1962
+
+This is the third part of my series on UVB-76. In the first I cracked its code list with AI, and in the second I read the logbook its crew left behind.
+
+If you only want the answer, jump to what it is and who runs it.
+
+On 27 October 1962, the worst day of the Cuban missile crisis, a 25-year-old Soviet signals officer named Valery Yarynich picked up a telegraph tape at a nuclear missile base in the Urals and read one word: "Brontosaurus". It told the base to move its radios to wartime frequencies, and because it could never be sent in peacetime, Yarynich took it to mean that nuclear war had begun. When he showed the tape to the lieutenant colonel on duty, the officer's hands were trembling.
+
+The Soviet General Staff sent its gravest orders as code words like this one, through a system called Monolit, and whoever received one opened a sealed packet to learn what to do. Each order went out by cable and by radio at once, so that it would arrive even if the cables were cut, and Russia still uses the system today.
+
+UVB-76, the station that has buzzed on shortwave since the 1970s, is the radio backup for one part of the country, the Leningrad Military District around St Petersburg. Other districts have stations of their own, such as the one at Rostov-on-Don for the south and the one at Ulan-Ude for the east. They all pass orders to army units by voice, and the Buzzer buzzes in between so that the people listening know the line is alive.
+
+Play the buzz
+
+Nine seconds of UVB-76, recorded in 2002. Each block is one buzz. Recording by Mysid, public domain.
+
+The code list gave me the station's timetable, which was good enough to forecast a drill two days ahead, and the logbook showed how its transmitter was run. Together with a Soviet radio manual, army auction notices and what other listeners have dug up over the years, they are enough to say what the station is and who runs it.
+
+AI has cracked Russia's doomsday radio, the world's most famous numbers stationThe first story. Each dot is a message, and red is the latest round of the list.
+Secret logbook from abandoned base reveals how The Buzzer (UVB-76) worksThe second story. This is the cover of the crew's log from 2005.
+
+The Buzzer is also called UVB-76, UZB-76 and Iskra
+
+Four names come up around this station. Three of them mean the same radio line, and the fourth, Monolit, is the larger system that the line belongs to.
+
+The BuzzerThe nickname listeners gave it, after the sound.
+
+UZB-76Its call sign, the name the voice said on the air. Listeners heard it as UVB-76, and the mistake stuck.
+
+IskraRussian for "spark", the name its own crew wrote in the logbook. It is the name of the army signals unit that the line belonged to.
+
+MonolitRussian for "monolith", the General Staff's system for sending orders as code words. The Buzzer is one line in it.
+
+The crew worked at Povarovo, a General Staff transmitter site outside Moscow with 17 transmitters, and they labelled this one by who it was for. Iskra, officially the 69th signals centre, was the signals unit of the Moscow Military District headquarters. Former conscripts still say they served "on Iskra", and the logbook uses the same name for a second channel.
+
+Iskra4625 kHztransmitter 164antenna 186on at 00:00off at 10:00The Buzzer's line in the logbook for 8 November 2005.
+
+The call sign is the part that changes. In September 2010 the Moscow district was merged into a new western one, the station left Povarovo, and UZB-76 became MDZhB. It has changed three more times since, and the current call sign, NZhTI, came in at the end of 2020 together with a new set of code words.
+
+The station's call signs. The bigger the letters, the longer it used them.
+
+The Buzzer is run by an army signals unit near St Petersburg
+
+In November 2002 someone put up a web page about the station without signing it. It reads like an equipment card, and it gives the unit, the owner and the purpose.
+
+Signals centre No. 1 of the General Staff
+Transmitter centre No. 143
+On air around the clock, with a backup set every day from 10:00 to 10:50
+User: the Moscow Military District headquarters, buried command post
+The buzz: a sound generator for duty reception
+Purpose: alert signals and combat control commands to army units and enlistment offices
+Listeners reply by telephone to the headquarters' duty officer
+The page as it was saved in November 2002.
+
+Nine years later an explorer found the crew's logbook in the abandoned building, and it shows the Buzzer's transmitter going off at 10:00 and coming back at 10:50, day after day, just as the card says. Whoever wrote it knew the station from the inside.
+
+The Buzzer's transmitter in the crew's logbook, 3 October to 7 December 2005, one row per day. Solid rows are time on the air, and faint ones are where the crew left the time out. On 4 December it ran all day.
+17 November 2005, in the crew's handwriting: "10:00–10:50, transmitter 166 taken off the air for maintenance". It was carrying the Buzzer that day.
+
+So until 2010 the Buzzer belonged to the headquarters of the Moscow Military District, and its transmitter stood at military unit 44684 in Povarovo, transmitter centre No. 143 of the General Staff. The unit was then disbanded and the building left empty.
+
+Today the station belongs to the Leningrad Military District, which faces Finland and the Baltic states and was re-created in February 2024, after Finland joined NATO. It is run from a signals centre at Agalatovo, north of St Petersburg, with the call sign Sudak, Russian for "zander". According to Priyom.org, the group that follows the station most closely, it switches between several transmitter sites, and one of them belongs to Iskra, the same unit as in the logbook.
+
+Until 2010
+Today
+
+Whose orders it carries
+Moscow Military District
+Leningrad Military District, before 2024 the Western one
+
+Signals unit
+69th signals centre, Iskra
+Signals centre at Agalatovo, Sudak
+
+Transmitters
+Military unit 44684, Povarovo
+Several sites, including the 60th signals centre, Irtysh, and the 69th, Iskra
+
+Call sign
+UZB-76
+NZhTI
+
+The station left Povarovo in September 2010 and is now run from Agalatovo, just north of St Petersburg. The red line is Russia's land border with NATO countries.
+
+The Buzzer is one piece of a bigger network
+
+Russia's military districts have stations like this of their own. In 2002 there were four, run from Moscow, St Petersburg, Rostov-on-Don and Yekaterinburg, and the Buzzer was the one for Moscow.
+
+St PetersburgThe Buzzer, 4625 kHz, for the Leningrad district
+Rostov-on-DonThe Pip, 5448 kHz by day and 3756 by night, for the Southern district
+Yekaterinburg4325.9 and 5465.9 kHz in 2002, for the Volga and the Urals
+Ulan-UdeASYP, named after its call sign, for the Eastern district
+Stations that pass orders to Russia's military districts.
+
+The station in Rostov-on-Don, which listeners call the Pip, is still on the two frequencies it used in 2002. Its messages have the same form as the Buzzer's, and on the Buzzer's drill days nearly half of what the southern stations send goes out within two minutes of a Buzzer message, so the districts rehearse on one timetable. The one in the east, ASYP, was first heard in 2011 and is traced to a signals regiment in Ulan-Ude.
+
+The network is called Monolit, and Russia still uses it
+
+Monolit already existed when the Soviet Union set up its nuclear missile force in 1959. From 1966 missile units listened for it around the clock. A history of one missile army describes operators who sat in headphones for months, "listening into the chaos of the air" for two call signs, one of them RGT-77. Headquarters sent test signals at odd hours to check on them, and missing one was a serious offence.
+
+In the late 1970s machines replaced those operators in the missile regiments, but Monolit lived on, and the proof is on public auction websites, where the army went shopping for parts. In August 2009 the Defence Ministry advertised for a contractor to install signalling equipment at five military addresses by the end of November. The original page is gone, but a radio listener had copied it to a forum.
+
+The job: equipment for remote control of communications and sending of signals
+Two units in Kaliningrad and one in Naro-Fominsk, near Moscow
+The 69th signals centre in Moscow, better known as Iskra
+The system it belongs to: Monolit-AS
+Auction notice of 11 August 2009, as the listener copied and underlined it.
+
+The 69th signals centre is Iskra, so the unit behind the Buzzer was one of the places where Monolit was being installed. Kaliningrad is Russia's territory between Poland and Lithuania, which puts the same system on NATO's border.
+
+The ministry advertised again in 2015, this time for radio receiving equipment worth up to 8 million roubles, about €130,000 at the time. That notice is still online, and its title says what Monolit is for, "centralised combat control", the army's term for sending orders from the top straight down to the units. The delivery address was Vladimir, the city where one of Russia's three nuclear missile armies has its headquarters.
+
+Sending combat control commands is also the Buzzer's job, one level further down. At Povarovo the General Staff's own signals went out on two channels that the crew called KV-9 and KV-19, and the district's went out on the Buzzer.
+
+Monolit
+Povarovo site
+
+The General Staffcommands all the armed forces
+Signals centre No. 1its signals unit
+KV-9 and KV-19two channels
+Forces under the General Staff
+
+Moscow district headquarterscommands one military district
+Iskraits signals unit
+4625 kHzthe Buzzer, call sign UZB-76
+Army units and enlistment officesin that district
+The two levels of Monolit at Povarovo when the crew kept its logbook in 2005: who spoke, through which unit, on which channel and to whom.
+
+The messages are built the same way too. In January 2012 a radio hobbyist shared a log of Russian military Morse code, and in it was RGT-77, the call sign the missile units used to listen for. Its message has the same parts in the same order as the ones the Buzzer reads aloud: a call sign, five digits, a word and two groups of four digits.
+
+Three messages in Russian spelling.
+
+The rules for sending a signal are in the radio manual that the Soviet General Staff put into force in 1986. It is the same manual that helped me crack the list in the first story, and it explains why the voice on the Buzzer never calls anyone first and reads everything twice.
+
+Signals are sent without calling the receiver first
+The call sign, twice
+The signal, twice
+The manual's example: digits, a code word and digits again. The word, ДУКАТ, means "ducat"
+Article 64 of the radio manual of the Soviet armed forces, 1986.
+
+The Buzzer talks to duty officers and enlistment offices
+
+The orders used to come from a command post under the Moscow district's headquarters beside the Moskva river, where, by the official account, Stalin's security chief Lavrenty Beria was shot in the bunker in 1953. They went to the district's army units and to its enlistment offices, the local offices that call people up.
+
+A regular on a Russian radio forum described the other end of the line in 2010. An enlistment office of any size, they wrote, has a duty room with a shortwave receiver, and when a signal comes in, the officer on duty has it decoded and starts on the task it sets. Answers go back to headquarters by telephone.
+
+The buzz is there so that a simple radio can find the station
+
+Most of the army's alert channels stay silent until there is something to send, and catching a signal on them takes good receivers and trained staff on watch day and night. The Buzzer had to reach an ordinary officer with a simple radio, and a loud, constant sound is easy to tune in to. The army calls the machine that makes it a generator, and in 2001 listeners heard a man at the station complain about it.
+
+Я 143. НЕ ПРИНИМАЮ ГЕНЕРАТОР Я 143. НЕ ПРИНИМАЮ ГЕНЕРАТОР"I am 143. Not receiving the generator." 143 was the transmitter centre at Povarovo, and its crew had stopped hearing the buzz.
+
+Listening like this is called duty reception, and the 1986 manual has a rule for it. The frequency has to stay the same even when something is jamming it, which is why the Buzzer has been on 4625 kHz for as long as anyone has listened, while the other channels at Povarovo moved up and down the dial through the day.
+
+In duty reception a change of frequency is not permitted, even when there is interference
+Article 68 of the same manual.
+
+Most of the Buzzer's messages are a roll call
+
+On a normal day a voice breaks into the buzz and reads a few code words and numbers from a long list that repeats. They work as a roll call, because anyone who copies them down correctly was at the radio. The same thing went on inside the building at Povarovo, where the Monolit alarm rang 323 times in 66 days and only 42 signals went out.
+
+About four times a year the station rehearses a real alert, squeezing a month of countdown into one day. The script is so regular that in the first story I forecast the drill of 9 December two days ahead, and seven of my eight messages came within 13 minutes of the time I gave.
+
+The press tends to report a busy day on the Buzzer as a warning, and nearly always it is one of these drills. When the war in Ukraine did come, the station got quieter. Its list stopped the day before the invasion of February 2022 and came back in April 2023.
+
+One digit separates a mobilisation drill from the real thing
+
+In January 2013 the Buzzer read a message in plain words.
+
+МДЖБ ОБЪЯВЛЕНА КОМАНДА 135 МДЖБ ОБЪЯВЛЕНА КОМАНДА 135"MDZhB, command 135 announced", read on 25 January 2013. MDZhB was the station's call sign at the time.
+
+A village council in Orenburg region has published what those numbers mean. At command 125, 135 or 145 the staff who receive the reservists have two hours to get to their places, and the same commands are used for exercises. The call-up itself starts at command 25, 35 or 45, once the village has phoned the enlistment office to confirm it. On the Buzzer that would be "command 35 announced", the 2013 message with one digit missing.
+
+The last real mobilisation was in 2022, and a sister station spoke up the day before it. The Air Horn, near Smolensk, had sent nothing but tests since it came on the air in 2017. On 20 September 2022 it read its first real messages, and the next day Vladimir Putin announced the mobilisation of 300,000 reservists.
+
+Anyone can listen, because the code words mean nothing without the sealed packet
+
+Most orders would come as a code word, the way "Brontosaurus" did in 1962. Its meaning is written down in advance and sealed in a packet that the duty officer opens when the word comes, so a foreign listener hears the word and learns nothing. It is also why I can name the station's next message without knowing what it orders.
+
+The last page of the logbook, sealed with the stamp the crew used for packets. It reads "Military unit 44681, for packets".
+
+Sending it in the open has advantages. A shortwave receiver is cheap and works when the phones and the internet are down, and one transmitter covers the whole district. The manual also forbids the listeners to switch on a transmitter of their own, so an enemy can find the station that gave the order but never the units that heard it.
+
+The Buzzer has nothing to do with the Dead Hand
+
+The best-known theory says that the buzz is a sign of life, and that if it ever stops, Russia's nuclear missiles launch by themselves. The machine in that story is real. It is called Perimeter, nicknamed the Dead Hand, and it has been on duty since 1985. Yarynich, the officer who picked up the "Brontosaurus" tape, helped build it and later described it in public. It works with rockets that fly over the country and send launch orders by radio straight to the missiles, with no duty officer in between.
+
+The Buzzer is about ten years older, and it talks to people. It has also stopped without anything happening, for a day in June 2010 and again in November 2025, when a drone strike cut its power. In December 2024 the head of the Russian parliament's defence committee, Andrey Kartapolov, said that the station has a job to do and that it has no connection to the nuclear forces.
+
+What is UVB-76 and who runs it?
+
+UVB-76 is the radio backup for sending orders to the army in one part of Russia, today the Leningrad Military District. It is part of Monolit, the General Staff's system for sending orders as code words, and other districts have stations like it. The district headquarters uses it to reach the duty officers of its army units and enlistment offices. The buzz keeps them tuned in, the daily messages check that they are listening, and the drills rehearse the day when the words are real.
+
+What is it?
+The backup radio line for orders in one military district
+
+Who runs it?
+The Moscow district until 2010, the Western district until 2024, the Leningrad district today
+
+Which unit?
+Military unit 44684 at Povarovo until 2010, the signals centre at Agalatovo today
+
+Are there others?
+Yes, at Rostov-on-Don for the south and Ulan-Ude for the east
+
+Who listens?
+Duty officers in army units and enlistment offices
+
+Why does it buzz?
+So that a simple radio can find it and everyone can hear that the line works
+
+What does it say most days?
+A roll call, read in order from a list of about 340 lines
+
+And on drill days?
+A month of countdown in one day, about four times a year
+
+What would a real order be?
+A code word whose meaning is sealed in a packet, or for mobilisation "command 25, 35 or 45"
+
+Is it the Dead Hand?
+No
+
+What is it called?
+NZhTI on the air today, UZB-76 until 2010, and Iskra to its old crew
+
+Its next drill should come on Wednesday 10 February 2027, and anyone with a shortwave radio can hear it on 4625 kHz.
+
+Sources
+
+Yarynich told the Brontosaurus story in the Bulletin of the Atomic Scientists in 2012 and described Monolit and Perimeter in his book "C3: Nuclear Command, Control, Cooperation" (2003). The round-the-clock watch from 1966 and its end in the regiments are in volumes 2 and 4 of the history of the 50th Rocket Army.
+
+The 2002 web page is anonymous and survives on a mirror of Geocities. The 1986 manual is «Руководство по радиосвязи Вооруженных Сил СССР», part 2, in a retyped copy. Call signs and their dates are from Priyom.org.
+
+The account of enlistment office duty rooms and the reason for the buzz is by NDR631 on radioscanner.ru, who gives it as a personal view. The RGT-77 log was shared in the same thread. Iskra is described by former conscripts on Wikimapia.
+
+The logbook was found by bydunai. The transmitter timetable, dated 1 November 2002, was posted on radioscanner.ru by Desert_Fox. The 2009 notice is auction 7-464915 and the 2015 one is tender 0173100004515000999.
+
+Map data: Natural Earth.
+The first story: AI has cracked Russia's doomsday radio, the world's most famous numbers station
+The second story: Secret logbook from abandoned base reveals how The Buzzer (UVB-76) works

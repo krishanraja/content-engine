@@ -1,0 +1,51 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Goodfire raise $200 million at a reported $2.1 billion valuation?",
+  "rungs": [
+    {"n": 1, "question": "Why did Goodfire raise $200 million?",
+     "answer": "To buy computing power and hire people. Its largest stated aim is to reverse-engineer a whole large language model, starting with at least $10 million spent on an open-weight Qwen model.",
+     "evidence": [
+       {"url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability", "domain": "thenextweb.com", "date": "2026-12-15", "quote": "It will spend the new money on computing power and hiring."},
+       {"url": "https://www.arageek.com/en/goodfire-raises-200m-at-2-1b-valuation-to-decode-how-ai-models-think", "domain": "arageek.com", "date": "2026-12-16", "quote": "The new money will go on computing power and people."},
+       {"url": "https://www.goodfire.com/blog/our-series-c", "domain": "goodfire.com", "date": "2026-12-15", "quote": "We just raised a $200M Series C to solve interpretability."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "None found in the four readable reports and Goodfire's own announcement. Goodfire's own post names the goal (solving interpretability) but not the split between compute and hiring, which comes from the CEO's words to Semafor as relayed."},
+     "mechanism_type": "money: equity raised to fund compute and headcount",
+     "stop": null},
+    {"n": 2, "question": "Why would investors price Goodfire about 1.7 times higher only ten months after February's $1.25 billion round?",
+     "answer": "Because in those months its work moved from research into frontier labs: in November OpenAI embedded Goodfire researchers with deep access to its internal models, and it shipped live safety monitors. The sources report both facts; none says outright that they caused the price.",
+     "evidence": [
+       {"url": "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai", "domain": "goodfire.com", "date": "2026-11-16", "quote": "Our researchers will have deep access to OpenAI’s internal models and systems."},
+       {"url": "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability", "domain": "thenextweb.com", "date": "2026-12-15", "quote": "The valuation is up from $1.25B in February, when Goodfire raised $150M in a round led by B Capital."},
+       {"url": "https://valueaddvc.com/pulse/goodfire-200m-series-c-2-1b-valuation-nea-2026", "domain": "valueaddvc.com", "date": "2026-12-16", "quote": "Goodfire is one of a handful of auditors OpenAI hired for its new safety procedures, alongside Apollo Research, METR and Transluce, which makes AI safety auditing a paid market."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "ValueAddVC reads the round as a market-wide price for safety and security firms, not something particular to Goodfire: Irregular raised $200M at $1.5B the same day. Goodfire's own OpenAI post calls the work an embedded assessment and does not say it is paid."},
+     "mechanism_type": "contract: embedded assessment giving an outside firm access to a lab's internal models",
+     "stop": null},
+    {"n": 3, "question": "Why would a frontier lab let an outside firm look inside its models instead of doing the work itself?",
+     "answer": "Goodfire's pitch is independence: it says it sits outside the race between labs, so its findings carry weight a lab's own team cannot. But the sources also show labs treat the work as core, building their own tools and weighing an outright purchase, so the case for outsiders is argued, not shown.",
+     "evidence": [
+       {"url": "https://www.goodfire.com/blog/our-series-c", "domain": "goodfire.com", "date": "2026-12-15", "quote": "As an independent organization that sits outside of competitive race dynamics, we have a unique opportunity and a narrow window to help solve these problems and secure a good future for humanity."},
+       {"url": "https://valueaddvc.com/pulse/goodfire-200m-series-c-2-1b-valuation-nea-2026", "domain": "valueaddvc.com", "date": "2026-12-16", "quote": "The business also depends on frontier labs choosing to pay outside auditors rather than build interpretability teams in house, and OpenAI's own reported interest in buying Goodfire shows that labs see the work as core."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Anthropic built its own tool to read Claude's thoughts (TNW, Arageek), and OpenAI reportedly explored buying Goodfire for more than $5 billion (TNW, Arageek, ValueAddVC). Both point to labs bringing the work in house."},
+     "mechanism_type": "the model: independent outside auditor selling to several labs",
+     "stop": null},
+    {"n": 4, "question": "Why is the price $2.1 billion, less than half the $5 billion-plus OpenAI reportedly weighed paying?",
+     "answer": "Nothing read answers it. The $2.1 billion figure is Semafor's report; Goodfire's own announcement gives no valuation, and no source gives revenue, customer split or headcount, which is what a price would rest on.",
+     "evidence": [
+       {"url": "https://valueaddvc.com/pulse/goodfire-200m-series-c-2-1b-valuation-nea-2026", "domain": "valueaddvc.com", "date": "2026-12-16", "quote": "The valuation is reported, not confirmed by Goodfire: TechCrunch attributes the $2.1 billion figure to Semafor, and TechCrunch's report gives no revenue or headcount figures."}
+     ],
+     "strength": "open",
+     "counter": {"text": "None found across the four readable reports and Goodfire's two posts; three sources (cryptobriefing, fourweekmba, letsdatascience) refused access and one (startupresearcher) returned only a bot checkpoint."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The money is documented as going on compute and people for a bid to reverse-engineer whole models. The higher price lines up with Goodfire getting inside OpenAI's models in November, but no source ties the two, and the $2.1 billion itself rests on one outlet's report with no revenue behind it. Two futures follow from two assumptions. If labs keep paying independent outsiders, Goodfire signs a second frontier lab to an embedded assessment like OpenAI's. If labs decide the work is core, they build it in house or buy it, and Goodfire's lab work stays tied to OpenAI or ends in a sale. The signal that separates them is a second named frontier lab giving Goodfire inside access within the next year.",
+    "open_question": "If the labs that build the models are also the ones choosing and paying the firm that checks them, how independent can that check be?"
+  }
+}

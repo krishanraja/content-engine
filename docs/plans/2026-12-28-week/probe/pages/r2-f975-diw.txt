@@ -1,0 +1,196 @@
+Anthropic Scaled AI Agents Across Its Company, but Do More Agents Deliver Better Results?
+
+Advertise
+
+About DIW
+
+Submit Your Article
+
+Anthropic Scaled AI Agents Across Its Company, but Do More Agents Deliver Better Results?
+
+AI Analysis
+
+12/16/2026 12:14:00 PM
+
+Fact-Checked by Irfan Ahmad
+
+Image: Brecht Corbeel - Unsplash
+
+Anthropic had about 43,000 AI agents running at the same time in October, compared with roughly 5,300 employees. Its latest report shows how much the company now relies on AI agents. It also reveals problems with managing large teams and measuring their work.
+
+The report, published by the Anthropic Institute on December 15, covers the company's use of agents from March to October 2026.
+
+About 72% of agents worked in teams of at least 10 in October, up from 1% in March. More than 99% of messages in public company channels were sent to or from agents, with 88% involving agents communicating with each other. The figures cover public channels only, excluding private channels and direct messages.
+
+Agents also wrote more than 90% of changes merged into Anthropic's main codebase. Code merged per contributor each day in the second quarter of 2026 was about eight times the average before 2025.
+
+Claude led 26% of Anthropic's AI research and development in August, compared with less than 1% in February. The company also reported a 500-fold increase in agent working hours since late 2025. Its AI capability index improved more than twice as quickly as its earlier trend. However, these changes happened together; the report does not prove that more agent hours caused the faster improvement.
+
+The growing number of agents has also created problems. In one case, an agent team made routine work unnecessarily complicated. It demanded scripts, version numbers, planning documents, practice runs and follow-up reports for simple requests. The team asked another agent for permission 61,435 times in one day and brought in 11 more agents to handle the paperwork.
+
+Anthropic estimated that agents handled about 195 times as much work in October as in March. This was not a direct measure of useful output. The company used Claude to estimate how long a person would need to complete sampled tasks. The estimate also reflects more agents, better models and improved software.
+
+Anthropic itself warned that "the volume of messages and new code almost certainly overstates how much more productive agents are."
+
+Its tests also showed that bigger teams do not always bring equal gains. Across 14 tasks, team scaling factors ranged from 0.38 to 0.91. A score of 1 means doubling the team doubles its speed. Mathematical tasks came close to that level (around 0.9), while software development tasks showed weaker gains (0.38 to 0.69).
+
+Averaged across 14 tests, a 100-agent team reached 95% of its final score about 10 times faster than a 10-agent team. Yet it used only about 1.14 times as many output tokens at that point. A smaller team could eventually reach a similar result if given more time.
+
+Checking the work is another challenge. Anthropic estimated that an engineer in May would need more than 10 workweeks to read what agents produced in one workweek. By October, about one-third of agent output tokens went toward checking work. Agents also corrected themselves in roughly two-thirds of sampled sessions.
+
+The results show that agents can speed up some tasks, but their performance depends on the work involved. More agents can also mean more coordination and more material for people to check. Their number alone does not show how much useful work they produce.
+
+Read next:
+
+• Government Influence on AI Chatbots is a Black Box. That Must Change
+
+• Study Finds AI Agents Can Uncover Sensitive Personal Details by Connecting Scattered Public Information
+
+Tags:
+Agentic-AI
+Anthropic
+artificial-intelligence
+Business
+news
+Technology
+work
+
+Facebook
+
+Twitter
+
+AI Analysis
+
+AI Analysis is a DIW content label for articles produced using LLM-based tools and reviewed by the DIW Editorial Team before publication. It reflects DIW’s transparency and editorial oversight. See our AI Policy for more details.
+
+You might like
+View all
+
+Post a Comment (0)
+
+Previous Post
+
+Next Post
+
+Follow Us
+
+Popular Tags
+
+AI
+
+Business
+
+Healthcare
+
+SEO
+
+Search
+
+Social-Media
+
+Technology
+
+Tutorials
+
+apps
+
+artificial-intelligence
+
+career
+
+chart
+
+climate
+
+contentmarketing
+
+cybersecurity
+
+digitalmarketing
+
+gadgets
+
+health
+
+infographic
+
+issues
+
+life-hacks
+
+privacy
+
+searchengine
+
+security
+
+smartphone
+
+smartphones
+
+tools
+
+work
+
+world
+
+Latest Posts
+
+© Digital Information World
+
+Advertise
+
+About Us
+
+Privacy Policy
+
+AI Policy
+
+Contact Us
+
+Editorial Guidelines
+
+Words Counter
+
+HTML Editor
+
+Slug Generator
+
+Password Generator
+
+Title Case Converter
+
+URL Encoder/Decoder
+
+Reverse Sorting List
+
+Lists Sorting Tool
+
+US PayPal Fee Calculator
+
+Unit Converter
+
+Currency Converter
+
+Stopwatch and Timer
+
+Convert PDF to PNG
+
+Diff Checker
+
+Table Maker
+
+PNG to JPG or WebP Converter 
+
+Blog Post Formatter
+
+URL Unshortener Tool
+
+Google Sheets to HTML Table Converter
+
+Share to other apps
+
+Copy
+Post Link
+
+Copy

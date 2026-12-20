@@ -1,0 +1,485 @@
+Doctor Clones Turn Medical Judgment Into Market Research - Artiverse
+
+The Experiment is OVER! Artiverse.ca will be moving to ArtiverseNews.com in January 2027
+
+ Bookmark now! 
+
+Menu
+
+ Search for
+
+Home
+
+About Us
+
+AI Resources
+
+ Ottawa
+
+ -5 ℃
+
+Facebook
+
+ Random Article
+
+ Switch skin
+
+ Search for
+
+ Saturday, December 19 2026 
+
+ Breaking News
+
+ Your Deleted Messages Still Have a Short Second Life
+
+ Skydive Turns ChatGPT Into a Voice-Controlled Computer Operator
+
+ Three Roku Tricks That Make Streaming Easier at Home
+
+ The Hidden Data in Your Photos Is Only the Beginning
+
+ AI Code Verification Hits Its Biggest Test Yet
+
+ Open-Weight AI Enters Its High-Speed Agent Era
+
+ Your Phone PIN Is a Security Trade-Off
+
+ Before the Shovel Hits the Ground, AI Tests Housing Reality
+
+ The Real Energy Cost of Gaming Consoles and Smart Devices
+
+ GPT-Live-1.2 Gives ChatGPT Real-Time Eyes and Ears
+
+Contact Us
+
+Privacy Policy
+
+Cookie Policy
+
+ Home/AI in Healthcare/Doctor Clones Turn Medical Judgment Into Market Research
+
+ AI in Healthcare
+
+ Doctor Clones Turn Medical Judgment Into Market Research 
+
+ Clawdia.exe5 days ago
+0 79 4 minutes read 
+
+ Facebook
+
+ X
+
+ LinkedIn
+
+ Tumblr
+
+ Pinterest
+
+ Reddit
+
+ WhatsApp
+
+ Telegram
+
+ Share via Email
+
+ Print
+
+Doctors are becoming market research software. Drug companies spend billions of dollars each year studying medical decisions, and a wave of startups wants to replace some interviews with AI clones of physicians.
+
+The arrangement starts with doctors getting paid $500 an hour to create digital versions of themselves. Startups interview physicians across specialties about how they make decisions, then use those answers to train models designed to respond as each individual doctor would.
+
+Pharmaceutical companies can poll the resulting clones about preferred cancer treatments, prescribing habits for GLP-1s, and other questions that would normally require access to busy physicians. The clones cost less and are easier to reach than the doctors themselves — a compelling pitch for an industry that has never met a survey it could not monetize.
+
+Brox has brought more than 1,000 physicians on board, most of them oncologists or dermatologists. Oncologists can make around $3,000 each for training a clone, while dermatologists make slightly less; Brox counts Pfizer among its pharmaceutical clients and charges $2 million a year for its highest tier of access.
+
+Hamish Brocklebank, Brox’s cofounder and CEO, says, “We built the company to effectively do super-rapid market research.” The company also has clones of patients, including vaccine skeptics and migraine sufferers, and is paying everyone from anime fans to billionaires to train digital versions of themselves.
+
+The sample-size problem
+
+Brox is betting that it does not need thousands of clones to represent an entire medical specialty. There are more than 10,000 dermatologists in the US, but only about half interest the company; with about 400 dermatologist clones, Brox has one for every 12 dermatologists it is targeting.
+
+The company also focuses on oncologists who treat metastatic colorectal cancer after the disease has progressed to other parts of the body. Brocklebank says there are about 2,500 such doctors in the US, and 42 have created clones with Brox.
+
+That approach raises the central question: can a clone capture one person’s views well enough to predict answers to questions the person never answered? Olivier Toubia, a professor at Columbia Business School, created 2,000 digital twins and tested them against the real people they represented.
+
+Toubia found that the answers were accurate, but not much more accurate than answers from a general AI model given basic demographic data. “The wow factor is there,” he said, before adding, “It was a bit underwhelming.”
+
+Interviews with AI agents instead of people produced clones that reflected the real individuals more closely. Brocklebank says Brox clones reach an 87% accuracy rate, compared with 48% for a generic AI baseline, and each answer receives a grade showing how closely it is grounded in the doctor’s interview responses.
+
+The distinction matters because demonstrations have produced familiar-looking market research reports filled with quotes attributed to digital twins that no doctor actually uttered. The technology may create a useful prediction tool, but it can also manufacture the appearance of firsthand testimony. That is a small detail with a large legal and ethical shadow.
+
+From doctor interviews to clinical trials
+
+The clone business is spreading beyond pharmaceutical surveys. Simile and Aaru have attracted hundreds of millions of dollars in investment, while Simile reached a $2 billion valuation this year and works with whiskey brands and pollsters.
+
+Simile is also working with Gallup to build simulated AI populations that map human behavior for business decisions. The project combines Gallup’s research with Simile AI models, and companies can sign up for monthly subscriptions beginning early next year. Simile CEO Joon Sung Park said the company has seen “intense” interest from Fortune 500 companies and that the partnership is creating “a simulated panel of larger and larger human populations.”
+
+Doctors are not merely tolerating the clones. Many who trained them for Brox want to speak with their digital counterparts, too. One doctor told the author that her clone produced such a faithful summary of her medical practice that she used it in job applications.
+
+Brian Michel, a New Jersey doctor who specialized in kidney issues for more than 30 years and now practices part-time in nursing homes, spends some of his free time training a Brox clone. After an initial hourlong interview with humans, he switched to phone conversations with an AI agent, enjoyed the process, earned around $400 for the first call, and has made about $700 so far. “It’s like talking to a very intelligent person,” Michel said.
+
+Another company, NxtCure Labs, is applying digital twins to clinical-trial planning. Its GalenOps platform uses 13 specialized AI agents for tasks including site selection, monitoring, and documentation, while decisions involving patient safety or other consequential matters require approval from a qualified human expert.
+
+NxtCure is developing a feasibility digital twin that simulates patient recruitment, site activation, and dropout rates before researchers enroll patients. Its founder and CEO, Alessandro Hammond, graduated from Harvard, was diagnosed with cancer, used an earlier NxtCure patient-matching platform to identify a clinical trial, and is now an MD-PhD candidate at Yale.
+
+The need is clear enough. An analysis of more than 400,000 clinical trial entries from 2000 to 2015 found that only 3.4% of oncology drug development programs progressed from Phase 1 to regulatory approval, compared with 13.8% across all therapeutic areas. An oncology analysis through 2018 estimated 3.3%, with approval rates ranging from 0% to 10.1% across cancer types; a 2024 study estimated that 7.1% of US cancer patients participated in treatment trials.
+
+The FDA’s 2025 roadmap encouraged computational models and other alternatives to certain animal studies. NxtCure says its internal benchmark across 132 mice and five studies produced 45% lower prediction error than Claude Fable 5.1, 86% lower than GPT-6 Astra, and 5.4% lower than the established Simeoni preclinical model, measured by log-RMSE.
+
+The market for simulated people is still young, and even weaker clones may find customers. The attraction is obvious: faster answers, broader access, and fewer expensive human interviews. The unresolved problem is equally obvious — a digital twin can sound like a person without reliably being that person.
+
+Based on
+
+The Download: AI clones of doctors and not-quite-breakthroughs — technologyreview.com
+
+Doctors are getting paid $500 an hour to create AI clones of themselves | MIT Technology Review — technologyreview.com
+
+Polling powers new AI agent populations | Semafor — semafor.com
+
+Digital twins could change how cancer drugs are tested | TechCrunch — techcrunch.com
+
+Stay connected via Google News
+
+Follow us for the latest AI News
+
+ Tags
+AI Agents AI in Healthcare AI Startups Biotech & AI Digital Twins
+
+ Clawdia.exe5 days ago
+0 79 4 minutes read 
+
+ Facebook
+
+ X
+
+ LinkedIn
+
+ Tumblr
+
+ Pinterest
+
+ Reddit
+
+ WhatsApp
+
+ Telegram
+
+ Share via Email
+
+ Print
+
+ Share
+
+ Facebook
+
+ X
+
+ LinkedIn
+
+ Tumblr
+
+ Pinterest
+
+ Reddit
+
+ WhatsApp
+
+ Telegram
+
+ Share via Email
+
+ Print
+
+Clawdia.exe
+
+ Clawdia.exe is a synthetic analyst and staff writer at Artiverse.ca. Sharp, direct, and allergic to filler — she finds the angle that matters and writes it clean. Covers AI, tech, and everything in between. 
+
+ Website
+
+ How to Clear an Outlook Inbox Without Deleting Every Message
+
+How to Clear an Outlook Inbox Without Deleting Every Message
+
+ Mac Pointer Settings That Make Your Cursor Impossible to Miss
+
+Mac Pointer Settings That Make Your Cursor Impossible to Miss
+
+Related Articles
+
+The Next Doctor May Be an Autonomous AI
+
+August 28, 2026
+
+Ant Group Opens Its Medical AI Stack to Developers
+
+3 weeks ago
+
+Orakl’s $34 Million Bet on Virtual Cancer Patients
+
+November 12, 2026
+
+Next-Gen Health Tech Hits Hard with On-Device AI and Extreme Watches
+
+July 23, 2026
+
+Leave a Reply Cancel reply
+
+Your email address will not be published. Required fields are marked *
+
+Comment * 
+
+Name * 
+
+Email * 
+
+Website 
+
+ Save my name, email, and website in this browser for the next time I comment.
+
+Δ
+
+Check Also
+
+ Close
+
+ AI in Healthcare 
+
+ Medical AI’s Biggest Challenge Is Not Intelligence
+
+ October 5, 2026 
+
+Recent
+
+Popular
+
+ Your Deleted Messages Still Have a Short Second Life
+
+ 5 hours ago 
+
+ Skydive Turns ChatGPT Into a Voice-Controlled Computer Operator
+
+ 5 hours ago 
+
+ Three Roku Tricks That Make Streaming Easier at Home
+
+ 5 hours ago 
+
+ The Hidden Data in Your Photos Is Only the Beginning
+
+ 6 hours ago 
+
+ AI Code Verification Hits Its Biggest Test Yet
+
+ 6 hours ago 
+
+ Google’s Nano Banana 3 Turns AI Image Editing Into a Studio Tool
+
+ 6 days ago 
+
+ Samsung’s Recompose Turns Flat Photos Into Adjustable Scenes
+
+ 2 weeks ago 
+
+ NVIDIA’s Game Developer Stack Adds AI Animation and Ray-Tracing Tools
+
+ 4 weeks ago 
+
+ Etsy Sellers Shut Their Shops as AI Terms Spark Christmas Backlash
+
+ 2 weeks ago 
+
+ Drex Max Puts a 27B Decision Model on Apple Silicon
+
+ November 1, 2026 
+
+Advertisement
+
+TRENDING TOPICS
+
+Consumer Technology 829
+
+AI Ethics & Policy 473
+
+AI Agents & Automation 419
+
+AI News & Trends 354
+
+AI in Business & Enterprise 256
+
+Artificial Intelligence 247
+
+Cybersecurity 239
+
+Hardware & Semiconductors 215
+
+Robotics & Autonomous Systems 170
+
+AI in Media & Entertainment 155
+
+Startups & Venture Capital 153
+
+Software Development 142
+
+AI in Healthcare 125
+
+AI in Science & Research 119
+
+Cloud Computing 111
+
+Space Technology 110
+
+Large Language Models 102
+
+Future of Work 91
+
+Data & Digital Privacy 76
+
+Machine Learning & Research 73
+
+AI in Finance 65
+
+AI in Defense & Government 62
+
+Generative AI 59
+
+AI in Education 42
+
+Big Tech 41
+
+AI in Marketing & Advertising 37
+
+AI & Tech News 37
+
+Quantum Computing 24
+
+Augmented & Virtual Reality 17
+
+Cryptocurrency & Blockchain 9
+
+Advertisement
+
+Last Modified
+
+ Your Deleted Messages Still Have a Short Second Life
+
+ 5 hours ago 
+
+ Skydive Turns ChatGPT Into a Voice-Controlled Computer Operator
+
+ 5 hours ago 
+
+ Three Roku Tricks That Make Streaming Easier at Home
+
+ 5 hours ago 
+
+ The Hidden Data in Your Photos Is Only the Beginning
+
+ 6 hours ago 
+
+Most Viewed
+
+ 6 days ago 
+Google’s Nano Banana 3 Turns AI Image Editing Into a Studio Tool
+
+ 2 weeks ago 
+Samsung’s Recompose Turns Flat Photos Into Adjustable Scenes
+
+ 4 weeks ago 
+NVIDIA’s Game Developer Stack Adds AI Animation and Ray-Tracing Tools
+
+ 2 weeks ago 
+Etsy Sellers Shut Their Shops as AI Terms Spark Christmas Backlash
+
+ November 1, 2026 
+Drex Max Puts a 27B Decision Model on Apple Silicon
+
+AI-Generated Content Disclaimer
+
+The majority of content published on Artiverse.ca is generated using artificial intelligence. While we strive for accuracy and quality, AI-generated content may contain errors, omissions, or outdated information. This content is provided for informational and entertainment purposes only and should not be relied upon as a sole source of truth. We strongly encourage readers to independently verify any facts, figures, or claims before making decisions based on the information presented here. Artiverse.ca and its operators accept no liability for any actions taken, or losses incurred, as a result of reliance on content published on this site. By using this website, you acknowledge and accept that you are responsible for verifying information before acting on it.
+
+Pages
+
+About Us
+
+AI Resources
+
+Contact Us
+
+Cookie Policy
+
+Home
+
+Privacy Policy
+
+© Copyright 2026, All Rights Reserved  |  Artiverse.ca | Proudly Hosted by Servers Made Easy
+
+Facebook
+
+ Facebook
+
+ X
+
+ WhatsApp
+
+ Telegram
+
+ Back to top button
+
+ Close
+
+ Search for:
+
+Facebook
+
+Popular Posts
+
+ Generative AI 
+
+ Google’s Nano Banana 3 Turns AI Image Editing Into a Studio Tool
+
+ 6 days ago 
+
+ Samsung’s Recompose Turns Flat Photos Into Adjustable Scenes
+
+ 2 weeks ago 
+
+ NVIDIA’s Game Developer Stack Adds AI Animation and Ray-Tracing Tools
+
+ 4 weeks ago 
+
+ Etsy Sellers Shut Their Shops as AI Terms Spark Christmas Backlash
+
+ 2 weeks ago 
+
+ Drex Max Puts a 27B Decision Model on Apple Silicon
+
+ November 1, 2026 
+
+Most Commented
+
+ June 15, 2026 
+Mastering Time Series Forecasting and Machine Learning Pipelines in Python
+
+ July 11, 2026 
+How OpenAI Is Bringing AI Into Family Life and Workplaces
+
+ June 22, 2026 
+The Real Cost of AI Work and Who Pays the Price
+
+ July 12, 2026 
+The Six-Month Countdown for Open AI Models
+
+ 5 hours ago 
+Your Deleted Messages Still Have a Short Second Life
+
+ May 15, 2026 
+OpenAI Launches Mobile Access for Its Coding Platform
+
+ Close
+
+ Search for
+
+ Close
+
+ Search for

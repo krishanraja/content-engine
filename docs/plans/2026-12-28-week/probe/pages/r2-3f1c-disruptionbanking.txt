@@ -1,0 +1,128 @@
+
+Anthropic in Early Talks for $17 Billion Nvidia Chip Financing Under $500 Billion Platform | Disruption Banking
+‹
+›
+ BREAKING INTEL
+How Did Ireland Build New Sovereign Funds After the Bailout Years?•
+Anthropic in Early Talks for $17 Billion Nvidia Chip Financing Under $500 Billion Platform•
+Why Does the Mormon Church Own $305 Million of Palantir?•
+Why Is QRT Expanding Its Market Making into Hong Kong and Europe?•
+Crypto Hacks in 2026 Reach Nearly $9 Billion as Smaller Attacks Multiply•
+HSBC Takes $8.5 Billion Equity Hit on BoCom Stake With Fair-Value Accounting Shift•
+MARKETS
+Banking
+Capital Markets
+Digital Assets
+Sustainability ESG
+Fintech
+Press Releases
+Contact Us
+Subscribe
+Esc
+DISRUPTION BANKING
+✕
+Banking
+Capital Markets
+Digital Assets
+Sustainability ESG
+Fintech
+Press Releases
+Contact Us
+Home
+/Artificial Intelligence
+Anthropic in Early Talks for $17 Billion Nvidia Chip Financing Under $500 Billion Platform
+Scott Danaher
+Published 17 Dec 2026 • 5 min read
+Anthropic is in early talks to raise about $17 billion to purchase Nvidia chips under the chipmaker’s $500 billion financing platform.
+Lenders including Blackstone, Apollo Global Management and Goldman Sachs are discussing the package. The financing would be structured as asset-backed debt with the chips serving as collateral. Nvidia has the option to provide residual-value support covering up to 25% of any shortfall if Anthropic defaults and the hardware is liquidated.
+A source told Reuters the deal is likely to be finalised in the new year. No agreement has been signed and the size or structure could still change. The talks would mark the first transaction under Nvidia’s financing program, which was announced in August 2026 but has seen little deployment to date.
+Nvidia’s $500 Billion AI Chip Financing Platform
+Nvidia unveiled the $500 billion platform in August 2026 to mobilise third-party institutional capital for AI infrastructure purchases. Special-purpose vehicles would buy the chips and lease them to end users, with the hardware serving as primary collateral.
+The residual-value support, capped at 25%, is designed as limited credit enhancement to address concerns that rapid GPU depreciation could leave lenders under-collateralised. In a default, lenders would first sell the chips. Nvidia would then cover up to 25% of any remaining gap.
+Chief executive Jensen Huang has framed the program as a response to circular financing concerns in which the company or its customers effectively fund one another’s purchases. By bringing in independent capital from banks and private-credit firms rather than funding purchases itself, the platform aims to reduce the appearance that Nvidia is underwriting demand for its own products.
+As of mid-December 2026 the platform had not closed a material transaction. The Anthropic talks would represent its first concrete deployment. Earlier residual-value deals involving Broadcom and Anthropic featured higher support levels, often in the 70-85% range on senior tranches. Nvidia’s 25% cap is materially more limited and leaves lenders with greater residual-value exposure.
+Anthropic’s Broader Compute Financing Commitments
+The proposed $17 billion facility sits against a much larger wall of commitments. Anthropic’s updated S-1 disclosed roughly $895.4 billion in contractual spend for compute and infrastructure.
+The largest arrangements include approximately $161 billion in Broadcom-related TPU equipment leases financed through SPV structures, at least $121 billion with Google, at least $110 billion with Amazon, up to $120.5 billion with SpaceX’s AI unit for Nvidia GPUs, and minimum commitments of roughly $47-49 billion with Microsoft. Additional deals with Nscale and Lambda for Nvidia GPU capacity add further capacity.
+Many of these agreements are take-or-pay. Anthropic must meet the stated minimum spend regardless of actual usage, with shortfall payments required as true-ups. A large portion is non-cancelable except in limited circumstances such as uncured material breach. The Broadcom deals use the same SPV and residual-value support structures that Nvidia is now proposing.
+These arrangements keep some debt off Anthropic’s own balance sheet in the near term while still creating multi-year fixed obligations that must be serviced even if utilisation or pricing falls short. Hyperscaler contracts with Google, Amazon and Microsoft concentrate risk because these firms are both major customers and major suppliers of compute. Nvidia itself took about $10 billion in Anthropic’s recent private placement alongside the IPO.
+How AI Capex Is Increasingly Financed with Debt
+Plus500’s December 17 post on the talks captured a shift in how the AI race is being framed. “The cost of competing in AI is becoming part of the story,” the firm wrote, noting Anthropic’s $895.4 billion in disclosed commitments. “The AI race isn’t just about building better models anymore. It’s also about deciding how much capital to commit—and how to finance it.”
+A Bank for International Settlements bulletin published on December 16 observes that AI investment is increasingly funded by debt rather than operating cash flow, often through off-balance-sheet vehicles supported by sponsors. It highlights data-centre vehicles, securitisations and project finance. These are the same structures used in the Broadcom-Anthropic deals and the proposed Nvidia facility.
+High ratings on these instruments often rest on lease, guarantee or residual-value commitments from technology sponsors. Weaker AI demand could test those commitments. Historical loss rates may understate risk if residual values fall sharply or if sponsor support proves less robust under stress. Concentration through a small number of sponsors creates the potential for correlated losses.
+Nvidia’s program addresses one circular-financing critique by introducing outside capital, yet it does not eliminate concentration, residual-value risk or multi-year non-cancelable obligations. With hyperscalers projected to spend up to $4 trillion annually on AI infrastructure by 2030, according to Huang, individual facilities of $17 billion remain modest in absolute terms. Collectively, the commitments and financing structures have become central to questions about the sustainability of the current investment cycle.
+Forward Outlook for the Anthropic-Nvidia Deal
+If the deal closes it would give Anthropic additional high-end Nvidia GPU capacity while adding further multi-year payment obligations to its existing commitments. Nvidia’s residual-value support would be limited to 25%, lower than the 70-85% levels Broadcom provided on earlier Anthropic deals. For Nvidia the transaction would mark the first material use of its $500 billion platform, with outside lenders funding most of the purchase.
+Nvidia is already in talks with other smaller firms and neoclouds to deploy more of the platform’s financing in 2027. Analysts have noted that the thinner backstop, relative to earlier residual-value structures, could keep some lenders cautious. A successful close would test whether third-party capital can fund large Nvidia chip purchases at scale without Nvidia taking on the majority of the residual risk.
+Author: Scott Danaher
+See Also
+Elon Musk Warns of AI Debt Crisis as Nscale Pauses $45bn Anthropic Compute Work | Disruption Banking
+Why Are AI Credit Markets Pricing Hyperscaler and Chipmaker Default Risk So Differently? | Disruption Banking
+Why Are AI Credit Default Swaps Hitting Record Spreads? | Disruption Banking
+Tweet
+Share
+Share
+Written By
+Scott Danaher
+Sub-editor and Writer at Disruption Banking. Covering capital markets and banking. Independent journalism for traders, investors and senior leadership
+View Profile →
+Leave a Reply Cancel reply
+Your email address will not be published. Required fields are marked *
+Comment * 
+Name * 
+Email * 
+Website 
+ Save my name, email, and website in this browser for the next time I comment.
+The reCAPTCHA verification period has expired. Please reload the page.
+NEWSROOM BRIEF
+Stay Ahead of Banking Disruption
+Get our daily brief delivered to your inbox every morning.
+First name 
+Last name 
+Email 
+I agree to receive emails from Disruption Banking and accept the Privacy Policy. 
+Subscribe →
+Keep reading
+Related stories
+ Artificial Intelligence
+Why is CoreWeave Being Replaced By Anthropic in the Nasdaq-100?
+Nasdaq said on December 11 that CoreWeave will leave the Nasdaq-100 effective before the open on December 21,…
+Dec 14, 20265 min read
+ Artificial Intelligence
+Elon Musk Warns of AI Debt Crisis as Nscale Pauses $45bn Anthropic Compute Work
+Elon Musk weighed in on the financing strains facing AI infrastructure projects in a post on X. The…
+Dec 10, 20264 min read
+ Capital Markets
+How Did Anthropic Shares Hit Record Close After First Major Lock-Up Release?
+Anthropic shares closed at a record $129.22 on December 15, up 4.88%, on the day lock-up restrictions expired…
+Dec 16, 20265 min read
+Banking is changing faster than it’s being explained.
+Welcome to #DisruptionBanking, an independent global news publication covering Banking, Capital Markets and Digital Assets. Join our worldwide readership to stay ahead of the stories shaping the future of finance.
+Pitch us a story →
+Independent coverage of banking, capital markets and digital assets, and the regulation reshaping all three.
+Partnerships, press releases, marketing and general enquiries: [email protected]
+Topics
+Banking
+Capital Markets
+Digital Assets
+Company
+About Us
+Contact
+Resources
+Disruption 101
+Research Archive
+The Brief
+Banking news, once a day, no noise.
+First name 
+Last name 
+Email 
+I agree to receive emails from Disruption Banking and accept the Privacy Policy. 
+Subscribe →
+© 2026 All rights reserved for DisruptionBanking.
+Privacy PolicyInformation Obligations
+Write your email to verify subscription
+Email 
+Verify
+Loading...
+Sign up for our free newsletter and receive the latest banking and fintech stories, straight to your inbox - every week
+We use cookies to ensure that we give you the best experience on our website. If you continue to use this site we will assume that you are happy with it.OkPrivacy policy

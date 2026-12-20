@@ -1,0 +1,32 @@
+gate: REFUSED:
+  aim: off-sat-paidandscanned is a theme with 2 sourced stories; a theme carries at least 3 different ones (stories or sources, each with its url)
+  story_floor: mon-1 (51f75afc) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: mon-2 (3f1c0916) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: mon-3 (2b4449ae) fails its floor (whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: mon-3 (2b4449ae) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: mon-4 (32269599) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: mon-4 (32269599) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-1 (150ae547) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: wed-1 (150ae547) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-2 (e1699e6a) fails its floor (whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: wed-2 (e1699e6a) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-3 (934d0053) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle); replace it or fix what the floor names
+  story_floor: wed-4 (a4c7f520) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero's ladder lands on an open question, no landing veto); replace it or fix what the floor names
+  story: wed-4 (a4c7f520) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-2 (11581ddd) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a Friday sets a claim against the evidence: at least one rung with a counter); replace it or fix what the floor names
+  story: fri-2 (11581ddd) holds 0 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-3 (2c9ee253) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero's ladder lands on an open question, no landing veto; a hero has at least one sound angle); replace it or fix what the floor names
+  story: fri-3 (2c9ee253) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-4 (f9757300) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-4 (f9757300) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: off-tue-degreeagent fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-tue-tplconfused fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-tue-tplclosingeyes fails its floor (a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-tue-tplcatsdancing fails its floor (a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-tue-tplwolfcrowd fails its floor (a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-thu-tplcanthear fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tplwatching fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story_floor: off-thu-tpldunesday fails its floor (a meme never needs explaining); replace it or fix what the floor names
+  story: mon carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: fri carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed

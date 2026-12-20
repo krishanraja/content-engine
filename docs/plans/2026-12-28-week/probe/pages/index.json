@@ -1,0 +1,528 @@
+{
+ "https://macrumors.com/2026/12/14/openai-skydive-real-time-mac-control": {
+  "file": "r2-e169-macrumors.txt"
+ },
+ "https://www.macobserver.com/news/openai-launches-skydive-to-control-your-mac-in-real-time-with-chatgpt/": {
+  "file": "r2-e169-macobserver.txt"
+ },
+ "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee": {
+  "file": "r2-51f7-techstartups.txt"
+ },
+ "https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/": {
+  "file": "r2-51f7-unite.txt"
+ },
+ "https://www.securities.io/replit-buys-coding-agent-maker-cline-in-its-largest-acquisition/": {
+  "file": "r2-51f7-securities.txt"
+ },
+ "https://replit.com/news/replit-acquires-cline": {
+  "file": "r2-51f7-replit-news.txt"
+ },
+ "https://cline.bot/": {
+  "file": "cline-announcement.txt"
+ },
+ "https://cline.bot/blog/cline-raises-32m-series-a-and-seed-funding-building-the-open-source-ai-coding-agent-that-enterprises-trust": {
+  "file": "cline-funding-2025.txt"
+ },
+ "https://www.theinformation.com/newsletters/ai-agenda/replit-buys-small-coding-rival-paying-6-5-million-per-employee": {
+  "unreadable": "403 Cloudflare challenge and paywall"
+ },
+ "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": {
+  "file": "r2-934d-google-blog.txt"
+ },
+ "https://www.instagram.com/googledeepmind/p/DhBarT4m5bQ/": {
+  "unreadable": "login wall, no caption in page"
+ },
+ "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/": {
+  "file": "deepmind-evals-live-duplex-1.txt"
+ },
+ "https://deepmind.google/models/model-cards/gemini-live-duplex-1": {
+  "file": "deepmind-modelcard-live-duplex-1.txt"
+ },
+ "https://arxiv.org/abs/2507.23159": {
+  "file": "arxiv-full-duplex-bench-v1-5.txt"
+ },
+ "https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1": {
+  "file": "r2-3f1c-bgov.txt"
+ },
+ "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips": {
+  "file": "r2-3f1c-yourstory.txt"
+ },
+ "https://ceoworld.biz/2026/12/17/anthropic-nvidia-chip-financing-17-billion/": {
+  "file": "r2-3f1c-ceoworld.txt"
+ },
+ "https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital": {
+  "file": "r2-3f1c-nvidia-release.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073040/anthropicpbc-fwpxeeaprospea.htm": {
+  "file": "r2-3f1c-sec-fwp.txt"
+ },
+ "https://openai.com/signals/enterprise-data/": {
+  "file": "r2-2c9e-oai-signals.txt"
+ },
+ "https://www.instagram.com/therundownai/p/DhA-AvqkmRN/": {
+  "file": "rundown-ig-enterprise-signals.txt"
+ },
+ "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/": {
+  "file": "cined-muse-video-2.txt"
+ },
+ "https://yourstory.com/ai-story/meta-launches-muse-video-2-and-image-2-for-ai-content-creation": {
+  "file": "r2-150a-yourstory.txt"
+ },
+ "https://research.meta.ai/blog/muse-video2-and-image2": {
+  "file": "r2-150a-meta-research-blog.txt"
+ },
+ "https://dev.meta.ai/models/muse-video": {
+  "file": "meta-dev-muse-video.txt"
+ },
+ "https://www.vals.ai/research/models-dont-know-what-theyre-good-at": {
+  "file": "vals-self-knowledge.txt"
+ },
+ "https://www.instagram.com/getintoai/p/DhDXG5djfkL/": {
+  "unreadable": "login-gated app shell, no post text in page"
+ },
+ "https://robfleuren.nl/robotics/posts/six-ai-agents-design-an-office-s-building-systems-in-4-5-hours.html": {
+  "file": "robfleuren-mep-agents.txt"
+ },
+ "https://lifeboat.com/blog/2026/12/six-ai-agents-design-an-offices-building-systems-in-4-5-hours": {
+  "file": "lifeboat-mep-agents.txt"
+ },
+ "https://pasqualepillitteri.it/en/news/42085/claude-designs-mep-systems-8-story-building": {
+  "unreadable": "HTTP 520 server error on three tries"
+ },
+ "https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/": {
+  "file": "linkedin-saroya-mep.txt"
+ },
+ "https://www.whatpeoplemade.com/i/six-agents-designed-a-full-mep-plan-for-an-8-story-offic-208514.html": {
+  "file": "whatpeoplemade-solvaix-mep.txt"
+ },
+ "https://x.com/Solvaix/status/2129303871105208514": {
+  "unreadable": "X returns a script shell with no post text"
+ },
+ "https://anthropic.com/institute/scaling-agents": {
+  "file": "r2-f975-anth.txt"
+ },
+ "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/": {
+  "unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"
+ },
+ "https://www.instagram.com/therundownai/p/Dg_FjgAEuNh/": {
+  "file": "rundown-ig-scaling-agents.txt"
+ },
+ "https://futurism.com/future-society/man-graduates-degrees-ai-agent": {
+  "file": "futurism-degreeagent.txt"
+ },
+ "https://newser.com/story/401708/he-got-a-college-degree-but-ai-did-all-the-work.html": {
+  "file": "newser-degreeagent.txt"
+ },
+ "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html": {
+  "unreadable": "HTTP 403, paywall and bot block"
+ },
+ "https://meduza.io/en/feature/2026/12/14/an-estonian-expert-says-he-used-ai-to-crack-russia-s-doomsday-radio-hobbyists-who-have-tracked-the-buzzer-military-station-for-years-aren-t-so-sure": {
+  "file": "meduza-uvb76.txt"
+ },
+ "https://techradar.com/ai-platforms-assistants/ai-helps-to-crack-russias-uvb-76-doomsday-radio-codebook-rebuilt-using-3-759-messages-recorded-by-radio-hobbyists-and-1986-soviet-manual": {
+  "file": "techradar-uvb76.txt"
+ },
+ "https://100toolkit.com/blog/uvb-76/": {
+  "file": "100toolkit-uvb76.txt"
+ },
+ "https://100toolkit.com/blog/uvb-76-logbook/": {
+  "file": "100toolkit-uvb76-logbook.txt"
+ },
+ "https://100toolkit.com/blog/uvb-76-explained/": {
+  "file": "100toolkit-uvb76-explained.txt"
+ },
+ "https://www.pnp.ru/politics/v-gosdume-raskryli-taynu-radiostancii-sudnogo-dnya-uvb-76.html": {
+  "file": "pnp-kartapolov-uvb76.txt"
+ },
+ "https://news.ycombinator.com/item?id=50869673": {
+  "file": "hn-uvb76.txt"
+ },
+ "https://www.cia.gov/readingroom/document/0005508940": {
+  "unreadable": "returned the reading room front page, not the document"
+ },
+ "https://x.com/bookazoid_/status/2129534781192823164": {
+  "unreadable": "JavaScript-only page, no post text"
+ },
+ "https://www.mobileworldlive.com/apple/apple-micron-agree-8-5b-memory-deal/": {
+  "file": "r2-2b44-mobileworldlive.txt"
+ },
+ "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/": {
+  "file": "r2-2b44-apple-newsroom.txt"
+ },
+ "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/": {
+  "file": "r2-2b44-siliconangle.txt"
+ },
+ "https://api.fxtwitter.com/AravSrinivas/status/2132504862579716497": {
+  "file": "perplexity-x-srinivas.txt"
+ },
+ "https://thenextweb.com/news/perplexity-35bn-valuation-nvidia-srinivas": {
+  "file": "perplexity-tnw.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm": {
+  "file": "r2-a4c7-sec-ex991.txt"
+ },
+ "https://www.instagram.com/therundownai/p/Dg_CdATSm7_/": {
+  "file": "rundown-ig-cloudflare.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm": {
+  "file": "cloudflare-8k-main.txt"
+ },
+ "https://www.iclarified.com/104514/apple-and-micron-strike-85-billion-deal-for-us-made-modem-memory": {
+  "file": "r2-2b44-iclarified.txt"
+ },
+ "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/": {
+  "file": "r2-150a-fb-newsroom.txt"
+ },
+ "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/": {
+  "file": "r2-150a-testingcatalog.txt"
+ },
+ "https://www.digit.in/news/general/meta-launches-muse-image-2-and-video-2-ai-models-30-second-videos-to-improved-realism-check-all-enhancements.html": {
+  "file": "r2-150a-digit.txt"
+ },
+ "https://cryptobriefing.com/meta-muse-image-video-2-api/": {
+  "file": "r2-150a-cryptobriefing.txt"
+ },
+ "https://digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse": {
+  "file": "r2-150a-digitaltrends.txt"
+ },
+ "https://letsdatascience.com/news/meta-launches-muse-video-2-and-muse-image-2-models-2b14444c": {
+  "unreadable": "HTTP 403 forbidden"
+ },
+ "https://alphasignal.ai/news/meta-releases-muse-video-2-to-turn-reference-images-into-editable-sequences": {
+  "file": "r2-150a-alphasignal.txt"
+ },
+ "https://dev.meta.ai/docs/models": {
+  "file": "r2-150a-meta-dev-models.txt"
+ },
+ "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2": {
+  "file": "r2-150a-meta-dev-blog.txt"
+ },
+ "https://9to5mac.com/2026/12/16/apple-5g-modem-memory-micron-virginia/": {
+  "file": "r2-2b44-9to5mac.txt"
+ },
+ "https://www.koreajoongangdaily.com/business/micron-apple-seal-85-billion-deal-for-usmade-iphone-memory-chips/13029074": {
+  "file": "r2-2b44-joongang.txt"
+ },
+ "https://www.androidheadlines.com/2026/12/apple-micron-8-5-billion-us-memory-deal.html": {
+  "file": "r2-2b44-androidheadlines.txt"
+ },
+ "https://finimize.com/content/apple-taps-micron-for-85-billion-us-memory-push": {
+  "unreadable": "returns HTTP 202 with an empty body; text not retrievable verbatim"
+ },
+ "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/": {
+  "file": "r2-2c9e-uniteai.txt"
+ },
+ "https://letsdatascience.com/news/openai-report-agentic-tools-reach-76-of-enterprise-output-to-1af486e7": {
+  "unreadable": "Cloudflare challenge, HTTP 403, no verbatim text"
+ },
+ "https://openai.com/index/enterprise-ai-in-2027/": {
+  "file": "r2-2c9e-oai-2027.txt"
+ },
+ "https://www.disruptionbanking.com/2026/12/17/anthropic-in-early-talks-for-17-billion-nvidia-chip-financing-under-500-billion-platform/": {
+  "file": "r2-3f1c-disruptionbanking.txt"
+ },
+ "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/": {
+  "file": "r2-3f1c-citybiz.txt"
+ },
+ "https://letsdatascience.com/news/anthropic-reportedly-in-talks-for-17b-nvidia-chip-debt-bloom-0bc44f4d": {
+  "unreadable": "HTTP 403 to direct fetch; no verbatim text saved"
+ },
+ "https://finimize.com/content/anthropic-eyes-17-billion-deal-to-fund-nvidia-chips": {
+  "unreadable": "HTTP 202 empty body; no verbatim text saved"
+ },
+ "https://fourweekmba.com/ai-anthropic-seeks-17b-from-lenders-to-buy-nvidia-chips/": {
+  "unreadable": "HTTP 403 Forbidden"
+ },
+ "https://letsdatascience.com/news/replit-acquires-cline-the-information-reports-paying-about-6-91afcda1": {
+  "unreadable": "403 Cloudflare challenge; full text not retrievable"
+ },
+ "https://fourweekmba.com/ai-replit-buys-cline-at-about-6-5m-per-employee-report-says/": {
+  "unreadable": "403 Forbidden"
+ },
+ "https://dealroom.co/news/182535-replit-buys-cline-in-its-largest-deal-near-a-110m-valuation": {
+  "file": "r2-51f7-dealroom.txt"
+ },
+ "https://www.aichatdaily.com/ai-business/replit-acquires-cline-open-source-ai-coding-agent": {
+  "file": "r2-51f7-aichatdaily.txt"
+ },
+ "https://9to5google.com/2026/12/16/gemini-live-duplex-1/": {
+  "file": "r2-934d-9to5google.txt"
+ },
+ "https://www.eweek.com/news/google-gemini-live-duplex-1/": {
+  "file": "r2-934d-eweek.txt"
+ },
+ "https://testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/": {
+  "file": "r2-934d-testingcatalog.txt"
+ },
+ "https://neurohive.io/en/news/gemini-live-duplex-1-full-duplex-voice-video-model/": {
+  "file": "r2-934d-neurohive.txt"
+ },
+ "https://yourstory.com/ai-story/gemini-live-duplex-1-google-ai-listens-talks": {
+  "file": "r2-934d-yourstory.txt"
+ },
+ "https://digitaltrends.com/computing/google-gemini-live-1-voice-upgrade": {
+  "file": "r2-934d-digitaltrends.txt"
+ },
+ "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1": {
+  "file": "r2-934d-google-blog.txt"
+ },
+ "https://learn.chatgpt.com/docs/features/skydive": {
+  "file": "r2-e169-learnchatgpt.txt"
+ },
+ "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/": {
+  "file": "r2-e169-betanews.txt"
+ },
+ "https://www.notebookcheck.net/Skynet-Not-yet-OpenAI-s-Skydive-lets-ChatGPT-take-control-of-your-Mac.1479677.0.html": {
+  "file": "r2-e169-notebookcheck.txt"
+ },
+ "https://digitaltrends.com/computing/openai-reveals-skydive-a-new-tool-to-let-chatgpt-control-your-computer-faster-than-a-human": {
+  "file": "r2-e169-digitaltrends.txt"
+ },
+ "https://www.talkandroid.com/540552-openai-skydive-chatgpt-computer-use-mac/": {
+  "file": "r2-e169-talkandroid.txt"
+ },
+ "https://forklog.com/en/openai-introduces-skydive-for-computer-control-via-chatgpt/": {
+  "file": "r2-e169-forklog.txt"
+ },
+ "https://openai.com/index/meet-skydive/": {
+  "file": "r2-e169-openai-meet-skydive.txt"
+ },
+ "https://openai.com/index/openai-acquires-software-applications-incorporated/": {
+  "file": "r2-e169-openai-sky-acquisition.txt"
+ },
+ "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive": {
+  "file": "r2-e169-openai-terra-systemcard-skydive.txt"
+ },
+ "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees": {
+  "file": "r2-f975-tnw.txt"
+ },
+ "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html": {
+  "file": "r2-f975-diw.txt"
+ },
+ "https://cryptobriefing.com/anthropic-ai-agent-work-hours-500-fold/": {
+  "unreadable": "403 on direct fetch"
+ },
+ "https://forklog.com/en/anthropics-ai-agents-outnumber-company-employees/": {
+  "file": "r2-f975-fl.txt"
+ },
+ "https://scalevise.com/resources/anthropic-ai-agent-research-workflows/": {
+  "file": "r2-f975-sv.txt"
+ },
+ "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/": {
+  "file": "r2-50a0-dcd.txt"
+ },
+ "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine": {
+  "file": "r2-50a0-wpr.txt"
+ },
+ "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling": {
+  "file": "r2-50a0-dcf.txt"
+ },
+ "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html": {
+  "file": "r2-50a0-networkworld.txt"
+ },
+ "https://www.androidheadlines.com/2026/12/samsung-buys-modexus-14-5-billion-ai-cooling.html": {
+  "file": "r2-50a0-androidheadlines.txt"
+ },
+ "https://baxtel.com/news/samsung-signs-record-14-5b-deal-for-data-center-cooling-firm-modexus": {
+  "file": "r2-50a0-baxtel.txt"
+ },
+ "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth": {
+  "file": "r2-50a0-samsung-newsroom.txt"
+ },
+ "https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx": {
+  "file": "r2-50a0-modexus-release.txt"
+ },
+ "https://investors.modine.com/news/news-details/2026/Modexus-Solutions-Outlines-Next-Phase-of-Growth-and-Introduces-New-Long-Term-Financial-Targets-at-2026-Investor-Day-2026-9bH5Nmf-_7/default.aspx": {
+  "file": "r2-50a0-modexus-investorday.txt"
+ },
+ "https://investors.modine.com/news/news-details/2026/Modine-Announces-Landmark-4-Billion-Long-Term-Capacity-Agreement-through-2029-with-Strategic-Data-Center-Customer-for-Airedale-by-Modine-Cooling-Solutions/default.aspx": {
+  "file": "r2-50a0-modine-lta.txt"
+ },
+ "https://manufacturing-today.com/news/samsung-bets-14-5-billion-on-ai-data-center-cooling-with-modexus/": {
+  "unreadable": "HTTP 403 forbidden to fetch"
+ },
+ "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243": {
+  "unreadable": "HTTP 403, bot block"
+ },
+ "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit": {
+  "file": "r2-c146-bisnow.txt"
+ },
+ "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin": {
+  "file": "r2-c146-baxtel.txt"
+ },
+ "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/": {
+  "file": "r2-c146-forklog.txt"
+ },
+ "https://fourweekmba.com/ai-hut-8-lands-7-2b-ai-lease-miner-buyout-costs-up-to-461m/": {
+  "unreadable": "HTTP 403, bot block"
+ },
+ "https://finimize.com/content/trump-backed-american-bitcoin-pays-for-flexibility": {
+  "unreadable": "HTTP 202 with empty body"
+ },
+ "https://www.prnewswire.com/news-releases/american-bitcoin-announces-up-to-460m-transaction-to-monetize-site-interests-retain-its-mining-fleet-and-gain-operating-autonomy-302953411.html": {
+  "file": "r2-c146-abtc-release.txt"
+ },
+ "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its": {
+  "file": "r2-c146-hut8-release.txt",
+  "note": "only title and subtitle in fetched HTML; body loads by script"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/cloud-20261210.htm": {
+  "file": "r2-a4c7-sec-8k.txt"
+ },
+ "https://thenextweb.com/news/cloudflare-8-6b-cpu-deal-unnamed-ai-company": {
+  "file": "r2-a4c7-tnw.txt"
+ },
+ "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/": {
+  "file": "r2-a4c7-helpnet.txt"
+ },
+ "https://analyticsindiamag.com/ai-news/cloudflare-signs-ai-deal-worth-86-billion-to-supply-dedicated-cpu-infrastructure": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/": {
+  "file": "r2-a4c7-dcd.txt"
+ },
+ "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/": {
+  "file": "r2-a4c7-ppcland.txt"
+ },
+ "https://finimize.com/content/cloudflare-landed-an-86-billion-ai-deal": {
+  "unreadable": "HTTP 202 with empty body"
+ },
+ "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode": {
+  "unreadable": "HTTP 429 rate limit on two tries"
+ },
+ "https://www.digitaltrends.com/computing/chatgpt-gets-a-huge-gpt-6-3-astra-upgrade-that-lets-it-understand-audio-visuals-and-work-autonomously-for-24-hours/": {
+  "file": "r2-6dfa-digitaltrends.txt"
+ },
+ "https://www.unite.ai/openai-launches-gpt-6-3-astra-with-native-audio-and-video-perception/": {
+  "file": "r2-6dfa-uniteai.txt"
+ },
+ "https://www.macobserver.com/news/openai-releases-gpt-6-3-astra-with-new-persistent-mode-and-better-coding/": {
+  "file": "r2-6dfa-macobserver.txt"
+ },
+ "https://www.androidheadlines.com/2026/12/openai-gpt-6-3-astra-persistent-mode-features.html": {
+  "file": "r2-6dfa-androidheadlines.txt"
+ },
+ "https://cryptobriefing.com/openai-gpt-6-3-astra-chatgpt-codex/": {
+  "file": "r2-6dfa-cryptobriefing.txt"
+ },
+ "https://www.siliconreport.com/gpt-6-3-astra-persistent-mode-audio-video": {
+  "file": "r2-6dfa-siliconreport.txt"
+ },
+ "https://www.talkandroid.com/538802-openai-gpt-6-3-astra-audio-video-understanding/": {
+  "file": "r2-6dfa-talkandroid.txt"
+ },
+ "https://openai.com/index/introducing-gpt-6-3-astra/": {
+  "file": "r2-6dfa-openai-announce.txt"
+ },
+ "https://deploymentsafety.openai.com/gpt-6-3-astra": {
+  "file": "r2-6dfa-openai-systemcard.txt"
+ },
+ "https://developers.openai.com/api/docs/guides/persistent-reasoning": {
+  "file": "r2-6dfa-openai-persistent-guide.txt"
+ },
+ "https://huggingface.co/amazon/chronos-3": {
+  "file": "r2-ea13-hf.txt"
+ },
+ "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/": {
+  "unreadable": "HTTP 403 refused"
+ },
+ "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock": {
+  "unreadable": "HTTP 403 refused"
+ },
+ "https://pub.towardsai.net/amazons-new-forecasting-model-can-read-the-events-that-change-the-future-8a8729412623": {
+  "unreadable": "HTTP 403 refused"
+ },
+ "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review": {
+  "file": "r2-ea13-bfai.txt"
+ },
+ "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes": {
+  "file": "r2-ea13-alphasignal.txt"
+ },
+ "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language": {
+  "file": "r2-ea13-amzsci.txt"
+ },
+ "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds": {
+  "file": "r2-1675-digitaltoday.txt"
+ },
+ "https://camo.hku.hk/?p=1543": {
+  "file": "r2-1675-camo-case-page.txt"
+ },
+ "https://camo.hku.hk/wp-content/uploads/2026/01/nano_case_2_MedTech-1.pdf": {
+  "file": "r2-1675-camo-case-pdf.txt"
+ },
+ "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability": {
+  "file": "r2-94c8-tnw.txt"
+ },
+ "https://cryptobriefing.com/goodfire-raises-200m-series-c-ai-interpretability/": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://fourweekmba.com/ai-goodfire-raises-200m-at-2-1b-up-68-since-february/": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://letsdatascience.com/news/goodfire-raises-200m-at-21b-valuation-according-to-semafor-95426987": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.arageek.com/en/goodfire-raises-200m-at-2-1b-valuation-to-decode-how-ai-models-think": {
+  "file": "r2-94c8-arageek.txt"
+ },
+ "https://valueaddvc.com/pulse/goodfire-200m-series-c-2-1b-valuation-nea-2026": {
+  "file": "r2-94c8-valueadd.txt"
+ },
+ "https://www.startupresearcher.com/news/goodfire-raises-us-200-million-series-c": {
+  "unreadable": "HTTP 429, bot checkpoint page only"
+ },
+ "https://www.goodfire.com/blog/our-series-c": {
+  "file": "r2-94c8-goodfire-seriesc.txt"
+ },
+ "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai": {
+  "file": "r2-94c8-goodfire-openai.txt"
+ },
+ "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves": {
+  "file": "r2-7560-mittr-clones.txt"
+ },
+ "https://technologyreview.com/2026/12/14/1152838/the-ai-clone-economy": {
+  "file": "r2-7560-mittr-economy.txt"
+ },
+ "https://www.gadgetreview.com/doctors-are-earning-500-an-hour-to-train-ai-versions-of-themselves": {
+  "file": "r2-7560-gadgetreview.txt"
+ },
+ "https://cryptobriefing.com/brox-ai-doctor-clones-pharma-research/": {
+  "unreadable": "HTTP 403, bot challenge page"
+ },
+ "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/": {
+  "file": "r2-7560-forklog.txt"
+ },
+ "https://www.artiverse.ca/doctor-clones-turn-medical-judgment-into-market-research/": {
+  "file": "r2-7560-artiverse.txt"
+ },
+ "https://www.aiexpertmagazine.com/brox-pays-doctors-500-hour-train-ai-clones/": {
+  "file": "r2-7560-aiexpert.txt"
+ },
+ "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven.md": {
+  "file": "r2-7560-welcomeai.txt"
+ },
+ "https://business.columbia.edu/faculty/research/twin-2k-500-data-set-building-digital-twins-over-2000-people-based-their-answers": {
+  "unreadable": "HTTP 403, bot challenge page"
+ },
+ "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls": {
+  "file": "r2-6fcb-dt-dec.txt"
+ },
+ "https://openai.com/index/deutsche-telekom": {
+  "file": "r2-6fcb-openai-jul.txt"
+ },
+ "https://www.telecomtv.com/content/ai/deutsche-telekoms-magenta-ai-assistant-revolutionises-phone-calls-56878/": {
+  "file": "r2-6fcb-telecomtv.txt"
+ },
+ "https://www.mobileworldlive.com/deutsche-telekom/deutsche-telekom-embeds-ai-agent-into-mobile-calls/": {
+  "unreadable": "403, bot challenge page"
+ },
+ "https://ppc.land/telekom-took-about-12-months-to-put-openais-translator-inside-phone-calls/": {
+  "file": "r2-6fcb-ppcland.txt"
+ },
+ "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the": {
+  "file": "r2-6fcb-dt-mar.txt"
+ },
+ "https://openai.com/business/customer-stories/deutsche-telekom-iaw/": {
+  "file": "r2-6fcb-openai-dec.txt"
+ }
+}

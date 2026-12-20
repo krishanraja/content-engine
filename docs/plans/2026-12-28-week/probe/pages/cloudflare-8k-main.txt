@@ -1,0 +1,109 @@
+cloud-20261210 
+
+ UNITED STATES 
+ SECURITIES AND EXCHANGE COMMISSION 
+ Washington, D.C. 20549 
+ FORM 8-K 
+ CURRENT REPORT 
+ Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934 
+
+ Date of Report (date of earliest event reported): December 10, 2026 
+
+ Cloudflare, Inc. 
+ (Exact name of registrant as specified in its charter) 
+ Delaware 
+ 001-39039 27-0805829 
+
+ (State or other jurisdiction of incorporation) 
+ (Commission File Number) 
+ (I.R.S. Employer Identification No.) 
+
+ 101 Townsend Street 
+ San Francisco , CA 
+ 94107 
+ (Address of principal executive offices) (Zip code) 
+
+ ( 888 ) 993-5273 
+ (Registrant's telephone number, including area code) 
+
+ Not Applicable 
+ (Former name or former address, if changed since last report) 
+
+ Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): 
+
+ ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) 
+
+ ☐ Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12) 
+
+ ☐ Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b)) 
+
+ ☐ Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c)) 
+
+ Securities registered pursuant to Section 12(b) of the Act: 
+ Title of each class Trading Symbol(s) Name of each exchange on which registered 
+ Class A Common Stock, $0.001 par value NET New York Stock Exchange 
+
+ Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). 
+ Emerging growth company ☐ 
+
+ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ 
+
+ Item 1.01 Entry into a Material Definitive Agreement. 
+
+ On December 10, 2026, Cloudflare, Inc. (the “Company”) entered into an agreement (the “CPU Compute Infrastructure Agreement”) with a leading US-based AI company (“Customer”) pursuant to which the Company has agreed to provide Customer with CPU compute infrastructure services. The services will be provided in multiple tranches during 2027 and each tranche will have a commitment end date of 84 months from the delivery and acceptance of the tranche. The Company expects to deliver the initial capacity of approximately 45% of the total CPU compute infrastructure services at the end of the second quarter of fiscal 2027, ramping to full deployment by year-end fiscal 2027. Subject to any of the termination events described below and satisfaction of certain delivery and service availability requirements, the term of the CPU Compute Infrastructure Agreement extends until the commitment end date of the last delivered and accepted tranche. The CPU Compute Infrastructure Agreement provides for aggregate payments to the Company over the term of the agreement of approximately $7.9 billion, subject to certain adjustments and late delivery discounts and service and other credits under the agreement. The Company currently expects incremental capital expenditures of approximately $2.3 billion in connection with its obligations under the CPU Compute Infrastructure Agreement, with approximately half currently expected to be deployed in the fourth quarter of 2026, approximately 40% in the first half of 2027, and the remainder in the third quarter of 2027. 
+
+ Under the CPU Compute Infrastructure Agreement, if the Company fails to deliver a portion of the committed CPU infrastructure services by applicable delivery deadlines, Customer will not owe fees for the undelivered services until they are delivered and accepted, will receive fee discounts based on the length of the delay, and, if the delay exceeds a specified amount of time, will have the right to terminate the undelivered services. The CPU Compute Infrastructure Agreement also includes service level commitments with credits to Customer for failures to meet them. In addition, (i) Customer may terminate the CPU Compute Infrastructure Agreement without liability upon a change of control of the Company in favor of certain specified companies, and (ii) either party may terminate the CPU Compute Infrastructure Agreement in the event of an uncured material breach or upon certain insolvency events affecting the other party. 
+
+ The foregoing description of the CPU Compute Infrastructure Agreement does not purport to be complete and is qualified in its entirety by reference to the full text of the CPU Compute Infrastructure Agreement, a copy of which will be filed as an exhibit to the Company’s Annual Report on Form 10-K for the year ending December 31, 2026. 
+
+ Cautionary Note Regarding Forward-Looking Statements 
+
+ This Current Report on Form 8-K contains forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended, which statements involve substantial risks and uncertainties. In some cases, you can identify forward-looking statements because they contain words such as “may,” “will,” “should,” “expect,” “explore,” “plan,” “anticipate,” “could,” “intend,” “target,” “project,” “contemplate,” “believe,” “estimate,” “predict,” “potential,” or “continue,” or the negative of these words, or other similar terms or expressions that concern our expectations, strategy, plans, or intentions. However, not all forward-looking statements contain these identifying words. Forward-looking statements expressed or implied in this Current Report on Form 8-K include, but are not limited to, statements regarding the timing of our delivery of services under the CPU Compute Infrastructure Agreement, the payments we expect to receive, our ability to perform, and the capital expenditures we expect to incur in connection with the CPU Compute Infrastructure Agreement. Our actual results could differ materially from those stated or implied in forward-looking statements due to a number of factors, including but not limited to, risks detailed in our filings with the SEC, including our Quarterly Report on Form 10-Q for the period ended September 30, 2026, as well as other filings that we may make from time to time with the SEC. 
+
+ The forward-looking statements made in this Current Report on Form 8-K relate only to events as of the date on which the statements are made. We undertake no obligation to update any forward-looking statements to reflect events or circumstances after the date of this Current Report on Form 8-K or to reflect new information or the occurrence of unanticipated events, except as required by law. We may not actually achieve the plans, intentions, or expectations disclosed in our forward-looking statements, and you should not place undue reliance on our forward looking statements. 
+
+ Item 7.01 Regulation FD Disclosure. 
+ On December 14, 2026, the Company issued a press release announcing the transactions with Customer described in Item 1.01 above and Item 8.01 below. A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. 
+
+ The information furnished pursuant to Item 7.01 of this Current Report on Form 8-K, including Exhibit 99.1, shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended, or otherwise subject to the liabilities of that section, nor shall it be deemed incorporated by reference into any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as expressly set forth by specific reference in such filing. 
+
+ Item 8.01 Other Events. 
+
+ The following risk factor supplements, and should be read together with, the other risks described in the Company’s Quarterly Report on Form 10-Q for the period ended September 30, 2026: 
+
+ We recently entered into a new agreement which we expect will result in a significant portion of our future revenue coming from a single customer, and any adverse change in, or termination of, that agreement and customer relationship could materially and adversely affect our business, results of operations, and financial condition. 
+
+ On December 10, 2026, we entered into a CPU compute infrastructure agreement with a leading U.S.-based AI company (the “Customer”), under which we have agreed to provide single-tenant CPU compute infrastructure services. For a description of terms of the CPU compute infrastructure agreement, please refer to Item 1.01 of this Current Report on Form 8-K. 
+
+ Under the CPU compute infrastructure agreement, we have committed to provide hardware and related data center availability by certain deadlines during 2027. If we fail to deliver a portion of the services by these applicable delivery deadlines, the Customer will not owe fees for the undelivered services until they are delivered and accepted, will receive fee discounts based on the length of the delay, and, if the delay exceeds a specified amount of time, will have the right to terminate the undelivered services. Such delays potentially could occur for a variety of reasons in the future, many of which are partially or entirely outside our control, such as, among others, delays in when our hardware vendors make deliveries to us, delays in entering into contracts for data center space needed to provide the services to the Customer, delays in data centers that are under contract being available for the services we are providing to the Customer, and interruptions in the availability of these data centers and the power and other resources needed to operate the data centers. 
+
+ Either party may terminate the CPU compute infrastructure agreement for cause upon a material breach of the other party that remains uncured after a specified notice period or upon certain insolvency events affecting the other party. The agreement also includes service level commitments with credits to the Customer for failures to meet them. If availability or uptime for the total committed services at a data center site falls below specified thresholds for sustained periods, the Customer may terminate the affected services, but not the entire agreement. Such availability or uptime failures potentially could occur for a variety of reasons in the future, many of which are partially or entirely outside our control. For example, as is the case with the components and infrastructure of our network and co-location facilities that are hosted by third parties as part of our global network we use to provide our security, performance, and developer platform services for our customers, we will not control the operation of the data centers that we use to provide compute infrastructure services for the Customer. In addition, from time to time the hardware we use to provide the services could fail and such failures could impact availability or uptime. 
+
+ While we have significant historical experience in operating hardware in data centers around the world as part of our global network, we have limited experience delivering large-scale infrastructure for a single customer under a long term arrangement like the CPU compute infrastructure agreement. Our limited experience in providing these types of services could increase the likelihood that we experience the foregoing delays and availability or uptime problems or other adverse events that could result in our material breach of the agreement. 
+
+ Any of the foregoing discounts and credits, partial termination, or termination of the agreement would result in a reduction of some or all of the payments we expect to receive over the term of the agreement, would result in us failing to obtain the return we expect on our investment in hardware and data centers to provide services under the agreement, and would adversely impact our business, results of operations, and financial condition. In addition, if the agreement is terminated in whole or in part, we may find it difficult to redeploy the infrastructure to other customers on comparable terms, which could result in underutilized infrastructure and impairment charges. Any such termination also could negatively impact our ability to enter into similar agreements with Customer and other potential customers in the future. 
+
+ We currently expect incremental capital expenditures of approximately $2.3 billion in connection with our obligations under the CPU compute infrastructure agreement, with approximately half currently expected to be deployed in the fourth quarter of 2026, approximately 40% in the first half of 2027, and the remainder in the third quarter of 2027. As a result, we expect to incur a substantial portion of these expenditures before the related services are delivered and accepted and Customer begins paying fees for them. If Customer terminates the agreement in whole or in part, or otherwise does not perform under the CPU compute infrastructure agreement, we may not obtain the return on investment that we expect under the agreement. In addition, under the terms of the agreement, the price customer pays for the CPU compute infrastructure services will be adjusted up or down based on changes in the cost of certain hardware components. However, our cost of providing the services to the Customer may increase over time for a variety of reasons, including, among others, increase in the cost of other hardware components we require to perform the services, increased costs under the terms of our existing data center agreements, and increased costs in connection with our entry into new data center agreements over the term of the agreement. Any of the increases in our expected costs to provide the services under the agreement would result in us failing to obtain the return we expect on our investment in hardware 
+
+ and data centers to provide services under the agreement, and would adversely impact our business, results of operations, and financial condition. 
+
+ In light of the significant amount of revenue we expect to receive under the agreement, the impact of reductions in the payments we receive, delays when we receive payments, service availability and uptime disruptions, disputes related to this agreement, or partial or entire terminations of the agreement could have a material adverse impact on our business, results of operations, and financial condition. Additionally, the Customer has a number of other significant liabilities and obligations to other parties in addition to its obligations to us under the agreement. If the Customer becomes unable to pay some or any of its liabilities as they become due or becomes insolvent and delays, or becomes unable to make, payments to us under the agreement, we may experience a material adverse impact on our business, results of operations, and financial condition. 
+
+ While we have not entered into other agreements like the CPU compute infrastructure agreement with the Customer in the past, we may seek to enter into additional agreements of this type in the future if we are able to negotiate terms and conditions that are acceptable to us. There can be no assurances, however, that we will be successful in entering into similar agreements in the future or that the terms of such agreements will be as favorable to us as the CPU compute infrastructure agreement. In addition, our entry into the CPU compute infrastructure agreement with the Customer could negatively impact our relationships with some of our existing customers, particularly those that are competitors of the Customer, and such other customers may reduce or terminate their relationships with us in the future and they may be less likely to consider entering into agreements with us similar to the CPU compute infrastructure agreement. 
+
+ Item 9.01 Financial Statements and Exhibits. 
+ (d) Exhibits 
+
+ Exhibit No. Description 
+ 99.1 Press Release Issued by Cloudflare, Inc., dated December 14 , 2026 
+
+ 104 Cover Page Interactive Data File (formatted as Inline XBRL) 
+
+ SIGNATURES 
+ Pursuant to the requirements of the Securities Exchange Act of 1934, as amended, the Registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. 
+
+ Cloudflare, Inc. 
+
+ Dated: December 14, 2026 By: /s/ Alissa Starzak 
+ Alissa Starzak 
+ Chief Legal Officer and Secretary

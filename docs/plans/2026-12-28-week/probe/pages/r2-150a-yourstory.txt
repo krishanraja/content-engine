@@ -1,0 +1,134 @@
+Meta launches Muse Video 2 and Image 2 for AI content creation | YourStory
+Sidebar is Loading...
+A one-stop shop to explore the latest in AI and deeptech
+Explore the latest in AI and deeptech
+Loading...
+Founder first 
+Just In 
+Brands 
+Resources 
+YSTV 
+Events 
+Newsletter 
+Reports 
+Brands
+Resources
+YSTV
+Brands
+The CapTable
+AI Story
+HerStory
+Social Story
+Enterprise Story
+YS Hindi
+YS Tamil
+Topics
+ChatGPT
+Gemini
+Perplexity
+Google
+OpenAI
+Microsoft
+NVIDIA
+Meta
+Anthropic
+xAI
+AWS
+GitHub
+Resource Hub
+Glossary
+How-to’s
+knowledge base
+Opinion
+Unicorns of India
+Fundraising Thermometer
+Upcoming Events
+SheSparks
+Discover
+Partner with us
+Pitch To Us
+Browse Startups
+Bharat Project
+AI Story Newsletter
+Start your day with impactful startup stories and concise news! All delivered in a quick five-minute read in your inbox.
+Subscribe
+I hereby consent to the processing of the personal data that I have provided and declare my agreement with the data protection regulations in the privacy policy on the website.
+Advertise with Newsletter  
+Follow Us
+About UsCareersPrivacy PolicyTerms & Condition
+Copyright © 2026 YourStory Media Pvt. Ltd. All rights reserved.
+Brands
+Topics
+Resource Hub
+Upcoming Events
+Discover
+Advertise with Newsletter
+About UsCareersPrivacy PolicyTerms & Condition
+Copyright © 2026 YourStory Media Pvt. Ltd. All rights reserved.
+ADVERTISEMENT
+ADVERTISEMENT
+Artificial Intelligence
+Meta launches Muse Video 2 and Image 2 for AI content creation
+Meta’s new Muse Video 2 and Muse Image 2 models bring AI video generation and image editing to Instagram, WhatsApp and Messenger, with videos up to 30 seconds long.
+Nucleus_AI4415 Stories
+Thursday December 17, 2026 , 3 min Read
+Creating a video once meant cameras, editing software and hours of work. Meta now wants to see how much of that process can be handled with a prompt.
+The company has launched Muse Video 2 and Muse Image 2, two generative AI models designed to help users create and edit videos, short films and images across its consumer apps and developer tools.
+Announced on December 16, 2026, the launch expands Meta's push to make AI-powered content creation a bigger part of its ecosystem, spanning Muse, Meta AI, Instagram, Edits, WhatsApp and Messenger.
+Developed by Meta Superintelligence Labs, the models target creators, small businesses and developers. 
+Founder and CEO Mark Zuckerberg's company says users can move from an idea to a finished visual asset by generating scenes, maintaining characters and styles, and making changes through natural-language prompts.
+From short clips to AI-generated images
+Muse Video 2 can generate individual video clips of up to 30 seconds with synchronised audio. Users can provide text, images, videos or audio as references and extend existing clips while preserving motion, lighting and sound.
+The model can also stitch multiple clips together to create longer narratives. This gives creators the option to build short films scene by scene without starting from scratch every time.
+Muse Image 2, meanwhile, focuses on image generation and editing. It can create portraits, product visuals, posters, illustrations and places using one or more reference images to match a particular subject, style or composition.
+Users can also make iterative edits, changing specific elements without having to regenerate the entire image. Meta is bringing these capabilities to advertisers through image generation in Advantage+ creative and video generation in Ads Creative Studio.
+Meta takes Muse across its apps
+The models will gradually find their way into several Meta products. Instagram users will be able to turn photos into styled videos for Stories, while Edits will get new AI-powered effects.
+WhatsApp, Messenger and Instagram Direct will also receive enhanced image generation and editing through Meta AI chats.
+Developers can access both models through the Meta Model API and Muse Code. Meta's developer documentation lists Muse Image 2 at $0.01 per generated image and Muse Video 2 at $0.08 per second of generated or input video.
+The pricing could make the models relevant for startups building creative tools, advertising products and social media workflows.
+1353 people loved this story
+Meta Muse AI agent launches in India with shopping and task tools
+AI creativity comes with a watermark
+As AI video tools compete for a place in everyday content production, Meta is also addressing concerns around synthetic media.
+Images and videos generated through Muse or Meta AI will carry Content Seal, the company's invisible watermarking technology, to help identify AI-generated content shared across its apps. Meta says it has also introduced safety training and checks covering user requests and generated outputs.
+For Indian creators and small businesses, the appeal will depend on availability, pricing, output quality and support for local languages. Copyright, likeness and consent will also remain important considerations.
+With Muse, Meta is making content creation more accessible. The challenge now is ensuring that when everyone can become a video production studio, the internet does not end up looking like one giant AI-generated film set.
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENT
+Artificial Intelligence
+Meta launches Muse Video 2 and Image 2 for AI content creation
+Meta’s new Muse Video 2 and Muse Image 2 models bring AI video generation and image editing to Instagram, WhatsApp and Messenger, with videos up to 30 seconds long.
+Nucleus_AI4415 Stories
+Thursday December 17, 2026 , 3 min Read
+Creating a video once meant cameras, editing software and hours of work. Meta now wants to see how much of that process can be handled with a prompt.
+The company has launched Muse Video 2 and Muse Image 2, two generative AI models designed to help users create and edit videos, short films and images across its consumer apps and developer tools.
+Announced on December 16, 2026, the launch expands Meta's push to make AI-powered content creation a bigger part of its ecosystem, spanning Muse, Meta AI, Instagram, Edits, WhatsApp and Messenger.
+Developed by Meta Superintelligence Labs, the models target creators, small businesses and developers. 
+Founder and CEO Mark Zuckerberg's company says users can move from an idea to a finished visual asset by generating scenes, maintaining characters and styles, and making changes through natural-language prompts.
+From short clips to AI-generated images
+Muse Video 2 can generate individual video clips of up to 30 seconds with synchronised audio. Users can provide text, images, videos or audio as references and extend existing clips while preserving motion, lighting and sound.
+The model can also stitch multiple clips together to create longer narratives. This gives creators the option to build short films scene by scene without starting from scratch every time.
+Muse Image 2, meanwhile, focuses on image generation and editing. It can create portraits, product visuals, posters, illustrations and places using one or more reference images to match a particular subject, style or composition.
+Users can also make iterative edits, changing specific elements without having to regenerate the entire image. Meta is bringing these capabilities to advertisers through image generation in Advantage+ creative and video generation in Ads Creative Studio.
+Meta takes Muse across its apps
+The models will gradually find their way into several Meta products. Instagram users will be able to turn photos into styled videos for Stories, while Edits will get new AI-powered effects.
+WhatsApp, Messenger and Instagram Direct will also receive enhanced image generation and editing through Meta AI chats.
+Developers can access both models through the Meta Model API and Muse Code. Meta's developer documentation lists Muse Image 2 at $0.01 per generated image and Muse Video 2 at $0.08 per second of generated or input video.
+The pricing could make the models relevant for startups building creative tools, advertising products and social media workflows.
+1353 people loved this story
+Meta Muse AI agent launches in India with shopping and task tools
+AI creativity comes with a watermark
+As AI video tools compete for a place in everyday content production, Meta is also addressing concerns around synthetic media.
+Images and videos generated through Muse or Meta AI will carry Content Seal, the company's invisible watermarking technology, to help identify AI-generated content shared across its apps. Meta says it has also introduced safety training and checks covering user requests and generated outputs.
+For Indian creators and small businesses, the appeal will depend on availability, pricing, output quality and support for local languages. Copyright, likeness and consent will also remain important considerations.
+With Muse, Meta is making content creation more accessible. The challenge now is ensuring that when everyone can become a video production studio, the internet does not end up looking like one giant AI-generated film set.
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us
+ADVERTISEMENTAdvertise with us

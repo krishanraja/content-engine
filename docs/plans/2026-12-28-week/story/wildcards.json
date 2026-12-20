@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "days": {
+    "mon": [
+      {
+        "ref": "mon-3",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "19d596995e7e591e",
+        "at": "2026-12-20T01:14:13Z"
+      }
+    ],
+    "wed": [
+      {
+        "ref": "wed-2",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "019cef8e4f75f6d6",
+        "at": "2026-12-20T01:14:13Z"
+      }
+    ],
+    "fri": [
+      {
+        "ref": "fri-1",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "84460065a6fe8472",
+        "at": "2026-12-20T01:14:13Z"
+      }
+    ]
+  },
+  "findings": []
+}

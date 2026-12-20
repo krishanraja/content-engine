@@ -1,0 +1,708 @@
+Telekom took about 12 months to put OpenAI's translator inside phone calls
+
+ Skip to Sidebar
+ Skip to Content
+
+Search
+
+ Anonymous
+
+ Sign in
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+ Telekom puts OpenAI live translation inside phone calls: 17 languages, free until June 2027
+
+ Pulse
+
+Telekom took about 12 months to put OpenAI's translator inside phone calls
+
+Mobile customers in Germany and Greece get 17 languages free until June 2027, then from EUR 1.95 a day. OpenAI's account omits ElevenLabs. What else is missing?
+
+ by Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ December 17, 2026
+
+•
+
+ 18 min read
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+ Comments
+
+ Share
+
+ Share on X
+
+ Share on Facebook
+
+ Share on LinkedIn
+
+ Share on Pinterest
+
+ Email
+
+ Copy link
+
+On December 16, 2026, OpenAI published a customer story on Deutsche Telekom describing how the German operator built live translation into ordinary mobile phone calls with OpenAI models, using Codex, OpenAI's coding agent, to prototype parts of the work. The page, titled "How Deutsche Telekom turns conversation into connection," puts the project at approximately 12 months from the first OpenAI demonstration to a working network-integrated translation experience, and states that ChatGPT Enterprise use inside Telekom grew from 18,000 to 50,000 employees within weeks. It appears one day after the service itself, sold as the Magenta AI Assistant, went live for Telekom mobile customers in Germany and Greece on December 15, 2026.
+
+The story is a sales document. It sits in OpenAI's business section beneath a "Contact sales" button and closes with the line that "More than 1 million businesses around the world are achieving meaningful results with OpenAI." Every figure on it comes from OpenAI or from the five Telekom staff it quotes, and none arrives with a date range or a method. Telekom's own announcement of the product, published on December 14, supplies what the case study leaves out: the price, the languages, the data rules and the name of a second AI company, ElevenLabs, which powers much of the product.
+
+In Short
+
+OpenAI published a promotional case study saying Deutsche Telekom used its models and its Codex coding tool to build live translation that works inside a normal phone call, with no app, and that the project took about 12 months from the first demo. It matters because a phone network operator is now putting an AI layer between callers, and Telekom's launch details show a free test phase until the end of June 2027, 17 languages, and a second AI supplier, ElevenLabs, that OpenAI's page never mentions. The figures in the story, including the 50,000 ChatGPT Enterprise users, are company claims without dates or methods, so they record what the two firms chose to publish rather than measured results.
+
+What OpenAI's page says
+
+The case study opens on a problem rather than a product. "We've had communication where people could hear each other, but they couldn't understand each other. That's where the new product comes in: real-time translation," says Mladen Mitic, Deutsche Telekom's Chief Product & Digital Officer, in the page's first pull quote.
+
+The scenario OpenAI chose to illustrate it is a medical one. "Imagine you urgently need to call your doctor, but don't feel comfortable talking to them in their language," says Julia Blankenheim, a Product Director in Deutsche Telekom's Consumer AI team. "How can we solve this directly in the phone call, and let customers use their natural choice of communication?"
+
+OpenAI's description of the answer is brief, and its wording deserves to be recorded exactly: "The answer the team is working on is live translation directly integrated into a mobile phone call. This works via the integration of the AI directly into the network. So no additional app or special phone is needed. Powered by OpenAI models through the API and developed in part with Codex, it is designed for example, to translate speech in real time. The service went live in December 2026."
+
+Two phrases in that passage carry weight. "Powered by OpenAI models" names no model and no version. "Developed in part with Codex" says Codex was one of the tools, without saying which parts. The rest of the page is built from interviews with Mitic, Blankenheim, Kartik Sheth, Jakub Hermanek and Khaoula Ben Chabaane.
+
+From a voice demo to the network
+
+Sheth, described on the page as Chief AI Officer for Deutsche Telekom in Europe, "was already familiar with specialist translation apps and devices," according to OpenAI. The idea changed after he heard an OpenAI voice demo. "The ability to put it in the network, without installing an app or even having a smartphone, opened up our thinking about what we could do with voice for customers," Sheth says.
+
+Telekom's launch terms match part of that description. Its release asks for a 4G- or 5G-capable mobile phone and a MagentaMobil contract rather than a particular handset, although the assistant has to be booked in the MeinMagenta app before it can be used.
+
+OpenAI frames the project as a break with telecom habits. "Teams would select mature technology, establish requirements, secure funding and build against a relatively fixed specification," the page says of earlier product cycles. "It easily took a year or more to build a product," says Mitic. This time, according to OpenAI, "While Deutsche Telekom worked on bringing the experience into its network, OpenAI continued improving the underlying model in parallel. The teams worked closely together, sharing engineering expertise, testing jointly and refining parameters to move the work forward quickly."
+
+There is an irony in the comparison. Mitic's "year or more" is the old benchmark; OpenAI's headline result is "Approximately 12 months." The difference, as the page presents it, is less about elapsed time than about building on a model that kept changing underneath the product. "The evolution has been phenomenal: falling latency, improving translation quality, full-duplex conversations, the ability to talk and listen at the same time," says Sheth. "That journey has been magical."
+
+The page offers one anecdote as evidence of the human case. During a stay in Prague, Sheth "encountered a traveller from Saudi Arabia who spoke neither English nor Czech," according to OpenAI. The traveller had not received the key to his Airbnb because he could not follow the instructions for uploading his documents; using the prototype, Sheth connected him with the Czech-speaking host. "That's the kind of thing it unlocks," Sheth says. It is the only usage example on the page involving a real call, and it involves the company's own AI chief.
+
+Speed against accuracy
+
+The most technical part of the story concerns time. "A successful prototype isn't the same as a dependable telecommunications product," the page states. "Speech is messy: people have different accents, hesitate, interrupt one another, abandon sentences and use expressions that don't translate literally."
+
+Jakub Hermanek, Product Manager for the Magenta AI Assistant, describes the constraint: "The AI has to understand what's going on underneath, and do it very fast," he says. "Keeping it natural and seamless is the hardest part." According to OpenAI, Hermanek argues that "time behaves differently in a phone call. A delay of several seconds is acceptable when you message someone. In a conversation, it feels like silence."
+
+Blankenheim sets the target. "Real-time translation becomes a good product when it feels like a natural conversation. You want to participate in a human conversation, not feel that you're interacting with an AI translation service."
+
+Then comes the trade-off that defines the engineering problem. "Starting the translation sooner can reduce that delay, but it also gives the model less context," according to OpenAI, so the product team has to balance speed and accuracy. "You want high-quality translation, but you also want speed," says Product Manager Khaoula Ben Chabaane. "You don't want something fast enough that it outputs nonsense and loses customers' trust."
+
+What the page does not give is any measurement of either side of that balance. There is no latency figure in milliseconds or seconds, no accuracy score, no error rate and no comparison between languages.
+
+How the Codex prototyping loop works, according to OpenAI
+
+The section on Codex is the most concrete account of method in the case study. OpenAI says "Testing the complete experience inside a telecommunications network takes time," so Ben Chabaane builds smaller working prototypes that reproduce the essential elements of a call. The page lays out the loop in five steps:
+
+Ben Chabaane describes the desired output to Codex in detail: "a call running from one laptop to another, the OpenAI model and version she wants to use, how the connection should work and the experience she wants the tester to have."
+
+"Codex generates a working version," which she treats as the beginning of a product-development loop.
+
+She extends it, for example with a simple interface that displays the transcription in real time, or by exposing the system prompt, the standing instructions the model receives, so that colleagues can see how the model has been instructed and experiment with it themselves, according to OpenAI.
+
+The team stress-tests the prototype to find where it fails and where guardrails are needed. "When does it fail, why does it break, and what edge cases might ruin the journey? We need to be aware of those so we can put the right guardrails in place," Ben Chabaane says.
+
+Customers and testers use it in daily life. "That's why it's fundamental to include customers and testers early, let them use it in daily life as they would normally make calls, and see what feedback they bring back. That helps us understand failure modes and edge cases we might have missed," she says.
+
+The page's claimed gain is specific in direction but not in scale: "Using Codex, some prototypes that previously took a day or longer to create can now be built and tested in hours." "Some" is doing real work in that sentence. The page does not say how many prototypes, which kinds, or how many hours. Mitic gives the organisational version: "We can deploy products and prototypes, put them in front of customers, see their reactions and get a feedback loop in days or weeks."
+
+The restaurant test
+
+One passage describes a failure, which is unusual for a vendor case study. "In one test, she asked the model to book a restaurant. Rather than translating the request for the other caller, it attempted to complete the task itself. That behaviour might be useful for an AI agent, but it was wrong for a product whose defined role was translation."
+
+In other words, the model behaved like agentic AI, acting on a request it was meant only to relay. "Deutsche Telekom shared the finding with OpenAI and worked with the team on ways to keep the model within the intended experience," according to the page. It does not describe the fix: whether it was a change to instructions, to the model, to the product's design, or a combination.
+
+The episode matters beyond translation. A model that decides to complete a booking on its own, in the middle of a call between two people, is a model taking an action neither caller asked it to take. OpenAI presents the episode as "an example of how the partnership extends beyond access to models." It also shows how thin the line between a translator and an agent can be inside the same call.
+
+Results at a glance
+
+OpenAI lists five outcomes. The table records each claim as published, beside what the page leaves unstated.
+
+Claim on OpenAI's page
+Figure as published
+Not stated on the page
+
+Time from first OpenAI demonstration to a working network-integrated translation experience
+Approximately 12 months
+Date of the first demonstration
+
+Time to build and test some translation prototypes using Codex
+A day or more, down to hours
+Number or type of prototypes
+
+Employees using ChatGPT Enterprise
+50,000, up from 18,000 within weeks
+Start and end dates; how "using" is counted
+
+Customer installation
+Real-time translation without requiring a separate application
+Eligible phones and contracts (given only in Telekom's release)
+
+Testing
+Earlier customer testing and faster feedback loops
+Number of testers; failure rates
+
+What Telekom's own release adds
+
+Deutsche Telekom's media information of December 14, 2026 describes the same product from the operator's side, and it is considerably more specific. According to Telekom, customers have been able to use the Magenta AI Assistant since December 15, 2026, in a test phase. The assistant is free until the end of June 2027. After that, Telekom says it can be booked as a pass.
+
+Option
+Price, according to Deutsche Telekom
+
+Test phase, December 15, 2026 to end of June 2027
+Free
+
+Day pass, after the test phase
+EUR 1.95
+
+Week pass, after the test phase
+EUR 2.95
+
+Month pass, after the test phase
+EUR 6.95
+
+Live translation covers 17 languages, according to Telekom: English, French, Italian, Spanish, Swedish, Danish, Finnish, Croatian, Norwegian, Polish, Czech, Greek, Turkish, Russian, Ukrainian, Arabic and German. Telekom says the assistant launches in parallel in Greece and will be introduced in further Telekom countries next year.
+
+Translation is only one of three functions. Telekom's release also describes call summaries, which appear in the MeinMagenta app and can be forwarded to the other person on the call, and spoken answers to general questions asked mid-call. The release describes the integration as the first time Telekom has built artificial intelligence directly into its core network.
+
+How the Magenta AI Assistant works, according to Deutsche Telekom
+
+Telekom's release sets out the path from booking to a translated call. According to the release:
+
+A customer needs a 4G- or 5G-capable mobile phone and a MagentaMobil contract. The assistant is also available on MagentaMobil Plus Karten and MagentaMobil Young.
+
+The assistant has to be booked in the MeinMagenta app before it can be used.
+
+During a call, the caller activates it by saying "Hey Magenta" or by pressing the key combination *9.
+
+The other person on the call hears an announcement that AI is in use and can agree by voice or by key press, or decline.
+
+Either party can stop the AI at any time, and the call then continues as a normal call.
+
+Translation, summaries and question answering run within the call; summaries land in the MeinMagenta app.
+
+The release's data rules are explicit. According to Telekom, call content is processed in real time solely for the function that has been activated and is not stored. Calls are not recorded and are not used to train AI. Processing takes place in infrastructure controlled by Telekom or in approved partner environments that meet Telekom's contractual, technical and regulatory requirements, and customer data stays with Telekom. The activation word is detected using a voice pattern, so the AI does not listen continuously, and both AI partners process data within the EU.
+
+Two suppliers, one name on the page
+
+Who supplies what? On this point the two documents diverge. OpenAI's page says the product is "Powered by OpenAI models through the API." Telekom's release divides the work: OpenAI supplies the live translation model, while ElevenLabs powers the in-call assistant and the call summaries. Telekom also credits Mavenir, a network partner, with a significant role in the network integration through its cloud-native software. Neither ElevenLabs nor Mavenir appears anywhere in OpenAI's case study.
+
+The omission is more striking given the product's history. When Telekom first showed the service at Mobile World Congress in Barcelona on March 2, 2026, it was called the Magenta AI Call Assistant, with ElevenLabs supplying the voice AI models and Radisys handling the network-level integration. OpenAI was not named in that announcement. Telekom's release describes OpenAI's contribution only as a state-of-the-art frontier model, without naming it.
+
+March 2, 2026 announcement
+December 14, 2026 Telekom release
+December 16, 2026 OpenAI story
+
+Product name
+Magenta AI Call Assistant
+Magenta AI Assistant
+Magenta AI Assistant
+
+AI companies named
+ElevenLabs
+OpenAI (translation), ElevenLabs (assistant, summaries)
+OpenAI
+
+Network integration partner named
+Radisys
+Mavenir
+None
+
+Languages
+Up to 50 planned over 12 months
+17 at launch
+Not stated
+
+Markets
+Germany first, in 2026
+Germany and Greece, more in 2027
+Not stated
+
+The March plan for up to 50 languages and the December launch with 17 are not necessarily in conflict, since the 12-month window had not closed. But the gap is a matter of record.
+
+The internal numbers
+
+The ChatGPT Enterprise figure is the only internal metric on the page. "ChatGPT Enterprise use grew from 18,000 to 50,000 employees within weeks, reflecting the grassroots enthusiasm for AI that Sheth is seeing across the company," according to OpenAI. Sheth adds: "There's so much grassroots movement and positivity. It's up to us to channel that, build skills and human capital, and provide the right tools so we don't become bottlenecks."
+
+Neither the weeks nor the year are given. That matters because OpenAI has published a similar number before. Its earlier Telekom story, "How Deutsche Telekom is rewiring telecommunications with AI," dated July 10, 2026, cited more than 50,000 monthly active users of ChatGPT and API tooling, more than 200,000 employees, more than 300 million customers across Europe and the United States, and a 546% increase in AI tool usage since the beginning of 2026. The two measures are not identical, as the July figure included API tooling, but the December story offers no evidence that the 50,000 is newer than July. On OpenAI's own July headcount, 50,000 users would be roughly a quarter of Telekom's staff (PPC Land calculation).
+
+The commercial relationship itself predates both stories. On December 9, 2025, Telekom and OpenAI announced a multi-year collaboration that included making ChatGPT Enterprise available across Telekom's organisation, with first pilots planned for the first quarter of 2026, according to Telekom. That date sits about a year before the December 15 launch, which is consistent with the "approximately 12 months" on OpenAI's page, though the page never dates the demonstration it counts from.
+
+The executive lineup also changed between the two OpenAI stories. The July page quoted Jonathan Abrahamson as Chief Product & Digital Officer. According to a Telekom release of September 2, 2026, Mitic took over that role on October 1, 2026, succeeding Abrahamson, who was leaving at his own request, and reports to Jan Hofmeyr, who joined the Board of Management for Product and Technology on November 1, 2026.
+
+Leadership lessons, as OpenAI states them
+
+OpenAI closes the case study with five lessons. Their headings, word for word:
+
+"Start with the human problem, not the technology."
+
+"Bring intelligence into familiar experiences."
+
+"Use AI to accelerate learning, not just development."
+
+"Engineer for the complete experience."
+
+"Build trust through testing and collaboration."
+
+The fourth is the most candid: "Model performance alone isn't enough. Reliability, latency, context and natural interaction determine whether AI becomes a dependable product." The fifth assigns part of the burden to the vendor: "Real-world evaluation, clear safeguards and close collaboration between model providers and product teams are essential to bringing AI into trusted services."
+
+Trust is also where the story ends. "Trust is important in telecommunications, and always has been, because customers trust us with their most private conversations," Blankenheim says. "We're proud that Deutsche Telekom is a trusted brand. I believe that if there's a company people trust to take them safely into the age of AI, it's Deutsche Telekom."
+
+Mitic's ambitions reach further than translation. "We believe we can develop as a personal assistant," he says. "Knowing the context and being trusted, we can offer services for things customers won't need to take care of themselves. They can spend time on what matters, and we'll take care of the rest." According to OpenAI, Mitic sees that intelligence extending across channels, with a conversation that might begin in one place "and continue through a call, an app, a television or another device."
+
+Why it matters for marketers
+
+Phone calls remain a direct-response channel for plenty of advertisers, from local services to healthcare. With Telekom's product, the AI sits in the network rather than in either party's phone, and the other person on the line hears an announcement and a consent request from Telekom's system. For a business taking inbound calls, a conversation with a Telekom customer can now include a machine voice, a translation layer and a summary that turns up in the customer's app. OpenAI's voice models were already moving into business calls: in September, Yelp and Hatch put OpenAI's GPT-Live-1, a full-duplex voice model, into products that answer calls for restaurants and home service firms. Neither OpenAI nor Telekom names the model behind Magenta's translation.
+
+The competition is not only between AI vendors but between layers of the stack. Google released Gemini 3.5 Live Translate in June 2026 with near-real-time speech translation across more than 70 languages, and in September Google Translate gained earpiece playback for live translation on iPhones, along with background operation on Android. Those features run in an app on the phone. Telekom's argument is the opposite: put the function in the network, so that it works without an app on any 4G or 5G phone on a Telekom contract. Its launch covers 17 languages.
+
+Operators have tried for years to turn their position in the network into products that reach beyond connectivity. Telekom launched a smart speaker running its own Magenta voice assistant in 2020, and in 2022 tested TrustPID with Vodafone, a token-based alternative to cookies for advertisers. Advertisers who buy carrier data will read the new release's data clauses with interest: call content is not stored and not used for training, and customer data stays with Telekom, according to the company. The release does not address advertising at all.
+
+Telekom's claims about itself have also drawn scrutiny. Its release describes the assistant as a global innovation. Earlier this year, the Regional Court of Cologne barred Telekom from replacing the network name on customers' phones with its "Im besten Netz" slogan, a ruling Telekom has appealed. Its domestic rival is moving in the same direction on AI by a different route: Vodafone Germany plans to cut about 2,300 jobs over two financial years while widening its use of AI, including to create and steer advertising campaigns.
+
+For OpenAI, the page is one entry in a growing catalogue of enterprise marketing. Its December 8 story on Perplexity said the rival company uses Codex for all software development but gave no figures at all. In November, LVMH's media division signed with OpenAI without disclosing a price, and ChatGPT Enterprise became available through AWS Marketplace on private offers. The Telekom story carries more numbers than the Perplexity page, though none is independently verified.
+
+There is also a European dimension. In 2025 Telekom's IT arm, T-Systems, named a Chief Sovereignty Officer as part of a push to reduce reliance on US technology companies. The Magenta AI Assistant runs on models from outside suppliers, including OpenAI, and Telekom's answer, in its release, is contractual and geographic: data processed in the EU, in environments Telekom approves, with customer data staying with Telekom.
+
+What the sources do not say
+
+OpenAI's page does not name the model or version behind the translation, date the first demonstration or the ChatGPT Enterprise growth, or give latency, accuracy or usage figures, and it does not mention ElevenLabs, Mavenir or the price. Telekom's release does not say whether the other party must be a Telekom customer, whether the assistant works on incoming calls, how long call summaries are kept in the MeinMagenta app, or how many customers have booked it.
+
+Key facts
+
+Source: OpenAI customer story, "How Deutsche Telekom turns conversation into connection," dated December 16, 2026, with a video of 3 minutes 7 seconds
+
+Subtitle: "Deutsche Telekom uses OpenAI models and Codex to build Magenta AI Assistant, helping people be understood through live translation and more."
+
+Product: Magenta AI Assistant (shown on March 2, 2026 as the Magenta AI Call Assistant)
+
+Launch: December 15, 2026, in Germany and Greece, test phase free until the end of June 2027; further Telekom countries in 2027, according to Telekom
+
+Prices after the test phase: EUR 1.95 day pass, EUR 2.95 week pass, EUR 6.95 month pass
+
+Languages: 17
+
+Activation: "Hey Magenta" or *9 during a call, after booking in the MeinMagenta app
+
+Requirements: 4G- or 5G-capable phone; MagentaMobil contract, MagentaMobil Plus Karten or MagentaMobil Young
+
+Suppliers, according to Telekom: OpenAI (live translation model), ElevenLabs (in-call assistant and summaries), Mavenir (network integration). The March 2026 announcement named ElevenLabs and Radisys
+
+Results claimed by OpenAI: approximately 12 months from first OpenAI demonstration to a working network-integrated translation experience; some prototypes down from a day or more to hours using Codex; 50,000 employees using ChatGPT Enterprise, up from 18,000 within weeks
+
+People quoted: Mladen Mitic, Chief Product & Digital Officer (in the role since October 1, 2026); Kartik Sheth, Chief AI Officer for Deutsche Telekom in Europe (the pull quote reads "Chief AI Officer, Deutsche Telekom"); Julia Blankenheim, Product Director, Consumer AI team; Jakub Hermanek, Product Manager for the Magenta AI Assistant; Khaoula Ben Chabaane, Product Manager
+
+Related documents: Deutsche Telekom media information on the Magenta AI Assistant, December 14, 2026; OpenAI, "How Deutsche Telekom is rewiring telecommunications with AI," July 10, 2026; OpenAI and Deutsche Telekom collaboration announcement, December 9, 2025
+
+Timeline
+
+June 9, 2020: Deutsche Telekom announces a 49.99-euro smart speaker running its Magenta voice assistant
+
+June 2, 2022: Deutsche Telekom and Vodafone test TrustPID, a cookie alternative, in Germany
+
+September 1, 2025: T-Systems names a Chief Sovereignty Officer
+
+December 9, 2025: OpenAI and Deutsche Telekom announce a multi-year collaboration, including ChatGPT Enterprise across Telekom, with first pilots planned for the first quarter of 2026
+
+March 2, 2026: Telekom shows the Magenta AI Call Assistant at MWC with ElevenLabs and Radisys, planning up to 50 languages
+
+June 9, 2026: Google releases Gemini 3.5 Live Translate with more than 70 languages
+
+July 10, 2026: OpenAI publishes "How Deutsche Telekom is rewiring telecommunications with AI," citing more than 50,000 monthly active users of ChatGPT and API tooling
+
+September 2, 2026: Telekom announces that Mladen Mitic will become Chief Product & Digital Officer, succeeding Jonathan Abrahamson
+
+September 4, 2026: Google Translate adds iPhone earpiece playback and Android background mode for live translation
+
+September 10, 2026: Yelp and Hatch adopt OpenAI's GPT-Live-1 voice model
+
+October 1, 2026: Mitic takes up the Chief Product & Digital Officer role
+
+November 1, 2026: Jan Hofmeyr joins Telekom's Board of Management for Product and Technology
+
+November 9, 2026: Regional Court of Cologne ruling on Telekom's "Im besten Netz" lock-screen campaign reported; Telekom appeals
+
+November 9, 2026: Vodafone Germany announces about 2,300 job cuts over two years as AI use expands
+
+November 9, 2026: ChatGPT Enterprise becomes available through AWS Marketplace
+
+November 16, 2026: LVMH's media division signs with OpenAI
+
+December 8, 2026: OpenAI publishes a Perplexity customer story on Codex with no figures
+
+December 14, 2026: Deutsche Telekom publishes its media information on the Magenta AI Assistant
+
+December 15, 2026: Magenta AI Assistant goes live in Germany and Greece, free during a test phase
+
+December 16, 2026: OpenAI publishes "How Deutsche Telekom turns conversation into connection"
+
+End of June 2027: Free test phase scheduled to end; day, week and month passes to follow
+
+Related PPC Land coverage
+
+Deutsche Telekom bets on AI inside phone calls - no app needed: the March 2026 MWC unveiling of the call assistant with ElevenLabs and Radisys.
+
+Perplexity hands its software work to a rival: OpenAI's Codex: an earlier OpenAI customer story on Codex that published no metrics.
+
+LVMH's 17 media brands sign with OpenAI, price not on the label: a ChatGPT Enterprise and content deal announced without terms.
+
+AWS customers can now buy ChatGPT Enterprise against cloud commitments: how OpenAI sells its enterprise product through AWS Marketplace private offers.
+
+Yelp and Hatch put OpenAI's GPT-Live-1 into voice AI after 1 million calls: OpenAI's full-duplex voice model in business call handling.
+
+Google's Gemini 3.5 Live Translate lands with 70-language real-time speech: Google's speech-to-speech translation model and where it runs.
+
+Google Translate gains iPhone earpiece playback for live translation: the app-based approach to live translation on phones.
+
+Court bans Telekom ad that replaced the network name on phones: the Cologne ruling on Telekom's lock-screen slogan.
+
+Vodafone Germany cuts 2,300 jobs over two years as AI use expands: Telekom's main German rival restructures around AI.
+
+T-Systems names new chief to reduce reliance on US tech companies: Telekom's IT arm and its sovereignty push.
+
+Deutsche Telekom and Vodafone test an alternative to cookies, the TrustPID: an earlier operator attempt to build an advertising product on the network.
+
+Deutsche Telekom to launch a smart speaker for 49.99 euros: Telekom's first Magenta voice assistant hardware.
+
+Summary
+
+Who: OpenAI, which published the customer story, and Deutsche Telekom, whose staff Mladen Mitic, Kartik Sheth, Julia Blankenheim, Jakub Hermanek and Khaoula Ben Chabaane are quoted in it. ElevenLabs and Mavenir, named in Telekom's own release, supply parts of the product.
+
+What: A promotional case study describing how Telekom built live translation into mobile phone calls with OpenAI models and prototyped parts of it with Codex, claiming about 12 months from demo to working product, prototypes cut from a day or more to hours, and ChatGPT Enterprise use rising from 18,000 to 50,000 employees.
+
+When: The OpenAI page is dated December 16, 2026. Telekom announced the Magenta AI Assistant on December 14 and launched it on December 15, 2026, with a free test phase running to the end of June 2027.
+
+Where: The service runs inside Telekom's mobile network in Germany and Greece, with further Telekom countries planned for 2027. Telekom says AI processing happens in Telekom-controlled or approved partner environments, and that both AI partners process data within the EU.
+
+Why: OpenAI uses the story to sell its models and Codex to businesses; Telekom presents translation as the first step toward a network-based personal assistant. For marketers, it marks an operator placing AI, consent announcements and summaries inside phone calls, while the vendor's account leaves out the second AI supplier and offers no audited figures.
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ On this page
+
+ Unlock full content
+
+ Subscribe to Newsletter
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Read Next
+
+ 14 min read
+
+Half the ad market's new money goes to social media, WARC figures show
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 12 min read
+
+Ofcom tells platforms named in drug-rape cases to review their safeguards
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 17 min read
+
+Three seconds of fame is over, TikTok tells brands in its 2027 forecast
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 15 min read
+
+Blackburn and Blumenthal want a kids' online safety law before January 3
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 18 min read
+
+Schiff bill would let one official decide copyright claims of up to $30,000
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 18 min read
+
+Hire the team, license the tech: FTC and DOJ want a merger filing
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 13 min read
+
+Amazon ads with AI-made people need a California label from January 1
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 14 min read
+
+AliExpress faces September 2027 deadline to fix what cost it €550m
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 17 min read
+
+AT&T pays 43 states $59m over breaches that hit nearly every wireless user
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+ 14 min read
+
+Not on the playground: Sweden's privacy regulator eyes a smart glasses ban
+
+ Luis Rijo
+
+ Luis Rijo
+
+Luís Rijo has written PPC Land daily since founding it in 2016. Over 10,000 articles, funded by readers, no sponsored coverage. Tips and corrections: luis@ppc.land
+
+ Website
+
+ LinkedIn
+
+ •
+ Dec 19, 2026
+ •
+ Pulse
+
+Subscribe to Newsletter
+
+Every morning, get a curated digest of the last 24 hours in advertising
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Discussion
+
+info@ppc.land
+
+ About
+
+ Privacy
+
+ RSS
+
+ Home
+
+ Membership
+
+ FAQ
+
+ About
+
+ Advertise
+
+ Contact
+
+ Tags
+
+ Pulse
+
+ Landline
+
+ Decoded
+
+ Intermission
+
+ Gridlock
+
+ About
+
+ Privacy
+
+ RSS
+
+info@ppc.land
+
+Continue Reading. It's free.
+
+Every morning, receive our newsletter with marketing news. Landline is our free daily digest of the latest 24 hours. Confirm your address through the link we send, and unsubscribe anytime.
+
+ Subscribe
+ Sending
+
+ Sent
+
+ Please check your inbox and click the confirmation link.
+
+Already a member? Sign in

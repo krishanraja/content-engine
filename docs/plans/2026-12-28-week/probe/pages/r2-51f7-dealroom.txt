@@ -1,0 +1,145 @@
+Replit buys Cline in its largest deal, near a $110M valuation | Dealroom News
+
+News › Replit buys Cline in its largest deal, near a $110M valuatio…
+
+What's the deal? Replit has acquired Cline, the company behind an open-source AI coding agent used by engineering teams at Samsung, SAP and Oracle. The deal, announced December 16, 2026, did not disclose a price, though The Information reported it was near Cline's $110 million valuation. It is Replit's largest acquisition to date.
+What's the endgame? Replit runs an agentic software platform used by teams at 86% of the Fortune 500, building apps in the cloud from plain-language prompts. Cline's agent works inside tools developers already use and runs on-premises, letting enterprises choose which models power it and where their code runs. The whole Cline team, including founder Saoud Rizwan, joins Replit, which keeps Cline open source.
+Why now? Replit is pushing to serve large enterprises that want tighter control over their infrastructure, having recently launched Cloud Agents for production software. Cline's on-premises technology fills that gap.
+Why it matters: "With Cline, we can help more enterprises deploy AI agents securely across their businesses, using the models and infrastructure they choose," said Michele Catasta, president of Replit. Cline reports more than 15 million downloads and over 100,000 daily active users.
+The signal: Cline is Replit's fourth acquisition in recent months, following Chroma, Resonate and Atta — a consolidation drive as larger players combine developer tools, agents and distribution. The move reflects wider dealmaking among coding-agent companies racing to control the enterprise AI software stack.
+Read more: finance.yahoo.com
+Image credit: Generated with Gemini
+
+Knowledge graph
+
+Companies and investors this story names, and Dealroom research on the same subject.
+
+Key deal info
+ TypeAcquisition
+
+ClineTarget→ReplitBuyer→
+
+Others in this story
+OracleSignal 48→Chroma$18M raised·Signal 76→Resonate$37M raised·Signal 56→
+
+Go deeper
+
+The Meta Mafia
+1,551 VC-backed startups founded by Meta alumni. $2.1T combined value, 80 unicorns. The chart shows 27 of them.
+
+SpaceX and xAI buy Cursor for $60B
+SpaceX and xAI are buying Cursor, an AI coding tool founded in 2022, for $60B. No venture-backed company has…
+
+Who's challenging GitHub? Market Map 2026
+Dealroom research, Nov 2026. Who is going after GitHub's code-hosting crown: AI-native forges (Cursor Origin,…
+
+ Deal multiples →
+ EV/revenue on comparable exits, by sector, region and year.
+
+Intelligence for tech ecosystems
+
+Want direct live access?
+
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+
+Explore Platform
+
+ Premium Access
+ Source deals, spot trends, measure an ecosystem.
+
+ API
+ The same graph, inside your own systems.
+
+ MCP server
+ Dealroom in Claude, Cursor and VS Code.
+
+Live
+
+defence tech · Europe
+
+HQ EuropeSeries A+
+
+ H
+ Helsing
+ Munich
+ 95
+
+ Q
+ Quantum Systems
+ Munich
+ 91
+
+ T
+ Tekever
+ Lisbon
+ 88
+
+2,431 companiesExport CSV ↓
+
+just founded · AI agents
+
+Founded <30dHas team
+
+ S
+ Stealth
+ ex-DeepMind
+ Day 6
+
+ S
+ Stealth
+ ex-Stripe
+ Day 11
+
+ S
+ Stealth
+ ex-Revolut
+ Day 19
+
+184 this weekSet alert ⚡
+
+climate tech · Series B+
+
+Stage B+Europe
+
+ 1
+ 1KOMMA5°
+ Hamburg
+ 93
+
+ E
+ Enpal
+ Berlin
+ 90
+
+ A
+ Aira
+ Stockholm
+ 87
+
+1,908 companiesExport CSV ↓
+
+More top stories
+
+21h ago
+Chart of the day: Tel Aviv climbed 14 places in new unicorns, to 8th
+
+Yesterday
+Anthropic tops $2T market cap for first time after 12% surge
+
+6h ago
+Anthropic to block AI pretraining research as $2T lab faces backlash
+
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy.
+
+ Strictly necessary
+Security and remembering your choice. Always on.
+ Analytics
+Google Analytics, to see how the site is used.
+ Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+
+Save choices
+
+ Reject all
+ Choose
+ Accept all

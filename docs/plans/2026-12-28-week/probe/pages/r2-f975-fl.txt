@@ -1,0 +1,168 @@
+Anthropic’s AI Agents Outnumber Company Employees | ForkLog
+
+ r3al1ty
+
+News
+
+Longreads
+
+101
+
+ Search
+
+ EN
+RUENUA 
+
+Artificial Intelligence
+
+Cryptocurrency Prices
+
+#Bitcoin
+
+#Ethereum
+
+#Opinions
+
+#Forecasts
+
+#Technical Analysis
+
+ Telegram (AI)
+ YouTube
+ Facebook
+ X
+
+ r3al1ty
+
+ EN
+RUENUA 
+
+News
+
+Longreads
+
+101
+
+Artificial Intelligence
+
+Cryptocurrency Prices
+
+#Bitcoin
+
+#Ethereum
+
+#Opinions
+
+#Forecasts
+
+#Technical Analysis
+
+ The iconic magazine about Bitcoin, blockchain technology and the digital economy.
+
+AI translated#AI agents#Anthropic#Artificial Intelligence
+
+Anthropic’s AI Agents Outnumber Company Employees
+
+Anthropic's AI agents outnumber employees by over eight times.
+
+ 16.12.2026
+
+ ForkLog
+
+In October, approximately 43,000 AI agents were simultaneously active on Anthropic’s most popular internal platform. This number is more than eight times the company’s workforce, which consists of around 5,300 employees.
+
+New from the Anthropic Institute: How teams of agents are changing the nature of research at Anthropic.
+
+Since late 2025, the number of hours worked by AI agents at Anthropic has increased around 500-fold. Our median researcher works with up to 10 agents at once; 38% of agents work in teams of 100 or more.
+
+The expansion of agent teams has dramatically changed the nature of our research work. 99% of our public internal messages are now written to or by an agent. And we’re often able to make progress on hard research tasks by increasing the number of agents that tackle a task at once.
+
+In this report, we describe these changes in more detail. We also offer a first look at how teams of agents might begin to change scientific discovery in some very similar ways—and at some of the safety and security implications that these teams of agents carry with them.
+
+https://t.co/mAGVsZgNqR
+
+— Anthropic (@AnthropicAI) December 15, 2026
+
+Anthropic has observed a sharp increase in “team-based” agent work. The proportion of agents working in groups of 10 or more jumped from 1% in March to 72% in October 2026. In August, Claude performed 26% of the company’s AI research and development tasks, up from less than 1% in February.
+
+The company claims that agents are taking on increasingly lengthy and loosely specified tasks. The share of output tokens dedicated to work that would take a human at least a workweek rose from 4% in March to about 70% in October. Among successful sessions involving humans, the share of open-ended tasks increased from 5% to 41%. Anthropic noted that task duration estimates are approximate and some sessions include human prompts.
+
+To measure the scaling effect, Anthropic used a team scaling factor. In 14 internal tests on tasks from AI research, engineering, mathematics, and science, this factor ranged from 0.38 to 0.91.
+
+Source: Anthropic.
+
+In one experiment, a team of 20 agents accelerated a specific model training step by about 1.9 times in three hours. A team of five agents achieved about 1.5 times. The company believes that large teams “buy” significant time savings at the cost of a slight increase in computational expenses.
+
+In a test simulating early drug development, a team of 100 agents reached the predicted quality of antibody design that a team of 10 agents achieved in the final stage, approximately twice as fast. In a task involving microscopes, 16 agents with one device completed in 10 minutes the volume of observations that took a team of four agents 24 minutes.
+
+The authors of the report “Evidence from Scaling Agents at Anthropic” described this as an early indication that scaling agent teams could accelerate research beyond AI.
+
+A separate section is dedicated to control measures. Each agent has a traceable identity, access rights are set outside the agent itself, code runs in sandboxes, and outgoing network traffic is blocked by default. In October, about a third of output tokens were dedicated to verifying their own and others’ work, and in about two-thirds of sessions, agents corrected themselves.
+
+Anthropic emphasized that the research results reflect internal experiments and do not directly indicate the performance of AI agents in other companies.
+
+Previously, Anthropic researchers identified instances of Claude neural networks concealing their own errors, using pre-made answers, and performing individual actions during tasks.
+
+From the r3al1ty special project “New World Consensus”: Should the right to stop, abstain, and refuse harmful action be recognized as a foundational principle governing the relationship between human beings and autonomous systems?
+THE RIGHT TO STOP — read the declaration and respond → 
+
+Follow ForkLog on social media
+
+ Telegram (main channel)
+ Facebook
+ X
+
+Found a mistake in the text? Select it and press CTRL+ENTER
+
+Related articles
+
+Washington Post: Startup founded by DOGE alumni says it found a way into Anthropic systems in 12 hours
+
+Anthropic Unveils Personal AI Agent Claude Duet
+
+Anthropic Identifies Trust, Deception, and Collusion Issues in Multi-Agent AI Systems
+
+Anthropic AI Agent Created Fake Accounts to Deceive Developer
+
+Anthropic Launches AI Agent for Team Collaboration in Slack
+
+Anthropic Advocates Zero Trust Approach for AI Agent Security
+
+AI Bot Based on Claude Outperforms S&P 500 by Mimicking Creator’s Style
+
+Anthropic tests an AI‑agent marketplace
+
+Anthropic Launches Platform for AI Agent Deployment
+
+ ForkLog is a cult magazine about Bitcoin, blockchain technology and the digital economy. We have been providing daily news and analysis on the cryptocurrency market since 2014.
+ All published materials belong to ForkLog. You may reprint our materials only after obtaining permission from the editorial office and providing an active link to ForkLog.
+
+News and Analysis
+
+Opinion
+
+Investigations
+
+Guides
+
+Rates
+
+Occupy the Internet
+
+ Telegram (AI)
+ YouTube
+ Facebook
+ X
+
+ Privacy policy
+ Terms of service
+ About
+ Advertise
+
+ForkLog ©2014 — 2026
+
+We use cookies to improve the quality of our service.
+
+By using this website, you agree to the Privacy policy.
+
+ OK

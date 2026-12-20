@@ -1,0 +1,358 @@
+Google Gemini Live Duplex 1: How Full-Duplex AI Works | eWeek 
+
+ Latest News 
+ Resources 
+ Artificial Intelligence 
+ Video 
+ Big Data & Analytics 
+ Cloud 
+ Networking 
+ Cybersecurity 
+ Applications 
+ IT Management 
+ Storage 
+ Mobile 
+ Small Business 
+ Development 
+ Database 
+ Servers 
+ Android 
+ Apple 
+ Innovation 
+ PC Hardware 
+ Reviews 
+ Search Engines 
+ Virtualization 
+ Blogs 
+ Events 
+ Newsletter 
+ Back to Menu 
+
+Articles View All 
+
+Loading stories 
+
+ Resource Hubs 
+ Confident Compliance Starts Here Always-On Tax Compliance For a Changing World The Future of Corporate Payments Powering Enterprise Data Resilience Bring AI to Your Data Videos Partner Content 
+
+ Featured Resources 
+
+ Link to The Real AI Power Play: Who Controls Your Enterprise Data Layer? 
+
+ The Real AI Power Play: Who Controls Your Enterprise Data Layer? 
+ IT and data teams were promised that AI would make work easier. Instead, it's created new layers of complexity. 
+ Link to Building the Backbone of Agentic AI with Trusted, Context-Rich Data 
+
+ Building the Backbone of Agentic AI with Trusted, Context-Rich Data 
+ In this 10-minute take video, Reltio Principal Solutions Consultant Guy Vorster explains how organizations can overcome fragmented data challenges to power AI agents. 
+ Link to IHG scales real-time, trusted data across global brands 
+
+ IHG scales real-time, trusted data across global brands 
+ Accelerating time to value while powering data-driven engagement 
+Link to Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+
+Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+
+AI success depends on whether enterprise data is ready, reachable, and close enough to the workloads that need it. In this eSpeaks episode, Dell Technologies’ Vrashank Jain explains why fragmented data, weak metadata, slow pipelines, and poor data locality can stall AI projects before models ever reach production.
+Link to BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+
+BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+
+In this episode of eSpeaks, Jennifer Margles, Director of Product Management at BMC Software, discusses the transition from traditional job scheduling to the era of the autonomous enterprise.
+Link to Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+
+Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+
+eSpeaks’ Corey Noles talks with Rob Israch, President of Tipalti, about what it means to lead with Global-First Finance and how companies can build scalable, compliant operations in an increasingly uncertain world. They explore how automation, AI, and integrated platforms are helping finance teams tackle today’s biggest challenges, from cross-border compliance and FX volatility to […] 
+
+Articles View All 
+
+Loading stories 
+
+Articles View All 
+
+Loading stories 
+
+Articles View All 
+
+Loading stories 
+
+Articles View All 
+
+Loading stories 
+
+Articles View All 
+
+Loading stories 
+
+facebook 
+
+linkedin 
+
+youtube 
+
+rss 
+
+x 
+ Newsletter 
+
+EN
+
+ English Deutsch Français 日本語 Português 
+
+Latest News
+Latest News 
+
+Top Articles View All 
+
+Loading stories 
+ Resources 
+Resources 
+
+ Resource Hubs 
+ Confident Compliance Starts Here Always-On Tax Compliance For a Changing World The Future of Corporate Payments Powering Enterprise Data Resilience Bring AI to Your Data Videos Partner Content 
+
+ Featured Resources 
+
+ Link to The Real AI Power Play: Who Controls Your Enterprise Data Layer? 
+
+ The Real AI Power Play: Who Controls Your Enterprise Data Layer? 
+ IT and data teams were promised that AI would make work easier. Instead, it's created new layers of complexity. 
+ Link to Building the Backbone of Agentic AI with Trusted, Context-Rich Data 
+
+ Building the Backbone of Agentic AI with Trusted, Context-Rich Data 
+ In this 10-minute take video, Reltio Principal Solutions Consultant Guy Vorster explains how organizations can overcome fragmented data challenges to power AI agents. 
+ Link to IHG scales real-time, trusted data across global brands 
+
+ IHG scales real-time, trusted data across global brands 
+ Accelerating time to value while powering data-driven engagement 
+Link to Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+
+Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+
+AI success depends on whether enterprise data is ready, reachable, and close enough to the workloads that need it. In this eSpeaks episode, Dell Technologies’ Vrashank Jain explains why fragmented data, weak metadata, slow pipelines, and poor data locality can stall AI projects before models ever reach production.
+Link to BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+
+BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+
+In this episode of eSpeaks, Jennifer Margles, Director of Product Management at BMC Software, discusses the transition from traditional job scheduling to the era of the autonomous enterprise.
+Link to Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+
+Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+
+eSpeaks’ Corey Noles talks with Rob Israch, President of Tipalti, about what it means to lead with Global-First Finance and how companies can build scalable, compliant operations in an increasingly uncertain world. They explore how automation, AI, and integrated platforms are helping finance teams tackle today’s biggest challenges, from cross-border compliance and FX volatility to […] 
+Artificial Intelligence
+Artificial Intelligence 
+
+Top Articles View All 
+
+Loading stories 
+Video
+Video 
+
+Top Videos View All 
+
+Loading stories 
+Big Data & Analytics
+Big Data & Analytics 
+
+Top Articles View All 
+
+Loading stories 
+Cloud
+Cloud 
+
+Top Articles View All 
+
+Loading stories 
+Networking
+Networking 
+
+Top Articles View All 
+
+Loading stories 
+ Cybersecurity Cybersecurity 
+ Applications Applications 
+ IT Management IT Management 
+ Storage Storage 
+ Mobile Mobile 
+ Small Business Small Business 
+ Development Development 
+ Database Database 
+ Servers Servers 
+ Android Android 
+ Apple Apple 
+ Innovation Innovation 
+ PC Hardware PC Hardware 
+ Reviews Reviews 
+ Search Engines Search Engines 
+ Virtualization Virtualization 
+
+More 
+
+ Blogs Blogs 
+ Events Events 
+
+ SHARE 
+ Add eWeek to favorites 
+
+ Read in:
+ Deutsch , Français , 日本語 
+
+Gemini Live Duplex 1: Google’s AI Listens While It Speaks 
+
+ Written By 
+
+ Aminu Abdullahi 
+
+ Dec 17, 2026 
+·
+ 3 minute read Listen to this article Listening 
+
+Google upgrades Gemini Live with full-duplex conversations. Image: Google 
+eWeek content and product recommendations are editorially independent. We may make money when you click on links to our partners. Learn More 
+
+Google’s new Gemini model can keep listening while it talks, so a quick “yeah” doesn’t have to cut off its answer.
+On Dec. 16, Google introduced Gemini Live 1 and Gemini Live Duplex 1, two models for real-time voice and video interactions. Duplex 1 is Google’s first full-duplex model, which can process incoming audio and live video while it speaks.
+Both models offer more natural voices and can interpret what users share from a camera or screen. For businesses building voice agents, the choice comes down to where they need broad language coverage and where they need the agent to keep following a conversation while it answers.
+Gemini Live 1 targets developers building production voice agents across more than 70 languages and 2,000 voices. Gemini Live Duplex 1 is primarily optimized for English and also supports more than 2,000 voices. Both follow the naming scheme Google introduced with its Gemini transcription models.
+
+Gemini Live Duplex 1 changes how AI handles interruptions 
+
+ Advertisement 
+
+Traditional voice assistants generally wait for users to finish speaking before responding. Gemini Live Duplex 1 removes much of that restriction.
+For readers from Google
+Make eWeek a Google favorite and our stories are more likely to appear in your Top Stories and Discover.
+Add eWeek to favoritesNot now
+Users can pause mid-sentence, acknowledge Gemini while it speaks or change direction without forcing the conversation to restart. The model also provides listening cues, including brief acknowledgments such as "mm-hmm" and "right."
+It can also interrupt users when it detects a mistake, challenge an argument during a debate or contribute to a brainstorming session. 
+
+Go deeper: prompting 
+ Get better answers from ChatGPT, Claude and Gemini with prompts that work. Explore the Academy 
+The model's visual capabilities add another dimension. Both new models can access a user's camera or screen with permission, but Duplex 1 can continue watching while speaking. Google says it combines incoming audio, live video and its own speech into one continuous stream.
+Google reports an 88.4% average score for Duplex 1 on Full-Duplex-Bench v1.5, which evaluates interruption handling, listening cues and background chatter. 
+
+ Advertisement 
+
+Gemini Live 1 targets global voice agents
+The second model focuses on businesses deploying voice agents at scale.
+Gemini Live 1 improves speech quality during extended conversations and maintains more natural narration while executing multi-step tool calls. This means developers can build agents that perform tasks without repeatedly announcing routine actions.
+Google also reports an 88% task completion rate on Tau-Bench 3.0 Voice, up from 79.2% for its previous model. In its launch announcement, Google said Duplex 1 ranked first and Gemini Live 1 ranked third on the Artificial Analysis Speech-to-Speech Index. It said both models were at the top of Hume’s Real World VoiceEQ leaderboard. 
+
+ Advertisement 
+
+Where to try the models
+Both models are available in Google AI Studio and through the Live Interactions API over WebRTC or WebSocket.
+Gemini Live Duplex 1 is available through the beta Live Interactions API.
+Gemini Live 1 also supports the Gemini API’s BidiGenerateContent endpoint and is rolling out on mobile in the Gemini app.
+What eWeek found: Where full-duplex voice could pay off
+Google’s earlier Gemini voice update made conversations smoother. The next test for support teams is what happens when a caller corrects an account number mid-answer. Does the agent use the new number before it looks up the account? If someone else starts talking nearby, can it keep following the caller?
+
+ModelWhere to pilot itPaid API billing
+Gemini Live 1Multilingual support across the languages your customers useToken-based pricing
+Gemini Live Duplex 1English-language troubleshooting where callers interrupt or show an error on screen9¢ per connected minute for audio or 10.5¢ with video at one frame per second, plus any thinking tokens 
+
+ Advertisement 
+
+Duplex 1 bills for connected time, including silence. Its 95% caching discount applies to cached thinking-input tokens. Compare the models on cost per correctly resolved case using calls with realistic pauses, corrections and transfers to a human agent.
+
+For video support, try showing the wrong error message first, then switch to the right one while the agent is speaking. Check whether it updates its instructions before the caller acts on the earlier advice.
+Google says it adapted its safety evaluations for continuous audio and video and watermarks both models’ audio with SynthID. Before enabling video, check when the camera or screen feed starts and stops, and what your app retains.
+Read more: If your voice agent also needs to transcribe calls in several languages, see how Mistral expanded Voxtral 3’s speech recognition to 53 languages. 
+
+ Listen to this article 
+
+ Advertisement 
+
+ Advertisement 
+
+Found this on Google? Keep eWeek thereKeep eWeek in your Google feed
+Add eWeek to your Google favorites and stories like this one are more likely to appear in your Top Stories, AI Mode and Discover.Add eWeek to your Google favorites and our reporting is more likely to appear in your Top Stories, AI Mode and Discover.
+Add eWeek to favorites
+Opens Google. 
+
+Aminu Abdullahi 
+Content Writer 
+
+Aminu Abdullahi is a B2C and B2B technology and finance writer with more than six years of experience covering enterprise IT, cybersecurity, cloud computing, artificial intelligence, fintech, business software, and emerging technologies. His work has appeared in publications including TechRepublic, eWEEK, Channel Insider, Geekflare, Enterprise Networking Planet, eSecurity Planet, CIO Insight, and Webopedia. With a technical background in computer science, he specializes in translating complex technology topics into clear, accessible content for business leaders and decision-makers. 
+
+Stay ahead of the tech moves that matter, from today's game-changers to tomorrow's breakthroughs.
+Get a free daily email with the tech trends and insights tech leaders need.
+ENTER YOUR EMAILJoin For Free
+By subscribing, you agree to receive emails from eWeek. You can unsubscribe at any time. View our Terms and Privacy Policy. 
+
+More from Aminu Abdullahi
+Boston Dynamics’ Atlas Hits 98% Completion in Hyundai Parts Test
+Oracle Completes OpenAI’s Abilene Stargate Data Center Campus Ahead of Schedule
+Nvidia Launches Nemotron 3.5 Decision to Cut AI Agent Latency and Compute Costs
+DeepSeek’s V4.1 Flash Update Improves Coding and Computer Use
+
+Recommended for you... 
+
+Latest News Google Launches Gemini Transcribe 1 and Transcribe Live 1 to Upgrade Voice Agents and Captions 
+
+Google’s Gemini Transcribe 1 and Live 1 handle long recordings and live calls. See where the speech-to-text models fit and what to test before switching.
+ Aminu Abdullahi 
+Dec 11, 2026
+
+Latest News Gemini 3.1 Flash Live: Google’s AI Voice Assistant Gets a Major Real-Time Upgrade 
+
+Google launches Gemini 3.1 Flash Live, a real-time voice AI model with faster responses, natural dialogue, and built-in watermarking for safety.
+ Aminu Abdullahi 
+Mar 27, 2026
+
+Latest News Google Duplex Now Powers Gemini Calls: What Happens When AI Dials a Business 
+
+Google explains how Duplex powers business calls in Gemini. See what the AI can ask, when it stops, and what to verify before trusting a booking.
+ Matt Gonzales 
+Nov 25, 2026
+
+Latest News Google Gemini Update: Live Mode Adds Accents, Characters, and Storytelling Flair 
+
+Google’s latest Gemini update brings more natural speech, smarter controls, and new coaching features to Live mode, making conversations feel truly human.
+ Aminu Abdullahi 
+Nov 13, 2025 
+
+ Loading more content… 
+
+From a Neuron Academy member
+
+“
+
+ Work that used to take me half a day now takes only about 30 minutes to complete. 
+— Marianne S., Neuron Academy member
+
+Hands-on AI lessons from the team behind The Neuron,
+ read by 700,000+ professionals.
+ Start Your 7-Day Free Trial 
+
+Meet your instructors
+
+Grant and Corey show you how to use AI at work, one
+ hands-on lesson at a time.
+
+ Start Your 7-Day Free Trial 
+Watch
+
+ eWeek has the latest technology news and analysis, buying guides, and product reviews for IT professionals and technology buyers. The site's focus is on innovative solutions and covering in-depth technical content. eWeek stays on the cutting edge of technology news and IT trends through interviews and expert analysis. Gain insight from top innovators and thought leaders in the fields of IT, business, enterprise software, startups, and more. 
+
+facebook 
+
+linkedin 
+
+youtube 
+
+rss 
+
+x 
+
+Company 
+ About us Contact us Advertise with us Editorial Policy 
+
+Categories 
+ Latest News Resources Artificial Intelligence Video Big Data & Analytics Cloud Networking 
+
+ Property of TechnologyAdvice. © 2026 TechnologyAdvice. All Rights Reserved 
+ Advertiser Disclosure: Some of the products that appear on this site are from companies from which TechnologyAdvice receives compensation. This compensation may impact how and where products appear on this site including, for example, the order in which they appear. TechnologyAdvice does not include all companies or all types of products available in the marketplace. 
+ Terms of Service Privacy Policy California - Do Not Sell My Information

@@ -1,0 +1,155 @@
+{
+  "_about": "Lookalike patterns for the week of 28 December 2026, read from his Instagram inspo sheet (lookalike-input.json, source sheet, read 19 December 2026): 130 of 5,197 posts, newest published 17 December 2026, 183 published in the last 7 days, 3,808 partial captures held back. The input carried no warnings. Card flows are read from real carousels with their slides in full (the Astra use-case list, the subscription-gadget lists, the Anthropic loss carousel and the prompt carousels); patterns from single posts and reels are read from their captions only and carry no carousel examples. Search briefs aim at 12 to 19 December 2026, for business leaders broadly, in any sector.",
+  "week_start": "2026-12-28",
+  "patterns": [
+    {
+      "id": "money-twist",
+      "pattern": "A big AI company does a money move with a twist in it, and the post follows the money card by card to the figure that makes you stop.",
+      "why_it_travels": "A named firm plus one surprising number is easy to retell, and the twist (the loss that is really owed stock, the loan secured on the chips) is the line people forward.",
+      "aim": "interest",
+      "examples": [
+        "https://www.instagram.com/getintoai/p/DfSaA34gSY6/",
+        "https://www.instagram.com/therundownai/p/Dg_CdATSm7_/",
+        "https://www.instagram.com/therundownai/p/DhBXU3JSuzC/"
+      ],
+      "card_flow": [
+        "The headline number, said as a shock",
+        "What actually happened, with the figure",
+        "The twist that explains the number",
+        "Who else is in the deal and what they get",
+        "What it adds up to, and the question it leaves"
+      ],
+      "search_briefs": [
+        "AI infrastructure deals, loans and contracts announced 12 to 19 December 2026 with the figure in the company's own filing or release",
+        "AI company funding rounds and valuations of 12 to 19 December 2026 where a supplier is also the investor"
+      ]
+    },
+    {
+      "id": "built-in-hours",
+      "pattern": "A new model or agent is days old and people are already making things with it that used to take weeks, and the post lists the best ones, one per card.",
+      "why_it_travels": "Each card is a small 'no way' with a picture, and the list invites the reader to try one the same day.",
+      "aim": "interest",
+      "examples": [
+        "https://www.instagram.com/evolving.ai/p/DhCu9LJACm6/",
+        "https://www.instagram.com/therundownai/p/DfQCWHZEreu/",
+        "https://www.instagram.com/evolving.ai/reel/Dg95jC5geaf/"
+      ],
+      "card_flow": [
+        "The claim: it is days old and people are already doing this",
+        "The first thing made, with who made it",
+        "The second thing made",
+        "The third thing made",
+        "The fourth thing made",
+        "The close: what joins them"
+      ],
+      "search_briefs": [
+        "businesses or teams in any sector that shipped something in days with an AI agent, in their own case study or post, 12 to 19 December 2026",
+        "a solo founder or small studio whose AI-assisted product hit a chart or a revenue figure, 12 to 19 December 2026"
+      ]
+    },
+    {
+      "id": "list-of-wins",
+      "pattern": "A swipe list of good things, each card one named thing with its number and its picture, opened by one plain promise and closed on what joins them.",
+      "why_it_travels": "It is saveable: one clear promise on the cover, and every card pays it off with a real name and a figure.",
+      "aim": "utility",
+      "examples": [
+        "https://www.instagram.com/evolving.ai/p/De4B3hIiLKj/",
+        "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
+        "https://www.instagram.com/evolving.ai/p/DhCu9LJACm6/"
+      ],
+      "card_flow": [
+        "The cover: the promise in one line",
+        "Item one: the name, what it did and its number",
+        "Item two: the name, what it did and its number",
+        "Item three: the name, what it did and its number",
+        "Item four: the name, what it did and its number",
+        "The close: what joins them, and the question it leaves"
+      ],
+      "search_briefs": [
+        "named businesses, teams and people in retail, finance, education, sport, industry and professional services that earned, saved or made more with AI, 12 to 19 December 2026",
+        "company case studies with a figure (hours saved, customers reached, revenue) published 12 to 19 December 2026"
+      ]
+    },
+    {
+      "id": "prompt-playbook",
+      "pattern": "A numbered set of ready prompts or steps for one everyday job, each card one step the reader can copy.",
+      "why_it_travels": "People save it to use at their desk; each card is a tool, not an opinion.",
+      "aim": "utility",
+      "examples": [
+        "https://www.instagram.com/getintoai/p/DfSPKgwEwxF/",
+        "https://www.instagram.com/getintoai/p/DfR2CJ8E-Ux/",
+        "https://www.instagram.com/sebastianhardy_/reel/DhAxJt_urmQ/"
+      ],
+      "card_flow": [
+        "The job it fixes, in one line",
+        "Step one, with the exact words to use",
+        "Step two, with the exact words to use",
+        "Step three, with the exact words to use",
+        "What to check before you trust the answer"
+      ],
+      "search_briefs": [
+        "AI features for office work (spreadsheets, meetings, email, slides, approvals) launched 12 to 19 December 2026 with documentation on the vendor's own page",
+        "vendor help pages published or updated in December 2026 that show how a feature is used step by step"
+      ]
+    },
+    {
+      "id": "ai-backfires",
+      "pattern": "Someone handed an AI a simple job and it did something absurd in public, and the screenshot is the proof.",
+      "why_it_travels": "The AI behaving like an overkeen intern is a story people retell at once; the screenshot does the work.",
+      "aim": "humour",
+      "examples": [
+        "https://www.instagram.com/uncover.ai/p/DhC3FLpGP9Y/",
+        "https://www.instagram.com/evolving.ai/p/DfMk3EpgHil/",
+        "https://www.instagram.com/uncover.ai/p/Dg-J0jHGGXD/"
+      ],
+      "card_flow": [
+        "What the AI was asked to do",
+        "What it did instead",
+        "The screenshot that proves it",
+        "The dry line that lands it"
+      ],
+      "search_briefs": [
+        "a company report or study published 12 to 19 December 2026 where AI agents produced activity rather than results",
+        "a customer-service bot or AI agent at a named company that went wrong in public, 12 to 19 December 2026"
+      ]
+    },
+    {
+      "id": "tool-unlock",
+      "pattern": "A new tool or price does something people used to pay a lot for, and the post lists what you get, what it costs and the catch.",
+      "why_it_travels": "It is useful the same day: the reader saves it to try before the offer or the novelty ends.",
+      "aim": "utility",
+      "examples": [
+        "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/",
+        "https://www.instagram.com/googledeepmind/p/Dg-qZx4ERC5/",
+        "https://www.instagram.com/runwayapp/reel/DhDvxgsqZ6y/"
+      ],
+      "card_flow": [
+        "The cover: what the tools unlock, in one line",
+        "Tool one: what it does and what it costs",
+        "Tool two: what it does and what it costs",
+        "Tool three: what it does and what it costs",
+        "The catch or the limit",
+        "How to try one this week"
+      ],
+      "search_briefs": [
+        "AI tools for small businesses and teams launched 12 to 19 December 2026 with the price on the company's own page",
+        "AI features added to software businesses already pay for (office suites, CRMs, accounting) in December 2026"
+      ]
+    },
+    {
+      "id": "viral-claim-check",
+      "pattern": "A claim about AI goes viral in a day, and the post holds it up against what was actually shown or measured.",
+      "why_it_travels": "Everyone saw the claim; the post gives them the one fact that lets them sound smarter than the feed.",
+      "aim": "interest",
+      "examples": [
+        "https://www.instagram.com/getintoai/p/DhDXG5djfkL/",
+        "https://www.instagram.com/uncover.ai/p/DhDOGKhGNt9/",
+        "https://www.instagram.com/getintoai/p/Dg-y9u3GMS-/"
+      ],
+      "search_briefs": [
+        "surveys and studies published 12 to 19 December 2026 that measure AI at work against what vendors or bosses claim",
+        "a viral AI claim of 12 to 19 December 2026 with the original demo, paper or report it came from"
+      ]
+    }
+  ]
+}

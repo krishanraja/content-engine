@@ -1,0 +1,227 @@
+
+
+    Perplexity’s valuation jumps to $35bn with Nvidia’s backing, CEO says
+
+    Skip to content
+
+            Toggle Navigation
+
+                    News
+
+                    Events
+
+                                TNW Conference
+
+                                All Events
+
+                        Newsletters
+
+                        Advertise with us
+
+                    Jobs
+
+                    Contact
+
+                 -->
+
+            News
+
+                News
+                News
+                News
+
+                    Latest
+
+                    Deep tech
+
+                    Sustainability
+
+                    Ecosystems
+
+                    Data and security
+
+                    Fintech and ecommerce
+
+                    Future of work
+
+                    More
+
+                                Startups and technology
+
+                                Investors and funding
+
+                                Government and policy
+
+                                Corporates and innovation
+
+                                Investors and funding
+
+                        Perplexity’s valuation jumps to $35bn with Nvidia’s backing, CEO says
+
+                                                Aravind Srinivas did not say how much Perplexity raised. His year-end update gives the new valuation, revenue growth of 4.5 times and a 47% drop in burn, but no dollar figures.
+
+                                                December 14, 2026 - 5:53 pm GMT
+
+                            Add as a preferred source
+                            Read more TNW news
+
+                                                                                    Credit: gguy / Shutterstock
+
+                                                Perplexity, the AI search company, has closed a funding round at a $35bn valuation, with “substantial backing” from Nvidia, chief executive Aravind Srinivas said on Monday.
+
+Srinivas gave the number in a year-end update on X, a thread of three posts. He did not say how much Perplexity raised, how big Nvidia’s stake is, or which other investors took part.
+
+Quick year-end update on where Perplexity stands heading into 2027. Revenue is up 4.5X YoY, and burn is down 47%. Gross margins are up 19 pts, &gt; 50% of revenue is now usage-based. Our last round closed at $35B, with substantial backing from NVIDIA.
+
+— Aravind Srinivas (@AravSrinivas) December 14, 2026
+
+The new price is well above the company’s 2025 marks. Its valuation rose over three rounds that year, to $14bn in May, $18bn in July and $20bn in August, Bloomberg reported on Monday. At $35bn, Perplexity is worth 75% more than at its last known round.
+
+The round confirms talks first reported in August. Nvidia was then in talks to back Perplexity at more than $30bn, according to The Information. That report also said the two sides had discussed a technology licensing deal. Srinivas did not mention one.
+
+What Srinivas disclosed
+
+Srinivas said revenue grew 4.5 times year on year, while burn fell 47%. Burn is the cash a company spends beyond what it brings in. Gross margins rose 19 percentage points, he wrote, and more than half of revenue is now usage-based.
+
+He said Perplexity has moved from an answer engine to a work agent. Business customers now bring in 48% of revenue, he wrote, and they include 52 of the Fortune 100. The company has processed more than one quadrillion tokens this year. Tokens are the chunks of text that AI models read and write. Srinivas said 74% of them went to agent tasks in Perplexity Computer and Teammates, its two agent products.
+
+“Now, we’re post-training work agents for the enterprise with multi-agent and persistence capabilities, and our research will contribute to improving Nemotron open weights.” Aravind Srinivas on X
+
+Nemotron is Nvidia’s family of open models, and the two companies already work together closely. Nemotron models route queries in Perplexity’s search. Last week Nvidia gave Perplexity Computer to its own staff worldwide, after a pilot of more than two million sessions.
+
+What the update leaves out
+
+Every figure in the thread is a percentage or a ratio. Srinivas gave no revenue in dollars, so the 4.5 times growth has no base. Perplexity is private and does not publish audited accounts.
+
+The deal also adds to Nvidia’s run of AI equity bets. Many of the companies it backs spend that money on its chips, a loop that critics call circular. Perplexity runs its cloud search on Nvidia GPUs.
+
+Perplexity is also fighting two cases over its Comet browser in San Francisco: Amazon’s lawsuit over Comet’s shopping agent, and a privacy class action filed last month. Srinivas has said the company plans to go public in 2028. A listing would force Perplexity to publish the dollar figures that Monday’s thread left out.
+
+                                                                Story by
+
+                                    Cristian Dina
+
+                                                        CRO
+
+                                    Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi                                                                        (show all)
+
+                                Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+
+                        Get the TNW newsletter
+
+                        Get the most important tech news in your inbox each week.
+
+        Email address
+
+            Subscribe
+
+            Website
+
+    Thanks! Check your inbox to confirm your subscription.
+
+    By subscribing you agree to our Privacy Statement.
+
+                                                Published December 14, 2026 - 5:53 pm UTC
+
+                                                Back to top
+
+                        Get more TNW on Google
+
+                            Add as a preferred source
+                            Read more TNW news
+
+                            Follow on Google
+                            @thenextweb
+
+                                                                                    Story by
+                                                        Cristian Dina
+
+                            Popular articles
+
+                                    1
+
+                                        Dario Amodei made VCs a fortune, yet many ‘absolutely hate’ him, Axios says
+
+                                    2
+
+                                        Physical Intelligence reportedly raises $1.5bn at $20.6bn as it launches π1
+
+                                    3
+
+                                        Databricks raises $4bn at a $236bn valuation as revenue passes $8bn
+
+                                    4
+
+                                        Nscale explored a backdoor listing through Ionic Digital, Reuters reports
+
+                                    5
+
+                                        ORCA Computing raises £32m to put more quantum computers in data centres
+
+    Get the TNW newsletter
+
+            ✕ Close
+            Get the TNW newsletter
+
+            Get the most important tech news in your inbox each week.
+
+        Email address
+
+            Subscribe
+
+            Website
+
+    Thanks! Check your inbox to confirm your subscription.
+
+    By subscribing you agree to our Privacy Statement.
+
+                Related Articles
+
+                                anthropic
+
+                                    Dario Amodei made VCs a fortune, yet many ‘absolutely hate’ him, Axios says
+
+                                investors-funding
+
+                                    Physical Intelligence reportedly raises $1.5bn at $20.6bn as it launches π1
+
+                                investors-funding
+
+                                    Databricks raises $4bn at a $236bn valuation as revenue passes $8bn
+
+                                investors-funding
+
+                                    Nscale explored a backdoor listing through Ionic Digital, Reuters reports
+
+                                investors-funding
+
+                                    ORCA Computing raises £32m to put more quantum computers in data centres
+
+                            The heart of tech
+
+                    More TNW
+
+                        Media
+
+                        Events
+
+                        Newsletters
+
+                        Advertise with us
+
+                    About TNW
+
+                        Terms & Conditions
+
+                        Cookie Statement
+
+                        Privacy Statement
+
+                                                Consent Preferences
+
+                        Do Not Sell or Share My Personal Information
+
+            A Tekpon Company
+
+            Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.
+

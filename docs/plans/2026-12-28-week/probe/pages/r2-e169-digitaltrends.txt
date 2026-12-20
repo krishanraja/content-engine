@@ -1,0 +1,122 @@
+OpenAI reveals Skydive, a new tool to let ChatGPT control your computer faster than a human - Digital Trends
+Skip to main content
+Trending:
+Grand Theft Auto VI
+Six New iPhones For 2027
+Best Mac Utilities
+Best Handheld PCs
+How to Use AI Browsers
+iPhone 17 Alternatives
+Favorite Gemini Prompts
+GPT-5 Explained
+Next Apple TV
+PlayStation 6
+iPhone: What To Know
+One UI 8
+iPad: What To Know
+Upcoming Games
+Google Pixel Leaks
+Galaxy Watch 8 Series
+Best Flagship Phone Battery?
+Xbox VR Headset?
+5 Things the iPhone 17 Needs
+Every iPhone Release
+OpenAI
+OpenAI has just introduced a new feature called Skydive, which offers computer-use capabilities. In simpler terms, you can just describe the task at hand, and ChatGPT will accomplish it on your behalf on a Mac. Computer use has already been a part of ChatGPT’s toolkit for a while now, but Skydive is set to be dramatically faster at the job. The broad idea is to let you simply talk to your computer while it automatically handles the clicks, the typing, and the cursor navigation for you on a Mac.
+Skydive is now rolling out to ChatGPT Pro subscribers on macOS, except in the EEA, UK, and Switzerland, as well as to Business Premium users. OpenAI is promising that the feature will make its way to Windows as well, without giving a specific timeline for when that is going to happen.
+What can Skydive do on your Mac?
+“You can type or use your voice for quick, natural collaboration,” says OpenAI in a blog post, adding that Skydive “will often start working on the first step of a task while you’re still describing the full request.”
+Recommended Videos
+Skydive offers multiple modes of interaction. For example, it can show annotations, drawings, and text as an overlay on the app you’re currently working in on your Mac. If you’re using a video editing app and want to learn how to use a few tools, Skydive can offer guidance using on-screen text and drawing cues. Users can also adjust how Skydive’s on-screen instructions appear, such as the color of the text and background.
+You speak. Skydive does.
+Introducing Skydive in ChatGPT: a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed.
+Rolling out today in the ChatGPT desktop app for macOS to Pro users outside the EEA, UK,… pic.twitter.com/ZPcwFNgi4P— OpenAI (@OpenAI) December 14, 2026
+How fast is Skydive, and what are the limits?
+Skydive comes with a tiered approach, with subscribers on the ChatGPT Pro 500 plan getting access to its fastest interaction mode. Skydive usage counts towards your ChatGPT and Codex usage limits, so you might want to be judicious with how frequently you use it. On the basic Pro 100 plan, you only get about five hours of Skydive usage per week, which expands to 10 weekly hours on the Pro 200 plan, and 25 hours for Pro 500 subscribers at the default speed, or 2.7 hours if you switch to Skydive’s fastest preset.
+OpenAI claims that Skydive is the fastest way for AI to operate a computer. On its internal benchmarks, OpenAI found that Skydive responds 17 times faster in the default mode compared to ChatGPT’s previous computer use capability, and 26 times faster when you switch to the fastest tier.
+OpenAI says that it is taking special care of safety. For example, when Skydive is active, safeguards can automatically block responses or stop an action if it leads to an unsafe outcome. OpenAI says it doesn’t save images or video of your screen, or audio from your microphone, while you use Skydive. Of course, when this mode is active, you can take over at any time and stop its cursor or text input by simply moving the mouse.
+Nadeem Sarwar
+Managing Editor
+linkedin
+twitter
+threads
+Email
+Nadeem is the Managing Editor at Digital Trends.
+Topics
+Artificial Intelligence
+ChatGPT
+Tech News
+Computing
+Intel Nova Lake-S could pack up to 288MB of cache, but its giant tile layout comes with a cost
+Intel is prepping to finally take on the AMD's throne of best gaming CPUs.
+When it comes to gaming PCs, AMD is the go-to name, especially AMD's Ryzen X3D chips, which have dominated the market for years. It's because AMD has stacked 3D V-Cache, and everyone has been waiting to see how Intel finally puts up with the competition. The wait seems to finally be over with the new leak about Intel's upcoming Nova Lake-S (Core Ultra Series 4) processor, which showcases a massive cache footprint.
+How Intel’s “BFC” layout differs from AMD’s X3D
+Read more
+Computing
+The Biggest Tech Stories of 2026: A Year in Review
+From Apple's changing identity to rising hardware costs, the year's biggest developments will outlast the headlines
+One of the strange things about following technology is how quickly something remarkable becomes ordinary. A product that commanded our attention in January can feel perfectly familiar by December. Meanwhile, some of the more consequential developments barely register until they start interfering with our lives.
+In 2026, Apple got a new CEO, buying a computer became a more expensive proposition, and social media companies found themselves having to answer for seemingly innocuous features like infinite scrolling.
+Read more
+Audio / Video
+OpenAI’s smart speaker launch delays are already causing more drama
+OpenAI is working overtime to get its first hardware product released in the market.
+OpenAI is facing new hurdles with its big hardware debut, and that seems to have caused a lot of tension at the company. As per The Information, the smart speaker debut from the ChatGPT maker has been pushed further back.
+It was widely tipped to be launched in February 2027, but new developments suggest we won’t be seeing the supposed doughnut-shaped speaker before March or even April next year.
+Read more
+Sponsored
+T-Mobile Is Offering a Massive Discount on New Samsung Galaxy Watches for Android Users
+In partnership with T-Mobile
+Sponsored
+Don’t Pay Full Price for an Apple Watch: Save Up to $400 at T-Mobile
+In partnership with T-Mobile
+Sponsored
+T-Mobile 5G Home Internet now offers up to $200 back
+In partnership with T-Mobile
+Sponsored
+7 VEVOR upgrades for winter projects around your home
+In partnership with VEVOR
+Sponsored
+TCL is taking up to $500 off its QD-Mini LED gaming monitors this holiday season
+In partnership with TCL
+Sponsored
+AI could help scientists design drugs for proteins they can’t pin down
+In partnership with Ainnocence
+Sponsored
+ASUS AEMP Mix Tuning takes the complexity out of mixing DDR5 memory
+In partnership with ASUS
+Sponsored
+TCL CSOT takes display innovation to the next level with IJP OLED and APEX
+In partnership with TCL CSOT
+Sponsored
+Snooping Around INIU’s Virtual Christmas Tree Can Pay Off This Season
+In partnership with INIU
+Sponsored
+Stay Off the Wall Charger and In the Moment With INIU’s “Gifts Under the Tree” Christmas Deals
+In partnership with INIU
+Sponsored
+INIU’s Black Friday sale brings discounts on compact and fast-charging power banks
+In partnership with INIU
+Sponsored
+COSLUS E40 water flosser makes dental care easier
+In partnership with COSLUS
+From Our Partners
+Sponsored
+T-Mobile Is Offering a Massive Discount on New Samsung Galaxy Watches for Android Users
+In partnership with T-Mobile
+Sponsored
+7 VEVOR upgrades for winter projects around your home
+In partnership with VEVOR
+Sponsored
+TCL is taking up to $500 off its QD-Mini LED gaming monitors this holiday season
+In partnership with TCL
+More AI News
+OpenAI’s smart speaker launch delays are already causing more drama
+OpenAI’s Skydive just landed on Android anyway because developers refused to wait
+ChatGPT on Apple Watch is finally real until you hit the one catch blocking you
+Humans must stop torturing AI for the sake of their own safety, experts warn in a chilling essay
+Excel now lets you undo individual Copilot edits instead of rolling back the whole batch
+Upgrade your inbox: sign-up for our newsletters
+Subscribe
+Check your inbox!
+Privacy Policy

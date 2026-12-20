@@ -1,0 +1,175 @@
+Apple inks $8.5B deal with Micron to buy its American-made memory chips - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 21:23 EST / DECEMBER 16 2026
+INFRA
+Apple inks $8.5B deal with Micron to buy its American-made memory chips
+by								Mike Wheatley
+Apple Inc. has locked down its supply of essential memory chips for the foreseeable future, inking an $8.5 billion deal with the semiconductor firm Micron Technology Inc. to procure them from its U.S. factory.
+The deal will see Micron manufacture specialized memory chips for Apple’s cellular modems at its facility in Manassas, Virginia. Shares of the chipmaker jumped more than 8% on today’s report, while Apple’s stock was flat.
+Apple told CNBC that the money is being sourced from its tariff refunds in the U.S., making good on a promise by its former Chief Executive Tim Cook to use those funds to support American manufacturing and innovation.
+John Ternus, who took over as Apple’s CEO from Cook in September, said the deal is part of the company’s larger ambition to build an end-to-end silicon supply chain in the U.S. “While memory for consumer products remains constrained, our announcement today is a step forward in producing new American-made memory,” he said.
+Although expensive, the deal could end up saving Apple some money, given that the global memory shortage has resulted in surging prices for the chips, which are vital components in almost every computer product. The specialized chips that Micron will manufacture for Apple, which use a type of memory known as LPDDR5X, are especially difficult to procure these days.
+Apple’s cellular chips include the C1 that’s found in the iPhone 16e, the C1X in the iPhone Air, iPhone 17e, iPad Pro (M5) and iPad Air (M4), and the C2 chip that’s used in the iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo smartphones. However, analysts say Apple has already procured enough memory for those chips, so the new partnership is more about securing a supply for future models such as the upcoming C3 modem chip and perhaps even the C4.
+Apple said the chips, which will be built on Micron’s 1α (1-alpha) process technology, have never been manufactured in the U.S. before. It expects production to begin in 2028 and stretch beyond 2030. The deal will support more than 3,100 jobs at Micron’s facility, the company added.
+Like Apple, Micron has been striving to appease U.S. President Donald Trump and manufacture more of its products domestically. This summer, it announced plans to build a new $10 billion research facility in Boise, Idaho, plus an additional $3 billion that will be invested in the broader American chipmaking ecosystem. The chipmaker said today it will also spend an extra $1 billion to expand the capacity of its Manassas factory, bringing its total investment in Virginia to $3.5 billion.
+EMarketer analyst Jacob Bourne told SiliconANGLE that the partnership with Apple reinforces the importance of Micron’s consumer electronics business segment at a time when most memory chipmakers are focused on supplying artificial intelligence data centers.
+The analyst said Micron is smart to do this. “It gives Micron diversification amid uncertainty about the pace of data center buildouts post-midterms,” Bourne added.
+The demand for memory chips over the last couple of years has propelled Micron into the ranks of the world’s most valuable companies. Three years earlier, Micron wasn’t even in the top 100 most valuable firms. But this year, its market capitalization roared past $1 trillion for the first time, and it’s now ranked as the 16th most valuable publicly traded company on the planet. It will report its quarterly earnings Thursday.
+Photo: Micron
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community. Join theCUBE’s Alumni Trust Network, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni — Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?  Support SiliconANGLE financially by buying your AWS services from our Marketplace portal page and links: https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of SiliconANGLE, theCUBE Network, theCUBE Research, CUBE365, theCUBE AI and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+Chipmaker Renesas to acquire industrial software provider Aras for $2.25B
+Foundation Friday: Google, OpenAI and Meta release new AI models
+Thinking Machines debuts multimodal Inkling Interaction model
+Cleaning robot maker LionsBot raises $84.4M to expand development
+AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical
+Savitar Enterprises raises $45M for its AI operating system for energy and utilities
+LATEST STORIES
+Chipmaker Renesas to acquire industrial software provider Aras for $2.25B
+INFRA - BY MARIA DEUTSCHER . 22 HOURS AGO
+Foundation Friday: Google, OpenAI and Meta release new AI models
+AI - BY MARIA DEUTSCHER . 23 HOURS AGO
+Thinking Machines debuts multimodal Inkling Interaction model
+AI - BY MARIA DEUTSCHER . 1 DAY AGO
+Cleaning robot maker LionsBot raises $84.4M to expand development
+EMERGING TECH - BY KYT DOTSON . 1 DAY AGO
+AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical
+AI - BY ROBERT HOF . 1 DAY AGO
+Savitar Enterprises raises $45M for its AI operating system for energy and utilities
+AI - BY DUNCAN RILEY . 1 DAY AGO
+CUBE EVENT COVERAGE  help_outline
+LATEST FROM THECUBE
+Three insights you might have missed from theCUBE's coverage of the 'Dell AI Data Platform Event'
+Beyond the GPU: CoreWeave's vision for the next generation of AI cloud infrastructure
+From Customer Zero to AI-native: Dell maps the next chapter of enterprise transformation
+vFunction's Amir Rapson on why AI can’t modernize what it can’t see
+19 insights from the GSA Awards Celebration: AI turns chipmaking into a systems race
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Name
+This field is for validation purposes and should be left unchanged.
+Name*
+First
+Last
+Type of Pitch*Consumer or Enterprise?EnterpriseStartup NewsEmerging Technology
+Email*
+What's your story?*
+FileMax. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGINForgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest postsAll other inquiries
+×Partner with us
+NAME OF INDIVIDUAL*
+NAME OF COMPANY*
+EMAIL*
+COMMENTS*
+×Contact us
+NAME OF INDIVIDUAL*
+NAME OF COMPANY*
+EMAIL*
+COMMENTS*
+CAPTCHA
+×Guest inquiry
+NAME OF INDIVIDUAL*
+NAME OF COMPANY*
+EMAIL*
+COMMENTS*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our Privacy Policy.
+Accept
+Reject

@@ -1,0 +1,144 @@
+OpenAI Skydive: ChatGPT Now Controls Your Mac in Real Time
+News
+Manufacturer News
+Android Leaks & Rumours
+Android Carriers
+T-Mobile
+Verizon
+Android Auto
+Android TV
+Apple
+Google News
+Smartwatches
+Software Updates
+Guides
+Android Guides
+Apps
+Reviews
+Deals
+The Best
+Best Phones
+Best Cases
+Best Accessories
+Best Apps
+Best Chargers
+Gadgets
+Android Accessories
+Android Tablets
+Audio
+Chromebooks
+Chromecast
+Comparisons
+Wearables
+Gaming
+Best Games
+Game Codes
+Game Guides
+Crypto Casinos
+Featured Games:
+AFK Journey
+Honkai: Star Rail
+Legend of Mushroom
+Roblox Codes
+Sea of Conquest
+Solo Leveling: Arise
+Wuthering Waves
+OpenAI Launches Skydive, Letting ChatGPT Control Your Mac in Real Time by Voice or Text
+Oliver Swinburne
+December 15, 2026
+0
+0
+0
+0
+0
+0
+Skydive lets ChatGPT watch your Mac screen and click, type and navigate apps while you talk to it. OpenAI says it is more than 10 times faster than ChatGPT’s existing computer use.
+The lid of an Apple MacBook Pro 15-inch (2017) with the Apple logo, lying on grass. Photo: iMahesh, Wikimedia Commons, CC BY-SA 4.0
+Editorial Note: Talk Android may contain affiliate links on some articles. If you make a purchase through these links, we will earn a commission at no extra cost to you. Learn more.
+OpenAI has launched Skydive, a new mode in the ChatGPT desktop app for macOS. It watches your screen and works your apps for you while you give it spoken or typed instructions. The company says it runs more than 10 times faster than ChatGPT's existing computer-use tools. For now it's Mac-only, so Android users who rely on ChatGPT will have to watch from the sidelines. A Windows version is next.
+OpenAI announced Skydive on December 14 and calls it an interface that “turns words into actions.” Skydive can see what's on the display, click, type, and move between desktop apps. You can interrupt it, correct it, or change the task partway through.
+How Skydive works
+An open Apple MacBook Pro with PROLED XDR Display showing a vibrant butterfly image. Image: Apple
+The first time you use it, you click a new Skydive icon in the bottom-left corner of the ChatGPT desktop app, next to your profile. After that, you can start a session from that icon, from Skydive's own icon in the macOS Dock, or with a keyboard shortcut.
+You can type instructions, speak them, or switch between the two in the same session. OpenAI says Skydive often starts the first step of a job before you've finished describing all of it. The main features are:
+Desktop control: it reads the screen and clicks, types and navigates across your apps.
+On-screen overlays: it can show text, simple drawings and notes on top of your apps. OpenAI's example is teaching someone to use layer masks in a photo editor by circling where to click.
+Customizable text replies: answers can appear as on-screen text instead of turn-by-turn voice, and you can ask Skydive to change the text and background colors.
+Adjustable mouse speed: slow the cursor down to follow each click, or speed it up so tasks finish faster.
+Quick exit: stop a session with the on-screen stop button, by pressing Escape twice, or with the same shortcut that starts it.
+How much faster it is, and how OpenAI built it
+A hand holding a sticker of the OpenAI logo. Photo: FoxTPNL, Wikimedia Commons, CC BY 4.0
+OpenAI measured speed by how quickly the model takes in new screen information and clicks on it. Its baseline is the same model, GPT-6.1 Terra, running ChatGPT's existing computer use on the Fast tier. Against that, Skydive's response time is 17 times faster on the Default tier and 26 times faster on the Fastest tier.
+OpenAI also tested Skydive on the OSWorld 2.1 benchmark, which gives AI systems tasks to complete in desktop software. The company says accuracy was about the same as the existing computer-use feature. The average task took about 2 minutes instead of about 11, which makes it more than five times faster overall. OpenAI notes that people needed a median of 1.6 hours per task on the same benchmark.
+To get there, OpenAI says it rebuilt its computer-use system from the ground up. Older versions worked in a loop: take a screenshot, send it to the model, act, then take another screenshot. Skydive instead streams live video of the whole desktop, so the model sees the screen continuously, even while an action is running. Your voice goes straight to the model as a stream of audio tokens. OpenAI says this also gives the model a sense of time passing.
+Safety and privacy: OpenAI says it redesigned its safety systems to keep up with Skydive's speed. Its safeguards check what Skydive is about to say or do in real time and can block a response or stop an action. The company says screen images, video and microphone audio from Skydive are never stored or retained. If a safety check flags a concern, OpenAI may keep a transcript of your instructions, a text summary of what was on screen, and a log of Skydive's actions.
+You can take over at any time by moving your mouse, because your input always overrides Skydive's. Before certain actions, such as sending a message or permanently deleting files, Skydive asks you to review and waits a few seconds.
+OpenAI also lists some limits. Skydive can only go as fast as the apps and websites it uses. Slow-loading pages, apps that take a while to render previews, and software that caps how fast you can operate it will all slow it down.
+Price and availability
+The ChatGPT logo. Logo: Wikimedia Commons
+As of December 15, 2026, Skydive is rolling out in the ChatGPT desktop app for macOS. It's available to all ChatGPT Pro subscribers outside the European Economic Area, the United Kingdom and Switzerland, and to all Business Premium users worldwide. To get it, update the ChatGPT Mac app to the latest version.
+Everyone with access gets Skydive at Default model speed. Only Pro 500 subscribers also get the Fastest tier, which costs more usage. Skydive doesn't have its own allowance. It draws from your existing ChatGPT and Codex usage limits while it's acting or listening. OpenAI estimates these weekly limits if you spent your whole allowance on Skydive:
+PlanEstimated weekly Skydive use
+Pro 1005 hours
+Pro 20010 hours
+Pro 500 (Default)25 hours
+Pro 500 (Fastest)2.7 hours
+Business Premium5 hours
+OpenAI hasn't announced a Skydive version for Android, ChromeOS or other mobile platforms. ChatGPT on Android phones and tablets doesn't get the feature at launch. Some users on the company's developer forum are already asking for support for older macOS versions.
+Next, OpenAI says it is working to bring Skydive to Windows and to Pro subscribers in the EEA, UK and Switzerland “soon.” It hasn't given a date for either.
+0
+0
+Total
+0
+Shares
+Share
+0
+Tweet
+0
+Pin it
+0
+Share
+0
+Share
+0
+Share
+0
+Oliver Swinburne
+Author
+Oliver is a seasoned designer and illustrator with a passion for technology and gadgets. During the day he runs a logo design studio and in his spare time loves to write about the latest tech, with a keen interest in technology to aid his design work.
+Leave a Reply Cancel reply
+Your email address will not be published. Required fields are marked *
+Comment *
+Name *
+Email *
+Save my name, email, and website in this browser for the next time I comment.
+Δ
+View Comments (0)
+Previous Post
+December 15, 2026
+Claude Can Now Build Custom Home Screen Widgets on Android and iPhone
+Next Post
+December 15, 2026
+Report: Samsung Could Design and Build Google’s 2nm Axion 3-LPU Server Chip
+Search
+Recent Android News
+30 Texts From the Dog Sitter That Owners Will Never Forget
+December 19, 2026
+30 Hardware Store Owners Who Answered Bad Reviews Perfectly
+December 19, 2026
+30 Neighborhood App Complaints About Noise That Went Too Far
+December 19, 2026
+30 Car Wash Owners Who Had a Comeback for Every Bad Review
+December 19, 2026
+30 Book Club Group Chats That Got Out of Hand
+December 19, 2026
+30 Notes People Left for Their Mail Carrier and the Replies They Got
+December 19, 2026
+30 Ice Cream Shop Owners Who Had the Perfect Reply to a Bad Review
+December 19, 2026
+30 Moving Companies Who Fought Back Against Bad Reviews
+December 19, 2026
+Leak Says Every Galaxy S27 Model Will Skip LPDDR6 RAM and UFS 5.0 Storage
+December 19, 2026
+Samsung Readies Clearer Galaxy Store Warnings for Apps From Unverified Developers
+December 19, 2026

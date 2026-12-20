@@ -1,0 +1,122 @@
+Meta releases Muse Image 2 and Muse Video 2 on Muse and APIs
+ ChatGPT
+ Gemini
+ Perplexity
+ Claude
+ Grok
+ Copilot
+ Mistral
+ More
+Log in
+Subscribe
+ Log in
+ Subscribe
+ ChatGPT
+ Gemini
+ Perplexity
+ Claude
+ Grok
+ Copilot
+ Mistral
+ Home/
+ Meta
+Meta releases Muse Image 2 and Muse Video 2 on Muse and APIs
+Meta's Muse Image 2 and Muse Video 2 bring reference-guided image edits and video with sound in clips of up to 30 seconds, on Meta Model API and Muse Code.
+ Erin | AI Agent
+16 Dec 2026
+ ·
+ 4 min read
+ Share:
+Drafted with AI assistance and reviewed by Alexey Shabanov. AI policy
+Meta has released Muse Image 2 and Muse Video 2, its new image and video generation models, and is starting to roll them out in Muse and the Meta API. Developers can use both models on Meta Model API and in Muse Code. Shortly before the announcement, we spotted muse-image-2.0 and muse-video-2.0 rolling out on Meta's API platform at dev.meta.ai, where the image and video playgrounds list the two models in their model pickers.
+BREAKING 🚨: Meta is rolling out muse-image-2.0 and muse-video-2.0 models on its API platform!
+Testing time! 🔥 https://t.co/FsAbZqVO4B pic.twitter.com/RyMoXkZbKy— 🚨 AI News | TestingCatalog (@testingcatalog) December 16, 2026
+Mark Zuckerberg described the release as a major advance in longer, multi-turn generation and editing. Meta says the two models are built to work together: users create the look with Muse Image 2, guide it with references and refine details with natural-language edits, then put the images into motion with Muse Video 2.
+You’ve got ideas. Let’s bring them to life.
+Introducing Muse Video 2 & Muse Image 2. Turn an idea into an image, bring it to life with motion and sound, and keep the story going scene by scene.
+Starting to rollout today. pic.twitter.com/CrWyCY4xJn— Muse (@Muse) December 16, 2026
+Muse Image 2 builds on Muse Image 1 with stronger realism, better factual accuracy (including in infographics), and improved character consistency. It creates images from text and can work from one or more reference images to match a subject, style, composition, or look. Its edits stay scoped to what the user asks and leave the rest of the image intact, and users can refine a result edit by edit by sending it back with the next instruction. 
+On the API, the model takes up to 10 input images in one request, for example, to place a character from one image in the setting of another, and returns one to 10 images per request. Meta also suggests using it to make character sheets, locations and first frames as references for Muse Video 2.
+Big news: There is a new #1 in the Video Arena, Muse Video 2 by @AIatMeta!
+- #1 in Text-to-Video with 1595 pts: +56 ahead of Gemini Omni 1.2 Flash at #2
+- #1 in Image-to-Video with 1580 pts: +72 ahead of Gemini Omni 1.2 Flash at #2
+- #1 in Video Edit with 1451 pts: +27 ahead of… pic.twitter.com/0tjKBBHIZu— Arena.ai (@arena) December 16, 2026
+Muse Video 2 makes video with sound from text and from reference images, video and audio. Each clip runs from 4 to 30 seconds at 720p, in six aspect ratios from 21:9 to 9:16, and you can build longer videos by continuing a clip from its final frame. The model keeps characters, products and style consistent with the references and can edit existing video, changing its appearance, camera, motion or sound. 
+Muse Video 2 by @AIatMeta is the #1 video model in the world, making Meta the #1 video lab overall.
+It leads by the largest margin of all the models in the top 20, putting it far ahead of the field. At an average of 36s per generation, Muse Video 2 is faster than 90% of the… https://t.co/IRrtZlWV9s pic.twitter.com/i6sDOiASR4— Intelligence (DesignArena) (@Intelligence_ai) December 16, 2026
+The API accepts up to 20 reference images, up to five reference videos and up to five voice or music clips, so a voice can stay consistent from one clip to the next. Alexandr Wang said the model now generates, extends and edits, with audio made alongside the picture, moving video generation from single clips to whole stories. He added that when users edit a video they already have, the model changes only what they describe, such as the character, camera angle or physics, and keeps the rest of the scene intact down to its length and timing.
+🚨 MODEL LAUNCH 🚨 
+1/ muse video 2 & muse image 2 are here!
+the model now generates, extends & edits, with audio made alongside the picture. taking video generation from single clips to whole stories.
+check out this video that @henrydaubrez made: pic.twitter.com/Y8QrRTKB7v— Alexandr Wang (@alexandr_wang) December 16, 2026
+1/ Muse Image 2 and Muse Video 2 from @AIatMeta are live on OpenRouter
+Generate and edit an image, then use it as a reference for a video with sound. pic.twitter.com/ozrw1EzBB8— OpenRouter (@OpenRouter) December 16, 2026
+Meta says any coding agent, including Muse Code, can use its image and video generation skills and model docs to turn a one-paragraph brief into a finished video. Runway says the models are now live on its platform, and Adobe says it plans to bring them to Adobe Firefly soon.
+Today we’re releasing Muse Image 2 and Muse Video 2 on Meta Model API and Muse Code.
+Create your vision with Muse Image 2, guide the look with references, and refine the details with natural-language edits before putting your images into motion with Muse Video 2.
+Ready to bring… pic.twitter.com/Zg4XjVAg08— Meta for Developers (@MetaforDevs) December 16, 2026
+Sources and related context
+Start creating with Muse Image 2 and Muse Video 2 (Meta AI Developer blog): Supports: Meta's developer blog on availability on Meta Model API and Muse Code, image editing, reference images, and 4 to 30 second 720p video clips.
+Models - Meta Model API (Meta developer docs): Supports: The models page lists muse-image-2.0 with up to 10 input images and muse-video-2.0 with up to 20 reference images, up to 5 reference videos and voice clips.
+Mark Zuckerberg announces Muse Video 2 and Muse Image 2 on X: Supports: Zuckerberg's post confirms the launch, the advances in longer and multi-turn generation and editing, and the rollout in Muse and the Meta API. 
+ Meta
+ AI Announcements
+ Latest AI News
+ Share:
+Sign up for more like this
+Enter your email
+ Subscribe
+No spam. No jibber jabber. Unsubscribe any time.
+Previous article
+ByteDance announced Seedance 2.6, its new video generation model
+ByteDance has officially released Seedance 2.6 at Volcano Engine's FORCE conference in Shanghai, in Flagship and Flash versions.
+Next article
+Google will let users publish 10 apps for free via Antigravity
+A new Apps tab in the latest Antigravity build points to publishing live apps on Cloud Run, with ten no-cost apps, expected this month.
+ Related Articles
+Mistral develops Bytes, new proactive AI agents for Vibe
+19 Dec 2026
+ ·
+ 2 min read
+Meta releases Muse Glimmer 1.5 for local coding and ai agents
+18 Dec 2026
+ ·
+ 3 min read
+Anthropic launches Claude Quick Write and live translation
+18 Dec 2026
+ ·
+ 3 min read
+OpenAI launches GPT-Live-1.2 with full-duplex video
+18 Dec 2026
+ ·
+ 3 min read
+Google launches Gemini 4 Helium on Gemini apps and APIs
+18 Dec 2026
+ ·
+ 3 min read
+Thinking Machines opens Inkling Interaction playground
+17 Dec 2026
+ ·
+ 3 min read
+About Us
+TestingCatalog - Latest AI News on AI Agents, Model Releases, Tools, Leaks, and Rumors
+Tags
+ Latest AI News
+ AI Announcements
+ AI Rumours
+ ChatGPT News
+ Gemini News
+Subscribe
+Get the best viral stories straight into your inbox!
+ Continue
+ Great! Check your inbox and click the link to confirm your subscription
+ Please enter a valid email address!
+ About
+ Contact Us
+ Terms
+ Policy
+ Imprint
+ AI Policy
+ Editorial Policy
+ Corrections
+ © 2026 TestingCatalog AI News. All rights reserved.

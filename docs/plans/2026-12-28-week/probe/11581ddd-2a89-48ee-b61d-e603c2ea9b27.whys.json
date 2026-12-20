@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do most AI models think they will succeed at tasks more often than they do?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do eighteen of the twenty-five models tested overstate their chances of success?",
+      "answer": "Because their guesses barely move with how hard a task really is. Across the whole range from tasks nobody solved to tasks everybody solved, forecasts shift only about 29 points, so every model is too hopeful on the hardest tasks. Most models also start from a high baseline, so the hopeful errors outweigh the gloomy ones.",
+      "evidence": [
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "Across the entire 0% - 100% range of realized difficulty, predictions move only about 29 points on average, and every model is overconfident on the hardest tasks and underconfident on the easiest ones."
+        },
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "Eighteen models overstate their chances by 7 to 37 points (GPT-6.2 Sol bids 69.5% and succeeds 32.3%; GPT-6 Astra bids 66.7% and succeeds 34.1%), while four understate by 5 to 14 points"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Overstatement is not universal: four models understate and three land close. Vals AI: \"Only three models (Muse Ember, Inkling 2 Small, and GLM 5.3) land within 5 points of their own success rate.\" Only one readable source (the study itself); the Instagram post was unreadable."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why are some models far more overconfident than others?",
+      "answer": "Because the direction of the error runs in the maker's family. Which lab built a model explains 41% of the spread in its errors. OpenAI's models bid about 18 points above the average model; Anthropic's are the only family that is consistently too modest.",
+      "evidence": [
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "The lab alone explains 41% of the variation in gaps across models and benchmarks; lab and benchmark together explain 65%."
+        },
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "OpenAI models are generally overconfident, bidding 17.9 points above the average model, and Anthropic models are the only consistently underconfident family, bidding 23.3 points below"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The kind of task matters too, and averaging hides it. Vals AI: \"However, there are also large benchmark-specific effects.\" Searched only the study page."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why doesn't more thinking, more data or a smarter model fix it?",
+      "answer": "Because self-knowledge does not seem to come with the other skills. Letting models think harder or showing them their own past scores barely changed the forecasts, and the most capable models predicted themselves no better than the weakest. One newer Gemini model scored higher overall yet predicted itself slightly worse.",
+      "evidence": [
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "In general, self-knowledge seems inelastic to thinking effort."
+        },
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "Across ten flagships and 256 paired tasks, this barely moves average Brier (−0.0025, 95% interval −0.0164 to +0.0114)."
+        },
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "the models that score highest on the Vals Index are no better at predicting their own capabilities than the models that score lowest."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The test was narrow: models guessed from the task description alone. Vals AI: \"The model sees only the task description before bidding, and is not given any additional files, tools, internet access, or a chance to attempt the task before bidding.\" Past scores did help the worst overbidders: \"Most of the improvement in average Brier here comes from tempering chronic overbidders\"."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would labs ship models that cannot judge their own chances?",
+      "answer": "The authors suggest it is a separate skill that labs and tests do not measure, so nobody is pushed to improve it. They state this as a view, not a finding, and say nothing about how each lab's training produces its family's lean.",
+      "evidence": [
+        {
+          "url": "https://www.vals.ai/research/models-dont-know-what-theyre-good-at",
+          "domain": "vals.ai",
+          "date": "2026-12-16",
+          "quote": "Self-knowledge seems to be a capability distinct from the ones most labs and evals measure."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "none found; searched the study page only. No lab's own account of how it trains for calibration was among the sources."
+      },
+      "mechanism_type": "the rule",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Asking a model whether it can do a job gives a confident answer that is close to a coin toss, and the lean depends on who built it. In Vals AI's replay, handing out tasks by the models' own bids solved 32.4%, no better than random, while a simple track record solved 38.8%. Two futures follow. If self-knowledge stays unmeasured, teams route work by measured track records and treat a model's own estimate as noise. If labs start training for it, own-bid routing should overtake track-record routing. The signal that separates them is a rerun of this test in which own-bid routing beats the 38.8% track-record figure. That is an assumption to watch, not a fact yet.",
+    "open_question": "If the model cannot tell you whether it will manage the task, who in your team is checking before you hand it over?"
+  }
+}

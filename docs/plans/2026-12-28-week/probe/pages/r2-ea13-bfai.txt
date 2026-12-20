@@ -1,0 +1,376 @@
+Amazon Chronos-3: 1.5B Model, Benchmarks & Setup
+
+AI WorkshopsAll blogsPartner with usFDE Program
+Toggle theme
+
+Toggle theme
+
+Table of Contents
+
+How Amazon Chronos-3 Brings Business Context Into Forecasts
+Quick Answer
+1. What Is Amazon Chronos-3?
+2. The 1.5B Model Is One of Five Sizes
+3. How Natural-Language Forecast Steering Works
+4. A Useful Steering Note Needs More Than a Prediction
+5. The Architecture Behind the Forecast
+6. Chronos-3 Benchmarks: Read the Scores Correctly
+7. Chronos-3 vs Chronos-2: What Changed?
+8. How Should You Compare It With TimesFM-3?
+9. Quantile Forecasts Make Uncertainty Visible
+10. Direct Aggregate Forecasts Answer Business Questions
+11. Best Chronos-3 Use Cases to Evaluate
+12. Hardware: Start With the Workload
+13. Prepare the Data Before Installing the Model
+14. Install Chronos-3 in a Separate Environment
+15. Run a Numerical Forecast in Python
+16. Add Text Steering With the Documented Translator
+17. Backtest Before You Trust the Steering
+18. Limitations Worth Understanding
+19. Pricing: Open Weights Still Have Operating Costs
+20. Turn a Forecast Into a Useful Application
+21. Who Should Try Chronos-3 First?
+22. Verdict: A Useful Forecasting Release to Evaluate
+Frequently Asked Questions
+Recommended Blogs
+Resources & Community
+Forward Deployed Engineer (FDE) Crash Course
+Free AI Resources
+References
+
+The indexAI Tools Library276 tools across 23 categories. Every tool we've tried, filed by the job it does.Browse all toolsFDE Crash CourseBecome a Forward Deployed Engineer in two weeks.Learn → Practice → CapstoneExplore the course
+
+Share
+
+Back to blogs
+
+Reviews
+Comparisons
+Benchmarks
+Open Source
+Amazon Chronos-3: 1.5B Model, Benchmarks & Setup
+
+By Satvik Paramkusham
+December 8, 2026
+16 min read
+
+Share:
+
+How Amazon Chronos-3 Brings Business Context Into Forecasts
+Your sales history cannot tell a forecasting model that a store will close next Tuesday. A server-load chart cannot explain that traffic will move to a different deployment tomorrow. Those facts often sit in emails, calendars and operational notes, outside the numerical history.
+Amazon's Chronos-3 gives those notes a route into time series forecasting. Announced on December 4, 2026, the family combines pretrained numerical forecasting with optional natural-language steering. The largest version has 1.5 billion parameters, while four smaller versions offer different deployment trade-offs.
+This documentation-based review covers Chronos-3 features, benchmarks, hardware, Python setup and practical use cases, checked through December 7, 2026. We have not reproduced Amazon's results or run a hands-on forecasting benchmark for this article.
+Quick Answer
+Chronos-3 is Amazon's open-weight time series foundation model family, led by a 1.5B-parameter Large version. It forecasts numerical sequences and can incorporate translated text about upcoming events. Amazon reports stronger results than Chronos-2 across its published benchmark comparisons and about 30% average error reduction from text context on its fev-text evaluation.
+Start by evaluating Base if you have a compatible GPU, or Tiny and Mini for CPU-focused experiments. Keep a numerical baseline before adding text. The largest model is worth testing when its extra accuracy improves your workload enough to justify the resources.
+Our data and application development collection covers the surrounding work of preparing data and turning predictions into useful applications.
+1. What Is Amazon Chronos-3?
+Chronos-3 is a pretrained model family for predicting future values from observations recorded over time. Examples include daily product demand, hourly electricity use, delivery volumes and infrastructure load.
+It supports zero-shot forecasting, meaning you can generate predictions without first training a separate model on your dataset. You still need appropriate history, a forecast horizon and a way to evaluate the output.
+What makes this release interesting?
+Forecasts can optionally use text describing upcoming changes. The documented workflow translates that description into a representation the forecasting model understands.
+The output remains a numerical forecast with uncertainty estimates. A convincing explanation of the future is not evidence that the future values will be correct. The useful test is whether the model improves decisions on held-out periods.
+2. The 1.5B Model Is One of Five Sizes
+Chronos-3 Large is the headline model, but the family starts at 25 million parameters.
+These figures come from Amazon's published model list. File size is not total RAM or VRAM required during inference.
+Choose two sizes and evaluate them on the same forecast windows. If Base and Large make nearly identical operational decisions, the smaller deployment may be easier to maintain. If a difficult subset improves materially, that subset may justify Large.
+3. How Natural-Language Forecast Steering Works
+Text steering connects domain context to the numerical model through a translation step.
+An LLM first converts a business description into restricted, domain-independent statements. A text encoder turns those statements into representations that Chronos-3 can use alongside the time series.
+Why translation matters
+Business language is ambiguous. “Traffic returns tomorrow” needs a timestamp, an affected series and an expected transition. The translation layer helps express those relationships in a consistent form.
+Why review still matters
+The system cannot establish whether an announcement is true. Give it approved operational context and retain the original note with the forecast. A forecast shaped by an incorrect closure date can look reasonable while steering the decision in the wrong direction.
+4. A Useful Steering Note Needs More Than a Prediction
+A useful note describes an event known at the forecasting cutoff, with enough detail to identify its effect and timing.
+For example: “Store store_1 will be closed on December 25 and reopen on December 26. Online sales continue through the separate online channel.”
+That is an original illustrative brief, not a tested Chronos-3 result. It distinguishes the affected store from another channel and names the duration.
+Compare it with “sales should increase because the campaign is exciting.” That sentence contains an expectation without much operational evidence. Test whether such vague context helps before including it routinely.
+Our context engineering guide explains why information selection, provenance and structure matter when an AI system receives material beyond the user's main request.
+5. The Architecture Behind the Forecast
+Chronos-3 uses an encoder-only transformer that processes patches of time series values. Its layers combine attention over time with attention across related series and covariates.
+The model directly predicts quantiles for future steps. Longer-than-native output horizons can still require autoregressive extension in the pipeline. For text steering, the documented architecture uses the frozen Qwen3-Embedding-0.6B encoder and a projection into prefix tokens. That encoder adds a separate download of about 1.2GB.
+The deployment implication is straightforward: the forecasting weights, text encoder and translation service are separate components to budget and monitor.
+When troubleshooting, check them separately. A timestamp translation error needs a different fix from a missing-value problem in the numeric history or an out-of-memory failure during inference.
+6. Chronos-3 Benchmarks: Read the Scores Correctly
+Amazon publishes the following probabilistic forecast skill scores relative to a Seasonal Naive baseline. Higher is better.
+The model card uses SQL for fev-bench and WQL for GIFT-Eval and TIME. These are forecast skill measures, not percentages of predictions that were correct. Compare models within each benchmark column.
+
+The index
+AI Tools Library
+276 tools
+23 categories
+Every tool we've tried, filed by the job it does.
+01Coding & Development
+02Automation & Agents
+03Deep Research
+04App Builders (Vibe Coding)
+05Video Generation
+06Design & Creative
+Browse all 276 toolsFree to browse
+
+Base deserves attention
+Large leads Base by 0.4 points on fev-bench, 0.5 on GIFT-Eval and 0.1 on TIME. Those small aggregate gaps support starting an experiment with Base. They do not establish equal performance on every dataset or an identical latency profile.
+7. Chronos-3 vs Chronos-2: What Changed?
+The most useful changes concern context length, uncertainty resolution, aggregate forecasting and text steering.
+These are Amazon's documented capabilities as of December 7. Multivariate forecasting and numerical covariates already existed in Chronos-2.
+For an existing pipeline, migrate the numerical forecast first. Compare outputs and schemas, then add text steering as a separate change. This makes regressions easier to identify and avoids assuming a model-name update is the entire migration.
+8. How Should You Compare It With TimesFM-3?
+Compare forecasting models on the same history, horizon, series grouping and information available at the cutoff. A newer release date cannot settle the choice.
+Our Google TimesFM-3 review covers another relevant time series foundation model. Use it to build a candidate list, then run matched evaluations against Chronos-3 and your existing approach.
+For numerical forecasting, keep the inputs equivalent. For text-aided forecasting, report that additional information separately so the result does not blur model quality with access to extra context.
+Include your current model and a simple seasonal baseline. A foundation model earns its place when it improves accuracy, uncertainty estimates or operating effort on the work you actually perform.
+9. Quantile Forecasts Make Uncertainty Visible
+Quantiles describe different parts of a predicted distribution. The median is useful, but a planner may also need a view of possible lower and higher demand.
+For example, the 10th and 90th quantiles define a nominal central 80% interval. Whether that interval achieves approximately 80% coverage in practice must be checked on held-out data.
+Accuracy and calibration are separate
+A narrow interval can look precise while missing actual outcomes frequently. An extremely wide interval can cover outcomes while offering little planning value.
+Evaluate both point error and interval coverage. Examine important segments separately, including low-volume items and unusual event periods. More available quantile levels give you a finer interface to uncertainty; they do not establish that the uncertainty is calibrated for your business.
+10. Direct Aggregate Forecasts Answer Business Questions
+Chronos-3 can directly forecast a sum, maximum or minimum over a horizon. That matches questions such as next week's total demand or tomorrow's peak load.
+The distinction matters for probabilistic outputs. Quantiles of a total generally cannot be obtained by simply adding the corresponding quantiles from individual steps. Means do add, but quantiles depend on the joint behavior across the period.
+Choose the target that matches the decision. If staffing depends on peak demand, evaluate the maximum forecast. If replenishment depends on seven-day volume, evaluate the weekly total.
+Keep the unit explicit in the application. “Seven-day total units” and “daily median units” should have different labels so a downstream user cannot confuse them.
+11. Best Chronos-3 Use Cases to Evaluate
+The strongest initial projects combine reliable numerical history with a clearly defined planning decision.
+These are suggested evaluation projects, not customer deployments or measured results.
+Pick a bounded example first: one region, product group or service. Retain the existing planning process while you compare forecasts. Expanding across thousands of series is easier once the data contract and evaluation are stable.
+12. Hardware: Start With the Workload
+Amazon's recommendations distinguish CPU-friendly sizes from GPU-oriented models.
+The 3.02GB Large checkpoint does not imply that any GPU with 3.02GB available can run the complete workload. Runtime allocations, history length, batching and optional text components add resource requirements.
+Start with a small batch and increase one dimension at a time. Record the longest history and largest group of related series you expect to serve. Those workloads can reveal capacity limits that a single short example misses.
+13. Prepare the Data Before Installing the Model
+Reliable forecasting starts with consistent timestamps, stable identifiers and well-defined targets.
+Sort and validate each series. Decide how missing intervals, returns, outages and corrections are represented. A sales value of zero means something different from an observation that was never recorded.
+Our AI data analyst prompt collection offers ways to draft cleaning and inspection code. Review that code against the actual schema before using the data for evaluation.
+
+The index
+AI Tools Library
+276 tools
+23 categories
+Every tool we've tried, filed by the job it does.
+01Coding & Development
+02Automation & Agents
+03Deep Research
+04App Builders (Vibe Coding)
+05Video Generation
+06Design & Creative
+Browse all 276 toolsFree to browse
+
+14. Install Chronos-3 in a Separate Environment
+The official Python package requires Python 3.10 or later. Start in an isolated environment and use the version documented for Chronos-3.
+
+TerminalCopy
+python -m pip install "chronos-forecasting>=3.0" pandas
+For Parquet files, add the appropriate pandas dependency:
+
+TerminalCopy
+python -m pip install "pandas[pyarrow]"
+Use a compatible PyTorch and GPU setup for CUDA inference. Verify the environment before downloading the larger checkpoint.
+The examples below follow the published API but have not been executed for this article. Save the installed package versions with your experiment so future changes can be evaluated against a reproducible starting point.
+15. Run a Numerical Forecast in Python
+Start with the numerical pipeline before introducing text translation. This example expects a local history.csv with item_id, timestamp and target columns at daily frequency.
+
+PythonCopy
+import pandas as pd
+from chronos import Chronos3Pipeline
+history = pd.read_csv("history.csv", parse_dates=["timestamp"])
+history = history.sort_values(["item_id", "timestamp"]) 
+pipeline = Chronos3Pipeline.from_pretrained(
+ "amazon/chronos-3-base", device_map="cuda"
+)
+forecast = pipeline.predict_df(
+ history,
+ prediction_length=7,
+ quantile_levels=[0.1, 0.5, 0.9],
+ id_column="item_id",
+ timestamp_column="timestamp",
+ target="target",
+)
+print(forecast.head())
+Seven steps here means seven daily observations. For hourly data, the same horizon would mean seven hours.
+If you add future covariates through future_df, include values genuinely available at the forecast time. Supply planned prices or previously available weather forecasts, rather than observations learned afterward. Never pass the future target as an input feature.
+16. Add Text Steering With the Documented Translator
+Amazon's example uses BedrockTranslator, which calls an LLM through Amazon Bedrock. This adds AWS credentials, model access and API charges to the setup.
+
+TerminalCopy
+python -m pip install "chronos-forecasting[text]>=3.0"
+Continuing with the pipeline and history above:
+
+PythonCopy
+from chronos.chronos3.text import BedrockTranslator
+translator = BedrockTranslator(
+ "us.anthropic.claude-opus-5-5",
+ region_name="us-east-1",
+ context_length=pipeline.model_context_length,
+)
+note = "Store store_1 will be closed on 2026-12-25."
+forecast_texts = translator.translate_df(
+ history, note, prediction_length=7
+)
+steered = pipeline.predict_df(
+ history, text=forecast_texts, prediction_length=7,
+ quantile_levels=[0.1, 0.5, 0.9],
+)
+For this illustrative note, use history ending December 24, 2026, and an actual store_1 series. Verify region and model availability in your AWS account. Review the translated context before treating the changed forecast as useful.
+Our AWS AI development guide explains the surrounding Bedrock and application stack.
+17. Backtest Before You Trust the Steering
+A useful backtest recreates what was known when each forecast would have been issued.
+Move the cutoff through time and repeat across several windows. Keep event notes that were available before each cutoff; retrospective explanations can leak the answer.
+Inspect failure cases as well as averages. A model can improve typical days and still perform poorly during the periods when the forecast matters most. Score those periods explicitly.
+18. Limitations Worth Understanding
+Chronos-3 improves the available forecasting tools, but its predictions still depend on the information supplied and how the task is defined.
+Text is not a causal experiment
+A changed forecast after a note does not prove that the described event causes the change. Evaluate whether the adjustment improves held-out outcomes.
+Zero-shot does not remove data preparation
+Misaligned timestamps, inconsistent units and unavailable future inputs can undermine an otherwise capable model.
+Fine-tuning is a release-stage limitation
+The model card marks Chronos-3 fine-tuning as coming soon at this check date. Evaluate the released zero-shot path and recheck the project before planning a fine-tuning workflow.
+Also monitor change over time. A forecast process that worked before a service redesign or assortment change may need fresh evaluation afterward.
+19. Pricing: Open Weights Still Have Operating Costs
+Chronos-3 weights are available under Apache 2.0. Your deployment still has compute, storage, engineering and optional translation-service costs.
+Amazon reports an illustrative comparison of about $27 for 1,000 forecasts using Opus 5.5 as the context translator, versus about $1,120 when that LLM revises the forecast. Those figures depend on its experiment and December 2026 Bedrock pricing. They are not a Chronos-3 price list or a quote for your workload.
+Measure the complete path: data preparation, translation, inference and failed requests. If the same approved context applies repeatedly, investigate safe reuse while accounting for changes in dates, affected series and input history.
+Local numerical inference and a cloud translation step have different operating and data-handling requirements. Budget them separately.
+20. Turn a Forecast Into a Useful Application
+A production forecasting application needs a clear contract between data ingestion, prediction and the business decision.
+Keep model revision, input cutoff, horizon, units, quantiles and approved context with every output. Expose uncertainty and freshness in the interface. A planner should know when the forecast was generated and which event assumptions influenced it.
+Use a small service boundary around inference. Our FastAPI integration guide covers the application layer for exposing model-backed functionality.
+If an agent calls the forecast service, return structured results with identifiers and evidence. Our guide to building an AI agent that completes tasks explains how tool output connects to state, verification and controlled actions.
+
+FDE Crash Course
+Become a Forward Deployed Engineer in two weeks.
+Build and ship real AI agents, live.
+
+Learn
+
+Practice
+
+Capstone
+Explore the courseJoin waitlist
+
+21. Who Should Try Chronos-3 First?
+Chronos-3 is worth evaluating if your team already has time series data and a recurring decision that depends on a forecast.
+Data scientists can compare its zero-shot predictions with existing baselines. Operations teams can test whether approved event notes improve forecasts around known changes. Developers can build a narrow forecasting service before attempting a broader planning assistant.
+Start with numerical forecasting if your context notes are inconsistent or difficult to validate. Add steering once their dates, ownership and affected entities are reliable.
+An initial project should have a clear finish: a matched backtest, a resource measurement and an example output a domain expert can review. That delivers more evidence than an attractive chart from one selected period.
+22. Verdict: A Useful Forecasting Release to Evaluate
+Chronos-3's strongest contribution is connecting structured forecasts with operational context that often exists only in text. The size range also makes the release accessible to several kinds of deployment.
+Large leads the family's published benchmark table, while Base offers a compelling first GPU experiment. Tiny and Mini make sense for CPU-focused trials.
+Build the numerical baseline, test the same windows with approved text and measure whether the improvement survives repeated backtests. Choose the model and workflow that improve your planning decision, with uncertainty and operating cost visible throughout.
+Frequently Asked Questions
+
+What is Amazon Chronos-3?
+
+It is a family of pretrained time series forecasting models that can optionally use translated text context. It supports numerical predictions for single or related series and covariate-informed tasks.
+Is Chronos-3 a 1.5B model?
+
+The Large version has 1.5B parameters. The family also includes Tiny, Mini, Small and Base, starting at 25M parameters.
+Is Chronos-3 open source?
+
+Amazon publishes open weights under Apache 2.0 and supplies inference code through the Chronos forecasting project. Check the repository and dependencies when packaging your application.
+Does it need training on my data?
+
+The released zero-shot workflow can generate forecasts without task-specific training. You still need data validation and backtesting. Fine-tuning is marked as coming soon in the checked model card.
+Can Chronos-3 run on a CPU?
+
+The project recommends Tiny and Mini for CPU-oriented workloads, with Small also suited to multicore CPUs. Its published guidance directs Base and Large toward GPUs.
+Can I use text without AWS?
+
+AWS is part of the documented BedrockTranslator example. Text steering requires the translation and encoding workflow; check current project support before assuming an alternative LLM is a drop-in replacement.
+Is it more accurate than Chronos-2?
+
+Amazon's published tables favor Chronos-3 across all listed sizes and benchmarks. That is evidence for testing an upgrade, not a guarantee for every dataset or planning horizon.
+Can it predict weekly totals or peak demand?
+
+Yes. The documented aggregation interface supports sum, maximum and minimum forecasts over a horizon. Evaluate the aggregate that matches your operational decision.
+Recommended Blogs
+Google TimesFM-3 Review
+How to Build an AI Agent That Actually Completes Tasks
+Claude Skills vs MCP vs Tasks
+What Is Context Engineering?
+Build with AWS AI: Bedrock, Kiro & Amplify
+AI Data Analyst Prompts
+Resources & Community
+Join our community of 70,000+ AI enthusiasts and learn to build powerful AI applications. Build Fast with AI helps developers, creators and teams understand and implement practical AI.
+Website - Build Fast with AI
+LinkedIn - Build Fast with AI
+Instagram - @buildfastwithai
+Founder X - @satvikps
+X - @BuildFastWithAI
+Forward Deployed Engineer (FDE) Crash Course
+Learn to turn client problems into working AI systems. Build Fast with AI's two-week FDE Crash Course includes live sessions with Satvik, four hands-on client projects, and a reviewed capstone.
+Build AI agents, connect tools with MCP, add evaluations and guardrails, and deploy a complete system. Finish with projects, architecture documents, and handover material that demonstrate what you can build.
+Explore the program: Forward Deployed Engineer Course
+Free AI Resources
+Access free learning resources, workshops and practical AI material.
+AI Workshops
+Build Fast With AI - Learn AI in 5 minutes a day
+Start with one reliable dataset, one planning question and one honest backtest. Follow Build Fast with AI for practical guides that turn new forecasting models into useful applications.
+References10 sources
+
+Amazon Science: Introducing Chronos-3 and text-steered forecastingamazon.science
+
+Amazon: Chronos-3 model card, benchmarks and capabilitieshuggingface.co
+
+Amazon Science: Chronos forecasting repository and model sizesgithub.com
+
+Chronos forecasting on PyPI: Requirements and installationpypi.org
+
+Amazon: Chronos-3 quick-start notebookgithub.com
+
+Amazon: Chronos-3 text-steering notebookgithub.com
+
+Amazon: Chronos-3 DataFrame API implementationraw.githubusercontent.com
+
+Amazon: Chronos-3 training data documentationhuggingface.co
+
+AutoGluon: fev-bench leaderboardhuggingface.co
+
+Real-TSF: TIME benchmark leaderboardhuggingface.co
+
+Written by
+Satvik Paramkusham
+
+Founder at Build Fast with AI. AI Engineer, educator, and researcher passionate about agentic AI workflows, LLM application architecture, and training the next generation of AI builders.
+
+Share:
+
+Partner with Build Fast with AI
+Guest posts, sponsored articles, tool reviews and in-blog CTAs. See what we offer and get in touch.Partner with us
+
+Topics
+Claude AI
+Best AI Models
+AI Coding Tools
+AI Agent Frameworks
+Agentic AI
+Open-Source LLMs
+RAG & Vector Databases
+AI Industry News
+
+Popular guides
+100 Best AI Photo Editing Prompts
+75 Best ChatGPT Images 2.5 Prompts
+100 Best AI Video Prompts
+Best AI Models 2026, Tested
+Claude AI Complete Guide
+What Is MCP?
+
+Build Fast with AI
+Build Fast with AI
+AI Workshops
+Corporate Training
+FDE Program
+Partner with Us
+Contact
+© 2026 Intellify Edventures Private Limited. All rights reserved.
+
+You Might Also Like
+
+Tools
+GPT Live 1.2 Review: Live Video, Voice Quality & Pricing
+GPT Live 1.2 review covering live video, voice quality, ChatGPT limits, Indian English, API pricing, standby billing and backend delegation.
+LLMs
+Muse Glimmer 1.5 Review: Benchmarks, Hardware & Local Setup
+Muse Glimmer 1.5 review covering coding benchmarks, RAM and VRAM, GGUF, INT4, NVFP4, local setup, speed and real operating costs.

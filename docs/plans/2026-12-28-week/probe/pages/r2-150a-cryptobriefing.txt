@@ -1,0 +1,109 @@
+Meta rolls out muse-image-2.0 and muse-video-2.0 models on its API
+Skip to content
+ Crypto
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+SystemLightDark
+ Log in
+ Create account
+Fear & Greed12 Extreme FearCrypto market$1.80T+4.5%24h breadth223 up24 downBitcoin$47,439+5.6%Ethereum$1,565+6.2%Solana$60+8.2%XRP$0.798+5.1%BNB$457+4.2%Top gainersGNO$89+33.6%VELO$0.0019+25.1%KNTQ$0.220+23.2%Top losersGALA$0.0010−9.4%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+Fear & Greed12 Extreme FearCrypto market$1.80T+4.5%24h breadth223 up24 downBitcoin$47,439+5.6%Ethereum$1,565+6.2%Solana$60+8.2%XRP$0.798+5.1%BNB$457+4.2%Top gainersGNO$89+33.6%VELO$0.0019+25.1%KNTQ$0.220+23.2%Top losersGALA$0.0010−9.4%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Menu
+ Search Crypto Briefing
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+Crypto sections
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+ Create account
+ Log in
+AppearanceSystem
+SystemLightDark Español
+Meta rolls out muse-image-2.0 and muse-video-2.0 models on its API
+Meta official logo (public domain, Wikimedia Commons) — CryptoBriefing brand treatment
+Developers can now access Meta's upgraded image and video generators, which support longer clips with synced audio and invisible watermarking.
+ by 
+ John Chen
+Wed 16 Dec 2026 · 17:12 EST
+ ·
+ 2 min read 
+In AI 
+Share
+ Follow on Google
+Meta has put its muse-image-2.0 and muse-video-2.0 models on its API platform, so developers can now call the company’s newest image and video generators directly.
+The rollout was flagged by TestingCatalog, which tracks new features across AI products.
+Crypto Briefing News API
+Building an AI agent or a trading bot? Feed it Crypto Briefing: crypto and stock news as JSON, tagged by asset.Start free →
+What the new models do
+The models, also referred to as Muse Image 2 and Muse Video 2, are available through the Meta Model API as of December 16, 2026. The biggest change is length. Muse Video 2 can produce clips of up to 30 seconds, with natively synchronized audio.
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+The models support scene extension and multi-scene narratives, so a clip can keep going or cut to a new shot.
+Reference-based consistency keeps characters and visual styles stable across generations.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email address
+ Subscribe free
+We respect your privacy. Unsubscribe anytime.
+Mark Zuckerberg posted about the release on X, pointing to improvements in longer and multi-turn generation. Multi-turn means users can refine an image or video through repeated prompts instead of starting over each time.
+Every output also carries Content Seal, an invisible watermark meant to mark media as AI-generated.
+How we got here
+Meta Superintelligence Labs released the first Muse Image on July 7, 2026, and a preview of Muse Video followed. The second generation arrived roughly five months later.
+Early access partners have already started producing sample films with the new tools. Meta has also been building these capabilities into its consumer apps, including Instagram and WhatsApp.
+What to watch
+Meta has not published detailed pricing or usage limits for the API, which makes it hard for developers to decide whether to build on it.
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our Editorial Policy.
+ Next in AI
+ GE Vernova shares jump 8.4% as Jabil’s AI-driven results ease slowdown fears
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+Crypto and stocks news, every morning.
+Sections
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+Company
+ About usTeamContactAdvertisingNews API 
+Follow
+ XFacebookTelegramLinkedIn 
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+© Decentral Media and Crypto Briefing® 2026.
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+SystemLightDark 
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email addressSubscribe free
+ ×
+ Free daily briefing
+ Email addressJoin
+ ×
+ Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+Privacy policy

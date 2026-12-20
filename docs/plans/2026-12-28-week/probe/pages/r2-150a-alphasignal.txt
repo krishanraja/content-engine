@@ -1,0 +1,86 @@
+Muse Video 2 Makes 30-Second Clips With Sound | AlphaSignal
+Skip to main content 
+ Feed Topics Companies Editorial Newsletter 
+ Search ⌘K Sign in Sign up 
+ Back Menu 
+Meta Releases Muse Video 2 to Turn Reference Images Into Editable Sequences 
+Meta's second-generation media models generate 30-second clips with native audio, extend shots seamlessly, and support natural-language video-to-video editing. 
+ AI at Meta · 
+Dec 16, 2026 
+ Upvote 2,448 · 
+Details By AlphaSignal newsroom 
+Author 
+By AlphaSignal newsroom 
+Type 
+News 
+Topics 
+ Video Image 
+Subtopics 
+ Video generation Image generation Image editing 
+ Set AI source 
+ Copy page 
+Takeaways 
+Meta released Muse Video 2 and Muse Image 2, its second-generation media models, available now via Meta Model API.
+Muse Video 2 generates 4-to-30 second clips at 720p with natively synchronized audio in six aspect ratios.
+Pricing: $0.08 per second of video, $0.01 per image through the Meta Model API.
+Supports seamless clip extension, multi-scene assembly, and natural-language video-to-video editing on existing footage.
+Multimodal reference syntax (@Image, @Audio) binds characters, settings, and voices directly into prompts for consistency.
+Every output is marked with Content Seal, Meta's invisible AI watermark, and the models power Muse, Meta AI, Instagram, Edits, and WhatsApp. 
+Meta Superintelligence Labs has released Muse Video 2 and Image 2, paired generative media models for creating images, animating them, extending shots, editing footage with natural language, and maintaining characters across multiple generations.
+Generative video workflows usually assemble separate clips, making identity, motion, lighting, and audio difficult to preserve across shots. Muse combines those operations through one model family and API, giving developers a more coherent foundation for creative tools, agent-driven production, and longer sequences.
+One stack from still to sequence
+Muse Video 2 produces clips from 4 to 30 seconds long at 720p, supports six aspect ratios ranging from 21:9 to 9:16, and generates synchronized audio with the footage. The Muse application can also split one request into scenes, generate each clip, and assemble the results.
+Capability
+Model
+What it does
+Image generation
+Muse Image 2
+Creates images from text and uses one or more references to match a subject, style, composition, or visual treatment.
+Localized image editing
+Muse Image 2
+Changes requested elements through natural-language instructions while preserving the rest of the image.
+Video generation
+Muse Video 2
+Accepts text, image, video, and audio inputs to generate footage with synchronized sound.
+Reference consistency
+Muse Video 2
+Uses reference media to preserve characters, products, voices, and visual styles.
+Clip extension
+Muse Video 2
+Continues existing footage while carrying forward motion, lighting, and audio.
+Video editing
+Muse Video 2
+Changes appearance, camera behavior, motion, or sound in an existing clip.
+Meta says Image 2 improves realism, character consistency, and factual accuracy, including the rendering of infographics. Every output from the two models includes Content Seal, an invisible watermark intended to help identify AI-generated media.
+References become prompt variables
+Reference files become named variables inside the prompt through tokens such as @Image1, @Image2, and @Audio1. A developer can define a character with one image, a location with another, assign a voice sample, and then describe how those elements should interact in the generated scene. 
+This story is free to read 
+Sign in or create a free account to keep reading. 
+ Email 
+ Continue with email 
+ or 
+ Continue with Google Continue with GitHub Continue with X 
+ Subscribe to the AlphaSignal newsletter 
+By continuing, you agree to our Terms and Privacy Policy. 
+ Back to home 
+ Pause 
+AI moves faster than any field in history. AlphaSignal tracks every paper, repo, model and
+ release in real time: organized, searchable, and tuned to your work. 
+Newsletter 
+Email Subscribe 
+Product 
+Feed
+Topics
+Companies
+Resources 
+Newsletter
+Archive
+Advertise
+Support
+Company 
+Editorial team
+About
+Terms
+Privacy
+Cookie preferences 
+© 2026 AlphaSignal

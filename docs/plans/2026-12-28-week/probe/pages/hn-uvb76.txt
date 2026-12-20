@@ -1,0 +1,179 @@
+AI has cracked Russia's doomsday radio, the most famous numbers station | Hacker News
+
+Hacker Newsnew | past | comments | ask | show | jobs | submit
+login
+
+ [flagged] AI has cracked Russia's doomsday radio, the most famous numbers station (100toolkit.com)
+
+63 points by defly 7 days ago | past | favorite | 21 comments
+
+ help
+
+p1anecrazy 7 days ago | next [–]
+
+AI wrote the post, but what did it crack?
+> What the messages are probably for
+> A message you can predict months ahead is unlikely to carry orders. The routine messages look more like a roll call. Each post copies the message and reports back the five-digit number, which nobody could guess in advance, to prove someone is at the radio. Rimantas Pleikys, a former Lithuanian minister of communications, suggested this years ago, and the 1986 manual describes the same kind of check, sent as signals to keep radio links ready and to make sure the duty operators are alert. The drills look like practice for a real alert, with a month of countdown squeezed into one working day.
+
+reply
+
+ChuckMcM 6 days ago | parent | next [–]
+
+'Cracked' is too strong an adjective, 'Collected known data into one post' doesn't sound as sexy though. :-) Basically this is one of the known networks the Russians would use in the event of going to war, so it isn't so much interesting that you can predict 'drills' as it is, if you hear messages during a non-drill window, you should consider checking other sources as well to see if the Russians are getting ready to attack something. Sort of a heads up there, you wouldn't know what but you would know they were gearing up.
+
+reply
+
+adastra22 7 days ago | parent | prev | next [–]
+
+Nothing, lol. AFAICT there is nothing here that wasn’t already known about the content of these messages.
+“These are drills.” Ok great, we already knew that. Drills for what?
+
+reply
+
+bbor 7 days ago | root | parent | next [–]
+
+I mean. Keep reading…? They get to it.
+
+reply
+
+adastra22 7 days ago | root | parent | next [–]
+
+I skimmed through the entire report (it is painful to read this slop too closely) and as far as I can tell it is all metadata analysis. Am I missing something?
+Yes it has worked out the surrounding structure of the message and predicts when they will arrive based on Soviet protocols. Cool. What is the message saying?
+
+reply
+
+cyanydeez 7 days ago | root | parent | prev | next [–]
+
+it's a bunch of indirect things.
+They don't really get to it.
+Using my shitty AI to human summary, it basically says the station's there to ensure radio operators are active.
+The rest of it is about how they deduce that.
+Still, a bunch of garbage analysis.
+
+reply
+
+yodon 7 days ago | prev | next [–]
+
+It's an nice analysis, but it's also a bit strong to say that the one time pad messages have been cracked
+
+reply
+
+bbor 7 days ago | parent | next [–]
+
+Idk it’s pretty dang impressive! The whole point is that there isn’t anything to be cracked, by and large; the channel hasn’t been used for anything other than roll calls. There’s no secret orders to crack.
+My takeaway is that the Russian military is wasting tax dollars on bullshit, personally. But maybe this is truly necessary for a robust nuclear response, IDK…
+
+reply
+
+p1anecrazy 6 days ago | root | parent | next [–]
+
+You seem to be one of the people in this post that seem to understand what the station does given new information. Can you ELI5, please?
+My takeaway is that the station continuously broadcasts in test mode (or to keep it’s operators ready). Then it seems to announce drills in advance. Then there is a specific pattern broadcasted during the drills. Is this understanding correct?
+What is the assumed interpretaion of the encoded part - the one that is marked in the made-up codebook as missing? “Read line 1 on page 5 of encoding book?” “Do X?”
+The station is said to be off when one of the regional military commands was temporarily disbanded and then back online when it was recreated. Does it mean that despite the wide reach, the station is actually a part of that specific command infrastructure, not something global (not Dead Hand system or wait to interact with foreign spies)?
+
+reply
+
+ok_dad 7 days ago | root | parent | prev | next [–]
+
+You send routine messages so none looks particularly interesting, that way when you have to send the interesting messages your opponent doesn’t notice this one isn’t routine.
+
+reply
+
+alwa 7 days ago | root | parent | prev | next [–]
+
+But like—am I missing something or is this all pretty common knowledge? That “Callsign: 1234 5678” probably means the recipient associated with Callsign should act on message 1234 5678 in the code table? That some subset of prefixes signals routine messages like heartbeats? That the messages broadcast on civil defense day drills mean, well, what it says they mean in those publicly published code tables? And that quarterly drills are quarterly?
+Like so much of AI’s breathless “analysis” there’s a lot of eyebrow-wagging, a fair amount of “I read this verbatim off an obscure public document I’ll pretend is a new discovery,” and very strange judgments of significance.
+The headline “has cracked Russia’s doomsday radio” is profoundly misleading. It invites the inference that “AI” broke into the nukes, or “cracked” anything new about the command and control system. It scans like it’s talking about the “Dead Hand System” or something (I know otherwise-smart people who figure the nuclear weapons are “hackable over the Internet”). All of those pop cultural fears are… not remotely in the same universe as what was actually laid out here.
+If I know literal 12-year-olds who have figured out this much about those broadcasts, this article doesn’t situate us any closer to “AI commandeers the nukes” doomsday than we were 30 years ago.
+
+reply
+
+bbor 7 days ago | root | parent | next [–]
+
+ I read this verbatim off an obscure public document I’ll pretend is a new discovery
+
+This is a huge deal, and the main reason AI is overturning established methods across many of the softer fields.
+
+ I know literal 12-year-olds who have figured out this much about those broadcasts
+
+A) I doubt it, and B) we now know for sure that there is nothing else to be figured out. So, tell the 12-year-olds they cracked it all, I suppose! There is literally nothing else to ever be cracked ever in any way about these signals. If completely and entirely cracking a longtime mystery isn't interesting to you, then maybe you just don't care about this mystery.
+
+ this article doesn’t situate us any closer to “AI commandeers the nukes” doomsday than we were 30 years ago.
+
+It also doesn't teach you how to unicycle, or discuss the ontological proof of god.
+
+reply
+
+HelloUsername 7 days ago | prev | next [–]
+
+Related:
+"The Buzzer" 5.jun.2010 https://news.ycombinator.com/item?id=1407383 55 comments
+"UVB-76 (The Buzzer) transmitted a new voice message" 25.aug.2010 https://news.ycombinator.com/item?id=1632488 10 comments
+"Inside the Russian Short Wave Radio Enigma (2011)" 02.sep.2014 https://news.ycombinator.com/item?id=8260499 21 comments
+"UVB-76 the Buzzer according to Russian ex servicemen" 22.sep.2019 https://news.ycombinator.com/item?id=21041888 1 comment
+"UVB-76" 26.nov.2020 https://news.ycombinator.com/item?id=25213713 63 comments
+"Pirates spammed an infamous Soviet-era short-wave radio station with memes" 29.jan.2022 https://news.ycombinator.com/item?id=30097894 40 comments
+"Has Russian radio signal UVB-76 been solved after 40 years?" 22.jun.2024 https://news.ycombinator.com/item?id=40760024 1 comment
+"Russian UVB-76 radio station broadcasts burst of mysterious messages" 21.dec.2024 https://news.ycombinator.com/item?id=42446153 2 comments
+"RU 'Doomsday Radio' speaks again;UVB-76 broadcasts names, numbers, & phrases" 09.sep.2025 https://news.ycombinator.com/item?id=45176195 1 comment
+"Russian number station UVB-76 suddenly plays Swan Lake and Erika" 30.dec.2025 https://news.ycombinator.com/item?id=46436563 2 comments
+
+reply
+
+fierycatnet 7 days ago | prev | next [–]
+
+I've read the article and there's a lot of water there, it could be cut much shorter. Nothing has been cracked as far as I can tell, only pattern recognition and possibility of predicting the next broadcast. For a second I thought this is gonna blow my mind but I don't think it's that significant of a research.
+
+reply
+
+Smoosh 6 days ago | prev | next [–]
+
+Can I point out that (once again) AI didn’t do the thing. It didn’t wake up in the morning, considered its options and decided to do this, planned it, then carried it out. Someone directed AI to spend a large amount of compute resources on some data analysis and text generation. That is what actually happened.
+
+reply
+
+Betelbuddy 7 days ago | prev | next [–]
+
+Its agents expense reports...
+
+reply
+
+hankbond 7 days ago | prev | next [–]
+
+What the heck is the takeaway or implication here? I did not understand the impact of it at all, or what was actually cracked. It's so hard to follow these AI written articles, dang.
+
+reply
+
+adastra22 7 days ago | parent | next [–]
+
+“I have reached the end of my context and need to make a report.”
+
+reply
+
+p1anecrazy 6 days ago | prev | next [–]
+
+Wow why is this flagged
+
+reply
+
+defrost 6 days ago | parent | next [–]
+
+An overhyping headline with underwhelming content, at a guess.
+
+reply
+
+number78 7 days ago | prev [–]
+
+Classic headline "ai has done this" wow, ok let's dig in...
+Read article... So AI, the great plagiarism machine, has just plagiarised existing research.
+Sigh
+
+reply
+
+Consider applying for YC's Spring 2027 batch! Applications are open till February 15.
+
+Guidelines | FAQ | Lists | API | Security | Legal | Apply to YC | Contact
+
+Search:

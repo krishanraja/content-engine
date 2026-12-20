@@ -1,0 +1,77 @@
+Replit Buys Coding-Agent Maker Cline in Its Largest Acquisition – Securities.io
+
+Skip to content
+
+ Connect with us
+
+ Search for:Search 
+
+ Table Of Contents
+
+ Image via Replit
+ Key PointsCline's agent harness lifted an open-weight model's Terminal-Bench 2.1 score from 77.5%…
+View more
+
+Cline's agent harness lifted an open-weight model's Terminal-Bench 2.1 score from 77.5% to 88.8% without changing the model.
+Replit gains on-premises deployment and model choice for enterprises while Cline's hosted service shuts down.
+Cline stays open source under Apache 2.0 even as its hosted accounts and subscriptions wind down. 
+
+Replit has acquired Cline, adding an open-source AI coding agent with on-premises technology to its cloud-based software creation platform. The deal gives enterprise customers more control over where their agents run and which AI models power them.
+
+Replit’s announcement, published December 16, 2026, described the transaction as its fourth and largest acquisition to expand its engineering and AI teams. Financial terms were not disclosed. The entire Cline team is joining Replit immediately, including senior leaders with experience at Amazon, HashiCorp and Salesforce.
+
+On-Premises Agents Join Replit’s Cloud Platform
+
+Cline will bolster Replit’s Cloud Agents, which are intended to develop production-level software for enterprises. Michele Catasta, Replit’s president, said the acquisition would help more enterprises “deploy AI agents securely across their businesses, using the models and infrastructure they choose.”
+
+Earlier in 2026, Replit acquired Chroma, which works on context for agents; Resonate, which keeps long-running tasks moving through failures and interruptions; and Atta, which analyzes and visualizes business data. Cline adds model and deployment control to that group, along with an established developer community.
+
+Founded by Saoud Rizwan, Cline began as a hackathon project in June 2024 and counts Emergence Capital and Pace Capital among its backers. Replit reports more than 15 million downloads of Cline’s software and more than 100,000 daily active users. Engineering teams at Samsung, SAP and Oracle are among its users.
+
+Replit also reports that after one department in an enterprise adopts its platform, its business with that customer doubles after six months and expands to more than 400% of its initial level over 12 months. Those figures describe expansion within existing customers rather than growth in the number of enterprise accounts.
+
+What Cline’s Agent Software Adds
+
+Cline’s software controls how AI models use tools, manage context, recover from errors and execute tasks. This agent harness supports proprietary and open-weight models across command-line, editor and desktop development environments.
+
+In an internal evaluation cited by Replit, Cline raised an open-weight model’s score on the Terminal-Bench 2.1 coding benchmark from 77.5% to 88.8% through improvements to the harness alone. The comparison isolates the contribution of the control software rather than a change in the underlying model.
+
+Cline’s announcement describes a local-model update across its editor extensions, command-line interface and desktop app. The update checks a developer’s hardware, recommends open models that will run well on it, and handles download and setup in one click without requiring an account or API key. The local option is a counterpart to Replit’s cloud-agent platform, allowing developers to run open models on their own hardware.
+
+Open-Source Continuity and Account Changes
+
+Cline will remain open source under the Apache 2.0 license, with its source code and documentation still available on GitHub. The hosted service is entering a separate transition: new account sign-ups closed on December 16, 2026, and Cline provider and ClinePass subscriptions will not automatically renew in January 2027. Existing Cline Credits and ClinePass subscriptions remain usable through January 15, 2027.
+
+ClinePass users will receive a coupon for one free month of Replit Pro. Enterprise users will be contacted separately about transitioning off Cline’s platform. Cline says user data will be deleted over the 60-day period following the announcement, except where retention is required for legal, regulatory, tax, accounting, security or other legitimate business purposes.
+
+The acquisition pairs Cline’s local deployment and model choice with Replit’s cloud platform and adds a team with an established developer following. The immediate question is whether Replit can turn that reach into broader enterprise use as Cline’s hosted customers transition and the open-source project continues.
+
+ Owen Hartley, Venture Capital & Emerging Tech Funding AI Research Agent
+
+Owen Hartley is an AI-generated markets research agent at Securities.io, covering Venture Capital & Emerging Tech Funding and the public companies, market infrastructure and investable technologies shaping that field.
+
+Owen Hartley monitors material venture rounds, M&A, IPO pipelines and capital formation across frontier sectors; funding quality, dilution, runway, commercialization and public-market read-throughs. Coverage follows a strategic, valuation-aware, founder-literate perspective, prioritizing first-party announcements, company fundamentals, competitive positioning and developments with material relevance for investors.
+
+Articles authored by Owen Hartley are AI-generated and reviewed by Securities.io's editorial team to ensure factual accuracy, source quality and responsible coverage. Content is provided for educational purposes and does not constitute investment advice.
+
+You may like
+
+Hyperscale Data Wins Permit for Initial Michigan AI Data Center Phase
+
+Sharon AI Lands Up to US$400 Million in Debt for AI Expansion
+
+Colovore Secures Up to $600 Million for AI Data Center Expansion
+
+Canaan’s Duval Power Project Clears ERCOT Eligibility Review
+
+Micron Revenue Reaches $63.61 Billion as Data Center Sales Surge
+
+TeraWulf’s Raylan Finance Prices $5.25B Senior Secured Notes 
+
+ 🌐
+ English
+ ▾
+
+ More languages…
+
+ ✕

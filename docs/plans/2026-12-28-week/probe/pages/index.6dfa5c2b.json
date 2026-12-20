@@ -1,0 +1,13 @@
+{
+  "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode": {"unreadable": "HTTP 429 rate limit on two tries"},
+  "https://www.digitaltrends.com/computing/chatgpt-gets-a-huge-gpt-6-3-astra-upgrade-that-lets-it-understand-audio-visuals-and-work-autonomously-for-24-hours/": {"file": "r2-6dfa-digitaltrends.txt"},
+  "https://www.unite.ai/openai-launches-gpt-6-3-astra-with-native-audio-and-video-perception/": {"file": "r2-6dfa-uniteai.txt"},
+  "https://www.macobserver.com/news/openai-releases-gpt-6-3-astra-with-new-persistent-mode-and-better-coding/": {"file": "r2-6dfa-macobserver.txt"},
+  "https://www.androidheadlines.com/2026/12/openai-gpt-6-3-astra-persistent-mode-features.html": {"file": "r2-6dfa-androidheadlines.txt"},
+  "https://cryptobriefing.com/openai-gpt-6-3-astra-chatgpt-codex/": {"file": "r2-6dfa-cryptobriefing.txt"},
+  "https://www.siliconreport.com/gpt-6-3-astra-persistent-mode-audio-video": {"file": "r2-6dfa-siliconreport.txt"},
+  "https://www.talkandroid.com/538802-openai-gpt-6-3-astra-audio-video-understanding/": {"file": "r2-6dfa-talkandroid.txt"},
+  "https://openai.com/index/introducing-gpt-6-3-astra/": {"file": "r2-6dfa-openai-announce.txt"},
+  "https://deploymentsafety.openai.com/gpt-6-3-astra": {"file": "r2-6dfa-openai-systemcard.txt"},
+  "https://developers.openai.com/api/docs/guides/persistent-reasoning": {"file": "r2-6dfa-openai-persistent-guide.txt"}
+}

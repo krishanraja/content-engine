@@ -1,0 +1,10 @@
+{
+  "https://theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243": {"unreadable": "HTTP 403, bot block"},
+  "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit": {"file": "r2-c146-bisnow.txt"},
+  "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin": {"file": "r2-c146-baxtel.txt"},
+  "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/": {"file": "r2-c146-forklog.txt"},
+  "https://fourweekmba.com/ai-hut-8-lands-7-2b-ai-lease-miner-buyout-costs-up-to-461m/": {"unreadable": "HTTP 403, bot block"},
+  "https://finimize.com/content/trump-backed-american-bitcoin-pays-for-flexibility": {"unreadable": "HTTP 202 with empty body"},
+  "https://www.prnewswire.com/news-releases/american-bitcoin-announces-up-to-460m-transaction-to-monetize-site-interests-retain-its-mining-fleet-and-gain-operating-autonomy-302953411.html": {"file": "r2-c146-abtc-release.txt"},
+  "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its": {"file": "r2-c146-hut8-release.txt", "note": "only title and subtitle in fetched HTML; body loads by script"}
+}

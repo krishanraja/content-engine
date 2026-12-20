@@ -1,0 +1,112 @@
+Replit acquires Cline, the open-source AI coding agent, in its largest deal yet — AI Chat Daily
+Skip to main content
+
+Live--:--:-- PT·
+
+Former OpenAI and Anthropic researchers detail safety disputes in states' AI lawsuit·CarMax says AI now handles every inbound call as call center staff falls to 900·Fake fixes in OpenAI Codex and Claude Code GitHub issues push malware·FAA denies plan to replace controllers with AI after report of high-altitude push·AI hacking tools leave incident responders at Sophos and Halcyon stretched thin·OpenAI study finds researchers unsure what Codex decided 43% of the time·Google DeepMind interpretability lead Neel Nanda resigns over AI safety pace·Anthropic open-sources Rattle, a Rust-like language that proves code correct·Former OpenAI and Anthropic researchers detail safety disputes in states' AI lawsuit·CarMax says AI now handles every inbound call as call center staff falls to 900·Fake fixes in OpenAI Codex and Claude Code GitHub issues push malware·FAA denies plan to replace controllers with AI after report of high-altitude push·AI hacking tools leave incident responders at Sophos and Halcyon stretched thin·OpenAI study finds researchers unsure what Codex decided 43% of the time·Google DeepMind interpretability lead Neel Nanda resigns over AI safety pace·Anthropic open-sources Rattle, a Rust-like language that proves code correct·
+
+Main content
+Business
+Replit acquires Cline, the open-source AI coding agent, in its largest deal yet
+The stock deal is reported near Cline's $110 million valuation; Cline stays open source while its paid credits and Teams plan end Jan. 15.
+
+Jaeden Schafer
+Editor in Chief · Dec 17, 2026 · 2:04 AM UTC · 4 min read
+
+Replit has acquired Cline, the company behind the open-source AI coding agent of the same name, in what Replit calls its fourth and largest acquisition to date. Replit president Michele Catasta confirmed the deal on Wednesday, and The Information, citing a person familiar with the terms, reported it was paid in stock at a price "not too far" from Cline's most recent $110 million valuation.
+Exact financial terms were not disclosed. Cline's full team of 17 engineers and researchers joins Replit immediately, which puts the implied cost at roughly $6.5 million per employee.
+Cline's agent writes and modifies code, runs terminal commands and automates development tasks, and it lets developers choose which AI model powers it. Replit says Cline has more than 15 million downloads and over 100,000 daily active users, and its GitHub repository has more than 72,000 stars. Enterprise users include engineering teams at Samsung, SAP, Oracle and Salesforce.
+Key facts
+01Replit acquired Cline on Dec. 16, 2026, its fourth and largest acquisition to date.
+02The Information reported a stock price near Cline's $110 million valuation, about $6.5 million for each of 17 employees.
+03Replit says Cline has more than 15 million downloads and over 100,000 daily active users.
+04Cline credits, ClinePass and Cline Teams end Jan. 15, 2027; the agent stays open source under Apache 2.0.
+The deal pairs two approaches to agentic coding. Replit's own agent is proprietary and cloud-based, while Cline runs on a developer's machine. Cline recently expanded local model support across its IDE extensions, CLI and desktop app, checking a developer's hardware, recommending open models that will run on it and handling setup with no account or API key. Replit says that on-premises technology gives enterprises more control over where agents run and which models power them.
+Cline will remain open source under the Apache 2.0 license. The VS Code extension, JetBrains plugin, CLI and desktop app keep working with any model provider a user connects, and local task history, settings and saved API keys are unaffected.
+
+Get the daily AI briefing.
+Five minutes. Every weekday. Free.
+
+Email addressGet the briefing
+
+Cline's paid account services are winding down. Cline credits, ClinePass, Cline Teams, sign-in and the account dashboard end on Jan. 15, 2027, along with Cline Desktop connectors such as Gmail. Cline Cloud tasks were deprecated on Dec. 16, and account data will be deleted by Feb. 12, 2027. Cline has told enterprise customers it will contact them separately to plan their move.
+Cline was founded in 2024 by Saoud Rizwan and raised $32 million in seed and Series A funding in July 2025, led by Emergence Capital and Pace Capital. It was on track for single-digit millions in annual revenue at the time of the deal, according to The Information.
+Replit raised $400 million at a $9 billion valuation about nine months before the deal and competes with OpenAI's Codex and Anthropic's Claude Code. Cline follows Replit's earlier acquisitions of Chroma, Resonate and Atta, and Replit says teams at 86% of Fortune 500 companies build on its platform.
+
+Related · from this week
+Anything shuts down its AI app builder, points users to Replit
+Jaeden Schafer · 3 min read →
+Our full review
+
+Replit
+4.3/5
+by Replit
+Replit started as a browser-based code editor in 2016 and transformed into an AI-first vibe-coding platform with Agent 3. In 2026, it competes with Lovable, Bolt, and v0 for the build-an-app-from-a-prompt market. Does Replit's longer history make it the better choice?
+Read the full Replit review →
+ShareCopy linkXLinkedInEmail
+
+AI Box
+Every AI model. One chat.
+The latest models from ChatGPT, Claude, Gemini, Sora, ElevenLabs — 80+ models in a single chat. Compare answers side by side. Pick the best one every time.
+ChatGPT, Claude, Gemini, Grok, DeepSeek — in one chat
+Generate images & video with Sora, Veo, Ideogram
+Compare any two models side by side
+From $8.99/mo · 80+ models, all included
+Try AI Box→aibox.ai
+Trusted by 3,000+ teams
+Read next in Business
+
+Business
+Anything shuts down its AI app builder, points users to Replit
+Jaeden Schafer · 3 min read
+Business
+OpenAI used 30%-plus discounts to win Replit's $100M AI spend from Anthropic
+Jaeden Schafer · 4 min read
+Business
+Replit CEO Amjad Masad: stop learning to code, build the self-driving company
+Jaeden Schafer · 5 min read
+
+Related topics
+Replit
+Cline
+Michele Catasta
+Saoud Rizwan
+
+Got a tip?
+Working on something we should cover, or seeing a story we missed? Send leads, documents, or feedback to hello@aichatdaily.com. For sensitive tips, see our secure tips page for Signal and PGP options.
+Spotted an error? Email hello@aichatdaily.com with the URL and the issue, or read our full corrections policy.
+
+Jaeden Schafer↗
+Jaeden Schafer is the founder of AI Chat Daily and host of the AI Chat podcast — the daily AI news show on Apple Podcasts and Spotify.
+
+AI Box Daily briefingFree · Daily · No fluff
+Stay ahead of everyone in AI.
+The tightly edited AI news email engineers, founders, and investors actually open. One email. Every weekday. Five minutes to finish.
+
+Loved by 10,000+ AI professionals
+
+Email addressGet the briefing
+Free forever. Unsubscribe with one click.
+
+The briefing read inside teams at
+
+Keep reading
+More from Business
+
+Business
+Anything shuts down its AI app builder, points users to Replit
+The vibe-coding startup turns off its editor Dec. 11 and hosting Jan. 4, just over a year after a $100 million valuation.
+
+Jaeden Schafer·Dec 6·3 min read
+
+Business
+OpenAI used 30%-plus discounts to win Replit's $100M AI spend from Anthropic
+Rippling's coding work flipped too: OpenAI's share jumped from 16% in May to 52% as Anthropic's fell from 57% to 18%.
+
+Jaeden Schafer·Oct 24·4 min read
+
+Business
+Replit CEO Amjad Masad: stop learning to code, build the self-driving company
+Replit tripled per-engineer code output in six months and is on track for $1B ARR, up from $2.8M in all of 2024.
+
+Jaeden Schafer·Aug 7·5 min read

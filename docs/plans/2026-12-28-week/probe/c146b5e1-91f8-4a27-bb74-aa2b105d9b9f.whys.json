@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Hut 8 pay its own bitcoin-mining subsidiary up to about $460.7 million to leave four sites?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Hut 8 pay American Bitcoin to leave the four mining sites?",
+      "answer": "To clear roughly 200MW of powered capacity those miners were using, so Hut 8 could hand it to an AI tenant under the new 18-year, $7.2 billion lease. The first removal notice covers about 14.9 EH/s of miners, which Baxtel says equals roughly 200MW.",
+      "evidence": [
+        {
+          "url": "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin",
+          "domain": "baxtel.com",
+          "date": "2026-12-02",
+          "quote": "To free the capacity, Hut 8 subsidiaries agreed to buy out American Bitcoin's interests in four mining sites for up to about $460.7 million."
+        },
+        {
+          "url": "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/",
+          "domain": "forklog.com",
+          "date": "2026-12-01",
+          "quote": "This deal will free up infrastructure for other projects, including AI computing."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Neither company names the lease site. Forklog reports that TheEnergyMag guessed it is Vega in Texas, but adds: \"the companies have not confirmed that this is the same site.\" So the link between the cleared sites and this lease rests on matching numbers (about 14.9 EH/s and about 200MW), not on a stated site."
+      },
+      "mechanism_type": "contract: buyout of colocation site interests with removal notices",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the AI tenant need capacity taken from miners rather than a new site?",
+      "answer": "Speed. The power at an existing Hut 8 site is already energised and connected to the grid, which lets Hut 8 target completion by the second quarter of 2027. Hut 8 frames the whole deal around how fast it can deliver compute.",
+      "evidence": [
+        {
+          "url": "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/",
+          "domain": "forklog.com",
+          "date": "2026-12-01",
+          "quote": "That existing capacity supports a target of Q2 2027 for completion."
+        },
+        {
+          "url": "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit",
+          "domain": "bisnow.com",
+          "date": "2026-12-01",
+          "quote": "The lease is Hut 8’s first fully in-house AI data center build-out and will leverage existing utility capacity, the company said."
+        },
+        {
+          "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+          "domain": "hut8.com",
+          "date": "2026-12-01",
+          "quote": "Hut 8 will self-perform the AI build-out, guided by its first-principles approach and with a focus on speed to compute"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Only that the tenant chose an existing powered site is stated; why grid power is scarce elsewhere is not said in any page read. The tenant is unnamed, so its own reasons are not on record."
+      },
+      "mechanism_type": "the constraint: energised, interconnected grid capacity sets how fast AI capacity can be delivered",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is that capacity worth up to $460.7 million to Hut 8?",
+      "answer": "Because the lease is expected to earn far more from the same power: an average of about $400 million a year in net operating income over an 18-year base term, rising 3% a year, against a buyout paid mostly over 36 months. The sources state both numbers but never set them side by side.",
+      "evidence": [
+        {
+          "url": "https://baxtel.com/news/hut-8-signs-18-year-7-2b-lease-and-reclaims-200mw-from-american-bitcoin",
+          "domain": "baxtel.com",
+          "date": "2026-12-02",
+          "quote": "The base term carries a 3.0% annual rent escalator and is expected to add an average of $400 million in annual net operating income."
+        },
+        {
+          "url": "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/",
+          "domain": "forklog.com",
+          "date": "2026-12-01",
+          "quote": "Hut 8 expects the new contract to generate an average of about $400 million in net operating income annually."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Hut 8 majority-owns American Bitcoin, so part of the payment stays inside the group, and the price was set between related parties. American Bitcoin's release says it was \"negotiated, reviewed and approved on behalf of American Bitcoin by a special committee of independent directors\". The income is also a projection on a building not yet built."
+      },
+      "mechanism_type": "the money: a one-off buyout traded for long-term contracted rent",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did American Bitcoin agree to give the sites up?",
+      "answer": "It swaps variable mining income for contracted cash, keeps its miners, and is released from having to use only Hut 8 sites, so it can move its machines to cheaper power. It also gets about $25 million whatever happens.",
+      "evidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/american-bitcoin-announces-up-to-460m-transaction-to-monetize-site-interests-retain-its-mining-fleet-and-gain-operating-autonomy-302953411.html",
+          "domain": "prnewswire.com",
+          "date": "2026-12-01",
+          "quote": "Consistent cash flow. As sites transition, contracted payments replace variable mining economics, generating ongoing cash flow beyond the next Bitcoin halving."
+        },
+        {
+          "url": "https://www.bisnow.com/news/national/data-center/hut-8-lands-7-b-data-center-lease-deepens-trump-family-ties-settles-lawsuit",
+          "domain": "bisnow.com",
+          "date": "2026-12-01",
+          "quote": "The deal allows American Bitcoin to monetize its interests in four mining facilities while retaining ownership of the equipment and to seek alternative locations for more cryptocurrency mining operations."
+        },
+        {
+          "url": "https://forklog.com/en/hut-8-to-pay-american-bitcoin-up-to-460m-for-ai-computing-space/",
+          "domain": "forklog.com",
+          "date": "2026-12-01",
+          "quote": "The company will retain the equipment and can relocate it to other sites, potentially with more favorable power conditions."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "American Bitcoin's own risk list names \"inability to identify or secure alternative sites or redeploy miners on favorable terms; the decline in mining capacity and Bitcoin production as sites transition\" and \"potential conflicts of interest arising from Hut 8's control of the Company\". Hut 8 also chooses when to issue further notices. The removal window differs between sources: Baxtel says 45 days, the release's risk list says a 30-day removal period."
+      },
+      "mechanism_type": "the contract: unconditional payment plus per-site removal payments over 36 months, and release from exclusivity",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is the same megawatt worth more rented to an AI lab than used to mine bitcoin?",
+      "answer": "Open. No page read gives mining revenue per megawatt, a lease rate per megawatt, or the tenant's reasons. American Bitcoin's release hints at the halving squeezing mining income, but nothing read measures it.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the four readable sources and the two company releases they cite (Hut 8 release body did not load)"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The $460.7 million is the price of grid power that is already switched on. Hut 8 is paying its own mining arm to leave so an unnamed AI lab can move in within about 18 months, and the projected rent dwarfs the buyout. The sources state the trade but never show the per-megawatt sums behind it. Two futures split on one assumption: if powered grid capacity stays scarce, Hut 8 sends more removal notices and the remaining ~10.1 EH/s leaves; if not, payments stop near the ~$243.4 million of the first notice plus the ~$25 million unconditional sum. The signal is a second removal notice in an SEC filing.",
+    "open_question": "If a powered grid connection is worth this much more to AI than to bitcoin, how long before every miner with one becomes a landlord?"
+  }
+}

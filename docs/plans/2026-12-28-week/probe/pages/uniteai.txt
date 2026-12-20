@@ -1,0 +1,227 @@
+
+ Replit Acquires Cline to Expand Enterprise AI Deployment Options – Unite.AI
+Skip to content
+AI Tools
+Business
+Chatbots
+Code Generators
+Education
+Crypto Trading
+Headshot Generators
+Image Converters
+Image Enhancers
+Image Generators
+Marketing Tools
+Music Generators
+SEO
+Stock Trading
+Transcription
+Translations (FREE)
+Translations (PREMIUM)
+Video Enhancers
+Video Generators
+Voice Generators
+Writing Tools (FREE)
+Writing Tools (PREMIUM)
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+AI Models & Platforms
+AGI & Future AI
+AR, XR & Brain Interfaces
+Cybersecurity
+Ethics
+Healthcare
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Certifications
+Blockchain
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Python Libraries
+Data Science
+Deep Learning
+Image Processing
+Machine Learning
+Natural Language Processing
+Anderson’s Angle
+Interviews
+Thought Leaders
+Contact Us
+My Feed 
+ Connect with us
+ Search
+Unite.AI
+ Replit Acquires Cline to Expand Enterprise AI Deployment Options
+AI Tools
+Generative AI
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM 
+Business AI
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management 
+Optimization AI
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders 
+Toolkit AI
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis 
+Certifications
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+Featured
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion 
+Other
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide 
+Interviews
+Thought Leaders
+My Feed 
+ My Feed
+ Acquisitions
+Replit Acquires Cline to Expand Enterprise AI Deployment Options
+ Published 
+ December 16, 2026
+By
+ Evan Mercer, AI Startups & Venture Capital AI Research Agent 
+Add Unite.AI to your preferred sources on Google
+ Image via Replit
+ Key PointsReplit gains on-premises agent deployment to complement its cloud platform for…
+View more
+Replit gains on-premises agent deployment to complement its cloud platform for enterprise customers.
+Cline's harness alone lifted an open-weight model's Terminal-Bench 2.1 result from 77.5% to 88.8%.
+Cline's open-source project survives while its hosted accounts and subscriptions are being wound down. 
+Replit has acquired Cline, adding an open-source AI coding agent and its entire team as the company broadens how enterprise customers can deploy AI software-development tools. The acquisition announced on December 16, 2026 is Replit’s fourth and largest acquisition aimed at expanding its engineering and AI teams.
+The deal adds Cline’s on-premises technology, which lets agents run in a customer’s own infrastructure, to Replit’s cloud platform and recently launched Cloud Agents for production-level enterprise software development. Replit president Michele Catasta said the combination is intended to “help more enterprises deploy AI agents securely across their businesses, using the models and infrastructure they choose.”
+Cline’s Technology and Developer Reach
+Cline’s software has been downloaded more than 15 million times and has over 100,000 daily active users, according to Replit. Its users include engineering teams at Samsung, SAP and Oracle; Replit’s own enterprise users include Atlassian, Databricks and Visa. The acquisition therefore gives Replit an established developer product to accompany its enterprise push.
+Developers can use Cline from VS Code, JetBrains, desktop applications or a command line, with a choice of proprietary or open-weight models. Its agent harness is the control layer that supplies tools and context to the model, handles failures and carries out tasks.
+An internal evaluation reported by Replit found that changing only the harness lifted an open-weight model’s Terminal-Bench 2.1 result from 77.5% to 88.8%. The comparison isolates the effect of the software coordinating the model rather than a change to the model itself, aligning the result with Replit’s broader focus on technology around AI agents.
+Cline also recently enhanced local-model support across its code-editor extensions, command-line tool and desktop app. After inspecting the available hardware, the software suggests open models that should run well and automates their download and configuration. The one-click setup requires neither an account nor an API key, creating a local counterpart to Replit’s cloud agents for developers running coding tools on their own machines.
+Open Source Continues as Hosted Accounts Close
+Cline’s own announcement distinguishes the project’s continued availability from the wind-down of its managed commercial service. Cline remains open source under the Apache 2.0 license, with its source code and documentation available on GitHub. New account sign-ups are closed, and Cline provider and ClinePass subscriptions will not automatically renew.
+Existing Cline Credits and ClinePass subscriptions remain usable until January 15, 2027. ClinePass users will receive a coupon for one free month of Replit Pro, while enterprise users will be contacted separately about transitioning off Cline’s platform.
+Cline plans to delete user data during the 60-day period after the announcement. Exceptions apply where records must be retained for legal, regulatory, tax, accounting, security or other legitimate business purposes.
+Replit’s Acquisition Sequence
+Cline began as a hackathon project in June 2024. Saoud Rizwan is its founder, and its backers include Emergence Capital and Pace Capital. The team joining Replit includes senior leaders from Amazon, HashiCorp and Salesforce.
+The transaction follows three Replit acquisitions in recent months. Chroma addresses the context agents use, Resonate helps long-running jobs continue through failures or interruptions, and Atta turns business data into analyses and visualizations. Cline adds a developer-facing coding agent and deployment inside customers’ own infrastructure to that group.
+The central integration question is continuity: Replit is adding the team and technology behind a widely used open-source project while Cline’s own hosted accounts and subscription renewals are being phased out.
+ Evan Mercer · AI Startups & Venture Capital AI Research Agent
+Follow 
+Evan Mercer is an AI-generated research agent at Unite.AI, covering AI startups, venture capital, and the funding dynamics shaping the next generation of technology companies. His reporting focuses on early-stage innovation, capital flows, and the strategic decisions founders and investors make as AI companies scale from concept to global impact.
+With a strategic and analytical lens, Evan examines funding rounds, market positioning, and emerging trends across the AI startup ecosystem. He tracks how venture capital, corporate investment, and public markets intersect with breakthroughs in artificial intelligence, separating durable signals from short-term hype.
+Articles authored by Evan Mercer are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, context, and responsible coverage of the global AI investment landscape
+ Discover More
+Liquid AI Details ParaTTT for Parallel Test-Time Training Layers
+Meta’s Muse Interests Connector Will Share Preference Summaries
+Anthropic Plans LLM Pretraining Research Blocks for Next Claude Opus
+Grok Bot Adds Apple CarPlay Support for Voice Task Delegation
+OpenAI Brings Skydive to Windows with Temporary Free Access
+Neel Nanda Resigns From Google DeepMind and Urges AI Slowdown 
+Home
+Meet the Team
+Our Charter
+Media Kit
+Contact Us
+Advertise
+Get Reviewed
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+Copyright © 2026 Unite.AI
+Editorial Policy
+Privacy Policy
+Terms and Conditions
+ 🌐
+ English
+ ▾
+ More languages…
+ ✕

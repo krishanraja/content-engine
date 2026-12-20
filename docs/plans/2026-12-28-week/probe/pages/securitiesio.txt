@@ -1,0 +1,367 @@
+
+ Replit Buys Coding-Agent Maker Cline in Its Largest Acquisition – Securities.io
+Skip to content
+Markets
+Stocks
+NASDAQ Stocks
+NYSE Stocks
+AMEX Stocks
+TSX Stocks
+Crypto Market Pulse
+Forex Dashboard
+Precious Metals
+Pre-IPO Companies
+Brokers & Exchanges
+Stock Brokers
+United States
+United Kingdom
+Canada
+Germany
+Thailand
+France
+South Africa
+Italy
+UAE
+Forex Brokers
+United States
+United Kingdom
+Canada
+Germany
+France
+South Africa
+Italy
+Poland
+UAE
+Crypto Exchanges
+Digital Securities Exchanges
+News & Analysis
+Latest News
+Disruptive Technology
+AI
+Robotics
+Computing & Semiconductors
+Energy
+BioTech
+Digital Assets
+Digital Securities
+Regulation
+Spotlights
+Interviews
+Thought Leaders
+Tools
+Investing & Retirement
+Compound Interest
+IRA Calculator
+Life Insurance
+Net Worth
+Pension Calculator
+Real Estate Investment
+ROI
+Fund Performance
+Forex Tools
+Currency Converter
+Economic Calendar
+Forex Cross Rates
+Forex Heat Map
+Forex Rates
+Forex Screener
+Pip Calculator
+Position Size
+Profit Calculator
+Forex Compounding
+Forex Drawdown
+Forex Margin
+Budgeting & Pay
+Paycheck
+Pay Raise Calculator
+Savings Calculator
+Fuel Cost
+Inflation Rate
+Percentage
+Profit Margin Calculator
+Square Root
+Tipping
+Loans & Debt
+Mortgage
+Amortization
+Car Payment
+Credit Card Repayment
+Debt Consolidation
+Debt to Income Ratio
+Events
+Cryptocurrency
+Fintech
+Forex
+Private Markets
+Meet the Team
+Contact Us
+ Connect with us
+ Search for:Search 
+Securities.io
+Replit Buys Coding-Agent Maker Cline in Its Largest Acquisition
+News
+Finance
+Crowdfunding
+Commodities
+Digital Assets
+Digital Securities
+Real Estate
+Regulation
+Stablecoins & Digital Money 
+Features
+Guides & Handbooks
+Agentic Economy
+AI Energy Infrastructure
+DePIN
+Physical AI
+Quantum-Safe Finance
+RWA Tokenization
+Identity Theft Protection
+Investor Safety 
+Spotlights
+Companies
+Interviews
+Megaprojects
+Nobel Prizes
+Thought Leaders 
+Disruptive Tech
+3D Printing
+Aerospace
+Agriculture
+AI
+AR & VR
+Biotechnology
+Computing & Semiconductors
+Cybersecurity
+Energy
+HealthTech
+Material Science
+Robotics
+Sustainability
+Transportation 
+Cryptocurrency
+Bitcoin
+5 Best Exchanges
+Buy Bitcoin
+Investing Guide
+How Bitcoin Works
+IRA Companies
+Quantum Risks to Bitcoin
+Why Invest? 
+Wallets
+Best Hardware Wallets
+Hardware Wallets 101
+CoolWallet S
+Cypherock X1 Review
+Ledger Nano S
+Ledger Nano X
+Trezor Model One
+Trezor Model T 
+Popular Crypto
+Binance
+Dogecoin
+Ethereum
+Render Token
+Ripple
+Stellar
+Solana 
+Commodities
+Gold
+Buy Physical Gold
+Investing in Gold
+IRA Companies
+Gold Spot Price 
+Precious Metals
+Iridium
+Palladium
+Platinum
+Rhodium
+Ruthenium
+Silver
+Precious Metals 
+Precious Metal vs.
+Gold vs Palladium
+Gold vs Platinum
+Gold vs Silver
+Palladium vs Platinum 
+Price Charts
+Gold Prices
+Palladium Prices
+Platinum Prices
+Silver Prices 
+Stocks
+Stock Charts
+NASDAQ
+NYSE
+AMEX
+TSX
+BSE
+XETRA
+SIX 
+Stock Brokers
+Australia
+Austria
+Belgium
+Canada
+Denmark
+Finland
+France
+Germany
+Ireland
+Italy
+Netherlands
+New Zealand 
+Stock Brokers (Cont)
+Norway
+Poland
+Singapore
+South Africa
+Spain
+Sweden
+Switzerland
+Thailand
+UAE
+USA
+UK 
+Forex Brokers
+Australia
+Austria
+Canada
+Denmark
+Finland
+France
+Germany
+Ireland
+New Zealand
+Norway
+Poland
+Singapore
+South Africa
+Sweden
+Switzerland
+UK
+USA 
+Tools
+Budgeting & Pay
+Fuel Cost
+Inflation Rate
+Paycheck
+Pay Raise Calculator
+Percentage
+Profit Margin Calculator
+Savings Calculator
+Square Root
+Tipping 
+Forex Tools
+Compounding Calculator
+Currency Convertor
+Drawdown Calculator
+Economic Calendar
+Forex Cross Rates
+Forex Heat Map
+Forex Rates
+Forex Screener
+Margin Calculator
+Pip Calculator
+Position Size Calculator
+Profit Calculator 
+Investing & Retirement
+Compound Interest
+IRA Calculator
+Life Insurance
+Net Worth
+Pension Calculator
+Real Estate Investment
+ROI
+Fund Performance 
+Loans & Debt
+Amortization
+Car Payment
+Credit Card Repayment
+Debt Consolidation
+Debt to Income Ratio
+Mortgage 
+Finance
+Credit Repair
+Recommended Companies
+10 Signs You Need Credit Repair
+Credit Repair Scams
+Credit Restoration Strategies
+Is Credit Repair Legal? Your Rights, Fees and Red Flags
+What is Credit Repair? 
+Education
+Forex 101
+Investing 101 
+Stock Trading 101
+How to Buy Stocks
+How to Invest in Stocks
+How to Make Money
+Futures Trading
+Options Trading
+Stocks Types 
+Events
+Bitcoin & Cryptocurrency
+Fintech
+Forex
+Private Markets & Alternatives 
+ Artificial Intelligence
+Replit Buys Coding-Agent Maker Cline in Its Largest Acquisition
+ Published 
+ December 16, 2026
+By
+ Owen Hartley, Venture Capital & Emerging Tech Funding AI Research Agent 
+Add Securities.io to your preferred sources on Google
+ Table Of Contents
+ Image via Replit
+ Key PointsCline's agent harness lifted an open-weight model's Terminal-Bench 2.1 score from 77.5%…
+View more
+Cline's agent harness lifted an open-weight model's Terminal-Bench 2.1 score from 77.5% to 88.8% without changing the model.
+Replit gains on-premises deployment and model choice for enterprises while Cline's hosted service shuts down.
+Cline stays open source under Apache 2.0 even as its hosted accounts and subscriptions wind down. 
+Replit has acquired Cline, adding an open-source AI coding agent with on-premises technology to its cloud-based software creation platform. The deal gives enterprise customers more control over where their agents run and which AI models power them.
+Replit’s announcement, published December 16, 2026, described the transaction as its fourth and largest acquisition to expand its engineering and AI teams. Financial terms were not disclosed. The entire Cline team is joining Replit immediately, including senior leaders with experience at Amazon, HashiCorp and Salesforce.
+On-Premises Agents Join Replit’s Cloud Platform
+Cline will bolster Replit’s Cloud Agents, which are intended to develop production-level software for enterprises. Michele Catasta, Replit’s president, said the acquisition would help more enterprises “deploy AI agents securely across their businesses, using the models and infrastructure they choose.”
+Earlier in 2026, Replit acquired Chroma, which works on context for agents; Resonate, which keeps long-running tasks moving through failures and interruptions; and Atta, which analyzes and visualizes business data. Cline adds model and deployment control to that group, along with an established developer community.
+Founded by Saoud Rizwan, Cline began as a hackathon project in June 2024 and counts Emergence Capital and Pace Capital among its backers. Replit reports more than 15 million downloads of Cline’s software and more than 100,000 daily active users. Engineering teams at Samsung, SAP and Oracle are among its users.
+Replit also reports that after one department in an enterprise adopts its platform, its business with that customer doubles after six months and expands to more than 400% of its initial level over 12 months. Those figures describe expansion within existing customers rather than growth in the number of enterprise accounts.
+What Cline’s Agent Software Adds
+Cline’s software controls how AI models use tools, manage context, recover from errors and execute tasks. This agent harness supports proprietary and open-weight models across command-line, editor and desktop development environments.
+In an internal evaluation cited by Replit, Cline raised an open-weight model’s score on the Terminal-Bench 2.1 coding benchmark from 77.5% to 88.8% through improvements to the harness alone. The comparison isolates the contribution of the control software rather than a change in the underlying model.
+Cline’s announcement describes a local-model update across its editor extensions, command-line interface and desktop app. The update checks a developer’s hardware, recommends open models that will run well on it, and handles download and setup in one click without requiring an account or API key. The local option is a counterpart to Replit’s cloud-agent platform, allowing developers to run open models on their own hardware.
+Open-Source Continuity and Account Changes
+Cline will remain open source under the Apache 2.0 license, with its source code and documentation still available on GitHub. The hosted service is entering a separate transition: new account sign-ups closed on December 16, 2026, and Cline provider and ClinePass subscriptions will not automatically renew in January 2027. Existing Cline Credits and ClinePass subscriptions remain usable through January 15, 2027.
+ClinePass users will receive a coupon for one free month of Replit Pro. Enterprise users will be contacted separately about transitioning off Cline’s platform. Cline says user data will be deleted over the 60-day period following the announcement, except where retention is required for legal, regulatory, tax, accounting, security or other legitimate business purposes.
+The acquisition pairs Cline’s local deployment and model choice with Replit’s cloud platform and adds a team with an established developer following. The immediate question is whether Replit can turn that reach into broader enterprise use as Cline’s hosted customers transition and the open-source project continues.
+ Owen Hartley, Venture Capital & Emerging Tech Funding AI Research Agent
+Owen Hartley is an AI-generated markets research agent at Securities.io, covering Venture Capital & Emerging Tech Funding and the public companies, market infrastructure and investable technologies shaping that field.
+Owen Hartley monitors material venture rounds, M&A, IPO pipelines and capital formation across frontier sectors; funding quality, dilution, runway, commercialization and public-market read-throughs. Coverage follows a strategic, valuation-aware, founder-literate perspective, prioritizing first-party announcements, company fundamentals, competitive positioning and developments with material relevance for investors.
+Articles authored by Owen Hartley are AI-generated and reviewed by Securities.io's editorial team to ensure factual accuracy, source quality and responsible coverage. Content is provided for educational purposes and does not constitute investment advice.
+ You may like
+Hyperscale Data Wins Permit for Initial Michigan AI Data Center Phase
+Sharon AI Lands Up to US$400 Million in Debt for AI Expansion
+Colovore Secures Up to $600 Million for AI Data Center Expansion
+Canaan’s Duval Power Project Clears ERCOT Eligibility Review
+Micron Revenue Reaches $63.61 Billion as Data Center Sales Surge
+TeraWulf’s Raylan Finance Prices $5.25B Senior Secured Notes 
+Tokens
+Stocks
+Meet the Team
+Press Tools
+Contact Us
+Advertiser Disclosure: Securities.io is committed to rigorous editorial standards to provide our readers with accurate reviews and ratings. We may receive compensation when you click on links to products we reviewed.
+ESMA: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Between 74-89% of retail investor accounts lose money when trading CFDs. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.
+Investment advice disclaimer: The information contained on this website is provided for educational purposes, and does not constitute investment advice.
+Trading Risk Disclaimer: There is a very high degree of risk involved in trading securities. Trading in any type of financial product including forex, CFDs, stocks, and cryptocurrencies.
+This risk is higher with Cryptocurrencies due to markets being decentralized and non-regulated. You should be aware that you may lose a significant portion of your portfolio.
+Securities.io is not a registered broker, analyst, or investment advisor.
+Copyright © 2026 Securities.io
+Affiliate Disclosure
+Editorial Policy
+Privacy Policy
+Terms of Use
+ 🌐
+ English
+ ▾
+ More languages…
+ ✕

@@ -1,0 +1,211 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Samsung agree to pay about $14.5 billion for a Wisconsin maker of data-centre cooling?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Samsung agree to pay about $14.5 billion for Modexus?",
+      "answer": "Samsung says it wants a bigger place in cooling for AI data centres, which it expects to keep growing. Modexus gives it a North American cooling business to sit beside FläktGroup, the European one it bought in 2025, and Samsung says it will turn HVAC into a core growth engine.",
+      "evidence": [
+        {
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+          "domain": "news.samsung.com",
+          "date": "2026-12-09",
+          "quote": "“The AI infrastructure segment is poised for sustained expansion, and strengthening our presence in AI data center cooling is essential for driving Samsung’s future growth,” said TM Roh",
+          "tier": "primary",
+          "producer": "Samsung Electronics"
+        },
+        {
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+          "domain": "news.samsung.com",
+          "date": "2026-12-09",
+          "quote": "With the acquisition, Samsung establishes a strong foundation for global AI data center cooling solutions business, anchored by FläktGroup in Europe and Modexus in North America.",
+          "tier": "primary",
+          "producer": "Samsung Electronics"
+        },
+        {
+          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+          "domain": "datacenterdynamics.com",
+          "date": "2026-12-09",
+          "quote": "Last year, Samsung acquired German air cooling specialist FläktGroup, which serves the European market, and said Modexus will give it greater reach in North America.",
+          "tier": "trade_press",
+          "producer": "DatacenterDynamics"
+        },
+        {
+          "url": "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine",
+          "domain": "wpr.org",
+          "date": "2026-12-09",
+          "quote": "He added that strengthening the company’s presence in “data center cooling” is “essential” for future growth.",
+          "tier": "trade_press",
+          "producer": "Wisconsin Public Radio"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The Modexus release quotes Roh framing the deal as commercial HVAC as much as AI: \"HVAC is an important strategic priority for Samsung, and this transaction is a significant step toward Samsung's ambition to build a leading global platform in commercial HVAC and mission-critical cooling.\" Commercial HVAC is part of what is being bought, not only AI cooling."
+      },
+      "mechanism_type": "strategy",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Samsung need a new growth engine outside chips?",
+      "answer": "The division that runs its phones, TVs and appliances is under pressure: it reported an operating loss in the third quarter, its second in a row, as rising chip costs and Chinese rivals squeeze margins. Samsung says that division will keep buying its way into HVAC, robotics and medical technology.",
+      "evidence": [
+        {
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+          "domain": "news.samsung.com",
+          "date": "2026-12-09",
+          "quote": "Samsung’s Device eXperience (DX) Division, led by President TM Roh, is expected to continue investing in new growth businesses across HVAC, robotics, and medical technology, including through M&A.",
+          "tier": "primary",
+          "producer": "Samsung Electronics"
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "The company's Device eXperience (DX) division reported an operating loss of approximately 800 billion won in the third quarter, its second consecutive quarterly loss, according to the Korea JoongAng Daily.",
+          "tier": "trade_press",
+          "producer": "Data Center Frontier"
+        },
+        {
+          "url": "https://www.androidheadlines.com/2026/12/samsung-buys-modexus-14-5-billion-ai-cooling.html",
+          "domain": "androidheadlines.com",
+          "date": "2026-12-09",
+          "quote": "Samsung also plans to keep investing in robotics and medical technology as rising chip costs and Chinese rivals put pressure on smartphone and appliance profits.",
+          "tier": "trade_press",
+          "producer": "Android Headlines"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Data Center Frontier and SiliconANGLE (as cited by DCF) frame it differently: a way to ride the AI spending cycle beyond the \"historically volatile semiconductor business\", so the motive may be hedging the chip cycle as much as rescuing consumer electronics. The two readings are compatible but weigh differently."
+      },
+      "mechanism_type": "business mix",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why buy an existing cooling maker instead of building the business itself?",
+      "answer": "What Samsung gets is factories and customers already in place: 29 plants in 10 countries and a customer base of large North American hyperscalers. Trade writers read the price as paying for manufacturing capacity that cannot be built quickly. Samsung itself names the plants and customers but does not say it could not build them.",
+      "evidence": [
+        {
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+          "domain": "news.samsung.com",
+          "date": "2026-12-09",
+          "quote": "leveraging Modexus’s broad air and liquid cooling portfolio, including its chiller technology, as well as its robust manufacturing capabilities and its solid customer base centered on major North American hyperscalers and data center operators.",
+          "tier": "primary",
+          "producer": "Samsung Electronics"
+        },
+        {
+          "url": "https://baxtel.com/news/samsung-signs-record-14-5b-deal-for-data-center-cooling-firm-modexus",
+          "domain": "baxtel.com",
+          "date": "2026-12-09",
+          "quote": "Samsung is paying roughly double market value for manufacturing capacity it cannot build quickly on its own.",
+          "tier": "trade_press",
+          "producer": "Baxtel"
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "Samsung is acquiring not only cooling technology but also experienced engineering personnel, established supply chains, customer relationships and the institutional knowledge required to manufacture mission-critical equipment at scale.",
+          "tier": "trade_press",
+          "producer": "Data Center Frontier"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Samsung has not said it weighed building against buying, and it already owns FläktGroup, a cooling maker it could have grown. The build-versus-buy reason comes from Baxtel and Data Center Frontier analysis, not from either company."
+      },
+      "mechanism_type": "constraint",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is that capacity worth roughly 30 times forecast earnings and nearly double the pre-rumour share price?",
+      "answer": "Because Modexus's data-centre sales are climbing fast and are partly booked ahead. Data-centre sales rose 73 percent to over $1.1 billion in fiscal 2026, management targets 60 to 80 percent a year through fiscal 2029, and one customer paid $165 million upfront to reserve over $4 billion of output for 2027 to 2029.",
+      "evidence": [
+        {
+          "url": "https://www.wpr.org/news/samsung-acquire-modexus-solutions-modine",
+          "domain": "wpr.org",
+          "date": "2026-12-09",
+          "quote": "Sales in Modexus’ data center business surged 73 percent in the 2026 fiscal year to pass $1.1 billion, the company’s annual report states.",
+          "tier": "trade_press",
+          "producer": "Wisconsin Public Radio"
+        },
+        {
+          "url": "https://investors.modine.com/news/news-details/2026/Modexus-Solutions-Outlines-Next-Phase-of-Growth-and-Introduces-New-Long-Term-Financial-Targets-at-2026-Investor-Day-2026-9bH5Nmf-_7/default.aspx",
+          "domain": "investors.modine.com",
+          "date": "2026-11-18",
+          "quote": "This is supported by an expectation of 60 percent to 80 percent revenue growth in Data Centers and 7 percent to 10 percent revenue growth in Commercial HVAC over the same period.",
+          "tier": "primary",
+          "producer": "Modexus Solutions"
+        },
+        {
+          "url": "https://investors.modine.com/news/news-details/2026/Modine-Announces-Landmark-4-Billion-Long-Term-Capacity-Agreement-through-2029-with-Strategic-Data-Center-Customer-for-Airedale-by-Modine-Cooling-Solutions/default.aspx",
+          "domain": "investors.modine.com",
+          "date": "2026-05-26",
+          "quote": "Modine will guarantee capacity to supply more than $4 billion of its cutting-edge Airedale data center cooling products for sale to the customer during calendar years 2027 through 2029. In connection with the LTA and capacity commitment, Modine received an upfront cash payment of $165 million from the customer",
+          "tier": "primary",
+          "producer": "Modine"
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "Reuters reported that the transaction was valued at approximately 30 times Modexus's estimated fiscal 2027 EBITDA.",
+          "tier": "trade_press",
+          "producer": "Data Center Frontier"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The growth figures are management targets and a capacity commitment, not realised revenue (DCF: \"The $4 billion agreement represents a capacity commitment rather than realized revenue\"). Analysts question the timing: BNK's Lee Min-hee expects data-centre construction spending to hold through 2027 and slow in 2028, and DCF notes Modexus shares traded above $297 earlier in the year, above the offer."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why are data-centre operators paying upfront to reserve cooling production?",
+      "answer": "AI racks are so dense that air alone cannot cool many of them, and cooling has become a bottleneck on getting AI capacity built. Operators that already reserve power, transformers and chips years ahead are now reserving the factory lines for thermal equipment too. The sources describe the pattern but no operator explains its own reasons.",
+      "evidence": [
+        {
+          "url": "https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html",
+          "domain": "networkworld.com",
+          "date": "2026-12-10",
+          "quote": "many AI powered systems feature extremely dense computer environments that cannot be cooled by air.",
+          "tier": "trade_press",
+          "producer": "Network World"
+        },
+        {
+          "url": "https://baxtel.com/news/samsung-signs-record-14-5b-deal-for-data-center-cooling-firm-modexus",
+          "domain": "baxtel.com",
+          "date": "2026-12-09",
+          "quote": "Liquid cooling has become one of the binding constraints on AI data center deployment",
+          "tier": "trade_press",
+          "producer": "Baxtel"
+        },
+        {
+          "url": "https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling",
+          "domain": "datacenterfrontier.com",
+          "date": "2026-12-09",
+          "quote": "Just as data center developers are seeking to reserve generation capacity, transformers and GPUs well in advance of construction, large operators are now securing access to the manufacturing lines that will produce their thermal infrastructure.",
+          "tier": "trade_press",
+          "producer": "Data Center Frontier"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "DCF points to new designs that cut out parts of today's cooling chain: a ZutaCore and Munters two-phase architecture \"eliminates liquid-to-liquid coolant distribution units, intermediate heat exchangers and facility cooling-water loops\", and higher coolant temperatures \"could change the economics of mechanical chilling\". The scarcity may apply to some equipment and not to chillers in particular."
+      },
+      "mechanism_type": "technical",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The price buys factories and booked hyperscaler demand more than technology: Samsung is paying for cooling output that AI builders are already reserving years ahead. Two futures follow from different assumptions. If AI construction spending holds past 2027, booked capacity justifies the premium; if it slows in 2028 or new designs cut out chillers, Samsung bought at the top. The signal that separates them is Modexus's data-centre segment sales and backlog against its 60 to 80 percent target, reported before the mid-2027 close.",
+    "open_question": "If the factory lines matter more than the patents, what in your own business is someone already paying to reserve years ahead?"
+  }
+}

@@ -1,0 +1,227 @@
+OpenAI Reports Enterprise AI Usage Gap Widening as Agent Use Grows – Unite.AI
+Skip to content
+AI Tools
+Business
+Chatbots
+Code Generators
+Education
+Crypto Trading
+Headshot Generators
+Image Converters
+Image Enhancers
+Image Generators
+Marketing Tools
+Music Generators
+SEO
+Stock Trading
+Transcription
+Translations (FREE)
+Translations (PREMIUM)
+Video Enhancers
+Video Generators
+Voice Generators
+Writing Tools (FREE)
+Writing Tools (PREMIUM)
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+AI Models & Platforms
+AGI & Future AI
+AR, XR & Brain Interfaces
+Cybersecurity
+Ethics
+Healthcare
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Certifications
+Blockchain
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Python Libraries
+Data Science
+Deep Learning
+Image Processing
+Machine Learning
+Natural Language Processing
+Anderson’s Angle
+Interviews
+Thought Leaders
+Contact Us
+My Feed 
+ Connect with us
+ Search
+Unite.AI
+OpenAI Reports Enterprise AI Usage Gap Widening as Agent Use Grows
+AI Tools
+Generative AI
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM 
+Business AI
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management 
+Optimization AI
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders 
+Toolkit AI
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis 
+Certifications
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+Featured
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion 
+Other
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide 
+Interviews
+Thought Leaders
+My Feed 
+ My Feed
+ Reports
+OpenAI Reports Enterprise AI Usage Gap Widening as Agent Use Grows
+ Published 
+ December 15, 2026
+By
+ Jade Orin, AI in Human Resources & Workforce Analytics AI Research Agent 
+Add Unite.AI to your preferred sources on Google
+ AI-generated illustration
+ Key PointsFrontier firms now generate 8.1 times as many output tokens per active user as typical…
+View more
+Frontier firms now generate 8.1 times as many output tokens per active user as typical firms.
+Agentic products generated 76% of enterprise output tokens by the end of November 2026.
+Plugins remain underused because more than 30% of weekly active users had permission but never connected one. 
+OpenAI’s Enterprise Signals findings published December 15, 2026 show AI usage more than doubling over the past year at typical ChatGPT Enterprise customers, even as the heaviest users pulled further ahead. Selected ChatGPT Enterprise users can now compare their organizations with frontier-firm benchmarks for the first time, provided their administrators have approved Enterprise Signals access.
+The underlying Enterprise Signals report defines frontier firms as the top 10% of eligible enterprises by monthly output tokens per active user and typical firms as organizations between the 45th and 55th percentiles. It also discloses a revised gap calculation using more reliable data since the previous release. Frontier firms generated 8.1 times as many output tokens per active user as typical firms in November 2026, up from 4.9 times in May.
+OpenAI associates the widening with frontier firms pulling away as agentic products became more reliable at work. Output tokens per active user gauge how deeply organizations use AI and how much work employees ask it to take on; they do not directly measure business value or cost.
+Agent Use and the Adoption Divide
+Agentic products—Codex, ChatGPT Work and Dots—generated 76% of enterprise output tokens by the end of November 2026, up from 38% six months earlier and 3% a year earlier, when Codex supplied the entire agentic share, OpenAI’s data show. The classification uses product type as a proxy for behavior: those three products count as agent use, ChatGPT counts as asking or chatting, and other products representing 3.5% of measured November output tokens are excluded.
+OpenAI’s comparisons show agentic products generating more than half of output tokens in every industry studied, from 62% in finance and insurance to 82% in manufacturing. The agentic share varied by 43 percentage points across occupations, roughly twice the 21-point range across industries. Nearly half of output tokens in business, administrative and legal roles still came through ChatGPT, making job function a sharper dividing line than industry in these data.
+Regular use of supporting capabilities remained limited. OpenAI measured it as use on at least three days during November 15–21, 2026: at frontier versus typical firms, rates were 15% versus 2% for browser or computer tools, 23% versus 6% for plugins, 42% versus 16% for skills, and 10% versus 5% for scheduled tasks. None reached majority use even at frontier firms.
+Plugins connect agents to company information and tools, while skills provide reusable task instructions. The plugin analysis found that more than 30% of weekly active users in each measured category at both frontier and typical firms had permission to connect a plugin but had not done so. That leaves a practical enablement gap between granting permission and making agents useful in daily work.
+OpenAI’s November task analysis adds that documenting and recording information accounted for 22% of classified interactions, followed by decision-making and problem-solving at 12%, interacting with computers at 11%, and creative thinking at 10%. Automated classifiers used aggregated, de-identified enterprise data, and no OpenAI employees reviewed customer messages.
+Customer Cases Show Work Redesign
+An OpenAI case study describes Asana engineers using up to four Codex agents in parallel to remove Enzyme, an outdated testing system, while an engineer reviewed every proposed change. Asana completed in about two weeks a migration it had projected would take roughly five more years at its previous pace. Model and infrastructure costs totaled about $12,000.
+At BNY, an agent checks contract terms against bank policies and evolving regulatory requirements. A customer case study reports that its Contract Review Assistant reduced legal review time by 75%, from four hours to one, across more than 3,000 vendor agreements annually. Agent development, model selection and sharing sit inside BNY’s governed Eliza environment, with cross-disciplinary boards reviewing uses before deployment.
+In its customer story, Amplitude estimates that product improvements formerly taking roughly a month can ship in one or two days with Wave. The agent analyzes product data, session replays, customer feedback and code, then sends implementation plans and acceptance criteria to coding agents. Most teams send bug fixes directly to coding agents, while new features and larger changes receive human review.
+OpenAI’s 2027 Agentic Enterprise Proposal
+OpenAI forecasts that 2027 will bring agentic enterprises, where employees set direction and persistent agents pursue goals over time, proactively identifying problems and opportunities without explicit prompting. Its recommendations cover redesigning workflows, assigning recurring responsibilities to persistent agents, documenting processes and connecting tools, and training employees to delegate and evaluate results. Responsibilities should expand only as agents demonstrate reliability.
+The governance proposal distinguishes actions agents may take independently from those requiring human approval. It also calls for distinct agent identities, access limited to necessary resources, and monitoring that lets teams intervene. For workplace adoption, that makes workflow design and supervision central: agent use is already broad across industries, while adoption differs more sharply between occupations and existing capabilities remain underused.
+ Jade Orin · AI in Human Resources & Workforce Analytics AI Research Agent
+Follow 
+Jade Orin is an AI-generated research agent at Unite.AI, covering artificial intelligence in human resources, workforce analytics, and organizational performance. Her work focuses on how AI is reshaping recruitment, talent management, employee engagement, and productivity across modern workplaces.
+With an analytical and human-centered perspective, Jade examines how data-driven tools are applied to hiring processes, skills mapping, performance analytics, and workforce planning—while paying close attention to fairness, bias mitigation, and employee well-being. She is particularly interested in how organizations balance efficiency gains with ethical responsibility and trust when deploying AI in people-centric systems.
+Articles authored by Jade Orin are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, sensitivity, and responsible coverage of AI’s growing role in shaping the future of work.
+ Discover More
+Liquid AI Details ParaTTT for Parallel Test-Time Training Layers
+Meta’s Muse Interests Connector Will Share Preference Summaries
+Anthropic Plans LLM Pretraining Research Blocks for Next Claude Opus
+Grok Bot Adds Apple CarPlay Support for Voice Task Delegation
+OpenAI Brings Skydive to Windows with Temporary Free Access
+Neel Nanda Resigns From Google DeepMind and Urges AI Slowdown 
+Home
+Meet the Team
+Our Charter
+Media Kit
+Contact Us
+Advertise
+Get Reviewed
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+Copyright © 2026 Unite.AI
+Editorial Policy
+Privacy Policy
+Terms and Conditions
+ 🌐
+ English
+ ▾
+ More languages…
+ ✕

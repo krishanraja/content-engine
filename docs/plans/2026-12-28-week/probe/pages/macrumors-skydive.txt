@@ -1,0 +1,441 @@
+OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT - MacRumors
+Skip to Content
+Got a tip for us?
+Let us know
+a.
+Send us an email
+b.
+Anonymous form
+close
+Open Menu
+Front Page
+Roundups
+Show Roundups
+Guides
+How Tos
+Deals
+Buyer's Guide
+Forums
+Forums
+Show Forums menu
+Login
+Register
+New Posts
+Visit Forums
+Visit Forums
+New Posts
+Login
+Register
+Visit Forums
+Alerts
+Direct messages
+Watched
+New Posts
+Visit Forums
+Open Sidebar
+Apple HomeView
+iPhone Duo
+iPhone 18 Pro
+Mac mini
+Mac Studio
+iOS 27
+iPadOS 27
+macOS Golden Gate
+MacBook Neo
+iPhone 17e
+AirTag
+iPhone 18
+iOS 26
+iPhone 17
+macOS Tahoe
+Apple Black Friday
+MacBook Pro
+iPadOS 26
+iMac
+HomePod
+Apple TV
+iPad Pro
+iPhone Air
+Apple Vision Pro
+iPhone 16
+AirPods 5
+Apple Watch Ultra 4
+HomePod mini 2
+MacBook Air
+iPad
+AirPods Max 2
+AirPods Pro 3
+Apple Deals
+Apple Watch 12
+Apple Watch SE 3
+Studio Display
+iPad Air
+iPad mini
+watchOS 27
+CarPlay
+Apple Pay
+watchOS 26
+All
+>
+Front Page
+Roundups
+Guides
+How Tos
+Deals
+Buyer's Guide
+Upcoming Products
+Forums
+Archives
+Tips / Contact Us
+OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT
+Monday December 14, 2026 4:29 pm PST
+by
+Juli Clover
+OpenAI today launched Skydive, a new mode in the ChatGPT Mac app that uses your computer as quickly as you can. While you talk or type to ChatGPT, it can view a live video feed of your screen so it can navigate apps and files, type, and complete tasks as you speak. OpenAI says Skydive "lets you work at the pace of your ideas."
+Meet Skydive in ChatGPT
+OpenAI
+Watch on
+YouTube
+According to OpenAI, Skydive is 17 times faster on Default speed and up to 26 times faster on the Fastest speed compared to existing computer use. The company suggests it could help people who struggle with typing or using a mouse.
+To start working with Skydive, just tell it what to do. You can type or use your voice for quick, natural collaboration. Skydive can keep up with your pace, and will often start working on the first step of a task while you're still describing the full request. You can also switch between text and voice during the same session, so you never have to commit to one way of working.
+Skydive works on your behalf, and you can watch what it's doing and give feedback as it goes. Moving a mouse overrides it, and you can stop it with an on-screen button or by pressing Escape twice. Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.
+Skydive doesn't save screen images, video, or audio, and OpenAI doesn't plan to train its AI using that data. OpenAI may still keep a transcript of what was said or typed, a record of actions, and a text summary of the screen if safety checks flag a concern.
+Skydive is available to Pro users outside the UK, European Economic Area, and Switzerland, and all Business Premium users worldwide. It is not available to Free, Go, or Plus users.
+Mac users can get access to Skydive by updating the ChatGPT app to the latest version and clicking on the new Skydive icon in the bottom-left corner. Skydive pulls from existing ChatGPT and Codex usage limits when taking an action or when listening.
+OpenAI estimates that the full usage allowance covers about five hours a week on the Pro 100 plan, 10 on Pro 200, and 25 on Pro 500 at the default speed.
+Skydive comes after OpenAI acquired Mac AI app Sky, which was developed by Ari Weinstein and Conrad Kramer. Weinstein and Kramer are known for creating Workflow, which was acquired by Apple in 2017 and later turned into Shortcuts.
+Tags:
+ChatGPT
+,
+OpenAI
+[
+105 comments
+]
+Google favorites
+See more MacRumors in Search
+Weekly newsletter
+Top stories in your inbox
+Popular Stories
+OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship
+Friday December 11, 2026 12:57 pm PST by
+Juli Clover
+OpenAI today announced a new flagship model for ChatGPT and Codex, GPT–6.3 Astra. The company says GPT–6.3 Astra communicates more clearly and better understands context. It outperforms models like Claude Fable 5.2 and Gemini 4 Neon on most benchmarks measuring coding and professional work, while also offering the lowest cost per task at medium effort.
+The model can perceive sound and...
+Read Full Article
+•
+136 comments
+ChatGPT Dots Can Now Have Their Own Email Addresses
+Tuesday December 8, 2026 3:36 pm PST by
+Juli Clover
+OpenAI today said that its "Dots" AI agents can have their own email addresses, with users able to email them tasks, forward messages, and add Dots to email threads. Dots are OpenAI's answer to Meta's Muse and can proactively complete tasks on their own cloud computer.
+Users can ask a Dot to set up an email address or add one through the Dot's profile on the web or in the desktop app. Dots...
+Read Full Article
+•
+41 comments
+Four States Sue OpenAI, Anthropic and More Over 'Catastrophic' AI Risks
+Wednesday December 16, 2026 2:01 pm PST by
+Juli Clover
+Attorneys general in Rhode Island, New Mexico, Kentucky, and New Hampshire today sued Anthropic, OpenAI, Meta, Google, and other AI companies over frontier AI models. Apple is not named in the lawsuit.
+The states want to stop the training and release of high-risk AI models until companies can show that they're "reasonably safe." They're also asking for independent oversight requirements,...
+Read Full Article
+•
+101 comments
+Top Rated Comments
+N
+Nick_Australia
+5 days ago at 04:43 pm
+Of course there will be skeptics on this forum, but this is absolutely incredible and will surely be revolutionary in how we engage with our computers. I suspect this will be the norm in maximum, five years time.
+Score:
+24 Votes (
+Like
+|
+Disagree
+)
+S
+STOCK411
+5 days ago at 04:30 pm
+Now I can yell at my computer in public without looking like an idiot!
+/s
+I SAID OPEN THE POD BAY DOORS HAL!
+Score:
+21 Votes (
+Like
+|
+Disagree
+)
+M
+macvicta
+5 days ago at 04:39 pm
+I don’t even like talking to other people.  You think I want to talk to my computer?
+Score:
+19 Votes (
+Like
+|
+Disagree
+)
+turbineseaplane
+5 days ago at 04:36 pm
+Is this like jumping out of a plane but with no parachute?
+Score:
+19 Votes (
+Like
+|
+Disagree
+)
+Astuces iOS
+5 days ago at 04:36 pm
+Siri AI is crying right now
+Score:
+18 Votes (
+Like
+|
+Disagree
+)
+H
+Haiku_Oezu
+5 days ago at 04:52 pm
+Some of the things shown in the trailer are legitimately interesting but I belly laughed when he went “can you click on the link"
+Like, dog, that takes a millisecond
+I also don’t think it will be as fast as shown in the video, even a round trip to OpenAI’s datacenter would take longer than some of the actions shown here, let alone the amount of time required for inference
+It might be worth it for certain tasks but I don’t think it will be practical for literally doing everything on your computer
+Also I might be crazy but I kinda enjoy using my computer, it kinda feels like the AI overlords want to create a world where only agents get to use computers and I don’t understand what the point of that even is.
+Score:
+14 Votes (
+Like
+|
+Disagree
+)
+Read All Comments
+Next Article
+Apple Intelligence Finally Launches in China With iOS 27.3
+Videos
+Apple 2026 Year-in-Review | Episode 233
+Watch on
+YouTube
+Apple 2026 Year-in-Review | Episode 233
+AirPods Max 3 Rumors: Lighter Design, New Case and H3 Chip?
+iPhone Duo vs iPhone 18 Pro + iPad mini: Which Setup Wins?
+iOS 27.3 Out Now: Smarter Siri, Redesigned Health App and More
+Looking Back on 5 Years of The MacRumors Show | Episode 222
+See more videos
+Guides
+iOS 27 Features
+Our comprehensive guide highlighting every major new addition in iOS 27, plus how-tos that walk you through using the new features.
+50 macOS Golden Gate Features
+New features and lesser-known changes to check out if you're upgrading.
+iOS 27.3 Features
+Vertical tabs and Adaptive Dark Mode for Safari, Siri AI enhancements, face unlock for iPhone Duo, revamped Health app, and more.
+Just Got an iPhone Duo? Try These Features First
+Apple's iPhone Duo is in customers' hands, and our dedicated how-to series explains the new features worth trying first.
+•
+iPhone 18 Pro vs iPhone 16 Pro
+•
+iPhone 18 Pro: The New Features You Should Try First
+•
+iPhone Mirroring Not Working?
+•
+Apple Watch Series 12 vs Ultra 4
+•
+Apple Intelligence Guide
+•
+21 Time-Saving iPhone Tips
+•
+14 macOS Tips to Make Your Life Easier
+•
+One AirPod Not Working?
+See more guides
+Upcoming
+iPhone 18
+Early 2027
+Apple's cheapest flagship model could get an A20 chip, more RAM, and display improvements.
+iPhone 18e
+Early 2027
+A20 chip, 9GB RAM, and perhaps some display-related upgrades including a Dynamic Island.
+iPad 12
+Early 2027
+A19 chip, 8GB RAM for Apple Intelligence, N1 networking chip, and C1X modem for cellular models expected.
+MacBook Neo
+Early 2027
+A19 Pro chip, 12GB RAM, and maybe some new color options.
+•
+MacBook Air
+•
+iPhone Air 2
+•
+iPad Air
+•
+iPad Pro
+•
+Apple Smart Glasses
+•
+20th-Anniversary iPhone
+•
+iPhone Duo 2
+See full product calendar
+Other Stories
+iPhone Users Who Pay for iCloud Storage Receive Up to Four New Perks
+4 days ago by Joe Rossignol
+Apple Shares iOS 27.3 Release Notes With List of All New Features
+5 days ago by Joe Rossignol
+November 20 Marked the End of an Era at Apple
+1 week ago by Joe Rossignol
+Apple Releases Final New Products of 2026
+1 week ago by Joe Rossignol
+How to Put Your iPhone Duo in Recovery Mode
+1 week ago by Tim Hardwick
+MacRumors attracts a broad audience of both consumers and professionals interested in the latest technologies and products. We also boast an active community focused on purchasing decisions and technical aspects of the iPhone, iPad, Mac, and other Apple platforms.
+About MacRumors.com
+Advertise on MacRumors
+Our Staff
+Arnold Kim
+Editorial Director
+Email
+•
+X.com
+Eric Slivka
+Editor in Chief
+Email
+•
+X.com
+Juli Clover
+Managing Editor
+Email
+•
+X.com
+Joe Rossignol
+Senior Reporter
+Email
+•
+X.com
+Mitchel Broussard
+Deals Editor
+Email
+•
+X.com
+Tim Hardwick
+Senior Editor
+Email
+•
+X.com
+Hartley Charlton
+Senior Editor
+Email
+•
+X.com
+Marianne Schultz
+Project Manager
+Email
+•
+X.com
+Dan Barbera
+Video Content Producer
+Email
+•
+X.com
+Ryan Barrieau
+Graphic Designer
+Email
+•
+X.com
+Steve Moser
+Contributing Writer
+Email
+•
+X.com
+Aaron Perris
+Contributor
+Email
+•
+X.com
+Related Links
+YouTube
+AirPods Max 3 Rumors: Lighter Design, New Case and H3 Chip?
+iPhone Duo vs iPhone 18 Pro + iPad mini: Which Setup Wins?
+iOS 27.3 Out Now: Smarter Siri, Redesigned Health App and More
+Apple's Robot HomeView: Everything We Know So Far
+iPhone Duo: After the Hype, Is It STILL Worth It?
+The MacRumors Show
+Apple 2026 Year-in-Review | Episode 233
+Looking Back on 5 Years of The MacRumors Show | Episode 222
+Apple's New (RED) Products and Siri AI Problems | Episode 221
+Everything Coming With iPhone 18, 18e, and iPhone Air 2 | Episode 220
+What’s Next for iPhone Duo? | Episode 219
+Copyright © 2000-2026 MacRumors.com, LLC.
+Privacy / DMCA contact / Affiliate and FTC Disclosure
+Accessibility Statement
+[
+Featured On/Off
+] [
+Full Articles On/Off
+] [
+Fluid
+|
+Fluid HD
+] [
+Auto
+|
+Light
+|
+Dark
+]
+Latest Stories
+Amazon's Final Pre-Holiday Sale Features Deals on Electronics, Accessories, and More
+8 hours ago
+Apple Store in Philadelphia Area Temporarily Closing Next Month
+9 hours ago
+Top Stories: iOS 27.3 Released, iOS 27.4 Beta, Apple Watch Redesigns, and More
+10 hours ago
+Meta to Use Muse AI Chats for Facebook and Instagram Ads
+22 hours ago
+Govee Security Flaws Exposed 37 Million Smart Home Devices
+23 hours ago
+ChatGPT Voice Gets Live Video With New GPT-Live-1.2 Model
+1 day ago
+Petlibro Luma Review: Three Kittens vs. an Automatic Litter Box With an AI Camera
+1 day ago
+Apple Ordered to Pay $2 in Legal Dispute
+1 day ago
+The MacRumors Show: 2026 Year-in-Review
+1 day ago
+10 New Things Your iPhone Can Do in iOS 27.3
+1 day ago
+Unwrap Apple's Best Holiday Deals: AirPods, iPad Air, and More Hit Record Lows
+1 day ago
+ChatGPT Dots Get Three New Features on iPhone, Mac, and Apple Watch
+1 day ago
+AirPods Max 2 Hits Black Friday Low: $399 Holiday Deal Returns
+1 day ago
+OLED iPad Mini Teardown Reveals Smaller Battery, Easier Repairs
+2 days ago
+Anthropic's Claude Gains Quick Write Dictation and Live Translation
+2 days ago
+iPhone 18e Could Get 6.3-Inch Display and Dynamic Island
+2 days ago
+Alleged iPhone 18 Dummy Ditches the Camera Bump
+2 days ago
+Apple Releases Safari Technology Preview 259 With Bug Fixes and Performance Improvements
+2 days ago
+AirPods Pro Hearing Aid Feature Launches in Mexico
+2 days ago
+iPhone 6s Plus and iPhone XS Max Now Obsolete
+2 days ago
+First iOS 27.4 and macOS Golden Gate 27.4 Public Betas Now Available
+2 days ago
+Apple Begins Testing iOS 27.3.1 Update for iPhones
+2 days ago
+Apple Sports App Updated With These New Features
+2 days ago
+The Six Most Notable Apple Products Discontinued in 2026
+2 days ago
+Apple Watch Series 12 Ceramic and Titanium Models Get Big Discounts Ahead of Christmas
+2 days ago
+Epic Games Claims Apple Withheld Hundreds of App Store Documents
+2 days ago
+Apple Expands Self Service Repair Program to India
+3 days ago
+Photoshop and Lightroom Now Let You Disable Generative AI
+3 days ago
+Four States Sue OpenAI, Anthropic and More Over 'Catastrophic' AI Risks
+3 days ago
+Apple Releases New Firmware for Beats Solo Buds
+3 days ago

@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "fri",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Claim-shape antibody library",
+      "mechanism": "Memory B cells store the shape of past pathogens, so a second infection is neutralised within days instead of weeks. The organisation catalogues the structural shapes of AI claims that previously failed: savings quoted per task with no volume, wins timed to a discount deadline, results from the vendor's showcase customer, and denominators that excluded failures. Procurement and strategy staff run every new pitch or internal proposal against this library, and each match triggers a specific pre-written question.",
+      "whyNonObvious": "Firms judge each AI claim fresh on its content, when the useful memory is the shape of the argument, which recurs across vendors and years.",
+      "firstStep": "Have three people spend one hour listing the 2026 AI claims that disappointed and noting the structural feature each one shared, then turn those features into a checklist of ten questions.",
+      "lens": "multi",
+      "score": 0.745
+    },
+    {
+      "rank": 2,
+      "title": "Exhaust-signal audit instead of dashboards",
+      "mechanism": "A city planner checks whether a new transit line works by watching electricity load, parking receipts, and footfall, not rider surveys. A firm has the same exhaust: overtime hours, ticket reopen counts, invoice correction rates, after-hours logins, and contractor spend. The leader chooses three exhaust signals that a real gain would have to move and that nobody in the AI program controls, then plots them across the deployment date. If the claimed gain is real, the exhaust bends. If it does not bend, the claim is describing activity rather than outcome.",
+      "whyNonObvious": "People measure AI with AI-adjacent metrics like usage and prompts, and only the city-scale view points you to the by-products that nobody has a reason to manipulate.",
+      "firstStep": "Ask finance for monthly overtime and contractor spend for the two teams with the loudest AI wins and overlay their go-live dates on a single chart.",
+      "lens": "multi",
+      "score": 0.676
+    },
+    {
+      "rank": 3,
+      "title": "Output presentation to rotating outsiders",
+      "mechanism": "Through MHC presentation, every cell continuously displays fragments of its internal proteins on its surface, so patrolling T cells can inspect what is happening inside without entering the cell. Each AI deployment is required to surface 20 randomly sampled real outputs every week, chosen by a script rather than the team, to two reviewers from an unrelated department who grade them on a three-point scale. Because the samples are random and the reviewers rotate, curated demos and true believers cannot screen out the bad cases.",
+      "whyNonObvious": "The usual oversight design is periodic deep audits by experts, while the immune system relies on constant, shallow, random sampling by inspectors who have no stake in the outcome.",
+      "firstStep": "Write a script that pulls 20 random outputs from one live AI workflow, and send them on Friday to two volunteers from another function with a simple good, fixable, or wrong form.",
+      "lens": "multi",
+      "score": 0.729
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "2115058034",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

@@ -1,0 +1,246 @@
+{
+ "tue/claudewidgets": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/lyria4": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/geminiagent": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/shopperagents": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/degreeagent": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "tue/tplwolfcrowd": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "exaggeration",
+    "incongruity"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {}
+ },
+ "tue/tplconfused": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {}
+ },
+ "tue/tplclosingeyes": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "incongruity",
+    "personification"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {}
+ },
+ "tue/tplcatsdancing": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "irony",
+    "incongruity"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {}
+ },
+ "thu/nanobanana3": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/runwayswap": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/claudeexplore": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/kling45": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": false,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {}
+ },
+ "thu/mepagents": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {}
+ },
+ "thu/tplcanthear": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/tplwatching": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "thu/tpldunesday": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {}
+ },
+ "sat/goodnews": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "sat/millions": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "sat/discoveries": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "sat/ownbuilders": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "sat/paidandscanned": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {}
+ },
+ "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "wed/a4c7f520-b176-413a-a67c-0bec85abe697": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {}
+ },
+ "wed/934d0053-627b-4d16-8a04-822d97e7df35": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/f9757300-165e-4318-8de2-9606d5bd620e": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ },
+ "fri/5e82027c-28b0-4e36-a07e-52a5912fe509": {
+  "fact": null,
+  "line": null,
+  "angles": {}
+ }
+}

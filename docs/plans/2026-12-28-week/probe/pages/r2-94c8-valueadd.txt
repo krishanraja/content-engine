@@ -1,0 +1,177 @@
+Goodfire raises $200M at $2.1B valuation, NEA leads
+
+VCValue Add VC
+First ClosePulseCompaniesInvestors
+Research
+Data & ToolsToolsPartner
+Value Add VC/Pulse/FUNDINGDEEP DIVE$200M at $2.1B (reported)
+Goodfire Raises $200M At A Reported $2.1B Valuation | NEA Leads
+
+Dec 16, 2026 Goodfire, the AI interpretability lab that audits OpenAI's models, raised a $200 million Series C led by NEA at a reported $2.1 billion valuation, up from $1.25 billion in February.
+TC
+
+By Trace Cohen · Value Add Pulse Funding Desk
+Founder & Editor-in-chief, Value Add VC
+Published 
+December 16, 2026 · 3 min read
+
+ShareXLinkedInEmailCopy link
+
+The VC Read
+Goodfire just raised at less than half of what OpenAI reportedly explored paying for it. Staying independent at $2.1 billion only works if it sells to more than one lab, so the diligence item is customer concentration: how much revenue comes from OpenAI's audit work versus Microsoft, Mayo Clinic and Arc Institute deployments. If the auditor depends on one model maker for most of its revenue, it is not independent of that customer.
+Trace Cohen · The VC Read
+The Rundown
+1
+Goodfire's reported $2.1B valuation is about 1.7x its $1.25B February mark, ten months after the Series B, by our arithmetic.
+2
+The price sits well below the more than $5 billion OpenAI reportedly explored paying to buy Goodfire this summer; per that report, Goodfire's leadership preferred to stay independent.
+3
+Goodfire is one of a handful of auditors OpenAI hired for its new safety procedures, alongside Apollo Research, METR and Transluce, which makes AI safety auditing a paid market.
+4
+NEA leading a Series C in interpretability came the same day as Greenoaks' $200M round in AI security startup Irregular, both at $1.5B-plus valuations.
+
+Analysis
+Goodfire, the AI interpretability startup that OpenAI hired as one of its model safety auditors, has raised a $200 million Series C led by NEA, TechCrunch reported on December 15, 2026. Investors valued Goodfire at $2.1 billion, per Semafor's report as cited by TechCrunch. New investors Battery Ventures, Sound Ventures and Zanbato joined the round, alongside returning investors including Juniper Ventures, B Capital, South Park Commons, Lightspeed Venture Partners, Menlo Ventures, DFJ Growth, Salesforce Ventures, Wing Venture Capital and Work-Bench, per Goodfire's own announcement.
+The new price is about 1.7 times the $1.25 billion valuation Goodfire set in its $150 million Series B in February, by our arithmetic.
+It is also well under the more than $5 billion OpenAI reportedly explored paying to acquire Goodfire over the summer, talks Pulse covered in November; per that report, Goodfire's leadership preferred to stay independent and sell to multiple AI developers.
+What does Goodfire do?
+Goodfire works on interpretability: reading a model's internal signals to understand, and then change, what drives its behavior. TechCrunch describes it as an AI safety startup founded in June 2024 that helps AI labs interpret model behavior. Co-founder and CEO Eric Ho told TechCrunch that "solving interpretability will let us monitor for undesired behavior by reading a model's internal signals." The San Francisco company calls its product a model design environment, per SiliconANGLE.
+In its Series B announcement, Goodfire said it had partnered with Arc Institute, Mayo Clinic and Microsoft to deploy its technology, and SiliconANGLE named healthcare AI startup Prima Mente as one of its first customers. In October, Goodfire launched monitors that check a model's internal activations while an agent works, which Pulse reported were available to customers of the model-hosting platform Baseten. In November, the company said it was one of a handful of auditors OpenAI hired for its new safety procedures, per TechCrunch.
+Goodfire funding history
+Goodfire has now raised at least $400 million across three disclosed rounds, by our tally of the rounds below. The jump from $1.25 billion to $2.1 billion took ten months.
+Value Add VC data
+
+Apr 2025, Series A -- $50 million, per the company's announcement as cited in our earlier coverage
+Feb 2026, Series B -- $150 million at $1.25 billion, led by B Capital (Goodfire; SiliconANGLE)
+Dec 2026, Series C -- $200 million at $2.1 billion (reported), led by NEA (TechCrunch)
+Valuation step-up: 1.68x from the Series B, our arithmetic.
+Who invested in Goodfire?
+NEA led the Series C, per TechCrunch; the firm's other bets are on our NEA investor page. B Capital led the February Series B, and SiliconANGLE reported that round drew money from Salesforce and former Google CEO Eric Schmidt. Battery Ventures, Sound Ventures and Zanbato are new names on the cap table this round. Goodfire's company record lives on our Goodfire hub.
+AI safety auditing market and competitors
+Goodfire's closest peers are the other outside reviewers on OpenAI's list: TechCrunch names Apollo Research, METR and Transluce as auditors OpenAI also works with. The nearest funding comparison on Pulse this week is Irregular, the AI security lab that raised $200 million at a $1.5 billion valuation led by Greenoaks on December 15. Two $200 million rounds in AI safety and security in the same week set a price range for companies that sell testing and oversight to frontier labs.
+The risk in the round
+The valuation is reported, not confirmed by Goodfire: TechCrunch attributes the $2.1 billion figure to Semafor, and TechCrunch's report gives no revenue or headcount figures. The business also depends on frontier labs choosing to pay outside auditors rather than build interpretability teams in house, and OpenAI's own reported interest in buying Goodfire shows that labs see the work as core. Staying independent after OpenAI reportedly explored a $5 billion-plus acquisition, and then raising at $2.1 billion, means Goodfire's investors are betting that the multi-customer model is worth more than that reported figure within a few years.
+By the Numbers
+$200MGoodfire Series C, Dec 2026
+$2.1BGoodfire valuation, Dec 2026 (reported)
+$1.25BGoodfire Series B valuation, Feb 2026
+$150MGoodfire Series B, Feb 2026
+June 2024Goodfire founded
+Sources
+1
+TechCrunchMediatechcrunch.com
+2
+goodfire.comMediagoodfire.com
+3
+SiliconANGLEMediasiliconangle.com
+4
+goodfire.comMediagoodfire.com
+5
+goodfire.comMediagoodfire.com
+Reported by TechCrunch · Analysis by Value Add Pulse.
+Updates
+Published 
+December 16, 2026.
+See an error? Our editorial standards explain how we correct the record.
+
+ShareXLinkedInEmailCopy link
+
+More on
+OpenAI
+Goodfire
+Mayo Clinic
+Microsoft
+Irregular
+New Enterprise Associates (NEA)
+B Capital
+Battery Ventures
+Sound Ventures
+South Park Commons
+Lightspeed Venture Partners
+AI Buildout Tracker →
+Big Tech AI Spending →
+More from the Pulse archive: Startup & VC Funding coverage → · All topics
+
+Related Pulse Coverage
+OpenAIOpenAI's $20B Round Still Unfilled At $11B | PitchBook Flags $45B Burn
+OpenAIIrregular Raises $200M At A $1.5B Valuation | Greenoaks Leads
+OpenAIOpenAI Enterprise Sales Missed Target By 42%, WSJ Says | Corporate Up 1%
+GoodfireOpenAI Weighed $5B+ For Goodfire | 4x Its $1.25B Valuation
+GoodfireGoodfire's AI Monitors Catch Rogue Agents For $185, Not $200K
+
+Ranked on: #1 Highest-Revenue Private Companies 2026 · #1 Most Valuable Private Companies 2026 · #1 Top AI Startups 2026
+
+Read Next← Back to Pulse
+FUNDING
+Oct 19, 2026$90M Seed
+Dream Labs Raises $90M Seed To Build AI Models For RobotsDream Labs raised a $90 million seed round led by B Capital and Kindred Ventures to build foundation models that let one AI system operate many different kinds of robots.FUNDING
+Dec 3, 2026$3B Series G at $30B
+Baseten Raises $3B At $30B Valuation | More Than Double June's $13BBaseten raised a $3 billion Series G at a $30 billion top-tranche valuation, co-led by Sands Capital and Altimeter, more than doubling the $13 billion mark it set in June as inference demand keeps compounding.PEOPLE
+Oct 23, 2026$2T Expected IPO Valuation
+Anthropic's VCs Are Sitting On Historic Paper Gains Before Its IPOAs of October 23, 2026, new figures show Anthropic's earliest backers -- Eric Schmidt, Spark Capital, Iconiq, Menlo and Coatue -- sitting on paper stakes worth billions ahead of an IPO that could value the company at up to $2 trillion.
+
+Deep Dives
+Tabs Valuation 2026: $400M After Lightspeed's Series B
+Cyera Deep Dive 2026: A $20 Billion Data-Security Startup...
+Baseten Deep Dive: $30B Valuation After a $3B Series G
+
+From the Blog
+Goodfire Valuation 2026: Reported $2.1B After $200M Round
+How Does Brex Make Money? Interchange and the $5.15B Sale
+How Does Mercury Make Money? Six Lines, $650M Run Rate
+Ramp Raises $3B at $78B Valuation: Third Round of 2026
+
+THE WIRE in your inbox— Tech, startup & VC news with The VC Read, a few times a week. Free to subscribe, no spam.
+
+Leave this field emptyEmail addressSubscribe
+
+No spam, unsubscribe anytime. Sent via Substack · Privacy · or subscribe on Substack ↗
+@Trace_Cohen·t@nyvp.com·Editorial standards·Add to favorites on Google
+
+Explore
+Value Add Pulse (daily news)
+Research
+Companies
+Unicorn Cards
+Buy the AI Boom
+Watchlist
+Recommended tools
+All tools & dashboards
+Search the site
+The Value Add VC book
+VC glossary
+VC & venture jobs
+The MFM Ledger
+Data & trackers
+State of Tech & Venture 2026 report
+AI Jailbreak Tracker
+Rankings
+Investors
+Funding tracker
+Companies covered
+Investors covered
+IPO tracker
+Unicorns
+AI valuations
+VC funds under $200M
+Founders & LPs
+Funding rounds
+Startup salaries
+Fund modeling
+Benchmarking
+Dilution calculator
+SAFE conversion
+South Florida VC directory
+About
+About Value Add VC
+Trace Cohen
+Editorial standards
+Partner with us
+Grants & programs
+Newsletter
+Contact
+PrivacyPulse by topicStartup & VC FundingArtificial IntelligenceIPOs & Public MarketsBig TechAI & Tech RegulationPeople & MovesAll topics
+Add to favorites on Google
+
+© 2026 Value Add Holdings LLC · Value Add VC is operated by Value Add Holdings LLC · Built by Trace Cohen, Founder, Value Add Holdings LLC. Not investment advice.
+ElevenLabs GrantsXLinkedInGitHubRSS

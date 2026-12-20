@@ -1,0 +1,427 @@
+Samsung’s $14.5 Billion Modexus Deal and the Industrialization of AI Cooling | Data Center Frontier
+
+Skip to main content
+
+DCF Trends Summit Returns May 5–7 in Arizona — Get Updates!
+
+Hyperscale
+
+Colocation
+
+Power
+
+Cooling
+
+AI Factory/Cloud
+
+ Sections 
+
+Hyperscale
+
+Colocation
+
+Power
+
+Cooling
+
+AI Factory/Cloud
+
+Sustainability/Workforce
+
+Edge/Networks
+
+Locations/Finance
+
+Design/Products
+
+ Special 
+
+Voices of the Industry
+
+AI Data Platforms
+
+Frontier Computing
+
+Webinars
+
+Podcast
+
+Videos
+
+White Papers
+
+Executive Roundtable
+
+Data Center Insights Virtual Event
+
+ Contact 
+
+DCF Trends Summit
+
+Newsletter Subscription
+
+Advertise
+
+About Us
+
+Contact Us
+
+Meet Our Team
+
+Careers
+
+Events
+
+Press Releases
+
+ Affiliated Brands 
+
+MICROGRID KNOWLEDGE
+
+LIGHTWAVE
+
+CI&M
+
+ELECTRONIC DESIGN
+
+T&D WORLD
+
+ Follow us on 
+
+https://www.facebook.com/datacenterfrontier
+
+https://www.instagram.com/datacenterfrontier/
+
+https://www.linkedin.com/company/data-center-frontier
+
+https://www.pinterest.com/datacenter/
+
+https://twitter.com/dcfrontier
+
+Cooling
+
+Samsung’s $14.5 Billion Modexus Deal and the Industrialization of AI Cooling
+
+Samsung's $14.5 billion agreement to acquire Modexus Solutions underscores how manufacturing capacity, thermal engineering and hyperscale customer relationships are reshaping the economics of AI infrastructure.
+
+Matt Vincent
+
+Dec. 9, 2026
+
+13 min read 
+
+Add Us On Google
+
+Key Highlights
+
+Samsung has agreed to acquire Modexus Solutions for approximately $14.5 billion, complementing its 2025 acquisition of FläktGroup.
+
+Modexus brings 29 manufacturing sites across 10 countries, established hyperscale customer relationships and a portfolio spanning air cooling, liquid cooling and chillers.
+
+A previously announced $4 billion capacity agreement with a single data center customer illustrates the strategic importance of securing cooling equipment production.
+
+Modexus is targeting annual data center revenue growth of 60% to 80% through fiscal 2029, although analysts have questioned Samsung's acquisition valuation.
+
+The transaction reinforces a shift toward integrated thermal management and industrial-scale manufacturing, while raising questions about supplier concentration and architectural flexibility.
+
+Airedale by Modine
+
+An Airedale data center chiller at the company&apos;s Rockbridge, Virginia, manufacturing facility. Samsung&apos;s $14.5 billion agreement to acquire Modexus Solutions would significantly expand its global thermal engineering and cooling equipment manufacturing capabilities.
+
+An Airedale data center chiller at the company's Rockbridge, Virginia, manufacturing facility. Samsung's $14.5 billion agreement to acquire Modexus Solutions would significantly expand its global thermal engineering and cooling equipment manufacturing capabilities.
+
+A century ago, the technological revolution transforming the industrial economy required a new generation of manufacturing expertise in radiators, heat exchangers and thermal management. Today, another technological revolution is placing a premium on many of those same engineering disciplines.
+
+Samsung Electronics' agreement to acquire Modexus Solutions, formerly Modine Manufacturing, for approximately $14.5 billion represents the South Korean technology giant's largest acquisition to date and one of the most consequential indications yet that the physical infrastructure supporting artificial intelligence is becoming a strategic industrial market in its own right.
+
+The transaction, announced by Modexus on December 8 and by Samsung on December 9, follows Samsung's €1.5 billion acquisition of European HVAC specialist FläktGroup in 2025. Together, the businesses would provide Samsung with complementary thermal management technologies, established hyperscale customer relationships and substantial manufacturing and service capabilities across North America, Europe and Asia.
+
+The acquisition surpasses the $8 billion Samsung paid for automotive electronics specialist Harman International in 2017. As Reuters and the Financial Times reported, it would also constitute the largest overseas acquisition ever undertaken by a South Korean company.
+
+That distinction belongs not to a semiconductor manufacturer, software developer or artificial intelligence company, but to a Wisconsin-based manufacturer specializing in the management of heat.
+
+From the Model T to the AI Factory
+
+Founded in Wisconsin in 1916, Modine Manufacturing built its business around emerging industrial applications of thermal management. As Data Center Dynamics noted, the company's early products included radiators for agricultural equipment and automobiles, with its technology finding its way into Ford's Model T.
+
+More recently, under CEO Neil Brinker, the company undertook a substantial restructuring, directing capital and engineering resources toward higher-growth applications. On October 1, Modine completed the spin-off of its Performance Technologies business and its combination with Gentherm, separating much of its legacy transportation business from its commercial HVAC and data center operations. In November, the remaining company adopted the Modexus Solutions name.
+
+The transformation had already produced substantial results. According to Wisconsin Public Radio, data center sales increased 73% in fiscal 2026, exceeding $1.1 billion. Reuters reported that the company generated approximately $2.1 billion in total fiscal 2026 revenue excluding its subsequently divested business.
+
+Under the acquisition agreement, Modexus shareholders will receive $267.35 per share in cash. Samsung expects to finance the transaction from existing cash reserves, without a financing contingency. Both companies' boards have unanimously approved the deal, which remains subject to shareholder approval, U.S. antitrust clearance, review by the Committee on Foreign Investment in the United States and other customary conditions.
+
+The companies anticipate closing in mid-2027. Modexus would retain its existing management team, southeastern Wisconsin headquarters and global facilities while operating as a standalone Samsung subsidiary.
+
+The $4 Billion Clue to What Samsung Is Buying
+
+One of the most revealing developments preceding the acquisition received considerably less attention than the transaction itself.
+
+On May 26, Modine announced a long-term capacity agreement valued at more than $4 billion with an unidentified strategic data center customer, committing to make sufficient manufacturing capacity available to supply Airedale cooling products from 2027 through 2029.
+
+The customer provided Modine with $165 million upfront to support manufacturing expansion and associated expenditures.
+
+Just as data center developers are seeking to reserve generation capacity, transformers and GPUs well in advance of construction, large operators are now securing access to the manufacturing lines that will produce their thermal infrastructure.
+
+The $4 billion agreement represents a capacity commitment rather than realized revenue. Nevertheless, the upfront payment demonstrates the willingness of at least one major customer to help finance the expansion of a critical supplier's production capabilities.
+
+Modine had previously announced a $100 million North American manufacturing expansion initiative, including a new facility in Franklin, Wisconsin. On November 11, the company announced that commercial production of Airedale chillers had commenced at a purpose-built facility in Grand Prairie, Texas.
+
+Those facilities form part of a global network encompassing 29 manufacturing sites in 10 countries and more than 9,000 employees worldwide.
+
+As AI infrastructure developers seek to compress deployment schedules, manufacturing capacity is becoming an infrastructure asset in its own right. Samsung is acquiring not only cooling technology but also experienced engineering personnel, established supply chains, customer relationships and the institutional knowledge required to manufacture mission-critical equipment at scale.
+
+From the Chiller Plant to the Chip
+
+The transaction reflects an evolution in the competitive architecture of the cooling industry itself.
+
+Modexus's Airedale business encompasses multiple stages of the thermal management chain, including chillers, dry coolers, precision air-handling systems and coolant distribution equipment.
+
+As Cooling Post and the Korea JoongAng Daily reported, the acquisition would complement FläktGroup's European HVAC operations and service capabilities, presenting opportunities for coordinated manufacturing, component procurement and customer acquisition.
+
+FläktGroup, itself a business with more than a century of thermal engineering experience, brings expertise in central air conditioning, air handling and precision cooling. When Samsung completed its acquisition of FläktGroup in November 2025, it disclosed that the company had participated in the Stargate Project and worked with other large hyperscale customers.
+
+"The addition of Modexus complements FläktGroup and marks a significant step toward building a global data center cooling business," Samsung President and CEO TM Roh said in the company's announcement.
+
+As DCF examined in February's Cooling Consolidation Hits AI Scale, the integration of plant-level and rack-level cooling is prompting major HVAC manufacturers to reconsider the boundaries of their traditional businesses. Trane Technologies' acquisition of LiquidStack, following its acquisition of Stellar Energy, illustrates how established manufacturers are bringing specialized cooling technologies into broader infrastructure portfolios.
+
+Decisions concerning coolant temperatures, flow rates, rack heat densities, residual air cooling and outdoor heat rejection increasingly influence equipment requirements throughout a facility. Higher-temperature liquid cooling architectures may expand opportunities for compressor-free heat rejection, while emerging two-phase technologies introduce additional design possibilities.
+
+For manufacturers, the opportunity increasingly lies in optimizing the interactions among these systems rather than simply maximizing the performance of individual components.
+
+Samsung's acquisition would substantially expand its ability to participate in that process, although the company has not announced plans to integrate its semiconductor and cooling technologies into a unified AI infrastructure platform.
+
+A New Industrial Contest
+
+Samsung's expansion into data center thermal management is occurring against a backdrop of considerable change in its own business.
+
+While AI infrastructure growth has benefited Samsung's semiconductor operations, its consumer electronics businesses face mature end markets, intense competition and rising component costs. The company's Device eXperience (DX) division reported an operating loss of approximately 800 billion won in the third quarter, its second consecutive quarterly loss, according to the Korea JoongAng Daily.
+
+Samsung has identified HVAC, robotics and medical technology as growth priorities for the division. As SiliconANGLE observed, the Modexus acquisition offers Samsung another avenue through which to participate in the AI investment cycle beyond the historically volatile semiconductor business. Cooling equipment is itself exposed to capital expenditure cycles but offers additional commercial opportunities in long-term capacity agreements, maintenance, modernization and operational support.
+
+Samsung's longtime competitor LG Electronics is pursuing similar opportunities. According to the Korea JoongAng Daily, LG secured approximately 2.4 trillion won in data center cooling orders during the third quarter of 2026, four times the amount secured during the first six months of the year. In October, LG also announced a multibillion-dollar, long-term agreement to supply chillers to North American customers.
+
+Competition between two South Korean industrial giants long associated with televisions, appliances and consumer electronics is extending into the mechanical infrastructure supporting AI.
+
+The same convergence is visible elsewhere across the data center supply chain. As DCF reported from the 2026 OCP Global Summit, Rittal is working with Bosch to adapt automotive-derived power electronics for 800 VDC AI rack architectures. Rimac Technology, meanwhile, is collaborating with ECOBLOX to incorporate automotive battery technology into modular computing facilities.
+
+These initiatives involve different engineering disciplines and levels of technological maturity, but share a common denominator: manufacturing capabilities developed in other industries are becoming increasingly valuable to the deployment of advanced computing infrastructure.
+
+The Growth Expectations Behind a $14.5 Billion Valuation
+
+The scale of Samsung's investment raises legitimate questions about the assumptions underpinning the transaction.
+
+The Financial Times reported that the acquisition price represents a premium of nearly 90% over Modexus's closing share price on the Friday preceding the announcement. Using a reference point preceding earlier reports of acquisition discussions in November, Reuters noted that the offer exceeded twice the company's share price.
+
+Yet as The Register noted in its coverage, Modexus shares had traded above $297 earlier in the year, exceeding Samsung's proposed acquisition price.
+
+Reuters reported that the transaction was valued at approximately 30 times Modexus's estimated fiscal 2027 EBITDA. Some analysts questioned whether Samsung was entering the market at an unusually expensive point in the AI infrastructure investment cycle, given growing community opposition and the possibility of slower capital expenditure growth later in the decade.
+
+The valuation looks somewhat different when viewed against the financial targets Modexus established just three weeks before the transaction.
+
+At its November 18 Investor Day, Modexus outlined the following targets:
+
+Annualized companywide revenue growth of 40% to 55% through fiscal 2029, excluding incremental acquisitions.
+
+Data center revenue growth of 60% to 80% annually over the same period.
+
+Companywide adjusted EBITDA margins of 19% to 21% by fiscal 2029.
+
+Data center segment adjusted EBITDA margins of 22% to 24% by fiscal 2029.
+
+These are extraordinary growth expectations for a manufacturer of mechanical infrastructure. Applying the projected data center growth rates to the company's approximately $1.1 billion fiscal 2026 revenue base would imply annual segment revenue of roughly $4.5 billion to $6.4 billion by fiscal 2029. That calculation is illustrative rather than a separate company forecast, but conveys the scale of expansion implicit in management's targets.
+
+Wisconsin Public Radio reported that analysts at Baird Equity Research viewed the transaction favorably while recognizing the tension between attractive long-term growth prospects and increasing public resistance to data center development.
+
+Power availability, permitting, financing and community acceptance all stand to influence the pace of AI infrastructure construction. Even substantial manufacturing capacity agreements cannot eliminate those risks.
+
+Industrial Scale Meets Architectural Uncertainty
+
+A potentially more fundamental question concerns the future architecture of thermal infrastructure itself.
+
+In its recent Beyond Modular analysis, DCF examined how technology providers are seeking to simplify the physical architecture of AI factories through factory integration, standardized infrastructure designs and the elimination of certain conventional equipment stages.
+
+At Supercomputing 2026, ZutaCore and Munters unveiled a proposed two-phase cooling architecture that eliminates liquid-to-liquid coolant distribution units, intermediate heat exchangers and facility cooling-water loops from the configuration described by the companies. Siemens, NVIDIA and STULZ, meanwhile, have developed a 100 MW AI factory reference architecture addressing the integration of electrical distribution, cooling, automation and computing infrastructure before construction begins.
+
+These developments illustrate that a growing market for data center cooling is not necessarily one in which every existing category of thermal equipment will experience equivalent growth.
+
+Higher coolant temperatures could change the economics of mechanical chilling. Greater factory integration could alter how equipment manufacturers establish commercial relationships with operators and systems integrators. Emerging cooling technologies could redistribute the value captured by different stages of the thermal management chain.
+
+As large industrial companies expand across that chain, operators will also need to weigh the benefits of integrated solutions against requirements for interoperability, competitive procurement, alternative sourcing and long-term serviceability.
+
+For Samsung, the attraction of a broad thermal management portfolio is its potential to address several competing architectures. The risk lies in assuming that today's equipment configurations will dominate future generations of AI infrastructure.
+
+Engineering adaptability may ultimately prove as important as manufacturing scale.
+
+Beyond the AI Chip
+
+The most consequential aspect of Samsung's proposed acquisition may be what it reveals about the distribution of economic value across the AI infrastructure ecosystem.
+
+The initial investment cycle placed enormous emphasis on advanced semiconductor manufacturing and the acquisition of GPUs. As deployments have expanded in scale, attention has increasingly turned to the electrical, mechanical and manufacturing systems that determine when and where those processors can become operational computing resources.
+
+Samsung already occupies a significant position within the semiconductor supply chain. Through FläktGroup and Modexus, it is establishing another substantial position in the infrastructure required to operate those semiconductors.
+
+A business whose origins lie in the thermal engineering requirements of the early automotive industry has now been valued at $14.5 billion for its role in the emerging AI economy.
+
+The next phase of AI infrastructure development will continue to depend on breakthroughs in semiconductor design and computing architectures. It will also depend on the decidedly physical disciplines of moving electricity, transferring heat and manufacturing equipment at industrial scale.
+
+Samsung is betting $14.5 billion on the importance of one of those disciplines.
+
+At Data Center Frontier, we talk the industry talk and walk the industry walk. In that spirit, DCF Staff members may occasionally use AI tools to assist with content. 
+
+Keep pace with the fast-moving world of data centers and cloud computing by connecting with Data Center Frontier on LinkedIn, following us on X/Twitter and Facebook, as well as on BlueSky, and signing up for our weekly newsletters using the form below.
+
+ About the Author 
+
+Matt Vincent
+
+ Email 
+
+Matt Vincent
+
+Matt Vincent is Editor in Chief of Data Center Frontier, where he leads editorial strategy and coverage focused on the infrastructure powering cloud computing, artificial intelligence, and the digital economy. A veteran B2B technology journalist with more than two decades of experience, Vincent specializes in the intersection of data centers, power, cooling, and emerging AI-era infrastructure. Since assuming the EIC role in 2023, he has helped guide Data Center Frontier’s coverage of the industry’s transition into the gigawatt-scale AI era, with a focus on hyperscale development, behind-the-meter power strategies, liquid cooling architectures, and the evolving energy demands of high-density compute, while working closely with the Digital Infrastructure Group at Endeavor Business Media to expand the brand’s analytical and multimedia footprint. Vincent also hosts The Data Center Frontier Show podcast, where he interviews industry leaders across hyperscale, colocation, utilities, and the data center supply chain to examine the technologies and business models reshaping digital infrastructure. Since its inception he serves as Head of Content for the Data Center Frontier Trends Summit. Before becoming Editor in Chief, he served in multiple senior editorial roles across Endeavor Business Media’s digital infrastructure portfolio, with coverage spanning data centers and hyperscale infrastructure, structured cabling and networking, telecom and datacom, IP physical security, and wireless and Pro AV markets. He began his career in 2005 within PennWell’s Advanced Technology Division and later held senior editorial positions supporting brands such as Cabling Installation & Maintenance, Lightwave Online, Broadband Technology Report, and Smart Buildings Technology. Vincent is a frequent moderator, interviewer, and keynote speaker at industry events including the HPC Forum, where he delivers forward-looking analysis on how AI and high-performance computing are reshaping digital infrastructure. He graduated with honors from Indiana University Bloomington with a B.A. in English Literature and Creative Writing and lives in southern New Hampshire with his family, remaining an active musician in his spare time.
+
+You can connect with Matt via LinkedIn or email.
+
+You can connect with Matt via LinkedIn or email.
+
+Sign up for our eNewsletters 
+Get the latest news and updates
+
+Sign Up
+
+ Related
+
+ID 361274977 © Hugo Kurk | Dreamstime.com
+
+Aerial drone photo of an unnamed hyperscale data center in the Netherlands.
+
+Cooling
+
+Cooling, Compute & Convergence: Strategic Alliances
+
+Switch
+
+Switch Las Vegas Data Center
+
+AI / Machine Learning
+
+Schneider's $2.3B AI Power & Cooling Play
+
+What's Powering the Next Generation of Data Centers?
+
+Sponsored
+
+What's Powering the Next Generation of Data Centers?
+
+Smarter Fiberglass Conduit Solutions for Data Center Projects
+
+Sponsored
+
+Smarter Fiberglass Conduit Solutions for Data Center Projects
+
+ Voices of the Industry
+
+View More
+
+NTT Global Data Centers
+
+Source: Image courtesy of NTT Global Data Centers
+
+Sponsored
+
+The AI Data Center Boom Isn’t Facing a Bottleneck. It’s Facing a Convergence
+
+etalytics
+
+Source: etalytics
+
+Sponsored
+
+Your Data Center Is Out of Power. Is It Really Out of Capacity? 
+
+Stream Data Centers
+
+Source: Stream Data Centers
+
+Sponsored
+
+The Facts on Responsible Water Use in Data Centers
+
+ You May Also Like
+
+AI / Machine Learning
+
+Supermicro’s AI Factory Strategy
+
+Press Releases
+
+DCF Trends Summit 2025: AI for Good
+
+Cooling
+
+Motivair CEO Rich Whitmore
+
+ Data Center Frontier Show Podcast
+
+ Sponsored Picks
+
+Sponsored
+
+How Fiberglass Elbows Reduced Data Center Construction Costs
+
+Sponsored
+
+3 Fiberglass Solutions for Data Center Construction
+
+Sponsored
+
+Get in Touch: Conduit Solutions for Data Centers
+
+ Load More Content 
+
+footer logo Data Center Frontier
+Charting the future of data centers and business and technology innovations for the expansion of internet, cloud and AI digital infrastructure
+
+ Newsletters 
+
+The top stories, industry insights and relevant research, assembled by our editors and delivered to your inbox.
+
+Sign Up
+
+ Connect 
+
+Follow us for the latest industry news and insights.
+
+https://www.facebook.com/datacenterfrontier
+
+https://www.instagram.com/datacenterfrontier/
+
+https://www.linkedin.com/company/data-center-frontier
+
+https://www.pinterest.com/datacenter/
+
+https://twitter.com/dcfrontier
+
+ Affiliated Brands 
+
+MICROGRID KNOWLEDGE
+
+LIGHTWAVE
+
+CI&M
+
+ELECTRONIC DESIGN
+
+T&D WORLD
+
+About Us
+
+Advertise
+
+Do Not Sell or Share
+
+Privacy Policy
+
+Terms & Conditions
+
+ © 2026 All rights reserved.

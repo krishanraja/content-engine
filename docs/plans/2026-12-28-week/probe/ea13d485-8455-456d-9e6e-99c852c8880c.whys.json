@@ -1,0 +1,153 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Amazon release a forecasting model that can be steered by plain-English notes about upcoming events?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Amazon build a forecasting model that takes plain-English notes?",
+      "answer": "Because a series' own history cannot show an event that has not happened yet, such as a closure or a promotion. Until now users had to turn that knowledge into extra numeric inputs by hand, and some of it only ever exists as written notes.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Users often have to engineer such context into covariates manually, and some of it exists only as text"
+        },
+        {
+          "url": "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes",
+          "domain": "alphasignal.ai",
+          "date": "2026-12-15",
+          "quote": "Historical sales data cannot encode a promotion scheduled for next Saturday or an Easter Monday closure absent from the training window."
+        },
+        {
+          "url": "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review",
+          "domain": "www.buildfastwithai.com",
+          "date": "2026-12-08",
+          "quote": "Your sales history cannot tell a forecasting model that a store will close next Tuesday."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Numeric covariates already handled much of this: \"Multivariate forecasting and numerical covariates already existed in Chronos-2.\" (buildfastwithai.com, 2026-12-08). The new part is the text route, not the idea of feeding in future information."
+      },
+      "mechanism_type": "the model: the input it could not see before",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can a forecasting model use text at all, when there is no large store of time series labelled with notes?",
+      "answer": "Because Amazon made its own. Generators insert spikes, level shifts and trends into synthetic series and describe each one with a template, so the text is true by construction. A separate LLM then translates a real note into that small template vocabulary before the model reads it.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Instead, we use synthetic-data generators that inject events such as spikes, level shifts, and trends into time series and use text templates to describe each change."
+        },
+        {
+          "url": "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes",
+          "domain": "alphasignal.ai",
+          "date": "2026-12-15",
+          "quote": "The model does not interpret unrestricted prose directly; the translator compiles each note into event patterns seen during training."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The model only knows the event shapes its templates cover, and it cannot check the note: \"The system cannot establish whether an announcement is true.\" (buildfastwithai.com, 2026-12-08)."
+      },
+      "mechanism_type": "the model: synthetic training data and a translation step",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why should the 30% figure be read with care?",
+      "answer": "Because it is measured on fev-text, a benchmark Amazon built itself, mixing real and simulated scenarios. The headline 79% is one simulated supermarket case. The reviews read so far repeat Amazon's numbers; none reproduced them.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "We evaluate text-aided forecasting on fev-text, a new benchmark of real and simulated forecasting scenarios and text context, which we developed."
+        },
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "Daily checkouts at a new supermarket in a simulated soft opening, built on public retail data."
+        },
+        {
+          "url": "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes",
+          "domain": "alphasignal.ai",
+          "date": "2026-12-15",
+          "quote": "Templated notes across Amazon’s text benchmark"
+        },
+        {
+          "url": "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review",
+          "domain": "www.buildfastwithai.com",
+          "date": "2026-12-08",
+          "quote": "We have not reproduced Amazon's results or run a hands-on forecasting benchmark for this article."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The benchmark is not only easy cases: it includes a family of \"irrelevant text that should be ignored\" (www.amazon.science, 2026-12-04), so it tests whether the model can disregard noise. Scope: the four pages read; three of six sources would not load."
+      },
+      "mechanism_type": "the rule: who sets the test",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why translate the note for a small model instead of letting the LLM adjust the forecast itself?",
+      "answer": "Because of money and time. Amazon reports about $27 per 1,000 forecasts with the translator route against about $1,120 when the LLM revises the forecast, and about 12 times faster, for a skill score two to three points lower.",
+      "evidence": [
+        {
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "domain": "www.amazon.science",
+          "date": "2026-12-04",
+          "quote": "1,000 forecasts with Opus 5.5 as the translator cost about $27, against about $1,120 when Opus 5.5 revises the forecast (a cost reduction of about 98%)."
+        },
+        {
+          "url": "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review",
+          "domain": "www.buildfastwithai.com",
+          "date": "2026-12-08",
+          "quote": "Amazon reports an illustrative comparison of about $27 for 1,000 forecasts using Opus 5.5 as the context translator, versus about $1,120 when that LLM revises the forecast."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The LLM alone was slightly more accurate: \"Chronos-3 w/ Opus 5.5: 59.1; Opus 5.5, revision: 62.1; Opus 5.5, direct: 61.7\" (www.amazon.science, 2026-12-04). Both sites trace the cost figures to Amazon alone, priced on its own Bedrock."
+      },
+      "mechanism_type": "the money: cost per forecast",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why give the model away free when the text route runs through Amazon's own cloud?",
+      "answer": "The pages point to a pull towards Bedrock: the weights are free, but the documented text translator calls an LLM on Amazon Bedrock and adds AWS charges. No source says this is Amazon's motive, so it stays a reading, not a finding.",
+      "evidence": [
+        {
+          "url": "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review",
+          "domain": "www.buildfastwithai.com",
+          "date": "2026-12-08",
+          "quote": "Amazon's example uses BedrockTranslator, which calls an LLM through Amazon Bedrock. This adds AWS credentials, model access and API charges to the setup."
+        },
+        {
+          "url": "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes",
+          "domain": "alphasignal.ai",
+          "date": "2026-12-15",
+          "quote": "Text pipeline uses frozen Qwen3-Embedding-0.6B plus an LLM translator (reference uses Claude on Bedrock)."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The numerical forecasts need no AWS at all: \"Local numerical inference and a cloud translation step have different operating and data-handling requirements.\" (buildfastwithai.com, 2026-12-08). Whether other LLMs can do the translation is not settled in what was read."
+      },
+      "mechanism_type": "the money: where the paid step sits",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a real gap (history cannot see a planned event) closed by a constructed route: synthetic events described by templates, an LLM translating notes into those templates, and a cheaper path than letting the LLM forecast. Every accuracy number so far is Amazon's, on a benchmark Amazon built, and partly on simulated scenarios. Two futures follow from different assumptions. If the gains carry over to messy real business notes, independent backtests will show text-on beating text-off by a margin near Amazon's. If they depend on the templated, simulated cases, independent tests will show a much smaller gain. The signal that separates them is the first published evaluation by someone other than Amazon that reports Chronos-3's error with and without text on real held-out data.",
+    "open_question": "When a third party tests Chronos-3 on its own real event notes, how much of the 30% will be left?"
+  }
+}

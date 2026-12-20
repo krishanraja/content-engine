@@ -1,0 +1,206 @@
+Gemini Live Duplex 1: Voice AI That Watches While It Talks
+
+ Skip to content
+
+ Search
+
+ News›
+
+Topics
+
+Open LLMs
+
+AI agents
+
+Image & video
+
+Local models
+
+AI basics
+
+Benchmarks
+
+World models
+
+Proprietary models
+
+AI research
+
+Sections
+
+ AI Apps
+ Datasets
+
+Neurohive
+
+ Contact Us
+
+ Русский
+
+Home → Proprietary models 
+
+Google has introduced Gemini Live Duplex 1, the company’s first full-duplex model, built to hold a conversation the way a human partner does. It listens, watches video from a camera or a shared screen and talks at the same time. That lets it react to what is happening, drop in short cues, ask follow-up questions and correct the user without waiting for them to finish a sentence.
+
+Alongside it, Google released Gemini Live 1, a model for voice agents that supports more than 70 languages and already powers Gemini Live on mobile.
+
+Both models landed in the top three of the Artificial Analysis Speech-to-Speech Index: Duplex at #1 and Gemini Live 1 at #3. Unlike OpenAI’s competing GPT-Live-1.1, Duplex also handles video.
+
+How Gemini Live Duplex 1 and Gemini Live 1 differ
+
+Gemini Live Duplex 1 works in full-duplex mode, sending and receiving at the same time. It can keep a conversation going with short cues, correct the user and react to changes in the frame without interrupting its own speech. An assistant built on it could, for example, comment on someone cooking a meal or help repair a device in real time.
+
+The model is optimized primarily for English, and its context window is 64K tokens.
+Sample LiveAV-Bench tasks: turn-taking, handling interruptions and reacting to changes in the video stream. Source: Google.
+
+Gemini Live 1, by contrast, keeps the familiar turn-by-turn dialogue format. It is tuned for natural-sounding speech and can keep the conversation going while working with external tools and services, such as checking an order status or making a booking.
+
+Its context window is twice as large as Duplex’s, at 128K tokens. Both models are primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen.
+
+Results and comparisons
+
+Model
+Artificial Analysis S2S Index
+Arena Elo
+Tau-Bench 2.0 (EN), %
+Tau-Bench 3.0 Voice, %
+
+Gemini Live Duplex 1
+90.9
+1112
+84.7
+82.0
+
+Phonic 1.1
+90.2
+1044
+87.1
+87.3
+
+Gemini Live 1
+89.6
+1028
+86.9
+88.0
+
+Gemini 4 Live
+86.6
+1020
+79.3
+79.2
+
+GPT-Live-1
+83.6
+962
+80.4
+79.9
+
+Source: Google and Artificial Analysis data. Arena Elo reflects human preference in head-to-head comparisons of voice models.
+
+Gemini Live Duplex 1 earned the highest human preference rating in Arena Elo. It also scored 88.4% on Full-Duplex-Bench v1.5, a test of how naturally a model handles conversation, against 80.1% for GPT-Live-1.
+
+Gemini Live 1 leads the multilingual Tau-Bench 3.0 Voice. On the English-only Tau-Bench 2.0, however, both Google models trail Phonic 1.1.
+
+That said, the comparison with OpenAI is somewhat out of date: the company has already deprecated GPT-Live-1, and its successor, GPT-Live-1.1, does not appear in Google’s results.
+
+To evaluate assistants that work with live audio and video, Google built its own benchmark, LiveAV-Bench. Duplex scored 72.8 on it, Gemini Live 1 scored 66.6 and Qwen3.8-Omni scored 47.6. Duplex’s median latency before it starts answering was 0.6 seconds.
+
+Full duplex does not yet guarantee natural conversation, though. Duplex can mistake a pause in the middle of a sentence for the end of a turn, and it can keep talking when the user tries to cut in. On those tasks, it falls behind GPT-Realtime-2.1 and Gemini Live 1.
+Gemini Live 1 slightly outperforms Duplex on tasks that test understanding of the video stream and reacting proactively to what happens in it: 63.7 vs 62.3. Source: Google.
+
+Pricing and availability
+
+Both models are available through Google AI Studio and the Gemini API, including on the free tier. Gemini Live Duplex 1 is released on the v1beta version of the API.
+
+Audio pricing for Gemini Live 1 is the same as for Gemini 4 Live: $3 per 1M input audio tokens and $12 per 1M output audio tokens. Cached audio costs $0.15 per 1M tokens.
+
+For Duplex, Google bills by session time: $0.09 per minute for an audio session and $0.105 per minute for a session with video. Thinking tokens, which cover background reasoning and tool calls, are billed separately.
+
+At that rate, 1,000 ten-minute audio calls cost 1,000 × 10 × $0.09 = $900 before thinking tokens. With GPT-Live-1.1 at $0.05 per minute, the same volume comes to 1,000 × 10 × $0.05 = $500.
+
+Google plans to add a standby mode at $0.02 per minute. Until then, even silence in an open session is billed at the full rate.
+
+The bottom line
+
+Gemini Live 1 is aimed at building multilingual voice agents, while Duplex opens the door to interactive tutoring, tech support and other scenarios that need speech and video handled at once. For now, though, its higher price and mistakes in judging when to respond limit where it can be used.
+
+Tagged in: AI-AgentsAssistantDeepMindGoogleMultimodal models
+
+ Author: Boris Sedu 
+
+Source: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1
+
+ Subscribe
+
+Notify of 
+
+ new follow-up comments
+ new replies to my comments
+
+ Label
+
+ {}
+ [+]
+
+ Name*
+
+ Email*
+
+Δ
+
+ Label
+
+ {}
+ [+]
+
+ Name*
+
+ Email*
+
+Δ
+
+ 0 Comments 
+
+ Oldest
+
+ Newest
+ Most Voted
+
+More on «Proprietary models»All articles on the topic → 
+
+ GPT-6.3 Astra Leads in Games and Web Apps, but Not in Factual Accuracy
+ 17 December 2026
+
+ StepFun Step 5: Agentic Model Finishes Tasks Faster Than Kimi, Qwen and DeepSeek
+ Updated 4 December 2026
+
+ Qwen-Audio-3.1-Live: Alibaba’s Voice Model Keeps Talking While a Background Model Does the Work
+ 23 November 2026
+
+Guides and comparisons 
+
+ Cursor (Grok Build): Complete Guide to Installation and Getting Started
+ Updated 4 December 2026
+
+ LLM API Pricing Compared: What a Month of Work Costs on 11 Models and How to Save
+ Updated 4 December 2026
+
+ Transformer Architecture: How Transformers Work, From Self-Attention to Modern LLMs
+ 27 November 2026
+
+Recent posts
+
+Nemotron-Labs Cascade-3: NVIDIA’s Text Model for Agentic Coding Under a Fully Open License
+
+Mistral Unveils Flash and Nano: The Best Open Models Outside China in Their Weight Classes
+
+MiniMax-M4-Highspeed: Faster M4 Outputs 200+ Tokens per Second at Double the Price
+
+Gemini Live Duplex 1: Voice Assistant Comments on Phone Camera Feed in Real Time
+
+GPT-6.3 Astra Leads in Games and Web Apps, but Not in Factual Accuracy
+
+Gemini 4 Helps Prove a Quantum Memory Theorem and Raises Prediction Accuracy for Difficult Proteins by 27%
+
+OpenSauce: Open Catalog of Robot Skills Helps Robots Master New Tasks Nearly Twice as Fast
+
+Insert

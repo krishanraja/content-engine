@@ -1,0 +1,148 @@
+Goodfire Raises $200M at $2.1B Valuation to Decode How AI Models Think - Arageek
+Skip to content
+Menu
+
+Search
+Sections
+Deal Tracker
+Startups
+VC
+MasterMinds©
+Features
+Founders' Voice
+News Tips
+Biographies
+Discover more
+Deal Tracker
+GITEX Dubai
+Ai Everything
+LEAP26
+AI
+Saudi Arabia
+UAE
+Egypt
+MasterMinds
+Arageek
+Parter With Us
+News Tips
+Founders' Voice
+History and Awards
+عربي
+
+Deal Tracker
+Startups
+VC
+MasterMinds©
+Features
+Founders' Voice
+News Tips
+Search
+SearchSearchععربي
+
+Latest 🚀
+Goodfire Raises $200M at $2.1B Valuation to Decode How AI Models Think
+AI interpretability startup Goodfire has raised a $200M Series C led by NEA, nearly doubling its valuation since February.
+By Abdelrahman Amr
+16 December 2026 · 3 min read
+
+Summary
+Goodfire has raised $200M in a Series C round led by NEA.
+Its valuation has climbed sharply since February's $150M round.
+The money will go on computing power and hiring.
+It plans to spend at least $10M reverse-engineering an open-weight Qwen model.
+OpenAI already embeds Goodfire researchers to examine its models.
+
+Goodfire, the San Francisco startup that studies what actually goes on inside AI models, has raised $200M in a Series C round led by NEA, at a post-money valuation of $2.1B. Juniper Ventures, Lightspeed, Salesforce and Menlo also took part.
+
+That is quite a jump. Back in February, Goodfire raised $150M in a round led by B Capital at a $1.25B valuation. Less than a year later, investors are paying for a company worth well over half as much again, which tells you how seriously the market is starting to take a field that used to live mostly in research papers.
+
+The field is called interpretability. In plain terms, it tries to connect what a model does with the internal "neurons" that make it do it. Most of today's large language models are, to be fair, still something of a black box even to the people who build them: we can see what goes in and what comes out, but not much of the reasoning in between. Goodfire wants to change that.
+
+The new money will go on computing power and people. Co-founder and chief executive Eric Ho kept his explanation refreshingly simple.
+
+"This is just more resources, more compute, more energy towards solving these problems."
+
+The company's biggest ambition is to reverse-engineer an entire large language model, a project it describes as a "Human Genome Project for AI". As a first big step, it will soon spend at least $10M doing exactly that for an open-weight model from Alibaba's Qwen family. Open weights matter here: researchers can inspect every parameter, which is not possible with closed models.
+
+Goodfire is not working only on open models, though. OpenAI already gives its researchers inside access. In November, OpenAI named Goodfire among the outside groups embedded at the company to examine its models, work Goodfire calls "model forensics". OpenAI had also reportedly explored buying Goodfire for more than $5B, though no deal was announced.
+
+There is practical output, too. This month, Goodfire released free safety monitors for Moonshot's open-weight Kimi K3.1 Pro that read the model's internal activity as it runs. In red-teaming by the group FAR.AI, the company said, those monitors cut universal jailbreaks, the prompts that trick a model into ignoring its safety rules, from 138 to zero.
+
+Goodfire is hardly alone. The big labs are chasing the same problem, and Anthropic has built a tool that reads Claude's unspoken thoughts. Goodfire chief scientist Tom McGrath called that approach "a flashlight rather than an overhead lamp", a neat way of saying that Goodfire wants to light up the whole room rather than one corner at a time.
+
+So what does it mean beyond the lab? For businesses rolling out AI in customer service, finance or healthcare, the question is increasingly not only whether a model works, but why it gave a particular answer, and whether it can be trusted not to go off the rails. I reckon tools that can watch a model's inner workings in real time, and stop a jailbreak before it lands, will become part of the standard kit for any company that takes AI risk seriously. With $200M in fresh funding, Goodfire is betting that day comes sooner rather than later.
+
+🚀 Got exciting news to share?
+
+If you're a startup founder, VC, or PR agency with big updates—funding rounds, product launches 📢, or company milestones 🎉 — AraGeek English wants to hear from you!
+
+✉️ Send Us Your Story 👇
+
+https://www.arageek.com/en/send-us-your-story-or-a-news-tip
+Deal Tracker 2026
+MENA startups raised $5.24B across 457 rounds this year, led by Fintech.See Think and every other deal of 2026 →
+
+Follow Arageek on Google
+Make Arageek your preferred source, so our news shows first in your search results.Add Arageek as a preferred source
+Newsletter
+Get the Arageek newsletter
+Join more than 60,000 subscribers and get the AI and tech news that matters, straight to your inbox.Your emailSubscribe
+
+Free. Unsubscribe at any time. Read our privacy policy.
+
+Latest
+1
+Amazon Turns to Rival Zipline’s Drones for 30-Minute Deliveries From 2027
+2
+ENOC Becomes First UAE Fuel Retailer to Accept Jaywan Across Its Network
+3
+Ten Years On: The Award That Changed the Course of My Life
+4
+Anthropic to Block Claude Users From AI Pretraining Research, Exempting Its Own Labs
+Discover more
+Deal Tracker
+GITEX Dubai
+Ai Everything
+LEAP26
+AI
+Saudi Arabia
+UAE
+Egypt
+MasterMinds
+
+Related
+
+Rize Secures $50M to Revolutionise Saudi Rental Market with Flexible Payments
+AI-Driven Attacks Hit Unemployment Systems in at Least 17 US States
+CNTXT AI Elevates Arabic Voice AI with Munsit’s Launch in UAE
+Blossom Accelerator Launches DominAite to Boost Saudi Arabia’s AI Ecosystem
+Fincart, Parlex AI and Remi Fly Egypt’s Flag in Visa Africa Fintech Accelerator’s Sixth Cohort
+Booking.com Warns ID Verification Data Exposed in Third-Party Breach
+Sam Altman Says the Singularity Is Near and AI Labs Need Shared Limits
+Ajman Bank and Franklin Templeton Launch Shariah-Compliant Investment Funds in UAE
+
+Make Arageek your preferred source on Google
+
+AraGeek: building an Arab generation that leads technology. Since 2012, more than 25 million Arab readers have trusted AraGeek.
+AI and tech news, straight to your inboxYour emailSubscribe
+
+Arageek
+Parter With Us
+News Tips
+Founders' Voice
+History and Awards
+Sections
+Deal Tracker
+Startups
+VC
+MasterMinds©
+Features
+Biographies
+Privacy Policy
+Sitemap
+AI at Arageek
+عربي
+
+© 2026 Arageek. All rights reserved.
+
+عربي

@@ -1,0 +1,116 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Replit pay around $110 million, about $6.5 million per employee, for Cline when Cline's code is free for anyone to use?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Replit want Cline at all?",
+      "answer": "Replit sells a cloud platform. Cline runs on a customer's own machines and lets them pick the AI model. Buying it lets Replit offer big companies control over where their coding agents run and which models power them, a gap in its enterprise offer.",
+      "evidence": [
+        {
+          "url": "https://replit.com/news/replit-acquires-cline",
+          "domain": "replit.com",
+          "date": "2026-12-16",
+          "quote": "Cline expands Replit’s enterprise deployment capabilities by complementing its cloud platform with Cline’s on-premises technology, giving enterprises even more control over where their agents run and which models power them."
+        },
+        {
+          "url": "https://dealroom.co/news/182535-replit-buys-cline-in-its-largest-deal-near-a-110m-valuation",
+          "domain": "dealroom.co",
+          "date": "2026-12-16",
+          "quote": "Replit is pushing to serve large enterprises that want tighter control over their infrastructure, having recently launched Cloud Agents for production software. Cline's on-premises technology fills that gap."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Cline's own hosted commercial service is being closed rather than kept, and its enterprise users are told to move off it, so the on-premises product is not being bought as a running business line. Source: \"Enterprise users will be contacted separately about transitioning off Cline’s platform.\" (securities.io)"
+      },
+      "mechanism_type": "product: on-premises deployment and model choice added to a cloud platform",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why pay around $110 million for a company whose code is already free to use?",
+      "answer": "The code is Apache 2.0 and public, so Replit was not buying the code. It was buying the 17 people who built it and their ties to developers and enterprise customers. Cline's revenue was small, single-digit millions a year, so the price does not reflect sales.",
+      "evidence": [
+        {
+          "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+          "domain": "techstartups.com",
+          "date": "2026-12-16",
+          "quote": "What it could not easily replicate was the team behind the product, its technical expertise, and the relationships Cline had built with developers and enterprise customers."
+        },
+        {
+          "url": "https://www.aichatdaily.com/ai-business/replit-acquires-cline-open-source-ai-coding-agent",
+          "domain": "aichatdaily.com",
+          "date": "2026-12-17",
+          "quote": "Cline's full team of 17 engineers and researchers joins Replit immediately, which puts the implied cost at roughly $6.5 million per employee."
+        },
+        {
+          "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+          "domain": "techstartups.com",
+          "date": "2026-12-16",
+          "quote": "At the time of the acquisition, the startup was on track to generate single-digit millions in annual revenue, according to The Information."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The price itself rests on one unnamed person quoted by The Information, and Replit's own announcement gives no price. Source: \"A person familiar with the transaction said the purchase price was “not too far” from Cline’s most recent $110 million valuation. The exact financial terms have not been disclosed.\" (techstartups.com). The team-not-code reason is stated by techstartups.com alone; other sources only show the whole team joining."
+      },
+      "mechanism_type": "acquihire: price paid for people and relationships, with Cline's paid users pointed to Replit as its hosted service closes",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why are those enterprise footholds worth so much to Replit?",
+      "answer": "Replit says that once one department in a company uses it, its business with that company doubles in six months and passes 400% in a year. On that figure, every enterprise team Cline already serves is a seed for growth inside that company. The link to the price is our reading, not a stated reason.",
+      "evidence": [
+        {
+          "url": "https://replit.com/news/replit-acquires-cline",
+          "domain": "replit.com",
+          "date": "2026-12-16",
+          "quote": "Once Replit is used by a single department within an enterprise, the company sees its business double after six months and expand to more than 400% over 12 months."
+        },
+        {
+          "url": "https://www.securities.io/replit-buys-coding-agent-maker-cline-in-its-largest-acquisition/",
+          "domain": "securities.io",
+          "date": "2026-12-16",
+          "quote": "Replit also reports that after one department in an enterprise adopts its platform, its business with that customer doubles after six months and expands to more than 400% of its initial level over 12 months."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Both sources trace back to Replit's own claim, with no independent check, and the figure measures growth inside existing customers, not new ones. Source: \"Those figures describe expansion within existing customers rather than growth in the number of enterprise accounts.\" (securities.io)"
+      },
+      "mechanism_type": "revenue: land and expand inside enterprise accounts",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why could Replit pay this price now?",
+      "answer": "It paid in shares, not cash, nine months after raising $400 million at a $9 billion valuation. At that valuation, $110 million in stock is roughly 1.2% of the company (our arithmetic, assuming the valuation still holds).",
+      "evidence": [
+        {
+          "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+          "domain": "techstartups.com",
+          "date": "2026-12-16",
+          "quote": "The acquisition comes nine months after Replit raised $400 million at a $9 billion valuation, giving the company fresh capital to compete against OpenAI’s Codex, Anthropic’s Claude Code, and other AI coding products."
+        },
+        {
+          "url": "https://www.aichatdaily.com/ai-business/replit-acquires-cline-open-source-ai-coding-agent",
+          "domain": "aichatdaily.com",
+          "date": "2026-12-17",
+          "quote": "Replit raised $400 million at a $9 billion valuation about nine months before the deal and competes with OpenAI's Codex and Anthropic's Claude Code."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "No source gives Replit's current valuation or the exact share count, so the 1.2% share is an estimate. Scope: the six readable pages and Replit's announcement."
+      },
+      "mechanism_type": "money: private stock used as acquisition currency",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a deal for people and enterprise footholds, paid in private stock, more than for code or revenue. Replit wants on-premises, pick-your-model agents for big companies, and its own expansion claim makes each enterprise team valuable. The weak points are the price (one unnamed source) and the expansion figure (Replit's own). Two futures: if Cline's enterprise users follow the team, firms such as Samsung, SAP or Oracle should appear as named Replit customers; if they stay on the free Apache 2.0 code with their own models, the signal is the open-source Cline project staying active, or being forked, after hosted accounts end on 15 January 2027.",
+    "open_question": "When the code is free and the paid service is closing, will Cline's enterprise users follow the 17 people to Replit, or keep the free agent and leave?"
+  }
+}

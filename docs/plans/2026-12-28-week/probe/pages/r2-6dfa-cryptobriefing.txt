@@ -1,0 +1,185 @@
+OpenAI launches GPT-6.3 Astra with native audio and video intelligence and persistent mode
+
+Skip to content
+
+ Crypto
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+SystemLightDark
+ Log in
+ Create account
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3.7%24h breadth222 up26 downBitcoin$47,206+4.5%Ethereum$1,562+5.1%Solana$60+7.5%XRP$0.797+4.4%BNB$455+3.6%Top gainersVELO$0.0019+25.1%KNTQ$0.220+23.2%GNO$82+23.1%Top losersGALA$0.00100−10.5%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3.7%24h breadth222 up26 downBitcoin$47,206+4.5%Ethereum$1,562+5.1%Solana$60+7.5%XRP$0.797+4.4%BNB$455+3.6%Top gainersVELO$0.0019+25.1%KNTQ$0.220+23.2%GNO$82+23.1%Top losersGALA$0.00100−10.5%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Menu
+
+ Search Crypto Briefing
+
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+Crypto sections
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Create account
+ Log in
+
+AppearanceSystem
+SystemLightDark Español
+
+OpenAI launches GPT-6.3 Astra with native audio and video intelligence and persistent mode
+
+OpenAI / Public domain via Wikimedia Commons
+
+The new flagship model improves coding, engineering, and financial analysis while introducing the ability to work independently for more than 24 hours.
+
+ by 
+ Diego Almada Lopez
+
+Fri 11 Dec 2026 · 15:18 EST
+ ·
+ 3 min read 
+
+In AI 
+
+Share
+
+ Follow on Google
+
+OpenAI on Friday introduced GPT-6.3 Astra, its latest flagship AI model, featuring improvements in software and hardware engineering, professional tasks, and native audio and video understanding.
+
+The model also introduces persistent mode in Codex and the Responses API, allowing it to work independently for hours and, in some cases, more than a day on complex assignments, refining its approach through successive attempts.
+
+Crypto Briefing News API
+Get this story, and everything we publish, as JSON tagged by asset. Built for apps, bots and AI agents.Get a free API key →
+
+GPT-6.3 Astra scored 67.3% on Terminal-Bench 4.1, an evaluation of agentic coding capabilities, compared with 65.8% for Anthropic’s Claude Fable 5.2 and 61.2% for Google’s Gemini 4 Neon.
+
+The model completed tasks on the benchmark at an average cost of $4.40, compared with $49.98 for Claude Fable 5.2 and $5.82 for Gemini 4 Neon.
+
+On the Artificial Analysis Intelligence Index, GPT-6.3 Astra scored 64, slightly below Claude Fable 5.2 at 64.8 but ahead of Gemini 4 Neon at 61.5 and Claude Opus 5.5 at 59.1.
+
+Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Native audio and video intelligence
+
+For the first time, OpenAI’s Astra model can process audio directly as tokens rather than relying on speech transcription, allowing it to identify changes in tone, background sounds, and their relationship to visual activity.
+
+The model can also process multiple video frames together and selectively revisit portions of recordings at higher frame rates to identify details it may have missed.
+
+AI, tech, and the markets they move, in one daily briefing.
+
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email address
+
+ Subscribe free
+
+We respect your privacy. Unsubscribe anytime.
+
+On LVBench, which evaluates understanding of hour long videos, GPT-6.3 Astra achieved 90.6% accuracy compared with 89.5% for its predecessor, while reducing the estimated cost per answer from $5.11 to $0.26.
+
+OpenAI also highlighted improvements in mechanical and electrical engineering, including the ability to convert 3D models into technical drawings, design circuit boards, run simulations, and refine engineering designs.
+
+Persistent mode and professional capabilities
+
+GPT-6.3 Astra demonstrated improvements in financial modeling and investment banking tasks, scoring 64.7% on the Julius DeepFinance benchmark, compared with 62% for Claude Fable 5.2 and 54.8% for Claude Opus 5.5.
+
+The model achieved 78.5% on an internal mathematical research benchmark when given up to 24 hours per problem through persistent mode, compared with 67.3% at its maximum standard reasoning effort.
+
+On KernelGen 1P, which evaluates the ability to develop high performance kernels for custom AI hardware, persistent mode increased the model’s score from 60.8% to 76.5%.
+
+According to its system card, GPT-6.3 Astra maintains the same risk classifications as its predecessor, including Critical for cybersecurity and High for biological and chemical capabilities and AI self improvement.
+
+OpenAI is rolling out GPT-6.3 Astra across ChatGPT and Codex for Plus, Pro, Business, Edu, and Enterprise subscribers.
+
+The company is tripling Astra usage allowances for Plus, Pro, and Business users while increasing API serving speeds by 25%.
+
+API pricing remains unchanged from GPT-6.2 Astra at $8 per million input tokens, $0.40 per million cached input tokens, and $40 per million output tokens.
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy.
+
+ Next in AI
+ OpenAI’s GPT-6.3 Astra takes first place on Arena’s Code Arena: WebDev leaderboard
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Crypto and stocks news, every morning.
+
+Sections
+
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+
+Company
+ About usTeamContactAdvertisingNews API 
+
+Follow
+ XFacebookTelegramLinkedIn 
+
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+
+© Decentral Media and Crypto Briefing® 2026.
+
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+
+SystemLightDark 
+
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email addressSubscribe free
+ ×
+
+ Free daily briefing
+ Email addressJoin
+ ×
+
+ Crypto Briefing Pro
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+
+Privacy policy

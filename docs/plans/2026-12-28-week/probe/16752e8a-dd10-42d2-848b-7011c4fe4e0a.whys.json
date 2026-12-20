@@ -1,0 +1,55 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did halving a medical device maker's mandatory AI query target lift its sales staff's revenue?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did sales rise after the monthly target fell from 200 queries to 100?",
+     "answer": "The researchers' explanation is time: padding the count to 200 took hours that would otherwise go on selling. The estimated 7% rise in monthly sales is reported only by the Korean outlet, citing the paper through IT Media. The university's own case summary describes a correlation and gives no percentage.",
+     "evidence": [
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "The researchers suggested that the time and effort spent meeting an excessive usage target may have interfered with sales activities."},
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "these queries not only fail to generate useful knowledge but also crowd out productive work time, resulting in tangible lost sales."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The 7% figure appears only on digitaltoday.co.kr, relayed from IT Media; the paper it comes from was not among the sources and was not read. The HKU case summary only says 'A high total number of queries was associated with lower sales performance', which is a correlation, and the Korean report itself says the lift was 'estimated' and the researchers 'suggested' the cause."},
+     "mechanism_type": "opportunity cost of staff time",
+     "stop": null},
+    {"n": 2,
+     "question": "Why could fewer queries mean more sales rather than lost AI benefit?",
+     "answer": "The queries that disappeared were mostly padding: repeats and personal questions. Real work queries held steady, so the cut removed waste without removing useful use, and the month-end rush eased.",
+     "evidence": [
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "About 90% of the decline came from repeated or non-work questions, and there was no statistically significant change in the number of non-repeated, work-related queries."},
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "While the total number of queries dropped, the quality of interaction improved: the share of repeated queries (where employees ask the same question multiple times to drive up counts) fell, and the relevance of queries to actual work tasks increased."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The 90% and 'no statistically significant change' figures are only in the Korean report; the HKU summary gives direction, not size. Queries were classed as work-related or not by the researchers, and neither source read explains how."},
+     "mechanism_type": "measurement: count versus quality of use",
+     "stop": null},
+    {"n": 3,
+     "question": "Why were staff padding their query counts in the first place?",
+     "answer": "The rule paid for count, not use. From 31 March 2025 non-production staff had to log 200 queries a month, with a warning and then a 200 yuan fine for falling short. Staff bunched at exactly the target and crammed queries into the last days of the month.",
+     "evidence": [
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "Among employees who used the AI at least once, 12% entered exactly 200 queries, and 95% stayed at 220 or fewer. Usage was low early in the month, then queries surged as the deadline neared."},
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "Usage logs revealed bunching: a large share of employees recorded exactly 200 queries, just enough to avoid penalties."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The sources differ on the trigger: HKU says the warning came below 90% of target ('fewer than 180 queries'), the Korean report says for failing the target. Headcount is also loose: 'about 5,000' in the Korean report, while HKU gives over 2,000 sales and over 1,000 R&D staff among nearly 9,000, without a total for those covered."},
+     "mechanism_type": "the rule: a usage quota enforced by fines",
+     "stop": null},
+    {"n": 4,
+     "question": "Why did management impose a quota with fines?",
+     "answer": "Voluntary use of the in-house assistant was very low despite internal claims of large time savings, so management forced it. Only the university case offers a reason for the low uptake: staff stuck to their usual ways of working. Neither source tests that reason, or why a count was chosen over another measure.",
+     "evidence": [
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "Despite these demonstrated benefits, organic adoption was low."},
+       {"url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds", "domain": "digitaltoday.co.kr", "date": "2026-12-02", "quote": "The company introduced an in-house AI assistant in March 2025, but voluntary usage in the first month was only 14.8%."},
+       {"url": "https://camo.hku.hk/?p=1543", "domain": "camo.hku.hk", "date": "2026-01-14", "quote": "Accustomed to traditional workflows, the workforce did not voluntarily integrate the new technology, creating a “last mile” problem in technology transformation."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Low uptake itself is on both sites, but they disagree on its size: HKU says monthly usage was 'hovering near zero', the Korean report says 14.8% used it voluntarily in the first month. The 'demonstrated benefits' (a 90% cut in research time, email response rates from 30% to 55%) are stated without a source in the HKU case. The habit explanation is on one site only, as an assertion."},
+     "mechanism_type": "management choice of a volume metric",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for the middle: a fined quota on query counts produced padding, and lowering it removed mostly padding while work queries held. It thins at both ends. The headline 7% sales lift is a single secondary report of an estimate from a paper not read here, and why staff resisted the tool in the first place rests on one unevidenced line.",
+    "open_question": "If counting queries rewards padding, what should a company measure instead to know whether its staff are actually using AI for the work?"
+  }
+}

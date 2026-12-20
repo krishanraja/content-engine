@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "wed",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "The incident report's edit history is the real postmortem",
+      "mechanism": "Sanitized postmortems kill honest failure stories, so the sanitizing becomes the source. The writer pulls every archived version of one vendor's status page entry and incident write-up from the Wayback Machine and diffs them. The wording that got softened, the component name that got removed, and the timestamp that moved show what broke and what the vendor wanted forgotten.",
+      "whyNonObvious": "A generalist reads the final postmortem, while the useful signal sits in the deletions between drafts.",
+      "firstStep": "Pick one AI vendor outage from December 2026 and pull all archived snapshots of its status entry into a side-by-side diff.",
+      "lens": "multi",
+      "score": 0.732
+    },
+    {
+      "rank": 2,
+      "title": "The declination card for one AI system",
+      "mechanism": "A compass points consistently wrong by a known amount, and navigators correct with a printed offset. The writer measures one deployed system against a fixed outside reference, such as 50 invoices with audited answers, and publishes a one-card table of where it drifts, in which direction, and by how much. Leaders get a correction they can apply rather than a vague warning that the tool makes mistakes.",
+      "whyNonObvious": "People frame AI errors as random failures, not as a stable, measurable bias that a reader can correct like magnetic declination.",
+      "firstStep": "Take one AI expense or invoice categorizer and score it against 50 human-audited records to produce the first offset table.",
+      "lens": "multi",
+      "score": 0.723
+    },
+    {
+      "rank": 3,
+      "title": "Dissect the approval button, not the model",
+      "mechanism": "Remove the model from the story completely and treat the human confirmation step as the engineered product. The writer examines one 'ask before acting' flow: what the confirmation screen shows, what is pre-selected, how long it takes, and the share of approvals clicked in under two seconds. That click-through number shows whether the safety step is real oversight or a rubber stamp.",
+      "whyNonObvious": "Every explanation centers on the model, so nobody treats the confirmation dialog as the component that decides whether errors reach the books.",
+      "firstStep": "Ask one finance team using an AI bookkeeping tool to export a week of approval timestamps and count approvals made in under two seconds.",
+      "lens": "multi",
+      "score": 0.695
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "1340208273",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

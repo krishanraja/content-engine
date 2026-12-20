@@ -1,0 +1,6 @@
+{
+  "https://openai.com/signals/enterprise-data/": {"file": "r2-2c9e-oai-signals.txt"},
+  "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/": {"file": "r2-2c9e-uniteai.txt"},
+  "https://letsdatascience.com/news/openai-report-agentic-tools-reach-76-of-enterprise-output-to-1af486e7": {"unreadable": "Cloudflare challenge, HTTP 403, no verbatim text"},
+  "https://openai.com/index/enterprise-ai-in-2027/": {"file": "r2-2c9e-oai-2027.txt"}
+}

@@ -1,0 +1,81 @@
+An Estonian expert says he used AI to crack Russia’s ‘doomsday radio.’ Hobbyists who have tracked the ‘Buzzer’ military station for years aren’t so sure. — Meduza 
+
+Skip to main content
+
+HomeNewsletterAboutShop
+System themeRU
+
+stories
+An Estonian expert says he used AI to crack Russia’s ‘doomsday radio.’ Hobbyists who have tracked the ‘Buzzer’ military station for years aren’t so sure.
+
+December 14, 2026, 6:06 pm
+Source: Meduza
+stories
+An Estonian expert says he used AI to crack Russia’s ‘doomsday radio.’ Hobbyists who have tracked the ‘Buzzer’ military station for years aren’t so sure.
+
+December 14, 2026, 6:06 pm
+Source: Meduza
+
+A spectrogram of UVB-76, 2026
+UVB-76 is one of the world’s most mysterious radio stations. It has broadcast nonstop since 1975, but most of the time all it airs is an intermittent buzz, which earned it the nickname “the Buzzer.” Every so often, though, listeners hear seemingly unrelated words and numbers, such as NZHTI 92809 ISPOLSHCHIK 7854 7985 (a message from November 20, 2023). Operators spell out the words using a phonetic alphabet, so NZHTI is broadcast as “Nikolai, Zhenya, Tatyana, Ivan.” Enthusiasts around the world are trying to solve the mystery of the Buzzer.
+Until 1992, UVB-76 transmitted messages once every few years. After the Soviet Union collapsed, they became more frequent, sometimes coming every week or even every day. On December 24, 2017, someone apparently hijacked the frequency. Listeners heard rap music and a shout of “Glory to Ukraine!” Something similar happened on December 18, 2024, when the station played songs for more than an hour, from the Soviet national anthem to the singer Shaman’s “Ya russkiy” (“I’m Russian”). On the eve of Russia’s full-scale invasion of Ukraine, UVB-76 was more active than usual, but it was silent on February 24, 2022.
+For years, radio enthusiasts linked the station to the Russian military, particularly to Perimeter, a system developed during the Cold War to enable a retaliatory nuclear strike. Supposedly, if UVB-76 ever went silent, Perimeter would launch nuclear missiles. Another theory held that the messages heard on the air were encrypted commands.
+In December 2024, after the station abruptly started playing songs again, Andrey Kartapolov, the head of the State Duma’s defense committee, acknowledged for the first time that UVB-76 was linked to the military. He made the admission in an interview with the newspaper Parlamentskaya Gazeta. But the lawmaker insisted that the station had nothing to do with the Perimeter system. “This station does have a specific role and a fairly important job, but neither has any connection to the nuclear deterrent forces,” he said.
+On December 13, Erik Markus Kannike, an Estonian entrepreneur and military technology expert who previously served as a senior executive at the defense tech company SensusQ, published two pieces about the Buzzer on his website. He claims he solved the station’s mystery by using AI to analyze the available data.
+Kannike concluded that the station broadcasts its routine messages on Mondays and Thursdays, sending one to four on each of those days. Four times a year, usually on a Wednesday, the station airs 10 to 34 spoken messages. Radio enthusiasts call those days “drills.” The drills take place in the second week of December, in the second week of February, in late June, and in late August.
+Kannike confirmed a hypothesis posted on X that the numbers and words broadcast during drills follow repeating sequences, like the markings on a combination lock with numbers on one dial and words on another. For example, the station paired 7487 7999 with KEPLER in December 2020, with PLAZMON in September 2025, and with OFISOPLOT in December 2026. The numbers stay the same, while the code words change periodically. Once he had worked out this system, Kannike was able to predict the messages with up to 62% accuracy. By comparison, random guesses would be right 0.3% of the time.
+Why does that matter? It is now clear, Kannike wrote, that the Buzzer’s messages are almost certainly not encrypted orders, because otherwise they couldn’t be predicted. They appear to be something like a roll call. Kannike noted that Rimantas Pleikys, a radio journalist, historian of radio jamming, and former Lithuanian minister of communications and information technology, had proposed a similar idea as early as 2000. Pleikys believed the messages were meant to confirm that personnel at other military stations were ready.
+In another piece, Kannike analyzed the Buzzer’s station log. A radio enthusiast found it in 2011 in an abandoned building in the Moscow region that had housed the transmitter until 2010. Notes from the crew on duty suggest that some messages signal when to start or end exercises, such as simulations of a terrorist attack or a war.
+Enthusiasts trying to solve the UVB-76 mystery have criticized Kannike for the sensational headline on his first piece, “AI has cracked Russia’s doomsday radio.” One Hacker News user wrote that the program “has worked out the surrounding structure of the message” and added, “Cool. What is the message saying?”
+
+From Meduza’s archives
+
+Stay tuned Russian UVB-76 radio station, rumored to be run by the military, broadcasts burst of mysterious messages 
+
+news
+
+2 years ago
+
+From Meduza’s archives
+
+Stay tuned Russian UVB-76 radio station, rumored to be run by the military, broadcasts burst of mysterious messages 
+
+news
+
+2 years ago
+
+At Meduza, we are committed to transparency about our use of artificial intelligence in the newsroom. The story you’re reading was written by one of our living, breathing journalists and translated from Russian using an AI model configured to follow our strict editorial standards. This translation process is the result of extensive testing and refinements to ensure our English-language coverage is timely and accurate. A Meduza editor reviews every draft before publication.
+If you find any errors in this translation, please contact us at [email protected].
+To read Meduza’s exclusive content in English, please subscribe to our newsletter.
+How we use AI to translate
+
+Site Index
+
+meduza
+About
+Code of conduct
+Privacy notes
+Cookies
+Meduza in Russian
+Support Meduza
+
+Platforms
+Facebook
+Twitter
+Instagram
+RSS
+
+Podcast
+The Naked Pravda
+
+Newsletter
+The Real Russia. Today.
+
+Subscribe to Meduza’s newsletter and don’t miss the next major event 
+in the post-Soviet region. Available everywhere with an Internet connection.
+ Protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+EmailSubscribe
+
+Found an error? Select it and press Ctrl+Enter
+© 2026 Meduza. All rights reserved

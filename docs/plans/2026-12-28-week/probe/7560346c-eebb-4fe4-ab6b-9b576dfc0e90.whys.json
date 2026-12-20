@@ -1,0 +1,116 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are start-ups paying doctors to train AI clones of themselves for drug makers?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why are start-ups such as Brox paying doctors to train AI clones of themselves?",
+      "answer": "Because drug makers already spend billions paying doctors for market research, and doctors are scarce and slow to reach. A clone trained on one doctor's interviews can be polled cheaply and at once, so Brox buys the doctor's time once and sells access to the clone many times.",
+      "evidence": [
+        {
+          "url": "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+          "domain": "technologyreview.com",
+          "date": "2026-12-14",
+          "quote": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do"
+        },
+        {
+          "url": "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven.md",
+          "domain": "welcome.ai",
+          "date": "2026-12-14",
+          "quote": "Drug companies spend billions of dollars annually on physician market research, while doctors’ time is limited and some specialists are hard to reach."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The headline rate of $500 an hour is not shown in the body of the MIT Technology Review story; the one doctor named there earned about $400 for an hourlong first call and about $700 in total. Every secondary page read here retells the MIT Technology Review report, so the two sites are not independent reporting."
+      },
+      "mechanism_type": "money: buy the doctor's time once, resell the clone's answers",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a drug maker pay up to $2 million a year for clones rather than interview the doctors?",
+      "answer": "Because the clone is sold as a subscription that can be reused across studies and asked new questions in hours, including in niche specialties where few doctors can be recruited. Brox says about 400 dermatologist clones cover one in 12 of the doctors it targets.",
+      "evidence": [
+        {
+          "url": "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+          "domain": "technologyreview.com",
+          "date": "2026-12-14",
+          "quote": "It counts Pfizer among its pharmaceutical clients and charges companies $2 million a year for its highest tier of access to the clones."
+        },
+        {
+          "url": "https://www.gadgetreview.com/doctors-are-earning-500-an-hour-to-train-ai-versions-of-themselves",
+          "domain": "gadgetreview.com",
+          "date": "2026-12-14",
+          "quote": "The business model depends on reuse: a single set of interviews can serve multiple studies and product cycles without additional physician recruitment."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Gadget Review adds that this efficiency is unmeasured: \"no source has independently measured that benefit\". The reuse logic is the trade press's reading of the model, not a figure from Brox or Pfizer. Searched the six readable pages."
+      },
+      "mechanism_type": "the model: subscription access to a reusable panel",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "But why would reused clone answers be worth anything to the buyer?",
+      "answer": "Only if a clone answers like its own doctor rather than like any doctor. Brox reports 87% agreement against 48% for a generic model, from its own unaudited test. Columbia's Olivier Toubia found clones of 2,000 people were barely more accurate than a generic model given basic demographics.",
+      "evidence": [
+        {
+          "url": "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+          "domain": "technologyreview.com",
+          "date": "2026-12-14",
+          "quote": "Brocklebank says when you compare the Brox clones' answers with those offered by their real human counterparts, the clones have an 87% accuracy rate, versus a generic AI baseline of 48%."
+        },
+        {
+          "url": "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+          "domain": "technologyreview.com",
+          "date": "2026-12-14",
+          "quote": "While the answers were accurate, he says, they weren’t much more accurate than the answers from a general AI model that was fed some basic demographic data."
+        },
+        {
+          "url": "https://www.gadgetreview.com/doctors-are-earning-500-an-hour-to-train-ai-versions-of-themselves",
+          "domain": "gadgetreview.com",
+          "date": "2026-12-14",
+          "quote": "Digital twin accuracy reached 71.72% across 2,058 participants, but person-specific insight over generic models remains unconfirmed."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Toubia also found that clones built from interviews run by AI agents matched people better, and Brox trains clones through AI-agent calls, so its higher figure is not implausible. No independent test on a physician population was found; the counter-studies cited (Toubia, Pew, Nature Human Behaviour) are consumer panels."
+      },
+      "mechanism_type": "the model: individual fidelity versus what the base model already knows about doctors",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would drug makers buy clones whose individual accuracy is unproven?",
+      "answer": "The sources offer one researcher's guess, not evidence: some buyers are under pressure to look AI-forward and want numbers for a slide. No buyer, Pfizer included, is quoted on why it pays. This is motive, and nothing read measures it.",
+      "evidence": [
+        {
+          "url": "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+          "domain": "technologyreview.com",
+          "date": "2026-12-14",
+          "quote": "“I think some people are just under so much pressure to do something to be able to show you’re ’AI-forward,’” he says."
+        },
+        {
+          "url": "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/",
+          "domain": "forklog.com",
+          "date": "2026-12-14",
+          "quote": "He suggests that some companies are so eager to appear advanced in AI that they are willing to publish weak studies just to show results."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "Welcome.ai reads demand as a real need: specialists are hard to reach and a clone can be queried repeatedly. ForkLog only retells the MIT Technology Review quote, so this rung rests on one person's view in one report."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The business sells reuse: a doctor is paid once, the clone is sold many times. Its value rests on a gap nobody outside the company has measured, whether a clone says what that particular doctor would say or what any doctor would say. The only number for doctors comes from Brox itself. If clones carry real individual signal, an independent test on doctors would show them beating a generic model given demographics; if they do not, they still sell as fast numbers for a slide. The signal that separates the two is a published, independent physician validation, from a buyer such as Pfizer or a researcher.",
+    "open_question": "If a report quotes a doctor who never said the words, how would you know which answers came from a person?"
+  }
+}

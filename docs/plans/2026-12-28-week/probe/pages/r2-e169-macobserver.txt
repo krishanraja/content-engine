@@ -1,0 +1,61 @@
+OpenAI Launches Skydive to Control Your Mac in Real Time With ChatGPT
+Latest news
+iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair
+2 hours ago
+Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico
+3 hours ago
+ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut
+3 hours ago
+ChatGPT Voice Adds Live Video and Screen Sharing to GPT-Live on iPhone
+12 hours ago
+Claude Adds Quick Write and Live Translation in Beta
+13 hours ago
+OpenAI has launched Skydive, a new feature in the ChatGPT desktop app for macOS that lets you control your Mac using voice or text commands. The AI agent can navigate applications, edit documents, manage files, and perform tasks in real time, even before you finish giving instructions.
+The launch follows OpenAI’s acquisition of Sky, a Mac automation app developed by the creators of Workflow, which later became Apple’s Shortcuts app.
+How ChatGPT Skydive Works on Mac
+Powered by GPT-6.1 Terra, Skydive continuously processes a live video feed of your desktop alongside your voice instructions. Previous computer-use implementations relied on individual screenshots to understand changes on the screen between actions.
+Don’t miss the best of The Mac Observer
+Add us to your Google favorites and see more of our Apple reporting in your Google Search results. One tap, no account changes.
+Or get it by email
+According to OpenAI’s announcement, Skydive delivers 17 times faster response times in Default mode and 26 times faster response times in Fastest mode compared to existing ChatGPT computer-use capabilities.
+In OSWorld 2.1 benchmark testing, the agent completed desktop tasks in approximately two minutes, compared to 11 minutes previously, while maintaining similar accuracy.
+OpenAI also addressed privacy concerns surrounding continuous screen and microphone access:
+The images, videos, and audio from the Skydive app are never stored or retained.
+However, OpenAI can retain transcripts, textual screen summaries, and action records when its safety systems identify potential concerns. Skydive also requests user review before sensitive actions, including sending messages and permanently deleting files.
+How to Enable Skydive in ChatGPT on Mac
+You can activate Skydive by following these steps:
+Update the ChatGPT desktop app to the latest version.
+Select the Skydive icon next to your profile in the sidebar.
+Grant Screen Recording and Accessibility or Device Control permissions.
+Allow microphone access if you prefer using voice commands.
+Press Control + Space to launch Skydive from any application.
+You can switch between voice and text input using Command + D or press Escape twice to stop an active task.
+ChatGPT Skydive Availability and Usage Limits
+Skydive is rolling out to ChatGPT Pro subscribers outside the EEA, UK, and Switzerland, alongside Business Premium users worldwide.
+The feature shares usage allowances with ChatGPT Work and Codex, offering approximately five to 25 hours of weekly use at Default speed, depending on your subscription.
+ChatGPT Plus users currently have no access to Skydive, while Windows support remains unavailable at launch.
+Discussion
+Cancel reply
+Join the discussionCommenting as a guest — your email is never published · Log in
+Protected by Akismet — be kind, stay on topic.
+PreviewPost comment
+Δ
+This site uses Akismet to reduce spam. Learn how your comment data is processed.
+Related Articles
+01
+iFixit Teardown Reveals Why the New iPad mini Is Easier to Repair
+iFixit has published its teardown of Apple’s latest iPad mini with the A20 Pro chip, revealing several internal design changes...
+02
+Apple Brings AirPods Pro Hearing Test and Hearing Aid to Mexico
+Apple has brought Hearing Test and Hearing Aid to AirPods Pro 2 and AirPods Pro 3 in Mexico. The company...
+03
+ChatGPT Dot Adds Apple Watch Support, iPhone Apps, and a Mac Shortcut
+OpenAI announced three new features for ChatGPT Dot on Thursday, December 17. The update lets you message or call your...
+04
+ChatGPT Voice Adds Live Video and Screen Sharing to GPT-Live on iPhone
+OpenAI is rolling out live video and screen sharing in ChatGPT Voice on iPhone with GPT-Live-1.2. The update lets ChatGPT...
+497574
+Shane Watson
+news
+0
+1797322381

@@ -1,0 +1,38 @@
+{
+ "week_start": "2026-12-28",
+ "series": "under_the_hood",
+ "options": [
+  {
+   "id": "150ae547-ecf7-4fec-98d2-227abf3c1ba6",
+   "rank": 1,
+   "pitch": "Meta's Muse Video 2 makes a 30-second clip with sound for about $2.40: tips for a first draft in minutes. Meta's Muse Video 2 makes clips up to 30 seconds with sound and several shots, at $0.08 a second, about $2.40 a clip. For any business, the first draft of a video advert now costs almost nothing.",
+   "why_now": "Meta released Muse Video 2 on 16 December 2026.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf",
+   "rank": 2,
+   "pitch": "Skydive's checklist, step by step: it asks before it sends a message or deletes a file, and just does the rest. OpenAI's Skydive lets ChatGPT drive a Mac while you talk, 17 times faster than before, and pauses only before actions like sending a message or deleting files for good. For any business, it is a checklist to copy: how to decide which actions need a yes.",
+   "why_now": "OpenAI launched Skydive on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "a4c7f520-b176-413a-a67c-0bec85abe697",
+   "rank": 3,
+   "pitch": "Cloudflare's $8.6 billion AI contract is mostly for ordinary processors in data centres. Cloudflare agreed a seven-year contract for over $8.6 billion with a US AI company, and $7.9 billion of it is for ordinary CPUs. For any business, it shows what running AI agents actually costs: a lot of plain computing around the clever part.",
+   "why_now": "Cloudflare filed the deal with the SEC on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "6dfa5c2b-00be-47e5-8e3d-5582a1571a58",
+   "rank": 4,
+   "pitch": "GPT-6.3 Astra watches and listens for itself, cuts the cost of an hour of video from $5.11 to $0.26, and can run for 24 hours. OpenAI's GPT-6.3 Astra takes in sound and video directly, so an answer about an hour of video fell from $5.11 to $0.26, and a new persistent mode can work on one request for up to 24 hours. For any business, recordings of calls, meetings and sites become cheap to read, and long jobs come with a new question about when to stop.",
+   "why_now": "OpenAI released GPT-6.3 Astra on 11 December 2026.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

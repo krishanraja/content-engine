@@ -1,0 +1,404 @@
+Samsung lays out for $14.5B for data center cooling specialists Modexus | Network World
+
+Topics
+
+News
+
+Opinion
+
+Features
+
+Buyer’s Guides
+
+Newsletters
+
+Resources
+
+ Search 
+
+ Menu 
+
+ Topics
+
+ Close
+
+5G
+
+Analytics
+
+Artificial Intelligence
+
+Careers
+
+Cloud Computing
+
+Commercial Content
+
+CPUs and Processors
+
+Data Center
+
+Edge Computing
+
+Enterprise Buyer’s Guides
+
+Enterprise Storage
+
+Generative AI
+
+Industry
+
+Internet of Things
+
+IT Leadership
+
+Linux
+
+Network Management Software
+
+Network Security
+
+Networking
+
+Security
+
+Virtualization
+
+ Back
+
+ Close
+
+ Search
+
+ Topics
+News
+
+Opinion
+
+Features
+
+Buyer’s Guides
+
+Newsletters
+
+Resources
+
+More
+
+News
+
+Features
+
+Blogs/Opinion
+
+BrandPosts
+
+Events
+
+Videos
+
+Buyer’s Guides
+
+ Topics
+
+Topics
+
+5G
+
+Analytics
+
+Artificial Intelligence
+
+Careers
+
+Cloud Computing
+
+Commercial Content
+
+CPUs and Processors
+
+Data Center
+
+Edge Computing
+
+Enterprise Buyer’s Guides
+
+Enterprise Storage
+
+Generative AI
+
+Industry
+
+Internet of Things
+
+IT Leadership
+
+Linux
+
+Network Management Software
+
+Network Security
+
+Networking
+
+Security
+
+Virtualization
+
+ Home
+
+ Blogs
+
+ Data Center Explorer
+
+ by Andy Patrizio
+
+Samsung lays out for $14.5B for data center cooling specialists Modexus
+
+ News
+
+ Dec 10, 20263 mins
+
+ Samsung/Modexus deal is a major expansion of AI-scale data center cooling efforts 
+
+ Credit: IgorsPerspective / Shutterstock 
+
+Samsung Electronics has agreed to acquire thermal management and commercial HVAC manufacturer Modexus Solutions for approximately $14.5 billion, Samsung’s largest acquisition to date.
+
+Samsung will pay $267.35 per share in cash for Modexus, a Wisconsin-based company specializing in advanced thermal management technologies, commercial heating and cooling systems, and data center cooling solutions. The transaction has received unanimous approval from the boards of both companies.
+
+The deal is a significant strategic investment by Samsung in the infrastructure supporting artificial intelligence workloads, especially since Samsung does not make systems or servers, it makes the components that go in servers.
+
+The acquisition is expected to close in mid-2027, pending approval from Modexus shareholders and regulatory authorities, including U.S. antitrust regulators. Samsung plans to finance the purchase using existing cash reserves.
+
+Modexus offers a broad and established portfolio of air- and liquid-cooling technologies that address the thermal management requirements of hyperscale data centers, AI infrastructure providers and other large commercial facilities.
+
+Its product portfolio includes chillers, commercial HVAC systems and advanced thermal management solutions. Drawing is increasingly becoming a significant issue in data center operations, especially since many AI powered systems feature extremely dense computer environments that cannot be cooled by air.
+
+“The AI infrastructure segment is poised for sustained expansion, and strengthening our presence in AI data center cooling is essential for driving Samsung’s future growth,” said TM Roh, President and CEO of Samsung Electronics in a statement. “By integrating the technology leadership of both companies with our operational excellence, we will transform the HVAC business into a core growth engine.”
+
+The company, formerly known as Modine Manufacturing, has been in business since 1916 and reported approximately $2.1 billion in revenue for the fiscal year ending March 2026.
+
+This is not Samsung’s first acquisition in the cooling arena. In 2025, it purchased German HVAC manufacturer FläktGroup for approximately $1.68 billion. FläktGroup has an established European presence and Modexus is primarily in North American position, so there is little overlap.
+
+Modexus will continue operating as a standalone subsidiary following the acquisition. Its existing management team will remain in place, and the company will retain its Wisconsin headquarters and existing manufacturing locations, according to Samsung.
+
+The acquisition also establishes a potential platform for integrating Samsung technologies into broader data center infrastructure offerings, although the companies have not detailed specific product integration plans.
+
+Data CenterData Center ManagementEnergy IndustryIndustryMarketsServersTechnology Industry
+
+by Andy Patrizio
+
+LinkedIn
+
+X
+
+Andy Patrizio is a freelance journalist based in southern California who has covered the computer industry for 20 years and has built every x86 PC he’s ever owned, laptops not included. Andy writes th... Read full bio
+
+ More from this author
+
+news
+
+Intel sees strong AI-driven CPU demand
+
+Dec 11, 2026 3 mins
+
+news
+
+AI buildout exacerbates shortage of printed circuit boards
+
+Dec 11, 2026 3 mins
+
+news
+
+How the new Jobs Act will impact future data center development
+
+Dec 9, 2026 5 mins
+
+news
+
+Tesla targets data center power market with Powercore
+
+Nov 30, 2026 3 mins
+
+news
+
+Dell and Microsoft drive private AI as enterprises seek greater data control
+
+Nov 19, 2026 3 mins
+
+news
+
+Nvidia expands AI infrastructure push into high-performance computing
+
+Nov 18, 2026 4 mins
+
+news
+
+Data center boom faces challenges beyond water and power
+
+Nov 16, 2026 4 mins
+
+Show me more
+
+PopularArticlesPodcastsVideos
+
+ news 
+
+Kubernetes 1.38 advances resource optimization and cluster networking
+
+By Sean Michael Kerner
+
+Dec 17, 20267 mins
+
+Data CenterNetworkingVirtualization
+
+ news 
+
+Oracle patches a 9.8 severity authentication hole in Oracle Database Server
+
+By Evan Schuman
+
+Dec 16, 20265 mins
+
+Access ControlAuthenticationIdentity and Access Management
+
+ feature 
+
+Boston-based Towardex takes internet connectivity to the streets
+
+By Neal Weinberg
+
+Dec 16, 20266 mins
+
+Internet Service ProvidersMarketsTelecommunications Industry
+
+ podcast 
+
+Has the hype around ‘Internet of Things’ paid off? | Ep. 145
+
+Apr 18, 202436 mins
+
+IoT PlatformsIoT Security
+
+ podcast 
+
+Episode 1: Understanding Cisco’s Converged SDN Transport
+
+Sep 24, 202120 mins
+
+Cisco SystemsInternetNetworking
+
+ podcast 
+
+Episode 2: Pluggable Optics and the Internet for the Future
+
+Sep 23, 202117 mins
+
+Cisco SystemsComputers and PeripheralsInternet
+
+ video 
+
+Master Linux Math with the bc Command | Easy CLI Calculations Explained!
+
+Jun 23, 20251 mins
+
+Operating Systems
+
+ video 
+
+Master Linux Math in Seconds: How to Use the expr Command Like a Pro
+
+Jun 17, 20251 mins
+
+Operating Systems
+
+ video 
+
+How to Do Math in the Command Line Using Double Parentheses
+
+Jun 6, 20251 mins
+
+Operating Systems
+
+Sponsored Links
+
+ Enterprise Business Tools | Spectrum Business
+
+About
+
+About Us
+
+Advertise
+
+Contact Us
+
+Editorial Ethics Policy
+
+Foundry Careers
+
+Reprints
+
+Newsletters
+
+Contribute to Network World
+
+Add Network World as a Preferred Source in Google Search
+
+Policies
+
+Terms of Service
+
+Privacy Policy
+
+Cookie Policy
+
+Copyright Notice
+
+Member Preferences
+
+About AdChoices
+
+Your California Privacy Rights
+
+Privacy Settings
+
+Licensing & Eprints
+
+More
+
+News
+
+Features
+
+Blogs/Opinion
+
+BrandPosts
+
+Events
+
+Videos
+
+Buyer’s Guides
+
+Our Network
+
+CIO
+
+Computerworld
+
+CSO
+
+InfoWorld
+
+Facebook
+
+X
+
+YouTube
+
+Google News
+
+LinkedIn
+
+ © 2026 FoundryCo, Inc. All Rights Reserved.

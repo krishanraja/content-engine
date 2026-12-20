@@ -1,0 +1,57 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Deutsche Telekom put live translation inside ordinary phone calls rather than in an app?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why build the translation into the call itself rather than into a phone app?",
+     "answer": "So that anyone on a Telekom mobile contract can use it on any 4G or 5G phone, without installing anything or owning a particular handset. Telekom pitches the absence of apps and special devices as the point of the product.",
+     "evidence": [
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the", "domain": "telekom.com", "date": "2026-03-02", "quote": "We remove barriers — no apps, no special devices, no technical complexity. AI becomes simple, intuitive and available to everyone."},
+       {"url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw/", "domain": "openai.com", "date": "2026-12-16", "quote": "The ability to put it in the network, without installing an app or even having a smartphone, opened up our thinking about what we could do with voice for customers."},
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls", "domain": "telekom.com", "date": "2026-12-14", "quote": "Neither an additional app nor a special smartphone is needed to use the AI Assistant. All that is required is a 4G- or 5G-capable mobile phone and a MagentaMobil contract."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "An app still sits in the route: ppc.land (2026-12-17) notes \"the assistant has to be booked in the MeinMagenta app before it can be used\", and it needs a MagentaMobil contract, so it is open to Telekom customers only, not to everyone."},
+     "mechanism_type": "the product design: AI placed in the operator's core network, triggered by \"Hey Magenta\" or *9 during a call",
+     "stop": null},
+    {"n": 2,
+     "question": "Why could Telekom put it inside the call now, when it could not before?",
+     "answer": "Two things changed. Telekom moved its core network to a cloud setup that lets it add new functions quickly, and OpenAI's speech model became full-duplex: it can listen and speak at once, with lower delay, so translation keeps pace with a live conversation.",
+     "evidence": [
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls", "domain": "telekom.com", "date": "2026-12-14", "quote": "This was made possible by the transition to a modern, flexible cloud infrastructure and the automation of technical processes."},
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls", "domain": "telekom.com", "date": "2026-12-14", "quote": "OpenAI provides the state-of-the-art frontier AI model behind the Magenta AI Assistant’s live translation, with native full-duplex speech technology that can listen and translate aloud simultaneously to help conversations flow naturally."},
+       {"url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw/", "domain": "openai.com", "date": "2026-12-16", "quote": "“The evolution has been phenomenal: falling latency, improving translation quality, full-duplex conversations, the ability to talk and listen at the same time,” says Sheth."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Neither company gives a latency or accuracy figure; ppc.land (2026-12-17): \"There is no latency figure in milliseconds or seconds, no accuracy score, no error rate and no comparison between languages.\" The stack also shifted within the year: the March announcement named ElevenLabs and Radisys and not OpenAI, and the launch covers 17 languages against the up to 50 planned in March."},
+     "mechanism_type": "the model and the network: a full-duplex speech model plugged into a cloud-native core network (network integration by Mavenir)",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does Telekom want AI inside the voice network at all?",
+     "answer": "Its stated strategy is to become an AI-first, or AI-native, telco. Its executives argue the voice network is where customers already are, so putting intelligence there reinvents the call rather than adding one more standalone app.",
+     "evidence": [
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the", "domain": "telekom.com", "date": "2026-03-02", "quote": "This is another step on the way to becoming an AI-first telco that sets the standard and enables secure AI experiences."},
+       {"url": "https://openai.com/index/deutsche-telekom", "domain": "openai.com", "date": "2026-07-10", "quote": "\"We can use AI to bring intelligence into the voice network where customers already are,\" he explains."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both sources are the companies' own promotion; ppc.land (2026-12-17) calls OpenAI's page \"a sales document\". App-based rivals take the opposite bet: ppc.land notes Google's live translation features \"run in an app on the phone. Telekom's argument is the opposite\"."},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 4,
+     "question": "Why would a phone operator want to be AI-first rather than simply carry calls?",
+     "answer": "The sources point to money from the network position: after a free test phase the assistant is sold as a day, week or month pass, and operators have long tried to sell products beyond connectivity. Neither company says outright that new revenue is the reason.",
+     "evidence": [
+       {"url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls", "domain": "telekom.com", "date": "2026-12-14", "quote": "During the test phase the AI Assistant is free until the end of June 2027. After that, it can be booked in the MeinMagenta app as a day pass for EUR 1.95, a week pass for EUR 2.95 or a month pass for EUR 6.95."},
+       {"url": "https://ppc.land/telekom-took-about-12-months-to-put-openais-translator-inside-phone-calls/", "domain": "ppc.land", "date": "2026-12-17", "quote": "Operators have tried for years to turn their position in the network into products that reach beyond connectivity."},
+       {"url": "https://openai.com/index/deutsche-telekom", "domain": "openai.com", "date": "2026-07-10", "quote": "For decades, telco providers focused on connecting people. But Abrahamson believes AI creates an opportunity to fundamentally reinvent the voice experience itself."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Telekom frames the motive as access, not revenue (\"AI becomes simple, intuitive and available to everyone\", telekom.com, 2026-03-02), and OpenAI's July page speaks of a mission \"to democratize access to AI\". No source gives a revenue target, booking numbers or a business case; ppc.land says Telekom's release does not say \"how many customers have booked it\"."},
+     "mechanism_type": "the money: free beta until end of June 2027, then paid passes at EUR 1.95 a day, EUR 2.95 a week or EUR 6.95 a month",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Telekom put translation in the call because a cloud-native core network and a full-duplex speech model finally let it, and because it wants to be an AI-first telco that sells AI from the one place it owns: the call. The revenue motive is inferred from the paid passes, not stated, and no usage, latency or accuracy figures exist. Two futures follow from two assumptions. If being in the network beats being on the phone, Telekom keeps charging after June 2027 and extends the assistant to further Telekom countries in 2027 as it says it will. If free app-based translation on the handset (Google's, per ppc.land) is good enough, the passes struggle and the feature is bundled free or narrowed. The separating signal is what Telekom does when the free test phase ends at the end of June 2027: paid passes kept and rollouts announced, or the price waived.",
+    "open_question": "Will people pay their phone company by the day for a translator that free apps on the same phone already offer?"
+  }
+}

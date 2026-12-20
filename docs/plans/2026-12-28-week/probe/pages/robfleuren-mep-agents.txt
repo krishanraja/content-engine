@@ -1,0 +1,27 @@
+
+Six AI Agents Design an Office's Building Systems in 4.5 Hours — AI & Robotics Blog
+AI & Robotics
+Blog
+The latest news on AI, robotics and automation.
+From humanoids on the factory floor to billion-dollar rounds in Silicon Valley.
+Over Rob
+🌙
+EN
+▼
+The latest news on AI, robotics and automation.
+From humanoids on the factory floor to billion-dollar rounds in Silicon Valley.
+09 December 2026
+AI models
+Six AI Agents Design an Office's Building Systems in 4.5 Hours
+At Solvaix, five AI agents designed ventilation, plumbing, sprinklers and power, while a sixth reviewer helped fix 371 issues.
+Six AI agents have jointly designed the complete building services for an eight-story office building, in about four and a half hours. That is the latest demo from Solvaix, a builder who has spent weeks experimenting with AI agents for so-called MEP design: ventilation, heating, cooling, plumbing, sprinklers and electrical. It is exactly the kind of work where construction projects often go wrong, because all those systems have to fit into the same cramped ceiling space.
+Five agents, all running on Anthropic's Claude Opus 5.5, each designed their own system at the same time. A sixth agent only checked their work. In the first round alone it found 345 problems, such as sprinkler pipes running straight through air ducts and cable trays blocking air vents. After six rounds of checking and fixing, all 371 issues identified had been resolved.
+The building was deliberately chosen to be tricky. Around a large open atrium, the first three floors are open to it, while the five upper floors sit behind glass. For fire safety, the agents placed sprinklers along the glass and four rooftop exhaust fans that together can remove about 238,000 cubic meters of smoke per hour. The final result has nearly 4,000 elements on one sheet: about 24 kilometers of pipe, more than 8 kilometers of duct and 3,342 sprinkler heads, referenced against US building, electrical and sprinkler codes.
+One caveat: this is an experiment and a 3D visualization based on the agents' data. A real building design still has to be calculated and approved by licensed engineers. Still, the lesson is clear. The pattern of specialists plus a strict reviewer works, and coordinating building services, which today often takes weeks of puzzling, could soon take hours. For engineering firms, AI is becoming a tireless drafter, with humans keeping final responsibility.
+Film: Solvaix's AI agents design the building services for an eight-story office (source: Solvaix).
+Sources: 
+LinkedIn (Ahmad Saroya)
+, 
+What People Made / Solvaix on X
+← Latest articles
+© 2026 Rob Fleuren. All rights reserved.

@@ -1,0 +1,32 @@
+{
+  "https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1": {
+    "file": "r2-3f1c-bgov.txt"
+  },
+  "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips": {
+    "file": "r2-3f1c-yourstory.txt"
+  },
+  "https://ceoworld.biz/2026/12/17/anthropic-nvidia-chip-financing-17-billion/": {
+    "file": "r2-3f1c-ceoworld.txt"
+  },
+  "https://www.disruptionbanking.com/2026/12/17/anthropic-in-early-talks-for-17-billion-nvidia-chip-financing-under-500-billion-platform/": {
+    "file": "r2-3f1c-disruptionbanking.txt"
+  },
+  "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/": {
+    "file": "r2-3f1c-citybiz.txt"
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital": {
+    "file": "r2-3f1c-nvidia-release.txt"
+  },
+  "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073040/anthropicpbc-fwpxeeaprospea.htm": {
+    "file": "r2-3f1c-sec-fwp.txt"
+  },
+  "https://letsdatascience.com/news/anthropic-reportedly-in-talks-for-17b-nvidia-chip-debt-bloom-0bc44f4d": {
+    "unreadable": "HTTP 403 to direct fetch; no verbatim text saved"
+  },
+  "https://finimize.com/content/anthropic-eyes-17-billion-deal-to-fund-nvidia-chips": {
+    "unreadable": "HTTP 202 empty body; no verbatim text saved"
+  },
+  "https://fourweekmba.com/ai-anthropic-seeks-17b-from-lenders-to-buy-nvidia-chips/": {
+    "unreadable": "HTTP 403 Forbidden"
+  }
+}

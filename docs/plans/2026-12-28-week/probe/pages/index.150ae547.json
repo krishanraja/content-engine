@@ -1,0 +1,35 @@
+{
+  "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/": {
+    "file": "r2-150a-fb-newsroom.txt"
+  },
+  "https://yourstory.com/ai-story/meta-launches-muse-video-2-and-image-2-for-ai-content-creation": {
+    "file": "r2-150a-yourstory.txt"
+  },
+  "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/": {
+    "file": "r2-150a-testingcatalog.txt"
+  },
+  "https://www.digit.in/news/general/meta-launches-muse-image-2-and-video-2-ai-models-30-second-videos-to-improved-realism-check-all-enhancements.html": {
+    "file": "r2-150a-digit.txt"
+  },
+  "https://cryptobriefing.com/meta-muse-image-video-2-api/": {
+    "file": "r2-150a-cryptobriefing.txt"
+  },
+  "https://digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse": {
+    "file": "r2-150a-digitaltrends.txt"
+  },
+  "https://letsdatascience.com/news/meta-launches-muse-video-2-and-muse-image-2-models-2b14444c": {
+    "unreadable": "HTTP 403 forbidden"
+  },
+  "https://alphasignal.ai/news/meta-releases-muse-video-2-to-turn-reference-images-into-editable-sequences": {
+    "file": "r2-150a-alphasignal.txt"
+  },
+  "https://research.meta.ai/blog/muse-video2-and-image2": {
+    "file": "r2-150a-meta-research-blog.txt"
+  },
+  "https://dev.meta.ai/docs/models": {
+    "file": "r2-150a-meta-dev-models.txt"
+  },
+  "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2": {
+    "file": "r2-150a-meta-dev-blog.txt"
+  }
+}

@@ -1,0 +1,2776 @@
+{
+ "options": {
+  "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58": [
+   {
+    "lens": "series",
+    "text": "How it works: until this release the model never heard or watched a recording; it read a transcript and looked at a handful of stills, so a sigh, a pause or a sarcastic tone never reached it.",
+    "rests_on": "relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video"
+   },
+   {
+    "lens": "series",
+    "text": "The money: any firm paying for a transcription or frame-grabbing step before its AI sees a call or a video should check which of those line items OpenAI's \"until now\" is meant to make redundant.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: \"until now\" is OpenAI describing its own models, so the test is simple: give it a recording where the meaning sits in tone or on screen rather than in the words, and see whether it catches what a transcript would drop.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "By OpenAI's own account, its models have so far 'watched' a video the way a busy executive handles a long meeting: they read the transcript and looked at a few stills. If your team has been sending AI a recording and assuming it saw the whole thing, it was working from the notes.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The launch post's headline news is that the model can now hear the audio and see the video it is given. Whatever a recording carried beyond its words and its still frames, such as tone, pauses or movement, the models were getting second hand until now.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "'Extracting individual frames from a video' means the AI was effectively flicking through a photo album of your footage. Anything that happened between the snapshots it chose simply did not happen, as far as it knew.",
+    "rests_on": "extracting individual frames from a video"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Until this month, OpenAI's models watched a video the way you would flick through a box of holiday snaps: one still frame at a time, never the film itself.",
+    "rests_on": "extracting individual frames from a video"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The machine sold as able to understand anything could not actually hear a recording; it had someone type it up first and read the transcript, like a busy executive skimming the minutes of a meeting they skipped.",
+    "rests_on": "transcribing speech"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "OpenAI's own launch note admits its models needed a helper just to take in a recording, so any firm that paid for 'AI video analysis' until now was paying for a reader working from notes and stills.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings"
+   },
+   {
+    "lens": "funny",
+    "text": "Until this month, the AI that could write you a sonnet watched your video by reading the transcript and looking at a few holiday snaps of it.",
+    "rests_on": "OpenAI, Introducing GPT-6.3 Astra (2026-12-11): \"Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video.\""
+   }
+  ],
+  "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61": [
+   {
+    "lens": "series",
+    "text": "An AI lab is borrowing to buy chips, which turns the chip bill from an investor bet into a debt to be repaid. Lenders now carry part of the AI build-out, and the chips themselves become the thing they lend against.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips"
+   },
+   {
+    "lens": "series",
+    "text": "The money goes round in a circle: the chipmaker announces a giant partnership, and the first deal under it is borrowed money spent on that chipmaker's own chips.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $17 billion loan sounds like the whole story, but it is only the first deal under a $500 billion partnership. Seventeen billion is the starter instalment.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The money is borrowed so it can be spent on chips. In AI, you take on debt the way other firms order office supplies.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A $17 billion loan is only the opening move: it is the first deal in a $500 billion partnership, which leaves about $483 billion of the plan still to come.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The money is borrowed to buy Nvidia chips, under a partnership Nvidia itself announced, so the cash travels in a remarkably short circle.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips"
+   },
+   {
+    "lens": "funny",
+    "text": "The most advanced thinking machines on earth are being bought the way you buy a van: on finance.",
+    "rests_on": "Bloomberg Government, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): \"The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.\""
+   }
+  ],
+  "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0": [
+   {
+    "lens": "series",
+    "text": "The price works out per head, which tells you what is really being bought: a small team that already knows how to build coding agents. For any leader, that is a benchmark for what scarce AI talent costs when bought whole.",
+    "rests_on": "paying $6.5 million per employee"
+   },
+   {
+    "lens": "series",
+    "text": "The deal is paid in stock, so no cash changes hands; both sides are betting on Replit's future value instead.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Your next hiring budget has a new comparison point: $6.5 million a head, if you buy the whole company.",
+    "rests_on": "paying $6.5 million per employee"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $110 million deal, paid in stock. The AI coding race now runs on one company's shares buying another company's people.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Divide $110 million by $6.5 million a head and Replit bought a team of roughly 17 people, priced like a small fleet of private jets each.",
+    "rests_on": "paying $6.5 million per employee"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI coding company bought an AI coding company for $110 million without handing over any cash: it paid in its own stock.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million"
+   },
+   {
+    "lens": "funny",
+    "text": "Replit paid $110 million for something you can download free, which is the most expensive way yet to skip a waiting list.",
+    "rests_on": "Tech Startups, Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee (2026-12-16): \"Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million\""
+   }
+  ],
+  "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8": [
+   {
+    "lens": "series",
+    "text": "Revenue up and spending down at the same time is the pairing investors want before paying a high price. The quote gives growth multiples, not the size of the revenue or the burn, so the valuation still rests on numbers outsiders cannot see.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On a $35bn valuation, half the boast is that the company is losing money 47% more slowly. Any other business would just call that a year.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The boast in a $35bn valuation story is that the company now burns 47% less money, which is another way of saying it still burns money.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%."
+   },
+   {
+    "lens": "funny",
+    "text": "Nvidia has found the perfect customer: one it partly owns, that spends its money on Nvidia.",
+    "rests_on": "The Next Web, Perplexity's $35bn valuation (2026-12-14), quoting Aravind Srinivas: \"Revenue is up 4.5X YoY, and burn is down 47%.\""
+   }
+  ],
+  "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2": [
+   {
+    "lens": "series",
+    "text": "When the world's richest hardware company signs a multi-billion contract to lock in memory, it is paying to be first in the queue. Smaller buyers of devices and servers face the same shortage with less pull.",
+    "rests_on": "While memory for consumer products remains constrained"
+   },
+   {
+    "lens": "series",
+    "text": "Part of the price is for where the chips are made. Paying for American-made supply is insurance against tariffs and shipping risk as much as a purchase.",
+    "rests_on": "Apple inks $8.5B deal with Micron to buy its American-made memory chips"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Even Apple is short of memory. It has signed an $8.5 billion deal so its phones remember things.",
+    "rests_on": "While memory for consumer products remains constrained"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple has just committed $8.5B to memory chips, and its own executive still says memory for consumer products remains constrained.",
+    "rests_on": "While memory for consumer products remains constrained"
+   },
+   {
+    "lens": "funny",
+    "text": "Apple can design a phone in a year, and still has to book its memory chips like a restaurant table in 2028.",
+    "rests_on": "SiliconANGLE, Apple inks $8.5B deal with Micron to buy its American-made memory chips (2026-12-16), quoting John Ternus: \"While memory for consumer products remains constrained\""
+   }
+  ],
+  "wed/a4c7f520-b176-413a-a67c-0bec85abe697": [
+   {
+    "lens": "series",
+    "text": "AI agents do not only think on graphics chips. Every web page they fetch, tool they call and step they check runs on ordinary processors, so agent workloads raise demand for plain computing too.",
+    "rests_on": "there is a massive need for CPUs to power agentic workflows."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "After two years of the GPU getting all the attention, the plain old CPU's comeback has been filed with the SEC.",
+    "rests_on": "there is a massive need for CPUs to power agentic workflows."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A filing to the SEC, normally the driest document a company writes, declares a 'massive need' for the plain old CPU.",
+    "rests_on": "there is a massive need for CPUs to power agentic workflows."
+   },
+   {
+    "lens": "funny",
+    "text": "The cleverest software ever made turns out to need a very large number of very ordinary computers to do its chores.",
+    "rests_on": "Cloudflare, Form 8-K exhibit 99.1 (2026-12-14): \"there is a massive need for CPUs to power agentic workflows.\""
+   }
+  ],
+  "wed/934d0053-627b-4d16-8a04-822d97e7df35": [
+   {
+    "lens": "series",
+    "text": "Most voice AI waits for you to stop, then answers, like a walkie-talkie. A duplex system listens and speaks at once, which is what lets it be interrupted mid-sentence the way people interrupt each other.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's big step forward for voice AI is teaching it what everyone in a meeting already does: talking while the other person is still talking.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's own launch note admits that even fast voice AI has been talking with the manners of a walkie-talkie: you speak, then it speaks.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking"
+   },
+   {
+    "lens": "funny",
+    "text": "Voice assistants are finally learning the most human skill of all: being talked over.",
+    "rests_on": "Google, Gemini Live Duplex 1 (2026-12-16): \"Even fast voice AI still relies on rigid turn-taking\""
+   }
+  ],
+  "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf": [
+   {
+    "lens": "series",
+    "text": "The design separates actions you can undo from actions you cannot. The agent moves freely until it reaches something permanent, then hands the decision back to a person.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The product is called Skydive, and its safety feature is stopping to check before it jumps.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A product called Skydive is reassuring precisely because it stops and asks before anything you cannot undo.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files."
+   },
+   {
+    "lens": "funny",
+    "text": "Your new assistant will ask permission before sending an email, and cheerfully do everything else without a word.",
+    "rests_on": "MacRumors, OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT (2026-12-14): \"Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.\""
+   }
+  ],
+  "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6": [
+   {
+    "lens": "series",
+    "text": "Video is priced like a taxi meter: by the second, going in and coming out. A 30-second clip edited from a 30-second source is a minute of metered video, so editing costs as much as making.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At eight cents a second, a one-minute clip costs $4.80 to generate before you pay for any input video. Pay is per second now, and the meter counts both ways.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Meta charges by the second for the video you feed in as well as the video you get back, so you pay to show it footage you already own.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video."
+   },
+   {
+    "lens": "funny",
+    "text": "A 30-second advert now costs less than the coffee you drink while arguing about it.",
+    "rests_on": "CineD, Meta Muse Video 2 (read 2026-12-19): \"Meta lists the price at $0.08 per second of input and output video.\""
+   }
+  ],
+  "fri/f9757300-165e-4318-8de2-9606d5bd620e": [
+   {
+    "lens": "series",
+    "text": "The claim behind agent teams is that more agents means more work done. The evidence says it depends heavily on the task: on some jobs a team got most of its combined capacity, on others well under half.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Adding AI agents to a team gave diminishing returns on all 14 tests, so even software has found out what a meeting costs.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Teams of AI agents scaled anywhere from 0.38 to 0.91 depending on the task, a spread any manager of a human team will recognise.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91."
+   },
+   {
+    "lens": "funny",
+    "text": "AI agents have invented the meeting.",
+    "rests_on": "Anthropic, Scaling agents (2026-12-15): \"Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.\""
+   }
+  ],
+  "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65": [
+   {
+    "lens": "series",
+    "text": "The figure measures how much text the AI writes per user, not what that text achieved. More output can mean more value or simply more words, and tokens alone cannot tell the two apart.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May."
+   },
+   {
+    "lens": "series",
+    "text": "The gap between leading firms and the rest widened in six months instead of closing, which cuts against the idea that the laggards are catching up.",
+    "rests_on": "up from 4.9× in May"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The gap between the leading firms and everyone else is measured in how much their machines write, and in six months it has grown from 4.9 times to 8.1.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The gap between leading firms and the rest grew from 4.9× to 8.1× in six months, measured in output tokens: a count of how much the machine wrote, not whether anyone read it.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May."
+   },
+   {
+    "lens": "funny",
+    "text": "Half of business is using AI to run its company; the other half is using it to write nicer emails about the company.",
+    "rests_on": "OpenAI, Signals: enterprise data (2026-12-15): \"frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.\""
+   }
+  ],
+  "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27": [
+   {
+    "lens": "series",
+    "text": "Ask an AI model how likely it is to get a task right and it will answer too high, every one tested. Its confidence is the claim and its record is the evidence, so check the record.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On one measure AI has reached human level: all eighteen models think they are better at the job than they are.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Eighteen AI models overstate their own chances by as much as 37 points, so overconfidence is one human habit they picked up perfectly.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points"
+   },
+   {
+    "lens": "funny",
+    "text": "One model bid 69.5% and delivered 32.3%, which is the most human thing an AI has done all year.",
+    "rests_on": "Vals AI, Self-Knowledge: Models Don't Know What They're Good At (2026-12-16): \"Eighteen models overstate their chances by 7 to 37 points\""
+   }
+  ],
+  "fri/5e82027c-28b0-4e36-a07e-52a5912fe509": [
+   {
+    "lens": "series",
+    "text": "Beating random guessing by a wide margin is not the same as cracking a code. A system right up to 62% of the time is also wrong a lot, which is why the hobbyists who know the station best are not yet convinced.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One expert with AI went from 0.3% to as much as 62% at predicting a Cold War doomsday radio, which raises the bar for anyone who calls their own industry hard to forecast.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One man pointed AI at a Russian military station known as the 'doomsday radio' and predicted its messages up to 62% of the time, against 0.3% for guessing.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses."
+   },
+   {
+    "lens": "funny",
+    "text": "AI cracked the code of a mystery radio station so well that it can now predict exactly the message nobody understands.",
+    "rests_on": "Meduza, An Estonian expert says he used AI to crack Russia's 'doomsday radio' (2026-12-14): his system predicted messages with up to 62% accuracy, against 0.3% for random guesses."
+   }
+  ],
+  "tue/claudewidgets": [
+   {
+    "lens": "series",
+    "text": "You describe the widget in plain words and the AI builds it, so a small personal tool no longer needs a developer or an app store.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The assistant now builds its own place on your Home Screen. All you have to do is ask it to.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI businesses use for code and contracts now takes requests for a personal phone widget, and it is a paid perk on the Pro, Max and Ultra plans.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans."
+   },
+   {
+    "lens": "funny",
+    "text": "You can now stare at your sales number without even unlocking your phone, which is progress of a kind.",
+    "rests_on": "Claude, Home Screen widgets from Claude (2026-12-14): \"you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.\""
+   }
+  ],
+  "tue/lyria4": [
+   {
+    "lens": "series",
+    "text": "Generated music used to be all or nothing: dislike one bar and you started again. Editing one moment and keeping the rest is how a draft becomes something a team can actually revise.",
+    "rests_on": "rework specific moments instead of regenerating from scratch."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI music's latest breakthrough is something every band has done for decades: fix the bridge and keep the rest of the song.",
+    "rests_on": "rework specific moments instead of regenerating from scratch."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline feature in the newest AI music model is the oldest trick in music editing: changing one bit without recording the whole song again.",
+    "rests_on": "rework specific moments instead of regenerating from scratch."
+   },
+   {
+    "lens": "funny",
+    "text": "Every client who ever said \"love it, just change the chorus\" finally has a tool that agrees.",
+    "rests_on": "Google, Lyria 4 (2026-12-15): editing lets you \"rework specific moments instead of regenerating from scratch.\""
+   }
+  ],
+  "tue/geminiagent": [
+   {
+    "lens": "series",
+    "text": "The agent does the legwork, and the person keeps the moments that commit money or words. A single tap is the line between the machine acting and the human deciding.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest agent can shop for you, as long as you approve the purchase. It is a personal assistant that checks with you before spending your money.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The safety catch on an agent that can shop for you is a single tap, which is also how most impulse purchases happen.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval."
+   },
+   {
+    "lens": "funny",
+    "text": "The local plumber is about to get a lot of very polite calls from software asking for a ballpark figure.",
+    "rests_on": "9to5Google, Gemini app agent (2026-12-14): \"important actions like sending messages or completing purchases require one-tap or voice approval.\""
+   }
+  ],
+  "tue/shopperagents": [
+   {
+    "lens": "series",
+    "text": "The figure comes from a company that sells these shopping agents, measuring the season it sold them into. That one in three retailers have them is a count; whether they paid off needs numbers from someone without a stake.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A third of retailers now put an AI on the shop floor, so some sales conversations this Christmas had no human on the shop's side at all.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One retailer website in three had an AI shopper agent this Christmas, and the verdict that it paid off comes from Salesforce, which sells the agents.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off."
+   },
+   {
+    "lens": "funny",
+    "text": "The best salesperson in retail this year never took a lunch break and kept asking if you wanted the larger size.",
+    "rests_on": "Salesforce, holiday shopping results (2026-12-03): \"One in three retailers now have AI shopper agents live on their websites, and that shift paid off.\""
+   }
+  ],
+  "tue/degreeagent": [
+   {
+    "lens": "series",
+    "text": "A degree is meant to certify that a person learned something. If software can complete every course, the certificate now proves the course can be completed, not who completed it.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The agent did all 22 courses and passed, so the skill the degree certifies for sure is delegation.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI agent completed all 22 courses of a college degree, and the certificate still went to the man.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf."
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did the essays, the exams and the oral questions, and he still had to queue for the certificate.",
+    "rests_on": "Futurism, Man graduates with college degree after letting an AI agent handle literally all the work (2026-12-15): an AI agent completed all 22 courses on his behalf."
+   }
+  ],
+  "thu/nanobanana3": [
+   {
+    "lens": "series",
+    "text": "The useful part is what stays still. Changing one product in a photo without disturbing the lighting or background is what makes AI edits usable for approved brand images.",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At last there is a tool for every client brief that says \"just change that one thing and leave everything else alone\".",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The big selling point of Google's third Nano Banana is that it can finally leave things alone.",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched."
+   },
+   {
+    "lens": "funny",
+    "text": "You can now change the logo on the mug in the photo without the CEO's face also turning into a mug.",
+    "rests_on": "Google, Nano Banana 3 (2026-12-08): \"This lets users target and edit a single object while keeping the rest of the scene completely untouched.\""
+   }
+  ],
+  "thu/runwayswap": [
+   {
+    "lens": "series",
+    "text": "The expensive part of a shoot, the camera work and the lighting, is kept, and only the person or product in it is replaced. One filmed advert could become many versions without reshooting.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The motion, the lighting, the camera and the edit all stay. The only thing that changes is who was in it. Casting is now something you can do after the shoot.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Runway's Swap keeps the motion, the lighting, the camera moves and the cuts, so everything in the shot survives except the actor.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact."
+   },
+   {
+    "lens": "funny",
+    "text": "The actor in last year's advert has now sold four different products without ever being told.",
+    "rests_on": "AlphaSignal, Runway's Swap (2026-12-14): \"Keeps original motion, lighting, camera moves, and cuts from the source clip intact.\""
+   }
+  ],
+  "thu/claudeexplore": [
+   {
+    "lens": "series",
+    "text": "The tools staff build with AI usually stay on one person's laptop. A company page to find and reuse them turns one person's shortcut into something the whole team can pick up.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every company now gets its own shelf of homemade AI tools, which is the shared drive of mystery spreadsheets with a better name.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Workplaces now get their own page for browsing AI-built tools, an app store where the developers sit two desks away.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page."
+   },
+   {
+    "lens": "funny",
+    "text": "Three people in your company have each built the same holiday tracker, and now they can find out.",
+    "rests_on": "9to5Mac, Anthropic launches Explore for sharing Claude tools at work (2026-12-15): \"Companies on Team and Enterprise get their own Explore page.\""
+   }
+  ],
+  "thu/kling45": [
+   {
+    "lens": "series",
+    "text": "AI video now copies a familiar habit from film: a cheap rough version first, the expensive version only once the idea works. Paying less to be wrong early is how budgets go further.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most advanced video AI has brought back a rough first draft at 480p, the same idea as a pencil storyboard.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A headline feature of a new AI video model is the option to make it look worse, at 480p, so you spend less while you work out what you want.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene."
+   },
+   {
+    "lens": "funny",
+    "text": "AI video finally has what every agency had all along: a cheap rough cut nobody is allowed to show the client.",
+    "rests_on": "Kling AI, Kling 4.5 Preview is now live (2026-12-14): \"Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.\""
+   }
+  ],
+  "thu/mepagents": [
+   {
+    "lens": "series",
+    "text": "An eight-storey building's services designed in an afternoon, down to thousands of sprinklers. The slow part now moves to checking: an engineer still has to sign off on every one of those 3,342 sprinklers.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "That works out at about a dozen fire sprinklers placed every minute for four and a half hours, quicker than most firms can book the meeting to start the job.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Six AI agents placed 3,342 fire sprinklers in an eight-story office in about four and a half hours; had they done nothing else, that is one sprinkler roughly every five seconds.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers."
+   },
+   {
+    "lens": "funny",
+    "text": "Five AI agents designed a building in an afternoon, and the sixth spent the afternoon telling them where the pipes went through the stairs.",
+    "rests_on": "Rob Fleuren, Six AI agents design an office's building systems in 4.5 hours (2026-12-11): about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers."
+   }
+  ],
+  "tue/tplwolfcrowd": [
+   {
+    "lens": "funny",
+    "text": "Every AI keynote this year: one slide says agents, and the crowd does the rest.",
+    "rests_on": null
+   }
+  ],
+  "tue/tplconfused": [
+   {
+    "lens": "funny",
+    "text": "The strategy was written by the AI, approved by the AI and understood by nobody.",
+    "rests_on": null
+   }
+  ],
+  "tue/tplclosingeyes": [
+   {
+    "lens": "funny",
+    "text": "Nobody knows what the AI bill will say, including the AI.",
+    "rests_on": null
+   }
+  ],
+  "tue/tplcatsdancing": [
+   {
+    "lens": "funny",
+    "text": "IT approved the AI tool six months after the whole office started using it, which counts as fast.",
+    "rests_on": null
+   }
+  ],
+  "thu/tplcanthear": [
+   {
+    "lens": "funny",
+    "text": "The AI pilot has been a success for eighteen months, as long as nobody measures it.",
+    "rests_on": null
+   }
+  ],
+  "thu/tplwatching": [
+   {
+    "lens": "funny",
+    "text": "The AI rebuilt his three-week model in four minutes, then asked if he wanted it in a nicer font.",
+    "rests_on": null
+   }
+  ],
+  "thu/tplwellwell": [
+   {
+    "lens": "funny",
+    "text": "The AI saves twenty hours a week, and a new hire spends forty checking it.",
+    "rests_on": null
+   }
+  ],
+  "thu/tpldunesday": [
+   {
+    "lens": "funny",
+    "text": "Every AI rollout is announced like a holy war and received like a password reset.",
+    "rests_on": null
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "funny",
+    "text": "The new minimum team size for a hit game appears to be one musician and a laptop.",
+    "rests_on": null
+   }
+  ],
+  "sat/millions": [
+   {
+    "lens": "funny",
+    "text": "A whole country got a free AI assistant before most offices got approval for one.",
+    "rests_on": null
+   }
+  ],
+  "sat/discoveries": [
+   {
+    "lens": "funny",
+    "text": "It took humanity 76 years to downgrade Pluto and one afternoon with an AI to find its possible new neighbour.",
+    "rests_on": null
+   }
+  ],
+  "sat/ownbuilders": [
+   {
+    "lens": "funny",
+    "text": "Uber's staff built 30,000 apps, and somewhere in there is surely an app for finding the other apps.",
+    "rests_on": null
+   }
+  ],
+  "sat/paidandscanned": [
+   {
+    "lens": "funny",
+    "text": "Songwriters may soon get paid every time a fan asks an AI to make their ballad into drum and bass.",
+    "rests_on": null
+   }
+  ]
+ },
+ "obvious": [
+  "GPT-6.3 Astra watches and listens for itself, cuts the cost of an hour of video from $5.11 to $0.26, and can run for 24 hours.",
+  "Anthropic is borrowing about $17 billion to buy Nvidia chips.",
+  "Replit is paying about $110 million in stock for a coding agent that is free to download.",
+  "Perplexity's revenue rose 4.5 times while its burn fell 47%, and Nvidia backed it at $35 billion.",
+  "Apple signed an $8.5 billion deal for memory chips that start production in 2028.",
+  "Cloudflare's $8.6 billion AI deal is mostly for ordinary processors.",
+  "Google's new voice model can be interrupted, like a person.",
+  "OpenAI's Skydive asks before it sends a message or deletes a file, and just does the rest.",
+  "Meta's Muse Video 2 makes a 30-second clip with sound for about $2.40.",
+  "Anthropic runs 43,000 agents, and found ten of them never do ten agents' work.",
+  "The top AI-using firms now get 8.1 times the typical firm's AI output per worker, up from 4.9.",
+  "18 of 25 AI models overstated their chances of success by 7 to 37 points.",
+  "AI predicted a mystery radio station's messages 62% of the time; nobody yet knows what they mean.",
+  "Describe your business's morning number, and Claude puts it on your Home Screen.",
+  "Google's new music AI lets you fix just the chorus, instead of starting the song again.",
+  "Google's free agent will phone a local business for a quote, so you don't have to.",
+  "Shoppers who talked to a brand's AI assistant spent 54% more over the big sales week.",
+  "An AI agent sat all 22 of a man's college courses, and he got the diploma.",
+  "The crowd roars for the man on stage",
+  "Feeling a little confused",
+  "Slowly closing his eyes",
+  "Cats dancing in a row",
+  "Google's new image AI changes one thing in a picture and leaves the rest alone.",
+  "Swap the product in last year's advert, and keep everything else.",
+  "Someone at your company already built the tool you need. Now you can find it.",
+  "Draft the video cheaply first, and pay for the good version once.",
+  "Six AI agents drew an eight-storey office's pipes and sprinklers in four and a half hours.",
+  "Fingers in ears, not listening",
+  "Watching, sad and helpless",
+  "Well, well, well",
+  "The desert war cry",
+  "A musician, a streamer, a girlfriend and a one-person start-up: AI made each a team.",
+  "A whole country, newborns, maths pupils and small employers: AI helped at scale.",
+  "A dwarf planet, 150 million cell signals and faster growth: discoveries made faster.",
+  "Uber staff built 30,000 apps by describing them; a screenwriter drafted a film in four weeks.",
+  "Songwriters paid three ways, and every kidney cancer caught: AI got fairer and sharper."
+ ],
+ "pooled": {
+  "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0": [
+   {
+    "lens": "own",
+    "text": "Replit is buying Cline, whose AI coding agent is open source, for stock worth around $110 million, about $6.5 million per employee. For any business, it shows what an AI company is really worth when the code is free.",
+    "rests_on": "Tech Startups, Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee (2026-12-16): \"Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million\"",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#7f1cf9afa2ac",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The price works out per head, which tells you what is really being bought: a small team that already knows how to build coding agents. For any leader, that is a benchmark for what scarce AI talent costs when bought whole.",
+    "rests_on": "paying $6.5 million per employee",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#09b07be75df9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The deal is paid in stock, so no cash changes hands; both sides are betting on Replit's future value instead.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#bafc3568789f",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Your next hiring budget has a new comparison point: $6.5 million a head, if you buy the whole company.",
+    "rests_on": "paying $6.5 million per employee",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#aa32c46443e4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $110 million deal, paid in stock. The AI coding race now runs on one company's shares buying another company's people.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#d4cd9a3bd93f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Divide $110 million by $6.5 million a head and Replit bought a team of roughly 17 people, priced like a small fleet of private jets each.",
+    "rests_on": "paying $6.5 million per employee",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#ae0078517edd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI coding company bought an AI coding company for $110 million without handing over any cash: it paid in its own stock.",
+    "rests_on": "Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#6f85bb6ca32f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Replit paid $110 million for something you can download free, which is the most expensive way yet to skip a waiting list.",
+    "rests_on": "Tech Startups, Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee (2026-12-16): \"Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million\"",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#3bc90b01544e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The examined deck Close-up card magicians hand the deck to the audience to inspect, because the trick is in the handling and timing, not the cards. Cline handed its deck to everyone by making its agent open source and free to download. A buyer still paid about $110 million for the company. The transplant for leaders: decide which part of your business you could hand over for inspection with no loss, and stop guarding it.",
+    "rests_on": null,
+    "run_id": "1213939770",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#71854f0051c0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The #DIV/0! valuation Divide the price by what the code cost to obtain and you get about $110 million over $0, which a spreadsheet returns as an error. The joke makes a serious point for finance teams in any sector: ratio-based valuation tools break when the core product is free, so a new measure is needed. The angle invites finance leads to name the measure they would use instead, since the story shows a real buyer used one.",
+    "rests_on": null,
+    "run_id": "1213939770",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#37520365d98b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The copy test The usual threat to an open-source company is that anyone can copy the code for nothing. Replit was free to copy it too, and paid around $110 million anyway. The angle turns that threat into a diagnostic for any business: imagine a rival has every file you own, then list what they would still have to buy from you. The Cline deal is a priced example of that list being worth more than the files.",
+    "rests_on": null,
+    "run_id": "1213939770",
+    "id": "mon/51f75afc-1d3d-4686-b3b6-fa89275201c0#e2c55c04c360",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61": [
+   {
+    "lens": "own",
+    "text": "Anthropic is in talks to borrow about $17 billion from lenders such as Apollo, Blackstone and Goldman Sachs, to buy Nvidia chips. For any business, it shows AI compute turning into equipment you finance, like vans or aircraft.",
+    "rests_on": "Bloomberg Government, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): \"The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.\"",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#d6c8796086d6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An AI lab is borrowing to buy chips, which turns the chip bill from an investor bet into a debt to be repaid. Lenders now carry part of the AI build-out, and the chips themselves become the thing they lend against.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#683da97966bb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money goes round in a circle: the chipmaker announces a giant partnership, and the first deal under it is borrowed money spent on that chipmaker's own chips.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#e2c9b1838a42",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $17 billion loan sounds like the whole story, but it is only the first deal under a $500 billion partnership. Seventeen billion is the starter instalment.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#fe492ba7de71",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The money is borrowed so it can be spent on chips. In AI, you take on debt the way other firms order office supplies.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#3c9949bd568e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A $17 billion loan is only the opening move: it is the first deal in a $500 billion partnership, which leaves about $483 billion of the plan still to come.",
+    "rests_on": "The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#0e1abd4d1c75",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The money is borrowed to buy Nvidia chips, under a partnership Nvidia itself announced, so the cash travels in a remarkably short circle.",
+    "rests_on": "Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#5a033fe57652",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most advanced thinking machines on earth are being bought the way you buy a van: on finance.",
+    "rests_on": "Bloomberg Government, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): \"The first such deal out of a $500 billion partnership Jensen Huang's firm announced earlier this year.\"",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#200968273398",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The most important word is 'seeks' Scale-shift to a single word in the source: Anthropic seeks the deal, it has not closed it. That makes the story a live test of whether lenders will actually commit this much against chips, not a settled fact. The angle teaches readers to separate announced intent from signed money, and to watch this specific deal as a signal: a quick close at full size says something different from a shrunk or slow one.",
+    "rests_on": null,
+    "run_id": "466713643",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#bbe8fa8f4e5d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "First deals write the form everyone else fills in The Universal Postal Union of 1874 worked by fixing one shared set of rules and forms that every member country then reused, so later mail flowed on terms the early agreements had set. Transplant the mechanism: this is 'the first such deal' under Nvidia's partnership, and first deals tend to become the template that later deals copy. The angle tells leaders that whoever negotiates the first deal of a new kind in their own industry writes the default terms for everyone after, so it is worth being in the room early.",
+    "rests_on": null,
+    "run_id": "466713643",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#bb38758d5067",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "$17 billion is the small number Abductive move: the story would grab any leader instantly if the big figure turned out to be the modest one. The facts already make that true: the deal is the first out of a $500 billion partnership, so it is about 3.4% of the announced figure. The angle teaches readers to treat headline partnership numbers as ceilings and to track the share actually drawn, a habit that applies to every big framework deal announced in their own sector.",
+    "rests_on": null,
+    "run_id": "466713643",
+    "id": "mon/3f1c0916-d4d9-4541-8ac5-e2d559ff8a61#d7ccce57df2c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2": [
+   {
+    "lens": "own",
+    "text": "Apple agreed to buy $8.5 billion of memory chips from Micron, made in Virginia from 2028, and Apple said memory for consumer products remains constrained. For any business, AI's appetite for parts now reaches the products you buy.",
+    "rests_on": "SiliconANGLE, Apple inks $8.5B deal with Micron to buy its American-made memory chips (2026-12-16), quoting John Ternus: \"While memory for consumer products remains constrained\"",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#ab95f576e15a",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "When the world's richest hardware company signs a multi-billion contract to lock in memory, it is paying to be first in the queue. Smaller buyers of devices and servers face the same shortage with less pull.",
+    "rests_on": "While memory for consumer products remains constrained",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#f14f4966ffb6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Part of the price is for where the chips are made. Paying for American-made supply is insurance against tariffs and shipping risk as much as a purchase.",
+    "rests_on": "Apple inks $8.5B deal with Micron to buy its American-made memory chips",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#3617029a9ddc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Even Apple is short of memory. It has signed an $8.5 billion deal so its phones remember things.",
+    "rests_on": "While memory for consumer products remains constrained",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#d00b33051942",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Apple has just committed $8.5B to memory chips, and its own executive still says memory for consumer products remains constrained.",
+    "rests_on": "While memory for consumer products remains constrained",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#59bf15696a00",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Apple can design a phone in a year, and still has to book its memory chips like a restaurant table in 2028.",
+    "rests_on": "SiliconANGLE, Apple inks $8.5B deal with Micron to buy its American-made memory chips (2026-12-16), quoting John Ternus: \"While memory for consumer products remains constrained\"",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#a02abd355d48",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Charge departments per gigabyte Staff receive laptops and phones with memory as a free default, so nobody asks how much they really need. Under the constraint of making money from those who get it free, IT charges each department by the memory in the devices it orders, which reveals who needs the large configurations and who just ticks the box. The core survives without the charge: make a constrained input visible in budgets so demand falls to real need.",
+    "rests_on": null,
+    "run_id": "6211383",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#045088784958",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The most useful sentence was an admission Apple's chief executive, John Ternus, said in public that memory for consumer products remains constrained. A leader who names a constraint out loud resets what customers, staff and partners expect, so later delays read as planned rather than as failures. The angle asks readers which constraint in their own business they are hiding that, once stated plainly, would make the next conversation with customers easier.",
+    "rests_on": null,
+    "run_id": "6211383",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#4a2ebd952978",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Starved lobes sink quietly In a river delta, flow concentrates in the active lobe where sediment keeps building land, while abandoned lobes are cut off from supply and slowly subside and erode without any single dramatic event. AI data centres are the active lobe taking memory as fast as it is made, and consumer products risk becoming the starved lobe. Apple's $8.5 billion deal is Apple cutting its own channel so supply keeps reaching its land; the angle asks which of a reader's products sit on a lobe nobody is feeding.",
+    "rests_on": null,
+    "run_id": "6211383",
+    "id": "mon/2b4449ae-d0ca-40c7-af48-aea7c3ee10d2#689d6c219aab",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8": [
+   {
+    "lens": "own",
+    "text": "Perplexity says revenue is up 4.5 times on last year and its cash burn is down 47%, and its round at a $35 billion valuation had substantial backing from Nvidia. For any business, it shows a supplier investing in the customers who buy from it.",
+    "rests_on": "The Next Web, Perplexity's $35bn valuation (2026-12-14), quoting Aravind Srinivas: \"Revenue is up 4.5X YoY, and burn is down 47%.\"",
+    "id": "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8#83fb0be03c61",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Revenue up and spending down at the same time is the pairing investors want before paying a high price. The quote gives growth multiples, not the size of the revenue or the burn, so the valuation still rests on numbers outsiders cannot see.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%.",
+    "id": "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8#849a6b0eac84",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On a $35bn valuation, half the boast is that the company is losing money 47% more slowly. Any other business would just call that a year.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%.",
+    "id": "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8#bc868e7223ff",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The boast in a $35bn valuation story is that the company now burns 47% less money, which is another way of saying it still burns money.",
+    "rests_on": "Revenue is up 4.5X YoY, and burn is down 47%.",
+    "id": "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8#81ec15b36cf2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Nvidia has found the perfect customer: one it partly owns, that spends its money on Nvidia.",
+    "rests_on": "The Next Web, Perplexity's $35bn valuation (2026-12-14), quoting Aravind Srinivas: \"Revenue is up 4.5X YoY, and burn is down 47%.\"",
+    "id": "mon/32269599-4cb1-4eb8-a0e4-9e8980512ba8#c9cf15c2071c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6": [
+   {
+    "lens": "own",
+    "text": "Meta's Muse Video 2 makes clips up to 30 seconds with sound and several shots, at $0.08 a second, about $2.40 a clip. For any business, the first draft of a video advert now costs almost nothing.",
+    "rests_on": "CineD, Meta Muse Video 2 (read 2026-12-19): \"Meta lists the price at $0.08 per second of input and output video.\"",
+    "id": "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6#2cba9b80a3c4",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Video is priced like a taxi meter: by the second, going in and coming out. A 30-second clip edited from a 30-second source is a minute of metered video, so editing costs as much as making.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video.",
+    "id": "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6#28c54c12e694",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At eight cents a second, a one-minute clip costs $4.80 to generate before you pay for any input video. Pay is per second now, and the meter counts both ways.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video.",
+    "id": "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6#cfe6425c49af",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Meta charges by the second for the video you feed in as well as the video you get back, so you pay to show it footage you already own.",
+    "rests_on": "Meta lists the price at $0.08 per second of input and output video.",
+    "id": "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6#3573a260aec5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A 30-second advert now costs less than the coffee you drink while arguing about it.",
+    "rests_on": "CineD, Meta Muse Video 2 (read 2026-12-19): \"Meta lists the price at $0.08 per second of input and output video.\"",
+    "id": "wed/150ae547-ecf7-4fec-98d2-227abf3c1ba6#9ff9150a9e2f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf": [
+   {
+    "lens": "own",
+    "text": "OpenAI's Skydive lets ChatGPT drive a Mac while you talk, 17 times faster than before, and pauses only before actions like sending a message or deleting files for good. For any business, it is a checklist to copy: how to decide which actions need a yes.",
+    "rests_on": "MacRumors, OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT (2026-12-14): \"Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.\"",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#2093eaee4016",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The design separates actions you can undo from actions you cannot. The agent moves freely until it reaches something permanent, then hands the decision back to a person.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#61061074b57f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The product is called Skydive, and its safety feature is stopping to check before it jumps.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#b6bbf41726f2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A product called Skydive is reassuring precisely because it stops and asks before anything you cannot undo.",
+    "rests_on": "Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#cf2ef68b094c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Your new assistant will ask permission before sending an email, and cheerfully do everything else without a word.",
+    "rests_on": "MacRumors, OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT (2026-12-14): \"Skydive will also pause and ask for review before completing actions like sending a message or permanently deleting files.\"",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#f7b4b71be0b7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Write the card before you light the oven Conceptual blend with a recipe card, which lists ingredients and the expected result before any step begins. Before handing a task to Skydive, the employee writes three lines: what it will touch, where it should pause, and what 'done' looks like. Because the assistant does everything else without a word, the card is the only point where the person states up front what they expect.",
+    "rests_on": null,
+    "run_id": "1966207450",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#bea3943a2e9d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The assistant as the archivist who forces a decision Enemy-as-resource: fear that an AI will wipe something important is the main brake on letting it touch files. Because Skydive stops before permanently deleting, any clean-up task produces a string of 'delete this for good?' questions. Each question is a retention decision that someone has avoided making for years. The fear becomes the trigger for the records review nobody ever scheduled.",
+    "rests_on": null,
+    "run_id": "1966207450",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#832756e1c682",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Track the 'no' rate, not the speed Extreme-user: a rival hoping your rollout fails would want you to celebrate the 17-times speed figure and measure nothing else. The figure that shows whether the pauses do anything is how often reviewers say no. If it is close to zero, the pause is decoration. If it is high, the assistant is being given poor instructions. The measure works for everyone because it tests the person and the tool together.",
+    "rests_on": null,
+    "run_id": "1966207450",
+    "id": "wed/e1699e6a-cccd-49fd-bf9e-f19de1cb3dcf#d161ce1212bc",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/934d0053-627b-4d16-8a04-822d97e7df35": [
+   {
+    "lens": "own",
+    "text": "Google's Gemini Live Duplex 1 can see, listen and talk at once, so it no longer waits for you to finish. For any business with a phone line or a help desk, it changes what a voice agent can sound like.",
+    "rests_on": "Google, Gemini Live Duplex 1 (2026-12-16): \"Even fast voice AI still relies on rigid turn-taking\"",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#d778dbb274ab",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Most voice AI waits for you to stop, then answers, like a walkie-talkie. A duplex system listens and speaks at once, which is what lets it be interrupted mid-sentence the way people interrupt each other.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#1cd1497774cb",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's big step forward for voice AI is teaching it what everyone in a meeting already does: talking while the other person is still talking.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#29340bec71d4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's own launch note admits that even fast voice AI has been talking with the manners of a walkie-talkie: you speak, then it speaks.",
+    "rests_on": "Even fast voice AI still relies on rigid turn-taking",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#c9ad6e24dbb7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Voice assistants are finally learning the most human skill of all: being talked over.",
+    "rests_on": "Google, Gemini Live Duplex 1 (2026-12-16): \"Even fast voice AI still relies on rigid turn-taking\"",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#37b4bb975e01",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Scripts become fact lists by 2035 In 2035, nobody writes full-sentence phone scripts, because any sentence may be cut off; teams write the facts the agent must convey and let it deliver them in whatever order the conversation allows. The 2020s habit of polished paragraphs looks quaint. The version that ships today: convert one script into a checklist of must-say facts and judge calls by whether each fact landed, not whether the script was read.",
+    "rests_on": null,
+    "run_id": "2035880674",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#a4ee9328e8c5",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Borrowing the floor, library-card style A library card has three structural properties: it lends something temporarily, it expects the item back, and it keeps a record of what is out. Apply them to conversation: when a caller interrupts, they borrow the floor, and a good agent must return to what it was saying and remember where it stopped. The angle for leaders: once interruption is possible, the design question becomes whether your agent can resume cleanly, which is a scripting choice you control.",
+    "rests_on": null,
+    "run_id": "2035880674",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#8e2a3cacee07",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Half your line was idle Strip the problem to information flow: a call is two channels, one in each direction. Under rigid turn-taking, whenever the machine spoke, everything the caller said went unheard, so half the line carried nothing. The angle for leaders is a question about their own company: where else does information wait for its turn, in approval chains, ticket queues or report cycles, when both sides could be sending at once?",
+    "rests_on": null,
+    "run_id": "2035880674",
+    "id": "wed/934d0053-627b-4d16-8a04-822d97e7df35#d5ccbe67c39b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58": [
+   {
+    "lens": "own",
+    "text": "OpenAI's GPT-6.3 Astra takes in sound and video directly, so an answer about an hour of video fell from $5.11 to $0.26, and a new persistent mode can work on one request for up to 24 hours. For any business, recordings of calls, meetings and sites become cheap to read, and long jobs come with a new question about when to stop.",
+    "rests_on": "OpenAI, Introducing GPT-6.3 Astra (2026-12-11): \"Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video.\"",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#20f10805e0d9",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: until this release the model never heard or watched a recording; it read a transcript and looked at a handful of stills, so a sigh, a pause or a sarcastic tone never reached it.",
+    "rests_on": "relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#66cd4b78982e",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The money: any firm paying for a transcription or frame-grabbing step before its AI sees a call or a video should check which of those line items OpenAI's \"until now\" is meant to make redundant.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#b85fa02a5b4e",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: \"until now\" is OpenAI describing its own models, so the test is simple: give it a recording where the meaning sits in tone or on screen rather than in the words, and see whether it catches what a transcript would drop.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video.",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#f8ac9cb55c5f",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "By OpenAI's own account, its models have so far 'watched' a video the way a busy executive handles a long meeting: they read the transcript and looked at a few stills. If your team has been sending AI a recording and assuming it saw the whole thing, it was working from the notes.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video.",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#d7f47f137c10",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The launch post's headline news is that the model can now hear the audio and see the video it is given. Whatever a recording carried beyond its words and its still frames, such as tone, pauses or movement, the models were getting second hand until now.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#937599fc23b9",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "'Extracting individual frames from a video' means the AI was effectively flicking through a photo album of your footage. Anything that happened between the snapshots it chose simply did not happen, as far as it knew.",
+    "rests_on": "extracting individual frames from a video",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#73d0cd6256ec",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Until this month, OpenAI's models watched a video the way you would flick through a box of holiday snaps: one still frame at a time, never the film itself.",
+    "rests_on": "extracting individual frames from a video",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#2c978a4e21c1",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The machine sold as able to understand anything could not actually hear a recording; it had someone type it up first and read the transcript, like a busy executive skimming the minutes of a meeting they skipped.",
+    "rests_on": "transcribing speech",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#a5cb8aa8e04c",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "OpenAI's own launch note admits its models needed a helper just to take in a recording, so any firm that paid for 'AI video analysis' until now was paying for a reader working from notes and stills.",
+    "rests_on": "Until now, our models have relied on tools to analyze recordings",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#f4d5ef763c68",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Until this month, the AI that could write you a sonnet watched your video by reading the transcript and looking at a few holiday snaps of it.",
+    "rests_on": "OpenAI, Introducing GPT-6.3 Astra (2026-12-11): \"Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video.\"",
+    "id": "wed/6dfa5c2b-00be-47e5-8e3d-5582a1571a58#33140626cd57",
+    "judge": null
+   }
+  ],
+  "fri/5e82027c-28b0-4e36-a07e-52a5912fe509": [
+   {
+    "lens": "own",
+    "text": "An Estonian researcher says AI found repeating sequences in the messages of Russia's mystery radio station, predicting them with up to 62% accuracy. Hobbyists who have tracked it for years say he found the pattern and still not the meaning. For any business, it is a sharp lesson in what AI pattern-finding is.",
+    "rests_on": "Meduza, An Estonian expert says he used AI to crack Russia's 'doomsday radio' (2026-12-14): his system predicted messages with up to 62% accuracy, against 0.3% for random guesses.",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#213925793c0e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Beating random guessing by a wide margin is not the same as cracking a code. A system right up to 62% of the time is also wrong a lot, which is why the hobbyists who know the station best are not yet convinced.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses.",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#b4db2b7d4dc8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One expert with AI went from 0.3% to as much as 62% at predicting a Cold War doomsday radio, which raises the bar for anyone who calls their own industry hard to forecast.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses.",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#b9f5e66e8b84",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One man pointed AI at a Russian military station known as the 'doomsday radio' and predicted its messages up to 62% of the time, against 0.3% for guessing.",
+    "rests_on": "his system predicted messages with up to 62% accuracy, against 0.3% for random guesses.",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#71f266cddcfc",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI cracked the code of a mystery radio station so well that it can now predict exactly the message nobody understands.",
+    "rests_on": "Meduza, An Estonian expert says he used AI to crack Russia's 'doomsday radio' (2026-12-14): his system predicted messages with up to 62% accuracy, against 0.3% for random guesses.",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#1948bf278f99",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The pattern leaks, the codebook does not Reduce the story to its primitives: a sender, a channel, outside listeners, and a key to meaning that only the sender holds. AI moved the listeners from 0.3% to 62% on form and got them no closer on meaning. For a business, the form of anything visible (order rhythms, release cadence, message templates) should now be treated as public. Secrecy budgets belong on the codebook: the intent and context that never travel over the channel.",
+    "rests_on": null,
+    "run_id": "2069449232",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#544593f2e6b5",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Run the Estonian test on your own company Picture a whole city. Traffic lights and bus timetables are highly predictable to people who have no idea why they were set that way. A company looks the same from outside: its announcements, price moves and hiring follow repeating sequences. If an outsider with AI can predict a Russian radio station far better than chance without understanding it, a competitor can do the same to you. The angle tells leaders to measure how predictable they are to outsiders.",
+    "rests_on": null,
+    "run_id": "2069449232",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#4210ab598be0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Don't explain the mystery that built your following From first principles, the station's asset is attention: hobbyists have tracked it for years with no explanation offered. Consistent behaviour that is never explained holds a dedicated audience, and an 'AI cracked it' moment threatens the very mystery that kept them listening. The humour angle for brand leaders: some loyalty runs on the unexplained, and analysing it to death can cost you the fans.",
+    "rests_on": null,
+    "run_id": "2069449232",
+    "id": "fri/5e82027c-28b0-4e36-a07e-52a5912fe509#8017137acf35",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27": [
+   {
+    "lens": "own",
+    "text": "Vals AI asked 25 models to bid their chance of success before 923 tasks: 18 overstated it by 7 to 37 points, and one bid 69.5% and managed 32.3%. For anyone who trusts an AI because it sounds sure, sureness is the wrong signal.",
+    "rests_on": "Vals AI, Self-Knowledge: Models Don't Know What They're Good At (2026-12-16): \"Eighteen models overstate their chances by 7 to 37 points\"",
+    "id": "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27#1a733dcec13b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Ask an AI model how likely it is to get a task right and it will answer too high, every one tested. Its confidence is the claim and its record is the evidence, so check the record.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points",
+    "id": "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27#4a9b5ce64983",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On one measure AI has reached human level: all eighteen models think they are better at the job than they are.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points",
+    "id": "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27#856c5e4fa10e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Eighteen AI models overstate their own chances by as much as 37 points, so overconfidence is one human habit they picked up perfectly.",
+    "rests_on": "Eighteen models overstate their chances by 7 to 37 points",
+    "id": "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27#0dee594a6726",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "One model bid 69.5% and delivered 32.3%, which is the most human thing an AI has done all year.",
+    "rests_on": "Vals AI, Self-Knowledge: Models Don't Know What They're Good At (2026-12-16): \"Eighteen models overstate their chances by 7 to 37 points\"",
+    "id": "fri/11581ddd-2a89-48ee-b61d-e603c2ea9b27#b551096d1b37",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65": [
+   {
+    "lens": "own",
+    "text": "OpenAI's data shows the heaviest business users got 8.1 times as much AI output per active user as the median firm in November, up from 4.9 in May, with agents doing 76% of it. For any business, the gap between leaders and the rest is widening.",
+    "rests_on": "OpenAI, Signals: enterprise data (2026-12-15): \"frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.\"",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#7f885771ff99",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The figure measures how much text the AI writes per user, not what that text achieved. More output can mean more value or simply more words, and tokens alone cannot tell the two apart.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#342553e392cd",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The gap between leading firms and the rest widened in six months instead of closing, which cuts against the idea that the laggards are catching up.",
+    "rests_on": "up from 4.9× in May",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#f36ade09814e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The gap between the leading firms and everyone else is measured in how much their machines write, and in six months it has grown from 4.9 times to 8.1.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#55f63a99a7cf",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The gap between leading firms and the rest grew from 4.9× to 8.1× in six months, measured in output tokens: a count of how much the machine wrote, not whether anyone read it.",
+    "rests_on": "frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#a79c53ec936e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Half of business is using AI to run its company; the other half is using it to write nicer emails about the company.",
+    "rests_on": "OpenAI, Signals: enterprise data (2026-12-15): \"frontier firms generated 8.1× as many output tokens per active user in November, up from 4.9× in May.\"",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#7927afa5c403",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Read it as a dated signal, then wait for the next one Inversion made practical: the source is a page called 'Signals' dated 15 December 2026, one reading from one vendor. A single reading from an interested party is closer to a weather balloon than a census, useful when it repeats and when other sources line up with it. The angle: business leaders should log this number with its date and source, then watch whether the next release and other vendors' figures move the same way before rebuilding plans around it.",
+    "rests_on": null,
+    "run_id": "1323152005",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#690af8058fa7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The frontier is a position, not a club Far-analogy: in Perdeck's starling experiments, adult birds moved off their route recalculated from where they now stood, while young birds kept flying the old heading. The story compares 'frontier firms' in May and November but does not say they were the same firms. The angle: the frontier is a group defined by behaviour at a moment, so a firm can enter it by changing behaviour, as the adult bird resets from its current position instead of mourning the old route.",
+    "rests_on": null,
+    "run_id": "1323152005",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#d1338b98a445",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "In 2035, token counts look like 1990s web 'hits' Future-back: by 2035, boards no longer report AI volume, just as nobody now brags about web 'hits', a 1990s count that rewarded pages with many images. Output tokens are a similar raw volume unit, and the 8.1x may be remembered as the moment companies started counting something countable while they worked out what mattered. The version that ships today: report the token figure only next to one business result it was meant to move, so the volume number cannot travel alone.",
+    "rests_on": null,
+    "run_id": "1323152005",
+    "id": "fri/2c9ee253-089a-497e-bd9f-1b9ceb61cf65#581c008a7ac0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/f9757300-165e-4318-8de2-9606d5bd620e": [
+   {
+    "lens": "own",
+    "text": "Anthropic runs about 43,000 agents for about 5,300 staff, and across 14 tests a team of agents got between 38% and 91% of the extra work you would expect. For leaders budgeting for agents in a workflow, more is better, but never one for one.",
+    "rests_on": "Anthropic, Scaling agents (2026-12-15): \"Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.\"",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#17d848931cbf",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The claim behind agent teams is that more agents means more work done. The evidence says it depends heavily on the task: on some jobs a team got most of its combined capacity, on others well under half.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#920dc432bc61",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Adding AI agents to a team gave diminishing returns on all 14 tests, so even software has found out what a meeting costs.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#24a1b4621a43",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Teams of AI agents scaled anywhere from 0.38 to 0.91 depending on the task, a spread any manager of a human team will recognise.",
+    "rests_on": "Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#c2691b191477",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI agents have invented the meeting.",
+    "rests_on": "Anthropic, Scaling agents (2026-12-15): \"Across 14 internal tests, the team scaling factor varied widely by task, from 0.38 to 0.91.\"",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#a884446c3529",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "14 played, 14 lost Report the result as a sports record. In 14 tests, the team of agents never reached one-for-one. That gives leaders a blunt internal rule: any plan that assumes ten agents equal ten agents of work bets against a 0 and 14 record. The humour sits in the scoreboard, and the use sits in planning meetings, where the line ends arguments fast.",
+    "rests_on": null,
+    "run_id": "1825874145",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#4b045bd491ca",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Guess the number before you see it Use the reader's own wrong assumption as the hook. Open with a single question: 'Ten agents on one task. How many agents' worth of work do you get?' Most will say ten. Then reveal four to nine, from 14 tests. The surprise is in each reader's own guess, which sticks harder than any stated fact.",
+    "rests_on": null,
+    "run_id": "1825874145",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#164464cbbf1e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The meeting cost finally has a meter Present the missing share, 9% to 62% of each added agent's expected work, as the first clean reading of coordination cost. Nobody can time how much of a ten-person team's week goes to keeping each other in sync. Here the shortfall comes as a single number per test, across 14 tests. The joke is that leaders asked for years what teamwork costs, and the answer came from software.",
+    "rests_on": null,
+    "run_id": "1825874145",
+    "id": "fri/f9757300-165e-4318-8de2-9606d5bd620e#b2c7f46293cd",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "tue/geminiagent": [
+   {
+    "lens": "own",
+    "text": "The local plumber is about to get a lot of very polite calls from software asking for a ballpark figure.",
+    "rests_on": "9to5Google, Gemini app agent (2026-12-14): \"important actions like sending messages or completing purchases require one-tap or voice approval.\"",
+    "id": "tue/geminiagent#754c9b504a9e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The agent does the legwork, and the person keeps the moments that commit money or words. A single tap is the line between the machine acting and the human deciding.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval.",
+    "id": "tue/geminiagent#53359cf10734",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest agent can shop for you, as long as you approve the purchase. It is a personal assistant that checks with you before spending your money.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval.",
+    "id": "tue/geminiagent#bdd6f647507b",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The safety catch on an agent that can shop for you is a single tap, which is also how most impulse purchases happen.",
+    "rests_on": "important actions like sending messages or completing purchases require one-tap or voice approval.",
+    "id": "tue/geminiagent#9298ccbe692c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The local plumber is about to get a lot of very polite calls from software asking for a ballpark figure.",
+    "rests_on": "9to5Google, Gemini app agent (2026-12-14): \"important actions like sending messages or completing purchases require one-tap or voice approval.\"",
+    "id": "tue/geminiagent#d7a6bed26bd8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/lyria4": [
+   {
+    "lens": "own",
+    "text": "Every client who ever said \"love it, just change the chorus\" finally has a tool that agrees.",
+    "rests_on": "Google, Lyria 4 (2026-12-15): editing lets you \"rework specific moments instead of regenerating from scratch.\"",
+    "id": "tue/lyria4#7e05b641b652",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Generated music used to be all or nothing: dislike one bar and you started again. Editing one moment and keeping the rest is how a draft becomes something a team can actually revise.",
+    "rests_on": "rework specific moments instead of regenerating from scratch.",
+    "id": "tue/lyria4#bdad540b8b97",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI music's latest breakthrough is something every band has done for decades: fix the bridge and keep the rest of the song.",
+    "rests_on": "rework specific moments instead of regenerating from scratch.",
+    "id": "tue/lyria4#c5fc8f54c16b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline feature in the newest AI music model is the oldest trick in music editing: changing one bit without recording the whole song again.",
+    "rests_on": "rework specific moments instead of regenerating from scratch.",
+    "id": "tue/lyria4#845ffa482b12",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Every client who ever said \"love it, just change the chorus\" finally has a tool that agrees.",
+    "rests_on": "Google, Lyria 4 (2026-12-15): editing lets you \"rework specific moments instead of regenerating from scratch.\"",
+    "id": "tue/lyria4#4a6762796beb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/claudewidgets": [
+   {
+    "lens": "own",
+    "text": "You can now stare at your sales number without even unlocking your phone, which is progress of a kind.",
+    "rests_on": "Claude, Home Screen widgets from Claude (2026-12-14): \"you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.\"",
+    "id": "tue/claudewidgets#85cd95c503c4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "You describe the widget in plain words and the AI builds it, so a small personal tool no longer needs a developer or an app store.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.",
+    "id": "tue/claudewidgets#4056b2636d64",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The assistant now builds its own place on your Home Screen. All you have to do is ask it to.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.",
+    "id": "tue/claudewidgets#8db79933fbeb",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI businesses use for code and contracts now takes requests for a personal phone widget, and it is a paid perk on the Pro, Max and Ultra plans.",
+    "rests_on": "you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.",
+    "id": "tue/claudewidgets#0f4b9811050a",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "You can now stare at your sales number without even unlocking your phone, which is progress of a kind.",
+    "rests_on": "Claude, Home Screen widgets from Claude (2026-12-14): \"you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.\"",
+    "id": "tue/claudewidgets#e6a12d49d7f0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/shopperagents": [
+   {
+    "lens": "own",
+    "text": "The best salesperson in retail this year never took a lunch break and kept asking if you wanted the larger size.",
+    "rests_on": "Salesforce, holiday shopping results (2026-12-03): \"One in three retailers now have AI shopper agents live on their websites, and that shift paid off.\"",
+    "id": "tue/shopperagents#96705bf3044f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The figure comes from a company that sells these shopping agents, measuring the season it sold them into. That one in three retailers have them is a count; whether they paid off needs numbers from someone without a stake.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off.",
+    "id": "tue/shopperagents#fdafd2436b02",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A third of retailers now put an AI on the shop floor, so some sales conversations this Christmas had no human on the shop's side at all.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off.",
+    "id": "tue/shopperagents#1be644fde4a2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One retailer website in three had an AI shopper agent this Christmas, and the verdict that it paid off comes from Salesforce, which sells the agents.",
+    "rests_on": "One in three retailers now have AI shopper agents live on their websites, and that shift paid off.",
+    "id": "tue/shopperagents#6fe080928895",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The best salesperson in retail this year never took a lunch break and kept asking if you wanted the larger size.",
+    "rests_on": "Salesforce, holiday shopping results (2026-12-03): \"One in three retailers now have AI shopper agents live on their websites, and that shift paid off.\"",
+    "id": "tue/shopperagents#f92c5f0f7841",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/degreeagent": [
+   {
+    "lens": "own",
+    "text": "The AI did the essays, the exams and the oral questions, and he still had to queue for the certificate.",
+    "rests_on": "Futurism, Man graduates with college degree after letting an AI agent handle literally all the work (2026-12-15): an AI agent completed all 22 courses on his behalf.",
+    "id": "tue/degreeagent#f7c454ec21bb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A degree is meant to certify that a person learned something. If software can complete every course, the certificate now proves the course can be completed, not who completed it.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf.",
+    "id": "tue/degreeagent#4e0082fb2907",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The agent did all 22 courses and passed, so the skill the degree certifies for sure is delegation.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf.",
+    "id": "tue/degreeagent#aea9530cbd43",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI agent completed all 22 courses of a college degree, and the certificate still went to the man.",
+    "rests_on": "an AI agent completed all 22 courses on his behalf.",
+    "id": "tue/degreeagent#4f3953c126f5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did the essays, the exams and the oral questions, and he still had to queue for the certificate.",
+    "rests_on": "Futurism, Man graduates with college degree after letting an AI agent handle literally all the work (2026-12-15): an AI agent completed all 22 courses on his behalf.",
+    "id": "tue/degreeagent#6413f24482f6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/tplconfused": [
+   {
+    "lens": "own",
+    "text": "The strategy was written by the AI, approved by the AI and understood by nobody.",
+    "rests_on": null,
+    "id": "tue/tplconfused#eaff00ac9489",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The strategy was written by the AI, approved by the AI and understood by nobody.",
+    "rests_on": null,
+    "id": "tue/tplconfused#2df10e29b575",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplclosingeyes": [
+   {
+    "lens": "own",
+    "text": "Nobody knows what the AI bill will say, including the AI.",
+    "rests_on": null,
+    "id": "tue/tplclosingeyes#60e88c888ce6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Nobody knows what the AI bill will say, including the AI.",
+    "rests_on": null,
+    "id": "tue/tplclosingeyes#e6311690a355",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplcatsdancing": [
+   {
+    "lens": "own",
+    "text": "IT approved the AI tool six months after the whole office started using it, which counts as fast.",
+    "rests_on": null,
+    "id": "tue/tplcatsdancing#80138a996377",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "IT approved the AI tool six months after the whole office started using it, which counts as fast.",
+    "rests_on": null,
+    "id": "tue/tplcatsdancing#ec22df3cc88d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplwolfcrowd": [
+   {
+    "lens": "own",
+    "text": "Every AI keynote this year: one slide says agents, and the crowd does the rest.",
+    "rests_on": null,
+    "id": "tue/tplwolfcrowd#a44cde654a24",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Every AI keynote this year: one slide says agents, and the crowd does the rest.",
+    "rests_on": null,
+    "id": "tue/tplwolfcrowd#f2771e4d4d79",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/kling45": [
+   {
+    "lens": "own",
+    "text": "Kling's new draft mode makes your AI video look worse on purpose, at 480p, so it costs less to find out the idea was bad.",
+    "rests_on": "Kling AI, Kling 4.5 Preview is now live (2026-12-14): \"Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.\"",
+    "id": "thu/kling45#4ef472869d31",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "AI video now copies a familiar habit from film: a cheap rough version first, the expensive version only once the idea works. Paying less to be wrong early is how budgets go further.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.",
+    "id": "thu/kling45#d0f86c467a01",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most advanced video AI has brought back a rough first draft at 480p, the same idea as a pencil storyboard.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.",
+    "id": "thu/kling45#eb2898121c1f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A headline feature of a new AI video model is the option to make it look worse, at 480p, so you spend less while you work out what you want.",
+    "rests_on": "Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.",
+    "id": "thu/kling45#a606895f911a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI video finally has what every agency had all along: a cheap rough cut nobody is allowed to show the client.",
+    "rests_on": "Kling AI, Kling 4.5 Preview is now live (2026-12-14): \"Start with a lower-cost 480p draft to test an idea or try different ways to shoot a scene.\"",
+    "id": "thu/kling45#092f5cec10f7",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/nanobanana3": [
+   {
+    "lens": "own",
+    "text": "You can now change the logo on the mug in the photo without the CEO's face also turning into a mug.",
+    "rests_on": "Google, Nano Banana 3 (2026-12-08): \"This lets users target and edit a single object while keeping the rest of the scene completely untouched.\"",
+    "id": "thu/nanobanana3#05b33acb09b7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The useful part is what stays still. Changing one product in a photo without disturbing the lighting or background is what makes AI edits usable for approved brand images.",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched.",
+    "id": "thu/nanobanana3#f10c4b6ca85f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At last there is a tool for every client brief that says \"just change that one thing and leave everything else alone\".",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched.",
+    "id": "thu/nanobanana3#d3806096a2dc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The big selling point of Google's third Nano Banana is that it can finally leave things alone.",
+    "rests_on": "This lets users target and edit a single object while keeping the rest of the scene completely untouched.",
+    "id": "thu/nanobanana3#fb788c52b3bf",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "You can now change the logo on the mug in the photo without the CEO's face also turning into a mug.",
+    "rests_on": "Google, Nano Banana 3 (2026-12-08): \"This lets users target and edit a single object while keeping the rest of the scene completely untouched.\"",
+    "id": "thu/nanobanana3#c0b2d1c1aa55",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/runwayswap": [
+   {
+    "lens": "own",
+    "text": "Runway's Swap keeps the lighting, the camera moves and the cuts and changes only the product, so last year's advert can sell this year's stock.",
+    "rests_on": "AlphaSignal, Runway's Swap (2026-12-14): \"Keeps original motion, lighting, camera moves, and cuts from the source clip intact.\"",
+    "id": "thu/runwayswap#a5bafe52fef4",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The expensive part of a shoot, the camera work and the lighting, is kept, and only the person or product in it is replaced. One filmed advert could become many versions without reshooting.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact.",
+    "id": "thu/runwayswap#55a1b9c410d1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The motion, the lighting, the camera and the edit all stay. The only thing that changes is who was in it. Casting is now something you can do after the shoot.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact.",
+    "id": "thu/runwayswap#b9a863d805c3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Runway's Swap keeps the motion, the lighting, the camera moves and the cuts, so everything in the shot survives except the actor.",
+    "rests_on": "Keeps original motion, lighting, camera moves, and cuts from the source clip intact.",
+    "id": "thu/runwayswap#fc708e8de660",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The actor in last year's advert has now sold four different products without ever being told.",
+    "rests_on": "AlphaSignal, Runway's Swap (2026-12-14): \"Keeps original motion, lighting, camera moves, and cuts from the source clip intact.\"",
+    "id": "thu/runwayswap#ff3cb7d4e8e3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/claudeexplore": [
+   {
+    "lens": "own",
+    "text": "Three people in your company have each built the same holiday tracker, and now they can find out.",
+    "rests_on": "9to5Mac, Anthropic launches Explore for sharing Claude tools at work (2026-12-15): \"Companies on Team and Enterprise get their own Explore page.\"",
+    "id": "thu/claudeexplore#e0a628fc2c40",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The tools staff build with AI usually stay on one person's laptop. A company page to find and reuse them turns one person's shortcut into something the whole team can pick up.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page.",
+    "id": "thu/claudeexplore#012142b0fe53",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every company now gets its own shelf of homemade AI tools, which is the shared drive of mystery spreadsheets with a better name.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page.",
+    "id": "thu/claudeexplore#8aca4c7fecd4",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Workplaces now get their own page for browsing AI-built tools, an app store where the developers sit two desks away.",
+    "rests_on": "Companies on Team and Enterprise get their own Explore page.",
+    "id": "thu/claudeexplore#1d438d3ebff1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Three people in your company have each built the same holiday tracker, and now they can find out.",
+    "rests_on": "9to5Mac, Anthropic launches Explore for sharing Claude tools at work (2026-12-15): \"Companies on Team and Enterprise get their own Explore page.\"",
+    "id": "thu/claudeexplore#626b7670ce34",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/mepagents": [
+   {
+    "lens": "own",
+    "text": "Six AI agents designed an eight-storey office's building services in about four and a half hours, 3,342 fire sprinklers included, which is less time than most firms take to book the kick-off meeting.",
+    "rests_on": "Rob Fleuren, Six AI agents design an office's building systems in 4.5 hours (2026-12-11): about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers.",
+    "id": "thu/mepagents#7351b43c14cc",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "An eight-storey building's services designed in an afternoon, down to thousands of sprinklers. The slow part now moves to checking: an engineer still has to sign off on every one of those 3,342 sprinklers.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers.",
+    "id": "thu/mepagents#82608a28cea9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "That works out at about a dozen fire sprinklers placed every minute for four and a half hours, quicker than most firms can book the meeting to start the job.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers.",
+    "id": "thu/mepagents#06ad9495fa74",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Six AI agents placed 3,342 fire sprinklers in an eight-story office in about four and a half hours; had they done nothing else, that is one sprinkler roughly every five seconds.",
+    "rests_on": "about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers.",
+    "id": "thu/mepagents#7365d1c45876",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Five AI agents designed a building in an afternoon, and the sixth spent the afternoon telling them where the pipes went through the stairs.",
+    "rests_on": "Rob Fleuren, Six AI agents design an office's building systems in 4.5 hours (2026-12-11): about four and a half hours to design the complete building services for an eight-story office, with 3,342 fire sprinklers.",
+    "id": "thu/mepagents#c73842317379",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/tplcanthear": [
+   {
+    "lens": "own",
+    "text": "The AI pilot has been a success for eighteen months, as long as nobody measures it.",
+    "rests_on": null,
+    "id": "thu/tplcanthear#edf9e40b5398",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI pilot has been a success for eighteen months, as long as nobody measures it.",
+    "rests_on": null,
+    "id": "thu/tplcanthear#e95297b8ee5e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplwatching": [
+   {
+    "lens": "own",
+    "text": "The AI rebuilt his three-week model in four minutes, then asked if he wanted it in a nicer font.",
+    "rests_on": null,
+    "id": "thu/tplwatching#893f7d480ef1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI rebuilt his three-week model in four minutes, then asked if he wanted it in a nicer font.",
+    "rests_on": null,
+    "id": "thu/tplwatching#02b0f7f430c7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tpldunesday": [
+   {
+    "lens": "own",
+    "text": "Every AI rollout is announced like a holy war and received like a password reset.",
+    "rests_on": null,
+    "id": "thu/tpldunesday#282a91faf006",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Every AI rollout is announced like a holy war and received like a password reset.",
+    "rests_on": null,
+    "id": "thu/tpldunesday#1225ad27a1b2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "The new minimum team size for a hit game appears to be one musician and a laptop.",
+    "rests_on": null,
+    "id": "sat/goodnews#0b138ec0add5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The new minimum team size for a hit game appears to be one musician and a laptop.",
+    "rests_on": null,
+    "id": "sat/goodnews#cc4763fea223",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/millions": [
+   {
+    "lens": "own",
+    "text": "South Korea gave all 51 million of its people a free AI agent, while most office workers are still waiting for IT to approve one.",
+    "rests_on": null,
+    "id": "sat/millions#9342b2c84329",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "A whole country got a free AI assistant before most offices got approval for one.",
+    "rests_on": null,
+    "id": "sat/millions#48e043cf59d8",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/paidandscanned": [
+   {
+    "lens": "own",
+    "text": "Songwriters may soon get paid every time a fan asks an AI to make their ballad into drum and bass.",
+    "rests_on": null,
+    "id": "sat/paidandscanned#9fb4cb797262",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Songwriters may soon get paid every time a fan asks an AI to make their ballad into drum and bass.",
+    "rests_on": null,
+    "id": "sat/paidandscanned#3c846354f0b7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/ownbuilders": [
+   {
+    "lens": "own",
+    "text": "Uber's staff built 30,000 apps, and somewhere in there is surely an app for finding the other apps.",
+    "rests_on": null,
+    "id": "sat/ownbuilders#470be8931a04",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Uber's staff built 30,000 apps, and somewhere in there is surely an app for finding the other apps.",
+    "rests_on": null,
+    "id": "sat/ownbuilders#4f3bf7170e0c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/discoveries": [
+   {
+    "lens": "own",
+    "text": "Astronomers argued about Pluto for 76 years, and a PhD student with an AI found what may be a new dwarf planet in under five hours.",
+    "rests_on": null,
+    "id": "sat/discoveries#ed135a490629",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "It took humanity 76 years to downgrade Pluto and one afternoon with an AI to find its possible new neighbour.",
+    "rests_on": null,
+    "id": "sat/discoveries#dd70268f0f88",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ]
+ },
+ "unread": [
+  "judged score: score_judge would pass the budget of $3 ($2.975 spent): no call made"
+ ],
+ "at": "2026-12-20T01:37:24+00:00"
+}

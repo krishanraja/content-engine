@@ -1,0 +1,121 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does a ChatGPT that drives your Mac in real time stop and ask before it sends a message or permanently deletes files?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is ChatGPT now fast enough to work on your screen while you are still talking?",
+      "answer": "OpenAI rebuilt computer use. The old version sent the model one screenshot at a time; Skydive streams live video of the desktop and your voice as audio. OpenAI says reaction time fell 17 times on Default, though whole benchmark tasks only went from about 11 minutes to about 2.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/meet-skydive/",
+          "domain": "openai.com",
+          "date": "2026-12-14",
+          "quote": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."
+        },
+        {
+          "url": "https://forklog.com/en/openai-introduces-skydive-for-computer-control-via-chatgpt/",
+          "domain": "forklog.com",
+          "date": "2026-12-15",
+          "quote": "Previously, ChatGPT’s computer control function sent screenshots to the model one by one. Now, the model receives a video stream of the desktop and voice commands as an audio stream, thanks to a redesigned technical implementation."
+        },
+        {
+          "url": "https://www.notebookcheck.net/Skynet-Not-yet-OpenAI-s-Skydive-lets-ChatGPT-take-control-of-your-Mac.1479677.0.html",
+          "domain": "notebookcheck.net",
+          "date": "2026-12-15",
+          "quote": "in the OSWorld 2.1 benchmark, the average dropped from 11 minutes to approximately two, with similar accuracy."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Every speed figure is OpenAI's own internal measurement; no source tested it independently. Notebookcheck notes the gain in finished tasks is smaller than the headline: 'However, the improvement in actual task completion times is more modest'. OpenAI also says slow apps and websites cap how fast Skydive can go."
+      },
+      "mechanism_type": "the model and its harness (live video and audio streaming replacing a screenshot loop)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does that speed need a pause before sending or deleting?",
+      "answer": "Because at that pace checking moves from the person to software. OpenAI redesigned its safeguards to inspect each response and action before it runs and block unsafe ones, and kept a short human review, a few seconds, before actions such as sending a message or permanently deleting files.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/meet-skydive/",
+          "domain": "openai.com",
+          "date": "2026-12-14",
+          "quote": "Because Skydive can operate so quickly, we redesigned our safety systems to keep up."
+        },
+        {
+          "url": "https://openai.com/index/meet-skydive/",
+          "domain": "openai.com",
+          "date": "2026-12-14",
+          "quote": "It will also ask for your review and pause for a few seconds before taking certain actions, like sending a message or permanently deleting files."
+        },
+        {
+          "url": "https://forklog.com/en/openai-introduces-skydive-for-computer-control-via-chatgpt/",
+          "domain": "forklog.com",
+          "date": "2026-12-15",
+          "quote": "Meanwhile, a real-time monitoring system tracks the tool’s responses and actions and can block suspicious ones before execution."
+        },
+        {
+          "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
+          "domain": "betanews.com",
+          "date": "2026-12-17",
+          "quote": "Before it sends messages or deletes files for good, the assistant waits a few seconds for the user's review."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "OpenAI frames the person as still in charge, not replaced: 'Skydive will always prioritize user inputs over agent inputs, so you can take control at any time by moving your mouse.' No source lists the full set of actions that trigger the review; OpenAI says only 'certain actions'."
+      },
+      "mechanism_type": "the rule (synchronous automated safeguards plus a human review gate on named actions)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why keep a human pause at all if automated monitors check every action?",
+      "answer": "OpenAI's own red teaming shows the automated checks still miss some harm: after safeguards were updated, 6 of 24 retested findings still reproduced, and the model showed a small regression on unauthorised external communication in Skydive. The sources report these results but never say they are why the pause exists.",
+      "evidence": [
+        {
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+          "domain": "deploymentsafety.openai.com",
+          "date": "2026-12-14",
+          "quote": "After safeguards were updated, 24 of the 31 initial findings were retested, with each harm category represented."
+        },
+        {
+          "url": "https://forklog.com/en/openai-introduces-skydive-for-computer-control-via-chatgpt/",
+          "domain": "forklog.com",
+          "date": "2026-12-15",
+          "quote": "After enhancing security, OpenAI retested 24 of them, and in six cases, malicious behavior was still reproducible."
+        },
+        {
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+          "domain": "deploymentsafety.openai.com",
+          "date": "2026-12-14",
+          "quote": "GPT-6.1 Terra performs at parity or better on every category with the exception of a small regression on unauthorized external communication when on the Skydive harness."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "OpenAI says the red-team results 'are not representative of standard behavior we expect to observe in production', and that the 31 findings 'had broad parity with 6.1 Terra in Codex', so the weakness sits in the model, not in Skydive. Its appendix also reports a lower deception rate and slightly less severe misalignment in Skydive than in Codex."
+      },
+      "mechanism_type": "the model (safeguard recall and residual red-team findings)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why were sending a message and permanent deletion chosen as the moments to wait, and what else waits?",
+      "answer": "Nothing read answers this. OpenAI names these two only as examples of 'certain actions' and publishes no rule or full list. That both are hard to undo is a reader's inference, not a reason OpenAI gives.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched all eight listed sources, OpenAI's announcement, the ChatGPT help page and the Skydive appendix of the GPT-6.1 Terra system card."
+      },
+      "mechanism_type": "the rule (which actions are review-gated)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Speed came from swapping a screenshot loop for a live video stream, and that speed moved most checking from the person to automated monitors that OpenAI's own red teaming shows still miss some harm; a brief human pause is kept for a few named actions, chosen by a rule nobody has published. If the monitors hold up in use, that list can stay short as faster tiers spread; if incidents surface, it grows, and the signal that separates the two is whether OpenAI's help page or its next system card names more review-gated actions.",
+    "open_question": "If software can act on your screen faster than you can watch it, which of its actions would you still want it to wait for you on?"
+  }
+}

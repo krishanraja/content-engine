@@ -1,0 +1,38 @@
+{
+  "kind": "wildcard",
+  "day": "mon",
+  "namespace": "content-engine:ideas",
+  "sparks": [
+    {
+      "rank": 1,
+      "title": "Floor-cost shadow invoice",
+      "mechanism": "Price comes down to observability, and the buyer cannot see the vendor's cost. Each month, run a fixed sample of 1,000 real tasks on a free model hosted on your own servers or rented hardware, and record compute cost plus engineer time. Attach that floor figure to every vendor invoice. The gap between the two is what you pay for support, reliability and liability, and you can ask the vendor to justify it line by line.",
+      "whyNonObvious": "Teams benchmark vendors against other vendors, not against a working floor they built themselves from the cost primitives.",
+      "firstStep": "Have one engineer run 200 tasks from your highest-volume AI workflow on a free open model on a rented GPU for a day, then compute cost per task.",
+      "lens": "multi",
+      "score": 0.687
+    },
+    {
+      "rank": 2,
+      "title": "Chatbot shelf-rent index",
+      "mechanism": "At billion-user scale, assistants become the shelf where products are placed, and shelf space in retail has always been sold through slotting fees. A small team runs 300 fixed buying queries each week across the major assistants, records which merchants and brands get recommended, and tracks ranking shifts against announced affiliate and commerce partnerships. When a brand jumps in rank right after a deal, that jump is the implied price of placement. Leaders see a new flow of money: sellers paying assistants, not users paying for them.",
+      "whyNonObvious": "Most people track what businesses pay to use AI, not what businesses will soon pay to be chosen by it.",
+      "firstStep": "Write 50 purchase-intent prompts in your own category, run them in four assistants on Monday and Friday, and log which competitors appear and in what order.",
+      "lens": "multi",
+      "score": 0.651
+    },
+    {
+      "rank": 3,
+      "title": "Group purchasing organization for AI seats",
+      "mechanism": "Assume buyers, not vendors, set prices. Hospitals already do this through purchasing groups that pool volume and collect an admin fee from suppliers. Twenty to fifty mid-size firms sign a joint letter of intent covering their 2027 renewals, so the group can show a vendor several thousand seats and a fixed decision date. Promotional prices that expire on 31 December become the floor for negotiation, not a deadline the buyer must chase.",
+      "whyNonObvious": "Generalists treat AI software as a single-firm negotiation, and they miss the decades-old legal template for buyer cartels in healthcare procurement.",
+      "firstStep": "Email the CFOs of ten peer firms with one question: which AI contracts renew in Q1 2027 and at what seat count, and total the answers.",
+      "lens": "multi",
+      "score": 0.635
+    }
+  ],
+  "chain": "this week's chain spend could not be read, and unknown stops nothing",
+  "run_id": "410678209",
+  "label": "engine-made: source_kind engine, divergent {\"run_id\", \"spark\"}; never his",
+  "status": "ok"
+}

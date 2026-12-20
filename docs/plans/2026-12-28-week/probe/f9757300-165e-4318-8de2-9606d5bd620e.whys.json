@@ -1,0 +1,147 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did Anthropic end up running about 43,000 agents at once, most of them in teams of ten or more, against about 5,300 staff?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does Anthropic run so many agents rather than hiring more people?",
+   "answer": "Agents are far quicker to put to work than staff. A coding agent starts in about 40 seconds and merges its first change in about three days; a new technical hire in 2025 took about 16 days. Starting or stopping one is like switching a computer on, so headcount stayed on trend while agent hours rose about 500-fold.",
+   "evidence": [
+    {
+     "url": "https://anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "From March to October 2026, the median coding agent started work about 40 seconds after launch and merged its first change about three days after starting. In 2025, the median new technical hire, using the AI tools available then, merged their first change about 16 days after starting."
+    },
+    {
+     "url": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees",
+     "domain": "thenextweb.com",
+     "date": "2026-12-15",
+     "quote": "A new coding agent starts in about 40 seconds and merges its first change in about three days. A human engineer hired in 2025 took about 16 days."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Every figure is Anthropic's own; TNW says \"The figures are Anthropic's own, and TNW has not independently checked them.\" A first merged change is a speed measure, not a quality one."
+   },
+   "mechanism_type": "labour substitution: near-zero start-up and onboarding cost",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why are the agents now mostly in teams of ten or more instead of working alone?",
+   "answer": "Bigger teams buy time cheaply. Averaged over 14 tests, 100 agents reached 95% of the final score about ten times faster than 10 agents while using about 1.14 times the output tokens, once a setup period that extra agents barely shorten was over.",
+   "evidence": [
+    {
+     "url": "https://anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "The 100-agent team reached 50% of that score about four times faster than the 10-agent team, but reached 95% about 10 times faster."
+    },
+    {
+     "url": "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html",
+     "domain": "digitalinformationworld.com",
+     "date": "2026-12-16",
+     "quote": "Averaged across 14 tests, a 100-agent team reached 95% of its final score about 10 times faster than a 10-agent team. Yet it used only about 1.14 times as many output tokens at that point."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Anthropic itself says \"With enough time, however, smaller teams can eventually match the performance of larger ones.\" The tests ran in controlled settings on Anthropic's own models; whether the same trade explains the real platform's shift from 1% to 72% is inferred, not shown."
+   },
+   "mechanism_type": "compute-for-time trade",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does the team scaling factor run from as low as 0.38 to as high as 0.91?",
+   "answer": "It depends on how cleanly a task splits into independent parts. Searching unrelated code for one kind of bug splits well; other work makes agents duplicate effort, pursue clashing ideas or spend time coordinating. Maths tasks came near 0.9; software development sat between 0.38 and 0.69.",
+   "evidence": [
+    {
+     "url": "https://anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "How much less each added agent helps depends on how well agents can split a task into independent parts."
+    },
+    {
+     "url": "https://scalevise.com/resources/anthropic-ai-agent-research-workflows/",
+     "domain": "scalevise.com",
+     "date": "2026-12-15",
+     "quote": "Larger teams can also duplicate work or incur coordination costs."
+    },
+    {
+     "url": "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html",
+     "domain": "digitalinformationworld.com",
+     "date": "2026-12-16",
+     "quote": "Mathematical tasks came close to that level (around 0.9), while software development tasks showed weaker gains (0.38 to 0.69)."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "In one open-ended science project the factor was close to 1 because agents' work rarely overlapped, so the 14-test range is not a ceiling. The per-domain split is read from DIW, not from text in the report page I saved."
+   },
+   "mechanism_type": "task decomposability and coordination cost",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why can the 43,000 count not be read as eight workforces' worth of output?",
+   "answer": "Because the volume measures overstate useful work. One team demanded a script, version number and memo for every simple command, asked another agent for permission 61,435 times in a day and added 11 agents for paperwork. Agent code is also replaced sooner (75% still in place after a month, against 85% for people).",
+   "evidence": [
+    {
+     "url": "https://anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "Given this, the volume of messages and new code almost certainly overstates how much more productive agents are."
+    },
+    {
+     "url": "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html",
+     "domain": "digitalinformationworld.com",
+     "date": "2026-12-16",
+     "quote": "The team asked another agent for permission 61,435 times in one day and brought in 11 more agents to handle the paperwork."
+    },
+    {
+     "url": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees",
+     "domain": "thenextweb.com",
+     "date": "2026-12-15",
+     "quote": "A month after merging, 75% of agent changes were still largely in place, against 85% of human changes."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Concrete results point the other way: a team of over 150 agents made claude.ai's core experience three times faster in two weeks, and seven people with agents built and moved the main codebase to a new version control system in five months. Anthropic also notes short-lived code is not necessarily bad code."
+   },
+   "mechanism_type": "measurement proxy: activity counted as output",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why can Anthropic not say how much of its faster research progress the agents caused?",
+   "answer": "Models, software and team sizes all changed at once, and harder tasks changed the mix of work, so no single cause can be isolated. The AECI rose more than twice as fast as its old trend alongside a 500-fold rise in agent hours, but the report shows coincidence, not cause.",
+   "evidence": [
+    {
+     "url": "https://anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "But it is hard to prove how far agents are responsible for this acceleration, or to know which changes to agents mattered most."
+    },
+    {
+     "url": "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html",
+     "domain": "digitalinformationworld.com",
+     "date": "2026-12-16",
+     "quote": "However, these changes happened together; the report does not prove that more agent hours caused the faster improvement."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The controlled tests do isolate one factor at a time (team size, or model: four Opus 5.5 agents sped a training step about 2.2 times against 1.08 for Opus 4.8), but only on single tasks, not on the company's overall progress."
+   },
+   "mechanism_type": "attribution: confounded causes",
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "Anthropic scaled agents because they are almost free to start and because bigger teams trade a little extra compute for much less waiting, on tasks that split cleanly. The same report admits the headline counts measure activity, includes busywork, and cannot attribute its research speed-up to agents. All figures are first-party and unchecked by the outlets. Two futures follow from different assumptions: if oversight keeps being absorbed by agents checking agents (a third of output tokens in October), the fleet keeps outgrowing headcount; if review and busywork costs grow faster than team gains, the count stalls. The signal that separates them is whether Anthropic's next report shows the share of tokens spent on checks rising faster than the agent count.",
+  "open_question": "If a third of the agents' work already goes on checking other agents, how much of the 43,000 is doing the work and how much is minding it?"
+ }
+}

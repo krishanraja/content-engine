@@ -1,0 +1,63 @@
+Google releases Gemini Live Duplex 1 and Gemini Live 1
+
+Google has released Gemini Live 1 and Gemini Live Duplex 1, two models for real-time voice and video conversations. You can try both now in Google AI Studio, and developers can build with them through the Live Interactions API. Gemini Live 1 is also rolling out to Gemini Live on mobile in the Gemini app. Earlier today, we spotted gemini-live-1 going live in the Gemini API, with gemini-live-duplex-1 listed next to it.
+Gemini Live Duplex 1 can see, listen, and talk – all at once.
+
+It’s rolling out in @GoogleAIStudio alongside Gemini Live 1, our upgraded audio model for building real-time voice apps. pic.twitter.com/DDazM1OzfH— Google DeepMind (@GoogleDeepMind) December 16, 2026
+
+Both models share an upgraded foundation from Gemini 4 Live, with warmer, more natural and expressive voices and real-time video and screen understanding. They also use the naming system Google introduced with Gemini Transcribe 1.
+Gemini Live Duplex 1 is Google's first full-duplex model, able to see, listen and talk at the same time. Instead of waiting for the user to finish, it shares the conversational floor. People can think out loud, pause mid-sentence or drop in a quick "yeah" or "got it" without stopping Gemini, while it follows along with cues like "mm-hmm" or "right." It can also jump in mid-thought to catch a mistake or push back in a live debate. 
+While both models can see the camera and screen when granted access, Duplex 1 keeps watching even while it speaks, so users can share what is in front of them and react together in real time. The model is primarily optimized for English and supports more than 2,000 voices. Developers can build with it as gemini-live-duplex-1, with async tool calling and Google Search grounding.
+Gemini Live Duplex 1 is built as a real-time collaborator. You can think out loud, show what you're looking at, and riff on ideas in real time instead of having to wait your turn to speak.
+
+Try things like:
+
+🗣️ Pause mid-sentence or drop in a quick "yeah" or "got it" without… pic.twitter.com/jKkpnnzNmD— Google (@Google) December 16, 2026
+
+Gemini Live 1 is the next generation of Google's production real-time dialogue model for voice agents. It supports more than 70 languages and more than 2,000 voices. Google says it delivers warmer, clearer, more consistent speech in long conversations and narrates more naturally while running multi-step function calls, avoiding repeated phrases like "Let me look that up for you." 
+On Sierra's Tau-Bench 3.0 Voice, multilingual task completion rose to 88.0%, up from 79.2% for the previous model. In the Gemini app, Gemini Live 1 powers an update that lets it handle tasks while talking, act on what the user shows it, finish a job after the user hangs up, and take on a few to-dos at once.
+On the Artificial Analysis Speech-to-Speech Index, which measures audio dialogue models on task completion, reasoning and human preference, Gemini Live Duplex 1 debuts at number one and Gemini Live 1 ranks third. Google says both models lead Hume's Real World VoiceEQ leaderboard, and Duplex 1 leads Full-Duplex-Bench v1.5 with an 88.4% average. Google is introducing LiveAV-Bench, a new benchmark for real-time audio and video conversation together.
+Both models now support implicit context caching, with a 95% discount on cached input tokens for long, multi-turn voice agent sessions. Every audio stream from both models carries an imperceptible SynthID watermark. Developers can ship voice agents through Agora, Fishjam, LiveKit, Pipecat, Stream Agents and Vercel, which integrate the Gemini Live API.
+Sources and related context
+Gemini Live Duplex 1 and Gemini Live 1 launch thread on X (Google DeepMind): Supports: Google DeepMind's launch post and thread, which say Live Duplex 1 can see, listen and talk at once and that Live 1 supports 70+ languages and 2,000+ voices, with a link to the blog post.
+LiveAV-Bench research paper (Google DeepMind): Related context: The paper linked from the announcement gives the full methodology and results for LiveAV-Bench, Google's new benchmark for real-time audio-visual conversation.
+Gemini Live Duplex 1 model card (Google DeepMind): Related context: The model card linked from the announcement covers evaluations, safeguards and safety testing for Gemini Live Duplex 1.
+Source 
+
+ Related Articles
+
+Mistral develops Bytes, new proactive AI agents for Vibe
+
+ 19 Dec 2026
+ ·
+ 2 min read
+
+Meta releases Muse Glimmer 1.5 for local coding and ai agents
+
+ 18 Dec 2026
+ ·
+ 3 min read
+
+Anthropic launches Claude Quick Write and live translation
+
+ 18 Dec 2026
+ ·
+ 3 min read
+
+OpenAI launches GPT-Live-1.2 with full-duplex video
+
+ 18 Dec 2026
+ ·
+ 3 min read
+
+Google launches Gemini 4 Helium on Gemini apps and APIs
+
+ 18 Dec 2026
+ ·
+ 3 min read
+
+Thinking Machines opens Inkling Interaction playground
+
+ 17 Dec 2026
+ ·
+ 3 min read

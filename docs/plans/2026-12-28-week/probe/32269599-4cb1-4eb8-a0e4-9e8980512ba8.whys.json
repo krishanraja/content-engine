@@ -1,0 +1,42 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Perplexity's latest round close at $35 billion with substantial backing from Nvidia?",
+  "rungs": [
+    {"n": 1, "question": "Why is Perplexity now priced at $35bn, 75% above its last known round?",
+     "answer": "The chief executive set the valuation beside growth and efficiency figures: revenue up 4.5 times, burn down 47%, gross margins up 19 points. Neither source says investors priced the round on those figures; the link is placed side by side, not stated.",
+     "evidence": [
+       {"url": "https://api.fxtwitter.com/AravSrinivas/status/2132504862579716497", "domain": "api.fxtwitter.com", "date": "2026-12-14", "quote": "Revenue is up 4.5X YoY, and burn is down 47%. Gross margins are up 19 pts"},
+       {"url": "https://thenextweb.com/news/perplexity-35bn-valuation-nvidia-srinivas", "domain": "thenextweb.com", "date": "2026-12-14", "quote": "At $35bn, Perplexity is worth 75% more than at its last known round."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The figures have no base: \"Every figure in the thread is a percentage or a ratio. Srinivas gave no revenue in dollars, so the 4.5 times growth has no base.\" The round size and the other investors are also undisclosed (thenextweb.com, 2026-12-14). Scope: the two sources and the post itself."},
+     "mechanism_type": "valuation (private round priced on growth rates)", "stop": null},
+    {"n": 2, "question": "Why would revenue rise 4.5 times while burn falls 47%?",
+     "answer": "Perplexity says it has moved from a search answer engine to agents that do work for businesses, sold more by usage. Over half of revenue is usage-based, businesses bring in 48% of it, and 74% of tokens went to agent tasks. Usage pricing ties revenue to compute spent, which could lift margins; no source says so outright.",
+     "evidence": [
+       {"url": "https://api.fxtwitter.com/AravSrinivas/status/2132504862579716497", "domain": "api.fxtwitter.com", "date": "2026-12-14", "quote": "> 50% of revenue is now usage-based."},
+       {"url": "https://thenextweb.com/news/perplexity-35bn-valuation-nvidia-srinivas", "domain": "thenextweb.com", "date": "2026-12-14", "quote": "He said Perplexity has moved from an answer engine to a work agent. Business customers now bring in 48% of revenue, he wrote, and they include 52 of the Fortune 100."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Every number is the company's own and unaudited: \"Perplexity is private and does not publish audited accounts.\" It also faces two Comet browser cases in San Francisco (thenextweb.com, 2026-12-14). Scope: the two sources only."},
+     "mechanism_type": "business model (usage-based enterprise agent pricing)", "stop": null},
+    {"n": 3, "question": "Why would Nvidia, in particular, put substantial money in?",
+     "answer": "The two are already entwined: Perplexity runs its search on Nvidia GPUs, uses Nvidia's Nemotron models and says its research will improve them, and Nvidia rolled Perplexity Computer out to its own staff. Nvidia's AI equity bets often return to it as chip spending, a loop critics call circular. Nvidia's own reasons are not stated anywhere read.",
+     "evidence": [
+       {"url": "https://thenextweb.com/news/perplexity-35bn-valuation-nvidia-srinivas", "domain": "thenextweb.com", "date": "2026-12-14", "quote": "Many of the companies it backs spend that money on its chips, a loop that critics call circular. Perplexity runs its cloud search on Nvidia GPUs."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Only one site makes the circular point, and it gives no figure for Perplexity's chip spending. A licensing deal reported in August by The Information was not mentioned by Srinivas, and the size of Nvidia's stake is undisclosed (thenextweb.com, 2026-12-14). Nvidia's own statement was not among the sources. Scope: the two sources."},
+     "mechanism_type": "supplier financing (vendor equity that returns as hardware spend)", "stop": null},
+    {"n": 4, "question": "Why does Nvidia's money come back to it, and how much of Perplexity's spending goes to Nvidia chips?",
+     "answer": "Nothing read answers this. No source gives the amount raised, Nvidia's share, Perplexity's compute bill or who supplies its cloud GPUs.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; scope was the thenextweb.com article and the first post of Srinivas's thread."},
+     "mechanism_type": null, "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder holds to the claims: a $35bn price, growth and burn figures given only as ratios, and a turn towards usage-priced business agents. Above that it rests on one reporter's reading of a chip-maker funding its own customers. Two futures follow from different assumptions. If the ratios sit on a real, growing dollar base, Perplexity's usage revenue outgrows its compute bill and the 2028 listing confirms the price. If much of the round returns to Nvidia as GPU spend, growth is partly bought and margins stall when the money is spent. The separating signal is a dollar figure: revenue and compute cost in audited accounts, or a disclosed round size and Nvidia stake.",
+    "open_question": "How much of the money Nvidia put into Perplexity will come back to Nvidia as spending on its chips?"
+  }
+}

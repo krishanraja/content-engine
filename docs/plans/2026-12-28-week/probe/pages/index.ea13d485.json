@@ -1,0 +1,23 @@
+{
+  "https://huggingface.co/amazon/chronos-3": {
+    "file": "r2-ea13-hf.txt"
+  },
+  "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/": {
+    "unreadable": "HTTP 403 refused"
+  },
+  "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock": {
+    "unreadable": "HTTP 403 refused"
+  },
+  "https://pub.towardsai.net/amazons-new-forecasting-model-can-read-the-events-that-change-the-future-8a8729412623": {
+    "unreadable": "HTTP 403 refused"
+  },
+  "https://www.buildfastwithai.com/blogs/amazon-chronos-3-review": {
+    "file": "r2-ea13-bfai.txt"
+  },
+  "https://alphasignal.ai/model/amazon-s-chronos-3-cuts-forecast-errors-79-by-reading-plain-english-event-notes": {
+    "file": "r2-ea13-alphasignal.txt"
+  },
+  "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language": {
+    "file": "r2-ea13-amzsci.txt"
+  }
+}

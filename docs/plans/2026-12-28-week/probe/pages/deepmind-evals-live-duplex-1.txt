@@ -1,0 +1,65 @@
+Gemini Live
+Duplex 1
+Model evaluation
+Approach, methodology & results
+
+Approach
+We evaluated Gemini Live Duplex 1 using the methodologies below.
+Methodology
+All evaluations for Gemini Live Duplex 1 (gemini-live-duplex-1) were conducted using
+production checkpoints with default sampling settings, default thinking level (medium), and
+single-attempt generation (pass@1). Evaluations benchmark conversational quality, spoken
+reasoning, voice tool use, real-time full-duplex turn-taking (pauses, interruptions/barge-ins, and
+backchannels), and time-to-first-audio (TTFA) latency across standardized benchmarks and
+blind comparative arenas. The standardized third-party benchmarks below (Artificial Analysis,
+Sierra τ³-Bench, and Hume Real-World VoiceEQ) evaluate audio-only conversational
+capabilities, while LiveAV-Bench evaluates real-time streaming audio-visual conversational
+capabilities.
+Capabilities / Benchmarks
+● Artificial Analysis Speech-to-Speech v2.1 Suite: Standardized third-party
+evaluation suite spanning Speech Agent Arena (blind human preference Elo and
+task success rate), Big Bench Audio (spoken reasoning), Time to First Audio (TTFA),
+Tau-Voice 2.0 (multi-turn voice tool use across airline, retail, and telecom domains),
+and Full-Duplex-Bench.
+● Sierra τ³-Bench: This benchmark (τ³-Voice 3.0) combines verifiable, grounded
+tasks shared with the text benchmark, live, simultaneous speech, and realistic,
+controllable audio to measure: polite interruptions, graceful yielding, backchannel
+recognition, natural performance in noise, and overall task completion.
+● Full-Duplex-Bench: Evaluates real-time full-duplex conversational dynamics
+across pause handling, turn-taking, user interruption / barge-in handling, and
+backchanneling. In addition to the Artificial Analysis 4-pillar Full-Duplex-Bench
+evaluation (92.7%), we report the 4-task Full-Duplex-Bench v1.5 average (88.4%,
+covering User Interruption, Backchannel, Background Speech, and Talking to
+Other).
+● LiveAV-Bench: Open real-time audio-visual evaluation suite introduced by Google
+DeepMind to measure spoken turn-taking, interruption handling, live visual
+understanding, and visual hallucination avoidance while live video is streaming. For
+full methodology and results, see the LiveAV-Bench technical report.
+● Hume Real-World VoiceEQ: Third-party human-rated evaluation measuring real-
+world speech-to-speech conversational quality across five categories (Voice
+Naturalness, Expressive Robustness, Problem Redirecting, Emotion Understanding,
+and Emotion Alignment) on a nominal 1-to-5 anchor-adjusted scale.
+
+Results
+Gemini Live Duplex 1 results as of December 2026 are below:
+Benchmark Result Breakdown / Notes
+AA Speech-to-Speech Index v2.1 (Overall) 90.9 Composite score across evaluated speech-to-speech models (as of December 2026)
+Speech Agent Arena (Elo) 1112 (±28) Blind human preference across all 5 dimensions as of December 2026
+Speech Agent Arena (Task Success Rate) 94.7% As of December 2026 (322/340 tasks completed)
+Big Bench Audio (BBA) 98.3% 983/1,000 (Formal Fallacies 96.0%, Navigate 99.2%, Object Counting 100%, Web of Lies 98.0%)
+Time to First Audio (TTFA) 0.58s mean 0.67s median, 0.90s p90
+Tau-Voice 2.0 84.7% Airline 82.7%, Retail 80.0%, Telecom 91.3% (450 conversations)
+Full-Duplex-Bench (AA) 92.7% Pause 95.6%, Turn 100% (0.81s), Interruption 82.5% (1.05s), Backchannel 92.9% (1.00s)
+LiveAV-Bench (Overall) 72.8 Natural 75.2, Smart 62.3, Fast 93.2 (as of December 2026)
+Full-Duplex-Bench v1.5 88.4% 4-task average: User Interruption, Backchannel, Background Speech, Talking to Other (as of December 2026)
+Sierra Tau Voice 3.0 82.0% Overall Pass@1 at Medium thinking effort (as of December 2026)
+Hume Real-World VoiceEQ 4.09 Overall mean across 5 categories on 1-to-5 scale (as of December 2026)
+
+Full-Duplex-Bench v1.5 (chart)
+Full-Duplex-Bench v1.5
+4-Task Average • Higher is better
+Gemini Live Duplex 1 Medium 88.4%
+GPT-Live-1 80.1%
+Methodology: https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/
+
+[Text extracted from the PDF served at this URL; chart labels transcribed as shown.]

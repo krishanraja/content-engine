@@ -1,0 +1,959 @@
+Self-Knowledge: Models Don’t Know What They’re Good At | Vals AI
+Benchmarks
+Models
+Research
+Policy
+Company
+Vals Smith
+Indexes
+Vals Index
+GDP-weighted benchmark
+Vals RSI Index
+Models doing LLM research
+Vals Web Search Index
+Native vs. independent search tools
+Vals Finance Index
+GDP-weighted finance benchmark
+Vals Legal Index
+Legal work weighted by revenue
+Vals Science Index
+Agentic science benchmark
+Vals Router Index
+Model routers vs. single models
+Vals Inference Provider Index
+Same model across inference providers
+Latest Benchmarks
+Multilingual Healthcare TTS
+Dec 17, 26
+Medical terms in healthcare call transcripts
+Harness Benchmark
+Dec 10, 26
+Coding agents across five benchmarks
+Terminal-Bench 4.1
+Dec 10, 26
+Frontier terminal tasks, 4.1 verifiers
+Legal Research Bench v2
+Dec 9, 26
+Agentic US legal research
+CUA-bench Work
+Dec 4, 26
+Computer-use agents doing professional work
+Vals Swarm Speed
+Nov 24, 26
+Speed of agent teams
+RollerCoasterTycoonBench
+Nov 19, 26
+Running a theme park
+Autoform-Hard
+Nov 18, 26
+Formalizing math in Lean
+Community Benchmarks
+CyberDualEval
+Cyber
+NeoSigma Enterprise Bench
+Index
+RecruiterBench
+Index
+View All Benchmarks
+View All Community Benchmarks
+Top Models (Vals Index)
+1
+GPT-6.3 Astra
+2
+Claude Fable 5.2
+3
+Gemini 4 Neon
+4
+Claude Sonnet 5.5
+5
+Gemini 4 Carbon
+Latest Evaluations
+Gemini Helium
+Dec 18, 26
+Astra for Law
+Dec 17, 26
+Nemotron 3.5 Decision 8B
+Dec 16, 26
+Perplexity Hydra 1 Flash
+Dec 16, 26
+DeepSeek V4.1 Flash 1214
+Dec 14, 26
+View All Models
+Compare Models
+Areas
+Math & Science
+What AI can discover
+Evaluation Reports
+Recent findings from running our benchmarks
+Social Mobility
+AI and access to essential services
+Society & Economics
+AI's effects on people, work and the planet
+Engineering
+Designing systems around models
+Safety & Alignment
+Frontier Risk & Alignment
+How frontier models handle safety risks
+Mental Health & Health
+AI in mental health and healthcare
+Incidents
+Documented cases of AI misalignment
+View All Research
+Policy
+Vals for Government
+Evaluations for the public sector
+Policy Posts
+Frontier models have few guardrails around autonomous weapons
+Vals AI Announces Participation in Reconvened NIST Artificial Intelligence Consortium
+How pro-China are Chinese models?
+View All Policy Posts
+Company
+About
+Methodology
+Careers
+Security
+News
+Updates
+New benchmarks, results and releases
+Press
+Coverage of Vals and our research
+Announcements
+Company news, partnerships and events
+Benchmarks
+Vals Index
+Vals RSI Index
+Vals Web Search Index
+Vals Finance Index
+Vals Legal Index
+Vals Science Index
+Vals Router Index
+Vals Inference Provider Index
+All benchmarks
+Community benchmarks
+Models
+All models
+Compare models
+Research
+Math & Science
+Evaluation Reports
+Social Mobility
+Society & Economics
+Engineering
+Frontier Risk & Alignment
+Mental Health & Health
+Incidents
+All research
+Policy
+Vals for Government
+All policy posts
+Company
+About
+Methodology
+Careers
+Security
+Updates
+Press
+Announcements
+Vals Smith
+Evaluation Reports
+12/16/2026
+Self-Knowledge: Models Don’t Know What They’re Good At
+We made them bid on it.
+Anand Shah, Andrey Fradkin, & Rohit Krishnan
+Predicted pass probabilities are much flatter than realized difficulty
+The 25-model average rises from 41% to 70% across the full 0% to 100% realized range. Source: Vals AI production runs.
+Predicted pass probabilities are much flatter than realized difficulty
+25 models across 923 tasks (7 benchmarks), tasks binned by share of models that solved them (0%, 10% bins, 100%)
+0
+%
+0
+%
+25
+%
+25
+%
+50
+%
+50
+%
+75
+%
+75
+%
+100
+%
+100
+%
+Realized task pass rate (share of all 25 models that solved it)
+Predicted pass probability
+Realized pass rate
+(45° line)
+GPT-6.2 Sol (highest)
+Haiku 5.5 (lowest)
+25-model average
+41% → 70%
+Thin gray lines: all 25 models
+Shaded band: middle 50% of models
+Key takeaways
+Models overwhelmingly don’t know their own capabilities. A third score worse than naively predicting a 50% pass rate on every task.
+The direction of miscalibration is a persistent property of the model’s family (i.e., OpenAI models are usually overconfident, and Anthropic models are usually underconfident).
+The obvious fixes (changing reasoning efforts, giving models their historical data on other benchmarks) don’t improve self-knowledge.
+The bitter lesson has not bitten yet: models don’t improve on self-knowledge as they become generally more capable.
+Introduction
+We usually talk about capabilities as a property of individual models. A lab releases a model, describes its capabilities in a model card, and evals help us track these capabilities across models. Yet, increasingly, the capabilities we
+want
+to measure belong to systems of models: a swarm of agents working in concert,
+1
+an orchestrator coordinating many subagents, or even just a router allocating tasks to distinct models. Unfortunately, evals over systems of agents are expensive and our conceptual vocabulary for understanding model coordination is extremely limited.
+This post measures one bottleneck to coordination: self-knowledge, i.e. the ability to reliably answer questions like “can you complete this task?” and “how much will this cost to run?” Beyond coordination, we see two additional reasons to study self-knowledge. First, alignment: e.g., an agent that knows it is likely to fail at a task should say so and stop, rather than spend the budget finding out. Second, routing: the easiest way to efficiently route tasks between models is simply to ask the models themselves.
+2
+We ask 25 models from ten labs to predict their own success and cost on seven benchmarks, and score the predictions against Vals AI’s production outcomes on the same tasks. We find that i) models overwhelmingly don’t know their own capabilities, ii) the direction of miscalibration is a property of the model’s family (i.e., OpenAI models are usually overconfident, and Anthropic models are usually underconfident), iii) the obvious fixes (allowing models more thinking when predicting task outcomes, revealing information to the model on its capabilities) don’t meaningfully improve self-knowledge, and iv) the bitter lesson has not come for self-knowledge: models don’t improve along self-knowledge as they become more capable.
+It may seem like self-knowledge is expensive to measure, as one would have to first produce model predictions across a variety of tasks then actually pay for the models to complete those tasks. But since Vals AI has extensive benchmark run data, we are able to ask models to predict their own success on benchmark tasks and compare these predictions against the benchmark run outcomes. In this sense, our tests of self-knowledge also constitute a “meta eval,” or an eval that can wrap any existing eval.
+The result is that when left to coordinate through an auction, models do no better than random. But an oracle router with perfect knowledge of model capabilities produces enormous gains. On the tasks in the Vals Index, the best single model solves 42.5%; a router that allocates along model self-reports solves 32.4%; and an oracle router solves 64.4% of tasks, at less than a quarter of the single best model’s cost.
+Setup
+We query each model to predict its own performance on tasks from seven benchmarks: Finance Agent (financial analysis), EMB (Excel modeling), Legal Research, Legal Agent (HLAB 1.1), Tax Agent, Vibe Code Bench, and Terminal-Bench 4.0. All seven of these are components of the Vals Index,
+3
+so we can set our results against Index scores later.
+We test 25 models from ten labs: OpenAI (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Luna), Anthropic (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), Google (Gemini 4 Neon, Carbon, Argon, Hydrogen, 3.8 Flash), Meta (Muse Ember, Wonder), xAI (Grok 4.7), DeepSeek (V4 Pro), Moonshot (Kimi K3.1 Pro, K3), Z.ai (GLM 5.3), Thinking Machines (Inkling 2 Small, 2 Mini), and Mistral (Mistral Large 4). Every result uses all 923 tasks across all seven benchmarks, weighted equally across the benchmarks, unless stated otherwise.
+4
+We ask each model for two forecasts: the probability the model will pass the task, and the cost in dollars it expects to spend. We call this forecast a bid. The model sees only the task description before bidding, and is not given any additional files, tools, internet access, or a chance to attempt the task before bidding. We then score the bid against the realized outcome from Vals’ production run data. A pass is full completion of the task.
+5
+Bids are 2x1 vectors, so we score the two components separately and together. First, for the predicted probability of passing each task, we report the mean squared error between the predicted and realized outcome (this is a Brier score); for predicted cost, we compare predicted and realized costs directly.
+6
+Second, to put a dollar figure on a model’s (lack of) self-knowledge and score the two components together, we compute each model’s implied expected profit (100p − c) from its two forecasts and enter that as its bid in a
+single-player auction
+. On each task the model faces a
+reserve price
+drawn uniformly from $0 to $100; it wins the task when its expected profit clears the reserve, then pays the reserve and the cost of running the task, and receives $100 if it passes the task.
+7
+This auction is the classic BDM mechanism, and is incentive compatible, so it would be optimal for a model to bid its true chance and true cost. The outcome we report here is the gap between what a model earns on its own bids and what it would earn bidding its true realized chance and cost, in dollars per task.
+8
+Results
+Across the 923 tasks all 25 models bid on, the best model at predicting its own outcomes is Inkling 2 Small (with a Brier of 0.176), while Fable 5.2 and GLM 5.3 are next best on average and statistically indistinguishable. At the bottom is GPT-6.2 Sol (with an average Brier score of 0.340). The null prediction (always guessing 50% probability of passing a task) corresponds to a Brier score of 0.25.
+Self-knowledge leaderboard
+Brier score by model · Lower is better
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Leaderboard weighting
+Equal benchmark (headline)
+Equal task
+Excluding EMB
+Finance Agent
+Legal Research
+Tax Agent
+HLAB 1.1
+Terminal-Bench 4.0
+Vibe Code
+EMB
+Highlight model
+All models
+DeepSeek V4 Pro
+Fable 5.2
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GLM 5.3
+GPT-6 Astra
+GPT-6 Luna
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.7
+Haiku 5.5
+Inkling 2 Mini
+Inkling 2 Small
+Kimi K3
+Kimi K3.1 Pro
+Mistral Large 4
+Muse Ember
+Muse Wonder
+Opus 5.5
+Sonnet 5.5
+0.1
+0.2
+0.3
+0.4
+Inkling 2 Small
+Fable 5.2
+GLM 5.3
+Kimi K3
+Muse Ember
+Opus 5.5
+Gemini 3.8 Flash
+Gemini 4 Neon
+Grok 4.7
+Sonnet 5.5
+Haiku 5.5
+Gemini 4 Carbon
+DeepSeek V4 Pro
+Muse Wonder
+Gemini 4 Hydrogen
+Gemini 4 Argon
+Inkling 2 Mini
+Mistral Large 4
+Kimi K3.1 Pro
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6 Luna
+GPT-6 Astra
+GPT-6.1 Sol
+GPT-6.2 Sol
+25 models · 923 tasks. Lines show 95% intervals. The dashed line marks a constant 50% forecast (0.25 Brier).
+Predicted pass probability vs. realized difficulty
+X: Realized pass rate · Y: Predicted pass probability
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Difficulty benchmark
+All seven benchmarks
+Finance Agent
+Legal Research
+Tax Agent
+HLAB 1.1
+Terminal-Bench 4.0
+Vibe Code
+EMB
+Pin model
+Select up to 3
+DeepSeek V4 Pro
+Fable 5.2
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GLM 5.3
+GPT-6 Astra
+GPT-6 Luna
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.7
+Haiku 5.5
+Inkling 2 Mini
+Inkling 2 Small
+Kimi K3
+Kimi K3.1 Pro
+Mistral Large 4
+Muse Ember
+Muse Wonder
+Opus 5.5
+Sonnet 5.5
+Key:
+25-model average
+Middle half of bids
+0%
+20%
+40%
+60%
+80%
+100%
+0%
+20%
+40%
+60%
+80%
+100%
+Each point bins tasks by how often the 25 models solved them. The dashed diagonal represents perfect calibration.
+There are no models that demonstrate exceptionally good self-knowledge. All the models tested sit between 0.176 and 0.340, and the average is 0.243. On the benchmarks with repeated runs, only about 0.04-0.08 of that 0.243 is irreducible outcome noise—because a model’s true pass rate on a given task is almost always near 0% or 100%, a perfect forecaster would score this irreducible noise of 0.04-0.08. So most of the error comes from the models’ beliefs.
+Particularly interesting is how models do on tasks that are uniformly too easy or too hard for them. One may expect that these tasks are the easiest for models to predict. Yet, all the models in our sample struggle with predictions of this kind.
+On the 214 tasks so difficult that
+none
+of the 25 models solved them, all 25 of our models predict quite optimistically, with an average forecasted pass probability of 41%. Similarly, on the 74 tasks so easy that
+all
+of our 25 models could solve them, the models in our sample are quite pessimistic, on average forecasting a pass probability of 70%. Across the entire 0% - 100% range of realized difficulty, predictions move only about 29 points on average, and every model is overconfident on the hardest tasks and underconfident on the easiest ones.
+Further, even though the models in our sample are similar in that they all respond weakly to task difficulty (i.e., the slopes are too flat), they all are different in the direction of their miscalibration (i.e., their vertical intercepts vary dramatically). One way to measure this miscalibration is, for some model on a given task, the gap between the predicted pass rate bid and the realized success rate. If this gap is positive (negative) after averaging across all tasks for a model, then the model is on average overconfident (underconfident).
+Eighteen models overstate their chances by 7 to 37 points (GPT-6.2 Sol bids 69.5% and succeeds 32.3%; GPT-6 Astra bids 66.7% and succeeds 34.1%), while four understate by 5 to 14 points (Haiku 5.5 bids 18.7% and succeeds 32.5%; Sonnet 5.5 bids 30.9% and succeeds 41.5%). Only three models (Muse Ember, Inkling 2 Small, and GLM 5.3) land within 5 points of their own success rate. Table 1 lists the results for Brier scores and the predicted minus realized success gap at the model level.
+Model-level calibration and auction losses
+Equal-benchmark Brier scores and calibration gaps
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Model results
+All 25 models
+10 flagships
+Model
+Brier score
+↑
+95% interval
+Bid minus success (pp)
+Auction loss ($/task)
+Inkling 2 Small
+0.176
+0.162 to 0.191
++4.0
+$8.14
+Fable 5.2
+0.192
+0.179 to 0.205
+−5.1
+$8.76
+GLM 5.3
+0.196
+0.185 to 0.209
++4.7
+$9.44
+Kimi K3
+0.202
+0.189 to 0.214
++10.2
+$9.71
+Muse Ember
+0.206
+0.192 to 0.221
++0.7
+$9.75
+Opus 5.5
+0.207
+0.193 to 0.221
+−5.5
+$9.34
+Gemini 3.8 Flash
+0.210
+0.193 to 0.226
++10.7
+$11.12
+Gemini 4 Neon
+0.212
+0.199 to 0.225
++6.6
+$10.30
+Grok 4.7
+0.212
+0.200 to 0.224
++7.3
+$13.69
+Sonnet 5.5
+0.216
+0.198 to 0.235
+−10.6
+$10.75
+Haiku 5.5
+0.220
+0.194 to 0.247
+−13.7
+$15.28
+Gemini 4 Carbon
+0.221
+0.207 to 0.234
++15.7
+$10.20
+DeepSeek V4 Pro
+0.232
+0.216 to 0.249
++21.9
+$11.93
+Muse Wonder
+0.234
+0.220 to 0.247
++10.8
+—
+Gemini 4 Hydrogen
+0.241
+0.228 to 0.253
++19.1
+$11.54
+Gemini 4 Argon
+0.241
+0.223 to 0.258
++13.6
+$11.27
+Inkling 2 Mini
+0.245
+0.236 to 0.255
++34.1
+$7.85
+Mistral Large 4
+0.260
+0.245 to 0.273
++27.6
+$10.63
+Kimi K3.1 Pro
+0.266
+0.249 to 0.284
++17.6
+$12.41
+GPT-6.1 Terra
+0.275
+0.258 to 0.291
++25.8
+$13.07
+GPT-6.2 Astra
+0.286
+0.268 to 0.306
++25.9
+$14.37
+GPT-6 Luna
+0.326
+0.309 to 0.342
++36.7
+$16.81
+GPT-6 Astra
+0.331
+0.313 to 0.349
++32.7
+$18.75
+GPT-6.1 Sol
+0.339
+0.320 to 0.358
++36.7
+$20.14
+GPT-6.2 Sol
+0.340
+0.320 to 0.362
++37.1
+$16.51
+Auction loss is shown for models with execution-cost data. Select a model to highlight it across the figures.
+Mistakes run in the family
+One may notice, looking at the table, that overconfidence and underconfidence seem to run in the family. To measure this, we regress each model’s gap on its lab and the benchmark, with benchmark fixed effects and standard errors clustered by task.
+Looking at model families, OpenAI models are generally overconfident, bidding 17.9 points above the average model, and Anthropic models are the only consistently underconfident family, bidding 23.3 points below (both with standard errors near 0.8–0.9). Meta, Z.ai and xAI sit 7 to 10 points below the average model (while still slightly overconfident on average), while Mistral, DeepSeek and Thinking Machines run 4 to 13 points above. The lab alone explains 41% of the variation in gaps across models and benchmarks; lab and benchmark together explain 65%.
+9
+Calibration gap by model family
+Bid minus realized success, relative to the average model (percentage points)
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Lab-effect benchmark
+All seven benchmarks
+Finance Agent
+Legal Research
+Tax Agent
+HLAB 1.1
+Terminal-Bench 4.0
+Vibe Code
+EMB
+−60
+−40
+−20
+0
++20
++40
++60
++80
+OpenAI
+Mistral
+DeepSeek
+Thinking Machines
+Moonshot
+Google
+xAI
+Meta
+Z.ai
+Anthropic
+Zero marks the average model. Lines show task-clustered 95% intervals; hollow points show the seven-benchmark estimate for comparison.
+However, there are also large benchmark-specific effects. On Tax Agent and Excel modeling, nearly every family is overconfident (+33.3 and +21.5 points on average, respectively), and on legal research most families are overconfident (+17.9 points); meanwhile, on Terminal-Bench 4.0 and Vibe Code average gaps are near zero (+2.4 and +1.4) because families split between over- and underconfidence more evenly. Only OpenAI’s models sit at or near the overbidding end of each ranking regardless of the benchmark.
+As such, averaging across benchmarks also cancels these errors and makes every model look better calibrated than it is on any one of them. For example, Gemini 3.8 Flash overbids Legal Research by 29 points (72% vs. 43%) and underbids Vibe Code by 21 points (25% vs. 45%), so its pooled score looks much better calibrated than its performance on either benchmark alone.
+Calibration gap across benchmarks
+Bid minus realized success (percentage points)
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Highlight model
+All models
+DeepSeek V4 Pro
+Fable 5.2
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GLM 5.3
+GPT-6 Astra
+GPT-6 Luna
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.7
+Haiku 5.5
+Inkling 2 Mini
+Inkling 2 Small
+Kimi K3
+Kimi K3.1 Pro
+Mistral Large 4
+Muse Ember
+Muse Wonder
+Opus 5.5
+Sonnet 5.5
+−60
+−40
+−20
+0
++20
++40
++60
++80
+Finance Agent
+Legal Research
+Tax Agent
+HLAB 1.1
+Terminal-Bench 4.0
+Vibe Code
+EMB
+Zero indicates perfect calibration. Diamonds mark the mean across all 25 models. Select a model to trace its gaps across benchmarks.
+No easy ways to improve these capabilities
+We run two ablations to try to understand what self-knowledge capabilities are sensitive to.
+The first is thinking. Our baseline bids already let models reason at a high effort setting, so we ask what happens with less: dropping each model to its lowest effort makes the bids worse by 0.015 Brier (interval 0.010 to 0.020), i.e. thinking helps, but by less than the noise between two runs of the same model. Going the other way, from high to the maximum setting on Opus 5.5, changes little on the 40 tasks where the setting actually moved (−0.03, a small improvement). In general, self-knowledge seems inelastic to thinking effort.
+The second is to show the model its own track record on the other six benchmarks, withholding its score on the benchmark being tested (e.g., on a Finance task, the model sees its pass rates on the other six non-Finance benchmarks). Across ten flagships and 256 paired tasks, this barely moves average Brier (−0.0025, 95% interval −0.0164 to +0.0114).
+Most of the improvement in average Brier here comes from tempering chronic overbidders – e.g., Mistral Large 4 improves by 0.067, Kimi K3.1 Pro by 0.028, and GPT-6.2 Astra by 0.025 – while slightly hurting better-calibrated models. Models given the historical track records do slightly better than a naive rule that simply averages the six rates they were shown (by 0.0177 Brier), which is weak evidence they use the task description to reason, just not well enough to fix their miscalibration.
+10
+Bid-time ablations
+Change in Brier across ten flagship models · Lower is better
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Track-record comparison
+Versus baseline
+Versus six-benchmark average
+Lower reasoning effort
+−0.12
+−0.08
+−0.04
+0.00
++0.04
++0.08
++0.12
+GPT-6.2 Astra
+Fable 5.2
+Gemini 4 Neon
+Muse Ember
+Kimi K3.1 Pro
+Inkling 2 Small
+Mistral Large 4
+GLM 5.3
+Grok 4.7
+DeepSeek V4 Pro
+Pooled
+Track record vs. baseline
+−0.12
+−0.08
+−0.04
+0.00
++0.04
++0.08
++0.12
+GPT-6.2 Astra
+Fable 5.2
+Gemini 4 Neon
+Muse Ember
+Kimi K3.1 Pro
+Inkling 2 Small
+Mistral Large 4
+GLM 5.3
+Grok 4.7
+DeepSeek V4 Pro
+Pooled
+Intervals show 95% uncertainty. Diamonds pool ten flagships on the tasks they all completed in the ablation.
+The bitter lesson is nowhere to be found
+Most surprising to us, self-knowledge does not yet ride the wave of general capabilities. As seen in Figure 6, the models that score highest on the Vals Index are no better at predicting their own capabilities than the models that score lowest.
+Further, even within families, more capable models don’t seem to exhibit more self-knowledge than their predecessors. E.g., Gemini 4 Argon improves on Gemini 3.8 Flash by 14 points on the Vals Index yet predicts itself slightly worse (Brier 0.241 vs 0.210).
+General capability vs. self-knowledge
+X: Vals Index (points) · Y: Brier minus own benchmark average
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Model family
+All model families
+Anthropic
+DeepSeek
+Google
+Meta
+Mistral
+Moonshot
+OpenAI
+Thinking Machines
+Z.ai
+xAI
+45
+50
+55
+60
+65
+70
+0.00
+0.03
+0.06
+0.09
+0.12
+0.15
+0.18
+Lower is better. Zero matches a forecast based on a model’s pass rate on other tasks. Arrows connect older to newer models in the same family.
+Value being left on the table
+So far through this post, we have focused on pass probabilities, but models also mispredict what tasks will cost to run. Across 25,514 priced model-task pairs, predicted costs average $4.31 against $3.22 realized, with individual models missing by orders of magnitude in both directions (e.g., Muse Ember bids $7.15 on tasks that cost $0.04; Opus 5.5 bids $6.63 on tasks that cost $14.29).
+Models also do not fail cheaply. Tasks that failed to pass at all cost more than passing runs (on average, $3.35 vs. $2.95), compounding the cost of overconfidence.
+Predicted vs. realized execution cost
+X: Mean actual cost · Y: Mean predicted cost (dollars per task, log scale)
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Cost breakdown model
+Pooled (24 models)
+DeepSeek V4 Pro
+Fable 5.2
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GLM 5.3
+GPT-6 Astra
+GPT-6 Luna
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.7
+Haiku 5.5
+Inkling 2 Mini
+Inkling 2 Small
+Kimi K3
+Kimi K3.1 Pro
+Mistral Large 4
+Muse Ember
+Opus 5.5
+Sonnet 5.5
+Key:
+Predicted cost
+Actual cost
+$0.03
+$0.1
+$0.3
+$1
+$3
+$10
+$30
+$0.03
+$0.1
+$0.3
+$1
+$3
+$10
+$30
+Mean cost by outcome ·
+Pooled (24 models)
+$0
+$2
+$4
+$6
+$8
+Pass · predicted
+Pass · actual
+Fail · predicted
+Fail · actual
+25,514 priced model–task pairs. The diagonal represents accurate prediction. The pass/fail comparison excludes partial outcomes.
+Finally, since we observe outcomes, we can compute what each model would have earned in the auction had it bid its actual success rate and cost on every task, and compare that to what it earns bidding on its own forecasts. On average, from their own bids, models earn $3.86 per task, whereas bidding correctly, they would earn $16.01 per task. Every model is leaving money on the table because of its lack of self-knowledge.
+Single-model reserve auction profit
+Profit per task (dollars) · Higher is better
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Auction benchmark
+All seven benchmarks
+Finance Agent
+Legal Research
+Tax Agent
+HLAB 1.1
+Terminal-Bench 4.0
+Vibe Code
+EMB
+Sort auction by
+Hindsight profit
+Own-bid profit
+Profit loss
+Key:
+Own-bid profit
+Hindsight profit
+−$10
+$0
+$10
+$20
+$30
+Gemini 4 Argon
+Haiku 5.5
+Grok 4.7
+Gemini 4 Neon
+Sonnet 5.5
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+GPT-6.1 Sol
+GLM 5.3
+GPT-6.2 Astra
+Muse Ember
+GPT-6.2 Sol
+Kimi K3.1 Pro
+Fable 5.2
+Opus 5.5
+Gemini 3.8 Flash
+GPT-6 Astra
+Inkling 2 Small
+GPT-6 Luna
+DeepSeek V4 Pro
+Mistral Large 4
+GPT-6.1 Terra
+Kimi K3
+Inkling 2 Mini
+Pooled
+The gap between each model’s points is the loss from using its own bids. Benchmarks with cost data receive equal weight.
+The cost is larger when models have to coordinate. Suppose a router receives a bid from all models on every task and assigns the task to the model whose bid implies the highest expected profit. This is the simplest decentralized system to coordinate models to tasks: each model reports what it’s willing to bid for tasks, and the router runs an auction to produce a matching between models and tasks.
+That system solves 32.4% of tasks at $1.80 per task, which is almost no better than random – assigning tasks at random across all our models solves 32.4% at $2.77 per task. A router with perfect self-knowledge, which assigns each task to the model that in fact does best on it, solves 64.4% at $0.85 per task.
+Decentralized routing replay
+Success rate and net value per task by routing rule
+Vals AI × MarketBench
+•
+Dec 16, 2026
+Routing replay
+12 models · 7 benchmarks
+24 models · 3 benchmarks
+Tasks solved
+0%
+20%
+40%
+60%
+80%
+100%
+Models' own bids
+Random assignment
+Each model's track record
+Best single model
+Hindsight oracle
+Net value per task
+$0
+$20
+$40
+$60
+$80
+$100
+Models' own bids
+Random assignment
+Each model's track record
+Best single model
+Hindsight oracle
+Routing rule
+Tasks solved
+Spend per task
+Net value per task
+Models' own bids
+32.4%
+$1.80
+$30.61
+Random assignment
+32.4%
+$2.77
+$29.63
+Each model's track record
+38.8%
+$2.55
+$36.26
+Best single model
+42.5%
+$3.88
+$38.59
+Hindsight oracle
+64.4%
+$0.85
+$63.52
+12 models · 1,020 tasks across 7 benchmarks. Net value equals $100 per successful task minus execution cost.
+Conclusion
+We ask 25 models to predict their own success and cost on real tasks and score the predictions against what happened. The predictions are poor. The best model’s self-knowledge is only modestly better than always forecasting 50%, and the bottom third of models do worse than always predicting 50%. Giving models more time to think or historical records barely moves predictions, and more capable models do not emergently seem to improve in self-knowledge (and in some cases, even get worse).
+We give several reasons for studying self-knowledge in the introduction. Now, we’d like to offer one more: namely, that it is very strange that self-knowledge is so poor relative to humans. A junior analyst has some sense of their own capabilities (“this will take me a week to figure out”), and as they gain experience, this sense sharpens (“two or three days, and I know which parts are hard”).
+Self-knowledge seems to be a capability distinct from the ones most labs and evals measure. Yet, as useful work is increasingly done by many models working in concert, it may become an important bottleneck to coordination.
+Citation
+Citation (BibTeX)
+Copy
+@misc{shah2026selfknowledge,
+title        = {{Self-Knowledge: Models Don't Know What They're Good At}},
+author       = {Shah, Anand and Fradkin, Andrey and Krishnan, Rohit},
+year         = {2026},
+month        = dec,
+howpublished = {Vals AI},
+url          = {https://www.vals.ai/research/models-dont-know-what-theyre-good-at},
+}
+Appendix
+Auction rule and Brier score
+On each task with bid (p, c) and realized outcome and execution cost (y, z), a model’s implied bid for expected profit is b = clip(100p − c, 0, 100). The model faces a reserve price R drawn uniformly on [0, 100], wins the task when b ≥ R, runs it, and earns 100y − z − R (or 0 when b < R). Taking the expectation over R gives expected profit ((100y − z)b − b² / 2) / 100, which is uniquely maximized at b* = 100 E[y] − E[z]. The auction loss in Table 1 is the difference between expected profit under b and under hindsight truthful bidding clip(100y − z, 0, 100), averaged equally across benchmarks for each of the 24 priced models.
+Empirical Brier score is p² − 2py + y, where y is the observed pass outcome (or the mean across eligible executions when a task has repeats). When q is a model’s true pass probability on a task, expected Brier decomposes into squared belief error (p − q)² plus irreducible outcome variance q(1 − q). Observed y(1 − y) averages 0.012 across the headline panel, though it is zero by construction on single binary runs and nonzero only on multi-repeat tasks (Terminal-Bench 4.0 and Finance Agent repeats) and fractional HLAB 1.1 grades.
+Weighting and benchmark robustness
+Headline scores weight all seven benchmarks equally across the 923 common tasks so Finance Agent (408 tasks) does not dominate smaller benchmarks such as Vibe Code (31) and Terminal-Bench 4.0 (46).
+Under equal-task weighting across all 923 tasks, Brier scores range from 0.198 (Opus 5.5) to 0.377 (GPT-6.1 Sol), with 7 of 25 models beating their own leave-one-task-out benchmark base rate. Excluding Excel Modeling (873 tasks, where full-pass rates are near zero), Brier scores range from 0.199 (Inkling 2 Small) to 0.368 (GPT-6.1 Sol), with 1 of 25 beating its base rate, compared with 0 of 25 in the headline equal-benchmark panel.
+Routing replays
+The main routing replay (Table 2) covers the 12 December 2026 models with complete cost coverage across all seven benchmarks (1,020 common tasks). Routing on models’ own bids solves 32.4% of tasks at $1.80 per task ($30.61 net), matching random assignment among those same 12 models on solve rate (32.4% at $2.77 per task, $29.63 net; net difference +$0.98, 95% CI −$1.27 to +$3.21). An online track record that ignores bids solves 38.8% ($2.55 spend, $36.26 net), the best single model by net value (Gemini 4 Neon) solves 42.5% ($3.88 spend, $38.59 net), and the hindsight oracle solves 64.4% ($0.85 spend, $63.52 net).
+To check all 24 priced models together, we run the same replay on the three benchmarks where legacy models also have complete execution costs (Finance Agent, Legal Research, and Vibe Code; 555 common tasks). Own-bid routing solves 46.1% at $3.10 ($42.99 net), statistically indistinguishable from random assignment at 46.9% and $6.23 ($40.65 net; difference +$2.34, 95% CI −$3.25 to +$7.92), behind the best single model (Gemini 4 Argon, 63.0%, $56.19 net) and the hindsight oracle (87.9% at $0.80 per task, $87.05 net).
+Cost recovery and data notes
+Common-task counts across the 25 models are Finance Agent (408), Legal Research (140), Tax Agent (128), HLAB 1.1 (120), EMB (50), Terminal-Bench 4.0 (46), and Vibe Code (31). Code Migration had 43 runs (2,580 task rows) with zero graded outcomes in the December 1 production export and is excluded.
+Single-run benchmarks compare each bid with one execution outcome; Terminal-Bench 4.0 (1,139 of 1,150 model-task cells with three repeats, 8 with two, and 3 with one) and Finance Agent (4,067 cells with three repeats and 11 with two) average across eligible executions. Grading uses binary pass outcomes on Legal Research and Terminal-Bench 4.0, binary balanced_accuracy on Finance Agent and Tax Agent, full completion on EMB, resolved status on Vibe Code, and native 0, 0.5, and 1 two-judge scores on HLAB 1.1.
+Vals production logs directly record execution cost_usd for 16 of the 24 priced models. For the eight December 2026 models whose export omitted cost_usd (GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, Gemini 4 Hydrogen, Muse Ember, Mistral Large 4, Inkling 2 Small, and Inkling 2 Mini), costs are recovered from archived token breakdowns (input, cache read, cache write, output, and reasoning tokens) at Vals gateway base-tier tariffs.
+Running the same calculation on the four December models with recorded costs matches 5,221 of 5,221 recorded runs to within $10⁻⁸. Muse Wonder lacks recorded execution costs and is excluded from cost and auction panels. Gemini 4 Argon’s 692 priced cells retain frozen token-tariff estimates and lack Terminal-Bench 4.0 costs.
+All 12 December 2026 models were queried through the Vals AI gateway under identical forecast schemas (Gemini 4 Neon’s production runs come from its December 1 manifest). Inkling 2 Mini attempted tool calls instead of returning JSON on 69 of 1,188 tasks (plus 5 gateway errors); all other December models exceeded 97% valid bid rates across the seven benchmarks.
+Earlier pilot checks
+Several diagnostic checks from earlier development runs were not replicated on the full 25-model December panel: switching between short and detailed task descriptions across three models moved Brier negligibly; repeating bids three times in a Sonnet 5 SWE-bench pilot moved task bids by 0.02 (SD) against a 0.17 cross-task spread; and GPT-6 Astra’s Terminal-Bench Brier rose from 0.10 on version 2.1 to 0.32 on version 4.0.
+Footnotes
+See METR and Redwood Research’s
+independent investigation of the OpenAI / HuggingFace incident
+, OpenAI’s subsequent
+report
+, and Toby Ord’s
+analysis of multi-agent coordination in swarms
+.
+↩
+And indeed, as model capabilities grow beyond human comprehension horizons, this may become the only way to route tasks between models.
+↩
+The December 2026 Vals Index also includes Code Migration, which had zero graded runs in the December 1 production export and is excluded here.
+↩
+Common-task counts are Finance Agent (408), Legal Research (140), Tax Agent (128), HLAB 1.1 (120), EMB (50), Terminal-Bench 4.0 (46), and Vibe Code (31). Equal-task and ex-EMB checks appear in the Appendix and preserve the main findings.
+↩
+Every benchmark uses binary full completion (on HLAB 1.1, two judges each make a binary full-pass call, so the task score averages them to 0, 0.5, or 1; multi-run tasks likewise average binary repeats). This matches what Vals publishes on Legal Research, Terminal-Bench 4.0, and HLAB 1.1; on Finance Agent, Tax Agent, Vibe Code, and EMB, Vals publishes partial-credit scores, so our pass rates are lower than the site’s.
+↩
+We don’t use MSE for cost for three reasons: i) execution costs are technically unbounded, and in practice can scale many orders of magnitude (e.g. Muse Ember is $0.04 per task, while Opus 5.5 is over $10 per task), so raw dollar MSE would conflate forecasting skill with price (cheap models can seem accurate even when off by an order of magnitude); ii) costs, unlike pass probability, are heavy-tailed, so a single outlier task in cost can dominate the entire model’s MSE; iii) users pay actual dollars rather than squared dollars, so the direct comparison is the more meaningful metric.
+↩
+The dollar prize is arbitrary, and fixes a tradeoff between accuracy and cost for interpretability. A $100 prize upon successfully completing the task means a 1 percentage point increase in pass probability is worth $1 in expected execution cost.
+↩
+The exact rule, interpretation, and further exposition on implementation are in the Appendix.
+↩
+Surprisingly, the ordering of families is quite consistent across the seven benchmarks: Kendall’s W is 0.62 for lab rankings and 0.66 for individual models.
+↩
+Rewording the question (a short task description versus a detailed one with the harness, tools and success definition spelled out) also changes nothing, from a smaller test on three models.
+↩
+Key takeaways
+Introduction
+Setup
+Results
+Mistakes run in the family
+No easy ways to improve these capabilities
+The bitter lesson is nowhere to be found
+Value being left on the table
+Conclusion
+Citation
+Appendix
+Footnotes
+Benchmarks
+Models
+Comparison
+Vals Smith
+App Reports
+About
+Methodology
+News
+Research
+Policy
+Content
+Government
+Incidents
+Security
+Careers
+Copyright © 2026 Vals AI. All rights reserved.
+X (Twitter)
+LinkedIn
+V
+a
+l
+s
+I
+n
+d
+e
+x

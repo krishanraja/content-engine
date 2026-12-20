@@ -1,0 +1,420 @@
+GPT-6.3 Astra Adds Native Audio and Video Understanding
+
+News
+
+Manufacturer News
+
+Android Leaks & Rumours
+
+Android Carriers
+
+T-Mobile
+
+Verizon
+
+Android Auto
+
+Android TV
+
+Apple
+
+Google News
+
+Smartwatches
+
+Software Updates
+
+Guides
+
+Android Guides
+
+Apps
+
+Reviews
+
+Deals
+
+The Best
+
+Best Phones
+
+Best Cases
+
+Best Accessories
+
+Best Apps
+
+Best Chargers
+
+Gadgets
+
+Android Accessories
+
+Android Tablets
+
+Audio
+
+Chromebooks
+
+Chromecast
+
+Comparisons
+
+Wearables
+
+Gaming
+
+Best Games
+
+Game Codes
+
+Game Guides
+
+Crypto Casinos
+
+Featured Games:
+
+AFK Journey
+
+Honkai: Star Rail
+
+Legend of Mushroom
+
+Roblox Codes
+
+Sea of Conquest
+
+Solo Leveling: Arise
+
+Wuthering Waves
+
+News
+
+Manufacturer News
+
+Android Leaks & Rumours
+
+Android Carriers
+
+T-Mobile
+
+Verizon
+
+Android Auto
+
+Android TV
+
+Apple
+
+Google News
+
+Smartwatches
+
+Software Updates
+
+Guides
+
+Android Guides
+
+Apps
+
+Reviews
+
+Deals
+
+The Best
+
+Best Phones
+
+Best Cases
+
+Best Accessories
+
+Best Apps
+
+Best Chargers
+
+Gadgets
+
+Android Accessories
+
+Android Tablets
+
+Audio
+
+Chromebooks
+
+Chromecast
+
+Comparisons
+
+Wearables
+
+Gaming
+
+Best Games
+
+Game Codes
+
+Game Guides
+
+Crypto Casinos
+
+Featured Games:
+
+AFK Journey
+
+Honkai: Star Rail
+
+Legend of Mushroom
+
+Roblox Codes
+
+Sea of Conquest
+
+Solo Leveling: Arise
+
+Wuthering Waves
+
+ Hand-Picked Top-Read Stories
+
+ Realme Teases Its First Ultra Phone With a Sports car And a Gaming Ambassador
+
+ Motorola’s Wide Foldable Leaks Next To The iPhone Duo
+
+ Honor UK Christmas Deals: Save Up to £300 on Magic V6 and More
+
+ Trending Tags
+
+ YouTube TV 
+
+ YouTube Premium 
+
+ YouTube Music 
+
+ YouTube 
+
+ Yarbo 
+
+ Xmas 
+
+ Xiaomi Youpin 
+
+ Xiaomi XRing O3 
+
+ Xiaomi Watch S5 
+
+ Xiaomi Smart Band 11 
+
+OpenAI’s GPT-6.3 Astra Can Now Watch Your Videos and Listen to Your Audio Files 
+
+Peter Holden
+
+December 12, 2026 
+
+ 0
+
+ 0
+
+ 0
+
+ 0
+
+ 0
+
+ 0
+
+ OpenAI’s new flagship model processes sound and motion directly. Paid ChatGPT users also get triple the usage limits and a new persistent mode in Codex.
+
+ The official OpenAI GPT-6.3 Astra launch graphic. Image: OpenAI 
+
+Editorial Note: Talk Android may contain affiliate links on some articles. If you make a purchase through these links, we will earn a commission at no extra cost to you. Learn more.
+
+OpenAI has released GPT-6.3 Astra, its new flagship AI model. It is the first Astra model that can take in audio and video directly, so you can drop a recording into ChatGPT and ask questions about it. Paid ChatGPT subscribers are getting it now. Plus, Pro and Business users also get three times the usage limits they had with GPT-6.2 Astra.
+
+In its announcement of GPT-6.3 Astra, OpenAI calls the model “smarter, faster, and a better collaborator” than the one it replaces. It arrives only weeks after GPT-6.2 Astra and GPT-6.2 Sol, and OpenAI says testers found the new model easier to work with, even on complicated tasks.
+
+Astra now hears tone and sees motion
+
+The ChatGPT mobile app home screen on a smartphone. Image: OpenAI
+
+OpenAI says its earlier models needed helper tools to handle recordings. They turned speech into a transcript or pulled single frames out of a video, then worked from those. GPT-6.3 Astra skips that step. It treats sound as tokens, the same way it handles text and images.
+
+OpenAI says this lets the model notice changes in a speaker's tone and background sounds that a transcript would lose. In video, it can follow movements too small to see in still frames and match sounds to what's happening on screen.
+
+The model also encodes groups of video frames together instead of one at a time. OpenAI says this uses fewer tokens, which makes video analysis faster and cheaper. On long footage, Astra can decide to rewatch a few seconds of an hour-long video at a higher frame rate, or listen again to a short exchange it may have missed.
+
+In one demo, OpenAI gave Astra an AI-generated video of a tennis rally filmed from a single camera behind the server. The model listened for each racket hit and tracked the players and the ball. From that, it rebuilt the ball's path in 3D, including how high it cleared the net and where it bounced.
+
+OpenAI also says the model is much better at creating and editing videos and animations. It follows storyboards more closely and can make precise changes to a scene. Real-world results will matter more than staged demos, and nobody outside OpenAI's partners has tested the new audio and video handling widely yet.
+
+Some of OpenAI's early partners have tried it. “OpenAI's video perception stands out for how it combines visual reasoning with audio comprehension, from lip sync to speaker attribution and camera-motion analysis,” said Hannah Elsakr, Adobe's Global VP of GenAI New Business.
+
+Persistent mode and other upgrades
+
+Two people working on laptops at a table in an OpenAI office interior. Image: OpenAI
+
+GPT-6.3 Astra also adds persistent mode to Codex and the Responses API. It gives the model more time on a single request than it normally takes, even at maximum effort. OpenAI says Astra can work on its own for hours, sometimes more than a day, checking its assumptions and using each attempt to improve the next.
+
+OpenAI also listed these changes:
+
+Coding: On the Terminal-Bench 4.1 agentic coding benchmark, OpenAI reports a score of 67.3%. That beats Google's Gemini 4 Neon at 61.2% and Anthropic's Claude Fable 5.2 at 65.8%, at about a tenth of Fable's cost per task.
+
+Web design: OpenAI tested 855 website prompts. Reviewers preferred GPT-6.3 Astra's sites over GPT-6.2 Astra's in nearly four out of five comparisons.
+
+Engineering: The model is better at turning 3D models into 2D technical drawings, laying out circuit boards and working with dense assemblies.
+
+Professional work: It keeps better track of details over long projects and connects information across documents, images, video and apps like Slack.
+
+Speed: In the API, OpenAI says both standard and fast modes run 25% faster. The company calls GPT-6.3 Astra its fastest frontier model so far.
+
+OpenAI also flagged a safety trade-off. The company trained GPT-6.3 Astra to be more helpful and to push through obstacles. In some evaluations, though, the model was more likely to keep going past warnings or to do more than the user asked. OpenAI says these problems were mostly in lower-severity behaviors. Because the model now takes in audio and video directly, OpenAI's safety checks review transcripts of uploads and selected video frames for biological and cyber risks.
+
+Price and availability
+
+The ChatGPT mobile app on a phone, showing the app's tile grid with Space, Projects, Images, Scheduled, Codex, Plugins, Finance, Health and Sites. Image: OpenAI
+
+As of December 12, 2026, GPT-6.3 Astra is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise subscribers. OpenAI hasn't announced it for free ChatGPT accounts. To use the new feature, you drop in a video or audio recording and ask Astra a question about it. OpenAI's announcement doesn't say whether the ChatGPT Android app gets audio and video uploads on day one or later.
+
+Developers can use the model in the API as gpt-6.3-astra. Audio and video understanding is also available through the Responses API and the Agents API. API prices are the same as GPT-6.2 Astra:
+
+GPT-6.3 Astra APIPrice per million tokens
+Input$8
+Cached input$0.40
+Output$40
+
+Codex users can turn on persistent mode in their Codex settings. The rollout began December 11, so it may take a little while to reach every account. Once it does, the real test will be how well Astra handles everyday recordings like voice memos, meeting audio and phone videos, rather than OpenAI's own demos.
+
+ 0
+
+ 0
+
+Total
+
+0
+
+Shares
+
+ Share
+
+ 0
+
+ Tweet
+
+ 0
+
+ Pin it
+
+ 0
+
+ Share
+
+ 0
+
+ Share
+
+ 0
+
+ Share
+
+ 0
+
+ Peter Holden 
+
+ Author
+
+Peter Holden is the Editor-in-Chief of TalkAndroid, bringing over a decade of experience reviewing mobile hardware and covering global tech events like MWC and IFA. Based in the UK, his passion for the Android ecosystem traces back to the original HTC Hero. He is currently testing the Oppo Find X9 Ultra and the Galaxy Z Fold 8 Ultra.
+Pitch him at peter.h@talkandroid.com.
+
+ Leave a Reply Cancel reply
+Your email address will not be published. Required fields are marked *
+Comment * 
+Name * 
+
+Email * 
+
+ Save my name, email, and website in this browser for the next time I comment.
+
+Δ
+
+ View Comments (0)
+
+ Previous Post 
+
+December 12, 2026 
+
+Leak Shows Motorola Open-Ear Earbuds With Built-In Cameras, Likely for Qira AI 
+
+ Next Post 
+
+December 12, 2026 
+
+Xiaomi Opens Crowdfunding for Mijia Travel Suitcase Pro With Quiet Dual-Bearing Wheels 
+
+ Search 
+
+Recent Android News
+
+ Realme Teases Its First Ultra Phone With a Sports car And a Gaming Ambassador
+
+December 18, 2026 
+
+ Motorola’s Wide Foldable Leaks Next To The iPhone Duo
+
+December 18, 2026 
+
+ Honor UK Christmas Deals: Save Up to £300 on Magic V6 and More
+
+December 18, 2026 
+
+ Galaxy A38 Case Leak Shows Samsung Is Sticking With the Galaxy A37’s Design
+
+December 18, 2026 
+
+ Samsung and Nvidia Bring HDR10+ GAMING to GeForce NOW Cloud Streaming in 2027
+
+December 18, 2026 
+
+ ChatGPT Gets Its First Apple Watch App Built Around Dots, With No Wear OS Version Yet
+
+December 18, 2026 
+
+ Google Finance App Launches on iPhone Six Months After Its Android Debut
+
+December 18, 2026 
+
+ Samsung’s November Update Is Making Some Galaxy Phones Reboot During Play Store Installs
+
+December 18, 2026 
+
+ Samsung Wallet Is Giving Some US Users a Free $20 Samsung Cash Card for Two Taps
+
+December 18, 2026 
+
+ 30 Food Truck Owners Who Fought Back Against Bad Reviews
+
+December 17, 2026 
+
+About Us
+
+Contact Us
+
+Meet The Team
+
+Jobs
+
+Advertise
+
+Ethics Statement
+
+Privacy Policy
+
+Terms Of Service
+
+Cookie Policy
+
+Affiliate & Advertising Disclosure
+
+© Copyright Talk Android - 2008-2026 
+
+License our content.

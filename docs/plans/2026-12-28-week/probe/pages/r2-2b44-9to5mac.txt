@@ -1,0 +1,128 @@
+
+ Micron to make Apple 5G modem memory in Virginia
+ Skip to main content
+ Toggle main menu
+ Go to the 9to5Mac home page
+ Switch site
+9to5Toys
+9to5Google
+Electrek
+DroneDJ
+Space Explored
+About
+Privacy
+ Toggle social menu
+ Toggle dark mode
+ Search for: 
+ Submit
+ Toggle search form
+Forums
+Store
+Podcasts
+Apple@Work
+Happy Hour
+9to5Mac Daily
+Overtime
+iPhone
+iPhone
+Mac
+Mac
+MacBook Pro
+MacBook Air
+iMac
+Mac mini
+Mac Studio
+Mac Pro
+iPad
+iPad Pro
+iPad Air
+iPad mini
+iPad
+iPadOS
+Watch
+Apple Watch
+Apple Watch Ultra
+Apple Health
+Apple Watch SE
+Vision
+Vision Pro
+visionOS
+Music and TV
+Apple Music
+AirPods
+HomePod
+Apple TV
+Guides
+Reviews
+How Tos
+AAPL
+Apple Store
+Apple Arcade
+Apple Card
+Apple Silicon
+Apple One
+Apple Fitness+
+CarPlay
+Siri
+HomeKit
+ Toggle dark mode
+AAPL Company
+Micron
+Apple’s $8.5 billion Micron deal will bring a first to US chip manufacturing 
+ Zac Hall | Dec 16 2026 - 6:24 am PT 
+ 6 Comments 
+Apple and Micron have announced plans to develop US-made memory for Apple’s own 5G modems. The deal includes roughly $8.5 billion in financial commitments covering purchases of memory from Micron’s plant in Manassas, Virginia.
+Micron to make memory for Apple modems starting in 2028
+Apple started replacing Qualcomm modems in the iPhone last year when it introduced the C1 chip with the iPhone 16e.
+This year, Apple brought its own modem to the iPhone 18 Pro and iPhone Duo with the C2 chip. Curiously, the iPhone 18 Pro Max uses the C2 everywhere except the US, where Apple still uses a Qualcomm modem.
+So which Apple modem will be the first to use the new memory from Virginia? Neither company is saying just yet, but we do have a timeline.
+Micron expects to start production in 2028 and continue beyond 2030. The companies say this will be the first time anyone has manufactured LPDDR5X, a type of low-power RAM, in the US.
+Micron plans to spend more than $1 billion to expand the plant, bringing its total investment in Virginia to over $3.5 billion.
+Apple CEO John Ternus also acknowledged the ongoing memory shortage in today’s announcement.
+“While memory for consumer products remains constrained, our announcement today is a step forward in producing new American-made memory,” Ternus said.
+Micron is the latest company to join Apple’s American Manufacturing Program, part of its $600 billion commitment to the US.
+https://twitter.com/MicronTech/status/2133207579656663358/photo/1
+Just yesterday, Apple announced that the first Mac minis assembled in Houston, Texas, are shipping to customers.
+Apple COO Sabih Khan first revealed those plans back in February when he gave The Wall Street Journal a tour of the factory.
+MICRON SHARES UP 6.7% PREMARKET AFTER CO, APPLE SIGN $8.5 BILLION DEAL FOR US-MADE MEMORY CHIPS— *Walter Bloomberg (@DeItaone) December 16, 2026
+Do more with your Apple products
+AirPods 5 | Apple’s newest wireless headphones
+Apple AirTag 2 | Add Find My tracking to keys, bags, bikes, more
+AirPods Pro 3 | Apple’s best wireless headphones
+Wireless CarPlay Adapter | No more plugging in required
+Beats USB-A to USB-C Cable | The official CarPlay cable
+FTC: We use income earning auto affiliate links. More.
+You’re reading 9to5Mac — experts who break news about Apple and its surrounding ecosystem, day after day. Be sure to check out our homepage for all the latest news, and follow 9to5Mac on Twitter, Facebook, and LinkedIn to stay in the loop. Don’t know where to start? Check out our exclusive stories, reviews, how-tos, and subscribe to our YouTube channel 
+ Featured 
+ from 9to5Mac
+Apple Watch keeps getting better with these four new AI apps
+ Zac Hall
+ Dec 18 2026
+2026 tech gift guide for Apple users
+ Zac Hall
+ Dec 18 2026
+iOS 27.4: New features, release date, more
+ Chance Miller
+ Dec 17 2026
+watchOS 27’s new Siri AI is an upgrade, but I changed this one setting
+ Ryan Christoffel
+ Dec 18 2026
+Podcasts
+Videos
+Check out 9to5Mac on YouTube for more Apple news:
+Comments
+ Expand
+ Close
+ comments
+ Expand
+ Close
+ comments
+Guides
+AAPL Company
+Breaking news from Cupertino. We’ll give you t…
+Micron
+Author
+ Zac Hall 
+ apollozac 
+Zac Hall is a Senior Editor, covering Apple, apps, and AI. He joined 9to5Mac in 2013.
+

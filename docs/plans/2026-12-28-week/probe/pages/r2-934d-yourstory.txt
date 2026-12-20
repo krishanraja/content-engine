@@ -1,0 +1,89 @@
+Sidebar is Loading...
+
+ADVERTISEMENT
+
+Gemini Live Duplex 1: Google’s AI that listens while it talks | YourStory
+
+Google is giving its AI assistant a more human way to hold a conversation. Its new Gemini Live Duplex 1 model can listen, speak and process live video simultaneously, allowing users to interrupt, change topics or correct the AI without having to wait for it to finish speaking.
+
+Announced on December 16, 2026, the model moves beyond the familiar question-and-answer format of voice assistants. Instead of waiting for its turn, the AI can participate in conversations as they unfold, complete with pauses, acknowledgements and interruptions.
+
+Led by CEO Sundar Pichai, Google is working to make Gemini a more natural interface across apps, devices and developer tools. Google DeepMind says Duplex 1 is built on a shared, low-latency audio-visual foundation designed for live collaboration rather than routine voice commands.
+An AI that knows when to listen and interrupt
+Most voice assistants follow a fairly predictable routine. You speak, they process, and then they respond. Interrupting them often means starting the conversation all over again.
+
+Gemini Live Duplex 1 takes a different approach through what Google calls a full-duplex architecture. The model can continue listening and watching even while speaking, allowing users to jump in, correct an answer or change direction mid-conversation.
+
+It can also offer brief acknowledgements and interject when needed. Google sees applications in brainstorming sessions, debates and live critiques, where conversations rarely follow a neat script.
+
+The model also brings video into the conversation. With permission, it can process camera or screen feeds while responding. Google cites examples such as visual guessing games, providing feedback on sketches and spotting mistakes as users work.
+
+In other words, the AI does not have to wait for someone to describe what is happening on screen. It can see it for itself.
+
+Google opens the model to developers
+Gemini Live Duplex 1 is available through Google AI Studio and can be integrated into products using the Live Interactions API.
+
+The model is primarily optimised for English and supports more than 2,000 voices. Its model card lists continuous audio and video streaming and a context window of up to 64K tokens. Google has also introduced Gemini Live 1, a production-focused dialogue model for voice agents. 
+
+Supporting more than 70 languages, it is rolling out to Gemini Live on mobile through the Gemini app. While Live 1 targets large-scale voice applications, Duplex 1 is aimed at developers exploring real-time audio-video interactions.
+
+1068 people loved this story
+Gemini 4 Live Translate brings speech translation to 70+ languages
+Safety comes with some caveats
+Google says both models use SynthID watermarking in their audio streams to help identify AI-generated speech. It has also adapted its safety evaluations for interactions involving continuous audio and video.
+
+However, Duplex 1 is not without limitations. Google warns that it can hallucinate, experience delays or timeouts, and perform differently in languages other than English.
+
+The technology could open up applications in customer support, education, accessibility and productivity, including for businesses in India. But before AI gets a seat at every conversation, developers will need to ensure it knows when to speak, when to listen and, occasionally, when to stay quiet.
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+Google is giving its AI assistant a more human way to hold a conversation. Its new Gemini Live Duplex 1 model can listen, speak and process live video simultaneously, allowing users to interrupt, change topics or correct the AI without having to wait for it to finish speaking.
+
+Announced on December 16, 2026, the model moves beyond the familiar question-and-answer format of voice assistants. Instead of waiting for its turn, the AI can participate in conversations as they unfold, complete with pauses, acknowledgements and interruptions.
+
+Led by CEO Sundar Pichai, Google is working to make Gemini a more natural interface across apps, devices and developer tools. Google DeepMind says Duplex 1 is built on a shared, low-latency audio-visual foundation designed for live collaboration rather than routine voice commands.
+An AI that knows when to listen and interrupt
+Most voice assistants follow a fairly predictable routine. You speak, they process, and then they respond. Interrupting them often means starting the conversation all over again.
+
+Gemini Live Duplex 1 takes a different approach through what Google calls a full-duplex architecture. The model can continue listening and watching even while speaking, allowing users to jump in, correct an answer or change direction mid-conversation.
+
+It can also offer brief acknowledgements and interject when needed. Google sees applications in brainstorming sessions, debates and live critiques, where conversations rarely follow a neat script.
+
+The model also brings video into the conversation. With permission, it can process camera or screen feeds while responding. Google cites examples such as visual guessing games, providing feedback on sketches and spotting mistakes as users work.
+
+In other words, the AI does not have to wait for someone to describe what is happening on screen. It can see it for itself.
+
+Google opens the model to developers
+Gemini Live Duplex 1 is available through Google AI Studio and can be integrated into products using the Live Interactions API.
+
+The model is primarily optimised for English and supports more than 2,000 voices. Its model card lists continuous audio and video streaming and a context window of up to 64K tokens. Google has also introduced Gemini Live 1, a production-focused dialogue model for voice agents. 
+
+Supporting more than 70 languages, it is rolling out to Gemini Live on mobile through the Gemini app. While Live 1 targets large-scale voice applications, Duplex 1 is aimed at developers exploring real-time audio-video interactions.
+
+1068 people loved this story
+Gemini 4 Live Translate brings speech translation to 70+ languages
+Safety comes with some caveats
+Google says both models use SynthID watermarking in their audio streams to help identify AI-generated speech. It has also adapted its safety evaluations for interactions involving continuous audio and video.
+
+However, Duplex 1 is not without limitations. Google warns that it can hallucinate, experience delays or timeouts, and perform differently in languages other than English.
+
+The technology could open up applications in customer support, education, accessibility and productivity, including for businesses in India. But before AI gets a seat at every conversation, developers will need to ensure it knows when to speak, when to listen and, occasionally, when to stay quiet.
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us
+
+ADVERTISEMENTAdvertise with us

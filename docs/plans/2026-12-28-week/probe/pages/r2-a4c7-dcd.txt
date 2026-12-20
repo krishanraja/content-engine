@@ -1,0 +1,253 @@
+Cloudflare secures $8.6bn customer agreement with AI company - DCD
+ Search
+ Channels
+Recommended for you...
+15 Dec 2026
+ Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule
+ Energy & Sustainability
+ Water efficiency, renewable power, carbon capture, and more
+ Data Center Cooling
+ Air, liquid, and the pipes that cool facilities
+ Management & Operations
+ Day-to-day operations, workforce and skills
+ Mission Critical Power
+ From grid power challenges, to on-site solutions
+ Edge Infra & Inference
+ Low-latency systems and AI inference
+ Cloud & Hybrid
+ Where workloads live and why
+ Data Center Construction
+ Site selection, building, and expansion
+ Telecoms & Connectivity
+ Telco towers, spectrum, fiber, and subsea cables
+ Investment & Markets
+ Financing the data center build-out
+ Compute, Storage & Networking
+ Chips, drives, and accelerating compute
+ Media
+Recommended for you...
+ The Networking Supplement
+08 Dec 2026
+ News
+ The latest data center & AI happenings
+ Long Reads
+ Deep-dive features and interviews
+ Industry Views
+ Perspectives from those building the future
+ Video Interviews
+ Talks, Studios, and chats with the sector
+ Broadcasts
+ Upcoming and on-demand
+ Whitepapers & Reports
+ Authoritative sector reports
+ Magazines & eBooks
+ Our quarterly mag and mini-mags
+ MarketWatch
+ Perspectives from our partners
+ Podcasts
+ Listen in to Zero Downtime and partner shows
+ Research
+ Surveys and deep dives
+ Intelligence
+ Industry Awards
+ Academy
+ Live Events
+Recommended for you...
+21–
+22 April 2027
+ Connect
+ DCD Connect | India 2027
+Live Events
+ Connect Series
+ Connect | India 2027
+ Connect | New York 2027
+ Connect | Southern Europe 2027
+ Connect | APAC 2027
+ Connect | London 2027
+ Connect | MENA 2027
+ Connect | Brasil 2027
+ Connect | LATAM 2027
+ Connect | Virginia 2027
+ Xcelerated Compute Series
+ The Xcelerated Compute Show New York
+ The Xcelerated Compute Show London
+ The Xcelerated Compute Show Cancun
+ The Xcelerated Compute Show São Paulo
+ Investment Forum Series
+ Investment Forum Brasil 2026
+ Investment Forum India 2027
+ Investment Forum New York 2027
+ Investment Forum Southern Europe 2027
+ Investment Forum APAC 2027
+ Investment Forum London 2027
+ Investment Forum LATAM 2027
+ Investment Forum MENA 2027
+ AI Cities Series
+ AI Cities | Zaragoza 2027
+ AI Cities | Rio de Janeiro 2027
+ Yotta
+ Data Center Nation
+ DCN Warsaw 2027
+ DCN Stockholm 2027
+ DCN Paris 2027
+ DCN Toronto 2027
+ DCN Riyadh 2027
+ DCN Milan 2027
+ Connect | India 2027
+ Connect | New York 2027
+ Connect | Southern Europe 2027
+ Connect | APAC 2027
+ Connect | London 2027
+ Connect | MENA 2027
+ Connect | Brasil 2027
+ Connect | LATAM 2027
+ Connect | Virginia 2027
+ The Xcelerated Compute Show New York
+ The Xcelerated Compute Show London
+ The Xcelerated Compute Show Cancun
+ The Xcelerated Compute Show São Paulo
+ Investment Forum Brasil 2026
+ Investment Forum India 2027
+ Investment Forum New York 2027
+ Investment Forum Southern Europe 2027
+ Investment Forum APAC 2027
+ Investment Forum London 2027
+ Investment Forum LATAM 2027
+ Investment Forum MENA 2027
+ AI Cities | Zaragoza 2027
+ AI Cities | Rio de Janeiro 2027
+ Yotta 2026
+ DCN Warsaw 2027
+ DCN Stockholm 2027
+ DCN Paris 2027
+ DCN Toronto 2027
+ DCN Riyadh 2027
+ DCN Milan 2027
+ Close modal
+Search Suggestions
+ Read the latest Networking Supplement | Touring AWS' networking HQ
+ Home
+ News
+ The Cloud & Hybrid Channel
+Cloudflare secures $8.6bn customer agreement with AI company
+Contract for CPU compute infrastructure
+December 15, 2026
+ By
+ Georgia Butler
+ Have your say
+Cloudflare has signed a customer contract spanning seven years and valued at more than $8.6 billion.
+The contract is with an unnamed US-based AI company and includes a $7.9bn contract for CPU compute infrastructure as well as an expansion of the customer's commitment with a pool-of-funds agreement for more than $750 million in cloud services.
+ – Cloudflare
+The company currently operates servers with CPUs across a network in more than 340 cities and in more than 130 countries, giving it a highly distributed fleet of hardware.
+“Cloudflare has built one of the largest, most sophisticated global networks. We’ve become experts at the operational excellence needed to deploy hardware at scale,” said Matthew Prince, co-founder and CEO of Cloudflare. 
+“Our Cloudflare Workers Developer Platform that allowed us to build our widespread network turns out to be perfect to also deliver some of the densest, high-performance compute in the world. We’re excited to partner with the companies building the future to deliver secure and performant infrastructure and software they need to continue to scale.”
+The contract is expected to begin next year, with Cloudflare set to deliver 45 percent of the CPU compute infrastructure by the end of the second quarter of fiscal year 2027, and the remaining CPUs in Q3. The company can fully fund the related capex with cash, cash equivalents, and available-for-sale securities on its balance sheet, which totaled $5.1 billion as of the end of the third quarter of fiscal 2026.
+Cloudflare is currently estimating that AI agents will outnumber humans online within the next five years by 1,000 to one. Agentic workloads rely on CPU compute, meaning the rapid growth of agents will drive up the need for CPUs.
+With this in mind, it has launched what it is calling "Cloudflare Everywhere," which the company said will "extend Cloudflare’s platform beyond its own global network for the first time. Companies will be able to run the building blocks of Cloudflare's platform in a private cloud or an on-premises data center.
+"Demand for the processors (CPUs) that power agents is outpacing what the industry can build. There are not enough CPUs to give hundreds of millions, let alone billions, of agents their own virtual machines or containerized compute environments. Agents need a lighter way to run."
+"The cloud that got us to where we are today won't get us to where agents need to go," said Prince. "Customers have asked us for a long time to bring Cloudflare to them, and Cloudflare Everywhere will do that across the whole range of what they need: from dedicated infrastructure, to Containers, all the way to Workers and Durable Objects. We think Workers and Durable Objects will become the default way agents run, and Cloudflare Everywhere means they can run anywhere."
+The company is currently predicting full-year revenue for FY2026 of between $2.993bn and $2.994bn, and a non-GAAP operating income between $492m and $493m.
+More in Cloud & Hyperscale
+ Rethinking power architecture in large-scale data centers
+07 Sep 2026
+ Humain breaks ground on Neom’s Oxagon data center
+16 Jul 2026
+ Foundation stone laid for AWS data center development in Telangana, India
+More in AI & Analytics
+ From training to inference: why DCIM is becoming mission-critical
+24 Sep 2026
+ Sponsored
+ Huawei unveils new UnifiedBus computing architecture for SuperPoDs and clusters
+ Episode
+ From operational siloes, to unified control
+Tags
+ Cloudflare
+ Cloudflare Everywhere
+ Matthew Prince
+Comments
+Whitepapers More
+ Unified telemetry strategy for data centers
+18 Dec 2026
+ From the parking lot to the server rack
+17 Dec 2026
+ UPS behavior under grid disturbances
+17 Dec 2026
+ Sustainable procurement for resilient, low-carbon data centers
+16 Dec 2026
+ More
+Stream Now: Preparing EMEA for the next wave of AI infrastructure
+ Thank you! You will receive a confirmation email shortly.
+Browse by Topic
+ Business Operations
+ Construction & Site Selection
+ Investment / M&A / Financing
+ Standards & Regulations
+ Workforce & Skills
+ Cooling
+ Critical Power
+ Grid Level
+ Rack Level
+ Behind-The-Meter
+ Connectivity
+ Carrier Networks
+ Networking
+ Subsea Infrastructure
+ IT Hardware & Semiconductors
+ Sectors
+ Cloud & Hyperscale
+ Colocation & Wholesale
+ Edge & IoT
+ Enterprise
+ Government & Military
+ HPC & Quantum
+ Telecoms & 5G
+ Crypto
+ Security & Risk
+ Cyber
+ Outages
+ Physical Security
+ Software
+ AI & Analytics
+ Infrastructure Management
+ Sustainability
+Browse by Region
+ Africa
+ China
+ Europe
+ Nordics
+ UK & Ireland
+ Latin America
+ Middle East
+ North America
+ Asia Pacific
+ Southeast Asia
+ India
+ Australasia
+ Space
+ Central Asia
+Products
+ Broadcasts
+ Create your free DCD Account today
+ Podcasts
+ Academy
+ DCD Awards 2026
+ CEEDA
+ MarketWatch
+ DCD Magazine
+ Newsletters
+ Language Websites:
+Spanish
+Portuguese
+ © 2026 DCD
+ Terms & Conditions
+ Anti-Discrimination Policy for Learners
+ Data Protection / Privacy Policy
+ Office locations
+ Working for us
+ Work With Us
+ Your Privacy Choices
+Cookie Preferences
+Data Centre Dynamics Ltd (DCD), 32-38 Saffron Hill, London, EC1N 8FH
+ Email. [email protected]
+DCD is a subsidiary of InfraXmedia
+More from InfraXmedia: SDxCentral - Data Center Nation - The AI Cities Summit - Yotta

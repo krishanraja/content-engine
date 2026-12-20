@@ -1,0 +1,259 @@
+
+ Anthropic Seeks $17 Billion to Buy Nvidia Chips in a Test of Nvidia's Financing Model - CEOWORLD magazine
+Home
+Billionaires & Deals
+Economy & Markets
+Investment & Migration
+Executive Leadership
+Global Business
+Analysis & Strategy
+Special Reports
+Rankings & Research
+Interviews & Profiles
+CEO Spotlight
+About us
+Editorial Staff
+Subscription (Print Edition)
+Contribute | Write for Us
+Contact US
+All Latest News
+CEOWORLD magazine
+5th Avenue, New York, NY 10001, United States
+Phone: +1 3479835101
+Email: info@ceoworld.biz 
+ +1 (646) 402-6669
+ info@ceoworld.biz
+ Saturday, December 19, 2026
+Home
+All Latest
+Contribute | Write for Us
+Subscription (Print)
+Newsletters
+Home
+Business
+Billionaires
+Leadership
+Analysis
+Economy
+Investment
+Profiles
+Spotlight
+Rich List
+Best CEOs
+Rank 
+World Statistics 
+Best Public Relations Agencies, 2027 
+Top Unicorn Startups, 2027 
+World’s Best Universities 
+World’s Best Fashion Schools 
+World’s Best Medical Schools 
+World’s Best Engineering Schools 
+World’s Best Business Schools 
+World’s Best Hotel Schools 
+World’s Best International Schools 
+Strongest Currencies 
+Investment Migration Index 2027 
+CEOWORLD Global Wealth Report 2027
+Research
+Reports
+Executive Leadership
+Anthropic Seeks $17 Billion to Buy Nvidia Chips in a Test of Nvidia’s Financing Model
+Frank Brown, D.Litt.Executive LeadershipDecember 17, 2026
+Don’t miss executive news that mattersFollow CEOWORLD magazine on Google News and add us as a preferred source in Search.
+Follow
+Anthropic Nvidia chip financing has moved from concept to negotiation. On Wednesday, December 16, 2026, a person familiar with the matter said Anthropic is in talks to raise about $17 billion to buy Nvidia chips, with Blackstone, Apollo Global Management and Goldman Sachs among the lenders. That person said the deal was likely to be finalized in the new year. Bloomberg, which reported the talks earlier that day, described the financing as early-stage and said its size and structure may change.
+For executives, the story is about a funding mechanism more than a single loan. If the deal closes, it would be the first from the lender platform Nvidia announced on August 10, 2026. It would show whether chips can be financed the way lenders finance other long-lived equipment.
+What the talks show about Nvidia’s platform
+Nvidia signed memorandums of understanding with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR. Its August announcement set a goal of mobilizing more than $500 billion of third-party capital over time. That figure is a target, not committed or deployed capital. In a post on X, Nvidia chief executive Jensen Huang said Nvidia had the option to backstop up to 25 percent of the potential deals, which on $500 billion is $125 billion.
+Until this week, the platform had produced no announced transactions, according to a Bloomberg report in mid-November. A $17 billion Anthropic facility would be its first. The deal would therefore show whether the six firms will lend at the scale Nvidia projected.
+Why the backstop decides the credit
+Reporting so far does not say whether Nvidia would guarantee any part of the Anthropic financing. It also gives no rates, collateral or recourse terms. Those terms determine who the lenders are exposed to.
+If Nvidia backstops a quarter of the loan, the lenders’ first loss falls on Nvidia, and the credit leans on the supplier. If it does not, lenders depend on Anthropic’s cash generation and the resale value of the hardware. CEOWORLD Magazine calls this the supplier-support test: the more of a chip loan that rests on the seller’s guarantee, the less the financing reflects independent market pricing of the buyer’s credit.
+Depreciation is the second variable. Accelerators can lose value faster than a lender’s amortization schedule assumes when a new generation ships. Whoever owns the hardware, and whoever bears that loss, determines the real price of the money.
+A relationship already bound together
+The talks extend a tight financial relationship. When Anthropic went public in November, seven companies bought $26 billion of its shares in a private placement. According to Anthropic’s registration filing, the buyers were Advanced Micro Devices, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC Partners. Nvidia took about $10 billion.
+Arrangements in which suppliers invest in customers that then buy their products have fueled investor concerns about circular financing. Lender money in the middle does not remove that concern. It moves part of the credit risk to institutions that must decide whether demand for Anthropic’s models will cover the payments.
+The size of the commitments
+Anthropic has disclosed about $895.4 billion in future commitments, substantially all of them for computing and AI infrastructure. An earlier filing dated November 12 put the figure at about $900.9 billion, which shows the number moves between documents. Those commitments cover several counterparties and run into the 2040s.
+In October, Bank of America, Blackstone, Citigroup and Morgan Stanley agreed to provide $63 billion for Anthropic’s purchases of Broadcom chips and networking equipment. Together with the new talks, that points to a pattern of financing each hardware supplier separately. It is not yet known whether the $17 billion would refinance existing obligations or add to them. A reader should not treat the figure as additive until that is established.
+What leaders should watch
+Anthropic’s commitments are fixed obligations in a business whose revenue is still scaling. For the lenders, the main uncertainty is what they recover if demand or cash flow falls short. Over the next 12 to 24 months, the signals are the first closing terms, whether Nvidia’s guarantee appears, and how quickly the other five platform partners follow with deals. A single closed deal would show the model works for one borrower, not that it works for the sector.
+Executive Takeaways
+Anthropic is in talks to raise about $17 billion to buy Nvidia chips, with Goldman Sachs, Apollo and Blackstone involved. A deal is likely to be finalized in the new year.
+It would be the first deal from Nvidia’s platform, which targets more than $500 billion of outside capital. The platform had produced no announced deals as of mid-November.
+Huang said Nvidia has the option to backstop up to 25 percent of the potential deals. Whether it would do so for Anthropic is not reported.
+Anthropic’s disclosed commitments of about $895.4 billion mean the $17 billion should not be read as new spending until it is clear whether it refinances existing obligations.
+Lenders and boards weighing AI hardware debt should require terms on collateral ownership, depreciation risk and any supplier guarantee before treating the debt as independently priced.
+Have you read?
+Egypt Citizenship-by-Investment Program. Grenada Citizenship-by-Investment Program.
+Jordan Citizenship-by-Investment Program. Malta Citizenship by Merit Program. Nauru Citizenship-by-Investment Program.
+The World's Billionaires: selected profilesView all →
+LWLiang Wengen$8.4B · #447BCBrian Chesky$12.7B · #236FSFrank Slootman$3.5B · #1,180DTDavid Teoh$1.8B · #2,178ASAirat Shaimiev$1.9B · #2,067FPForrest Preston$1.8B · #2,184
+Suggested Citation
+Frank Brown, D.Litt. (2026). Anthropic Seeks $17 Billion to Buy Nvidia Chips in a Test of Nvidia’s Financing Model. CEOWORLD magazine. https://ceoworld.biz/2026/12/17/anthropic-nvidia-chip-financing-17-billion/
+CEOWORLD Daily Brief
+The business intelligence senior executives read first.
+Join 210,000+ readers who start their day with CEOWORLD magazine.
+ Email
+Please wait…
+ Sign me up 
+Thank you. You are now subscribed to the CEOWORLD Daily Brief.
+By subscribing, you agree to our Terms of Service and Privacy Policy.
+Share this article:
+ Follow CEOWORLD magazine on:
+ Google News,
+ LinkedIn,
+ X (Twitter),
+ and
+ Facebook.
+ Contact info@ceoworld.biz for inquiries or media requests.
+ Views expressed are the authors' own and do not necessarily reflect those of CEOWORLD magazine, its Editorial Board, or management. Content is provided "as is," may contain monetized links, and is not professional advice. See our Ethics & Guidelines. Reproduction requires prior written permission. Investing involves risk of loss, past performance does not guarantee future returns, and foreign markets carry additional risks, including currency fluctuations.
+Frank Brown, D.Litt.
+Frank Brown, D.Litt. in Public Affairs and Media Strategy, is Global Managing Editor at CEOWORLD Magazine, overseeing international editorial strategy across business, finance, leadership, and global markets. Originally from Madrid, he brings more than a decade of experience in financial journalism, public affairs, and strategic communications across Europe and Latin America. Frank leads a multilingual editorial team producing market analysis, CEO interviews, and executive intelligence for a global readership. His expertise spans international finance, corporate reputation, investor relations, and stakeholder communications, with a particular emphasis on translating complex market developments into clear, decision-grade insight.
+frank@ceoworld.biz | +1 (347) 983-5101
+view all posts
+SpaceX Leases Up to $51.3 Billion of Nvidia Hardware While Designing a Rival Chip
+Michael Dell Added $9.1 Billion in One Day. He Had Lost About $32 Billion in the Days Before
+Recommended For You
+Executive Leadership
+THE GREAT INVESTMENT REVERSAL: FIVE PREDICTIONS FOR 2027
+Paul OberschneiderExecutive LeadershipDecember 19, 2026
+Learn to above the noise   Most leaders get caught up in the noise. I’d suggest the opposite: resolve to hear...
+Executive Leadership
+Enel Renewables Deal Closes With $1.115 Billion in Disclosed Payments
+Ryan Miller, PhDExecutive LeadershipDecember 19, 2026
+The Enel renewables deal for a U.S. wind and solar portfolio is complete after Enel paid around $355 million for...
+Executive Leadership
+Madison Air Acquisition Closes With $2.86 Billion in New Loans
+Lisa Brown, PhDExecutive LeadershipDecember 19, 2026
+The Madison Air acquisition of ebm-papst closed on December 18, 2026, for €4.429 billion in cash, or approximately $4.745 billion...
+Executive Leadership
+U.S. Entity List Adds 47 Entries Across 12 Jurisdictions
+Lila Jones, D.Litt.Executive LeadershipDecember 19, 2026
+The Commerce Department's rule places five Southeast Asian cloud businesses among the additions and expands licensing requirements for transactions involving...
+Share This Article ↗
+CEOWORLD MAGAZINE
+CEOWORLD magazine
+Address:5th Avenue, New York, NY 10001, United States
+Phone:+1 (646) 402-6669
+Mobile:+1 (332) 261-6848
+Email:info@ceoworld.biz
+Website:CEOWORLD magazine
+About
+The trusted voice of global executives, CEOWORLD Magazine offers business intelligence, strategy, and leadership insights for today’s influential decision-makers.
+Latest News, Rankings, and Research
+ THE GREAT INVESTMENT REVERSAL: FIVE PREDICTIONS FOR 2027
+ Sandile Zungu’s Zico Reports R3.6 Billion in Deals for 2026
+ Oando Rights Issue Targets ₦203.8 Billion for Debt and Drilling
+ Jay-Z Headlines Super Bowl Halftime Show as Beyoncé Role Remains Open
+ Anders Holch Povlsen’s Heartland Buys $128 Million in Klarna Shares
+ Nigerian Energy Entrepreneur Uche Ogah Expands Aviation Fuel Business
+ Darden Restaurant Sales Rose $185 Million, Led by Two Chains
+ Carnival Dividend Rises 33 Percent as Debt Falls by $3.6 Billion
+ How Micron’s Memory Revenue Turned Into $48 Billion of Operating Cash
+ Nike’s $409 Million China Sales Drop Started With Wholesale
+ Mohammed Abbas Named Del Monte CEO After Two Decades at the Company
+ Enel Renewables Deal Closes With $1.115 Billion in Disclosed Payments
+Follow us Google News
+Partners
+Chief Economists magazine
+UGGP University
+CEO Policy Institute
+SUBSCRIBE TO THE CEOWORLD magazine UPDATE.
+Residency And Citizenship
+Best Residency-by-Investment (RBI) and Citizenship-by-Investment (CBI) Programs
+Best Citizenship-by-Investment (CBI) Programs
+Antigua and Barbuda Citizenship by Investment (CBI) Program
+Argentina Citizenship by Investment (CBI) Program
+Austria Citizenship by Investment (CBI) Program
+Dominica Citizenship by Investment (CBI) Program
+Egypt Citizenship by Investment (CBI) Program
+Grenada Citizenship by Investment (CBI) Program
+Jordan Citizenship by Investment (CBI) Program
+Malta Citizenship by Merit (CBM) Program
+Best Residency-by-Investment (RBI) (Golden Visa) Programs
+Australia Golden Visa (National Innovation Visa)
+Austria Golden Visa (Austria Private Residence Program)
+Bulgaria Residence by Investment
+Canada Residence by Investment
+Cayman Islands Residence by Investment
+Costa Rica Residence by Investment
+Cyprus Residence by Investment
+Dominican Republic Permanent Residence by Investment
+Greece Golden Visa Program
+Hong Kong Residence by Investment
+Hungary Residence by Investment
+Italy Residence by Investment
+Jersey Residence by Investment
+Latvia Residence by Investment
+Luxembourg Residence by Investment
+Malaysia Golden Visa
+Maldives Pearl Residence program
+Malta Residence by Investment
+Mauritius Residence by Investment
+Mexico Residence by Investment
+Monaco Residence by Investment
+Montenegro Residence by Investment
+Namibia Residence by Investment
+New Zealand Residence by Investment
+Panama Residence by Investment (Panama Golden Visa)
+Paraguay Residency by Investment
+Portugal Residence by Investment
+Saudi Arabia Premium Residency
+Serbia Residence by Investment
+Singapore Residence by Investment
+Switzerland Residence by Investment
+Thailand Golden Visa
+The Bahamas Residence by Investment
+The United Arab Emirates Residence by Investment
+The United Kingdom Residence by Investment
+The United States Residency by Investment
+Uruguay Residence by Investment
+Nauru Citizenship by Investment (CBI) Program
+North Macedonia Citizenship by Investment (CBI) Program
+São Tomé and Príncipe Citizenship by Investment (CBI) Program
+St. Kitts and Nevis Citizenship by Investment (CBI) Program
+St. Lucia Citizenship by Investment (CBI) Program
+Türkiye Citizenship by Investment (CBI) Program
+Vanuatu Citizenship by Investment (CBI) Program
+Company and Rankings
+About us
+Editorial Staff
+External Advisory Board (EAB)
+Subscription (Print Edition)
+CEOWORLD Executive Council
+Corporate Membership
+Contribute | Write for Us
+Our Partners
+Imprint
+Newsletters
+Contact US
+Research And Insights
+Research Department
+Global CEO Confidence Index
+Best Countries
+Most Influential Companies
+Best Books
+Between Olympus and the Ganges
+Rankings
+Policies and Standards
+Publisher’s Trust Statement
+Publishing principles
+One-Author-Only Policy
+Editorial Guidelines
+Content Restrictions
+Editorial Values and Standards
+Actionable Feedback Policy
+Copyright policy
+Corrections policy
+Disclaimer
+Ethics and Compliance
+Social Media Advisory
+Inclusion and Diversity at CEOWORLD magazine
+Linking and Reprinting Policy
+Terms of Service
+About
+Terms
+Privacy Policy
+Contact US
+© 2026 CEOWORLD magazine | Phone: +1 (646) 466-6530 | Email: info@ceoworld.biz

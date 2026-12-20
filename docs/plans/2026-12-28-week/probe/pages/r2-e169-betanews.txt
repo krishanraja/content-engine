@@ -1,0 +1,64 @@
+OpenAI Skydive lets ChatGPT Pro users control a Mac by voice
+Skip to content
+Friday, December 18, 2026
+>
+Search BetaNews
+Search
+AI (Artificial Intelligence)
+ChatGPT Pro users can now run a Mac by voice with OpenAI's Skydive
+By Camila Nogueira
+Published December 17, 2026
+Follow
+Preferred source
+Share
+Share
+OpenAI started rolling out Skydive on Dec. 14, giving ChatGPT's Mac app a mode that watches the display, then clicks buttons and enters text inside other programs on the person's behalf. Requests can be spoken or typed, and access requires a Pro subscription, starting at $100 per month.
+Under the tagline "Use your computer at the speed of thought," the company's announcement puts Skydive at upward of 10 times the pace of ChatGPT's current computer use tool. GPT-6.1 Terra, part of OpenAI's GPT-6 model family, runs the feature.
+First-time users click a Skydive icon at the app's lower-left corner, beside their profile. Later sessions can begin from that icon, the Mac's Dock or a hotkey, which defaults to Control + Space, per OpenAI's help center guide. When running, a text bar labeled "Control computer" appears along the screen's upper edge, with a microphone button for voice.
+Skydive frequently starts on the opening step of a job before the user has finished describing it, and people can switch from talking to typing and back within one session. An on-screen overlay lets it answer with written notes, drawings and markups; in one OpenAI example, it circles the place to click when showing someone how photo-editing layer masks work. Colors for that overlay's text and background change on request.
+Its own cursor moves at an adjustable speed, leaving the person's pointer free, and any mouse movement by the user takes control back. Stopping a session takes the stop button on screen, two presses of Escape or the same shortcut that opened it. Before it sends messages or deletes files for good, the assistant waits a few seconds for the user's review.
+Setup requests three macOS permissions: Screen Recording, Accessibility for clicking and typing, and microphone access, which typists can skip. According to OpenAI, screen images, video and microphone audio from Skydive are never saved. Should its safety checks raise a concern, the company may keep a record of what users typed or said, a written description of the display and a list of Skydive's actions.
+Pro customers outside the European Economic Area, the UK and Switzerland can use it now, as can Business Premium seats worldwide. Neither ChatGPT Plus nor Business Standard includes Skydive, and Macs need macOS 26 or newer. A Windows version and Pro availability in those three markets are coming soon, the company said, without dates.
+Every minute Skydive listens or acts comes out of the same usage pool that covers ChatGPT and Codex. Spent entirely on Skydive, a week's quota lasts about 5 hours for Pro 100 subscribers, doubling to 10 with Pro 200 and reaching 25 for Pro 500 users at Default speed, OpenAI estimates. Business Premium accounts get roughly 5 hours; the Fastest setting, available only on the top Pro tier, uses up that plan's quota in about 2.7 hours.
+That combined pool is recent, since OpenAI began pooling those limits on Pro, Plus and Business plans this month and now measures consumption in tokens. Silent background listening still counts toward it. Halfway through a 5-hour or weekly limit, Skydive halts the task and asks whether to keep going.
+Run against OSWorld 2.1, a benchmark built from desktop software tasks, Skydive averaged about 2 minutes a task, down from 11 for GPT-6.1 Terra running the older computer use feature, at similar accuracy. Humans take a reported median of 1.6 hours on each.
+Measured by raw response time, OpenAI rates Skydive 17 times quicker on Default and 26 times on Fastest. Slow-loading pages and apps still hold it back, the company acknowledged, and certain programs cap how fast anyone can operate them.
+In a press demonstration, Ari Weinstein of the Frontier Interfaces group at OpenAI had Skydive, shown on screen as a hovering blue orb, open Chrome, load the game 2048 and slide tiles as he called out "up" and "down." It also opened a Gmail draft and filled in the recipient and message as he went on speaking, then kept score of a rock-paper-scissors match between Weinstein and colleague Thibault Sottiaux with annotations drawn over the Photo Booth camera view. Another request had it scrub through a video in QuickTime Player until it reached a shot showing OpenAI's Romain Huet in sunglasses.
+Weinstein co-founded Workflow, the automation app Apple purchased in 2017 and rebuilt as Shortcuts. His company, Software Applications Incorporated, built the Mac assistant Sky, and OpenAI acquired it in October 2025 to bring Sky's macOS integration into ChatGPT. "We've always wanted computers to be more empowering, customizable, and intuitive," Weinstein said at the time.
+Category
+Article
+Topics
+AI (Artificial Intelligence)
+ChatGPT
+macOS
+Written by
+Camila Nogueira
+Camila Nogueira covers artificial intelligence, security and privacy with a focus on real-world usability. She writes about generative-AI tools including ChatGPT and Microsoft Copilot, alongside the everyday security decisions that come with them: data breaches, VPNs, password managers and the protections already built into the services people use. With a background in UX and content strategy, Camila explains what a tool or a risk actually means in practice — what it does well, where it breaks down, and whether it is worth the reader's time or attention. She is particularly interested in the point where new technology meets ordinary caution: how much to trust an AI answer, and how much protection is proportionate to the actual risk. Her security and privacy coverage is informational and independent, with no affiliate relationships influencing the products she discusses.
+All articles by Camila →
+Discussion
+Recent Headlines
+Anna's Archive shuts down after its team loses access to its servers
+Windows 11 emergency patch fixes exploited IIS flaw, lists four known bugs
+Oracle ships VirtualBox 7.2.24 as advisory lists 15 flaws in 7.2.22
+Microsoft extends classic Outlook for Windows support until at least 2035
+Spotify launches Unlimited Listening Catalog and new plans for Audiobooks+
+Most Commented
+New Mozilla CEO is allegedly anti-gay marriage -- Firefox developers boycott
+1297 comments
+Sorry Microsoft, Apple's Windows 10 is the operating system we really want!
+1006 comments
+Windows 10 interrupts a live TV broadcast with an unwanted upgrade
+898 comments
+Why Trust Us
+At BetaNews, we don’t just report the news — we live it. We install, test and compare products ourselves, so every review reflects independent, hands-on research rather than paid hype.
+Our expertise & standards →
+Read next
+AI (Artificial Intelligence)
+OpenAI tests ChatGPT dots that place phone calls and disclose they're AI
+Camila Nogueira·Dec 10
+AI (Artificial Intelligence)
+OpenAI brings ChatGPT dots to Plus and Europe with logins and checkout
+Camila Nogueira·Dec 3
+AI (Artificial Intelligence)
+OpenAI fixes GPT-6.2 billing error, so Astra and Sol users hit caps sooner
+Camila Nogueira·Nov 26

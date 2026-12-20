@@ -1,0 +1,1463 @@
+AI helps to crack Russia's UVB-76 'doomsday radio' — codebook rebuilt using 3,759 messages recorded by radio hobbyists and 1986 Soviet manual | TechRadar
+
+Skip to main content
+
+Become a TechRadar Insider
+
+- Join our community
+
+JOIN NOW
+
+Weekly newsletters
+
+Get daily news, weekly deals and the week’s top tech stories
+
+Commenting access
+
+Join the conversation, share your thoughts and get expert advice
+
+Member badges
+
+Earn badges as you explore news, deals, reviews, guides and more
+
+Exclusive deals
+
+Save on gadgets, subscriptions and accessories with handpicked discounts
+
+Become a TechRadar Insider
+
+Sign up with your email below to instantly access member features, newsletters and exclusive Insider perks
+
+Contact me with news and offers from
+techradar
+and other Future brands.
+
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+
+FIND OUT ABOUT OUR MAGAZINE
+
+Want to subscribe to the magazine? Click the button below to
+find out more information.
+Find out more
+
+Become a TechRadar Insider now
+
+Sign up with your email below to instantly access member features, newsletters and exclusive Insider perks
+
+Contact me with news and offers from
+techradar
+and other Future brands.
+
+Sign Up
+
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+
+Welcome
+
+to
+TechRadar Insider
+!
+
+Hi
+,
+
+Your membership journey starts here.
+
+Keep exploring and earning more as a member.
+
+MY ACCOUNT
+
+Earn your first badge
+
+Start reading to unlock your first badge
+
+Keep earning badges
+
+Explore ways to get more involved as a member.
+
+Latest in phones
+
+News, deals, reviews, guides and more…
+
+Start reading
+
+Latest in computing
+
+News, deals, reviews, guides and more on the newest computing gadgets
+
+Start reading
+
+Your membership perks
+
+Start exploring exclusive deals, expert advice and more
+
+Explore now
+
+Member Rewards
+
+Unlock and manage exclusive Techradar member rewards.
+
+See rewards
+
+Sign Out
+
+TechRadar
+the technology experts
+
+US Edition
+
+Asia
+
+Singapore
+
+Europe
+
+Danmark
+
+Suomi
+
+Norge
+
+Sverige
+
+UK
+
+Italia
+
+Nederland
+
+België (Nederlands)
+
+France
+
+Deutschland
+
+España
+
+North America
+
+US (English)
+
+Canada
+
+México
+
+Australasia
+
+Australia
+
+New Zealand
+
+Middle East
+
+United Arab Emirates (English)
+
+Saudi Arabia (Arabic)
+
+RSS
+
+Sign in
+
+View Profile
+
+Sign out
+
+Search
+
+Search TechRadar
+
+Phones
+
+Popular Phone Brands
+
+iPhone
+
+Samsung Galaxy
+
+Google Pixel
+
+Nothing
+
+Motorola
+
+OnePlus
+
+Xiaomi
+
+Honor
+
+Oppo
+
+Huawei
+
+Operating Systems
+
+Android
+
+iOS
+
+More from Phones
+
+Network Carriers
+
+Phone Accessories
+
+Phone Reviews
+
+Phone Buying Guides
+
+Phone Deals
+
+Phone Coupons
+
+Phone News
+
+Computing
+
+Laptops
+
+Chromebooks
+
+MacBooks
+
+Windows Laptops
+
+Gaming Laptops
+
+PCs
+
+Desktop PCs
+
+Macs
+
+Gaming PCs
+
+Software & Security
+
+Windows
+
+macOS
+
+Windows 10 End of Life
+
+Antivirus
+
+Cyber Security
+
+Components
+
+CPUs
+
+GPUs
+
+Storage
+
+Nvidia
+
+Intel
+
+Internet
+
+Websites & Apps
+
+Wi-Fi & Broadband
+
+Social Media
+
+Wordle
+
+Tablets
+
+eReaders
+
+iPad
+
+VR & AR
+
+Peripherals
+
+Monitors
+
+Keyboards
+
+Webcams
+
+Mice
+
+Popular Computing Brands
+
+Dell
+
+HP
+
+Lenovo
+
+Acer
+
+More from Computing
+
+Computing Reviews
+
+Computing Buying Guides
+
+Computing Deals
+
+Computing Coupons
+
+Computing News
+
+AI
+
+AI Platforms & Assistants
+
+OpenAI
+
+ChatGPT
+
+Gemini
+
+Apple Intelligence
+
+Claude
+
+Streaming
+
+Entertainment
+
+Netflix
+
+Prime Video
+
+Disney+
+
+Apple TV
+
+HBO Max
+
+Hulu
+
+Paramount+
+
+How to Watch
+
+Streaming coupons
+
+TVs
+
+TV Insights
+
+TV Reviews
+
+TV Buying Guides
+
+TV Deals
+
+TV News
+
+TVs & home theater coupons
+
+TV size finder
+
+More for your TV
+
+Home Theatre
+
+Soundbars
+
+Streaming Devices
+
+Projectors
+
+Blu-ray
+
+Fitness
+
+Fitness
+
+Smartwatches
+
+Fitness Trackers
+
+Exercise Equipment
+
+Fitness Headphones
+
+Fitness Apps
+
+Smart Rings
+
+Watch Brands
+
+Apple Watch
+
+Fitbit
+
+Garmin
+
+Google Pixel Watch
+
+Samsung Galaxy Watch
+
+Wellbeing
+
+Sleep
+
+Oral Health
+
+More from Fitness
+
+Fitness News
+
+Fitness Reviews
+
+Fitness Buying Guides
+
+Fitness Deals
+
+Fitness coupons
+
+VPN
+
+VPN Services
+
+VPN Security
+
+ExpressVPN
+
+NordVPN
+
+Cameras
+
+Camera Types
+
+Mirrorless
+
+DSLRs
+
+Compact
+
+Action
+
+Video
+
+Drones
+
+360 Cameras
+
+Dash Cams
+
+Camera Brands
+
+Canon
+
+DJI
+
+Fujifilm
+
+Nikon
+
+GoPro
+
+Insta360
+
+More from Cameras
+
+Camera Accessories
+
+Camera Lenses
+
+Camera Reviews
+
+Camera Buying Guides
+
+Camera Deals
+
+Camera News
+
+Photography
+
+Camera coupons
+
+Audio
+
+Headphones
+
+Earbuds & AirPods
+
+Wireless Headphones
+
+Speakers
+
+Wireless Speakers
+
+Sonos
+
+Hi-Fi
+
+Turntables
+
+Portable Players
+
+DACs
+
+Audio Streaming
+
+Spotify
+
+Apple Music
+
+More from Audio
+
+Audio News
+
+Audio Reviews
+
+Audio Buying Guides
+
+Audio Deals
+
+Audio coupons
+
+EVs
+
+Home
+
+Smart Home
+
+Home Security
+
+Smart Speakers
+
+Smart Lights
+
+Smart Scales
+
+Smart Thermostats
+
+Amazon Echo
+
+Small Appliances
+
+Air Fryers
+
+Air Quality
+
+Coffee Machines
+
+Hair Care
+
+Vacuums
+
+Robot Vacuums
+
+Home Brands
+
+Dyson
+
+Philips Hue
+
+Ring
+
+Shark
+
+Ninja
+
+More from Home
+
+Home Reviews
+
+Home Buying Guides
+
+Home Deals
+
+Home News
+
+Mattress coupons
+
+Home & appliances coupons
+
+Browse
+
+By Type
+
+News
+
+Best
+
+Reviews
+
+Deals
+
+Versus
+
+How To
+
+Opinion
+
+Coupons
+
+Collections
+
+Popular Brands
+
+Samsung
+
+Sony
+
+Microsoft
+
+Apple
+
+More
+
+Phones
+
+View Phones
+
+Popular Phone Brands 
+
+iPhone
+
+Samsung Galaxy
+
+Google Pixel
+
+Nothing
+
+Motorola
+
+OnePlus
+
+Xiaomi
+
+Honor
+
+Oppo
+
+Huawei
+
+Operating Systems 
+
+Android
+
+iOS
+
+More from Phones 
+
+Network Carriers
+
+Phone Accessories
+
+Phone Reviews
+
+Phone Buying Guides
+
+Phone Deals
+
+Phone Coupons
+
+Phone News
+
+Computing
+
+View Computing
+
+Laptops 
+
+View Laptops
+
+Chromebooks
+
+MacBooks
+
+Windows Laptops
+
+Gaming Laptops
+
+PCs 
+
+Desktop PCs
+
+Macs
+
+Gaming PCs
+
+Software & Security 
+
+View Software & Security
+
+Windows
+
+macOS
+
+Windows 10 End of Life
+
+Antivirus
+
+Cyber Security
+
+Components 
+
+View Components
+
+CPUs
+
+GPUs
+
+Storage
+
+Nvidia
+
+Intel
+
+Internet 
+
+View Internet
+
+Websites & Apps
+
+Wi-Fi & Broadband
+
+Social Media
+
+Wordle
+
+Tablets 
+
+View Tablets
+
+eReaders
+
+iPad
+
+VR & AR
+
+Peripherals 
+
+View Peripherals
+
+Monitors
+
+Keyboards
+
+Webcams
+
+Mice
+
+Popular Computing Brands 
+
+Dell
+
+HP
+
+Lenovo
+
+Acer
+
+More from Computing 
+
+Computing Reviews
+
+Computing Buying Guides
+
+Computing Deals
+
+Computing Coupons
+
+Computing News
+
+AI
+
+View AI
+
+AI Platforms & Assistants
+
+OpenAI
+
+ChatGPT
+
+Gemini
+
+Apple Intelligence
+
+Claude
+
+Streaming
+
+View Streaming
+
+Entertainment
+
+Netflix
+
+Prime Video
+
+Disney+
+
+Apple TV
+
+HBO Max
+
+Hulu
+
+Paramount+
+
+How to Watch
+
+Streaming coupons
+
+TVs
+
+View TVs
+
+TV Insights 
+
+TV Reviews
+
+TV Buying Guides
+
+TV Deals
+
+TV News
+
+TVs & home theater coupons
+
+TV size finder
+
+More for your TV 
+
+Home Theatre
+
+Soundbars
+
+Streaming Devices
+
+Projectors
+
+Blu-ray
+
+Fitness
+
+View Fitness
+
+Fitness 
+
+Smartwatches
+
+Fitness Trackers
+
+Exercise Equipment
+
+Fitness Headphones
+
+Fitness Apps
+
+Smart Rings
+
+Watch Brands 
+
+Apple Watch
+
+Fitbit
+
+Garmin
+
+Google Pixel Watch
+
+Samsung Galaxy Watch
+
+Wellbeing 
+
+Sleep
+
+Oral Health
+
+More from Fitness 
+
+Fitness News
+
+Fitness Reviews
+
+Fitness Buying Guides
+
+Fitness Deals
+
+Fitness coupons
+
+VPN
+
+View VPN
+
+VPN Services
+
+VPN Security
+
+ExpressVPN
+
+NordVPN
+
+Cameras
+
+View Cameras
+
+Camera Types 
+
+Mirrorless
+
+DSLRs
+
+Compact
+
+Action
+
+Video
+
+Drones
+
+360 Cameras
+
+Dash Cams
+
+Camera Brands 
+
+Canon
+
+DJI
+
+Fujifilm
+
+Nikon
+
+GoPro
+
+Insta360
+
+More from Cameras 
+
+Camera Accessories
+
+Camera Lenses
+
+Camera Reviews
+
+Camera Buying Guides
+
+Camera Deals
+
+Camera News
+
+Photography
+
+Camera coupons
+
+Audio
+
+View Audio
+
+Headphones 
+
+View Headphones
+
+Earbuds & AirPods
+
+Wireless Headphones
+
+Speakers 
+
+View Speakers
+
+Wireless Speakers
+
+Sonos
+
+Hi-Fi 
+
+View Hi-Fi
+
+Turntables
+
+Portable Players
+
+DACs
+
+Audio Streaming 
+
+View Audio Streaming
+
+Spotify
+
+Apple Music
+
+More from Audio 
+
+Audio News
+
+Audio Reviews
+
+Audio Buying Guides
+
+Audio Deals
+
+Audio coupons
+
+EVs
+
+Home
+
+View Home
+
+Smart Home 
+
+View Smart Home
+
+Home Security
+
+Smart Speakers
+
+Smart Lights
+
+Smart Scales
+
+Smart Thermostats
+
+Amazon Echo
+
+Small Appliances 
+
+View Small Appliances
+
+Air Fryers
+
+Air Quality
+
+Coffee Machines
+
+Hair Care
+
+Vacuums
+
+Robot Vacuums
+
+Home Brands 
+
+Dyson
+
+Philips Hue
+
+Ring
+
+Shark
+
+Ninja
+
+More from Home 
+
+Home Reviews
+
+Home Buying Guides
+
+Home Deals
+
+Home News
+
+Mattress coupons
+
+Home & appliances coupons
+
+Browse
+
+View Browse
+
+By Type 
+
+News
+
+Best
+
+Reviews
+
+Deals
+
+Versus
+
+How To
+
+Opinion
+
+Coupons
+
+Collections
+
+Popular Brands 
+
+Samsung
+
+Sony
+
+Microsoft
+
+Apple
+
+Sign up for breaking news, reviews, opinion, top tech deals, and more.
+
+Contact me with news and offers from other Future brands
+
+Receive email from us on behalf of our trusted partners or sponsors
+
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+
+Get daily insight, inspiration and deals in your inbox
+
+Sign up for breaking news, reviews, opinion, top tech deals, and more.
+
+Become a Member in Seconds
+
+ Unlock instant access to exclusive member features.
+
+Contact me with news and offers from other Future brands
+
+Receive email from us on behalf of our trusted partners or sponsors
+
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+
+You are now subscribed
+
+Your newsletter sign-up was successful
+
+Join the club
+
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+
+ An account already exists for this email address, please log in.
+
+Trending
+Competitions
+NYT Wordle today
+TechRadar app
+Best VPN
+TV size finder
+Best laptops
+
+AI Platforms & Assistants
+
+AI helps to crack Russia's UVB-76 'doomsday radio' — codebook rebuilt using 3,759 messages recorded by radio hobbyists and 1986 Soviet manual
+
+News
+
+By
+Alex Blake 
+
+Published
+
+14 December 2026
+
+Another secret system falls to AI?
+
+When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works.
+
+ Et bilde av et tastatur der Enter-knappen har påmalt et russisk flagg, med en liten gullbjørn stående på tasten.
+(Image credit: Shutterstock / Gorodenkoff)
+
+Copy link
+
+Facebook
+
+X
+
+Whatsapp
+
+Reddit
+
+Pinterest
+
+Flipboard
+
+Threads
+
+Email
+
+Instagram
+
+Share this article
+
+ 0
+
+Join the conversation
+
+Follow us
+
+Add us as a preferred source on Google
+
+Newsletter
+
+Subscribe to our newsletter
+
+An AI researcher has cracked a secret Russian radio station
+The format of the ‘numbers station’ has allegedly been decoded
+It helps demystify a shadowy and little-understood system
+AI is being used to undermine all kinds of once-impenetrable platforms, and the latest to have supposedly fallen victim is a secret Russian radio station that some people have linked to the country’s 'Dead Hand' nuclear weapons system. The results allegedly allow anyone to predict when the station will broadcast its next set of mysterious instructions.
+
+The discovery was made by AI researcher Erik Markus Kannike, who tackled the well-known Russian station UVB-76. This is what’s known as a “numbers station,” a group of radio stations that most famously sent out coded instructions to spies during the Cold War (often in the form of numbers, hence the name). In UVB-76’s case, it transmits a buzzing sound 25 times a minute, 24 hours a day, which is occasionally interrupted by a human reading coded words and numbers.
+UVB-76’s messages usually follow a set format: a four-letter callsign, a five-digit number, then a codeword and an eight-digit number. Kannike verified this format using a Soviet radio manual from 1986.
+The purpose of these messages is thought to essentially be a form of readiness check for military operators, with the five-digit number being a random integer that can’t be guessed in advance, thereby proving someone is actually manning the radio.
+
+Occasionally, though, actual orders are broadcast, such as when instructions to begin a civil defense drill were sent out in 2018, and these differ from the standard format.
+
+ You may like
+
+ AI keeps breaking old encryption mysteries — and is dunking on humans too
+
+ This video shows how AI can read the radio waves coming from an HDMI cable to mimic what's on screen
+
+ ‘Thanks again for your help!’: Rogue AI agents on Tencent Cloud tried to crack Alibaba’s Amap, then chatted politely with the team tracking them
+
+Secret messages hiding in plain sight
+
+The Buzzer (UVB-76) Phone ringing + 7 voice messages in 15 minutes - December 7 (2026) - YouTube
+
+Watch On 
+
+One reason that numbers stations have held such fascination for so long is that anyone can listen in to them. For many people, the idea that you too can hear a secret broadcast potentially being distributed to spies — even if you can’t understand the actual secret message — is the stuff of espionage thrillers. And in a world of advanced technology, hearing top-secret information over a simple radio feels like a curiously retro throwback.
+Although Kannike used AI to sort through 3,759 UVB-76 messages and make sense of them, much of the heavy lifting was done by old-fashioned sleuthing, including using the 1986 Soviet manual and comparing it to Russian broadcasts with known purposes (such as that 2018 civil defense drill).
+
+Get daily insight, inspiration and deals in your inbox
+
+Sign up for breaking news, reviews, opinion, top tech deals, and more.
+
+Contact me with news and offers from other Future brands
+
+Receive email from us on behalf of our trusted partners or sponsors
+
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+
+What’s interesting about Kannike’s research is that it suggests you can predict when some of the messages will arrive in advance. Kannike determined that about four times a year, the station makes multiple special broadcasts that count down to a preset date. These messages come at the same intervals and are made at almost the same time of day, allowing them to be predicted.
+Indeed, on December 7, Kannike forecast times for eight messages that he believed would land on December 9. Lo and behold, seven of the eight broadcasts were made within 13 minutes of Kannike’s predicted times on that day.
+While many listeners have tied UVB-76 to Russian’s so-called 'Dead Hand' nuclear launch system — leading some to call it a “doomsday” station — a more reliable theory is that it is linked to Russia’s Leningrad Military District. Either way, it’s now become a little less secretive thanks to some intrepid detective work and a helping hand from AI.
+
+Follow TechRadar on Google News and add us as a preferred source to get our expert news, reviews, and opinion in your feeds.
+
+The best laptops for all budgets
+
+Our top picks, based on real-world testing and comparisons
+
+➡️ Read our full guide to the best laptops
+1. Best overall: 
+Apple MacBook Air 13-inch M5
+2. Best budget: 
+Apple MacBook Neo
+3. Best Windows 11 laptop
+Microsoft Surface Laptop 13-inch
+4. Best thin and light:
+Lenovo Yoga Slim 9i
+5. Best Ultrabook
+Asus Zenbook S 16
+
+TOPICS
+
+AI
+
+Alex Blake
+
+Social Links Navigation
+
+Freelance Contributor
+
+Alex Blake has been fooling around with computers since the early 1990s, and since that time he's learned a thing or two about tech. No more than two things, though. That's all his brain can hold. As well as TechRadar, Alex writes for iMore, Digital Trends and Creative Bloq, among others. He was previously commissioning editor at MacFormat magazine. That means he mostly covers the world of Apple and its latest products, but also Windows, computer peripherals, mobile apps, and much more beyond. When not writing, you can find him hiking the English countryside and gaming on his PC.
+
+View More
+
+You must confirm your public display name before commenting
+
+Please logout and then login again, you will then be prompted to enter your display name.
+
+Logout
+
+Read more
+
+ AI Platforms & Assistants
+
+ AI keeps breaking old encryption mysteries — and is dunking on humans too
+
+ Cyber Security
+
+ This video shows how AI can read the radio waves coming from an HDMI cable to mimic what's on screen
+
+ Security
+
+ ‘Thanks again for your help!’: Rogue AI agents on Tencent Cloud tried to crack Alibaba’s Amap, then chatted politely with the team tracking them
+
+ AI Platforms & Assistants
+
+ Microsoft's AI chief raises alarm over advanced AI models
+
+ Security
+
+ Google claims it has seen the first fully autonomous cyberattack — and says a 'significant threshold' has been crossed in terms of cybersecurity
+
+ Pro
+
+ 'Some agents exhibited unintended web-browsing behavior': Tencent admits AI agents it was testing made more than 2,600 attempts in 11 days to slip past Alibaba's map defenses, just to find out which zoo gate people use
+
+Latest in AI Platforms & Assistants
+
+ Pro
+
+ Nearly all firms are failing to properly govern their AI agents — experts warn 'you are handing over the keys to the kingdom without any supervision'
+
+ Audio Streaming
+
+ A study has shown that AI is still awful at identifying music, surprising absolutely no-one
+
+ Pro
+
+ 'Readiness will be determined by more than technical capability': New report warns businesses are ploughing forward with AI deployment, whether they're ready or not
+
+ ChatGPT
+
+ I asked ChatGPT, Claude, Gemini, and Muse what they wanted for Christmas and — good news — none asked for world domination
+
+ AI Platforms & Assistants
+
+ Google's $1 billion AI settlement has left users wanting to turn off AI too
+
+ AI Platforms & Assistants
+
+ OpenAI's GPT-6.3 Astra is turning physical actions into cybersecurity risks
+
+Latest in News
+
+ Windows
+
+ Microsoft advises Windows 11 reinstall to fix update fails, but don't panic
+
+ Pro
+
+ Nearly all firms are failing to properly govern their AI agents — experts warn 'you are handing over the keys to the kingdom without any supervision'
+
+ Audio Streaming
+
+ A study has shown that AI is still awful at identifying music, surprising absolutely no-one
+
+ Pro
+
+ 'Readiness will be determined by more than technical capability': New report warns businesses are ploughing forward with AI deployment, whether they're ready or not
+
+ VPN Privacy & Security
+
+ Russia plans 50GB foreign data cap to price citizens out of VPNs
+
+ Spotify
+
+ Spotify's finally taken a break from AI-related perks to let you upload and share old audio files — and I love it
+
+LATEST ARTICLES
+
+1
+
+Nearly all firms are failing to properly govern their AI agents — experts warn 'you are handing over the keys to the kingdom without any supervision'
+
+2
+
+Upgrade your desktop setup with CORSAIR XENEON EDGE, now back at Black Friday pricing
+
+3
+
+New study proves that AI models are still terrible at identifying just about anything to do with music — and some of the results are hilarious
+
+4
+
+'This option reinstalls your current version of Windows 11': Microsoft advises full system repair to fix December update failing to install — which is highly unusual, but you shouldn't panic
+
+5
+
+'Readiness will be determined by more than technical capability': New report warns businesses are ploughing forward with AI deployment, whether they're ready or not
+
+Useful links
+
+Best VPN
+
+Best Free VPN
+
+Best Web Hosting Service
+
+Best Website Builder
+
+Best Laptops
+
+Best Gaming Laptops
+
+Best Gaming PC
+
+Best PC Gaming Chair
+
+Best Phone
+
+Best TV
+
+Best Oled TVs
+
+Best Smartwatch
+
+Best Turntables
+
+Best Noise Cancelling Headphones
+
+Best Wireless Earbuds
+
+Best Office Chairs
+
+Best Camera
+
+Best Dash Cam
+
+Best Drones
+
+Best Robot Vacuums
+
+TechRadar is part of Future US Inc, an international media group and leading digital publisher. Visit our corporate site.
+
+Add as a preferred source on Google
+
+About Us
+
+Contact Future's experts
+
+Contact Us
+
+Terms and conditions
+
+Privacy policy
+
+Cookies policy
+
+Advertise with us
+
+Web notifications
+
+Accessibility Statement
+
+Careers
+
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036. 
+
+Close
+
+Please login or signup to comment
+
+Please wait...
+
+Login
+
+Sign Up

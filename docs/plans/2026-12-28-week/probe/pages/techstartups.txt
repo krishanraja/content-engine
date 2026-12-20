@@ -1,0 +1,76 @@
+
+Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee - Tech Startups
+Home
+Interviews
+Startups
+Advertise
+About
+Trust & Safety
+Editorial Policy
+December 20, 2026
+Home
+Interviews
+Startups
+Advertise
+About
+Trust & Safety
+Editorial Policy
+Search Startups
+Top Startups
+Startup List
+Submit Your Startup
+Home » Acquisition Artificial Intelligence Featured Startup Funding Startup Spotlight Startups Tech Startup News Tech Startups Technology News 
+Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee
+ Nickie Louise
+ Posted On December 16, 2026 
+ 0
+ 6.1K Views 
+0
+Shares
+Share On Facebook
+Tweet It
+Replit is acquiring open-source AI coding startup Cline in a stock deal valued at around $110 million, adding 17 engineers and researchers to its team. That works out to roughly $6.5 million per employee, a striking price for a company whose source code is already freely available on GitHub.
+Replit President Michele Catasta confirmed the acquisition in an exclusive interview with The Information on Wednesday. A person familiar with the transaction said the purchase price was “not too far” from Cline’s most recent $110 million valuation. The exact financial terms have not been disclosed.
+The acquisition comes nine months after Replit raised $400 million at a $9 billion valuation, giving the company fresh capital to compete against OpenAI’s Codex, Anthropic’s Claude Code, and other AI coding products.
+Founded in 2024 by Saoud Rizwan, Cline developed an open-source AI coding agent that lets developers write and modify code, execute terminal commands, and automate software development tasks. Its GitHub repository has attracted more than 72,000 stars, reflecting its popularity within the developer community.
+Cline raised $32 million in combined seed and Series A funding in July 2025, led by Emergence Capital and Pace Capital. At the time of the acquisition, the startup was on track to generate single-digit millions in annual revenue, according to The Information.
+Why Replit is spending millions on talent behind freely available software
+Unlike Replit’s proprietary, cloud-based coding agent, Cline gives developers access to its source code and the flexibility to choose their preferred AI models. Its approach has attracted enterprise customers such as Salesforce and SAP, where software transparency and security are major purchasing considerations.
+For Replit, the acquisition offers something beyond engineering talent: an opportunity to reach enterprise customers that may be reluctant to rely on closed-source coding tools.
+The deal’s economics are particularly interesting. Replit could already access Cline’s publicly available code without spending $110 million. What it could not easily replicate was the team behind the product, its technical expertise, and the relationships Cline had built with developers and enterprise customers.
+The reported $6.5 million per employee is an implied acquisition cost, not individual compensation. It illustrates the premium that AI companies are willing to pay to bring experienced technical teams in-house.
+There is precedent for such deals. In July 2025, Google struck a $2.4 billion licensing agreement involving AI coding startup Windsurf and recruited its founders and several researchers, Reuters reported. The transactions differ in structure, but both demonstrate the strategic value companies place on specialized AI talent.
+Replit’s acquisition exposes an interesting paradox at the heart of the AI coding industry. The same technology promising to make software development cheaper and more accessible is driving companies to spend extraordinary sums securing the people who build it.
+For AI coding startups, the competitive advantage may increasingly lie less in the code they own and more in the people who can build what comes next.
+Replit Team
+0
+Shares
+Share On Facebook
+Tweet It
+ Trending Now
+ Startup Funding News Today, December 3, 2026: BostonGene, Discovery Loop, CatalYm, Outset, Rangeview & More
+ Nickie Louise
+ December 3, 2026 
+ Startup Funding News Today, December 4, 2026: Cognition, Baseten, Gestala, Pangram, Panthalassa & More
+ Nickie Louise
+ December 4, 2026 
+- Advertisement -
+Read Next
+HireQuotient's Easysource Closes Therapist Roles In Record Time For Banyan Pulmonary Services
+Apps
+Gaming
+Startups
+Startup Funding
+Tech News
+Cryptocurrency
+Cybersecurity
+Emerging Technologies
+Latest Tech News
+More...
+- Advertisement --
+You are reading
+Replit acquires AI coding rival Cline for around $110 million, paying $6.5 million per employee
+ Share
+ No Comment
+© Copyright TechStartups.com 2024 
+Press enter/return to begin your search

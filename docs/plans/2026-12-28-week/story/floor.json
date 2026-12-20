@@ -1,0 +1,176 @@
+{
+ "week": "2026-12-28",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-geminiagent",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-lyria4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-claudewidgets",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-shopperagents",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-degreeagent",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplconfused",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplclosingeyes",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplcatsdancing",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplwolfcrowd",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-kling45",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-nanobanana3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-runwayswap",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-claudeexplore",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-mepagents",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplcanthear",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplwatching",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpldunesday",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-millions",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-paidandscanned",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-ownbuilders",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-discoveries",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

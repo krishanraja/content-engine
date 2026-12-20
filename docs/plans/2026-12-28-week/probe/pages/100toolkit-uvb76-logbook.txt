@@ -1,0 +1,123 @@
+Secret logbook from abandoned base reveals how The Buzzer (UVB-76) works
+
+← 100toolkit.com←erik@100toolkit.comEmailLinkedInMessage meNote
+
+just youhide
+
+Secret logbook from abandoned base reveals how The Buzzer (UVB‑76) works
+
+Erik Markus Kannike · December 2026 
+Leave me a noteerik@100toolkit.comLinkedIn
+
+Update, December 2026: the last part of this series is out. We finally know who runs the Buzzer and what it's for.
+
+The favourite theory about the Buzzer, the Russian army's shortwave station also known as UVB‑76, ties it to the "Dead Hand", Russia's automatic nuclear retaliation system. A logbook kept by the crew that ran its transmitters, read with a Soviet radio manual and a few leaked army papers, points to a duller job. The Buzzer works like a pager for the army's duty officers, and most of what it sends checks that they are awake.
+
+The army left the transmitter site at Povarovo, north-west of Moscow, in 2010, and a year later an explorer who writes as bydunai found the log in a dark room there. It covers 66 days at the end of 2005. Every page is online, and I had all 197 transcribed with AI and checked the entries quoted here against the handwriting.
+
+The cover reads "Equipment log", started on 3 October 2005 and finished on 7 December 2005.
+
+The book was sealed so that no page could go missing
+
+The crew wrote it almost minute by minute in violet and black ink, with urgent entries in red pencil, and laced its 97 sheets together with string sealed under the stamp of military unit 44681. One page is headed "sample", so Priyom.org, the group that follows the station most closely, thinks it was kept to teach new crews how to fill in a log.
+
+The "sample" page. The practice entry is signed Ivanov and Petrov, the Russian Smith and Jones.
+
+The people who sent the signals sat somewhere else
+
+On an October evening an alarm called Monolit goes off, and three minutes later someone at another site takes over the transmitters on two networks, KV‑9 and KV‑19, sends a signal and hands control back. The crew writes "passed without remarks" and reports to its command post, and the log never says what the signal was.
+
+The 1986 Soviet radio manual describes the same arrangement, with operators at a command post driving distant transmitters by remote control, so the Povarovo crew only kept the equipment running.
+
+The Buzzer, under the callsign Искра, or Spark, takes up a line or two a day among 17 transmitters and 26 antennas, and none of the urgent signals in the book went out on it.
+
+At 20:03, the Monolit alarm goes off.
+
+Control arrives on two radio networks, KV‑9 and KV‑19, and returns two minutes later, after which the crew logs the signal as passed without remarks and reports it.
+
+Spark, the Buzzer's callsign, runs on 4625 kHz using transmitter 164 and antenna 186 from midnight to 10:00.
+
+Most alarms only tested whether anyone was awake
+
+The Monolit alarm rang 323 times in 66 days while 42 signals went out, and nine in ten of the empty alarms came at the same six times each day. The manual says what such checks are for: keeping links ready and testing whether the duty operators are paying attention.
+
+The Buzzer's everyday messages do the same job on air. Each one pairs a code word with two four-digit groups taken in order from a fixed list of about 350 lines that loops round, adds a random five-digit number, and tells a listener nothing they could not predict except that the line works and someone is sending. I found no hidden pattern in the digits of 623 such messages.
+
+The 42 real signals came at irregular hours between 09:25 and 23:00, and beside one of them somebody wrote "by mistake".
+
+On 7 November, somebody writes "by mistake" beside a signal.
+
+Signal sentAlarm with no signal
+
+Every alarm and signal in the log, by date and Moscow time. The grey rows are the daily tests, and the thread follows the signals in the order they went out.
+
+Between signals the crew looked after the building
+
+The rest of the log is housekeeping: a guard dog put out every evening and brought in every morning, and an antenna that failed one evening and was fixed the next afternoon.
+
+One night the power dipped, and a visiting lieutenant colonel inspected the site in ten minutes.
+
+At 20:40, the guard dog is put out at its post.
+
+At 19:30, the crew logs that antenna 132 has failed and reports the fault.
+
+At 03:18 and 03:35, the supply voltage dips.
+
+Four phrases in the log are the code for an anti-terror drill
+
+On 11 November the crew logged "Diligent sower", "Unimportant epilogue", "Oppressive terrain" and "Bloodless trail" about an hour apart. An army signal sheet from 2018, marked for official use, lists them as the practice signals for a terrorist threat, one for each of three alert levels and one to end the drill, which a former Russian serviceman had already said, though with the last two swapped.
+
+The Buzzer read "Diligent sower" and "Bloodless trail" on 27 December 2013, when listeners recorded it, and again in February 2014, and the same signals reach civilian offices: in 2016 a Yakutian district noted in its duty report that its enlistment office had received "the training signal Diligent sower".
+
+Diligent sowerPractice alert, first level
+
+Unimportant epiloguePractice alert, second level
+
+Oppressive terrainPractice alert, highest level
+
+Bloodless trailPractice over
+
+The Buzzer has also ordered a mobilisation drill
+
+When the army begins its training year in December, the crew rehearses for war. At 07:00 on 5 December command 2355 arrives with orders not to issue weapons, and twenty minutes later the building is blacked out.
+
+5 December, in red pencil.
+
+At 07:00, command 2355 arrives with orders not to hand out weapons, and at 07:05 the crew is alerted.
+
+At 07:20, the rooms are blacked out.
+
+Numbered commands then move the crew past a level called "threat of war" until "command 2555 announced" brings full readiness at 14:05.
+
+Just before five the exercise is called off, and that evening the guard dog goes out as usual.
+
+On 25 January 2013 the Buzzer read the same kind of order, "command 135 announced". A 2016 decree from a village council in Orenburg region explains it: when the enlistment office phones "command 125, 135 or 145 announced", the village starts a mobilisation exercise and has two hours to get its reserve staff in place, while 25, 35 and 45 mean real mobilisation.
+
+At 14:00, command 2555 is announced, and at 14:05 the crew reaches full readiness.
+
+At 14:34, the alarm sounds and two signals follow, timed to the second.
+
+The Buzzer keeps the army's duty officers awake and ready
+
+The code words mean nothing on their own. Whoever receives one opens a sealed envelope to learn what to do, as an officer of an East German missile regiment remembers, and the stamp that seals the Povarovo log reads "Для пакетов", "for envelopes".
+
+So the Buzzer is one channel of the army's alert system. Almost every day it sends checks that prove someone is listening, and now and then it orders a drill, as it did for the anti-terror drill of December 2013 and the mobilisation drill of January 2013. Nothing in the log, the manual or the leaked papers connects it to the Dead Hand.
+
+The last page certifies 97 numbered and laced sheets, sealed with the stamp of military unit 44681 and signed by a major.
+
+Sources and how I read the book
+
+The logbook was found at Povarovo by bydunai, and the full scan is online.
+
+A forum member called Fucs first linked the log page to the Buzzer in 2016.
+
+All 197 pages were transcribed with AI into 1,173 entries, and the entries used above were checked against the handwriting.
+
+An alarm counts as a test when no signal followed within 20 minutes.
+
+Other sources include a Russian textbook for duty officers and documentation on East Germany's Monument system.
+
+Date, 2005Control arrivedReleasedNetwork
+
+Erik Markus Kannike
+Leave me a noteerik@100toolkit.comLinkedIn100toolkit.com

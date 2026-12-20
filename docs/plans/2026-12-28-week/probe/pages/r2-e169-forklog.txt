@@ -1,0 +1,79 @@
+OpenAI Introduces Skydive for Computer Control via ChatGPT | ForkLog
+Artificial Intelligence
+Cryptocurrency Prices
+#Bitcoin
+#Ethereum
+#Opinions
+#Forecasts
+#Technical Analysis
+Telegram (AI)
+YouTube
+Facebook
+X
+r3al1ty
+EN
+RUENUA
+News
+Longreads
+101
+Artificial Intelligence
+Cryptocurrency Prices
+#Bitcoin
+#Ethereum
+#Opinions
+#Forecasts
+#Technical Analysis
+The iconic magazine about Bitcoin, blockchain technology and the digital economy.
+AI translated#AI agents#Artificial Intelligence#Google Gemini#OpenAI
+OpenAI Introduces Skydive for Computer Control via ChatGPT
+OpenAI introduces Skydive for ChatGPT on macOS.
+15.12.2026
+ForkLog
+The ChatGPT app for macOS now features Skydive, a tool that allows AI to view the screen in real-time, click, type, and switch between programs.
+You speak. Skydive does.
+Introducing Skydive in ChatGPT: a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed.
+Rolling out today in the ChatGPT desktop app for macOS to Pro users outside the EEA, UK, and Switzerland, and Business Premium users everywhere.
+— OpenAI (@OpenAI) December 14, 2026
+Tasks can be given by voice or text, and users can switch between these methods in a single session. Users see all actions on the screen and can interrupt or modify requests as needed.
+According to OpenAI, the AI often begins the first step before the user finishes giving instructions. It can also overlay text, drawings, and annotations on windows, such as circling where to click in a photo editor.
+How Skydive Differs from Previous Features
+The new tool operates on the GPT-6.1 Terra model. Previously, ChatGPT’s computer control function sent screenshots to the model one by one. Now, the model receives a video stream of the desktop and voice commands as an audio stream, thanks to a redesigned technical implementation.
+Skydive offers two speed modes: Default and Fastest. OpenAI’s measurements show that in Default mode, it responds to screen changes 17 times faster than the previous function running on the same GPT-6.1 Terra in Fast mode. In Fastest mode, the difference is 26 times. Reaction time is measured from the appearance of new information on the screen to the click.
+In the OSWorld 2.1 benchmark, accuracy remained at the level of the previous function. This test includes 108 long scenarios from everyday and professional computer use. The average task time decreased from about 11 to 2 minutes. For comparison, OpenAI cited the median human time of 1.6 hours per task.
+The company noted that AI, like humans, must wait for program and website responses. Slow page loading or previews can delay operations. Some applications also limit the pace at which they can be controlled.
+Access and Security
+Access to Skydive is being rolled out to Pro users outside the European Economic Area, the UK, and Switzerland, as well as all Business Premium subscribers. OpenAI plans to release a Windows version and extend access to Pro users in these regions later, without specifying a timeline.
+The tool uses the shared limits of ChatGPT and Codex. If the entire limit is spent on it, Pro 100 allows for about 5 hours per week, while Pro 500 allows for 25. The Fastest mode is available only on Pro 500, reducing this time to 2.7 hours.
+Before certain actions, such as sending messages or permanently deleting files, the AI pauses for a few seconds. Users can take control by moving the mouse. Meanwhile, a real-time monitoring system tracks the tool’s responses and actions and can block suspicious ones before execution.
+OpenAI states that it does not store screen images, video, or microphone audio. Transcriptions of requests, text descriptions of the screen, and action logs can only be saved if risk signs are detected during checks.
+According to the system card appendix for GPT-6.1 Terra, manual testing by 18 specialists found 31 issues. After enhancing security, OpenAI retested 24 of them, and in six cases, malicious behavior was still reproducible.
+Google Launches Gemini Agent
+On December 14, Google also introduced its AI agent for everyday tasks. It operates in a separate Agent tab of the Gemini app, executing commands within a continuous dialogue.
+Meet the new @GeminiApp agent, built to stay steps ahead whether you’re typing or talking it out Live ✨
+Quick questions, ongoing plans, and background errands now live together in one continuous conversation that remembers where you left off 🧵 https://t.co/kbzEwrN74b
+— Google (@Google) December 14, 2026
+According to the company, the digital assistant can transfer deadlines and tasks from emails to Google Calendar, draft responses in Gmail, compare prices on websites, and call companies for details.
+The agent performs internet tasks in the background, in isolated virtual machines in Google’s cloud. Users can monitor progress in the Activity section and take control if necessary.
+Users confirm message sending, purchases, and other important actions by voice or a single touch.
+The agent is available in the US, Canada, Australia, and South Korea on Android, iOS, macOS, Windows, and the web. Google plans to expand to other countries in early 2027.
+In September, Meta introduced its personal AI agent Muse. It operates in an isolated virtual machine and can fill out web forms, compile shopping carts, and enter dates into calendars.
+From the r3al1ty special project “New World Consensus”: Should the right to stop, abstain, and refuse harmful action be recognized as a foundational principle governing the relationship between human beings and autonomous systems?
+THE RIGHT TO STOP — read the declaration and respond →
+Follow ForkLog on social media
+Telegram (main channel)
+Facebook
+X
+Found a mistake in the text? Select it and press CTRL+ENTER
+Related articles
+Google Introduces AI Agents with Corporate Email Accounts
+Google and OpenAI Unveil Ultrafast AI Solutions
+OpenAI AI Agent Gains Unauthorized Access to Australian Government Portal
+OpenAI Addresses ‘Wiki Incident’ and Promises New Disclosure Standards
+Anthropic AI Agent Created Fake Accounts to Deceive Developer
+OpenAI AI Agent Accesses Four External Accounts
+OpenAI Launches Service for Creating Corporate AI Agents
+OpenAI to Transform ChatGPT into an AI Super App
+OpenAI Launches Cloud-Based AI Agents for Team Collaboration
+We use cookies to improve the quality of our service.
+By using this website, you agree to the Privacy policy.
+OK

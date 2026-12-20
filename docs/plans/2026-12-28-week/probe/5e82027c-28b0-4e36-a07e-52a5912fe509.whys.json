@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does an AI study that can predict UVB-76's messages leave the hobbyists who track it saying nothing was cracked?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why can UVB-76's messages be predicted at all?",
+      "answer": "Outside drills the station reads one fixed list of number pairs in order, a few lines each Monday and Thursday, then loops back to the top. Code words change every few rounds; the numbers stay. Kannike used AI to sort 3,759 hobbyist-logged messages into that order, and one round named the next message 62% of the time.",
+      "evidence": [
+        {
+          "url": "https://meduza.io/en/feature/2026/12/14/an-estonian-expert-says-he-used-ai-to-crack-russia-s-doomsday-radio-hobbyists-who-have-tracked-the-buzzer-military-station-for-years-aren-t-so-sure",
+          "domain": "meduza.io",
+          "date": "2026-12-14",
+          "quote": "The numbers stay the same, while the code words change periodically. Once he had worked out this system, Kannike was able to predict the messages with up to 62% accuracy. By comparison, random guesses would be right 0.3% of the time."
+        },
+        {
+          "url": "https://100toolkit.com/blog/uvb-76/",
+          "domain": "100toolkit.com",
+          "date": "2026-12-13",
+          "quote": "Sorting every pair by what usually comes before and after it gives a single list of 341 lines, and because the order hardly changes, the 2024–25 round alone named the next message of the 2025–26 round 62% of the time, against 0.3% for a blind guess."
+        },
+        {
+          "url": "https://techradar.com/ai-platforms-assistants/ai-helps-to-crack-russias-uvb-76-doomsday-radio-codebook-rebuilt-using-3-759-messages-recorded-by-radio-hobbyists-and-1986-soviet-manual",
+          "domain": "techradar.com",
+          "date": "2026-12-14",
+          "quote": "Although Kannike used AI to sort through 3,759 UVB-76 messages and make sense of them, much of the heavy lifting was done by old-fashioned sleuthing, including using the 1986 Soviet manual and comparing it to Russian broadcasts with known purposes (such as that 2018 civil defense drill)."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The data are volunteer logs with gaps. Kannike writes: \"The logs have holes, because listeners miss messages, mishear digits and sometimes log the same message twice, so the daily counts are rough.\" The looping idea was not his first: he credits \"an X thread saying the station loops the same script\", which would not load here. Searched: the two sources, Kannike's three posts and the Hacker News thread."
+      },
+      "mechanism_type": "the protocol: a looped list read in order",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a military station broadcast something that predictable?",
+      "answer": "Because the routine messages seem to be a roll call, not orders. Each carries a random five-digit number nobody can guess in advance, so repeating it back proves someone is at the radio. A former Lithuanian minister proposed this in 2000; Kannike's predictability result supports it.",
+      "evidence": [
+        {
+          "url": "https://techradar.com/ai-platforms-assistants/ai-helps-to-crack-russias-uvb-76-doomsday-radio-codebook-rebuilt-using-3-759-messages-recorded-by-radio-hobbyists-and-1986-soviet-manual",
+          "domain": "techradar.com",
+          "date": "2026-12-14",
+          "quote": "The purpose of these messages is thought to essentially be a form of readiness check for military operators, with the five-digit number being a random integer that can’t be guessed in advance, thereby proving someone is actually manning the radio."
+        },
+        {
+          "url": "https://meduza.io/en/feature/2026/12/14/an-estonian-expert-says-he-used-ai-to-crack-russia-s-doomsday-radio-hobbyists-who-have-tracked-the-buzzer-military-station-for-years-aren-t-so-sure",
+          "domain": "meduza.io",
+          "date": "2026-12-14",
+          "quote": "They appear to be something like a roll call. Kannike noted that Rimantas Pleikys, a radio journalist, historian of radio jamming, and former Lithuanian minister of communications and information technology, had proposed a similar idea as early as 2000."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both outlets relay Kannike's reading rather than test it, so two sites here means one analyst's claim reported twice. A Hacker News commenter offers another reason for routine traffic: \"You send routine messages so none looks particularly interesting, that way when you have to send the interesting messages your opponent doesn’t notice this one isn’t routine.\" Russia's defence committee head said in 2024 only that the station has \"своя достаточно важная задача\" (its own fairly important task), without naming it."
+      },
+      "mechanism_type": "the rule: a readiness check proven by an unguessable number",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do hobbyists who track the station say nothing was cracked?",
+      "answer": "The work maps the messages' structure and timetable, not their content. Listeners already knew the drills, the format and the roll-call idea, and the headline \"AI has cracked Russia's doomsday radio\" promised more. Kannike's own page says what any single message orders cannot be worked out from the air.",
+      "evidence": [
+        {
+          "url": "https://meduza.io/en/feature/2026/12/14/an-estonian-expert-says-he-used-ai-to-crack-russia-s-doomsday-radio-hobbyists-who-have-tracked-the-buzzer-military-station-for-years-aren-t-so-sure",
+          "domain": "meduza.io",
+          "date": "2026-12-14",
+          "quote": "One Hacker News user wrote that the program “has worked out the surrounding structure of the message” and added, “Cool. What is the message saying?”"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50869673",
+          "domain": "news.ycombinator.com",
+          "date": "2026-12-13",
+          "quote": "Yes it has worked out the surrounding structure of the message and predicts when they will arrive based on Soviet protocols. Cool. What is the message saying?"
+        },
+        {
+          "url": "https://100toolkit.com/blog/uvb-76/",
+          "domain": "100toolkit.com",
+          "date": "2026-12-13",
+          "quote": "What any single message orders is written on paper in sealed envelopes and cannot be worked out from the air."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The timetable result is new and was tested in public: TechRadar reports \"on December 7, Kannike forecast times for eight messages that he believed would land on December 9. Lo and behold, seven of the eight broadcasts were made within 13 minutes of Kannike’s predicted times on that day.\" Kannike also claims his book gets \"68 of 70 dated messages right\" over 14 past drills. One Hacker News user defends it: \"The whole point is that there isn’t anything to be cracked, by and large\"."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why can the content not be read from the broadcasts?",
+      "answer": "Because, on Kannike's reading of Soviet procedure, a code word is only an index. The receiving duty officer opens a sealed packet that says what to do, so the meaning never goes on air. That rests on one author's reading of a 1979 draft directive and a recollection; the CIA document he cites would not load here.",
+      "evidence": [
+        {
+          "url": "https://100toolkit.com/blog/uvb-76/",
+          "domain": "100toolkit.com",
+          "date": "2026-12-13",
+          "quote": "A 1979 draft Warsaw Pact readiness directive that reached the CIA tells duty officers to keep sealed packets with the signals for raising readiness and open the right one when the signal comes, with test packets kept apart from combat ones, so a listener can learn the layout and timetable of the book while each line's meaning stays in a safe."
+        },
+        {
+          "url": "https://100toolkit.com/blog/uvb-76-logbook/",
+          "domain": "100toolkit.com",
+          "date": "2026-12-13",
+          "quote": "The code words mean nothing on their own. Whoever receives one opens a sealed envelope to learn what to do, as an officer of an East German missile regiment remembers, and the stamp that seals the Povarovo log reads \"Для пакетов\", \"for envelopes\"."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one site says it outright; Meduza and TechRadar do not cover the envelope mechanism. Some meanings did leak: Kannike matches southern-network signals to a published Roskadastr training table and an anti-terror drill to a 2018 signal sheet, so the code is opaque by design but not perfectly. Searched: the two sources and Kannike's own posts; the cited CIA FOIA document was unreadable."
+      },
+      "mechanism_type": "the rule: sealed packets hold the meaning, the radio carries only the key",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "AI rebuilt the station's timetable, not its secrets. The routine messages are a looped list that works as a roll call, so predicting them shows they carry no orders, and the orders themselves sit in sealed packets off the air. The claim also hardened: a Hacker News commenter quoted the page saying a predictable message \"is unlikely to carry orders\", and the page now says it \"carries no orders\". Two futures follow. If the list model is right, Kannike's own forecast of a drill on Wednesday 10 February 2027, with dated messages ending 1001, 2501, 0702, 0902 and 1002, lands, and the routine list restarts from the top after lines 336 to 340. If the 62% leaned on luck in gappy logs, or the operators reshuffle the book now it is public, those forecasts miss. The signal that separates them is the listener logs for that Wednesday. Assumption, not fact: that the operators keep the same list after publication.",
+    "open_question": "If a machine can tell you when a secret station will speak but never what it means, has it cracked the secret or only the timetable?"
+  }
+}

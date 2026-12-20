@@ -1,0 +1,638 @@
+
+AI Agents Design 8-Story Building in 4.5 Hours | Ahmad Saroya posted on the topic | LinkedIn
+ Agree & Join LinkedIn
+ By clicking Continue to join or sign in, you agree to LinkedIn’s 
+User Agreement
+, 
+Privacy Policy
+, and 
+Cookie Policy
+.
+ Skip to main content
+LinkedIn
+ Top Content
+ People
+ Learning
+ Jobs
+ Games
+ Get the app
+ Join now
+ Sign in
+ Ahmad Saroya
+ 1w
+ Report this post
+6 AI agents. 8 floors. 4.5 hours.
+At 
+Moving Atoms (YC S26)
+, we're exploring what happens when AI moves beyond the digital world and starts engineering the physical one.
+In this experiment, five AI agents worked simultaneously to design the mechanical, electrical, plumbing and fire protection systems of an eight-story commercial building. A sixth agent acted as an independent reviewer, identifying conflicts and feeding corrections back to the design agents.
+The initial review uncovered 345 clashes and design issues. Across six iterations, all 371 identified issues were resolved by the agents.
+The final design consisted of:
+• Nearly 4,000 coordinated MEP elements
+• 24 kilometres of piping
+• Over 8 kilometres of ductwork
+• 3,342 sprinkler heads
+• A smoke extraction system capable of handling 238,000 m³/h
+The agents also navigated the complexities of a multi-story central atrium, incorporating dedicated fire protection and smoke management systems.
+The resulting engineering model was visualised in 3D, with IBC 2021, NEC 2023 and NFPA 13 used as design references.
+The future of engineering isn't simply AI assisting engineers with individual tasks.
+It's entire teams of specialised AI agents designing, coordinating, reviewing and iterating together.
+Intelligence that understands the built world.
+Moving Atoms.
+#AI
+#BIM
+#VDC
+#MEP
+#Engineering
+#AIAgents
+#DigitalConstruction
+ …more
+ 626
+ 94 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ Faizan Khan
+ 1w
+ Report this comment
+The immediate value could be significant in repetitive modelling, basic MEP routing and coordination tasks, where automation can substantially reduce execution time and allow engineers to focus more on complex design decisions and validation. Exciting possibilities ahead!
+ Like
+ Reply
+ 4 Reactions
+ 5 Reactions
+ Ruslan Pashkevych
+ 1w
+ Report this comment
+I saw clashes with column 🙂 For a simple project, this might work.This is just for the presentation. There is no closed-loop process. How can I check if everything has been calculated correctly?
+ No more previous content
+ No more next content
+ Like
+ Reply
+ 7 Reactions
+ 8 Reactions
+ Shehryar Saroya
+ 1w
+ Report this comment
+Great work, turn weeks of work into hours.
+ Like
+ Reply
+ 6 Reactions
+ 7 Reactions
+ Tobias Steyer
+ 1w
+ Report this comment
+4.5 hours for a coordinated MEP design of eight floors – impressive. The sixth agent as independent reviewer is the clever bit: AI checking AI is how you build trust before handing it to a fire inspector. But the bottleneck in real estate was never the drawing. It's the permit, the bank's underwriting model and the decision cycle – buildings adapt slower than tenants, and approvals slower than buildings. Who will be the first authority to review at agent speed?
+PS: 3,342 sprinkler heads in 4.5 hours. The permit will still take 14 months. #RealEstate #ConTech #AI
+ Like
+ Reply
+ 4 Reactions
+ 5 Reactions
+ Tomas Vojtek
+ 1w
+ Report this comment
+Was it also checked by human engineer if it is correct, up to the code ect.? If yes, than it is truly amazing
+ Like
+ Reply
+ 2 Reactions
+ 3 Reactions
+ Rohit Kumar
+ 1w
+ Report this comment
+Resolving all 371 identified issues across six iterations is the detail that matters most to me - it shows the agents were actually coordinating, not just generating a model once. Nearly 4,000 coordinated MEP elements with 24 kilometres of piping is a serious scale to prove it on.
+ Like
+ Reply
+ 2 Reactions
+ 3 Reactions
+ Jason Kang
+ 1w
+ Report this comment
+Jia Seng Cheong, PMP®
+ see this
+ Like
+ Reply
+ 2 Reactions
+ 3 Reactions
+ Diego González Pascual
+ 1w
+ Report this comment
+Having coordinated BIM on large rail programs, zero clashes was never the real finish line. Constructability and maintenance access were. 
+Did the reviewer agent check those too, or only geometric clashes?
+ Like
+ Reply
+ 1 Reaction
+ 2 Reactions
+ Olga Sernesi
+ 1w
+ Report this comment
+I have watched this from the resources side for eight years, and the agent output still arrives in firms where templates and standards live somewhere apart from the model itself. Who owns that layer in the firms you are working with, and how do they keep it consistent across offices.
+ Like
+ Reply
+ 1 Reaction
+ 2 Reactions
+ Pablo Baldomá Jones
+ 1w
+ Report this comment
+does the reviewer agent check constructability and installation sequence, or only code and geometry? and who signs off when the agents agree but the engineer of record doesn't?
+ Like
+ Reply
+ 1 Reaction
+ 2 Reactions
+ See more comments
+ To view or add a comment, 
+sign in
+ More Relevant Posts
+ Ahmad Saroya
+ 3w
+ Report this post
+Upload a scan. Get back a BIM model — and every 2D drawing that goes with it, from P&IDs right through to quantity take-offs. All of it autonomous. All of it in 48 hours.
+Moving Atoms (YC S26)
+ platform builds native Revit BIM models and full engineering documentation from a single LiDAR scan — no tracing, no manual drafting. And because everything is generated from the model, you can check the as-built against the original drawings and see exactly where reality drifted from the plan.
+What the platform produces today:
+General arrangement plans: the complete layout from above, gridlines and equipment tags included
+Elevations: all faces of the site
+Sections: cut anywhere through the model
+Piping isometrics: every line, valves tagged
+Spool isometrics: dimensioned, fabrication-ready
+Material take-offs: pipe by nominal size, plus fittings, valves and steel
+Bills of quantities: lengths, counts, areas, volumes
+Valve schedules: every valve, type and tag
+Line lists: every line, size and run length
+Structural steel schedules: members, lengths, estimated mass
+One model, one source of truth — update the model and every sheet updates with it.
+#ScanToBIM
+#BIM
+#Revit
+#LiDAR
+#PointCloud
+#DigitalTwin
+#AsBuilt
+#EngineeringDrawings
+#QuantityTakeoff
+#Piping
+#ConstructionTech
+#AI
+#YCombinator
+ …more
+ 26
+ 6 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Moving Atoms (YC S26)
+ 3,837 followers
+ 2w
+ Report this post
+Moving Atoms platform is available, go model any elements and objects you require from point clouds. Throw it your most complex points clouds and watch them get modelled in a few hours ready to be exported to Revit, IFC.
+ Ahmad Saroya
+ 2w
+Point at an area and watch it get autonomously modelled in 2 hours.From custom complex Bim modelling to entire sites, 
+Moving Atoms (YC S26)
+ autonomously converts Scan to BIM.
+When you point at an area Atom detects it outlines all the key features and begins the custom Bim modelling from the point cloud, from valves to pipes to complex piping, Atom is able to model it all. 
+It can create its own custom complex revit families, or if oyu have your own upload them and watch Atom use them to do the modelling. Once you are happy with the model export it to REVIT, IFC, Aveva. 
+This is one of the many automations used by 
+Moving Atoms (YC S26)
+ to save teams weeks of engineering time, and its self serve so just go to the platform upload your scan and begin today!
+ 3
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Shehryar Saroya
+ 3w
+ Report this post
+Upload your Scan, create your Bim Model, get your 2d Drawings from P & ID's to Quantity takeoff's. All autonomously all within 48 hours.
+Moving Atoms (YC S26)
+ platform lets you autonomously create Revit Native Bim Models and complex Engineering documents from just a Lidar Scan. Use them to detect any deviations from original drawings to as built conditions.
+Drawings currently the platform can generate: 
+- General arrangement plans: the full layout from above, with gridlines and equipment tags
+ - Elevations: every face of the site
+ - Sections: cut through the model wherever you need them
+ - Piping isometrics: every line, with valves tagged
+ - Spool isometrics: dimensioned and ready for fabrication
+ - Material take-offs: pipe by nominal size, fittings, valves and steel
+ - Bills of quantities: lengths, counts, areas and volumes
+ - Valve schedules: every valve with its type and tag
+ - Line lists: every line with its size and run length
+ - Structural steel schedules: members, lengths and estimated mass
+ Every sheet comes straight from the model, so when the model changes, the drawings change with it.
+#ScanToBIM
+#BIM
+#Revit
+#LiDAR
+#PointCloud
+#DigitalTwin
+#AsBuilt
+#EngineeringDrawings
+#QuantityTakeoff
+#Piping
+#ConstructionTech
+#AI
+#YCombinator
+ …more
+ 30
+ 5 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Ahmad Saroya
+ 2w
+ Report this post
+Engineers always ask, Could we fully autonomously run deviation checks to clearly see where site conditoins differ from 2D drawing plans, clearly highlighting all possible changes to as built conditions vs planned.
+Moving Atoms (YC S26)
+ can now confidentaly say it can!! Does your site have 100's of Engineering drawings over Millions of sq ft and you need to see where the differs to highlight potential promblems, using the platform you can now do this fully autonomously in hours.
+CHECK 1,000,000 + sq ft of complex piping, valves, tanks to clearly see all areas where work has been done. All you need to upload is the Point Scan and the Initial set of Drawings.
+This can now be done in hours instead of weeks, I'll repeat IN HOURS INSTEAD OF WEEKS!
+AI is fnudamently changing all core AEC workflows and 
+Moving Atoms (YC S26)
+ is leading the way.
+If you work in Oil & Gas , Datacentres etc reach out to the team or head to the site for self serve.
+#ScanToBIM
+#BIM
+#Revit
+#LiDAR
+#PointCloud
+#DigitalTwin
+#AsBuilt
+#EngineeringDrawings
+#DeviationDetection
+#OilAndGas
+#DataCentres
+#AI
+#YCombinator
+ …more
+ 25
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Ahmad Saroya
+ 3w
+ Report this post
+A core part of AEC workflow is checking for any deviances from as built conditions and the 2d initial drawings. 
+Moving Atoms (YC S26)
+ Automated the entire checking process.
+We all know during construction and maintenance the as built status begins to vary from the 2D drawings intially layed out. It is vital to know exactly where these descrepancies lie and what the current conditions are. 
+Another core automation we have implemented in this update is regulation and rule testing. Now if you upload a set of conditions and rules you want to check if your scan of a site fufills upload it to the moving atoms platofrm and watch Atom automatically run the tests for you.
+SAVING Weeks of highly valuable engineering time.
+Atom will :
+ - Reads your rules: regulations, client specs and tolerances, straight from your PDFs.
+ - Builds the model: turns the scan into a native Revit BIM model, element by element.
+ - Measures the scan: guardrail heights, headroom, valve access, clearances, each one measured on the real point cloud.
+ - Checks the drawings: compares the as-built against every dimension on your 2D drawings and flags anything outside tolerance.
+ - Writes the report: every pass and every flag, with an image of the evidence and the measured value, ready for an engineer to verify and sign.
+#ScanToBIM
+#DigitalTwin
+#AsBuilt
+#LiDAR
+#PointCloud
+#BIM
+#Revit
+#ConstructionTech
+#QualityControl
+#Compliance
+#EngineeringAutomation
+#AI
+#YCombinator
+ …more
+ 23
+ 2 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Ahmad Saroya
+ 2mo
+ Edited
+ Report this post
+Movingatoms.ai
+ latest model capability: Scan to Model.
+What you're watching is a real workshop, captured on site and rebuilt by our model. 767 objects, and every one of them is its own mesh. You can pick it up, move it and simulate it.
+Send us a LiDAR or SLAM scan from any scanner. Within 48 hours every object comes back separated, measured and editable, in IFC, Revit, STEP, USD or GLB. It's ready for your BIM team, your digital twin, or simulation.
+A point cloud is something you look at. A model is something you work with. Until now, getting from one to the other meant weeks of manual modelling. Now it's a two-day turnaround.
+Who this is for:
+Built environment:
+→ Architects and BIM teams working from as-built conditions
+→ Renovation planning and construction progress capture
+→ Facilities management, asset inventories and real estate digital twins
+Manufacturing and industrial:
+→ Factory floors, production lines and assembly cells
+→ Automotive, aerospace and electronics plants
+→ Teams planning a retrofit, a line change or a new robot cell
+Logistics and retail:
+→ Warehouses, fulfilment and distribution centres
+→ Cold storage and cross-dock facilities
+→ Stockrooms and micro-fulfilment sites
+Science and healthcare:
+→ Wet labs and research facilities
+→ Pharmaceutical and biotech manufacturing
+→ Hospitals, pharmacies and sterile processing
+Food and hospitality:
+→ Commercial kitchens and food production lines
+→ Hotels, restaurants and catering operations
+Energy and infrastructure:
+→ Data centres, plant rooms and utilities
+→ Power, water and process facilities
+Robotics:
+→ Any site where you plan to put a robot and want to test it there first
+→ Robotics teams who need real customer environments for training and evaluation, not hand-built sims
+If you have a scan sitting on a hard drive, send it over. We'll send it back as a model.
+ …more
+ 241
+ 13 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Ahmad Saroya
+ 1mo
+ Report this post
+Scan to Bim to Drawing in 48 hours using the 
+Moving Atoms (YC S26)
+ Platform.
+Many people have requested how to use the platform. So I've made a full walkthrough walking through how to use the platform. The link is in the description.
+Thr tutorial covers: 
+1. Scan to BIM, fully autonomously. We upload a real laser scan of a process plant in Rotterdam (NavVis VLX 3, 188 million points, ~4,000 m²), and the AI turns it into a Revit-ready BIM model in IFC, with every pipe, valve and steel member separated.
+2. Making edits by pointing. Click any spot on the model, say what you care about ("fit these valves more accurately"), and the agent fixes it. It also remembers your spec for every future edit.
+3. Generating documentation. General arrangement plans, sections, pipe isometrics, quantity take-offs and equipment registers, exported as PDF, DWG and Excel. All from just a LiDAR scan.
+4. Checking accuracy. A scan-vs-model heatmap shows exactly where the model sits on the scan and where it doesn't.
+5. Working as a team. Invite your whole team to watch the model being built and work with the agent together.
+If you work in oil & gas, engineering consultancies, architecture or data centres and have a scan sitting on a drive, I'd love to hear what you'd want modelled next.
+ 75
+ 7 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Moving Atoms (YC S26)
+ 3,837 followers
+ 3w
+ Report this post
+We have now fully automated difference detecting from 2D drawings and As built conditoins using AI + Lidar scans.
+#ScanToBIM
+#DigitalTwin
+#AsBuilt
+#LiDAR
+#PointCloud
+#BIM
+#Revit
+#ConstructionTech
+#QualityControl
+#Compliance
+#EngineeringAutomation
+#AI
+#YCombinator
+ Ahmad Saroya
+ 3w
+A core part of AEC workflow is checking for any deviances from as built conditions and the 2d initial drawings. 
+Moving Atoms (YC S26)
+ Automated the entire checking process.
+We all know during construction and maintenance the as built status begins to vary from the 2D drawings intially layed out. It is vital to know exactly where these descrepancies lie and what the current conditions are. 
+Another core automation we have implemented in this update is regulation and rule testing. Now if you upload a set of conditions and rules you want to check if your scan of a site fufills upload it to the moving atoms platofrm and watch Atom automatically run the tests for you.
+SAVING Weeks of highly valuable engineering time.
+Atom will :
+ - Reads your rules: regulations, client specs and tolerances, straight from your PDFs.
+ - Builds the model: turns the scan into a native Revit BIM model, element by element.
+ - Measures the scan: guardrail heights, headroom, valve access, clearances, each one measured on the real point cloud.
+ - Checks the drawings: compares the as-built against every dimension on your 2D drawings and flags anything outside tolerance.
+ - Writes the report: every pass and every flag, with an image of the evidence and the measured value, ready for an engineer to verify and sign.
+#ScanToBIM
+#DigitalTwin
+#AsBuilt
+#LiDAR
+#PointCloud
+#BIM
+#Revit
+#ConstructionTech
+#QualityControl
+#Compliance
+#EngineeringAutomation
+#AI
+#YCombinator
+ 11
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Shehryar Saroya
+ 2w
+ Report this post
+One of the most requested features at 
+Moving Atoms (YC S26)
+ was to be able to select areas or prompt the AI to look at ares to model them specifically. 
+The pointer tool is one of many available to allow for more fine precision prompting to the AI.
+Try the Moving Atoms Platform out bring the scan get the Model.
+ Ahmad Saroya
+ 2w
+Point at an area and watch it get autonomously modelled in 2 hours.From custom complex Bim modelling to entire sites, 
+Moving Atoms (YC S26)
+ autonomously converts Scan to BIM.
+When you point at an area Atom detects it outlines all the key features and begins the custom Bim modelling from the point cloud, from valves to pipes to complex piping, Atom is able to model it all. 
+It can create its own custom complex revit families, or if oyu have your own upload them and watch Atom use them to do the modelling. Once you are happy with the model export it to REVIT, IFC, Aveva. 
+This is one of the many automations used by 
+Moving Atoms (YC S26)
+ to save teams weeks of engineering time, and its self serve so just go to the platform upload your scan and begin today!
+ 4
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ Ahmad Saroya
+ 2w
+ Report this post
+Make a Feature request and watch it be built in 48 hours. 
+Thats the level of commitment we have 
+Moving Atoms (YC S26)
+ and why our customers love us.
+ Shehryar Saroya
+ co-CEO @ Moving Atoms (YC S26) | ex-TikTok ML | Maths @ Oxford
+ 2w
+ Edited
+When we started 
+Moving Atoms (YC S26)
+ my brother and I agreed we would complete feature request within 48 hours no matter what, if one of our customers made a feature request that would improve the platform we would work night and day to make sure it gets implemented within 48 hours!
+In the past 4 days here are some of the features that have been implemented:
+This is for Autonomous Scan to BIM, and Engineering work.
+Pointer Tool:
+Drop a pin anywhere in your scan and tell Atom what you need in plain words. "This section only, model out that valve" gets you exactly that section, nothing
+else.
+Measure Tool:
+Click two points for a height or a distance, straight off the scan or the model. Then ask Atom whether a run sits where the scan says it does, and get the answer:
+how far each element is from the scan points.
+Slice Tool:
+Cut a thin section through the scan and the model and view them square-on, side by side, so you can check the fit yourself.
+Draw Tool:
+Sketch a wall, beam, pipe or duct yourself, then ask Atom to finish it. It completes the run, fitted to the scan.
+Box Select Tool
+Drag a box to select hundreds of elements at once, Shift-drag to add more, and isolate them. Then ask Atom for a take-off by size and type.
+Every one of these started as a customer request.
+If you have any features that you cant get on other platform's go to the site make the request watch it be implemented.
+#BIM
+#ScanToBIM
+#DigitalTwins
+#RealityCapture
+#AEC
+ 7
+ 2 Comments
+ Like
+ Comment
+ Share
+Copy
+LinkedIn
+Facebook
+X
+ To view or add a comment, 
+sign in
+ 4,382 followers
+ 49 Posts
+ View Profile
+Follow
+ Explore related topics
+Future of engineering with AI agents
+Future of Building Operations with AI
+How AI Agents Transform Systems Engineering
+Building with AI Agents Daily
+How AI Agents Improve Plant Floor Decision Making
+AI capabilities for BIM teams
+AI Automation for Building Operations
+AI-powered BIM coordination
+Designing buildings for AI integration
+AI for 5D BIM Project Planning
+ Show more
+ Show less
+ Explore content categories
+Career
+Productivity
+Finance
+Soft Skills & Emotional Intelligence
+Project Management
+Education
+Technology
+Leadership
+Ecommerce
+User Experience
+ Show more
+ Show less
+LinkedIn
+© 2026
+ About
+ Accessibility
+ User Agreement
+ Privacy Policy
+ Your California Privacy Choices
+ Cookie Policy
+ Copyright Policy
+ Brand Policy
+ Guest Controls
+ Community Guidelines
+ العربية (Arabic)
+ বাংলা (Bangla)
+ Čeština (Czech)
+ Dansk (Danish)
+ Deutsch (German)
+ Ελληνικά (Greek)
+English (English)
+ Español (Spanish)
+ فارسی (Persian)
+ Suomi (Finnish)
+ Français (French)
+ हिंदी (Hindi)
+ Magyar (Hungarian)
+ Bahasa Indonesia (Indonesian)
+ Italiano (Italian)
+ עברית (Hebrew)
+ 日本語 (Japanese)
+ 한국어 (Korean)
+ मराठी (Marathi)
+ Bahasa Malaysia (Malay)
+ Nederlands (Dutch)
+ Norsk (Norwegian)
+ ਪੰਜਾਬੀ (Punjabi)
+ Polski (Polish)
+ Português (Portuguese)
+ Română (Romanian)
+ Русский (Russian)
+ Svenska (Swedish)
+ తెలుగు (Telugu)
+ ภาษาไทย (Thai)
+ Tagalog (Tagalog)
+ Türkçe (Turkish)
+ Українська (Ukrainian)
+ Tiếng Việt (Vietnamese)
+ 简体中文 (Chinese (Simplified))
+ 正體中文 (Chinese (Traditional))
+ Language
+ Sign in to view more content
+Create your free account or sign in to continue your search
+ Email or phone
+ Password
+Show
+Forgot password?
+ Sign in
+Sign in with Email
+ or
+ New to LinkedIn? 
+Join now
+ By clicking Continue to join or sign in, you agree to LinkedIn’s 
+User Agreement
+, 
+Privacy Policy
+, and 
+Cookie Policy
+.
+ LinkedIn
+ Never miss a beat on the app
+ Don’t have the app? Get it in the Microsoft Store.
+ Open the app
+ 

@@ -1,0 +1,9 @@
+{
+  "https://anthropic.com/institute/scaling-agents": {"file": "r2-f975-anth.txt"},
+  "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/": {"unreadable": "403 on direct fetch; fetch tool returned only a summary, no verbatim text"},
+  "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees": {"file": "r2-f975-tnw.txt"},
+  "https://www.digitalinformationworld.com/2026/12/anthropic-43000-ai-agents-5300-employees.html": {"file": "r2-f975-diw.txt"},
+  "https://cryptobriefing.com/anthropic-ai-agent-work-hours-500-fold/": {"unreadable": "403 on direct fetch"},
+  "https://forklog.com/en/anthropics-ai-agents-outnumber-company-employees/": {"file": "r2-f975-fl.txt"},
+  "https://scalevise.com/resources/anthropic-ai-agent-research-workflows/": {"file": "r2-f975-sv.txt"}
+}
