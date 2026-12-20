@@ -2,7 +2,7 @@
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
 as_of: 2026-12-20
-head: 800ff1c
+head: 9d0d69e
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -45,7 +45,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - The lookalike step reads the Instagram inspo workbook by its evidence rules: Capture status sets a reliance level and partial rows are held apart, ranking and freshness use Published only, a shortcode date is a separate estimate, the Insights tab joins under analysis, posts about one event share a story id, a real carousel with captured slides is the only card-flow source, Themes URLs are kept whole, Sources are checked for overdue verification, instagram.com is never a primary source, meme candidates skip unreviewed audio, and the sheet route cap is 8 MB. (2026-12-17)
 - Weekly planning and Control Centre recognise both post tag formats, publication receipts, counter clicks and accepted forms. Sufficient mature return evidence leads the comparison, with other evidence kept separate. Audience evidence describes the first week in plain language so the morning email accepts the same line as Home and the widget. The weekly gather and Control Centre read first-week GA4 sessions from exact published article URLs, separately from tagged sign-ups. Comparable series results can adjust close choices. Forecasts require a measurable outcome, deadline, independent source and disproof. (2026-12-17)
 - Re-read Brain Food's news route live after #1156: no status page and no unjudged move reach the fill (137 moves, 13 top), but an English Oracle page whose feed gave it a French title still passed the hub's English check, which wants three foreign words. A move is now English only when its title carries no foreign word without an English one (lib/radar.ts moveInEnglish); over the week's 137 live moves it drops that one title and no other. (2026-12-17)
-- **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-05). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-05)
+- **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
