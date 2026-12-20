@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-19
+as_of: 2026-12-20
 head: 800ff1c
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,10 +32,11 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-19)
+## Where it is right now (as of 2026-12-20)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The standards check-in of 2026-12-20 grouped the new floor standards; config/floor-groups.json holds 130 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-20)
 - Swept the scheduled jobs for red runs and false greens. Fixed two: signoff-apply's test now starts from empty configs, so his sign-off presses can reach main (stuck since 2 Dec), and weekly-edition's 23:47 UTC and hand runs now fail when the week holds instead of going green with nothing filed (no edition has ever been filed); the earlier 20:17 firing still holds green by design while Friday's piece is not live. Whether a week with no live piece should go red is Krish's design call. Still red, diagnosed only: sunday-ideas (the humour engine rejects most reads, so every meme and short fails its floor), standards-checkin (HTTP 413 on the check-in insert since 8 Dec, suspected payload size), and so the floor/rejections pull request (1124) stays red on ungrouped standards. Bot-opened pull requests (docs steward) get CI runs with no jobs or awaiting approval, so they never merge. (2026-12-19)
 - content-engine can make one image from the Library: python scripts/library/make_piece.py <piece> --card social-quote (or social-receipt), filled by the carousel's own rules, with asset kinds sourced-news-card and sourced-news-card-wide (Ruling, Krish, 2026-12-17). The first card, Google Research's Green Light (over 100 cities; up to 30% fewer stops and 10% lower emissions at optimised intersections, 17 Dec 2026), has its facts and live proof crop in docs/plans/2026-12-21-week/sourced-card-green-light/. It was not drawn in the cloud session: the Library's lock check refuses a host whose renderer paints the locked templates differently, and this container's does. Page proofs can now scroll a lazily drawn page first ("scroll": true). (2026-12-17)
 - CTRL and Mindmake have their own research shelves ('ctrl' and 'mindmake' in research_shelves), on Krish's yes of 17 Dec 2026. Migration 20270101090600_research_shelves_ctrl_mindmake.sql is applied to production through the Supabase MCP and read back: find_research shelf=ctrl answers, and each shelf holds its first research note from the 17 Dec Instagram inspo review. (2026-12-17)
@@ -53,11 +54,11 @@ Older lines: `docs/history/2026-12-17-NOW-moved-5.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-19): find why the humour engine returns interpretation_rejected or malformed_output on about 57 of 64 reads (run of 19 Dec, 50515358503), since that one cause blocks the Sunday ideas board every week.
+- Next (2026-12-20): Krish answers the new items on the standards check-in page.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-14): 7 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-14.md.
-- North Star check (2026-12-19): holds.
+- North Star check (2026-12-20): holds.
 
 ## Read next
 
