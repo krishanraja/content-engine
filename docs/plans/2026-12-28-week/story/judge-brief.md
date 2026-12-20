@@ -782,19 +782,20 @@ Source: Bloomberg (via Bloomberg Government), Anthropic Seeks $17 Billion Debt D
 
 Score: scale, fun_consume, fun_produce
 
-## mon/99eaf822-2409-41cf-8209-b7b865101ea8
+## mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d
 
-Headline: Amazon gave its biggest AI model away, and sells the chips that make it fast.
-Hook: On 1 December Amazon let anyone download Ergo, a 1.1 trillion parameter model, and priced it on Bedrock at $1 per million input tokens and $3 per million output. For any business choosing an AI model, it means a free model can still carry a bill: the one for the hardware it runs best on.
-What happened: Amazon, About Amazon (2026-12-01): "It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities."
-So what: Amazon gave away the weights of Ergo on 1 December and sells the running of it on Bedrock at $1 and $3 per million tokens: when a model is free, the bill a business pays moves to the chips and the cloud that serve it.
-Aim: interest
-Funny line: Amazon has worked out that the best way to sell you a chip is to give you a trillion-parameter free sample.
-- Amazon made a trillion-parameter AI model free to download.
-- But it only runs fast on Amazon's own chips.
-- So the model is free and the speed is what Amazon sells.
-- $1 per million tokens in, $3 per million out, on Amazon's cloud.
-Source: Amazon, About Amazon, Ergo (2026-12-01) https://www.aboutamazon.com/news/aws/amazon-ergo
+Headline: Anthropic will pay labs up to $220,000 each to test a guess its AI made.
+Hook: On 17 December Anthropic published several hundred biology guesses made by thousands of Claude agents and offered up to $100 million in grants to the labs that test them: $120,000 in cash and $100,000 in Claude credits a project. For any business buying AI, it shows where the money goes when a lab needs outsiders to prove its product is right.
+What happened: Anthropic, Introducing Claude Conjectures (2026-12-17, updated 2026-12-18): up to $100 million in grants; each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits; "all results belong to them".
+So what: Anthropic published several hundred biology guesses made by thousands of Claude agents on 17 December and is offering up to $100 million in grants, $120,000 in cash plus $100,000 of Claude credits for each one a lab tests: an AI company is now paying outsiders to check its product's work, and part of the payment is more of the product.
+Aim: humour
+Funny line: The AI did the homework in an afternoon; marking it costs $100 million and takes a lab bench each.
+- Thousands of Claude agents read public genome data and made tens of thousands of guesses.
+- Anthropic kept several hundred and published them.
+- It will pay a lab $120,000 in cash and $100,000 in Claude credits to test one.
+- The lab keeps the result, even a null one.
+- So the money buys proof that the product's guesses are worth something.
+Source: Anthropic, Introducing Claude Conjectures (2026-12-17) https://www.anthropic.com/conjectures
 
 Score: scale, fun_consume, fun_produce
 

@@ -1,30 +1,151 @@
-{"week": "2026-12-28", "candidates": [
-{"ref": "mon-1", "floored": false, "reasons": []},
-{"ref": "mon-2", "floored": false, "reasons": []},
-{"ref": "wed-1", "floored": false, "reasons": []},
-{"ref": "wed-2", "floored": false, "reasons": []},
-{"ref": "fri-1", "floored": false, "reasons": []},
-{"ref": "fri-2", "floored": false, "reasons": []},
-{"ref": "fri-3", "floored": false, "reasons": []},
-{"ref": "off-tue-geminimac", "floored": false, "reasons": []},
-{"ref": "off-tue-mistral5", "floored": false, "reasons": []},
-{"ref": "off-tue-nanobanana", "floored": false, "reasons": []},
-{"ref": "off-tue-musevideo", "floored": false, "reasons": []},
-{"ref": "off-tue-duplex", "floored": false, "reasons": []},
-{"ref": "off-tue-tplconfused", "floored": false, "reasons": []},
-{"ref": "off-tue-tpliseasy", "floored": false, "reasons": []},
-{"ref": "off-tue-tplnervous", "floored": false, "reasons": []},
-{"ref": "off-thu-lyria4", "floored": false, "reasons": []},
-{"ref": "off-thu-kling45", "floored": false, "reasons": []},
-{"ref": "off-thu-synthid", "floored": false, "reasons": []},
-{"ref": "off-thu-zendesk", "floored": false, "reasons": []},
-{"ref": "off-thu-nvidiasay", "floored": false, "reasons": []},
-{"ref": "off-thu-tplnono", "floored": false, "reasons": []},
-{"ref": "off-thu-tplcrowd", "floored": false, "reasons": []},
-{"ref": "off-thu-tplfeliz", "floored": false, "reasons": []},
-{"ref": "off-sat-goodnews", "floored": false, "reasons": []},
-{"ref": "off-sat-findfix", "floored": false, "reasons": []},
-{"ref": "off-sat-soloworks", "floored": false, "reasons": []},
-{"ref": "off-sat-oddjobs", "floored": false, "reasons": []},
-{"ref": "off-sat-openfloor", "floored": false, "reasons": []}
-], "unread": []}
+{
+ "week": "2026-12-28",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-geminimac",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-nanobanana",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-musevideo",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-mistral5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tpliseasy",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-duplex",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplconfused",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplnervous",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-zendesk",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-lyria4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-kling45",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-synthid",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplfeliz",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplcrowd",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-nvidiasay",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplnono",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-soloworks",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-openfloor",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-findfix",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-oddjobs",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

@@ -357,5 +357,11 @@
   "https://www.telecomtv.com/content/ai/deutsche-telekoms-magenta-ai-assistant-revolutionises-phone-calls-56878/": {"file": "f535-telecomtv.txt"},
   "https://www.mobileworldlive.com/deutsche-telekom/deutsche-telekom-embeds-ai-agent-into-mobile-calls/": {"unreadable": "HTTP 403 bot challenge page"},
   "https://elevenlabs.io/blog/deutsche-telekom-ai-call-assistant": {"file": "tk2-elevenlabs.txt"},
-  "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the": {"file": "tk2-telekom-mar.txt"}
+  "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the": {"file": "tk2-telekom-mar.txt"},
+  "https://www.anthropic.com/conjectures": {"file": "anthropic-claude-conjectures.txt"},
+  "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/": {"file": "unite-claude-conjectures.txt"},
+  "https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c": {"unreadable": "HTTP 403 Cloudflare bot check; no verbatim text"},
+  "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena": {"file": "anthropic-scaling-agentic-discovery-paper.txt"},
+  "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1": {"unreadable": "HTTP 429 rate limited"},
+  "https://conjectures.claude.com/grant-terms": {"unreadable": "JavaScript-only page, empty without a browser"}
 }
