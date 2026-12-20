@@ -14,6 +14,13 @@
   "reader": "fresh repeat reader (a23b923e), with none of the run's reasoning; read against sources.json recent (empty), all 70 recent_offdays, earlier_options and the queue. Where it found a return to an earlier topic with something new it said so in why; the two off-day readers also flagged template reuse (tplmichael, tpllegends) and Saturday theme kinship (timeback, makers, unlikely), all with new stories and captions.",
   "checked": [
    {
+    "ref": "da7b5d1c-19fe-439d-8286-04b6aa682c2d",
+    "verdict": "new",
+    "of": null,
+    "why": "No recent post, off-day post or earlier option covers Claude Conjectures or Anthropic paying labs to test AI-made discoveries. The only Anthropic post is the off-day on Claude splitting a request into threads, and the other Anthropic option this week is about the $17bn chip loan. Both are different news.",
+    "reader": "fresh repeat reader (a72cb225), 20 Dec run, Monday's new wildcard only"
+   },
+   {
     "ref": "bafd131e-7834-4b56-abde-4cc3217454a9",
     "verdict": "new",
     "of": null,
@@ -192,6 +199,117 @@
  "days": {
   "mon": [
    {
+    "id": "da7b5d1c-19fe-439d-8286-04b6aa682c2d",
+    "source_kind": "engine",
+    "source_tag": "company",
+    "hook": "Anthropic is offering up to $100 million to scientists who will test guesses its own AI made, paying each lab $120,000 in cash and $100,000 in Claude credits.",
+    "so_what": "Anthropic published several hundred biology guesses made by thousands of Claude agents on 17 December and is offering up to $100 million in grants, $120,000 in cash plus $100,000 of Claude credits for each one a lab tests: an AI company is now paying outsiders to check its product's work, and part of the payment is more of the product.",
+    "story": "On 17 December Anthropic launched Claude Conjectures: teams of thousands of Claude agents read public genome and protein data, produced tens of thousands of candidate discoveries, and Anthropic's scientists curated several hundred of them into an open catalogue. Scientists at academic or nonprofit institutions can apply to test one; each accepted project gets $120,000 in cash and $100,000 in Claude credits, with up to $100 million in all, and the results belong to the lab.",
+    "why_now": "Anthropic launched Claude Conjectures and its grant programme on 17 December 2026.",
+    "fact": "Anthropic, Introducing Claude Conjectures (2026-12-17, updated 2026-12-18): up to $100 million in grants; each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits; \"all results belong to them\".",
+    "source": {
+     "label": "Anthropic, Introducing Claude Conjectures (2026-12-17)",
+     "url": "https://www.anthropic.com/conjectures",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "Unite.AI, Anthropic launches Claude Conjectures with grants for lab testing (2026-12-17)",
+      "url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/"
+     },
+     {
+      "label": "Let's Data Science, Anthropic releases Claude Conjectures catalog with up to $100 million in grants (2026-12-17)",
+      "url": "https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c"
+     }
+    ],
+    "first_reported": "https://www.anthropic.com/conjectures",
+    "beats": [
+     "Thousands of Claude agents read public genome data and made tens of thousands of guesses.",
+     "Anthropic kept several hundred and published them.",
+     "It will pay a lab $120,000 in cash and $100,000 in Claude credits to test one.",
+     "The lab keeps the result, even a null one.",
+     "So the money buys proof that the product's guesses are worth something."
+    ],
+    "pitch": {
+     "question": "Wildcard: Why would an AI company pay scientists $100 million to check its own homework, and partly in its own product?",
+     "headline": "Anthropic will pay labs up to $220,000 each to test a guess its AI made.",
+     "hook": "On 17 December Anthropic published several hundred biology guesses made by thousands of Claude agents and offered up to $100 million in grants to the labs that test them: $120,000 in cash and $100,000 in Claude credits a project. For any business buying AI, it shows where the money goes when a lab needs outsiders to prove its product is right.",
+     "examples": [
+      "Tens of thousands of candidate discoveries, several hundred published.",
+      "$120,000 in cash and $100,000 in Claude credits per project.",
+      "The results, null ones included, belong to the lab."
+     ],
+     "chain": [
+      "An AI can read more genome data than any lab.",
+      "So it can produce guesses faster than anyone can test them.",
+      "A guess is worth nothing until a lab runs the experiment.",
+      "Labs run experiments when someone pays.",
+      "Anthropic pays, part in cash and part in credits for more Claude.",
+      "Every test that works is public proof the guesses were good."
+     ],
+     "take": "What this shows is that an AI company's hardest product to sell is being right, and it is paying outsiders to find out. Who checks your AI's work, and who pays for the checking?"
+    },
+    "style": {
+     "script": "fry-explainer",
+     "production": "voice-led-pictures",
+     "experiment": {
+      "format": "data-story",
+      "why": "Draw a funnel from tens of thousands of guesses to several hundred to one lab bench, with the cash and the credits poured in at the bottom."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why would an AI company pay scientists $100 million to check its own homework, and partly in its own product? Find, from primary sources first (Anthropic's Claude Conjectures page and grant terms, the catalogue, independent reporting and scientists' responses), the newest dated facts from 1 to 28 December 2026 on how the conjectures were made, what the grants pay in cash and in credits, who keeps the results and what has been tested so far. Work through the 5 Whys, starting from the plain question: Why 1 asks where the money goes. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "Anthropic pays outside labs in cash and Claude credits to run the experiments that turn its agents' guesses into tested results, which the labs keep.",
+    "aim": "humour",
+    "funny": "The AI did the homework in an afternoon; marking it costs $100 million and takes a lab bench each.",
+    "lookalike": {
+     "pattern": "strange-capability",
+     "beats": "https://www.instagram.com/therundownai/p/Dg-ZzCrIzq1/",
+     "our_take": "The post said an AI claims to have solved a famous problem; we follow who is paid to check an AI's claims, and how."
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Anthropic",
+     "under_the_hood": "Agents generate candidate discoveries faster than labs can test them, so the company funds the testing, partly in its own credits."
+    },
+    "trend": {
+     "lane": "money",
+     "line": "AI labs are paying outside scientists to test discoveries their models proposed.",
+     "source_url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/",
+     "date": "2026-12-17"
+    },
+    "wildcard": {
+     "kind": "unexpected",
+     "why_unexpected": "The money story is an AI company paying outsiders to check its product's guesses, part of it in its own credits, not a chip deal or a funding round.",
+     "distance": {
+      "status": "accepted",
+      "divergent": true,
+      "text_hash": "31c670e762232ca6",
+      "at": "2026-12-20T11:27:28Z"
+     }
+    },
+    "covers": [],
+    "recommended": true,
+    "story_score": {
+     "total": 73.1,
+     "axes": {
+      "unique_angle": 6.72,
+      "absurdity_humour": null,
+      "whys": 7,
+      "scale": 6.0,
+      "fun_consume": 7.0,
+      "fit": 10,
+      "named_thing": 10,
+      "fun_produce": 7.0
+     },
+     "type": "wildcard",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true
+    }
+   },
+   {
     "id": "bafd131e-7834-4b56-abde-4cc3217454a9",
     "source_kind": "engine",
     "source_tag": "engine_research",
@@ -288,14 +406,13 @@
      "date": "2026-12-15"
     },
     "covers": [],
-    "recommended": true,
     "story_score": {
-     "total": 66.6,
+     "total": 61.0,
      "axes": {
       "whys": 8,
       "scale": 8.0,
       "unique_angle": 0.0,
-      "absurdity_humour": null,
+      "absurdity_humour": 2.0,
       "fun_consume": 6.0,
       "fun_produce": 7.0,
       "fit": 10,
@@ -304,9 +421,7 @@
      "type": "hero_mon",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true,
-     "thin_week": "a thin week: only two options passed every floor after a second gather"
+     "at": "2026-12-20T11:27:17+00:00"
     }
    },
    {
@@ -410,22 +525,21 @@
     },
     "covers": [],
     "story_score": {
-     "total": 59.6,
+     "total": 57.8,
      "axes": {
       "whys": 8,
       "scale": 8.0,
       "unique_angle": 0.0,
       "absurdity_humour": 0.0,
-      "fun_consume": 7.0,
-      "fun_produce": 7.0,
+      "fun_consume": 6.0,
+      "fun_produce": 6.0,
       "fit": 10,
       "named_thing": 10
      },
      "type": "hero_mon",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "thin_week": "a thin week: only two options passed every floor after a second gather"
+     "at": "2026-12-20T11:27:17+00:00"
     }
    }
   ],
@@ -533,22 +647,22 @@
     "covers": [],
     "recommended": true,
     "story_score": {
-     "total": 59.6,
+     "total": 66.4,
      "axes": {
       "whys": 8,
-      "scale": 6.0,
+      "scale": 7.0,
       "unique_angle": 0.0,
-      "absurdity_humour": 2.0,
+      "absurdity_humour": null,
       "fun_consume": 7.0,
-      "fun_produce": 9.0,
+      "fun_produce": 8.0,
       "fit": 10,
       "named_thing": 10
      },
      "type": "hero_wed",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "close_call": "close call, your pick",
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     }
    },
@@ -642,28 +756,27 @@
       "status": "accepted",
       "divergent": true,
       "text_hash": "9756791ff3e6a1a1",
-      "at": "2026-12-19T19:13:58Z"
+      "at": "2026-12-20T11:27:28Z"
      }
     },
     "covers": [],
     "story_score": {
-     "total": 56.5,
+     "total": 53.2,
      "axes": {
       "unique_angle": 0.0,
       "absurdity_humour": null,
       "whys": 8,
-      "scale": 6.0,
-      "fun_consume": 9.0,
+      "scale": 5.0,
+      "fun_consume": 8.0,
       "fit": 10,
       "named_thing": 10,
-      "fun_produce": 7.0
+      "fun_produce": 6.0
      },
      "type": "wildcard",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true,
-     "close_call": "close call, your pick",
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     }
    }
@@ -763,13 +876,13 @@
     "covers": [],
     "recommended": true,
     "story_score": {
-     "total": 77.8,
+     "total": 65.4,
      "axes": {
       "whys": 10,
-      "scale": 7.0,
+      "scale": 6.0,
       "unique_angle": 5.62,
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
+      "absurdity_humour": 0.0,
+      "fun_consume": 6.0,
       "fun_produce": 8.0,
       "fit": 7,
       "named_thing": 10
@@ -777,110 +890,7 @@
      "type": "hero_fri",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true
-    }
-   },
-   {
-    "id": "c3122759-c1c8-4eea-9760-07649948c4dd",
-    "source_kind": "engine",
-    "source_tag": "trade_press",
-    "hook": "Streamer xQc is building a Roblox game live on stream, directing a team of AI coders, and one said it had been playing the game.",
-    "so_what": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views: 'no coding' now means directing agents, and the skill being shown off is management.",
-    "story": "Dexerto reported on 11 December that xQc has been building a Roblox extraction shooter, named Rot Run in his Claude workspace, since 8 December, with Claude Code writing and revising the code and Roblox Studio for testing. He ran separate Claude sessions for cars, islands, graphics and gameplay at once and brought in more agents in groups he called swarms. When an agent reported testing the day-night cycle and weapons, he took it to mean his developers had gone on a break to play their own game.",
-    "why_now": "Dexerto reported the build on 11 December 2026; the streams continued past 15 December.",
-    "fact": "Dexerto (2026-12-11): xQc is building a Roblox game with Claude, and his AI workers already took a break to play it.",
-    "source": {
-     "label": "Dexerto, xQc is building a Roblox game with Claude and his AI workers already took a break to play it (2026-12-11)",
-     "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
-     "kind": "original"
-    },
-    "sources": [
-     {
-      "label": "Decrypt, xQc's rage coding session (2026-12)",
-      "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead"
-     },
-     {
-      "label": "NetInfluencer, xQc vibe coding live show, AI companies join stream (2026-12)",
-      "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
-     },
-     {
-      "label": "Get Into AI on Instagram, xQc went from zero coding knowledge to commanding swarms of agents (2026-12-17)",
-      "url": "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/"
-     }
-    ],
-    "first_reported": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
-    "beats": [
-     "'No coding' sounds like nobody writes code.",
-     "In fact several agents write it at once.",
-     "The streamer's job is to split the work and judge the result.",
-     "That is a manager's job, done live."
-    ],
-    "pitch": {
-     "question": "When someone builds software without writing code, who is actually doing the work, and what skill are they using?",
-     "headline": "xQc is building a Roblox game live with swarms of Claude agents, and one said it had been playing it.",
-     "hook": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
-     "examples": [
-      "Separate Claude sessions for cars, islands, graphics and gameplay.",
-      "More agents brought in as swarms.",
-      "His first main-channel video on it passed half a million views."
-     ],
-     "chain": [
-      "He describes what he wants out loud.",
-      "Each agent takes one part of the game.",
-      "They write the code; he tests it in Roblox Studio.",
-      "He judges what works and sends them back.",
-      "One agent reports it has been testing the game.",
-      "He reads that as his developers taking a break."
-     ],
-     "take": "What this shows is that building with AI looks less like coding and more like running a team you cannot see. Who in your company is already good at that?"
-    },
-    "style": {
-     "script": "random-headline",
-     "production": "face-with-proof",
-     "experiment": {
-      "format": "scoreboard-test",
-      "why": "Split the screen into one panel per agent, each typing at once, with a manager's whiteboard in the middle filling with ticks and crosses."
-     }
-    },
-    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: When someone builds software without writing code, who is actually doing the work, and what skill are they using? Find, from primary sources first (the streams, Anthropic's Claude Code documentation, reporting by the outlets that first covered it), the newest dated facts from 1 to 28 December 2026 on how xQc split the build across agents and what the agents did. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
-    "shape": "story",
-    "dive": "Several Claude Code agents each build one part of the game while the streamer splits the work and judges the results.",
-    "aim": "humour",
-    "funny": "The first sign the AI developers were truly human-like: they downed tools to play the game they were meant to be finishing.",
-    "lookalike": {
-     "pattern": "creator-builds",
-     "beats": "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/",
-     "our_take": "The post said he cannot code; we show that what he is doing is managing a team of agents."
-    },
-    "lens": {
-     "subject": "creator",
-     "who": "xQc",
-     "under_the_hood": "Several coding agents each build one part of the game while the streamer directs and judges them."
-    },
-    "trend": {
-     "lane": "behaviour",
-     "line": "People with no coding background are building software live by directing several AI coding agents.",
-     "source_url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
-     "date": "2026-12-13"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 59.4,
-     "axes": {
-      "whys": 8,
-      "scale": 4.0,
-      "unique_angle": 0.0,
-      "absurdity_humour": 7.0,
-      "fun_consume": 8.0,
-      "fun_produce": 8.0,
-      "fit": 7,
-      "named_thing": 10
-     },
-     "type": "hero_fri",
-     "floors_failed": [],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00"
+     "at": "2026-12-20T11:27:17+00:00"
     }
    },
    {
@@ -985,12 +995,12 @@
       "status": "accepted",
       "divergent": true,
       "text_hash": "87cb353000ed336e",
-      "at": "2026-12-19T19:13:58Z"
+      "at": "2026-12-20T11:27:28Z"
      }
     },
     "covers": [],
     "story_score": {
-     "total": 51.9,
+     "total": 51.1,
      "axes": {
       "unique_angle": 0.0,
       "absurdity_humour": null,
@@ -999,13 +1009,115 @@
       "fun_consume": 8.0,
       "fit": 4,
       "named_thing": 10,
-      "fun_produce": 8.0
+      "fun_produce": 7.0
      },
      "type": "wildcard",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
+    }
+   },
+   {
+    "id": "c3122759-c1c8-4eea-9760-07649948c4dd",
+    "source_kind": "engine",
+    "source_tag": "trade_press",
+    "hook": "Streamer xQc is building a Roblox game live on stream, directing a team of AI coders, and one said it had been playing the game.",
+    "so_what": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views: 'no coding' now means directing agents, and the skill being shown off is management.",
+    "story": "Dexerto reported on 11 December that xQc has been building a Roblox extraction shooter, named Rot Run in his Claude workspace, since 8 December, with Claude Code writing and revising the code and Roblox Studio for testing. He ran separate Claude sessions for cars, islands, graphics and gameplay at once and brought in more agents in groups he called swarms. When an agent reported testing the day-night cycle and weapons, he took it to mean his developers had gone on a break to play their own game.",
+    "why_now": "Dexerto reported the build on 11 December 2026; the streams continued past 15 December.",
+    "fact": "Dexerto (2026-12-11): xQc is building a Roblox game with Claude, and his AI workers already took a break to play it.",
+    "source": {
+     "label": "Dexerto, xQc is building a Roblox game with Claude and his AI workers already took a break to play it (2026-12-11)",
+     "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "Decrypt, xQc's rage coding session (2026-12)",
+      "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead"
+     },
+     {
+      "label": "NetInfluencer, xQc vibe coding live show, AI companies join stream (2026-12)",
+      "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+     },
+     {
+      "label": "Get Into AI on Instagram, xQc went from zero coding knowledge to commanding swarms of agents (2026-12-17)",
+      "url": "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/"
+     }
+    ],
+    "first_reported": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+    "beats": [
+     "'No coding' sounds like nobody writes code.",
+     "In fact several agents write it at once.",
+     "The streamer's job is to split the work and judge the result.",
+     "That is a manager's job, done live."
+    ],
+    "pitch": {
+     "question": "When someone builds software without writing code, who is actually doing the work, and what skill are they using?",
+     "headline": "xQc is building a Roblox game live with swarms of Claude agents, and one said it had been playing it.",
+     "hook": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
+     "examples": [
+      "Separate Claude sessions for cars, islands, graphics and gameplay.",
+      "More agents brought in as swarms.",
+      "His first main-channel video on it passed half a million views."
+     ],
+     "chain": [
+      "He describes what he wants out loud.",
+      "Each agent takes one part of the game.",
+      "They write the code; he tests it in Roblox Studio.",
+      "He judges what works and sends them back.",
+      "One agent reports it has been testing the game.",
+      "He reads that as his developers taking a break."
+     ],
+     "take": "What this shows is that building with AI looks less like coding and more like running a team you cannot see. Who in your company is already good at that?"
+    },
+    "style": {
+     "script": "random-headline",
+     "production": "face-with-proof",
+     "experiment": {
+      "format": "scoreboard-test",
+      "why": "Split the screen into one panel per agent, each typing at once, with a manager's whiteboard in the middle filling with ticks and crosses."
+     }
+    },
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: When someone builds software without writing code, who is actually doing the work, and what skill are they using? Find, from primary sources first (the streams, Anthropic's Claude Code documentation, reporting by the outlets that first covered it), the newest dated facts from 1 to 28 December 2026 on how xQc split the build across agents and what the agents did. Work through the 5 Whys, starting from the plain question: Why 1 asks where the claim and the reality part. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "shape": "story",
+    "dive": "Several Claude Code agents each build one part of the game while the streamer splits the work and judges the results.",
+    "aim": "humour",
+    "funny": "The first sign the AI developers were truly human-like: they downed tools to play the game they were meant to be finishing.",
+    "lookalike": {
+     "pattern": "creator-builds",
+     "beats": "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/",
+     "our_take": "The post said he cannot code; we show that what he is doing is managing a team of agents."
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "xQc",
+     "under_the_hood": "Several coding agents each build one part of the game while the streamer directs and judges them."
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "People with no coding background are building software live by directing several AI coding agents.",
+     "source_url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+     "date": "2026-12-13"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 50.2,
+     "axes": {
+      "whys": 8,
+      "scale": 3.0,
+      "unique_angle": 0.0,
+      "absurdity_humour": 1.0,
+      "fun_consume": 8.0,
+      "fun_produce": 8.0,
+      "fit": 7,
+      "named_thing": 10
+     },
+     "type": "hero_fri",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-20T11:27:17+00:00"
     }
    }
   ]
@@ -1125,21 +1237,22 @@
     "recommended": true,
     "covers": [],
     "story_score": {
-     "total": 80.7,
+     "total": 77.3,
      "axes": {
       "utility": 9.0,
       "mechanism": null,
       "named_thing": 10,
-      "fun_consume": 6.0,
-      "fun_produce": 7.0,
+      "fun_consume": 5.0,
+      "fun_produce": 6.0,
       "fit": 7,
       "absurdity_humour": null
      },
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
     }
    },
    {
@@ -1249,21 +1362,22 @@
     },
     "covers": [],
     "story_score": {
-     "total": 75.3,
+     "total": 77.3,
      "axes": {
-      "utility": 7.0,
+      "utility": 8.0,
       "mechanism": null,
       "named_thing": 10,
       "fun_consume": 6.0,
-      "fun_produce": 8.0,
+      "fun_produce": 7.0,
       "fit": 7,
       "absurdity_humour": null
      },
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
     }
    },
    {
@@ -1378,12 +1492,12 @@
     },
     "covers": [],
     "story_score": {
-     "total": 75.3,
+     "total": 70.0,
      "axes": {
-      "utility": 8.0,
+      "utility": 7.0,
       "mechanism": null,
       "named_thing": 10,
-      "fun_consume": 7.0,
+      "fun_consume": 6.0,
       "fun_produce": 7.0,
       "fit": 4,
       "absurdity_humour": null
@@ -1391,7 +1505,7 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -1502,20 +1616,20 @@
     },
     "covers": [],
     "story_score": {
-     "total": 71.3,
+     "total": 66.7,
      "axes": {
-      "utility": 7.0,
+      "utility": 6.0,
       "mechanism": null,
       "named_thing": 10,
       "fun_consume": 4.0,
-      "fun_produce": 5.0,
+      "fun_produce": 4.0,
       "fit": 10,
       "absurdity_humour": null
      },
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -1583,13 +1697,13 @@
     },
     "covers": [],
     "story_score": {
-     "total": 70.8,
+     "total": 72.3,
      "axes": {
       "absurdity_humour": null,
       "fun_consume": 7.0,
       "unique_angle": 10.0,
       "named_thing": 7,
-      "fun_produce": 6.0,
+      "fun_produce": 7.0,
       "fit": 4
      },
      "type": "offday_meme",
@@ -1598,7 +1712,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -1723,7 +1837,7 @@
       "a short's joke never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -1806,7 +1920,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -1874,13 +1988,13 @@
     },
     "covers": [],
     "story_score": {
-     "total": 47.7,
+     "total": 49.2,
      "axes": {
       "absurdity_humour": null,
       "fun_consume": 7.0,
       "unique_angle": 0.0,
       "named_thing": 4,
-      "fun_produce": 6.0,
+      "fun_produce": 7.0,
       "fit": 7
      },
      "type": "offday_meme",
@@ -1889,7 +2003,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    }
@@ -2003,12 +2117,12 @@
     "covers": [],
     "recommended": true,
     "story_score": {
-     "total": 80.0,
+     "total": 71.3,
      "axes": {
-      "utility": 8.0,
+      "utility": 6.0,
       "mechanism": null,
       "named_thing": 10,
-      "fun_consume": 6.0,
+      "fun_consume": 5.0,
       "fun_produce": 6.0,
       "fit": 10,
       "absurdity_humour": null
@@ -2016,8 +2130,9 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
     }
    },
    {
@@ -2127,12 +2242,12 @@
     },
     "covers": [],
     "story_score": {
-     "total": 69.3,
+     "total": 67.3,
      "axes": {
       "utility": 6.0,
       "mechanism": null,
       "named_thing": 10,
-      "fun_consume": 6.0,
+      "fun_consume": 5.0,
       "fun_produce": 6.0,
       "fit": 7,
       "absurdity_humour": null
@@ -2140,8 +2255,9 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
     }
    },
    {
@@ -2256,9 +2372,9 @@
     },
     "covers": [],
     "story_score": {
-     "total": 66.7,
+     "total": 63.3,
      "axes": {
-      "utility": 7.0,
+      "utility": 6.0,
       "mechanism": null,
       "named_thing": 10,
       "fun_consume": 5.0,
@@ -2269,7 +2385,7 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -2380,20 +2496,20 @@
     },
     "covers": [],
     "story_score": {
-     "total": 60.7,
+     "total": 56.0,
      "axes": {
-      "utility": 7.0,
+      "utility": 6.0,
       "mechanism": null,
       "named_thing": 7,
       "fun_consume": 5.0,
-      "fun_produce": 6.0,
+      "fun_produce": 5.0,
       "fit": 4,
       "absurdity_humour": null
      },
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -2461,10 +2577,10 @@
     },
     "covers": [],
     "story_score": {
-     "total": 72.3,
+     "total": 69.2,
      "axes": {
       "absurdity_humour": null,
-      "fun_consume": 6.0,
+      "fun_consume": 5.0,
       "unique_angle": 10.0,
       "named_thing": 10,
       "fun_produce": 6.0,
@@ -2476,7 +2592,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -2544,13 +2660,13 @@
     },
     "covers": [],
     "story_score": {
-     "total": 60.7,
+     "total": 62.2,
      "axes": {
       "absurdity_humour": null,
       "fun_consume": 6.0,
       "unique_angle": 5.62,
       "named_thing": 7,
-      "fun_produce": 5.0,
+      "fun_produce": 6.0,
       "fit": 7
      },
      "type": "offday_meme",
@@ -2559,7 +2675,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -2692,7 +2808,7 @@
       "a short's joke never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -2760,13 +2876,13 @@
     },
     "covers": [],
     "story_score": {
-     "total": 52.3,
+     "total": 53.8,
      "axes": {
       "absurdity_humour": null,
       "fun_consume": 6.0,
       "unique_angle": 0.0,
       "named_thing": 7,
-      "fun_produce": 5.0,
+      "fun_produce": 6.0,
       "fit": 10
      },
      "type": "offday_meme",
@@ -2775,7 +2891,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    }
@@ -3081,216 +3197,6 @@
     "covers": []
    },
    {
-    "id": "soloworks",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "Four AI wins for people working alone or in small groups: a solo game at number one on Steam, a retailer's code review, weather models and songwriter pay.",
-      "Carousel of four AI wins for solo makers and small teams: a one-person Steam hit, a retailer's code review, faster forecasts and songwriter pay."
-     ],
-     "against": 70
-    },
-    "kind": "good_news",
-    "format": "Good-news carousel, 6 cards, 4:5",
-    "source_tag": "trade_press",
-    "topic": "people who did more alone with AI",
-    "topic_kind": "work",
-    "source": {
-     "label": "Each story's own source",
-     "url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use"
-    },
-    "copy": "A musician who made a game alone that went to #1 on Steam, a code-review tool one retailer says saves 450,000 hours a year, weather forecasts tens of thousands of times faster, and songwriters paid when AI remixes their songs. Four real wins, each with who it helped.",
-    "hook": "A solo game maker, a retailer's coders, forecasters and songwriters: four AI wins.",
-    "pitch": {
-     "see": "A Steam chart with one name at the top, a code review, a storm map and a songwriter's notebook.",
-     "lands": "It is uplifting, real and in the reader's world: four named people or groups, and the number that shows what AI did for them.",
-     "why_now": "Stories dated 16 to 18 December 2026.",
-     "share": "One musician topped Steam, alone."
-    },
-    "shape": "theme",
-    "aim": "interest",
-    "funny": "A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.",
-    "lookalike": {
-     "pattern": "small-win",
-     "beats": "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/",
-     "our_take": "The post showed one tool's win; ours shows four people or groups it paid off for, each with its number."
-    },
-    "learned_from": [
-     "\"I want actual news items and the content we are going to use here - embedded real world images or videos\" (your Improve, 2 Nov, of the good news)",
-     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 3 Nov, of the good news)"
-    ],
-    "stories": [
-     {
-      "headline": "A solo developer's strategy game went to #1 on Steam",
-      "what": "Defilade, made by one developer who is also a full-time musician, reached #1 on Steam's global top sellers after its 15 December launch at $19, with over 16,000 players at once; AI helped with some buildings, text and effects.",
-      "why": "One person can now ship a game that competes with studios.",
-      "kind": "gaming",
-      "helps": {
-       "who": "an independent game developer",
-       "how": "more successful"
-      },
-      "date": "2026-12-16",
-      "source": {
-       "label": "Inven Global, Solo-developed RTS Defilade hits #1 on Steam top sellers despite disclosing AI use (16 Dec 2026)",
-       "url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use"
-      },
-      "media": {
-       "kind": "photo",
-       "url": "https://static.invenglobal.com/upload/image/2026/12/16/r1797396194947057.jpeg"
-      },
-      "found": {
-       "label": "Evolving AI on Instagram (16 Dec 2026)",
-       "url": "https://www.instagram.com/evolving.ai/p/DhAyK9IgJ7K/"
-      }
-     },
-     {
-      "headline": "One retailer's coders save 450,000 hours a year on code review, says Qodo",
-      "what": "Qodo says one enterprise retail customer saves 450,000 hours a year with its AI code review, and its reviews run 1.5 times as fast.",
-      "why": "Developers spend their time building instead of waiting on reviews.",
-      "kind": "professional",
-      "helps": {
-       "who": "software developers at a large retailer",
-       "how": "happier"
-      },
-      "date": "2026-12-18",
-      "source": {
-       "label": "OpenAI, Qodo customer story (18 Dec 2026)",
-       "url": "https://openai.com/business/customer-stories/qodo/"
-      },
-      "media": {
-       "kind": "photo",
-       "url": "https://images.ctfassets.net/kftzwdyauwt9/2Hz4amuk028jg4cnFhNZuP/efe6eeeac598935cbcb1abbf765078bd/Qodo-Halftone-Social.png?w=1600&h=900&fit=fill"
-      }
-     },
-     {
-      "headline": "The Met Office's AI weather models run tens of thousands of times faster",
-      "what": "The UK Met Office says AI weather models run tens of thousands of times faster than its traditional ones, and it is building FastNet with the Alan Turing Institute, tested on Hurricane Ian.",
-      "why": "Forecasters can run many more forecasts and spot a storm's likely path sooner.",
-      "kind": "science",
-      "helps": {
-       "who": "weather forecasters and the people who rely on them",
-       "how": "smarter"
-      },
-      "date": "2026-12-18",
-      "source": {
-       "label": "AIBL, Met Office AI weather models (18 Dec 2026)",
-       "url": "https://aiblmedia.com/posts/met-office-ai-weather-models-kirstine-dale/"
-      },
-      "media": {
-       "kind": "photo",
-       "url": "https://aiblmedia.com/wp-content/uploads/2026/12/DSC_1543.jpg"
-      }
-     },
-     {
-      "headline": "Songwriters will be paid when Spotify's AI remixes use their songs",
-      "what": "Kobalt's deal with Spotify pays songwriters for training, each time a song is used as a reference and per stream of an AI remix; songs are included unless the writer opts out. Rates are not published.",
-      "why": "Songwriters earn from AI remixes instead of being left out.",
-      "kind": "music",
-      "helps": {
-       "who": "songwriters published by Kobalt",
-       "how": "more successful"
-      },
-      "date": "2026-12-16",
-      "source": {
-       "label": "AI Musicpreneur, Kobalt and Spotify AI remix payments (16 Dec 2026)",
-       "url": "https://www.aimusicpreneur.com/ai-music-news/kobalt-spotify-ai-remix-payments-songwriter-opt-out-december-2026/"
-      },
-      "media": {
-       "kind": "photo",
-       "url": "https://www.aimusicpreneur.com/_astro/kobalt-peermusic-spotify-ai-remix-opt-out-logos.BbIp0b9q.jpg"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "words": "A musician, a retailer, forecasters, songwriters.",
-      "picture": "A generated cover: a guitarist holding a #1 trophy shaped like a game controller"
-     },
-     {
-      "words": "A solo developer's game went to #1 on Steam",
-      "picture": "Inven Global's own picture"
-     },
-     {
-      "words": "One retailer's coders save 450,000 hours a year",
-      "picture": "Qodo's own picture"
-     },
-     {
-      "words": "Weather models tens of thousands of times faster",
-      "picture": "AIBL's own picture"
-     },
-     {
-      "words": "Songwriters paid when AI remixes their songs",
-      "picture": "AI Musicpreneur's own picture"
-     },
-     {
-      "words": "What could one person on your team now make alone?",
-      "picture": "The four pictures together"
-     }
-    ],
-    "direction": {
-     "look": "The v5 good-news set, each story's own real picture, a generated cover",
-     "format": "6 cards, 4:5",
-     "frames": [
-      {
-       "words": "A musician, a retailer, forecasters, songwriters.",
-       "picture": "A generated cover: a guitarist holding a #1 trophy shaped like a game controller"
-      },
-      {
-       "words": "A solo developer's game went to #1 on Steam",
-       "picture": "Inven Global's own picture"
-      },
-      {
-       "words": "One retailer's coders save 450,000 hours a year",
-       "picture": "Qodo's own picture"
-      },
-      {
-       "words": "Weather models tens of thousands of times faster",
-       "picture": "AIBL's own picture"
-      },
-      {
-       "words": "Songwriters paid when AI remixes their songs",
-       "picture": "AI Musicpreneur's own picture"
-      },
-      {
-       "words": "What could one person on your team now make alone?",
-       "picture": "The four pictures together"
-      }
-     ],
-     "tone": "Warm and plain, with one dry line on the cover.",
-     "kit": "v5 Library good-news set: cover, four items, close",
-     "inspo_url": "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/"
-    },
-    "trend": {
-     "lane": "behaviour",
-     "line": "Individuals and small teams are shipping work with AI that used to need whole studios or departments.",
-     "source_url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use",
-     "date": "2026-12-16"
-    },
-    "covers": [],
-    "recommended": true,
-    "story_score": {
-     "total": 73.5,
-     "axes": {
-      "uplift": 8.0,
-      "named_thing": 7,
-      "scale": 6.0,
-      "wonder": null,
-      "fun_produce": 6.0,
-      "fit": 7,
-      "evidence": 10
-     },
-     "type": "goodnews",
-     "floors_failed": [],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
-     "humour_unread": true,
-     "close_call": "close call, your pick"
-    }
-   },
-   {
     "id": "openfloor",
     "read_back": {
      "readers": [
@@ -3484,11 +3390,11 @@
     },
     "covers": [],
     "story_score": {
-     "total": 73.5,
+     "total": 71.8,
      "axes": {
       "uplift": 8.0,
       "named_thing": 7,
-      "scale": 8.0,
+      "scale": 7.0,
       "wonder": null,
       "fun_produce": 6.0,
       "fit": 4,
@@ -3497,10 +3403,11 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true,
      "close_call": "close call, your pick"
-    }
+    },
+    "recommended": true
    },
    {
     "id": "findfix",
@@ -3713,7 +3620,216 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
+     "humour_unread": true,
+     "close_call": "close call, your pick"
+    }
+   },
+   {
+    "id": "soloworks",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "Four AI wins for people working alone or in small groups: a solo game at number one on Steam, a retailer's code review, weather models and songwriter pay.",
+      "Carousel of four AI wins for solo makers and small teams: a one-person Steam hit, a retailer's code review, faster forecasts and songwriter pay."
+     ],
+     "against": 70
+    },
+    "kind": "good_news",
+    "format": "Good-news carousel, 6 cards, 4:5",
+    "source_tag": "trade_press",
+    "topic": "people who did more alone with AI",
+    "topic_kind": "work",
+    "source": {
+     "label": "Each story's own source",
+     "url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use"
+    },
+    "copy": "A musician who made a game alone that went to #1 on Steam, a code-review tool one retailer says saves 450,000 hours a year, weather forecasts tens of thousands of times faster, and songwriters paid when AI remixes their songs. Four real wins, each with who it helped.",
+    "hook": "A solo game maker, a retailer's coders, forecasters and songwriters: four AI wins.",
+    "pitch": {
+     "see": "A Steam chart with one name at the top, a code review, a storm map and a songwriter's notebook.",
+     "lands": "It is uplifting, real and in the reader's world: four named people or groups, and the number that shows what AI did for them.",
+     "why_now": "Stories dated 16 to 18 December 2026.",
+     "share": "One musician topped Steam, alone."
+    },
+    "shape": "theme",
+    "aim": "interest",
+    "funny": "A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.",
+    "lookalike": {
+     "pattern": "small-win",
+     "beats": "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/",
+     "our_take": "The post showed one tool's win; ours shows four people or groups it paid off for, each with its number."
+    },
+    "learned_from": [
+     "\"I want actual news items and the content we are going to use here - embedded real world images or videos\" (your Improve, 2 Nov, of the good news)",
+     "\"Real-world stories only, but with a hilarious generated cover page\" (your Improve, 3 Nov, of the good news)"
+    ],
+    "stories": [
+     {
+      "headline": "A solo developer's strategy game went to #1 on Steam",
+      "what": "Defilade, made by one developer who is also a full-time musician, reached #1 on Steam's global top sellers after its 15 December launch at $19, with over 16,000 players at once; AI helped with some buildings, text and effects.",
+      "why": "One person can now ship a game that competes with studios.",
+      "kind": "gaming",
+      "helps": {
+       "who": "an independent game developer",
+       "how": "more successful"
+      },
+      "date": "2026-12-16",
+      "source": {
+       "label": "Inven Global, Solo-developed RTS Defilade hits #1 on Steam top sellers despite disclosing AI use (16 Dec 2026)",
+       "url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://static.invenglobal.com/upload/image/2026/12/16/r1797396194947057.jpeg"
+      },
+      "found": {
+       "label": "Evolving AI on Instagram (16 Dec 2026)",
+       "url": "https://www.instagram.com/evolving.ai/p/DhAyK9IgJ7K/"
+      }
+     },
+     {
+      "headline": "One retailer's coders save 450,000 hours a year on code review, says Qodo",
+      "what": "Qodo says one enterprise retail customer saves 450,000 hours a year with its AI code review, and its reviews run 1.5 times as fast.",
+      "why": "Developers spend their time building instead of waiting on reviews.",
+      "kind": "professional",
+      "helps": {
+       "who": "software developers at a large retailer",
+       "how": "happier"
+      },
+      "date": "2026-12-18",
+      "source": {
+       "label": "OpenAI, Qodo customer story (18 Dec 2026)",
+       "url": "https://openai.com/business/customer-stories/qodo/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://images.ctfassets.net/kftzwdyauwt9/2Hz4amuk028jg4cnFhNZuP/efe6eeeac598935cbcb1abbf765078bd/Qodo-Halftone-Social.png?w=1600&h=900&fit=fill"
+      }
+     },
+     {
+      "headline": "The Met Office's AI weather models run tens of thousands of times faster",
+      "what": "The UK Met Office says AI weather models run tens of thousands of times faster than its traditional ones, and it is building FastNet with the Alan Turing Institute, tested on Hurricane Ian.",
+      "why": "Forecasters can run many more forecasts and spot a storm's likely path sooner.",
+      "kind": "science",
+      "helps": {
+       "who": "weather forecasters and the people who rely on them",
+       "how": "smarter"
+      },
+      "date": "2026-12-18",
+      "source": {
+       "label": "AIBL, Met Office AI weather models (18 Dec 2026)",
+       "url": "https://aiblmedia.com/posts/met-office-ai-weather-models-kirstine-dale/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://aiblmedia.com/wp-content/uploads/2026/12/DSC_1543.jpg"
+      }
+     },
+     {
+      "headline": "Songwriters will be paid when Spotify's AI remixes use their songs",
+      "what": "Kobalt's deal with Spotify pays songwriters for training, each time a song is used as a reference and per stream of an AI remix; songs are included unless the writer opts out. Rates are not published.",
+      "why": "Songwriters earn from AI remixes instead of being left out.",
+      "kind": "music",
+      "helps": {
+       "who": "songwriters published by Kobalt",
+       "how": "more successful"
+      },
+      "date": "2026-12-16",
+      "source": {
+       "label": "AI Musicpreneur, Kobalt and Spotify AI remix payments (16 Dec 2026)",
+       "url": "https://www.aimusicpreneur.com/ai-music-news/kobalt-spotify-ai-remix-payments-songwriter-opt-out-december-2026/"
+      },
+      "media": {
+       "kind": "photo",
+       "url": "https://www.aimusicpreneur.com/_astro/kobalt-peermusic-spotify-ai-remix-opt-out-logos.BbIp0b9q.jpg"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "words": "A musician, a retailer, forecasters, songwriters.",
+      "picture": "A generated cover: a guitarist holding a #1 trophy shaped like a game controller"
+     },
+     {
+      "words": "A solo developer's game went to #1 on Steam",
+      "picture": "Inven Global's own picture"
+     },
+     {
+      "words": "One retailer's coders save 450,000 hours a year",
+      "picture": "Qodo's own picture"
+     },
+     {
+      "words": "Weather models tens of thousands of times faster",
+      "picture": "AIBL's own picture"
+     },
+     {
+      "words": "Songwriters paid when AI remixes their songs",
+      "picture": "AI Musicpreneur's own picture"
+     },
+     {
+      "words": "What could one person on your team now make alone?",
+      "picture": "The four pictures together"
+     }
+    ],
+    "direction": {
+     "look": "The v5 good-news set, each story's own real picture, a generated cover",
+     "format": "6 cards, 4:5",
+     "frames": [
+      {
+       "words": "A musician, a retailer, forecasters, songwriters.",
+       "picture": "A generated cover: a guitarist holding a #1 trophy shaped like a game controller"
+      },
+      {
+       "words": "A solo developer's game went to #1 on Steam",
+       "picture": "Inven Global's own picture"
+      },
+      {
+       "words": "One retailer's coders save 450,000 hours a year",
+       "picture": "Qodo's own picture"
+      },
+      {
+       "words": "Weather models tens of thousands of times faster",
+       "picture": "AIBL's own picture"
+      },
+      {
+       "words": "Songwriters paid when AI remixes their songs",
+       "picture": "AI Musicpreneur's own picture"
+      },
+      {
+       "words": "What could one person on your team now make alone?",
+       "picture": "The four pictures together"
+      }
+     ],
+     "tone": "Warm and plain, with one dry line on the cover.",
+     "kit": "v5 Library good-news set: cover, four items, close",
+     "inspo_url": "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/"
+    },
+    "trend": {
+     "lane": "behaviour",
+     "line": "Individuals and small teams are shipping work with AI that used to need whole studios or departments.",
+     "source_url": "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use",
+     "date": "2026-12-16"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 70.6,
+     "axes": {
+      "uplift": 7.0,
+      "named_thing": 7,
+      "scale": 6.0,
+      "wonder": null,
+      "fun_produce": 6.0,
+      "fit": 7,
+      "evidence": 10
+     },
+     "type": "goodnews",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    },
@@ -3932,7 +4048,7 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-19T19:37:24+00:00",
+     "at": "2026-12-20T11:27:17+00:00",
      "humour_unread": true
     }
    }

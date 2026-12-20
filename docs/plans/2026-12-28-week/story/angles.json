@@ -1,5 +1,57 @@
 {
  "options": {
+  "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d": [
+   {
+    "lens": "series",
+    "text": "Of every accepted award, $120,000 is cash and $100,000 is Claude credits. That means almost half of the money given away comes back to Anthropic as spending on its own product.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits"
+   },
+   {
+    "lens": "series",
+    "text": "\"Up to $100 million\" is a ceiling, not a commitment. The number that tells you how big the programme really is will be how many projects get accepted, and the story does not give that yet.",
+    "rests_on": "up to $100 million in grants"
+   },
+   {
+    "lens": "series",
+    "text": "Anthropic says \"all results belong to them\", meaning the researchers. Anyone running a research partnership can ask what Anthropic gets back when it does not own the results: a closer look at how its model performs in real labs, paid for partly in its own credits.",
+    "rests_on": "\"all results belong to them\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Nearly half of each starting award is paid in Claude credits, so a good share of the grant money gets spent with the company that gave it. It is a grant that comes with its own shop.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI company has put the line \"all results belong to them\" in its own terms, and \"them\" means the grantees. Business leaders who are used to vendor contracts where the vendor keeps everything should read that small print twice.",
+    "rests_on": "\"all results belong to them\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline figure is \"up to\" $100 million, and \"up to\" is doing as much work as any researcher will. It is a ceiling, not a cheque, and the useful thing to watch is how much actually gets awarded.",
+    "rests_on": "up to $100 million in grants"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Nearly half of each award is paid in the product that came up with the ideas: scientists get credits for Claude so they can check what Claude conjectured. Picture a supplier that pays you partly in vouchers for itself to audit its own work.",
+    "rests_on": "an initial award of $120,000 in cash and an additional $100,000 in Claude credits"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A company spends up to $100 million funding experiments on ideas its own model produced, and then lets the grantees keep the answers. Most firms would call that R&D; this one calls it a gift.",
+    "rests_on": "\"all results belong to them\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The cash part of each grant is $120,000 and the credits part is $100,000, so the in-kind share is almost as big as the money. For any leader pricing a partnership, it is a clean example of how much of a headline number can be your own product.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI did the homework in an afternoon; marking it costs $100 million and takes a lab bench each.",
+    "rests_on": "up to $100 million in grants"
+   }
+  ],
   "mon/99eaf822-2409-41cf-8209-b7b865101ea8": [
    {
     "lens": "series",
@@ -912,6 +964,7 @@
   ]
  },
  "obvious": [
+  "Anthropic will pay labs up to $220,000 each to test a guess its AI made.",
   "Amazon gave its biggest AI model away, and sells the chips that make it fast.",
   "Cloudflare will sell one AI company $7.9 billion of plain CPUs to run its agents.",
   "Anthropic is in talks to borrow about $17 billion, secured on the Nvidia chips it buys.",
@@ -1211,83 +1264,177 @@
     }
    }
   ],
-  "mon/99eaf822-2409-41cf-8209-b7b865101ea8": [
+  "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d": [
    {
     "lens": "own",
-    "text": "On 1 December Amazon let anyone download Ergo, a 1.1 trillion parameter model, and priced it on Bedrock at $1 per million input tokens and $3 per million output. For any business choosing an AI model, it means a free model can still carry a bill: the one for the hardware it runs best on.",
-    "rests_on": "Amazon, About Amazon (2026-12-01): \"It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.\"",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#a045f47b5344",
-    "judge": null
+    "text": "On 17 December Anthropic published several hundred biology guesses made by thousands of Claude agents and offered up to $100 million in grants to the labs that test them: $120,000 in cash and $100,000 in Claude credits a project. For any business buying AI, it shows where the money goes when a lab needs outsiders to prove its product is right.",
+    "rests_on": "Anthropic, Introducing Claude Conjectures (2026-12-17, updated 2026-12-18): up to $100 million in grants; each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits; \"all results belong to them\".",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#0356d5ebb9cf",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
-    "text": "The money: Amazon charges three times as much for what the model writes as for what you feed it. That makes a long answer the expensive part, so a firm's AI bill depends more on how much its tools write back than on how much they read.",
-    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#efa4faebe17a",
-    "judge": null
+    "text": "Of every accepted award, $120,000 is cash and $100,000 is Claude credits. That means almost half of the money given away comes back to Anthropic as spending on its own product.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#e1f4d38efb87",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
-    "text": "How it works: a token is a scrap of a word, so a million input tokens is roughly a long novel's worth of text going in. To budget for it, a leader needs to count how many words each task sends in and gets back.",
-    "rests_on": "$1 per million input tokens and $3 per million output tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8eb3149ec4ce",
-    "judge": null
+    "text": "\"Up to $100 million\" is a ceiling, not a commitment. The number that tells you how big the programme really is will be how many projects get accepted, and the story does not give that yet.",
+    "rests_on": "up to $100 million in grants",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#8ced2022e3ae",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
-    "text": "The claim against the evidence: the cheap price is a fact you can check, but \"similar capabilities\" is Amazon's own judgement in its own announcement. Before switching, test it on your own work against the model you use now.",
-    "rests_on": "a fraction of the cost of models with similar capabilities",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#be444d76f68a",
-    "judge": null
+    "text": "Anthropic says \"all results belong to them\", meaning the researchers. Anyone running a research partnership can ask what Anthropic gets back when it does not own the results: a closer look at how its model performs in real labs, paid for partly in its own credits.",
+    "rests_on": "\"all results belong to them\"",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#b2559bffc4c0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
-    "text": "Amazon's new model charges three times as much to talk as to listen, so the cheapest way to use it is to ask for short answers.",
-    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#dac1cc4e7d57",
-    "judge": null
+    "text": "Nearly half of each starting award is paid in Claude credits, so a good share of the grant money gets spent with the company that gave it. It is a grant that comes with its own shop.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#1a88de6375ab",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
-    "text": "At a dollar per million input tokens, feeding the model your company's documents may now cost less than the meeting about which documents to feed it.",
-    "rests_on": "It costs $1 per million input tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#b16fab4ea7ba",
-    "judge": null
+    "text": "An AI company has put the line \"all results belong to them\" in its own terms, and \"them\" means the grantees. Business leaders who are used to vendor contracts where the vendor keeps everything should read that small print twice.",
+    "rests_on": "\"all results belong to them\"",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#31e3c6c5271b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
-    "text": "Amazon launched a frontier-class model and led with the price tag. When the headline is the receipt, the buyer to win over is finance, and the engineers come second.",
-    "rests_on": "a fraction of the cost of models with similar capabilities",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#1c508ea0ac84",
-    "judge": null
+    "text": "The headline figure is \"up to\" $100 million, and \"up to\" is doing as much work as any researcher will. It is a ceiling, not a cheque, and the useful thing to watch is how much actually gets awarded.",
+    "rests_on": "up to $100 million in grants",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#43949c31f64c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
-    "text": "Amazon's new model reads a million tokens for one dollar, so the meeting where your team debates whether to try it will almost certainly cost more than the trial.",
-    "rests_on": "It costs $1 per million input tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#3ca612932608",
-    "judge": null
+    "text": "Nearly half of each award is paid in the product that came up with the ideas: scientists get credits for Claude so they can check what Claude conjectured. Picture a supplier that pays you partly in vouchers for itself to audit its own work.",
+    "rests_on": "an initial award of $120,000 in cash and an additional $100,000 in Claude credits",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#6e7e5a922f3e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
-    "text": "The model charges three times as much to talk as to listen. Most businesses have spent years trying to get that ratio the other way round with their own staff.",
-    "rests_on": "$1 per million input tokens and $3 per million output tokens",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#4f22115fa7af",
-    "judge": null
+    "text": "A company spends up to $100 million funding experiments on ideas its own model produced, and then lets the grantees keep the answers. Most firms would call that R&D; this one calls it a gift.",
+    "rests_on": "\"all results belong to them\"",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#9cb26362c9a9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
-    "text": "Amazon, which sells capacity to the companies building rival models, is now pitching its own as costing a fraction of theirs. If your AI budget was set against last year's prices, it is worth asking what a fraction of it buys today.",
-    "rests_on": "a fraction of the cost of models with similar capabilities",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8262e9a9387e",
-    "judge": null
+    "text": "The cash part of each grant is $120,000 and the credits part is $100,000, so the in-kind share is almost as big as the money. For any leader pricing a partnership, it is a clean example of how much of a headline number can be your own product.",
+    "rests_on": "each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#fdb716262ed7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funny",
-    "text": "Amazon has worked out that the best way to sell you a chip is to give you a trillion-parameter free sample.",
-    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.",
-    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8bf5bc553656",
-    "judge": null
+    "text": "The AI did the homework in an afternoon; marking it costs $100 million and takes a lab bench each.",
+    "rests_on": "up to $100 million in grants",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#b98684af345c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Several hundred guesses under the tree The list landed on 17 December, in the same week many firms close their budgets. Present it as a gift list: several hundred guesses, each with up to $220,000 attached for whoever unwraps one. The seasonal framing gives busy readers an easy way in and lands the humour aim without inventing anything.",
+    "rests_on": null,
+    "run_id": "1562716113",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#b63b78fea496",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Put the ownership line in your own AI contracts Imagine the person who pays tonight with their own money. They care most about who owns the output. Anthropic's own wording, \"all results belong to them\", becomes a sentence leaders can ask any AI supplier to match. If the vendor's flagship programme says it, the vendor's sales contract can say it too.",
+    "rests_on": null,
+    "run_id": "1562716113",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#12d67e169d7f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The most expensive word is 'initial' Strip away the headline figure and read the term sheet. Each project gets an initial award, so the $220,000 is the opening amount, not a promised total. Leaders who read deal terms will spot the word straight away. The humour: the grant announcement has a sequel built into one adjective.",
+    "rests_on": null,
+    "run_id": "1562716113",
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#412767fa6eb9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": [
@@ -3554,8 +3701,6 @@
    }
   ]
  },
- "unread": [
-  "judged score: score_judge would pass the budget of $3 ($2.975 spent): no call made"
- ],
- "at": "2026-12-19T19:36:23+00:00"
+ "unread": [],
+ "at": "2026-12-20T11:25:38+00:00"
 }

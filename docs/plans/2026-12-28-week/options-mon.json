@@ -3,16 +3,24 @@
  "series": "follow_the_money",
  "options": [
   {
-   "id": "bafd131e-7834-4b56-abde-4cc3217454a9",
+   "id": "da7b5d1c-19fe-439d-8286-04b6aa682c2d",
    "rank": 1,
-   "pitch": "Why would an AI company pay billions for ordinary computer chips instead of the famous ones? On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
-   "why_now": "Cloudflare filed the deal with the SEC on 14 December 2026.",
+   "pitch": "Wildcard: Why would an AI company pay scientists $100 million to check its own homework, and partly in its own product? On 17 December Anthropic published several hundred biology guesses made by thousands of Claude agents and offered up to $100 million in grants to the labs that test them: $120,000 in cash and $100,000 in Claude credits a project. For any business buying AI, it shows where the money goes when a lab needs outsiders to prove its product is right.",
+   "why_now": "Anthropic launched Claude Conjectures and its grant programme on 17 December 2026.",
    "recommended": true,
    "covers": []
   },
   {
-   "id": "91c625b7-7692-4c3b-ae51-ee0b1182b06c",
+   "id": "bafd131e-7834-4b56-abde-4cc3217454a9",
    "rank": 2,
+   "pitch": "Why would an AI company pay billions for ordinary computer chips instead of the famous ones? On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
+   "why_now": "Cloudflare filed the deal with the SEC on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "91c625b7-7692-4c3b-ae51-ee0b1182b06c",
+   "rank": 3,
    "pitch": "Why would a bank lend billions against computer chips that may be out of date in three years? Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.",
    "why_now": "Bloomberg reported the talks on 16 December 2026.",
    "recommended": false,

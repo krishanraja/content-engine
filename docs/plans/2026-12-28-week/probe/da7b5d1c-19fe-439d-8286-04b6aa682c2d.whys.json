@@ -1,0 +1,64 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Anthropic publish hundreds of Claude-made biology conjectures and offer outside labs up to $100 million to test them?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why hand the conjectures to outside labs and pay them, instead of testing them in Anthropic's own lab?",
+      "answer": "Anthropic says its agents have found more candidate biology than one group can follow up. Truth in biology needs experiments, so it published the catalogue and funds outside labs to run them. Its own lab has tested only four so far.",
+      "evidence": [
+        {"url": "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena", "domain": "anthropic.com", "date": "2026-12-17", "quote": "The novel biology uncovered in this work is already far more than one group can pursue, and testing at a larger scale is needed to learn how often conjectures hold."},
+        {"url": "https://www.anthropic.com/conjectures", "domain": "anthropic.com", "date": "2026-12-17", "quote": "Experiments will be critical in pursuing these conjectures—and we’re offering grants to researchers with the relevant expertise to design and conduct them."},
+        {"url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/", "domain": "unite.ai", "date": "2026-12-17", "quote": "Most of the claims remain experimentally unconfirmed, leaving outside laboratories to supply the decisive evidence after the December 17, 2026 launch."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Anthropic kept some leads close: it tested four itself and has filed provisional patent applications on two of them (\"Anthropic has filed provisional patent applications related to FRIDGE and Ebg\", paper and Unite.AI). So not everything is handed out."},
+      "mechanism_type": "capacity bottleneck",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why are experiments the bottleneck rather than ideas?",
+      "answer": "The agents ran a funnel: about 2.3 million leads, 331,000 flagged, 60,000 posted to scientists, about 2,000 looked at, 270 kept. Computers can now judge whether an idea is new and would matter, but whether it is true still needs a lab experiment, which is slow and costly.",
+      "evidence": [
+        {"url": "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena", "domain": "anthropic.com", "date": "2026-12-17", "quote": "Purely computational systems can increasingly establish the ﬁrst two, but the third often depends on causative experimental validation."},
+        {"url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/", "domain": "unite.ai", "date": "2026-12-17", "quote": "An accompanying technical paper reports approximately 2.3 million unique leads, about 331,000 flagged as promising and roughly 60,000 posted for human review. Scientists engaged with about 2,000 leads and curated 270 conjectures for the study, illustrating the narrow human-reviewed end of a much larger automated funnel."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Both funnel figures come from Anthropic's own paper; Unite.AI repeats them and does not check them independently. Human attention, not only lab time, is also a narrow step: scientists engaged with about 2,000 of 60,000 posted leads."},
+      "mechanism_type": "funnel (lead volume against human review and lab capacity)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Anthropic need outsiders' results, null results included, rather than just more of its own model scores?",
+      "answer": "Its benchmarks show how fast agents produce and rank leads, not how many turn out true. Only four have lab support. The grant terms ask labs to publish results, failures included, within six months, which is how a hit rate would become known.",
+      "evidence": [
+        {"url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/", "domain": "unite.ai", "date": "2026-12-17", "quote": "These benchmarks measure candidate production and ranking, rather than experimental accuracy."},
+        {"url": "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena", "domain": "anthropic.com", "date": "2026-12-17", "quote": "testing at a larger scale is needed to learn how often conjectures hold."},
+        {"url": "https://www.anthropic.com/conjectures", "domain": "anthropic.com", "date": "2026-12-17", "quote": "Labs design and run their own experiments, and all results belong to them. We have no say over what they publish, although we ask that grantees share their results publicly—including null results—within six months."}
+      ],
+      "strength": "documented",
+      "counter": {"text": "Sharing is a request, not a guarantee: grantees may instead \"submit a short progress report\" and \"may withhold information they consider unsafe to publish\" (Unite.AI, reporting the grant terms). The grant terms page itself would not load, so the exact wording is unchecked. The hit rate may come back partial."},
+      "mechanism_type": "contract (grant terms: results owned by the lab, public sharing asked, null results included)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why are the grants tied to Claude accounts and Claude credits?",
+      "answer": "The sources state the condition but not the reason. Applicants must hold a Claude Team or Enterprise plan and get $100,000 in Claude credits, so testing runs alongside Claude use. That this is meant to win scientific customers is a reading, not something any source says.",
+      "evidence": [
+        {"url": "https://www.anthropic.com/conjectures", "domain": "anthropic.com", "date": "2026-12-17", "quote": "They must also have access to Claude through either Claude Enterprise or Team Plan, including the Claude Team plan for scientists."},
+        {"url": "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/", "domain": "unite.ai", "date": "2026-12-17", "quote": "Applicants must be affiliated with an eligible academic, public or nonprofit research organization and belong to an eligible Claude Team or Enterprise plan through that organization."}
+      ],
+      "strength": "inferred",
+      "counter": {"text": "The cash can be spent \"at the lab’s discretion, for its other research\", results belong to the lab and Anthropic has \"no say over what they publish\" (Anthropic announcement), which cuts against a pure lock-in reading. The paper's own stated motive is learning \"how often conjectures hold\", not sales."},
+      "mechanism_type": "the money (cash plus credits on condition of a Claude plan)",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for three rungs: Anthropic's agents now turn out candidate biology far faster than any one lab can test it, computation can rank ideas but not prove them, and the grants buy outside experiments, failures included, to learn the hit rate that Anthropic's own benchmarks do not measure. Why the grants require a Claude plan is stated as a rule but never explained, so motive stays inferred.",
+    "open_question": "When ideas become cheap and experiments stay expensive, who should decide which machine-made ideas the world's labs spend their time testing?"
+  }
+}
