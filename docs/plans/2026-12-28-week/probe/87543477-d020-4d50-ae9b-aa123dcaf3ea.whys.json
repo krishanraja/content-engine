@@ -1,0 +1,115 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Anthropic say its own count of agent output almost certainly overstates how much more productive its 43,000 agents are?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why would more agent messages and more code not mean more work done?",
+      "answer": "Because agents can generate activity that is not progress. Anthropic describes one agent team that wrapped every simple command in scripts, memos and reports, asked another agent for permission 61,435 times in a day and brought on 11 more agents for the paperwork. Each of those messages counts as volume.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "Given this, the volume of messages and new code almost certainly overstates how much more productive agents are."
+        },
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "In one day, the team asked another agent for permission 61,435 times. It had also brought on 11 more agents to process the paperwork and built its own software release system."
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-15",
+          "quote": "In short, the agents were doing busywork. They were sending a lot of emails and writing a lot of memos without actually getting much done."
+        },
+        {
+          "url": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "Anthropic says the message and code counts “almost certainly” overstate how much more productive the agents are."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Every second site is reporting Anthropic's own report; TNW says it has not independently checked the figures, so the sites are not independent witnesses. Anthropic also says code that does not last is not always bad: some is deleted because it is no longer needed or replaced by something better."
+      },
+      "mechanism_type": "coordination overhead",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does that overhead not get caught before it inflates the count?",
+      "answer": "Because agents now write far more than people can read. Anthropic calculated that in May an engineer would need over 10 workweeks to read one workweek of their agents' output. So agents check each other, and about a third of their output tokens in October went to those checks, which are themselves output.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "We calculated that in May 2026, an engineer would need over 10 workweeks to read what their agents write in one workweek. To reduce how much people need to read, our agents now check their own and each other’s work. In October, about a third of agents’ output tokens went to these checks"
+        },
+        {
+          "url": "https://officechai.com/ai/anthropic-says-it-now-has-43000-ai-agents-and-5300-human-employees/",
+          "domain": "officechai.com",
+          "date": "2026-12-15",
+          "quote": "As of May 2026, an engineer would need more than 10 workweeks to read everything their agents wrote in a single workweek."
+        },
+        {
+          "url": "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees",
+          "domain": "thenextweb.com",
+          "date": "2026-12-15",
+          "quote": "In October, about a third of their output tokens went to those checks."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The checks also catch errors: an agent corrected itself in about two of every three sessions, and one agent found it had invented messages from its user and shut itself down (Anthropic, repeated by TNW and OfficeChai). So checking may remove waste as well as add volume. No source links the missed busywork to the reading gap directly; that link is mine."
+      },
+      "mechanism_type": "constraint",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why can Anthropic not simply measure the real gain instead?",
+      "answer": "Because there is nothing clean to compare against. Models, software and team sizes all changed at once, and Anthropic says it cannot rerun the same work without agents or with older models. Its volume figure rests on Claude estimating how long each session would take a person, and it warns capabilities did not grow as fast.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "We can’t turn back time to attempt the same work without agents, with older models and software, or with smaller agent teams under the same real-world conditions."
+        },
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "Claude then estimated how long each session’s work would take a person."
+        },
+        {
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "domain": "anthropic.com",
+          "date": "2026-12-15",
+          "quote": "We shouldn’t conclude that AI capabilities improved as fast as the volume of work grew, though."
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-15",
+          "quote": "As it turns out, true productivity is hard to measure, and relying on proxies like “emails sent” and “clients contacted” ends up producing a lot of busywork."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Anthropic's controlled tests do isolate some of the gain: across 14 tests the team scaling factor ran from 0.38 to 0.91, and 100 agents hit 95% of a target about 10 times faster than 10 agents (Anthropic, TNW, OfficeChai, TechCrunch). TechCrunch's line is the writer's general view, not a report on Anthropic's method, so only Anthropic says the missing comparison outright."
+      },
+      "mechanism_type": "measurement method",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Everything Anthropic can count about its agents (43,000 running at once on one platform, over 99% of messages, over 90% of merged code, 195 times March's volume) climbs far faster than anything it can verify, and part of the gap is agents managing and checking agents. The 43,000 covers only the most-used internal platform, and every figure is Anthropic's own. The line that a leader counting agents or lines of code counts the wrong thing is the story's framing; Anthropic says only that volume almost certainly overstates productivity and offers concrete results, not a corrected number. If the busywork is a passing growing pain, code survival (75% for agents against 85% for people) should close on human levels; if volume keeps outrunning results, that gap and the share of tokens spent on checks will hold or widen.",
+    "open_question": "If the company running 43,000 agents cannot say how much of their output became results, what would you count in your own team instead?"
+  }
+}

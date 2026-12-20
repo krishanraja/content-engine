@@ -1,0 +1,419 @@
+Amazon shifts AI strategy with new open-weights Ergo model and faster Trainium3SR system – GeekWire
+
+ Toggle search box
+
+ Menu
+
+Home
+
+News
+
+Amazon
+
+Artificial Intelligence sponsored by Thoughtworks
+
+Civic
+
+Geek Life
+
+Health/Life Sciences
+
+Microsoft sponsored by MediaTek
+
+GeekWire Podcast
+
+Space
+
+Startups
+
+Positive Charge Podcast sponsored by Amazon Sustainability
+
+Sustainability sponsored by Amazon Sustainability
+
+Tech Moves presented by GeekWork Recruiting
+
+Agents of Transformation presented by Accenture
+
+GeekWork
+
+GeekWork Recruiting
+
+Job Board
+
+Events
+
+Community Calendar
+
+GeekWire Events
+
+Lists
+
+GeekWire 200
+
+GeekWire Startup List presented by ALLtech
+
+GeekWire Startup Resources
+
+GeekWire Startup Spaces
+
+Layoff Tracker
+
+M&As and IPOs
+
+Northwest Women VC & Angel Investor List
+
+Recent Fundings
+
+Seattle Engineering Outposts
+
+Venture Capital Directory
+
+Members
+
+Health Benefits
+
+Memberships
+
+Studios
+
+GeekWire Studios: Let Us Tell Your Story
+
+Geeks Give Back 2026 presented by Microsoft
+
+AWS China Marketplace Seller & Buyer Conference 2026
+
+UiPath AI Breakthrough Awards
+
+UiPath FUSION 2026 Partner Spotlight
+
+Workday Rising 2026
+
+AWS Marketplace Seller Conference 2026
+
+Unify Consulting AI Divide Series 2026
+
+UW Foster Great Careers Playbook Podcast 2026
+
+Hiring AI Agents & the Rise of Revenue Orchestration Series presented by Outreach
+
+Does Compute presented by Carnegie Mellon University
+
+F5 30th Anniversary
+
+Nebius at NVIDIA GTC 2026
+
+Remitly Reimagine
+
+Guide to re:Invent 2025
+
+About
+
+About GeekWire
+
+Advertise
+
+Contact Us
+
+Email Newsletters
+
+Reprints & Permissions
+
+Podcast
+
+LinkedIn
+
+Newsletter
+
+News Tips
+
+ Toggle search box
+
+ Search for:
+
+ Search
+
+ What happens here matters everywhere. 
+
+Podcast
+
+LinkedIn
+
+Newsletter
+
+News Tips
+
+Amazon
+
+Microsoft
+
+Startups
+
+AI
+
+Science
+
+Tech Moves
+
+Sustainability
+
+Civic
+
+Geek Life
+
+Amazon shifts AI strategy with new open-weights Ergo model and faster Trainium3SR system
+
+by Todd Bishop on Dec 1, 2026 at 9:45 amDecember 1, 2026 at 1:27 pm
+
+ Share 
+
+ Facebook
+
+ X (Twitter)
+
+ LinkedIn
+
+ Email
+
+Peter DeSantis, who runs Amazon’s AI model and chip teams, introduces Ergo at AWS re:Invent, billing it as a “frontier model,” a label Amazon no longer uses for its earlier Nova models. (GeekWire Photo / Todd Bishop)
+
+LAS VEGAS — Amazon is running a new AI playbook: give away the model and sell the speed.
+
+The company on Tuesday unveiled Ergo, a new AI model designed to power agents that write code and handle other complex, multi-step work. It’s an open-weights model, which means anyone can download it, modify it and run it on their own hardware, including in commercial products, under Amazon’s license.
+
+Amazon simultaneously announced Trainium3SR, a system that it says runs Ergo about five times faster than on its existing Trainium3 chips. The system pairs a Trainium3 chip with new chips that together hold the model in fast on-chip memory called SRAM, speeding up the step where the AI writes its answer.
+
+Ergo is the first model from a new pipeline that Amazon started 11 months ago. The company’s AI chip and model teams both report to Peter DeSantis, an Amazon senior vice president who reports to CEO Andy Jassy, after a reorganization at the end of last year.
+
+“Co-developing the model with the chips turned out to be the key to drive down cost and to drive up speed,” said Matt Wood, AWS chief AI and technology officer, in an interview with GeekWire at AWS re:Invent in advance of the news.
+
+The approach diverges from Amazon’s past strategy with its in-house Nova models, which attempted to compete head-on with the leading models from OpenAI, Anthropic, Google and others. Wood said Nova is no longer a frontier model, the industry’s term for the most capable AI, but it still has tens of thousands of users and Amazon will keep offering it.
+
+Amazon is positioning its chips as an alternative to Nvidia’s GPUs, with plans to make Trainium3 available to customers outside AWS in 2027.
+
+Why open weights: Open models have matured to the point where they’re a real alternative, Wood said, and customers like them for sovereignty and control. Companies want to own the AI they depend on, and many want to take a capable base model and keep training it on their own data.
+
+He also sees a gap for a U.S. company to fill: “Today there really isn’t a competitive, viable U.S. based open weights model, and we think that there should be,” Wood said.
+
+DeSantis made a similar case on stage Tuesday, saying customers worry about continuity of supply, security and regulation when the leading open models come from a few companies, most of them based in China. The open-weights announcement drew one of the biggest cheers of the keynote.
+
+The Commerce Department has looked at adding Chinese AI labs to its entity list, which would require U.S. companies to get a license to use their models, and the administration has considered requiring companies to disclose their use of Chinese models, CNBC reported.
+
+U.S. options do exist. OpenAI released its gpt-oss models last year, and Nvidia announced its Nemotron 4 open-weights models on Tuesday, with the first due in early 2027. Meta, which popularized the category with its Llama models, shifted toward closed models after Llama 4 got a poor reception, then returned in August with an open-weights model called Muse Glimmer. 
+
+But Chinese labs such as Moonshot AI and DeepSeek have set the pace at the high end of the category.
+
+Amazon says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks it reported, and first or second among all open-weights models. Wood took a shot at what he called “bench maxing,” in which models are tuned to ace well-known public tests and then disappoint on real work.
+
+Amazon put more emphasis on its own private tests, drawn from engineering problems across the company, including its satellite systems, Zoox robotaxis, AWS and Prime Video. The model never saw those problems during training, he said.
+
+“We do not feel the need to be at the number one on all of these public benchmarks,” Wood said.
+
+In his keynote Tuesday, DeSantis said Ergo outperformed every open-weights model Amazon tested on those internal evaluations and beat the previous generation of closed models from OpenAI and Anthropic, though it trails their newest ones. By Amazon’s measure, it completed tasks 50% faster and at 10% lower cost than Moonshot AI’s Kimi K3.1 Pro.
+
+How the chip works: An AI model writes its answer one small chunk of text at a time, and for each chunk the chip has to pull the model’s data from memory. That trip to memory, not raw computing power, is usually what slows things down.
+
+Trainium3SR splits the job. Trainium3 reads the prompt, and the new chips write the answer, holding the whole model in their built-in SRAM so they don’t wait on separate memory chips.
+
+Matt Wood, AWS chief AI and technology officer, called the new Trainium3SR system “literally beautiful hardware.” Amazon says it runs the Ergo model about five times faster than its existing Trainium3 chips. (Amazon Image)
+
+Amazon says Ergo runs at more than 400 output tokens per second on Trainium3 alone and up to 2,200 on the combined system, a version Amazon calls Ergo Turbo. Amazon’s pitch is that faster output lets AI agents finish tasks sooner, or get more done in the same time.
+
+On Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens. DeSantis said that isn’t introductory pricing.
+
+Ergo’s weights are available now on Hugging Face, with containers for running it through the popular vLLM and SGLang tools. The model is also on Amazon SageMaker for companies that want to customize and host it on AWS.
+
+The SRAM approach isn’t new. Groq and Cerebras built their businesses around it, and Nvidia now pairs its Vera Rubin GPUs with SRAM-based chips from its Groq deal last December.
+
+“What we’re delivering is the system,” Wood said. He expects the industry’s focus to shift over the next six to nine months from individual chips to combinations of specialized chips working together.
+
+Trainium3SR is available in limited preview, with more capacity coming over the next few months. Amazon plans to tune more Bedrock models to run on it over time, including models from partners. Ergo will run on other hardware, Wood said, but not at those speeds on off-the-shelf GPUs.
+
+Wood switched his own “daily driver,” the AI he uses for everyday work, to Ergo about a month ago, and has since moved to Ergo Turbo.
+
+“It’s lightning fast,” he said. “You ask it a question, and the code is there, and you don’t have to wait for it.”
+
+On stage at re:Invent, DeSantis acknowledged the long gap since Amazon’s last model. “We needed some time to retool, to be ready to move at the pace that we know is important to be a part of your model selection,” he said. He told the audience to expect “a lot more” before next year’s re:Invent.
+
+More from AWS re:Invent 2026
+
+ Sam Altman makes AWS cameo
+
+ Greenlight keeps AI agents in line
+
+ AWS rebuilds Athena around DuckDB
+
+ Eero expands into enterprise networks
+
+See all re:Invent 2026 coverage →
+
+GeekWire editor and co-founder Todd Bishop is a business and technology journalist who covers beats including Amazon, Microsoft, AI, and startups, and hosts GeekWire's weekly podcast. X: @toddbishop. Email: [email protected]. Phone: ‪(530) 230-3439; Signal: 1-206-300-0265. 
+
+ Share 
+
+ Facebook
+
+ X (Twitter)
+
+ LinkedIn
+
+ Email
+
+ Previous StoryStoke Space’s latest funding round nears $1.13B, SEC filing shows 
+
+ Next StorySam Altman makes AWS cameo as Amazon and OpenAI expand cybersecurity partnership 
+
+ Filed Under: Amazon • Tech  Tagged With: Amazon Nova • Amazon Web Services • Matt Wood • Nvidia • Peter Desantis • re:Invent • re:Invent 2026 • Trainium
+
+Latest Stories
+
+ Read All Stories
+
+GeekWire Newsletters
+
+Subscribe to GeekWire's free newsletters to catch every headline
+
+ Email address
+ Subscribe
+
+ GeekWire Daily - Top headlines daily
+
+ GeekWire Weekly - Most-read stories of the week, delivered Sunday
+
+ Breaking News Alerts - Important news as it happens
+
+ GeekWire Startups - News, analysis, insights from the Pacific Northwest startup ecosystem, delivered Friday
+
+ GeekWire Mid-week Update — Most-read stories so far this week, delivered Wednesday
+
+ GeekWire Partner Content — Special offers and sponsored content from GeekWire partners
+
+Send Us a Tip
+
+Have a scoop that you'd like GeekWire to cover? Let us know.
+
+ Send Us a Tip
+
+Related Stories
+
+Amazon AI chief Rohit Prasad leaving; Infrastructure exec Peter DeSantis to lead unified AI group
+
+Sam Altman makes AWS cameo as Amazon and OpenAI expand cybersecurity partnership
+
+Amazon unveils ‘frontier agents,’ new chips and private ‘AI factories’ in AWS re:Invent rollout
+
+AWS re:Invent preview: What’s at stake for Amazon at its big cloud confab this year
+
+ Previous StoryStoke Space’s latest funding round nears $1.13B, SEC filing shows 
+
+ Next StorySam Altman makes AWS cameo as Amazon and OpenAI expand cybersecurity partnership 
+
+Most Popular on GeekWire
+
+Job Listings on GeekWork
+
+Find more jobs on GeekWork. Employers, post a job here.
+
+A Word From Our Sponsors
+
+About
+
+About GeekWire
+
+Contact Us
+
+Partner With Us
+
+Become a GeekWire Member
+
+Send Us a Tip
+
+Join Our Startup List
+
+Reprints and Permissions
+
+Follow
+
+Facebook
+
+X
+
+LinkedIn
+
+Instagram
+
+RSS Feed
+
+Podcast
+
+YouTube
+
+Bluesky
+
+GeekWire Newsletters
+
+Catch every headline in your inbox
+
+ Email address
+ Subscribe
+
+ GeekWire Daily - Top headlines daily
+
+ GeekWire Weekly - Most-read stories of the week, delivered Sunday
+
+ Breaking News Alerts - Important news as it happens
+
+ GeekWire Startups - News, analysis, insights from the Pacific Northwest startup ecosystem, delivered Friday
+
+ GeekWire Mid-week Update — Most-read stories so far this week, delivered Wednesday
+
+ GeekWire Partner Content — Special offers and sponsored content from GeekWire partners
+
+Read GeekWire
+
+Apple News
+
+Google News
+
+Legal
+
+Privacy Policy
+
+Terms of Use
+
+Sponsored Content Policy
+
+ Return to Top of Page
+
+© 2011-2026 GeekWire, LLC
+
+ Do Not Sell or Share My Personal information
+
+ Limit the Use Of My Sensitive Personal Information
+
+ Consent Preferences
+
+ No thanks 
+
+ Don't miss a headline! 
+
+Sign up for GeekWire's newsletters today.
+
+ Email address
+
+ Subscribe 
+
+ GeekWire Daily 
+
+ GeekWire Weekly 
+
+ Breaking News 
+
+ GeekWire Startups 
+
+ Mid-week Update 
+
+ Partner Content 
+
+Thanks for subscribing!
+
+Check your inbox to confirm your subscription.

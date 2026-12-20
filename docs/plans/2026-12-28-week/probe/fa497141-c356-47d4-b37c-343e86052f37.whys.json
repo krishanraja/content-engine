@@ -1,0 +1,128 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why is Anthropic, a tenant, paying part of the interest on its landlord's $5.25 billion data centre bond?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does Anthropic, the tenant, pay part of the interest on its landlord's bond?",
+   "answer": "Investors would only buy the notes at a 10.25% coupon, sold below face value for a yield near 10.9%. TeraWulf's project model assumed it would pay 8.5625%. A letter agreement makes Anthropic, the tenant, carry the 1.6875-point gap, roughly $89 million a year on the full $5.25 billion.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "under which the Company and Anthropic will share the interest cost of the notes, with the Company bearing 8.5625% and Anthropic bearing 1.6875% of the 10.250% per annum total interest cost"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-14",
+     "quote": "using an assumed 8.5625% interest rate payable by TeraWulf on a semi-annual basis"
+    },
+    {
+     "url": "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/",
+     "domain": "investinglive.com",
+     "date": "2026-12-17",
+     "quote": "They carry an interest rate of 10.25% and were sold slightly below face value, which lifts the return to investors to about 10.9%."
+    },
+    {
+     "url": "https://newsghana.com.gh/ai-debt-now-demands-more-than-a-big-name-tenant/",
+     "domain": "newsghana.com.gh",
+     "date": "2026-12-17",
+     "quote": "The artificial intelligence (AI) company’s share comes to about US$89 million a year."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The filings give only the split at 10.25%, not the formula behind it. Early reports described it differently: Crypto Briefing said \"Anthropic will cover any yield above an effective cap of approximately 8.6%\", while ZeroHedge cited a Cantor description of \"TeraWulf paying 8% plus a quarter of anything above that\". Which rule the letter agreement actually holds is not in any page read."
+   },
+   "mechanism_type": "contract",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did investors demand about 10.25% instead of the 8.5625% TeraWulf modelled?",
+   "answer": "Before rent starts, bondholders carry construction and delay risk; Google's backstop only switches on when the last data hall is running; and the one tenant, Anthropic, has no investment-grade rating. On top of that, yields on AI data centre debt were rising across the market.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-14",
+     "quote": "The Google Backstop is not effective until the commencement date for the last data hall under the applicable lease and would not be effective in the event of a lease termination for late delivery."
+    },
+    {
+     "url": "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/",
+     "domain": "investinglive.com",
+     "date": "2026-12-17",
+     "quote": "The tenant is a risk too. Anthropic does not yet have the investment-grade ratings that would release Google from its support."
+    },
+    {
+     "url": "https://www.zerohedge.com/markets/tenant-pays-coupon-anthropic-agrees-subsidize-landlords-525-billion-junk-bond-data-center",
+     "domain": "zerohedge.com",
+     "date": "2026-12-15",
+     "quote": "The market, in other words, wanted three to four points more for the same landlord and the same guarantor once the tenant was an AI lab."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Part of the premium may be the market, not this deal. ZeroHedge: \"Of the 20 junk data center project bonds we follow, 11 now yield more than 10%, and every single one is wider than it was at the end of September.\" InvestingLive notes Applied Digital bonds sold at 7% were \"recently yielding about 9.7%\". No source splits the 10.25% between project risk and market-wide repricing."
+   },
+   "mechanism_type": "the money",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did Anthropic take on the gap instead of TeraWulf absorbing it?",
+   "answer": "The sources point to the deal being built around a fixed cost of debt. The lease rent was sized to the planned borrowing, and TeraWulf's projections assume it pays 8.5625%. Anthropic paying the rest keeps those projections intact and lets it get the capacity without borrowing itself. Neither company says this is why.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-14",
+     "quote": "The initial base rent under the Anthropic Leases was calculated based on the anticipated aggregate principal amount of the initial debt financing for the applicable Project"
+    },
+    {
+     "url": "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/",
+     "domain": "investinglive.com",
+     "date": "2026-12-17",
+     "quote": "For Anthropic, the payments are a cost of securing computing power without building the site itself."
+    },
+    {
+     "url": "https://cryptobriefing.com/anthropic-subsidize-terawulf-junk-bond/",
+     "domain": "cryptobriefing.com",
+     "date": "2026-12-15",
+     "quote": "For Anthropic, paying part of the interest secures capacity without putting the debt on its own books."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "TeraWulf's own slide puts 2029 cash flow available for debt service at $613 million against $422 million of modelled interest, so on its figures the extra $89 million could have been absorbed; the split was a choice, not a necessity shown in any filing. No statement from Anthropic was among the sources."
+   },
+   "mechanism_type": "the contract",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why pay through the coupon instead of a higher rent, or by building the site itself?",
+   "answer": "Nothing read answers this. ZeroHedge argues the coupon share works like a rent rise by another route, but no filing or company statement explains why the coupon route was chosen, or whether it lasts the life of the notes.",
+   "evidence": [
+    {
+     "url": "https://www.zerohedge.com/markets/tenant-pays-coupon-anthropic-agrees-subsidize-landlords-525-billion-junk-bond-data-center",
+     "domain": "zerohedge.com",
+     "date": "2026-12-15",
+     "quote": "at a 10% coupon a tenant has to pay 2.7 percentage points more in rent yield to keep the same debt coverage. Anthropic is now doing more or less that, only through the coupon instead of the rent."
+    }
+   ],
+   "strength": "open",
+   "counter": {
+    "text": "none found; searched the two TeraWulf 8-Ks of 14 and 16 December 2026, their exhibits (press releases, risk factors, investor slides) and the five news pages."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The filings show a deal engineered to a cost: TeraWulf modelled 8.5625% interest, investors wanted 10.25%, and the tenant was made to carry the difference, about $89 million a year, near 12% of the $731 million rent TeraWulf projects for 2029. Two futures follow from different assumptions. If the premium is about an unrated single tenant, deals with investment-grade tenants will clear without such top-ups. If it is market-wide, more AI tenants will be asked to share coupons. The separating signal is whether the next AI-tenant project bond filings on SEC EDGAR carry an interest-sharing letter agreement, and how the Raylan notes trade after closing on 28 December. Those are assumptions, not facts in the sources.",
+  "open_question": "If AI tenants start paying their landlords' interest, is the true cost of their computing power still the rent figure in the lease?"
+ }
+}

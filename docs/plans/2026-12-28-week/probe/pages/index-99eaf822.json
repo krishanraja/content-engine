@@ -1,0 +1,7 @@
+{
+  "https://www.aboutamazon.com/news/aws/amazon-ergo": {"file": "ergo-aboutamazon.txt"},
+  "https://www.deeplearning.ai/the-batch/ergo-turbocharges-u-s-open-models/": {"unreadable": "HTTP 403, access refused"},
+  "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding": {"file": "ergo-decrypt.txt"},
+  "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/": {"unreadable": "HTTP 520, server error, twice"},
+  "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet": {"file": "ergo-hackernoon.txt"}
+}

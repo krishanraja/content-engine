@@ -1,0 +1,476 @@
+Discover Anything
+
+SignupWrite
+
+ 862 reads
+
+Amazon Ergo: Inside the 1.1-Trillion-Parameter Open Model and Amazon's Foundation Model Bet
+
+by
+Large Models (dot tech)
+
+byLarge Models (dot tech)|@largemodels
+The Large-ness of Large Language Models (LLMs) ushered in a technological revolution. We dissect the research. 
+
+Subscribe
+
+December 2nd, 2026
+
+TLDR 
+
+Translations 
+
+EN
+
+KO
+
+ES
+
+VI
+
+FR
+
+JA
+
+CA
+
+AY
+
+EU
+
+MG
+
+UK
+
+ENKOESVIFRJACAAYEUMGUK
+
+Your browser does not support the audio element.
+
+Speed1x
+
+Voice
+Dr. One Ms. Hacker 
+
+byLarge Models (dot tech)@largemodels
+
+byLarge Models (dot tech)|@largemodels
+The Large-ness of Large Language Models (LLMs) ushered in a technological revolution. We dissect the research. 
+
+Subscribe
+
+Story's Credibility
+
+byLarge Models (dot tech)|@largemodels
+The Large-ness of Large Language Models (LLMs) ushered in a technological revolution. We dissect the research. 
+
+Subscribe
+
+Story's Credibility
+
+Amazon just gave away a 1.1-trillion-parameter model. On December 1, 2026, at re:Invent, Amazon released Ergo, its first in-house open-weights model: a mixture-of-experts system with 55 billion active parameters per token, a 1M-token context window, and a free license that allows commercial use, fine-tuning and redistribution. Jeff Bezos announced it himself in a four-part X thread, and the thread's real punchline wasn't the model. It was the chips.
+
+Ergo costs $1 per million input tokens and $3 per million output tokens on Bedrock, runs at 400+ output tokens per second on Trainium3, and hits 2,200 tokens per second in a "Turbo" mode on Amazon's new Trainium3SR decoding chip. It is not the smartest model on the market. It is Amazon doing what Amazon does: commoditizing the layer above its own infrastructure so customers spend more on the layer below.
+
+How Amazon Trained Ergo: GPUs First, Trainium Second
+
+Ergo was pretrained on GPU clusters, not Amazon's own chips. Amazon's launch thread says the model was pretrained on large GPU clusters on AWS and post-trained on a mix of accelerators that included Trainium. The New Stack put it more bluntly: Ergo was only partly post-trained on Trainium.
+
+The team behind it is Amazon Frontier Model Research (FMR), which sits inside the AGI, chips and quantum group run by SVP Peter DeSantis, per Mad Robot. The New Stack credits Pieter Abbeel's team and frames Ergo as a "frontier model reset" after Amazon closed its AGI Lab. Amazon says FMR built the training infrastructure from scratch in 11 months; AWS chips VP Ron Diamant told TechCrunch the model itself has been in development for about half a year.
+
+The organizational trick matters more than the hardware. Diamant said DeSantis forced the chip teams and model teams to work in each other's offices once a week, and they discovered that model shapes were not ideal for the hardware. Ergo is the first model designed around that finding.
+
+What Amazon disclosed about the training run:
+
+Architecture: a mixture-of-experts transformer with 256 routed experts per layer, 8 active per token, plus 1 shared expert, shipped natively in MXFP4 precision (626 GB download; MXFP8 and BF16 versions run 1.17 TB and 2.22 TB).
+
+Stability: 96% pretraining goodput and zero loss spikes from start to finish on a fault-tolerant, bitwise-deterministic training system.
+
+Efficiency: Amazon claims Ergo's base model is 19.6x more compute-efficient than Kimi K2 Base on code and 5.9x on documents, and posts lower held-out code loss than post-trained Kimi K3.1 Pro and Kimi K3 (0.1559 vs 0.1564).
+
+Data and cutoff: the Hugging Face card lists a June 2026 knowledge cutoff and links an EU AI Act public summary of training content; Bedrock's docs reportedly say May 2026.
+
+Limits: text only (no images), fixed reasoning effort that always thinks, and a deliberate tilt toward coding over general knowledge.
+
+How Ergo Benchmarks: Best US Open Model, Second to Kimi
+
+Ergo is the best American open-weights model and roughly tied for first among all open models, but China's Kimi K3.1 Pro still wins most head-to-heads. Amazon says Ergo ranks first among US open models on all seven coding benchmarks it reported, and first or second overall. The New Stack counted that Kimi K3.1 Pro beats Ergo on 8 of the 12 benchmarks AWS published. That matches Bezos's own hedge: "#1 or #2."
+
+Here is Amazon's own scorecard from the Ergo model card (higher is better):
+
+Benchmark
+
+Ergo
+
+Kimi K3.1 Pro
+
+GLM 5.3
+
+Mistral Large 4
+
+FMR-Bench AI SWE (Amazon internal)
+
+65.4
+
+58.6
+
+44.3
+
+39.4
+
+FMR-Bench Ultra Long Horizon (internal)
+
+20.5
+
+13.1
+
+9.7
+
+7.5
+
+DeepSWE pass@1
+
+74.2
+
+77.9
+
+69.5
+
+59.1
+
+FrontierSWE v2
+
+31.5
+
+29.3
+
+30.2
+
+15.8
+
+Terminal-Bench 4.0 pass@1
+
+46.2
+
+63.3
+
+36.9
+
+30.1
+
+ProgramBench
+
+23.5
+
+24.1
+
+14.8
+
+12.7
+
+AutomationBench-AA
+
+70.0
+
+73.3
+
+62.2
+
+57.8
+
+GDPval-AA 1.0
+
+86.2
+
+89.0
+
+87.4
+
+86.7
+
+Read the table carefully. Ergo's clean wins come mostly on Amazon's own internal FMR-Bench tests plus the public FrontierSWE v2. On independent public tests like Terminal-Bench 4.0, Kimi leads by 17 points.
+
+Against closed models, the pitch shifts from intelligence to cost. The model card admits Ergo's first-attempt accuracy trails the strongest closed models. BigGo Finance notes it sits below the best closed systems from Anthropic and OpenAI. But Amazon claims Ergo finishes software tasks at a tenth of the cost of Claude Opus 5.5, averaging 14.3 minutes and $1.41 per AI SWE task. The New Stack reports that in AWS's own benchmarks Ergo sometimes beats Opus 5.5 and GPT-6 Astra.
+
+Speed is the other benchmark Amazon cares about: 400+ output tokens per second on Bedrock, which Amazon calls more than twice as fast as comparable models, and 2,200 tokens per second in Turbo mode, which is in limited preview with pricing TBD.
+
+What Bezos and Amazon's Executives Said About Ergo
+
+Bezos spent one of four posts on the model, one on speed, and one on chips. Read in order, his thread tells you what Amazon actually thinks it's selling.
+
+On the model (1 of 4): "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock."
+
+On performance (2 of 4): "High-performing US open-weights model. Compared to all open models, it's #1 or #2 on benchmarks. Running on Trainium3 alongside the new Trainium3SR SRAM-based decoding chip, Ergo delivers 2,200 output tokens per second."
+
+On chips (3 of 4): "Trainium4 on track for 10x the compute, 5x the memory bandwidth, and 2x the memory capacity of Trainium3. People are a little sleeping on our silicon business. Think they'll be surprised."
+
+The first post drew 2.5M views and 43K likes within two hours of posting. The chip post got 5.1K likes. The market cared about the model; Bezos cared about the silicon.
+
+Amazon's executives filled in the rest:
+
+Peter DeSantis, SVP of Amazon's AGI, chips and quantum group: "We think this is the most capable open-weight model on day one," he told WIRED before re:Invent.
+
+DeSantis on the China gap: "Customers are worried about continuity of supply, security and new regulations," he told Seoul Economic Daily, adding that the open models enterprises want mostly come from China.
+
+DeSantis on Amazon's own testing: "In our own evaluations, Ergo outperformed every open-weight model we compared it with," he said, after validating it on work data from retail to chip design.
+
+DeSantis, earlier this year: Amazon's models "haven't been at the very frontier" for the most demanding workloads, he admitted to CNBC.
+
+Matt Garman, AWS CEO: He knows many customers have been waiting for a strong US-developed open-weight model.
+
+Matt Wood, AWS chief AI and technology officer: "We have high ambition for Ergo itself and future models," he told Axios, calling Ergo the first model off a new production line.
+
+Wood on the market gap: "There is a gap we think in providing an open weights model which is capable," he said, from a trusted US provider.
+
+Ron Diamant, AWS chips VP, on speed: Turbo mode's 2,200 tokens per second is "an insane speed".
+
+Diamant on co-design: "We discovered that model shapes are not ideal for the hardware," he told TechCrunch, explaining why chip and model teams now share offices weekly.
+
+Diamant on customers: Buyers "want to make sure that their prompts are private", and they want to control costs.
+
+Amazon Frontier Model Research, launch post: Ergo is meant to be "one of the fastest and lowest-cost models available today".
+
+FMR on agentic work: Ergo "explores the problem, verifies its work, and stops once the task is complete".
+
+Amazon's launch thread on training: "We built the infrastructure behind Ergo from scratch in 11 months," Amazon posted on X.
+
+13 Voices From Around the Web on Ergo
+
+The first-day consensus: Ergo is good enough, cheap, and fast, and the real product is AWS compute. The Hacker News thread on the launch hit 109 points and 79 comments in its first hour. Here's who said what.
+
+Julie Bort, TechCrunch: "This is good marketing for the cloud providers that want to sell their own AI services," she wrote, though enterprises really can't yet monitor what model makers do with their data.
+
+The New Stack: "Kimi K3.1 Pro still beats it on 8 of the 12 benchmarks AWS reports," the outlet noted.
+
+bryanlarsen (HN): "Commoditize your complements."
+
+cmiles8 (HN): "AWS can afford to basically give this away for free. The big model labs can't."
+
+hodder (HN): "Open weight models drive up Bedrock margins."
+
+dmitrygr (HN): "Seems like this is a simple (and effective) 'rent hardware from us' play."
+
+RussianCow (HN): "This is part of Amazon's normal playbook. See Aurora, ElastiCache, etc."
+
+jauntywundrkind (HN): "Leave it to Amazon to invent a new definition of open."
+
+ckrapu (HN): "I think that this is a defensive clause from Amazon's point of view."
+
+seizethecheese (HN): "I found that tps is almost as important as coding index."
+
+flowerlad (HN): "Using models hosted on Bedrock isn't an additional level of reassurance anymore!"
+
+bashtoni (HN): "It doesn't need to be the best, just good enough."
+
+somuchdata (HN): "If they figure out how to stay at the model frontier they could be a formidable contender."
+
+One more note from VentureBeat: "Amazon Ergo is not an open-source model." The training pipeline and datasets stay proprietary.
+
+Why Amazon Built Ergo, What It Spends, and Why Now
+
+Amazon gave Ergo away to sell more of the $220 billion of infrastructure it is building this year. The model is the loss leader; Trainium, Bedrock and AWS capacity are the product.
+
+Why: Four Reasons Amazon Wants Its Own Open Model
+
+Sell the chips. Amazon's custom chip business (Graviton, Trainium, Nitro) passed a $20 billion annual run rate growing triple digits, and Jassy says Trainium at scale should save tens of billions in capex a year and add several hundred basis points to operating margin. A great model that runs best on Trainium is the best Trainium sales demo there is.
+
+Fill the American open-model gap. DeSantis told Seoul Economic Daily that the open models enterprises want mostly come from China, and customers worry about supply continuity, security and new regulations. Ergo also lands as US regulators weigh restricting Chinese models.
+
+Own the privacy pitch. Amazon frames Ergo as protection for enterprise "context exhaust," the prompts and data customers send to proprietary labs, echoing a warning Microsoft's Satya Nadella issued last summer. On Bedrock, Ergo runs with zero data retention and zero operator access.
+
+Hedge its own partners. Bedrock serves Anthropic's Claude to more than 100,000 AWS customers, and Amazon booked $53.4 billion in non-operating income in one quarter, mostly from its Anthropic stake. Ergo gives Amazon a cheaper in-house option for the workloads where cost per task beats raw intelligence.
+
+How Much: The $220 Billion Context
+
+Amazon hasn't disclosed what Ergo cost to train. It has disclosed everything around it:
+
+Metric
+
+Figure
+
+Source
+
+2026 capex guidance
+
+~$220B (raised from $200B for memory costs)
+
+Fortune
+
+AWS Q3 2026 revenue
+
+$46B, up 39%, fastest in nearly five years
+
+GeekWire
+
+AWS Q3 2026 operating income
+
+$17.8B (vs $11.4B a year earlier)
+
+Amazon IR
+
+Q2 2026 free cash flow
+
+-$7.6B (vs +$18.2B a year earlier)
+
+Fortune
+
+AWS AI revenue run rate (Q1 2026)
+
+$15B+
+
+CNBC
+
+OpenAI compute commitment
+
+$100B+
+
+Quartz
+
+Jassy said even $220 billion won't buy enough capacity to meet 2026 demand, and expects AWS to grow north of 40% in both 2027 and 2028. Ergo is a small line item that justifies a very large one.
+
+Jassy has been defending that spend all year. "We're not investing approximately $200 billion in capex in 2026 on a hunch," he wrote in his April shareholder letter. "This isn't some sort of quixotic, top-line grab," he told CNBC in February. His case for cheap models predates Ergo: customers are "really thirsty for better price performance", and AWS "can be a trillion-dollar revenue business within five to 10 years". Analyst Dan Ives of Yorkville Ives summed up the bull view in four words: "Spending is the price of leading."
+
+Why Now: Nova Failed, So Amazon Reset
+
+Ergo exists because Amazon's previous model strategy didn't work. Amazon's AGI chief Rohit Prasad left at the end of 2025, AGI Lab head David Luan left in February, and in July 2026 Amazon shut the 18-month-old AGI Lab and wound down most of its Nova models to bet on one frontier model due at re:Invent. DeSantis admitted Amazon's models "haven't been at the very frontier" for the most demanding workloads.
+
+That bet is Ergo. Three things made December the moment: Trainium3 supply that Jassy expected to be nearly all committed by mid-2026, a Chinese-dominated open-weights market with political risk attached, and a price war over cheaper enterprise AI that Amazon is built to win.
+
+What Ergo Means for Other Foundation Model Companies
+
+Ergo doesn't threaten the frontier; it threatens the margin just below it. When a $3-trillion company with its own chips gives away a near-frontier model, everyone who sells model access has to explain why their tokens cost more. As HackerNoon contributor Maira Ata argued in October, open weights don't make intelligence free, they make it portable, shifting the advantage from training to inference and operations. Ergo is that thesis with a trillion parameters behind it.
+
+Who
+
+Exposure to Ergo
+
+Why
+
+Chinese open labs (Moonshot/Kimi, Z.ai/GLM, DeepSeek)
+
+High
+
+Ergo is pitched squarely as a US answer to Kimi K3.1 Pro, with policy risk working against them. They still win on price: GLM 5.3 lists at $0.069 in / $1.32 out per million tokens.
+
+Other US/EU open models (Mistral, Meta Muse, Nvidia Nemotron)
+
+High
+
+Ergo beats Mistral Large 4, Muse Spark Open and Nemotron 3 Ultra on every row of Amazon's scorecard.
+
+Closed labs (Anthropic, OpenAI)
+
+Medium
+
+They keep the intelligence lead, but Amazon claims Ergo finishes coding tasks at a tenth of Claude Opus 5.5's cost. Amazon's own engineers use Claude for some work and Ergo when cost per task matters most.
+
+Inference hosts (Together, Baseten, Fireworks)
+
+Medium
+
+The license requires a separate Amazon deal above $20M in model-as-a-service revenue, capping how big a third-party Ergo business can get.
+
+Fast-inference chip startups (Cerebras, Etched)
+
+Medium
+
+Turbo mode's 2,200 tokens per second makes Amazon a real competitor to Cerebras and Etched if pricing is reasonable, per one HN commenter.
+
+Cloud rivals (Microsoft, Google)
+
+Low
+
+Microsoft is also building its own models on its own hardware; Ergo raises the bar for the cloud-native model.
+
+The awkward part is Amazon's partners. Amazon holds an Anthropic stake worth tens of billions in gains and a $100B+ compute deal with OpenAI, and now it competes with both on the shelf it owns. One HN user who routed Claude through Bedrock for privacy noted that Bedrock is no longer neutral ground. The model labs' strongest defense is the one Ergo's own card concedes: on first-attempt accuracy, the strongest closed models still win.
+
+The market was already moving this way. Chinese open-weight models took 41% of Hugging Face downloads this spring, surpassing US models. Ergo is Amazon deciding that if open weights are going to be the volume layer, the volume should run on AWS.
+
+The AWS Parallel: Ergo Is S3 for Intelligence, but Amazon Is Late This Time
+
+Ergo rhymes with 2006 in strategy and differs in position. In 2006 Amazon turned its internal infrastructure into a cheap public utility and nobody else was ready. In 2026 it is turning an internal model into a cheap public utility, but it's arriving second to China's open labs and well behind the closed frontier.
+
+Amazon itself is leaning on the comparison. Jassy's 2026 shareholder letter argued the AI capex cycle mirrors the AWS path, where concentrated spending eventually became durable cash generation. And an early S3 customer quoted in Amazon's own retrospective said AWS is now bringing the same de-risking to intelligence that it brought to infrastructure.
+
+AWS, 2006
+
+Ergo, 2026
+
+Origin
+
+Internal infrastructure Amazon built for its own retail scale, launched publicly with S3 on March 14, 2006
+
+A model Amazon engineers already use internally when cost per task matters
+
+Pricing play
+
+Deliberately low-margin at first, profitable at scale
+
+Weights free; $1/$3 per million tokens on Bedrock
+
+What it really sells
+
+Compute and storage by the hour
+
+Trainium time, Bedrock usage, and fine-tuning
+
+Competition at launch
+
+None; it took several years before a competitor responded, with Google in 2008 and Azure in 2010
+
+Crowded; Kimi K3.1 Pro beats Ergo on 8 of 12 benchmarks
+
+Wall Street reaction
+
+Skeptical; Bezos later framed a doubting 2006 BusinessWeek cover
+
+Skeptical of capex; shares fell as much as 9% after Q3 results
+
+Lock-in mechanism
+
+Proprietary APIs and data gravity
+
+Open weights, but optimized for Amazon's hardware plus a $20M license threshold
+
+The closest rhyme isn't S3 itself. It's Amazon's later habit, which one HN commenter flagged, of shipping open-compatible services like Aurora and ElastiCache that run best on AWS. Ergo's weights are portable. Its 2,200-token Turbo mode is not: it needs Trainium3SR, which only Amazon has.
+
+The biggest difference is that AWS won by being first. Ergo has to win by being cheapest and fastest, which is a game Amazon has historically played better than anyone.
+
+The Takeaway: Watch the Chips, Not the Model
+
+Bezos told you where to look. The model got post 1 of his thread; the punchline came in post 3: "People are a little sleeping on our silicon business." Ergo is good, cheap and fast, but its job is to make Trainium3, Trainium3SR and next year's Trainium4 (which Bezos says is on track for 10x Trainium3's compute) the default place to run open AI.
+
+Three numbers will tell you if it works: Ergo's real-world speed outside launch day (HN users already measured 258 tokens per second on OpenRouter versus Amazon's 400), Turbo mode's still-unannounced price, and whether AWS's custom-chip run rate keeps growing triple digits. If those hold, Ergo will look less like Amazon's answer to Kimi and more like its answer to Nvidia.
+
+← Previous
+The Prompt Patterns That Decide If an AI Is “Correct” or “Wrong”
+
+About Author
+
+byLarge Models (dot tech)|@largemodels
+
+The Large-ness of Large Language Models (LLMs) ushered in a technological revolution. We dissect the research. 
+
+Subscribe
+
+Read my storiesLearn More
+
+TOPICS
+
+AI and ML
+#amazon#aws#ai-chips#amazon-ergo#amazon-foundational-model#trillion-parameter-open-model#amazon-open-model#hackernoon-top-story
+
+Light-Mode
+
+Classic
+
+Newspaper
+
+Proof of Usefulness
+
+Dark-Mode
+
+Neon Noir
+
+Minty
+
+Startups of the Year

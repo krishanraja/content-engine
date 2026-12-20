@@ -1,0 +1,78 @@
+Google Gemini 4 Price Increase: User Impact and Cache Trade-offs
+ Add reaction
+ Like
+ Unicorn
+ Exploding Head
+ Raised Hands
+ Fire
+ Jump to Comments
+ Save
+ Boost
+ Copy link
+Copied to Clipboard
+ Share to X
+ Share to LinkedIn
+ Share to Facebook
+ Share to Mastodon
+ Share Post via...
+ Report Abuse
+Google has raised API prices for its Gemini 4 model by 25%, a change flagged in a recent Hacker News discussion where users analyzed the practical cost impact. The adjustment is tied to a new default caching behavior.
+The change introduces a guaranteed 5-minute Time-To-Live (TTL) for cached responses by default, with an option to opt out. According to the discussion, this is not a simple price hike but a shift in how usage is billed, making the net effect on a user's bill dependent on their specific cache hit rate.
+ How the New Cache Pricing Works
+Previously, requests were presumably billed without a formal, guaranteed cache layer. The new policy automatically applies caching with a 5-minute TTL, increasing the base input token price. Users can opt out of this caching, but this removes the cache benefit entirely for their requests.
+One Hacker News commenter conducted a personal audit: "I took all my own usage event logs and re-calculated what it would cost with the new cache pricing. For me it rose by 9%." They noted that opting out was far more costly for their workflow, stating "no cache at all for agents was a 400% increase."
+Bottom line: The actual cost impact varies wildly by use case, from a single-digit percentage rise to a quadrupling of costs if caching is disabled.
+ Developer Sentiment and Practical Alternatives
+The Hacker News thread, with 38 points and 8 comments, revealed clear frustration and strategic planning. Criticism focused on the framing of the change. One user argued, "This should have been a rebate on cache=off requests, instead they increase the price of the existing product."
+The discussion also highlighted a move towards alternative models. One developer commented, "I'm still happy with flash preview 3 through flash 3.8. no reason to upgrade until they stop hosting and then it's time to find an open model." This points to a willingness to switch to older, more stable API versions or eventually seek open-source equivalents to avoid pricing volatility.
+ "Analyzing Your Own Cost Impact"
+To assess the change for your own projects:
+ Export your usage logs from Google AI Studio.
+ Segment requests by model (Gemini 4) and analyze the distribution of unique vs. repeated prompts.
+ Model the new cost with the 25% higher input token price, estimating a cache hit rate based on your prompt repetition.
+ Compare this to a scenario with caching opted-out (full 400% increase for some agent-based workflows, as noted).
+This data-driven approach is the only way to know if your bill will see a 9% or a far larger increase.
+ Who Should Re-evaluate Their Stack?
+This pricing shift makes Gemini 4 less attractive for specific user profiles.
+ Heavy users of programmatic/agentic workflows where prompts are highly unique and cache hits are low may see costs climb significantly for marginal benefit.
+ Projects with tight marginal cost constraints now have a clear incentive to benchmark against alternatives like OpenAI's GPT-4, Anthropic's Claude, or capable open-source models.
+ Users satisfied with older models like Gemini Flash 3.8 have a strong reason to delay upgrades, as one commenter explicitly stated.
+For users with high prompt redundancy, the guaranteed cache could stabilize performance and potentially offset the per-token increase, making the change more neutral.
+The move underscores the instability of building long-term products on closed, commercial APIs where pricing is a variable. While not a "weekly or daily event" as one hyperbolic comment suggested, it reinforces the need for a multi-model strategy to mitigate vendor-specific risk.
+API pricing is becoming a key feature in model selection, not just an afterthought.
+Source: aistudio.google.com
+Get the daily AI digest
+One email each morning — what shipped in AI, and the prompts we tested. No filler.
+ Your email address
+ Get the digest
+ Submit
+ Preview
+ Dismiss
+Read next
+Sutra-OS: A Self-Hosted Ontology Platform for AI Developers
+ Dalia Bernard - Nov 17
+Google AI Ultra Subscription: Price, Limits, and Alternatives
+ Joaquin Korhonen - Nov 16
+Single Router Failure in Arkansas: A Critical Infrastructure Case Study
+ Arjun Zhao - Nov 15
+Luciole Mono vs. JetBrains Mono: A Terminal Font Face-Off
+ Tara Abbott - Nov 29
+ Dalia Delgado
+ Follow
+ Used to wrangle on-prem data centers. Now Dalia designs AI-first cloud architectures and writes about the tradeoffs people keep rediscovering. Recovering perfectionist.
+ Location
+ Dubai, UAE
+ Joined
+ Apr 1, 2026
+ OpenAI: 722 AI-Generated Math Manuscripts
+ #ai
+ #llm
+ #news
+ #ethics
+ Can Claude Mythos 5 Help More Defenders Fight Threats?
+ #ai
+ #llm
+ #cybersecurity
+ #news
+ Log in
+ Create account

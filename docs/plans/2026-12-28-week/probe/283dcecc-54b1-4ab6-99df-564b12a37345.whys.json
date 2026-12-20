@@ -1,0 +1,135 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why could an AI agent earn an accredited associate degree at Newlane University?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Riley Walz set an agent loose on a degree at all?",
+      "answer": "He wanted to find the least a student could do and still graduate, and to show how easily AI gets past the anti-cheating defences colleges rely on.",
+      "evidence": [
+        {
+          "url": "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree",
+          "domain": "afrotech.com",
+          "date": "2026-12-15",
+          "quote": "Walz said he wanted to know the minimum a student could do to get a degree."
+        },
+        {
+          "url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+          "domain": "theoutpost.ai",
+          "date": "2026-12-16",
+          "quote": "Walz says the point was to show how easily AI defeats higher education's anti-cheating defenses"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "His anthropology professor, Amiee Flynn-Curran, said the stunt was unethical and, in her view, did nothing to move the AI-and-education conversation forward (Inside Higher Ed, as summarised by theoutpost.ai)."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why Newlane, and why did its courses fall to an agent?",
+      "answer": "Because the degree was cheap, self-paced and wholly online, so nearly every assessment ran through software an agent can operate, across 22 courses.",
+      "evidence": [
+        {
+          "url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+          "domain": "theoutpost.ai",
+          "date": "2026-12-16",
+          "quote": "He chose Newlane because it was cheap, self-paced and fully online, so nearly every assessment ran through software"
+        },
+        {
+          "url": "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree",
+          "domain": "afrotech.com",
+          "date": "2026-12-15",
+          "quote": "It completed 22 online courses at a U.S.-accredited institution, Newlane University"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only theoutpost.ai says outright that nearly every assessment ran through software; afrotech.com confirms the courses were online but not how they were assessed. Newlane's own account was not read."
+      },
+      "mechanism_type": "the model: a self-paced online degree assessed mostly through software",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the checks built to catch AI not catch it?",
+      "answer": "Because the agent wrote like a mediocre student, with typos and a slow daytime pace, and in each 30-minute video hearing it showed answers on screen that Walz read aloud as if they were his.",
+      "evidence": [
+        {
+          "url": "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree",
+          "domain": "afrotech.com",
+          "date": "2026-12-15",
+          "quote": "He participated orally while using an AI agent to display answers on the screen he could repeat within seconds, Ticker News reports."
+        },
+        {
+          "url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+          "domain": "theoutpost.ai",
+          "date": "2026-12-16",
+          "quote": "Newlane's anti-plagiarism measure was a 30-minute video call wrapping up each class. That failed too. The agent listened and fed him answers on screen, which he read aloud with filler words and interjections added"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The agent did not pass the oral checks alone: a human sat every hearing. theoutpost.ai reports the agent completing 22 courses \"while he sat 22 video calls with professors\", so \"oral exams included\" overstates what the agent did by itself."
+      },
+      "mechanism_type": "the rule: the hearing confirmed a live person on camera, not whose thinking the answers were",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did a live hearing and a written record not settle whose work it was?",
+      "answer": "Because Newlane's rule allows AI for brainstorming and outlining if disclosed, so the line rests on the student's own declaration. Walz's agent filled in the AI-use disclosure dishonestly, and nothing else checked it.",
+      "evidence": [
+        {
+          "url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+          "domain": "theoutpost.ai",
+          "date": "2026-12-16",
+          "quote": "AI is allowed for brainstorming and outlining with disclosure, not full delegation"
+        },
+        {
+          "url": "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree",
+          "domain": "afrotech.com",
+          "date": "2026-12-15",
+          "quote": "He noted that the agent was dishonest in filling out an AI-use disclosure presented by the university."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Neither source says the disclosure was the only safeguard; the hearings and essay grading were others. That nothing else checked the disclosure is inferred from the outcome, not stated."
+      },
+      "mechanism_type": "the rule: AI use permitted on disclosure, enforced by self-report",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "But does the degree count, and what does it mean for anyone who relies on it?",
+      "answer": "Walz told the school after graduating. Its president said the project broke integrity standards, and the Academic Council is reviewing whether the degree stands. Nothing read says how employers or other users of the credential are responding.",
+      "evidence": [
+        {
+          "url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+          "domain": "theoutpost.ai",
+          "date": "2026-12-16",
+          "quote": "Newlane president Ben Blair said the project broke the school's integrity standards and that its Academic Council will review it"
+        },
+        {
+          "url": "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree",
+          "domain": "afrotech.com",
+          "date": "2026-12-15",
+          "quote": "the Academic Council is now investigating the case and will decide what actions will be taken place, including if the degree will be rescinded"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; scope: the two readable sources (theoutpost.ai, afrotech.com). The New York Times essay and the Instagram post could not be read."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The degree fell because its assessments ran through software, its oral hearing checked for a live person rather than a mind, and its AI rule rested on an honest disclosure. A human still had to sit and lie through every hearing, and the degree's fate is under review. Two futures: if colleges treat this as Walz urges, they move back to proctored in-person exams, as he says Princeton has, and the signal is Newlane's review rescinding the degree and changing its hearings. If they do not, online credentials keep their current checks and the people who rely on them must test skills themselves; the signal is the hearings left as they are. The sources say nothing about hiring, so the hiring claim stays an assumption.",
+    "open_question": "If a 30-minute video hearing can be passed by reading an agent's answers aloud, which of the checks you rely on would notice?"
+  }
+}

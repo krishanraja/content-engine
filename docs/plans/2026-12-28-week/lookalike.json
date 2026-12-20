@@ -1,0 +1,133 @@
+{
+ "_about": "Lookalike patterns for the week of 28 December 2026, read from his Instagram inspo sheet (lookalike-input.json, source sheet, read 19 December 2026): the newest 100 posts that may be relied on plus the sheet's newest 30 real carousels. The sheet is fresh this week (newest Published 17 December 2026, 183 posts in the last 7 days), so the input carries no warning. The December posts are captured as captions with time; the carousels with slide text are from late October and early November, so each card_flow is read from those carousels' slides and captions. Search briefs are aimed at 12 to 19 December 2026, for the reader of 4 December (business leaders broadly, in any sector).",
+ "week_start": "2026-12-28",
+ "patterns": [
+  {
+   "id": "money-twist",
+   "pattern": "A named company posts a huge money number, and the post follows it one fact at a time to the twist that turns the number around.",
+   "why_it_travels": "A named firm plus a number that sounds wrong is easy to retell, and the twist (the loss is really a debt, the deal is really for chips) is the bit people forward.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DfSaA34gSY6/",
+    "https://www.instagram.com/therundownai/p/DhBXU3JSuzC/",
+    "https://www.instagram.com/therundownai/p/Dg_CdATSm7_/"
+   ],
+   "card_flow": [
+    "The named company and the number that stops the scroll",
+    "The twist: what the number seems to say against what it is",
+    "Where the money actually goes",
+    "The second number that explains the first",
+    "The daily or per-person figure that makes it real",
+    "What it adds up to, and the question it leaves"
+   ],
+   "search_briefs": [
+    "AI deals, loans, contracts or prices with a surprising number, 12 to 19 December 2026, from the company's own filing or announcement",
+    "who pays whom for AI agents, chips or apps in the week to 19 December 2026"
+   ]
+  },
+  {
+   "id": "tool-unlock",
+   "pattern": "A list carousel: one tool or model per card, each with what it does, what it costs and who it is for, closing on which one to try.",
+   "why_it_travels": "It is saved for later: the reader gets something they can use the same day and wants to keep the list.",
+   "aim": "utility",
+   "examples": [
+    "https://www.instagram.com/syntaix.ai/p/DfJ7J80ieCr/",
+    "https://www.instagram.com/evolving.ai/p/DfM0PZdgLr0/",
+    "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/"
+   ],
+   "card_flow": [
+    "The cover: the tool and the one change that matters, in one line",
+    "What it does, shown on a real screen",
+    "What it costs and who can use it",
+    "The catch, said plainly",
+    "What to try first this week"
+   ],
+   "search_briefs": [
+    "AI tools, models or plans that got cheaper, free or newly available to businesses, 12 to 19 December 2026, from the vendor's own page",
+    "a new AI feature a small team can switch on this week, with its price and limits"
+   ]
+  },
+  {
+   "id": "small-win",
+   "pattern": "A list of real people or small teams, one per card, each with what AI helped them do and the number that proves it.",
+   "why_it_travels": "It is warm and specific: the reader pictures their own team doing the same thing, and the numbers make it believable.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
+    "https://www.instagram.com/evolving.ai/p/DhAyK9IgJ7K/",
+    "https://www.instagram.com/therundownai/p/DhBPZbSkvTo/"
+   ],
+   "card_flow": [
+    "The cover: who was helped, in one line",
+    "The first team or person and what AI helped them do",
+    "The second team or person and what AI helped them do",
+    "The third team or person and what AI helped them do",
+    "The fourth team or person and what AI helped them do",
+    "The close: what joins them, and the question it leaves"
+   ],
+   "search_briefs": [
+    "a business, team or person in any sector that did, earned or saved more with AI, 12 to 19 December 2026, from its own words",
+    "customer stories with a measured result published by AI vendors in the week to 19 December 2026"
+   ]
+  },
+  {
+   "id": "screenshot-gap",
+   "pattern": "A real screenshot of AI or automation doing something absurd at work, then the detail that makes it worse, then the point.",
+   "why_it_travels": "Everyone has had the email, the notice or the reply that a machine sent without a person reading it; the screenshot is proof and the joke at once.",
+   "aim": "humour",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfMk3EpgHil/",
+    "https://www.instagram.com/evolving.ai/p/DfPUuX1AIub/",
+    "https://www.instagram.com/uncover.ai/p/DhC3FLpGP9Y/"
+   ],
+   "card_flow": [
+    "The headline: what happened, in one line",
+    "The screenshot that proves it",
+    "The detail that makes it worse",
+    "What it shows about how the work is now done"
+   ],
+   "search_briefs": [
+    "a company whose AI-written reply, application or decision went wrong in public, 12 to 19 December 2026",
+    "hiring, customer service or approvals where AI-written work changed how people check it, this week"
+   ]
+  },
+  {
+   "id": "strange-capability",
+   "pattern": "A new model does something that sounds impossible, and the post walks through the test people ran on it, step by step.",
+   "why_it_travels": "The claim sounds like a trick, so people share it to ask whether it is real.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DhCu9LJACm6/",
+    "https://www.instagram.com/power.ai/p/DhCukSRFam2/",
+    "https://www.instagram.com/getintoai/p/DhA-sMzmMry/"
+   ],
+   "card_flow": [
+    "The impossible-sounding claim",
+    "The test people ran",
+    "What it got right",
+    "What it got wrong or what is still unproven",
+    "What it means for ordinary work"
+   ],
+   "search_briefs": [
+    "a model or agent that did something unexpected in a documented test, 12 to 19 December 2026, from the maker's own write-up",
+    "agents doing a whole job end to end this week, with the published numbers"
+   ]
+  },
+  {
+   "id": "creator-builds",
+   "pattern": "A famous creator, or one person with no team, builds something big with AI in public, and the post shows how far it got.",
+   "why_it_travels": "A known name doing something they could not do last year is a story people follow live and argue about.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/",
+    "https://www.instagram.com/evolving.ai/reel/Dg95jC5geaf/",
+    "https://www.instagram.com/evolving.ai/p/DhAyK9IgJ7K/"
+   ],
+   "card_flow": [],
+   "search_briefs": [
+    "a creator or one-person studio that shipped a game, film or song with AI help this week, with its numbers",
+    "streamers or artists building software live with coding agents, 12 to 19 December 2026"
+   ]
+  }
+ ]
+}

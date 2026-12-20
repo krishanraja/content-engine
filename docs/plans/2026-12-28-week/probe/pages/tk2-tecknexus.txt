@@ -1,0 +1,515 @@
+Magenta AI Assistant: Deutsche Telekom Puts AI in Calls
+ Skip to content
+MWC Program
+2027 Programs
+Media Kit
+Search
+Login
+Subscribe 
+News & Insights
+Research & Intelligence
+All Research Reports 
+Quarterly Intelligence Reports 
+Telecom AI Agents Leadership Landscapes 
+Physical AI Leadership Research 
+Competitive Intelligence Benchmark 
+Monthly Market Intelligence 
+Advanced Connectivity Insights 
+AI & Automation Insights 
+Private Network Insights 
+Digital Infrastructure Insights
+Networks & AI
+Telecom & Wireless Intelligence 
+Telecom AI Agents 
+Physical AI & Connectivity 
+Benchmark My Company 
+Advanced Connectivity 
+AI & Automation
+Private Networks & AI
+Industry Intelligence
+Energy & Utilities 
+Aviation & Airports 
+Ports & Logistics 
+Manufacturing 
+Mining 
+Decision Intelligence Tools
+Browse All Tools 
+ROI / TCO Calculator 
+Network Planning 
+Use Case to SLA Mapping 
+Assessments & Security 
+AI Use Case Prioritiser 
+Vertical Intelligence 
+RFP Scorecard 
+Sponsored & Third-Party Tools
+Private Network Security for Utilities (Palo Alto Networks) 
+Private Network Security for Airports (Palo Alto Networks) 
+Cellular Device Onboarding (Onelayer) 
+Security & Asset Management (OneLayer) 
+Browse Third-Party Tools 
+Journeys & Industry Insights
+Industry Deployments 
+Private Network Award Winners 
+AI Use Case Planning for Utilities 
+Utilities Private Broadband Planning 
+Resources
+Magazines 
+Whitepapers & Guides 
+Executive Interviews 
+Industry Leaders 
+Partner Events
+Hubs
+Connectivity
+5G & 5G-Advanced 
+6G & Future Networks 
+Broadband & FWA 
+Satellite & NTN 
+Private 5G/LTE Networks 
+AI & Automation
+AI and Automation 
+AI Agents 
+Physical AI 
+Network & Digital Infrastructure
+Digital Infrastructure & Data Centers 
+Edge Computing & MEC 
+Open RAN 
+Network APIs 
+Network Security 
+More… 
+Partner Hubs
+Palo Alto Networks 
+OneLayer 
+Ciena 
+2027 Programs
+AI & Networks
+Private Network Platform
+Reports
+Award Winners
+Magazines
+Whitepapers
+Interviews
+Newsletters
+News & Insights
+Subscribe
+Contact Us
+2027 Programs
+AI & Networks
+Private Network Platform
+Reports
+Award Winners
+Magazines
+Whitepapers
+Interviews
+Newsletters
+News & Insights
+Subscribe
+Contact Us
+Partner Hubs
+ →
+ →
+ →
+Home » Deutsche Telekom Switches On Its Magenta AI Assistant: What Network-Based AI in Phone Calls Means for Telco AI Agents 
+Deutsche Telekom Switches On Its Magenta AI Assistant: What Network-Based AI in Phone Calls Means for Telco AI Agents 
+ Hema Kadia 
+ Last Updated: December 15, 2026 
+ Deutsche Telekom has launched its network-based Magenta AI Assistant in beta in Germany and Greece. Built with OpenAI and ElevenLabs, it adds live translation in 17 languages, call summaries and spoken answers to ordinary mobile calls without an app. TeckNexus analyses what network-based AI means for telco AI agents, voice revenue and consent-first design. 
+ Save
+What is the Deutsche Telekom Magenta AI Assistant?
+The Magenta AI Assistant is an AI service that Deutsche Telekom runs inside its mobile network, launched in beta on 15 December 2026 in Germany and, in parallel, Greece. Customers say “Hey Magenta” or press *9 during a call to get live translation in 17 languages, a call summary or a spoken answer to a question. OpenAI powers live translation, ElevenLabs powers the in-call assistant and summaries, and no extra app is needed.
+The assistant is available to MagentaMobil contract customers, including MagentaMobil Young and Plus cards, with a 4G- or 5G-capable phone. It is booked once in the MeinMagenta app and is free during the beta, which runs to the end of June 2027. After that, Telekom plans paid passes: EUR 1.95 for a day, EUR 2.95 for a week and EUR 6.95 for a month. Telekom says further countries in its footprint will follow next year.
+Why the Magenta AI Assistant matters for operators
+Most consumer AI reaches people through apps and handsets. The Magenta AI Assistant takes a different route: the AI sits in the operator’s network and joins the call itself. That means it does not depend on which phone the customer owns, and the other party can be on any network, including a fixed line, because the assistant works on the call rather than on a device.
+This is also one of the first times a major European operator has put a priced AI agent in front of mass-market consumers inside a core telecom service. Voice calling has been treated as a mature, largely flat-revenue product for years. Telekom is testing whether an AI layer can make the call itself something customers will pay extra for.
+Executives on both sides framed the launch in those terms. Axel Orbach, Director Private Customers at Telekom Deutschland, described it as a global innovation and invited customers to try the beta.
+Alexander Jenbar, CTO of Telekom Deutschland, said that for the first time AI agents are embedded directly into a call, calling it innovation made in Germany.
+For OpenAI, Arjan van Staveren, Head of Sales Central Europe, said live translation makes language barriers easier to overcome in ordinary calls, while Alex Holt, Field CTO at ElevenLabs, said the company aims to build the interaction layer for AI.
+What the Magenta AI Assistant can do at launch
+The launch covers three functions, each triggered by voice or keypad and each supported by a named AI partner.
+Function
+How it works
+AI partner
+Live translation
+Each party speaks and hears their own language in real time, across 17 languages
+OpenAI model with full-duplex speech
+Call summaries
+A summary of the call is available in the MeinMagenta app and can be forwarded to the other party
+ElevenLabs (ElevenAgents platform)
+Spoken questions
+Customers ask a quick question during the call, such as a restaurant suggestion, and hear the answer
+ElevenLabs (ElevenAgents platform)
+The 17 launch languages are German, English, French, Italian, Spanish, Swedish, Danish, Finnish, Norwegian, Croatian, Polish, Czech, Greek, Turkish, Russian, Ukrainian and Arabic. The list reflects Germany’s largest language communities and its main European travel and business partners, which matches the everyday use cases Telekom is promoting.
+How the Magenta AI Assistant evolved from MWC demo to launch
+Deutsche Telekom first showed the service at Mobile World Congress in Barcelona on 2 March 2026 as the Magenta AI Call Assistant, built in partnership with ElevenLabs (Telekom, March 2026). Telekom said at the time that the network-level technical integration had been carried out by Radisys. The December launch adds OpenAI as the translation partner, a combination that reflects how operators are assembling AI services from several specialist providers.
+Date
+Milestone
+2 March 2026
+Magenta AI Call Assistant unveiled at MWC Barcelona with ElevenLabs; network integration by Radisys
+March 2026
+ElevenLabs outlines plans for support of up to 50 languages over the following 12 months
+14 December 2026
+Telekom announces the Magenta AI Assistant launch, with OpenAI for translation and ElevenLabs for the assistant and summaries
+15 December 2026
+Beta goes live for eligible customers in Germany, with a parallel launch in Greece
+End of June 2027
+Free beta period ends; paid day, week and month passes planned
+2027
+Rollout planned to further Telekom countries
+At MWC, ElevenLabs also described agentic tasks such as checking appointment availability and completing bookings during a call (ElevenLabs). The launch version focuses on translation, summaries and quick questions, which gives Telekom a clear, contained feature set to scale before adding more complex actions.
+Network-based versus on-device AI: where the Magenta AI Assistant fits
+Handset makers including Samsung, Google and Apple offer call translation on recent flagship phones, with the AI running on the device. Telekom’s approach puts the AI in the network instead. The two models suit different customers, and the table below sets out the main differences.
+Factor
+Network-based (Magenta AI Assistant)
+On-device call translation
+Where the AI runs
+In Telekom’s network and approved partner environments within the EU
+On the user’s handset
+Handset requirement
+Any 4G or 5G phone on an eligible tariff
+Specific recent models from one manufacturer
+Other party
+Can be on any network or a fixed line
+Can be on any network
+Who offers it
+The mobile operator, as part of the tariff
+The handset maker, as a device feature
+Business model
+Free beta, then paid day, week or month passes
+Typically bundled with the device
+Data handling
+Processed in real time, not stored, not used for training, EU processing
+Varies by manufacturer and settings
+The network model gives operators a way back into a service layer that apps and handsets have largely taken over. It reaches customers who do not own the newest phones, and it keeps the operator, rather than the device maker, as the provider of the experience.
+Trust and consent in the Magenta AI Assistant
+For an AI that listens to phone calls, consent and privacy are central to the product, and Telekom has built several safeguards into the design:
+The other party hears an announcement that AI is being used and can agree by voice or keypress, or decline; either side can stop the AI at any time and the call continues normally.
+Activation relies on detecting the wake phrase, so the assistant is not listening continuously.
+Calls are not recorded; content is processed in real time only for the active function and is not stored.
+Call content is not used to train AI models, and both partners process data within the EU.
+Processing runs in Telekom infrastructure or approved partner environments, and customer data stays with Telekom.
+These rules matter beyond Germany. Telecom AI agents work with sensitive subscriber data under strict regulation, which is one reason operators often prefer tightly governed or operator-controlled agents, as TeckNexus explains in what makes telecom AI agents different. A consent-first design gives Telekom a template it can carry into other European markets.
+What is live and what is planned for the Magenta AI Assistant
+The Telekom announcement makes a clear distinction between the beta now available and the steps still to come.
+Element
+Status
+Detail
+Beta in Germany
+Live
+From 15 December 2026 for eligible MagentaMobil customers
+Greece
+Live (parallel launch)
+Launched alongside Germany
+Live translation, summaries, questions
+Live
+17 languages; activated by voice or *9
+Free beta period
+Live
+Runs to the end of June 2027
+Paid passes
+Planned
+EUR 1.95 day, EUR 2.95 week, EUR 6.95 month after the beta
+Further Telekom countries
+Planned
+Rollout next year
+Wider language and agentic features
+Outlined at MWC
+Up to 50 languages and in-call actions such as bookings described in March
+Take-up figures
+Not yet published
+Beta has just started
+The TeckNexus view on the Magenta AI Assistant
+The launch says as much about how operators will use AI as it does about phone calls. Five points stand out.
+The network becomes a distribution channel for AI. By putting the assistant into the call rather than onto a handset, Telekom reaches every eligible 4G and 5G customer at once. That is a scale advantage no single device maker has across a mixed customer base.
+Voice gets a new revenue test. Day, week and month passes priced between EUR 1.95 and EUR 6.95 give the industry one of its first real-world signals of whether consumers will pay their operator for AI inside a core service. The six-month free beta lets Telekom learn which features people use before charging.
+Operators are orchestrators, not model builders. OpenAI for translation, ElevenLabs for the agent and a specialist partner for network integration shows the emerging pattern: the operator owns the customer, the network and the trust framework, and combines best-in-class AI partners behind a single service.
+Customer-facing agents are starting with contained tasks. Translation, summaries and quick answers are bounded and low-risk, which fits what TeckNexus has found about AI agent autonomy levels in telecom: customer-facing agents usually keep humans firmly in control. More autonomous actions, such as bookings, are a logical next phase.
+Consent-first design is a competitive asset in Europe. Real-time processing, no storage, no training and EU-only processing are built into the product rather than added later. For operators planning similar services, the privacy model may be as important to copy as the features. TeckNexus tracks how operators worldwide are deploying AI agents in its AI Agent Intelligence tracker.
+What comes next for the Magenta AI Assistant
+What happened: Deutsche Telekom launched its network-based Magenta AI Assistant in beta in Germany and Greece, with OpenAI and ElevenLabs as AI partners. Why it matters: it puts a priced, consent-based AI agent inside the phone call itself, independent of the handset, and tests a new revenue model for voice. What comes next: the indicators to watch over the coming months are:
+Take-up during the free beta and conversion to paid passes from July 2027.
+Which further Telekom countries get the service in 2027, and in what order.
+Whether the language list grows towards the 50 languages outlined at MWC.
+The addition of agentic actions, such as bookings and calendar tasks, inside calls.
+Whether other European operators follow with their own network-based AI calling services.
+For more analysis like this, subscribe to the TeckNexus Newsletter, explore our 2027 programs, or partner with us to share your perspective and generate leads.
+ 5G & 5G-Advanced, AI & Automation 
+ AI Agents, Apple, Deutsche Telekom, Europe, Google, MWC, OpenAI, Radisys, Samsung 
+ Telecom 
+ Hema Kadia 
+ Hema Kadia is Founder and CEO at TeckNexus, an independent industry intelligence platform covering telecom, private networks, AI-driven automation and digital infrastructure. Her work focuses on competitive intelligence, real-world deployment evidence, emerging technology trends and market opportunities across the telecom and enterprise connectivity ecosystem.
+Connect with Hema Kadia on LinkedIn 
+ All Posts 
+ Recents Updates 
+Penang Port Private 5G Reaches 99.95% Availability. Its Data Could Shape Malaysia’s Next Port Networks 
+ Usecase 
+ December 18, 2026 
+T-Mobile Traces Software Faults in Minutes With Claude. The Bigger Story Is In-House Engineering 
+ Tech News & Insight 
+ December 18, 2026 
+Heathrow 5G: Boldyn Networks Is Taking Over Indoor Connectivity 
+ Tech News & Insight 
+ December 17, 2026 
+Digita and STREAMWIDE Keep Private 5G Communications Running When External Networks Fail 
+ Tech News & Insight 
+ December 16, 2026 
+Samsung and KDDI Take AI-Native Open RAN Across Japan on the New XDU Baseband 
+ Tech News & Insight 
+ December 16, 2026 
+Verizon and Ericsson Replace Legacy DAS With Neutral Host Networks Across Navy Federal’s 24 Buildings 
+ Tech News & Insight 
+ December 16, 2026 
+ Magazines| View All 
+ Private Network Innovation and Ecosystem Solutions 
+ Private Networks Across the Enterprise Verticals 
+ Private Networks for the Energy and Utilities Sector 
+ Private Network for Airports, Ports & Automotive 
+Showing Slide 1 of 4: Private Network Innovation and Ecosystem Solutions 
+ Interviews and Podcasts| View All 
+Cargill and Celona on Scaling Private 5G in Manufacturing: Video Interview 
+MLGW Deploys First Municipal Private 5G Network with Nokia for Grid Modernization 
+From Pilots to Platforms: The Rise of Private 5G Networks 
+Fraport’s Private 5G Network: Building Smart Airport of the Future 
+Nokia Deploys Private Wireless to Power Remote Mining in Brazil with Venko and Ávato 
+How Thiess Uses Private LTE to Power Autonomous Mining with Aqura Technologies 
+Subscribe to our newsletter 
+ Subscribe
+Intelligence 
+ Intelligence Programs
+ Intelligence Decision Platform
+ AI Agent Platform
+ Private Network Awards
+Insights 
+ News & Analysis
+ Monthly Insights
+ Industry Deployments
+ Industry Leaders
+Resources 
+ Reports
+ Magazines
+ Whitepapers
+ Interviews
+Partner Hubs 
+ Palo Alto Networks
+ OneLayer
+ Ciena
+COMPANY 
+ About TeckNexus
+ Media Kit
+ Customers and Partners
+ Featured Contributors
+ Contact Us
+CONNECT 
+ Subscribe Newsletter
+ Sign-In | Register
+ My Account
+ Submit Content
+ Linkedin
+ Youtube
+ X-twitter
+© 2026 TeckNexus LLC. All Rights Reserved. 
+ T&C
+ Privacy 
+ Cookie
+ Refund
+ Disclaimer
+ Editorial Policy
+News & Insights
+Research & Intelligence
+ All Research Reports
+ Quarterly Intelligence Reports
+ Telecom AI Agents Leadership Landscapes
+ Physical AI Leadership Research
+ Competitive Intelligence Benchmark
+ Monthly Market Intelligence
+ Advanced Connectivity Insights
+ AI & Automation Insights
+ Private Network Insights
+ Digital Infrastructure Insights
+Networks & AI
+ Telecom & Wireless Intelligence
+ Telecom AI Agents
+ Physical AI & Connectivity
+ Benchmark My Company
+ Advanced Connectivity
+ AI & Automation
+Private Networks & AI
+ Private Networks & Industrial AI
+Industry Intelligence
+ Energy & Utilities
+ Aviation & Airports
+ Ports & Logistics
+ Manufacturing
+ Mining
+Decision Intelligence Tools
+ Browse All Tools
+ ROI / TCO Calculator
+ Network Planning
+ Use Case to SLA Mapping
+ Assessments & Security
+ AI Use Case Prioritiser
+ Vertical Intelligence
+ RFP Scorecard
+ Free Tools
+ Paid Tools
+Sponsored & Third-Party Tools
+ Private Network Security for Utilities (Palo Alto Networks)
+ Private Network Security for Airports (Palo Alto Networks)
+ Cellular Device Onboarding (OneLayer)
+ Security & Asset Management (OneLayer)
+ Browse Third-Party Tools
+Journeys & Industry Insights
+ Industry Deployments
+ Private Network Award Winners
+ AI Use Case Planning for Utilities
+ Utilities Private Broadband Planning
+ Intelligence Journeys
+ Utilities Private Broadband Planning
+ Start New Project →
+ AI Use Case Planning for Utilities
+ Start New Project →
+Resources
+ Magazines
+ Whitepapers & Guides
+ Executive Interviews
+ Industry Leaders
+ Partner Events
+Hubs
+Connectivity
+ 5G & 5G-Advanced
+ 6G & Future Networks
+ Broadband & FWA
+ Satellite & NTN
+ Private 5G/LTE Networks
+AI & Automation
+ AI and Automation
+ AI Agents
+ Physical AI
+Network & Digital Infrastructure
+ Digital Infrastructure & Data Centers
+ Edge Computing & MEC
+ Open RAN
+ Network APIs
+ Network Security
+ Browse All Topics
+Partner Hubs
+ Palo Alto Networks
+ OneLayer
+ Ciena
+Programs & Partnerships
+ MWC Barcelona Program
+ 2027 Intelligence Programs
+ Request Media Kit
+Subscribe
+ Account
+ Log In
+ My Account
+ Register
+ Contact Us
+ Subscribe
+News & Insights
+Research & Intelligence
+ All Research Reports
+ Quarterly Intelligence Reports
+ Telecom AI Agents Leadership Landscapes
+ Physical AI Leadership Research
+ Competitive Intelligence Benchmark
+ Monthly Market Intelligence
+ Advanced Connectivity Insights
+ AI & Automation Insights
+ Private Network Insights
+ Digital Infrastructure Insights
+Networks & AI
+ Telecom & Wireless Intelligence
+ Telecom AI Agents
+ Physical AI & Connectivity
+ Benchmark My Company
+ Advanced Connectivity
+ AI & Automation
+Private Networks & AI
+ Private Networks & Industrial AI
+Industry Intelligence
+ Energy & Utilities
+ Aviation & Airports
+ Ports & Logistics
+ Manufacturing
+ Mining
+Decision Intelligence Tools
+ Browse All Tools
+ ROI / TCO Calculator
+ Network Planning
+ Use Case to SLA Mapping
+ Assessments & Security
+ AI Use Case Prioritiser
+ Vertical Intelligence
+ RFP Scorecard
+ Free Tools
+ Paid Tools
+Sponsored & Third-Party Tools
+ Private Network Security for Utilities (Palo Alto Networks)
+ Private Network Security for Airports (Palo Alto Networks)
+ Cellular Device Onboarding (OneLayer)
+ Security & Asset Management (OneLayer)
+ Browse Third-Party Tools
+Journeys & Industry Insights
+ Industry Deployments
+ Private Network Award Winners
+ AI Use Case Planning for Utilities
+ Utilities Private Broadband Planning
+ Intelligence Journeys
+ Utilities Private Broadband Planning
+ Start New Project →
+ AI Use Case Planning for Utilities
+ Start New Project →
+Resources
+ Magazines
+ Whitepapers & Guides
+ Executive Interviews
+ Industry Leaders
+ Partner Events
+Hubs
+Connectivity
+ 5G & 5G-Advanced
+ 6G & Future Networks
+ Broadband & FWA
+ Satellite & NTN
+ Private 5G/LTE Networks
+AI & Automation
+ AI and Automation
+ AI Agents
+ Physical AI
+Network & Digital Infrastructure
+ Digital Infrastructure & Data Centers
+ Edge Computing & MEC
+ Open RAN
+ Network APIs
+ Network Security
+ Browse All Topics
+Partner Hubs
+ Palo Alto Networks
+ OneLayer
+ Ciena
+Programs & Partnerships
+ MWC Barcelona Program
+ 2027 Intelligence Programs
+ Request Media Kit
+Subscribe
+ Account
+ Log In
+ My Account
+ Register
+ Contact Us
+ Subscribe
+ Scroll to Top
+Featured Programs & Research
+ MWC Barcelona 2027
+ Executive Insights Program
+ Explore Program →
+ 2027 Media & Intelligence
+ Editorial Calendar
+ View Calendar →
+ Telecom AI Agents
+ Leadership Landscapes
+ Explore Reports →
+ Physical AI & Connectivity
+ Leadership Research
+ View Research →
+By clicking “Accept all”, you agree to the storing of cookies on your device for functional, analytics, and advertising purposes.Accept allReject allPrivacy policy

@@ -1,0 +1,38 @@
+We raised $200M to solve interpretability - Goodfire Skip to content What we doResearchCompanyCareersTalk to us
+
+Announcements · Dec 15, 2026
+
+We raised $200M to solve interpretability
+Author
+Eric Ho
+
+Goodfire was founded for the moment we find ourselves in today.
+
+When we started Goodfire in 2024, we recognized superintelligence was arriving soon, yet we weren’t on track to understand and align it. We decided to focus on solving interpretability because we believed deeply that understanding AI was critical to making it safe.
+
+At the time, many doubted interpretability was a worthwhile pursuit. But in just a few years, we’ve shown that interpretability is far more tractable than previously thought, and our researchers are embedding inside frontier labs, including OpenAI, to improve model safety.
+
+As we rapidly approach superintelligent AI, we feel the urgency of our work more than ever. Models are still trained by trial and error. Chain-of-thought reasoning is increasingly opaque, and losing control of AI systems is a practical, present-day concern.
+
+We just raised a $200M Series C to solve interpretability. This round was led by NEA, with participation from Juniper Ventures as well as other new and returning investors.
+
+Assuming our research continues to go well, solving interpretability will let us monitor for undesired behavior by reading a model’s internal signals, comprehensively debug misalignment at its source during training, and intentionally design models that are aligned with our values.
+
+Our goal is for every highly capable model, at frontier labs and in the open ecosystem, to be secure, aligned, and interpretable. As an independent organization that sits outside of competitive race dynamics, we have a unique opportunity and a narrow window to help solve these problems and secure a good future for humanity.
+
+Progress in interpretability research is accelerating. With effort, courage, and cooperation across the industry, we can solve it in time to matter. There is enormous space for talented, agentic, and dedicated people to make an impact, and we hope you’ll join us.
+
+Joining NEA and returning investor Juniper Ventures in the round are new investors Battery Ventures, Sound Ventures, and Zanbato, alongside returning investors B Capital, South Park Commons, Lightspeed Venture Partners, Menlo Ventures, DFJ Growth, Salesforce Ventures, Wing Venture Capital, Work-Bench, and others.
+We partner with frontier safety, preparedness, and alignment teams to debug training runs and test models before release. Reach out here to talk to our team.
+
+More from Goodfire
+
+AnnouncementsNov 16, 2026 Announcing our collaboration with OpenAI
+
+AnnouncementsOct 9, 2026 Goodfire and Baseten partner to bring frontier safety to open models
+
+AnnouncementsAug 20, 2026 Announcing Goodfire Research Grants
+All research Privacy Trust & security
+Press
+Your privacy choices Website terms
+© 2026 Goodfire

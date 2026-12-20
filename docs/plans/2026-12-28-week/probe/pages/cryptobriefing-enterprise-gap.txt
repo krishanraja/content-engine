@@ -1,0 +1,183 @@
+OpenAI says the AI usage gap between frontier and typical firms is widening
+
+Skip to content
+
+ Crypto
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+SystemLightDark
+ Log in
+ Create account
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3%24h breadth205 up42 downBitcoin$47,216+3.7%Ethereum$1,564+4%Solana$60+5.7%XRP$0.798+3.9%BNB$456+3.2%Top gainersVELO$0.0019+29.4%WEMIX$0.163+22.8%MORPHO$1.74+17.4%Top losersGALA$0.00099−11.7%DGAI$0.743−6.4%ZIL$0.00089−4.8%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3%24h breadth205 up42 downBitcoin$47,216+3.7%Ethereum$1,564+4%Solana$60+5.7%XRP$0.798+3.9%BNB$456+3.2%Top gainersVELO$0.0019+29.4%WEMIX$0.163+22.8%MORPHO$1.74+17.4%Top losersGALA$0.00099−11.7%DGAI$0.743−6.4%ZIL$0.00089−4.8%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Menu
+
+ Search Crypto Briefing
+
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+Crypto sections
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Create account
+ Log in
+
+AppearanceSystem
+SystemLightDark Español
+
+OpenAI says the AI usage gap between frontier and typical firms is widening
+
+Jernej Furman from Slovenia / CC BY 2.0 via Wikimedia Commons
+
+Heavy adopters now generate 8.1 times more output per active user than typical companies, up from 4.9 times in May.
+
+ by 
+ John Chen
+
+ Tue 15 Dec 2026 · 13:46 EST
+ ·
+ 2 min read 
+
+In AI 
+
+Share
+
+ Follow on Google
+
+Companies are using more AI, and the heaviest users are pulling away from everyone else even faster.
+
+That is the main finding of new Enterprise Signals data from OpenAI. The company describes its most intensive customers, which it calls frontier firms, as a preview of how enterprise AI will look in 2027.
+
+Crypto Briefing News API
+Get this story, and everything we publish, as JSON tagged by asset. Built for apps, bots and AI agents.
+Get a free API key →
+
+The numbers behind the gap
+
+In November 2026, frontier firms generated 8.1 times more output tokens per active user than typical firms. Tokens are the units of text a model produces, so they work as a rough gauge of how much work AI is doing.
+
+In May, that multiple was 4.9 times. The gap grew by nearly two-thirds in six months.
+
+Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Typical firms are growing too. Their AI usage more than doubled over the past year, but frontier firms grew much faster.
+
+Measured from September 2025, frontier firms now produce 20 times as many tokens per person. Typical firms produce 2.5 times as many over the same period.
+
+AI, tech, and the markets they move, in one daily briefing.
+
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email address
+
+ Subscribe free
+
+We respect your privacy. Unsubscribe anytime.
+
+Agents account for most of the growth
+
+Much of the growth comes from agentic tools, meaning AI that carries out multi-step tasks rather than answering one prompt at a time. OpenAI counts Codex, ChatGPT Work and Dots in this category.
+
+These products now account for 76% of enterprise output tokens. Six months earlier, the share was 38%.
+
+The divide is widest with agents that operate browsers and computers. Frontier firms use them regularly seven times more often than typical firms, according to OpenAI. The company says the pattern holds across industries, regions and company sizes.
+
+OpenAI also measured its own staff. More than 75% of its employees regularly use browsing and computer AI tools, compared with about 15% at frontier firms.
+
+What this means
+
+There is a caveat. These figures come from OpenAI’s own platform, and the company has an obvious interest in showing that more usage pays off. Token volume measures activity, not business results, so the next test is whether frontier firms show the same gap in productivity and earnings.
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our Editorial Policy.
+
+ Next in AI
+ Manifest raises $60M seed and launches Harbor Hub for AI evaluation
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Crypto and stocks news, every morning.
+
+Sections
+
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+
+Company
+
+ About usTeamContactAdvertisingNews API 
+
+Follow
+
+ XFacebookTelegramLinkedIn 
+
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+
+© Decentral Media and Crypto Briefing® 2026.
+
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+
+SystemLightDark 
+
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email addressSubscribe free
+
+ ×
+
+ Free daily briefing
+ Email addressJoin
+
+ ×
+
+ Crypto Briefing Pro
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+
+ Create account
+ Not now
+
+Privacy policy

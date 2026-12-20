@@ -1,0 +1,96 @@
+About ChatGPT Pro tiers | OpenAI Help Center
+OpenAI Support
+LanguageEnglishLogin
+All Collections
+ChatGPT
+About ChatGPT Pro tiers
+About ChatGPT Pro tiers
+Compare the prices, included usage, and features of ChatGPT Pro 100, Pro 200, and Pro 500.
+Updated: 10 hours ago
+Overview
+ChatGPT Pro is a monthly subscription that gives you access to advanced models and tools in ChatGPT and Codex.
+You can choose from three Pro tiers: Pro 100, Pro 200, and Pro 500. Each includes advanced models, deep research, image creation, memory, and file uploads. The main differences are how much usage you get each week and which models support Ultrafast.
+Chat and Work are now together on Pro. You can ask questions and use agentic tools in the same conversation without switching tabs.
+Compare Pro tiers
+All three tiers include a weekly usage allowance shared across ChatGPT and Codex. There’s no five-hour limit on that allowance.
+PlanMonthly price (USD)Included weekly usageUltrafast
+Pro 100$100Lowest of the three tiersNot included
+Pro 200$200More than Pro 100GPT-6.2 Sol Work only
+Pro 500$500Highest of the three tiersGPT-6.2 Sol Work and up to 3 additional models
+For a detailed comparison of the features included in each tier, see the ChatGPT pricing page.
+Ultrafast availability
+Pro 200 and Pro 500 include Ultrafast for GPT-6.2 Sol Work in ChatGPT. In Codex, the same model is called GPT-6.2 Sol. Pro 500 also includes Ultrafast for GPT-6.1 Sol and, where available, GPT-6.2 Astra and GPT-6 Astra.
+For GPT-6 Astra and GPT-6.1 Sol, Ultrafast uses your included allowance at 8× the Standard rate and purchased credits at 6× the Standard credit rate. GPT-6.3 Astra supports Fast where available and doesn’t offer Ultrafast.
+Buying credits does not unlock Ultrafast on Pro 100 or give Pro 200 access to Ultrafast on additional models.
+For model and speed availability, see: ChatGPT Work and Codex.
+Usage and limits
+Go to Settings > Usage to see how much of your weekly allowance is left and when it resets. The percentage you see doesn’t translate to a fixed number of images, reports, messages, or minutes of Voice.
+On Pro, Voice on web, mobile, and desktop counts toward your shared weekly ChatGPT and Codex allowance. Tasks you start by voice can also count toward your allowance, just as they would if you typed them.
+Learn what counts toward your shared usage in ChatGPT and Codex.
+Factors that affect usage
+The model, reasoning level, speed, and amount of information ChatGPT processes all affect usage. For example, comparing several long files can use more of your allowance than summarizing a paragraph. Tool use, retrieval, and caching also affect the total.
+Fast and Ultrafast can use more of your allowance than Standard. The multiplier depends on the model and can differ for included usage and purchased credits. See speed multipliers by model to compare the two rates.
+Use credits for additional usage
+If you reach your included limit, eligible requests can use credits you already have. You can also wait for your allowance to reset or buy credits where available.
+You can use credits for eligible tasks in ChatGPT and Codex, including supported tasks in ChatGPT for Word, Excel, and PowerPoint. Availability depends on your account and plan. Some models and features don’t accept credits.
+If credit purchases are available for your account, you can view your balance and purchase credits in Settings > Usage in ChatGPT, or Usage & Billing in Codex. See ChatGPT rate card for Plus, Pro, and Business for supported features, rates, and purchase details.
+Models and speed options
+Choose a reasoning level
+Select the model name in the message box to open the slider. With Default selected, the slider brings together GPT‑6.2 Sol and GPT‑6.3 Astra.
+You can stay on Instant and let ChatGPT use higher reasoning automatically for more complex tasks, or choose a level yourself. You can use the picker to switch back to Instant during a chat. If you have reached your shared usage limit, follow the steps under “What counts toward my weekly allowance?” below.
+Use Ultrafast on Pro 200
+On web or desktop, select the model name above the slider, open Older models, and select GPT-6.2 Sol Work if available. The default GPT-6.2 Sol doesn’t offer Ultrafast.
+In Codex, look for GPT-6.2 Sol.
+Select the lightning bolt to change the speed.
+Use agentic capabilities in ChatGPT
+Select the model name in the message box and choose medium reasoning or higher at any point in the conversation.
+ChatGPT can also automatically switch from Instant, its default model for everyday conversation, to higher reasoning for more complex, multi-step tasks. You can use the picker to switch back to Instant during a chat. If you have reached your shared usage limit, follow the steps under “What counts toward my weekly allowance?” below. If you’d prefer to choose the reasoning level yourself, go to Settings → General and turn off automatic Higher Intelligence.
+With medium reasoning or higher, any model can make slides, build sites, create or edit files in the cloud, and use ChatGPT’s built-in browser to take action on the web.
+Subscribe to ChatGPT Pro
+Sign in to ChatGPT and open the pricing page to select a Pro plan. Use your existing ChatGPT account if you’re changing plans.
+Manage your subscription
+Change your Pro tier
+Open Settings > My Plan to view your subscription and available plan changes.
+If your Pro tier changed sooner than expected, compare the tier in Settings > My Plan with the change you confirmed and any effective date on your confirmation. For an Apple App Store or Google Play purchase, also check the subscription in the store account that paid. If the tier or dates still differ, contact OpenAI Support with the two tier names, the dates shown and your confirmation or receipt reference.
+If you move from Pro 200 ($200/month) to Pro 100 ($100/month) and the same weekly window continues, usage already counted that week is compared with the new weekly allowance.
+For example, if you’ve used 80 units and your new weekly allowance is 60 units, you’ll see 0% remaining. These numbers are examples only. Check Settings > Usage for your actual balance and weekly reset time.
+Cancel your subscription
+Cancel through the platform where you purchased your subscription: ChatGPT, Apple, or Google Play. Canceling stops future renewals. You can normally keep using your plan until the end of the current billing period.
+Uninstalling the ChatGPT app does not cancel your subscription. See Canceling your ChatGPT subscription for the steps for each platform.
+Resolve a failed renewal payment
+A failed renewal payment does not by itself mean your subscription has ended. For web subscriptions, follow your billing email’s payment recovery instructions. For Apple or Google Play, check the store’s payment settings.
+Check your account if you see Free after paying for Pro
+Check that you’re signed in with the account and sign-in method you used to subscribe. If you’re in a managed workspace, switch to your personal workspace. If you still see Free, contact OpenAI Support with the purchase date, purchase channel, and receipt reference before subscribing again.
+Request a refund
+Refund eligibility depends on your purchase and applicable rights. Canceling your subscription does not automatically refund earlier charges. If a refund is approved, access covered by the refunded charge normally ends, subject to applicable law.
+For purchases on chatgpt.com or through Google Play, contact OpenAI Support while signed in to the account associated with the charge. For Apple App Store purchases, request a refund directly from Apple. See How do I request a refund for my ChatGPT subscription? for eligibility and instructions.
+FAQ
+Is Pro on the slider the same as GPT‑6 Pro?
+On Pro plans, you still get the same frontier performance with Pro in ChatGPT; this replaces Ultra in Work.
+To use GPT‑6 Pro, select the model name in the message box to open the slider. Select the name above the slider, choose GPT‑6, then move the slider to Pro.
+With Default selected, moving the slider to Pro uses GPT‑6.3 Astra at its highest reasoning level.
+Can OpenAI Support reset my usage limits?
+OpenAI Support is unable to reset ChatGPT or Codex usage limits.
+What counts toward my weekly allowance?
+Activity in ChatGPT and Codex counts toward your usage allowance. This includes using higher reasoning or advanced models, using Voice, and generating images. Text chats on Instant are unlimited, subject to abuse safeguards, and don’t draw on your allowance.
+If Send stays disabled after you reach your shared usage limit, seeing Instant in the picker does not by itself unblock that conversation. If the chat offers an option to continue with Instant, use that option. Otherwise, start a new Instant chat in ChatGPT where available. Starting a new chat does not reset your allowance or restart a paused task.
+For example, asking for logo ideas in a text reply on Instant doesn’t use your allowance. Generating the logo does. If ChatGPT switches to higher reasoning, that step also counts. For normal model switching, choose Instant in the picker before your next message. See the Chat and Work FAQ for more examples.
+Why has my account been restricted?
+Pro use is subject to our Terms of Use. Sharing account credentials, reselling access and automatically extracting data are prohibited. We may restrict access for misuse. If you receive a restriction notice, follow the steps in it. If the notice mentions account sharing, secure your account and allow up to a day for access to be reassessed. If the restriction remains and you think it’s a mistake, contact OpenAI Support to request a review.
+Can I subscribe to Pro 200 again?
+Yes. You can subscribe to Pro 200 for $200 a month. New and existing Pro 200 subscribers get the same included allowance.
+How did the October allowance increase affect my Pro plan?
+In October, the allowance for Work and Codex doubled on Pro 100 and Pro 500. On Pro 200, we canceled the reduction announced in the September 29 email. If you had the lower allowance, it doubled to match the higher one. If you already had the higher allowance, you kept it. The change applied automatically. Pro 200 stayed at $200 a month, and Plus usage was unchanged.
+What if I cancel and subscribe again?
+If you resubscribe to Pro 200, you get the same allowance as other Pro 200 subscribers. If you already have an active subscription, you don’t need to cancel and resubscribe to get the updated allowance.
+Scheduling a cancellation does not end your subscription immediately. You keep access until the end of the current billing period and can undo the cancellation before that period ends.
+If you paid for the current billing period but your Pro subscription ended early, check that you’re signed in to the account you used to subscribe. If you still don’t have Pro access, contact OpenAI Support.
+Can I keep Pro if I join a ChatGPT Business workspace?
+Yes. Joining Business or copying your history doesn’t change your Pro subscription. Renewals, scheduled cancellations, and downgrades still happen as planned. Copying doesn’t trigger a refund. See Migrating your personal workspace to ChatGPT Business or Enterprise.
+Does Pro offer annual billing?
+Pro is billed monthly. Annual billing and payment for multiple months in advance are not available.
+How do I request a U.S. sales tax exemption?
+Eligible organizations can submit exemption documents for review. See U.S. sales tax exemption requests for the required documentation and account details.
+Was this article helpful?
+Submit
+ChatGPTAPIService StatusCookie Preferences

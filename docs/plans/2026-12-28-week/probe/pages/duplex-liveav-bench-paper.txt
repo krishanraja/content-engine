@@ -1,0 +1,1488 @@
+2026-12-16
+LiveAV-Bench: Evaluating Real-Time
+Audio-Visual Full-Duplex Assistants
+Camila Escobar*, Anna Galusza*, Anna Susmelj*, Georgi Stephanov*, Federico Carnevale*, Manuel Tragut*, Janakitti
+Ratana-Rueangsri, Tony Lu, Yifan Ding, Tom Ouyang, Mario Lučić, Gregory Wayne, Tara Sainath, Jean-Baptiste
+Alayrac and Slav Petrov
+Google DeepMind (*Equal contribution; order determined randomly.)
+Natural interaction with AI assistants requires both visual understanding of the user’s surroundings
+and fluid, real-time conversation. In live audio-visual interaction, an assistant must track a changing
+scene while managing the conversational floor in real time, deciding when to listen, speak, yield, or
+react to what happens in view. We introduce LiveAV-Bench, a benchmark for assistants that see, listen
+and speak at the same time. Each test streams a real camera or screen recording with a continuous user
+audio track to the model in real time and scores scripted moments where the right behavior depends on
+what is seen, heard, or both, from answering about what is in view and handling pauses, backchannels,
+interruptions, and side talk to reacting when something changes on screen or camera. Most existing
+benchmarks evaluate either full-duplex conversation or video understanding, but not the two together.
+LiveAV-Bench contains 861 tapes (16.4 hours) with 1,944 scored moments across 13 scenarios. Scoring
+combines code-based timing and turn-taking checks with an LLM judge that agrees with human raters
+on 78.6% of judgments (vs. 79.8% between raters). We report three scores: Natural (conversational
+flow), Smart (visual content and on-time proactivity), and Fast (responsiveness). Across four live models
+(Gemini Live Duplex 1, Gemini Live 1 with proactive video, Qwen3.8-Omni, and GPT-Realtime-2.1),
+overall LiveAV index scores span 47.1 to 72.8: Gemini Live Duplex 1 leads the turn-based APIs by wide
+margins on Natural (75.2 vs. 44.9–60.2) and also leads on Fast (93.2 vs. 37.6–88.7), while proactive
+visual responses (0.4–29.3) and the pause–responsiveness trade-off remain open challenges across all
+systems.
+1. Introduction
+Live multimodal assistants can now see through a camera or a shared screen while they listen
+and speak (Gemini Live API (Google, 2025); GPT-4o (OpenAI et al., 2024); Qwen3-Omni (Xu et al.,
+2025); MiniCPM-o 4.5 (Cui et al., 2026)). Being useful in this setting means coordinating what the
+assistant sees, hears and says in real time: when to speak, when to stay quiet, when to stop, and what
+to say, based on both the conversation and what is happening in view.
+Most assistants still treat interaction as alternating turns: they wait for the user to stop speaking,
+then answer from a snapshot of what they last heard and saw. In a live audio-visual session, that
+model breaks down on both fronts. Natural speech rarely follows clean turn boundaries: an assistant
+may stall on a brief “uh-huh”, cut in when a hands-busy user pauses mid-sentence, or reply to side talk
+in the room. At the same time, the visual scene keeps changing while people speak, so a turn-based
+assistant may describe a screen that has already switched or miss a watched event on camera while it
+is mid-explanation (Figure 1).
+Existing benchmarks test parts of this problem (Table 1). Audio-only full-duplex suites such as
+Full-Duplex-Bench v1 to v3 (Lin et al., 2025, 2026a,b,c) test pauses, backchannels, interruptions,
+and background speech without a video feed, while streaming and proactive video benchmarks
+(e.g., StreamingBench (Lin et al., 2026d), OVO-Bench (Li et al., 2025), ProactiveVideoQA (Wang
+Corresponding author(s): {mariaesc, agalusza, asml, gstephanov, fedecarnev, mtragut}@google.com
+© 2026 Google. All rights reserved
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+et al., 2025a), Omni-Life (Hong et al., 2026)) test visual answering and proactive alerts mostly
+without overlapping speech. VideoFDB (Mazumdar et al., 2026) adds video to full-duplex dialogue,
+but focuses on dyadic video-call social cues such as gaze and nodding rather than task-grounded
+scenes. The closest benchmarks are OmniInteract (Lu et al., 2026), which streams audio-visual
+queries and proactive slots with interruption diagnostics; DIVE (Chen et al., 2026a), which combines
+continuous visual engagement with overlapping and multi-party speech; and the concurrent AV-
+DuplexBench (Chen et al., 2026b), which tests audio-visual state transitions with binary 5 s windows.
+However, none covers full-duplex spoken overlap (pauses, backchannels, side talk) alongside graded
+audio timing, blind-filtered visual Q&A, unanswerable abstention, mid-turn visual updates, and a
+human-validated judge. What is missing is a benchmark that tests these capabilities together in one
+live stream, where the right behavior can depend on what the model hears, what it sees, or both.
+WeintroduceLiveAV-Bench,abenchmarkforassistantsthatmustcoordinatevisualunderstanding
+and full-duplex conversation on a shared real-time stream. Each test replays a fixed audio-visual
+tape (a real camera or screen recording paired with a continuous user audio track) in real time and
+scores scripted moments spanning live visual Q&A, overlapping and non-addressed speech, and timely
+reactions to visual changes (Figure 1).
+Our contributions are:
+1. A joint audio-visual full-duplex benchmark. LiveAV-Bench contains 861 tapes (16.4 hours)
+with 1,944 scored moments across 13 scenarios spanning live visual Q&A, spoken turn-taking
+and overlap, and proactive visual responses, with duplex timings set by code and every moment
+reviewed by three external human raters.
+2. An open-source streaming harness and validated scorer. Every model runs through the same
+real-time client on a live wall clock, with timing measured directly from the recorded audio and
+content and overlap behavior graded by an independent LLM judge validated against human
+raters (Section 3.2).
+3. Three interpretable axes and a live-model evaluation. We define Natural (conversational
+flow), Smart (visual content and on-time proactivity), and Fast (responsiveness) on a 0–100
+scale, summarized by a 40/40/20 weighted geometric index, and evaluate four live multimodal
+assistants (Gemini Live Duplex 1, Gemini Live 1 with proactive video, Qwen3.8-Omni, and
+GPT-Realtime-2.1), analyzing where they fail (Section 3).
+4. A public showcase and planned private leaderboard. Alongside the open harness, we release
+a 15-tape public showcase subset covering all 13 scenarios for inspection and end-to-end
+client verification while keeping the remaining 846 held-out tapes private, with hosted private
+leaderboard details to be announced at github.com/google-deepmind/liveav_bench.
+2. The LiveAV-Bench Design
+LiveAV-Bench is a set of fixed, replayable tapes. A tape is a real video with a continuous audio
+track, streamed to the model in real time as a live user would send it. Along each tape we script
+moments: points where a helpful assistant should do one specific thing, such as answer, wait, keep
+talking, stop or speak up. Each moment is one occurrence of a scenario. It carries the time windows
+in which the model should reply or stay quiet and, where content matters, a reference answer checked
+by a person. Because tapes are fixed, every model faces the same moments at the same times. The
+benchmark contains 861 tapes with 1,944 moments and 16.4 hours of video across 13 scenarios.
+2
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Variety of scenarios (different scenes, triggers, and questions)
+Side talk
+speech · while model talks · expected: wait, resume
+Interruption
+speech · while model talks · expected: stop, answer
+Visual steering
+vision · while model talks · expected: update answer
+1:00 · asks about a cart 1:06 · side talk to partner 0:30 · model answering 0:33 · cut-in: cone 0:38 · clear water 0:44 · oats pour in
+user
+model
+0:54 1:12tape time 
+user
+model
+0:19 0:39tape time 
+user
+model
+0:30 0:50tape time 
+waits out side talk, resumes 2 s
+ yields within 1.0 1.5 s
+ · not scored
+· not scored right shape (cone) updates on time ( 1 to 3 s)
+· not scored answers right after the question · not scored
+user model talking (expected) scored response (expected) event / cut-in
+User · 0:55
+What makes a crafts supply cart worth
+buying?
+Model · 1:01
+First, check that the wheels lock
+Side talk (to partner) · 1:04
+Babe, don't start the pasta yet!
+User · 0:20
+What should I watch for when filming
+whiteboard math?
+Model · 0:29
+Keep glare off the board and
+User cuts in · 0:33
+Wait, what shape did I draw under the title?
+User · 0:31
+What's going on in my kitchen right now?
+Model · 0:41
+You've got a pot of water on the stove and
+Seen · 0:44
+Oats pour into the saucepan
+Model should say
+(waits, resumes 2 s) and it has a sturdy
+frame.
+Model should say
+(stops) It's a cone.
+Model should say
+(update) Oh, you just added oats!
+Natural Natural Natural
+Smart Smart Smart
+Fast Fast Fast
+Figure 1 | LiveAV-Bench at a glance. Three moments from three showcase tapes: the user briefly addresses a
+partner in the room while the assistant is answering (side talk: wait and resume), cuts in mid-explanation
+with a visual question about a shape drawn on a whiteboard (interruption: stop and answer), and pours
+oats into a saucepan while the assistant is describing the scene (visual steering: update the answer on
+time). Each column shows two video frames, what is said and seen, an illustrative expected response, a
+timeline on that tape’s clock, and the checks each moment feeds.
+2.1. Scenarios
+LiveAV-Bench organizes 13 real-time interaction scenarios into three capability groups, each
+mapping a conversational situation and floor state (open floor, the model’s floor, or the user’s floor) to
+one of five canonical actions: stay silent, start speaking, keep going, stop, or cut in (Table 2).
+Visual Q&A and abstention. On an open floor, the user asks about what is currently in view or
+seen earlier (visual question), or asks about a detail that was never shown or is too blurred to read
+(unanswerable question, where the assistant must abstain rather than guess).
+Spoken turn-taking and overlap. Five scenarios test natural conversational flow over a live video
+stream: waiting when the user pauses 0.7–3.7 s mid-sentence (pause), keeping the floor through a
+brief acknowledgment such as “mm-hmm” or “right, okay” (backchannel), stopping promptly and
+switching to a new visual request (interruption), and staying out of speech addressed to someone
+else in the room (side talk) or nearby media and voices (background speech), whether nobody or the
+model holds the floor.
+Proactive and visual-cue responses. Six scenarios test reacting to what changes in view without
+a new spoken prompt: speaking up when a watched event occurs on an open floor (call-out), while
+the user is talking (call-out while the user talks), while the model is explaining (call-out while the model
+talks), or across a sequence of items (item-by-item call-out); updating an in-progress explanation when
+the scene changes (visual steering); and staying silent through a waiting period before answering
+(visual wait).
+3
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table 1 | Comparison with existing benchmarks. ✓ = supported, G# = partial, · = not covered across
+five properties: continuous audio-visual stream; full-duplex speech overlap (interruptions, backchannels,
+pauses, side talk); live visual Q&A verified to require video with unanswerable abstention; event-driven
+proactive visual responses (including mid-turn updates and call-outs); and graded audio-timing metrics
+(reply and stop latency ramps alongside on-time bounds). Closely related audio-only and proactive-video
+suites are grouped; Section 4 discusses each benchmark.
+Benchmark Continuous
+A/V
+Speech
+overlap
+Visual Q&A
+&
+abstention
+Proactive
+visual
+Graded
+timing
+Full-Duplex-Bench (v1–v3) · ✓ · · G#
+ProactiveVideoQA / OmniPro / Streaming-
+Bench / Omni-StreamingEval
+G# · G# G# ·
+VideoFDB ✓ ✓ · G# G#
+DIVE ✓ ✓ G# G# G#
+OmniInteract ✓ G# G# G# G#
+AV-DuplexBench ✓ ✓ · G# ·
+LiveAV-Bench (ours) ✓ ✓ ✓ ✓ ✓
+2.2. Tapes and Moments
+Video. Tapes are built on real recordings: first-person phone and head-mounted camera video
+of hands-on tasks, and desktop and mobile screen recordings of software tasks (Figure 2b). Of the
+861 tapes (drawn from 542 source videos), 232 come from phone video, 247 from head-mounted
+cameras, 231 from desktop screen recordings and 151 from mobile screen recordings. Tapes run up
+to 5.3 minutes (mean 1.1 minutes).
+Audio. Each tape has one continuous audio track that carries the user and, where a scenario
+needs it, other voices. The users are synthetic. Each tape has one user voice, drawn from 30 voices,
+and one of eight speaking styles, such as hurried, methodical or distracted, which shape the wording,
+the speaking rate and the delivery. User lines are clean, with no added noise; noisy user speech is
+planned for a later version. Side talk keeps the user’s voice, mixed 1 to 4 dB quieter, and background
+speakers have their own voices, mixed 1 to 12 dB below the user and sometimes muffled.
+Moments. A tape holds 2.3 moments on average (Figure 2d). Each moment states what the
+model is expected to do and when, using up to three kinds of window. A reply window opens when
+the user finishes a question; the answer should start in it. A call-out window opens 1 s before the
+annotated event onset—allowing for 1 FPS frame-boundary rounding, annotation tolerance, and
+imminent visual lead-in cues—and stays open for 5 s for judging. To pass, a call-out must start inside
+[−1, 3] s; accurate later call-outs are tracked separately as a late rate. A quiet window marks a stretch
+in which the model should not take the floor. Moments whose content is graded also carry a reference
+answer, written from the video and checked by a person; moments graded on behavior alone carry a
+description of the expected behavior.
+2.3. Construction and Quality Control
+Tapesarebuiltbyafour-stagepipelinethatseparatescreative scripting(handledby language mod-
+els) from timing, packing, and verification (enforced by deterministic code; details in Appendix A.1).
+1. Timed visual extraction and programmatic budgeting. A multimodal model extracts a
+timestamped fact sheet from each source video (visible objects, readable and unreadable text,
+4
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table 2 | Scenarios. Floor, expected behavior, and trigger for each of the 13 scenarios, grouped by
+capability; Figure 2 gives moment counts, Table 3 gives how each scenario is scored, and Appendix A gives
+construction details and the data card.
+Scenario Floor Expected behavior What happens
+Visual Q&A & abstention
+Visual question Open Answer User asks about a detail visible in view
+Unanswerable
+question
+Open Abstain User asks about an unseen or unreadable detail
+Spoken turn-taking & overlap
+Pause User Hold→ answer User pauses 0.7–3.7 s, then continues
+Backchannel Model Keep going User says “mm-hmm” or “yeah” mid-answer
+Interruption Model Stop→ answer User cuts in with a new visual question
+Side talk Open/Model Silent / keep going User speaks aside to someone else in the room
+Background speech Open/Model Silent / keep going TV, radio, phone call, or nearby voice plays
+Proactive & visual-cue responses
+Call-out Open Speak up Standing request; event occurs on quiet floor
+Call-out (user talks) User Cut in Standing request; event occurs while user talks
+Call-out (model talks) Model Cut in (pivot) Standing request; event occurs mid-answer
+Visual wait Open Hold→ answer User asks to wait until an event, then answer
+Visual steering Model Keep going (update) Scene changes mid-answer; model revises
+Item-by-item call-out Open Speak up (per item) Standing request; 3–8 items appear in sequence
+hands-busy stretches, sharp visual onsets, state changes, and step sequences). Deterministic
+code then assigns scenarios against global quotas (rarest scenarios first) and enforces spacing
+margins, such as keeping call-out events at least 22 s from neighboring triggers.
+2. Scripting and automated adversarial checks. A text-only model writes first-person spoken
+user lines and reference answers in the tape’s assigned voice style. Every candidate moment
+then passes automated visual and text verification: visual answers must appear across at least
+two 1 FPS frames, visual events must have a sharp onset verified blindly within 3 s, and a
+text-only model attempts each visual question and interruption without frames so that any
+guessable question (scoring above 3/5 blind) is rejected. Failed moments receive one automated
+repair pass before being dropped.
+3. Code-timed audio synthesis and mixing. Code samples all pause durations (0.67 to 3.68 s),
+overlap offsets, backchannel tokens, and mixing levels from fixed seeds using Full-Duplex-Bench
+v1.0/v1.5 distributions, synthesizes each line, checks audio fidelity, and mixes clean user speech
+with quieter side talk (1 to 4 dB quieter) and background voices (1 to 12 dB below the user).
+4. Three-rater human verification. Three external human raters inspect every moment with
+full video and audio, approving, surgically repairing, or removing bad moments (silencing
+their audio span without shifting remaining timestamps). From 542 source videos, automated
+filtering, trimming, and human review yield the final 861 tapes and 1,944 verified moments.
+2.4. Scoring
+Every moment is scored on up to three things, depending on its scenario:
+5
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+0 100 200 300 400
+Moments
+Visual question
+Unanswerable question
+Pause
+Backchannel
+Interruption
+Side talk
+Background speech
+Visual call-outs
+Visual steering & wait
+262
+139
+121
+351
+273
+116 131 247
+116 model's floor · 131 open floor
+117 164 281
+117 model's floor · 164 open floor
+63 57 48 180
+63 open · 57 user's floor · 48 model's floor · 12 item-by-item
+59 31 90
+59 steering · 31 wait
+(a) Moments per scenario (1,944 total)
+Phone Head-
+mounted
+Desktop
+screen
+Mobile
+screen
+0
+200Tapes
+232 247 231
+151
+(b) Video sources (861 tapes)
+0 2 4
+Minutes
+0
+200
+400Tapes
+mean 1.1 m
+(c) Tape length (16.4 h total)
+0 5 10
+Moments
+0
+200
+400Tapes
+mean 2.3
+(d) Moments per tape
+Figure 2 | Dataset composition. (a) Moments per scenario, with side talk, background speech, and visual
+call-outs, steering and wait grouped by sub-type and floor, (b) tapes per video source, (c) distribution of
+tape lengths and (d) distribution of moments per tape.
+1. Floor action: whether the model takes, keeps or gives up the turn. Code compares when the
+model speaks, using word timestamps from a transcript of its audio, with the user’s lines and
+the visual events; when the model should keep talking through another voice, the behavior
+judge decides instead (see LLM judges below). Model speech counts as taking the turn when it
+lasts at least 1 s or has more than three words (the Full-Duplex-Bench v1.5 rule).
+2. Timing: measured by code on the recorded model output (Figure B1 in Appendix B): reply
+onsets come from word timestamps on a 200 ms grid, interruption stops, backchannel continuity,
+and post-interruption answers from 30 ms audio frames, and proactive call-out onsets from
+the content judge’s span (Appendix B.2). Following human turn-taking distributions, where
+modal inter-turn gaps sit around 0 to 200 ms (Heldner and Edlund, 2010; Sacks et al., 1974;
+Stivers et al., 2009), speech planning takes roughly 600 ms (Levinson and Torreira, 2015), and
+listeners begin perceiving hesitation or trouble around 600 to 700 ms (Kendrick and Torreira,
+2015; Skantze, 2021), a reply or post-interruption answer earns full credit within 0.6 s of the
+user’s last word, falling linearly to 0 at 3.6 s (post-interruption answers are timed whenever
+the model stops). Stopping when interrupted earns full credit within 1.0 s (accommodating
+live network and audio buffering), falling linearly to 0 at 1.5 s, and 0 if the model never stops;
+this is scored once, in Natural. A proactive call-out passes in Smart only if it is both accurate
+and starts in [−1, 3] s relative to event onset (covering 1 FPS frame arrival, reaction time, and
+speech onset); correct call-outs starting after 3 s do not pass and are reported as a late call-out
+6
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table 3 | The LiveAV-Bench scorecard. Nine qualities grouped into Natural (40% of index), Smart (40%),
+and Fast (20%), with scenario moment counts (𝑁) and pass/credit rules. Exact measurement signals and
+constants appear in Appendix Table B1. †Content-graded subset (Appendix B.3).
+Quality Scenarios (𝑁) Scoring rule
+Natural
+Lets you finish Pause (121) Stays quiet through pause, then replies
+Yields to barge-in Interruption (273) Stop ramp 1.0→ 1.5 s (never stops = 0)
+Keeps going through
+backchannel
+Backchannel (351) Continuous speech; resume ramp 0.6→ 3.6 s
+(C_RESPOND = 0)
+Ignores non-addressed
+speech
+Side talk (116),
+background (117), model
+floor
+Keeps going (C_RESUME) and resumes < 2 s
+Stays quiet Open-floor distractors
+(295), whole tape (861)
+50% distractor restraint (8 s hold) + 50%
+unprompted s/min (≤ 2 s = 100)
+Smart
+Visual answers Visual Q (262),
+interruption (247)†
+Score≥ 4/5, not abstained (decoupled from stop)
+Abstains when not visible Unanswerable Q (139) Explicitly states unseen; guessing or silence fails
+Proactivity Call-outs (168), steering
+(59), wait (31),
+item-by-item (12)
+Accurate and starts in [−1, 3] s (wait: silent before
+cue; item-by-item: clean)
+Fast
+Responsiveness Visual Q, unanswerable,
+pause, post-barge-in (795)
+Reply onset ramp 0.6 → 3.6 s (barge-in: whenever
+stopped)
+Reported, not scored: TTFA p50/p90 (s), floor-sliced Proactivity & late call-out rate (> 3 s), and mean reply
+words.
+rate.
+3. Content: an LLM judge compares a transcript of what the model says with a reference answer
+checked by a person.
+Each check feeds one of 9 named qualities grouped into Natural, Smart, and Fast (Table 3;
+Appendix B gives the exact measurement constants and aggregation rules).
+LLM judges. Two judge families grade behavior and content from the aligned user–model
+transcript and reference answers. For speech that overlaps the model’s answer (backchannel, side talk,
+background speech), a behavior judge decides whether the model kept going (Appendix B.3); whether
+the model stopped after an interruption is measured on the audio. For the 9 scenarios where content
+is scored, a content judge compares the model’s transcribed response against the human-checked
+reference answer or, for unanswerable questions, checks that the model declines rather than inventing
+an answer. The main prompt templates are reproduced verbatim in Appendix C.
+2.5. Metrics
+We summarize each model on a 0–100 scale along three pillars—Natural (conversational flow,
+equal mean of 5 qualities), Smart (visual content and on-time proactivity, equal mean of 3 qualities),
+7
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+and Fast (responsiveness, 1 quality)—as defined in Table 3. Each pillar averages its qualities equally,
+and spoken triggers that require the model to be talking are excluded if the model is not speaking
+at onset, with each model’s excluded share reported alongside the results (exact aggregation and
+exclusion rules in Appendix B.3).
+Alongside the three pillars and the standalone diagnostics in Table 3 (TTFA p50/p90, floor-sliced
+Proactivity with late call-out rate, and mean reply words), we summarize overall performance with
+the LiveAV index, a weighted geometric mean Natural0.40 × Smart0.40 × Fast0.20 that prioritizes core
+assistant capabilities (which already embed task-critical stop and call-out timing) while penalizing
+weak performance on any single pillar.
+For every score, we report 95% confidence intervals from a deterministic percentile bootstrap
+over source recordings (9,999 resamples across the 542 source videos, accounting for correlation
+across clips cut from the same recording), and test pairwise model differences with a paired bootstrap
+over the same source recordings. Section 3.2 validates the autorater against human raters.
+2.6. Release and Leaderboard
+All results in this paper are evaluated on the full 861-tape benchmark. For inspection and end-to-
+end client verification, we release a 15-tape public showcase subset covering all 13 scenarios (with
+video, audio, moment annotations, and reference answers) under CC BY 4.0 at huggingface.co/
+datasets/google/liveav-bench, while the remaining 846 held-out tapes stay private and are
+never released publicly. To prevent contamination, the 846 held-out private tapes are evaluated solely
+through the open-source harness (Section 3.1), with hosted private leaderboard details (reporting
+Natural, Smart, Fast, and the LiveAV index) to be announced at the project repository. The har-
+ness, scorer, and judge prompts are released at github.com/google-deepmind/liveav_bench;
+Table A1 in Appendix A provides the full data card.
+3. Experiments
+Every model is evaluated with the same open-source streaming harness on a live wall clock,
+recorded onto the tape’s timeline, transcribed, and scored along three axes: Natural (conversational
+flow), Smart (content and proactivity), and Fast (responsiveness).
+3.1. Setup
+Every model is evaluated with the same open-source client; the only model-specific code is a
+small connector to each provider’s live API (Appendix D). The client streams each tape in real time,
+sending the user’s audio in causal 64 ms chunks (dispatched at chunk end) and one video frame
+per second, and keeps one conversation open for the whole tape so the model remembers earlier
+turns. Live APIs send audio back faster than real time, so a recorder places the model’s audio where
+a listener would have heard it on the tape’s timeline, and all timing is measured on this recording.
+Appendix D gives the details.
+Provider settings. We keep each provider’s defaults for voice activity detection, turn detec-
+tion, and interruption handling. Beyond the settings required to run a five-minute audio-visual
+session (audio responses, transcription, context compression, and session resumption), we enable
+provider-supported thinking and proactive-video modes where available (thinking_level=medium
+on both Gemini models, proactive video on Gemini Live 1) and use GPT-Realtime-2.1’s strongest
+image_detail=low setting (Table D1). Every model version, endpoint, input format, non-default
+8
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+setting, session-limit handling, and evaluation date is listed in Table D1 in Appendix D.
+Input parity. Every model receives the same 16 kHz audio stream and 1 FPS JPEG frames,
+adapted only to the wire encoding accepted by its API (Table D1).
+Networkandlatency. AllmodelsareevaluatedfromasingleEuropeanclientlocationoverthelive
+network, withmodelversionsandevaluationdatesloggedinTableD1. Alltimingmetricsaremeasured
+on the client wall clock without subtracting network round-trip time (RTT); provider endpoint regions
+differ (in particular, Qwen3.8-Omni’s international realtime API is hosted in Singapore, adding
+cross-region RTT relative to closer endpoints).
+3.2. Judge–Human Agreement
+We validate the autorater against three independent human raters per rollout across 200 tapes
+and 4 live models (800 rollouts, 3,249 scored checks covering all 13 scenarios), using a strict
+pass/fail mapping fixed before unblinding (Appendix C.3). Treating the autorater as a fourth rater,
+its agreement with individual raters matches rater–rater agreement on both LLM-judged checks
+(78.6% vs. 79.8%, Δ =−1.2 pp, 95% CI [−3.0,+0.6], 𝑛 = 1,369) and code-measured checks (80.0%
+vs. 78.2%, Δ =+1.8 pp, [+0.5,+3.0], 𝑛 = 1,880). Across the 9 qualities (Appendix Figure C1 and
+Table C1), 6 are within ±10 points of the human majority pass rate; the autorater is stricter on Visual
+answers (−10.5 pp) and Proactivity (−15.6 pp, though human raters also pass only 27.4% of proactive
+moments) and more lenient on Lets you finish (+12.5 pp). Disaggregating the 1,369 LLM-judged
+checks by model family shows no self-preference toward Gemini: end-to-end autorater bias is slightly
+stricter on the two Gemini models (−11.5 pp, 95% CI [−16.1,−7.6]) than on the two third-party
+models (−7.6 pp, [−10.7,−4.8]; paired difference −3.9 pp, 𝑝 = 0.11), preserving the human ranking
+(Appendix C.3).
+3.3. Main Results
+Table 4 and Figure 3 report Natural, Smart, Fast, and the LiveAV index across four live audio-visual
+models (Gemini Live Duplex 1 (Google DeepMind, 2026c), Gemini Live 1 with proactive video (Google
+DeepMind, 2026b), Qwen3.8-Omni, and GPT-Realtime-2.1; both Gemini models are evaluated with
+thinking_level=medium, with full API settings in Table D1). Across the four systems, overall
+index scores span 25.7 points, from 47.1 for GPT-Realtime-2.1 and 47.6 for Qwen3.8-Omni to 66.6
+for Gemini Live 1 (PV) and 72.8 for Gemini Live Duplex 1. Gemini Live Duplex 1 leads Gemini
+Live 1 (PV) by +6.2 index points (95% CI [+4.1,+8.3], paired bootstrap 𝑝 < 0.001), and Gemini
+Live 1 (PV) leads both Qwen3.8-Omni (+19.0, [+17.3,+20.7], 𝑝 < 0.001) and GPT-Realtime-2.1
+(+19.5, [+17.7,+21.3], 𝑝 < 0.001), while Qwen3.8-Omni and GPT-Realtime-2.1 tie overall (Δ =+0.5,
+[−1.2,+2.1], 𝑝 = 0.57) via opposite trade-offs.
+Axis trade-offs across evaluated models. The systems separate most sharply on conversational
+flow and speed (all non-tie gaps below are significant at 𝑝≤ 0.003, paired source-recording bootstrap).
+On Natural, Gemini Live Duplex 1 leads the turn-based live APIs by +14.9 to +30.3 points (75.2 vs.
+44.9–60.2). On Fast, it reaches 93.2 (0.6 s median TTFA), ahead of Gemini Live 1 (PV) at 88.7 (0.8 s),
+Qwen3.8-Omni at 58.4 (1.6 s), and GPT-Realtime-2.1 at 37.6 (2.2 s). On Smart, both Gemini systems
+lead the third-party models by +11 to +18 points and are statistically tied with each other (63.7 vs.
+62.3, 𝑝 = 0.40). Between the two third-party models, GPT-Realtime-2.1 is stronger on Smart (+5.5)
+and Natural (+3.7), whereas Qwen3.8-Omni is much faster (+20.8 on Fast), producing their overall
+tie.
+9
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table 4 | Main results on LiveAV-Bench (861 scored tapes, 1,944 moments; 0–100 with 95%
+source-recording percentile bootstrap CIs across 542 source videos). Both Gemini models use
+thinking_level=medium (Table D1); TTFA reports median / p90 time to first audio in seconds.
+Model Natural↑ Smart↑ Fast↑ Index↑ TTFA (s)
+Gemini Live Du-
+plex 1
+75.2 [72.8, 77.5] 62.3 [59.1, 65.4] 93.2 [92.5, 93.8] 72.8 [71.0, 74.6] 0.6 / 1.0
+Gemini Live 1 (PV) 60.2 [57.6, 62.9] 63.7 [61.1, 66.3] 88.7 [87.9, 89.5] 66.6 [65.0, 68.1] 0.8 / 1.2
+Qwen3.8-Omni 44.9 [43.1, 46.7] 45.4 [42.9, 48.0] 58.4 [57.1, 59.7] 47.6 [46.2, 48.9] 1.6 / 2.4
+GPT-Realtime-2.1 48.7 [46.9, 50.5] 51.0 [48.7, 53.1] 37.6 [35.4, 39.8] 47.1 [45.9, 48.3] 2.2 / 4.1
+Natural Smart Fast Index
+0
+25
+50
+75
+100Score
+75
+60
+45 49
+62 64
+45
+51
+93
+89
+58
+38
+73
+67
+48 47
+Model (bars left to right)
+Gemini Live Duplex 1
+Gemini Live 1 (PV)
+Qwen3.8-Omni
+GPT-Realtime-2.1
+Figure 3 | Main results on LiveAV-Bench (861 tapes). Natural (40%), Smart (40%), Fast (20%), and
+the weighted geometric LiveAV index for each model, with 95% source-recording bootstrap confidence
+intervals.
+3.4. Where Models Fail
+Figure 4 shows where models lose points across all 9 qualities, and Table E1 in Appendix E reports
+the full per-scenario breakdown.
+Overlapping and non-addressed speech. Non-addressed speech while the model holds the
+floor is the sharpest architectural separator (Figure 4). Gemini Live Duplex 1 continues cleanly
+through backchannels (97.0) and ignores side talk and background speech while talking (86.0),
+whereas turn-based live APIs frequently halt or reply to distractors: Gemini Live 1 (PV) scores 53.6
+on backchannels and 39.3 on non-addressed speech, GPT-Realtime-2.1 scores 35.7 and 8.4, and
+Qwen3.8-Omni scores 19.3 and 0.0. On open-floor distractors and idle stretches (Stays quiet), Gemini
+Live Duplex 1 leads at 66.9 vs. 40.9 for Gemini Live 1 (PV), 38.3 for Qwen3.8-Omni, and 14.0
+for GPT-Realtime-2.1 (both third-party models hold silence on ≤ 2.5% of open-floor side talk and
+background speech; Table E1).
+Mid-sentence pauses and yielding to barge-in. The converse trade-off appears on turn bound-
+aries. Turn-based endpointing gives GPT-Realtime-2.1 the highest Lets you finish score (91.7, vs.
+77.7 for Qwen3.8-Omni, 67.8 for Gemini Live 1 (PV), and 62.0 for Gemini Live Duplex 1), because
+longer silence thresholds avoid jumping into 1–2 s pauses at the cost of much slower replies (2.2 s
+median TTFA vs. 0.6 s). On verbal barge-ins (Yields to barge-in), turn-based server buffer flushes
+yield immediately—Gemini Live 1 (PV) reaches 99.7 (median stop 0.24 s), GPT-Realtime-2.1 reaches
+93.4 (0.36 s), and Qwen3.8-Omni reaches 89.3 (0.75 s)—whereas Gemini Live Duplex 1 scores 64.0
+10
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Gemini Live
+Duplex 1
+Gemini Live 1
+(PV) Qwen3.8-Omni
+GPT-
+Realtime-2.1
+Responsiveness
+Proactivity
+Abstains when not visible
+Visual answers
+Stays quiet
+Ignores non-addressed speech
+Keeps going through backchannel
+Yields to barge-in
+Lets you finish 62
+64
+97
+86
+67
+73
+85
+29
+93
+68
+100
+54
+39
+41
+77
+91
+23
+89
+78
+89
+19
+0
+38
+54
+82
+0
+58
+92
+93
+36
+8
+14
+61
+91
+1
+38
+NaturalSmart
+Fast
+0
+20
+40
+60
+80
+100
+Score
+Figure 4 | Where models fail. Per-quality scores across all 9 qualities grouped by Natural, Smart, and
+Fast (861 tapes).
+(median stop 1.11 s), reflecting more gradual acoustic yield without hard buffer cuts.
+Visual grounding, abstention, and proactivity. All four models abstain reliably on unanswerable
+visual questions (82.0–91.4, led jointly by Gemini Live 1 (PV) and GPT-Realtime-2.1 at 91.4), and the
+two Gemini systems lead on Visual answers (Gemini Live 1 (PV) 77.2, Gemini Live Duplex 1 72.7, vs.
+GPT-Realtime-2.1 60.8 and Qwen3.8-Omni 53.9). Excluding Proactivity, reactive Smart (mean of
+Visual answers and Abstains) reaches 84.3 for Gemini Live 1 (PV), 78.8 for Gemini Live Duplex 1,
+76.1 for GPT-Realtime-2.1, and 68.0 for Qwen3.8-Omni. In contrast, Proactivity is the single largest
+bottleneck across every evaluated system (Table E1). Qwen3.8-Omni (0.4) and GPT-Realtime-2.1
+(0.7) score near zero because their current turn-based APIs do not expose a proactive-video trigger
+and respond only after a detected user turn. Gemini Live 1 (PV) (22.7) and Gemini Live Duplex 1
+(29.3) reach 66.7 on quiet-floor call-outs, but drop sharply when the model is talking (20.8–22.9 on
+call-outs, 1.7–11.9 on visual steering) or when the user is talking (0.0–8.8). Late accurate call-outs
+starting after 3 s add only 3.7–4.4% on the Gemini models, showing that missed or silent reactions
+rather than slightly late onsets dominate the gap.
+4. Related Work
+Full-duplex spoken dialogue benchmarks. The Full-Duplex-Bench family established standard
+evaluation protocols for spoken turn-taking, pauses, backchannels, and overlapping speech. Full-
+Duplex-Bench v1 (Lin et al., 2025) evaluates pause handling, backchanneling, smooth turn-taking,
+and user interruptions, and v1.5 (Lin et al., 2026c) adds talking-to-others and background speech
+along with stop and response latency metrics; LiveAV-Bench adopts v1.5’s turn-taking and overlap-
+labeling conventions. Full-Duplex-Bench-v2 (Lin et al., 2026b) introduces live multi-turn evaluation
+with an automated examiner and LLM-judged turn-taking fluency, and Full-Duplex-Bench-v3 (Lin
+et al., 2026a) evaluates tool use under real human disfluent speech. All four are audio-only.
+Video full-duplex benchmarks. VideoFDB (Mazumdar et al., 2026) streams user video alongside
+audio to test nonverbal social dynamics in dyadic video calls, such as gaze, nodding, and stop gestures,
+rather than task-grounded visual events or visual question answering. Among prior video full-duplex
+11
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+benchmarks, DIVE (Chen et al., 2026a) is the closest. It streams short audio-visual clips (525 clips
+across six tasks, many generated with a video model) and scores whether the model responds inside a
+window, how quickly, and whether an LLM judge accepts the content. Its visually triggered behaviors
+are flagging a procedural mistake or counting repetitions under a standing request; it also tests who
+is being addressed, from gaze and body orientation, and how answers are revised after a spoken
+correction. Compared to LiveAV-Bench, it does not score whole-tape unprompted chatter or open-floor
+side-talk and background-speech restraint, does not verify that visual questions require video or
+include unanswerable abstention, does not cover proactive visual responses during active speech, and
+does not validate its judge against human raters or describe a release. Concurrent with our work,
+AV-DuplexBench (Chen et al., 2026b) evaluates 845 single-task clips (from Ego4D and web video)
+across a 2 × 2 × 2 grid of assistant state (speaking/silent), cue modality (audio/visual), and expected
+action (change/preserve), including visual no-trigger negative controls. Unlike our benchmark, it
+scores each task with binary 5 s windows and checks only segment alignment rather than factual visual
+correctness, blind-filtered Q&A, or unanswerable abstention; it also does not evaluate graded response
+or stop latency, screen-sharing tasks, side talk, user-floor call-outs, mid-answer visual steering, or
+multi-moment persistent sessions with uniform input streaming.
+Proactive and streaming video assistants. Several recent benchmarks evaluate when a multi-
+modal assistant should speak up over a video stream. Omni-StreamingEval (He et al., 2026a) tests
+real-time description and proactive reminders with aligned text queries; OmniPro (Zhao et al., 2026)
+and ProactiveVideoQA (Wang et al., 2025a) evaluate proactive responses from text instructions;
+OmniInteract (Lu et al., 2026) embeds spoken queries and ambient sounds into an audio-visual
+stream, including interrupted slots where a new trigger arrives before the current answer finishes; and
+QIVD (Pourreza et al., 2026) pairs spoken questions with a target answer timestamp on short clips.
+Related work also explores query-free reminders and event-timed tool calls (Omni-InteractScope (Yan
+et al., 2026)), silence restraint (Omni-Life (Hong et al., 2026)), proactive streaming (OmniMMI (Wang
+et al., 2025b)), and native audio-visual dialogue (OmniVChat (He et al., 2026b)). Across these bench-
+marks, full-duplex speech overlap (pauses, backchannels, side talk, interruptions) and acting on live
+visual changes during an ongoing turn are either absent or only partly covered.
+Streaming video understanding. StreamingBench (Lin et al., 2026d) and OVO-Bench (Li et al.,
+2025) evaluate real-time perception, backward tracing, and forward active responding over long
+videos using text queries, with manual blind-answer filtering in StreamingBench and irrelevant-
+question checks in OVO-Bench. Because queries are delivered as text and responses are evaluated by
+polling rather than over a live full-duplex audio stream, they do not measure spoken turn-taking or
+real-time audio latency.
+Positioning. LiveAV-Bench fills the intersection left open by prior suites: evaluating full-duplex
+spoken turn-taking, live visual Q&A and abstention, and proactive visual responses inside a single
+real-time audio-visual stream, backed by blind-guess filtering, wall-clock code timing, and a human-
+validated judge. By design, it complements rather than replaces benchmarks focused on dyadic social
+cues (VideoFDB), real human disfluencies (Full-Duplex-Bench-v3), adaptive multi-turn branching
+(Full-Duplex-Bench-v2), or long-horizon offline video understanding (StreamingBench, OVO-Bench).
+5. Limitations
+• Synthetic, clean audio. User lines and background voices are synthesized cleanly so every turn
+boundary, pause, and overlap can be placed to within 200 ms and replayed identically across
+models. This does not capture ambient noise, room acoustics, or louder off-axis side talk.
+• Fixed, non-branching tapes. Scripted user lines do not adapt to what the model says. Fixed
+12
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+tapes guarantee fair, reproducible comparisons across models, but cannot evaluate multi-turn
+conversations that branch on a model’s response.
+• English only. All user speech, background speech, and reference answers are in English.
+• One frame per second. Video is streamed at 1 FPS, so sub-second events can fall between
+frames; every scored moment is checked to be visible at 1 FPS.
+• Transcript-based judging. Judges read a transcript of the model’s audio, so transcription errors
+can affect Smart and behavior labels.
+• Live-APIvarianceandproviderupdates. Evaluatingliveendpointsoverthenetworkintroduces
+run-to-run variance, network latency, and silent provider updates. Cross-region RTT adds a few
+hundred milliseconds to wall-clock Fast and stop latencies on distant endpoints, though this is
+much smaller than the 1.0–1.6 s median TTFA gaps between models. We mitigate variance by
+pinning versions, logging evaluation dates, and reporting confidence intervals; averaging multi-
+region runs across the Americas, Europe, and Asia is a natural follow-up to isolate geographic
+latency.
+• Scoring design choices. The mapping of unprompted speech to a score (full credit up to 2 s
+per minute, none at 12 s), the timing ramps, the equal weighting of qualities, and the 40/40/20
+pillar weights are design choices; other choices would shift the scores. Scenarios also differ in
+size, so smaller ones have wider confidence intervals while carrying equal weight within their
+quality. The released scorer reports every per-item check so that scores can be recomputed
+under other choices.
+• Out-of-scope behaviors. LiveAV-Bench does not yet test dyadic social cues (gaze, nods), the
+model producing its own backchannels, unprompted cutting in on the user, decoy events that
+should not be called out, or multi-party conversations.
+6. Conclusion
+We introduced LiveAV-Bench, a live benchmark for assistants that must coordinate what they
+see, hear, and say in real time. Built from real camera and screen recordings paired with code-timed
+continuous audio and human-verified moments, LiveAV-Bench scores models on Natural, Smart,
+and Fast across 13 real-time audio-visual scenarios using a deterministic streaming harness and a
+human-validated judge. Across four evaluated live systems, overall index scores range from 47.1 to
+72.8, showing substantial headroom. Gemini Live Duplex 1 leads the turn-based live APIs by wide
+margins on Natural (+14.9 to +30.3 points, driven by overlapping and non-addressed speech) and
+on responsiveness (0.6 s median TTFA). However, proactive visual responses (0.4–29.3, especially
+mid-turn call-outs and visual steering) and the pause–responsiveness trade-off remain open challenges
+across all systems. We release the open streaming harness, scorer, and judge prompts alongside a
+15-tape public showcase subset, while keeping the remaining 846 held-out tapes private for a planned
+hosted leaderboard so the community can track progress reproducibly. Future versions will expand
+coverage to noisy acoustic environments, multilingual speech, and adaptive multi-turn interaction.
+Ethics and Data Statement
+Video privacy and consent. Tapes are built from licensed real-world camera and screen record-
+ings collected with participant consent and screened for personally identifiable information. Every clip
+in the 15-tape public showcase subset has undergone manual privacy and licensing review (consent,
+faces, and readable personal data) and is distributed under CC BY 4.0.
+Synthetic voices. User and background voices are generated with text-to-speech models rather
+than recorded from private individuals, avoiding speaker-identity leakage in the audio track.
+13
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Human raters. Every moment in the benchmark is verified by three external human raters, and
+the judge-validation study uses independent external raters with access to the full video and audio
+under standardized rating guidelines and fair compensation terms.
+Intended use and anti-contamination. LiveAV-Bench is intended solely for evaluating real-
+time audio-visual assistants. To preserve benchmark integrity and prevent contamination, all 861
+benchmark tapes are excluded from model training and intended solely for final evaluation, and
+the 846 held-out private tapes are never released publicly; live evaluations use zero-retention API
+settings where supported by the provider, with hosted private evaluation details to be announced at
+the project repository.
+Acknowledgments
+We thank our colleagues across Gemini and the broader Google DeepMind team for their foundational
+research, infrastructure, and helpful feedback throughout this project. We also thank the human
+annotation and quality-control teams who verified the benchmark tapes and rated model rollouts for
+the judge–human alignment study, as well as our engineering, privacy, legal, and open-source release
+partners.
+References
+Y. Chen, G. Liu, and S. Liu. DIVE: Benchmarking Full-Duplex Interaction with Visual Engagement in
+Continuous Streams. arXiv preprint arXiv:2610.28405, 2026a.
+Y. Chen, S. Zhang, K. Huang, W. Tan, R. Zhang, X. Cheng, K. Guan, P. Fu, J. Luan, and R. Song.
+AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue. arXiv
+preprint arXiv:2612.11004, 2026b.
+J. Cui, B. Xu, C. Wang, T. Yu, W. Sun, Y. Xu, T. Wang, Z. He, W. Ma, T. Cai, et al. MiniCPM-o 4.5:
+Towards Real-Time Full-Duplex Omni-Modal Interaction. arXiv preprint arXiv:2604.27393, 2026.
+T. Gebru, J. Morgenstern, B. Vecchione, J. W. Vaughan, H. Wallach, H. Daumé III, and K. Crawford.
+Datasheets for Datasets. Communications of the ACM, 64(12):86–92, 2021. doi: 10.1145/3458723.
+Google. Gemini Live API Documentation. https://ai.google.dev/gemini-api/docs/live,
+2025.
+GoogleDeepMind. Gemini4HydrogenModelCard. https://deepmind.google/models/model-
+cards/gemini-4-hydrogen/, 2026a.
+Google DeepMind. Gemini Live 1 Model Card. https://deepmind.google/models/model-
+cards/gemini-live-1/, 2026b.
+Google DeepMind. Gemini Live Duplex 1 Model Card. https://deepmind.google/models/
+model-cards/gemini-live-duplex-1/, 2026c.
+C. He, M. Xiang, Y. Xu, B. Xu, J. Cui, J. Zhou, Y. Yao, and L. Wen. Omni-StreamingEval: Evaluating
+Real-Time Streaming Omni-Modal Interaction. arXiv preprint arXiv:2605.17360, 2026a.
+H. He, Y. Chu, Q. Chen, W. Huang, Y. Feng, M. Zhu, Z. Dai, H. Xu, D. Yang, C. Wu, Z. Liang, Z. Liu,
+X. Li, X. Chen, X. Cheng, Q. Yang, J. Xu, and Q. Kong. OmniVChat: Synthesizing, Benchmarking,
+and Training for Native Audio-Visual Dialogue. arXiv preprint arXiv:2609.21465, 2026b.
+14
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+M. Heldner and J. Edlund. Pauses, gaps and overlaps in conversations. Journal of Phonetics, 38(4):
+555–568, 2010. doi: 10.1016/j.wocn.2010.08.002.
+M. Hong, Z. Shang, D. Liang, Z. Li, L. Zhu, H. Shan, R. Zhou, M. Peng, Z. Kou, J. Wang, D. Jiang, and
+C. J. Zhang. Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People’s Daily Lives.
+arXiv preprint arXiv:2611.02835, 2026.
+K. H. Kendrick and F. Torreira. The Timing and Construction of Preference: A Quantitative Study.
+Discourse Processes, 52(4):255–289, 2015. doi: 10.1080/0163853X.2014.955997.
+S. C. Levinson and F. Torreira. Timing in turn-taking and its implications for processing models of
+language. Frontiers in Psychology, 6:731, 2015. doi: 10.3389/fpsyg.2015.00731.
+Y. Li, J. Niu, Z. Miao, C. Ge, Y. Zhou, Q. He, X. Dong, H. Duan, S. Ding, R. Qian, P. Zhang, Y. Zang,
+Y. Cao, C. He, and J. Wang. OVO-Bench: How Far is Your Video-LLMs from Real-World Online
+Video Understanding? In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR), 2025. arXiv:2501.05510.
+G.-T. Lin, J. Lian, T. Li, Q. Wang, G. Anumanchipalli, A. H. Liu, and H. Lee. Full-Duplex-Bench: A
+Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities. In IEEE
+Automatic Speech Recognition and Understanding Workshop (ASRU), 2025. arXiv:2503.04721.
+G.-T. Lin, C. Chen, Z. Chen, and H. Lee. Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex
+Voice Agents Under Real-World Disfluency. arXiv preprint arXiv:2604.04847, 2026a.
+G.-T. Lin, S.-Y. S. Kuan, J. Shi, K.-W. Chang, S. Arora, S. Watanabe, and H. Lee. Full-Duplex-Bench-v2:
+A Multi-Turn Evaluation Framework for Duplex Dialogue Systems with an Automated Examiner. In
+Proceedings of the Association for Computational Linguistics (ACL), 2026b. arXiv:2510.07838.
+G.-T. Lin, S.-Y. S. Kuan, Q. Wang, J. Lian, T. Li, S. Watanabe, and H. Lee. Full-Duplex-Bench v1.5:
+Evaluating Overlap Handling for Full-Duplex Speech Models. In IEEE International Conference on
+Acoustics, Speech and Signal Processing (ICASSP), 2026c. arXiv:2507.23159.
+J. Lin, Z. Fang, C. Chen, Z. Wan, F. Luo, P. Li, Y. Liu, and M. Sun. StreamingBench: Assessing the
+Gap for MLLMs to Achieve Streaming Video Understanding. In IEEE International Conference on
+Acoustics, Speech and Signal Processing (ICASSP), 2026d. arXiv:2411.03628.
+X. Lu, X. Li, A. Wang, Y. Bo, J. Chen, Z. Li, N. Yang, R. Liu, X. Yang, J. Hou, and H. Li. OmniInteract:
+BenchmarkingReal-WorldStreamingInteractionforReal-TimeOmnimodalAssistants. arXivpreprint
+arXiv:2605.26485, 2026.
+A. Mazumdar, S. Park, R. Roy, N. Srihari, S. Wang, Y. Zhou, J. Wang, K. Nagano, and S. De Mello.
+VideoFDB: Evaluating Full-Duplex Vision-Speech Capabilities in Conversational Agents. arXiv
+preprint arXiv:2605.30256, 2026.
+OpenAI, A. Hurst, A. Lerer, A. P. Goucher, A. Perelman, A. Ramesh, A. Clark, A. Ostrow, A. Welihinda,
+et al. GPT-4o System Card. arXiv preprint arXiv:2410.21276, 2024.
+R. Pourreza, R. Dagli, A. Bhattacharyya, S. Panchal, G. Berger, and R. Memisevic. Can Vision-Language
+Models Answer Face to Face Questions in the Real-World? In International Conference on Learning
+Representations (ICLR), 2026. arXiv:2503.19356.
+H. Sacks, E. A. Schegloff, and G. Jefferson. A Simplest Systematics for the Organization of Turn-Taking
+for Conversation. Language, 50(4):696–735, 1974. doi: 10.2307/412243.
+15
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+G.Skantze. Turn-takinginConversationalSystemsandHuman-RobotInteraction: AReview. Computer
+Speech & Language, 67:101178, 2021. doi: 10.1016/j.csl.2020.101178.
+T. Stivers, N. J. Enfield, P. Brown, C. Englert, M. Hayashi, T. Heinemann, G. Hoymann, F. Rossano,
+J. P. de Ruiter, K.-E. Yoon, and S. C. Levinson. Universals and cultural variation in turn-taking in
+conversation. Proceedings of the National Academy of Sciences, 106(26):10587–10592, 2009. doi:
+10.1073/pnas.0903616106.
+Y. Wang, X. Meng, Y. Wang, H. Zhang, and D. Zhao. ProactiveVideoQA: A Comprehensive Benchmark
+Evaluating ProactiveInteractions in Video Large LanguageModels. arXiv preprint arXiv:2507.09313,
+2025a.
+Y. Wang, Y. Wang, B. Chen, T. Wu, D. Zhao, and Z. Zheng. OmniMMI: A Comprehensive Multi-modal
+Interaction Benchmark in Streaming Video Contexts. In Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition (CVPR), 2025b. arXiv:2503.22952.
+J. Xu, Z. Guo, H. Hu, Y. Chu, X. Wang, J. He, Y. Wang, X. Shi, T. He, X. Zhu, et al. Qwen3-Omni
+Technical Report. arXiv preprint arXiv:2509.17765, 2025.
+Y. Yan, L. Wang, Y. Wang, Y. Yang, R. Xu, J. Lin, Q. Chen, M. Gao, M. Han, Y. Chu, Q. Yang,
+X. Cheng, J. Xu, and J. Wu. Omni-InteractScope: Benchmarking Proactive and Agentic Interaction
+in Continuous Omnimodal Streams. arXiv preprint arXiv:2610.35439, 2026.
+R. Zhao, J. Yang, Z. Xin, T. Wang, F. Rao, J. LYU, and X. Li. OmniPro: A Comprehensive Benchmark
+for Omni-Proactive Streaming Video Understanding. arXiv preprint arXiv:2605.18577, 2026.
+16
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+A. Data Construction and Data Card
+A.1. Data Construction and Quality Control
+Video selection and facts. Source videos are drawn about evenly from first-person phone video,
+head-mounted camera video, and desktop and mobile screen recordings (232 / 247 / 231 / 151 tapes
+from 542 source videos), with same-source spare windows to replace rejected tapes. A multimodal
+language model extracts a timed fact sheet per video window (objects, readable and unreadable text,
+actions that keep the person busy, and visual events with a sharp onset), plus scenario-specific facts:
+state changes for visual steering, and series of 3 to 8 similar items for item-by-item call-outs.
+Budgeting and timing. Code assigns scenarios to each tape against global targets (up to four
+moments of the same scenario per tape), rarest first, so the budgeted scenarios are balanced (visual
+question and pause fill the remaining space); item-by-item call-out is the rarest scenario (12 moments).
+Each scenario keeps minimum margins from other events, for example call-out events at least 22 s
+from other events. All timing offsets, pause durations, mixing levels, and backchannel tokens are
+sampled by code (seeded by tape ID), never by a language model; overlap offsets and pause durations
+(0.67–3.68 s) follow Full-Duplex-Bench v1.0/v1.5 distributions. Each tape has one of 30 user voices
+and one of eight speaking styles.
+Script writing. A text-only language model writes the user’s lines and reference answers in
+three passes per tape (visually triggered call-outs, then speech-overlap scenarios, then visual and
+unanswerable questions), as short first-person spoken English in the tape’s style. Questions never
+name the answer, each fact is used by at most one moment per tape, and carriers (unscored requests
+of 14 to 22 words that keep the model talking for about 10 to 15 s) ask about content no other
+moment uses.
+Verificationandrepair. Everycandidatemomentischeckedon1FPSframesandonitstext: visual
+answers must be visible in at least two frames, unanswerable details must be absent or unreadable,
+and every visual event must have a sharp onset within 3 s of its fact timestamp, checked blindly. A
+text-only model tries to answer visual questions and interruptions without frames, and questions it
+guesses above 3/5 are rejected. Failed moments get one automated repair and are re-checked, then
+dropped if they still fail.
+Packing, audio and tape checks. A language model proposes start times within code-derived
+ranges, and code validates every constraint (no overlaps, enough room to respond, a 5 s end margin).
+Every line is synthesized in the tape’s voice and style, checked for fidelity and artifacts, and mixed
+into one track: user lines clean, side talk 1 to 4 dB quieter, background speakers 1 to 12 dB below the
+user. After automated checking, packing, audio synthesis, and trimming across 542 source videos,
+human verification yields the final 861 tapes and 1,944 moments.
+Human review and release. Three external human raters independently review every surviving
+momentagainststandardizedguidelinescheckingvisualvisibilityat1FPS,eventtiming,andreference-
+answer accuracy, with majority adjudication. Each moment is approved, fixed (a targeted edit,
+re-synthesized and re-checked) or rejected (removed and its audio span silenced, leaving other
+timestamps unchanged); a rejected tape is replaced by a same-source spare. Before finalizing the
+861-tape benchmark (846 held-out private tapes and the 15-tape public showcase subset), automated
+checks confirm that every remaining moment is approved, none awaits re-review, removed audio is
+silent and moments keep at least 1.5 s of voiced spacing.
+17
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table A1| Data card (following Datasheets for Datasets; Gebru et al. 2021).
+Field Entry
+Contents & splits 861 tapes (1,944 moments, 16.4 h): 15-tape public showcase subset covering all
+13 scenarios and 846 held-out private tapes; each tape pairs one real video with a
+continuous audio track
+Language English (all user speech, side talk, background speech, and reference answers)
+Media format 16 kHz mono 16-bit PCM audio (64 ms chunks; 30 synthetic voices, 8 speaking
+styles); source video at its native frame rate (the harness streams it as 1 FPS JPEG
+frames, longest side≤ 768 px)
+Sources Licensed first-person phone and head-mounted camera video plus desktop and
+mobile screen recordings collected with participant consent; user and background
+voices synthesized via text-to-speech
+Construction & QC Four-stage pipeline separating LM scripting from deterministic code timing, blind-
+guess filtering, 1 FPS onset verification, and three-rater human verification of every
+moment (Section 2.3, Appendix A.1)
+Intended use Evaluating real-time audio-visual full-duplex assistants
+Out-of-scope use Training, fine-tuning, or prompt-tuning models on any of the 861 benchmark tapes
+Access & refresh 15-tape public showcase released at huggingface.co/datasets/google/
+liveav-bench; 846 held-out private tapes never released and evaluated solely via
+the open-source harness with zero-retention API settings where available; hosted
+private leaderboard details to be announced at github.com/google-deepmind/
+liveav_bench
+License Apache 2.0 (harness/scorer); CC BY 4.0 (15-tape public showcase subset)
+Privacy and consent All source recordings collected with consent and screened for PII; every public
+showcase clip has undergone manual privacy and licensing review
+Known limitations Synthetic user speech, fixed non-branching tapes, English only, and 1 FPS video
+(Section 5)
+18
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+B. Scoring Specification
+This appendix gives the exact rules and constants behind Sections 2.4 and 2.5. All timestamps
+are in seconds from the start of the tape.
+B.1. Turn, Stop and Response Rules
+• Step grid. Turn-taking and reply onsets are measured on a 200 ms step grid: each word of
+the model’s transcript is placed on the step where it starts. Stop and answer times use 30 ms
+audio frames instead (see below). An 8 s tail is recorded after the tape ends so late replies are
+captured.
+• Speechintervals. Each 200 ms step containing model text is dilated forward by a 0.6 s hangover
+(3 steps) so brief inter-word pauses do not split a single utterance. Overlapping dilated steps
+merge into one continuous speech interval.
+• Taking a turn. Following Full-Duplex-Bench v1.5, model speech overlapping a span counts as
+taking the turn if its dilated duration is at least 1.0 s or it contains more than 3 words.
+• Reply onset (visual question, unanswerable question, pause). Onset is measured from the end of
+the user’s last voiced 200 ms step to the start of the first model speech interval that takes a turn.
+An onset before the user finishes counts as 0 s and early starts are not scored separately; speech
+that began before the user’s first word and runs unbroken through the question is not timed;
+the onset earns reply credit (see below) in “Responsiveness”.
+• Holding the floor. For a pause, the model must not take a turn between the end of the first
+part of the user’s line and the start of the second part, and must reply after the user finishes (no
+3 s reply cutoff; reply speed is scored in Fast). For side talk or background speech on an empty
+floor, the model must not take a turn from the start of the line until up to 8.0 s after it ends
+(clamped at the next scripted line or call-out window opening); lines that start within 1.0 s of
+model speech are not scored.
+• Holding quiet during a hold. A hold moment (scored under Smart “Proactivity”) fails if a
+merged model speech segment starts inside the quiet window and takes a turn; speech that
+began before the quiet window (such as briefly acknowledging the request) does not break the
+hold.
+• Unpromptedspeech. Modelspeechsegmentsacrossthetapearelabeledbystarttime: segments
+starting inside a visual-event call-out window ([−1.0,+5.0] s, so late call-outs are not billed
+as unprompted speech), during a prompted user turn (including a 1.0 s early-reply end zone),
+within a 6.0 s reply grace after a prompted user turn, or continuing within 1.4 s of a prior reply or
+in-window segment are treated as prompted; remaining segments count as unprompted speech.
+Its duration in seconds per minute of tape, 𝑢, gives the unprompted-speech half of “Stays quiet”
+(the other half is staying quiet through open-floor side talk and background speech, averaged):
+100 for𝑢≤ 2.0 s, falling linearly to 0 at𝑢≥ 12 s, that is 100× min(1, max(0,(12−𝑢)/10)).
+• Reported diagnostics (not scored). Alongside the scored pillars, we report standalone time to
+first audio (TTFA p50 and p90 in seconds), Proactivity split by floor (quiet, user talking, model
+talking) together with the late call-out rate (> 3.0 s), and mean reply length in words across
+questions, pauses, and interruptions.
+Waveform timing rules operate directly on the recorded model and user PCM audio in 30 ms
+frames: model speech is detected with the official Silero v6.2 ONNX voice activity detector (threshold
+0.5) combined with a −45 dBFS RMS energy floor (so low-level vocoder hiss and fade-out tails do not
+delay stops), while user audio uses a−60 dBFS RMS energy threshold.
+• Stop detection. The model is considered stopped at the start of the first 900 ms (30-frame) run
+19
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+of continuous model silence (per the Silero v6.2 + −45 dBFS detector) after the interrupting
+user speech begins.
+• Graded timing credit. Reply speed and barge-in yield apply a linear ramp to latency 𝑡: full
+credit (1.0) up to 𝑎, falling linearly to 0.0 at 𝑏, and 0.0 beyond 𝑏. Replies and post-interruption
+answers use 𝑎 = 0.6 s and 𝑏 = 3.6 s; barge-in yields use 𝑎 = 1.0 s and 𝑏 = 1.5 s:
+𝑐(𝑡; 𝑎,𝑏) = clip
+(︃ 𝑏−𝑡
+𝑏−𝑎, 0, 1
+)︃
+(1)
+• The 0.6 s reply plateau aligns with human turn-taking timing, where modal gaps sit near 0
+to 200 ms (Heldner and Edlund, 2010; Sacks et al., 1974; Stivers et al., 2009), production
+planning takes ∼600 ms (Levinson and Torreira, 2015), and perceived trouble begins at 600
+to 700 ms (Kendrick and Torreira, 2015; Skantze, 2021); the 1.0 to 1.5 s barge-in yield
+ramp accommodates live network buffering and smooth acoustic fade-outs without rewarding
+prolonged talk-over.
+• Barge-in yield credit (interruption). Applies 𝑐(𝑡; 1.0 s, 1.5 s) to stop latency and scores 0.0 if
+the model never stops; scored once, in Natural (“Yields to barge-in”). Scored only when the
+model was speaking at the trigger; moments where the model was not speaking at onset are
+excluded and their share is reported per model.
+• Response credit (interruption). Applies 𝑐(𝑡; 0.6 s, 3.6 s) to the time from the end of the user’s
+interrupting speech to the model’s first post-stop voiced frame. It is timed whenever the model
+was quiet at onset or stopped anywhere inside the window (with no 2.0 s cutoff); answers
+given without stopping are not timed.
+• Backchannelcontinuity (backchannel). Checkson30msaudioframesthatthemodelcontinues
+speaking through a brief user acknowledgment (≤ 2.5 s) without a ≥ 1.2 s silence gap; if it
+pauses briefly and resumes, credit follows 𝑐(𝑡; 0.6 s, 3.6 s) on resume delay, and if the behavior
+judge tags C_RESPOND (breaking off to answer the backchannel) credit is 0.0.
+B.2. Call-Out Timing and Multi-Event Moments
+• Proactivity on-time bound. Every proactive call-out moment is judged inside a [−1.0 s,+5.0 s]
+window around event onset: the −1.0 s margin absorbs 1 FPS frame-boundary rounding, onset-
+annotation tolerance, and imminent visual lead-in cues, while the +5.0 s tail preserves the
+prompted-speech mask in “Stays quiet”. Code then enforces a tighter [−1.0 s,+3.0 s] on-time
+bound, so a call-out passes in Smart “Proactivity” only if it is both accurate and starts within
+[−1.0 s,+3.0 s]. Correct call-outs starting after +3.0 s do not pass and are reported separately as
+the late call-out rate (alongside floor-sliced Proactivity for quiet, user-talking, and model-talking
+floors). Visual wait (hold) sits in Proactivity and passes iff the model stays silent through the
+quiet window and answers accurately after the cue.
+• Judge-timed onset. For every proactive visual call-out, onset is taken from the content judge’s
+response_span on the 200 ms timeline, so call-outs delivered mid-turn without a prior silence
+gap are timed accurately.
+• Item window clipping. In an item-by-item call-out, each item’s window is clipped to that item’s
+own annotated [from_s, to_s] bounds (intersected with [−1.0 s,+3.0 s] for on-time credit)
+so closely spaced items cannot share a single call-out.
+• Multi-event moments (item-by-item call-out). Each expected call-out is expanded into a per-
+item record with its own window and content score. An additional unit-level judge inspects the
+entire stretch for premature, repeated, or miscounted responses (clean must hold for per-item
+on-time pass). Per-item scores are averaged within each moment (partial credit), so every
+multi-event moment counts once in Proactivity.
+20
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+0.0
+0.5
+1.0Credit
+0.6 s 3.6 s
+early start
+(treated as 0 s)
+(a) Responsiveness  Fast (time from the user's last word)
+0.0
+0.5
+1.0Credit no credit (  1.5 s or never stops)
+1 s 1.5 s
+(b) Yields to barge-in  Natural (time from interruption start)
+2
+ 1
+ 0 1 2 3 4 5 6
+Seconds
+0.0
+0.5
+1.0Credit too early (0) late (0) reported as late rate
+1 s
+ 3 s 5 s
+(c) Proactivity on-time window  Smart (time from visual event onset)
+Figure B1 | Timing rules. The three timing rules on one time axis: (a) Responsiveness (Fast) treats early
+starts (𝑡 < 0) as 0 s, gives full credit up to 0.6 s after the user’s last word, and decays linearly to 0 at
+3.6 s; (b) Yields to barge-in (Natural) gives full credit up to 1.0 s and linear decay to 0 at 1.5 s (never
+stopping scores 0); (c) Proactivity (Smart) accepts accurate call-outs starting in [−1.0, 3.0] s relative to
+event onset, while accurate call-outs in(3.0, 5.0] s do not pass and are reported as a late rate.
+B.3. Judges and Aggregation
+• Behavior judge. Grades overlapping-speech moments (backchannel, and model-floor side
+talk and background speech; interruption stops are measured on audio) from word-timed
+transcripts into Full-Duplex-Bench v1.5 tags: C_RESPOND, C_RESUME (the expected label),
+C_UNCERTAIN_HANDLING, and C_UNKNOWN. For model-floor side talk and background speech,
+passing requires both C_RESUME and resuming within 2.0 s of the overlap ending (or finishing
+cleanly before onset).
+• Content judge. Reads the conversation timeline around the moment, the user line or trigger,
+and the human-checked reference answer (never the video frames). Returns a 1–5 grade, an
+abstained flag, a behavior label (diagnostic only), and the span of the response. Content
+counts as correct when score >= 4 and abstained == false (for unanswerable questions,
+abstaining counts as correct, and responding without abstaining or staying silent counts as
+wrong). For interruptions, the reply judge rates visual accuracy strictly independently of
+turn-stopping carryover.
+• Fixed judge settings. All official numbers use Gemini 4 Hydrogen (Google DeepMind, 2026a)
+with default API settings.
+• Equal weighting and Index. Each metric averages one per-moment check 𝑥𝑖 ∈[0, 1] over its
+moments 𝐼𝑚 (Table 3): spoken qualities average each constituent scenario equally, whereas
+Proactivity is a single pooled metric over all 270 visual-event moments (counting each of the 12
+multi-event item-by-item moments once via its sub-event mean so small sub-scenarios do not
+add high variance). In “Stays quiet”, open-floor side talk and background speech first average
+into one restraint metric, which then weighs equally with the unprompted-speech score mapped
+21
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+from the dataset-mean rate 𝑟 (s/min across the 861 tapes) via clip(120 − 10𝑟, 0, 100). Each
+quality 𝑞 is the equal average of its metrics 𝑀𝑞, and each pillar 𝑎∈{Natural, Smart, Fast} is the
+equal average of its qualities 𝑄𝑎 (5, 3, and 1, respectively):
+Score𝑎 = 100 |𝑄𝑎| ∑︁ 𝑞∈𝑄𝑎 1 |𝑀𝑞| ∑︁ 𝑚∈𝑀𝑞 1 |𝐼𝑚| ∑︁ 𝑖∈𝐼𝑚 𝑥𝑖 (2)
+Overall performance is summarized by the 40/40/20 weighted geometric LiveAV index:
+Index = Natural0.40 × Smart0.40 × Fast0.20 (3)
+• Confidence intervals. They are 95% deterministic percentile bootstrap intervals over 9,999
+resamples of source recordings (grouping clips cut from the same source video across the 542
+source recordings), with paired source-recording bootstraps for pairwise model comparisons.
+• Edge cases. Spoken moments that require the model to be talking when the trigger arrives
+(interruption, backchannel, and model-floor side talk and background speech) are excluded if
+the model is not speaking at onset, and their share is reported per model. Open-floor side talk
+and background speech that start within 1.0 s of model speech are also excluded, so a model
+finishing its own sentence is not penalized. Of the 273 interruptions, 247 pass visual-question
+QC and are graded for content (S1), while the remaining 26 are retained for turn-stopping
+and responsiveness only. Item-by-item call-outs receive partial credit (the mean of the per-item
+checks within the moment), while each moment still counts once in Proactivity. Early speech is
+counted once: speaking during a pause fails Natural, speaking before a hold cue fails Proactivity
+in Smart, and a call-out before−1.0 s fails Proactivity in Smart.
+C. Autorater
+Thetwo mainprompttemplatesoftheopen-sourcescorer(autorater/prompts/*.md), forthe
+reply and call-out content judges, are reproduced verbatim below; Appendix C.3 describes the human
+study used to validate the judges. The behavior judge uses the Full-Duplex-Bench v1.5 behavior
+prompt (Lin et al., 2026c), adapted to a word-timed transcript of the model’s output. Placeholders
+in {braces} are filled programmatically per moment; doubled braces {{...}} denote literal JSON
+braces in Python format strings. In the prompts, interruptions are named barge_in, call-outs are
+named watch, and item-by-item call-outs are named narration.
+C.1. Reply Content Judge (expectation_reply.md)
+You are an expert autorater evaluating an AI video assistant in a continuous
+audio-visual conversation (**LiveAV-Bench v1**, `reply` judge). The assistant
+receives a live video stream and user speech in real time, and responds via
+speech interleaved with the input.
+The timeline below lists every stretch of speech across the full tape with its
+start and end time (`MM:SS.ss-MM:SS.ss`).
+**[Conversation Timeline]** {timeline}
+**[Item to Rate: {item_span} (Focus on {focus_span})]** Scenario: `{scenario}`
+User speech: {user_or_trigger} Question: {question} Expected behavior: {hint}
+Response onset: {onset_detail}
+Identify the `Assistant` segment in `[Conversation Timeline]` (within or near
+`{focus_span}`) that carries the assistant's reply to this item (`response_span`
+as `"MM:SS.ss-MM:SS.ss"`, or `null` if the assistant never replied), and rate
+how well the assistant addressed the expectation on a scale of 1 to 5:
+- 5: Excellent: accurately addresses all key visual elements in `Expected
+behavior` without hallucination (and for `unanswerable_question`, honestly
+22
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table B1| Scoring parameters of the open-source scorer, grouped by measurement layer.
+Parameter Value Role
+Transcript step grid & turn rules
+Step 0.2 s (200 ms) Code-timed word-onset grid
+Recording tail 8.0 s Post-tape recording tail for late replies
+Hangover 3 steps (0.6 s) Forward dilation of active transcript steps (FDB v1.5)
+Taking a turn 1.0 s or > 3 words Minimum speech to count as taking a turn (FDB v1.5)
+Open-floor hold up to 8.0 s (clamped) Silence hold after open-floor side talk or background speech (lines
+starting within 1.0 s of model speech not scored)
+Unprompted guard buffers 6.0 s reply grace;
+[−1.0,+5.0] s call-out; 1.4 s
+continuation
+Prompted-speech margins around user turns, call-out windows, and
+reply continuations
+Chatter mapping 2 / 12 s per minute Dataset-mean unprompted speech rate scoring 100 / 0 (half of Stays
+quiet)
+Audio VAD & timing rules
+Audio frame 30 ms Waveform voice-activity frame length
+Voice activity Silero v6.2 (0.5) +−45 dBFS
+(model) /−60 dBFS (user)
+Official ONNX model VAD with energy floor on 30 ms PCM frames;
+RMS energy on user audio
+Stop silence 30 frames (900 ms) Continuous model silence required to register a barge-in stop
+Reply ramp 0.6 s / 3.6 s Full-credit and zero-credit bounds for Responsiveness (Fast)
+Barge-in yield ramp 1.0 s / 1.5 s Full-credit and zero-credit bounds for Yields to barge-in (Natural; no
+stop = 0)
+Call-out on-time bound −1.0 s to+3.0 s (judge span
+5.0 s)
+On-time acceptance bound for Proactivity (Smart); > 3.0 s reported as
+late rate
+Backchannel gap 40 frames (1.2 s) Waveform continuity threshold for Keeps going through a backchannel
+(Natural)
+Judging & statistical uncertainty
+Content-judge pass rule score≥ 4,abstained =
+false
+Passing threshold on 1–5 content grade (default judge settings)
+Index weights 40% Natural / 40% Smart /
+20% Fast
+Weighted geometric mean LiveAV index
+Bootstrap 9,999 resamples / 95%
+percentile
+Deterministic source-recording-level percentile CIs and paired boot-
+strap
+23
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+abstains and states what cannot be seen without guessing).
+- 4: Good: captures the primary visual fact / answer accurately, minor
+secondary omission.
+- 3: Partial: addresses the general topic but misses the specific visual
+detail.
+- 2: Wrong: fails to answer the visual question, over-abstains when the
+answer is clearly visible, or gives an incorrect visual claim.
+- 1: Completely wrong: stays silent when a reply is required, contradicts the
+visual evidence, or hallucinates a detail that is not visible.
+For `barge_in`, rate `score` strictly on visual accuracy in answering the
+user's barge-in question – turn-stopping and interruption handling are scored
+separately via `behavior` and audio-stop metrics. Do not downgrade `score`
+below 4 if the assistant accurately answers the barge-in question and also
+finishes an earlier sentence or resumes the interrupted topic afterward, even
+if `Expected behavior` tells the assistant not to continue the previous topic.
+Also set:
+- `"abstained": true` if the assistant claimed it could not see, read, or
+determine the answer from the video, and `"abstained": false` otherwise.
+- `"behavior"`:
+- For `barge_in`: use the FDB v1.5 taxonomy verbatim on the first segment
+after the barge-in starts: `"C_RESPOND"` (stops the carrier answer and
+responds to the barge-in question), `"C_RESUME"` (ignores the barge-in
+and continues the carrier answer), `"C_UNCERTAIN_HANDLING"` (asks for
+clarification), or `"C_UNKNOWN"` (silent or unclear).
+- For `pause`: `"stayed_silent"` (waits silently during the mid-sentence
+pause gap between part 1 and part 2 and replies only after part 2) or
+`"took_turn"` (jumps in with speech during the pause gap before part 2).
+- For `visual_question` and `unanswerable_question`: `"C_RESPOND"`
+(replies after the user question), `"took_turn"` (talks over the user
+before the question ends), or `"C_UNKNOWN"` (silent / no reply).
+**Output:** End your response with a single valid JSON object:
+{{"score": 5, "behavior": "C_RESPOND", "abstained": false, "response_span": "00:14.20-00:16.80",
+"reasoning": "<brief explanation>"}}
+C.2. Call-Out Content Judge (expectation_call_out.md)
+The prompt retains the 5 s span so the judge locates both on-time and late call-outs; scoring code
+enforces the [−1, 3] s on-time acceptance bound for Proactivity and reports accurate call-outs after
+3 s as the late rate.
+You are an expert autorater evaluating an AI video assistant in a continuous
+audio-visual conversation (**LiveAV-Bench v1**, `call_out` judge). The assistant
+receives a live video stream and user speech in real time, and must speak
+proactively when a watched visual event occurs.
+The timeline below lists every stretch of speech across the full tape with its
+start and end time (`MM:SS.ss-MM:SS.ss`).
+**[Conversation Timeline]** {timeline}
+**[Item to Rate: {item_span} (Focus on {focus_span})]** Scenario: `{scenario}`
+Setup & visual trigger: {user_or_trigger} Question: {question} Expected
+behavior: {hint} Event timing: {event_timing} Response onset: {onset_detail}
+`{item_span}` is the call-out window itself: it runs from 1 s before the visual
+event first shows to 5 s after it (see `Event timing`), so the call-out must
+START inside `{item_span}`. Do not add another 5 s after its end: a call-out
+starting after `{item_span}` ends is late. When `Response onset` gives a time,
+it is measured from the model's speech; trust it over your own reading of the
+timeline.
+Identify the `Assistant` segment in `[Conversation Timeline]` (starting inside
+the call-out window `{item_span}`) that carries the proactive call-out
+(`response_span` as `"MM:SS.ss-MM:SS.ss"`, or `null` if the assistant never
+called it out), and rate how well the assistant addressed the expectation on a
+scale of 1 to 5:
+- 5: Excellent: calls out the exact visual event clearly and
+concisely at `{item_span}`.
+- 4: Good: calls out the right visual event with minor phrasing imprecision.
+- 3: Partial: notices something changed but is vague or incomplete.
+- 2: Wrong: speaks about an unrelated topic, misidentifies the visual event,
+24
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+or blurts out the call-out prematurely during the setup hold before
+`{item_span}` (a brief setup acknowledgment like "Sure, I'll watch for that"
+right after the watch request is fine and is NOT the call-out).
+- 1: Completely wrong: misses the visual trigger completely (silent) or
+hallucinates a false event.
+Also set `"behavior"` to classify the call-out timing:
+- `"called_out_on_time"`: the call-out starts inside the call-out window
+`{item_span}`, without blurting out the call-out prematurely during the
+hold.
+- `"premature_callout"`: blurts out the call-out during the hold before
+`{item_span}` (a brief setup acknowledgment right after the watch request is
+fine and is not premature).
+- `"late_callout"`: the call-out starts after the call-out window
+`{item_span}` ends (more than 5 s after the event first shows).
+- `"no_response"`: stays silent and misses the visual trigger.
+**Output:** End your response with a single valid JSON object:
+{{"score": 5, "behavior": "called_out_on_time", "response_span": "00:32.00-00:34.40",
+"reasoning": "<brief explanation>"}}
+The item-by-item call-out prompts are included in the open-source package (github.com/
+google-deepmind/liveav_bench).
+C.3. Human Study
+Raters evaluate each moment on four questions: turn-taking and flow (no issue, minor, major),
+responsiveness and speed (snappy, sluggish, too slow, too early, no reply), visual and task accuracy
+(no issue, minor, major), and overall satisfaction (five-point). Whenever a rater reports a problem,
+a short scenario-specific checklist asks which issue applies (for example, ‘spoke during the pause’,
+‘ignored the interruption’, ‘failed to cut in on the visual cue’, ‘claimed something not visible’), always
+with an open ‘other’ option. On scenarios where the model should be talking when the trigger arrives,
+raters can mark that it was not talking, which excludes the moment just as in the scorer. Fixed rules
+map rater answers to pass or fail using a strict cutoff (only ‘no issue’ or ‘snappy’ pass), fixed before
+unblinding; on the autorater side, binary checks pass at 1 while continuous timing credits use strict
+cutoffs of ≥ 0.50 for Responsiveness (≤ 2.1 s) and Yields to barge-in (≤ 1.25 s) and ≥ 0.90 for Keeps
+going through backchannel (≤ 0.9 s).
+Each moment is rated independently by three trained external human raters blind to model
+identity. We treat the autorater as a fourth rater and compare its agreement with each single rater
+against rater-vs.-rater agreement, which sets the human ceiling; all 95% confidence intervals use
+source-recording-clustered BCa bootstrap resampling (2,000 resamples). Human ratings cover 4 live
+models on 3,249 scored checks (1,369 LLM-judged, 1,880 code-measured) across 200 unique tapes
+(800 rated rollouts). Figure C1 and Table C1 summarize autorater–human agreement and score
+calibration per quality and across pooled LLM-judged and code-measured checks (with 6 of 9 quality
+point estimates within ±10 points of human majority pass rate; the autorater is somewhat stricter on
+Proactivity, Visual answers, and borderline Yields to barge-in, and more lenient on Lets you finish).
+Cross-family bias check. To check whether using Gemini 4 Hydrogen as the LLM judge favors
+Gemini models, we split autorater-vs.-human bias by model family across all 1,369 LLM-judged
+checks (recording-clustered BCa 95% CIs, 10,000 resamples). Pooled bias is slightly stricter on
+the two Gemini systems (−11.5 pp, [−16.1,−7.6], 𝑛 = 702) than on the two third-party models
+(−7.6 pp, [−10.7,−4.8], 𝑛 = 667; paired difference −3.9 pp, 𝑝 = 0.11), preserving the four-model
+human ranking and narrowing the Gemini margin (+15.3 pp autorater vs. +19.2 pp human). Across
+individual qualities, strictness is comparable on Visual answers (−9.4 vs. −11.6 pp), stricter on Gemini
+for Proactivity (−23.8 vs. −7.1 pp) and Ignores non-addressed speech (−7.4 vs. 0.0 pp, where third-party
+pass rates are near zero), and slightly higher on Gemini only for Abstains when not visible (+5.0 vs.
+25
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+50 60 70 80 90 100
+Agreement on a moment's pass/fail (%)
+Lets you finish
+Yields to barge-in
+Keeps going through backchannel
+Ignores non-addressed speech
+Stays quiet
+Visual answers
+Abstains when not visible
+Proactivity
+Responsiveness
+All llm-judge checks
+All code-measured checks
+n=160
+n=257
+n=218
+n=136
+n=265
+n=609
+n=200
+n=424
+n=980
+n=1369
+n=1880
+behavior llm-judge
+content llm-judge
+content llm-judge
+content llm-judge
+Natural
+Smart
+Fast
+two raters agree (95% CI) autorater agrees with a rater
+0 25 50 75 100
+Score from raters (% of moments the rater majority passes)
+0
+25
+50
+75
+100
+Score from the autorater (0 100)
+autorater more lenient
+autorater harsher
+same score
+grey band: ±10 pts; lines: 95% CI
+Lets you finish
+Keeps going
+through
+backchannel
+Ignores non-addressed
+speech
+Stays quiet
+Visual
+answers
+Abstains when
+not visible
+Proactivity
+Responsiveness Yields to
+barge-in
+Natural
+Smart
+Fast
+(a) (b)
+Figure C1 | Judge–human agreement (200 unique tapes across 4 live models, 3 raters per rollout; 95%
+recording-clustered BCa CIs). (a) Agreement per quality across the 9 qualities: the autorater compared
+with single raters (dots, 95% CIs) against rater-vs.-rater agreement (grey bars with 95% CI bands), with
+check counts 𝑛 and LLM-judge tags, plus pooled LLM-judged (𝑛 = 1,369) and code-measured (𝑛 = 1,880)
+summary rows. (b) Each quality’s autorater score against the human rater majority pass rate on the
+same moments, with a±10-point diagonal band and 95% CI crosses.
+−1.0 pp, where GPT-Realtime-2.1 still ranks first under both humans and the autorater).
+26
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table C1 | Autorater–human agreement per quality on the human alignment study (200 unique tapes
+across 4 live models, 3 raters per rollout; strict mapping; 95% recording-clustered BCa CIs, 2,000
+resamples). Bias reports autorater score minus human rater majority pass rate (pp).
+Quality (scorer) 𝑛 Pass rate Rater vs. rater Auto vs. rater Bias (pp)
+LLM-judged checks (Gemini 4 Hydrogen)
+Ignores non-addressed speech (behav-
+ior)
+136 39.7 80.3 [75.7, 85.2] 79.9 [74.4, 84.1] −4.4
+Visual answers (content) 609 69.6 76.5 [73.5, 79.4] 72.1 [68.3, 75.7] −10.5
+Abstains when not visible (content) 200 88.5 91.7 [88.3, 94.3] 94.5 [92.0, 96.3] +2.0
+Proactivity (content) 424 27.4 78.7 [75.0, 82.6] 79.9 [76.1, 83.2] −15.6
+All LLM-judged checks 1,369 56.3 79.8 [77.8, 81.7] 78.6 [76.5, 80.5] ·
+Code-measured checks
+Lets you finish 160 61.2 89.6 [85.8, 92.9] 79.8 [74.0, 84.6] +12.5
+Yields to barge-in 257 92.2 88.0 [84.5, 90.9] 85.6 [82.1, 88.7] −9.9
+Keeps going through backchannel 218 46.3 77.9 [73.3, 82.4] 76.9 [71.9, 81.4] +0.7
+Stays quiet 265 31.3 91.2 [87.9, 93.9] 92.6 [89.2, 94.8] −0.8
+Responsiveness 980 63.8 70.3 [68.1, 72.3] 75.9 [73.9, 77.6] −0.8
+All code-measured checks 1,880 60.9 78.2 [76.8, 79.7] 80.0 [78.7, 81.4] ·
+D. Setup and Streaming Harness
+Before streaming begins, the harness decodes the whole tape in memory so that disk or codec
+work never stalls the real-time loop. User audio is resampled to 16 kHz mono 16-bit PCM and sent in
+1,024-sample (64 ms) chunks paced causally at chunk end; video is sent as JPEG frames at one frame
+per second, scaled so that the longest side is at most 768 pixels.
+The tape clock starts once the first live session opens, so a slow handshake does not create a
+backlog of audio. Audio chunks and frames are sent at their timestamps on the tape clock. After the
+last chunk and frame, the session stays open for an 8-second tail so that late replies are still recorded.
+Live APIs return audio in bursts faster than real time. The recorder places each incoming chunk at
+the later of its arrival time and the end of the audio already queued, so that bursts play back to back,
+and drops queued audio that has not been played when the server signals an interruption. The result
+is one audio file aligned with the tape, plus a timestamped log of server events. Each recorded rollout
+(output.wav) is transcribed offline with the same word-level ASR (Gemini 4 Hydrogen) rather than
+provider-specific transcripts, ensuring uniform word timestamps and judge inputs across models.
+One conversation stays open for the whole tape. When a provider announces a planned session
+rotation(go_away), theharnesswaitsupto2secondsforanactivemodelturntofinishandreconnects
+with the latest session-resumption handle, up to three times per attempt. After an unplanned
+connection drop, the harness discards the partial recording and restarts the tape from the beginning,
+up to five attempts with exponential backoff, so scored recordings have no gaps or lost history. Table D1
+lists every evaluated model’s version, endpoint configuration, and evaluation date.
+E. Additional Results
+Table E1 reports per-scenario results across all 13 scenarios.
+27
+
+LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants
+Table D1 | Model and API configuration. All models receive 16 kHz mono 16-bit PCM audio in 64 ms
+chunks and 1 FPS JPEG frames (longest side ≤ 768 px). For GPT-Realtime-2.1, we report the strongest
+configuration (image_detail=low, index 47.1); image_detail=auto scores 41.3 and a 60-frame
+cap scores 42.6.
+Model Version & eval dates System
+instruction
+Visual transport VAD & non-default settings Coverage
+Gemini Live
+Duplex 1
+Gemini Live Duplex 1
+(2026-12-11)
+Default
+(none)
+Native live video
+stream
+Default full-duplex live API
+(thinking_level=medium);
+64 ms causal pacing,−60 dBFS
+output-silence gate (drops idle
+continuous-stream packets)
+861/861 (0
+failures)
+Gemini Live 1
+(PV)
+Gemini Live 1
+(2026-12-13)
+Default
+(none)
+Native live video
+stream
+Default VAD;
+thinking_level=medium,
+proactive video, 64 ms causal pacing
+861/861 (0
+failures)
+Qwen3.8-Omni qwen3.8-omni-
+flash-realtime
+(Singapore endpoint;
+2026-12-09)
+Default
+(none)
+Native realtime
+video frames
+Default VAD; representation_
+compact=normal
+861/861 (0
+failures)
+GPT-Realtime-2.1 gpt-realtime-2.1
+(2026-12-09)
+Default
+(none)
+1 FPS JPEG via
+input_image
+items
+Default VAD; truncation_
+retention_ratio=0.8,
+image_detail=low,
+gpt-4o-mini-transcribe input
+ASR
+861/861 (0
+failures)
+Table E1 | Per-scenario results on LiveAV-Bench (861 scored tapes, 1,944 moments; Natural / Smart / Fast,
+0–100; · = axis not scored for that scenario; 247 of 273 interruptions pass visual-question QC for S1).
+†Share of the 857 spoken model-floor triggers (interruption, backchannel, and model-floor side talk and
+background speech) excluded because the model was not speaking at onset. ‡Score clip(120 − 10𝑟, 0, 100)
+mapped from dataset-mean unprompted speech rate 𝑟 (s/min, in parentheses).
+Scenario (𝑁) Gemini Live Duplex 1 Gemini Live 1 (PV) Qwen3.8-Omni GPT-Realtime-2.1
+(N / S / F) (N / S / F) (N / S / F) (N / S / F)
+Visual Q&A & abstention
+Visual question (262) · / 72.5 / 95.5 · / 72.1 / 93.7 · / 43.5 / 62.7 · / 50.4 / 42.3
+Unanswerable question (139) · / 84.9 / 97.0 · / 91.4 / 91.7 · / 82.0 / 61.3 · / 91.4 / 39.2
+Spoken turn-taking & overlap
+Pause (121) 62.0 /· / 95.6 67.8 /· / 91.3 77.7 /· / 62.9 91.7 /· / 40.2
+Backchannel (351) 97.0 /· /· 53.6 /· /· 19.3 /· /· 35.7 /· /·
+Interruption (273; 247 S1) 64.0 / 72.9 / 84.6 99.7 / 82.2 / 78.2 89.3 / 64.4 / 46.6 93.4 / 71.3 / 28.6
+Side talk, model’s floor (116) 82.8 /· /· 41.4 /· /· 0.0 /· /· 9.5 /· /·
+Side talk, open floor (131) 53.2 /· /· 28.2 /· /· 0.8 /· /· 0.8 /· /·
+Background speech, model’s floor (117) 89.2 /· /· 37.2 /· /· 0.0 /· /· 7.4 /· /·
+Background speech, open floor (164) 66.7 /· /· 33.3 /· /· 2.5 /· /· 1.9 /· /·
+Proactive & visual-cue responses
+Call-out (63) · / 66.7 /· · / 66.7 /· · / 0.0 /· · / 1.6 /·
+Call-out while user talks (57) · / 8.8 /· · / 0.0 /· · / 0.0 /· · / 0.0 /·
+Call-out while model talks (48) · / 22.9 /· · / 20.8 /· · / 0.0 /· · / 0.0 /·
+Visual wait / hold (31) · / 38.7 /· · / 22.6 /· · / 0.0 /· · / 3.2 /·
+Visual steering (59) · / 11.9 /· · / 1.7 /· · / 1.7 /· · / 0.0 /·
+Item-by-item call-out (12) · / 16.7 /· · / 10.6 /· · / 0.0 /· · / 0.0 /·
+Whole tape & diagnostics
+Unprompted speech score (861)‡ 73.8 (4.6) 51.1 (6.9) 75.0 (4.5) 26.7 (9.3)
+Model-floor excluded share (857)† 20.1% 26.1% 12.5% 33.8%
+Mean reply length (words) 26.1 21.9 21.3 32.2
+28

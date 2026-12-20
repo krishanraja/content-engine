@@ -1,0 +1,41 @@
+{
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm": {
+  "file": "fa497-8k.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm": {
+  "file": "fa497-pr1.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/exhibit992pr.htm": {
+  "file": "fa497-pr2.txt"
+ },
+ "https://cryptobriefing.com/anthropic-subsidize-terawulf-junk-bond/": {
+  "file": "fa497-cryptobriefing.txt"
+ },
+ "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/": {
+  "file": "fa497-investinglive.txt"
+ },
+ "https://www.zerohedge.com/markets/tenant-pays-coupon-anthropic-agrees-subsidize-landlords-525-billion-junk-bond-data-center": {
+  "file": "fa497-zerohedge.txt"
+ },
+ "https://secwatch.observer/filing/0001628280-26-079803": {
+  "file": "fa497-secwatch.txt"
+ },
+ "https://newsghana.com.gh/ai-debt-now-demands-more-than-a-big-name-tenant/": {
+  "file": "fa497-newsghana.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm": {
+  "file": "fa497-8k14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm": {
+  "file": "fa497-rf14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx993pressrelease.htm": {
+  "file": "fa497-pr14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm": {
+  "file": "fa497-slides.txt"
+ },
+ "https://data.sec.gov/submissions/CIK0001083301.json": {
+  "file": "fa497-edgar-submissions.txt"
+ }
+}

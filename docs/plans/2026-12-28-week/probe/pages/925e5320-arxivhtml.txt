@@ -1,0 +1,3657 @@
+Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Work
+3
+Model Architecture
+4
+Synthetic Alignment Training
+4.1
+Synthetic Task Families
+4.2
+Language-Based Supervision
+4.3
+Training Objective and Optimization
+5
+Experiments
+5.1
+Datasets and Evaluation Protocol
+5.2
+Prediction across Context Sizes
+5.3
+Ablations with Model Architecture, Data Recipes and Context Semantics
+5.3.1
+Model Architecture
+5.3.2
+Training Data Recipe
+5.3.3
+Context Semantics
+6
+Case Studies of Novel Capabilities
+6.1
+Prediction on Unseen Classes
+6.2
+Predicting Power Outages from Storm Warnings
+7
+Conclusion
+Acknowledgements
+References
+A
+Implementation Details
+A.1
+Encoders, Projector and Soft Tokens
+A.2
+Prompt Construction and Scoring
+A.3
+Sequence Length and Inference Cost
+B
+Synthetic Training Corpus
+B.1
+RandomSCM Tables
+B.2
+Authoring and Validation of WorldSCM Schemas
+B.3
+Realization of WorldSCM Schemas
+B.4
+Context Text, Notices and Paired Tables
+B.5
+Corpus Partitioning, Sampling and Trimming
+C
+Alignment Training Procedure
+D
+Evaluation Protocol
+D.1
+Dataset Selection and Splits
+D.2
+Construction of Context Text
+D.3
+Evaluation Metrics
+E
+Detailed Results
+E.1
+Performance by Table Characteristics
+E.2
+Ablations with
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+E.3
+Results on Individual Datasets
+F
+Prediction on Unseen Classes
+G
+Power Outage Prediction from Storm Warnings
+License: arXiv.org perpetual non-exclusive license
+arXiv:2612.11190v1 [cs.AI] 07 Dec 2026
+Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning
+Vignesh Kothapalli
+*
+Affiliation:
+Stanford University
+Vid Kocijan
+Affiliation:
+NVIDIA
+Abdullah Alchihabi
+Affiliation:
+NVIDIA
+Aaron Zolnai-Lucas
+Affiliation:
+NVIDIA
+Rishabh Ranjan
+Affiliation:
+Stanford University
+Myunghwan Kim
+Affiliation:
+NVIDIA
+Matthias Fey
+Affiliation:
+NVIDIA
+Jure Leskovec
+Affiliation:
+NVIDIA
+Affiliation:
+Stanford University
+Abstract
+Prediction on tabular data is seldom restricted to the table alone. Often it is domain specific information, such as expert domain knowledge, table, column, and task description, that provides valuable signal and complements the tabular data. However, existing models either rely solely on identifying statistical patterns in the data or attempt to combine the external information with the table by serializing its rows into text. Here we introduce Tabular-Language Predictor (TLP), a novel multimodal model that combines the statistical understanding from native tabular data with reasoning over external textual information. TLP uses a tabular encoder to generate query row embeddings, projects them into the LLM input space, and conditions them on external textual information for making predictions. We develop a synthetic alignment recipe for end-end training of TLP by pairing synthetic tables with textual descriptions and labeling rules. In an evaluation on 31 classification tasks, TLP consistently reduces error relative to both its tabular encoder and language/decision model components, outperforming them on context sizes ranging from 2 to 8,192 rows. At binary classification with smaller context sizes (under 32 context rows) TLP offers a 10-20% relative AUROC lift compared to the LLM- or TFM-based approach, with individual tasks seeing over 50% lift. Finally, we demonstrate a collection of novel model capabilities that existing TFMs do not exhibit, such as prediction on unseen classes and utilizing query-specific textual information. Overall, this work points to an exciting path forward for tabular prediction by combining statistical patterns in structured data with semantic understanding, world knowledge, and domain-specific information.
+†
+†
+* Work done during internship at NVIDIA.
+1
+Introduction
+Figure 1
+:
+TLP combines context text with labeled rows and outperforms both of its components.
+Rows show
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+(Kumo Tabular large with Nemotron 3 Nano 4B) and
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+(TabICLv2 with Qwen3 4B), each beside its TFM, which observes only the rows, and its frozen LLM, which receives text and rows as text.
+(a, b, d, e)
+Mean AUROC and Negative Log Likelihood (NLL) on 22 binary and 9 multiclass tables. With just two in-context examples (two rows of context), TLP raises mean AUROC over its TFM by up to 22%. To reach the same accuracy TFM needs 64 to 256 in-context examples. The frozen LLM trails TLP at every context size, and its line ends prematurly at the largest context that fits its window on every table.
+(c, f)
+Time per query on
+Diabetes130US
+, the TabArena table with the most context cells, at 32 columns, where TLP is up to 49
+×
+\times
+faster than the frozen LLM at 1,024 rows, its largest context on this table. Overall, TLP model is the strongest model for every context size and scales well with the context size.
+Tabular data is widely used for predictive modeling. Models learn from transaction histories to detect fraud, purchase records to recommend products, and clinical measurements to support diagnosis
+[
+1
+,
+2
+,
+3
+]
+. Accurate prediction often requires reasoning about what the table records, what its columns mean, and how the observed values relate to the prediction task. Much of this domain information is available as text in table, column, and task descriptions, as well as in guidance from domain experts. In fraud detection, for example, a table description may specify that each row represents an authorization attempt, a column description may clarify that the location refers to the merchant, and a task description may define the target as a confirmed case of unauthorized card use. An analyst’s guidance may further explain why a sequence of small purchases can signal card testing. Together, these descriptions and expert insights explain the patterns in past examples.
+An LLM or a Decision Model could, in principle, use textual domain knowledge for prediction by reading it alongside a serialized table
+[
+4
+,
+5
+,
+6
+]
+. The challenge is to learn reliable statistical patterns from labeled rows while also reasoning about their meaning. Language-generation pretraining provides limited preparation for inferring these patterns from in-context examples
+[
+7
+,
+8
+,
+5
+,
+4
+,
+6
+]
+. Serialization also consumes context tokens for every cell, limiting the number of labeled examples available to the model and reducing predictive accuracy
+[
+9
+,
+10
+]
+. Tree-based models and Tabular Foundation Models (TFMs) can learn statistical patterns from thousands of labeled rows, but their inputs typically omit the table and task descriptions, column definitions, and expert guidance that give those patterns meaning
+[
+11
+,
+12
+,
+13
+]
+. To our knowledge, no existing foundation model jointly learns from thousands of labeled rows and reasons over the accompanying textual domain knowledge.
+An ideal predictive foundation model would combine a TFM’s ability to learn from thousands of labeled rows with an LLM’s ability to reason over textual domain knowledge. Existing approaches pursue this goal from two directions. Text-aware TFMs embed column names and text-valued cells alongside numerical features
+[
+14
+,
+15
+,
+16
+]
+, but adding descriptions of the table or prediction task has yet to yield consistent gains in predictive accuracy
+[
+14
+,
+17
+,
+16
+]
+. LLMs adapted to tables can condition predictions on such descriptions, but each serialized row consumes part of the model’s context window
+[
+10
+,
+9
+,
+8
+,
+7
+]
+. For example, TabuLa-8B’s 8,192-token window accommodates at most a few dozen labeled rows on most tables
+[
+10
+]
+. The open challenge is to let textual domain knowledge guide how a model interprets patterns in thousands of labeled rows.
+Here we introduce the Tabular-Language Predictor (TLP)
+1
+1
+1
+Code is available at
+https://github.com/NVIDIA/structured-data-models
+.
+, a multimodal LLM that predicts the label of a query row using both tens of thousands of labeled context rows and accompanying textual domain knowledge. First, a tabular in-context encoder initialized from a pretrained TFM encodes the query row in the context of the labeled examples. Trainable projectors then map the resulting embeddings into the LLM’s input space. Finally, the LLM predicts the query label by conditioning on both the projected embeddings and text describing the domain, the task, or relevant expert insights. We train TLP end to end using a synthetic alignment procedure that pairs synthetic tables with text about the schema, domain, prediction task, and individual queries. This training teaches TLP to combine statistical patterns in the labeled rows with task-relevant information in the text to make accurate predictions across diverse tabular datasets.
+We demonstrate the versatility of our approach by applying it to multiple LLM and TFM backbones. We combine Kumo Tabular
+[
+13
+]
+with Nemotron 3 Nano 4B
+[
+18
+]
+and TabICLv2
+[
+19
+]
+with Qwen3 4B
+[
+20
+]
+. We evaluate the prediction quality of these models at different context sizes across 31 classification tasks from TabArena, BeyondArena and STRABLE
+[
+21
+,
+22
+,
+23
+]
+. The TLP consistently provides more accurate predictions than either of its components. In particular, TLP models outperform both the TFM and the LLM at small context sizes and match the TFM at large contexts, where statistical power of in-context examples overpowers semantic knowledge (Figure
+1
+). In binary classification experiments with lower context sizes (under context 32 rows) TLP models provide a relative 10-20% AUROC lift over the stronger of their components, with individual tasks seeing over 50% lift. The pattern holds on multiclass tasks, where TLP lowers the mean Negative Log Likelihood (NLL) at low contexts by
+0.11
+0.11
+with Kumo Tabular and
+0.285
+0.285
+with TabICLv2.
+Unlike an LLM, TLP scales well to large context sizes, keeping a small overhead over the performance of its TFM component. This makes TLP suitable for practical scenarios, saving the user from having to switch between multiple LLM and TFM models for predictive tasks. Finally, we demonstrate capabilities that existing TFMs lack. With a language model as the final predictor, TLP can be trained to predict classes absent from the labeled context, and can condition each prediction on text that accompanies the query, such as a storm warning to predict power outages across counties in the U.S.A. We believe these results open up promising future research directions with tabular in-context encoder integration enabling a new data modality for LLMs.
+2
+Related Work
+LLMs as tabular predictors.
+LLMs can predict from tables serialized as text, drawing on what they know about a domain. Prompting
+[
+24
+]
+relies on knowledge from pretraining, and LIFT
+[
+25
+]
+and TabLLM
+[
+9
+]
+fine-tune the LLM on one table. UniPredict
+[
+26
+]
+, GTL
+[
+27
+]
+, TabuLa-8B
+[
+10
+]
+and MachineLearningLM
+[
+28
+]
+train it across many tables, and TABLET
+[
+4
+]
+asks it to follow written instructions. Part of their accuracy comes from memorized benchmark tables
+[
+29
+,
+7
+]
+. However, an LLM learns less per serialized row than trees and TFMs do
+[
+5
+,
+9
+,
+8
+]
+, as MachineLearningLM trails TabICL
+[
+30
+]
+by 5.6 accuracy points at 512 rows. TLP instead maps the labeled rows to a fixed number of LLM input tokens, so they never fill its context window.
+LLM-assisted tabular predictors.
+Another line of work uses an LLM to help a separate tabular predictor. The LLM constructs features in CAAFE
+[
+31
+]
+and FeatLLM
+[
+32
+]
+, selects them in LLM-Select
+[
+33
+]
+, elicits priors in LMPriors
+[
+34
+]
+and AutoElicit
+[
+35
+]
+and supplies class scores in LLM-Boost
+[
+36
+]
+. Its knowledge stands in for labels, so the gain fades as rows accumulate
+[
+32
+,
+36
+]
+. Such explicit outputs also cannot convey a rule that changes the labels, a class absent from the rows or a note about one query. The closest such coupling, an LLM that reads the class probabilities of a TFM as text, trails TLP in our ablations (Section
+5.3.1
+).
+Tabular foundation models.
+TFMs learn to predict from the labeled rows of a table in one forward pass. TabPFN
+[
+37
+]
+pretrains a transformer on synthetic tables drawn from structural causal models, and its later versions
+[
+38
+,
+39
+,
+11
+]
+, TabICLv2
+[
+19
+]
+and Kumo Tabular
+[
+40
+]
+scale this recipe to larger tables. TabDPT
+[
+41
+]
+and Real-TabPFN
+[
+42
+]
+learn from real tables, and TabPFN-3-Plus and Kumo Tabular also embed text cells. However, none of these models reads the text about a table, such as its column meanings or domain knowledge.
+Text-aware TFMs.
+A related line of work embeds the column names and text cells of a table for a TFM. CARTE
+[
+43
+]
+and TARTE
+[
+44
+]
+pretrain on knowledge bases, while IngesTables
+[
+45
+]
+, TabSTAR
+[
+17
+]
+and ConTextTab
+[
+14
+]
+embed names and cells with text encoders. TabPFN Text Adapter
+[
+46
+]
+, CASE
+[
+15
+]
+and TILE
+[
+16
+]
+pass such embeddings to a TFM, and this modular design leads the STRABLE benchmark
+[
+23
+]
+. Text about the task, however, has not helped them. LLM-written column descriptions gave ConTextTab no significant gain, and a dataset description gave TabSTAR no measurable advantage in its design experiments.
+Multimodal encoders for LLMs.
+Multimodal models connect an encoder of another data type to an LLM through trainable projections, as LLaVA
+[
+47
+]
+, BLIP-2
+[
+48
+]
+and Flamingo
+[
+49
+]
+do for images. The alignment data decides what such a model can do, as LLaVA without its instruction data falls from 85.1% to 21.5% of the score of a text-only GPT-4. Time-LLM
+[
+50
+]
+, GraphToken
+[
+51
+]
+and HeLM
+[
+52
+]
+extend this design to time series, graphs and health records. HeLM predicts disease risk but learns each task in its weights, not from labeled rows. TableGPT2
+[
+53
+]
+and TAMO
+[
+54
+]
+project table representations into an LLM for question answering, not prediction. Closest to our setting,
+Azevedo and Loures [55]
+pass frozen Relational Transformer
+[
+56
+,
+57
+]
+embeddings to an LLM, but the LLM relies on its prompt text and outperforms the encoder on only 2 of 10 tasks. TLP shows that a multimodal LLM of this kind can outperform its encoder, a TFM, when the two are trained together on synthetic tables whose labels depend on both the rows and the text.
+Figure 2
+:
+TLP lets an LLM learn from labeled rows through a Tabular In-Context Encoder.
+(1)
+The encoder reads the query row with the labeled in-context examples, and a trainable projector maps its output to a few LLM input tokens.
+(2)
+The prompt places these tokens beside the context text and soft tokens shared across prompts, and maps each class to an answer letter, here
+A
+for
+No
+and
+B
+for
+Yes
+.
+(3)
+A softmax over the logits of the answer letters gives the class probabilities. The projector, the soft tokens and LoRA adapters on both models are trained jointly. The rows are illustrative and the text is abbreviated.
+3
+Model Architecture
+TLP predicts the label of a query row
+𝐱
+j
+⋆
+\mathbf{x}_{j}^{\star}
+by conditioning jointly on
+k
+k
+labeled in-context examples
+𝒟
+t
+=
+{
+(
+𝐱
+i
+,
+y
+i
+)
+}
+i
+=
+1
+k
+\mathcal{D}_{t}=\{(\mathbf{x}_{i},y_{i})\}_{i=1}^{k}
+, the schema
+S
+S
+with its column and class names, and the context text
+W
+W
+(Figure
+2
+). An LLM learns less than a TFM from labeled rows serialized into its prompt, and the serialized rows quickly exceed its context window. TLP therefore leverages a Tabular In-Context Encoder to map the labeled rows to a few LLM input tokens and serializes only the schema and the context text into the prompt. The encoder thus represents the statistics of the labeled rows, and the LLM interprets the meaning of the text.
+Tabular In-Context Encoder.
+To represent these statistics, the encoder maps any number of labeled rows to a fixed number of tokens (step 1). We initialize it from a pretrained TFM, TabICLv2
+[
+19
+]
+or Kumo Tabular
+[
+40
+]
+, and retain every layer before its classification head. The input of this head encodes the query row conditioned on the in-context examples, and depends only on its query and the context because queries do not attend to one another. As in other TFMs, the encoder processes the query and context under
+V
+V
+input views that permute the features and vary their preprocessing (Appendix
+A.1
+). Diverging from the typical TFM config, every view uses the same class order as the LLM prompt, so the encoder and the LLM refer to the same classes. A trainable projector maps the representation
+𝐡
+j
+(
+v
+)
+\mathbf{h}_{j}^{(v)}
+of view
+v
+v
+to one LLM input token,
+𝐛
+j
+(
+v
+)
+=
+g
+(
+𝐡
+j
+(
+v
+)
+)
++
+𝐞
+v
+,
+v
+=
+1
+,
+…
+,
+V
+,
+\mathbf{b}_{j}^{(v)}=g\bigl(\mathbf{h}_{j}^{(v)}\bigr)+\mathbf{e}_{v},\qquad v=1,\ldots,V,
+(1)
+where
+g
+g
+is a multilayer perceptron shared across views and
+𝐞
+v
+\mathbf{e}_{v}
+is a learned view embedding. Only the encoder’s cost grows with
+k
+k
+, since the LLM receives the labeled rows as
+V
+V
+in-context tokens, at most eight at evaluation.
+Prompt.
+The prompt conveys what these tokens cannot, namely what the table, its columns and its classes mean (step 2). It opens with the table description and four learned table tokens
+[
+58
+]
+. The number of context rows follows, and each column appears with its name, type and description and the same four learned column tokens (Appendix
+A
+). Any text about the query then precedes the query feature values. Categorical and string values appear as text, and each numeric value also carries its percentile among the context values of its column. The mapping from classes to answer letters reports the class frequencies of the labeled context. The in-context tokens follow it, with an instruction to apply any change to the labeling rule that the text states. The prompt thus integrates the statistics of the labeled rows into the text that explains the table.
+Prediction.
+From this prompt, the LLM predicts at a single answer position without generating a rationale (step 3). A softmax over the logits of single-token answer letters
+a
+y
+a_{y}
+, one per class
+y
+y
+, yields the class probabilities. TLP thus returns a probability for every class, so its predictions are scored like those of a TFM.
+4
+Synthetic Alignment Training
+Figure 3
+:
+The synthetic training corpus.
+(a)
+Drawing tables.
+Tables are drawn from causal graphs, sampledfor each RandomSCM table (dashed nodes have no column) and written once per WorldSCM schema by an LLM agent (purple). Shaded nodes mark the target.
+(b)
+Varying the context text.
+The four levels of context text and their shares, with study findings written by an LLM agent from separate studies of the schema.
+(c)
+Changing the labels through text.
+Without text, the query is
+legit
+. A notice relabels it
+fraud
+because its amount (ringed) reaches the median of the in-context amounts. A paired table relabels every row by a cutoff on distance, which only its study report conveys.
+TLP must learn when to rely on the in-context examples and when to rely on the text. These usually fall into one of the following scenarios: (1) The table examples are insufficient and the model needs to rely on external context to make the prediction. (2) The table examples are sufficient or more signal-rich than the additional context. (3) The table examples are signal-rich, but the context conveys information not present in the data, such as a rule or a policy change. We train TLP for all three situations with one prediction objective.
+Real tables do not record which situation a task presents, so we train on synthetic tables that set it by construction. As in TFM training, they are drawn from structural causal models (SCMs)
+[
+19
+,
+37
+,
+13
+]
+. Each table comes with context text that describes it, reports study findings or states a labeling rule (Figure
+3
+).
+4.1
+Synthetic Task Families
+A training task pairs a table with a query row and is formally the tuple
+e
+=
+(
+𝒟
+t
+,
+𝐱
+j
+⋆
+,
+y
+j
+,
+S
+,
+W
+)
+,
+e=\bigl(\mathcal{D}_{t},\ \mathbf{x}_{j}^{\star},\ y_{j},\ S,\ W\bigr),
+(2)
+where
+y
+j
+y_{j}
+is the label of the query row and the other symbols follow Section
+3
+. Tasks whose tables share a generating process form a task family. We build two such families with PluRel
+[
+59
+]
+, RandomSCM and WorldSCM. In both, rows drawn from an SCM are split into in-context examples and query rows. The context size
+k
+k
+ranges from 2 to 8,192, and whole RandomSCM tables and WorldSCM schemas are held out for validation (Appendix
+B.5
+). The two families thus differ in whether the text of a table carries meaning.
+RandomSCM.
+RandomSCM tables carry no semantic meaning and therefore train TLP to predict from the in-context examples alone. Each table has its own SCM, whose directed acyclic graph of 3 to 16 nodes comes from one of ten random-graph generator settings. Every edge of this graph applies a function from one of eight families, such as linear maps, small neural networks and tree ensembles. Noise is added at every node. Columns observe a random subset of these nodes, one categorical node is denoted the target, and the rest stay hidden (Figure
+3
+a).Table rows are then generated by sampling the values of the root nodes and passing values to the leaves, following the SCM definition. Since the columns and categories carry no semantically meaningful names,the labeled rows are the only source of information about the task.
+WorldSCM.
+By contrast, WorldSCM tables carry semantic meaning and train TLP to combine the in-context examples with descriptions. To achieve that, we generate 5,790 schemas with LLM agents, modeling organizational records, such as card payments. A schema states what a row represents and what each feature and class means, and it fixes an SCM over these variables. For each table, we sample the SCM parameters and draw rows, which in 15% of tables repeat the same entities(Appendices
+B.2
+and
+B.3
+). Tables of one schema thus share their graph and variable meanings but differ in effect sizes, noise levels and class frequencies.
+4.2
+Language-Based Supervision
+Context text.
+Context text conveys what a table means and can add facts about its population. Each WorldSCM table comes with one of four levels of this text (Figure
+3
+b). The first level gives the column names alone, the second adds a note for each column, and the third adds the schema description. The fourth level replaces the notes and description with study findings, which an LLM agent writes from statistics pooled over four separate realizations of the schema. Computed from many rows, these findings report what a few in-context examples cannot, such as the frequency of each class and the columns that separate the classes.
+Query-time labeling rules.
+A notice trains TLP to follow a labeling rule that changed after the in-context examples were labeled. Figure
+3
+c shows such a notice for card payments, under which a payment is fraud whenever its amount reaches the median of past payments. The in-context examples keep their old labels, while the query label follows the notice. Other notices swap two classes or state policies that remap classes within bands, categories or conditions. In every case, only the text reveals the new rule.
+Paired-table supervision.
+Paired tables train TLP to infer a feature’s relation to the target from the text. A paired table is a copy of a WorldSCM table with the same feature values and the same split into in-context and query rows. We pair up to a quarter of the WorldSCM tables in this way. Whereas a notice changes only the query label, the paired table relabels every row by a cutoff rule on one numerical feature. Each row breaks this rule with probability 0, 0.1 or 0.2. The context text of the paired table never states the rule. It reports the class counts of an independent study on each side of the cutoff instead (Figure
+3
+c). With few in-context examples, only this report reveals which feature sets the labels. A tenth of the studies are too small, mismatched or irrelevant, so that TLP learns to discount them.
+4.3
+Training Objective and Optimization
+Let
+P
+e
+​
+(
+ϕ
+)
+P_{e}(\phi)
+be the LLM prompt of a training task
+e
+e
+(Eq.
+2
+), which depends on the trainable parameters
+ϕ
+\phi
+of TLP through its soft tokens and in-context tokens. The target completion is
+c
+e
+=
+(
+a
+y
+j
+,
+τ
+end
+)
+c_{e}=(a_{y_{j}},\tau_{\mathrm{end}})
+, where
+a
+y
+j
+a_{y_{j}}
+is the answer letter of the correct class and
+τ
+end
+\tau_{\mathrm{end}}
+is the end-of-turn token. For a batch
+ℬ
+\mathcal{B}
+of queries, we minimize
+ℒ
+(
+ϕ
+)
+=
+−
+1
+|
+ℬ
+|
+∑
+e
+∈
+ℬ
+1
+2
+∑
+u
+=
+1
+2
+log
+p
+ϕ
+vocab
+(
+c
+e
+,
+u
+∣
+P
+e
+(
+ϕ
+)
+,
+c
+e
+,
+<
+u
+)
+,
+\mathcal{L}(\phi)=-\frac{1}{|\mathcal{B}|}\sum_{e\in\mathcal{B}}\frac{1}{2}\sum_{u=1}^{2}\log p_{\phi}^{\mathrm{vocab}}\bigl(c_{e,u}\mid P_{e}(\phi),c_{e,<u}\bigr),
+(3)
+where
+c
+e
+,
+<
+u
+c_{e,<u}
+denotes the preceding completion tokens and
+p
+ϕ
+vocab
+p_{\phi}^{\mathrm{vocab}}
+is the full LLM vocabulary next-token distribution. The loss is computed only at completion positions and weights every query equally.
+The projector and the soft tokens are trained in full, whereas the in-context encoder and the LLM are tuned through low-rank adapters (LoRA)
+[
+60
+]
+for 10,000 steps (Table
+3
+). LoRA is applied to the attention and feed-forward matrices of both models and, in Nemotron, to the Mamba input projections (Appendix
+A
+). Since every task shares this objective, the corpus alone decides when TLP relies on the rows and when on the text.
+5
+Experiments
+We evaluate how well TLP combines labeled rows with text. Section
+5.2
+compares its prediction error with that of its two components across context sizes, and Section
+5.3
+isolates the contributions of the architecture, the training data and the context text. To demonstratethat the results hold across backbones, we train two TLP models.
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+pairs the Kumo Tabular large encoder
+[
+40
+]
+with Nemotron 3 Nano 4B
+[
+18
+]
+, and
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+pairs TabICLv2
+[
+19
+]
+with Qwen3-4B-Instruct-2507
+[
+20
+]
+. Qwen3 4B refers to this instruction-tuned variant throughout. Both are trained with the recipe of Section
+4
+.
+5.1
+Datasets and Evaluation Protocol
+Our evaluation asks how prediction error changes with the number of labeled rows, so it needs tables large enough to supply up to 8,192 in-context examples. We therefore take every classification table in TabArena, BeyondArena and STRABLE
+[
+21
+,
+22
+,
+23
+]
+that has a context pool of more than 8,192 rows and at most eight classes and 100 feature columns. This yields 31 tables, 22 binary and 9 multiclass (Appendix
+D
+). Each table receives one fixed split, stratified, grouped or temporal as its data require, so the splits differ from the official protocols of the source benchmarks. Context sizes are powers of two, from 2 rows on binary tables and from the class count, rounded up to a power of two, on multiclass tables up to 8,192. At each size, we draw the in-context examples with three seeds and give every method the same contexts. We score binary tables by AUROC and multiclass tables by negative log-likelihood (NLL), averaged over the seeds
+[
+22
+]
+.
+Obtaining the TLP textual prompt.
+Each task comes with one context text. This text holds a table description, a note for each feature, and the description of possible answers. Every method that can consume text receives it unchanged across context sizes and seeds. We wrote the table, feature, and task descriptions using an LLM agent from the documents that the suite’s metadata points to, such as the provider’s documentation, its papers and the domain literature. To keep the test rows out of the prompt, the texts state class-conditional findings from the table’s own records only qualitatively and do not draw on community analysis of the dataset to prevent data leakage. Figure
+4
+shows how a prompt combines this text with the soft tokens and encoded table context. Everything before the “Query row” is shared by all queries of a task and can be cached, so only the values in this row change between predictions
+<|im_start|>user
+Table:
+Each row is one adverse event report in FDA’s CFSAN Adverse Event Reporting System [...] The curators labeled each report by the highest level of care listed: Hospitalization, else Visited Emergency Room, else Visited a Health Care Provider [...]
+T
+Columns (32 context rows):
+report_number (categorical): FDA’s number for the report
+C
+age (categorical): consumer’s age, in the unit of age_unit
+C
+outcomes (categorical)
+C
+Query row:
+report_number=2024-CFS-007177 [...] reactions=Diarrhoea, Vomiting age=21.00 age_unit=year(s) gender=Female [...]
+Predict outcomes
+(options: A=Hospitalization (the report lists a hospitalization [...]) (28%) B=Visited Emergency Room (the report lists an emergency room visit and [...]) (31%) C=Visited a Health Care Provider [...] (41%)):
+Statistical verdict:
+V
+[...]
+Instructions: weigh the options against the row, answer directly [...]
+<|im_start|>assistant
+outcomes=
+Table text
+description, 4 table tokens
+Columns
+name, type and note,
+then 4 column tokens
+Query row
+values and percentiles
+Classes
+answer letters with
+context frequencies
+Statistical verdict
+in-context encoder output
+Answer
+one letter, scored per class
+Figure 4
+:
+The anatomy of a TLP prompt.
+The first test query of the STRABLE table food-event at 32 context rows, with […] marking omitted text.
+T
+marks the four table tokens, each
+C
+the four tokens of the column before it, and
+V
+the in-context encoder’s embeddings. Appendix
+A.2
+shows the complete prompt.
+5.2
+Prediction across Context Sizes
+Figure 5
+:
+Architecture ablations of
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+.
+Lines show TLP and its three simplified variants. Panels show mean AUROC on binary tables
+(a, b)
+and mean NLL on multiclass tables
+(c, d)
+, on TabArena and BeyondArena
+(a, c)
+and on STRABLE
+(b, d)
+. Simplified variants come close to TLP on some table groups, but none matches it on all four. Appendix
+E.2
+shows the same ablation for
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+.
+The largest gains over the TFM occur at small context sizes.
+With few labeled rows, TLP improves most over its TFM component (Figure
+1
+). At a context size of 2,
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+raises mean binary AUROC over Kumo Tabular by 19%, while
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+raises it over TabICLv2 by 22%. Multiclass tasks follow the same pattern, since at a context size of 8 the two models lower mean NLL relative to their TFMs by 0.109 (10.1% relative) and 0.398 (30.2% relative), respectively. TLP thus gains most where labeled rows are fewest.
+As the context grows, TLP converges to its TFM.
+With more rows, the statistical evidence outweighs the context text and the advantage of TLP narrows, yet its error does not degrade materially relative to its TFM.
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+never trails TabICLv2 on average at any measured context size, though its gain at large sizes is slim.In this average, the context text thus adds little with many rows.
+On text-rich tables, the lead of TLP persists.
+Across the 57 tables of Section
+5.3
+, context text helps only while it conveys what the rows do not. On the numeric binary tables of TabArena and BeyondArena, 256 rows appear to show what the text states, as both models then match their TFMs within 0.004 AUROC. The rows alone cannot convey what the string columns of STRABLE tables mean, since they mostly name drugs, devices and foods. There,
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+leads TabICLv2 by 0.044 AUROC at 1,024 rows, and both models lower NLL. Only
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+trails its TFM, by 0.008 binary AUROC. With many rows, TLP keeps its lead on most tables with meaningful features and elsewhere matches its encoder.
+The frozen LLM trails TLP and reaches its context limit.
+Both TLP models also outperform their other component, the frozen LLM, which reads the in-context rows as text, on both task types. On binary tasks with few rows, the LLM scores higher than the TFM, up to a context size of 8 for Kumo Tabular and 32 for TabICLv2. TLP nevertheless exceeds both components in this range, so it combines their evidence rather than inheriting the better of the two. On multiclass tasks, the LLM trails the TFM at every size. From 512 rows on binary tables and 1,024 rows on multiclass tables, some of its prompts exceed the context window. Up to this limit, the LLM remains worse than TLP in every case, and more rows do not close the gap.
+5.3
+Ablations with Model Architecture, Data Recipes and Context Semantics
+We ablate the three components of TLP in turn, namely its architecture, its training corpus and its context text. Every ablation changes one component and keeps the rest of the recipe. The ablations cover context sizes from 8 to 1,024 rows rather than up to 8,192, because they test what each component contributes rather than how TLP scales. This smaller range admits 57 tables instead of 31 (25 from TabArena, 10 from BeyondArena and 22 from STRABLE), which supports each conclusion with 26 more tables.
+5.3.1
+Model Architecture
+The architecture ablation asks which parts of TLP its gains require, using
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+, which applies LoRA of rank 8 to the LLM and rank 16 to TabICLv2. We compare it with three simplified alternatives. The first,
+No adapters
+, removes LoRA from both backbones but trains the projector and the soft tokens as before. The other two are pipelines that replace the in-context encoder with the class probabilities of a frozen TFM, given to the LLM as text such as “A 78.3%, B 21.7%”. The
+Trained LLM + Frozen TFM pipeline
+applies LoRA of rank 8 to the LLM, whereas the
+Frozen LLM + Frozen TFM pipeline
+reads the same text without training. We call them the trained and frozen LLM pipelines. Trained variants share the TLP corpus and setup, and all receive the same context text (Figure
+5
+).
+End-to-end training is necessary.
+The frozen LLM pipeline trails every trained variant by a wide margin (Figure
+5
+), so without alignment training the LLM makes poor use of the TFM predictions. Among the trained variants, TLP performs best, showing the benefit of applying LoRA to both the LLM and the in-context encoder. Training only the projector and the soft tokens, as in the No adapters variant, still comes within 0.01 to 0.02 AUROC of TLP on TabArena and BeyondArena. The trained LLM pipeline comes within 0.01 AUROC, so such simplified variants may suit settings in which LoRA training of the LLM is not an option.
+Figure 6
+:
+Overrides of uncertain TabICLv2 verdicts raise accuracy on STRABLE.
+Accuracy gain over TabICLv2 at 128 to 1,024 rows, by top-class probability.
+With 128 to 1,024 rows, TLP overrides an uncertain TabICLv2 more often than the trained pipeline.
+The trained LLM pipeline reads only the class probabilities of TabICLv2. It therefore cannot tell whether an uncertain prediction stems from too few context rows (epistemic uncertainty) or from noise inherent to the task (aleatoric uncertainty). TLP can receive it through the projected embedding provided by the tabular in-context encoder. We count an override wherever the predicted class differs from that of TabICLv2. We use 128 to 1,024 context rows, where epistemic uncertainty is lower (Figure
+6
+). On STRABLE, TLP overrides more of the rows on which the top-class probability of TabICLv2 is below 0.8 than the pipeline does, and these overrides raise its accuracy further above TabICLv2. Without the context text, TLP overrides fewer of these rows than the pipeline and gains nothing over TabICLv2, so the beneficial overrides need the context text. On these rows, TLP is more accurate than the pipeline on 13 of 22 STRABLE tables but only 11 of 35 TabArena and BeyondArena tables where text and semantically-rich data is scarcer.
+5.3.2
+Training Data Recipe
+Figure 7
+:
+Training data recipe ablation.
+(a, b)
+Mean AUROC on 29 binary tables from TabArena and BeyondArena and 9 from STRABLE.
+(c, d)
+Mean NLL on 6 and 13 multiclass tables from the same groups.
+The data ablation asks which parts of the synthetic corpus of Section
+4
+the gains of TLP require. We compare the full recipe with five variants. Two use a single task family, either WorldSCM or RandomSCM. The other three use both families but remove the query-time labeling rules, the paired-table supervision or both. All six models pair the Kumo Tabular large encoder with Nemotron 3 Nano 4B, start from the same initialization and train for 3,000 optimizer steps rather than the 10,000 of the main models. Each corpus holds the same number of training tables and supervised queries, with the same distribution of queries per table. We evaluate every variant on the 57 ablation tables with the protocol of Section
+5
+and the same context text (Figure
+7
+).
+WorldSCM tables carry the gain.
+RandomSCM tables alone train the weakest model on every table group, most at small sizes (Figure
+7
+). These tables carry no meaning, so they cannot train TLP to use the context text. Added to WorldSCM tables, they still help on STRABLE binary tables, where the WorldSCM-only model trails the full recipe at most sizes. They thus appear to prevent overreliance on the LLM.
+Paired tables help most on STRABLE binary tables.
+Both variants without paired tables trail the full recipe in AUROC on STRABLE binary tables at small and medium context sizes (Figure
+7
+b). STRABLE tables carry the most text, which Section
+5.3.1
+showed to raise the influence of the LLM. On STRABLE multiclass tables, however, removing paired tables lowers NLL slightly. Removing only the query-time labeling rules changes the curves little, as the benchmark tables contain no notices.
+5.3.3
+Context Semantics
+Figure 8
+:
+The gain of
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+over its encoder comes from the context text.
+(a)
+Each variant’s edits to the full prompt.
+(b, c)
+Mean AUROC (one-vs-rest on multiclass tables) on the 25 STRABLE tables with every variant at 8 to 1,024 rows, as context text
+(b)
+or meaning
+(c)
+is removed.
+This ablation asks whether TLP gain comes from its prompt or from training. We edit the prompt of
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+at test time, removing or replacing the context text and anonymizing names and values (Figure
+8
+a). Every variant runs the same checkpoint, so changes in AUROC come from the prompt.
+The context text carries the gain over the encoder.
+The lead of TLP over TabICLv2 is largest where rows are few and mostly disappears without the context text (Figure
+8
+b). At 8 rows the full prompt leads by 0.157 AUROC, whereas the prompt without text keeps only a third of this lead, which the table’s names and values still support. Removing the table description costs 0.045 AUROC at 8 rows, more than four times the cost of removing the column notes. Knowing what the table records thus appears to matter more than details about each column. As rows accumulate, the encoder’s statistical evidence takes over and every cost shrinks.
+Without matching meaning, TLP falls back to its encoder.
+TLP appears to disregard text that does not fit the table. Another table’s text performs like no text, within 0.009 AUROC, and a paired bootstrap over tables (2,000 resamples) finds no difference at the 95% level at any size. The column names still convey meaning on their own. Anonymizing them costs a further 0.026 AUROC at 8 rows, whereas shuffling them keeps their vocabulary and shows no significant cost. With all names and values anonymized, TLP stays within 0.007 AUROC of TabICLv2 (Figure
+8
+c). It thus degrades to its encoder rather than below it.
+6
+Case Studies of Novel Capabilities
+6.1
+Prediction on Unseen Classes
+A tabular in-context learner predicts among the labels of its context rows, so it cannot predict a class not seen in context, such as a product category launched after the records were collected or a medical diagnosis absent from a small sample. TLP takes its candidate classes from the prompt, which maps every class to an answer letter, so a class described only by its name and the table text can be chosen. We evaluate TLP on predicting among seen and unseen classes together, a task known as generalized zero-shot learning (GZSL)
+[
+61
+,
+62
+]
+.
+Setup.
+We select the 25 of the 97 tables from TabArena, BeyondArena and STRABLE that have at least three classes and support every context size up to 512 rows. We evaluate each with one class removed from the context rows, and two removed on the 9 tables with at least 4 classes. A held-out class keeps its answer letter, and the prompt states its frequency as “
+none in the context rows
+”. To train TLP for this setting, we add copies of WorldSCM tables whose context lacks one or two classes. We compare TLP with the LLM alone, each trained with and without these examples. The LLM alone has LoRA adapters with about as many trainable parameters as TLP and reads the text and query row but no context rows. Prompts are otherwise identical. Following the GZSL literature, we report the area under the seen-unseen accuracy curve (AUSUC), which sweeps a penalty
+γ
+\gamma
+on the scores of the seen classes
+[
+61
+]
+. Appendix
+F
+gives further metrics.
+Training TLP on unseen examples delivers the best GZSL performance.
+Without unseen examples, TLP rarely answers with a held-out class, so the harmonic mean of its seen- and unseen-class accuracy without a penalty falls to 0.02 by 512 rows. Trained with them, it has the highest AUSUC and harmonic mean at every size (Figure
+9
+a,b). The LLM alone, trained the same way, can also choose a held-out class, but its scores stay flat as rows are added. The AUSUC of TLP rises instead, and its lead grows from 0.02 at 8 rows to 0.11 at 512. This lead comes from the seen classes, whose NLL falls as TLP learns from the rows (Figure
+9
+c).
+Training with unseen examples does not harm seen-class prediction.
+When every class has context rows, training TLP with unseen examples raises its NLL by at most 0.005 (Figure
+9
+c).
+Limitations.
+TLP learns about a class without context rows only from its name and the table text, as the LLM alone does. Its accuracy on unseen classes is thus bounded by the zero-shot ability of its LLM, which is weak at 4B parameters. Its unseen-class predictions also vary widely across tables, and further tuning of the synthetic examples could stabilize them (Appendix
+F
+). We therefore present prediction on unseen classes as a new capability for future work to improve, not yet as a strong generalized zero-shot classifier.
+6.2
+Predicting Power Outages from Storm Warnings
+Figure 9
+:
+TLP predicts classes absent from its context rows, and with each storm warning’s text it has the highest outage AUROC at every context size.
+(a-c)
+, Unseen classes on 25 tables, with one or two classes removed from the context rows.
+(a)
+, An example, in which only the text describes the answer class.
+(b)
+, Area under the seen-unseen accuracy curve (AUSUC), higher is better.
+(c)
+, NLL when every class has context rows, lower is better. “+unseen” adds training tables whose context rows lack some classes; LLM-only reads the prompt but no context rows.
+(d-f)
+, County power outages within six hours of severe storm warnings.
+(d)
+, One test warning, with counties filled by outcome, warned ones outlined and the warned area in blue.
+(e)
+, Mean macro AUROC over 960 test rows of 201 events, higher is better; the frozen LLM’s prompts exceed its window from 2,048 rows.
+(f)
+, Change in TLP’s AUROC from the event text and from the table’s world knowledge alone, by band of context sizes, with 95% intervals over resampled events.
+Many decisions pair a table of past cases with text written for the case at hand. When the National Weather Service issues a severe thunderstorm or tornado warning, a utility must decide where to send repair crews. The warning says where the storm is heading but not how many customers each county serves, whereas past county records say how each county fared but not which counties lie in the storm path. We build this task from public records to test whether TLP combines such per-query text with labeled rows.
+Setup.
+Each row is a county at the issuance of a warning or during a quiet hour without one, with 16 features that describe the county
+[
+63
+,
+64
+,
+65
+]
+, its current and recent outages, its response to past warnings and the calendar. The label counts the customers newly without power within six hours as none (under 100), minor (100 to 1,000) or major (over 1,000), from the Department of Energy’s EAGLE-I outage records
+[
+63
+]
+. The 19,948 context rows, from March 2024 to May 2025, carry no text. Each of the 960 test rows, which cover 201 events from June to December 2025, adds the text of its event, either the warning as issued with county names withheld
+[
+66
+]
+or a statement that none is in effect, followed by nearby storm reports
+[
+67
+]
+. Every text-reading method receives this text and the table’s world knowledge. We use 4 to 8,192 context rows with three seeds and report mean macro AUROC with intervals over resampled events (Appendix
+G
+).
+Observations.
+TLP has the highest AUROC at every context size (Figure
+9
+e), and the event text accounts for most of what language adds (Figure
+9
+f). Its predictions show that this gain comes mainly from knowing when a storm threatens rather than where it will strike (Appendix
+G
+). Ranked by its probability of a major outage, TLP places warning hours above quiet hours with an AUROC of 0.794 with 4 to 64 rows, against 0.581 without the event text. Within a warning, however, it barely separates the warned counties from their matched unwarned counties, with an AUROC of 0.564, even though 83 of the 101 major outages occur in warned counties, as do all three in the warning of Figure
+9
+d. In practice, the warning as issued therefore lets a utility raise its readiness when a storm is announced, without converting the text into features, and this benefit is largest when the utility has few past records. Deciding which counties to staff, by contrast, requires placing each county relative to the towns and coordinates that the warning names. TLP answers with a class letter and no intermediate reasoning, and it makes this inference only weakly. Such predictions may call for reasoning over the text before answering, which we leave to future work.
+7
+Conclusion
+In this work we introduce the Tabular-Language Predictor (TLP), a multimodal LLM that conditions its predictions jointly on labeled rows and their accompanying text. Our evaluation on 31 tables, ablations on 57 and timing profile support four conclusions. First, text and rows appear complementary, since TLP gains most where labeled rows are few and converges to its encoder as they accumulate. Second, this complementarity depends on meaning. The lead of TLP lasts on text-rich tables, and our semantic ablations trace it to the text, as TLP falls back to its encoder once names and text lose their meaning. Third, joining the two models is not enough, as an untrained combination trails every trained one and tables without meaning cannot train an LLM to use text. Fourth, because the labeled rows never enter the prompt as text, written knowledge can inform predictions at the TFM scale. Our timing profile shows that TLP reads tables that fill millions of tokens as text and nears the latency of its TFM as rows grow. Advances in either model should carry over.
+Limitations.
+TLP predicts class labels only, not regression targets or free text. It encodes one table at a time and does not model relational databases. Wide tables still cost more, since each column adds text to the prompt. Its predictions of unseen classes remain weak, since a class absent from the rows is known only by its name and description, which a 4B-parameter LLM recognizes poorly. Our evaluation also had to supply its own context text, as existing suites lack it, and none of its tables has a notice that changes a labeling rule.
+Future work.
+TLP points towards language models that predict from labeled tables and the text that describes them. Regression would widen what TLP predicts, and reasoning before each answer would let it justify its predictions and relate per-query text to each row, as a storm warning requires. Relational encoders would carry TLP from single tables to the linked tables of an organization. Larger LLMs could join these tables with documents, images and time series in one multimodal model. These directions need benchmarks that pair tables with documented context, per-query text and changing rules, so that joint reasoning over rows and text can be measured. With such benchmarks, a model could be asked not only for a prediction but for the reasoning behind it, from why a payment looks like fraud to how a new policy changes the answer.
+Acknowledgements
+We would like to thank all members of the Kumo team at NVIDIA for their support and helpful comments.
+References
+[1]
+Ravid Shwartz-Ziv and Amitai Armon.
+Tabular data: Deep learning is not all you need.
+Information Fusion
+, 81:84–90, 2022.
+[2]
+Vadim Borisov, Tobias Leemann, Kathrin Seßler, Johannes Haug, Martin Pawelczyk, and Gjergji Kasneci.
+Deep neural networks and tabular data: A survey.
+IEEE Transactions on Neural Networks and Learning Systems
+, 35(6):7499–7519, 2024.
+[3]
+Boris van Breugel and Mihaela van der Schaar.
+Position: Why tabular foundation models should be a research priority.
+In
+International Conference on Machine Learning
+, 2024.
+[4]
+Dylan Slack and Sameer Singh.
+Tablet: Learning from instructions for tabular data, 2023.
+URL
+https://arxiv.org/abs/2304.13188
+.
+[5]
+Daria Grushina, Kseniia Kuvshinova, Alina Kostromina, Aziz Temirkhanov, Mile Mitrovic, and Dmitry Simakov.
+Do you even need more data? rethinking LLM deployment for label-scarce tabular classification with TabLens.
+arXiv preprint arXiv:2605.24417
+, 2026.
+URL
+https://arxiv.org/abs/2605.24417
+.
+[6]
+Baowen Zhang, Hangting Ye, and Hongyuan Zha.
+Typed decision models on tabular data, 2026.
+URL
+https://arxiv.org/abs/2610.19536
+.
+[7]
+Aditya Gorla and Ratish Puduppully.
+The illusion of generalization in tabular language models.
+In
+Proceedings of the 43rd International Conference on Machine Learning
+, volume 306 of
+Proceedings of Machine Learning Research
+, pages 36369–36396. PMLR, 2026.
+URL
+https://proceedings.mlr.press/v306/gorla26a.html
+.
+[8]
+Carlos Huertas.
+Gradient boosting trees and large language models for tabular data few-shot learning.
+In
+Communication Papers of the 19th Conference on Computer Science and Intelligence Systems (FedCSIS)
+, volume 41 of
+Annals of Computer Science and Information Systems
+, pages 53–59, Belgrade, Serbia, 2024. Polish Information Processing Society PTI.
+10.15439/2024F1407
+.
+[9]
+Stefan Hegselmann, Alejandro Buendia, Hunter Lang, Monica Agrawal, Xiaoyi Jiang, and David Sontag.
+TabLLM: Few-shot classification of tabular data with large language models.
+In
+Proceedings of The 26th International Conference on Artificial Intelligence and Statistics
+, volume 206 of
+Proceedings of Machine Learning Research
+, pages 5549–5581. PMLR, 2023.
+URL
+https://proceedings.mlr.press/v206/hegselmann23a.html
+.
+[10]
+Josh Gardner, Juan C. Perdomo, and Ludwig Schmidt.
+Large scale transfer learning for tabular data via language modeling.
+In
+Advances in Neural Information Processing Systems
+, volume 37, pages 45155–45205. Curran Associates, Inc., 2024.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2024/hash/4fd5cfd2e31bebbccfa5ffa354c04bdc-Abstract-Conference.html
+.
+[11]
+Léo Grinsztajn, Klemens Flöge, Oscar Key, Felix Birkel, Philipp Jund, Brendan Roof, Mihir Manium, Shi Bin Hoo, Magnus Bühler, Anurag Garg, Dominik Safaric, Jake Robertson, Benjamin Jäger, Simone Alessi, Adrian Hayler, Vladyslav Moroshan, Lennart Purucker, Philipp Singer, Alan Arazi, Julien Siems, Jan Hendrik Metzen, Georg Grab, Nick Erickson, Siyuan Guo, Eliott Kalfon, Simon Bing, David Salinas, Clara Cornu, Lilly Charlotte Wehrhahn, Diana Kriuchkova, Kursat Kaya, Lydia Sidhoum, Marie Salmon, Jerry Chen, Madelon Hulsebos, Yann LeCun, Samuel Müller, Bernhard Schölkopf, Sauraj Gambhir, Noah Hollmann, and Frank Hutter.
+TabPFN-3: Technical report.
+arXiv preprint arXiv:2605.13986
+, 2026.
+URL
+https://arxiv.org/abs/2605.13986
+.
+[12]
+Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu.
+LightGBM: A highly efficient gradient boosting decision tree.
+In
+Advances in Neural Information Processing Systems
+, 2017.
+[13]
+NVIDIA.
+Kumo Tabular.
+Model documentation, 2026.
+URL
+https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular
+.
+Accessed November 2026.
+[14]
+Marco Spinaci, Marek Polewczyk, Maximilian Schambach, and Sam Thelin.
+ConTextTab: A semantics-aware tabular in-context learner.
+In
+Advances in Neural Information Processing Systems
+, volume 38, pages 147005–147040. Curran Associates, Inc., 2025.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2025/hash/d807e7678ba3afd3a904f4af52819e77-Abstract-Conference.html
+.
+[15]
+Günther Schindler, Maximilian Schambach, and Johannes Höhne.
+Enhancing tabular learners with context-aware semantic embeddings.
+arXiv preprint arXiv:2608.03565
+, 2026.
+URL
+https://arxiv.org/abs/2608.03565
+.
+[16]
+Félix Lefebvre, David Holzmüller, Gioia Blayer, Myung Jun Kim, Marine Le Morvan, and Gaël Varoquaux.
+TILE: Bridging LLMs and table foundation models for tabular learning with strings.
+arXiv preprint arXiv:2610.17065
+, 2026.
+URL
+https://arxiv.org/abs/2610.17065
+.
+[17]
+Alan Arazi, Eilam Shapira, and Roi Reichart.
+TabSTAR: A tabular foundation model for tabular data with text fields.
+In
+Advances in Neural Information Processing Systems
+, volume 38, pages 172108–172161. Curran Associates, Inc., 2025.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2025/hash/faf6e23e198314c7728eaa6ac44ae079-Abstract-Conference.html
+.
+[18]
+NVIDIA, Aaron Blakeman, Aaron Grattafiori, Aarti Basant, Abhibha Gupta, Abhinav Khattar, Adi Renduchintala, Aditya Vavre, Akanksha Shukla, Akhiad Bercovich, Aleksander Ficek, Aleksandr Shaposhnikov, Alex Kondratenko, Alexander Bukharin, Alexandre Milesi, Ali Taghibakhshi, Alisa Liu, Amelia Barton, Ameya Sunil Mahabaleshwarkar, Amir Klein, Amit Zuker, Amnon Geifman, Amy Shen, Anahita Bhiwandiwalla, Andrew Tao, Anjulie Agrusa, Ankur Verma, Ann Guan, Anubhav Mandarwal, Arham Mehta, Ashwath Aithal, Ashwin Poojary, Asif Ahamed, Asit Mishra, Asma Kuriparambil Thekkumpate, Ayush Dattagupta, Banghua Zhu, Bardiya Sadeghi, Barnaby Simkin, Ben Lanir, Benedikt Schifferer, Besmira Nushi, Bilal Kartal, Bita Darvish Rouhani, Boris Ginsburg, Brandon Norick, Brandon Soubasis, Branislav Kisacanin, Brian Yu, Bryan Catanzaro, Carlo del Mundo, Chantal Hwang, Charles Wang, Cheng-Ping Hsieh, Chenghao Zhang, Chenhan Yu, Chetan Mungekar, Chintan Patel, Chris Alexiuk, Christopher Parisien, Collin Neale, Cyril Meurillon, Damon Mosk-Aoyama, Dan Su, Dane Corneil, Daniel Afrimi, Daniel Lo, Daniel Rohrer, Daniel Serebrenik, Daria Gitman, Daria Levy, Darko Stosic, David Mosallanezhad, Deepak Narayanan, Dhruv Nathawani, Dima Rekesh, Dina Yared, Divyanshu Kakwani, Dong Ahn, Duncan Riach, Dusan Stosic, Edgar Minasyan, Edward Lin, Eileen Long, Eileen Peters Long, Elad Segal, Elena Lantz, Ellie Evans, Elliott Ning, Eric Chung, Eric Harper, Eric Tramel, Erick Galinkin, Erik Pounds, Evan Briones, Evelina Bakhturina, Evgeny Tsykunov, Faisal Ladhak, Fay Wang, Fei Jia, Felipe Soares, Feng Chen, Ferenc Galko, Frank Sun, Frankie Siino, Gal Hubara Agam, Ganesh Ajjanagadde, Gantavya Bhatt, Gargi Prasad, George Armstrong, Gerald Shen, Gorkem Batmaz, Grigor Nalbandyan, Haifeng Qian, Harsh Sharma, Hayley Ross, Helen Ngo, Herbert Hum, Herman Sahota, Hexin Wang, Himanshu Soni, Hiren Upadhyay, Huizi Mao, Huy C Nguyen, Huy Q Nguyen, Iain Cunningham, Ido Galil, Ido Shahaf, Igor Gitman, Ilya Loshchilov, Itamar Schen, Itay Levy, Ivan Moshkov, Izik Golan, Izzy Putterman, Jan Kautz, Jane Polak Scowcroft, Jared Casper, Jatin Mitra, Jeffrey Glick, Jenny Chen, Jesse Oliver, Jian Zhang, Jiaqi Zeng, Jie Lou, Jimmy Zhang, Jinhang Choi, Jining Huang, Joey Conway, Joey Guman, John Kamalu, Johnny Greco, Jonathan Cohen, Joseph Jennings, Joyjit Daw, Julien Veron Vialard, Junkeun Yi, Jupinder Parmar, Kai Xu, Kan Zhu, Kari Briski, Katherine Cheung, Katherine Luna, Keith Wyss, Keshav Santhanam, Kevin Shih, Kezhi Kong, Khushi Bhardwaj, Kirthi Shankar, Krishna C. Puvvada, Krzysztof Pawelec, Kumar Anik, Lawrence McAfee, Laya Sleiman, Leon Derczynski, Li Ding, Lizzie Wei, Lucas Liebenwein, Luis Vega, Maanu Grover, Maarten Van Segbroeck, Maer Rodrigues de Melo, Mahdi Nazemi, Makesh Narsimhan Sreedhar, Manoj Kilaru, Maor Ashkenazi, Marc Romeijn, Marcin Chochowski, Mark Cai, Markus Kliegl, Maryam Moosaei, Matt Kulka, Matvei Novikov, Mehrzad Samadi, Melissa Corpuz, Mengru Wang, Meredith Price, Michael Andersch, Michael Boone, Michael Evans, Miguel Martinez, Mikail Khona, Mike Chrzanowski, Minseok Lee, Mohammad Dabbah, Mohammad Shoeybi, Mostofa Patwary, Nabin Mulepati, Najeeb Nabwani, Natalie Hereth, Nave Assaf, Negar Habibi, Neta Zmora, Netanel Haber, Nicola Sessions, Nidhi Bhatia, Nikhil Jukar, Nikki Pope, Nikolai Ludwig, Nima Tajbakhsh, Nir Ailon, Nirmal Juluru, Nishant Sharma, Oleksii Hrinchuk, Oleksii Kuchaiev, Olivier Delalleau, Oluwatobi Olabiyi, Omer Ullman Argov, Omri Puny, Oren Tropp, Ouye Xie, Parth Chadha, Pasha Shamis, Paul Gibbons, Pavlo Molchanov, Pawel Morkisz, Peter Dykas, Peter Jin, Pinky Xu, Piotr Januszewski, Pranav Prashant Thombre, Prasoon Varshney, Pritam Gundecha, Przemek Tredak, Qing Miao, Qiyu Wan, Rabeeh Karimi Mahabadi, Rachit Garg, Ran El-Yaniv, Ran Zilberstein, Rasoul Shafipour, Rich Harang, Rick Izzo, Rima Shahbazyan, Rishabh Garg, Ritika Borkar, Ritu Gala, Riyad Islam, Robert Hesse, Roger Waleffe, Rohit Watve, Roi Koren, Ruoxi Zhang, Russell Hewett, Russell J. Hewett, Ryan Prenger, Ryan Timbrook, Sadegh Mahdavi, Sahil Modi, Samuel Kriman, Sangkug Lim, Sanjay Kariyappa, Sanjeev Satheesh, Saori Kaji, Satish Pasumarthi, Saurav Muralidharan, Sean Narentharen, Sean Narenthiran, Seonmyeong Bak, Sergey Kashirsky, Seth Poulos, Shahar Mor, Shanmugam Ramasamy, Shantanu Acharya, Shaona Ghosh, Sharath Turuvekere Sreenivas, Shelby Thomas, Shiqing Fan, Shreya Gopal, Shrimai Prabhumoye, Shubham Pachori, Shubham Toshniwal, Shuoyang Ding, Siddharth Singh, Simeng Sun, Smita Ithape, Somshubra Majumdar, Soumye Singhal, Stas Sergienko, Stefania Alborghetti, Stephen Ge, Sugam Dipak Devare, Sumeet Kumar Barua, Suseella Panguluri, Suyog Gupta, Sweta Priyadarshi, Syeda Nahida Akter, Tan Bui, Teodor-Dumitru Ene, Terry Kong, Thanh Do, Tijmen Blankevoort, Tim Moon, Tom Balough, Tomer Asida, Tomer Bar Natan, Tomer Ronen, Tugrul Konuk, Twinkle Vashishth, Udi Karpas, Ushnish De, Vahid Noorozi, Vahid Noroozi, Venkat Srinivasan, Venmugil Elango, Victor Cui, Vijay Korthikanti, Vinay Rao, Vitaly Kurin, Vitaly Lavrukhin, Vladimir Anisimov, Wanli Jiang, Wasi Uddin Ahmad, Wei Du, Wei Ping, Wenfei Zhou, Will Jennings, William Zhang, Wojciech Prazuch, Xiaowei Ren, Yashaswi Karnati, Yejin Choi, Yev Meyer, Yi-Fu Wu, Yian Zhang, Yigong Qin, Ying Lin, Yonatan Geifman, Yonggan Fu, Yoshi Subara, Yoshi Suhara, Yubo Gao, Zach Moshe, Zhen Dong, Zhongbo Zhu, Zihan Liu, Zijia Chen, and Zijie Yan.
+Nvidia nemotron 3: Efficient and open intelligence, 2025.
+URL
+https://arxiv.org/abs/2512.20856
+.
+[19]
+Jingang Qu, David Holzmüller, Gaël Varoquaux, and Marine Le Morvan.
+TabICLv2: A better, faster, scalable, and open tabular foundation model.
+In
+Proceedings of the 43rd International Conference on Machine Learning
+, volume 306 of
+Proceedings of Machine Learning Research
+, pages 102477–102555. PMLR, 2026a.
+URL
+https://proceedings.mlr.press/v306/qu26a.html
+.
+[20]
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jing Zhou, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu.
+Qwen3 technical report.
+arXiv preprint arXiv:2505.09388
+, 2025.
+URL
+https://arxiv.org/abs/2505.09388
+.
+[21]
+Nick Erickson, Lennart Purucker, Andrej Tschalzev, David Holzmüller, Prateek Mutalik Desai, David Salinas, and Frank Hutter.
+TabArena: A living benchmark for machine learning on tabular data.
+In
+Advances in Neural Information Processing Systems
+, volume 38. Curran Associates, Inc., 2025.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2025/hash/1697e3fb412da11dc9488249f9e7bbc9-Abstract-Datasets_and_Benchmarks_Track.html
+.
+[22]
+Lennart Purucker, Andrej Tschalzev, Nick Erickson, Gioia Blayer, David Holzmüller, Alan Arazi, Alexander Pfefferle, Mustafa Tajjar, Gaël Varoquaux, and Frank Hutter.
+Beyond IID: How general are tabular foundation models, really?
+arXiv preprint arXiv:2606.30410
+, 2026.
+URL
+https://arxiv.org/abs/2606.30410
+.
+[23]
+Gioia Blayer, Myung Jun Kim, Félix Lefebvre, Lennart Purucker, Alan Arazi, Eilam Shapira, Roi Reichart, Frank Hutter, Marine Le Morvan, David Holzmüller, and Gaël Varoquaux.
+STRABLE: Benchmarking tabular machine learning with strings.
+arXiv preprint arXiv:2605.12292
+, 2026.
+URL
+https://arxiv.org/abs/2605.12292
+.
+[24]
+James Requeima, John Bronskill, Dami Choi, Richard E. Turner, and David Duvenaud.
+LLM processes: Numerical predictive distributions conditioned on natural language.
+In
+Advances in Neural Information Processing Systems
+, volume 37, pages 109609–109671. Curran Associates, Inc., 2024.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2024/hash/c5ec22711f3a4a2f4a0a8ffd92167190-Abstract-Conference.html
+.
+[25]
+Tuan Dinh, Yuchen Zeng, Ruisu Zhang, Ziqian Lin, Michael Gira, Shashank Rajput, Jy-yong Sohn, Dimitris Papailiopoulos, and Kangwook Lee.
+LIFT: Language-interfaced fine-tuning for non-language machine learning tasks.
+In
+Advances in Neural Information Processing Systems
+, volume 35, pages 11763–11784. Curran Associates, Inc., 2022.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2022/hash/4ce7fe1d2730f53cb3857032952cd1b8-Abstract-Conference.html
+.
+[26]
+Ruiyu Wang, Zifeng Wang, and Jimeng Sun.
+UniPredict: Large language models are universal tabular classifiers.
+arXiv preprint arXiv:2310.03266
+, 2023.
+URL
+https://arxiv.org/abs/2310.03266
+.
+[27]
+Xumeng Wen, Han Zhang, Shun Zheng, Wei Xu, and Jiang Bian.
+From supervised to generative: A novel paradigm for tabular deep learning with large language models.
+In
+Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+, KDD ’24, pages 3323–3333. ACM, 2024.
+10.1145/3637528.3671975
+.
+[28]
+Haoyu Dong, Pengkun Zhang, Mingzhe Lu, Yanzhen Shen, and Guolin Ke.
+MachineLearningLM: Scaling many-shot in-context learning via continued pretraining.
+arXiv preprint arXiv:2509.06806
+, 2025.
+URL
+https://arxiv.org/abs/2509.06806
+.
+[29]
+Sebastian Bordt, Harsha Nori, Vanessa Rodrigues, Besmira Nushi, and Rich Caruana.
+Elephants never forget: Memorization and learning of tabular data in large language models.
+In
+First Conference on Language Modeling
+, 2024.
+URL
+https://openreview.net/forum?id=HLoWN6m4fS
+.
+[30]
+Jingang Qu, David Holzmüller, Gaël Varoquaux, and Marine Le Morvan.
+TabICL: A tabular foundation model for in-context learning on large data.
+In
+Proceedings of the 42nd International Conference on Machine Learning
+, volume 267 of
+Proceedings of Machine Learning Research
+, pages 50817–50847. PMLR, 2025.
+URL
+https://proceedings.mlr.press/v267/qu25d.html
+.
+[31]
+Noah Hollmann, Samuel Müller, and Frank Hutter.
+Large language models for automated data science: Introducing CAAFE for context-aware automated feature engineering.
+In
+Advances in Neural Information Processing Systems
+, volume 36, pages 44753–44775. Curran Associates, Inc., 2023a.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2023/hash/8c2df4c35cdbee764ebb9e9d0acd5197-Abstract-Conference.html
+.
+[32]
+Sungwon Han, Jinsung Yoon, Sercan Ö. Arik, and Tomas Pfister.
+Large language models can automatically engineer features for few-shot tabular learning.
+In
+Proceedings of the 41st International Conference on Machine Learning
+, volume 235 of
+Proceedings of Machine Learning Research
+, pages 17454–17479. PMLR, 2024.
+URL
+https://proceedings.mlr.press/v235/han24f.html
+.
+[33]
+Daniel P. Jeong, Zachary Chase Lipton, and Pradeep Kumar Ravikumar.
+LLM-Select: Feature selection with large language models.
+Transactions on Machine Learning Research
+, 2025.
+URL
+https://openreview.net/forum?id=16f7ea1N3p
+.
+[34]
+Kristy Choi, Chris Cundy, Sanjari Srivastava, and Stefano Ermon.
+LMPriors: Pre-trained language models as task-specific priors.
+arXiv preprint arXiv:2210.12530
+, 2022.
+URL
+https://arxiv.org/abs/2210.12530
+.
+NeurIPS 2022 Foundation Models for Decision Making Workshop.
+[35]
+Alexander Capstick, Rahul G. Krishnan, and Payam Barnaghi.
+AutoElicit: Using large language models for expert prior elicitation in predictive modelling.
+In
+Proceedings of the 42nd International Conference on Machine Learning
+, volume 267 of
+Proceedings of Machine Learning Research
+, pages 6746–6777. PMLR, 2025.
+URL
+https://proceedings.mlr.press/v267/capstick25a.html
+.
+[36]
+Mayuka Jayawardhana, Renbo Tu, Samuel Dooley, Valeriia Cherepanova, Andrew Gordon Wilson, Frank Hutter, Colin White, Tom Goldstein, and Micah Goldblum.
+Transformers boost the performance of decision trees on tabular data across sample sizes.
+arXiv preprint arXiv:2502.02672
+, 2025.
+URL
+https://arxiv.org/abs/2502.02672
+.
+[37]
+Noah Hollmann, Samuel Müller, Katharina Eggensperger, and Frank Hutter.
+TabPFN: A transformer that solves small tabular classification problems in a second.
+In
+The Eleventh International Conference on Learning Representations
+, 2023b.
+URL
+https://openreview.net/forum?id=cp5PvcI6w8_
+.
+[38]
+Noah Hollmann, Samuel Müller, Lennart Purucker, Arjun Krishnakumar, Max Körfer, Shi Bin Hoo, Robin Tibor Schirrmeister, and Frank Hutter.
+Accurate predictions on small data with a tabular foundation model.
+Nature
+, 637(8045):319–326, 2025.
+10.1038/s41586-024-08328-6
+.
+[39]
+Léo Grinsztajn, Klemens Flöge, Oscar Key, Felix Birkel, Philipp Jund, Brendan Roof, Benjamin Jäger, Dominik Safaric, Simone Alessi, Adrian Hayler, Mihir Manium, Rosen Yu, Felix Jablonski, Shi Bin Hoo, Anurag Garg, Jake Robertson, Magnus Bühler, Vladyslav Moroshan, Lennart Purucker, Clara Cornu, Lilly Charlotte Wehrhahn, Alessandro Bonetto, Bernhard Schölkopf, Sauraj Gambhir, Noah Hollmann, and Frank Hutter.
+TabPFN-2.5: Advancing the state of the art in tabular foundation models.
+arXiv preprint arXiv:2511.08667
+, 2025.
+URL
+https://arxiv.org/abs/2511.08667
+.
+[40]
+Jingang Qu, Valter Hudovernik, Martin Jurkovič, Cedric Lorenz, David Holzmüller, Federico Lopez, Dmitry Gordeev, Akihiro Nitta, Ramona Bendias, Ardrian Wong, Vedaant Jain, Vignesh Kothapalli, Gilberto Titericz Junior, Jure Leskovec, and Matthias Fey.
+NVIDIA Kumo Tabular: Pushing the accuracy-efficiency frontier for tabular prediction, 2026b.
+URL
+https://arxiv.org/abs/2611.23001
+.
+[41]
+Junwei Ma, Valentin Thomas, Rasa Hosseinzadeh, Alex Labach, Hamidreza Kamkari, Jesse C. Cresswell, Keyvan Golestan, Guangwei Yu, Anthony L. Caterini, and Maksims Volkovs.
+TabDPT: Scaling tabular foundation models on real data.
+In
+Advances in Neural Information Processing Systems
+, volume 38, pages 172692–172722. Curran Associates, Inc., 2025.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc0e3f908a2116ba529ad0a1530a3675-Abstract-Conference.html
+.
+[42]
+Anurag Garg, Muhammad Ali, Noah Hollmann, Lennart Purucker, Samuel Müller, and Frank Hutter.
+Real-TabPFN: Improving tabular foundation models via continued pre-training with real-world data.
+arXiv preprint arXiv:2507.03971
+, 2025.
+URL
+https://arxiv.org/abs/2507.03971
+.
+[43]
+Myung Jun Kim, Léo Grinsztajn, and Gaël Varoquaux.
+CARTE: Pretraining and transfer for tabular learning.
+In
+Proceedings of the 41st International Conference on Machine Learning
+, volume 235 of
+Proceedings of Machine Learning Research
+, pages 23843–23866. PMLR, 2024.
+URL
+https://proceedings.mlr.press/v235/kim24d.html
+.
+[44]
+Myung Jun Kim, Félix Lefebvre, Gaëtan Brison, Alexandre Perez-Lebel, and Gaël Varoquaux.
+Table foundation models: on knowledge pre-training for tabular learning.
+Transactions on Machine Learning Research
+, 2025.
+URL
+https://openreview.net/forum?id=QV4P8Csw17
+.
+[45]
+Scott Yak, Yihe Dong, Javier Gonzalvo, and Sercan Arik.
+IngesTables: Scalable and efficient training of LLM-enabled tabular foundation models.
+In
+NeurIPS 2023 Second Table Representation Learning Workshop
+, 2023.
+URL
+https://openreview.net/forum?id=EocsZtcA7P
+.
+[46]
+Mustafa Tajjar, Alexander Pfefferle, Lennart Purucker, and Frank Hutter.
+Towards pretraining text encoders for TabPFN.
+In
+2nd ICML Workshop on Foundation Models for Structured Data
+, 2026.
+URL
+https://openreview.net/forum?id=dA8IZj8R46
+.
+[47]
+Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee.
+Visual instruction tuning.
+In
+Advances in Neural Information Processing Systems
+, volume 36, pages 34892–34916. Curran Associates, Inc., 2023.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2023/hash/6dcf277ea32ce3288914faf369fe6de0-Abstract-Conference.html
+.
+[48]
+Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi.
+BLIP-2: Bootstrapping language-image pre-training with frozen image encoders and large language models.
+In
+Proceedings of the 40th International Conference on Machine Learning
+, volume 202 of
+Proceedings of Machine Learning Research
+, pages 19730–19742. PMLR, 2023.
+URL
+https://proceedings.mlr.press/v202/li23q.html
+.
+[49]
+Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine Miech, Iain Barr, Yana Hasson, Karel Lenc, Arthur Mensch, Katherine Millican, Malcolm Reynolds, Roman Ring, Eliza Rutherford, Serkan Cabi, Tengda Han, Zhitao Gong, Sina Samangooei, Marianne Monteiro, Jacob L. Menick, Sebastian Borgeaud, Andy Brock, Aida Nematzadeh, Sahand Sharifzadeh, Mikołaj Bińkowski, Ricardo Barreira, Oriol Vinyals, Andrew Zisserman, and Karén Simonyan.
+Flamingo: a visual language model for few-shot learning.
+In
+Advances in Neural Information Processing Systems
+, volume 35, pages 23716–23736. Curran Associates, Inc., 2022.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2022/hash/960a172bc7fbf0177ccccbb411a7d800-Abstract-Conference.html
+.
+[50]
+Ming Jin, Shiyu Wang, Lintao Ma, Zhixuan Chu, James Zhang, Xiaoming Shi, Pin-Yu Chen, Yuxuan Liang, Yuan-Fang Li, Shirui Pan, and Qingsong Wen.
+Time-LLM: Time series forecasting by reprogramming large language models.
+In
+International Conference on Learning Representations
+, volume 2024, pages 23857–23880, 2024.
+URL
+https://proceedings.iclr.cc/paper_files/paper/2024/file/680b2a8135b9c71278a09cafb605869e-Paper-Conference.pdf
+.
+[51]
+Bryan Perozzi, Bahare Fatemi, Dustin Zelle, Anton Tsitsulin, Mehran Kazemi, Rami Al-Rfou, and Jonathan Halcrow.
+Let your graph do the talking: Encoding structured data for LLMs.
+arXiv preprint arXiv:2402.05862
+, 2024.
+URL
+https://arxiv.org/abs/2402.05862
+.
+[52]
+Anastasiya Belyaeva, Justin Cosentino, Farhad Hormozdiari, Krish Eswaran, Shravya Shetty, Greg Corrado, Andrew Carroll, Cory Y. McLean, and Nicholas A. Furlotte.
+Multimodal LLMs for health grounded in individual-specific data.
+In
+Machine Learning for Multimodal Healthcare Data
+, Lecture Notes in Computer Science, pages 86–102. Springer Nature Switzerland, 2023.
+10.1007/978-3-031-47679-2_7
+.
+[53]
+Aofeng Su, Aowen Wang, Chao Ye, Chen Zhou, Ga Zhang, Gang Chen, Guangcheng Zhu, Haobo Wang, Haokai Xu, Hao Chen, Haoze Li, Haoxuan Lan, Jiaming Tian, Jing Yuan, Junbo Zhao, Junlin Zhou, Kaizhe Shou, Liangyu Zha, Lin Long, Liyao Li, Pengzuo Wu, Qi Zhang, Qingyi Huang, Saisai Yang, Tao Zhang, Wentao Ye, Wufang Zhu, Xiaomeng Hu, Xijun Gu, Xinjie Sun, Xiang Li, Yuhang Yang, and Zhiqing Xiao.
+TableGPT2: A large multimodal model with tabular data integration.
+arXiv preprint arXiv:2411.02059
+, 2024.
+URL
+https://arxiv.org/abs/2411.02059
+.
+[54]
+Liyao Li, Chao Ye, Wentao Ye, Yifei Sun, Zhe Jiang, Haobo Wang, Jiaming Tian, Yiming Zhang, Ningtao Wang, Xing Fu, Gang Chen, and Junbo Zhao.
+Table as a modality for large language models.
+In
+Advances in Neural Information Processing Systems
+, volume 38, pages 29285–29308. Curran Associates, Inc., 2025.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2025/hash/2a0a3449c661a33ae093b0825705e150-Abstract-Conference.html
+.
+[55]
+Francisco Galuppo Azevedo and Clarissa Lima Loures.
+Can LLMs use relational transformer embeddings?
+arXiv preprint arXiv:2609.00457
+, 2026.
+URL
+https://arxiv.org/abs/2609.00457
+.
+[56]
+Rishabh Ranjan, Valter Hudovernik, Mark Znidar, Charilaos Kanatsoulis, Roshan Upendra, Mahmoud Mohammadi, Joe Meyer, Tom Palczewski, Carlos Guestrin, and Jure Leskovec.
+Relational transformer: Toward zero-shot foundation models for relational data.
+In
+International Conference on Learning Representations
+, 2026a.
+URL
+https://arxiv.org/abs/2510.06377
+.
+[57]
+Rishabh Ranjan, Vignesh Kothapalli, Harshvardhan Agarwal, Charilaos Kanatsoulis, Roshan Upendra, Tom Palczewski, Carlos Guestrin, and Jure Leskovec.
+RT-J: Large-scale pretraining of relational transformers for context-efficient predictions.
+In
+Advances in Neural Information Processing Systems
+, 2026b.
+URL
+https://arxiv.org/abs/2610.17867
+.
+[58]
+Brian Lester, Rami Al-Rfou, and Noah Constant.
+The power of scale for parameter-efficient prompt tuning.
+In
+Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing
+, pages 3045–3059. Association for Computational Linguistics, 2021.
+10.18653/v1/2021.emnlp-main.243
+.
+[59]
+Vignesh Kothapalli, Rishabh Ranjan, Valter Hudovernik, Vijay Prakash Dwivedi, Johannes Hoffart, Carlos Guestrin, and Jure Leskovec.
+PluRel: Synthetic data unlocks scaling laws for relational foundation models.
+In
+Proceedings of the 43rd International Conference on Machine Learning
+, volume 306 of
+Proceedings of Machine Learning Research
+, pages 60430–60446. PMLR, 2026.
+URL
+https://proceedings.mlr.press/v306/kothapalli26a.html
+.
+[60]
+Edward Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.
+LoRA: Low-rank adaptation of large language models.
+In
+International Conference on Learning Representations
+, 2022.
+URL
+https://openreview.net/forum?id=nZeVKeeFYf9
+.
+[61]
+Wei-Lun Chao, Soravit Changpinyo, Boqing Gong, and Fei Sha.
+An empirical study and analysis of generalized zero-shot learning for object recognition in the wild.
+In
+Computer Vision – ECCV 2016
+, pages 52–68. Springer International Publishing, 2016.
+10.1007/978-3-319-46475-6_4
+.
+[62]
+Yongqin Xian, Christoph H. Lampert, Bernt Schiele, and Zeynep Akata.
+Zero-shot learning—a comprehensive evaluation of the good, the bad and the ugly.
+IEEE Transactions on Pattern Analysis and Machine Intelligence
+, 41(9):2251–2265, 2019.
+10.1109/TPAMI.2018.2857768
+.
+[63]
+Christa Brelsford, Sarah Tennille, Aaron Myers, Supriya Chinthavali, Varisara Tansakul, Matthew Denman, Mark Coletti, Joshua Grant, Sangkeun Lee, Karl Allen, Evelyn Johnson, Jonathan Huihui, Alec Hamaker, Scott Newby, Kyle Medlen, Dakotah Maguire, Chelsey Dunivan Stahl, Jessica Moehl, Daniel P. Redmond, Daniel Redmon, Jibonananda Sanyal, and Budhendra Bhaduri.
+The environment for analysis of geo-located energy information’s recorded electricity outages 2014-2025.
+figshare, version 4, 2026.
+[64]
+U.S. Census Bureau.
+County population totals: 2020 to 2024, 2025.
+URL
+https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/
+.
+Vintage 2024 population estimates; accessed November 2026.
+[65]
+U.S. Census Bureau.
+2024 gazetteer files: Counties, 2024.
+URL
+https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/
+.
+Accessed November 2026.
+[66]
+Iowa Environmental Mesonet.
+NWS watches, warnings, and advisories archive.
+Iowa State University, n.d.
+URL
+https://mesonet.agron.iastate.edu/request/gis/watchwarn.phtml
+.
+Accessed September 2026.
+[67]
+NOAA Storm Prediction Center.
+Storm reports, n.d.
+URL
+https://www.spc.noaa.gov/climo/reports/
+.
+Accessed November 2026.
+[68]
+United Nations Statistics Division.
+International standard industrial classification of all economic activities (ISIC), revision 5.
+https://unstats.un.org/unsd/classifications/Econ/isic
+, 2023.
+Classification endorsed in 2023; accessed September 2026.
+[69]
+World Health Organization.
+International classification of diseases, eleventh revision (ICD-11).
+https://icd.who.int/en/
+, 2022.
+Accessed September 2026.
+[70]
+Association for Computing Machinery.
+The 2012 ACM computing classification system.
+https://dl.acm.org/ccs
+, 2012.
+Accessed October 2026.
+[71]
+United Nations Statistics Division.
+Classification of the functions of government (COFOG).
+https://unstats.un.org/unsd/classifications/Family/Detail/4
+, 1999.
+Accessed September 2026.
+[72]
+Franklin Wang and Sumanth Hegde.
+Accelerating direct preference optimization with prefix sharing.
+arXiv preprint arXiv:2410.20305
+, 2024.
+[73]
+Pin-Lun Hsu, Yun Dai, Vignesh Kothapalli, Qingquan Song, Shao Tang, Siyu Zhu, Steven Shimizu, Shivam Sahni, Haowen Ning, Yanning Chen, and Zhipeng Wang.
+Liger-Kernel: Efficient triton kernels for LLM training.
+In
+Championing Open-source DEvelopment in ML Workshop @ ICML25
+, 2025.
+URL
+https://openreview.net/forum?id=36SjAIT42G
+.
+[74]
+Luyu Gao, Yunyi Zhang, Jiawei Han, and Jamie Callan.
+Scaling deep contrastive learning batch size under memory limited setup.
+In
+Proceedings of the 6th Workshop on Representation Learning for NLP (RepL4NLP-2021)
+, 2021.
+arXiv:2101.06983.
+Appendix Contents
+Appendix A
+Implementation Details
+A.1
+Encoders, Projector and Soft Tokens
+Encoder preprocessing.
+Both in-context encoders fit their feature preprocessing on the labeled context rows and apply it unchanged to the query rows, so that no query sees another. We use the TabICLv2 release of February 12, 2026, which drops features that are constant across the context. It also excludes query rows from the keys and values of cross-row attention and from the statistics of the column embeddings. Each of its views combines untransformed and power-transformed features under a Latin feature permutation, in a fixed order of normalization groups. Kumo Tabular follows its own preprocessing without random sign flips or target transformations, and its views differ in normalization and column order. Corpus preparation draws the requested number of views
+V
+req
+V_{\mathrm{req}}
+uniformly from 4 to 8, and evaluation requests 8. Kumo Tabular builds all
+V
+req
+V_{\mathrm{req}}
+views, whereas TabICLv2 builds
+V
+=
+min
+⁡
+(
+V
+req
+,
+2
+​
+F
+′
+)
+V=\min(V_{\mathrm{req}},2F^{\prime})
+views on a table with
+F
+′
+>
+0
+F^{\prime}>0
+nonconstant features. Both encoders keep the prompt’s class encoding in every view, while standalone TabICLv2 shuffles its classes.
+Projector and soft tokens.
+The in-context projector maps the representation
+𝐡
+\mathbf{h}
+of view
+v
+v
+into the LLM embedding space as
+π
+⁡
+(
+𝐡
+,
+v
+)
+=
+g
+⁡
+(
+𝐡
+)
++
+𝐞
+v
+\pi(\mathbf{h},v)=g(\mathbf{h})+\mathbf{e}_{v}
+. Here
+g
+g
+is an MLP shared across views, and
+𝐞
+v
+\mathbf{e}_{v}
+is one of
+V
+max
+=
+8
+V_{\max}=8
+learned view embeddings shared across queries and tables. The MLP has three linear layers of widths
+d
+enc
+→
+4
+​
+d
+enc
+→
+d
+LLM
+→
+d
+LLM
+d_{\mathrm{enc}}\rightarrow 4d_{\mathrm{enc}}\rightarrow d_{\mathrm{LLM}}\rightarrow d_{\mathrm{LLM}}
+, with GELU activations after the first two. The soft tokens come from learned inputs
+𝐔
+T
+∈
+ℝ
+K
+T
+×
+d
+p
+\mathbf{U}_{\mathrm{T}}\in\mathbb{R}^{K_{\mathrm{T}}\times d_{\mathrm{p}}}
+and
+𝐔
+C
+∈
+ℝ
+K
+C
+×
+d
+p
+\mathbf{U}_{\mathrm{C}}\in\mathbb{R}^{K_{\mathrm{C}}\times d_{\mathrm{p}}}
+, which two prompt projectors map row by row into the LLM embedding space as
+𝐏
+T
+=
+π
+T
+​
+(
+𝐔
+T
+)
+\mathbf{P}_{\mathrm{T}}=\pi_{\mathrm{T}}(\mathbf{U}_{\mathrm{T}})
+and
+𝐏
+C
+=
+π
+C
+​
+(
+𝐔
+C
+)
+\mathbf{P}_{\mathrm{C}}=\pi_{\mathrm{C}}(\mathbf{U}_{\mathrm{C}})
+. Each prompt projector has two linear layers with a GELU between them and runs in FP32 before a cast to the LLM’s precision. Its inputs are initialized i.i.d. standard normal. Table tokens are shared across tables and column tokens across columns and tables, the target included.Table
+1
+gives both models’ widths and parameter counts, with
+K
+T
+=
+K
+C
+=
+4
+K_{\mathrm{T}}=K_{\mathrm{C}}=4
+and
+d
+p
+=
+128
+d_{\mathrm{p}}=128
+.
+LoRA.
+LoRA replaces each adapted matrix
+𝐖
+\mathbf{W}
+by
+𝐖
++
+α
+r
+​
+𝐁𝐀
+\mathbf{W}+\frac{\alpha}{r}\mathbf{B}\mathbf{A}
+, with learned factors
+𝐀
+\mathbf{A}
+and
+𝐁
+\mathbf{B}
+of rank
+r
+r
+and a frozen
+𝐖
+\mathbf{W}
+[
+60
+]
+. Table
+3
+lists the ranks and scales. In TabICLv2, LoRA is applied to the packed query-key-value matrix
+in_proj_weight
+, the output projection
+out_proj.weight
+and the feed-forward matrices
+linear1.weight
+and
+linear2.weight
+. These matrices occur in its column embedder, row interactor and in-context learner, while its classification decoder is not adapted. In Kumo Tabular, LoRA is applied to
+attn.qkv_lin.weight
+,
+attn.out_lin.weight
+and every feed-forward weight of the transformer blocks in the row-embedding and in-context stages. Each packed query-key-value matrix receives one update. In Qwen3, LoRA is applied to
+{q,k,v,o}_proj
+and
+{gate,up,down}_proj
+. Nemotron has no
+gate_proj
+, so LoRA is applied to its other six projections and its Mamba input projection
+in_proj
+. The Mamba output projection is excluded, because its fused kernel reads the weight directly and would bypass the adapter. TabICLv2 passes its attention weights to a functional call as bare tensors, so encoder adapters parametrize the weights and LLM adapters use PEFT. Biases, normalization parameters, embeddings and output heads stay frozen.
+Table 1:
+Trained parameter counts of TLP models.
+Counts follow from the released configurations of TabICLv2, Kumo Tabular large, Qwen3-4B-Instruct-2507 and NVIDIA-Nemotron-3-Nano-4B, whose pretrained weights stay frozen and are excluded. The in-context projector includes eight view embeddings, and each adapter count gives its LoRA rank and the matrices it adapts.
+Module
+Dimensions
+Parameters
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+Soft prompt inputs
+𝐔
+T
+,
+𝐔
+C
+\mathbf{U}_{\mathrm{T}},\mathbf{U}_{\mathrm{C}}
+2
+×
+4
+×
+128
+2\times 4\times 128
+1,024
+Table prompt projector
+128
+→
+2560
+→
+2560
+128\rightarrow 2560\rightarrow 2560
+6,886,400
+Column prompt projector
+128
+→
+2560
+→
+2560
+128\rightarrow 2560\rightarrow 2560
+6,886,400
+In-context projector
+512
+→
+2048
+→
+2560
+→
+2560
+512\rightarrow 2048\rightarrow 2560\rightarrow 2560
+12,872,704
+Projectors and soft-prompt inputs
+26,646,528
+LLM adapters
+rank 8, 252 matrices in 36 layers
+16,515,072
+TabICLv2 adapters
+rank 16, 84 matrices in 18 blocks
+1,400,832
+Trainable total
+44,562,432
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+Soft prompt inputs
+𝐔
+T
+,
+𝐔
+C
+\mathbf{U}_{\mathrm{T}},\mathbf{U}_{\mathrm{C}}
+2
+×
+4
+×
+128
+2\times 4\times 128
+1,024
+Table prompt projector
+128
+→
+3136
+→
+3136
+128\rightarrow 3136\rightarrow 3136
+10,242,176
+Column prompt projector
+128
+→
+3136
+→
+3136
+128\rightarrow 3136\rightarrow 3136
+10,242,176
+In-context projector
+1024
+→
+4096
+→
+3136
+→
+3136
+1024\rightarrow 4096\rightarrow 3136\rightarrow 3136
+26,909,312
+Projectors and soft-prompt inputs
+47,394,688
+LLM adapters
+rank 8, 71 matrices in 42 layers
+8,527,104
+Kumo Tabular adapters
+rank 8, 168 matrices in 42 blocks
+2,801,664
+Trainable total
+58,723,456
+A.2
+Prompt Construction and Scoring
+Prompt layout.
+TLP receives each task (Eq.
+2
+) as one prompt that interleaves text with soft tokens. Besides the schema
+S
+S
+, the context text
+W
+W
+and the query’s feature values, the prompt summarizes the labeled context through its row count, its class frequencies and the query’s percentiles. Every prompt orders its parts as follows, and Figure
+11
+shows a complete prompt from a STRABLE table.
+1.
+The table text with its optional description, followed by the shared table-token group
+𝐏
+T
+\mathbf{P}_{\mathrm{T}}
+.
+2.
+The number of context rows and, for each column including the target, its name, type and optional description, followed by the shared column-token group
+𝐏
+C
+\mathbf{P}_{\mathrm{C}}
+.
+3.
+Optional query-specific text, followed by the feature values of the query and their percentiles within the labeled context.
+4.
+The mapping from class labels to answer letters with the class frequencies of the context, followed by the statistical-verdict line that holds the in-context tokens and an instruction to apply any stated change to the labeling rule.
+5.
+The instruction to predict directly and the assistant’s answer cue, the target name followed by
+=
+.
+Annotations and scoring.
+Each numerical query value carries its percentile among the finite context values of its column, so that the LLM sees where the query lies whatever the scale of the column. This percentile is the share of those values strictly below the query value, rounded to an integer and clipped to 0 through 99. It is omitted for a nonfinite query value or a column without finite context values. Numbers carry four significant digits, and missing values appear as
+?
+. The model answers with one letter and no reasoning trace, decoded at temperature zero over the valid class letters. These letters’ probabilities are renormalized to sum to one.
+The textualized-rows baseline.
+Frozen LLM + textualized rows keeps this format, the class-letter mapping, the context text and the instructions of TLP. It replaces the soft tokens with serialized rows, shuffled deterministically with the target field last, and omits the statistical-verdict line. Both methods compute percentiles without imputing missing context values, so their query annotations are identical.
+Figure 10
+:
+The time per query of both TLP models follows that of their TFMs as context rows grow, while the frozen LLMs’ grows far faster.
+Time per query on one A100 for
+Diabetes130US
+at 8 to 47 columns, darker for more, for
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+(a-c)
+and
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+(d-f)
+beside their TFMs and frozen LLMs, which read the rows as text. The frozen LLMs’ lines stop at their context windows, from 8,192 rows at up to 32 columns and 1,024 at 47, while both TLP models and their TFMs run at every size.
+<|im_start|>user
+Table: Each row is one adverse event report in FDA’s CFSAN Adverse Event Reporting System (CAERS, now the Human Foods Complaint System), served by openFDA’s food event endpoint: reports since 2004 about foods, dietary supplements and, in older years, cosmetics, sent by consumers, health professionals and companies. Reporting is voluntary, except that supplement makers must forward serious events; outcomes are as stated by the reporter, and no reaction is tied to one product. The curators kept only reports whose outcomes include a visit to an emergency room or a health care provider and labeled each by the highest level of care listed: Hospitalization if a hospitalization is also listed, else Visited Emergency Room, else Visited a Health Care Provider. Reports of a hospitalization with no visit listed were dropped, and outcomes such as death or life threatening can sit in any class.
+T
+Columns (32 context rows):
+report_number (categorical): FDA’s number for the report
+C
+date_created (categorical): date FDA received the report, YYYYMMDD
+C
+reactions (categorical): reactions as MedDRA terms in British spelling (DIARRHOEA), listed alphabetically, upper or mixed case
+C
+date_started (categorical): date the adverse event began, YYYYMMDD, often missing or rounded to the first of a month or year
+C
+age (categorical): consumer’s age when reported, in the unit of age_unit
+C
+age_unit (categorical): unit of age: year(s), month(s), week(s), day(s) or decade(s)
+C
+gender (categorical): reported sex of the consumer
+C
+products (categorical): each product’s role (SUSPECT or CONCOMITANT), brand (EXEMPTION 4: withheld, as for manufacturer reports) and FDA industry code and name (54 supplements, 53 cosmetics)
+C
+outcomes (categorical)
+C
+Query row: report_number=2024-CFS-007177 date_created=20180227 reactions=Diarrhoea, Vomiting date_started=20171105 age=21.00 age_unit=year(s) gender=Female products=[role: SUSPECT, name_brand: BREAK FREE FROM ANXIETY VITAMINS AND SUPPLEMENTS, industry_code: 54, industry_name: Vit/Min/Prot/Unconv Diet(Human/Animal)]
+Predict outcomes (options: A=Hospitalization (the report lists a hospitalization together with an emergency room or health care provider visit) (28%) B=Visited Emergency Room (the report lists an emergency room visit and no hospitalization) (31%) C=Visited a Health Care Provider (the report lists a visit to a health care provider, with no emergency room visit or hospitalization) (41%)):
+Statistical verdict:
+V
+The statistical verdict comes from the context rows; where the text says that outcomes changed after them, apply that change to the verdict.
+Instructions: weigh the listed options against the row, then answer directly - after outcomes= write only the letter of your chosen option.
+<|im_end|>
+<|im_start|>assistant
+outcomes=
+Figure 11
+:
+A complete prediction prompt from STRABLE.
+The first test query of food-event, which labels FDA reports of adverse food events by the highest level of care, at
+k
+=
+32
+k=32
+context rows and seed 0.
+T
+marks the four table tokens, each
+C
+the four tokens of the column before it, and
+V
+the eight in-context tokens. These 48 soft tokens accompany 647 text tokens. The query’s class is
+Visited Emergency Room
+, which the prompt maps to the answer letter
+B
+. Colors mark the blocks, namely the
+chat template
+, the
+table text
+, the
+columns
+, the
+query row
+, the
+class-to-answer-letter mapping
+, the
+statistical verdict
+and the instruction, before the answer cue. Lines are broken for display after the column header and each column’s tokens and before the query row, the statistical verdict and the instruction, where the prompt has one space.
+A.3
+Sequence Length and Inference Cost
+Sequence length.
+The labeled rows reach the LLM only through projected embeddings, whose number does not grow with the context size
+k
+k
+. With
+C
+C
+prompt columns including the target, a query uses
+N
+cont
+=
+K
+T
++
+C
+​
+K
+C
++
+V
+=
+4
+​
+(
+C
++
+1
+)
++
+V
+N_{\mathrm{cont}}=K_{\mathrm{T}}+CK_{\mathrm{C}}+V=4(C+1)+V
+embeddings, with
+V
+≤
+8
+V\leq 8
+. The text around them changes with
+k
+k
+only through the tokens of the row count, the class frequencies and the query annotations. A prompt that serializes the rows instead grows as
+L
+0
++
+k
+​
+C
+​
+ℓ
+¯
+L_{0}+kC\bar{\ell}
+, where
+L
+0
+L_{0}
+is the length of its other text and
+ℓ
+¯
+\bar{\ell}
+the token length of one column entry. Its dense attention thus grows quadratically in
+k
+k
+and its cache linearly. Serialized as the frozen LLM reads them, the 71,418 context rows of the timing profile take 21,223,934 tokens of Qwen3 4B, 81 times its 262,144-token window, whereas
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+passes its LLM at most 204 additional tokens. This argument concerns the LLM alone, since the encoder still scales with the context.
+Timing protocol.
+We time calls of 100 test queries on one A100 80 GB, with each method run as in the benchmark and given the 100 queries at once. TLP and the frozen LLM send their prompts together to a vLLM engine with continuous batching, and each TFM scores the rows in one pass.
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+serves its Qwen LLM with merged adapters and adds the TabICLv2 adapters to the weights in each forward pass. Its encoder shares the GPU with a bfloat16 vLLM engine that reserves 65% of memory and allows 262,144 tokens. The frozen Qwen LLM runs with the same settings in a separate process, since the two engines do not fit on one GPU. TabICLv2 uses eight estimators and Kumo Tabular eight views.
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+and Kumo Tabular are timed together with the engine at 40%, so that the per-cell embeddings of
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+fit for the full pool. After one warm-up call, we clear the prefix cache before every timed call and report the median of three.
+Profiled table.
+The profile uses
+Diabetes130US
+, the table with the most context cells. Its context grows eightfold from 16 rows to 8,192 rows and then to the full pool of 71,418 rows under a split with 100 test rows. At each size we keep all 47 columns and the first 8, 16 and 32 columns of one seeded permutation in source order. Every width keeps its column notes and the same sampled context (Figure
+10
+). Figure
+1
+reads this profile at 32 columns, the widest at which both frozen LLMs reach 1,024 rows.
+Cost relative to the TFM.
+The LLM adds a nearly fixed cost per query, so TLP nears its TFM’s latency as rows grow. With 71,418 rows,
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+takes 1.04 to 1.09 times TabICLv2’s time at 8 to 32 columns and
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+1.01 to 1.03 times Kumo Tabular’s at 8 to 47 columns, against 3 to 8 times with 16 rows.
+Wide schemas remain costly.
+Unlike the soft-token count, the schema text grows with every column. With 16 context rows, widening the table from 8 to 47 columns raises the time per query of
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+from 12 to 35 ms (Figure
+10
+a). Its prompt grows from 1,036 to 2,608 tokens, about 40 tokens per column.
+Appendix B
+Synthetic Training Corpus
+B.1
+RandomSCM Tables
+Widths and targets.
+RandomSCM tables span a wider range of widths than WorldSCM tables, whose schemas hold at most 34 predictors. The corpus recipe proposes 11,600 tables with 3 to 48 columns and 3,000 with 48 to 512, the target included, each width a rounded log-uniform draw within its range. The prior of PluRel then draws an SCM of that width, which fixes the graph, the hidden variables, the marginal distributions, the noise, the categorical variables and the missingness. Its edge functions take linear, lookup, matrix, nearest-prototype, MLP, tree, Fourier or quadratic forms. The target is a categorical variable, preferably one with parents, whose missing values are removed, and a draw without any categorical variable is retried. All columns, the target included, are named
+col0
+,
+col1
+and so on, so every RandomSCM table poses a classification task whose only source of information is its labeled rows.
+B.2
+Authoring and Validation of WorldSCM Schemas
+A WorldSCM schema couples a description of a domain to a generative model. Its semantic part names the record population and the target and gives the meaning, units, range and categories of each field. Its SCM part defines observed and hidden variables, a directed acyclic graph, the signs, strengths and forms of their relationships, and the marginal distributions and observation effects. A written rationale ties these choices to the domain. Prompts show only the field descriptions, and the numerical parameters stay in the generator.
+Catalog.
+The catalog holds 5,790 schemas, 2,030 binary and 3,760 multiclass, with 3 to 34 observed predictors before realization and admission. A taxonomy by recording organization and row entity, informed by ISIC, ICD-11, ACM CCS and COFOG
+[
+68
+,
+69
+,
+70
+,
+71
+]
+, groups them into 19 sectors, 61 divisions and 153 groups (Table
+2
+).
+Table 2
+:
+WorldSCM catalog by sector.
+Number and share of the 5,790 schemas in each sector.
+Sector
+Schemas
+%
+Sector
+Schemas
+%
+Manufacturing
+570
+9.8
+Finance and insurance
+252
+4.4
+Trade, hospitality and consumer services
+555
+9.6
+Energy, mining and utilities
+250
+4.3
+Health and social care
+475
+8.2
+Justice, defence and public safety
+244
+4.2
+Population and society
+436
+7.5
+Education and learning
+237
+4.1
+Computing and telecommunications
+333
+5.8
+Life sciences
+227
+3.9
+Business and professional services
+328
+5.7
+Government and public administration
+219
+3.8
+Environment and earth sciences
+299
+5.2
+Sports, games and recreation
+207
+3.6
+Agriculture, forestry and fishing
+296
+5.1
+Construction and real estate
+164
+2.8
+Media, arts and culture
+283
+4.9
+Transport and logistics
+145
+2.5
+Physical sciences, chemistry and measurement
+270
+4.7
+Authoring rules.
+Each schema describes a record that an organization keeps about one entity, with its own fields, units and codes (Figure
+12
+). Its base rates and marginals approximate aggregates from named publishers, and the card-authorization schema, for instance, derives its 0.2% fraud rate from UK Finance and the Federal Reserve Payments Study. Its target is an event or decision that the process records, never a measurement cut into bins. No schema copies the columns, coding or target of a public dataset.
+Authoring by agents.
+LLM agents write and check the schemas one sector at a time. A plan lists the records of a sector in batches of about six, and each batch becomes one prompt with the schema model, the rules and the records. The author agent may read one example catalog file and no other, so that column vocabulary does not spread between files. Every schema must then pass a gate that validates and realizes it. The gate requires a target of two to ten classes with nonuniform shares of at least 0.2%, all present in a sampled table, and no duplicate in the catalog. Read-only reviewer agents judge each file against the real process and flag any number off by more than a factor of two, and fix agents revise the flagged schemas and rerun the gate. A sector is merged into the catalog once its schemas pass the gate and the difficulty screen below, the repository’s tests pass and we have reviewed the whole sector.
+Difficulty screen.
+A gradient-boosting classifier trained on 512 rows of one realization and tested on 256 more flags tasks that are nearly trivial or uninformative. A mean one-vs-rest AUROC at most 0.55 or at least 0.995 triggers revision. Because the screen uses one synthetic realization, it does not validate the difficulty of the real problem. These checks guide revision without certifying each schema, and a static audit still flags at least one authoring issue in each of 2,115 structurally valid catalog schemas.
+B.3
+Realization of WorldSCM Schemas
+A schema fixes the meaning of its variables and its structural assumptions, a realization samples numerical parameters within those assumptions, and row draws generate records from the realized model. One schema can therefore supply several prediction tasks as well as the independent studies behind its study findings.
+Mechanisms and observations.
+Each non-derived node
+v
+v
+draws a latent value and observes it through a map,
+z
+v
+=
+F
+v
+​
+(
+{
+z
+u
+:
+u
+∈
+pa
+⁡
+(
+v
+)
+}
+,
+ϵ
+v
+,
+η
+v
+)
+,
+x
+v
+=
+R
+v
+​
+(
+z
+v
+,
+𝒵
+)
+,
+z_{v}=F_{v}(\{z_{u}:u\in\mathrm{pa}(v)\},\epsilon_{v},\eta_{v}),\qquad x_{v}=R_{v}(z_{v},\mathcal{Z}),
+(4)
+where
+η
+v
+\eta_{v}
+holds the realized parameters and
+𝒵
+\mathcal{Z}
+is the current row draw. Root values are standard Gaussian. Parent effects can be nonlinear, depend on categories and interact, and they combine additively, multiplicatively or through thresholds. Targets come from latent intervals or an argmax over class scores. Noise is Gaussian, Laplace, Student-
+t
+t
+or signed gamma, with Gumbel noise for argmax targets. The observation map gives latent values their units or categories and adds rounding, censoring, excess zeros and missingness, which may depend on covariates or on the value itself. Numerical rendering can depend on statistics of
+𝒵
+\mathcal{Z}
+, and category cutoffs and argmax class biases are calibrated once per realization. Hidden variables stay unobserved, and derived fields apply authored formulas after the observation effects, propagating missing inputs.
+From qualitative assumptions to numbers.
+A schema fixes the sign, strength class and shape of each edge, and each realization draws the numbers. Strong edges get magnitudes from 1.6 to 3.0 and weak ones from 0.4 to 1.4. Hinge and saturating edges apply a ReLU or a
+tanh
+\tanh
+to the latent value of the parent, and categorical offsets are scaled by a factor from 0.7 to 1.6. Product terms get weights from 0.8 to 2.5, and medium noise has a standard deviation from 0.5 to 1.0. In the schema of Figure
+12
+, a hidden cause raises three fields and the target, so these fields are partial proxies. Two observation effects are cruder than the field descriptions say. The distance is scaled onto its range, so its cap at 2,000 km never binds. The zeros of the velocity counts fall on random rows after the target is computed, so they carry no information about it.
+Variation across realizations.
+Tables of one schema differ in coefficients, noise and category shares. For authored shares
+𝐩
+\mathbf{p}
+over
+M
+M
+categories, we draw
+𝐩
+~
+∼
+Dirichlet
+⁡
+(
+100
+​
+𝐩
+)
+\widetilde{\mathbf{p}}\sim\operatorname{Dirichlet}(100\mathbf{p})
+, floor every component at
+min
+⁡
+(
+0.04
+,
+0.25
+/
+M
+)
+\min(0.04,0.25/M)
+and renormalize, which raises rare classes above their authored frequency. Target-noise multipliers are drawn from
+{
+0.1
+,
+0.25
+,
+1
+,
+2
+}
+\{0.1,0.25,1,2\}
+with probabilities
+{
+0.20
+,
+0.30
+,
+0.35
+,
+0.15
+}
+\{0.20,0.30,0.35,0.15\}
+for targets with at most four classes, and from
+{
+0.1
+,
+0.25
+,
+1
+}
+\{0.1,0.25,1\}
+with probabilities
+{
+0.50
+,
+0.35
+,
+0.15
+}
+\{0.50,0.35,0.15\}
+for targets with more classes.
+Grouped rows.
+In 15% of WorldSCM tables, the rows are repeated observations of entities such as patients, sites or machines, so that TLP also meets rows that are not independent. Each such table draws a median number of rows per entity log-uniformly from 2 to 32, and entity sizes spread log-normally around it. With equal probability, the entity fixes either the target and all its ancestors or only some root causes. In the first case, the numerical columns of an entity vary only through measurement noise, whose standard deviation is 0.05 to 0.5 times that of the column. In the second, each unrecorded root becomes an entity cause with probability 0.7 and each recorded one with probability 0.3, so the target can still differ between the rows of one entity. Two independent coins of probability 0.5 add an entity-ID column and a weak unrecorded entity effect on the target and on about half of the numerical features. Unless the text level shows only the column names, one sentence of the table description states this grouping of rows.
+Figure 12
+:
+One WorldSCM schema in full.
+The card-authorization schema of Figure
+3
+. Each card gives a field’s meaning, which prompts can show the model, and its authored values or range in italics. Every observed field has an edge to the target, and a hidden cause raises three fields and the target. Edge width gives the strength class, a dashed edge lowers the target, and a glyph draws an edge’s mechanism, while unmarked edges are linear. The target’s equation also holds the product of the amount and the distance.
+B.4
+Context Text, Notices and Paired Tables
+Text levels.
+A WorldSCM table receives one of the four levels of context text of Section
+4.2
+. Their probabilities are 0.25 for names alone, 0.15 for column notes, 0.25 for the schema description and 0.35 for the study findings. The levels change only the text, while RandomSCM tables keep their generated names.
+Study findings.
+The study findings describe the population of a schema from simulations separate from its prediction tables. For each schema, we pool four realizations of 2,048 rows without the target-noise scaling and share perturbation of training, after converting numerical features to percentiles within each realization. The pooled study reports class frequencies, the share of target entropy that each feature explains, typical values and class frequencies within categories. Writer agents combine these summaries with schema metadata into a table description and column notes. Automated checks enforce column coverage and reject numerals absent from the source brief. A review checks that the findings neither present the role of a variable in the graph as its measured importance nor draw interactions or certainty about one query from marginal summaries.
+Notices.
+Notices are proposed for WorldSCM tables only, never for RandomSCM tables or paired tables. A table receives a swap notice with probability 0.20 and otherwise a threshold notice with probability 0.25. A threshold notice assigns one of two classes by whether a numerical feature of the query exceeds a percentile of the context, drawn from 30 to 70. A quarter of these notice slots, about one WorldSCM table in ten, carry a structured policy instead, drawn from three families with weights 0.4, 0.4 and 0.2 over those feasible. A multiclass policy maps three or four quantile bands of a numerical column, or three or four levels of a categorical one, to distinct classes. A scoped policy permutes two to four classes cyclically where one condition holds, a categorical level or a side of a numerical median. A compound policy joins two such conditions by all or any and may add an exception that keeps the old class. The context keeps its recorded labels while the query answer applies the notice to the unmasked values, and finite paraphrase templates express each notice.
+Paired tables.
+A WorldSCM table without grouped rows receives a paired table with probability 0.25. Its labeling rule comes from a separate calibration draw of 4,096 rows of the same population. A numerical feature without missing values is cut at a percentile from 30 to 70, leaving at least 20% of the rows on each side, and two classes of the table label the two sides. Each row breaks the rule with probability 0, 0.1 or 0.2, chosen uniformly per table. The paired table keeps the split and the views of its source but carries no notice. It relabels every context and query row, so its task is binary, and it is rejected if its context lacks either class.
+Study reports.
+The text of a paired table reports an independent study instead of stating the rule. A second draw of 1,024 rows is labeled by the rule with its noise. For each side of the cutoff, the report gives the observed cases in each class, and it also counts the records without the deciding feature. The paired table shows the schema description, the study-findings column notes and a sentence saying that the current records describe the current setting. The report goes into the query or the table description with equal probability. Because the calibration and study rows are separate draws, no context or query label enters the text.
+Adverse studies.
+One in ten paired tables with a study receives an adverse report instead, so that TLP also meets studies it should discount. A third report only 12 rows. Another third attribute it to earlier procedures or a different setting, whose rule reverses the two classes with probability 0.5 and redraws its strength, while the paired table keeps the true rule. The last third replace the counts with an irrelevant administrative fact.
+B.5
+Corpus Partitioning, Sampling and Trimming
+Partitioning.
+Every table proposal is assigned to training or validation before its examples are generated. The recipe proposes eight realizations per WorldSCM schema, and seed zero holds out 3% of each source. WorldSCM is split by schema, so no realization of a held-out schema enters training. This leaves 174 held-out schemas and 348 and 90 held-out RandomSCM proposals in the two width ranges.
+Contexts and queries.
+Every context contains all classes of its task. Its size is a rounded log-uniform draw within one of four bands. The band of 2 to 64 rows is chosen with probability 0.4, and those of 64 to 512, 512 to 2,048 and 2,048 to 8,192 rows with 0.2 each. These bands carry 8, 8, 16 and 32 queries per table, and the lower bound of each draw is at least the class count. For
+k
+k
+context rows and
+Q
+Q
+queries, we shuffle
+max
+⁡
+(
+512
+,
+k
++
+Q
+)
+\max(512,k+Q)
+population rows, reserve the first row of each class for the context and fill the rest of the context from the next rows. Because these reservations can use up rare classes early in the shuffled frame, the queries are the last
+Q
+Q
+unused rows rather than the rows that follow the context. In a replay of 3,000 planned tables, query class frequencies stay within 0.96 to 1.03 times the population frequencies. A table with grouped rows enlarges its frame by 256 entities and draws its context and its queries from disjoint entities.
+Covariate shift and admission.
+A WorldSCM proposal uses shifted queries with probability 0.15. It then draws
+max
+⁡
+(
+512
+,
+k
++
+6
+​
+Q
+)
+\max(512,k+6Q)
+rows, selects the context and takes as queries the
+Q
+Q
+unused rows with the largest absolute standardized values of one numerical predictor. Admission requires all classes present, at most ten classes, a varying context predictor and queries that TabICLv2 can score, and shifted proposals must also pass the checks of the shift sampler. Failed WorldSCM proposals are skipped, and RandomSCM ones are retried.
+Masked features.
+To expose TLP to mostly missing columns, up to a quarter of all tables, of both sources and paired tables included, mask one feature. Two coins of probability 0.5 select a table, and one feature that varies in the context then loses its values in 80% or 95% of the context and query rows. No column that a notice, a paired rule or a study uses is masked. The prompt and the encoder see the same masked values.
+Trimming and size.
+A training table leaves the corpus if its longest prompt exceeds 12,455 Qwen3 chat tokens or its views, rows and columns exceed 12 million cells, while the validation split stays whole. Training then holds 68,153 tables and validation 2,109. For
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+, a view over 262,144 cells keeps only its earlier context rows, in training and in evaluation alike, which shortens 673 training and 26 validation tables.
+Appendix C
+Alignment Training Procedure
+Table 3:
+Alignment settings of both TLP models.
+A setting that spans both columns is shared.
+Setting
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+Frozen LLM, bfloat16
+Qwen3-4B-Instruct-2507
+NVIDIA-Nemotron-3-Nano-4B
+Frozen in-context encoder
+TabICLv2
+Kumo Tabular large
+Encoder precision
+Float16, recomputed in bfloat16
+FP32
+Encoder adapters
+LoRA rank 16,
+α
+=
+32
+\alpha=32
+, no dropout
+LoRA rank 8,
+α
+=
+16
+\alpha=16
+, no dropout
+LLM adapters
+LoRA rank 8,
+α
+=
+16
+\alpha=16
+, no dropout
+Trained weights
+FP32, under bfloat16 autocast
+Steps and hardware
+10,000 on eight 80 GB GPUs
+Tables per step
+32, four per GPU, with 8 to 32 queries each
+Query chunks
+At most 8 queries, sized against an 8,192-token target
+Optimizer
+AdamW,
+(
+β
+1
+,
+β
+2
+)
+=
+(
+0.9
+,
+0.999
+)
+(\beta_{1},\beta_{2})=(0.9,0.999)
+,
+ϵ
+=
+10
+−
+8
+\epsilon=10^{-8}
+, weight decay 0.01 on all trained weights
+Learning rates
+10
+−
+4
+10^{-4}
+for the projectors and soft-prompt inputs,
+10
+−
+5
+10^{-5}
+for all adapters
+Schedule
+300 steps of linear warmup, then cosine decay to zero, gradient norm clipped at 1.0
+Checkpoint
+The final one, at step 10,000
+Loss and batching.
+Every prompt position, the answer cue included, is masked from the loss of Equation
+3
+, and chunk and table losses are weighted by their query counts. Context and query rows, column order, class letters, view count and wording are fixed when the corpus is built. Queries form chunks of up to eight, sized from the first query’s prompt length against an 8,192-token target.
+Shared-prefix forward pass.
+The queries of a table share a long prefix of schema text and soft tokens. As in prefix sharing for preference optimization
+[
+72
+]
+, each chunk runs its longest common prefix through the LLM once and continues the padded suffixes from the repeated cache. The cache stays in the computation graph, so suffix losses backpropagate through the prefix. Because the prefix pass must return this cache, activation checkpointing is disabled in the LLM. For Nemotron, the suffix pass assigns the cached convolution and state-space states of the Mamba layers anew rather than in place, so the gradient reaches the prefix.
+Kernels.
+Liger Kernel
+[
+73
+]
+fuses the normalization, rotary and SwiGLU layers of Qwen3, and for both LLMs it computes the cross-entropy only at supervised positions. We disable the cuDNN attention backend because its per-shape execution-plan cache grows host memory at every step.
+Encoder gradients.
+We train the encoder adapters with gradient caching
+[
+74
+]
+, so the encoder’s graph is never kept across chunks. A first pass computes the embeddings of a table without autograd, and the LLM accumulates gradients on detached copies across chunks. A second pass then recomputes the token-producing modules with autograd and backpropagates these gradients to the projectors, the soft-prompt inputs and the encoder adapters. TabICLv2 runs the first pass in float16 and the second under bfloat16 autocast, whereas Kumo Tabular runs both in FP32. Both encoders recompute block activations in the backward pass.
+Schedule and checkpoint.
+The 10,000 updates make 320,000 table visits, about 4.7 passes over the 68,153 training tables. Every 500 updates, we evaluate on 192 validation tables and their paired tables only to monitor training. All reported results use the final checkpoint, never one selected on the reported benchmarks.
+Appendix D
+Evaluation Protocol
+D.1
+Dataset Selection and Splits
+Tables.
+We evaluate the 57 classification tables of Table
+4
+, each with at most eight classes and at most 100 feature columns: 25 from TabArena, 10 from BeyondArena and 22 from STRABLE. TabArena and BeyondArena contribute the rows exposed by their first released task split, and STRABLE is read at revision
+335c0a77595d4a9ddd86f46dc9c3b414f63a09a8
+. The main evaluation of Section
+5.2
+uses the 31 tables whose context pool exceeds 8,192 rows, 22 binary and 9 multiclass. The ablations of Section
+5.3
+add the 26 tables whose pool exceeds 1,024 but not 8,192 rows, for 38 binary and 19 multiclass tables in all. The prompt ablation of Section
+5.3.3
+instead uses 25 STRABLE tables of an earlier recipe, the 22 above together with Financial product complaint, Kickstarter projects and Lending club loan.
+Split.
+Each table has one split,
+s0
+, requesting a test set and a disjoint tuning set of
+min
+⁡
+(
+1,000
+,
+⌊
+n
+/
+3
+⌋
+)
+\min(1{,}000,\lfloor n/3\rfloor)
+rows each. IID splits are class stratified, grouped splits move whole groups, and temporal splits take the latest exposed rows as queries. Tuning rows rejoin the context pool for the final evaluation, whereas test rows never do. The pool holds at most 100,000 rows unless whole groups exceed that limit.
+Contexts.
+Context sizes
+k
+k
+are powers of two from the class count, rounded up to a power of two, to the pool size. They stop at 8,192 rows for the main evaluation and at 1,024 for the 26 tables added by the ablations. For each
+k
+k
+, rounded class-proportional quotas reserve at least one row per class, taking any excess from the largest quotas and filling any deficit from the classes with the most remaining rows. Seeds 0, 1 and 2 sample without replacement, after which the source-row order is restored. Duplicate feature vectors and identifier-like fields are kept, so the context and the queries can share feature vectors.
+D.2
+Construction of Context Text
+Sources and rules.
+Beyond the description and feature notes of Section
+5.1
+, most texts add a gloss for every class (Figure
+11
+). The suite’s metadata (BeyondArena’s curation records, TabArena’s curated metadata and STRABLE’s preprocessing scripts) points to each table’s documents, and every claim in a sourced text traces to them. The texts state the target coding exactly, as checked against the suite’s curation. Numbers may convey definitions, external thresholds, findings from other populations and the unconditional base rate. Class-conditional findings on the table’s own records or a superset of them appear only qualitatively, since as numbers they would act as a model fitted on our test rows. Such findings include class means, group outcome rates and learned thresholds, and no text names a labeled row. The 31 texts of the main evaluation cite their sources, and their description, notes and class glosses hold 273 to 1,542 words (median 732).
+Selection.
+We wrote several versions of each table text and selected among them on the tuning queries of split
+s0
+, with context drawn from the pool alone, so that selection never scored a test query. Scoring used a TLP checkpoint trained on a previous corpus with a frozen Qwen3 4B, at
+k
+=
+128
+k=128
+(64 or 32 for smaller tuning contexts) with three seeds. Selection used error, one minus AUROC with one-vs-rest averaging on multiclass tables. The version with the lowest error was kept, and any version that broke a rule was withdrawn. Because TLP selected the texts, they may favor it over the LLM baseline and the pipelines that read them.
+Another table’s text.
+In this control of Section
+5.3.3
+, each STRABLE table reads the text of another with the same problem type. A seeded cycle over 32 STRABLE tables assigns the texts, so no table reads its own. The description is read whole, and notes and class glosses only where their keys match the table’s columns and classes. On the 25 ablation tables, only 2 of 474 notes and 1 of 71 class names match, and the text read averages 55% of the characters of the table’s own, so the control also changes coverage and length.
+Table 4
+:
+The benchmark’s tables.
+Every table of split
+s0
+by suite, with its features (target excluded), classes, source rows, query rows and the largest context size
+k
+k
+evaluated, which is 8,192 for the 31 tables of the main evaluation. Binary tables come first within each suite, followed by multiclass tables.
+Dataset
+Features
+Classes
+Rows
+Query rows
+Largest
+k
+k
+TabArena
+Amazon employee access
+9
+2
+32,769
+1,000
+8,192
+Bank customer churn
+10
+2
+10,000
+1,000
+8,192
+Diabetes 130-US hospitals
+47
+2
+71,518
+1,000
+8,192
+E-commerce shipping
+10
+2
+10,999
+1,000
+8,192
+Give Me Some Credit
+10
+2
+150,000
+1,000
+8,192
+Data-scientist job change
+12
+2
+19,158
+1,000
+8,192
+Good customer
+13
+2
+1,723
+574
+1,024
+Marketing campaign
+25
+2
+2,240
+746
+1,024
+NATICUSdroid
+86
+2
+7,491
+1,000
+1,024
+Bank marketing
+13
+2
+45,211
+1,000
+8,192
+Churn
+19
+2
+5,000
+1,000
+1,024
+COIL 2000
+85
+2
+9,822
+1,000
+8,192
+Credit-card default
+23
+2
+30,000
+1,000
+8,192
+Airline satisfaction
+21
+2
+129,880
+1,000
+8,192
+Hazelnut spread contaminant detection
+30
+2
+2,400
+800
+1,024
+HELOC
+23
+2
+10,459
+1,000
+8,192
+In-vehicle coupon
+24
+2
+12,684
+1,000
+8,192
+JM1
+21
+2
+10,885
+1,000
+8,192
+Online shopping intention
+17
+2
+12,330
+1,000
+8,192
+Polish bankruptcy
+64
+2
+5,910
+1,000
+1,024
+Seismic bumps
+15
+2
+2,584
+861
+1,024
+Taiwanese bankruptcy
+94
+2
+6,819
+1,000
+1,024
+SDSS17
+11
+3
+78,053
+1,000
+8,192
+Splice
+60
+3
+3,190
+1,000
+1,024
+Student dropout
+36
+3
+4,424
+1,000
+1,024
+BeyondArena
+EMSCAD
+17
+2
+17,460
+1,000
+8,192
+Home-equity default
+12
+2
+5,708
+1,000
+1,024
+Hotel booking demand
+31
+2
+69,762
+1,000
+8,192
+Iranian churn
+13
+2
+2,850
+950
+1,024
+Kick
+32
+2
+72,713
+1,000
+8,192
+Sepsis survival
+3
+2
+110,204
+1,000
+8,192
+Thyroid discordance
+26
+2
+3,711
+1,000
+1,024
+Cardiotocography
+23
+3
+2,126
+712
+1,024
+Consumer complaints
+12
+3
+1,226,140
+1,000
+8,192
+Ghana indigenous rainfall
+10
+4
+10,928
+1,000
+8,192
+STRABLE
+Cohort default rate
+13
+2
+4,700
+1,000
+1,024
+COVID-19 serology
+10
+2
+13,420
+1,000
+8,192
+Device PMA
+19
+2
+54,636
+1,000
+8,192
+Drugs@FDA
+7
+2
+27,075
+1,000
+8,192
+Medicines
+25
+2
+2,559
+853
+1,024
+Orphan designations
+9
+2
+3,083
+1,000
+1,024
+OSHA accidents
+26
+2
+4,847
+1,000
+1,024
+Prepaid financial product
+12
+2
+3,336
+1,000
+1,024
+RAPEX notifications
+25
+2
+42,186
+1,000
+8,192
+Chocolate bar ratings
+8
+5
+2,789
+929
+1,024
+Cosmetic event
+12
+3
+75,000
+1,000
+8,192
+Device classification
+9
+3
+6,522
+1,000
+1,024
+Drug enforcement
+41
+3
+4,504
+1,000
+1,024
+Food enforcement
+21
+3
+7,654
+1,000
+1,024
+Food event
+8
+3
+23,713
+1,000
+8,192
+Historical earthquakes
+61
+4
+3,998
+1,000
+1,024
+Michelin ratings
+17
+5
+18,839
+1,000
+8,192
+Mobile home parks
+25
+3
+56,094
+1,000
+8,192
+Paediatric investigation plan
+15
+4
+3,056
+1,000
+1,024
+Ramen ratings
+4
+6
+5,006
+1,000
+1,024
+RASFF window
+13
+6
+25,702
+1,000
+8,192
+Transmission lines
+10
+3
+75,000
+1,000
+8,192
+D.3
+Evaluation Metrics
+Scores.
+Binary AUROC scores the probability of the positive class and counts each tied pair as half. TLP’s probabilities take few distinct values, so such ties are common. The prompt ablation reports one-vs-rest AUROC on multiclass tables, the unweighted mean of each class’s AUROC against all others. Each method’s score is averaged over the three seeds, then over tables with equal weight, without imputing missing sizes.
+Context limit.
+The frozen LLMs that read rows as text drop a table and context size whenever a seed’s prompt exceeds the 262,144-token window. On the 31 tables of the main evaluation, this removes 84 of 392 pairs for Qwen3 4B and 87 for Nemotron 3 Nano 4B, all at 512 rows or more on 30 tables.
+Appendix E
+Detailed Results
+E.1
+Performance by Table Characteristics
+Grouping by table traits.
+To find where the lead of TLP over its encoder lasts, we group the 38 binary tables by four traits (Figure
+13
+). Each TLP model is compared with its encoder alone from 8 to 1,024 rows, the sizes every table has. A column counts as categorical when it is non-numeric, holding text, categories or dates. Three traits describe the columns, namely their number, the share that are categorical and the most distinct values of such a column over the context pool. The fourth trait is the suite. We leave out the 19 multiclass tables, since they would form groups too small to compare.
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+.
+We find that
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+gains most on narrow tables when rows are few. At 8 rows, it leads TabICLv2 in every group, by up to 0.185 AUROC on STRABLE. Its lead is 0.142 on tables with 3 to 10 features but only 0.032 on those with 26 to 94. The lead fades as rows accumulate, and at 1,024 rows it exceeds 0.02 only on narrow tables (0.023), on tables with a categorical column of more than 1,000 distinct values (0.031) and on STRABLE (0.044). The last two groups largely coincide, since 8 of the 11 tables with such a column come from STRABLE, so these traits cannot separate a table’s content from its suite. This lead thus appears to last where many distinct strings carry meaning that TabICLv2 cannot extract.
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+.
+With an encoder that handles these tables, the lead fades everywhere.
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+leads Kumo Tabular large by 0.026 to 0.109 AUROC at 8 rows, most on STRABLE (0.109) and on tables with a column of more than 1,000 distinct values (0.103). By 1,024 rows, it is never above Kumo alone and at most 0.008 below it in any group. On STRABLE at 1,024 rows, Kumo alone reaches 0.756 AUROC against 0.712 for TabICLv2, while
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+and
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+end close together at 0.756 and 0.748. We conclude that the text makes up for what an encoder misses, so its lasting value depends on the encoder.
+Figure 13
+:
+The lead of TLP over its encoder lasts longest where the encoder is weakest.
+Mean AUROC of TLP (solid) and its encoder alone (dashed) on the 38 binary tables, for
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+(a-d)
+and
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+(e-h)
+, grouped by feature columns, the share of them that are categorical (non-numeric), the most distinct values in a categorical column and suite. Darker groups have larger values.
+Figure 14
+:
+Architecture ablations of
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+.
+Lines show TLP and its three simplified variants. Panels show mean AUROC on binary tables
+(a, b)
+and mean NLL on multiclass tables
+(c, d)
+, on TabArena and BeyondArena
+(a, c)
+and on STRABLE
+(b, d)
+.
+E.2
+Ablations with
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+Figure 15
+:
+Overrides of uncertain Kumo Tabular verdicts raise accuracy on STRABLE.
+Accuracy gain over Kumo Tabular at 128 to 1,024 rows, by top-class probability, for
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+.
+Architecture.
+Figure
+14
+repeats the architecture ablation of Section
+5.3.1
+with
+TLP
+KumoL
+Nemotron3
+\text{TLP}_{\text{KumoL}}^{\text{Nemotron3}}
+, on the same tables, context sizes and simplified variants. The ordering of the variants is less clear than for
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+. Once again, the TLP model is the only consistently-top model, with the frozen baseline noticeably underperforming all other baselines. As for
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+, the benefit of adapters is largest on STRABLE (here, multiclass) as the LLM is more likely to override the TFM’s judgement.
+Overrides.
+Figure
+15
+repeats the analysis of Section
+5.3.1
+on 22 STRABLE tables with Kumo Tabular as the base verdict. At 128 to 1,024 context rows, 69% of STRABLE rows have a top-class probability of Kumo Tabular below 0.8. These results are consistent with the observations on
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+in Section
+5.3.1
+. TLP is likely to override the Kumo Tabular prediction, but reliable overrides need the context text.
+E.3
+Results on Individual Datasets
+Figures
+16
+to
+18
+show every evaluation table on its own grid of context sizes. Each panel draws the two TLP models of Figure
+1
+, their encoders alone from 8 rows and their frozen LLMs reading the rows as text. The scores are those of Section
+5.1
+, and a frozen LLM’s line stops where a seed’s prompt exceeds its 262,144-token window (Appendix
+D.3
+). Multiclass panels use a logarithmic scale, because the NLL of the frozen LLMs is often several times that of TLP. Every point is the mean over three seeds, drawn without an interval.
+Figure 16
+:
+Every TabArena table by context size.
+Binary tables
+(a-v)
+show AUROC and multiclass tables
+(w-y)
+show NLL on a log scale, for both TLP models, their encoders and their frozen LLMs.
+Figure 17
+:
+Every BeyondArena table by context size.
+Binary tables
+(a-g)
+show AUROC and multiclass ones
+(h-j)
+show NLL on a log scale, for both TLP models, their encoders and their frozen LLMs.
+Figure 18
+:
+Every STRABLE table by context size.
+Binary tables
+(a-i)
+show AUROC and multiclass tables
+(j-v)
+show NLL on a log scale, for both TLP models, their encoders and their frozen LLMs.
+Appendix F
+Prediction on Unseen Classes
+(a)
+Unseen-class accuracy (
+↑
+\uparrow
+)
+(b)
+Seen-class accuracy (
+↑
+\uparrow
+)
+Figure 19
+:
+Unseen-class and seen-class accuracy by context size.
+One or two classes are held out of context, and each model is scored on its own predictions among all classes, on the 25 tables of Figure
+9
+b.
+Further results & discussion
+. We supplement AUSUC (Figure
+9
+b) with additional metrics in accordance with GZSL literature
+[
+61
+,
+62
+]
+in Figure
+19
+. Unseen-class (Figure
+19
+a) and seen-class (Figure
+19
+b) accuracy is averaged per-class accuracy on unseen classes
+U
+U
+and seen classes
+S
+S
+respectively, out of all classes
+C
+=
+U
+∪
+S
+C=U\cup S
+. All metrics are computed per held-out class(es) and seed, and then averaged over the 25 benchmark tables with
+≥
+3
+\geq 3
+classes. Both metrics are scored at each model’s predictions, without the penalty on seen-class scores that calibrated stacking
+[
+61
+]
+tunes on validation data. Therefore, they reflect how a model balances seen and unseen classes out of the box, whereas AUSUC (Figure
+9
+b) is independent of the balance.
+From Figure
+19
+a, we see that training TLP with unseen examples approaches the unseen-class accuracy of the LLM trained on the same, but does not reach it at any context size. The unseen accuracy of the LLM itself is low (35–42%), and hence we do not claim that any variant of TLP is yet a strong GZSL predictor. Using a larger, stronger zero-shot LLM to improve unseen accuracy is a promising direction for future work. In Figure
+19
+b, we observe that training TLP with unseen examples lowers seen-class accuracy when unseen classes are among the options; this is expected for GZSL-trained models since their variants trained on seen-only classes almost never predict unseen classes; the same effect can be observed in the LLM-only models. Unlike the LLM-only models, TLP improves its seen accuracy improves with more context. We note that our training recipe for unseen examples is naïve; we remove the classes from the input table but do not adapt the prompt beyond stating that the classes are missing from context. Adapting training examples by providing additional context in the prompt for unseen classes is another direction for future work.
+Appendix G
+Power Outage Prediction from Storm Warnings
+Rows.
+The table pairs every warned county with a comparable county outside the warning, so that the event text must locate the storm. Each county that a severe thunderstorm or tornado warning covers contributes a row at the warning’s issuance. Its match, the county of the same state with the most similar number of customers and no warning within six hours, contributes another. Every warned test county has such a match. At quiet hours, groups of four counties with no warning within twelve hours contribute rows, and nothing in a row says which kind it is. The label counts customers rather than their share, so it keeps the county’s size and the text alone cannot judge it. Counties with fewer than 2,000 customers or fewer than 30 days of nonzero outage readings over 2024 and 2025 are excluded from the table.
+Features and split.
+The 16 features give what an operator knows about the county at that moment. They are its name and state, customers, population and land area, its current and 24-hour peak outages, and its outage record over the previous 30 days with its days of record. The others are the warnings that covered it in the previous year, how often and how strongly it lost power after them, and the hour, month and weekday. The context pool is a label-blind sample of warnings with their matched counties and quiet groups. The test set is sampled the same way from 161 warnings and 40 quiet hours between June 1 and December 28, 2025. It holds 101 major, 167 minor and 692 none outcomes. The table and its build script are released with our code.
+Event text.
+Each test row’s event text is its query description. For a warning, the text is the warning as issued by the National Weather Service and archived by the Iowa Environmental Mesonet
+[
+66
+]
+. Its county list is removed, and every county name is replaced by a placeholder. At most twelve storm reports of the Storm Prediction Center
+[
+67
+]
+follow, from the previous three hours and within 150 km of a warned county’s centroid. For a quiet hour, the text states that no warning is in effect and lists any reports near the group’s counties. The texts run from 289 to 3,935 characters, so linking one to a row requires knowing which towns and coordinates lie in or near the county (Figure
+20
+). The table’s world knowledge holds a description with the prediction instruction and one note per column and per class, identical for every row and method.
+Query
+Context rows, one per class
+county
+Loudoun County, VA
+Athens County, OH
+Lauderdale County, AL
+Platte County, MO
+state
+VA
+OH
+AL
+MO
+customers
+187,874
+44,829
+49,361
+38,960
+population
+443,380
+63,218
+97,502
+113,207
+land_area_sqmi
+515.700
+503.600
+668
+419.800
+customers_out_now
+3
+0
+4,376
+4
+customers_out_max_prior_24h
+577
+5
+4,376
+4
+prior_30d_max_outage_share
+0.034
+0.021
+0.124
+0.003
+prior_30d_hours_over_1pct
+8
+10.750
+31.750
+0
+history_days
+365
+365
+365
+73
+history_warnings
+49
+23
+18
+0
+history_outage_rate
+0.388
+0.478
+0.611
+0
+history_max_outage_share
+0.042
+0.021
+0.124
+0
+hour_utc
+18
+22
+2
+5
+month
+6
+4
+3
+3
+weekday
+3
+5
+2
+3
+outage_next_6h
+?
+major
+minor
+none
+At 2025-06-19 18:53 UTC the National Weather Service issued a Severe Thunderstorm Warning. The warning as issued follows, with the names of the counties it covers withheld; the places, coordinates and storm motion it gives are kept.
+[...]
+* At 252 PM EDT, a severe thunderstorm was located 7 miles southwest
+of Front Royal, moving east at 40 mph.
+HAZARD...60 mph wind gusts.
+[...]
+Local storm reports from the previous three hours within 150 km of the counties of this event, most recent first:
+18:50 UTC wind, 1 SSW [county], WV: Large tree down on Princeton St near Eagle School Rd (LWX)
+18:50 UTC wind, 1 SSW Rosemont, MD: Trees blew down on Petersville Road at Burkittsville Road. (LWX)
+[...]
+Figure 20
+:
+One prediction task from the storm-outage table.
+Top, the query, Loudoun County, Virginia, at the warning of Figure
+9
+d, beside one context row per class from seed 0’s eight-row context, with its label as a question mark. Bottom, its event text, with […] for paragraphs not shown. Colors follow Figure
+11
+.
+Methods and protocol.
+The protocol follows the benchmark (Section
+5
+), with macro one-vs-rest AUROC as the score. The TLP model here pairs TabICLv2 with Qwen3 4B as
+TLP
+TabICLv2
+Qwen3
+\text{TLP}_{\text{TabICLv2}}^{\text{Qwen3}}
+does, but it was trained for 7,000 steps on a corpus without the grouped rows, studies, structured policies and masked features of Appendix
+B
+. The trained pipeline reads TabICLv2’s class probabilities as text in place of embeddings, with rank-22 LLM adapters trained on the same corpus. The frozen LLM is the textualized-rows baseline of Section
+5.2
+and reads the context rows as
+name=value
+lines, and TabICLv2 uses eight estimators. Both text-reading baselines receive the same event text. TLP without knowledge reads neither the world knowledge nor the event text. At each context size and seed, all methods share one class-stratified sample of the pool with at least one row per class. Macro one-vs-rest AUROC is averaged over seeds and then over a band’s context sizes (Table
+5
+). Rows of one event share one text, so intervals are 95% percentile intervals over 2,000 resamples of whole events, paired across methods for each difference.
+Table 5:
+Mean macro AUROC on the storm-outage table by band of context sizes.
+“No text” is TLP with world knowledge but no event text, and n/a marks the frozen LLM’s overflowing prompts.
+Context rows
+TLP
+No text
+TLP, no knowledge
+Trained pipeline
+Frozen LLM
+TabICLv2
+4 to 64
+0.746
+0.689
+0.668
+0.723
+0.664
+0.609
+128 to 1,024
+0.759
+0.740
+0.733
+0.750
+0.643
+0.732
+2,048 to 8,192
+0.761
+0.748
+0.747
+0.756
+n/a
+0.751
+Figure 21
+:
+The event text conveys when a storm threatens but barely where it strikes.
+TLP’s probability of a major outage with the event text (green) and without it (gray).
+(a)
+Mean probability at quiet hours, in matched counties outside the warning and in warned counties, over 4 to 64 context rows.
+(b)
+Binary AUROC of this probability for ranking rows at warnings above rows at quiet hours (filled markers) and warned counties above their matched counties (open markers). The dotted line marks chance.
+(c)
+The probability for Loudoun County, which had a major outage at the warning of Figure
+9
+d, as the mean over three seeds with each seed as a point. Error bars are 95% intervals over 2,000 resamples of whole events.
+What the event text changes.
+Comparing TLP’s probability of a major outage with and without the event text, we find that the text mainly conveys when a storm threatens (Figure
+21
+). With 4 to 64 context rows, the text lowers this probability at quiet hours from 0.109 to 0.067 and raises it in warned counties from 0.138 to 0.156. For Loudoun County, which had a major outage at the warning of Figure
+9
+d, the text raises the probability at all 12 context sizes. TLP thus ranks the rows at warnings above the 160 rows at quiet hours with a higher AUROC than without the text in every band. Its ranking of the 400 warned counties above their 400 matched counties, however, stays between 0.536 and 0.564 with or without the text. These two groups hold 100 of the 101 major outages, 83 in warned and 17 in matched counties. Separating warned from matched counties may require reasoning about where the warned places lie before answering.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

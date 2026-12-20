@@ -1,0 +1,183 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does most of ChatGPT's electricity footprint sit in a few heavy jobs rather than in everyday questions?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why is the average ChatGPT or Codex query's electricity, 2.9 watt-hours, nearly nine times the median of 0.33?",
+      "answer": "Because the spread is lopsided. Most queries are tiny, but a small share of long, demanding jobs use far more power. Those few pull the average up so far that it sits above the 90th percentile, 2.7 watt-hours.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "The median and average electricity numbers are far apart because a small share of long, demanding jobs, like asking Codex to select a leading drug candidate based on lab data, use a lot more power than the typical query."
+        },
+        {
+          "url": "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/",
+          "domain": "6abc.com",
+          "date": "2026-12-11",
+          "quote": "While most queries are tiny, the average is higher than the 90th percentile because a small number of the most demanding jobs use most of the energy, pushing the average up significantly."
+        },
+        {
+          "url": "https://cryptobriefing.com/openai-chatgpt-query-energy-water-use",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-09",
+          "quote": "Most queries are cheap, and a small slice of very heavy ones pulls the mean up."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found against the skew itself. Every figure is OpenAI's own, from one month (July 2026) and just over a quarter of its inference capacity, and only reviewed for method by an outsider with no access to the data. The story's 'AI bill' half is not in any source read: they measure electricity, water and emissions, never money."
+      },
+      "mechanism_type": "the statistics (a skewed distribution: mean above the 90th percentile)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why do those demanding jobs use so much more electricity than an everyday question?",
+      "answer": "Because energy follows the amount of work. Longer, harder tasks such as coding produce many more tokens, and OpenAI counts each request's share of a server's measured power by its share of the tokens that server handled. A recipe question is a few tokens; a long Codex job is many.",
+      "evidence": [
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "working on longer and harder tasks, end up using many more tokens, which drive up energy"
+        },
+        {
+          "url": "https://yourstory.com/ai-story/chatgpt-energy-bill-openai-query-energy-use",
+          "domain": "yourstory.com",
+          "date": "2026-12-10",
+          "quote": "A straightforward text query requires fewer resources than demanding coding assignments, data-heavy tasks or complex Codex workflows."
+        },
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "If you’re overhauling code, you’re going to use far more resources than if you’re asking ChatGPT for recipe advice."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Part of the link is built into the method: OpenAI divides each engine's hourly energy 'in proportion to active tokens', so heavy-token queries are assigned heavy energy by construction. Its own check is that tokens explain 86% of measured GPU energy, which leaves 14% unexplained. Only OpenAI states the token mechanism outright; other sites say only that harder work costs more."
+      },
+      "mechanism_type": "the model (compute and energy scale with tokens processed)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does that put the footprint in the heavy jobs and not in everyday use?",
+      "answer": "Because a few power users, much of it Codex coding work, carry most of the load. From OpenAI's own three numbers, the top tenth of queries must use at least about 57% of the electricity: the bottom half can use at most 0.165 and the next 40% at most 1.08 of each 2.9 watt-hours.",
+      "evidence": [
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "ChatGPT and Codex per-query means are heavily skewed by power users, who use many more"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "domain": "cdn.openai.com",
+          "date": "2026-12-09",
+          "quote": "we upweight Codex queries, which tend to be more energy intensive, and downweight ChatGPT"
+        },
+        {
+          "url": "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/",
+          "domain": "6abc.com",
+          "date": "2026-12-11",
+          "quote": "Taken as a whole, the research suggests that power users consume much of the company's resources and account for an oversized share of its emissions."
+        },
+        {
+          "url": "https://cryptobriefing.com/openai-chatgpt-query-energy-water-use",
+          "domain": "cryptobriefing.com",
+          "date": "2026-12-09",
+          "quote": "The 2.9 watt-hour average is a better guide to total resource use, because heavy queries account for a large share of consumption."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "OpenAI never publishes the share of total energy the heavy jobs take; the 57% floor is arithmetic on its median, 90th percentile and mean, not a figure it reports. The mean also rests on a weighting choice: Codex was underrepresented in the sample and was weighted up to match its share of traffic."
+      },
+      "mechanism_type": "the usage pattern (a small group of heavy, agentic users)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does a 27% fall in electricity per query not mean the footprint is shrinking?",
+      "answer": "Because per query is not total. Software gains cut average electricity per query 27% from March to July even as queries grew longer, but OpenAI and the reports note that total use can still rise as more people use the products and ask more of them.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "From March to July, average electricity per query fell 27% and average water at the data center fell 49%, even though the average query used more tokens."
+        },
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "Of course total use can still grow as more people use our products and ask more of them."
+        },
+        {
+          "url": "https://interestingengineering.com/ai-robotics/openai-chatgpt-energy-data-center-water-consumption",
+          "domain": "interestingengineering.com",
+          "date": "2026-12-09",
+          "quote": "However, growing AI adoption could still increase overall resource consumption."
+        },
+        {
+          "url": "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/",
+          "domain": "6abc.com",
+          "date": "2026-12-11",
+          "quote": "The company notes, however, that even with these reductions, overall numbers could still increase if more people use the product."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found showing total use rising or falling; no source read gives a total. The 27% fall covers five months only, and OpenAI says the figures are a single-month snapshot that changes with models, chips and usage."
+      },
+      "mechanism_type": "the arithmetic (total = energy per query times number of queries)",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why can no one read the total footprint from this study?",
+      "answer": "Because the study measures queries, not sites or the whole fleet. It covers just over a quarter of OpenAI's inference capacity, leaves out training, API traffic and building, and OpenAI says it rents its data centres, so it lacks community-level data. It pledges public water reporting only for future sites it owns.",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "It’s a sample. Our data covers just over a quarter of our inference capacity."
+        },
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "domain": "openai.com",
+          "date": "2026-12-09",
+          "quote": "Because we’ve rented capacity rather than built our own, we don’t have that data."
+        },
+        {
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+          "domain": "theverge.com",
+          "date": "2026-12-12",
+          "quote": "In its blog post, OpenAI says that it lacks community-level data to date because it rents compute capacity rather than building its own data centers."
+        },
+        {
+          "url": "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/",
+          "domain": "6abc.com",
+          "date": "2026-12-11",
+          "quote": "\"This study doesn't show our total footprint, or how any particular data center affects a community's water supply or grid."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "OpenAI does hold totals for the sites it sampled: the report uses 'Monthly site-level IT energy reported by our CSPs' as its ground truth, so not publishing a total for that slice is a choice, not only a gap. No source gives the number of queries a day beyond 6abc's 'billions'."
+      },
+      "mechanism_type": "the contract (OpenAI rents capacity from cloud providers as a tenant)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows the footprint is a long-tail story: everyday questions are cheap, and by OpenAI's own three numbers the top tenth of queries, led by power users and Codex coding work, must use at least about 57% of the electricity. Per query energy is falling, yet the total is not published and the 'bill' in money is not measured at all. Two futures follow from different assumptions. If agent-style work keeps growing faster than software gets more efficient, the average per query rises back above 2.9 watt-hours and the gap to the median widens. If efficiency keeps outpacing longer jobs, as it did from March to July, the average keeps falling. The signal that separates them is the mean and median per query in OpenAI's next disclosure. Only OpenAI measures this metric and no independent public source covers it.",
+    "open_question": "If most of the electricity goes to a small group running long coding and agent jobs, should the footprint, and the price, be judged by the everyday question or by the heavy job?"
+  }
+}

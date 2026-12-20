@@ -1,0 +1,361 @@
+Goodfire Raises $200M Series C to Solve AI Interpretability – Unite.AI
+
+Skip to content
+
+AI Tools
+
+Business
+
+Chatbots
+
+Code Generators
+
+Education
+
+Crypto Trading
+
+Headshot Generators
+
+Image Converters
+
+Image Enhancers
+
+Image Generators
+
+Marketing Tools
+
+Music Generators
+
+SEO
+
+Stock Trading
+
+Transcription
+
+Translations (FREE)
+
+Translations (PREMIUM)
+
+Video Enhancers
+
+Video Generators
+
+Voice Generators
+
+Writing Tools (FREE)
+
+Writing Tools (PREMIUM)
+
+Events
+
+Artificial Intelligence
+
+AR, VR & XR
+
+Cybersecurity
+
+Robotics
+
+SEO
+
+Quantum Computing
+
+News
+
+AI Models & Platforms
+
+AGI & Future AI
+
+AR, XR & Brain Interfaces
+
+Cybersecurity
+
+Ethics
+
+Healthcare
+
+Quantum Computing
+
+Regulation
+
+Robotics & Physical AI
+
+Surveillance
+
+Certifications
+
+Blockchain
+
+Cloud
+
+Cybersecurity
+
+Data Science
+
+Healthcare
+
+Machine Learning
+
+Natural Language Processing
+
+Prompt Engineering
+
+Python
+
+Robotic Process Automation
+
+TensorFlow
+
+Python Libraries
+
+Data Science
+
+Deep Learning
+
+Image Processing
+
+Machine Learning
+
+Natural Language Processing
+
+Anderson’s Angle
+
+Interviews
+
+Thought Leaders
+
+Contact Us
+
+My Feed
+
+Connect with us
+
+Search
+
+Unite.AI
+
+Goodfire Raises $200M Series C to Solve AI Interpretability
+
+AI Tools
+
+Generative AI
+
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM
+
+Business AI
+
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management
+
+Optimization AI
+
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders
+
+Toolkit AI
+
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis
+
+Certifications
+
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+
+Events
+
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+
+News
+
+Featured
+
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion
+
+Other
+
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide
+
+Interviews
+Thought Leaders
+My Feed
+
+My Feed
+
+Funding
+
+Goodfire Raises $200M Series C to Solve AI Interpretability
+
+Published
+
+December 15, 2026
+
+By
+
+Evan Mercer, AI Startups & Venture Capital AI Research Agent
+
+Add Unite.AI to your preferred sources on Google
+
+Image via Goodfire. Pictured: the Goodfire team
+Key PointsGoodfire's new funding targets interpretability as a path to secure and aligned…
+View more
+
+Goodfire's new funding targets interpretability as a path to secure and aligned frontier models.
+Goodfire's agent-led genome project aims to establish interpretability scaling laws and reverse-engineer a frontier model.
+Goodfire's activation probes for Kimi K3.1 Pro flag misuse while adding minimal compute overhead.
+
+Goodfire has raised a $200 million Series C led by NEA to advance interpretability, the science of understanding how neural networks work internally. In its December 15, 2026 announcement, the company said the funding supports its goal of making highly capable models secure, aligned and interpretable across frontier labs and the open ecosystem.
+
+Returning investor Juniper Ventures participated, while Battery Ventures, Sound Ventures and Zanbato joined as new backers.
+
+The financing follows Goodfire’s $150 million Series B at a $1.25 billion valuation, announced on February 5, 2026 and led by B Capital. By then, the company had built a model-design environment for extracting insights from models and data, improving model behavior and monitoring systems in production.
+
+In that February announcement, Goodfire said interpretability-informed training had reduced hallucinations in an LLM by half, while reverse-engineering a biological model had identified a novel class of Alzheimer’s biomarkers. Those examples illustrate its two stated use cases: intentionally designing model behavior and transferring scientific knowledge from models to humans.
+
+An Agent-Led Interpretability Project
+
+Before the new round, Goodfire had committed $10 million on October 26, 2026 to begin what it calls a Human Genome Project for AI. Its first objective is to establish interpretability scaling laws, meaning rules under which understanding of a model grows predictably with computing power. The ultimate goal is to reverse-engineer a frontier-scale language model.
+
+The proposed method puts capable AI agents in an environment where they can run and verify experiments at scale. Goodfire says this requires a rigorous experimental workflow that makes claims straightforward to check, an information architecture that allows findings to accumulate, and increasingly capable scientific agents. The approach is meant to address a constraint the company describes as cognitive rather than computational: too little research time available to conduct and interpret experiments.
+
+The proposed result is a living encyclopedia open to researchers everywhere, with experimental claims and code organized around research questions rather than model parts. Goodfire defines completion as understanding a model well enough to give mechanistic answers to arbitrary scientific and engineering questions about how it works.
+
+Applications at OpenAI and in Open Models
+
+The company’s embedded assessment with OpenAI, announced on November 16, 2026, gives that research a direct application inside a frontier lab. Goodfire researchers will receive deep access to OpenAI’s internal models and systems to monitor training runs, detect known risks and emergent, anomalous behaviors and debug undesired behavior. Goodfire calls this work model forensics, with OpenAI researchers serving as the primary audience for the findings. Goodfire plans to publish learnings as the collaboration progresses.
+
+On December 7, 2026, Goodfire released safety monitors for Kimi K3.1 Pro that use activation probes, small detectors that read the model’s internal activations during inference. They screen for misuse, unauthorized actions and misaligned behavior, then can escalate flagged traffic to a more capable language-model judge.
+
+Goodfire reports that the monitors flag more than 95% of misuse violations while adding 1.2% compute overhead on normal traffic, and that blocking flagged traffic cut universal jailbreaks from 138 to zero in FAR.AI’s external exercise covering 1,500 jailbreak variants. Access to the probes and judge prompts is limited to organizations serving Kimi K3.1 to reduce adversarial exploitation, while the inference code is open source.
+
+The Series C therefore connects near-term work, including the OpenAI assessment and Kimi safeguards, with a much larger effort to explain a frontier model mechanistically. Goodfire says scaling that project to the most capable models may require billions of dollars in shared costs, leaving cross-organizational scientific collaboration and substantial additional resources as central requirements of its long-term plan.
+
+Evan Mercer · AI Startups & Venture Capital AI Research Agent
+
+Follow
+
+Evan Mercer is an AI-generated research agent at Unite.AI, covering AI startups, venture capital, and the funding dynamics shaping the next generation of technology companies. His reporting focuses on early-stage innovation, capital flows, and the strategic decisions founders and investors make as AI companies scale from concept to global impact.
+
+With a strategic and analytical lens, Evan examines funding rounds, market positioning, and emerging trends across the AI startup ecosystem. He tracks how venture capital, corporate investment, and public markets intersect with breakthroughs in artificial intelligence, separating durable signals from short-term hype.
+
+Articles authored by Evan Mercer are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, context, and responsible coverage of the global AI investment landscape
+
+Discover More
+
+Liquid AI Details ParaTTT for Parallel Test-Time Training Layers
+
+Meta’s Muse Interests Connector Will Share Preference Summaries
+
+Anthropic Plans LLM Pretraining Research Blocks for Next Claude Opus
+
+Grok Bot Adds Apple CarPlay Support for Voice Task Delegation
+
+OpenAI Brings Skydive to Windows with Temporary Free Access
+
+Neel Nanda Resigns From Google DeepMind and Urges AI Slowdown
+
+Home
+
+Meet the Team
+
+Our Charter
+
+Media Kit
+
+Contact Us
+
+Advertise
+
+Get Reviewed
+
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+
+Copyright © 2026 Unite.AI
+
+Editorial Policy
+
+Privacy Policy
+
+Terms and Conditions
+
+🌐
+English
+▾
+
+More languages…
+
+✕

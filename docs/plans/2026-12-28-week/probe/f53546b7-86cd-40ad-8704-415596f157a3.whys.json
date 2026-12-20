@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Deutsche Telekom build live translation into ordinary phone calls?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why put the AI inside the network rather than in an app or a phone?",
+      "answer": "Because a network service works on the call itself: any 4G or 5G phone on a Telekom contract can use it, and the person called can be on an old handset or a landline. Apps and on-device translation need the right software or a recent phone on both ends.",
+      "evidence": [
+        {
+          "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls",
+          "domain": "telekom.com",
+          "date": "2026-12-14",
+          "quote": "Neither an additional app nor a special smartphone is needed to use the AI Assistant. All that is required is a 4G- or 5G-capable mobile phone and a MagentaMobil contract."
+        },
+        {
+          "url": "https://www.cio.de/article/4260282/telekom-kontert-whatsapp-ki-assistent-uebersetzt-direkt-im-netz.html",
+          "domain": "cio.de",
+          "date": "2026-12-14",
+          "quote": "Denn dort sitzt die KI im Netz – der Anrufer kann ein altes Handy haben und damit auf einem uralten Festnetz-Telefon anrufen."
+        },
+        {
+          "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+          "domain": "openai.com",
+          "date": "2026-12-16",
+          "quote": "The ability to put it in the network, without installing an app or even having a smartphone, opened up our thinking about what we could do with voice for customers."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The service still has to be booked in the MeinMagenta app, needs a direct Telekom contract (customers of its own subsidiary Congstar are excluded), and Telekom says processing runs in its own infrastructure or in approved partner environments, so 'run in its own network' is only partly true."
+      },
+      "mechanism_type": "distribution: the operator network as the delivery channel",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why could it be built now and not before?",
+      "answer": "Because two things changed. Telekom moved its core network onto cloud infrastructure, which let it slot new functions into calls, and OpenAI's speech model became fast enough to listen and speak at once. Telekom says the first OpenAI demo to a working network product took about twelve months.",
+      "evidence": [
+        {
+          "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls",
+          "domain": "telekom.com",
+          "date": "2026-12-14",
+          "quote": "With the Assistant, Telekom has integrated artificial intelligence directly into its core network for the first time. This was made possible by the transition to a modern, flexible cloud infrastructure and the automation of technical processes."
+        },
+        {
+          "url": "https://retail-news.de/telekom-magenta-ai-assistant-live-uebersetzung/",
+          "domain": "retail-news.de",
+          "date": "2026-12-15",
+          "quote": "Der Umbau des Kernnetzes auf eine Cloud-Infrastruktur und die Automatisierung technischer Abläufe ermöglichten dem Unternehmen zufolge die Integration."
+        },
+        {
+          "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+          "domain": "openai.com",
+          "date": "2026-12-16",
+          "quote": "The evolution has been phenomenal: falling latency, improving translation quality, full-duplex conversations, the ability to talk and listen at the same time,"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both main sources are the parties themselves, and retail-news.de restates Telekom's release. The March announcement named only ElevenLabs as AI partner and Radisys as network integrator; by December translation had moved to OpenAI and integration credit to Mavenir, so the build changed partners on the way, not only matured. SK Telecom already offers in-network translation in South Korea (dpa, via cio.de), so 'world first' is contested."
+      },
+      "mechanism_type": "the model and the network architecture",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would Telekom spend this effort on the plain phone call at all?",
+      "answer": "Because the plain call is shrinking. Mobile call minutes in Germany fell from 163 billion in 2021 to 132 billion in 2025, while people moved to WhatsApp-style internet calls where the operator only carries the data. The dpa report says the assistant is meant to make voice calls attractive again.",
+      "evidence": [
+        {
+          "url": "https://www.cio.de/article/4260282/telekom-kontert-whatsapp-ki-assistent-uebersetzt-direkt-im-netz.html",
+          "domain": "cio.de",
+          "date": "2026-12-14",
+          "quote": "Waren es 2021 laut Bundesnetzagentur noch 163 Milliarden Gesprächsminuten in Deutschlands Mobilfunk, so waren es 2025 nur noch 132 Milliarden."
+        },
+        {
+          "url": "https://www.horizont.net/tech/telekom-fuehrt-ki-assistenten-fuer-smartphone-telefonate-ein-674589",
+          "domain": "horizont.net",
+          "date": "2026-12-14",
+          "quote": "Mit dem KI-Assistenten möchte die Deutsche Telekom die schwächelnde Sprachtelefonie stärken."
+        },
+        {
+          "url": "https://www.channelpartner.de/article/4260300/telekom-startet-ki-assistenten-fur-handytelefonate.html",
+          "domain": "channelpartner.de",
+          "date": "2026-12-14",
+          "quote": "Dieses Geschäft wird dominiert von US-Diensten wie Whatsapp, deutsche Netzbetreiber schauen als reine Datentransporteure nur vom Seitenrand zu."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "cio.de, channelpartner.de and horizont.net carry the same dpa wire copy, so this is one reporter's account on three sites, not independent confirmation. Telekom's own release frames the launch around language barriers and never mentions falling minutes; the Bundesnetzagentur figures were not read at source."
+      },
+      "mechanism_type": "the money: voice revenue lost to over-the-top apps",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why a new feature rather than a better network?",
+      "answer": "Probably because the networks now look alike to customers. The dpa report argues German mobile networks have converged in quality, so a good network no longer wins a sale, and a feature rivals lack does. O2 and 1&1 have nothing like it and Vodafone is still working on one.",
+      "evidence": [
+        {
+          "url": "https://www.horizont.net/tech/telekom-fuehrt-ki-assistenten-fuer-smartphone-telefonate-ein-674589",
+          "domain": "horizont.net",
+          "date": "2026-12-14",
+          "quote": "Auch der Marketing-Faktor dürfte relevant sein: Die Telekom möchte als innovative Marke dastehen, um beim Kunden zu punkten."
+        },
+        {
+          "url": "https://www.cio.de/article/4260282/telekom-kontert-whatsapp-ki-assistent-uebersetzt-direkt-im-netz.html",
+          "domain": "cio.de",
+          "date": "2026-12-14",
+          "quote": "Ein gutes Handynetz ist inzwischen zur Selbstverständlichkeit geworden und damit häufig kein entscheidendes Verkaufsargument mehr."
+        },
+        {
+          "url": "https://www.channelpartner.de/article/4260300/telekom-startet-ki-assistenten-fur-handytelefonate.html",
+          "domain": "channelpartner.de",
+          "date": "2026-12-14",
+          "quote": "Die anderen deutschen Handynetzbetreiber O2, 1&1 und Vodafone haben so einen KI-Assistenten nicht."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "This is the dpa journalist's hedged assessment ('dürfte'), not a Telekom statement, and it is the same wire copy on each site. Vodafone is working on a rival and SK Telecom already runs one, so any lead may be short."
+      },
+      "mechanism_type": "competition: differentiation in a commoditised market",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why would customers pay for it once the free beta ends?",
+      "answer": "Nothing read answers this. The prices are set (EUR 1.95 a day, 2.95 a week, 6.95 a month from July 2027), but no source gives demand, usage, what OpenAI and ElevenLabs charge Telekom, or a target. dpa says outright that demand is an open question.",
+      "evidence": [
+        {
+          "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls",
+          "domain": "telekom.com",
+          "date": "2026-12-14",
+          "quote": "During the test phase the AI Assistant is free until the end of June 2027. After that, it can be booked in the MeinMagenta app as a day pass for EUR 1.95, a week pass for EUR 2.95 or a month pass for EUR 6.95."
+        },
+        {
+          "url": "https://www.horizont.net/tech/telekom-fuehrt-ki-assistenten-fuer-smartphone-telefonate-ein-674589",
+          "domain": "horizont.net",
+          "date": "2026-12-14",
+          "quote": "Allerdings ist offen, wie groß die Nachfrage überhaupt ist."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "Calls to foreign numbers can add per-minute charges in some tariffs, and the assistant cannot be moved onto a free internet connection (dpa, via horizont.net), which cuts against heavy use for exactly the travel and family-abroad cases Telekom promotes."
+      },
+      "mechanism_type": "the money: priced passes on a free beta",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Telekom put translation in the network because that is the one place it beats apps and phone makers: it reaches any handset and any caller. It could do so now because its core moved to the cloud and full-duplex speech models arrived. The reported motive is a shrinking voice business in a market where networks look alike, but that comes from one dpa report, and whether anyone will pay is unanswered. Two futures: if the feature is a reason to stay with Telekom, the passes matter less than churn and the service spreads to more Telekom countries in 2027 as promised; if it is meant to earn on its own, paid uptake after June 2027 decides it. The signal that separates them is whether Telekom reports paid pass numbers or folds the assistant into contracts at no extra charge after the beta. Both are assumptions; no source gives a target.",
+    "open_question": "If the network can translate any call for EUR 6.95 a month, what would make you pick the phone call over the WhatsApp call you already make for free?"
+  }
+}

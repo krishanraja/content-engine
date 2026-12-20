@@ -1,0 +1,371 @@
+KumoLabsTLP - Structured Data Models
+Structured Data Models
+/
+Getting Started
+Installation
+Overview
+Guides
+Table Semantics
+In-Context Learning
+Time Series Forecasting
+Data Processing
+NanoTabICL
+Fine-Tuning
+Explainability
+Accelerated Inference
+NIM Inference
+API
+sdm
+Stype
+infer_stypes
+Task
+sdm.tensor
+VarLenTensor
+StringTensor
+NullableTensor
+CategoricalTensor
+ColumnarTensor
+TableTensor
+sdm.relational
+Relationship
+RelationalData
+TaskLink
+RelatedTables
+RelationalSampler
+sdm.processing
+Processor
+InvertibleMixin
+EnsembleProcessor
+EnsembleInvertibleMixin
+TargetAwareEnsembleProcessor
+SeriesEnsembleProcessor
+Recipe
+Identity
+Callable
+Sequential
+DropStypes
+StypeDispatch
+TaskDispatch
+TableDispatch
+EnsembleProcessorAdapter
+Choice
+ToNumerical
+ShuffleColumns
+SelectColumns
+Cast
+Clip
+ClipQuantiles
+ClipSigma
+ImputeMean
+ImputeConstant
+PowerTransform
+QuantileTransform
+RankGaussian
+Standardize
+RobustScale
+MinMaxScale
+FlipSign
+Asinh
+DropConstantColumns
+PCA
+RandomProjection
+Detrend
+Interpolate
+AlignCategories
+ShuffleCategories
+ImputeMode
+ToOneHot
+AddCategoryCounts
+DropHighCardinalityColumns
+TFIDF
+SentenceTransformer
+TILE
+AddCalendarFields
+AverageEstimators
+Softmax
+SortQuantiles
+ClipNonnegative
+RoundIntegers
+sdm.nn
+RotaryEmbedding
+PlanarRotation
+SinusoidalEmbedding
+ResidualMLP
+SwiGLU
+SoftplusScale
+RMSNorm
+RevIN
+QueryScaling
+QASSMax
+BoundedQASSMax
+LogScale
+GatedLogScale
+SDPA
+Attention
+TransformerBlock
+InducedTransformerBlock
+sdm.prior
+SCMPrior
+HP
+Constant
+Uniform
+UniformInt
+LogUniform
+LogUniformInt
+Choice
+CorrelatedContext
+Correlated
+Schema
+SchemaSampler
+DAG
+DAGSampler
+RandomCauchyDAGSampler
+MixtureDAGSampler
+RootSampler
+NormalRootSampler
+UniformRootSampler
+BallRootSampler
+CorrelatedRootSampler
+MixtureRootSampler
+Activation
+CallableActivation
+StandardizedActivation
+ReLUPowActivation
+SignPowActivation
+InversePowActivation
+IntegerPowActivation
+MixtureActivation
+identity
+heaviside
+gaussian
+unit_indicator
+softmax
+one_hot_argmax
+argsort
+log_abs
+rank
+modulo
+RandomFunction
+RandomLinear
+RandomQuadratic
+RandomNN
+RandomDiscretization
+RandomTree
+RandomEMAssignment
+RandomGP
+RandomProduct
+MixtureFunction
+ParentMerger
+ConcatParentMerger
+ReduceParentMerger
+MixtureParentMerger
+MatrixSampler
+GaussianMatrixSampler
+PowerLawMatrixSampler
+SingularValuesMatrixSampler
+KernelMatrixSampler
+ActivationMatrixSampler
+MixtureMatrixSampler
+NumericalConverter
+CategoricalConverter
+IdentityConverter
+NearestNeighborConverter
+KumaraswamyNumericalConverter
+DistributionalMixtureConverter
+SoftmaxCategoricalConverter
+MixtureConverter
+should_drop
+PriorTransform
+Identity
+Choice
+RejectNonfinite
+Coarsen
+CorrelateColumns
+MaskBlock
+MaskByTarget
+MaskCategorical
+MaskCensoring
+MaskLatent
+MaskNearEmpty
+MaskRandom
+MaskRows
+MaskStructured
+RecodeHighCardinality
+Relabel
+ScaleFeatures
+ScaleTarget
+ShuffleClasses
+ShuffleColumns
+WarpTargetTails
+sdm.models
+Model
+ICLModel
+Callback
+ECOC
+TabICLv2
+TabFM
+Causilo1_5
+KumoTabular
+KumoLabsTLP
+KumoRelational
+KumoForecast
+KumoAnomaly
+Chronos2
+TimesFM3
+sdm.explain
+SaliencyExplainer
+ShapleyExplainer
+RecontextualizedShapleyExplainer
+ICEExplainer
+PartialDependenceExplainer
+PermutationExplainer
+LOCOExplainer
+sdm.evaluation
+to_class_indices
+to_binary_class
+On this page
+KumoLabsTLP
+Capabilities
+Model Details
+Default Recipe
+Structured Data Models
+/
+sdm.models
+/
+KumoLabsTLP
+KumoLabsTLP
+#
+Release Date
+Parameter Count
+Code License
+Weights License
+2026-12-07
+4.21B
+Apache-2.0
+OpenMDW-1.1
+class
+sdm.models.
+KumoLabsTLP
+(
+pretrained
+:
+bool
+=
+True
+,
+device
+:
+device
+|
+str
+|
+None
+=
+None
+)
+#
+Bases:
+ICLModel
+The tabular-language foundation model from the
+“Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning”
+paper.
+KumoLabsTLP
+empowers large language models (LLMs) with tabular in-context learning. It performs in-context learning over the table with a
+KumoTabular
+encoder, and projects its representation of each query row into the embedding space of a
+Nemotron 3 Nano 4B
+language model to make the final prediction. This lets predictions draw on the LLM’s world knowledge and on textual context about the table. Both models are fine-tuned on classification tasks where semantic context is provided alongside the tabular data.
+Text feature columns describe their query row, such as an event it belongs to, and are read as that row’s description. Their values in context rows are not used. Several text columns are joined into one description.
+Parameters
+:
+pretrained
+(
+bool
+) – Whether to load the pretrained checkpoint.
+device
+(
+torch.device
+|
+str
+|
+None
+) – The device for model parameters. If
+None
+, uses PyTorch’s default device.
+Additional Forward Parameters
+:
+description
+(
+str | None
+) – What the table and task describe. (default:
+None
+)
+column_descriptions
+(
+Mapping[str, str] | None
+) – What each column means, by column name. (default:
+None
+)
+class_descriptions
+(
+Mapping[str, str] | None
+) – What each class of the target means, by class. (default:
+None
+)
+Capabilities
+#
+Supported Input Semantic Types
+categorical
+,
+numerical
+,
+text
+Supported Target Semantic Types
+categorical
+Supported Prediction Tasks
+classification
+Multi-Target Support
+❌
+Context-only Column Support
+❌
+Related Table Support
+❌
+Model Details
+#
+Classification Output
+Class probabilities; up to 8 classes
+Missing Values
+Handled natively
+Posttraining Scope
+Up to 8,192 rows
+Default Recipe
+#
+Recipe
+(
+features
+=
+Identity
+(),
+target
+=
+AlignCategories
+(
+sort_by
+=
+'value'
+),
+output
+=
+Sequential
+(
+AverageEstimators
+(),
+Softmax
+(),
+),
+)
+Back to top
+Previous
+KumoTabular
+Next
+KumoRelational

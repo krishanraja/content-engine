@@ -1,0 +1,136 @@
+Goodfire will soon spend at least USD 10mln to fully reverse-engineer an open-weight model from Alibaba’s (BABA) Qwen, Semafor reports | Newsquawk
+
+Features
+Coverage
+News
+Pricing
+Enterprise
+ContactLog In
+Go live — 7 days for $29.99
+Go live — 7 days for £24.99
+Go live — 7 days for €29.99
+
+Headlines
+Goodfire will soon spend at least USD 10mln to fully reverse-engineer an open-weight model from Alibaba’s (BABA) Qwen, Semafor reports
+Newsquawk Staff · 15 Dec 2026, 17:24 UTC
+
+Goodfire will soon spend at least USD 10mln to fully reverse-engineer an open-weight model from Alibaba’s (BABA) Qwen, Semafor reports.
+
+What it means
+
+This sits in the recurring contest over model provenance in open-weight AI, where a challenger lab demonstrating that a frontier open model can be fully reconstructed has historically been read two ways at once: as validation of the open ecosystem's transparency, and as evidence that open weights leak whatever advantage the releasing lab embedded through training data and alignment choices. For the named lab, Alibaba's Qwen franchise has been positioned as a flagship of its cloud and AI strategy, so precedent in comparable episodes is that the equity read-through runs less through the reverse-engineering event itself than through whether it triggers licensing, IP, or export-control scrutiny around the weights. The distinction worth drawing is between reverse-engineering for safety research, which is the stated framing here, and for commercial replication; the former has tended to fade from tape quickly, the latter invites legal and regulatory follow-ons that keep the story alive. USD 10mln is small against the labs' training budgets, so the commitment reads as signalling rather than capability. Follow-ons are any Alibaba response, commentary from other open-weight labs on their own exposure, and whether regulators treat reproducibility of open models as a policy input. As a single-source media report on a private company, the headline is a sentiment item for BABA and the AI peer set rather than a fundamentals event.
+
+Sources
+semafor.com
+
+What our morning note said
+Stocks · US Market Open, 15 Dec, 10:44 UTC
+US equity futures rebound from Monday's losses, helped by broadly positive Oracle earnings.
+Read the whole note →Free to read.
+
+Newsquawk Daily
+Get the next one free, by email.
+What moved overnight, where stocks, bonds, currencies and oil stand, and what’s due today. Written by our analysts.
+Send me tomorrow’s notes
+Both market-open notes, EU and US, every weekday. No account needed. Unsubscribe any time.
+
+If you trade
+This headline was on the Newsquawk live feed at 17:04 UTC.
+Use the Platform opens our news terminal in your browser, with the live headline feed. It’s news, not a broker.Use the Platform
+Free. No signup, no card.
+
+Case studies
+Headlines that moved markets
+Headlines from our feed, and what the market did next.
+
+Cloudflare (NET) signs USD 8.6bln computing deal with a major AI lab.
+NET shares+11.4%
+
+Nscale has been in discussions with Nvidia (NVDA) about a financial guarantee that would help it secure loans to continue construction at the West Virginia data centre, a person close to the company told NYT.
+NVDA shares+5.9%
+
+Bipartisan group of US senators plans to urge Commerce Secretary Lutnick to launch an immediate crackdown on exports of NVIDIA (NVDA) AI chips, including revoking its licences to sell to China and Southeast Asia, Washington Post reports.
+NVDA shares−0.8%
+See all 284 →
+
+Newsquawk Daily
+Get the next one free, by email.
+Send me tomorrow’s notes
+
+If you trade
+Our news terminal in your browser. Free, no signup, no card.Use the Platform
+
+More on this story
+18 Dec, 13:55Daily US Equity Opening News: MU slips on cautious commentary; NKE earnings disappoint
+17 Dec, 13:50Daily US Equity Opening News: MRNA & MRK gain after positive trial results; LEN sinks on weak earnings; WFC upgraded
+16 Dec, 13:49Daily US Equity Opening News - 16th December 2026
+15 Dec, 06:36Firm of an Alibaba (BABA) executive was a client of an alleged NVIDIA (NVDA) chip smuggler, Bloomberg reports
+9 Dec, 13:41Daily US Equity Opening News - NVDA faces 10-Q deadline; SNPS beats; LULU cuts guidance
+Make Newsquawk a preferred source on Google↗Select this to see Newsquawk more often in Top Stories when you search Google.
+
+Related headlines
+US President Trump on AI guardrails, says the US is also working on them with China and there's a good chance it will do so, adding they discussed guardrails at dinner with China's President Xi20 hours ago
+Qatar’s Ooredoo, has paused talks to acquire a group of data centres in Indonesia after new US curbs on advanced AI chips put uncertainty over the data centers’ commercial prospects, according to The Information23 hours ago
+Megaspeed Indonesia unit is reportedly among dozens of firms the US has blacklisted1 day ago
+US Commerce Department to add 47 entities, including in China and other countries, to trade blacklist on Friday, according to sources1 day ago
+CVC (CVC NA) is said to be in final bidding stages for Verisure (VSURE SS); potential bid expected in the coming weeks, according to sources1 day ago
+Volvo Car (VOLCARB SS) to divest Chengdu plant to Geely (0175 HK) for CNY 1.4bln; will continue to manufacture cars at the plant under a manufacturing agreement1 day ago
+Newsquawk Daily European Opening News - 18th December 20261 day ago
+Hg is exploring the sale of parts of VISMA, its EUR 19bln accounting software group1 day ago
+[MARKET ANALYSIS] DXY remains lacklustre after retreating alongside the heightened global risk appetite and despite the higher yield environment1 day ago
+Samsung Electronics (005930 KS) partners with Nvidia (NVDA) to launch HDR10+ gaming and adaptive HDR10+ on GeForce Now, which will launch in H1 20271 day ago
+Sembcorp Industries (SCI SP) signs power supply deal and announces USD 1.9bln project, will sell up to 700 MW of electricity to Micron (MU) from 2028 through to 20421 day ago
+Daily Asia-Pac Opening News - 18th December 20261 day ago
+Micron (MU) made advanced payments to ASML (ASML NA) for litho tools1 day ago
+US FX WRAP: Dollar loses steam amid monster equity rally1 day ago
+US ban on Chinese cars is on track for final passage in the House, reports suggest2 days ago
+
+Features
+Human Intelligence
+Curated Market News
+Equities Suite
+Customisation & Alerts
+Enterprise
+
+Resources
+Headlines
+Markets
+Premarket Movers & News
+US Market Open
+EU Market Open
+Week in Focus
+Case Studies
+Legacy Login
+Use the Platform
+
+Support
+Contact
+Pricing
+Glossary
+
+Company
+Careers
+Affiliate
+Glossary
+
+Legal
+Disclaimer
+Privacy
+Terms
+
+Coverage
+Multi-Asset
+Equities
+Fixed Income
+Energy
+Forex
+Metals
+
+How to Trade News Events
+How to Trade NFP
+How to Trade CPI
+How to Trade PCE
+How to Trade ISM
+How to Trade FOMC
+
+© 2026 Newsquawk. All rights reserved.Cookie settings

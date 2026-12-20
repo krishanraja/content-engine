@@ -1,0 +1,103 @@
+Google Gemini API Price Increase Tuesday Puts Gemini 4 Argon at Carbon's $4/$20; Neon Costs 25% Less 
+Home
+Tech
+Apps/Software
+Google Gemini API Price Increase Tuesday Puts Gemini 4 Argon at Carbon’s $4/$20; Neon Costs 25% Less
+Gemini 4 Argon pricing bills thinking tokens as output at $20 per million; Hydrogen holds its price
+By
+ Mark Rutherford 
+Published: Nov 30 2026, 1:54 AM EST
+Share on Facebook
+Share on Twitter
+Share on LinkedIn
+Share on Reddit
+Share on Flipboard Share on WhatsApp
+Google.com
+Google's pricing page lists introductory rates through Nov. 30 and does not state what time Tuesday's change takes effect or in which time zone. If the new rates start at midnight UTC, the cutoff arrives at 7 p.m. ET on Monday, Nov. 30; if they start at midnight Pacific time, it arrives at 3 a.m. ET on Tuesday. Developers who need certainty should budget as though the old rate ends Monday evening.
+The increase is not a surprise. Google's Carbon announcement on Nov. 10 repeated that the introductory period expires on Nov. 30 and that the price then moves to $4 per million input tokens and $20 per million output tokens.
+Argon and Carbon Rates Double on Every Tier While Neon and Hydrogen Hold
+Every figure below is per million tokens and comes from Google's pricing page; an arrow shows the change on the date Google lists.
+Model
+Standard input
+Standard output
+Cached input
+Batch or Flex (input / output)
+Priority (input / output)
+Gemini 4 Argon and Carbon
+$2.00 → $4.00
+$10.00 → $20.00
+$0.10 → $0.20
+$1.00 / $5.00 → $2.00 / $10.00
+$3.60 / $18.00 → $7.20 / $36.00
+Gemini 4 Neon
+$3.00
+$15.00
+$0.15
+$1.50 / $7.50
+$5.40 / $27.00
+Gemini 4 Hydrogen
+$1.50
+$7.50
+$0.075
+$0.75 / $3.75
+$2.70 / $13.50
+Gemini 3.8 Flash (Jan. 1, 2027)
+$0.75 → $1.50
+$3.75 → $7.50
+$0.075 → $0.15
+$0.375 / $1.875 → $0.75 / $3.75
+$1.35 / $6.75 → $2.70 / $13.50
+Google's page states that output prices include thinking tokens and does not price them separately. Argon, Carbon and Neon are not available on the free tier.
+Related
+Google Unveils Gemini 4 Argon: New Frontier Model Brings Deep Reasoning, More Complex Workflow
+Google Debuts Gemini 4 Carbon: Improved Coding, Agentic Task Capabilities
+Thinking Tokens, Shared 1,048,576-Token Window and Implicit-Only Caching Drive Real Argon Bills
+Argon's headline engineering change is a unified window of 1,048,576 tokens shared across input, the model's internal reasoning and the visible answer. Google's launch post expanded the output limit to 1M tokens, up from 64,000. Because reasoning bills at the output rate, a response that used roughly 1 million output tokens would cost about $20 at the new rate, up from $10, before any input charges, and the shared window leaves less room for output as prompts grow.
+Caching works differently than many teams assume. Google's caching documentation says implicit caching is on by default, that explicit caching is not supported for Argon and later models, and that implicit hits require at least 4,096 input tokens for Argon. The same page does not promise a hit; it only lists ways to raise the chance of one, and for agent loops it says the full previous request is cached only if the new request adds at least 2,050 tokens. Google adds that most agent turns exceed that threshold. The cached-input rate doubles on Dec. 1 as well, from $0.10 to $0.20.
+A team that cannot pin a cache has to measure hits instead. Google's documentation says each response reports cached tokens in its usage data, and that count shows how much of a stable system prompt is billed at the cached rate instead of the full input rate.
+Agent Call With 20,000 Input Tokens Costs $0.18 on Argon, $0.135 on Neon and $0.0675 on Hydrogen
+Take an illustrative agent call with 20,000 input tokens and 5,000 output tokens, priced on Standard rates using Google's published figures. On Argon or Carbon, that call costs $0.09 through Nov. 30 and $0.18 from Dec. 1. At 1,000 calls a day, daily spend rises from $90 to $180, or from about $2,700 to about $5,400 over 30 days.
+The same workload costs $0.135 per call on Neon, about $4,050 over 30 days, and $0.0675 per call on Hydrogen, about $2,025 over 30 days. Argon's Batch or Flex rates offer a partial escape: at $2 and $10 after Dec. 1, the same call costs $0.09, which is today's Standard price.
+Related
+Gemini 4 Carbon Statistically Ties Claude Fable 5.2 on MKA Benchmark at Five to Six Times Lower Cost
+Google Introduces Gemini 4 Hydrogen to Make Search More Intelligent and Responsive
+Google Says Argon Stays Ideal for Most Work While GitHub Steers Copilot Users to Carbon
+Google's Koray Kavukcuoglu wrote in the Carbon announcement that Argon "remains the ideal choice for the majority of software engineering and knowledge work." The same post says Carbon uses more tokens than Argon to explore thoroughly and run extended verification loops.
+GitHub is acting differently. Its Nov. 13 changelog says Copilot will deprecate Gemini 4 Argon on Dec. 14 across Chat, inline edits, ask and agent modes, and code completions, and names Carbon as the suggested alternative. The post gives no reason for the change.
+Independent data shows only a narrow per-task gap. Artificial Analysis' comparison page lists both models at $4 and $20 per million tokens and a $0.20 cache-hit price. At its high reasoning setting, the page puts cost per task at $7.76 for Carbon and $7.06 for Argon, about 9% less, a small difference given identical token rates.
+Hydrogen Already Costs What Gemini 3.8 Flash Will Cost After Jan. 1
+Google's cheaper tier has its own cliff. Gemini 3.8 Flash costs $0.75 input and $3.75 output through Dec. 31, then $1.50 and $7.50 from Jan. 1, 2027. Those post-increase rates match Hydrogen's current Standard prices exactly.
+From Dec. 1 through Dec. 31, Argon's input rate is about 5.3 times Flash's. After Jan. 1 it is about 2.7 times Flash's, which is also its multiple of Hydrogen's from Dec. 1. GitHub's same changelog retires Gemini 3.8 Flash in Copilot on Dec. 14 and suggests Hydrogen as its replacement.
+Does Gemini API Price Increase Reach Free-Tier Developers?
+Not directly. Google's pricing page lists Hydrogen Standard and Gemini 3.8 Flash Standard as free of charge on Standard, and it lists no free tier for Argon, Carbon or Neon. Argon also has an invite-only Contributor tier at $1 input and $5 output in private preview, where Google says prompts are used to improve its products.
+Vertex AI Charges 10% More for Argon on Non-Global Endpoints
+Enterprise teams buying Argon through Google Cloud's Vertex AI see the same Dec. 1 schedule, with a surcharge. Google's Vertex pricing page lists Argon at $4 input and $20 output on the global endpoint and $4.40 and $22 on non-global endpoints, exactly 10% more. The same page prices cached input at $0.20 on the global endpoint and $0.22 on non-global endpoints from Dec. 1. Teams running Carbon or other Gemini 4 models on Google Cloud should confirm their own rates before forecasting.
+Developers Can Re-Forecast, Batch Work and Test Neon Before Dec. 1
+Re-forecast at $4 and $20. Treat Nov. 30 pricing as expired in any budget or contract that runs past Monday.
+Measure cache hits. Stable prompts need at least 4,096 tokens to qualify, and hits are not guaranteed.
+Move latency-tolerant work to Batch or Flex. The post-increase Batch rate matches today's Standard rate.
+Test Neon and Hydrogen on real traffic. Neon is 25% cheaper than Carbon after Dec. 1 and offers Low, Medium, High and Extra High thinking levels, so effort settings give a second cost lever.
+Plan for Dec. 14 if you use Copilot. Argon and Gemini 3.8 Flash leave Copilot that day.
+Argon Now Shares Carbon's Price While Neon and Hydrogen Stay Cheaper
+From Dec. 1, Argon costs the same $4 and $20 as Carbon, 33% more than Neon on both rates and 2.7 times Hydrogen's, and Artificial Analysis shows only a narrow per-task gap between the two. Google still calls Argon the right pick for most software engineering and knowledge work, GitHub is moving Copilot users off it on Dec. 14, and Gemini 3.8 Flash will join Hydrogen's price on Jan. 1. Teams choosing a Gemini 4 model after Tuesday should compare cost per task, cache-hit rates and reasoning settings on their own traffic, not the sticker price alone.
+Frequently Asked Questions
+What time does the Gemini 4 Argon price change take effect?
+Google lists Nov. 30 as the last day of introductory pricing and Dec. 1 as the start of the new rates, without a time or time zone. Midnight UTC would be 7 p.m. ET Monday, and midnight Pacific would be 3 a.m. ET Tuesday.
+Is Gemini 4 Argon cheaper than Gemini 4 Carbon after Dec. 1?
+Not per token. Both models are priced at $4 input and $20 output per million tokens on the Gemini API from that date. Artificial Analysis' comparison lists Argon about 9% lower per task at its high reasoning setting.
+Will caching cut my Argon bill after Dec. 1?
+It can, but only when requests hit the implicit cache. Google's documentation does not promise hits, and explicit caching is not supported for Argon.
+Is Gemini 4 Argon free?
+No. Google's pricing page lists no free tier for Argon.
+ⓒ 2026 TECHTIMES.com All rights reserved. Do not reproduce without permission.
+Tags:GoogleGemini
+Join the Discussion
+Most Popular
+Windscribe Leaving Canada After Royal Assent: Law Can Still Cover VPNs That Serve Canadians
+Anthropic Posts 270 Claude Biology Conjectures; Only Four Have Lab Support, Three From Older Models
+YouTube Premium Adds TV Queues, AI Music, New Mobile Features
+Fitbit Inspire 3 Deal Holds at $68.95, $2.50 Above Its Low; Tracker Has No Built-In GPS
+OpenAI Launches Dots For Apple Watch With Smart Home, App Integration
+Tech Times
+Find the latest tech news!
+Subscribe

@@ -1,0 +1,160 @@
+Google doubles Gemini API prices as discounts expire
+Google doubles Gemini API prices as launch discounts run out
+7 Dec 2026, 8:21 PM UTC
+4 Sources
+4 Sources
+[1]
+The Register
+Google doubles API prices for Gemini coding models
+Carbon and Argon launch discounts expire, with Flash users facing the same jump in January
+Google has doubled API prices for Gemini 4 Carbon and Argon as introductory discounts expire, adding to developers' concerns about the cost of AI-assisted coding.
+The Chocolate Factory's API pricing page
+[2]
+The Next Web
+Google doubles Gemini 4 Carbon and Argon API prices to $4 and $20
+Google has doubled what developers pay for its two most capable Gemini models, as their launch discounts end. Gemini 4 Carbon and Gemini 4 Argon now cost $4 per million input tokens, up from $2. Output costs $20 per million tokens, up from $10, Google's API pricing page shows.
+Cached input doubled 
+[3]
+Mashable
+Google doubles Gemini API rates as AI-assisted coding costs surge
+It seems like the heavily discounted ride is over for some AI users.
+Some customers who've come to rely on AI coding tools are now paying more to use them. Case in point, Google has just raised its API prices for Gemini coding models. And the new price isn't a slight increase either. Google has
+[4]
+Dataconomy
+Google doubles Gemini 4 API prices as introductory discounts end
+Google has doubled standard API prices for its Gemini 4 Carbon and Gemini 4 Argon models after temporary introductory discounts expired.
+Google's API pricing page lists both models at $4 per million input tokens and $20 per million output tokens, compared with previous rates of $2 and $10,
+Share
+Share
+Linkedin
+Twitter
+Facebook
+Whatsapp
+Copy Link
+Google has doubled the standard API rates for Gemini 4 Carbon and Argon, its coding models, leaving developers building on them with per-token bills twice the size 1
+1.
+Source: Mashable
+Per million tokens, input now costs $4, up from $2, and output $20, up from $10. Cached input doubled from $0.10 to $0.20 per million 1
+1 2
+2 4
+4. A Google spokesperson said the change is "the scheduled end of temporary 50 percent introductory discounts announced at launch, moving to published standard rates rather than unannounced price hikes" 1
+1. Google keeps caching discounts in place and still offers the models across price and performance tiers, the company said 2
+2.
+Google launched Argon in late September and announced Carbon about two weeks later, in October, so the discounted window lasted weeks to a couple of months 2
+2 4
+4. Google's new rates now match what OpenAI charges for GPT-6.2 Astra and what Anthropic charges for Claude Opus 5.5 via its API, according to Mashable's comparison 3
+3.
+A tracker reads it differently
+Alan Lui, who publishes independent software pricing comparisons, tracks AI price changes. "Most of the AI price changes we logged this year were cuts," he said. "A doubling on the same model is a different signal: what you pay to run AI is now a budget line that can move against you" 1
+1. He estimates a team paying £1,000 a month for Gemini 4 Carbon would see that bill reach roughly £2,000 from December 1 for the same work 1
+1 2
+2 4
+4. The way out, he notes, is switching models or caching more.
+The concern predates Google's move. Gartner warned in June that charging developers per use rather than per seat makes coding-agent costs highly variable 1
+1 2
+2 4
+4. In some regions, it said, a day of agent use could cost more than an engineer earns.
+Argon users get moved onto the pricier model
+From December 15, Google will redirect API requests sent to Argon, which it has deprecated, to Carbon, at Carbon's rates 1
+1 2
+2 4
+4. Argon users lose more than the discount; the cheaper model itself goes away.
+Source: The Register
+Google's case for the move is quality, per Koray Kavukcuoglu, a Google DeepMind senior vice president and Google's chief AI architect. "On internal benchmarks, Carbon achieves more than 2x uplift in success rate for generating secure code over Argon," Kavukcuoglu said 1
+1. For developers who want faster responses, the pricing page points to Gemini 4 Neon, at $3 for a million input tokens and $15 for the same volume of output 2
+2.
+Related Stories
+Google Releases Gemini 3.7 Flash AI Model Just 3 Weeks After Last Update as Flagship Pro Stalls
+Google Gemini Restricts Free Access to Flash and Pro AI Models Starting October 9
+Google releases faster Gemini 3.6 Flash and cybersecurity models as 3.5 Pro stays delayed
+Google's new Gemini Helium replaces a model that launched five weeks ago
+The next doubling is already dated
+Google has dated the next doubling too. Gemini 3.8 Flash prices double on January 1, 2027, when that model's discount expires; input rises to $1.50 per million tokens and output to $7.50 1
+1 2
+2 4
+4. Lui argues the stakes grow as AI agents arrive, because each task an agent carries out is billed by the token 1
+1. Users, he said, should know what a price change does to their bill before it lands. Per The Next Web, the same day also brings doublings for caching, Gemini 3.8 text-to-speech and Gemini Robotics ER 2 pricing 2
+2.
+References
+Summarized by
+Navi
+[1]
+The Register|
+Google doubles API prices for Gemini coding models
+[2]
+The Next Web|
+Google doubles Gemini 4 Carbon and Argon API prices to $4 and $20
+[3]
+Mashable|
+Google doubles Gemini API rates as AI-assisted coding costs surge
+[4]
+Dataconomy|
+Google doubles Gemini 4 API prices as introductory discounts end
+Related Stories
+Google Releases Gemini 3.7 Flash AI Model Just 3 Weeks After Last Update as Flagship Pro Stalls
+13 Aug 2026•Technology
+Google Gemini Restricts Free Access to Flash and Pro AI Models Starting October 9
+04 Oct 2026•Technology
+Google releases faster Gemini 3.6 Flash and cybersecurity models as 3.5 Pro stays delayed
+16 Jul 2026•Technology
+Recent Highlights
+1
+OpenAI ships GPT-6.3 Astra 24 days after its last model flopped with testers
+Technology
+2
+Google pays $1 billion and builds the AI-free search it said it couldn't
+Policy and Regulation
+3
+Trump rejects global AI rules at the G20, but leaves a door open for Xi
+Policy and Regulation
+Recent Highlights
+1
+OpenAI ships GPT-6.3 Astra 24 days after its last model flopped with testers
+2
+Google pays $1 billion and builds the AI-free search it said it couldn't
+3
+Trump rejects global AI rules at the G20, but leaves a door open for Xi
+Today's Top Stories
+OpenAI says its own researchers often can't tell what its AI agent decided
+OpenAI reports its researchers often could not identify what its Codex AI tool decided during experiments, even on choices they called most important. The company's own survey quantifies the oversight gap.
+7 Sources
+Policy and Regulation
+18 hrs ago
+AI safety researcher quits Google DeepMind, warning the industry is 'doing something very risky'
+Neel Nanda has resigned from Google DeepMind, warning that AI is being built faster than safety research can keep up. He follows another public safety resignation at Google this month.
+12 Sources
+Policy and Regulation
+17 hrs ago
+Anthropic's next Claude will refuse to help with AI pretraining research
+Anthropic says its next Claude Opus model will refuse requests to help with pretraining research on large language models, and future releases will train to improve more slowly in that area. The company cites the risk of research breakthroughs spreading beyond its control.
+6 Sources
+Technology
+10 hrs ago
+Google's new Gemini Helium replaces a model that launched five weeks ago
+Google released Gemini Helium on December 18, replacing Gemini 4 Hydrogen after about five weeks. The efficiency pitch is strong; the independent numbers are more complicated.
+13 Sources
+Technology
+22 hrs ago
+Organisationarrow_forward
+OpenAIGoogleAnthropicMicrosoftMetaNvidiaApple
+Peoplearrow_forward
+Sam AltmanJensen HuangElon MuskSundar PichaiSatya NadellaMark zuckerbergDario Amodei
+Productarrow_forward
+ChatGPTGeminiClaudeCopilotGrokDeepSeekAndroid
+LLM Modelarrow_forward
+GPTClaudeGeminiLlamaGrokDeepSeekNanoBanana
+Eventarrow_forward
+Google I/OWWDCMicrosoft BuildNVIDIA GTCMWCNeurIPSCES
+Conceptarrow_forward
+Agentic AILLMsAGIAI safetyRAGVibe CodingAI regulation
+Industryarrow_forward
+FinTechRoboticsCybersecurityGamingLegalMediaAI learning
+Geoarrow_forward
+United StatesChinaEuropeIndiaUnited KingdomJapanMiddle East
+Don’t drown in AI news. We cut through the noise - filtering, ranking and summarizing the most important AI news, breakthroughs and research daily. Follow topics that matter to you and stay ahead.
+Explore
+Top StoriesPodcastsNewsletterBlogArchivesAbout us
+News Categories
+TechnologyBusinessPolicyStartupsHealthScienceEntertainment
+© 2026 TheOutpost.AI All rights reserved
+TermsPrivacyContentContact Us

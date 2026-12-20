@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did NVIDIA and Kumo-Labs build a model that hands a language model a whole table as a few tokens?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why can a language model not simply read the table as text?",
+      "answer": "Writing a table out as text costs tokens for every cell, so a big table overflows the model's context window and leaves room for only a few labelled examples. Language models also learn less from each written-out row than table models do.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "domain": "huggingface.co",
+          "date": "2026-12-15",
+          "quote": "To ingest tabular data, rows must be ‘textified,’ that is, converted into text format. This process can obscure structure and quickly consume the context window."
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11190",
+          "domain": "arxiv.org",
+          "date": "2026-12-07",
+          "quote": "Serialization also consumes context tokens for every cell, limiting the number of labeled examples available to the model and reducing predictive accuracy"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 71,000-row, 21 million token figure comes from a timing test, not an accuracy test: accuracy was measured only up to 8,192 labelled rows, and the paper counts the tokens with Qwen3 4B, not Nemotron. Both sources are written by the same team. Searched: the five given sources and the paper's full HTML."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why not use a table model, which already handles thousands of rows?",
+      "answer": "Table foundation models find statistical patterns in rows but never read the words around a table: what the columns mean, the task, or an expert's guidance. TLP keeps the table model for the rows and gives the language model the words.",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2612.11190",
+          "domain": "arxiv.org",
+          "date": "2026-12-07",
+          "quote": "However, none of these models reads the text about a table, such as its column meanings or domain knowledge."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "domain": "huggingface.co",
+          "date": "2026-12-15",
+          "quote": "LLMs are usually not trained on data that requires statistical analysis of tabular data, while TFMs are trained on data stripped of semantics."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The paper notes TabPFN-3-Plus and Kumo Tabular already embed text cells inside the table, so the gap is the text about the table, not text as such. Same authors on both sites. Searched: the five given sources and the paper."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does adding the words matter for predictions?",
+      "answer": "When there are only a few labelled rows, the written description stands in for missing examples: the table model needed 64 to 256 rows to match what TLP did with 2. The advantage shrinks as rows pile up and the numbers speak for themselves.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "domain": "huggingface.co",
+          "date": "2026-12-15",
+          "quote": "To illustrate this, we note that the TFM required 64-256 context rows to match TLP’s performance on just 2 rows."
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11190",
+          "domain": "arxiv.org",
+          "date": "2026-12-07",
+          "quote": "To reach the same accuracy TFM needs 64 to 256 in-context examples."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The authors wrote the descriptions themselves and tuned them on a held-out split; the paper says existing test suites lack such text. It handles classification only, up to 8 or 10 classes, and is trained on synthetic data only. Searched: the five given sources and the paper."
+      },
+      "mechanism_type": "model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would NVIDIA give the model away for commercial use?",
+      "answer": "The sources say only that it is open and runs through NVIDIA's own GPU-native library. That points to drawing table work onto NVIDIA's software and chips, but no source states the business reason.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "domain": "huggingface.co",
+          "date": "2026-12-15",
+          "quote": "Kumo-Labs TLP runs via NVIDIA's recently released GPU-native library, structured-data-models."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "domain": "huggingface.co",
+          "date": "2026-12-15",
+          "quote": "Kumo-Labs TLP was pre-trained on synthetic data only and is available through our open-source library under the OpenMDW-1.1 license for commercial use."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The blog calls it a research model, which fits an academic motive as much as a commercial one; Stanford InfoLab co-authored it. The two independent reports that might discuss motive (unite.ai, startuphub.ai) would not load."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder is solid on how it works: written-out tables eat the context window, table models ignore the words around a table, and TLP joins the two so a description can stand in for missing examples. Every documented rung rests on the makers' own blog and paper, with accuracy measured up to 8,192 rows, not 71,000. Two futures: if the gain holds on real business tables with real descriptions, firms will predict from small samples plus written rules; if it depends on hand-tuned descriptions, it stays a lab result. The signal separating them is an outside benchmark of tables paired with real documentation, which the paper says does not yet exist.",
+    "open_question": "If a paragraph of what your team already knows can stand in for hundreds of labelled rows, who in your business is writing that paragraph down?"
+  }
+}

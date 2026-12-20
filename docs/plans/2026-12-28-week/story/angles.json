@@ -1,0 +1,3561 @@
+{
+ "options": {
+  "mon/99eaf822-2409-41cf-8209-b7b865101ea8": [
+   {
+    "lens": "series",
+    "text": "The money: Amazon charges three times as much for what the model writes as for what you feed it. That makes a long answer the expensive part, so a firm's AI bill depends more on how much its tools write back than on how much they read.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a token is a scrap of a word, so a million input tokens is roughly a long novel's worth of text going in. To budget for it, a leader needs to count how many words each task sends in and gets back.",
+    "rests_on": "$1 per million input tokens and $3 per million output tokens"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the cheap price is a fact you can check, but \"similar capabilities\" is Amazon's own judgement in its own announcement. Before switching, test it on your own work against the model you use now.",
+    "rests_on": "a fraction of the cost of models with similar capabilities"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon's new model charges three times as much to talk as to listen, so the cheapest way to use it is to ask for short answers.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At a dollar per million input tokens, feeding the model your company's documents may now cost less than the meeting about which documents to feed it.",
+    "rests_on": "It costs $1 per million input tokens"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon launched a frontier-class model and led with the price tag. When the headline is the receipt, the buyer to win over is finance, and the engineers come second.",
+    "rests_on": "a fraction of the cost of models with similar capabilities"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon's new model reads a million tokens for one dollar, so the meeting where your team debates whether to try it will almost certainly cost more than the trial.",
+    "rests_on": "It costs $1 per million input tokens"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The model charges three times as much to talk as to listen. Most businesses have spent years trying to get that ratio the other way round with their own staff.",
+    "rests_on": "$1 per million input tokens and $3 per million output tokens"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon, which sells capacity to the companies building rival models, is now pitching its own as costing a fraction of theirs. If your AI budget was set against last year's prices, it is worth asking what a fraction of it buys today.",
+    "rests_on": "a fraction of the cost of models with similar capabilities"
+   },
+   {
+    "lens": "funny",
+    "text": "Amazon has worked out that the best way to sell you a chip is to give you a trillion-parameter free sample.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities."
+   }
+  ],
+  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": [
+   {
+    "lens": "series",
+    "text": "One customer contract worth $7.9 billion is for ordinary processors, the CPUs, not the GPUs that most AI coverage is about. Before you sign off an AI budget, ask which kind of chip it actually pays for.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: AI spending is moving beyond training chips into the general-purpose machines that run software day to day, and that is the line a contract this size pays for.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In the year everyone fought over graphics chips, Cloudflare signed a $7.9 billion deal for the plain old CPU, the part most of us stopped thinking about years ago.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The processor your IT team calls boring is now worth a contract bigger than many companies' entire market value.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "While everyone fights over GPUs, one of the year's biggest compute deals is for ordinary CPUs, the plain chips most firms stopped thinking about years ago.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A content delivery company best known for keeping websites up signed a contract worth $7.9 billion for processors, which is the kind of number usually reserved for buying whole companies.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive part of the AI future is turning out to be the chip that mostly sits and waits.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure"
+   }
+  ],
+  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": [
+   {
+    "lens": "series",
+    "text": "Paying for chips with borrowed money rather than new shares works like a factory taking a loan to buy machinery: the repayments fall due whatever demand does next.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips."
+   },
+   {
+    "lens": "series",
+    "text": "The fact so far is talks, not a signed deal. The thing to watch is whether lenders will treat AI chips as something solid enough to lend about $17 billion against.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Even AI companies now finance their hardware the way the rest of us buy a car: on borrowed money, about $17 billion of it.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most expensive shopping list in tech has one item on it, and it is Nvidia chips bought on credit.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI company is taking out a loan to buy chips, much as a household takes out a mortgage, except the house is about $17 billion of Nvidia hardware.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The chips have become collateral-grade assets: lenders are being asked to treat graphics processors like property.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips"
+   },
+   {
+    "lens": "funny",
+    "text": "AI chips are now financed like a used van: if the payments stop, someone comes round to collect the hardware.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips"
+   }
+  ],
+  "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": [
+   {
+    "lens": "series",
+    "text": "A new product with no new price tag: Skydive spends from the allowance you already pay for, so its cost shows up as less of everything else you use.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: ChatGPT, Codex and Skydive now draw on one shared pool of usage, like a family mobile data plan, so heavy use of one tool leaves less for the others.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI's new product arrives with no new allowance: it comes out of the usage limits you already have, so trying it costs you some of what you were using before.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A launch whose first line of small print is about what it takes from your existing plan is a useful reminder to read the limits before you plan around a tool.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new product is called Skydive, and the small print says it comes out of the allowance you already have, so the jump uses your existing parachute.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   },
+   {
+    "lens": "funny",
+    "text": "The newest AI comes with a timesheet: ten hours a week, and the fast setting means it clocks off by Tuesday.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits"
+   }
+  ],
+  "wed/283dcecc-54b1-4ab6-99df-564b12a37345": [
+   {
+    "lens": "series",
+    "text": "If an agent can do the coursework, any test that only checks the work handed in measures the submission, not the person. Many workplace assessments are built the same way.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree."
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the source is his own account in an opinion essay. For anyone who hires, the useful question is what a qualification still proves.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A software engineer says an AI agent earned his associate degree, which raises the awkward question of whose name goes on the certificate.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "If an agent can finish a degree, the hiring manager who asks for one is now partly checking whether the applicant can supervise software.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A degree exists to certify that a person learned something, and here the person says the software did the coursework.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "If an agent can complete an associate degree, every hiring manager who screens on qualifications is now partly screening the applicant's software.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree"
+   },
+   {
+    "lens": "funny",
+    "text": "Somewhere in Utah there is a diploma for a student who mostly attended as a browser tab.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree"
+   }
+  ],
+  "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6": [
+   {
+    "lens": "series",
+    "text": "The figure comes from the company that runs the queries, and it is per prompt. A per-prompt number tells you nothing about total use until you multiply it by how many prompts are sent.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   },
+   {
+    "lens": "series",
+    "text": "The money: at 0.33 watt-hours each, a thousand prompts use about a third of a kilowatt-hour, which is a few pence of electricity on a household tariff.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "By OpenAI's own figure, one question to ChatGPT uses about the same power as 15 seconds of television, so the ad break costs more than the answer.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline energy worry, per query, comes out smaller than leaving the telly on while you put the kettle on.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The unit chosen to explain AI's energy use is 15 seconds of television, which makes a chatbot question cheaper than an advert break.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   },
+   {
+    "lens": "funny",
+    "text": "A ChatGPT question uses about as much power as 15 seconds of TV, unless it is one of the ones that uses the whole box set.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds"
+   }
+  ],
+  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": [
+   {
+    "lens": "series",
+    "text": "The AI workers building the game took a break to play it, which counts as either the first round of product testing or the oldest office habit there is.",
+    "rests_on": "his AI workers already took a break to play it."
+   },
+   {
+    "lens": "series",
+    "text": "Software does not take breaks. The line shows how people now talk about agents, as staff with habits, and that talk makes it harder to judge them by what they actually produce.",
+    "rests_on": "his AI workers already took a break to play it."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI workers building a Roblox game have already taken a break to play it, which is the most human thing about them.",
+    "rests_on": "his AI workers already took a break to play it"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every manager knows the moment staff test the product a little too thoroughly; it turns out agents reach it too.",
+    "rests_on": "his AI workers already took a break to play it"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI workers building a game stopped to play the game, the first reported case of agents taking a tea break.",
+    "rests_on": "his AI workers already took a break to play it"
+   },
+   {
+    "lens": "funny",
+    "text": "The first sign the AI developers were truly human-like: they downed tools to play the game they were meant to be finishing.",
+    "rests_on": "his AI workers already took a break to play it"
+   }
+  ],
+  "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90": [
+   {
+    "lens": "series",
+    "text": "At $2 million a year, the product on sale is expert opinion on tap, priced like a consultancy retainer instead of a software licence.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   },
+   {
+    "lens": "series",
+    "text": "The price says nothing about whether it works. A buyer's real question is how often the clone's answer matches the answer the real doctor would give.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A company now sells access to clones of doctors at $2 million a year for the top tier, so the clone may out-earn the doctor it was copied from.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Expert time has a new price list, and the most expensive item on it is a copy of the expert.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The top tier of access to doctors' AI clones costs $2 million a year, more than many hospitals pay several real doctors.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   },
+   {
+    "lens": "funny",
+    "text": "The doctor is paid once, the clone works every weekend, and neither has ever met the patient.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones"
+   }
+  ],
+  "tue/geminimac": [
+   {
+    "lens": "series",
+    "text": "An assistant that uses your computer for you is now free from Google, so any paid version elsewhere has to offer something extra to justify its price.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription."
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the assistant acts inside the apps you already have, so you no longer copy its answers across yourself.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's assistant can now drive your Mac for free, so the cheapest way to get help with your computer is now another company's software.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The free tier now includes handing over the mouse, which is worth a quick word with whoever looks after your company laptops.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's assistant can now drive an Apple computer, and it does it for free.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription"
+   },
+   {
+    "lens": "funny",
+    "text": "The free trial of having an assistant is now an AI moving your mouse while you watch it hesitate over the same button you do.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription"
+   }
+  ],
+  "tue/mistral5": [
+   {
+    "lens": "series",
+    "text": "Writing costs almost three times as much as reading, so a long answer costs far more than a long question. That is worth knowing before you ask for detailed replies at scale.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens."
+   },
+   {
+    "lens": "series",
+    "text": "A million tokens is roughly the length of several long novels, and feeding them in costs 21 cents.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At 21 cents per million input tokens, you can now feed a model a library's worth of reading for less than a coffee.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Talking to it costs about three times what listening costs, a pricing model many meetings could learn from.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A million words of input costs about 21 cents, so reading an entire shelf of reports through this model costs less than the paper one page is printed on.",
+    "rests_on": "$0.21 per million input tokens and $0.60 per million output tokens"
+   },
+   {
+    "lens": "funny",
+    "text": "Most AI is rented by the word; Mistral will also let you take the whole thing home and keep it in the server cupboard.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens"
+   }
+  ],
+  "tue/nanobanana": [
+   {
+    "lens": "series",
+    "text": "A finished picture can be turned back into editable parts, so changing the words on an advert no longer means redrawing it from scratch.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The image file someone flattened and lost the layers of years ago can now be pulled back apart by typing a sentence.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The design team's oldest excuse, that nobody kept the original file, just stopped working.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You can now ask a flat picture to come apart into its pieces, which is a task designers used to spend an afternoon on with a lasso tool.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text."
+   },
+   {
+    "lens": "funny",
+    "text": "AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text."
+   }
+  ],
+  "tue/musevideo": [
+   {
+    "lens": "series",
+    "text": "Thirty seconds is the length of a standard TV advert, and the sound now comes matched to the picture in the same step instead of being added afterwards.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI video now runs to 30 seconds with matching sound, which is the length of a television advert.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The door slams when the door actually slams now, which used to be the hard part.",
+    "rests_on": "sounds that line up with the action"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline feature for a frontier video model is sound that matches what is on screen, something a silent film pianist managed in 1920.",
+    "rests_on": "sounds that line up with the action"
+   },
+   {
+    "lens": "funny",
+    "text": "The 30-second ad now costs less than the coffee for the meeting about the 30-second ad.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action."
+   }
+  ],
+  "tue/duplex": [
+   {
+    "lens": "series",
+    "text": "An assistant that can cut in mid-thought turns a back-and-forth of separate turns into a real conversation. It is also the first colleague anyone has asked to interrupt them.",
+    "rests_on": "interject mid-thought to catch a mistake"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google has built an assistant that interrupts you mid-sentence, a feature most offices already have in abundance, except this one only does it to catch a mistake.",
+    "rests_on": "interject mid-thought to catch a mistake"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The colleague who cuts in to say you have got a number wrong is now available as software.",
+    "rests_on": "interject mid-thought to catch a mistake"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google is advertising an assistant that interrupts you, the one meeting habit most managers spend years training out of people.",
+    "rests_on": "interject mid-thought to catch a mistake"
+   },
+   {
+    "lens": "funny",
+    "text": "After years of making AI polite, Google has proudly built one that interrupts.",
+    "rests_on": "interject mid-thought to catch a mistake"
+   }
+  ],
+  "tue/tplconfused": [
+   {
+    "lens": "series",
+    "text": "The face of anyone reading their first AI price list in cents per million tokens.",
+    "rests_on": "Well I guess I'm feeling a little confused"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The honest reaction of most leaders to a week with four model launches before Wednesday.",
+    "rests_on": "Well I guess I'm feeling a little confused"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The most honest reaction to a week of AI launches is the polite understatement of someone who has no idea what just happened.",
+    "rests_on": "Well I guess I'm feeling a little confused"
+   },
+   {
+    "lens": "funny",
+    "text": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+    "rests_on": "Well I guess I'm feeling a little confused"
+   }
+  ],
+  "tue/tpliseasy": [
+   {
+    "lens": "series",
+    "text": "The honest answer when someone asks how moving the team onto a new AI tool is going.",
+    "rests_on": "Is it easy? No. Do I like it? No."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The question and answer session every team runs on its first week of rolling out an AI tool, asked and answered by the same person.",
+    "rests_on": "Is it easy? No. Do I like it? No."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A man interviewing himself and answering both questions is a fair picture of an AI model checking its own work.",
+    "rests_on": "Is it easy? No. Do I like it? No."
+   },
+   {
+    "lens": "funny",
+    "text": "Small business owners reading 70 cover letters written by the same chatbot",
+    "rests_on": "Is it easy? No. Do I like it? No."
+   }
+  ],
+  "tue/tplnervous": [
+   {
+    "lens": "series",
+    "text": "The finance team when they find out the new AI tool draws on the same usage limits as everything else.",
+    "rests_on": "A man sits sweating and glancing around nervously."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The face of whoever approved the software licences when the new model launches for free.",
+    "rests_on": "A man sits sweating and glancing around nervously."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The face of every employee whose AI agent has just been given access to the company Mac.",
+    "rests_on": "A man sits sweating and glancing around nervously."
+   },
+   {
+    "lens": "funny",
+    "text": "Me in the oral exam reading out the answers my AI agent wrote",
+    "rests_on": "A man sits sweating and glancing around nervously."
+   }
+  ],
+  "thu/lyria4": [
+   {
+    "lens": "series",
+    "text": "It outlines first and then writes, the way a person drafts, so one weak chorus can be fixed without throwing the whole song away.",
+    "rests_on": "Lyria 4 plans a song before generating audio and lets creators edit a single section."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's music model now plans a song before making it, which puts it ahead of a good number of human bands.",
+    "rests_on": "Lyria 4 plans a song before generating audio"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can now fix just the chorus without redoing the whole song, the edit every client has always asked for.",
+    "rests_on": "lets creators edit a single section"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The music model now plans the song before it makes any sound, which is the step many human songwriters skip.",
+    "rests_on": "Lyria 4 plans a song before generating audio and lets creators edit a single section"
+   },
+   {
+    "lens": "funny",
+    "text": "AI music finally got the feature every band has wanted: redo the bridge without the drummer noticing.",
+    "rests_on": "lets creators edit a single section"
+   }
+  ],
+  "thu/kling45": [
+   {
+    "lens": "series",
+    "text": "Cheap rough cuts first, full price only for the shots you keep: AI video now works the way storyboarding always has, and so does the budget.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI video has reinvented the rough cut: try ideas cheaply in fuzzy 480p, then pay for the sharp version of the ones that work.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The newest selling point for cutting-edge video AI is the option to make it look worse first, at 480p, to save money.",
+    "rests_on": "lower-cost 480p previews"
+   },
+   {
+    "lens": "funny",
+    "text": "AI video now has the same rule as house painting: do the cheap coat first and see if you still like the colour.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p"
+   }
+  ],
+  "thu/synthid": [
+   {
+    "lens": "series",
+    "text": "How it works: a business can now build image checks into its own systems instead of uploading pictures one at a time. This release covers images only.",
+    "rests_on": "the Verify AI API is generally available for images."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The company that makes AI images now sells the tool for checking whether an image was made by AI.",
+    "rests_on": "the Verify AI API is generally available for images"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The company that makes AI images now sells the tool that checks whether an image was made by AI.",
+    "rests_on": "the Verify AI API is generally available for images"
+   },
+   {
+    "lens": "funny",
+    "text": "Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.",
+    "rests_on": "the Verify AI API is generally available for images"
+   }
+  ],
+  "thu/zendesk": [
+   {
+    "lens": "series",
+    "text": "Paying per problem solved, not per seat, makes the comparison simple: put $0.99 next to what a ticket handled by a person costs you.",
+    "rests_on": "AI agents priced per outcome, from $0.99."
+   },
+   {
+    "lens": "series",
+    "text": "Outcome pricing only works once someone has agreed what counts as an outcome, and that definition is where the real negotiation happens.",
+    "rests_on": "AI agents priced per outcome, from $0.99."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Customer service agents now come priced per problem solved, from 99 cents, so the machine only gets paid if it actually helps.",
+    "rests_on": "AI agents priced per outcome, from $0.99"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Pay by outcome works out cheaper than most coffee orders, which makes the contract worth reading for what counts as an outcome.",
+    "rests_on": "AI agents priced per outcome, from $0.99"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A solved customer problem now has a price tag starting under a dollar, cheaper than the coffee the support agent drinks.",
+    "rests_on": "AI agents priced per outcome, from $0.99"
+   },
+   {
+    "lens": "funny",
+    "text": "The AI support agent is paid on commission now, and it also marks its own homework.",
+    "rests_on": "AI agents priced per outcome, from $0.99"
+   }
+  ],
+  "thu/nvidiasay": [
+   {
+    "lens": "series",
+    "text": "The chip company at the centre of AI spending had to publish how to say its own name.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The world's most valuable chip company had to publish how to say its own name after lawmakers kept getting it wrong.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "If the people regulating the industry are still on pronunciation, it is fair to ask how far along the rest of the briefing got.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One of the world's most valuable companies had to publish how to say its own name, after people in charge of regulating it kept saying it wrong.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong"
+   },
+   {
+    "lens": "funny",
+    "text": "Nvidia, which sells the chips behind nearly every AI tool, had to post a phonetic guide to its own name, like a new kid on the first day.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong"
+   }
+  ],
+  "thu/tplnono": [
+   {
+    "lens": "series",
+    "text": "The reaction when the assistant offers to interject mid-thought during your quarterly review.",
+    "rests_on": "No no no no"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The finance team's reply when someone suggests paying for all four new video models this week.",
+    "rests_on": "The Punisher shakes his head and says \"No no no no\"."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The reaction of anyone who reads that an AI agent finished a degree on someone's behalf.",
+    "rests_on": "shakes his head and says \"No no no no\""
+   },
+   {
+    "lens": "funny",
+    "text": "Finance seeing the AI subscription was bought through the App Store",
+    "rests_on": "No no no no"
+   }
+  ],
+  "thu/tplcrowd": [
+   {
+    "lens": "series",
+    "text": "The ordinary processor, after years in the GPU's shadow, finally getting a $7.9 billion contract of its own.",
+    "rests_on": "walks out to a roaring crowd of fans"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "How the free tier of any new AI tool feels arriving at the office on launch day.",
+    "rests_on": "Leonardo DiCaprio walks out to a roaring crowd of fans."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "How every model launch feels from the inside, even when it is a 480p preview.",
+    "rests_on": "walks out to a roaring crowd of fans"
+   },
+   {
+    "lens": "funny",
+    "text": "The one AI agent that finished its task, walking past the other 42,999",
+    "rests_on": "walks out to a roaring crowd of fans"
+   }
+  ],
+  "thu/tplfeliz": [
+   {
+    "lens": "series",
+    "text": "The energy of every AI lab shipping something new in the same December week.",
+    "rests_on": "A man dances with total commitment to Feliz Navidad."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The energy of the team member who just found out the AI tool is free until January.",
+    "rests_on": "A man dances with total commitment to Feliz Navidad."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The energy of a team that just learned its AI tool returned 600 hours before Christmas.",
+    "rests_on": "dances with total commitment to Feliz Navidad"
+   },
+   {
+    "lens": "funny",
+    "text": "xQc's AI developers after testing the day-night cycle for the 40th time",
+    "rests_on": "A man dances with total commitment to Feliz Navidad."
+   }
+  ],
+  "thu/tplanime": [
+   {
+    "lens": "series",
+    "text": "What a week of AI video model launches looks like, each one more over the top than the last.",
+    "rests_on": "each more over the top than the last"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "What happens to every brief once a team realises one more prompt costs almost nothing.",
+    "rests_on": "Fans' AI-generated anime scenes, each more over the top than the last."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "When the tools get cheap enough, fans compete on who can be the most dramatic, and nobody wins by being subtle.",
+    "rests_on": "each more over the top than the last"
+   },
+   {
+    "lens": "funny",
+    "text": "The $2.40 AI video ad when nobody wrote a brief",
+    "rests_on": "each more over the top than the last"
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "series",
+    "text": "The money: about 600 hours handed back to one events team at a company of about 90 people is time that goes back into the work, with no new hires.",
+    "rests_on": "ChatGPT returned about 600 hours to its events team through automation and cut campaigns from months to weeks"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: small pods now test a new service in months instead of a year and a half, so trying an idea costs far less, and a team can afford to try more of them.",
+    "rests_on": "pods of four to six people now test a new service in a few months, down from about 18"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a week or more by hand against about 20 minutes with Codex is the designer's own estimate, and the animation shipping on day one is the part anyone can check.",
+    "rests_on": "by hand, she says, it would have taken a week or more"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A matcha brand got about 600 hours back for its events team, roughly fifteen working weeks for drinking tea at more of them.",
+    "rests_on": "ChatGPT returned about 600 hours to its events team"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At MIXI a non-programmer built a robot prototype in about a week, which quietly changes who gets to say an idea is too hard to try.",
+    "rests_on": "a non-programmer built its Romi robot prototype in about a week"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A designer built an ASCII rabbit, an animation made of keyboard characters, in about 20 minutes and shipped it the same day.",
+    "rests_on": "an ASCII rabbit animation with Codex in about 20 minutes"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "At a games company, someone who does not write code built a robot prototype in about a week.",
+    "rests_on": "a non-programmer built its Romi robot prototype in about a week"
+   },
+   {
+    "lens": "funny",
+    "text": "Ninety people selling matcha now run campaigns at the speed of a company ten times their size, and they still have time to drink it.",
+    "rests_on": "cut campaigns from months to weeks"
+   }
+  ],
+  "sat/findfix": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence at its best: a find made with AI's help in under five hours was confirmed when another team reached the same object independently.",
+    "rests_on": "MIT researchers found the same object independently"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: designing 384 experiments in half an hour moves the slow part of research from planning to running the experiments.",
+    "rests_on": "designed 384 experiments in 30 minutes"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One researcher with Claude found a possible dwarf planet in under five hours, and MIT found the same object on its own, so the solar system got a second opinion straight away.",
+    "rests_on": "in under five hours; MIT researchers found the same object independently"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI system designed 384 chemistry experiments in 30 minutes, faster than most labs can book the room to talk about one.",
+    "rests_on": "designed 384 experiments in 30 minutes"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI system designed 384 chemistry experiments in half an hour, about one every five seconds.",
+    "rests_on": "designed 384 experiments in 30 minutes"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Live translation now happens inside a plain phone call, so the most advanced feature needs the oldest interface there is.",
+    "rests_on": "live translation inside an ordinary phone call with no app"
+   },
+   {
+    "lens": "funny",
+    "text": "In one fortnight AI helped find a planet, a chemical reaction and a vaccine lead, and also translated someone's call about a parcel.",
+    "rests_on": "live translation inside an ordinary phone call with no app"
+   }
+  ],
+  "sat/soloworks": [
+   {
+    "lens": "series",
+    "text": "The money: one developer with a $19 game topping a global sales chart shows how small the team behind a hit can now be.",
+    "rests_on": "reached #1 on Steam's global top sellers after its 15 December launch at $19, with over 16,000 players at once"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: songwriters are in by default and have to act to get out, so the deal's reach depends on how many never opt out.",
+    "rests_on": "songs are included unless the writer opts out"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The Met Office says AI weather models run tens of thousands of times faster than its traditional ones, so the forecast may now arrive before the rain.",
+    "rests_on": "AI weather models run tens of thousands of times faster than its traditional ones"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One retail customer says AI code review saves it 450,000 hours a year, which is about 51 years, every year.",
+    "rests_on": "one enterprise retail customer saves 450,000 hours a year with its AI code review"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The top seller on Steam worldwide was made by a single developer who also works full time as a musician.",
+    "rests_on": "made by one developer who is also a full-time musician"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Songwriters will be paid for training, references and remixes, at rates nobody has been told.",
+    "rests_on": "Rates are not published."
+   },
+   {
+    "lens": "funny",
+    "text": "A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.",
+    "rests_on": "made by one developer who is also a full-time musician"
+   }
+  ],
+  "sat/oddjobs": [
+   {
+    "lens": "series",
+    "text": "How it works: the clearest AI policy in this story fits in one line, with the human writing and the AI researching only when asked.",
+    "rests_on": "My rules are: you don't write anything, you don't comment unless I ask you."
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the scan found numbers that match random-number generators, and the people who ran it say plainly that this does not prove anyone meant to cheat.",
+    "rests_on": "it says this does not show intent"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Someone used one of the most advanced AI models to build an app that turns your phone into a hand warmer, with a setting called Toasty.",
+    "rests_on": "a web app that works the phone's processor and graphics chip hard enough to warm your hands, with Gentle, Warm and Toasty settings and a timer"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI scan flagged 500 papers whose numbers match common random-number generators, so the computer caught other computers' fingerprints in the data.",
+    "rests_on": "flagged 500 whose numbers match common random-number generators; it says this does not show intent"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Someone used a frontier model to build a hand warmer, an app that works a phone's chips hard on purpose, with a setting called Toasty.",
+    "rests_on": "works the phone's processor and graphics chip hard enough to warm your hands, with Gentle, Warm and Toasty settings"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A screenwriter's rules for his AI assistant are stricter than most firms' rules for interns: it writes nothing and speaks only when asked.",
+    "rests_on": "My rules are: you don't write anything, you don't comment unless I ask you."
+   },
+   {
+    "lens": "funny",
+    "text": "AI's most useful jobs this fortnight included keeping someone's hands warm and catching scientists who typed in random numbers.",
+    "rests_on": "flagged 500 whose numbers match common random-number generators"
+   }
+  ],
+  "sat/openfloor": [
+   {
+    "lens": "series",
+    "text": "How it works: public services reached by an ordinary call or text, with no app needed, reach people who would never download one.",
+    "rests_on": "with no app needed"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: trust came from one harvest forecast that turned out right, while the 95% figure is what users say, not what anyone measured.",
+    "rests_on": "Users say it is about 95% accurate."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A farmer trusted his AI tool only after it told him bad news he did not want to hear and turned out to be right.",
+    "rests_on": "projected a harvest 15% below his manual estimate and was right: \"It was the first time I started to trust it.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Meesho built a code reviewer that clears the low-risk changes and passes the risky ones to a person, the same rule good managers use for their inbox.",
+    "rests_on": "checks for proven bugs, clears low-risk changes and flags higher-risk ones for a person"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In South Korea you can now book a high-speed train ticket through your television.",
+    "rests_on": "use KakaoTalk or TV to book KTX tickets"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A farmer trusted his AI only after it told him his harvest would be worse than he thought, and it was right.",
+    "rests_on": "projected a harvest 15% below his manual estimate and was right"
+   },
+   {
+    "lens": "funny",
+    "text": "South Korea's new AI helper does not need an app: you just phone it, like it is 1995.",
+    "rests_on": "with no app needed"
+   }
+  ]
+ },
+ "obvious": [
+  "Amazon gave its biggest AI model away, and sells the chips that make it fast.",
+  "Cloudflare will sell one AI company $7.9 billion of plain CPUs to run its agents.",
+  "Anthropic is in talks to borrow about $17 billion, secured on the Nvidia chips it buys.",
+  "How to budget Skydive: a $200 plan buys about 10 hours a week of an AI using your computer.",
+  "An engineer says his AI agent did every course of a $1,500 accredited degree for him.",
+  "OpenAI's typical query uses 0.33 watt-hours; its average uses 2.9.",
+  "xQc is building a Roblox game live with swarms of Claude agents, and one said it had been playing it.",
+  "Brox pays oncologists about $3,000 each for an AI clone, then sells access for up to $2 million a year.",
+  "Google made Gemini's Mac computer use free on 15 December: a desk helper any business can try.",
+  "Mistral, the French AI company, released Mistral 5 Flash at $0.21 per million tokens in, and you can download it.",
+  "Designers can now split a Nano Banana 3 image into layers and upscale it to 8K.",
+  "Meta's Muse Video 2 makes a 30-second AI video clip for $2.40, and advertisers can use it inside Ads Manager.",
+  "Google's new Gemini voice model can interrupt you mid-sentence to catch a mistake.",
+  "Musicians can now edit one section of a Lyria 4 song without remaking the whole track.",
+  "Video makers can now draft a 45-second Kling 4.5 clip at 480p for about 63 cents.",
+  "Brands can now check a picture's AI origin with Google's SynthID Detector before they post it.",
+  "Zendesk charges businesses for its AI agents by the problem solved, from $0.99, with no charge per seat.",
+  "Nvidia, the AI chip giant, posted how to say its own name: en-VID-ee-uh.",
+  "A matcha brand, a designer, a games company and a wealth firm: small teams, big-company output.",
+  "A planet, a reaction, a vaccine hunt and a phone call: four things AI helped people find or fix.",
+  "A solo game maker, a retailer's coders, forecasters and songwriters: four AI wins.",
+  "A hand warmer, a spy radio, a writer's one rule and some very suspicious numbers.",
+  "A country, an orchard, an online marketplace and one photo you can step inside."
+ ],
+ "pooled": {
+  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": [
+   {
+    "lens": "own",
+    "text": "On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
+    "rests_on": "Cloudflare, Form 8-K exhibit 99.1 (2026-12-14): \"a $7.9 billion contract for CPU compute infrastructure\"",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#aa617af446f3",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "One customer contract worth $7.9 billion is for ordinary processors, the CPUs, not the GPUs that most AI coverage is about. Before you sign off an AI budget, ask which kind of chip it actually pays for.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#2609bc04e118",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: AI spending is moving beyond training chips into the general-purpose machines that run software day to day, and that is the line a contract this size pays for.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#f8a7c3648a65",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In the year everyone fought over graphics chips, Cloudflare signed a $7.9 billion deal for the plain old CPU, the part most of us stopped thinking about years ago.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#c58791cba43f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The processor your IT team calls boring is now worth a contract bigger than many companies' entire market value.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#e5e5888d372b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "While everyone fights over GPUs, one of the year's biggest compute deals is for ordinary CPUs, the plain chips most firms stopped thinking about years ago.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#8dde41b9d9ca",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A content delivery company best known for keeping websites up signed a contract worth $7.9 billion for processors, which is the kind of number usually reserved for buying whole companies.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#12756dc330a9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most expensive part of the AI future is turning out to be the chip that mostly sits and waits.",
+    "rests_on": "a $7.9 billion contract for CPU compute infrastructure",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#63fa912b425b",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Read your suppliers' 8-K exhibits, not their press releases This deal reached the public through exhibit 99.1 to a Form 8-K, which gave the contract size, the term and the type of chip even though the buyer stayed unnamed. Listed suppliers must file such documents, and they often say more about cost and commitments than marketing does. A leader who watches the filings of key vendors and their suppliers learns about shifts in their costs before those shifts reach a renewal quote.",
+    "rests_on": null,
+    "run_id": "227114729",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#b9dc50f769f4",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Your managers' approval speed is now a hardware cost If an agent pauses for a human sign-off, the processor it runs on stays booked while it waits. Suppose most agent hours turned out to be people slow to click approve; then cutting the bill would be a management fix, not a technical one. Leaders can make that true on purpose by setting approval windows, batching sign-offs, or pre-approving routine steps so agents stop idling.",
+    "rests_on": null,
+    "run_id": "227114729",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#525340832419",
+    "judge": {
+     "originality": 10.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Buy the part that outlives the model Strip the deal down to its basic parts: the buyer locked in seven years of general-purpose processors, not anything tied to one model. Seven years is long enough for many models to come and go. The lesson for any AI plan is to commit long term only to the parts that keep working whatever model sits on top, and keep short contracts for everything else.",
+    "rests_on": null,
+    "run_id": "227114729",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#b6855402b92c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": [
+   {
+    "lens": "own",
+    "text": "Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.",
+    "rests_on": "Bloomberg Government, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips.",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#8db798c33649",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Paying for chips with borrowed money rather than new shares works like a factory taking a loan to buy machinery: the repayments fall due whatever demand does next.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips.",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#97f8f98eaa49",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The fact so far is talks, not a signed deal. The thing to watch is whether lenders will treat AI chips as something solid enough to lend about $17 billion against.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips.",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#466da6e4f44a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Even AI companies now finance their hardware the way the rest of us buy a car: on borrowed money, about $17 billion of it.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#d59b9f078688",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The most expensive shopping list in tech has one item on it, and it is Nvidia chips bought on credit.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#791d2b0d60fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI company is taking out a loan to buy chips, much as a household takes out a mortgage, except the house is about $17 billion of Nvidia hardware.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#7aaa00c93a99",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The chips have become collateral-grade assets: lenders are being asked to treat graphics processors like property.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#139a05b2c9b5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI chips are now financed like a used van: if the payments stop, someone comes round to collect the hardware.",
+    "rests_on": "Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#c807341175a5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Draw the four-link chain behind one tool This deal exposes a chain: the software your staff use, the lab behind it, the chip maker, and the lenders funding the chips. Most firms know only the first link. Mapping all four for one important tool shows who else's decisions sit upstream of a service you depend on.",
+    "rests_on": null,
+    "run_id": "1449827601",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#b1d0a5cfad6b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Ask the continuity question in your next contract Pledging hardware as security is ordinary in many industries, and it reminds buyers that the equipment behind a service can sit under someone else's claim. A short contract question asks the vendor what happens to your service and your data if the hardware or provider behind it changes. This is a routine clause, not a judgement on any company.",
+    "rests_on": null,
+    "run_id": "1449827601",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#d596b2cbf486",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Turn 'early talks' into a forecasting drill The usual problem with deal news is that it is unconfirmed: these are early talks, so busy readers dismiss them. Use that uncertainty as the material. Each member of the leadership team writes down whether the deal closes, at what size compared with $17 billion, and with which lenders, then everyone checks back. The gap between the guesses and the outcome shows how well the team reads the AI market.",
+    "rests_on": null,
+    "run_id": "1449827601",
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#80b99a83c306",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/99eaf822-2409-41cf-8209-b7b865101ea8": [
+   {
+    "lens": "own",
+    "text": "On 1 December Amazon let anyone download Ergo, a 1.1 trillion parameter model, and priced it on Bedrock at $1 per million input tokens and $3 per million output. For any business choosing an AI model, it means a free model can still carry a bill: the one for the hardware it runs best on.",
+    "rests_on": "Amazon, About Amazon (2026-12-01): \"It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.\"",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#a045f47b5344",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The money: Amazon charges three times as much for what the model writes as for what you feed it. That makes a long answer the expensive part, so a firm's AI bill depends more on how much its tools write back than on how much they read.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#efa4faebe17a",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a token is a scrap of a word, so a million input tokens is roughly a long novel's worth of text going in. To budget for it, a leader needs to count how many words each task sends in and gets back.",
+    "rests_on": "$1 per million input tokens and $3 per million output tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8eb3149ec4ce",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the cheap price is a fact you can check, but \"similar capabilities\" is Amazon's own judgement in its own announcement. Before switching, test it on your own work against the model you use now.",
+    "rests_on": "a fraction of the cost of models with similar capabilities",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#be444d76f68a",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon's new model charges three times as much to talk as to listen, so the cheapest way to use it is to ask for short answers.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#dac1cc4e7d57",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At a dollar per million input tokens, feeding the model your company's documents may now cost less than the meeting about which documents to feed it.",
+    "rests_on": "It costs $1 per million input tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#b16fab4ea7ba",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Amazon launched a frontier-class model and led with the price tag. When the headline is the receipt, the buyer to win over is finance, and the engineers come second.",
+    "rests_on": "a fraction of the cost of models with similar capabilities",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#1c508ea0ac84",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon's new model reads a million tokens for one dollar, so the meeting where your team debates whether to try it will almost certainly cost more than the trial.",
+    "rests_on": "It costs $1 per million input tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#3ca612932608",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The model charges three times as much to talk as to listen. Most businesses have spent years trying to get that ratio the other way round with their own staff.",
+    "rests_on": "$1 per million input tokens and $3 per million output tokens",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#4f22115fa7af",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Amazon, which sells capacity to the companies building rival models, is now pitching its own as costing a fraction of theirs. If your AI budget was set against last year's prices, it is worth asking what a fraction of it buys today.",
+    "rests_on": "a fraction of the cost of models with similar capabilities",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8262e9a9387e",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Amazon has worked out that the best way to sell you a chip is to give you a trillion-parameter free sample.",
+    "rests_on": "It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.",
+    "id": "mon/99eaf822-2409-41cf-8209-b7b865101ea8#8bf5bc553656",
+    "judge": null
+   }
+  ],
+  "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": [
+   {
+    "lens": "own",
+    "text": "OpenAI's Skydive, out since 14 December, sees your screen and clicks through your apps, and OpenAI prices it in hours a week: about 5 on Pro 100, 10 on Pro 200 and 25 on Pro 500. For any business thinking of it for admin, the tip is to budget it like a temp's hours, and the mistake to avoid is the fast setting, which uses them up first.",
+    "rests_on": "OpenAI, Meet Skydive (2026-12-14): \"Skydive will pull from your existing ChatGPT and Codex usage limits\"",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#9a650c09f03f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A new product with no new price tag: Skydive spends from the allowance you already pay for, so its cost shows up as less of everything else you use.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#2c937ee091f5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: ChatGPT, Codex and Skydive now draw on one shared pool of usage, like a family mobile data plan, so heavy use of one tool leaves less for the others.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#a7980123fe09",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI's new product arrives with no new allowance: it comes out of the usage limits you already have, so trying it costs you some of what you were using before.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#52ffe173829b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A launch whose first line of small print is about what it takes from your existing plan is a useful reminder to read the limits before you plan around a tool.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#79fae669b5e6",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new product is called Skydive, and the small print says it comes out of the allowance you already have, so the jump uses your existing parachute.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#8d6b8d1b43cf",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The newest AI comes with a timesheet: ten hours a week, and the fast setting means it clocks off by Tuesday.",
+    "rests_on": "Skydive will pull from your existing ChatGPT and Codex usage limits",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#3f2e8b1e0299",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Instruct with a finished picture A ten year old cannot write a long spec, but they can point and say 'make it look like this'. Give Skydive a description, or a screenshot, of what the screen should look like when the task is done, instead of a list of steps. This is better for everyone because it is faster to write and easier for staff to check. Test whether it also cuts the look-and-look-again cycles that use up hours.",
+    "rests_on": null,
+    "run_id": "230761608",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#23511decf529",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Emergency squawk rule for the fast setting Pilots can declare an emergency to get priority, but each declaration triggers a logged report and a review, so priority stays rare without being banned. Apply that procedure to Skydive's fast setting, which burns hours about nine times faster. Anyone can switch it on, but doing so requires a one-line reason in a shared log. The log is read aloud at the Friday team meeting. Social cost does the rationing, and no manager has to approve each use.",
+    "rests_on": null,
+    "run_id": "230761608",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#40a5e5bab64e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Agent runs as training videos A ten year old learns a computer task by watching someone do it, not by reading a manual. Skydive moves through your apps step by step on your screen, so a screen recording of its run is a walkthrough of the process. Record selected agent sessions and file them as onboarding material for new staff. The same hours produce both the finished task and a how-to video.",
+    "rests_on": null,
+    "run_id": "230761608",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#7a036a42de5e",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/283dcecc-54b1-4ab6-99df-564b12a37345": [
+   {
+    "lens": "own",
+    "text": "Riley Walz wrote in The New York Times on 14 December that an AI agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, and that he read its answers aloud in the oral exams. For any business that hires on qualifications, it shows how much of a certificate can now be done by software.",
+    "rests_on": "The New York Times, Riley Walz's guest essay (2026-12-14), as reported by Afrotech: a software engineer says an AI agent completed his associate degree.",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#a61ff867518e",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "If an agent can do the coursework, any test that only checks the work handed in measures the submission, not the person. Many workplace assessments are built the same way.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree.",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#0e254e3dac67",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the source is his own account in an opinion essay. For anyone who hires, the useful question is what a qualification still proves.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree.",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#9aa4854a0d08",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A software engineer says an AI agent earned his associate degree, which raises the awkward question of whose name goes on the certificate.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#05093a9911da",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "If an agent can finish a degree, the hiring manager who asks for one is now partly checking whether the applicant can supervise software.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#b821fe917e39",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A degree exists to certify that a person learned something, and here the person says the software did the coursework.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#80d0b8e76391",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "If an agent can complete an associate degree, every hiring manager who screens on qualifications is now partly screening the applicant's software.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#155cf249d42a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Somewhere in Utah there is a diploma for a student who mostly attended as a browser tab.",
+    "rests_on": "a software engineer says an AI agent completed his associate degree",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#97cbc1ca75e9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The signed ransom note: a disclosure amnesty Ransom notes are built from cut-out letters so nobody can trace the author. Walz did the opposite: he signed his name to the account in The New York Times. The angle asks leaders to copy his move by running a one-month window where staff can declare, with no penalty, which certificates, reports or training modules an agent finished for them, so the firm learns where its signals are hollow from the people who know.",
+    "rests_on": null,
+    "run_id": "1259119447",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#050e2de6be57",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The perfect-attendance problem The story claims completion: all 22 courses, oral exams included, and says nothing about anything beyond finishing. The humour angle is that the most dependable finisher in the class was a browser tab that never missed a deadline. Leaders then look at the internal metrics they treat as character evidence, such as completion rates, on-time submissions and full attendance, and accept that these now measure how well a process is automated rather than how diligent a person is.",
+    "rests_on": null,
+    "run_id": "1259119447",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#9559a8031ce3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Hire a Riley before your candidates do An outside builder is paid a flat fee to send an agent through the firm's own application funnel, from online form to recorded interview, and to report how far it got. The firm pays once, up front, to learn what a motivated applicant could already do, rather than paying later in a bad hire. The report goes to the hiring team as a ranked list of the steps the agent cleared.",
+    "rests_on": null,
+    "run_id": "1259119447",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#e40e871d08aa",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6": [
+   {
+    "lens": "own",
+    "text": "OpenAI's study of 9 December says the median ChatGPT query uses 0.33 watt-hours of electricity, about 15 seconds of TV, but the average uses 2.9, because a few long, demanding jobs pull it up. For any business budgeting for AI, the cost sits in the heavy jobs your teams run, not the quick questions.",
+    "rests_on": "OpenAI, How much water and electricity does AI use (2026-12-09): \"0.33 watt-hours, about as much as a TV uses in 15 seconds\"",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#a9d3f537ec4e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The figure comes from the company that runs the queries, and it is per prompt. A per-prompt number tells you nothing about total use until you multiply it by how many prompts are sent.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#6aca69577f96",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: at 0.33 watt-hours each, a thousand prompts use about a third of a kilowatt-hour, which is a few pence of electricity on a household tariff.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#fad910faca8d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "By OpenAI's own figure, one question to ChatGPT uses about the same power as 15 seconds of television, so the ad break costs more than the answer.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#38700cc9726b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The headline energy worry, per query, comes out smaller than leaving the telly on while you put the kettle on.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#50bb2a9a7cbf",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The unit chosen to explain AI's energy use is 15 seconds of television, which makes a chatbot question cheaper than an advert break.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#3a3ddf78bc50",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A ChatGPT question uses about as much power as 15 seconds of TV, unless it is one of the ones that uses the whole box set.",
+    "rests_on": "0.33 watt-hours, about as much as a TV uses in 15 seconds",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#a4caec972079",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "One text box, two very different machines First-principles about information flow. A quick question and a long, demanding job enter through the same box and look identical to the person typing, yet one costs about 15 seconds of TV and the other belongs to the group that lifts the average nearly ninefold. The angle argues that the interface hides cost from the person who decides the cost, which is why the gap stays invisible inside companies.",
+    "rests_on": null,
+    "run_id": "722842852",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#ccf78505c0e5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Your outliers are a free pilot programme already running Enemy-as-resource. The thing that makes the numbers misleading is the handful of heavy jobs; this angle treats those same jobs as a map of who is already pushing the tool furthest. Leaders read them to learn what experienced users ask for, then teach that to everyone else, rather than reading them as a risk to control.",
+    "rests_on": null,
+    "run_id": "722842852",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#c06e51a848d1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The flat-price AI feature in your own product Who-pays, turned outward. A company that builds AI into its product and charges customers one flat fee inherits the same shape OpenAI describes: most customer requests are cheap, but a few long, demanding jobs pull the average up. The angle warns product and pricing leaders that the few heavy customers set the cost of the feature, while the price was probably set by watching typical ones.",
+    "rests_on": null,
+    "run_id": "722842852",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#b4fef5bdcbec",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": [
+   {
+    "lens": "own",
+    "text": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
+    "rests_on": "Dexerto (2026-12-11): xQc is building a Roblox game with Claude, and his AI workers already took a break to play it.",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#31c1534fd565",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The AI workers building the game took a break to play it, which counts as either the first round of product testing or the oldest office habit there is.",
+    "rests_on": "his AI workers already took a break to play it.",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#b3f726f67f2f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Software does not take breaks. The line shows how people now talk about agents, as staff with habits, and that talk makes it harder to judge them by what they actually produce.",
+    "rests_on": "his AI workers already took a break to play it.",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#562b55679eda",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI workers building a Roblox game have already taken a break to play it, which is the most human thing about them.",
+    "rests_on": "his AI workers already took a break to play it",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#dda559eea7c8",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Every manager knows the moment staff test the product a little too thoroughly; it turns out agents reach it too.",
+    "rests_on": "his AI workers already took a break to play it",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#227403f67fb6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The AI workers building a game stopped to play the game, the first reported case of agents taking a tea break.",
+    "rests_on": "his AI workers already took a break to play it",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#9943500fdb81",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The first sign the AI developers were truly human-like: they downed tools to play the game they were meant to be finishing.",
+    "rests_on": "his AI workers already took a break to play it",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#7719c9800585",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The pawn ticket: unreviewed agent work forfeits A pawn ticket has a redemption date, and unclaimed goods are forfeited, which keeps the back room from filling with things nobody decides about. Four parallel Claude Code sessions produce faster than one person can look, so output piles up. Give every agent deliverable a ticket with a review deadline; if the human has not redeemed it by then, it is deleted rather than quietly merged. The comic picture: the agents are out playing the game while their unclaimed work sits on the shelf with a price tag.",
+    "rests_on": null,
+    "run_id": "1014019128",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#2857dca1088c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "2035: the recording is the handover document Because xQc builds live from 8 December onward, the full reasoning behind every decision exists on video, not in a write-up done afterwards. By 2035 teams find written handover notes quaint; the recorded build session, searchable by moment, is the documentation. The version today: record the screen and voice of the person directing agents, and give the next owner that recording instead of a summary memo.",
+    "rests_on": null,
+    "run_id": "1014019128",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#002a612b53ae",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Interlocking at the seams, not the departments Railway interlocking stops a signal from showing green until every point on the route is locked, so two trains can never be cleared onto the same piece of track. In xQc's build the risky track is the joins between sessions, such as where a car drives onto an island, not the cars or islands themselves. The angle for leaders: before running parallel agents, name each seam and give exactly one session the right to change it, with the other sessions blocked until that edit is locked and done. The joke writes itself: four tireless workers, one bridge, and nobody holding the keys to it.",
+    "rests_on": null,
+    "run_id": "1014019128",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#2cc668a9e4d3",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90": [
+   {
+    "lens": "own",
+    "text": "MIT Technology Review reported on 14 December that Brox pays oncologists around $3,000 each to train AI clones of themselves and charges drug companies, Pfizer among them, up to $2 million a year to question them. For any business that buys market research, the panel may now be a simulation, and the question is how close it is to the people.",
+    "rests_on": "MIT Technology Review (2026-12-14): Brox \"charges companies $2 million a year for its highest tier of access to the clones\".",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#e7866b72de48",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "At $2 million a year, the product on sale is expert opinion on tap, priced like a consultancy retainer instead of a software licence.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#cd0aa933cfb9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The price says nothing about whether it works. A buyer's real question is how often the clone's answer matches the answer the real doctor would give.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#ed035b14c689",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A company now sells access to clones of doctors at $2 million a year for the top tier, so the clone may out-earn the doctor it was copied from.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#642adb957c0c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Expert time has a new price list, and the most expensive item on it is a copy of the expert.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#f45781e525ae",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The top tier of access to doctors' AI clones costs $2 million a year, more than many hospitals pay several real doctors.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#3e6c48da4718",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The doctor is paid once, the clone works every weekend, and neither has ever met the patient.",
+    "rests_on": "charges companies $2 million a year for its highest tier of access to the clones",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#4b7646d2ccef",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Clone your retiring experts before they leave Flip who pays and who benefits. Brox shows an expert's judgment can be captured for a fee of about $3,000 per person. A company could pay its own senior specialists a similar sum before retirement to record how they reason, then let newer staff question that record. The buyer and the beneficiary become the same firm.",
+    "rests_on": null,
+    "run_id": "1416669803",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#d37f285536f1",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The patient is the missing primitive Strip the story to its information flow: a doctor talks to a startup, the startup builds a clone, a drug company queries it. The person whose treatment is at stake appears nowhere in that chain. Leaders in any sector can map their own research the same way and check whether they are studying the middleman who decides rather than the person who lives with the decision.",
+    "rests_on": null,
+    "run_id": "1416669803",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#121d75661dc2",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Use the clone to write the survey, not answer it From first principles, research has three parts: a good question, a person who knows, and an answer. A simulated oncologist is most clearly useful on the first part, because a bad question can be thrown away at no cost. A company can test fifty wordings on clones and spend real panel money only on the questions that held up.",
+    "rests_on": null,
+    "run_id": "1416669803",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#cf8da97d01c7",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "tue/geminimac": [
+   {
+    "lens": "own",
+    "text": "The free trial of having an assistant is now an AI moving your mouse while you watch it hesitate over the same button you do.",
+    "rests_on": "Mac Observer (2026-12-15): Google Gemini can now control your Mac without a paid subscription.",
+    "id": "tue/geminimac#7d61f550a14a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An assistant that uses your computer for you is now free from Google, so any paid version elsewhere has to offer something extra to justify its price.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription.",
+    "id": "tue/geminimac#f1b91aaa8305",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the assistant acts inside the apps you already have, so you no longer copy its answers across yourself.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription.",
+    "id": "tue/geminimac#a87a7b1a6d9f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's assistant can now drive your Mac for free, so the cheapest way to get help with your computer is now another company's software.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription",
+    "id": "tue/geminimac#77ac21ddd0ea",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The free tier now includes handing over the mouse, which is worth a quick word with whoever looks after your company laptops.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription",
+    "id": "tue/geminimac#e63fb071d5b6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's assistant can now drive an Apple computer, and it does it for free.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription",
+    "id": "tue/geminimac#464c2a06cb2d",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The free trial of having an assistant is now an AI moving your mouse while you watch it hesitate over the same button you do.",
+    "rests_on": "Google Gemini can now control your Mac without a paid subscription",
+    "id": "tue/geminimac#324bce372062",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/nanobanana": [
+   {
+    "lens": "own",
+    "text": "AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.",
+    "rests_on": "9to5Google (2026-12-08): \"Prompt a flat image into separate layers: the background, the objects, and the text.\"",
+    "id": "tue/nanobanana#9f23dd1cb20c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A finished picture can be turned back into editable parts, so changing the words on an advert no longer means redrawing it from scratch.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+    "id": "tue/nanobanana#e903bb9868a6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The image file someone flattened and lost the layers of years ago can now be pulled back apart by typing a sentence.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+    "id": "tue/nanobanana#397fc4df260f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The design team's oldest excuse, that nobody kept the original file, just stopped working.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+    "id": "tue/nanobanana#1600b981a5fb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "You can now ask a flat picture to come apart into its pieces, which is a task designers used to spend an afternoon on with a lasso tool.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+    "id": "tue/nanobanana#45f273bc68bf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.",
+    "rests_on": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+    "id": "tue/nanobanana#0ce0665fa4b7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/musevideo": [
+   {
+    "lens": "own",
+    "text": "The 30-second ad now costs less than the coffee for the meeting about the 30-second ad.",
+    "rests_on": "Digital Trends (2026-12-17): \"Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action.\"",
+    "id": "tue/musevideo#d70b3d54ba1e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Thirty seconds is the length of a standard TV advert, and the sound now comes matched to the picture in the same step instead of being added afterwards.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action.",
+    "id": "tue/musevideo#a2050bd95e0c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI video now runs to 30 seconds with matching sound, which is the length of a television advert.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action.",
+    "id": "tue/musevideo#dee4a9094ea7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The door slams when the door actually slams now, which used to be the hard part.",
+    "rests_on": "sounds that line up with the action",
+    "id": "tue/musevideo#ca0b9f569711",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The headline feature for a frontier video model is sound that matches what is on screen, something a silent film pianist managed in 1920.",
+    "rests_on": "sounds that line up with the action",
+    "id": "tue/musevideo#405aaa295f31",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The 30-second ad now costs less than the coffee for the meeting about the 30-second ad.",
+    "rests_on": "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action.",
+    "id": "tue/musevideo#2d5497b2c824",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/mistral5": [
+   {
+    "lens": "own",
+    "text": "Most AI is rented by the word; Mistral will also let you take the whole thing home and keep it in the server cupboard.",
+    "rests_on": "Mistral AI, Mistral 5 (2026-12-17): Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens.",
+    "id": "tue/mistral5#b8725fd4d16c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Writing costs almost three times as much as reading, so a long answer costs far more than a long question. That is worth knowing before you ask for detailed replies at scale.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens.",
+    "id": "tue/mistral5#ba69ef8de3d1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "A million tokens is roughly the length of several long novels, and feeding them in costs 21 cents.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens.",
+    "id": "tue/mistral5#ac3420667a8f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At 21 cents per million input tokens, you can now feed a model a library's worth of reading for less than a coffee.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens",
+    "id": "tue/mistral5#a6dacd74e565",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Talking to it costs about three times what listening costs, a pricing model many meetings could learn from.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens",
+    "id": "tue/mistral5#cea1d8c319aa",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A million words of input costs about 21 cents, so reading an entire shelf of reports through this model costs less than the paper one page is printed on.",
+    "rests_on": "$0.21 per million input tokens and $0.60 per million output tokens",
+    "id": "tue/mistral5#eefeaefe70c0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Most AI is rented by the word; Mistral will also let you take the whole thing home and keep it in the server cupboard.",
+    "rests_on": "Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens",
+    "id": "tue/mistral5#25d7b016c68c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tpliseasy": [
+   {
+    "lens": "own",
+    "text": "Small business owners reading 70 cover letters written by the same chatbot",
+    "rests_on": null,
+    "id": "tue/tpliseasy#bec2501b38fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The honest answer when someone asks how moving the team onto a new AI tool is going.",
+    "rests_on": "Is it easy? No. Do I like it? No.",
+    "id": "tue/tpliseasy#130c671fecdd",
+    "judge": {
+     "originality": 10.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The question and answer session every team runs on its first week of rolling out an AI tool, asked and answered by the same person.",
+    "rests_on": "Is it easy? No. Do I like it? No.",
+    "id": "tue/tpliseasy#a40f382e6b58",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A man interviewing himself and answering both questions is a fair picture of an AI model checking its own work.",
+    "rests_on": "Is it easy? No. Do I like it? No.",
+    "id": "tue/tpliseasy#502f87d9d1f1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Small business owners reading 70 cover letters written by the same chatbot",
+    "rests_on": "Is it easy? No. Do I like it? No.",
+    "id": "tue/tpliseasy#60223bed770e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/duplex": [
+   {
+    "lens": "own",
+    "text": "After years of making AI polite, Google has proudly built one that interrupts.",
+    "rests_on": "Google, Gemini Live Duplex 1 (2026-12-16): it can \"interject mid-thought to catch a mistake\".",
+    "id": "tue/duplex#cb00c56210a5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "An assistant that can cut in mid-thought turns a back-and-forth of separate turns into a real conversation. It is also the first colleague anyone has asked to interrupt them.",
+    "rests_on": "interject mid-thought to catch a mistake",
+    "id": "tue/duplex#539e004e24ab",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google has built an assistant that interrupts you mid-sentence, a feature most offices already have in abundance, except this one only does it to catch a mistake.",
+    "rests_on": "interject mid-thought to catch a mistake",
+    "id": "tue/duplex#27aab2231a75",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The colleague who cuts in to say you have got a number wrong is now available as software.",
+    "rests_on": "interject mid-thought to catch a mistake",
+    "id": "tue/duplex#599eb20d2e8d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google is advertising an assistant that interrupts you, the one meeting habit most managers spend years training out of people.",
+    "rests_on": "interject mid-thought to catch a mistake",
+    "id": "tue/duplex#1b027654fcbb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "After years of making AI polite, Google has proudly built one that interrupts.",
+    "rests_on": "interject mid-thought to catch a mistake",
+    "id": "tue/duplex#548828f242b8",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "tue/tplconfused": [
+   {
+    "lens": "own",
+    "text": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+    "rests_on": null,
+    "id": "tue/tplconfused#21bbf5157644",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The face of anyone reading their first AI price list in cents per million tokens.",
+    "rests_on": "Well I guess I'm feeling a little confused",
+    "id": "tue/tplconfused#1c508067f428",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The honest reaction of most leaders to a week with four model launches before Wednesday.",
+    "rests_on": "Well I guess I'm feeling a little confused",
+    "id": "tue/tplconfused#7c1d99f852f7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The most honest reaction to a week of AI launches is the polite understatement of someone who has no idea what just happened.",
+    "rests_on": "Well I guess I'm feeling a little confused",
+    "id": "tue/tplconfused#259c0ee54680",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+    "rests_on": "Well I guess I'm feeling a little confused",
+    "id": "tue/tplconfused#25f2b755f7e7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplnervous": [
+   {
+    "lens": "own",
+    "text": "Me in the oral exam reading out the answers my AI agent wrote",
+    "rests_on": null,
+    "id": "tue/tplnervous#d99f6e09bd1c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The finance team when they find out the new AI tool draws on the same usage limits as everything else.",
+    "rests_on": "A man sits sweating and glancing around nervously.",
+    "id": "tue/tplnervous#f38250623903",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The face of whoever approved the software licences when the new model launches for free.",
+    "rests_on": "A man sits sweating and glancing around nervously.",
+    "id": "tue/tplnervous#d4853a5b6475",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The face of every employee whose AI agent has just been given access to the company Mac.",
+    "rests_on": "A man sits sweating and glancing around nervously.",
+    "id": "tue/tplnervous#55d956fcdcae",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Me in the oral exam reading out the answers my AI agent wrote",
+    "rests_on": "A man sits sweating and glancing around nervously.",
+    "id": "tue/tplnervous#0acda852fecd",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/zendesk": [
+   {
+    "lens": "own",
+    "text": "The AI support agent is paid on commission now, and it also marks its own homework.",
+    "rests_on": "Zendesk, The outcome AI platform (2026-11-12): AI agents priced per outcome, from $0.99.",
+    "id": "thu/zendesk#bbfd18095e2d",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Paying per problem solved, not per seat, makes the comparison simple: put $0.99 next to what a ticket handled by a person costs you.",
+    "rests_on": "AI agents priced per outcome, from $0.99.",
+    "id": "thu/zendesk#67abc528f8ce",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Outcome pricing only works once someone has agreed what counts as an outcome, and that definition is where the real negotiation happens.",
+    "rests_on": "AI agents priced per outcome, from $0.99.",
+    "id": "thu/zendesk#0d85aac25b32",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Customer service agents now come priced per problem solved, from 99 cents, so the machine only gets paid if it actually helps.",
+    "rests_on": "AI agents priced per outcome, from $0.99",
+    "id": "thu/zendesk#a864961475a9",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Pay by outcome works out cheaper than most coffee orders, which makes the contract worth reading for what counts as an outcome.",
+    "rests_on": "AI agents priced per outcome, from $0.99",
+    "id": "thu/zendesk#aed92c8547fe",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A solved customer problem now has a price tag starting under a dollar, cheaper than the coffee the support agent drinks.",
+    "rests_on": "AI agents priced per outcome, from $0.99",
+    "id": "thu/zendesk#ffacfee475e4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI support agent is paid on commission now, and it also marks its own homework.",
+    "rests_on": "AI agents priced per outcome, from $0.99",
+    "id": "thu/zendesk#640f54d4b6aa",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/lyria4": [
+   {
+    "lens": "own",
+    "text": "AI music finally got the feature every band has wanted: redo the bridge without the drummer noticing.",
+    "rests_on": "Google, Lyria 4 (2026-12-15): Lyria 4 plans a song before generating audio and lets creators edit a single section.",
+    "id": "thu/lyria4#bfda21e1ec71",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "It outlines first and then writes, the way a person drafts, so one weak chorus can be fixed without throwing the whole song away.",
+    "rests_on": "Lyria 4 plans a song before generating audio and lets creators edit a single section.",
+    "id": "thu/lyria4#bb56b7c4c7ee",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's music model now plans a song before making it, which puts it ahead of a good number of human bands.",
+    "rests_on": "Lyria 4 plans a song before generating audio",
+    "id": "thu/lyria4#c01de58e65ca",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "You can now fix just the chorus without redoing the whole song, the edit every client has always asked for.",
+    "rests_on": "lets creators edit a single section",
+    "id": "thu/lyria4#527592f3dc4e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The music model now plans the song before it makes any sound, which is the step many human songwriters skip.",
+    "rests_on": "Lyria 4 plans a song before generating audio and lets creators edit a single section",
+    "id": "thu/lyria4#71705205e83f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI music finally got the feature every band has wanted: redo the bridge without the drummer noticing.",
+    "rests_on": "lets creators edit a single section",
+    "id": "thu/lyria4#25142e761da1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/kling45": [
+   {
+    "lens": "own",
+    "text": "AI video now has the same rule as house painting: do the cheap coat first and see if you still like the colour.",
+    "rests_on": "TechNode (2026-12-15): Draft Mode \"lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p\".",
+    "id": "thu/kling45#a78943dd70f9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "Cheap rough cuts first, full price only for the shots you keep: AI video now works the way storyboarding always has, and so does the budget.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p",
+    "id": "thu/kling45#d6f2ec040845",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "AI video has reinvented the rough cut: try ideas cheaply in fuzzy 480p, then pay for the sharp version of the ones that work.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p",
+    "id": "thu/kling45#2f199a01dc10",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The newest selling point for cutting-edge video AI is the option to make it look worse first, at 480p, to save money.",
+    "rests_on": "lower-cost 480p previews",
+    "id": "thu/kling45#5e4f2fd50011",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI video now has the same rule as house painting: do the cheap coat first and see if you still like the colour.",
+    "rests_on": "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p",
+    "id": "thu/kling45#65620ffcb350",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/synthid": [
+   {
+    "lens": "own",
+    "text": "Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.",
+    "rests_on": "Google, New updates to SynthID Detector (2026-12-10): the Verify AI API is generally available for images.",
+    "id": "thu/synthid#0bec8678ddbb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a business can now build image checks into its own systems instead of uploading pictures one at a time. This release covers images only.",
+    "rests_on": "the Verify AI API is generally available for images.",
+    "id": "thu/synthid#4e0be2d3bff5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The company that makes AI images now sells the tool for checking whether an image was made by AI.",
+    "rests_on": "the Verify AI API is generally available for images",
+    "id": "thu/synthid#c7538b73f799",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The company that makes AI images now sells the tool that checks whether an image was made by AI.",
+    "rests_on": "the Verify AI API is generally available for images",
+    "id": "thu/synthid#987a3c73f816",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.",
+    "rests_on": "the Verify AI API is generally available for images",
+    "id": "thu/synthid#f05bb12b2418",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplfeliz": [
+   {
+    "lens": "own",
+    "text": "xQc's AI developers after testing the day-night cycle for the 40th time",
+    "rests_on": null,
+    "id": "thu/tplfeliz#fed0120455a4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The energy of every AI lab shipping something new in the same December week.",
+    "rests_on": "A man dances with total commitment to Feliz Navidad.",
+    "id": "thu/tplfeliz#00f0c6514b87",
+    "judge": {
+     "originality": 10.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The energy of the team member who just found out the AI tool is free until January.",
+    "rests_on": "A man dances with total commitment to Feliz Navidad.",
+    "id": "thu/tplfeliz#07750ae990c4",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The energy of a team that just learned its AI tool returned 600 hours before Christmas.",
+    "rests_on": "dances with total commitment to Feliz Navidad",
+    "id": "thu/tplfeliz#902d9c874201",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "xQc's AI developers after testing the day-night cycle for the 40th time",
+    "rests_on": "A man dances with total commitment to Feliz Navidad.",
+    "id": "thu/tplfeliz#3ab9fbc812fa",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplcrowd": [
+   {
+    "lens": "own",
+    "text": "The one AI agent that finished its task, walking past the other 42,999",
+    "rests_on": null,
+    "id": "thu/tplcrowd#fe275af5dad6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The ordinary processor, after years in the GPU's shadow, finally getting a $7.9 billion contract of its own.",
+    "rests_on": "walks out to a roaring crowd of fans",
+    "id": "thu/tplcrowd#ff8d15e1b124",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "How the free tier of any new AI tool feels arriving at the office on launch day.",
+    "rests_on": "Leonardo DiCaprio walks out to a roaring crowd of fans.",
+    "id": "thu/tplcrowd#b20eceb22b76",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "How every model launch feels from the inside, even when it is a 480p preview.",
+    "rests_on": "walks out to a roaring crowd of fans",
+    "id": "thu/tplcrowd#cde95e9c1fe2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The one AI agent that finished its task, walking past the other 42,999",
+    "rests_on": "walks out to a roaring crowd of fans",
+    "id": "thu/tplcrowd#172e273ae5c9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/nvidiasay": [
+   {
+    "lens": "own",
+    "text": "Nvidia, which sells the chips behind nearly every AI tool, had to post a phonetic guide to its own name, like a new kid on the first day.",
+    "rests_on": "PC Gamer (2026-12-15): Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong.",
+    "id": "thu/nvidiasay#9fb7ee785f03",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The chip company at the centre of AI spending had to publish how to say its own name.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong.",
+    "id": "thu/nvidiasay#704dcef14f0f",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The world's most valuable chip company had to publish how to say its own name after lawmakers kept getting it wrong.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong",
+    "id": "thu/nvidiasay#7470d2ee0d93",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "If the people regulating the industry are still on pronunciation, it is fair to ask how far along the rest of the briefing got.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong",
+    "id": "thu/nvidiasay#e483949fe77f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One of the world's most valuable companies had to publish how to say its own name, after people in charge of regulating it kept saying it wrong.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong",
+    "id": "thu/nvidiasay#31620ddcb1cb",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Nvidia, which sells the chips behind nearly every AI tool, had to post a phonetic guide to its own name, like a new kid on the first day.",
+    "rests_on": "Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong",
+    "id": "thu/nvidiasay#5817ce0b6221",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/tplnono": [
+   {
+    "lens": "own",
+    "text": "Finance seeing the AI subscription was bought through the App Store",
+    "rests_on": null,
+    "id": "thu/tplnono#738fc564e123",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The reaction when the assistant offers to interject mid-thought during your quarterly review.",
+    "rests_on": "No no no no",
+    "id": "thu/tplnono#7b8a7fdc8d07",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The finance team's reply when someone suggests paying for all four new video models this week.",
+    "rests_on": "The Punisher shakes his head and says \"No no no no\".",
+    "id": "thu/tplnono#e47808468db0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The reaction of anyone who reads that an AI agent finished a degree on someone's behalf.",
+    "rests_on": "shakes his head and says \"No no no no\"",
+    "id": "thu/tplnono#7136eb5a3220",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Finance seeing the AI subscription was bought through the App Store",
+    "rests_on": "No no no no",
+    "id": "thu/tplnono#4d308fb91c79",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "Ninety people selling matcha now run campaigns at the speed of a company ten times their size, and they still have time to drink it.",
+    "rests_on": null,
+    "id": "sat/goodnews#b0d38847ab8e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: about 600 hours handed back to one events team at a company of about 90 people is time that goes back into the work, with no new hires.",
+    "rests_on": "ChatGPT returned about 600 hours to its events team through automation and cut campaigns from months to weeks",
+    "id": "sat/goodnews#b07311528ebf",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: small pods now test a new service in months instead of a year and a half, so trying an idea costs far less, and a team can afford to try more of them.",
+    "rests_on": "pods of four to six people now test a new service in a few months, down from about 18",
+    "id": "sat/goodnews#f54c941b6837",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a week or more by hand against about 20 minutes with Codex is the designer's own estimate, and the animation shipping on day one is the part anyone can check.",
+    "rests_on": "by hand, she says, it would have taken a week or more",
+    "id": "sat/goodnews#d8164744e355",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A matcha brand got about 600 hours back for its events team, roughly fifteen working weeks for drinking tea at more of them.",
+    "rests_on": "ChatGPT returned about 600 hours to its events team",
+    "id": "sat/goodnews#857bb039e73e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "At MIXI a non-programmer built a robot prototype in about a week, which quietly changes who gets to say an idea is too hard to try.",
+    "rests_on": "a non-programmer built its Romi robot prototype in about a week",
+    "id": "sat/goodnews#ff8dbff3b674",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A designer built an ASCII rabbit, an animation made of keyboard characters, in about 20 minutes and shipped it the same day.",
+    "rests_on": "an ASCII rabbit animation with Codex in about 20 minutes",
+    "id": "sat/goodnews#cbd2f6be05f7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "At a games company, someone who does not write code built a robot prototype in about a week.",
+    "rests_on": "a non-programmer built its Romi robot prototype in about a week",
+    "id": "sat/goodnews#aa24c518bfae",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Ninety people selling matcha now run campaigns at the speed of a company ten times their size, and they still have time to drink it.",
+    "rests_on": "cut campaigns from months to weeks",
+    "id": "sat/goodnews#0fec9667274c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "sat/soloworks": [
+   {
+    "lens": "own",
+    "text": "A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.",
+    "rests_on": null,
+    "id": "sat/soloworks#6141fc8e4210",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: one developer with a $19 game topping a global sales chart shows how small the team behind a hit can now be.",
+    "rests_on": "reached #1 on Steam's global top sellers after its 15 December launch at $19, with over 16,000 players at once",
+    "id": "sat/soloworks#12f57262c3f5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: songwriters are in by default and have to act to get out, so the deal's reach depends on how many never opt out.",
+    "rests_on": "songs are included unless the writer opts out",
+    "id": "sat/soloworks#b5fbebd8622a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The Met Office says AI weather models run tens of thousands of times faster than its traditional ones, so the forecast may now arrive before the rain.",
+    "rests_on": "AI weather models run tens of thousands of times faster than its traditional ones",
+    "id": "sat/soloworks#8d6498ede40d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One retail customer says AI code review saves it 450,000 hours a year, which is about 51 years, every year.",
+    "rests_on": "one enterprise retail customer saves 450,000 hours a year with its AI code review",
+    "id": "sat/soloworks#debc629f70b5",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The top seller on Steam worldwide was made by a single developer who also works full time as a musician.",
+    "rests_on": "made by one developer who is also a full-time musician",
+    "id": "sat/soloworks#45440904d77b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Songwriters will be paid for training, references and remixes, at rates nobody has been told.",
+    "rests_on": "Rates are not published.",
+    "id": "sat/soloworks#d350bbbcd851",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.",
+    "rests_on": "made by one developer who is also a full-time musician",
+    "id": "sat/soloworks#72dc3f3bb3eb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/openfloor": [
+   {
+    "lens": "own",
+    "text": "South Korea's new AI helper does not need an app: you just phone it, like it is 1995.",
+    "rests_on": null,
+    "id": "sat/openfloor#e7c3f5ce46bf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: public services reached by an ordinary call or text, with no app needed, reach people who would never download one.",
+    "rests_on": "with no app needed",
+    "id": "sat/openfloor#41b04f55f01d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: trust came from one harvest forecast that turned out right, while the 95% figure is what users say, not what anyone measured.",
+    "rests_on": "Users say it is about 95% accurate.",
+    "id": "sat/openfloor#4d03d8f31d49",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A farmer trusted his AI tool only after it told him bad news he did not want to hear and turned out to be right.",
+    "rests_on": "projected a harvest 15% below his manual estimate and was right: \"It was the first time I started to trust it.\"",
+    "id": "sat/openfloor#1ec4b50b8d1a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Meesho built a code reviewer that clears the low-risk changes and passes the risky ones to a person, the same rule good managers use for their inbox.",
+    "rests_on": "checks for proven bugs, clears low-risk changes and flags higher-risk ones for a person",
+    "id": "sat/openfloor#17388216479d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "In South Korea you can now book a high-speed train ticket through your television.",
+    "rests_on": "use KakaoTalk or TV to book KTX tickets",
+    "id": "sat/openfloor#10d8ac15cec1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A farmer trusted his AI only after it told him his harvest would be worse than he thought, and it was right.",
+    "rests_on": "projected a harvest 15% below his manual estimate and was right",
+    "id": "sat/openfloor#15a7dbf0314c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "South Korea's new AI helper does not need an app: you just phone it, like it is 1995.",
+    "rests_on": "with no app needed",
+    "id": "sat/openfloor#ecccac528e81",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "sat/findfix": [
+   {
+    "lens": "own",
+    "text": "In one fortnight AI helped find a planet, a chemical reaction and a vaccine lead, and also translated someone's call about a parcel.",
+    "rests_on": null,
+    "id": "sat/findfix#2fc4b8efe35a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence at its best: a find made with AI's help in under five hours was confirmed when another team reached the same object independently.",
+    "rests_on": "MIT researchers found the same object independently",
+    "id": "sat/findfix#16d5ae830e22",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: designing 384 experiments in half an hour moves the slow part of research from planning to running the experiments.",
+    "rests_on": "designed 384 experiments in 30 minutes",
+    "id": "sat/findfix#591c179dd582",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One researcher with Claude found a possible dwarf planet in under five hours, and MIT found the same object on its own, so the solar system got a second opinion straight away.",
+    "rests_on": "in under five hours; MIT researchers found the same object independently",
+    "id": "sat/findfix#132ea518e5a5",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI system designed 384 chemistry experiments in 30 minutes, faster than most labs can book the room to talk about one.",
+    "rests_on": "designed 384 experiments in 30 minutes",
+    "id": "sat/findfix#43da7e7fce0f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI system designed 384 chemistry experiments in half an hour, about one every five seconds.",
+    "rests_on": "designed 384 experiments in 30 minutes",
+    "id": "sat/findfix#e73c2fd36646",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Live translation now happens inside a plain phone call, so the most advanced feature needs the oldest interface there is.",
+    "rests_on": "live translation inside an ordinary phone call with no app",
+    "id": "sat/findfix#086443a126fb",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "In one fortnight AI helped find a planet, a chemical reaction and a vaccine lead, and also translated someone's call about a parcel.",
+    "rests_on": "live translation inside an ordinary phone call with no app",
+    "id": "sat/findfix#08f9c7f0088d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "sat/oddjobs": [
+   {
+    "lens": "own",
+    "text": "AI's most useful jobs this fortnight included keeping someone's hands warm and catching scientists who typed in random numbers.",
+    "rests_on": null,
+    "id": "sat/oddjobs#b5963b89bef0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the clearest AI policy in this story fits in one line, with the human writing and the AI researching only when asked.",
+    "rests_on": "My rules are: you don't write anything, you don't comment unless I ask you.",
+    "id": "sat/oddjobs#c25dca06a722",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the scan found numbers that match random-number generators, and the people who ran it say plainly that this does not prove anyone meant to cheat.",
+    "rests_on": "it says this does not show intent",
+    "id": "sat/oddjobs#ca252b0c77ee",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Someone used one of the most advanced AI models to build an app that turns your phone into a hand warmer, with a setting called Toasty.",
+    "rests_on": "a web app that works the phone's processor and graphics chip hard enough to warm your hands, with Gentle, Warm and Toasty settings and a timer",
+    "id": "sat/oddjobs#24f1ea0dba1e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "An AI scan flagged 500 papers whose numbers match common random-number generators, so the computer caught other computers' fingerprints in the data.",
+    "rests_on": "flagged 500 whose numbers match common random-number generators; it says this does not show intent",
+    "id": "sat/oddjobs#e71c64aa0146",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Someone used a frontier model to build a hand warmer, an app that works a phone's chips hard on purpose, with a setting called Toasty.",
+    "rests_on": "works the phone's processor and graphics chip hard enough to warm your hands, with Gentle, Warm and Toasty settings",
+    "id": "sat/oddjobs#b514f7fdb575",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A screenwriter's rules for his AI assistant are stricter than most firms' rules for interns: it writes nothing and speaks only when asked.",
+    "rests_on": "My rules are: you don't write anything, you don't comment unless I ask you.",
+    "id": "sat/oddjobs#167cdd734d35",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "AI's most useful jobs this fortnight included keeping someone's hands warm and catching scientists who typed in random numbers.",
+    "rests_on": "flagged 500 whose numbers match common random-number generators",
+    "id": "sat/oddjobs#02b79efcafab",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ]
+ },
+ "unread": [
+  "judged score: score_judge would pass the budget of $3 ($2.975 spent): no call made"
+ ],
+ "at": "2026-12-19T19:36:23+00:00"
+}

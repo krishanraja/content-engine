@@ -1,0 +1,29 @@
+{
+  "status": "flagged",
+  "days": {
+    "wed": [
+      {
+        "ref": "wed-2",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "9756791ff3e6a1a1",
+        "at": "2026-12-19T19:13:58Z"
+      }
+    ],
+    "fri": [
+      {
+        "ref": "fri-3",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "87cb353000ed336e",
+        "at": "2026-12-19T19:13:58Z"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "day": "mon",
+      "why": "mon has no wildcard option: write one (references/divergent.md)"
+    }
+  ]
+}

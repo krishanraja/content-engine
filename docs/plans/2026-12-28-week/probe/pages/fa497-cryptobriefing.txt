@@ -1,0 +1,189 @@
+Anthropic agrees to cover part of the interest on TeraWulf's $5.25 billion junk bond
+
+Skip to content
+
+ Crypto
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+SystemLightDark
+ Log in
+ Create account
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3.4%24h breadth220 up28 downBitcoin$47,184+4.2%Ethereum$1,562+4.9%Solana$60+7.1%XRP$0.796+4.2%BNB$455+3.5%Top gainersVELO$0.0019+25.1%KNTQ$0.220+23.2%GNO$82+22.8%Top losersGALA$0.0010−10.5%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+Fear & Greed12 Extreme FearCrypto market$1.79T+3.4%24h breadth220 up28 downBitcoin$47,184+4.2%Ethereum$1,562+4.9%Solana$60+7.1%XRP$0.796+4.2%BNB$455+3.5%Top gainersVELO$0.0019+25.1%KNTQ$0.220+23.2%GNO$82+22.8%Top losersGALA$0.0010−10.5%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Menu
+
+ Search Crypto Briefing
+
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+Crypto sections
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Create account
+ Log in
+
+AppearanceSystem
+SystemLightDark Español
+
+Anthropic agrees to cover part of the interest on TeraWulf’s $5.25 billion junk bond
+
+Anthropic / Wikimedia Commons (Public domain)
+
+The AI company will pay bond yield above roughly 8.6% on debt funding the Kentucky data center it plans to lease.
+
+ by 
+ John Chen
+
+ Tue 15 Dec 2026 · 11:29 EST
+ ·
+ 3 min read 
+
+In Technology 
+
+Share
+
+ Follow on Google
+
+Anthropic has agreed to pay part of its landlord’s interest bill. Tenants normally just pay rent, so this arrangement is unusual.
+
+Bloomberg reported on December 14, 2026, that Anthropic will subsidize some of the interest on a proposed $5.25 billion junk-bond offering from TeraWulf. The proceeds will build a Kentucky data center that Anthropic plans to lease.
+
+Crypto Briefing News API
+Get stories like this one into your own app as soon as we publish them. Crypto and stock news as JSON, free to start.Get a free key →
+
+How the subsidy works
+
+The notes are being issued through Raylan Finance LLC, a TeraWulf subsidiary. TeraWulf disclosed the offering in an 8-K filing the same day.
+
+The filing assumes a yield of 8.5625% on the bonds. Anthropic will cover any yield above an effective cap of approximately 8.6%.
+
+The cap is important because early pricing talks reportedly pointed to yields of around 11%.
+
+Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+If the bonds price near that level, Anthropic pays the difference, and TeraWulf’s borrowing cost stays near 8.6% wherever the market settles.
+
+The senior secured notes are due in 2031. They are secured by project assets, and TeraWulf has provided completion guarantees.
+
+AI, tech, and the markets they move, in one daily briefing.
+
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email address
+
+ Subscribe free
+
+We respect your privacy. Unsubscribe anytime.
+
+The Kentucky campus
+
+The bond will fund the Justified Data Campus in Hawesville, Kentucky. Anthropic has signed a 20-year lease there for roughly 401 megawatts of critical IT load across three buildings.
+
+The lease is valued at about $19 billion in contracted revenue. In November 2026, Google signed separate agreements with TeraWulf to backstop Anthropic’s rent until Anthropic earns an investment-grade rating.
+
+Bondholders therefore have two protections: Anthropic’s interest subsidy and Google’s rent backstop. The first capacity is expected online by late 2027, with full delivery targeted for mid-2028.
+
+A Bitcoin miner’s new business
+
+TeraWulf trades on Nasdaq under the ticker WULF. The company is shifting from Bitcoin mining to AI infrastructure.
+
+It has issued project bonds before, at yields of around 7%. This deal is larger and riskier, so the market wants a higher yield, and Anthropic is helping to pay it.
+
+What this means
+
+For TeraWulf shareholders, the cap makes financing costs on a project this size more predictable. The tradeoff is that two decades of revenue depend on a single tenant, plus Google’s support.
+
+For Anthropic, paying part of the interest secures capacity without putting the debt on its own books.
+
+Watch where the notes finally price compared with the reported 11% talk. The gap between the two is Anthropic’s bill.
+
+Source: ZeroHedge
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our Editorial Policy.
+
+ Next in Technology
+ Backblaze says hard drive shortage is limiting its choice of drives
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+
+Crypto and stocks news, every morning.
+
+Sections
+
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+
+Company
+ About usTeamContactAdvertisingNews API 
+
+Follow
+ XFacebookTelegramLinkedIn 
+
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+
+© Decentral Media and Crypto Briefing® 2026.
+
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+
+SystemLightDark 
+
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email addressSubscribe free
+ ×
+
+ Free daily briefing
+ Email addressJoin
+ ×
+
+ Crypto Briefing Pro
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+
+Privacy policy

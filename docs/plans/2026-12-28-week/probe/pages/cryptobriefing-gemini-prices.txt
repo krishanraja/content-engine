@@ -1,0 +1,71 @@
+Google doubles API prices for Gemini coding models as discounts expire
+Skip to content
+Fear & Greed12 Extreme FearCrypto market$1.80T+4.5%24h breadth223 up24 downBitcoin$47,439+5.6%Ethereum$1,565+6.2%Solana$60+8.2%XRP$0.798+5.1%BNB$457+4.2%Top gainersGNO$89+33.6%VELO$0.0019+25.1%KNTQ$0.220+23.2%Top losersGALA$0.0010−9.4%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+Fear & Greed12 Extreme FearCrypto market$1.80T+4.5%24h breadth223 up24 downBitcoin$47,439+5.6%Ethereum$1,565+6.2%Solana$60+8.2%XRP$0.798+5.1%BNB$457+4.2%Top gainersGNO$89+33.6%VELO$0.0019+25.1%KNTQ$0.220+23.2%Top losersGALA$0.0010−9.4%DGAI$0.744−5.5%PI$0.052−4.5%StocksNVDA$141+2.5%TSLA$393+4.6%AAPL$338+2.7%MSFT$452+2.9%COIN$94+0.9%
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Menu
+ Search Crypto Briefing
+Crypto sections
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+ Create account
+ Log in
+AppearanceSystem
+SystemLightDark Español
+Gemini 4 Carbon and Argon now cost twice as much per token after introductory pricing ended
+ by 
+ Diego Almada Lopez
+ Mon 7 Dec 2026 · 10:35 EST
+ ·
+ 2 min read 
+In AI 
+Share
+ Follow on Google
+Google’s introductory deal on two of its Gemini coding models is over, and the bill has doubled.
+The Register reported that API prices for Gemini 4 Carbon and Gemini 4 Argon have doubled now that their launch discounts have expired.
+Crypto Briefing News API
+Building an AI agent or a trading bot? Feed it Crypto Briefing: crypto and stock news as JSON, tagged by asset.Start free →
+The new math
+Google’s API pricing page now lists Standard-tier rates for both models at $4 per million input tokens, up from $2. Output tokens now cost $20 per million, up from $10.
+Tokens are the chunks of text a model reads and writes. Developers pay for every token going in and every token coming out, so a doubled rate means a doubled bill for the same workload.
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Cached input (text the model has already seen and stored) also doubled, from $0.10 to $0.20 per million tokens.
+Standard wasn’t the only tier affected. Batch, flex and priority tiers all doubled too, with batch and flex now priced at $2 and $10.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email address
+ Subscribe free
+We respect your privacy. Unsubscribe anytime.
+The introductory period ended on November 30, and the new rates took effect December 1, 2026. Google had published the pricing schedule when each model launched, so the increase was on the calendar from the start.
+Argon is on its way out
+Argon won’t be around long enough to cost much more anyway. Google is deprecating the model starting December 15, 2026, and after that, requests sent to Argon will automatically route to Carbon.
+Carbon itself is fairly new. It rolled out in October and became available to developers on November 10, 2026. Google is pitching it as the model for complex, multi-step reasoning tasks.
+The cheaper option just got relatively cheaper
+One model’s price didn’t change. Gemini 4 Neon is still $3 per million input tokens and $15 per million output tokens.
+That flips the earlier order. During the discount window, Carbon and Argon cost less than Neon on both input and output. Now Neon is cheaper by $1 on input and $5 on output per million tokens.
+ Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy.
+ Next in AI
+ Anthropic CEO says US should only pause AI development if China does too
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account 
+ AI, tech, and the markets they move, in one daily briefing.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+ Email addressSubscribe free
+ ×
+ Free daily briefing
+ Email addressJoin
+ ×
+ Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+ Create account
+ Not now
+Privacy policy

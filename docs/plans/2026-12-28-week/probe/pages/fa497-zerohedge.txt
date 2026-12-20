@@ -1,0 +1,285 @@
+Tenant Pays The Coupon: Anthropic Agrees To Subsidize Landlord's $5.25 Billion Junk Bond As Data Center Yields Hit 11% | ZeroHedge 
+
+ Home 
+ Join Premium 
+ Contributors 
+ Newsroom 
+
+Channels
+
+ AI 
+ All 
+ Bailout 
+ Commodities 
+ COVID-19 
+ Crypto 
+ Economics 
+ Energy 
+ Food 
+ Geopolitical 
+ Market-Recaps 
+ Markets 
+ Medical 
+ Military 
+ Personal-Finance 
+ Political 
+ Precious-Metals 
+ Science 
+ Technology 
+ Weather 
+
+Partners
+
+ The Market Ear 
+ SpotGamma 
+
+Store
+
+More
+
+RSS
+
+ Debates 
+ Search 
+ Advertise 
+
+Sign in 
+
+Sign in 
+Home 
+ Contributors 
+ Premium Join Premium 
+ Store 
+ Partners 
+ The Market Ear 
+ SpotGamma 
+ The Market Ear 
+Debates 
+About 
+ RSS 
+Donate 
+ Advertise 
+
+Watch
+
+ZeroHedge Debates
+
+ Is Bitcoin Dead? 
+ Dec 15 
+ The Weekly Hedge Issue 1 · Dec 12 Premium 
+The week that mattered, in one 42-page
+ read. Included with Premium. 
+Upgrade to read ›
+
+Your Reading 
+
+ ZeroHedge Reads 
+ Alt-Market 
+ AntiWar.com 
+ Bitcoin Magazine 
+ Bombthrower 
+ BULLIONSTAR 
+ Capitalist Exploits 
+ Christophe Barraud 
+ Dollar Collapse 
+ Forum Geopolitica 
+ Gains Pains & Capital 
+ Gefira 
+ GMG Research 
+ Gold Core 
+ Insider Paper 
+ InvestingLive 
+ Libertarian Institute 
+ Liberty Blitzkrieg 
+ Max Keiser 
+ Mises Institute 
+ Mish Talk 
+ Monetary Metals 
+ Newsquawk 
+ Of Two Minds 
+ Oil Price 
+ Open The Books 
+ Peter Schiff 
+ Portfolio Armor 
+ QTR’s Fringe Finance 
+ Safehaven 
+ Slope of Hope 
+ SpotGamma 
+ TF Metals Report 
+ The Automatic Earth 
+ The Burning Platform 
+ The Economic Populist 
+ Themis Trading 
+ Thoughtful Money 
+ Value Walk 
+ Visual Combat Banzai7 
+ Wolf Street 
+
+Show all 40 ›
+
+ markets 
+
+Tenant Pays The Coupon: Anthropic Agrees To Subsidize Landlord's $5.25 Billion Junk Bond As Data Center Yields Hit 11% 
+
+ Tyler Durden Tuesday, Dec 15, 2026 · 11:19 AM · 5 min read 
+
+Share
+ Save 
+
+ Copy link Email Facebook X Telegram Gettr LinkedIn 
+
+Print
+
+Add ZeroHedge on Google
+
+More options
+
+Edit
+
+By now we have seen chipmakers backstop their customers, hyperscalers guarantee their tenants' leases, and landlords pay the guarantors in warrants. What had been missing from the AI financing circle was a tenant paying its landlord's interest bill. As of today, that box is checked too.
+According to Bloomberg, Anthropic has agreed to cover part of the interest expense on a (surprisingly large) $5.25 billion junk bond that former bitcoin miner TeraWulf is selling to build the Kentucky data center Anthropic will then lease (hopefully it has a better fate than its Nscale-built data center). It is the first known case of an AI compute customer stepping in to carry its landlord's borrowing costs. TeraWulf has told investors it will pay no more than about 8.6%, and anything above that is Anthropic's problem. Which means that, well...
+
+Anthropic is now a proud joint owner of its first junk bond https://t.co/AYf2ld9G6W— zerohedge (@zerohedge) December 14, 2026
+
+How An 11% Bond Becomes An 8.56% Bond
+The issuer is Raylan Finance LLC and the campus is called Justified Data, in Hawesville, Kentucky, so somebody at TeraWulf clearly owns the box set. The notes are senior secured, due 2031, and fund three buildings with 401 MW of critical IT load, all leased to Anthropic for 20 years for about $19.3 billion of rent.
+
+TeraWulf starts vertical construction at its new campus in Hawesville, KY
+
+Monday's 8-K modeled TeraWulf's interest at an oddly precise 8.5625%, "net of any Covered Interest Costs", a term the filing never bothers to define. Bloomberg filled in the blank a few hours later: early price discussions pointed to a yield near 11%, which would have made this one of the most expensive AI junk bonds on record, and the tenant is the one covering the difference. Price talk circulating on X was 10.25%, and a Cantor description making the rounds has TeraWulf paying 8% plus a quarter of anything above that. Run the formula at 10.25% and you get, to the fourth decimal, 8.5625%. TeraWulf shares, already down sharply since the deal was first reported on Dec 3, slid again today as the market tried to work out who was eating what.
+Some back of the envelope math: at 10.25%, Anthropic's share is about 1.7 points on $5.25 billion, or roughly $90 million a year. At 11% it is closer to $125 million. TeraWulf's own projections show the Kentucky rent at $731 million in 2029, so Anthropic has in effect handed itself a rent increase of 12% to 17% on a building whose first data hall isn't due until late 2027. These are of course just our approximations, and they ignore amortization.
+Who Is Guaranteeing Whom?
+It gets more circular. Google backstops Anthropic's lease, and TeraWulf pays Google up to $656 million for the privilege, in cash or in warrants, which works out to exactly 12.5% of the bond. Per TeraWulf's risk factors, the backstop only switches on once the last data hall in each building is delivered, and it falls away if Anthropic is rated BBB+ or better by at least two agencies for three months.
+Anthropic is not there, and probably not close. It has no rating from Moody's, S&P or Fitch. The FT reported in October that Kroll has it at BB+, one notch into junk, and that Blackstone told chip-loan investors to expect a high double-B from the big three. So what we have is a junk-rated landlord, a tenant that the only agency to weigh in also calls junk, a guarantee from AA+ rated Alphabet that cost one-eighth of the deal, and bond buyers who looked at the whole package and still asked for 11%. For context, TeraWulf's existing Google-backstopped 7.75% notes due 2030 yield about 7.1% today.
+The market, in other words, wanted three to four points more for the same landlord and the same guarantor once the tenant was an AI lab. So the AI lab paid.
+Goldman Did This Math A Month Ago
+Regular readers should not be shocked. In "Goldman Sees $545 Billion Of AI Project Finance Next Year... But $320 Billion Of It Needs A Guarantor Who Just Left The Building" (Nov 17), we noted that funds were underweight 13 of 16 junk data center bonds, and that at a 10% coupon a tenant has to pay 2.7 percentage points more in rent yield to keep the same debt coverage. Anthropic is now doing more or less that, only through the coupon instead of the rent.
+It is also not Anthropic's first brush with this market. On Oct 29, banks were left stuck with a $15 billion bridge loan on its Texas campus after shelving the junk bond meant to refinance it. Last week Nscale halted the West Virginia campus it was building for Anthropic (Dec 10), prompting this from Goldman:
+
+"The more significant concern is the reported delay in [Nscale] securing Nvidia's credit backstop,
+potentially representing the first observable example of the vendor-backed project financing loop stalling" - Goldman https://t.co/1G0II4q7wW— zerohedge (@zerohedge) December 10, 2026
+
+And it is hardly alone. Last week Applied Digital (APLD) sold $1.49 billion of bonds for a Meta-leased campus in Louisiana with an 8.5% coupon at 95.6 cents on the dollar, for a yield of about 9.6%. That is 2.6 points more than it paid in June for a different campus and tenant. Two weeks ago Apollo and Blue Owl warned that the buildout is outgrowing the junk market (Dec 1), and CoreWeave has taken to renting Meta's rating (Nov 30) to borrow at half of what its own bonds yield.
+The interest-expense sharing agreement highlights how companies are trying to cope with a surge in yields for data center financings, as investors demand juicier returns to keep funding the AI buildout amid concerns over whether the massive spending spree will pay off.
+Our own tracker shows why issuers are getting creative. Of the 20 junk data center project bonds we follow, 11 now yield more than 10%, and every single one is wider than it was at the end of September.
+
+The Tenant Of Last Resort
+Here is the problem with today's fix. Goldman expects $545 billion of AI project finance next year. If the only way to clear a deal at a coupon the landlord can live with is for the tenant to top it up, then the cost of the buildout lands right back on the income statements of the AI labs, which is where the revenue to pay for all of this was supposed to come from. Maybe that works for one Kentucky campus. It probably doesn't scale to half a trillion.
+In the meantime, our running list of AI data center listings, loans and projects that have been pulled, pushed, repriced or puked since September stood at 36 as of last week:
+
+We'll let readers decide whether a bond that needs its tenant to pay a fifth of the coupon belongs on it as number 37.
+Much more in the full Goldman note "The Credit Line: From Shell to Compute", available to pro subs. 
+
+ Comments 
+
+Trending on ZeroHedge 
+
+Mangione Escapes Life Sentence As UnitedHealthcare CEO's Brother Rips 'Evil' Assassin 
+
+Correction, Capitulation, & Claus: Banks Broke, Nasdaq Death-Crossed, Credit Crushed... Then Gamma/OpEx Brings Xmas Early 
+
+$121 Million OnlyFans Star Reveals Why Her Income Cratered 35% 
+
+The move happened while you weren't looking.
+
+The Durden Dispatch lands every morning, so the next one doesn't get past
+ you.
+ Don't miss the next one 
+
+Free. One email a day. Unsubscribe anytime.
+
+Show Comments 
+
+Read the comments
+
+ Want more of the news you won't get anywhere else? Hey ZeroHedge reader 
+
+Sign up now and get a curated daily recap of the most popular and
+ important stories delivered right to your inbox.
+
+You've enjoyed several articles so far.
+ Clearly we must be doing something right.
+
+Consider joining our newsletter and get a curated daily recap of the
+ most popular and important stories delivered right to your inbox.
+ Subscribe 
+
+Free. One email a day. Unsubscribe anytime.
+
+Thank you for subscribing! 
+
+The next one lands in your inbox tomorrow morning.
+
+The move happened while you weren't looking.
+
+The Durden Dispatch lands every morning, so the next one doesn't get past
+ you.
+ Don't miss the next one 
+
+Free. One email a day. Unsubscribe anytime.
+
+The Market Ear More › 
+
+Stressed Tech, Chilled Bond Vol – Who Do You Trust? 
+
+Tech volatility remains expensive while bond volatility keeps drifting lower, leaving an unusually wide gap between VXN and MOVE. Even within tech, the fear varies by maturity: hyperscaler credit spreads have widened more than longer-dated equity protection, while low stock correlations have kept S&P 500 volatility in check. 
+
+If This Market Goes A Little Higher, It Could Go A Lot Higher 
+
+SPX bounced off 6900 and Nasdaq futures may have put in a higher low, with a close above 26,800 the next test. After $13.1bn of net Nasdaq futures selling, an early estimate of $63bn in year-end pension buying and the prospect of dealers buying back hedges could give the bounce room to run. 
+
+The MAG 7 Meltdown: Where The Carnage Could Finally End 
+
+The Mag 7 are looking like seven different trades: Nvidia and Alphabet are testing major support, Microsoft is getting oversold, and Amazon is still holding its trend. With volatility elevated, the levels where you’d actually want to own these stocks matter more than the size of the dip. 
+
+The Dollar Is Now Wall Street's Most Crowded Trade – What Could Possibly Go Wrong? 
+
+The dollar has rallied for seven straight weeks, but now faces major resistance above 106 with historically overbought momentum and positioning in the 99th percentile. The policy support remains intact, yet even a modest dovish repricing or year-end profit-taking could unsettle an increasingly crowded trade. 
+
+The Ultimate Anti-AI Trade Is Knocking On The Door Of A Major Breakout 
+
+India's rally has more behind it than the AI unwind: earnings are accelerating, credit growth remains strong and a broader capex cycle is gathering pace. NIFTY is already back at range highs, but depressed foreign ownership and lower oil prices make a meaningful breakout worth watching. 
+Sign up for ZH Premium
+
+Today's Top Stories
+
+ 1 $121 Million OnlyFans Star Reveals Why Her Income Cratered 35% 
+
+ 2 "Absolutely Unacceptable": Putin's Warning Meets Report That Six NATO States Already Have Special Forces In Ukraine 
+
+ 3 Watch: Major Airline Disappears Overnight After 38 Years, And The CEO Behind It Just Made Flyers A Promise 
+
+ 4 "The End Of Centralism Is In The Air": Brussels Suffers Back-To-Back Defeats 
+
+ 5 Australian Supermarket Cyberattack Sparks Food Supply Chain Meltdown As Shelves Empty & Farmers Dump Food 
+
+×
+
+Know something? 
+[email protected]
+
+ General [email protected] 
+ Legal [email protected] 
+ Abuse [email protected] 
+ Assistance Help desk 
+
+How to read Zero Hedge
+
+ Disclosure 
+ Privacy policy 
+ Cookie policy 
+
+Cookie settings
+
+ Disclaimer 
+ Advertise 
+
+©2009-2026 ZeroHedge.com/ABC Media,
+ LTD
+
+ We've upgraded ZeroHedge. Please sign in again to get
+ back to your account. Your email and password are the same.
+
+Sign in
+
+×

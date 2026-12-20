@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does the same Hermes subscription cost about 50% more in Apple's US App Store than on the Hermes website?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does the same plan carry two different prices?",
+      "answer": "Because they are sold through two different tills. In the app, the plan is an Apple in-app purchase charged to the buyer's Apple Account; on the web, Nous bills it through its own portal. Each till has its own price list: Hermes Plus is $29.99 in the US App Store against $20 on the web.",
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627",
+          "domain": "apps.apple.com",
+          "date": "2026-12-19",
+          "quote": "Payment is charged to your Apple Account at confirmation of purchase."
+        },
+        {
+          "url": "https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627",
+          "domain": "apps.apple.com",
+          "date": "2026-12-19",
+          "quote": "Hermes Plus $29.99"
+        },
+        {
+          "url": "https://hermesagent.com/docs/user-guide/mobile",
+          "domain": "hermesagent.com",
+          "date": "2026-12-19",
+          "quote": "Manage web plans and billing at portal.nousresearch.com."
+        },
+        {
+          "url": "https://hermes-agent.nousresearch.com/",
+          "domain": "hermesagent.com",
+          "date": "2026-12-19",
+          "quote": "subscriptions (Plus $20, Super $100, Ultra $200) are billed monthly by card"
+        },
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "compared with $20 to $200 on the Hermes website"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found that the two are different products; the App Store listing, the Hermes home and mobile pages, the Hermes mobile docs and the Decoder article all describe the same Hermes Cloud plans. The docs hide the in-app shop from accounts that already pay on the web, so one customer does not see both prices side by side."
+      },
+      "mechanism_type": "payment route: app store in-app purchase versus direct web billing",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does buying through Apple's till raise the price?",
+      "answer": "Because Apple keeps a commission on in-app sales, and Nous set its app prices high enough to cover it. The Decoder ties the markup to Apple's standard 30 percent commission. Neither Nous nor the App Store listing names the commission, so the link rests on one source.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "That markup is a bit higher than it would need to be to cover Apple's standard 30 percent commission."
+        },
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "Subscriptions on the US App Store also cost about 50 percent more than they do on the web."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The fee does not have to reach the customer: the Decoder reports ChatGPT Plus costs virtually the same in the US app as on the web. Prices also differ between stores for the same plan (Google Play is cheaper than the App Store in Germany), so the markup is a seller's choice per store, not a fixed pass-through."
+      },
+      "mechanism_type": "money: platform commission on in-app purchases",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "But OpenAI keeps its US app price level with the web, so why does Nous pass the cut on?",
+      "answer": "The sources point to size. The Decoder sets the price gap beside the gap in money: OpenAI valued at $1.25 trillion, Nous at $1.5 billion after a $90 million round. A small seller has less room to swallow 30 percent of every app sale. No source quotes Nous giving this reason.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "Nous Research doesn't have OpenAI's financial resources."
+        },
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "In October, investors including Nvidia and Samsung put a total of $90 million into Nous Research at a valuation of $1.5 billion."
+        },
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "In the US, ChatGPT Plus costs virtually the same in the app as it does on the web."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None found that states Nous's own reason; the Hermes home and mobile pages, the docs, the Crypto Briefing article and the App Store listing say nothing about why prices differ. The credit packs show the same pattern ($10 of credit for $14.99, $25 for $39.99), which fits a cost pass-through but does not prove one."
+      },
+      "mechanism_type": "money: who absorbs the platform fee, seller or buyer",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is the markup larger than the commission alone requires?",
+      "answer": "Nothing I read answers it. To net its $20 web price after a 30 percent cut, Nous would need about $28.57; at $29.99 it nets about $20.99, roughly 5 percent more per in-app sale, if the standard rate applies. The Decoder notes the excess but gives no reason, and Nous says nothing.",
+      "evidence": [
+        {
+          "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+          "domain": "the-decoder.com",
+          "date": "2026-12-18",
+          "quote": "Users who buy credits there pay 50 to 60 percent more than the amount credited to their accounts."
+        },
+        {
+          "url": "https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627",
+          "domain": "apps.apple.com",
+          "date": "2026-12-19",
+          "quote": "$25 Hermes Credits $39.99"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found, within the Decoder article, the US App Store listing, the Hermes home and mobile pages, the Hermes mobile docs and the Crypto Briefing launch article (which does not mention prices); the Nous Portal subscription page would not load."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The gap is the till, not the product: buy Hermes inside Apple's store and Apple's cut is priced into what the customer pays, here a little more than the cut itself, while OpenAI's US app shows the cut can be swallowed instead. Two futures follow from different assumptions. If app buyers pay for convenience without noticing, Nous keeps its app tiers about 50 percent above the web. If buyers notice and move to the web, Nous narrows the gap or absorbs the cut. The signal that separates them is the in-app purchase list on the US App Store listing in the months ahead. Why Nous priced above the commission stays unanswered.",
+    "open_question": "When your customers buy you through someone else's store, who should pay that store's cut: you or them?"
+  }
+}

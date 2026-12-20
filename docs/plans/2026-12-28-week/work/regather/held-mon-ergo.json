@@ -1,0 +1,63 @@
+{
+ "_about": "Held by the re-gather of 19 December 2026, not on the board. The option passed the whys probe (4 documented, 1 inferred, landing ok), the story floor and the blind judge (total 80.3), but the hero floor 'a hero has at least one sound angle' was not read: story_score.py angles --judge was refused by the $3 budget ($2.975 already spent that day). Its lens angles are pooled in story/angles.json and its probe is in probe/ and story/probes.json. To place it: insert 'option' into ideas.json days.mon, run story_score.py angles 2026-12-28 --provoke --judge --budget-usd 3 on a day with budget, then humour, score, order and gate.",
+ "day": "mon",
+ "option": {
+  "id": "99eaf822-2409-41cf-8209-b7b865101ea8",
+  "source_kind": "engine",
+  "source_tag": "engine_research",
+  "hook": "Amazon lets anyone download Ergo, a 1.1 trillion parameter AI model, for free, and charges $1 per million input tokens and $3 per million output tokens to run it on Bedrock.",
+  "so_what": "Amazon gave away the weights of Ergo on 1 December and sells the running of it on Bedrock at $1 and $3 per million tokens: when a model is free, the bill a business pays moves to the chips and the cloud that serve it.",
+  "story": "Amazon released Ergo on 1 December 2026, its first open-weights model: 1.1 trillion parameters in total, 55 billion used for each token. Anyone may download and run it, and Amazon sells it on Bedrock at $1 per million input tokens and $3 per million output tokens. Amazon says Ergo's speed comes from designing the model together with its own Trainium chips, and its executives say it will not run at those speeds on ordinary graphics chips.",
+  "why_now": "Amazon released Ergo on 1 December 2026; Bedrock lists it at $1 and $3 per million tokens.",
+  "fact": "Amazon, About Amazon (2026-12-01): \"It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.\"",
+  "source": {"label": "Amazon, About Amazon, Ergo (2026-12-01)", "url": "https://www.aboutamazon.com/news/aws/amazon-ergo", "kind": "original"},
+  "sources": [
+   {"label": "GeekWire, Amazon shifts AI strategy with new open-weights Ergo model and faster Trainium3SR system (2026-12-01)", "url": "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/"},
+   {"label": "TechCrunch, Amazon releases its first open-weight model, Ergo (2026-12-01)", "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"},
+   {"label": "The Next Platform, AWS takes a different tack with Ergo open weight AI models (2026-12-04)", "url": "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775"},
+   {"label": "HackerNoon, Amazon Ergo: inside the 1.1 trillion parameter open model (2026-12)", "url": "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet"},
+   {"label": "Decrypt, Amazon unveils Ergo, a massive open AI model for agentic coding (2026-12-01)", "url": "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"}
+  ],
+  "first_reported": "https://www.aboutamazon.com/news/aws/amazon-ergo",
+  "beats": [
+   "Amazon made a trillion-parameter AI model free to download.",
+   "But it only runs fast on Amazon's own chips.",
+   "So the model is free and the speed is what Amazon sells.",
+   "$1 per million tokens in, $3 per million out, on Amazon's cloud."
+  ],
+  "pitch": {
+   "question": "Why would Amazon give away a trillion-parameter AI model for free?",
+   "headline": "Amazon gave its biggest AI model away, and sells the chips that make it fast.",
+   "hook": "On 1 December Amazon let anyone download Ergo, a 1.1 trillion parameter model, and priced it on Bedrock at $1 per million input tokens and $3 per million output. For any business choosing an AI model, it means a free model can still carry a bill: the one for the hardware it runs best on.",
+   "examples": [
+    "1.1 trillion parameters, 55 billion used for each token.",
+    "$1 per million input tokens and $3 per million output tokens on Bedrock.",
+    "Built together with Amazon's own Trainium chips."
+   ],
+   "chain": [
+    "Customers asked for a model they could run and change themselves.",
+    "The best open models to download mostly came from Chinese labs.",
+    "So Amazon released an American one, free.",
+    "But Amazon designed it together with its own chips.",
+    "It runs at its headline speed only there.",
+    "So the free model draws work onto Amazon's paid hardware.",
+    "The model is the sample; the chips are the sale."
+   ],
+   "take": "What this shows is that a free model can still decide whose hardware a business pays for. If the model is free, what are you really choosing when you pick it?"
+  },
+  "style": {
+   "script": "head-to-head",
+   "production": "data-story",
+   "experiment": {"format": "receipt-animation", "why": "Print two receipts side by side: the model download at $0, and a month of running it on Bedrock, line by line."}
+  },
+  "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why would Amazon give away a trillion-parameter AI model for free? Find, from primary sources first (Amazon's announcement, the Bedrock pricing page, the Hugging Face model card and licence, the outlet that first reported each detail), the newest dated facts from 1 to 28 December 2026 on Ergo's release, its licence, its Bedrock price and why it runs fastest on Trainium. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price moved. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+  "shape": "story",
+  "dive": "Amazon designed Ergo with its own Trainium chips, so the free download draws paid work onto Bedrock, where it runs fastest.",
+  "aim": "interest",
+  "funny": "Amazon has worked out that the best way to sell you a chip is to give you a trillion-parameter free sample.",
+  "lookalike": {"pattern": "money-twist", "beats": "https://www.instagram.com/getintoai/p/DfSaA34gSY6/", "our_take": "The post said a big model was free; we follow the money to the chips that make the free model pay."},
+  "lens": {"subject": "business", "who": "Amazon", "under_the_hood": "A model built together with its maker's own chips is free to download but fastest on that maker's cloud, so the spend moves to the hardware."},
+  "trend": {"lane": "money", "line": "Big US technology firms are releasing AI models free to download and earning from the hardware and services that run them.", "source_url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model", "date": "2026-12-15"},
+  "covers": []
+ }
+}

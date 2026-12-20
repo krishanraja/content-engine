@@ -1,0 +1,89 @@
+WULF 8-K: TeraWulf prices $5.25B of 10.250% senior secured notes due 2031 to fund Anthropic-leased Justified Data Campus — secwatch.observer
+
+ secwatch / observer
+
+ exec radar
+ · 
+ bluesky
+ · 
+ about
+ · 
+ methodology
+ · 
+ api
+ · 
+ hello@secwatch.observer
+
+home · filing · 0001628280-26-079803
+
+ 8-K
+ filed December 16, 2026, 5:06 PM ET
+ ticker WULF
+ CIK 0001083301
+
+ debt
+ confidence high
+ sentiment positive
+ materiality 0.88
+
+TeraWulf prices $5.25B of 10.250% senior secured notes due 2031 to fund Anthropic-leased Justified Data Campus
+
+TERAWULF INC.
+
+Subsidiary Raylan Finance LLC priced $5.25B aggregate principal of 10.250% senior secured notes due 2031 at an issue price of 97.500%; closing expected Dec. 28, 2026.
+
+Under a Dec. 16 letter agreement, Anthropic bears 1.6875% of the 10.250% annual interest cost and TeraWulf bears 8.5625%.
+
+Proceeds finance construction of three data center buildings at the Justified Data Campus in Hawesville, Kentucky, under a 20-year lease with Anthropic.
+
+Notes are guaranteed by Justified DataPower LLC and Raylan Data LLC and secured by first-priority liens on substantially all their assets and equity interests.
+
+TeraWulf gives customary completion guarantees for the campus build; equity portion funded at closing from existing capital. Update call set Dec. 17, 8:00 a.m. ET.
+
+ item 7.01item 8.01item 9.01
+
+Featured in Daily 8-K Digest
+
+ Selected #7 for 2026-12-16.
+ Read digest
+
+TERAWULF INC. filing history →
+
+Source: SEC EDGAR
+
+accession 0001628280-26-079803
+
+view filing index on sec.gov
+
+view primary document
+
+Machine-readable: JSON · Markdown · Plain text
+
+ This headline and bullets were generated automatically by deepseek-v4.1-flash:cloud@v2 from the public filing. Read the source on SEC.gov before relying on any specific claim. Not investment advice.
+ See methodology for how this pipeline works.
+
+ Track WULF — get an email when it files material 8-Ks.
+
+ Subscribe
+
+ secwatch.observer
+ 📡 Follow live 8-Ks on Bluesky:
+ @secwatch.bsky.social
+ · 
+ subscribe to the feed
+
+ exec radar
+ · 
+ bluesky
+ · 
+ about
+ · 
+ methodology
+ · 
+ api
+ · 
+ machine
+ · 
+ hello@secwatch.observer
+
+ data: sec.gov · not investment advice

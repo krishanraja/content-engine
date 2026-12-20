@@ -1,0 +1,66 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the price of Gemini 4 Carbon and Argon double on 1 December 2026?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did the per-token price double on 1 December?",
+     "answer": "Both models launched at a temporary 50% introductory price of $2 input and $10 output per million tokens. That period ended on 30 November and Google's standard rates of $4 and $20 took over on every tier. Google calls it the scheduled end of a discount, not a price rise.",
+     "evidence": [
+       {"url": "https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash", "domain": "thenextweb.com", "date": "2026-12-07", "quote": "“These updates reflect the scheduled end of temporary 50 percent introductory discounts announced at launch, moving to published standard rates rather than unannounced price hikes,” a Google spokesperson told The Register."},
+       {"url": "https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/", "domain": "techrepublic.com", "date": "2026-12-09", "quote": "Google ended its 50% launch discounts for both models on Nov. 30. As of Dec. 1, token rates doubled across Standard, Batch, Flex, and Priority."},
+       {"url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "domain": "cloud.google.com", "date": "2026-12-19", "quote": "* Promotional pricing provided through 50% credits back on net spend on select models within a given period."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Promptzone (12 Dec) describes a different change: a 25% Gemini 4 input price rise tied to a new default 5-minute cache, citing a Hacker News thread, not Google. It does not mention Carbon, Argon or the discount end. The Google developer forum thread in the sources is a March 2026 Flash billing spike and does not bear on this change."},
+     "mechanism_type": "pricing schedule (introductory discount expiry)",
+     "stop": null},
+    {"n": 2,
+     "question": "Why could a budget set on the launch price be caught out, if the end was scheduled?",
+     "answer": "Mostly it should not have been: Google's own launch posts gave the standard $4 and $20 price, and the Carbon post named 30 November as the end. The gap is in reading: the low number was the headline, the end date sat in a footnote, and on Vertex the discount came as credits back rather than a lower list price.",
+     "evidence": [
+       {"url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/", "domain": "blog.google", "date": "2026-11-10", "quote": "After the introductory period expires on November 30, 2026, the price of $4 per 1M input tokens and $20 per 1M output tokens will apply."},
+       {"url": "https://cryptobriefing.com/google-doubles-gemini-coding-api-prices/", "domain": "cryptobriefing.com", "date": "2026-12-07", "quote": "Google had published the pricing schedule when each model launched, so the increase was on the calendar from the start."},
+       {"url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-", "domain": "techtimes.com", "date": "2026-11-30", "quote": "The increase is not a surprise. Google's Carbon announcement on Nov. 10 repeated that the introductory period expires on Nov. 30 and that the price then moves to $4 per million input tokens and $20 per million output tokens."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The Argon launch post (30 September) gave the $4 and $20 standard price but no end date: \"After the introductory period expires, the price of $4 per 1M input tokens and $20 per 1M output tokens will apply.\" TechTimes adds that Google's pricing page gave no time or time zone for the switch. So Argon buyers between 30 September and 10 November had a price but no date. That the end date sat in a footnote is my reading of the blog page layout, not something a source says."},
+     "mechanism_type": "disclosure (published standard price, footnoted end date, credit-back delivery on Vertex)",
+     "stop": null},
+    {"n": 3,
+     "question": "Why might the same work cost more than double after December?",
+     "answer": "Argon is deprecated. From 15 December, requests naming Argon go to Carbon at Carbon's rates, and Google says Carbon uses more tokens than Argon to reason and verify. Output prices include thinking tokens. So the same job can bill more tokens at twice the rate.",
+     "evidence": [
+       {"url": "https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/", "domain": "techrepublic.com", "date": "2026-12-09", "quote": "Google’s changelog says the models share the same API schema and rate limits, but Carbon can use more thinking tokens on complex tasks. That can increase cost and response time even when the rates match."},
+       {"url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/", "domain": "blog.google", "date": "2026-11-10", "quote": "Carbon is built for tasks that test the limits of a model’s intelligence like complex, multi-step coding and debugging and open-ended scientific research and discovery — using more tokens than Argon to explore thoroughly, reason deeply, and run extended verification loops."},
+       {"url": "https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash", "domain": "thenextweb.com", "date": "2026-12-07", "quote": "Google has now deprecated Argon. From 15 December, Google will send API requests for Argon to Carbon, at Carbon’s rates."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "TechTimes cites Artificial Analysis putting cost per task at $7.76 for Carbon and $7.06 for Argon at high reasoning, about 9% apart, so the extra-token effect may be small on that benchmark. No source measures it on a real business workload."},
+     "mechanism_type": "model routing and token billing (deprecation redirect, thinking tokens billed as output)",
+     "stop": null},
+    {"n": 4,
+     "question": "Why did Google launch these models at half the standard price?",
+     "answer": "Google does not say. What the sources show is the effect: at the launch price Carbon and Argon undercut Google's own cheaper Neon, and Google sold Carbon on cost per task against rivals. At the standard price they match what OpenAI and Anthropic charge for their top models. That points to a price set to win adoption.",
+     "evidence": [
+       {"url": "https://cryptobriefing.com/google-doubles-gemini-coding-api-prices/", "domain": "cryptobriefing.com", "date": "2026-12-07", "quote": "That flips the earlier order. During the discount window, Carbon and Argon cost less than Neon on both input and output. Now Neon is cheaper by $1 on input and $5 on output per million tokens."},
+       {"url": "https://theoutpost.ai/news-story/google-doubles-gemini-api-prices-as-launch-discounts-run-out-34730/", "domain": "theoutpost.ai", "date": "2026-12-07", "quote": "Google's new rates now match what OpenAI charges for GPT-6.2 Astra and what Anthropic charges for Claude Opus 5.5 via its API, according to Mashable's comparison"},
+       {"url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/", "domain": "blog.google", "date": "2026-11-10", "quote": "It ranks #1 on CursorBench 4.0, Perplexity’s WANDR, and Zapier’s AutomationBench at more than 2X lower cost per task compared to the next best external model."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Google frames the move as quality and choice, not price: its spokesperson said it keeps caching discounts and sells models at several price levels, and Kavukcuoglu argued Carbon beats Argon on secure code. No source quotes Google on why the launch price was halved. The rival price match is second-hand, from Mashable via The Outpost; I did not read Mashable."},
+     "mechanism_type": "launch pricing (introductory discount against own and rival price ladders)",
+     "stop": null},
+    {"n": 5,
+     "question": "Why does Google need a launch discount at all: is the standard price what these models cost to serve?",
+     "answer": "Nothing read answers this. No source gives Google's cost to serve, its margin, or uptake during the discount window. Any answer would be about motive, not a documented mechanism.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; searched all nine sources plus Google's Carbon and Argon launch posts, the Vertex pricing page and GitHub's Copilot deprecation changelog."},
+     "mechanism_type": null,
+     "stop": "motive_not_mechanism"}
+  ],
+  "landing": {
+    "shows": "The doubling was printed on the box. Google gave the $4 and $20 standard price at launch and the 30 November end in the Carbon post, so a budget built on $2 and $10 budgeted on a sale it had been told about. The real risk is that two levers moved at once: the per-token price doubled, and Argon users are moved to Carbon, which Google says uses more tokens. The next scheduled step is Gemini 3.8 Flash, whose introductory $0.75 and $3.75 run to 31 December before $1.50 and $7.50 apply (Vertex pricing page). Two futures, each resting on an assumption rather than a fact. Assumption A: launch discounts are a deliberate adoption tactic that Google will keep running, so every new Gemini model arrives at half price and doubles weeks later. Assumption B: the doublings reflect a move away from below-cost pricing across the field, so list prices stop falling. The signal that separates them: whether Google's next frontier model launches with another time-limited introductory price, and whether the 1 January Flash doubling takes effect as listed.",
+    "open_question": "When a model's launch price is half its listed standard price, should a business budget at the price it pays today or the price printed beneath it?"
+  }
+}

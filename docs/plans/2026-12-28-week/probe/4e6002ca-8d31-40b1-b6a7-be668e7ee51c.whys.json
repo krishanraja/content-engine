@@ -1,0 +1,116 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why are small employers in England moving hiring away from the written application?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why are small employers turning to phone calls, paid trial shifts and offline tasks?",
+      "answer": "Because they want evidence a candidate cannot outsource. Some of the 30 firms now test people by phone, in a paid trial shift, or on a job-related task done on site with the internet switched off, so they see how the person thinks rather than what a tool wrote.",
+      "evidence": [
+        {
+          "url": "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "Others are pushing assessment back towards something that cannot be faked. This might be a phone call, a paid trial shift, or a task done on site on a laptop that relates to the job with the internet switched off."
+        },
+        {
+          "url": "https://aiblmedia.com/posts/ai-generated-applications-hiring-smes/",
+          "domain": "aiblmedia.com",
+          "date": "2026-12-18",
+          "quote": "So employers are turning to things that can’t be faked: a phone call, a paid trial shift, a task done on site."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The report gives no count for this response; it says only \"Others\", and names a second response running the other way: some firms automate the first sift with AI. Phone screening is not new either: one training provider already screens entirely by phone with no CV. Scope: the LSE report, the LSE press release and the saved aiblmedia quotes."
+      },
+      "mechanism_type": "assessment method",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why has the written application stopped showing who can do the job?",
+      "answer": "Because AI tools made a tailored application nearly free to produce. Candidates match CVs to the advert's keywords and auto-apply widely, so firms get 100 to 500 applications in days, polished and alike, and only later find the competencies missing. When everyone can match the job description, matching it proves nothing.",
+      "evidence": [
+        {
+          "url": "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "Auto-apply tools and AI-written CVs mean they can no longer tell who they are reading. One estimated that 60 to 70 per cent of applications are now run through ChatGPT or Claude."
+        },
+        {
+          "url": "https://aiblmedia.com/posts/ai-generated-applications-hiring-smes/",
+          "domain": "aiblmedia.com",
+          "date": "2026-12-18",
+          "quote": "One employer estimated that 60–70% of applications now go through ChatGPT or Claude."
+        },
+        {
+          "url": "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "the keywords match, but certain fundamental competencies are missing."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The 60 to 70 per cent figure is one chief people officer's guess (\"Now it feels like maybe 60 or 70%\"), not a measurement, and the study did not observe hiring or hear candidates. Employers also admit their own reading is thin: some spend five to ten seconds per CV. The wider Robert Half survey (67 per cent of 500 UK hiring managers said AI applications lengthened hiring) supports the direction but reaches the sources only second hand. Scope: same three pages."
+      },
+      "mechanism_type": "signal cost: tailoring that cost effort now costs nothing, so it no longer separates candidates",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why can a well-written AI application not stand in for what these firms are hiring for?",
+      "answer": "Because what SMEs say they select for is behaviour, not prose: adaptability, appetite to learn, accountability and attitude, which most rank above qualifications once the technical basics are met. A CV can claim these but not show them, and the report's authors say an AI-written CV cannot show them at all.",
+      "evidence": [
+        {
+          "url": "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "They are also the behaviours that a referral vouches for and that an AI-written CV cannot show."
+        },
+        {
+          "url": "https://www.lse.ac.uk/ai-assisted-job-applications-make-it-harder-for-small-firms-to-find-the-personal-skills-they-need",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "a flood of AI-assisted applications and difficult recruitment experiences is making these qualities increasingly hard to identify"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Both quotes come from LSE, one site. The 4 A's are \"themes from the interviews rather than validated constructs\", and the report shows firms never had a reliable written test for them: most already judged on gut feel, \"vibe checks\" and referrals, so the written application may never have told them who could do the job. Scope: the LSE report and press release; the saved aiblmedia quotes do not mention the 4 A's."
+      },
+      "mechanism_type": "selection criteria",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does losing the written signal matter beyond the firms themselves?",
+      "answer": "Because a time-poor owner who cannot see the behaviours falls back on the known quantity: referrals and gut feel. The report says that is how small teams come to look like the people already in them, and several firms said their workforces were mostly middle class. Whether offline tests widen or narrow access is untested.",
+      "evidence": [
+        {
+          "url": "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "They are also the mechanism by which teams come to look like the people already in them."
+        },
+        {
+          "url": "https://www.lse.ac.uk/ai-assisted-job-applications-make-it-harder-for-small-firms-to-find-the-personal-skills-they-need",
+          "domain": "www.lse.ac.uk",
+          "date": "2026-11-05",
+          "quote": "When you cannot see what you value, you hire who you know."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "A phone call, a trial shift or an on-site task is open to a candidate with no network, so the shift could widen access rather than narrow it; the report's own Phase Two trial exists to find out and has no results yet. Scope: the LSE report and press release; nothing read measures who is hired."
+      },
+      "mechanism_type": "fallback to networks",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder holds firmly for two rungs: small firms report that AI made tailored applications free, so the written application stopped separating candidates, and some answer with tests that cannot be outsourced. Above that it rests on one site (LSE), on employers' own perceptions, and on a sample of 30 who chose to talk. The study was published by LSE on 5 November 2026; 18 December is when aiblmedia reported it. Two futures follow from different assumptions. If offline tests become structured and asked of every candidate, access widens to people without a referral. If owners stay short of time, they default further to referrals and gut feel, and access narrows. The signal that separates them is Reach Phase Two's measure of who applies, is interviewed, is hired and stays, from lower socio-economic backgrounds, against firms hiring as usual.",
+    "open_question": "If a tailored application now costs nothing, what is the cheapest proof of ability you would accept from someone you have never met?"
+  }
+}
