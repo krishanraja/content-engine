@@ -16,6 +16,13 @@ Sets:
   <name>   any carousel set in library.json "carousel_sets" (piece, good-news, simple-advice, how-to,
            explainer, quiz, meme): carousel/slide-01.png and on, in the set's order
 
+One card (Ruling, Krish, 2026-12-17: build the single-image command, starting with the sourced news card):
+    python scripts/library/make_piece.py <piece> --card social-quote --out <work folder>
+  --card <template>   one Library template in CARD_TEMPLATES, filled from the same facts by the same rules as a
+                      carousel (no invented words, no template sample data, the checked proof in a document slot):
+                      card/<template>.png. social-quote is the 4:5 feed card (1080 x 1350), social-receipt the wide
+                      one (1600 x 900): the evidence at full brightness, a headline and a label naming its producer.
+
 What it reads from the piece's cover-facts.json:
   cover.proof                                          the piece's checked proof (receipt.proof_of): recorded
                                                        on every receipt, and the evidence card for a slot
@@ -54,6 +61,9 @@ COVER_ROUTE = ('covers and thumbnails come from the approved cover systems: pyth
                'it replaced are retired (Krish, 26 Nov 2026: "I approve the new cover thumbnail systems, go")')
 # Scene ops that carry the template's own sample data, which a pack cannot replace yet.
 FIXED_DEVICES = {'meter', 'threshold-axis', 'evidence', 'timeline', 'scale'}
+# Single images a card may be made from: their scenes carry no fixed devices, and each has an evidence slot and a
+# label for the producer. A new card template is a row here and in config/asset-routes.json, never another renderer.
+CARD_TEMPLATES = ('social-quote', 'social-receipt')
 
 
 class PieceError(Exception):
@@ -115,9 +125,28 @@ def carousel_pack(facts, base, set_name, library, out_dir, evidence):
     sets = library['carousel_sets']
     if set_name not in sets:
         raise PieceError(f'there is no carousel set {set_name!r}: the sets are {", ".join(sets)}, plus covers and video')
-    by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
     chosen = sets[set_name]
     order = [chosen['cover'], *chosen['inside'], chosen['close']]
+    content, images = fill(facts, base, order, library, out_dir, evidence, 'the carousel set')
+    outputs = [(item_id, f'carousel/slide-{n:02d}.png') for n, item_id in enumerate(order, 1)]
+    return content, images, outputs
+
+
+def card_pack(facts, base, template, library, out_dir, evidence):
+    """One card from one Library template, by the carousel's own rules (fill)."""
+    if template not in CARD_TEMPLATES:
+        raise PieceError(f'{template!r} is not a card template: the cards are {", ".join(CARD_TEMPLATES)} '
+                         '(a new one is a row in CARD_TEMPLATES and config/asset-routes.json)')
+    by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
+    if template not in by_id:
+        raise PieceError(f'{template} is not a live Library template')
+    content, images = fill(facts, base, [template], library, out_dir, evidence, 'the card')
+    return content, images, [(template, f'card/{template}.png')]
+
+
+def fill(facts, base, order, library, out_dir, evidence, what):
+    """Every template in order filled from the piece's facts, or PieceError naming each missing slot."""
+    by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
     given = facts.get('library') or {}
     content, images, problems = {}, {}, []
     for item_id in order:
@@ -158,13 +187,12 @@ def carousel_pack(facts, base, set_name, library, out_dir, evidence):
             record['src'] = relative(src, out_dir)
             images.setdefault(item_id, {})[slot] = record
     if problems:
-        raise PieceError('the carousel set cannot be filled from this piece:\n  - ' + '\n  - '.join(problems))
-    outputs = [(item_id, f'carousel/slide-{n:02d}.png') for n, item_id in enumerate(order, 1)]
-    return content, images, outputs
+        raise PieceError(f'{what} cannot be filled from this piece:\n  - ' + '\n  - '.join(problems))
+    return content, images
 
 
-def build_pack(facts_file, set_name, out_dir):
-    """(pack dict, outputs [(template id, relative output name)], receipt extras)."""
+def build_pack(facts_file, set_name, out_dir, card=None):
+    """(pack dict, outputs [(template id, relative output name)], receipt extras). With card, one card instead."""
     if set_name in ('covers', 'video'):
         raise PieceError(COVER_ROUTE)
     facts = json.loads(facts_file.read_text(encoding='utf-8'))
@@ -172,7 +200,11 @@ def build_pack(facts_file, set_name, out_dir):
     library = registry()
     evidence = {'tool_logos': {}, 'screenshots': {}}
     extra = {'proof': proof_facts(facts)}
-    content, images, outputs = carousel_pack(facts, base, set_name, library, out_dir, evidence)
+    if card:
+        content, images, outputs = card_pack(facts, base, card, library, out_dir, evidence)
+        set_name = f'card:{card}'
+    else:
+        content, images, outputs = carousel_pack(facts, base, set_name, library, out_dir, evidence)
     pack = {'piece': {'facts': relative(facts_file, out_dir), 'set': set_name, 'date': facts.get('date'),
                       'subchannel': facts.get('subchannel')},
             'content': content, 'images': images, 'evidence': evidence}
@@ -214,6 +246,9 @@ def copy_outputs(folder, outputs, out_dir, set_name, extra, pack_sha):
 
 def post_pack_entries(set_name, written, out_dir, logos):
     """The post.json "files" entries for what was written, as scripts/post-pack/build.py reads them."""
+    if set_name.startswith('card:'):
+        return [{'category': 'social', 'file': relative(path, out_dir),
+                 'purpose': f'Single card ({set_name[5:]}), from the Library.'} for path in written]
     return [{'category': 'social', 'file': relative(path, out_dir),
              'purpose': f'Carousel slide {n} of {len(written)} ({set_name}), from the Library.'} for n, path in enumerate(written, 1)]
 
@@ -225,15 +260,19 @@ def sha256_of(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n', 1)[0])
     parser.add_argument('piece', help='the piece folder (docs/plans/<day>) or its cover-facts.json')
-    parser.add_argument('--set', required=True, dest='set_name', help='a carousel set name (covers and thumbnails: scripts/covers/make_covers.py)')
+    which = parser.add_mutually_exclusive_group(required=True)
+    which.add_argument('--set', dest='set_name', help='a carousel set name (covers and thumbnails: scripts/covers/make_covers.py)')
+    which.add_argument('--card', help=f'one card from a single Library template ({", ".join(CARD_TEMPLATES)})')
     parser.add_argument('--out', type=Path, help='where the files go (default .cache/library/<piece folder>/<set>)')
     parser.add_argument('--pack-only', action='store_true', help='write the pack and stop, rendering nothing')
     args = parser.parse_args(argv)
     try:
         facts_file = facts_path(args.piece)
-        out_dir = (args.out or ROOT / '.cache' / 'library' / facts_file.parent.name / args.set_name).resolve()
+        kind = args.set_name or f'card-{args.card}'
+        out_dir = (args.out or ROOT / '.cache' / 'library' / facts_file.parent.name / kind).resolve()
         out_dir.mkdir(parents=True, exist_ok=True)
-        pack, outputs, extra = build_pack(facts_file, args.set_name, out_dir)
+        pack, outputs, extra = build_pack(facts_file, args.set_name, out_dir, card=args.card)
+        set_name = pack['piece']['set']
         pack_file = out_dir / 'library-pack.json'
         pack_file.write_text(json.dumps(pack, indent=1, ensure_ascii=False), encoding='utf-8')
         print(f'Pack: {pack_file}')
@@ -241,13 +280,13 @@ def main(argv=None):
             return 0
         templates = list(dict.fromkeys(template for template, _ in outputs))
         folder = render(pack_file, templates)
-        written = copy_outputs(folder, outputs, out_dir, args.set_name, extra, sha256_of(pack_file))
-        entries = post_pack_entries(args.set_name, written, out_dir, extra.get('logos') or [])
+        written = copy_outputs(folder, outputs, out_dir, set_name, extra, sha256_of(pack_file))
+        entries = post_pack_entries(set_name, written, out_dir, extra.get('logos') or [])
         (out_dir / 'post-pack-files.json').write_text(json.dumps(entries, indent=1), encoding='utf-8')
         for path in written:
             print(f'Wrote {path}')
         print(f'post.json "files" entries: {out_dir / "post-pack-files.json"}')
-        print('Next: look at every slide at full and phone size.')
+        print('Next: look at every ' + ('card' if args.card else 'slide') + ' at full and phone size.')
         return 0
     except PieceError as error:
         print(f'make_piece: {error}', file=sys.stderr)

@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
+import cover_outputs
 from cover_outputs import OUTPUTS
 from cover_facts import pick, previous_families, resolve_stills
 from layout import ROOT, credit, document
@@ -51,9 +52,11 @@ def browser_session():
             browser.close()
 
 
-def safe_area(fmt, regions):
+def safe_area(fmt, regions, crop_holds=None):
     width, height = OUTPUTS[fmt][1]
     issues = []
+    if fmt == "substack" and (cover_outputs.SUBSTACK_3X2_HOLDS if crop_holds is None else crop_holds):
+        issues.extend(cover_outputs.crop_3x2(regions))
     for rect in regions:
         role = rect["role"]
         top, bottom, left, right = 0, height, 0, width
@@ -82,7 +85,7 @@ def screenshot(browser, html, fmt, output):
         kwargs = {"quality": 95} if output.suffix == ".jpg" else {}
         pg.screenshot(path=output, **kwargs)
         wide_type = measure_wide_type(pg, output) if fmt in ("youtube", "substack") else None
-        return safe_area(fmt, regions), wide_type
+        return safe_area(fmt, regions), wide_type, regions
     finally:
         pg.close()
 
@@ -155,7 +158,7 @@ def build(facts_path, out, systems, assets=None, review=None):
                 name, size = OUTPUTS[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
-                problems, wide_type = screenshot(get_browser(), doc, fmt, dest)
+                problems, wide_type, regions = screenshot(get_browser(), doc, fmt, dest)
                 files = [(fmt, dest)]
                 if fmt == "vertical":
                     tall = stage / OUTPUTS["tall"][0]
@@ -165,6 +168,9 @@ def build(facts_path, out, systems, assets=None, review=None):
                 for channel, path in files:
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}
+                    if channel == "substack":
+                        # Measured always; it holds only once SUBSTACK_3X2_HOLDS is on (cover_outputs.py).
+                        item["crop_3x2"] = cover_outputs.crop_3x2(regions)
                     vertical_family = families.get("vertical") if fmt in ("vertical", "carousel") else None
                     metrics, fails = measure(path, wide_type, vertical_family=vertical_family,
                                              sidebar=channel != "substack")

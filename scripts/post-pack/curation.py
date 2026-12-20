@@ -71,6 +71,20 @@ def classify(title='', body=''):
     return {'bucket': best, 'sectors': sectors, 'rev': REV, 'by': 'rules' if best else 'none', 'scores': scores}
 
 
+def move_tag(kind=None, title='', body=''):
+    """A big tech move's tag (the AI observatory's radar): read from what it says like any story, and only when its words
+    carry no cue at all, the bucket its radar kind names (config/curation-mix.json radar_kinds), so the sliders steer
+    moves as they steer every story (Ruling, Krish, 2026-12-17). The twin of _curationMix.ts moveTag."""
+    tag = classify(title, body)
+    if tag['bucket']:
+        return tag
+    kinds = CONFIG.get('radar_kinds') or {}
+    bucket = kinds.get(kind) if isinstance(kind, str) and not kind.startswith('_') else None
+    if bucket in BUCKET_IDS:
+        return dict(tag, bucket=bucket, by='rules')
+    return tag
+
+
 def option_tag(o):
     """An option's tag: the one it carries when current (meta.curation or curation), else read from its topic, hook and
     title, with its story and fact as the body."""

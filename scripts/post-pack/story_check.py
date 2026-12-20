@@ -789,16 +789,37 @@ DATED = re.compile(r"\bby (?:the (?:end|middle|start) of |mid-?|early |late )?(?
                    + r",? )?((?:19|20)\d\d)\b|\bby the end of next year\b", re.I)
 
 
+# Same optional spoken form as packages/contracts/src/whys.ts.
+def without_testable_forecast(text):
+    import datetime as dt
+    def checked(m):
+        claim, deadline, source, wrong = m.groups()
+        try:
+            day = dt.datetime.strptime(deadline, '%d %B %Y').date()
+        except ValueError:
+            return m[0]
+        if (day <= dt.date.today() or not re.match(r'^.{3,100}\bwill\b.{2,}\d', claim, re.I)
+                or not re.search(r'\d', wrong)
+                or not re.search(r'\b(?:[A-Z]{2,}|[A-Z][a-z]+ [A-Z][a-z]+)\b', source)
+                or not re.search(r'\b(?:report|index|release|statistics|register|dataset|data|survey|bulletin|series|figures|filings|table|records)\b', source, re.I)
+                or re.search(r'\b(?:ours?|internal|private|rumou?r|company|self.reported|unknown|TBD)\b', source, re.I)):
+            return m[0]
+        return ''
+    return re.sub(r'\bI predict ([^.!?\n]{12,180}) by (\d{1,2} [A-Za-z]+ 20\d\d)\. Check ([^.!?\n]{8,140})\. I am wrong if ([^.!?\n]{10,160})\.',
+                  checked, text, count=1, flags=re.I)
+
+
 def call_problems(beats):
     """Where a spoken script still makes the retired call: a call, a dated forecast, odds or a confidence number."""
     text = re.sub(r'"[^"]*"|“[^”]*”', '', ' '.join(beats))  # a quoted source is reported, not said as ours
-    said = [(kind, m.group(0)) for kind, rx in CALL_SAID for m in [rx.search(text)] if m]
+    rest = without_testable_forecast(text)
+    said = [(kind, m.group(0)) for kind, rx in CALL_SAID for m in [rx.search(rest if kind == 'a call' else text)] if m]
     import datetime as _dt
-    dated = next((m for m in DATED.finditer(text) if not m.group(1) or int(m.group(1)) > _dt.date.today().year), None)
+    dated = next((m for m in DATED.finditer(rest) if not m.group(1) or int(m.group(1)) > _dt.date.today().year), None)
     if dated:
         said.append(('a dated forecast', dated.group(0)))
-    return [f'it makes {kind} ("{words}"): a piece lands on what this shows and an open question for the viewer, never a '
-            f'prediction, a call, a dated forecast, odds or a confidence number; say "So what this shows is ..." and hand the '
+    return [f'it makes {kind} ("{words}"): a piece lands on what this shows and an open question for the viewer, a forecast needs a measurable '
+            f'outcome, an independent public check, deadline and falsifier; never odds or a confidence number; say "So what this shows is ..." and hand the '
             f'viewer the question, and say an opinion as "I reckon" or "I think" ({RULING_5_WHYS})' for kind, words in said]
 
 
