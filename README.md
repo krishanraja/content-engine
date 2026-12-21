@@ -1,5 +1,10 @@
 # Make Your Mind Up content engine
 
+**The outcome this repository exists for:** 30 finished assets published through the engine per week (essays, Shorts,
+carousels), each passing the 10/10 judges, with Krish spending under an hour a week deciding. The deadline was
+30 November 2026 and it was missed. The number, its target and its source: `docs/NORTH_STAR.md`. Today's reading, the
+gap and the one next action: `NOW.md`. Work that puts no finished asset in front of a reader waits behind work that does.
+
 **Publish boards:** the one live board is Control Centre's Content tab (`python3 scripts/post-pack/live_board.py <Monday> [day]` prints its link); the old board pages at content.krishraja.com/board are retired for good and redirect to it (Ruling, Krish, 2026-11-13: the old publish boards are retired for good, and everything old in content-engine is retired). How every actor feeds it, reports to it and files on it: `docs/PUBLISH_BOARDS.md`. Older board instructions in this document are history.
 
 
@@ -56,7 +61,7 @@ them by hand. Current state: `NOW.md` (short) and `docs/STATE.md` (full).
 | treat Spotify as a channel: the show, the audio editions, the sizes | `docs/SPOTIFY.md` |
 | learn from the videos Krish likes, or apply a style recipe to a piece | `docs/STYLE_REFERENCES.md` |
 | design or prove a new video look, use a lab style (The Ladder, The Living Screen and three more) or a move | `lab/styles/README.md`, `lab/moves/README.md`; how a look reaches ve: `lab/styles/README.md`, "From the lab to ve" |
-| pick a piece's caption style, transitions, camera or energy, or check what the tall frame may hold (safe zones, no wordmark over content) | `docs/ve/INGREDIENTS.md` (all 31 caption styles, the canvas staging and the depth captions); `docs/ve/MOTION_STANDARD.md`, Channels |
+| pick a piece's caption style, transitions, camera or energy, or check what the tall frame may hold (safe zones, no wordmark over content) | `docs/ve/INGREDIENTS.md` (all 32 caption styles, the canvas staging and the depth captions); `docs/ve/MOTION_STANDARD.md`, Channels |
 | feed, report to or file on the week's publish board (the one live board, in Control Centre's Content tab) | `docs/PUBLISH_BOARDS.md` |
 | make or check any intro, outro, icon, wordmark, sting or end card | `docs/production/BRAND_PALETTE.md` (the rules are `config/brand-palette.json` only) |
 | make or check a cover or thumbnail | `docs/production/COVER-STANDARD.md`; a recorded piece's thumbnails: `.agents/skills/thumbnail-designer/SKILL.md` |

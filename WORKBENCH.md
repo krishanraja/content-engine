@@ -1,38 +1,32 @@
 # Workbench: where we are and what's next
 
-## Start here if you are picking up the story engine v5 (26 Nov 2026, branch `story/engine-v5`, not pushed)
+## Start here: get the week of 28 Dec onto Krish's board (21 Dec 2026)
 
-Worktree `ce-cards/story-engine`, branch `story/engine-v5` (built on draft PR 978, sports). The plan Krish approved:
-the story engine v5 plan (the floor, the blind score, the whys probe, close calls, the blind proof). Everything is
-committed and nothing is pushed, posted, sent or spent. What it holds, commit by commit: `docs/STATE.md`, "On branch
-`story/engine-v5`". How it fits: `docs/SYSTEM_MAP.md`, "The story engine" and "The production cycle". The split of
-26 Nov (content-engine makes every asset, Growth posts): `docs/GROWTH-HANDOFF.md`.
+Nothing has been published since 13 Nov 2026, and an ideas board Krish cannot see is where the number stops. The gate for
+the week of 28 Dec refuses on one cause: eight off-day memes and shorts never had their humour read, because Control
+Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it). After
+the cap resets, in a session that holds the engine key:
 
-Where it stopped:
+```
+python3 scripts/post-pack/story_score.py humour 2026-12-28 --budget-usd 3 --keys off-tue-tpliseasy,off-tue-duplex,off-tue-tplconfused,off-tue-tplnervous,off-thu-tplfeliz,off-thu-tplcrowd,off-thu-nvidiasay,off-thu-tplnono --slots fact,line --retries 3
+python3 scripts/post-pack/board_feed.py gate 2026-12-28
+```
 
-- **origin/main is merged in** (`64c69d43`), so the v5 Library (`scripts/library/make_piece.py`,
-  `scripts/covers/make_covers.py`, `docs/ve/cards/library/library.json`) is on this branch and every Library route runs
-  against it. The view contract is 1.35.1; control-center's pin (`tests/fixtures/board-view/PIN.json`) is to be moved to
-  the engine commit on main once this branch lands, as `check:view-contract` says.
-- **The locked Library lets some slots shrink below the format floor** (96 px glance, 34 px text):
-  `config/carousel-format.json` `library_shrink_known` lists them; raising their `min_size_px` is the Library's change
-  and waits on Krish. Any new disagreement fails `tests/carousel_format_test.py`.
-- **Impact zoom is committed on this branch** with its tests (`34a1f886` and the quick-edit fix after it):
-  `config/ve/impact-zoom.json`, `scripts/velib/impact.py`, the renderer's `kit/impact.ts`, ve qc's `camera.impact`, and
-  quick-edit's pivotal push held to the same rows (hold cap, edges, per minute, stop words) with its own camera.impact
-  gate that fails the run.
-- **The blind proof has not run.** Its frozen SHA in `docs/plans/proofs/2026-11-26-story-engine-v5/PROTOCOL.md` is the
-  engine head after the review fixes and the merge, moved before any paid call; a change to an engine file
-  (`config/story-proof.json` `engine_files`) moves it again. Then the paid run (at most $10, his yes), the tells check,
-  the sheet to his notes folder, his answers, the reveal.
-- **Waiting on Krish:** the `CC_HARNESS_KEY` Actions secret (until then the cycle's connector touches queue in
-  `.cache/touch/outbox.jsonl` and on the week's `touches.jsonl`; `touch.py drain` sends them, and a refusal is logged
-  failed, never re-sent); the buyer judge, rewritten for the v5 reader or retired (`config/beat.json`
-  `reader.judges.buyer.flag`); merging this branch and Growth's pull request (`northstar/v5-reader`), whose videos hold
-  as `video_cover_in_cut_gap` until content-engine has a cover-in-cut route (`config/asset-routes.json`
-  `video-cover-in-cut`).
-- **Commit SHAs moved:** two commit bodies were reworded to name their learnings, so every commit from `026ea38b`
-  (captions) on has a new SHA; docs name the new ones.
+It is done when the gate passes and the live board shows that week's options for his Approve. If a read comes back
+unsupported, replace that option; a meme is never waved through. If the cap refuses again, record it in the closeout note:
+the cap is Control Center's to change, never one to work around.
+
+## Story engine v5: on main, two decisions still open (26 Nov 2026)
+
+It landed in pull request #1005 (merged 26 Nov 2026); there is no branch to pick up. What it holds: `docs/STATE.md`,
+"The story engine and the production cycle". How it fits: `docs/SYSTEM_MAP.md`. The handoff as it stood before the merge:
+`docs/history/2026-12-21-WORKBENCH-story-engine-v5.md`. Still open:
+
+- **The blind proof has no result on file** (`docs/plans/proofs/2026-11-26-story-engine-v5/` holds only `PROTOCOL.md`).
+  It needs its frozen SHA moved to the current engine files, then Krish's yes to the paid run (at most $10).
+- **The buyer judge** (`config/beat.json` `reader.judges.buyer.flag`): Krish keeps its rewrite or retires it.
+- **Some Library slots shrink below the format floor** (`config/carousel-format.json` `library_shrink_known`): raising
+  their `min_size_px` is the Library's change and waits on Krish.
 
 ## Start here if you are picking up the video-production work (20 Nov 2026)
 
