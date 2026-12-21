@@ -146,7 +146,7 @@ kill list blocks those under `preach_pattern`, which cannot be appealed.
 
 Until the story engine, a ladder was first built after Krish picked a story, so a story that could not hold five whys
 reached the board and failed only once he had chosen it. Now every Sunday option is probed before the board is built
-(branch `story/engine-v5`; the gap list is `docs/proposals/2026-11-26-story-engine-gaps.md`, items 10 to 12):
+(the gap list is `docs/proposals/2026-11-26-story-engine-gaps.md`, items 10 to 12):
 
 - **A blind whys-prober** (a subagent with the option's own sources and nothing else: no picks, no taste, no other
   option) writes an option-level `whys` in the `why-ladder/1` shape above and caches every page it read under

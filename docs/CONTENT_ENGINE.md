@@ -9,8 +9,8 @@ limits were checked again against `main`; the run ledger was not read. On
 2026-11-16 the crons and the replay registry were checked again against
 `vercel.json` and `_jobs.ts`. On 2026-11-26 the reader, the judges' roster
 version, the Sunday story engine and the ownership split were added against
-branch `story/engine-v5` at `46bb11bc` (not on `main` yet). On 2026-12-04 the reader,
-the curation mix and the crons were rewritten against the curation mix build (not on `main` yet).
+`46bb11bc` (landed on `main` in pull request #1005, 26 Nov 2026). On 2026-12-04 the reader,
+the curation mix and the crons were rewritten against the curation mix build (on `main` since).
 
 Scope: the editorial half of this repository, everything under
 `apps/control-plane/`. The Studio half is in `docs/STUDIO.md`. Why either

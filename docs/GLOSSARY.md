@@ -2,7 +2,7 @@
 
 Status: Current
 Owner: Krish Raja
-Last verified: 2026-11-12 against `main` at `02184d34` for every term (each checked against the code or config it names), with `venture_formats`, `format_aliases`, the `content_ideas` state check and the tables named here read back from the database the same day; caption styles, the ideas gate and the lookalike step rechecked on 16 Nov against `main` at `4fcf48fb`; the story engine, the cycle and the 26 Nov split added against branch `story/engine-v5` at `46bb11bc`
+Last verified: 2026-11-12 against `main` at `02184d34` for every term (each checked against the code or config it names), with `venture_formats`, `format_aliases`, the `content_ideas` state check and the tables named here read back from the database the same day; caption styles, the ideas gate and the lookalike step rechecked on 16 Nov against `main` at `4fcf48fb`; the story engine, the cycle and the 26 Nov split added against `46bb11bc` (landed on `main` in pull request #1005, 26 Nov 2026)
 
 Terms as this repository uses them. Where a word means different things in the
 two halves, both meanings are given. Read "Names" first: most misreadings of
@@ -239,7 +239,7 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 - **Dress.** The wordmark and series tag on a frame. Wide cuts wear it; a tall cut's content never does, and its
   outro card keeps the wordmark (Krish, 11 Nov 2026).
 
-## The story engine and the production cycle (branch `story/engine-v5`)
+## The story engine and the production cycle
 
 - **The reader.** Business leaders broadly, in any sector (Ruling, Krish,
   2026-12-04: sliders replace the bans; the reader is business leaders broadly,

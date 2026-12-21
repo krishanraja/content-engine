@@ -2,7 +2,7 @@
 
 Reference for `.agents/skills/plan-week/SKILL.md`, the gather (`sources.json`, `inspiration`).
 
-Every card in the Inspiration block carries `style`, the engine's read of it in this repository's ids (inspirationhouse
+Every card in the Inspiration block carries `style`, the engine's read of it in this repository's ids (taste-engine
 tag-v4, `facets.style`, origin `engine_read`: series, script and production formats, captions, motion, transitions,
 camera, energy, teaches), and `grounded_in`, which of his own fields on the card (why_here, why_like, would_do) the read
 was built on.

@@ -170,7 +170,7 @@ does that with him and writes one narrative lock per piece,
    entry). A comment he leaves on a lesson is a reword: relay it as
    `decision: 'corrected'` with his exact words as `krish`. Lessons whose
    scope key starts `taste:` come from the taste ledger
-   (krishanraja/inspirationhouse): a yes or a reword there needs nothing in
+   (krishanraja/taste-engine): a yes or a reword there needs nothing in
    code, because drafting reads them live from `taste_profile_form`. Only documents Krish wrote are relayed: an edit or a tap whose
    `updated_by` is not `Krish` (the board's access-cookie writer) is never
    carried, written to the ledger or relayed as his; `edit_sweep.py` leaves

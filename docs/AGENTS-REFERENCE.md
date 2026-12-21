@@ -358,7 +358,7 @@ permanently moving forward"). Every decision he gives on an idea, on the queue,
 the board or an Inspiration card, becomes a `feedback_cues` row with his exact
 words and its use: `future_piece`, `wider_piece_context` (by `theme`, such as
 "superintelligence"), `track_over_time`, `brief` or `not_for_us`. The Inspiration
-House daily run writes them (krishanraja/inspirationhouse,
+House daily run writes them (krishanraja/taste-engine,
 `src/collect/feedbackCues.ts`), so relay every decision he gives in chat to the
 idea queue with `decided_by: 'Krish'` and his words in `said`, or the loop never
 sees it. The Sunday gather reads them as `cues` (`_feedbackCues.ts`,
@@ -387,7 +387,7 @@ file against it. A standard is approved or reworded by Krish, or a draft the
 engine read into his rejections: follow both; reviewers and pre-delivery checks
 test work against approved and reworded standards and his words, for craft and
 process only, never what a piece is about (Ruling, Krish, 2026-10-28). The file
-is written only by the Rejections engine (krishanraja/inspirationhouse,
+is written only by the Rejections engine (krishanraja/taste-engine,
 `src/rejection/`) and changes only by a pull request he merges; never edit it.
 The records behind it, and what is kept of each asset (a still, a six-frame
 strip or a 4-second clip, never a master), live in `taste_rejections` and

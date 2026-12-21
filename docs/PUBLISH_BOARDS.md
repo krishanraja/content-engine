@@ -660,7 +660,7 @@ again is a line "Not offered again: <subject>" with his words and one press, "Of
 `unveto`, his alone: `press_is_his`); each return or ask held back is a line "Held back: ..." with its reason. Status
 `not offered again`, `given back` or `held back`.
 
-**The story score's order (branch `story/engine-v5`, from the 7 Dec board).** Before the board is built, every option
+**The story score's order (from the 7 Dec board).** Before the board is built, every option
 passes the story floor (his rejections refuse it, with reasons, never a number), is scored blind
 (`scripts/post-pack/story_score.py`, `config/story-score.json`) with the pre-pick whys probe, and the open days are put
 in that order; a day he already answered keeps its order. The gate fails a board whose scores are missing or out of
@@ -1487,7 +1487,7 @@ built by `apps/control-plane/api/board/_cuts.ts` on every read.
   - the rejection inbox: one `taste_rejection_inbox` row, `rejected`, his words alone with the piece and the cut's
     format (`long_video` for the long cut and a feature, `short_video` for the short), the file's library path and
     sha256 in `meta`; no Drive id, since the cut is reached by its library path (the row a Reject asset files, which the
-    inspirationhouse rejections job compiles into the rejection floor);
+    taste-engine rejections job compiles into the rejection floor);
   - the failure loop: one `engine_incidents` row, `krish_reject` at the `cut` stage, with his words, the file's sha256
     and the piece's preflight receipt as it stood (`docs/learning/README.md`).
   Each is keyed on the piece, the file and his words, so the same words on the same file file once. None blocks the
@@ -1751,7 +1751,7 @@ Inspiration House comes as `inspiration` (`_inspirationSources.ts`): the cards
 he routed to Make a piece, the cards he answered, the ones he has not seen yet,
 the production references he routed to Study style, content-watcher readings,
 creator moves and taste claims; `must_cover` lists every routed card and
-relayed board item the ideas board owes him. Every card carries the engine's read of it (`style`, inspirationhouse
+relayed board item the ideas board owes him. Every card carries the engine's read of it (`style`, taste-engine
 tag-v4's `facets.style` in this repository's ids) and `grounded_in`, which of his own fields on the card the read was
 built on: a grounded read is his steer, a bare one a guess (Ruling, Krish, 2026-11-17). Files in a reference set he
 filed together (`facets.collection`, such as his thumbnail study) are for making, not story sources: they stay out of

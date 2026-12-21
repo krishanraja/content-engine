@@ -2,7 +2,7 @@
 
 Status: Current
 Owner: Krish Raja
-Last verified: 2026-11-12 against `main` at `02184d34` for the code, crons and workflows (every path named here checked to exist), control-center's `main` for its side, and a read-only database readback the same day; the workflows and Krish's surfaces rechecked on 16 Nov against `main` at `4fcf48fb` and control-center's `main`; the ownership split, the story engine and the production cycle (`config/cycle.json`) added on 26 Nov against branch `story/engine-v5` at `46bb11bc` (not on `main` yet; every path named for them checked to exist on that branch)
+Last verified: 2026-11-12 against `main` at `02184d34` for the code, crons and workflows (every path named here checked to exist), control-center's `main` for its side, and a read-only database readback the same day; the workflows and Krish's surfaces rechecked on 16 Nov against `main` at `4fcf48fb` and control-center's `main`; the ownership split, the story engine and the production cycle (`config/cycle.json`) added on 26 Nov against `46bb11bc` (landed on `main` in pull request #1005, 26 Nov 2026); the cron count and the taste engine's name rechecked on 21 Dec against `main` at `6e5975cc`
 
 One page on how the whole system fits together: what runs where, who owns
 what, and how a piece travels from a signal to a published post. Detail lives
@@ -13,7 +13,7 @@ media half). Purpose lives in `docs/NORTH_STAR.md`.
 
 | Half | Folder | Runs on | Does |
 |---|---|---|---|
-| The content engine | `apps/control-plane/` | Vercel project `content-engine`, serverless, with 25 crons | ideation, curation, drafting, iteration, channel copy, production briefs, the learning ledger, and the weekly publish board's view, drawn live in Control Centre's Content tab (the old pages at content.krishraja.com/board are retired and redirect there) |
+| The content engine | `apps/control-plane/` | Vercel project `content-engine`, serverless, with 27 crons | ideation, curation, drafting, iteration, channel copy, production briefs, the learning ledger, and the weekly publish board's view, drawn live in Control Centre's Content tab (the old pages at content.krishraja.com/board are retired and redirect there) |
 | Production | `scripts/ve.py` (ve), `scripts/quick-edit/` (the fallback), `apps/renderer/`; the Studio in `packages/` and `apps/runner/` | a session in the cloud, on GitHub's machine or on a home computer (ve files its cuts from a home computer); the Studio's runner on Krish's Windows machine | every asset: both cuts of each piece from Krish's takes, thumbnails, covers, carousels, memes, Notes and their captions, filed to his library and handed to Growth in the piece manifest (Ruling, Krish, 2026-11-26); stills only from the locked v5 Library (`config/asset-routes.json`); the Studio's hash-gated stations are a separate route not used for today's videos |
 
 They share one database and one purpose. The content engine decides what is
@@ -43,12 +43,12 @@ happen is a fleet defect, reported to the internal auditor by the cycle's own au
 | The humour engine | the fact and angle reads (comic reading, mechanism) the story score maps to its absurdity axis, and the hook, landing and script reads at the lock and the scripts | `scripts/post-pack/humour_check.py` |
 | strategist | its latest memo, read as the week opens; close calls the council could not take, informed | `gh api` reads, `config/cycle.json` |
 | file archives (the research library) | the research library each candidate topic is looked up in before paying for research, and where every research document is filed | Control Center `find_research` and `add_piece_material` |
-| The taste engine and inspirationhouse | his rejections and cues, read only as the story floor, and the rejection floor `config/rejection-floor.json`, which the taste engine's Rejections engine (`krishanraja/taste-engine`, `src/rejection/`) alone writes; his presses and edits reported to his taste ledger | `scripts/post-pack/story_floor.py`, `report_to_taste_engine` |
+| The taste engine (formerly inspirationhouse) | his rejections and cues, read only as the story floor, and the rejection floor `config/rejection-floor.json`, which the taste engine's Rejections engine (`krishanraja/taste-engine`, `src/rejection/`) alone writes; his presses and edits reported to his taste ledger | `scripts/post-pack/story_floor.py`, `report_to_taste_engine` |
 | internal-auditor | engine defects, refused gates and the week's failures, recorded as observations | `record_harness_observation` |
 | krish-clone | the clone registry, read before any synthetic face or voice; its clone gate's verdict on each generated take (`clone-gate.json`, schema `krish-clone-gate/1`), which `ve ingest` and `ve file` obey (krish-clone owns the judge; this repository only reads the report) | its registry, read at its raw URL; `scripts/velib/clone_gate.py` |
 | Higgsfield | before a generation, the generator's own cost estimate and recipe, saved for the piece (`s7-higgsfield-estimate`), then Control Center's reservation and settlement, all required once a generation is named | `.agents/skills/produce-video` |
 | makeyourmindup | the kill list (pinned in `vendor/makeyourmindup/kill-list/`, its drift checked against upstream) and the publication catalogue | `krishanraja/makeyourmindup` |
-| inspirationhouse | the daily Inspiration House run that turns Krish's feedback into cues (`feedback_cues`); the Rejections engine that writes `config/rejection-floor.json` is krishanraja/taste-engine's since 30 Nov 2026 (the file's `_about`); its runs share the run ledger as the `taste_*` jobs | `krishanraja/inspirationhouse` |
+| taste-engine (formerly inspirationhouse) | the daily run that turns Krish's feedback into cues (`feedback_cues`); the Rejections engine that writes `config/rejection-floor.json` is this repository's too, under its new name since 30 Nov 2026 (the file's `_about`); its runs share the run ledger as the `taste_*` jobs | `krishanraja/taste-engine` |
 | ghostwriter | the one engine that writes in Krish's first person: the book, his Mindmake talks, and (once switched over) the Make Your Mind Up scripts the Scripts step asks it for; it drafts and never publishes, presses or sends ("Who writes what", below) | `krishanraja/ghostwriter`, `config/ghostwriter.json` |
 | teleprompter.com | the scripts Krish reads on camera, sent once he approves their exact words | his account, through the Teleprompter connector or the engine's server |
 | n8n (Cleo) | sourcing and distribution arms, including the content factory that turns a draft into a Google Doc | n8n Cloud, called by `save-draft` and `briefs/[week]/push` |
@@ -113,7 +113,7 @@ the decisions.
 | 7. Publishing | `api/publish/watch` (hourly: the Substack archive and the @makeyourmind-up YouTube feed; matches each post, video and Short to its piece and records it) and `GET /api/publish/catalogue` (every published piece with its article, video and Short, read by makeyourmindup.ai, which takes the cover from Substack) | the making record's publish step; `PATCH state: published` | Approve for publish on the live Publish Board; Growth posts |
 | 8. Learning | `api/content-edits.ts`, `api/_editEvents.ts`, `api/learning/`, `scripts/learning/`, `packages/core/src/feedback.ts` | `content_edit_events`, `judge_calibration`, `engine_incidents`, `mindmake_studio_learning_proposals` | his one list in Control Center, where Clear keeps a learned rule and Purge turns it down |
 
-## The story engine (branch `story/engine-v5`, from the 7 Dec board)
+## The story engine (on `main`, from the 7 Dec board)
 
 Every Sunday option goes through three stages before Krish sees the board (`docs/proposals/2026-11-26-story-engine-gaps.md`
 says why; `.agents/skills/plan-week/references/story-score.md` is the procedure):
