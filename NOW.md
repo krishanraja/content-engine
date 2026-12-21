@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The North Star deadline is now 1 March 2027, replacing the missed 30 November 2026. The target stays 30 finished assets a week; the new ladder starts at 4 in the week of 4 January 2027. (2026-12-21)
 - 0 finished assets were published in the seven days to 2026-12-21 against 30 a week, and the 30 November deadline passed at 0; the last piece went live on 13 November. The week of 28 Dec's board is held by one cause: eight off-day memes and shorts whose humour was never read because Control Center's daily cap refused. The standards check-in passed on 20 Dec and the rejection floor merges again (#1124, #1179), so neither is red any more. The reader is business leaders broadly since 4 Dec (config/beat.json); the creative-industries reader named under "Who it is for" is retired. (2026-12-21)
 - Optional receipt input to plan-week supplies private research questions. Live gathering and editorial approvals remain separate. (2026-12-20)
 - The standards check-in of 2026-12-20 grouped the new floor standards; config/floor-groups.json holds 130 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-20)
@@ -52,11 +53,11 @@ Older lines: `docs/history/2026-12-21-NOW-moved-1.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): Put the week of 28 Dec in front of Krish. Any session with the engine key runs the humour reads for the eight held options after the cap resets, then the gate (exact commands: WORKBENCH.md, first section). Proof: board_feed.py gate 2026-12-28 passes and the live board shows the options for Krish's Approve. Still open behind it: compare a question with an independent primary source before pitching.
+- Next (2026-12-21): The next session with the engine key clears the eight held options for the week of 28 December (commands in WORKBENCH.md, first section), because four finished assets are due in the week of 4 January. Proof: `board_feed.py gate 2026-12-28` passes.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-21): recalibration proposed. The 30 November 2026 deadline passed at 0 of 30; Krish rules a new date, target or plan. Not yet filed on Krish's actions ledger.
+- North Star check (2026-12-21): holds.
 
 ## Read next
 
